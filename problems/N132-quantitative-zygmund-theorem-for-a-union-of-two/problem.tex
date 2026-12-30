@@ -31,8 +31,10 @@ with $\mu(E)>1/2$. More generally, if $\Lambda$ lies in a union of $J$ spectra $
 function of $J$, $R$ and $\mu(E)$ for all $E$ with $\mu(E)>1-1/J$. The case $\mu(E)\le1/2$ of the question is open. For all sets $E$ of positive
 measure such a bound is proved if $\Lambda$ lies in $J$ translates of one spectrum, uniformly in the translations; for anchored unions, including any
 two lacunary sequences; for sets of integers that have boundedly many nonzero digits, of bounded size, with respect to a sequence of integers that grows fast
-enough, without any condition on $R(\Lambda)$; and, for every union, if $E$ is a union of at most $k$ arcs. The weak and the strong form of the question are
-equivalent.
+enough, without any condition on $R(\Lambda)$; and, for every union, if $E$ is a union of at most $k$ arcs. New on 29~December 2026: such a bound holds for all
+sets $E$ of positive measure if both spectra have bounded Sidon constants (in the sense of harmonic analysis), and more generally if $R(\Lambda_1),R(\Lambda_2)\le R$
+and the $\Lambda(q)$-constants of $\Lambda_1\cup\Lambda_2$ are $O(q)$; and for every union if $E$ is not too rough, in a sense made precise in item (xiv). The smallest
+open case, two sets with $R\le1$ and sets $E$ with $\mu(E)\le1/2$, stays open. The weak and the strong form of the question are equivalent.
 See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -56,7 +58,7 @@ Let $R\ge1$ and $\Lambda=\Lambda_1\cup\Lambda_2\subset\Z$ with $R(\Lambda_1),R(\
 \begin{itemize}
 \item \textbf{One Zygmund spectrum.} Zygmund's theorem \cite{Zyg}: if $R(\Lambda)<\infty$ then $C(E,\Lambda)<\infty$ for every $E$ of positive measure. Nazarov's quantitative version \cite[Theorem~3.6]{N93}: $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$ for every $\varepsilon>0$ (the $\varepsilon$ can be dropped, see problem N133). Better bounds under additional hypotheses (Hadamard gaps; difference set $D\Lambda$ a $\Lambda(p)$-set) are in Nazarov's unpublished 1995 preprint \cite{N95} and in Sartori \cite{Sar} (Theorem~4.3 and Appendix~A of arXiv v3); all of them assume $R(\Lambda)<\infty$.
 \item \textbf{Qualitative finiteness for the union.} Expanding $|f|^2$ shows $\|f\|_4^4\le(1+R)\|f\|_2^4$ when $\operatorname{spec}f\subset\Lambda_i$, so $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set with constant depending only on $R$. By H\"older's inequality $\int_E|f|^2\le\mu(E)^{1/2}\|f\|_4^2$, so Mikheev's theorem \cite{Mik} (as quoted in \cite[\S3.4]{N93}) gives $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$, without any bound in terms of $\mu(E)$.
-\item \textbf{Sums of few terms of a lacunary sequence, for fixed $E$.} Let $\Lambda$ be the set of all sums $\pm N_{j_1}\pm\dots\pm N_{j_d}$ with $j_1>\dots>j_d$, where $N_{j+1}\ge3N_j$ for all $j$. Then $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$: Bonami \cite[Chapter~IV, Theorem~5]{Bon}, who writes that this chapter owes much to Y.~Meyer. The constant depends on $E$ itself, not only on $\mu(E)$.
+\item \textbf{Sums of few terms of a lacunary sequence, for fixed $E$.} Let $\Lambda$ be the set of all sums $\pm N_{j_1}\pm\dots\pm N_{j_d}$ with $j_1>\dots>j_d$, where $N_{j+1}\ge3N_j$ for all $j$. Then $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$: Bonami \cite[Chapter~IV, Theorem~5]{Bon}, who writes that this chapter owes much to Y.~Meyer. The constant depends on $E$ itself, not only on $\mu(E)$. The same statement for all Sidon sets of harmonic analysis is also due to Bonami; it is quoted as an oral communication by D\'echamps-Gondim \cite[Remarque~6.2]{Dec}.
 \item \textbf{Why the known proofs fail.} The union need not satisfy (3.1): for $\Lambda_2=\Lambda_1+1$ with $\Lambda_1$ infinite the difference $1$ has infinitely many representations. The cross differences $\Lambda_1-\Lambda_2$ can have unbounded multiplicity, which breaks the argument based on $|f|^2$ used in \cite{N93,N95,Sar}.
 \item \textbf{Relation to other problems.} The question is the simplest test case of the ``quantitative Mikheev'' direction of N127 (Kislyakov-type conjecture), since $\Lambda$ is a $\Lambda(4)$-set.
 \item \textbf{Sets of measure close to $1$.} The estimate of $\|f\|_4$ gives $C(E,\Lambda)\le2$ for $\mu(E)\ge1-\frac1{16(1+R)}$. As far as we know this was the only bound of the required kind for general unions; the range shrinks as $R$ grows.
@@ -230,7 +232,7 @@ the interaction between clusters by a Hilbert--Schmidt norm; in (iv) the expansi
 Item (i) glues finite near-extremal configurations along a sparse sequence of dilations, and (v) is a quantitative form of Zygmund's argument
 for finite unions of lacunary sequences (smoothing of $\chi_E$ and removal of finitely many frequencies).
 
-\emph{Further results.} Here a \emph{Sidon set} is a set $A\subset\Z$ with $R(A)\le1$ (a $B_2$-set). In the \emph{test case} of Section~9 of the paper
+\emph{Further results.} Here and in (x) a \emph{Sidon set} is a set $A\subset\Z$ with $R(A)\le1$ (a $B_2$-set); this is not the notion of a Sidon set in harmonic analysis, which is used in item (xiii). In the \emph{test case} of Section~9 of the paper
 $\Lambda_1=A$ is a finite Sidon set, and $\Lambda_2=\{a+i(a):a\in A\}$ is a displaced copy with $R(\Lambda_2)\le2$; the values $i(a)\in\N$ are arbitrary.
 (vii) \emph{Reduction} (Lemma~10.1): a uniform inequality in the test case is equivalent to the uniform inequality for all unions of one Sidon set and one
 set with $R\le2$ (one adds geometrically spaced points far away); with $R(\Lambda_2)\le1$ it is equivalent to the case of two Sidon sets.
@@ -312,16 +314,64 @@ $\sum_{j,l}a_{jl}z_jw_l$ over two or more independent sequences of variables; he
 2020; its author restricted it in 2021 to sums with a bounded number of terms \cite{Zel}. For each fixed set $E$ the constants in (xi)(c) are finite by Mikheev's theorem, and for sums of $d$ terms $\pm N_j$ this kind of statement is due to
 Bonami \cite{Bon}, see Section~\ref{sec:prev}; the new point is that the bound depends on $E$ only through $\mu(E)$.
 
+\subsection*{All sets of positive measure: bounded Sidon constants, and sets $E$ that are not rough}
+The \emph{Sidon constant} of $\Lambda\subset\Z$ is the least $S$ with $\sum_n|\hat f(n)|\le S\|f\|_\infty$ for all trigonometric polynomials $f$ with
+$\operatorname{spec}f\subset\Lambda$; sets with a finite Sidon constant are the Sidon sets of harmonic analysis. Lacunary sequences and their finite unions are examples.
+This notion is different from that of a $B_2$-set: a $B_2$-set can have about $\sqrt N$ elements in $\{1,\dots,N\}$, a set with Sidon constant at most $S$ has at most
+$C_S\log N$. For a trigonometric polynomial $\varphi$ let $H_\varphi(x)=\sum_r|\hat\varphi(r)|e^{2\pi irx}$. For a function $A(\eta,q)$ let $\mathcal E(A)$ be the class of all
+measurable $E\subset\mathbb T$ such that for all $\eta\in(0,1]$ and all even integers $q$ there is a trigonometric polynomial $\varphi$ with
+$\|\chi_E-\varphi\|_{L^q}\le\eta$ and $\|H_\varphi\|_{L^q}\le A(\eta,q)$. The numbers of theorems refer to the third paper quoted below.
+\begin{quote}
+\begin{itemize}
+\item[(xiii)] \emph{Bounded Sidon constants} (Theorems~1.1 and 1.2(a)). Let $\Lambda=\Lambda_1\cup\dots\cup\Lambda_k$.
+
+(a) If the Sidon constants of $\Lambda_1,\dots,\Lambda_k$ are at most $S$, then $C(E,\Lambda)\le F_{S,k}(\mu(E))$ for \emph{all} measurable $E$ with $\mu(E)>0$. There is no
+condition on the numbers $R(\Lambda_j)$, which can be infinite.
+
+(b) If $R(\Lambda_j)\le R$ for all $j$ and $\|f\|_{L^q}\le aq\,\|f\|$ for all $f\in L^2_\Lambda$ and all even $q$, then $C(E,\Lambda)\le F_{k,R,a}(\mu(E))$ for all measurable $E$
+with $\mu(E)>0$.
+\item[(xiv)] \emph{Sets that are not rough} (Theorem~1.2(b), Proposition~7.1). For all $k,R$ and every function $A$ there is $F$ such that
+$C(E,\Lambda_1\cup\dots\cup\Lambda_k)\le F(\mu(E))$ for all $\Lambda_1,\dots,\Lambda_k\in\mathcal Z_R$ and all $E\in\mathcal E(A)$ with $\mu(E)>0$. One class $\mathcal E(A)$ contains
+all Boolean combinations of at most $n$ sets $\{x:Dx\in I\}$ with $D\in\N$ and arcs $I$; this contains (iv). Another one contains all sets $\{\operatorname{Re}g>s\}$, where $s\in\R$ and
+$g$ is a trigonometric polynomial whose spectrum has Sidon constant at most $S$.
+\item[(xv)] \emph{The unions in \textup{(x)}} (Corollary~1.5). There is one function $F$ with $C(E,\Lambda_1\cup\Lambda_2)\le F(\mu(E))$ for all pairs in (x), for all finite graphs
+$\mathcal G$ without $4$-cycles and all measurable $E$ with $\mu(E)>0$; it is enough that the numbers $r_v$ grow by factors of at least $3$. More generally, $\Lambda_1,\dots,\Lambda_k\in\mathcal Z_R$ can be
+any sets of numbers $\pm N_i$ and $\pm N_i\pm N_j$, $i\ne j$, where $N_{j+1}\ge3N_j$ for all $j$; then $F$ depends on $k$ and $R$.
+\end{itemize}
+\end{quote}
+The functions $F$ are not explicit. The statements hold on every compact connected abelian group, with constants that do not depend on the group.
+
+\emph{Outline of the proof.} (1) \emph{Dimension bound.} Let $\Lambda=\Lambda_1\cup\dots\cup\Lambda_k$ be finite, $\Lambda_j\in\mathcal Z_R$, let $\mu(Z)\ge m$, and let $\varphi$ be a real
+trigonometric polynomial with $\|\chi_Z-\varphi\|\le\eta_0(k,R,m)$ and $\|H_\varphi\|_{L^4}\le A$. Then $\int_Z|f|^2d\mu\ge c(k,R,m)\|f\|^2$ on a subspace of $L^2_\Lambda$ whose codimension is
+bounded in terms of $k,R,m,A$. In the form $\int\varphi|f|^2d\mu=\sum_{v,u}a_v\bar a_u\hat\varphi(u-v)$ we separate the boundedly many frequencies with $|\hat\varphi(r)|\ge\varepsilon$ from the
+others. After removal of boundedly many points of $\Lambda$ the first ones connect the points of $\Lambda$ to clusters with at most $k$ elements, and Tur\'an's lemma
+\cite[Theorem~1.4]{N93} gives a lower bound. The others give a matrix $M$ with small entries. Off the diagonal the matrix $M^*M$ has a Hilbert--Schmidt norm of at most
+$R^{1/2}\|H_\varphi\|_{L^4}^2$, and its diagonal elements are small with boundedly many exceptions, because the translates $\Lambda_l-v$, $v\in\Lambda_j$, are almost disjoint.
+(2) \emph{Compactness.} If a uniform bound fails, then in a limit along an ultrafilter there is $f\ne0$ that vanishes on a set of positive measure. Among the sets that can be approximated as
+in the definition of $\mathcal E(A)$ let $Z$ be the largest one on which $f$ vanishes. By (1) the functions that vanish on a set $Z'\subset Z$ with small $\mu(Z\setminus Z')$ form a space of
+dimension at most $D$. As $\mathbb T$ is connected, there are $D$ small shifts such that $D+1$ translates of $f$ vanish on such a set $Z'$. They are linearly dependent, and so $f$ vanishes on a
+set that is not contained in $Z$, a contradiction; this is the argument of Zygmund and Nazarov. This proves (xiv). (3) In (xiii)(b) $|f|$ has exponential moments. So the
+indicator of its zero set is a limit of polynomials in $|f|^2$, and the zero set can be approximated. (4) For (xiii)(a) one uses Rudin's inequality $\|f\|_{L^q}\le S\sqrt q\,\|f\|$ and a theorem of
+Bourgain \cite{B83}, which gives a decomposition of a set with Sidon constant at most $S$ into boundedly many sets with $R\le2$. For (xv) one uses Bonami's inequality
+$\|f\|_{L^q}\le Cq\|f\|$ for sums of two terms \cite[Chapter~II, Corollary~4]{Bon}. \hfill$\square$
+
+\emph{Credit and state of the checks.} For each single set $E$ the finiteness of $C(E,\Lambda)$ in (xiii) and (xv) is known, by the theorems of Bonami (\cite{Bon}, and \cite[Remarque~6.2]{Dec} for Sidon sets) and Mikheev \cite{Mik}; the new point is again
+that the bound depends on $E$ only through $\mu(E)$. A preprint of Wang \cite{Wan} of 28~December 2026 on limit laws of Sidon sums does not consider small values, but together with Tur\'an's lemma
+and a theorem of Hare it gives a second proof of (xiii)(a). Items (xiii)(a) and (xiv) passed a hostile audit and a blind reconstruction. Item (xiii)(b) is a by-product of the blind reconstruction, with
+the same proof; (xv) was added when the paper was written. The paper audit is pending.
+
 \subsection*{What remains open}
-The question itself for $\mu(E)\le1/2$, in both forms, which are equivalent by (i). The smallest open case is that of two Sidon sets; the test case is, by
-(vii), the whole case of one Sidon set and one set with $R\le2$. Small numerical experiments in the test case do not point to a counterexample; they are
-evidence only. A counterexample, if there is one, needs sets $E$ with $\mu(E)\le1/2$, and by (iv) these sets cannot be unions of boundedly many arcs. By (xi) the pairs in (x)
-do not give one if the numbers $r_v$ grow fast enough.
+The question itself for $\mu(E)\le1/2$, in both forms, which are equivalent by (i). The smallest open case is that of two $B_2$-sets, that is, of two sets with $R\le1$; the test case is, by
+(vii), the whole case of one $B_2$-set and one set with $R\le2$. Item (xiii) does not settle these cases, because the Sidon constants of $B_2$-sets are not bounded. Small numerical experiments
+in the test case do not point to a counterexample; they are evidence only. A counterexample, if there is one, needs sets $E$ with $\mu(E)\le1/2$. Moreover, let $\Lambda^{(n)}\in\mathcal U_R$ and $E_n$ be such that
+$\mu(E_n)\ge m>0$ and $C(E_n,\Lambda^{(n)})\to\infty$. Then the sets $E_n$ are rough: by (xiv) no subsequence of them lies in one class $\mathcal E(A)$; in particular, for every $k$ only finitely many of them are unions of at most $k$ arcs. By
+(xiii) the Sidon constants of $\Lambda^{(n)}$ tend to infinity, and so do the numbers $\sup_q\lambda_q(\Lambda^{(n)})/q$, where $\lambda_q(\Lambda)$ is the best constant in $\|f\|_{L^q}\le\lambda\|f\|$, $f\in L^2_\Lambda$, and
+the supremum is over the even integers $q$. By (xv) the pairs in (x) do not give a counterexample.
 
 In (xi)(a) the ratio $Q$ depends on $m$. This is not necessary if every $N_j$ divides $N_{j+1}$ and $N_{j+1}\ge(2D+2)N_j$, for example for $N_j=10^j$ and $D\le4$: then
 $C(E,\Lambda)$, $\Lambda\subset s+\Sigma_{d,D}(N)$, has a bound that depends only on $d$, $D$ and $\mu(E)$; it is not explicit. This is Theorem~5 of the second paper named below, with a
 complete proof by compactness. The proof was checked line by line in both audits of the paper; unlike the numbered items, the theorem has no second, independent proof. We do not know whether the
-divisibility can be omitted.
+divisibility can be omitted. For $d=2$, $D=1$ and unions of a bounded number of sets from $\mathcal Z_R$ it can be omitted, by (xv).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
@@ -329,19 +379,24 @@ All checks of this project mentioned on this sheet were made by automated reader
 \noindent Audit records:\\
 \texttt{targets/zygmund-union-2/AUDIT.md} (sets of measure larger than $1/2$, cube model);\\
 \texttt{targets/zygmund-union/AUDIT.md} (items (i)--(ix));\\
-\texttt{targets/union-two-spectra-2/AUDIT.md} (items (x)--(xii), second condition in the cube model).\\
+\texttt{targets/union-two-spectra-2/AUDIT.md} (items (x)--(xii), second condition in the cube model);\\
+\texttt{targets/sidon-spectra-uniform/AUDIT.md} (items (xiii)--(xv)).\\
 First paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
 version~2; paper final, passed two independent paper audits). It contains items (i)--(ix).\\
 Second paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}
 (\texttt{paper/zygmund-union-large-sets/main.pdf}, 18~pp.; paper final, passed two independent paper audits). It contains the results on sets of measure larger than $1/2$, with an explicit
-bound, and on the cube model, items (x)--(xii) with complete proofs, where in (xi)(b) the condition $N_{j+1}\ge(2D+2)N_j$ is not needed, and the theorem on sequences with $N_j\mid N_{j+1}$.
+bound, and on the cube model, items (x)--(xii) with complete proofs, where in (xi)(b) the condition $N_{j+1}\ge(2D+2)N_j$ is not needed, and the theorem on sequences with $N_j\mid N_{j+1}$.\\
+Third paper: Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets} (\texttt{paper/sidon-spectra-uniform/main.pdf}, 16~pp.; draft, paper audit pending). It contains items
+(xiii)--(xv) with complete proofs.
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
 \bibitem{Aud} K.~M.~R.~Audenaert, \emph{A norm compression inequality for block partitioned positive semidefinite matrices}, Linear Algebra Appl.\ \textbf{413} (2006), no.~1, 155--176, DOI 10.1016/j.laa.2005.08.017; arXiv:math/0505680.
 \bibitem{Bon} A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402, DOI 10.5802/aif.357.
+\bibitem{B83} J.~Bourgain, \emph{Propri\'et\'es de d\'ecomposition pour les ensembles de Sidon}, Bull.\ Soc.\ Math.\ France \textbf{111} (1983), 421--428.
 \bibitem{CW} A.~Carbery, J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math.\ Res.\ Lett.\ \textbf{8} (2001), no.~3, 233--248, DOI 10.4310/MRL.2001.v8.n3.a1.
+\bibitem{Dec} M.~D\'echamps-Gondim, \emph{Ensembles de Sidon topologiques}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{22} (1972), no.~3, 51--79, DOI 10.5802/aif.424.
 \bibitem{Fav} S.~Yu.~Favorov, \emph{A generalized Kahane--Khinchin inequality}, Studia Math.\ \textbf{130} (1998), no.~2, 101--107, DOI 10.4064/sm-130-2-101-107.
 \bibitem{Fou} J.~J.~F.~Fournier, \emph{Uniformizable $\Lambda(2)$ sets and uniform integrability}, Colloq.\ Math.\ \textbf{51} (1987), 119--129, DOI 10.4064/cm-51-1-119-129.
 \bibitem{HJ} R.~A.~Horn, C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge University Press, 1991.
@@ -351,6 +406,7 @@ bound, and on the cube model, items (x)--(xii) with complete proofs, where in (x
 \bibitem{Mik} I.~M.~Mikheev, \emph{On lacunary series}, Mat.\ Sb.\ \textbf{98} (1975), no.~4, 538--563 (Russian); English transl.\ Math.\ USSR-Sb.\ \textbf{27} (1975), no.~4, 481--502, DOI 10.1070/SM1975v027n04ABEH002525.
 \bibitem{Zyg} A.~Zygmund, \emph{Trigonometric Series}, Vols.~I, II, Cambridge University Press, 1959.
 \bibitem{Ull} D.~C.~Ullrich, \emph{An extension of the Kahane--Khinchine inequality}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{18} (1988), no.~1, 52--54, DOI 10.1090/S0273-0979-1988-15596-6.
+\bibitem{Wan} Z.~Wang, \emph{Gaussian limits for character sums on Sidon spectra}, preprint (28~December 2026, unrefereed), DOI 10.5281/zenodo.25705938.
 \bibitem{Zel} G.~I.~Zelenov, \emph{On distributions of trigonometric polynomials in Gaussian random variables}, Izv.\ Irkutsk.\ Gos.\ Univ.\ Ser.\ Mat.\ \textbf{37} (2021), 77--92, DOI 10.26516/1997-7670.2021.37.77.
 \end{thebibliography}
 \end{document}

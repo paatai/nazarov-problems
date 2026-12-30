@@ -29,13 +29,13 @@
 
 \title[The coefficient problem in general Banach spaces]{The coefficient problem in general Banach spaces}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 2.0, 22 December 2026}
+\date{Version 2.1, 29 December 2026}
 
 \subjclass[2020]{Primary 46B20, 42C15; Secondary 42A16, 46B07, 52A21}
 \keywords{coefficient problem, large spaces, Bessel inequality, dual condition, plank problem, cotype 2, complex uniform convexity}
 
 \begin{abstract}
-Let $X$ be a Banach space, and let $\{x_j\}$ be a finite or countable family of functionals on $X$ with $\sum_j|x_j(f)|^2\le\|f\|^2$ for all $f\in X$. The coefficient problem asks for $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$, where $a_j>0$ and $\sum_ja_j^2=1$. According to an old conjecture, which Nazarov stated in 1997 and believed to be false, it is solvable for all such $(a_j)$ if and only if the following dual condition holds for some $c>0$: for all $b_j>0$ with $\sum_jb_j^2=1$ there is $f\in X$ with $\|f\|=1$ and $\sum_jb_j|x_j(f)|\ge c$. We prove the conjecture for every Banach space up to a power of a logarithm: the dual condition gives a solution whenever $0<a_j\le1$ and $\sum_ja_j^2(\ln\frac e{a_j})^\gamma<\infty$ for some $\gamma>2+4\log_2\frac1c$. One can even achieve $|z_j+x_j(F)|\ge a_j$ for arbitrary scalars $z_j$, and for all square-summable families there is a solution outside a set of indices on which $\sum a_j^2$ is small. So for $m$ functionals the loss is at most a power of $\ln m$, and questions of Ball on spaces of cotype~$2$ and of Nazarov on finite subfamilies have positive answers up to a power of a logarithm. If $c=1-\eps$ with a small $\eps$, then $\gamma$ can be taken of the order $\sqrt\eps$, and for $m$ functionals the loss is bounded by an absolute constant if $\ln(em)\le\exp(c_0/\sqrt\eps)$. Nothing is lost in the passage from finite to infinite families if the finite problems are solved by operators from duals of reflexive spaces that are $2$-uniformly convex or, for complex scalars, $2$-uniformly PL-convex. For real scalars the inequality $\sum_j|x_j(f)|^2\le\|f\|^2$ cannot be omitted. In $\R^m$ the signs of the $x_j(f)$ in the dual condition cannot be taken from a bounded list, and a large loss leads to a bounded martingale in the dual space with a large quadratic variation. The conjecture itself remains open.
+Let $\{x_j\}$ be a finite or countable family of functionals on a Banach space $X$ with $\sum_j|x_j(f)|^2\le\|f\|^2$ for all $f\in X$. The coefficient problem asks for $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$, where $a_j>0$ and $\sum_ja_j^2=1$. According to an old conjecture, which Nazarov stated in 1997 and believed to be false, it is solvable for all such $(a_j)$ if and only if the following dual condition holds for some $c>0$: for all $b_j>0$ with $\sum_jb_j^2=1$ there is $f\in X$ with $\|f\|=1$ and $\sum_jb_j|x_j(f)|\ge c$. We prove the conjecture for every Banach space up to a power of a logarithm: the dual condition gives a solution whenever $0<a_j\le1$ and $\sum_ja_j^2(\ln\frac e{a_j})^\gamma<\infty$ for some $\gamma>2+4\log_2\frac1c$. One can achieve $|z_j+x_j(F)|\ge a_j$ for arbitrary scalars $z_j$, and for square-summable families there is a solution outside a set of indices on which $\sum a_j^2$ is small. For $m$ functionals the loss is at most a power of $\ln m$, and questions of Ball on cotype~$2$ and of Nazarov on finite subfamilies have positive answers up to such a factor. If $c=1-\eps$ with small $\eps$, then $\gamma$ can be taken of the order $\sqrt\eps$, and for $m$ functionals the loss is bounded by an absolute constant if $\ln(em)\le\exp(c_0/\sqrt\eps)$. Nothing is lost in the passage from finite to infinite families if the finite problems are solved by operators from duals of reflexive spaces that are $2$-uniformly convex or, for complex scalars, $2$-uniformly PL-convex. For real scalars the first inequality cannot be omitted. In $\R^m$ the signs of the $x_j(f)$ in the dual condition cannot be taken from a bounded list, and a large loss leads to a bounded martingale with a large quadratic variation. If all finite problems have solutions of bounded norm, there are $F,F'\in X$ with $\max(|x_j(F)|,|x_j(F')|)\ge a_j$ for all $j$. The conjecture remains open.
 \end{abstract}
 
 \maketitle
@@ -120,6 +120,8 @@ Let $Y$ be a Banach space of cotype~$2$ with the constant $q$, and let $\{y_j\}_
 \begin{maincor}\label{cor:finite}
 Let $X$ and $\{x_j\}_{j\in J}$ satisfy \eqref{eq:B}, let $X$ be finitely $C_0$-large with respect to $\{x_j\}$, and let $\gamma>2+4\log_2C_0$. There is a constant $C$ that depends only on $C_0$ and $\gamma$ such that for all $a_j\in[0,1]$ with \eqref{eq:L} and all $z_j\in\K$ there is $F\in X$ with $\|F\|\le C$ and $|z_j+x_j(F)|\ge a_j$ for all $j\in J$.
 \end{maincor}
+
+Nothing is lost if one allows two elements of $X$: under the assumptions of Corollary~\ref{cor:finite} there are for all square-summable $(a_j)$ elements $F,F'\in X$ with $\max(|x_j(F)|,|x_j(F')|)\ge a_j$ for all $j$, and the norm of $F'$ can be made as small as one wishes (Proposition~\ref{prop:two}, added in version~2.1).
 
 The proof of Corollary~\ref{cor:fd} also shows that for $m$ functionals on a Banach space $X$ of infinite dimension with \eqref{eq:B} and the dual condition with the constant $c$ the coefficient problem can be solved with $\|F\|\le C''(c,\gamma)(\ln(em))^{\gamma/2}$. Corollaries~\ref{cor:fd} and~\ref{cor:ball} also hold with arbitrary shifts, with the same proofs. The next theorem gives a condition under which nothing is lost in the passage from finite to infinite families. Let $\Sph=\{\zeta\in\K:|\zeta|=1\}$, and let $\sigma$ be the invariant probability measure on $\Sph$; for $\K=\R$ it has the mass $\frac12$ at each of the points $\pm1$. As in \cite[(1.7)]{CP} we say that a Banach space $Y$ over $\K$ is \emph{convex of order~$2$} with the constant $k>0$ if
 \begin{equation}\label{eq:conv}
@@ -213,7 +215,7 @@ Every compact convex symmetric set $V\subset B^m$ with interior points and $d(V)
 
 \emph{The dual condition.} Lust-Piquard \cite[last section]{LP} restates it as an embedding of $\ell^2$ into a Banach lattice of sequences, the envelope of $X$, and she formulates a general coefficient problem for such lattices. She does not decide the conjecture. The question of Ball is known to have a positive answer for the spaces that are isomorphic to a space that is convex of order~$2$ or, for $\K=\R$, to a subspace of an $L^1$-space; see \cite[Section~1.5]{CP}. For $n$ unit vectors in a space of cotype~$2$ that have biorthogonal functionals of norm $1$, and for equal weights $w_j=n^{-1/2}$, W.~B.~Johnson \cite{MO} gave a solution with a norm of order at most $\log n$; he does not need \eqref{eq:upper}. In this special case his bound is better than the one that follows from Corollary~\ref{cor:ball}, which is of order $(\ln n)^{\gamma/2}$ with $\gamma>2$.
 
-As far as we know, the results of Sections~\ref{ssec:results} and~\ref{ssec:close} are new, except for the last statement of Proposition~\ref{prop:mart}. (Section~\ref{ssec:close} and Sections~\ref{sec:close} and~\ref{sec:fdq} were added in version~2 of this paper.) We found no other work on the two questions for general spaces; the survey of plank theorems \cite[\S5.3]{Ver} discusses \cite{Na}, but not these questions.
+As far as we know, the results of Sections~\ref{ssec:results} and~\ref{ssec:close} are new, except for the last statement of Proposition~\ref{prop:mart}. (Section~\ref{ssec:close} and Sections~\ref{sec:close} and~\ref{sec:fdq} were added in version~2 of this paper, and Section~\ref{sec:two} in version~2.1.) Proposition~\ref{prop:two} is also new as far as we know; its proof is an elementary construction with blocks and gaps. We found no other work on the two questions for general spaces; the survey of plank theorems \cite[\S5.3]{Ver} discusses \cite{Na}, but not these questions.
 
 \subsection{The idea of the proof}\label{ssec:idea}
 By the mass of a set $S$ of indices we mean $\sum_{j\in S}a_j^2$. Suppose that at some stage we have $F\in X$ such that $|z_j+x_j(F)|\ge R\alpha_j$ for all $j$ outside a set of small mass, where $R>1$ is a constant and $\alpha_j$ is $a_j$ divided by a power of $R$. We want to change $F$ a little so that the smaller level $\alpha_j$ is reached outside a set of much smaller mass. We apply the dual condition to a set $B$ of indices with $|z_j+x_j(F)|<\alpha_j$ and to $b_j$ proportional to $\alpha_j$. This gives an element $f$ for which $\sum_{j\in B}\alpha_j|x_j(f)|$ is large. We know neither the arguments of the numbers $x_j(f)$, $j\in B$, nor anything about the other coefficients of $f$ except \eqref{eq:B}. We measure the distance from the goal by
@@ -229,7 +231,7 @@ In the scheme of de~Leeuw, Katznelson and Kahane the error of the approximation 
 If $c=1-\eps$ is close to $1$, there is such an approximation, with a fixed small error: by \eqref{eq:B} the element $f$ in the dual condition satisfies $\sum_j(|x_j(f)|-b_j)^2\le2\eps$. For numbers $b_j$ that are proportional to $a_j$ on the set $B$ and vanish outside $B$ this means that a multiple of $f$ repairs most of the indices in $B$, whatever the arguments of the numbers $x_j(f)$ are, and that the other coefficients are changed only a little in $\ell^2$. This says nothing about a single index $j\notin B$ with a small $a_j$. Therefore we truncate the terms of $D(F)$, so that an index counts at most with its mass. Then the gain is larger than the loss even for two levels whose quotient is $1-O(\sqrt\eps)$, and the masses decrease as before. So about $\ln\ln\frac1{a_j}$ stages lead to a loss of $(\ln\frac1{a_j})^{O(\sqrt\eps)}$ only. This is the proof of Theorem~\ref{thm:close} in Section~\ref{sec:close}.
 
 \subsection{What remains open}
-(1) The two questions of Nazarov. By Theorem~\ref{thm:main} a counterexample to the conjecture needs a square-summable family for which $\sum_ja_j^2(\ln\frac e{a_j})^\gamma=\infty$ for all $\gamma>2+4\log_2\frac1c$; for the second question the same is true with $c=1/C_0$. In finite dimension the question is whether $L(V)$ stays bounded for $d(V)\ge c$ and $m\to\infty$. Corollary~\ref{cor:fd} says that it grows at most like $(\ln m)^p$ for every $p>1+2\log_2\frac1c$. If $c$ is close to $1$, then by Theorem~\ref{thm:close} the numbers $2+4\log_2\frac1c$ and $1+2\log_2\frac1c$ can be replaced by a constant times $\sqrt{1-c}$. But there is no $c<1$ for which we know whether $L(V)$ stays bounded.
+(1) The two questions of Nazarov. By Theorem~\ref{thm:main} a counterexample to the conjecture needs a square-summable family for which $\sum_ja_j^2(\ln\frac e{a_j})^\gamma=\infty$ for all $\gamma>2+4\log_2\frac1c$; for the second question the same is true with $c=1/C_0$. In finite dimension the question is whether $L(V)$ stays bounded for $d(V)\ge c$ and $m\to\infty$. Corollary~\ref{cor:fd} says that it grows at most like $(\ln m)^p$ for every $p>1+2\log_2\frac1c$. If $c$ is close to $1$, then by Theorem~\ref{thm:close} the numbers $2+4\log_2\frac1c$ and $1+2\log_2\frac1c$ can be replaced by a constant times $\sqrt{1-c}$. But there is no $c<1$ for which we know whether $L(V)$ stays bounded. For the second question Proposition~\ref{prop:two} shows that two elements of $X$ are always enough; the question is whether one can do with one.
 
 (2) In our proof every stage loses a constant factor in the level, and this is where the logarithm comes from. We do not know whether it is necessary, even if arbitrary shifts $z_j$ are allowed. We have not looked for the best exponent. For $c=1$ and $z_j=0$ nothing is lost at all, because then \eqref{eq:B} and \eqref{eq:D} give $|x_j(f)|=b_j$ for all $j$.
 
@@ -666,6 +668,47 @@ We add over $k<\nu$, take the mean and get \eqref{eq:mart}, since $t(0)+\dots+t(
 
 \emph{Step 4.} Let \eqref{eq:martcotype} hold. Then $c^2\Lambda\le16M^2$ for all $\Lambda$ with $\frac2c\le\Lambda<L(V)$. Since $\frac2c\le16M^2/c^2$, this gives $L(V)\le16M^2/c^2$.\qed
 
+\section{Finite subfamilies: a solution with two elements}\label{sec:two}
+
+This section was added in version~2.1. By Corollary~\ref{cor:finite} the passage from finite subfamilies to the whole family costs at most a power of a logarithm. We show now that it costs nothing if one allows two elements of $X$ in place of one.
+
+\begin{proposition}\label{prop:two}
+Let $X$ be a Banach space over $\K$, let $x_1,x_2,\ldots\in X^*$ satisfy \eqref{eq:B}, and let $X$ be finitely $C_0$-large with respect to $\{x_j\}$. Let $a_j>0$ with $|a|=(\sum_ja_j^2)^{1/2}<\infty$, and let $0<\eps<1$. There are $F,F'\in X$ with
+\begin{equation}\label{eq:two}
+\|F\|\le(1+\eps)C_0|a|+\eps,\qquad\|F'\|\le\eps\qquad\text{and}\qquad\max\bigl(|x_j(F)|,|x_j(F')|\bigr)\ge a_j\quad\text{for all }j\in\N .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We solve the problem on consecutive finite blocks $J_1,J_2,\dots$ of indices. The element $F$ collects the solutions for the blocks with odd numbers and $F'$ those for the blocks with even numbers. Between two blocks of the same kind there is a block of the other kind. By this gap we can make the later solutions so small that they do not spoil what was achieved before.
+
+\emph{Construction.} We choose integers $0=n_0<n_1<n_2<\cdots$ and $F_1,F_2,\ldots\in X$ in the order $n_1,F_1,n_2,F_2,\dots$. Let $J_i=\{n_{i-1}+1,\dots,n_i\}$ and $S_i=F_i+F_{i-2}+F_{i-4}+\cdots$, where the sum contains the terms with positive indices, and $S_0=S_{-1}=0$. First let $n_1$ be so large that $C_0(1+\eps)(\sum_{j>n_1}a_j^2)^{1/2}\le\frac\eps4$. Now let $i\ge1$, and suppose that $n_1,\dots,n_i$ and $F_1,\dots,F_{i-1}$ are chosen. Let $b_j=(1+\eps)a_j+|x_j(S_{i-2})|$ for $j\in J_i$. Since $X$ is finitely $C_0$-large, there is $F_i\in X$ with
+\begin{equation}\label{eq:twoblock}
+\|F_i\|\le C_0\Bigl(\sum_{j\in J_i}b_j^2\Bigr)^{1/2}\qquad\text{and}\qquad|x_j(F_i)|\ge b_j\quad(j\in J_i).
+\end{equation}
+Hence $|x_j(S_i)|=|x_j(F_i)+x_j(S_{i-2})|\ge(1+\eps)a_j$ for $j\in J_i$. Then we choose $n_{i+1}>n_i$ so large that
+\begin{equation}\label{eq:twotail}
+C_0\Bigl[(1+\eps)\Bigl(\sum_{j>n_{i+1}}a_j^2\Bigr)^{1/2}+\Bigl(\sum_{j>n_{i+1}}|x_j(S_i)|^2\Bigr)^{1/2}\Bigr]\le\eps\,2^{-i-2}\min\{1,a_1,\dots,a_{n_i}\}.
+\end{equation}
+This is possible, because both series converge, the second one by \eqref{eq:B}, and the right side is positive and does not depend on $n_{i+1}$.
+
+\emph{Norms.} The indices in $J_{i+2}$ are greater than $n_{i+1}$. So \eqref{eq:twoblock} for $i+2$, Minkowski's inequality and \eqref{eq:twotail} give
+\begin{equation}\label{eq:twosmall}
+\|F_{i+2}\|\le\eps\,2^{-(i+2)}\min\{1,a_1,\dots,a_{n_i}\}\qquad(i\ge1).
+\end{equation}
+Moreover $\|F_1\|\le(1+\eps)C_0|a|$ and $\|F_2\|\le(1+\eps)C_0(\sum_{j>n_1}a_j^2)^{1/2}\le\frac\eps4$. Hence the series $F=F_1+F_3+\cdots$ and $F'=F_2+F_4+\cdots$ converge in $X$, and the first two inequalities in \eqref{eq:two} hold.
+
+\emph{Lower bounds.} Let $j\in J_i$, and let $G=F$ if $i$ is odd and $G=F'$ if $i$ is even. Then $x_j(G)=x_j(S_i)+\sum_{s\ge1}x_j(F_{i+2s})$. By \eqref{eq:B} we have $\|x_j\|\le1$, and since $j\le n_i\le n_{i+2s-2}$, \eqref{eq:twosmall} gives $|x_j(F_{i+2s})|\le\eps\,2^{-(i+2s)}a_j$. So $|x_j(G)|\ge(1+\eps)a_j-\eps a_j\sum_{s\ge1}2^{-2s}\ge a_j$.
+\end{proof}
+
+So for a finitely $C_0$-large space the infinite problem has a solution with two elements, of which the second one can be as small as we wish. This does not answer the second question of Nazarov, which asks for one element. What is left of this question is the interaction of neighbouring blocks. The proposition can be stated in terms of the weak$^*$ topology: under its hypothesis $0$ is not a weak$^*$ cluster point of the sequence $x_j/a_j$ in $X^*$, and two elements of $X$ are enough to separate $0$ from it. For weak cluster points of sequences in Hilbert spaces, and for their relation to plank theorems, see Kadets \cite{Kad}.
+
+\begin{remark}\label{rem:two}
+(a) We do not know how to get one element from two. Combinations $F+\lambda F'$ with a scalar $\lambda$ do not help. Let $0<\eta_j\le\frac12$. If $|x_j(F')|\ge\frac12a_j$, then $|x_j(F+\lambda F')|<\eta_ja_j$ holds only for $\lambda$ in a disc or an interval of radius $2\eta_j$. For the other $j$ we have $|x_j(F)|\ge a_j$, and so $|x_j(F+\lambda F')|\ge\frac12a_j$ if $|\lambda|\le1$. Hence for complex scalars there is $\lambda$ with $|\lambda|\le1$ and $|x_j(F+\lambda F')|\ge\eta_ja_j$ for all $j$ if $\sum_j4\eta_j^2<1$. But then $\sum_j\eta_ja_j<\infty$, and for such right sides the plank theorem of Ball already gives a solution (Section~\ref{ssec:earlier}).
+
+(b) If the Bessel inequality is omitted, then there is a difference between one and two elements. In the example of Proposition~\ref{prop:nobessel} there is no solution with one element. But in the notation of its proof the elements $F=(1,0)$ and $F'=(0,(n/r_n)_n)$ of $\R\oplus c_0$ satisfy $\max(|x_j(F)|,|x_j(F')|)\ge a_j$ for all $j$: we have $x_0(F)=1$, $|x_{n,l}(F)|=|l|/r_n\ge n/r_n$ for $|l|\ge n$, and $x_{n,l}(F')=n/r_n$ for all $l$.
+\end{remark}
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -703,6 +746,9 @@ P.~Erd\H{o}s, A.~Hajnal, \emph{On chromatic number of graphs and set-systems}, A
 
 \bibitem{MO}
 W.~B.~Johnson, answer to the question \emph{A bound on linear functionals over cotype~2 spaces} by B.~Rodgers, MathOverflow (2010), \url{https://mathoverflow.net/questions/22587}.
+
+\bibitem{Kad}
+V.~Kadets, \emph{Weak cluster points of a sequence and coverings by cylinders}, Mat. Fiz. Anal. Geom. \textbf{11} (2004), no.~2, 161--168; arXiv:math/0312131.
 
 \bibitem{Ki81}
 S.~V.~Kislyakov, \emph{Fourier coefficients of boundary values of functions analytic in the disc and in the bidisc}, Trudy Mat. Inst. Steklov. \textbf{155} (1981), 77--94 (Russian).

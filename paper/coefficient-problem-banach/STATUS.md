@@ -1,5 +1,21 @@
 Curated by Paata Ivanisvili
 
+# STATUS: "The coefficient problem in general Banach spaces", version 2.1
+
+Status: DRAFT, paper audit pending (only for the new parts of version 2.1; version 2 below is final and its statements and proofs are unchanged)
+
+Version 2.1, 29 December 2026, 15:34 PT. 18 pages, 19 references. `main.tex` md5 7f41cdc2e9fc33ce1a128a9c475eb02e; `main.pdf` md5 142fd076a9783e4d03cbe8f151b47ca8 (changes with every build). Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, warnings, undefined references, overfull or underfull boxes.
+
+**New in version 2.1 (problem N142).** Section 8 with Proposition 8.1: if all finite subfamilies can be solved with one constant C₀, then for all a_j > 0 with Σa_j² < ∞ and all ε ∈ (0,1) there are two elements F, F′ of X with ‖F‖ ≤ (1+ε)C₀|a|+ε, ‖F′‖ ≤ ε and max(|x_j(F)|,|x_j(F′)|) ≥ a_j for all j. Remark 8.2. One sentence each in the abstract, after Corollary 5, in Sections 1.4 and 1.6; one new reference (Kadets). The abstract was shortened at several places so that it stays below 1920 characters (1911). All numbers of version 2 are unchanged, except that the references from [12] on are shifted by one. List of changes: `REVISIONS.md`.
+
+**Sources** (folder `targets/sidon-spectra-uniform/`): `constructor_A.md`, Part C (md5 e1336b58edd164d869075b03a0eebc67); `audit_hostile_A.md`, Section 3, VALID without fixes (md5 aca7446817cdd8bf77cf53fc860e2c26); `blind_reconstruction_A.md`, Section 12, PROVED (md5 85ef825c4a021e74dbc8d68dc0d53193). The proof is that of the blind reconstruction, written for functionals with the Bessel inequality (1.1) in place of an orthonormal system. The two checks were made for orthonormal systems; the general form uses the same two facts, Σ_j|x_j(f)|² ≤ ‖f‖² and |x_j(f)| ≤ ‖f‖.
+
+**Points for a paper auditor.** (1) The order of the choices n_1, F_1, n_2, F_2, … in the proof of Proposition 8.1, and (8.4). (2) Remark 8.2, which was added by the writer and checked by nobody else: in (a) the count of the bad set of λ (discs of radius 2η_j), in (b) the two elements for the example of Proposition 7. (3) The sentence on weak* cluster points before Remark 8.2. (4) The shortened abstract.
+
+---
+
+Record of version 2:
+
 # STATUS: "The coefficient problem in general Banach spaces", version 2
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

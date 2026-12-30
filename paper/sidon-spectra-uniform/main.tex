@@ -1,0 +1,690 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A uniform Zygmund theorem for Sidon sets},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cU}{\mathcal{U}}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\spn}{span}
+
+\begin{document}
+
+\title[A uniform Zygmund theorem for Sidon sets]{A uniform Zygmund theorem for Sidon sets}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 43A46; Secondary 42A55, 42A61, 42A05, 03C20}
+\keywords{Sidon sets, lacunary series, Zygmund's theorem, small-ball estimates, Turán's lemma, random spectra, ultrafilters}
+
+\begin{abstract}
+Let $\Lambda$ be a set of characters of a compact connected abelian group $G$. We prove that $\int_G|f|^2\le F\int_E|f|^2$ for all $f\in L^2(G)$ with spectrum in $\Lambda$ and all measurable sets $E\subset G$ of positive measure, where $F$ depends only on the measure of $E$ and on the Sidon constant of $\Lambda$. For Sidon sets such inequalities were known before with constants that depend on the set $E$ itself. The result is true for unions of boundedly many Sidon sets. More generally, it is true for sets $\Lambda$ whose $\Lambda(q)$-constants are $O(q)$ and which are unions of $k$ sets in which every nonzero difference has at most $R$ representations. For arbitrary unions of $k$ sets of the last kind we prove the estimate for all sets $E$ whose indicator can be approximated by trigonometric polynomials with a control of the absolute values of their coefficients, for example for unions of a bounded number of arcs. This is a contribution to a question of Nazarov about unions of two such sets, which remains open in general. We also obtain estimates of this kind for polynomials with at most $B\log n$ terms whose frequencies lie in a random subset of $\{1,\dots,n\}$, for polynomials on tori whose exponents satisfy a rank condition, and for spectra that consist of sums of at most two elements of a dissociate set. The main step is a bound for the dimension of linear spaces of functions with spectrum in $\Lambda$ that are small on a given set. The rest of the proof follows ideas of Zygmund and Nazarov. It uses compactness and gives no explicit function $F$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{Zygmund's inequality}\label{ss:zygmund}
+Let $G$ be a compact abelian group with normalized Haar measure $\mu$, and let $\Gamma$ be its dual group, written additively. We write $e_\gamma$ for the character that belongs to $\gamma\in\Gamma$, and $\|\cdot\|_q$ for the norm of $L^q(G)$. For $f\in L^2(G)$ let $\hat f(\gamma)=\int_Gf\,e_{-\gamma}\,d\mu$ and $\spec f=\{\gamma\in\Gamma:\hat f(\gamma)\ne0\}$. For $\Lambda\subset\Gamma$ let $L^2_\Lambda=\{f\in L^2(G):\spec f\subset\Lambda\}$. For a measurable set $E\subset G$ with $\mu(E)>0$ let $C(E,\Lambda)\in[1,\infty]$ be the best constant in
+\begin{equation}\label{eq:C}
+\|f\|_2^2\le C(E,\Lambda)\int_E|f|^2\,d\mu\qquad(f\in L^2_\Lambda).
+\end{equation}
+If $C(E,\Lambda)<\infty$, then a function with spectrum in $\Lambda$ is determined, in a stable way, by its values on $E$. Such inequalities hold if $\Lambda$ is thin. Let
+\[
+R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda\times\Lambda:\lambda-\lambda'=r\}.
+\]
+Zygmund \cite{Zy} proved for the circle group $\T$ that $R(\Lambda)<\infty$ implies $C(E,\Lambda)<\infty$ for all $E$ with $\mu(E)>0$. Nazarov \cite[Theorem~3.6]{N93} showed that in this case the constant depends on $E$ only through its measure: for every $\eps>0$,
+\begin{equation}\label{eq:naz}
+C(E,\Lambda)\le\exp\Bigl\{\frac{B(\eps,R(\Lambda))}{\mu(E)^{2+\eps}}\Bigr\}.
+\end{equation}
+We call an estimate of $C(E,\Lambda)$ by a function of $\mu(E)$ \emph{uniform}.
+
+The finiteness of $C(E,\Lambda)$ for each single set $E$ is known for much larger classes of spectra. For $p>2$ a set $\Lambda$ is called a $\Lambda(p)$-set if $\|f\|_p\le C\|f\|_2$ for all $f\in L^2_\Lambda$, with a constant $C$; the least $C$ is the $\Lambda(p)$-constant of $\Lambda$. Miheev \cite{Mi} proved that $C(E,\Lambda)<\infty$ for all $\Lambda(p)$-sets $\Lambda\subset\Z$, $p>2$, and all $E\subset\T$ with $\mu(E)>0$. Hare \cite{Ha} extended this to compact connected abelian groups and to a class of sets, studied by Fournier \cite{Fo}, that contains all $\Lambda(p)$-sets with $p>2$. In these theorems the constant depends on the set $E$ itself. In the proofs $\one_E$ is approximated by a trigonometric polynomial $\varphi$, and the gaps of $\Lambda$ are compared with the spectrum of $\varphi$. Sets of the same measure can need polynomials of arbitrarily high degree, and so one gets no uniform estimate. As far as we know, beyond the case $R(\Lambda)<\infty$ uniform estimates were known only for special spectra; see Section~\ref{ss:known}.
+
+\subsection{Sidon sets}\label{ss:sidon}
+A set $\Lambda\subset\Gamma$ is called a \emph{Sidon set} if there is a number $S$ such that
+\[
+\sum_{\gamma\in\Lambda}|\hat f(\gamma)|\le S\,\|f\|_\infty
+\]
+for all trigonometric polynomials $f$ with $\spec f\subset\Lambda$. The least $S$ is the \emph{Sidon constant} of $\Lambda$. Examples are lacunary sequences of integers and their finite unions, and all sets of independent characters. By Rudin's inequality \cite[Theorem~3.1]{Ru} a Sidon set is a $\Lambda(p)$-set for all $p$, and so $C(E,\Lambda)<\infty$ for all $E$ of positive measure if $G$ is connected. For Sidon sets this was proved earlier by Bonami, see \cite[Remarque~6.2]{DG}. Our main result is a uniform estimate.
+
+\begin{theorem}\label{thm:sidon}
+For all $S\ge1$ and $k\in\N$ there is a function $F_{S,k}\colon(0,1]\to[1,\infty)$ such that
+\[
+\int_G|f|^2\,d\mu\le F_{S,k}(\mu(E))\int_E|f|^2\,d\mu
+\]
+for every compact connected abelian group $G$, every measurable set $E\subset G$ with $\mu(E)>0$, every union $\Lambda\subset\Gamma$ of $k$ sets with Sidon constants at most $S$, and every $f\in L^2_\Lambda$.
+\end{theorem}
+
+The theorem has an equivalent form in terms of small values. \emph{For all $S$ and $k$ there is a function $\omega_{S,k}$ with $\omega_{S,k}(\eta)\to0$ as $\eta\to0$ such that}
+\begin{equation}\label{eq:smallball}
+\mu\{x\in G:|f(x)|\le\eta\|f\|_2\}\le\omega_{S,k}(\eta)\qquad(0<\eta<1)
+\end{equation}
+\emph{for all $G$ and $\Lambda$ as in the theorem and all $f\in L^2_\Lambda$, $f\ne0$.} Indeed, let $E$ be the set in \eqref{eq:smallball}. The theorem gives $\|f\|_2^2\le F_{S,k}(\mu(E))\,\eta^2\|f\|_2^2$, so $F_{S,k}(\mu(E))\ge\eta^{-2}$. We may assume that $F_{S,k}$ is nonincreasing, because $C(E,\Lambda)\le C(E',\Lambda)$ for $E'\subset E$, and $E$ has subsets of every measure between $0$ and $\mu(E)$. So for given $m>0$ we have $\mu(E)<m$ as soon as $\eta^{-2}>F_{S,k}(m)$. Conversely, if $\omega_{S,k}(\eta)\le\mu(E)/2$, then $|f|>\eta\|f\|_2$ on a part of $E$ of measure at least $\mu(E)/2$, and $C(E,\Lambda)\le2/(\eta^2\mu(E))$.
+
+Two remarks on the terminology. A Sidon set can have $R(\Lambda)=\infty$; an example is $\{3^j\}\cup\{3^j+1\}$. So Theorem~\ref{thm:sidon} does not follow from \eqref{eq:naz}. On the other hand, in number theory the sets with $R(\Lambda)\le1$ are called Sidon sets, too; we call them $B_2$-sets. A $B_2$-set can have about $\sqrt N$ elements in $\{1,\dots,N\}$, while a set with Sidon constant at most $S$ has at most $C_S\log N$ elements there. So Theorem~\ref{thm:sidon} says nothing about general $B_2$-sets.
+
+\subsection{Unions of spectra with few equal differences}\label{ss:unions}
+Theorem~\ref{thm:sidon} is a special case of a statement about sets $\Lambda=\Lambda_1\cup\dots\cup\Lambda_k$ with $R(\Lambda_j)\le R$. Nazarov asked whether a uniform estimate holds for such unions. After \eqref{eq:naz} and its corollary he writes, with (3.1) for the condition $R(\Lambda)<\infty$ \cite[\S3.4]{N93}:
+\begin{quote}
+Unfortunately, condition (3.1) plays the same crucial role in our proof as it did in original Zygmund's proof. It remains unclear, for example, whether the estimate of the constant $C(E,\Lambda)$ depending only on the measure of $E$ is possible if $\Lambda$ is a union of two spectra, each of them satisfying (3.1).
+\end{quote}
+We cannot answer this question in general. We give an affirmative answer in two cases: if the $\Lambda(q)$-constants of $\Lambda$ do not grow too fast with $q$, and if the set $E$ is not too rough. To describe the second case, we write
+\begin{equation}\label{eq:H}
+H_\varphi=\sum_{r\in\Gamma}|\hat\varphi(r)|\,e_r
+\end{equation}
+for a trigonometric polynomial $\varphi$. Let $A\colon(0,1]\times2\N\to[1,\infty)$ be a function. The class $\cE(A)$ consists of all measurable subsets $E$ of compact connected abelian groups $G$ with the following property: for every $\eta\in(0,1]$ and every even integer $q\ge2$ there is a trigonometric polynomial $\varphi$ on $G$ with
+\begin{equation}\label{eq:EA}
+\|\one_E-\varphi\|_q\le\eta\qquad\text{and}\qquad\|H_\varphi\|_q\le A(\eta,q).
+\end{equation}
+Every measurable set belongs to some class $\cE(A)$, because trigonometric polynomials are dense in $L^q(G)$. The point is that many sets belong to one class. For $G=\T$ there is one class that contains all unions of at most $n$ arcs and also all sets $\{x:Dx\in F\}$, where $D\in\N$ and $F$ is a union of at most $n$ arcs. There is one class that contains all sets $\{\re g>s\}$, where $s\in\R$ and $g$ is a trigonometric polynomial whose spectrum has Sidon constant at most $S$. See Proposition~\ref{prop:sets}.
+
+\begin{theorem}\label{thm:general}
+Let $k,R\in\N$. Let $G$ be a compact connected abelian group, and let $\Lambda=\Lambda_1\cup\dots\cup\Lambda_k\subset\Gamma$ with $R(\Lambda_j)\le R$ for all $j$.
+\begin{enumerate}
+\item[(a)] Suppose that there is $a<\infty$ with $\|f\|_q\le aq\,\|f\|_2$ for all $f\in L^2_\Lambda$ and all even integers $q$. Then $C(E,\Lambda)\le F(\mu(E))$ for all measurable $E\subset G$ with $\mu(E)>0$, where the function $F\colon(0,1]\to[1,\infty)$ depends only on $k$, $R$ and $a$.
+\item[(b)] If $E\subset G$ belongs to $\cE(A)$ and $\mu(E)>0$, then $C(E,\Lambda)\le F(\mu(E))$, where the function $F\colon(0,1]\to[1,\infty)$ depends only on $k$, $R$ and the function $A$.
+\end{enumerate}
+\end{theorem}
+
+In (a) it is enough to assume the growth condition for each of the sets $\Lambda_j$; then $\Lambda$ satisfies it with $ak^{1/2}$ in place of $a$. By (b) the numbers $C(E,\Lambda)$ are, for each fixed set $E$ with $\mu(E)>0$, bounded for all $\Lambda$ as in the theorem. Theorem~\ref{thm:sidon} follows from (a). Indeed, by Rudin's inequality the $\Lambda(q)$-constants of a Sidon set are $O(q^{1/2})$, and by a theorem of Bourgain \cite{B83} a set with Sidon constant at most $S$ is a union of at most $K_S$ sets with $R(\Lambda_j)\le2$ if $\Gamma$ has no torsion. Part (a) applies also to sets that are not Sidon sets, for example to sums of two elements of a dissociate set (Corollary~\ref{cor:chaos}).
+
+Our proofs use compactness, and they give no explicit function $F$.
+
+\subsection{Applications}\label{ss:applications}
+The first application concerns polynomials on tori of arbitrary dimension. For a finite set $Y\subset\Z^t$ let $\rank Y$ be the dimension of its linear span over the rational numbers.
+
+\begin{corollary}\label{cor:tori}
+For every $\beta\in(0,1]$ there is a function $F_\beta\colon(0,1]\to[1,\infty)$ such that
+\[
+\int_{\T^t}|Q|^2\,d\mu\le F_\beta(\mu(E))\int_E|Q|^2\,d\mu,\qquad Q(y)=\sum_{v\in M}c_v\,e^{2\pi i\langle v,y\rangle},
+\]
+for all $t\in\N$, all measurable $E\subset\T^t$ with $\mu(E)>0$, all finite sets $M\subset\Z^t$ with $\rank Y\ge\beta\,\#Y$ for every $Y\subset M$, and all complex numbers $c_v$.
+\end{corollary}
+
+The second application is a contribution to a question of Nazarov on random spectra \cite[Problem~5]{Na0}. Let $\frac12<p<1$, and let $A_n$ be a random subset of $\{1,\dots,n\}$ with $n^p$ elements. He asks whether there is a positive function $F$, independent of $n$, such that with probability $0.99$ the integral of $|P|^2$ over $E$ is at least $F(|E|)$ times the integral over the whole circle, for all trigonometric polynomials $P$ with spectrum $A_n$ and all sets $E$ of positive measure. For $p<\frac12$ this follows from \eqref{eq:naz}, since then the numbers $R(A_n)$ are bounded with high probability. For $p>\frac12$ the question is open. We can answer it for polynomials with few terms.
+
+\begin{corollary}\label{cor:random}
+Let $0<p<1$ and $1\le B<\infty$. For $n\in\N$ let $A_n$ be a uniformly random subset of $\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements. There is a function $F=F_{p,B}\colon(0,1]\to[1,\infty)$ such that with probability tending to $1$ as $n\to\infty$ the following holds: for all trigonometric polynomials $P$ with $\spec P\subset A_n$ and at most $B\log n$ terms, and for all measurable $E\subset\T$ with $\mu(E)>0$,
+\[
+\int_\T|P|^2\,d\mu\le F(\mu(E))\int_E|P|^2\,d\mu .
+\]
+\end{corollary}
+
+The number $\log n$ is natural here, because a subset of $\{1,\dots,n\}$ with Sidon constant at most $S$ has at most $C_S\log n$ elements.
+
+The third application gives unions of two spectra to which Theorem~\ref{thm:sidon} does not apply. A set $\Theta\subset\Gamma$ is called \emph{dissociate} if a relation $\sum_{\theta\in B}m_\theta\theta=0$ with a finite set $B\subset\Theta$ and $m_\theta\in\{-2,-1,0,1,2\}$ is possible only if all $m_\theta$ are zero. For example, positive integers $\theta_1<\theta_2<\cdots$ with $\theta_{j+1}\ge3\theta_j$ form a dissociate set. Let $\Theta_{(2)}$ be the set of all sums of at most two terms $\pm\theta$ with different $\theta\in\Theta$, that is, of all $\sum_\theta m_\theta\theta$ with $m_\theta\in\{-1,0,1\}$ and $\sum_\theta|m_\theta|\le2$.
+
+\begin{corollary}\label{cor:chaos}
+Let $k,R\in\N$. There is a function $F\colon(0,1]\to[1,\infty)$ that depends only on $k$ and $R$ such that $C(E,\Lambda_1\cup\dots\cup\Lambda_k)\le F(\mu(E))$ for all compact connected abelian groups $G$, all measurable $E\subset G$ with $\mu(E)>0$, all dissociate sets $\Theta\subset\Gamma$, and all $\Lambda_1,\dots,\Lambda_k\subset\Theta_{(2)}$ with $R(\Lambda_j)\le R$.
+\end{corollary}
+
+For example, let $\cG$ be a graph with vertex set $V$ and without $4$-cycles, let $\Theta=\{\theta_v\colon v\in V\}\subset\N$ be dissociate, and let
+\[
+\Lambda_1=\{\theta_u+\theta_v\colon uv\text{ is an edge of }\cG\},\qquad\Lambda_2=\Theta .
+\]
+Then $R(\Lambda_1)\le1$ and $R(\Lambda_2)\le1$ (Section~\ref{ss:chaos}), so there is one function $F$ with $C(E,\Lambda_1\cup\Lambda_2)\le F(\mu(E))$ for all these pairs. These pairs were used in \cite{Iv2} to show that a union of two $B_2$-sets need not split into clusters of bounded complexity with a bounded interaction, so that the method of \cite{Iv1} does not reach all unions. In \cite{Iv2} uniform estimates for them were proved only if the numbers $\theta_v$ grow very fast or satisfy a condition of divisibility. For a single set $E\subset\T$ and $\Theta=\{\theta_1<\theta_2<\cdots\}\subset\N$ with $\theta_{j+1}\ge3\theta_j$, the finiteness of $C(E,\Lambda)$ for the set $\Lambda$ of all sums $\pm\theta\pm\theta'$ with $\theta\ne\theta'$ is due to Bonami \cite[Chapter~IV, Theorem~5]{Bo}, without any condition on $R$.
+
+Finally, Theorem~\ref{thm:sidon} is related to a conjecture that Nazarov attributes to Kislyakov \cite[p.~122]{N92}. A part of it says that for $\Lambda(p)$-sets $\Lambda\subset\Z$, $p>2$, the integrals $\int_\T\log^s(1+1/|f|)\,d\mu$ with $s<(p-2)/2$ are bounded for all $f\in L^2_\Lambda$ with $\|f\|_2=1$. This requires a uniform estimate of $C(E,\Lambda)$ with an explicit rate. For Sidon sets Theorem~\ref{thm:sidon} gives a uniform estimate, but no rate.
+
+\subsection{What was known, and what is new}\label{ss:known}
+\emph{Uniform estimates.} For $R(\Lambda)<\infty$ see \eqref{eq:naz}; Kovrizhkin \cite{Ko} and Saucedo and Tikhonov \cite{ST} have related results on the real line. For unions of two sets with $R(\Lambda_j)\le R$ a uniform estimate is known if $\mu(E)>\frac12$ \cite{Iv2}, if $E$ is a union of a bounded number of arcs, and for special unions, such as unions of two lacunary sequences and unions of a bounded number of translates of one set \cite{Iv1}. For sets of integers with a bounded number of nonzero digits with respect to a fast growing sequence see \cite{Iv2}. For independent characters, that is, for sums $\sum_ja_jz_j$ of independent random variables $z_j$ that are uniformly distributed on the unit circle, estimates of the form \eqref{eq:smallball} are classical; they are due to Offord \cite{Of}, Ullrich \cite{Ul} and Favorov \cite{Fa}, see \cite[Section~1.1]{NNS}. Nazarov, Nishry and Sodin \cite[Theorem~1.1]{NNS} proved that
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C\log^6\frac2{\mu(E)}\Bigr)\int_E|f|^2\,d\mu
+\]
+for all Rademacher Fourier series $f=\sum_ja_j\xi_je^{2\pi ij\theta}$ on the product $Q$ of a probability space with the circle. Here the $\xi_j$ are independent random signs, and so this is an estimate for one special set of characters of the group $\{-1,1\}^\Z\times\T$, which is not connected. They also show that $\log^6$ cannot be replaced by a power of the logarithm with exponent less than $2$; the exponent $2$ is possible \cite[Theorem~1]{Iv3}. For one class of Sidon sets of integers, the sequences with Hadamard gaps $n_{j+1}\ge qn_j>0$, $q>1$, there are also good explicit bounds: Nazarov \cite{N95} obtained $C(E,\Lambda)\le\exp\bigl(B\log^{10}\frac2{\mu(E)}\bigr)$ with a constant $B$ that depends on the sequence, and by \cite[Theorem~3]{Iv3} one can take the power $2$ and a constant that depends only on $q$. Apart from the results that we have mentioned, we know of no uniform estimates for Sidon sets.
+
+\emph{Estimates for a single set $E$.} For Sidon sets and connected groups the finiteness of $C(E,\Lambda)$ for all $E$ with $\mu(E)>0$ is a theorem of Bonami, which D\'echamps-Gondim \cite[Remarque~6.2]{DG} quotes as an oral communication. D\'echamps-Gondim herself proved the inequality $\|f\|_\infty\le C\sup_K|f|$ for these spectra and for compact sets $K$ with nonempty interior \cite[Th\'eor\`eme~6.1~bis]{DG}; here $C$ depends on $K$ and $\Lambda$. Fan and Zhang \cite{FZ} have local inequalities on compact sets for sums over Sidon sets with coefficients in a Banach space. For other spectra, results that extend Zygmund's theorem are due to Bonami \cite[Chapter~IV]{Bo}, Miheev \cite{Mi}, Fournier \cite{Fo} and Hare \cite{Ha}; see also the survey \cite[Theorem~2.12]{BD} and, for open sets $E$ and spectra without parallelepipeds of arbitrarily large dimension, \cite{Ha2}. In \cite{Ha} Hare also shows that for groups that are not connected a condition on the finite subgroups of $\Gamma$ is needed. Miheev proved more: if $\Lambda\subset\Z$ is a $\Lambda(p)$-set, $p>2$, and $f$ is a function with spectrum in $\Lambda$ that belongs to $L^p(E)$ for some $E$ with $\mu(E)>0$, then $f\in L^p(\T)$. Bonami and R\'ev\'esz \cite{BR} show that, if $p$ is not an even integer, no theorem of this kind holds if one only assumes that the gaps in the spectrum tend to infinity. Theorem~\ref{thm:sidon} is not a formal consequence of the theorems for single sets. If one places counterexamples to a uniform estimate into independent coordinates, one gets one Sidon set, but the sets $E_n$ become independent, and they have no common subset of positive measure.
+
+\emph{Sidon sets.} The tools that we need are Rudin's inequality \cite{Ru} and a theorem of Bourgain \cite{B83}: for every $l$, each Sidon set is a finite union of sets without nontrivial relations of length at most $l$. For the application to random spectra we use Pisier's characterization of Sidon sets by quasi-independent subsets \cite{Pi}, in the form of Bourgain \cite{B85}; see also Kahane's exposition \cite{Ka}. The distribution of sums $\sum_{\gamma\in\Lambda}a_\gamma e_\gamma$ over Sidon sets has been compared with that of sums of independent random variables, for example by Asmar and Montgomery-Smith \cite{AM}. These comparisons control large values of the sums, not small ones.
+
+\emph{A recent preprint.} Wang \cite{Wa} (dated 28 December 2026, unrefereed) studies the limits in distribution of normalized real sums over spectra that are covered by a bounded number of Sidon sets with bounded constants. If the largest coefficient tends to zero, then all limits are variance mixtures of Gaussian laws, with bounded variance. Small values are not discussed there. But together with Tur\'an's lemma and Hare's theorem his results give a second proof of Theorem~\ref{thm:sidon}, which we describe in Section~\ref{ss:second}. Our proof does not use them.
+
+\emph{What is new.} For $k=1$ the estimates of Theorem~\ref{thm:general} are contained, for $G=\T$, in Nazarov's theorem. The scheme of our proof is his: few exceptional directions, linear relations between small translates of $f$, and growth of the zero set. For a fixed set $E$ and a Sidon set $\Lambda$, clusters with a bounded number of points and a lower bound for polynomials with a bounded number of terms were used by D\'echamps-Gondim \cite[Lemmes~6.1--6.3]{DG}. As far as we know, the rest is new, in particular Theorem~\ref{thm:sidon}, Theorem~\ref{thm:general} for $k\ge2$, the dimension bound of Proposition~\ref{prop:dimension}, on which everything rests, and the corollaries.
+
+\subsection{Idea of the proof}\label{ss:idea}
+Suppose that a uniform estimate fails. Then there are groups $G_i$, sets $E_i\subset G_i$ of the same measure, spectra $\Lambda_i$ and functions $f_i\in L^2_{\Lambda_i}$ with $\|f_i\|_2=1$ and $\int_{E_i}|f_i|^2\,d\mu\to0$. We pass to a limit along an ultrafilter. In the limit there is a function $f\ne0$ that vanishes on a set $E$ of positive measure. The translate $x\mapsto f(x+t)$ vanishes on $E-t$. So for small $t$ many translates of $f$ vanish on one common set $Z'$ that is only a little smaller than $E$. If we know that the space of all functions with spectrum in $\Lambda$ that vanish on such a set has finite dimension, then these translates are linearly dependent, and it follows that $f$ vanishes on a larger set than $E$. If $E$ was chosen as large as possible, this is a contradiction. Here we use that the groups $G_i$ are connected, because we need arbitrarily small shifts that do change the set. This part of the proof follows Zygmund and Nazarov.
+
+The main point is the bound for the dimension. For $k=1$ it is a simple Hilbert--Schmidt estimate, which is true for all sets $Z'$. For $k\ge2$ we can prove it only if $\one_{Z'}$ is close to a trigonometric polynomial $\varphi$ with a bound for $\|H_\varphi\|_4$ (Proposition~\ref{prop:dimension}). In the quadratic form $\int\varphi|f|^2\,d\mu$ we separate the frequencies $r$ with $|\hat\varphi(r)|\ge\eps$, of which there are few, from the others. The few frequencies connect the points of $\Lambda$ to clusters. If one removes a bounded number of points from $\Lambda$, then every cluster has at most $k$ points, and Tur\'an's lemma for polynomials with $k$ terms gives a lower bound. The other frequencies give a matrix $M$ with small entries. We show that off the diagonal the Hilbert--Schmidt norm of $M^*M$ is at most $R^{1/2}\|H_\varphi\|_4^2$, and that all but a bounded number of the diagonal elements are small. So $M$ is small outside a space of bounded dimension.
+
+This proves part (b) of Theorem~\ref{thm:general}. In part (a) the set $E$ is arbitrary. We replace it by the zero set of the limit function $f$. The growth condition implies that $|f|$ has exponential moments, so that polynomials in $|f|^2$ are dense in $L^q$ of the distribution of $|f|$. Hence the indicator of the zero set can be approximated by polynomials in $|f|^2$, and these have the required properties.
+
+\subsection{What remains open}\label{ss:open}
+Nazarov's question on unions of two spectra is open, already for two $B_2$-sets, if $\mu(E)\le\frac12$. By Theorem~\ref{thm:general}, in a sequence of counterexamples the $\Lambda(q)$-constants cannot satisfy a common bound $aq$, and the sets $E$ cannot belong to one class $\cE(A)$. It would be interesting to have an explicit function $F_{S,k}$ in Theorem~\ref{thm:sidon}, already for $k=1$. We also do not know how far the assumption that $G$ is connected can be relaxed in Theorem~\ref{thm:general}(b); see Section~\ref{ss:connected}. The question on random spectra is open for polynomials with more than $B\log n$ terms.
+
+\subsection{Organization}
+Section~\ref{s:prelim} contains notation and Tur\'an's lemma. The dimension bound is proved in Section~\ref{s:dimension}. Section~\ref{s:limits} introduces the limit objects, and Section~\ref{s:shifts} contains the argument with small shifts and the proof of Theorem~\ref{thm:general}. Theorem~\ref{thm:sidon} is deduced in Section~\ref{s:sidon}. Examples of classes $\cE(A)$ are in Section~\ref{s:sets}, the applications in Section~\ref{s:applications}, and remarks in Section~\ref{s:remarks}.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Conventions}\label{ss:conventions}
+In Sections~\ref{s:prelim}--\ref{s:applications} all groups $G$ are compact, connected and abelian. Then $\Gamma$ is torsion-free. By $\one_E$ we denote the indicator of a set, $\N=\{1,2,\dots\}$, and $(\tau_tf)(x)=f(x+t)$, $E-t=\{x:x+t\in E\}$ for $t\in G$. A trigonometric polynomial is a finite linear combination of characters; the number of its terms is the number of its nonzero coefficients.
+
+Sets $\Lambda'\subset\Lambda$ have $R(\Lambda')\le R(\Lambda)$, their Sidon constants are at most that of $\Lambda$, and $C(E,\Lambda')\le C(E,\Lambda)$. The trigonometric polynomials in $L^2_\Lambda$ are dense in $L^2_\Lambda$, and both sides of \eqref{eq:C} are continuous in $L^2(G)$. Hence
+\begin{equation}\label{eq:finite}
+C(E,\Lambda)=\sup\{C(E,\Lambda')\colon\Lambda'\subset\Lambda\text{ finite}\},
+\end{equation}
+and it suffices to prove uniform estimates for finite sets $\Lambda$. If $\Lambda=\Lambda_1\cup\dots\cup\Lambda_k$, we may replace $\Lambda_j$ by $\Lambda_j\setminus(\Lambda_1\cup\dots\cup\Lambda_{j-1})$; so we may also assume that the sets $\Lambda_j$ are disjoint.
+
+\subsection{Norms and absolute values of coefficients}
+Let $q=2s$ be an even integer, and let $f$ and $h$ be trigonometric polynomials with $|\hat f(\gamma)|\le\hat h(\gamma)$ for all $\gamma$. Then
+\begin{equation}\label{eq:majorant}
+\|f\|_q\le\|h\|_q,
+\end{equation}
+because $\|f\|_q^q=\|f^s\|_2^2=\sum_\gamma\bigl|\sum_{\gamma_1+\dots+\gamma_s=\gamma}\hat f(\gamma_1)\cdots\hat f(\gamma_s)\bigr|^2$, and this expression does not decrease if every $\hat f(\gamma)$ is replaced by $\hat h(\gamma)$. For the functions $H_\varphi$ in \eqref{eq:H} this gives, for even $q$,
+\begin{equation}\label{eq:Hrules}
+\|\varphi\|_q\le\|H_\varphi\|_q,\qquad\|H_{\varphi+\psi}\|_q\le\|H_\varphi\|_q+\|H_\psi\|_q,\qquad\|H_{\varphi\psi}\|_q\le\|H_\varphi H_\psi\|_q\le\|H_\varphi\|_{2q}\|H_\psi\|_{2q}.
+\end{equation}
+Moreover $\|H_\varphi\|_2=\|\varphi\|_2$, $H_{\bar\varphi}=\overline{H_\varphi}$, and $H_{\tau_t\varphi}=H_\varphi$, since a translation changes only the arguments of the coefficients. Finally $\spec H_f=\spec f$. So, if the $\Lambda(q)$-constant of $\Lambda$ is $\lambda$, then $\|H_f\|_q\le\lambda\|f\|_2$ for all trigonometric polynomials $f$ with spectrum in $\Lambda$.
+
+\subsection{Fourth moments}
+Let $\Lambda=\Lambda_1\cup\dots\cup\Lambda_k$ be a disjoint union of finite sets with $R(\Lambda_j)\le R$. For $f\in L^2_\Lambda$ let $f_j$ be the part of $f$ with spectrum in $\Lambda_j$. The coefficient of $|f_j|^2$ at $0$ is $\|f_j\|_2^2$. At $r\ne0$ it is a sum of at most $R$ products $\hat f(v)\overline{\hat f(u)}$ with $v-u=r$, and by the Cauchy--Schwarz inequality the sum of the squares of these coefficients is at most $R\sum_{v,u}|\hat f(v)|^2|\hat f(u)|^2$. So $\|f_j\|_4^4\le(1+R)\|f_j\|_2^4$, and since $\sum_j\|f_j\|_2\le k^{1/2}\|f\|_2$,
+\begin{equation}\label{eq:four}
+\|f\|_4^2\le k(1+R)^{1/2}\|f\|_2^2\qquad(f\in L^2_\Lambda).
+\end{equation}
+
+\subsection{Tur\'an's lemma}
+\begin{lemma}\label{lem:turan}
+For every $n\in\N$ there is a nondecreasing function $T_n\colon(0,1]\to(0,1]$ such that $\int_E|P|^2\,d\mu\ge T_n(\mu(E))\|P\|_2^2$ for all $G$, all trigonometric polynomials $P$ on $G$ with at most $n$ terms, and all measurable $E\subset G$ with $\mu(E)>0$.
+\end{lemma}
+
+\begin{proof}
+Let first $G=\T$ and $m=\mu(E)$. The set $E'$ of all $x\in E$ with $|P(x)|^2\le\frac2m\int_E|P|^2\,d\mu$ has measure at least $\frac m2$. By Nazarov's form of Tur\'an's lemma \cite[Theorem~1.4]{N93} the sum of the moduli of the coefficients of $P$ is at most $(14/\mu(E'))^{n-1}\sup_{E'}|P|$. So $\|P\|_2^2\le(28/m)^{2n-2}\,\frac2m\int_E|P|^2\,d\mu$, and we can take $T_n(m)=t_n(m)=\frac m2(m/28)^{2n-2}$.
+
+In general, let $P=\sum_jc_je_{\gamma_j}$ with at most $n$ different $\gamma_j$. They generate a finitely generated torsion-free group. If this group is $\{0\}$, there is nothing to prove. Otherwise it has a basis $g_1,\dots,g_d$, and $\pi=(e_{g_1},\dots,e_{g_d})\colon G\to\T^d$ is a continuous homomorphism. It is onto and maps $\mu$ to the Haar measure of $\T^d$, since the $g_i$ are independent. We have $P=p\circ\pi$ with $p(y)=\sum_jc_je^{2\pi i\langle w_j,y\rangle}$ and different $w_j\in\Z^d$. Let $w$ be the conditional expectation of $\one_E$ given $\pi$, as a function on $\T^d$. Then $0\le w\le1$, $\int w=m$, and the set $E_1=\{w\ge\frac m2\}$ has measure at least $\frac m2$. Hence $\int_E|P|^2\,d\mu=\int_{\T^d}w|p|^2\ge\frac m2\int_{E_1}|p|^2$. Choose $l\in\Z^d$ such that the integers $\langle l,w_j\rangle$ are different. For fixed $y\in\T^d$ the function $s\mapsto p(y+sl)$ is a trigonometric polynomial on $\T$ with the same number of terms as $P$ and with coefficients of the same moduli. Let $m(y)$ be the measure of the set of all $s\in\T$ with $y+sl\in E_1$. Then $\int_{\T^d}m(y)\,dy=\mu(E_1)\ge\frac m2$, so $m(y)\ge\frac m4$ on a set of measure at least $\frac m4$. By the invariance of the Haar measure and the case of $\T$,
+\[
+\int_{E_1}|p|^2=\int_{\T^d}\int_\T\one_{E_1}(y+sl)\,|p(y+sl)|^2\,ds\,dy\ge\frac m4\,t_n\Bigl(\frac m4\Bigr)\|P\|_2^2 .
+\]
+So $T_n(m)=\frac{m^2}8\,t_n(\frac m4)$ has the required properties.
+\end{proof}
+
+\section{The dimension bound}\label{s:dimension}
+
+\begin{proposition}\label{prop:dimension}
+Let $k,R\in\N$, $0<m\le1$ and $A\ge1$. There are $\eta_0=\eta_0(k,R,m)>0$ and $D=D(k,R,m,A)\in\N$ with the following property. Let $\Lambda=\Lambda_1\cup\dots\cup\Lambda_k\subset\Gamma$ be a finite disjoint union with $R(\Lambda_j)\le R$ for all $j$, let $Z\subset G$ be measurable with $\mu(Z)\ge m$, and let $\varphi$ be a trigonometric polynomial with $\|\one_Z-\varphi\|_2\le\eta_0$ and $\|H_\varphi\|_4\le A$. Then $L^2_\Lambda$ has a subspace $L$ of codimension at most $D$ such that
+\begin{equation}\label{eq:dimension}
+\int_Z|f|^2\,d\mu\ge\tfrac12\,T_k(m)\,\|f\|_2^2\qquad(f\in L).
+\end{equation}
+In particular, a linear space of functions $f\in L^2_\Lambda$ with $\int_Z|f|^2\,d\mu\le\frac14T_k(m)\|f\|_2^2$ has dimension at most $D$.
+\end{proposition}
+
+\begin{proof}
+Let $T=T_k(m)\le1$ be the number from Lemma~\ref{lem:turan}, and let
+\[
+\eta_0=\frac T{16k(1+R)^{1/2}},\qquad\delta=\frac{T^2}{128k^2},\qquad N=\Bigl\lceil\frac{2A^2}\delta\Bigr\rceil,\qquad\eps=\min\Bigl\{\frac T{8k},\Bigl(\frac\delta{2RN}\Bigr)^{1/2}\Bigr\}.
+\]
+
+\emph{Step 0: preparations.} We may assume that $\varphi$ is real. Indeed, $\|\one_Z-\re\varphi\|_2\le\|\one_Z-\varphi\|_2$, and since $|(\re\varphi)^\wedge(r)|\le\frac12(|\hat\varphi(r)|+|\hat\varphi(-r)|)$, \eqref{eq:majorant} gives $\|H_{\re\varphi}\|_4\le\|H_\varphi\|_4$. So $\hat\varphi(-r)=\overline{\hat\varphi(r)}$. For $f=\sum_{v\in\Lambda}a_ve_v$ we have
+\begin{equation}\label{eq:form}
+\int_G\varphi|f|^2\,d\mu=\sum_{v,u\in\Lambda}a_v\bar a_u\,\hat\varphi(u-v).
+\end{equation}
+Let $\mathcal P=\{r\ne0:|\hat\varphi(r)|\ge\eps\}$ be the set of the \emph{popular} frequencies. Then $\mathcal P=-\mathcal P$, and $\#\mathcal P\le\eps^{-2}\|\varphi\|_2^2\le A^2\eps^{-2}$, because $\|\varphi\|_2=\|H_\varphi\|_2\le\|H_\varphi\|_4\le A$. Let $I_1(f)$ be the part of the sum \eqref{eq:form} over the pairs with $u-v\in\mathcal P\cup\{0\}$, and $I_2(f)$ the rest. For $f\in L^2_\Lambda$ let $f_j=\sum_{v\in\Lambda_j}a_ve_v$.
+
+\emph{Step 1: unpopular frequencies.} Let $p_r=|\hat\varphi(r)|$ for $r\notin\mathcal P\cup\{0\}$ and $p_r=0$ for $r\in\mathcal P\cup\{0\}$, and let $\psi=\sum_rp_re_r$. Then $0\le p_r<\eps$, $\sum_rp_r^2\le A^2$, and $\|\psi\|_4\le\|H_\varphi\|_4\le A$ by \eqref{eq:majorant}. Fix $j,l\in\{1,\dots,k\}$ and consider the matrix $M=M^{jl}$ with the entries $M_{uv}=\hat\varphi(u-v)$ if $p_{u-v}\ne0$ and $M_{uv}=0$ otherwise, where $u\in\Lambda_l$ and $v\in\Lambda_j$. The entries of $M^*M$ satisfy
+\[
+|(M^*M)_{v'v}|\le\sum_{u\in\Lambda_l}p_{u-v}\,p_{u-v'}\qquad(v,v'\in\Lambda_j).
+\]
+
+Let $v\ne v'$. With $r=u-v$ and $r'=u-v'$ we have $r-r'=v'-v$, so $|(M^*M)_{v'v}|$ is at most the coefficient of $|\psi|^2=\sum_{r,r'}p_rp_{r'}e_{r-r'}$ at $v'-v$. Every difference $x\ne0$ occurs for at most $R$ pairs $(v',v)$ in $\Lambda_j\times\Lambda_j$. Hence
+\begin{equation}\label{eq:HS}
+\sum_{v\ne v'}|(M^*M)_{v'v}|^2\le R\sum_x\bigl|(|\psi|^2)^\wedge(x)\bigr|^2=R\,\|\psi\|_4^4\le RA^4 .
+\end{equation}
+So the part of $M^*M$ off the diagonal is a Hermitian matrix with at most $RA^4/\delta^2$ eigenvalues larger than $\delta$.
+
+The diagonal elements are at most $d_v=\sum_{u\in\Lambda_l}p_{u-v}^2$. We claim that $d_v\ge\delta$ holds for less than $N$ elements $v$ of $\Lambda_j$. Suppose that $v_1,\dots,v_N\in\Lambda_j$ are different and $d_{v_i}\ge\delta$ for all $i$. Let $B_i=\Lambda_l-v_i$, so that $\sum_{r\in B_i}p_r^2=d_{v_i}$. If $r\in B_i\cap B_{i'}$ and $i\ne i'$, then $r+v_i$ and $r+v_{i'}$ are elements of $\Lambda_l$ with the difference $v_i-v_{i'}\ne0$. So $\#(B_i\cap B_{i'})\le R$. By Bonferroni's inequality and the choice of $\eps$ and $N$,
+\[
+A^2\ge\sum_{r\in\bigcup B_i}p_r^2\ge\sum_i\sum_{r\in B_i}p_r^2-\sum_{i<i'}\sum_{r\in B_i\cap B_{i'}}p_r^2\ge N\delta-\tfrac12N^2R\eps^2\ge\tfrac34N\delta\ge\tfrac32A^2,
+\]
+a contradiction.
+
+Now we impose linear conditions on the coefficients $(a_v)_{v\in\Lambda_j}$: $a_v=0$ if $d_v\ge\delta$, and orthogonality to the eigenvectors of the off-diagonal part of $M^*M$ with eigenvalues larger than $\delta$. These are at most $N+RA^4/\delta^2$ conditions, and under them $\|Ma\|^2=\langle M^*Ma,a\rangle\le2\delta\|a\|^2$ for $a=(a_v)_{v\in\Lambda_j}$. We impose these conditions for all $k^2$ pairs $(j,l)$. Then
+\begin{equation}\label{eq:I2}
+|I_2(f)|\le\sum_{j,l}(2\delta)^{1/2}\|f_j\|_2\|f_l\|_2\le(2\delta)^{1/2}k\,\|f\|_2^2=\frac T8\,\|f\|_2^2 .
+\end{equation}
+
+\emph{Step 2: popular frequencies.} Let $\mathcal P_k$ be the set of all nonzero sums of at most $k$ elements of $\mathcal P$; repetitions are allowed. Let $B$ be the set of all $v\in\Lambda$ for which there are $j$ and $v'$ with $v,v'\in\Lambda_j$ and $v'-v\in\mathcal P_k$. Since $R(\Lambda_j)\le R$, we have $\#B\le kR(\#\mathcal P+1)^k$. We require that $a_v=0$ for $v\in B$. Consider the graph with vertex set $\Lambda\setminus B$ in which $u$ and $v$ are joined by an edge if $u-v\in\mathcal P$. \emph{Every connected component $\Delta$ of this graph has at most $k$ elements.} Otherwise $\Delta$ contains a tree with $k+1$ vertices. Two different vertices $v$, $v'$ of this tree lie in the same set $\Lambda_j$. They are joined by a path with at most $k$ edges, so $v'-v\in\mathcal P_k$ and $v\in B$, a contradiction.
+
+Let $f_\Delta=\sum_{v\in\Delta}a_ve_v$. If $u-v\in\mathcal P\cup\{0\}$, then $u$ and $v$ lie in the same component. So $I_1(f)=\sum_\Delta I_1(f_\Delta)$ and $\|f\|_2^2=\sum_\Delta\|f_\Delta\|_2^2$. For a single component \eqref{eq:form} gives
+\[
+\Bigl|\int_G\varphi|f_\Delta|^2\,d\mu-I_1(f_\Delta)\Bigr|\le\eps\Bigl(\sum_{v\in\Delta}|a_v|\Bigr)^2\le\eps k\,\|f_\Delta\|_2^2\le\frac T8\,\|f_\Delta\|_2^2 .
+\]
+Moreover, $\|f_\Delta\|_\infty\le k^{1/2}\|f_\Delta\|_2$, so $|\int_G(\one_Z-\varphi)|f_\Delta|^2\,d\mu|\le\eta_0\|f_\Delta\|_\infty\|f_\Delta\|_2\le\frac T{16}\|f_\Delta\|_2^2$. By Lemma~\ref{lem:turan}, $\int_Z|f_\Delta|^2\,d\mu\ge T\|f_\Delta\|_2^2$. Hence $I_1(f_\Delta)\ge\frac{13}{16}T\|f_\Delta\|_2^2$, and after summation over the components
+\begin{equation}\label{eq:I1}
+I_1(f)\ge\tfrac{13}{16}\,T\,\|f\|_2^2 .
+\end{equation}
+
+\emph{Step 3: conclusion.} By \eqref{eq:four}, $|\int_G(\one_Z-\varphi)|f|^2\,d\mu|\le\eta_0\|f\|_4^2\le\frac T{16}\|f\|_2^2$. So for all $f$ that satisfy the conditions of Steps 1 and 2, \eqref{eq:I2} and \eqref{eq:I1} give
+\[
+\int_Z|f|^2\,d\mu\ge I_1(f)-|I_2(f)|-\frac T{16}\|f\|_2^2\ge\Bigl(\frac{13}{16}-\frac2{16}-\frac1{16}\Bigr)T\,\|f\|_2^2\ge\frac T2\,\|f\|_2^2 .
+\]
+The number of conditions is at most $D=\bigl\lceil kR(A^2\eps^{-2}+1)^k+k^2(N+RA^4\delta^{-2})\bigr\rceil$, which depends only on $k$, $R$, $m$ and $A$. If all $f\ne0$ in a linear space $W\subset L^2_\Lambda$ satisfy $\int_Z|f|^2\,d\mu\le\frac T4\|f\|_2^2$, then $W\cap L=\{0\}$, and so $\dim W\le D$.
+\end{proof}
+
+\section{Limit objects}\label{s:limits}
+
+In this section and the next one $k,R\in\N$ are fixed. For every $i\in\N$ let $G_i$ be a compact connected abelian group with normalized Haar measure $\mu_i$, and let $\Lambda_i$ be a finite set of characters of $G_i$ that is a disjoint union of $k$ sets $\Lambda_{i,1},\dots,\Lambda_{i,k}$ with $R(\Lambda_{i,j})\le R$. We fix a nonprincipal ultrafilter $\cU$ on $\N$. By $\lim$ without further specification we denote limits along $\cU$; every bounded sequence of real numbers has such a limit. ``For almost all $i$'' means: for all $i$ in some element of $\cU$. We recall that every set whose complement is finite belongs to $\cU$, and that finite intersections of elements of $\cU$ belong to $\cU$.
+
+We work with sequences only. The reader who is used to ultraproducts will recognize the measure algebra of the Loeb space of the ultraproduct of the groups $G_i$.
+
+\subsection{Sets}
+Let $\cA$ be the set of all sequences $Z=(Z_i)$ of measurable sets $Z_i\subset G_i$. We put
+\[
+\mu(Z)=\lim\mu_i(Z_i),\qquad d(Z,Z')=\lim\mu_i(Z_i\,\triangle\,Z_i'),
+\]
+and we identify $Z$ and $Z'$ if $d(Z,Z')=0$. So $(\cA,d)$ is a metric space. Complements, finite unions and finite intersections are defined termwise, and $Z\subset Z'$ means that $\mu(Z\setminus Z')=0$.
+
+\begin{lemma}\label{lem:complete}
+The metric space $(\cA,d)$ is complete. If $Z^1\subset Z^2\subset\cdots$ is an increasing sequence in $\cA$, then it converges to some $Z\in\cA$, and $Z^n\subset Z$ for all $n$. If $Z^1\supset Z^2\supset\cdots$, then it converges to some $Z\in\cA$, and $Z\subset Z^n$ for all $n$.
+\end{lemma}
+
+\begin{proof}
+Let $(Z^n)$ be a Cauchy sequence, $Z^n=(Z^n_i)$. For $n\in\N$ let $I_n$ be the set of all $i\ge n$ with $\mu_i(Z_i^a\triangle Z_i^b)\le d(Z^a,Z^b)+\frac1n$ for all $a,b\le n$. Then $I_n\in\cU$. For $i\in I_1$ let $n(i)$ be the largest $n$ with $i\in I_n$; it exists because $i\ge n$ for $i\in I_n$. Put $Z_i=Z_i^{n(i)}$ for $i\in I_1$, and $Z_i=\emptyset$ for the other $i$. Let $a\le n$. For $i\in I_n$ we have $n(i)\ge n\ge a$, and therefore
+\[
+\mu_i(Z_i^a\triangle Z_i)\le d(Z^a,Z^{n(i)})+\frac1{n(i)}\le\sup_{b\ge a}d(Z^a,Z^b)+\frac1n .
+\]
+Hence $d(Z^a,Z)\le\sup_{b\ge a}d(Z^a,Z^b)$, and this tends to $0$ as $a\to\infty$.
+
+If $(Z^n)$ is increasing, then $d(Z^a,Z^b)=|\mu(Z^a)-\mu(Z^b)|$, so it is a Cauchy sequence. For its limit $Z$ and $b\ge a$ we have $\mu(Z^a\setminus Z)\le\mu(Z^b\setminus Z)\le d(Z^b,Z)$, which tends to $0$ as $b\to\infty$. For decreasing sequences we take complements.
+\end{proof}
+
+\subsection{Functions}
+Let $\cH$ be the space of all sequences $f=(f_i)$ with $f_i\in L^2_{\Lambda_i}$ and $\sup_i\|f_i\|_2<\infty$. We identify $f$ and $f'$ if $\lim\|f_i-f_i'\|_2=0$. With $\langle f,g\rangle=\lim\langle f_i,g_i\rangle$, $\cH$ is an inner product space; completeness will not be used. By \eqref{eq:four} and the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:ui}
+\int_{Y}|f_i|^2\,d\mu_i\le k(1+R)^{1/2}\mu_i(Y)^{1/2}\|f_i\|_2^2\qquad\text{for measurable }Y\subset G_i .
+\end{equation}
+For $f\in\cH$ and $Z\in\cA$ we say that \emph{$f=0$ on $Z$} if $\lim\int_{Z_i}|f_i|^2\,d\mu_i=0$. By \eqref{eq:ui} this does not depend on the choice of the representatives, and the following statements are true.
+\begin{enumerate}
+\item[(i)] If $f=0$ on $Z'$ and $Z\subset Z'$, then $f=0$ on $Z$. If $f=0$ on $Z$ and on $Z'$, then $f=0$ on $Z\cup Z'$.
+\item[(ii)] If $f=0$ on $Z^n$ for all $n$ and $d(Z^n,Z)\to0$, then $f=0$ on $Z$. Indeed, by \eqref{eq:ui} the number $\lim\int_{Z_i}|f_i|^2\,d\mu_i$ is at most $k(1+R)^{1/2}d(Z,Z^n)^{1/2}\|f\|^2$ for every $n$.
+\item[(iii)] If $f=0$ on $Z$ and $\mu(Z)=1$, then $f=0$.
+\end{enumerate}
+Let $V(Z)=\{f\in\cH\colon f=0\text{ on }Z\}$. This is a linear subspace of $\cH$.
+
+\subsection{Shifts}
+Let $\cG=\prod_iG_i$. For $t=(t_i)\in\cG$ let $\tau_tf=(\tau_{t_i}f_i)$ and $Z-t=(Z_i-t_i)$. The spaces $L^2_{\Lambda_i}$ are invariant under shifts, so $\tau_t$ is an isometry of $\cH$. If $f=0$ on $Z$, then $\tau_tf=0$ on $Z-t$. Moreover $\mu(Z-t)=\mu(Z)$.
+
+\subsection{Approximable sets}\label{ss:approximable}
+We call $Z\in\cA$ \emph{approximable} if for every $\eta>0$ and every even integer $q\ge2$ there are a number $A<\infty$ and trigonometric polynomials $\varphi_i$ on $G_i$ such that
+\begin{equation}\label{eq:appr}
+\|\one_{Z_i}-\varphi_i\|_q\le\eta\quad\text{and}\quad\|H_{\varphi_i}\|_q\le A\qquad\text{for almost all }i .
+\end{equation}
+Since $\|\one_{Z_i}-\one_{Z_i'}\|_q=\mu_i(Z_i\triangle Z_i')^{1/q}$, this does not depend on the representative of $Z$. Let $\cB\subset\cA$ be the set of all approximable $Z$. If $E_i\subset G_i$ belongs to $\cE(A)$ for all $i$, with one function $A$, then $(E_i)\in\cB$.
+
+\begin{lemma}\label{lem:class}
+$\cB$ is closed under complements, finite unions, finite intersections and shifts, and it is a closed subset of the metric space $\cA$.
+\end{lemma}
+
+\begin{proof}
+\emph{Complements.} Replace $\varphi_i$ by $1-\varphi_i$, and note that $\|H_{1-\varphi_i}\|_q\le1+\|H_{\varphi_i}\|_q$. \emph{Intersections.} Let $Z,Z'\in\cB$, $0<\eta\le1$, and let $q$ be even. Choose $\varphi_i$ for $Z$ and $\varphi_i'$ for $Z'$ with the parameters $\frac\eta3$ and $2q$. Since
+\[
+\one_{Z_i\cap Z_i'}-\varphi_i\varphi_i'=\one_{Z_i}(\one_{Z_i'}-\varphi_i')+\varphi_i'(\one_{Z_i}-\varphi_i),
+\]
+H\"older's inequality gives $\|\one_{Z_i\cap Z'_i}-\varphi_i\varphi'_i\|_q\le\frac\eta3+(1+\frac\eta3)\frac\eta3\le\eta$, and $\|H_{\varphi_i\varphi_i'}\|_q\le\|H_{\varphi_i}\|_{2q}\|H_{\varphi_i'}\|_{2q}$ by \eqref{eq:Hrules}. \emph{Unions} follow by taking complements. \emph{Shifts.} We have $\one_{Z_i-t_i}=\tau_{t_i}\one_{Z_i}$ and $H_{\tau_{t_i}\varphi_i}=H_{\varphi_i}$. \emph{Limits.} Let $Z^n\in\cB$ and $d(Z^n,Z)\to0$. Given $\eta$ and $q$ we choose $n$ with $d(Z^n,Z)^{1/q}<\frac\eta2$ and approximating polynomials for $Z^n$ with the parameters $\frac\eta2$ and $q$. For almost all $i$ their distance from $\one_{Z_i}$ in $L^q(G_i)$ is at most $\eta$.
+\end{proof}
+
+\begin{lemma}\label{lem:finitedim}
+Let $Z\in\cB$ and $\mu(Z)>0$. There are $D\in\N$ and $\kappa>0$ such that $\dim V(Z')\le D$ for all $Z'\in\cA$ with $Z'\subset Z$ and $\mu(Z\setminus Z')\le\kappa$. One can take $\kappa\le\frac12\mu(Z)$.
+\end{lemma}
+
+\begin{proof}
+Let $m=\frac14\mu(Z)$, and let $\eta_0=\eta_0(k,R,m)$ be the number from Proposition~\ref{prop:dimension}. We use the definition of $\cB$ with $q=4$ and $\eta=\frac12\eta_0$. There are $A\ge1$ and trigonometric polynomials $\varphi_i$ with $\|\one_{Z_i}-\varphi_i\|_4\le\frac12\eta_0$ and $\|H_{\varphi_i}\|_4\le A$ for almost all $i$. Let $D=D(k,R,m,A)$ and $\kappa=\min\{\frac12\mu(Z),\frac1{16}\eta_0^2\}$. Suppose that $Z'\subset Z$ and $\mu(Z\setminus Z')\le\kappa$. For almost all $i$ we have $\mu_i(Z_i')\ge m$ and $\mu_i(Z_i\triangle Z_i')\le\frac14\eta_0^2$, and then
+\[
+\|\one_{Z_i'}-\varphi_i\|_2\le\mu_i(Z_i\triangle Z_i')^{1/2}+\|\one_{Z_i}-\varphi_i\|_4\le\eta_0 .
+\]
+Suppose that $\dim V(Z')>D$. By the Gram--Schmidt process there are $f^0,\dots,f^D\in V(Z')$ with $\langle f^a,f^b\rangle=\delta_{ab}$. So $\lim\langle f_i^a,f_i^b\rangle=\delta_{ab}$ and $\lim\int_{Z_i'}|f_i^a|^2\,d\mu_i=0$. Hence for almost all $i$ the functions $f_i^0,\dots,f_i^D$ span a space $W_i\subset L^2_{\Lambda_i}$ of dimension $D+1$, and $\int_{Z_i'}|g|^2\,d\mu_i\le\frac14T_k(m)\|g\|_2^2$ for all $g\in W_i$. This contradicts Proposition~\ref{prop:dimension}, applied to $Z_i'$ and $\varphi_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:largest}
+Let $f\in\cH$. Among all $Z\in\cB$ with $f=0$ on $Z$ there is a largest one, that is, a set $Z_f$ that contains all others in the sense of $\cA$.
+\end{lemma}
+
+\begin{proof}
+Let $\cB_f=\{Z\in\cB\colon f=0\text{ on }Z\}$, and let $s=\sup\{\mu(Z)\colon Z\in\cB_f\}$. The family $\cB_f$ contains $\emptyset$, and by (i), (ii) and Lemma~\ref{lem:class} it is closed under finite unions and closed in $\cA$. Choose $Z^n\in\cB_f$ with $\mu(Z^n)\to s$. By Lemma~\ref{lem:complete} the increasing sequence $Z^1\cup\dots\cup Z^n$ has a limit $Z_f\in\cB_f$, and $\mu(Z_f)=s$. If $Z\in\cB_f$, then $Z\cup Z_f\in\cB_f$ has measure at most $s$, so $Z\subset Z_f$.
+\end{proof}
+
+\section{Small shifts, and the proof of Theorem \ref{thm:general}}\label{s:shifts}
+
+We keep the setting of Section~\ref{s:limits}.
+
+\begin{proposition}\label{prop:unique}
+If $f\in\cH$ vanishes on some $Z\in\cB$ with $\mu(Z)>0$, then $f=0$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $f\ne0$. Let $Z=Z_f$ be the largest set in $\cB$ on which $f$ vanishes (Lemma~\ref{lem:largest}). Then $0<\mu(Z)<1$, by the hypothesis and by (iii) in Section~\ref{s:limits}. Let $D$ and $\kappa\le\frac12\mu(Z)$ be as in Lemma~\ref{lem:finitedim}, and let
+\[
+c=\min\Bigl\{\frac\kappa D,\ \frac14\mu(Z)(1-\mu(Z))\Bigr\}>0 .
+\]
+
+\emph{Choice of shifts.} We construct $t_0=0$ and $t_1,\dots,t_D\in\cG$ such that the sets $Y_n=\bigcap_{j<n}(Z-t_j)$ satisfy
+\begin{equation}\label{eq:shifts}
+\mu\bigl(Y_n\setminus(Z-t_n)\bigr)=c\qquad(1\le n\le D).
+\end{equation}
+Suppose that $t_0,\dots,t_{n-1}$ have been found, $1\le n\le D$. Since $Y_1=Z$ and $Y_{l+1}=Y_l\cap(Z-t_l)$, we have $\mu(Y_n)=\mu(Z)-(n-1)c\ge\mu(Z)-\kappa\ge\frac12\mu(Z)$. For $t\in G_i$ let
+\[
+b_i(t)=\mu_i\bigl((Y_n)_i\setminus(Z_i-t)\bigr)=\int_{G_i}\one_{(Y_n)_i}(x)\bigl(1-\one_{Z_i}(x+t)\bigr)\,d\mu_i(x).
+\]
+This is a continuous function on $G_i$, because translations act continuously on $L^2(G_i)$. We have $b_i(0)=0$, since $(Y_n)_i\subset Z_i$. By Fubini's theorem the mean of $b_i$ over $G_i$ is $\mu_i((Y_n)_i)(1-\mu_i(Z_i))$, and the limit of these numbers is $\mu(Y_n)(1-\mu(Z))\ge\frac12\mu(Z)(1-\mu(Z))>c$. So for almost all $i$ the function $b_i$ takes a value larger than $c$. \emph{Since $G_i$ is connected}, $b_i$ takes the value $c$ at some point $t_{n,i}\in G_i$. For the other $i$ let $t_{n,i}=0$. Then $t_n=(t_{n,i})_i$ satisfies \eqref{eq:shifts}.
+
+\emph{Conclusion.} We have $Y_{D+1}\subset Z$ and $\mu(Z\setminus Y_{D+1})=Dc\le\kappa$, so $\dim V(Y_{D+1})\le D$. The $D+1$ functions $f_n=\tau_{t_n}f$, $0\le n\le D$, vanish on $Z-t_n\supset Y_{D+1}$. So they are linearly dependent: $\sum_na_nf_n=0$, and not all $a_n$ are zero. Let $n$ be the largest index with $a_n\ne0$. Since $f_0=f\ne0$, we have $n\ge1$. Now $f_n$ is a linear combination of $f_0,\dots,f_{n-1}$. For $j<n$ the function $f_j$ vanishes on $Z-t_j\supset Y_n$. Hence $f_n$ vanishes on $Y_n$, that is, $f$ vanishes on $Y_n+t_n$. By Lemma~\ref{lem:class}, $Y_n+t_n\in\cB$. Since $Z$ is the largest set in $\cB$ on which $f$ vanishes, $Y_n+t_n\subset Z$, that is, $Y_n\subset Z-t_n$. This contradicts \eqref{eq:shifts}.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:general}(b)}\label{ss:proofb}
+Let $k$, $R$, the function $A$ and $m\in(0,1]$ be given. We have to show that the numbers $C(E,\Lambda)$ are bounded for all $G$, all $E\in\cE(A)$ with $E\subset G$ and $\mu(E)=m$, and all $\Lambda=\Lambda_1\cup\dots\cup\Lambda_k$ with $R(\Lambda_j)\le R$. Suppose that this is not the case. By \eqref{eq:finite} there are for every $i\in\N$ a group $G_i$, a set $E_i\subset G_i$ in $\cE(A)$ with $\mu_i(E_i)=m$, a finite set $\Lambda_i$ as in Section~\ref{s:limits}, and $f_i\in L^2_{\Lambda_i}$ with $\|f_i\|_2=1$ and $\int_{E_i}|f_i|^2\,d\mu_i\le\frac1i$. Then $E=(E_i)$ belongs to $\cB$, $\mu(E)=m>0$, and $f=(f_i)\in\cH$ vanishes on $E$. By Proposition~\ref{prop:unique}, $f=0$. This contradicts $\|f\|=1$. So we can define $F(m)$ as the supremum of the numbers $C(E,\Lambda)$. \qed
+
+\subsection{Proof of Theorem \ref{thm:general}(a)}\label{ss:proofa}
+Let $k$, $R$, $a$ and $m\in(0,1]$ be given, and suppose that the numbers $C(E,\Lambda)$ are not bounded for all $G$, all measurable $E\subset G$ with $\mu(E)=m$ and all $\Lambda$ as in (a). As before we find, for $i\in\N$, groups $G_i$, measurable sets $E_i\subset G_i$ with $\mu_i(E_i)=m$, finite sets $\Lambda_i$ as in Section~\ref{s:limits}, and $f_i\in L^2_{\Lambda_i}$ with $\|f_i\|_2=1$ and $\int_{E_i}|f_i|^2\,d\mu_i\le\frac1i$. By the assumption in (a) and Section~\ref{s:prelim},
+\begin{equation}\label{eq:growth}
+\|f_i\|_q\le\|H_{f_i}\|_q\le aq\qquad\text{for all even integers }q .
+\end{equation}
+Let $f=(f_i)\in\cH$, so $\|f\|=1$. We show that $f$ vanishes on some $Z\in\cB$ with $\mu(Z)\ge m$. This contradicts Proposition~\ref{prop:unique}.
+
+\emph{The limit distribution.} Let $\rho_i$ be the symmetric probability measure on $\R$ with $\int g\,d\rho_i=\frac12\int_{G_i}(g(|f_i|)+g(-|f_i|))\,d\mu_i$ for bounded continuous functions $g$; it is the distribution of $|f_i|$ multiplied by an independent random sign. By \eqref{eq:growth}, $\int x^2\,d\rho_i=1$ and $\int x^q\,d\rho_i\le(aq)^q$ for even $q$. So these measures are tight, and there is a symmetric probability measure $\rho$ on $\R$ with $\lim\int g\,d\rho_i=\int g\,d\rho$ for all bounded continuous $g$. Since the moments of the $\rho_i$ are bounded, this is also true if $g$ is a function of at most polynomial growth that is continuous outside a finite set of points of $\rho$-measure zero. Moreover $\int x^q\,d\rho\le(aq)^q$ for even $q$. Since $q!\ge(q/e)^q$, it follows that
+\begin{equation}\label{eq:exponential}
+\int_\R e^{\lambda|x|}\,d\rho(x)<\infty\qquad\text{for }0<\lambda<\tfrac1{ae}.
+\end{equation}
+
+\emph{Polynomials are dense in $L^q(\rho)$ for $1\le q<\infty$.} Suppose that $h\in L^{q'}(\rho)$, $\frac1q+\frac1{q'}=1$, satisfies $\int x^nh\,d\rho=0$ for all $n\ge0$. By \eqref{eq:exponential} and H\"older's inequality the function $z\mapsto\int e^{zx}h(x)\,d\rho(x)$ is holomorphic in a strip $|\re z|<\lambda_0$. All its derivatives at $0$ vanish, so it is zero, in particular on the imaginary axis. By the uniqueness of the Fourier transform of measures, $h=0$ in $L^{q'}(\rho)$.
+
+\emph{Sublevel sets.} Let $\theta>0$ with $\rho(\{\theta\})=0$, and let $Z_i^\theta=\{x\in G_i\colon|f_i(x)|\le\theta\}$. We claim that $Z^\theta=(Z^\theta_i)$ belongs to $\cB$. Let $\eta>0$, and let $q$ be even. There is a polynomial $P$ with $\int_\R|\one_{[-\theta,\theta]}-P|^q\,d\rho<\eta^q$. Since $\rho$ is symmetric, this is also true for $\frac12(P(x)+P(-x))$ in place of $P(x)$, so we may assume that $P(x)=\sum_{n=0}^dp_nx^{2n}$. Let $\varphi_i=\sum_{n=0}^dp_n|f_i|^{2n}$, a trigonometric polynomial on $G_i$. The function $|\one_{[-\theta,\theta]}-P|^q$ is continuous outside $\{\theta,-\theta\}$, so
+\[
+\lim\|\one_{Z_i^\theta}-\varphi_i\|_q^q=\lim\int_\R|\one_{[-\theta,\theta]}-P|^q\,d\rho_i=\int_\R|\one_{[-\theta,\theta]}-P|^q\,d\rho<\eta^q .
+\]
+Furthermore, \eqref{eq:Hrules} and \eqref{eq:growth} give a bound that does not depend on $i$:
+\[
+\|H_{\varphi_i}\|_q\le\sum_{n=0}^d|p_n|\,\|H_{f_i}^n\,\overline{H_{f_i}}^{\,n}\|_q\le|p_0|+\sum_{n=1}^d|p_n|\,\|H_{f_i}\|_{2nq}^{2n}\le|p_0|+\sum_{n=1}^d|p_n|(2naq)^{2n}.
+\]
+This proves the claim.
+
+\emph{The zero set.} Choose $\theta_1>\theta_2>\cdots$ with $\theta_n\to0$ and $\rho(\{\theta_n\})=0$. The sets $Z^{\theta_n}\in\cB$ decrease. By Chebyshev's inequality $\mu_i(E_i\setminus Z_i^{\theta_n})\le\theta_n^{-2}\int_{E_i}|f_i|^2\,d\mu_i\to0$ along $\cU$ for every $n$, so $\mu(Z^{\theta_n})\ge m$. By Lemmas~\ref{lem:complete} and~\ref{lem:class} the sequence $(Z^{\theta_n})$ has a limit $Z\in\cB$, $\mu(Z)\ge m$, and $Z\subset Z^{\theta_n}$ for all $n$. Hence, by \eqref{eq:ui},
+\[
+\lim\int_{Z_i}|f_i|^2\,d\mu_i\le\lim\int_{Z_i^{\theta_n}}|f_i|^2\,d\mu_i\le\theta_n^2\qquad\text{for all }n .
+\]
+So $f=0$ on $Z$, as required. \qed
+
+\section{Sidon sets: proof of Theorem \ref{thm:sidon}}\label{s:sidon}
+
+We have to verify the assumptions of Theorem~\ref{thm:general}(a) for finite sets with a bounded Sidon constant. Both facts that we need are known. We include proofs, because we need constants that depend only on the Sidon constant, for all groups at once.
+
+\begin{lemma}[Rudin's inequality]\label{lem:rudin}
+Let $\Lambda\subset\Gamma$ be a finite set with Sidon constant at most $S$, and let $q\ge2$ be an even integer. Then $\|f\|_q\le Sq^{1/2}\|f\|_2$ for all $f\in L^2_\Lambda$. If $\Lambda$ is a union of $k$ sets of this kind, then $\|f\|_q\le S(kq)^{1/2}\|f\|_2$ for all $f\in L^2_\Lambda$.
+\end{lemma}
+
+\begin{proof}
+For $\Gamma=\Z$ this is \cite[Theorem~3.1]{Ru}, and the proof is the same in general. For $\xi\in\{-1,1\}^\Lambda$ the functional $f\mapsto\sum_v\xi_v\hat f(v)$ on $L^2_\Lambda\subset C(G)$ has norm at most $S$ with respect to $\|\cdot\|_\infty$. By the theorems of Hahn--Banach and Riesz there is a complex measure $\nu_\xi$ on $G$ with total variation at most $S$ and $\int e_v\,d\nu_\xi=\xi_v$ for $v\in\Lambda$. Let $f_\xi=\sum_v\xi_v\hat f(v)e_v$. Then $f(x)=\int f_\xi(x+y)\,d\nu_\xi(y)$, and so $\|f\|_q\le S\|f_\xi\|_q$. We take the mean over all $\xi$ and use Khintchine's inequality $\E|\sum_v\xi_va_v|^q\le q^{q/2}(\sum_v|a_v|^2)^{q/2}$ at every point $x$. This gives the first statement. For the second one we write $f=\sum_{j\le k}f_j$, where the $f_j$ have disjoint spectra contained in the $k$ sets, and use $\sum_j\|f_j\|_2\le k^{1/2}\|f\|_2$.
+\end{proof}
+
+For a finite set $A\subset\Gamma$ let $\Sigma_3(A)$ be the set of all sums $\sum_{\alpha\in A}\xi_\alpha\alpha$ with $\xi_\alpha\in\{-1,0,1\}$ and $\sum_\alpha|\xi_\alpha|\le3$.
+
+\begin{lemma}\label{lem:count}
+There is an absolute constant $C$ such that $\#(\Lambda\cap\Sigma_3(A))\le CS^2\,\#A$ for all sets $\Lambda\subset\Gamma$ with Sidon constant at most $S$ and all finite nonempty sets $A\subset\Gamma$.
+\end{lemma}
+
+\begin{proof}
+Let $n=\#A$, $\Lambda'=\Lambda\cap\Sigma_3(A)$, $N=\#\Lambda'$ and $f=\sum_{v\in\Lambda'}e_v$. Let $U$ be the set of all $x\in G$ with $|e_\alpha(x)-1|\le\frac16$ for all $\alpha\in A$. If $x\in U$ and $v\in\Lambda'$, then $|e_v(x)-1|\le\frac12$, so $\re e_v(x)\ge\frac12$. Hence $|f|\ge\frac N2$ on $U$. Divide the unit circle into $38$ half-open arcs of length less than $\frac16$. For one of the $38^n$ products $\Pi$ of these arcs the set $U'=\{x\colon(e_\alpha(x))_{\alpha\in A}\in\Pi\}$ has measure at least $38^{-n}$. If $x_0\in U'$, then $U'-x_0\subset U$. So $\mu(U)\ge38^{-n}$. Let $q$ be the smallest even integer with $q\ge n$. Then $q\le2n$, and Lemma~\ref{lem:rudin} gives $\frac N2\,38^{-1}\le\frac N2\,\mu(U)^{1/q}\le\|f\|_q\le S(2n)^{1/2}N^{1/2}$. So $N\le CS^2n$ with $C=2\cdot76^2$.
+\end{proof}
+
+This counting lemma is well known; see \cite[p.~425]{B83} and the reference given there. We call a set $B\subset\Gamma$ \emph{good} if there is no relation $\sum_{b\in B'}\xi_bb=0$ with $B'\subset B$, $1\le\#B'\le4$ and $\xi_b\in\{-1,1\}$.
+
+\begin{lemma}[Bourgain {\cite[Proposition~3.1]{B83}}]\label{lem:bourgain}
+Let $C\ge1$, and let $\Lambda\subset\Gamma\setminus\{0\}$ be a finite set with $\#(\Lambda\cap\Sigma_3(A))\le C\,\#A$ for all nonempty $A\subset\Lambda$. Then $\Lambda$ is a union of $K=\lceil64C^3\rceil$ good sets.
+\end{lemma}
+
+\begin{proof}
+Suppose that this is false, and let $\Lambda_0\subset\Lambda$ be a subset with the least number of elements that is not a union of $K$ good sets. Let $v\in\Lambda_0$. Then $\Lambda_0\setminus\{v\}$ is a union of $K$ disjoint good sets $B_1^v,\dots,B_K^v$, some of which may be empty. Every set $B_s^v\cup\{v\}$ is not good. So there is a relation with at most $4$ elements in $B_s^v\cup\{v\}$, and it contains $v$. Hence $v\in\Sigma_3(X_s^v)$ for some set $X_s^v\subset B_s^v$ with at most $3$ elements. Now let $A$ be a random subset of $\Lambda_0$ that contains each element with probability $\vartheta=\frac1{4C}$, independently of the others. The sets $X_1^v,\dots,X_K^v$ are disjoint. So the probability that $v\notin\Sigma_3(A)$ is at most $(1-\vartheta^3)^K\le e^{-K\vartheta^3}\le e^{-1}$. Since $\Sigma_3(\emptyset)=\{0\}$ does not meet $\Lambda_0$, we get
+\[
+(1-e^{-1})\,\#\Lambda_0\le\E\,\#(\Lambda_0\cap\Sigma_3(A))\le C\,\E\,\#A=\tfrac14\,\#\Lambda_0,
+\]
+which is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:R2}
+If $\Gamma$ is torsion-free and $B\subset\Gamma$ is good, then $R(B)\le2$.
+\end{lemma}
+
+\begin{proof}
+Let $r\ne0$, and let $(v,u)$ and $(v',u')$ be two different pairs in $B\times B$ with $v-u=v'-u'=r$. Then $v\ne u$, $v'\ne u'$, $v\ne v'$ and $u\ne u'$. If also $v\ne u'$ and $u\ne v'$, then $v-u-v'+u'=0$ is a relation with four different elements, which is impossible. So $u'=v=u+r$ or $u'=v'-r=u-r$. Hence, if there were three pairs, then their second elements would be three different elements of $\Gamma$, any two of which differ by $r$ or $-r$. If $u_2-u_1=\pm r$, then $u_3-u_1=\mp r$, and $u_2-u_3=\pm2r$ is equal to $r$ or $-r$. So $r=0$ or $3r=0$, and thus $r=0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:sidon}]
+By \eqref{eq:finite} it is enough to consider finite sets $\Lambda$. Let $\Lambda$ be a union of $k$ finite sets with Sidon constants at most $S$. By Lemmas~\ref{lem:count}, \ref{lem:bourgain} and~\ref{lem:R2} each of these sets, after removal of $0$, is a union of $K$ sets with $R\le2$, where $K$ depends only on $S$. So $\Lambda$ is a union of $k(K+1)$ sets with $R\le2$, some of which consist of $0$ only. By Lemma~\ref{lem:rudin}, $\|f\|_q\le S(kq)^{1/2}\|f\|_2\le Sk^{1/2}q\,\|f\|_2$ for $f\in L^2_\Lambda$ and even $q$. Now Theorem~\ref{thm:general}(a) with $k(K+1)$, $2$ and $Sk^{1/2}$ in place of $k$, $R$ and $a$ gives the assertion.
+\end{proof}
+
+By a theorem of Drury \cite{Dr} a union of $k$ sets with Sidon constants at most $S$ is a Sidon set. We did not need this.
+
+\section{Sets that can be approximated}\label{s:sets}
+
+\begin{proposition}\label{prop:sets}
+\begin{enumerate}
+\item[(a)] For every $n\in\N$ there is a function $A=A^{\mathrm{arc}}_n$ such that $\cE(A)$ contains all Boolean combinations of at most $n$ sets of the form $\{x\in G\colon e_\gamma(x)\in I\}$, where $G$ is any compact connected abelian group, $\gamma\in\Gamma$, and $I$ is an arc of the unit circle.
+\item[(b)] For every $S\ge1$ there is a function $A=A^{\mathrm{Sid}}_S$ such that $\cE(A)$ contains all sets $\{x\in G\colon\re g(x)>s\}$, where $G$ is any compact connected abelian group, $s\in\R$, and $g$ is a trigonometric polynomial on $G$ for which $\spec g$ has Sidon constant at most $S$.
+\end{enumerate}
+\end{proposition}
+
+In (a) let $G=\T$. With $\gamma=1$ we see that all unions of at most $n$ arcs belong to $\cE(A^{\mathrm{arc}}_n)$. With $\gamma=D$ this holds for all sets $\{x\colon Dx\in F\}$, where $F$ is a union of at most $n$ arcs. One can also combine (a) and (b): by the rules used in the proof of Lemma~\ref{lem:class}, Boolean combinations of at most $n$ sets from one class $\cE(A)$ belong to one class, which depends only on $A$ and $n$. So Theorem~\ref{thm:general}(b) holds for all these sets.
+
+\begin{proof}
+(a) By the remark that we have just made it is enough to consider one set $E=\{e_\gamma\in I\}$. If $\gamma=0$, then $E=\emptyset$ or $E=G$, and we can take $\varphi=0$ or $\varphi=1$. Let $\gamma\ne0$. We consider $I$ as a subset of $\T$, and we denote by $\sigma_N$ the Fej\'er mean of $\one_I$ of order $N$, that is, the convolution with the Fej\'er kernel $K_N$. Then $0\le\sigma_N\le1$, and $\|\one_I-\sigma_N\|_1\le\int_\T\|\one_I-\one_I(\cdot-t)\|_1K_N(t)\,dt\le\int_{-1/2}^{1/2}2|t|\,K_N(t)\,dt=:\delta_N$. This tends to $0$ as $N\to\infty$ and does not depend on $I$. Since $|\one_I-\sigma_N|\le1$, we have $\|\one_I-\sigma_N\|_q\le\delta_N^{1/q}$. The sum of the moduli of the coefficients of $\sigma_N$ is at most $1+\frac2\pi\sum_{r=1}^N\frac1r\le2+\log N$. Since $G$ is connected and $\gamma\ne0$, the character $e_\gamma$ maps $G$ onto the unit circle and $\mu$ to the Haar measure of the circle. So $\varphi=\sigma_N\circ e_\gamma$ satisfies $\|\one_E-\varphi\|_q\le\delta_N^{1/q}$ and $\|H_\varphi\|_q\le\|H_\varphi\|_\infty\le2+\log N$. For given $\eta$ and $q$ we choose $N$ with $\delta_N^{1/q}\le\eta$.
+
+(b) Suppose that the assertion is false. Then there are $\eta>0$, an even integer $q$, and for every $i\in\N$ a group $G_i$, a trigonometric polynomial $g_i$ on $G_i$ as in (b) and a number $s_i\in\R$ such that for $E_i=\{\re g_i>s_i\}$ no trigonometric polynomial $\varphi$ satisfies both $\|\one_{E_i}-\varphi\|_q\le\eta$ and $\|H_\varphi\|_q\le i$. Let $X_i=\re g_i$. If $X_i$ is constant, then $E_i=\emptyset$ or $E_i=G_i$, which is impossible, since we could take $\varphi=0$ or $\varphi=1$. So we may subtract the mean value of $X_i$ from $X_i$ and $s_i$ and divide both by a positive number. Therefore we may assume that $X_i$ has mean value $0$ and $\|X_i\|_2=1$. The spectrum of $X_i$ is contained in $\Theta_i\cup(-\Theta_i)$, where $\Theta_i=\spec g_i\setminus\{0\}$, and the Sidon constants of $\Theta_i$, $-\Theta_i$ and $\{0\}$ are at most $S$. By Lemma~\ref{lem:rudin},
+\begin{equation}\label{eq:Xmoments}
+\|X_i\|_{q'}\le\|H_{X_i}\|_{q'}\le S(2q')^{1/2}\qquad\text{for all even }q'.
+\end{equation}
+For every real number $s$ we have $\|X_i-s\|_2\ge1$. So Theorem~\ref{thm:sidon} in the form \eqref{eq:smallball}, with $k=3$, gives
+\begin{equation}\label{eq:Xsmall}
+\mu_i\{|X_i-s|\le\delta\}\le\omega_{S,3}(\delta)\qquad(s\in\R,\ 0<\delta<1).
+\end{equation}
+We fix an ultrafilter as in Section~\ref{s:limits}. As in Section~\ref{ss:proofa} the distributions of the $X_i$ converge along the ultrafilter to a probability measure $\rho$ on $\R$, all moments converge, and polynomials are dense in $L^q(\rho)$, by \eqref{eq:Xmoments}. By \eqref{eq:Xsmall} the measure $\rho$ has no atoms. Let $s=\lim s_i\in[-\infty,\infty]$. If $s=\pm\infty$, then $\lim\mu_i(E_i)$ is $0$ or $1$, and $\varphi=0$ or $\varphi=1$ gives a contradiction. Let $s\in\R$. There is a polynomial $P$ with $\int|\one_{(s,\infty)}-P|^q\,d\rho<\eta^q$. Since $\one_{\{X_i>s_i\}}$ and $\one_{\{X_i>s\}}$ differ only where $|X_i-s|\le|s_i-s|$, \eqref{eq:Xsmall} gives
+\[
+\lim\|\one_{E_i}-P(X_i)\|_q=\lim\|\one_{\{X_i>s\}}-P(X_i)\|_q=\Bigl(\int_\R|\one_{(s,\infty)}-P|^q\,d\rho\Bigr)^{1/q}<\eta .
+\]
+By \eqref{eq:Hrules} and \eqref{eq:Xmoments} the numbers $\|H_{P(X_i)}\|_q$ are bounded. So $\varphi=P(X_i)$ gives a contradiction for some $i$.
+\end{proof}
+
+By approximation, (b) holds also for functions $g\in L^2(G)$ whose spectrum has Sidon constant at most $S$, with $A^{\mathrm{Sid}}_S(\frac\eta2,q)$ in place of $A^{\mathrm{Sid}}_S(\eta,q)$. In fact, if $\re g$ is not constant, then $\{\re g=s\}$ is a null set by Theorem~\ref{thm:sidon}, and $\{\re g>s\}$ is a limit in measure of sets as in (b).
+
+\section{Applications}\label{s:applications}
+
+\subsection{Polynomials on tori: proof of Corollary \ref{cor:tori}}
+Let $\beta\in(0,1]$, $k=\lceil1/\beta\rceil$, and let $M\subset\Z^t$ be a finite set with $\rank Y\ge\beta\,\#Y$ for all $Y\subset M$. Then $\#Y\le k\rank Y$ for all $Y\subset M$. By a theorem of Horn \cite{Ho} this is equivalent to the statement that $M$ is a union of $k$ linearly independent sets $M_1,\dots,M_k$. The group $\T^t$ is compact and connected, and its dual group is $\Z^t$. We claim that the Sidon constant of $M_j$ is $1$. The map $y\mapsto(e^{2\pi i\langle v,y\rangle})_{v\in M_j}$ is a homomorphism of $\T^t$ onto the torus $\T^{M_j}$, because the dual homomorphism $\Z^{M_j}\to\Z^t$, $(n_v)\mapsto\sum_vn_vv$, is injective. So for given numbers $c_v$ there is a point $y$ with $c_ve^{2\pi i\langle v,y\rangle}=|c_v|$ for all $v\in M_j$. This proves the claim. Hence Theorem~\ref{thm:sidon} with $S=1$ gives the corollary with $F_\beta=F_{1,k}$. \qed
+
+\subsection{Random spectra: proof of Corollary \ref{cor:random}}\label{ss:random}
+A set $B\subset\Gamma$ is called \emph{quasi-independent} if a relation $\sum_{b\in B'}\xi_bb=0$ with a finite set $B'\subset B$ and $\xi_b\in\{-1,0,1\}$ is possible only if all $\xi_b$ are zero. By a theorem of Pisier \cite{Pi} a set $\Lambda\subset\Gamma$ is a Sidon set if and only if there is $\alpha>0$ such that every finite set $X\subset\Lambda$ contains a quasi-independent set with at least $\alpha\,\#X$ elements. We use one direction in a uniform form: \emph{there is a function $S(\alpha)$ such that the Sidon constant of $\Lambda$ is at most $S(\alpha)$ if $\Lambda$ has this property with the number $\alpha$.} This is contained in Bourgain's proof \cite[Section~2]{B85}, see also \cite[Sections~2 and~4]{Ka}. It also follows from Pisier's theorem itself: if finite sets $\Lambda_n\subset\Gamma_n$ have the property with the same $\alpha$, then so has their union in $\bigoplus_n\Gamma_n$, where $\Lambda_n$ is placed in the $n$th coordinate, and the Sidon constant of the union is at least that of every $\Lambda_n$.
+
+\begin{lemma}\label{lem:random}
+Let $0<p<1$, $B\ge1$, and let $A_n$ be as in Corollary~\ref{cor:random}. Let $\alpha=\frac{1-p}{2(1+B\log3)}$. With probability $1-O(1/n)$ every nonempty set $X\subset A_n$ with $\#X\le B\log n$ contains a quasi-independent set with more than $\alpha\,\#X$ elements.
+\end{lemma}
+
+\begin{proof}
+Suppose that $X\subset A_n$ is a set with $\sigma\le B\log n$ elements, and that the largest number of elements of a quasi-independent subset of $X$ is $b\le\alpha\sigma$. Let $Y\subset X$ be quasi-independent with $b$ elements. We have $b\ge1$, since the elements of $X$ are different from $0$. By the choice of $b$, for every $x\in X\setminus Y$ there is a nontrivial relation in $Y\cup\{x\}$ with coefficients in $\{-1,0,1\}$. It contains $x$, and so $x$ is one of the at most $3^b$ sums $\sum_{y\in Y}\xi_yy$ with $\xi_y\in\{-1,0,1\}$. Hence for given $b$ and $\sigma$ there are at most $n^b\,3^{b\sigma}$ such sets $X\subset\{1,\dots,n\}$. Each of them is contained in $A_n$ with probability at most $(\lfloor n^p\rfloor/n)^\sigma\le n^{-(1-p)\sigma}$. Since $b\le\alpha\sigma$ and $\sigma\le B\log n$, we have $3^{b\sigma}\le n^{\alpha\sigma B\log3}$. So the probability that there is such a set $X$ with given $b$ and $\sigma$ is at most
+\[
+n^{\alpha\sigma+\alpha\sigma B\log3-(1-p)\sigma}=n^{-(1-p)\sigma/2}\le n^{-(1+B\log3)},
+\]
+because $\sigma\ge b/\alpha\ge1/\alpha$. There are at most $(B\log n)^2$ pairs $(b,\sigma)$, and $(\log n)^2n^{-B\log3}$ is bounded.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:random}]
+Consider the event in Lemma~\ref{lem:random}. Let $P$ be a trigonometric polynomial with $\spec P\subset A_n$ and at most $B\log n$ terms. Then every nonempty $X\subset\spec P$ contains a quasi-independent set with at least $\alpha\,\#X$ elements. So the Sidon constant of $\spec P$ is at most $S(\alpha)$, and Theorem~\ref{thm:sidon} with $k=1$ gives the assertion with $F_{p,B}=F_{S(\alpha),1}$.
+\end{proof}
+
+The bound $C_S\log n$ for the number of elements of a set $\Lambda\subset\{1,\dots,n\}$ with Sidon constant at most $S$, which we mentioned in the introduction, is due to Rudin \cite[Theorem~3.6]{Ru}.
+
+\subsection{Sums of two elements of a dissociate set: proof of Corollary \ref{cor:chaos}}\label{ss:chaos}
+By \eqref{eq:finite} it is enough to consider finite sets $\Lambda_j$, and so we may assume that $\Theta$ is finite. If $\sum_\theta m_\theta\theta=\sum_\theta m'_\theta\theta$ with $m_\theta,m_\theta'\in\{-1,0,1\}$, then $m_\theta=m'_\theta$ for all $\theta$, because $\Theta$ is dissociate. For $m\in\{-1,0,1\}^\Theta$ let $|m|=\sum_\theta|m_\theta|$ and $e_m=e_\gamma$ with $\gamma=\sum_\theta m_\theta\theta$. We show that
+\begin{equation}\label{eq:chaos}
+\|f\|_q\le8q\,\|f\|_2\qquad\text{for all }f=\sum_{|m|\le2}c_me_m\text{ and all even integers }q .
+\end{equation}
+Then Corollary~\ref{cor:chaos} follows from Theorem~\ref{thm:general}(a) with $a=8$.
+
+For signs $\xi\in\{-1,1\}^\Theta$ let $\nu_\xi=\prod_{\theta\in\Theta}(1+\xi_\theta\re e_\theta)$. This is a nonnegative function. If we expand the product, we see that $\nu_\xi=\sum_m2^{-|m|}\xi^me_m$ with $\xi^m=\prod_{m_\theta\ne0}\xi_\theta$, where $m$ runs through $\{-1,0,1\}^\Theta$. The characters $e_m$ are different. So $\int_G\nu_\xi\,d\mu=1$, and for $f$ as in \eqref{eq:chaos} we have $f=f_\xi*\nu_\xi$ with $f_\xi=\sum_{|m|\le2}2^{|m|}\xi^mc_me_m$. Hence $\|f\|_q\le\|f_\xi\|_q$. For fixed $x\in G$ the number $f_\xi(x)$ is a polynomial of degree at most $2$ in the signs $\xi_\theta$. Let the signs be independent and uniformly distributed. Bonami's inequality \cite[Chapter~III, Theorem~3]{Bo} gives $\E|f_\xi(x)|^q\le(q-1)^q(\E|f_\xi(x)|^2)^{q/2}$. A monomial in the signs comes from at most $4$ vectors $m$, and so $\E|f_\xi(x)|^2\le4\sum_m4^{|m|}|c_m|^2\le64\,\|f\|_2^2$. We integrate over $x$ and obtain \eqref{eq:chaos}. \qed
+
+For sequences of integers the bound \eqref{eq:chaos} is, up to the constant, due to Bonami \cite[Chapter~II, Corollary~4]{Bo}, and the proof is hers. Now let $\Theta=\{\theta_v\colon v\in V\}$, $\Lambda_1$ and $\Lambda_2$ be as in the example after Corollary~\ref{cor:chaos}. If $\theta_a-\theta_b=r\ne0$, then $a$ and $b$ are determined by $r$, and so $R(\Lambda_2)\le1$. Let $ab$ and $cd$ be edges of $\cG$ and $r=(\theta_a+\theta_b)-(\theta_c+\theta_d)\ne0$. If the edges have no common vertex, then $r$ determines the sets $\{a,b\}$ and $\{c,d\}$. If they have a common vertex, say $b=d$, then $r=\theta_a-\theta_c$ determines $a$ and $c$, and $b$ is a common neighbour of $a$ and $c$. There is only one, because $\cG$ has no $4$-cycle. So $R(\Lambda_1)\le1$. Since the average degree of a graph without $4$-cycles can be arbitrarily large, these unions do not split into clusters as described in the introduction; see \cite[Theorem~2]{Iv2}.
+
+\section{Remarks}\label{s:remarks}
+
+\subsection{One spectrum}\label{ss:one}
+For $k=1$ the assumptions on $\Lambda$ and $E$ in Theorem~\ref{thm:general} are not needed. \emph{For every $R\in\N$ there is a function $F_R$ such that $C(E,\Lambda)\le F_R(\mu(E))$ for all compact connected abelian groups $G$, all $\Lambda\subset\Gamma$ with $R(\Lambda)\le R$ and all measurable $E\subset G$ with $\mu(E)>0$.} For $G=\T$ this is a weaker form of \eqref{eq:naz}. To see it, we use the proof of Theorem~\ref{thm:general}(b) with $\cA$ in place of $\cB$. The class $\cB$ was used only through Lemmas~\ref{lem:class} and~\ref{lem:finitedim}. The statement of the first one is true for $\cA$ by Lemma~\ref{lem:complete}. For the second one we show that $\dim V(Z)\le R(1-\mu(Z))/\mu(Z)$ for all $Z\in\cA$ with $\mu(Z)>0$; then Lemma~\ref{lem:finitedim} holds with $\kappa=\frac12\mu(Z)$ and any integer $D\ge2R/\mu(Z)$. Let $f^1,\dots,f^d\in L^2_{\Lambda_i}$ be orthonormal with coefficients $a^b_v=(f^b)^\wedge(v)$, and let $\Pi_{vu}=\sum_ba_v^b\overline{a_u^b}$. This is the matrix of a projection, so $\sum_v\Pi_{vv}=\sum_{v,u}|\Pi_{vu}|^2=d$. Hence
+\[
+\sum_{b=1}^d\int_{Z_i}|f^b|^2\,d\mu_i=d\,\mu_i(Z_i)+\sum_{v\ne u}\Pi_{vu}\,\hat\one_{Z_i}(u-v)\ge d\,\mu_i(Z_i)-\bigl(d\,R\,\mu_i(Z_i)(1-\mu_i(Z_i))\bigr)^{1/2},
+\]
+because $\sum_{v\ne u}|\hat\one_{Z_i}(u-v)|^2\le R\sum_{r\ne0}|\hat\one_{Z_i}(r)|^2$. In the limit this gives the claim. This is Nazarov's count \cite[\S3.4]{N93}. For $k\ge2$ the numbers $\hat\one_{Z}(u-v)$ with $v\in\Lambda_1$, $u\in\Lambda_2$ do not form a matrix with a bounded Hilbert--Schmidt norm, since one difference $u-v$ can occur many times. This is the point where we need approximable sets.
+
+\subsection{Connectedness}\label{ss:connected}
+We used that $G$ is connected at two places: in Tur\'an's lemma, and in the proof of Proposition~\ref{prop:unique}, where we need small shifts that change the set $Z$. Some assumption of this kind is necessary. On $\T\times\Z/2$ let $f(x,p)=g(x)(1+(-1)^p)$, where $g\ne0$ is a function with lacunary spectrum. Then $\spec f$ is a union of two sets with a bounded Sidon constant, and $f$ vanishes on one half of the group. In this example the dual group has an element of order $2$. One may ask whether it is enough that $\Gamma$ has no nonzero elements of small order. For the theorem on one spectrum in Section~\ref{ss:one} this is false.
+
+\begin{example}\label{ex:salie}
+Let $q$ be an odd prime, $e(a)=e^{2\pi ia/q}$, let $\chi$ be the Legendre symbol modulo $q$, and let $G=\F_q^2$. All nonzero elements of $\Gamma=\F_q^2$ have the order $q$. Let
+\[
+\Lambda=\{(x,x^{-1})\colon x\in\F_q\setminus\{0\}\},\qquad f(s,t)=\sum_{x\ne0}\chi(x)\,e(sx+tx^{-1})\qquad(s,t\in\F_q),
+\]
+so $f(s,t)$ is a Sali\'e sum. Then $R(\Lambda)\le2$. Indeed, if $x-y=r_1$ and $x^{-1}-y^{-1}=r_2$ with $(r_1,r_2)\ne0$, then $r_1\ne0$, $r_2=-r_1/(xy)\ne0$, and $x(x-r_1)=-r_1/r_2$ has at most two solutions $x$. If $st\ne0$, then the substitution $x=t/(sy)$ gives $sx=ty^{-1}$, $tx^{-1}=sy$ and $\chi(x)=\chi(st)\chi(y)$, so that $f(s,t)=\chi(st)f(s,t)$. Hence $f$ vanishes on the set $E_q$ of all $(s,t)$ with $\chi(st)=-1$, whose measure is $\frac12(1-\frac1q)^2$, although $f\ne0$. So for these groups no estimate of $C(E,\Lambda)$ in terms of $R(\Lambda)$ and $\mu(E)$ is possible.
+\end{example}
+
+This example says nothing about Theorems~\ref{thm:sidon} and~\ref{thm:general} for such groups. The sets $\Lambda$ in it have $q-1$ elements in a group with $q^2$ elements. If one applies Rudin's inequality with an exponent of the order $\log q$ to $\sum_{v\in\Lambda}e_v$ and looks at the point $0$, one sees that their Sidon constants tend to infinity. Also the sets $E_q$ do not belong to one class defined as $\cE(A)$. To see this, let $u(s,t)=\chi(s)\chi(t)$. All Fourier coefficients of $u$ have modulus at most $\frac1q$, and $\langle\one_{E_q},u\rangle=-\mu(E_q)$. If $\|\one_{E_q}-\varphi\|_4\le\frac18$, then $\mu(E_q)-\frac18\le|\langle\varphi,u\rangle|\le\frac1qH_\varphi(0)$, and $H_\varphi(0)\le q^{1/2}\|H_\varphi\|_4$, because the point $0$ has the measure $q^{-2}$. So $\|H_\varphi\|_4\ge q^{1/2}(\mu(E_q)-\frac18)\to\infty$. We do not know whether Theorem~\ref{thm:general}(b) holds for groups without elements of small order in $\Gamma$. For Theorem~\ref{thm:sidon} see the next section.
+
+\subsection{A second proof of Theorem \ref{thm:sidon}}\label{ss:second}
+We indicate how Theorem~\ref{thm:sidon} follows from results of Wang \cite{Wa}. Nothing else in this paper depends on this section, which rests on an unrefereed preprint. We need the following. Let $G_n$ be compact abelian groups with dual groups $\Gamma_n$, and let $X_n$ be real trigonometric polynomials on $G_n$ with $\|X_n\|_2=1$ whose spectra do not contain $0$ and are covered by $J$ sets with Sidon constants at most $S$. Suppose that the largest coefficient of $X_n$ tends to $0$. Let $(u_{n,j})_n$, $j\in\N$, be further sequences with $u_{n,j}\in\Gamma_n$. Then for a subsequence the following is true \cite[Section~3.4]{Wa}. There is a countable abelian group $U$ that contains elements $u_j$, $j\in\N$, such that a relation with integer coefficients between finitely many $u_j$ holds in $U$ if and only if the same relation between the $u_{n,j}$ holds for all large $n$. There is a bounded function $V\ge0$ on the dual group $\hat U$ such that
+\begin{equation}\label{eq:wang}
+\bigl(X_n,e_{u_{n,1}},\dots,e_{u_{n,l}}\bigr)\longrightarrow\bigl(V(Y)^{1/2}N,\,e_{u_1}(Y),\dots,e_{u_l}(Y)\bigr)\quad\text{in distribution for all }l,
+\end{equation}
+where $Y$ is a random element of $\hat U$ distributed according to the Haar measure, and $N$ is a standard normal variable independent of $Y$. Moreover, $V$ is a limit in $L^2(\hat U)$ of convex combinations of functions $|P|^2$, where $P$ is a trigonometric polynomial with $\|P\|_2=1$ and a number of terms that is bounded in terms of $S$ and $J$ \cite[Theorem~5.1]{Wa}. Relations between the frequencies of $X_n$ may lead to further elements of $U$, but every element of $U$ is represented by a sequence of elements of $\Gamma_n$, and relations hold in $U$ if and only if they hold in $\Gamma_n$ for all large $n$.
+
+Suppose that Theorem~\ref{thm:sidon} is false. Then there are $m>0$, compact connected abelian groups $G_n$ and trigonometric polynomials $f_n$ on $G_n$, whose spectra are unions of $k$ sets with Sidon constants at most $S$, such that $\|f_n\|_2=1$ and $\mu_n\{|f_n|\le\frac1n\}\ge m$. We multiply $f_n$ by a number of modulus $1$ and may assume that $\|\re f_n\|_2^2\ge\frac12$. Let $g_n=\re f_n/\|\re f_n\|_2$. For a subsequence the $j$th largest coefficient of $g_n$, at the frequency $u_{n,j}$, tends to a number $a_j$ for every $j$. Hence $g_n=\sum_{j\le J_n}a_je_{u_{n,j}}+sX_n+o(1)$ in $L^2(G_n)$, where $J_n$ tends to infinity slowly, $s\ge0$, $s^2+\sum_j|a_j|^2=1$, and, if $s>0$, the $X_n$ are as above with $J=2k$. We pass to a subsequence as in \eqref{eq:wang}, without $X_n$ if $s=0$. The group $U$ is torsion-free, because the groups $\Gamma_n$ are. So $\hat U$ is connected. Let $a=\sum_ja_je_{u_j}\in L^2(\hat U)$, a real function.
+
+Let $s>0$. By Lemma~\ref{lem:turan} and the property of $V$ mentioned above, $\int_BV>0$ for every set $B\subset\hat U$ of positive measure. So $V>0$ almost everywhere, and the distribution of $a(Y)+sV(Y)^{1/2}N$ has no atoms. But the $g_n$ converge to this distribution, and $\mu_n\{|g_n|\le\frac2n\}\ge m$ for all $n$. This is a contradiction. Let $s=0$. Then the $g_n$ converge in distribution to $a(Y)$, so $a$ vanishes on a set of measure at least $m$, although $\|a\|_2=1$. The set of all $u_j$ is a union of $2k$ sets with Sidon constants at most $S$, since the relations between finitely many $u_j$ hold in $\Gamma_n$ for all large $n$. So we have a contradiction to Hare's theorem \cite[Theorem~B]{Ha}.
+
+In this argument the connectedness of the groups $G_n$ is used only to see that $U$ is torsion-free. For this it is enough that $\Gamma_n$ has no nonzero elements of order at most $n$. So the argument gives a little more: \emph{for all $S$, $k$ and $m>0$ there are $q_0\in\N$ and $F<\infty$ such that $C(E,\Lambda)\le F$ for all compact abelian groups $G$ for which $\Gamma$ has no nonzero elements of order at most $q_0$, all $E\subset G$ with $\mu(E)\ge m$ and all $\Lambda$ as in Theorem~\textup{\ref{thm:sidon}}.}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{NNS}
+
+\bibitem[AM]{AM}
+N.~Asmar and S.~Montgomery-Smith, \emph{On the distribution of Sidon series}, Ark. Mat. \textbf{31} (1993), no.~1, 13--26.
+
+\bibitem[Bo]{Bo}
+A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann. Inst. Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402.
+
+\bibitem[BD]{BD}
+A.~Bonami and B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect. Math. (2006), Vol.~Extra, 1--36.
+
+\bibitem[BR]{BR}
+A.~Bonami and Sz.~Gy.~R\'ev\'esz, \emph{Failure of Wiener's property for positive definite periodic functions}, C. R. Math. Acad. Sci. Paris \textbf{346} (2008), no.~1--2, 39--44; arXiv:0711.0676.
+
+\bibitem[B83]{B83}
+J.~Bourgain, \emph{Propri\'et\'es de d\'ecomposition pour les ensembles de Sidon}, Bull. Soc. Math. France \textbf{111} (1983), no.~4, 421--428.
+
+\bibitem[B85]{B85}
+J.~Bourgain, \emph{Sidon sets and Riesz products}, Ann. Inst. Fourier (Grenoble) \textbf{35} (1985), no.~1, 137--148.
+
+\bibitem[DG]{DG}
+M.~D\'echamps-Gondim, \emph{Ensembles de Sidon topologiques}, Ann. Inst. Fourier (Grenoble) \textbf{22} (1972), no.~3, 51--79.
+
+\bibitem[Dr]{Dr}
+S.~W.~Drury, \emph{Sur les ensembles de Sidon}, C. R. Acad. Sci. Paris S\'er. A \textbf{271} (1970), 162--163.
+
+\bibitem[FZ]{FZ}
+A.~Fan and Y.~Zhang, \emph{Local inequalities for Sidon sums and their applications}, Acta Math. Sci. Ser. B (Engl. Ed.) \textbf{25} (2005), no.~2, 305--316.
+
+\bibitem[Fa]{Fa}
+S.~Yu.~Favorov, \emph{A generalized Kahane--Khinchin inequality}, Studia Math. \textbf{130} (1998), no.~2, 101--107.
+
+\bibitem[Fo]{Fo}
+J.~J.~F.~Fournier, \emph{Uniformizable $\Lambda(2)$ sets and uniform integrability}, Colloq. Math. \textbf{51} (1987), no.~1, 119--129.
+
+\bibitem[Ha1]{Ha}
+K.~E.~Hare, \emph{Strict-2-associatedness for thin sets}, Colloq. Math. \textbf{56} (1988), no.~2, 367--381.
+
+\bibitem[Ha2]{Ha2}
+K.~E.~Hare, \emph{The support of a function with thin spectrum}, Colloq. Math. \textbf{67} (1994), no.~1, 147--154.
+
+\bibitem[Ho]{Ho}
+A.~Horn, \emph{A characterization of unions of linearly independent sets}, J. London Math. Soc. \textbf{30} (1955), 494--496.
+
+\bibitem[Iv1]{Iv1}
+Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra}, companion preprint, version~2, 2026.
+
+\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}, companion preprint, 2026.
+
+\bibitem[Iv3]{Iv3}
+Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}, companion preprint, version~2, 2026.
+
+\bibitem[Ka]{Ka}
+J.-P.~Kahane, \emph{Ensembles quasi-ind\'ependants et ensembles de Sidon, th\'eorie de Bourgain \textup(d'apr\`es Myriam D\'echamps, Li et Queffelec\textup)}, preprint, arXiv:0709.4386 (2007).
+
+\bibitem[Ko]{Ko}
+O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra}, Harmonic Analysis at Mount Holyoke, Contemp. Math., vol.~320, Amer. Math. Soc., Providence, RI, 2003, pp.~249--257; arXiv:math/0212129.
+
+\bibitem[Mi]{Mi}
+I.~M.~Miheev, \emph{On lacunary series}, Mat. Sb. (N.S.) \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl., Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502.
+
+\bibitem[Na0]{Na0}
+F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of Wisconsin--Madison (undated), Problem~5; archived copy of 28 August 2008: \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+
+\bibitem[Na1]{N92}
+F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198.
+
+\bibitem[Na2]{N93}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[Na3]{N95}
+F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint, 1995, available on the author's web page.
+
+\bibitem[NNS]{NNS}
+F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; reprinted in St. Petersburg Math. J. \textbf{25} (2014), no.~3, 467--494; arXiv:1301.0529.
+
+\bibitem[Of]{Of}
+A.~C.~Offord, \emph{The distribution of zeros of power series whose coefficients are independent random variables}, Indian J. Math. \textbf{9} (1967), 175--196.
+
+\bibitem[Pi]{Pi}
+G.~Pisier, \emph{Arithmetic characterizations of Sidon sets}, Bull. Amer. Math. Soc. (N.S.) \textbf{8} (1983), no.~1, 87--89.
+
+\bibitem[Ru]{Ru}
+W.~Rudin, \emph{Trigonometric series with gaps}, J. Math. Mech. \textbf{9} (1960), no.~2, 203--227.
+
+\bibitem[ST]{ST}
+M.~Saucedo and S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J. Geom. Anal. \textbf{36} (2026), no.~9, Paper No.~308; arXiv:2603.21950.
+
+\bibitem[Ul]{Ul}
+D.~C.~Ullrich, \emph{An extension of the Kahane--Khinchine inequality}, Bull. Amer. Math. Soc. (N.S.) \textbf{18} (1988), no.~1, 52--54.
+
+\bibitem[Wa]{Wa}
+Z.~Wang, \emph{Gaussian limits for character sums on Sidon spectra}, preprint, 28 December 2026, DOI 10.5281/zenodo.25705938.
+
+\bibitem[Zy]{Zy}
+A.~Zygmund, \emph{On a theorem of Hadamard}, Ann. Soc. Polon. Math. \textbf{21} (1948), 52--69.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,56 @@
+Curated by Paata Ivanisvili
+
+Outputs of the audit programs (29 December 2026; evidence only, no proofs).
+
+== fq2_salie.py
+q=   7 R=2 ||f||_2^2=0.857143 (1-1/q=0.857143) mu(Z)=0.38776 ((q-1)^2/2q^2=0.36735) max_(r!=0)|1_Z^(r)|*q off axes=0.714  sum|1_Z^|=3.45  lower bound for ||H_phi||_4 at eta=0.1: 0.74
+q=  11 R=2 ||f||_2^2=0.909091 (1-1/q=0.909091) mu(Z)=0.42149 ((q-1)^2/2q^2=0.41322) max_(r!=0)|1_Z^(r)|*q off axes=0.636  sum|1_Z^|=5.63  lower bound for ||H_phi||_4 at eta=0.1: 1.04
+q=  13 R=2 ||f||_2^2=0.923077 (1-1/q=0.923077) mu(Z)=0.43195 ((q-1)^2/2q^2=0.42604) max_(r!=0)|1_Z^(r)|*q off axes=0.615  sum|1_Z^|=6.68  lower bound for ||H_phi||_4 at eta=0.1: 1.17
+q=  31 R=2 ||f||_2^2=0.967742 (1-1/q=0.967742) mu(Z)=0.46930 ((q-1)^2/2q^2=0.46826) max_(r!=0)|1_Z^(r)|*q off axes=0.548  sum|1_Z^|=15.86  lower bound for ||H_phi||_4 at eta=0.1: 2.03
+q= 101 R=2 ||f||_2^2=0.990099 (1-1/q=0.990099) mu(Z)=0.49025 ((q-1)^2/2q^2=0.49015) max_(r!=0)|1_Z^(r)|*q off axes=0.515  sum|1_Z^|=50.96  lower bound for ||H_phi||_4 at eta=0.1: 3.90
+q= 103 R=2 ||f||_2^2=0.990291 (1-1/q=0.990291) mu(Z)=0.49043 ((q-1)^2/2q^2=0.49034) max_(r!=0)|1_Z^(r)|*q off axes=0.515  sum|1_Z^|=51.96  lower bound for ||H_phi||_4 at eta=0.1: 3.94
+q= 211 R=None ||f||_2^2=0.995261 (1-1/q=0.995261) mu(Z)=0.49529 ((q-1)^2/2q^2=0.49527) max_(r!=0)|1_Z^(r)|*q off axes=0.507  sum|1_Z^|=105.98  lower bound for ||H_phi||_4 at eta=0.1: 5.73
+
+== hs_bound.py
+max of ||T^o||_HS^2/(R ||H||_4^4) over 400 random trials: 0.08448267829829588
+
+== dilation.py
+max error in g_v^(m) = v^{-1} f^(s0+m/v), m=0..59: 3.92e-05;  |{g_v=0}| = 0.6456 >= 1-|E|/v = 0.5602
+one interval                         |Sigma|=40.0 eta=0.05  count at v=1:   41  mean over v:   41.00  bound:   170.87
+one interval                         |Sigma|=40.0 eta=0.20  count at v=1:   41  mean over v:   44.00  bound:    87.14
+one interval                         |Sigma|=40.0 eta=1.00  count at v=1:   41  mean over v:   60.00  bound:    95.76
+integers +- 0.05 (bad for v=1)       |Sigma|=40.0 eta=0.05  count at v=1:  400  mean over v:   45.40  bound:    67.58
+integers +- 0.05 (bad for v=1)       |Sigma|=40.0 eta=0.20  count at v=1:  400  mean over v:   45.13  bound:    56.05
+integers +- 0.05 (bad for v=1)       |Sigma|=40.0 eta=1.00  count at v=1:  400  mean over v:   60.89  bound:    83.35
+random 400 intervals of length 0.1   |Sigma|=40.0 eta=0.05  count at v=1:   33  mean over v:   41.80  bound:    49.69
+random 400 intervals of length 0.1   |Sigma|=40.0 eta=0.20  count at v=1:   33  mean over v:   44.70  bound:    50.91
+random 400 intervals of length 0.1   |Sigma|=40.0 eta=1.00  count at v=1:   33  mean over v:   60.75  bound:    81.64
+
+== consequence1.py
+binomial (1+z)^N, exact base 2^{1-1/m} exp(Cl_2(pi m)/(pi m)):
+  m=1.00  1.000000
+  m=0.90  0.999542
+  m=0.75  0.991334
+  m=0.50  0.895811
+  m=0.30  0.579431
+  m=0.10  0.016923
+random sparse polynomials (N<=8, degree<=60), max rho: {0.9: 0.9859, 0.75: 0.9541, 0.5: 0.8618, 0.3: 0.5759, 0.155: 0.1268, 0.1: 0.0117}
+local search m=0.90  max rho = 0.97394  at (2, [0, 1, 2], [0.55, 1.0, 0.55])
+local search m=0.75  max rho = 0.68715  at (2, [3, 4, 10], [0.862, 1.0, 0.147])
+local search m=0.50  max rho = 0.89118  at (2, [0, 1, 2], [0.504, 1.0, 0.504])
+local search m=0.30  max rho = 0.56600  at (2, [0, 1, 2], [0.508, 1.0, 0.509])
+m=1 exact (roots), 1500 random sparse polynomials: max |c_j|/(C(N,j)M(f)) = 1.000000, max rho = 0.993784
+2^{1/m} = 16e/(pi m) at m = 0.15410
+8 log 2 = 5.54518, 4 log 2 = 2.77259
+
+== small_ball_unions.py
+translate      m=0.50   n=4 |M|=8: 0.06751 (fresh 0.07138); n=8 |M|=16: 0.06867 (fresh 0.07355); n=16 |M|=32: 0.06415 (fresh 0.07565); n=28 |M|=56: 0.06075 (fresh 0.07314)
+translate      m=0.25   n=4 |M|=8: 0.00532 (fresh 0.00598); n=8 |M|=16: 0.00766 (fresh 0.00921); n=16 |M|=32: 0.00701 (fresh 0.00865); n=28 |M|=56: 0.00680 (fresh 0.00876)
+cycle          m=0.50   n=4 |M|=7: 0.06532 (fresh 0.06852); n=8 |M|=15: 0.06537 (fresh 0.07160); n=16 |M|=31: 0.06774 (fresh 0.07045); n=28 |M|=55: 0.06553 (fresh 0.07273)
+cycle          m=0.25   n=4 |M|=7: 0.00505 (fresh 0.00593); n=8 |M|=15: 0.00520 (fresh 0.00528); n=16 |M|=31: 0.00526 (fresh 0.00568); n=28 |M|=55: 0.02476 (fresh 0.03276)
+tree           m=0.50   n=4 |M|=7: 0.06729 (fresh 0.07136); n=8 |M|=15: 0.06471 (fresh 0.07068); n=16 |M|=31: 0.06457 (fresh 0.06943); n=28 |M|=55: 0.12462 (fresh 0.15233)
+tree           m=0.25   n=4 |M|=7: 0.00505 (fresh 0.00562); n=8 |M|=15: 0.00519 (fresh 0.00587); n=16 |M|=31: 0.00546 (fresh 0.00594); n=28 |M|=55: 0.02540 (fresh 0.03496)
+4-regular      m=0.50   n=8 |M|=16: 0.07012 (fresh 0.07723); n=16 |M|=32: 0.06789 (fresh 0.06969); n=28 |M|=56: 0.06585 (fresh 0.07012)
+4-regular      m=0.25   n=8 |M|=16: 0.00553 (fresh 0.00562); n=16 |M|=32: 0.00514 (fresh 0.00624); n=28 |M|=56: 0.02458 (fresh 0.03239)
+random deg<=3  m=0.50   n=4 |M|=8: 0.06470 (fresh 0.06952); n=8 |M|=16: 0.04702 (fresh 0.05095); n=16 |M|=32: 0.06605 (fresh 0.07006); n=28 |M|=56: 0.12459 (fresh 0.15524)
+random deg<=3  m=0.25   n=4 |M|=8: 0.02814 (fresh 0.03039); n=8 |M|=16: 0.03060 (fresh 0.03509); n=16 |M|=32: 0.02695 (fresh 0.03397); n=28 |M|=56: 0.02547 (fresh 0.03477)

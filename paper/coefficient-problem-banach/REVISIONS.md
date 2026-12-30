@@ -2,6 +2,27 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/coefficient-problem-banach
 
+## Version 2.1 (29 December 2026, 15:34 PT): a solution with two elements
+
+Previous version: `main.tex` md5 `8750af20b75f3cced373c3b6dfddd379`, `main.pdf` md5 `963d0193256f67cbfd31f0ccdd70f656`. New: `main.tex` md5 `7f41cdc2e9fc33ce1a128a9c475eb02e`, 18 pages, 19 references. Source: target `targets/sidon-spectra-uniform`, Part C (hostile audit VALID, blind reconstruction PROVED). No theorem, proof or constant of version 2 changed. The numbers of all statements, equations and sections of version 2 are unchanged; the references from [12] on are shifted by one.
+
+1. **New Section 8**, "Finite subfamilies: a solution with two elements": Proposition 8.1, Remark 8.2, equations (8.1)–(8.4). It stands before the Acknowledgments.
+2. After Corollary 5, one new paragraph: "Nothing is lost if one allows two elements of X: …".
+3. Section 1.4, last paragraph: "and Section 8 in version 2.1.) Proposition 8.1 is also new as far as we know; its proof is an elementary construction with blocks and gaps."
+4. Section 1.6 (1), one sentence at the end: "For the second question Proposition 8.1 shows that two elements of X are always enough; the question is whether one can do with one."
+5. New reference [12] (V. Kadets, 2004).
+6. Version line: "Version 2.1, 29 December 2026".
+7. Abstract. New sentence before the last one: "If all finite problems have solutions of bounded norm, there are F, F′ ∈ X with max(|x_j(F)|,|x_j(F′)|) ≥ a_j for all j." To make room for it (limit 1920 characters, now 1911):
+   - "Let X be a Banach space, and let {x_j} be a finite or countable family of functionals on X with" → "Let {x_j} be a finite or countable family of functionals on a Banach space X with"
+   - "One can even achieve" → "One can achieve"; "for all square-summable families" → "for square-summable families"; "So for m functionals" → "For m functionals"
+   - "questions of Ball on spaces of cotype 2 and of Nazarov on finite subfamilies have positive answers up to a power of a logarithm" → "questions of Ball on cotype 2 and of Nazarov on finite subfamilies have positive answers up to such a factor"
+   - "with a small ε" → "with small ε"
+   - "For real scalars the inequality Σ_j|x_j(f)|² ≤ ‖f‖² cannot be omitted" → "For real scalars the first inequality cannot be omitted"
+   - "a bounded martingale in the dual space with a large quadratic variation" → "a bounded martingale with a large quadratic variation"
+   - "The conjecture itself remains open" → "The conjecture remains open"
+
+The new parts have not been read by the paper auditors.
+
 ## Version 2, final version (22 December 2026, 10:26 PT)
 
 Two paper audits of draft 1 (`main.tex` md5 `b9d562d57d2db19f1e43739943978545`), both ACCEPT WITH FIXES (FATAL 0, MAJOR 0; MINOR 3 and 3): `AUDIT_paper_1_v2.md` (A1), `AUDIT_paper_2_v2.md` (A2). All fixes are applied. No statement, no proof, no constant and no number has changed. 17 pages, 18 references.

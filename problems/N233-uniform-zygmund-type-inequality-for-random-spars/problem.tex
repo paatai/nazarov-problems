@@ -42,9 +42,11 @@ confidence level, large sets, every fixed set and dilates of unions of up to abo
 fixed set uniformly and at a polynomial rate without Bourgain's theorem, polynomial-size deterministic families, and at every confidence level all
 bounded-rank Bohr-type sets, which settles the paper's open test family of rank-2 boxes; third pass: for polynomials with few terms (at most
 $s_n$ terms, where $s_n\to\infty$ slowly) the question is equivalent, except for one value of $p$, to a deterministic small-ball estimate for
-polynomials on tori, and for polynomials with few terms the inequality holds for all $E$ with $\mu(E)>1-1/k$, $k=\lfloor1/(1-p)\rfloor+1$; general
-(adaptive) sets remain open; paper final, version~2
-with the second pass (passed two independent paper audits) --- see the section
+polynomials on tori, and for polynomials with few terms the inequality holds for all $E$ with $\mu(E)>1-1/k$, $k=\lfloor1/(1-p)\rfloor+1$; fourth pass
+(29~December 2026): this small-ball estimate is true, and for every $p<1$ and every $B$, with probability tending to $1$, the inequality of the question holds for
+\emph{all} sets $E$ of positive measure and all polynomials with at most $B\log n$ terms; for polynomials with more terms and general
+(adaptive) sets the question remains open; paper final, version~2
+with the second pass (passed two independent paper audits); paper with the fourth pass: draft --- see the section
 \emph{Our progress} below.
 
 \section{Statement}
@@ -152,18 +154,48 @@ in $A_n$ and at most $(\log n)^{1/3}$ terms, and all $E$ of positive measure.
 \item[--] If $p>1-\beta^*$, the question has a negative answer: for every $F$ and every $s_n\to\infty$, with probability tending to $1$ the inequality
 fails for some $P$ with spectrum in $A_n$ and at most $s_n$ terms, and some $E$.
 \end{itemize}
+(Since 29~December 2026 we know that $(D_\beta)$ holds for every $\beta>0$, see (x). So $\beta^*=0$, the first alternative holds for every $p<1$, and the second one does not occur.)
 So for polynomials with few terms the question is equivalent, except for the one value $p=1-\beta^*$, to a deterministic small-ball estimate for
 polynomials on tori. In particular, a positive answer to the question for one $p\in(\frac12,1)$ would imply $(D_{1/2})$, a small-ball estimate that is
 uniform over all Laurent polynomials whose exponents form a union of two linearly independent sets; a positive answer to problem N132 for two spectra
 with $R\le1$ would also imply $(D_{1/2})$. \emph{Unconditionally:} with probability tending to $1$, all $P$ with spectrum in $A_n$ and at most
 $c(p)(\log n/\log\log n)^{1/2}$ terms satisfy $\int_{\mathbb T}|P|^2\le M(p,\mu(E))\int_E|P|^2$ for all $E$ with $\mu(E)>1-\frac1k$,
 $k=\lfloor1/(1-p)\rfloor+1$. (For all polynomials this was known only when $\mu(E)$ is close to $1$, see (v).)
+\item[(x)] \emph{All sets $E$, polynomials with at most $B\log n$ terms} (fourth pass).
+
+(a) $(D_\beta)$ holds for every $\beta\in(0,1]$. More precisely, there is a function $F_\beta\colon(0,1]\to[1,\infty)$ with
+\[
+\int_{\mathbb T^t}|Q|^2\,d\mu\le F_\beta(\mu(E))\int_E|Q|^2\,d\mu
+\]
+for all $t\in\N$, all measurable $E\subset\mathbb T^t$ with $\mu(E)>0$, all finite $M\subset\Z^t$ with $\operatorname{rank}Y\ge\beta\,\#Y$ for every $Y\subset M$, and all
+$Q(y)=\sum_{v\in M}c_ve^{2\pi i\langle v,y\rangle}$.
+
+(b) For all $p<1$ and $B\ge1$ there is a function $F_{p,B}\colon(0,1]\to[1,\infty)$ such that with probability $1-O(1/n)$
+\[
+\int_{\mathbb T}|P|^2\,d\mu\le F_{p,B}(\mu(E))\int_E|P|^2\,d\mu
+\]
+for all measurable $E\subset\mathbb T$ with $\mu(E)>0$ and all $P$ with spectrum in $A_n$ and at most $B\log n$ terms.
+
+The functions $F_\beta$ and $F_{p,B}$ are not explicit.
 \end{itemize}
 
-\noindent\emph{Open:} the question itself, for general sets $E$, which may be chosen after $A_n$. By (i) and (iii) it remains to treat
+\noindent\emph{Proof of (x).} Both parts follow from the uniform Zygmund theorem for Sidon sets (Theorem~1.1 of the paper \emph{A uniform Zygmund theorem for Sidon sets}, see item (xiii) of problem N132): if
+$\Lambda$ is a union of $k$ sets of characters of a compact connected abelian group whose Sidon constants are at most $S$, then $C(E,\Lambda)\le F_{S,k}(\mu(E))$ for all $E$ of positive measure. (a) Let
+$k=\lceil1/\beta\rceil$. By Horn's theorem \cite{Horn}, $M$ is a union of $k$ linearly independent sets. The characters of $\mathbb T^t$ that belong to a linearly independent set take arbitrary values of modulus $1$ independently
+of each other, so the Sidon constant of such a set is $1$. (b) A set is quasi-independent if it has no nontrivial relation $\sum\varepsilon_yy=0$ with $\varepsilon_y\in\{-1,0,1\}$. Let
+$\alpha=\frac{1-p}{2(1+B\log3)}$. Suppose that $X\subset A_n$ has $\sigma\le B\log n$ elements and that the largest quasi-independent $Y\subset X$ has $b\le\alpha\sigma$ elements. Then every $x\in X\setminus Y$ is one of
+the at most $3^b$ sums $\sum_{y\in Y}\varepsilon_yy$. So for given $b$ and $\sigma$ there are at most $n^b3^{b\sigma}\le n^{\alpha\sigma(1+B\log3)}=n^{(1-p)\sigma/2}$ such sets, and each one is contained in $A_n$ with
+probability at most $n^{-(1-p)\sigma}$. As $b\ge1$, we have $\sigma\ge1/\alpha$, and the sum of $n^{-(1-p)\sigma/2}\le n^{-1-B\log3}$ over all $b$ and $\sigma$ is $O(1/n)$. So with probability $1-O(1/n)$ every nonempty $X\subset A_n$
+with at most $B\log n$ elements contains a quasi-independent set with more than $\alpha\#X$ elements. By a theorem of Pisier \cite{Pis}, see \cite[Section~2]{Bou85}, the Sidon constants of all these $X$ are then bounded by a
+number that depends only on $\alpha$. \hfill$\square$
+
+\noindent\emph{State of the checks for (x):} (a), and with (ix) also (b) for polynomials with at most $(\log n)^{1/3}$ terms, passed a hostile audit and a blind reconstruction. The proof of (b) for $B\log n$ terms was found by the
+hostile auditor and was checked line by line by one more reader; the paper audit is pending.
+
+\noindent\emph{Open:} the question itself, for general sets $E$, which may be chosen after $A_n$, and polynomials with more than $B\log n$ terms. By (i) and (iii) it remains to treat
 unions of more than about $n^{1-p-\varepsilon}$ and at most $n-1$ arcs that are not dilates of unions of fewer arcs (at a fixed confidence
-level, by (vi), unions of more than about $n^{2(1-p)-\varepsilon}$ arcs). For polynomials with few terms the answer depends, except for one value of
-$p$, only on the number $\beta^*\in[0,\frac12]$ in (ix), which is not known; $(D_\beta)$ is open for every $\beta\le\frac12$.
+level, by (vi), unions of more than about $n^{2(1-p)-\varepsilon}$ arcs). The number $\log n$ in (x) is a natural limit of the method, because a subset of $\{1,\dots,n\}$ with Sidon constant at most $S$ has at most
+$C_S\log n$ elements.
 \end{quote}
 Mechanism: for a fixed spectrum in $\{1,\dots,n\}$ the worst set of given measure is a sublevel set of $|P|^2$, a trigonometric polynomial
 of degree at most $n-1$, which gives (i). A progression $a+d\{0,\dots,\ell-1\}$ in $A_n$ carries the polynomial $e^{iat}(e^{idt}-1)^{\ell-1}$,
@@ -185,9 +217,11 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 Audit records: \texttt{targets/random-sparse-zygmund/AUDIT.md} (first and second pass),\\
-\texttt{targets/random-spectra-small-ball/AUDIT.md} for (ix).\\
+\texttt{targets/random-spectra-small-ball/AUDIT.md} for (ix),\\
+\texttt{targets/sidon-spectra-uniform/AUDIT.md} for (x).\\
 Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about polynomials with random sparse spectrum}
-(\texttt{paper/random-sparse-zygmund/main.pdf}, 26~pp., version~2.1 with the second pass, items (vii), (viii); paper final, passed two independent paper audits).
+(\texttt{paper/random-sparse-zygmund/main.pdf}, 26~pp., version~2.1 with the second pass, items (vii), (viii); paper final, passed two independent paper audits).\\
+Paper with item (x): Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets} (\texttt{paper/sidon-spectra-uniform/main.pdf}, 16~pp.; draft, paper audit pending).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
@@ -205,6 +239,10 @@ arXiv:math/0212129 (2002).
 failure bounds}, arXiv:2609.12566v1 (11 September 2026).
 \bibitem{Bou} J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math.\ \textbf{162}
 (1989), 227--245; DOI~10.1007/BF02392838.
+\bibitem{Bou85} J.~Bourgain, \emph{Sidon sets and Riesz products}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{35} (1985), no.~1, 137--148;
+DOI~10.5802/aif.1003.
+\bibitem{Pis} G.~Pisier, \emph{Arithmetic characterizations of Sidon sets}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{8} (1983), no.~1, 87--89;
+DOI~10.1090/S0273-0979-1983-15092-9.
 \bibitem{RSZ} J.~Ru\'e, C.~Spiegel, A.~Zumalac\'arregui, \emph{Threshold functions and Poisson convergence for systems of equations in random sets},
 Math.\ Z.\ \textbf{288} (2018), no.~1--2, 333--360, DOI~10.1007/s00209-017-1891-2, arXiv:1212.5496.
 \bibitem{Horn} A.~Horn, \emph{A characterization of unions of linearly independent sets}, J.\ London Math.\ Soc.\ \textbf{30} (1955), 494--496,

@@ -33,7 +33,8 @@
 log-integrability (c)$_p$ (defined below) does not imply that $\Lambda$ is a $\Lambda(p-\varepsilon)$-set if $\varepsilon$ is small ($\varepsilon<p-4$); the other implication, from
 $\Lambda(p)$-sets to log-integrability, is open for every pair of exponents, and it is open whether (c)$_p$ implies the $\Lambda(q)$ property for some $2<q\le4$, $q<p$.
 The counterexample is one $\Lambda(4)$-set that satisfies (c)$_p$ for every $p>2$ and is not a $\Lambda(q)$-set for any $q>4$. In the open implication the loss of
-$\varepsilon$ cannot be avoided (see the section \emph{Our progress} below).
+$\varepsilon$ cannot be avoided. For sets $\Lambda$ with a bounded Sidon constant there is a uniform bound for $C(E,\Lambda)$ in terms of $\mu(E)$ (29~December 2026), but without a rate, so that
+it does not decide any of the open implications (see the section \emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -93,7 +94,7 @@ The source prints one conjecture that consists of two implications. If one of th
 one. The author himself treats the two implications as separate unknowns (last sentence of the quotation). For $p\le4$ neither of them is decided.
 
 Further results: a finite form of both directions (1), the link with the $\Lambda(2)$-set problem (2), necessary conditions for (c)$_p$ (3), general orthonormal
-systems (4), a test family for exponents at most $4$ (5), and the necessity of the loss of $\varepsilon$ in direction (i) (7).
+systems (4), a test family for exponents at most $4$ (5), the necessity of the loss of $\varepsilon$ in direction (i) (7), and a uniform estimate without a rate for Sidon sets (8).
 
 \begin{quote}
 \textbf{Notation.} Let $\lambda_p(\Lambda)$ be the best constant in $\|f\|_p\le\lambda\|f\|_2$, $\mathrm{spec}\,f\subset\Lambda$. So (b)$_p$ means
@@ -104,8 +105,9 @@ $\{a+\sum_{i\le k}\varepsilon_id_i:\varepsilon\in\{0,1\}^k\}$ with nonzero $d_i$
 $\sup\{K_q(F):F\subset\Z\text{ finite},\ \lambda_p(F)\le C\}<\infty$ for every $C<\infty$. The implication (c)$_p\Rightarrow{}$(b)$_q$ holds for every
 $\Lambda\subset\Z$ if and only if $\sup\{\lambda_q(F):F\subset\Z\text{ finite},\ K_p(F)\le C\}<\infty$ for every $C<\infty$.
 \item[(2)] \emph{Direction (ii) and the $\Lambda(2)$-set problem.} If $K_p(\Lambda)<\infty$ for some $p>2$, then $\Lambda$ is a $\Lambda(2)$-set:
-$\|f\|_2\le C\|f\|_1$ for $\mathrm{spec}\,f\subset\Lambda$, where $C$ depends only on $p$ and $K_p(\Lambda)$. It is an open problem \cite{Ast} whether every
-$\Lambda(2)$-set is a $\Lambda(q)$-set for some $q>2$ (we found no solution up to December 2026). If a set with (c)$_p$ is not a $\Lambda(q)$-set for any
+$\|f\|_2\le C\|f\|_1$ for $\mathrm{spec}\,f\subset\Lambda$, where $C$ depends only on $p$ and $K_p(\Lambda)$. It is a problem in the literature \cite{Ast} whether every
+$\Lambda(2)$-set is a $\Lambda(q)$-set for some $q>2$. (A preprint of Lewko \cite{Lew} of 28~December 2026, unrefereed, announces a $\Lambda(2)$-set that is not a $\Lambda(q)$-set for any $q>2$. We have read
+only the abstract. If this is correct, the answer is no; whether such a set can satisfy (c)$_p$ is another question.) If a set with (c)$_p$ is not a $\Lambda(q)$-set for any
 $q>2$, then the answer is no. If the answer is yes, then for all $p>2$ and $C$ there are $q>2$ and $C'$ such that $K_p(\Lambda)\le C$ implies
 $\lambda_q(\Lambda)\le C'$.
 \item[(3)] \emph{Necessary conditions for \textup{(c)}$_p$, $p>2$.} Every finite arithmetic progression $P$ satisfies
@@ -148,6 +150,15 @@ $f\in C^\infty(\mathbb T)$, $f\not\equiv0$, $\mathrm{spec}\,f\subset\Lambda$, wi
 \]
 So (b)$_p$ does not imply (c)$_p$ for any $p>2$; even the integral of a single function can be infinite. For $p=4$ one can take a set $\Lambda$ with pairwise
 distinct differences, see N128.
+\item[(8)] \emph{Sidon sets: a uniform estimate without a rate.} The \emph{Sidon constant} of $\Lambda$ is the least $S$ with $\sum_n|\hat f(n)|\le S\|f\|_\infty$ for all trigonometric
+polynomials $f$ with $\mathrm{spec}\,f\subset\Lambda$. For every $S$ there is a function $\omega_S$ with $\omega_S(\eta)\to0$ as $\eta\to0$ such that
+\[
+\mu\{|f|\le\eta\}\le\omega_S(\eta)\qquad(0<\eta<1)
+\]
+for all $\Lambda\subset\Z$ with Sidon constant at most $S$ and all $f$ with $\mathrm{spec}\,f\subset\Lambda$ and $\|f\|_2=1$. Equivalently, $C(E,\Lambda)$ is bounded by a function of $S$ and
+$\mu(E)$ for all $E$ with $\mu(E)>0$. More generally, such a bound holds if $\lambda_q(\Lambda)=O(q)$ for even integers $q\to\infty$ and $\Lambda$ is a finite union of Zygmund spectra. A Sidon set is a $\Lambda(p)$-set for
+every $p$, with $\lambda_p(\Lambda)\le S\sqrt p$ \cite[Theorem~3.1]{Rud}. So the conjecture predicts that $K_q(\Lambda)<\infty$ for all $q$. The function $\omega_S$ is not explicit, and so (8) does not show
+this for any $q>2$. It answers the question of a bound in terms of $\mu(E)$, which Mikheev's theorem leaves open, for this class of sets.
 \end{itemize}
 \end{quote}
 \emph{Proof in brief.} (1) We glue finite sets $F_j$ to $\Lambda=\bigcup_j(m_j+n_jF_j)$, where $n_1,m_1,n_2,m_2,\dots$ grow very fast. We replace the blocks of $f$ by
@@ -206,6 +217,9 @@ For a general $p>2$ the set $F$ is replaced by a set $\{Qk+r_k:k\text{ odd},\ |k
 $\Lambda(p)$-constant that is bounded in terms of $p$. By Bourgain's theorem on random sets \cite{Bou}, in the form of Talagrand \cite[(2.7)]{Tal}, a suitable random
 choice of the $r_k$ has this property.
 
+(8) This is a case of item (xiii) on the sheet of N132, where an outline of the proof is given: a bound for the dimension of spaces of functions that vanish on a set which can be approximated by trigonometric polynomials,
+compactness, small shifts, and the fact that $|f|$ has exponential moments.
+
 \emph{Credit.} The first statement of (2), without the dependence of $C$, also follows from Fournier's characterization of $\Lambda(2)$-sets quoted in Section~\ref{sec:prev}, because (c)$_p$ gives $C(E,\Lambda)<\infty$ for every $E$ of positive measure. The bound for progressions is known in substance: (c)$_p$ implies condition (c) of Mandelbrojt's theorem with $\alpha=2/p$, and dilations pass from
 intervals to progressions. Mikheev (\cite{Mik} for $p=2$, \cite{Mih} for $p>0$) and Hare \cite[Theorem~1.2]{Hare} proved that a $\Lambda(p)$-set contains no
 Hilbert cube with $2^k$ distinct elements when $k$ is large. For each $p>8/3$ Hare also found a random set that contains no large cube and is not a
@@ -219,7 +233,8 @@ orthonormal systems. Away from the endpoint, theorems of this type are due to Bo
 As to item (7): if $\Lambda$ satisfies only condition (a) of Mandelbrojt's theorem with $\alpha=2/p$, then (c)$_p$ can fail for every $p>2$; this follows from a construction of Levin and Livshits \cite[\S1]{LL}.
 Gluing is a standard device for $\Lambda(p)$-sets. The rest is new as far as we can tell.
 
-\emph{Still open:} (b)$_p\Rightarrow{}$(c)$_q$ for every pair $2<q<p$; (c)$_p\Rightarrow{}$(b)$_q$ for every pair $2<q<p$ with $q\le4$; whether (c)$_p$ for
+\emph{Still open:} (b)$_p\Rightarrow{}$(c)$_q$ for every pair $2<q<p$; in particular, we do not know whether every Sidon set $\Lambda$ satisfies $K_q(\Lambda)<\infty$ for some $q>2$ (for $R(\Lambda)<\infty$ this is true for
+$q<3$, by \cite{N93}); (c)$_p\Rightarrow{}$(b)$_q$ for every pair $2<q<p$ with $q\le4$; whether (c)$_p$ for
 some $p>2$ implies the $\Lambda(q)$ property for some $q>2$. The method of (6) would give, for a given $q\in(2,4]$, a set that satisfies (c)$_p$ for every $p>2$
 and is not a $\Lambda(q)$-set, if for some $q_0\in(2,q)$ the estimate in (6b) held in the form $\P(|f|\le\varepsilon)\le A\varepsilon^{\gamma}$ with
 $A,\gamma>0$ that depend only on $n$, $\kappa$ and $\lambda_{q_0}(F)$; the finite sets would then come from Bourgain's theorem \cite{Bou}. We do not know whether such an
@@ -230,7 +245,10 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 Audit records: \texttt{targets/lambda-p-log-integrability/AUDIT.md} for (1)--(5),\\
 \texttt{targets/lambda-p-direction-two/AUDIT.md} for (6),\\
-\texttt{targets/havin-log-integrability/AUDIT.md} for (7)
+\texttt{targets/havin-log-integrability/AUDIT.md} for (7),\\
+\texttt{targets/sidon-spectra-uniform/AUDIT.md} for (8).
+
+\noindent Paper with item (8): Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets} (\texttt{paper/sidon-spectra-uniform/main.pdf}, 16~pp.; draft, paper audit pending), Theorems~1.1 and~1.2(a).
 
 \begin{thebibliography}{99}
 \bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
@@ -252,6 +270,7 @@ Audit records: \texttt{targets/lambda-p-log-integrability/AUDIT.md} for (1)--(5)
 \bibitem{Tal} M.~Talagrand, \emph{Sections of smooth convex bodies via majorizing measures}, Acta Math.\ \textbf{175} (1995), no.~2, 273--300.
 \bibitem{GZ} E.~Gin\'e, J.~Zinn, \emph{Some limit theorems for empirical processes}, Ann.\ Probab.\ \textbf{12} (1984), no.~4, 929--989.
 \bibitem{DJR} C.~Demeter, H.~Jung, D.~Ryou, \emph{Maximal $\Lambda(p)$-subsets of manifolds}, Mathematika \textbf{71} (2025), no.~3, Paper No.~e70026; arXiv:2411.04248.
+\bibitem{Lew} M.~Lewko, \emph{On the $\Lambda(2)$ problem}, Hexagon preprint 2612.10057v1 (28~December 2026, unrefereed), \url{https://hexagonmath.org/2612.10057}.
 \bibitem{BouSq} J.~Bourgain, \emph{On $\Lambda(p)$-subsets of squares}, Israel J.\ Math.\ \textbf{67} (1989), no.~3, 291--311.
 \end{thebibliography}
 \end{document}

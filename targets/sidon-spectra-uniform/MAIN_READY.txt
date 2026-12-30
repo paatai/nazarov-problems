@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+
+READY for checks, Tue 29 Dec 11:43 PT. Text: constructor_A.md md5 e1336b58edd164d869075b03a0eebc67; statements: blind_statements_A.md md5 63857fa1843f7e02ee0c4b9e263b6c81.

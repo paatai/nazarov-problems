@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions to `main.tex` in response to `AUDIT_paper_1.md` and `AUDIT_paper_2.md`
 
 Both audits returned **PASS WITH MINOR REVISIONS**. Every requested revision has been applied. Some optional suggestions were also adopted; see Part B.
@@ -139,3 +141,24 @@ md5: `main.tex` 3d1a3ef06ba27a691d44846d00846462, `main.pdf` a7640c79e4fcde6bf1a
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 56f6967314415e0801a51b4b38c6c185, `main.pdf` 82d4e2368dc09b1df7b0a095be823ac5. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 7 pages.
+
+## Version 2.0 (15:42 PT, 29 December 2026): the exponent 8 log 2 for two arbitrary sets
+
+Previous version: `main.tex` md5 `56f6967314415e0801a51b4b38c6c185`, `main.pdf` md5 `82d4e2368dc09b1df7b0a095be823ac5`. New: `main.tex` md5 `7e66beeb0cea82d342af5e05151f3e7d`, 10 pages (before: 7), 19 references (before: 16). Source: target `targets/sidon-spectra-uniform`, Part B. No theorem, proof or number of version 1.2 changed.
+
+1. **New Section 6** before the Acknowledgments: Theorem 6.1, Corollary 6.2, Theorem 6.3, Remark 6.4, Corollary 6.5, equations (6.1)–(6.4). New environment "Corollary" in the preamble (same counter).
+2. Version line.
+   - Old: `\date{Version 1.2, 22 December 2026}`
+   - New: `\date{Version 2.0, 29 December 2026}`
+3. Abstract, last sentence.
+   - Old: "For two general sets the optimal exponent remains open."
+   - New: "For two arbitrary sets of finite measure we show that C(E,Σ) ≤ A_δ e^((8 log 2+δ)|E||Σ|) for every δ > 0, by means of a theorem of Akhtari and Vaaler on Mahler measures. So the optimal exponent for two general sets lies between π and 8 log 2 = 5.545…; its value remains open."
+4. Introduction, last paragraph, after "For two general sets of finite measure the optimal exponent is open (Section 5).": three new sentences on Theorem 6.3 and its proof.
+5. Section 5, paragraph after Conjecture 5.1.
+   - Old: "For general sets we are not aware of an exponent better than Nazarov's w < 10.6."
+   - New: "For general sets the best exponent that we know is 8 log 2 = 5.545… (Theorem 6.3, added in version 2.0); before, we were not aware of an exponent better than Nazarov's w < 10.6."
+   - Old: "with arbitrary integer frequencies [Na, Theorem 1.4], which costs a larger exponent"
+   - New: "with arbitrary integer frequencies, such as [Na, Theorem 1.4] or Corollary 6.2 below, which costs a larger exponent"
+6. New references: [AV], [DoS], [Na2].
+
+The new parts have not been read by the paper auditors.

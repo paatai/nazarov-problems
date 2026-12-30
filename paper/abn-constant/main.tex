@@ -7,6 +7,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -32,13 +33,13 @@
 
 \title[The exponent in the Amrein--Berthier--Nazarov inequality]{On the exponent in the Amrein--Berthier--Nazarov uncertainty inequality}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.2, 22 December 2026}
+\date{Version 2.0, 29 December 2026}
 
 \subjclass[2020]{Primary 42A38; Secondary 41A17, 42A05, 33E10}
 \keywords{Uncertainty principle, annihilating pairs, Amrein--Berthier theorem, Remez inequality, prolate spheroidal wave functions}
 
 \begin{abstract}
-For measurable sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant in $\|f\|_2^2\le C\bigl(\int_{\R\setminus E}|f|^2+\int_{\R\setminus\Sigma}|\hat f|^2\bigr)$. Nazarov proved that $C(E,\Sigma)\le Ae^{A|E||\Sigma|}$ and remarked that his method gives an exponent $w<10.6$, far from the conjectured inequality $C\le A_\delta e^{(\frac\pi2+\delta)|E||\Sigma|}$ for every $\delta>0$. We record that this inequality fails already for two intervals, for which the optimal exponent is $\pi$; this follows from the classical asymptotics of the first prolate spheroidal eigenvalue and is essentially contained in a paper of Reznikov. We then observe that if one of the two sets is an interval and the other is an arbitrary set of finite measure, then $C(E,\Sigma)\le(\frac{2\pi}{\eta}+\frac32)\,e^{(\pi+\eta)|E||\Sigma|}$ for every $\eta>0$. Thus the inequality with $\pi$ in place of $\frac\pi2$ holds in this case, and $\pi$ is sharp. The proof is a short consequence of the sharp Remez inequality for trigonometric polynomials due to Tikhonov and Yuditskii. A recent unrefereed preprint of Abreu and Speckbacher, if correct, implies the bound $C(E,\Sigma)\le2e^{\pi|E||\Sigma|}+\frac32$ in this case (sharper than ours when $|E||\Sigma|\ge1/(e\pi)$); our proof does not depend on it. For two general sets the optimal exponent remains open.
+For measurable sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant in $\|f\|_2^2\le C\bigl(\int_{\R\setminus E}|f|^2+\int_{\R\setminus\Sigma}|\hat f|^2\bigr)$. Nazarov proved that $C(E,\Sigma)\le Ae^{A|E||\Sigma|}$ and remarked that his method gives an exponent $w<10.6$, far from the conjectured inequality $C\le A_\delta e^{(\frac\pi2+\delta)|E||\Sigma|}$ for every $\delta>0$. We record that this inequality fails already for two intervals, for which the optimal exponent is $\pi$; this follows from the classical asymptotics of the first prolate spheroidal eigenvalue and is essentially contained in a paper of Reznikov. We then observe that if one of the two sets is an interval and the other is an arbitrary set of finite measure, then $C(E,\Sigma)\le(\frac{2\pi}{\eta}+\frac32)\,e^{(\pi+\eta)|E||\Sigma|}$ for every $\eta>0$. Thus the inequality with $\pi$ in place of $\frac\pi2$ holds in this case, and $\pi$ is sharp. The proof is a short consequence of the sharp Remez inequality for trigonometric polynomials due to Tikhonov and Yuditskii. A recent unrefereed preprint of Abreu and Speckbacher, if correct, implies the bound $C(E,\Sigma)\le2e^{\pi|E||\Sigma|}+\frac32$ in this case (sharper than ours when $|E||\Sigma|\ge1/(e\pi)$); our proof does not depend on it. For two arbitrary sets of finite measure we show that $C(E,\Sigma)\le A_\delta e^{(8\log2+\delta)|E||\Sigma|}$ for every $\delta>0$, by means of a theorem of Akhtari and Vaaler on Mahler measures. So the optimal exponent for two general sets lies between $\pi$ and $8\log2=5.545\ldots$; its value remains open.
 \end{abstract}
 
 \maketitle\enlargethispage{\baselineskip}
@@ -93,7 +94,7 @@ C(E,\Sigma)\le\Bigl(\frac{2\pi}\eta+\frac32\Bigr)e^{(\pi+\eta)T}\qquad\text{and}
 By Proposition~\ref{prop:intervals}, the exponent $\pi$ cannot be lowered, even for two intervals.
 \end{theorem}
 
-The other set in Theorem~\ref{thm:main} is arbitrary; for instance, it may be unbounded with infinitely many components. The proof (Section~\ref{sec:main}) combines Nazarov's angle formulas with a sharp Remez-type inequality for Fourier transforms of functions supported on an interval (Lemma~\ref{lem:remez}). We obtain this inequality from the sharp Remez inequality for trigonometric polynomials of Tikhonov and Yuditskii \cite[Theorem~1.1]{TY} by a limiting argument. We have not found Theorem~\ref{thm:main} in the literature. However, once \cite{TY} is available it is a short consequence, and we present it as such. A recent unrefereed preprint of Abreu and Speckbacher \cite{AS}, if correct, implies a stronger result for the same pairs of sets, namely $C(E,\Sigma)\le C(I,J)\le2e^{\pi T}+\frac32$, where $I$ and $J$ are intervals with $|I|=|E|$ and $|J|=|\Sigma|$ (Remark~\ref{rem:AS}). Our proof of Theorem~\ref{thm:main} is unconditional and does not depend on \cite{AS}. In Remark~\ref{rem:second} we indicate a second proof: Nazarov's own argument, run with \cite[Theorem~1.2]{TY} in place of his Turán lemma \cite[Theorem~1.4]{Na}. For two general sets of finite measure the optimal exponent is open (Section~\ref{sec:open}).
+The other set in Theorem~\ref{thm:main} is arbitrary; for instance, it may be unbounded with infinitely many components. The proof (Section~\ref{sec:main}) combines Nazarov's angle formulas with a sharp Remez-type inequality for Fourier transforms of functions supported on an interval (Lemma~\ref{lem:remez}). We obtain this inequality from the sharp Remez inequality for trigonometric polynomials of Tikhonov and Yuditskii \cite[Theorem~1.1]{TY} by a limiting argument. We have not found Theorem~\ref{thm:main} in the literature. However, once \cite{TY} is available it is a short consequence, and we present it as such. A recent unrefereed preprint of Abreu and Speckbacher \cite{AS}, if correct, implies a stronger result for the same pairs of sets, namely $C(E,\Sigma)\le C(I,J)\le2e^{\pi T}+\frac32$, where $I$ and $J$ are intervals with $|I|=|E|$ and $|J|=|\Sigma|$ (Remark~\ref{rem:AS}). Our proof of Theorem~\ref{thm:main} is unconditional and does not depend on \cite{AS}. In Remark~\ref{rem:second} we indicate a second proof: Nazarov's own argument, run with \cite[Theorem~1.2]{TY} in place of his Turán lemma \cite[Theorem~1.4]{Na}. For two general sets of finite measure the optimal exponent is open (Section~\ref{sec:open}). In Section~\ref{sec:general}, which was added in version~2.0, we show that it is at most $8\log2=5.545\ldots$: for every $\delta>0$ there is $A_\delta$ with $C(E,\Sigma)\le A_\delta e^{(8\log2+\delta)|E||\Sigma|}$ for all $E$ and $\Sigma$ of finite measure (Theorem~\ref{thm:general}). The proof is Nazarov's, with a bound for the coefficients of sparse polynomials by Akhtari and Vaaler \cite{AV} in place of his Tur\'an lemma. We have not found this observation in the literature.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -265,7 +266,7 @@ whenever one of the two sets is an interval, where $I$ and $J$ are intervals wit
 For every $\delta>0$ there is $A_\delta<\infty$ such that $C(E,\Sigma)\le A_\delta\,e^{(\pi+\delta)|E||\Sigma|}$ for all measurable sets $E,\Sigma\subset\R$ of finite measure.
 \end{conjecture}
 
-By Proposition~\ref{prop:intervals} the exponent would be optimal, and by Theorem~\ref{thm:main} the conjecture holds if one of the sets is an interval. We do not know whether it holds when both sets are unions of two intervals. (Added in version~1.2: for a given $\delta$ the bound holds if one of the sets is a union of two intervals whose distance is large compared with their lengths, and the other set is arbitrary \cite{N131}.) For general sets we are not aware of an exponent better than Nazarov's $w<10.6$. In the proof sketched in Remark~\ref{rem:second}, the interval structure of $\Sigma$ is used only to make the sampled frequencies a block of consecutive integers. For general $\Sigma$ this fails, and one needs instead an estimate of Turán type for trigonometric polynomials with arbitrary integer frequencies \cite[Theorem~1.4]{Na}, which costs a larger exponent.
+By Proposition~\ref{prop:intervals} the exponent would be optimal, and by Theorem~\ref{thm:main} the conjecture holds if one of the sets is an interval. We do not know whether it holds when both sets are unions of two intervals. (Added in version~1.2: for a given $\delta$ the bound holds if one of the sets is a union of two intervals whose distance is large compared with their lengths, and the other set is arbitrary \cite{N131}.) For general sets the best exponent that we know is $8\log2=5.545\ldots$ (Theorem~\ref{thm:general}, added in version~2.0); before, we were not aware of an exponent better than Nazarov's $w<10.6$. In the proof sketched in Remark~\ref{rem:second}, the interval structure of $\Sigma$ is used only to make the sampled frequencies a block of consecutive integers. For general $\Sigma$ this fails, and one needs instead an estimate of Turán type for trigonometric polynomials with arbitrary integer frequencies, such as \cite[Theorem~1.4]{Na} or Corollary~\ref{cor:turan} below, which costs a larger exponent.
 
 \begin{remark}[rearrangements]
 For $\varphi\in L^2(\R^d)$ let $|\varphi|^*$ be the symmetric decreasing rearrangement of $|\varphi|$, and for a set $S$ of finite measure let $S^*$ be the centered ball with $|S^*|=|S|$. Jaming \cite[Conjecture~5.3]{Ja} conjectured that there is a constant $\kappa_d$ such that
@@ -277,6 +278,121 @@ for all sets $S,\Sigma\subset\R^d$ of finite positive measure and all $\varphi\i
 Is $\gamma(E,\Sigma)\le\gamma(I,J)$ for all sets $E,\Sigma\subset\R$ of finite measure, where $I$ and $J$ are intervals with $|I|=|E|$ and $|J|=|\Sigma|$? A positive answer would give $C(E,\Sigma)\le C(I,J)\le2e^{\pi T}+\frac32$, and hence Conjecture~\ref{conj}. This is a two-set version of Conjecture~1 of Donoho and Stark \cite[p.~921]{DS1}, in which one of the sets is an interval; that case is announced in \cite{AS} (see Remark~\ref{rem:AS}).
 \end{question}
 
+\section{Two general sets: the exponent is at most \texorpdfstring{$8\log2$}{8 log 2}}\label{sec:general}
+
+This section was added in version~2.0. For two general sets Nazarov's method gives the exponent $w<10.6$. We lower this number to $8\log2=5.545\ldots$ by replacing in his proof the Tur\'an lemma \cite[Theorem~1.4]{Na} by a consequence of a theorem on Mahler measures. Let $|\cdot|$ denote also the normalized Lebesgue measure on $\R/\Z$, and let
+\[
+M(f)=\exp\int_0^1\log|f(t)|\dd t .
+\]
+
+\begin{theorem}[{Akhtari--Vaaler \cite[Theorem~1.1 and Corollary~1.1]{AV}}]\label{thm:AV}
+Let $f(t)=\sum_{n=0}^Nc_ne^{2\pi im_nt}$ be a trigonometric polynomial that is not identically zero, with complex $c_n$ and integers $m_0<m_1<\dots<m_N$. Then
+\[
+|c_n|\le\binom Nn\,M(f)\qquad(0\le n\le N).
+\]
+\end{theorem}
+
+Some of the $c_n$ may be zero. For $m_n=n$ this is a classical inequality of Mahler. For sparse polynomials an estimate of this type, with a worse constant, was proved before by Dobrowolski and Smyth \cite{DoS}. The proof in \cite{AV} is short: one applies Mahler's inequality $M(P')\le\deg P\cdot M(P)$ to the polynomial and to the reversed polynomial and uses induction on $N$ and Pascal's rule.
+
+\begin{corollary}\label{cor:turan}
+Let $f$ be as in Theorem~\textup{\ref{thm:AV}}, and let $F\subset\R/\Z$ be a measurable set with $m=|F|>0$. Then
+\begin{equation}\label{eq:turan}
+\sum_{n=0}^N|c_n|\le2^{N/m}\exp\Bigl(\frac1m\int_F\log|f|\Bigr)\le2^{N/m}\Bigl(\frac1m\int_F|f|^2\Bigr)^{1/2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $W=\sum_n|c_n|>0$. Summation over $n$ in Theorem~\ref{thm:AV} gives $\log W\le N\log2+\int_0^1\log|f|$. Since $|f|\le W$ everywhere, the integral of $\log|f|$ over the complement of $F$ is at most $(1-m)\log W$, whatever the sign of $\log W$ is. Hence $m\log W\le N\log2+\int_F\log|f|$, which is the first inequality. The second one is Jensen's inequality.
+\end{proof}
+
+Nazarov's lemma \cite[Theorem~1.4]{Na} is $\sum_n|c_n|\le(\frac{16e}{\pi m})^N\sup_F|f|$. For small $m$ it is much better than \eqref{eq:turan}. For $m\ge0.155$ we have $2^{1/m}<\frac{16e}{\pi m}$, and then \eqref{eq:turan} is better. We need it for $m=\frac12$.
+
+\begin{theorem}\label{thm:general}
+For every $\delta>0$ there is $A_\delta<\infty$ such that
+\begin{equation}\label{eq:general}
+C(E,\Sigma)\le A_\delta\,e^{(8\log2+\delta)|E||\Sigma|}
+\end{equation}
+for all measurable sets $E,\Sigma\subset\R$ of finite measure.
+\end{theorem}
+
+Let $\kappa^*$ be the infimum of all $\kappa$ for which $C(E,\Sigma)\le A\,e^{\kappa|E||\Sigma|}$ holds for all $E$ and $\Sigma$ of finite measure, with a constant $A=A(\kappa)$. By Proposition~\ref{prop:intervals} and Theorem~\ref{thm:general},
+\[
+\pi\le\kappa^*\le8\log2=5.545\ldots .
+\]
+Conjecture~\ref{conj} says that $\kappa^*=\pi$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Let $0<\kappa\le1$. We show that there is $B(\kappa)<\infty$ with
+\begin{equation}\label{eq:kappa}
+C'(E,\Sigma)\le B(\kappa)\exp\bigl((8(1+\kappa)^3\log2+2\kappa)\,T\bigr),\qquad T=|E||\Sigma|.
+\end{equation}
+The theorem follows if we choose $\kappa$ so small that $8((1+\kappa)^3-1)\log2+2\kappa\le\delta$, because $C\le2C'+\frac32$ by \eqref{eq:CC'}. If $|E|=0$ or $|\Sigma|=0$, then $C'=0$. Otherwise we may assume that $|E|=\frac12$, by Lemma~\ref{lem:inv}(a). Then $|\Sigma|=2T$. Let $f\in L^2(E)$ and $\rho^2=\int_{\R\setminus\Sigma}|\hat f|^2$. Since $f\in L^1(\R)$, $\hat f$ is continuous. We claim that
+\begin{equation}\label{eq:pointwise}
+|\hat f(\xi)|^2\le\frac{48}{\kappa^2}\,2^{16/\kappa^2}\,2^{4(1+\kappa)^3|\Sigma|}\,\rho^2\qquad(\xi\in\R).
+\end{equation}
+If we replace $f(x)$ by $f(x)e^{-2\pi ix\xi}$ and $\Sigma$ by $\Sigma-\xi$, then $E$, $|\Sigma|$ and $\rho$ do not change. So it is enough to prove \eqref{eq:pointwise} for $\xi=0$. For $v\in[1,1+\kappa]$ let
+\[
+G_v(t)=v^{1/2}\sum_{n\in\Z}f(v(t+n)),\qquad t\in[0,1).
+\]
+Since $\int_0^1\sum_n|f(v(t+n))|\dd t=\int_\R|f(vt)|\dd t<\infty$, the series converges absolutely for almost all $t$, $G_v\in L^1(0,1)$, and the Fourier coefficients of $G_v$ are $\hat G_v(n)=v^{-1/2}\hat f(n/v)$. This is Nazarov's random periodization. We consider $v$ as a random variable with uniform distribution on $[1,1+\kappa]$.
+
+\emph{(i) Zeros.} Let $F_v$ be the set of all $t\in[0,1)$ with $v(t+n)\notin E$ for all $n\in\Z$. Then $G_v=0$ on $F_v$, and $1-|F_v|\le\sum_n\int_0^1\one_E(v(t+n))\dd t=|E|/v\le\frac12$. So $|F_v|\ge\frac12$.
+
+\emph{(ii) Number of frequencies in $\Sigma$.} Let $N_v$ be the number of all integers $n\ne0$ with $n/v\in\Sigma$. At most $2(1+\kappa)\kappa^{-2}\le4\kappa^{-2}$ of them satisfy $|n/v|\le\kappa^{-2}$. Let $N_v''$ be the number of the others, and let $\Sigma''=\{s\in\Sigma:|s|>\kappa^{-2}\}$. We substitute $v=n/s$, $\dd v=|n|s^{-2}\dd s$. For given $s$ the integers $n$ with $n/s\in[1,1+\kappa]$ satisfy $|n|\le(1+\kappa)|s|$, and there are at most $\kappa|s|+1$ of them. So the mean value of $N_v''$ is at most
+\[
+\frac1\kappa\int_{\Sigma''}(\kappa|s|+1)(1+\kappa)|s|\,\frac{\dd s}{s^2}=(1+\kappa)\int_{\Sigma''}\Bigl(1+\frac1{\kappa|s|}\Bigr)\dd s\le(1+\kappa)^2|\Sigma| .
+\]
+
+\emph{(iii) The remainder.} If $N_v<\infty$, let $P_v$ be the sum of the terms $\hat G_v(n)e^{2\pi int}$ with $n=0$ or $n/v\in\Sigma$, and let $R_v=G_v-P_v$. With the substitution $s=n/v$, $\dd v/v=\dd s/|s|$, the mean value of $\|R_v\|_2^2=\sum v^{-1}|\hat f(n/v)|^2$, where the sum is over all $n\ne0$ with $n/v\notin\Sigma$, is
+\[
+\int_{\R\setminus\Sigma}|\hat f(s)|^2K(s)\dd s,\qquad K(s)=\frac{\#\{n\ge1:|s|\le n\le(1+\kappa)|s|\}}{\kappa|s|}.
+\]
+We have $K(s)=0$ if $|s|<\frac1{1+\kappa}$, and otherwise $K(s)\le1+\frac1{\kappa|s|}\le1+\frac{1+\kappa}\kappa\le\frac3\kappa$. So this mean value is at most $3\rho^2/\kappa$.
+
+\emph{(iv) Choice of $v$.} By Markov's inequality the probability of $N_v''>(1+\kappa)^3|\Sigma|$ is less than $\frac1{1+\kappa}$, and the probability of $\|R_v\|_2^2>6(1+\kappa)\kappa^{-2}\rho^2$ is at most $\frac\kappa{2(1+\kappa)}$; if $\rho=0$, then $R_v=0$ for almost all $v$. The sum of these numbers is less than $1$. So there is $v$ with
+\[
+N_v\le N^*:=(1+\kappa)^3|\Sigma|+4\kappa^{-2}\qquad\text{and}\qquad\|R_v\|_2^2\le12\,\kappa^{-2}\rho^2 .
+\]
+
+\emph{(v) Conclusion.} On $F=F_v$ we have $P_v=-R_v$ almost everywhere. The polynomial $P_v$ has at most $N_v+1$ terms. By \eqref{eq:turan} with $m=|F|\ge\frac12$ (there is nothing to prove if $P_v=0$),
+\[
+|\hat f(0)|=v^{1/2}|\hat G_v(0)|\le2^{1/2}\sum_n|\hat P_v(n)|\le2^{1/2}\,2^{2N_v}\Bigl(2\int_F|R_v|^2\Bigr)^{1/2}\le2\cdot2^{2N^*}\|R_v\|_2 .
+\]
+If we take squares and insert the bounds in (iv), we get \eqref{eq:pointwise}.
+
+We integrate \eqref{eq:pointwise} over $\Sigma$. Since $|\Sigma|=2T$, we have $2^{4(1+\kappa)^3|\Sigma|}=\exp(8(1+\kappa)^3\log2\cdot T)$ and $|\Sigma|\le\kappa^{-1}e^{\kappa|\Sigma|}=\kappa^{-1}e^{2\kappa T}$. This proves \eqref{eq:kappa} with $B(\kappa)=48\,\kappa^{-3}\,2^{16/\kappa^2}$.
+\end{proof}
+
+\begin{remark}[on the constant $8\log2$]\label{rem:constant}
+(a) If one normalizes $|E|=\alpha\in(0,1)$ instead of $|E|=\frac12$, then $G_v$ vanishes on a set of measure at least $1-\alpha$, and there are about $T/\alpha$ frequencies. The same proof gives the exponent $\frac{2\log2}{\alpha(1-\alpha)}$, which is smallest for $\alpha=\frac12$. The constant $2^{1/m}$ in \eqref{eq:turan} is best possible for $m=1$, as $f(t)=(1+e^{2\pi it})^N$ shows. We do not know the best constant for $m=\frac12$, and we do not expect that this method leads to $\pi$.
+
+(b) In a later paper Nazarov \cite{Na2} proved a version of Tur\'an's lemma that is adapted to large sets: there is an absolute constant $A$ such that $\int_F|p|^2\ge e^{-An(1-|F|)}\int_0^1|p|^2$ for all trigonometric polynomials $p$ with $n$ terms and all sets $F\subset\R/\Z$ with $|F|\ge\frac13$. If one uses this inequality in the proof above, for any $\alpha\le\frac23$, one obtains the exponent $A$. But this does not improve $8\log2$. The proof in \cite{Na2} is an induction that starts from an estimate for $\frac13\le|F|\le\frac23$. With the estimate used there one needs $A\ge24$. If one starts from \eqref{eq:turan}, one can take $A=9\log2=6.23\ldots$, because $\frac{2\log2}{t(1-t)}\le9\log2$ for $\frac13\le t\le\frac23$.
+\end{remark}
+
+Theorem~\ref{thm:general} also improves the constants in Nazarov's theorem on the distribution of $|f|$ and $|\hat f|$ \cite[Corollary~2.3]{Na}. Following \cite{Na} we say that a nonincreasing function $\Phi:(0,\infty)\to[0,\infty]$ majorizes $|f|$ in distribution if $|\{|f|>y\}|\le|\{\Phi>y\}|$ for all $y>0$.
+
+\begin{corollary}\label{cor:distribution}
+Let $f\in L^2(\R)$, and let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution.
+\begin{enumerate}
+\item[(a)] For every $\delta>0$ and all $a,b>0$,
+\[
+\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\ge\frac1{A_\delta}\,e^{-(8\log2+\delta)ab}\,\|f\|_2^2,
+\]
+where $A_\delta$ is the constant of Theorem~\textup{\ref{thm:general}}.
+\item[(b)] Let $1<p<\infty$, $\frac1p+\frac1{p'}=1$, $\Phi(x)=Me^{-Bx^p}$ and $\Psi(x)=Me^{-B'x^{p'}}$ with $M,B,B'>0$. If $B^{1/p}B'^{1/p'}>4\log2=2.772\ldots$, then $f=0$.
+\end{enumerate}
+\end{corollary}
+
+In \cite{Na} this is proved with $\frac1{130}e^{-66ab}$ in (a) and with the condition $B^{1/p}B'^{1/p'}>33$ in (b).
+
+\begin{proof}
+(a) Let $f^*$ be the nonincreasing rearrangement of $|f|$. Then $f^*\le\Phi$ almost everywhere. There is a set $E$ with $|E|=a$ such that $|f|\ge f^*(a)$ on $E$ and $|f|\le f^*(a)$ outside $E$, and then $\int_{\R\setminus E}|f|^2=\int_a^\infty(f^*)^2\le\int_a^\infty\Phi^2$. In the same way we choose $\Sigma$ with $|\Sigma|=b$ for $\hat f$, and we apply Theorem~\ref{thm:general}.
+
+(b) Let $\beta=B^{1/p}B'^{1/p'}$. For $s\ge1$ let $a=(s/B)^{1/p}$ and $b=(s/B')^{1/p'}$, so that $Ba^p=B'b^{p'}=s$ and $ab=s/\beta$. Since $x^p\ge a^p+pa^{p-1}(x-a)$ for $x\ge a$, we have $\int_a^\infty\Phi^2\le M^2e^{-2s}/(2Bpa^{p-1})$, and there is a similar bound for $\Psi$. So the left side in (a) is at most $C\,e^{-2s}$ with a constant $C$ that does not depend on $s\ge1$. If $\beta>4\log2$, we choose $\delta$ with $(8\log2+\delta)/\beta<2$. For $s\to\infty$ the inequality in (a) is possible only if $f=0$.
+\end{proof}
+
+The questions whether statements of this kind hold if one has information on $f$ or on $\hat f$ only on a half-line, which are also raised in \cite{Na}, are not touched by this argument.
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -284,9 +400,13 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[AS]{AS} L.~D.~Abreu and M.~Speckbacher, \emph{Optimal concentration in the Paley--Wiener space}, preprint, arXiv:2607.19192 (2026).
 
+\bibitem[AV]{AV} S.~Akhtari and J.~D.~Vaaler, \emph{Lower bounds for Mahler measure that depend on the number of monomials}, Int. J. Number Theory \textbf{15} (2019), no.~7, 1425--1436; arXiv:1810.12413.
+
 \bibitem[AB]{AB} W.~O.~Amrein and A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J. Funct. Anal. \textbf{24} (1977), no.~3, 258--267.
 
 \bibitem[Be]{Be} M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J. Math. Anal. Appl. \textbf{106} (1985), no.~1, 180--183.
+
+\bibitem[DoS]{DoS} E.~Dobrowolski and C.~Smyth, \emph{Mahler measures of polynomials that are sums of a bounded number of monomials}, Int. J. Number Theory \textbf{13} (2017), no.~6, 1603--1610.
 
 \bibitem[DS1]{DS1} D.~L.~Donoho and P.~B.~Stark, \emph{Uncertainty principles and signal recovery}, SIAM J. Appl. Math. \textbf{49} (1989), no.~3, 906--931.
 
@@ -305,6 +425,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[N131]{N131} Curated by Paata Ivanisvili, problem sheet N131 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[Na]{Na} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[Na2]{Na2} F.~L.~Nazarov, \emph{Complete version of Tur\'an's lemma for trigonometric polynomials on the unit circumference}, in: Complex Analysis, Operators, and Related Topics, Oper. Theory Adv. Appl., vol.~113, Birkh\"auser, Basel, 2000, 239--246.
 
 \bibitem[Re]{Re} A.~Reznikov, \emph{Sharp constants in the Paneyah--Logvinenko--Sereda theorem}, C. R. Math. Acad. Sci. Paris \textbf{348} (2010), no.~3--4, 141--144.
 

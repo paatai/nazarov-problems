@@ -1,0 +1,71 @@
+Curated by Paata Ivanisvili
+Output of the scripts in this folder (December 29, 2026).
+
+== check_a5_salie.py
+3 R = 1  max|f| on {st non-residue} = 0.0e+00  measure of {st non-residue} = 0.2222  measure of zero set = 0.3333  (q-1)^2/(2q^2) = 0.2222
+5 R = 2  max|f| on {st non-residue} = 0.0e+00  measure of {st non-residue} = 0.3200  measure of zero set = 0.3600  (q-1)^2/(2q^2) = 0.3200
+7 R = 2  max|f| on {st non-residue} = 3.9e-16  measure of {st non-residue} = 0.3673  measure of zero set = 0.3878  (q-1)^2/(2q^2) = 0.3673
+11 R = 2  max|f| on {st non-residue} = 9.2e-16  measure of {st non-residue} = 0.4132  measure of zero set = 0.4215  (q-1)^2/(2q^2) = 0.4132
+13 R = 2  max|f| on {st non-residue} = 7.2e-16  measure of {st non-residue} = 0.4260  measure of zero set = 0.4320  (q-1)^2/(2q^2) = 0.4260
+31 R = 2  max|f| on {st non-residue} = 2.6e-15  measure of {st non-residue} = 0.4683  measure of zero set = 0.4693  (q-1)^2/(2q^2) = 0.4683
+61 R = 2  max|f| on {st non-residue} = 3.0e-15  measure of {st non-residue} = 0.4837  measure of zero set = 0.4840  (q-1)^2/(2q^2) = 0.4837
+101 R = 2  max|f| on {st non-residue} = 1.8e-14  measure of {st non-residue} = 0.4901  measure of zero set = 0.4902  (q-1)^2/(2q^2) = 0.4901
+151 R = 2  max|f| on {st non-residue} = 2.3e-14  measure of {st non-residue} = 0.4934  measure of zero set = 0.4934  (q-1)^2/(2q^2) = 0.4934
+
+== check_b1.py
+random sparse polynomials: max of log(lhs/rhs) = -0.0066 (B1), 0.0000 (Theorem 1.1); both must be <= 0
+(1+z)^1: m=1 -> -0.00004 (equality expected), max over m<1 -> -0.0005
+(1+z)^2: m=1 -> -0.00008 (equality expected), max over m<1 -> -0.0011
+(1+z)^4: m=1 -> -0.00017 (equality expected), max over m<1 -> -0.0021
+(1+z)^8: m=1 -> -0.00034 (equality expected), max over m<1 -> -0.0042
+(1+z)^16: m=1 -> -0.00068 (equality expected), max over m<1 -> -0.0084
+after optimisation over the coefficients: max of log(lhs/rhs) = -1.1047
+
+== check_b2_average.py
+kappa=0.50 |Sigma|= 24.978 average= 31.157 bound (1+kappa)^2|Sigma|= 56.201
+kappa=0.50 |Sigma|=  8.473 average= 10.652 bound (1+kappa)^2|Sigma|= 19.064
+kappa=0.50 |Sigma|=  8.863 average= 11.040 bound (1+kappa)^2|Sigma|= 19.942
+   max K(s) = 3.000 <= 3/kappa = 6.000
+kappa=0.25 |Sigma|=  5.905 average=  6.640 bound (1+kappa)^2|Sigma|=  9.227
+kappa=0.25 |Sigma|=  5.746 average=  6.460 bound (1+kappa)^2|Sigma|=  8.978
+kappa=0.25 |Sigma|= 14.955 average= 16.878 bound (1+kappa)^2|Sigma|= 23.367
+   max K(s) = 5.000 <= 3/kappa = 12.000
+kappa=0.10 |Sigma|= 15.395 average= 16.215 bound (1+kappa)^2|Sigma|= 18.628
+kappa=0.10 |Sigma|= 12.326 average= 12.918 bound (1+kappa)^2|Sigma|= 14.915
+kappa=0.10 |Sigma|= 22.156 average= 23.227 bound (1+kappa)^2|Sigma|= 26.809
+   max K(s) = 11.000 <= 3/kappa = 30.000
+covered 0.2879 <= |E|/v = 0.3235
+covered 0.3382 <= |E|/v = 0.4326
+covered 0.4051 <= |E|/v = 0.4051
+
+== check_dimension_bound.py
+n=54 R=2 |Q|=6 |B|=10 exceptional=0 codim=10 dim=44 | identity err 3e-14 | L4 ratio 1.99 <= 12.00 | HS ok True | largest comp 2 | sup|I_small| 0.072 <= 0.400 | main err 7e-15
+n=54 R=2 |Q|=6 |B|=6 exceptional=0 codim=6 dim=48 | identity err 3e-14 | L4 ratio 1.95 <= 12.00 | HS ok True | largest comp 2 | sup|I_small| 0.069 <= 0.400 | main err 1e-14
+n=54 R=2 |Q|=6 |B|=10 exceptional=0 codim=12 dim=42 | identity err 4e-14 | L4 ratio 2.00 <= 12.00 | HS ok True | largest comp 2 | sup|I_small| 0.068 <= 0.126 | main err 7e-15
+n=54 R=2 |Q|=6 |B|=12 exceptional=0 codim=13 dim=41 | identity err 4e-14 | L4 ratio 1.95 <= 12.00 | HS ok True | largest comp 2 | sup|I_small| 0.062 <= 0.126 | main err 0e+00
+n=54 R=2 |Q|=6 |B|=6 exceptional=15 codim=31 dim=23 | identity err 3e-14 | L4 ratio 1.96 <= 12.00 | HS ok True | largest comp 2 | sup|I_small| 0.040 <= 0.098 | main err 7e-15
+n=54 R=2 |Q|=6 |B|=8 exceptional=5 codim=24 dim=30 | identity err 3e-14 | L4 ratio 1.99 <= 12.00 | HS ok True | largest comp 2 | sup|I_small| 0.047 <= 0.098 | main err 1e-14
+
+== check_connected_salie.py
+q=31 R(lift)=2  min over |E|=m of int_E|f|^2/||f||^2:  m=0.10: 0.0003  m=0.25: 0.0060  m=0.50: 0.0606   (complex Gaussian, m=0.5: 0.1534)
+q=61 R(lift)=2  min over |E|=m of int_E|f|^2/||f||^2:  m=0.10: 0.0003  m=0.25: 0.0055  m=0.50: 0.0553   (complex Gaussian, m=0.5: 0.1534)
+q=101 R(lift)=2  min over |E|=m of int_E|f|^2/||f||^2:  m=0.10: 0.0003  m=0.25: 0.0053  m=0.50: 0.0530   (complex Gaussian, m=0.5: 0.1534)
+q=211 R(lift)=2  min over |E|=m of int_E|f|^2/||f||^2:  m=0.10: 0.0003  m=0.25: 0.0054  m=0.50: 0.0544   (complex Gaussian, m=0.5: 0.1534)
+q=401 R(lift)=-1  min over |E|=m of int_E|f|^2/||f||^2:  m=0.10: 0.0003  m=0.25: 0.0052  m=0.50: 0.0528   (complex Gaussian, m=0.5: 0.1534)
+
+== check_b2_constant.py
+one block each:
+  |E||Sigma| = 1: log K = 2.140, rate 2.140
+  |E||Sigma| = 2: log K = 4.658, rate 2.329
+  |E||Sigma| = 3: log K = 7.421, rate 2.474
+  |E||Sigma| = 4: log K = 10.608, rate 2.652
+random unions of blocks, |E||Sigma| = 1: largest log K = 2.140, rate 2.140 (1, 1, 147, 14)
+random unions of blocks, |E||Sigma| = 2: largest log K = 4.658, rate 2.329 (1, 1, 154, 74)
+random unions of blocks, |E||Sigma| = 3: largest log K = 7.421, rate 2.474 (1, 1, 2, 133)
+random unions of blocks, |E||Sigma| = 4: largest log K = 10.608, rate 2.652 (1, 1, 25, 194)
+comb: p=2 |E||Sigma| = 2.00 log K = 0.288 rate 0.144
+comb: p=2 |E||Sigma| = 4.00 log K = 0.359 rate 0.090
+comb: p=3 |E||Sigma| = 1.97 log K = 0.288 rate 0.146
+comb: p=3 |E||Sigma| = 4.00 log K = 0.432 rate 0.108
+comb: p=4 |E||Sigma| = 2.00 log K = 0.435 rate 0.218
+comb: p=4 |E||Sigma| = 3.87 log K = 0.538 rate 0.139
