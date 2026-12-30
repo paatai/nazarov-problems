@@ -78,7 +78,7 @@ Better constants of the blind reader (Statement 5: 9b/(4π) in place of 3b/(4π)
 
 He read the audited text, both reports, both proofs of Theorems B and D, and Lemmas 7.1 and 7.2 with corollary and decay (line by line). He applied the fixes, compared the statements (table above), and checked again: the formula behind the remark on the shear (the symbols of ∇Θ and of the symmetric part of ∇u), the length of the interval in F2, the numbers in case (B) of Theorem H, and Theorem B with log M. He read the level 2 proof of Statement 9′ once, for its statement and its structure; this was not a check line by line. He did not check Section 4 or the numerical programs.
 
-**Not in this package:** the stronger form of Theorem H for every β < 1 ("H+"). Its checks were not complete when this file was written. The program `t_moving_reference.py`, which belongs to it, is left out here.
+**Not in this package:** the stronger form of Theorem H for every β < 1 ("H+"). Its checks were not complete when this file was written. *(Added on 30 December 2026, 11:23 PT: both checks are complete, see `AUDIT_Hplus.md`; Theorem E of the sheet now has this form.)* The program `t_moving_reference.py`, which belongs to it, is left out here.
 
 ## Recorded
 

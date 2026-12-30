@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+max rel. error of the formula for (d_x+d_x')G: 1.1078163606341938e-14  min of it: 1.0925064889297301e-07
+min G_x, G_y for |z'|>=8|z| : 2.4065619848068253e-12 1.3440629794032877e-11
+max J/(xy) (text: 2.3): 0.6459899396618356   max tail of -U_2 over y (text: 2.3): 0.9608791817281056
+int_Q G_x at (1, 1) = 0.5610903027449944  (2/pi)arsinh(y/x) = 0.5610998523391801
+int_Q G_x at (0.3, 1) = 1.2215978785758896  (2/pi)arsinh(y/x) = 1.2216074352643218
+int_Q G_x at (2, 0.5) = 0.1575372701045517  (2/pi)arsinh(y/x) = 0.1575420424188297

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+identity S = positive part + commutator, relative error: 1.005510476793577e-15
+positive part <= (1/2) int d phi (-U2+J): true in all cases
+largest commutator/( (LL^2/L1) a^{1/2} int d phi ): 0.02096146324166682
+max of (U2+J)/y over |z|<1/8 (text: O(1/R1)): -4.446400370729074

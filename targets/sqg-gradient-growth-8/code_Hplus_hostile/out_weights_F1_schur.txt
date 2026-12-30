@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+R0/X = 100: min q_Z (R0/X)^(1/2) on Q_{R0/8} = 2.831, max q_Z/(1+log(R0/X)) = 5.031
+R0/X = 10000: min q_Z (R0/X)^(1/2) on Q_{R0/8} = 2.911, max q_Z/(1+log(R0/X)) = 6.370
+R0/X = 1e+06: min q_Z (R0/X)^(1/2) on Q_{R0/8} = 7.317, max q_Z/(1+log(R0/X)) = 6.877
+q_Y/l: max on s>=-2: 3.0  min on s<=1: 0.36788164845471116  (1/e = 0.3679)  max phi/g: 3.0
+(F1): min of d_x p_t(x,x') / scale for x <= min(x',pi/2): -5.093712240570064e-16
+Lemma 6.1 (i): C = 12.81437805885021 (finite; tail of order 200^(-1/2) omitted)
+Lemma 6.1 (ii): largest row/column integral of the one-dimensional kernels, h from 1e-8 to 1: 1.0972130526857542

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+(5.2): max |lhs-rhs| = 9.414691248821327e-14
+Lemma 3.1 (iii): min of d_xX(0)*H/(x_p+X(0)) over 400 points, H from 1e-10 to 1e-3: 0.1641584047985665
+Lemma 3.1 (ii), i=1,j=0: max of |d_xX|H/H_0 and |d_xY|H: 3.8442067149994874
