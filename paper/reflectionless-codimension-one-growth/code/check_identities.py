@@ -47,10 +47,10 @@ def check45(d):
     k = d - 1; u = harmonic(d); e = unit(d); b = rng.uniform(.5, 1); z = rng.normal(size=d)*.3; c = rng.normal(size=d)*.3
     n, w = np.polynomial.hermite.hermgauss(8)
     X = np.array(list(product(n, repeat=d))) + c; W = np.array([np.prod(p) for p in product(w, repeat=d)])
-    _, F = u(X); Fe = F@e; Fp = F - np.outer(Fe, e); gradchi = -2*(X - c)
-    h = (X - z)@e; Y = (X - z) - np.outer(h, e); Z = Y + k*np.outer(h, e)
+    _, F = u(X); Fe = F @ e; Fp = F - np.outer(Fe, e); gradchi = -2*(X - c)
+    h = (X - z) @ e; Y = (X - z) - np.outer(h, e); Z = Y + k*np.outer(h, e)
     Tg = F*np.sum(F*gradchi, 1)[:, None] - .5*np.sum(F*F, 1)[:, None]*gradchi
-    Tb = b*b*(np.outer(gradchi@e, e) - .5*gradchi)
+    Tb = b*b*(np.outer(gradchi @ e, e) - .5*gradchi)
     return (k - 1)*np.sum(W*np.sum(Fp**2, 1)), np.sum(W*np.sum((Tg - Tb)*Z, 1))
 
 def sphere(cuts=()):
@@ -64,7 +64,7 @@ def sphere(cuts=()):
 def right_minus_left(u, z, r, e, M, ball2, ballp, cuts=()):
     """right side minus left side of (9.1), and the size of the right side"""
     N, w = sphere(cuts); w = w*r*r; X = z + r*N
-    v, F = u(X); v0 = u(z[None])[0][0]; ut = v - v0; Fe = F@e; Fp = F - np.outer(Fe, e); h = (X - z)@e; psi = ut - h*Fe; ne = N@e
+    v, F = u(X); v0 = u(z[None])[0][0]; ut = v - v0; Fe = F @ e; Fp = F - np.outer(Fe, e); h = (X - z) @ e; psi = ut - h*Fe; ne = N @ e
     W = r**-3*ball2 - r**-4*np.sum(w*ut**2)
     R = np.sum(w*(r*ne**2*np.sum(Fp**2, 1) + 2*psi*np.sum(Fp*N, 1)))
     return R - (2*ballp + 2*M + r**3*W + np.sum(w*psi**2)/r), R
@@ -77,7 +77,7 @@ g, w = np.polynomial.legendre.leggauss(12)
 for _ in range(3):
     u = harmonic(3); z = rng.normal(size=3)*.4; r = rng.uniform(.5, 1.5); e = unit(3); N, ws = sphere(); b2 = bp = 0
     for t, wt in zip((g + 1)*r/2, w*r/2):
-        _, F = u(z + t*N); Fp = F - np.outer(F@e, e); b2 += wt*t*t*np.sum(ws*np.sum(F*F, 1)); bp += wt*t*t*np.sum(ws*np.sum(Fp*Fp, 1))
+        _, F = u(z + t*N); Fp = F - np.outer(F @ e, e); b2 += wt*t*t*np.sum(ws*np.sum(F*F, 1)); bp += wt*t*t*np.sum(ws*np.sum(Fp*Fp, 1))
     D, R = right_minus_left(u, z, r, e, 0., b2, bp); print("(9.1) harmonic      right side %.8f  difference %.1e" % (R, D)); assert abs(D) < 1e-8*(1 + abs(R))
 
 for _ in range(4):

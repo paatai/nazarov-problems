@@ -1,0 +1,9 @@
+A (2.3)  n=40  left 0.220124  right 0.220124
+A (2.3)  n=80  left 0.220124  right 0.220124
+B (9.1)  left 0.40958  right 0.40957   M -0.0376   dW/drho 0.9915  formula 0.9915
+B (9.1)  left 2.64226  right 2.64221   M -0.2840   dW/drho 1.6764  formula 1.6763
+B (9.1)  left 0.95502  right 0.95500   M -0.0004   dW/drho 1.2940  formula 1.2939
+B (9.1)  left 22.92015  right 22.91974   M -0.3097   dW/drho 2.2340  formula 2.2339
+C (4.5)  left 0.462721  right 0.462737
+C (4.5)  left 0.407989  right 0.407998
+C (4.5)  left 0.481075  right 0.481089
