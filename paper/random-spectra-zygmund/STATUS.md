@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/random-spectra-zygmund
 
-Status: DRAFT, paper audit pending. (Target checks passed: hostile audits of both routes VALID; blind reconstruction of all claims B1–B5 at level 2: PROVED. A blind reconstruction at level 1 is still running.)
+Status: DRAFT, paper audit pending. (Target checks passed: hostile audits of both routes VALID; two blind reconstructions of all claims B1–B5, one at level 1 (complete at 19:00 PT) and one at level 2: PROVED.)
 
 Version 2.0, 29 December 2026, 18:50 PT. "Polynomials with random sparse spectrum on sets of positive measure". 34 pages, 22 references, `amsart`. Problem N233 (Nazarov's unsolved problem 5); target `targets/random-spectra-compactness`.
 
@@ -31,7 +31,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 
 ## How often the statements were checked
 
-"H" = hostile audit of the target (text of the constructors), "R" = blind reader B (level 2; own proofs), "W" = the writer of the paper (line by line, also against the sources). No paper auditor has seen the text.
+"H" = hostile audit of the target (text of the constructors), "R" = blind reader B (level 2; own proofs), "W" = the writer of the paper (line by line, also against the sources). No paper auditor has seen the text. A second blind reader (level 1: only the statements B1–B5) proved the qualitative part of Theorem 1.1, Corollary 1.2 and Theorems 1.3, 1.4 and 1.5 as well (`targets/random-spectra-compactness/blind_reconstruction_1.md`, 19:00 PT); this report was not used for the paper.
 
 | Statement in the paper | Proof in the paper | Checked by |
 |---|---|---|

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `random-spectra-compactness` (problem N233, Nazarov's unsolved problem 5; 29 December 2026, PT)
 
-**29 December 2026, 18:50 PT. Both checks are passed: the hostile audits of both proofs are VALID, and a blind reader has reconstructed proofs of all five claims B1–B5 (level 2, see below). A second blind reconstruction (level 1) is still running. The paper audit is pending.**
+**29 December 2026, 19:39 PT (first record: 18:50 PT). Both checks are passed: the hostile audits of both proofs are VALID, and two blind readers have proved all five claims B1–B5, one of them from the claims alone (level 1, complete at 19:00 PT), the other one with the statements of the key lemmas (level 2, complete at 18:16 PT); see below. The paper audit is pending.**
 
 **Subject.** Let 1/2 < p < 1 and let A_n be a random subset of {1,…,n} with n^p elements. Is there F > 0, independent of n, such that with probability 0.99 ∫_E|P|² ≥ F(|E|)∫|P|² for all trigonometric polynomials P with spectrum in A_n and all measurable sets E of positive measure? Before this target the sheet had the inequality for sets E that do not depend on A_n, for unions of few arcs, and for polynomials with at most B log n terms. This target gives the answer: **yes, for every p < 1** (all E, all P, probability tending to 1). Two constructors wrote independent proofs with different methods.
 
@@ -18,7 +18,7 @@ Curated by Paata Ivanisvili
 | `audit_hostile_B.md` (= `n233_audit_hostile_B.md`) | fc343798aa555e6d842dadebf59ce3e2 | hostile audit of route B |
 | `audit_hostile_A.md` (= `n233_audit_hostile_A.md`) | a8973d526d192d492ce55e5e529eec77 | hostile audit of route A |
 | `blind_reconstruction_B.md` (= `n233_blind_reconstruction_B.md`) | d7aecd3f3a477b8f6cfb1f5db7a3710b | blind reconstruction, level 2, complete |
-| `blind_reconstruction_A.md` (= `n233_blind_reconstruction.md`) | not finished | blind reconstruction, level 1 |
+| `blind_reconstruction_1.md` (= `n233_blind_reconstruction.md`) | 5ade6034ac35a08189ed3ebead12549a | blind reconstruction, level 1, complete |
 
 ## Which checks were made, and at which level
 
@@ -28,31 +28,31 @@ Curated by Paata Ivanisvili
 | Hostile audit A | the full text of route A | VALID, no mathematical correction (18:00 PT) |
 | Reading by the coordinator | the full text of route B | no gap |
 | Blind reconstruction B, **level 2** | the statements B1–B5 and the statements of the lemmas L1–L11, with two hints, no proofs | B1–B5 PROVED as stated; L1–L11 proved, three of them in a stronger form (18:16 PT) |
-| Blind reconstruction A, **level 1** | only the statements B1–B5 | running; state of its file at 18:50 PT: B4 and B5 (for q = 2+(1−p)/16) PROVED, and the step from the dimension bound to one function (for every finite A, without a Λ(q) hypothesis); B3, B1, B2 are being written |
+| Blind reconstruction 1, **level 1** | only the statements B1–B5 | B1–B5 PROVED (19:00 PT); B5 for all laws with the property (R), with q = 2+(1−p)/16; the step from the dimension bound to the inequality for every finite A, without a Λ(q) hypothesis |
 
-The level of reconstruction B is lower than that of a reconstruction from the claims alone: the reader knew the strategy of route B (random part of the spectrum, dimension bound, small shifts). All proofs in the report are the reader's own. **Theorem 2 of route A (all functions with small Fourier coefficients) has passed only the hostile audit. No blind reader has been given its statement.** It is not needed for N233.
+Reconstruction 1 was made from the claims alone, so B1–B5 have a blind reconstruction at level 1. The level of reconstruction B is lower: the reader knew the strategy of route B (random part of the spectrum, dimension bound, small shifts). All proofs in the two reports are the readers' own. **Theorem 2 of route A (all functions with small Fourier coefficients) has passed only the hostile audit. No blind reader has been given its statement.** It is not needed for N233.
 
 ## Verdicts
 
-| Claim | Hostile audit | Blind reconstruction B (level 2) | In the paper `random-spectra-zygmund` |
-|---|---|---|---|
-| **B1 = Theorem 1 of B** (answer yes for every p < 1; all E, all P; probability → 1) | VALID | PROVED | Theorem 1.1, Section 7.1 |
-| **B2 = Corollary** (probability ≥ 0.99 for every n) | VALID | PROVED | Corollary 1.2 |
-| **B3 = Theorem 2 of B** (dimension bound) | VALID | PROVED | Theorem 1.3, Section 6 |
-| **B4 = Theorem 3 of B** (families of n^s fixed weights) | VALID | PROVED | Theorem 1.4, Section 5 |
-| **B5 = Theorem 4 of B** (Λ(q) for one q > 2) | VALID | PROVED (all A_n with the property (R), own proof) | Theorem 1.5, Section 9 |
-| L1, L2, L3 (components, kernel, Turán) = Lemmas 1–3 of B | VALID | PROVED | Lemmas 2.4, 2.5, 2.2 |
-| L4 (rows) = Lemma 4 of B | VALID | PROVED, better constants | Lemma 4.2 |
-| L5 (main union bound) = Proposition 5 of B | VALID | PROVED | Proposition 4.1 |
-| L6 (low complexity) = Proposition 6, Corollary 7 of B | VALID | PROVED | Proposition 5.1, Corollary 5.2 |
-| L7, L8, L9 (separation, many scales, one scale) = Lemmas 8, 9 and Section F of B | VALID | PROVED; the wording of L8 was made precise | Lemmas 6.1, 6.2, 6.3, 6.4 |
-| L10 (from the dimension bound to the inequality); Proposition 10 of B, Lemma F of audit B | VALID | PROVED, stronger: no Λ(q) hypothesis | Proposition 7.1 |
-| L11 (flat polynomials) = Lemma 11 of B | VALID | PROVED, stronger: exponent 1/5 instead of 1/13 | Lemma 9.1 |
-| **Theorem 1 of A** (the same as B1) | VALID | covered by B1 | – |
-| **Theorem 2 of A** (all φ with small Fourier coefficients) | VALID | **not made** | Theorem 1.7, Section 10 |
-| **Theorem 3 of A** (dimension bound) | VALID | statement covered by B3 | Section 10.1 |
-| Lemmas 2–13 of A | VALID | – | Lemmas 2.4, 10.1–10.11 |
-| Lemma 1 and Appendix A of A (known), remark "(Struct)" of Section 9 | VALID / not audited | – | not used |
+| Claim | Hostile audit | Blind reconstruction B (level 2) | Blind reconstruction 1 (level 1) | In the paper `random-spectra-zygmund` |
+|---|---|---|---|---|
+| **B1 = Theorem 1 of B** (answer yes for every p < 1; all E, all P; probability → 1) | VALID | PROVED | PROVED (Section 7) | Theorem 1.1, Section 7.1 |
+| **B2 = Corollary** (probability ≥ 0.99 for every n) | VALID | PROVED | PROVED (Section 8) | Corollary 1.2 |
+| **B3 = Theorem 2 of B** (dimension bound) | VALID | PROVED | PROVED (Section 6) | Theorem 1.3, Section 6 |
+| **B4 = Theorem 3 of B** (families of n^s fixed weights) | VALID | PROVED | PROVED (Section 4) | Theorem 1.4, Section 5 |
+| **B5 = Theorem 4 of B** (Λ(q) for one q > 2) | VALID | PROVED (all A_n with the property (R), own proof) | PROVED (Section 5) | Theorem 1.5, Section 9 |
+| L1, L2, L3 (components, kernel, Turán) = Lemmas 1–3 of B | VALID | PROVED | not given | Lemmas 2.4, 2.5, 2.2 |
+| L4 (rows) = Lemma 4 of B | VALID | PROVED, better constants | not given | Lemma 4.2 |
+| L5 (main union bound) = Proposition 5 of B | VALID | PROVED | not given | Proposition 4.1 |
+| L6 (low complexity) = Proposition 6, Corollary 7 of B | VALID | PROVED | not given | Proposition 5.1, Corollary 5.2 |
+| L7, L8, L9 (separation, many scales, one scale) = Lemmas 8, 9 and Section F of B | VALID | PROVED; the wording of L8 was made precise | not given | Lemmas 6.1, 6.2, 6.3, 6.4 |
+| L10 (from the dimension bound to the inequality); Proposition 10 of B, Lemma F of audit B | VALID | PROVED, stronger: no Λ(q) hypothesis | not given | Proposition 7.1 |
+| L11 (flat polynomials) = Lemma 11 of B | VALID | PROVED, stronger: exponent 1/5 instead of 1/13 | not given | Lemma 9.1 |
+| **Theorem 1 of A** (the same as B1) | VALID | covered by B1 | covered by B1 | – |
+| **Theorem 2 of A** (all φ with small Fourier coefficients) | VALID | **not made** | **not made** | Theorem 1.7, Section 10 |
+| **Theorem 3 of A** (dimension bound) | VALID | statement covered by B3 | statement covered by B3 | Section 10.1 |
+| Lemmas 2–13 of A | VALID | – | – | Lemmas 2.4, 10.1–10.11 |
+| Lemma 1 and Appendix A of A (known), remark "(Struct)" of Section 9 | VALID / not audited | – | – | not used |
 
 No fatal error, no gap, no mathematical correction in any report.
 
@@ -112,4 +112,4 @@ Known: Turán's lemma in Nazarov's form; the deduction of the inequality from a 
 
 ## Status of N233
 
-The theorem answers the question exactly as it is asked (both hostile audits, and Section 7 of the reconstruction: exactly ⌊n^p⌋ elements, probability at least 0.99 for every n, sets E ⊂ [0,2π]). It has passed a hostile audit and a blind reconstruction, so `our_status` begins with "verified (passed hostile audit and blind reconstruction)", `progress: full`, `result: solved`. Open: the true order of F; the deterministic problems N127 and N132. To be added when it is finished: the verdict of the level 1 reconstruction. All checks were made by automated readers.
+The theorem answers the question exactly as it is asked (both hostile audits, and Section 7 of the reconstruction: exactly ⌊n^p⌋ elements, probability at least 0.99 for every n, sets E ⊂ [0,2π]). It has passed a hostile audit and a blind reconstruction, so `our_status` begins with "verified (passed hostile audit and blind reconstruction)", `progress: full`, `result: solved`. Open: the true order of F; the deterministic problems N127 and N132. The blind reconstruction at level 1, finished after the first version of this record, proves all claims, too. All checks were made by automated readers.
