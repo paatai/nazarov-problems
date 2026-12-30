@@ -208,7 +208,7 @@ $\operatorname{Area}\{F>0\}\ge c/\log\beta^*(F)$, that is \cite[Theorem~3.2]{NPS
 Moreover, the nodal set of $F$ is the image of the nodal set of a harmonic function in $\mathbb D$ under a $C^1$ diffeomorphism that is $C^1$-close to the identity.
 
 \smallskip\noindent\textbf{How it was checked.} The first and the second proof were written separately, and each was read line by line by a separate hostile reader, who derived every step again, tried to refute the theorem (explicit examples, linear programs for the linearized problem) and found no gap. The integrator read
-the first proof once more. The two proofs are not independent in every respect: the first one was written after reading a working plan of the second one for the linear problem (Step~4). The exact equation, the norm, the fixed point argument and the construction of $h$ in the first proof are its own. The blind reconstruction (by a reader who knew only the statement) was finished on 29~December 2026; it gave the third proof, which was found independently of the other two. The integrator read it line by line and wrote it again for the paper, with some steps replaced by shorter ones; this new text has not yet been audited. The constants of the first two proofs are absolute but not explicit, because one step uses compactness.
+the first proof once more. The two proofs are not independent in every respect: the first one was written after reading a working plan of the second one for the linear problem (Step~4). The exact equation, the norm, the fixed point argument and the construction of $h$ in the first proof are its own. The blind reconstruction (by a reader who knew only the statement) was finished on 29~December 2026; it gave the third proof, which was found independently of the other two. The integrator read it line by line and wrote it again for the paper, with some steps replaced by shorter ones; this new text was then read line by line by two independent paper auditors. The constants of the first two proofs are absolute but not explicit, because one step uses compactness.
 
 \smallskip\noindent\textbf{Credits for Theorem~P.} The question and the factorization with a quasiconformal $h$ are from \cite{NPS}; the factorization $u=U\circ h$ is older, see \cite{AM94} and \cite[Theorem~16.2.1]{AIM}. Tools: Beurling's projection theorem \cite[Theorem~III.9.2]{GM}, the measurable Riemann mapping theorem and regularity
 for the Beltrami equation \cite{AIM}, Bogovskii's operator, expansions at zeros \cite{HW}. The conditioned weights in the second proof are close to the estimate of Cranston and McConnell \cite{CM83} for the lifetime of conditioned Brownian motion. Bi-Lipschitz solutions of Beltrami equations under other conditions on $\mu$ are
@@ -265,7 +265,7 @@ Let $q\not\equiv0$ in $\frac12\mathbb D$, $1<C<\infty$, $L<\infty$. There is one
 $\|dh_\varphi\|_{L^\infty(\frac12\mathbb D)}>L$ and $\|dh_\varphi^{-1}\|_{L^\infty(h_\varphi(\frac12\mathbb D))}>L$.
 \end{theorem*}
 
-\noindent(A9) says nothing about small $\|q\|$. The auditor found that the same is true for $K$-quasiconformal $h$, for every $K$ and $N\ge N_0(K)$: so for large potentials already the dilatation has to be large. A complete proof is in the paper (Theorem~4.5 there); this stronger form has had no separate check so far.
+\noindent(A9) says nothing about small $\|q\|$. The auditor found that the same is true for $K$-quasiconformal $h$, for every $K$ and $N\ge N_0(K)$: so for large potentials already the dilatation has to be large. A complete proof is in the paper (Theorem~4.5 there); this stronger form was checked line by line in both paper audits.
 
 \medskip\noindent\textbf{What is answered and what is not answered in version (S).}
 \begin{itemize}
@@ -274,7 +274,7 @@ $\|dh\|,\|dh^{-1}\|\le C$ on $\mathbb D$ implies that $h$ is $2C$-bi-Lipschitz o
 with a constant that depends on $q$ and $\varphi$. By (A5) each of the two one-sided bounds fails as well.
 \item \emph{Answered, no: one $\varphi$ for all $F$.} By (A2), for every $L$ finitely many $F$ exclude every $\varphi$.
 \item \emph{Not answered: one $F$ against all $\varphi$,} for small $\max|q|$ and an arbitrary constant. By (A6) the constant is at least $1+c\|q\|\log(1/\|q\|)$; by (A8) a generic $F$ excludes all $\varphi$ with two-sided bounds outside a set of first category. If the smallness of $q$ is measured by the conformally invariant
-norm $\sup(1-|z|^2)^2|q|$, or by $\sup|\varphi_0-1|$, which controls the dilatation of the map of \cite{NPS}, the answer is no, for all constants at the same time (A7).
+norm $\sup(1-|z|^2)^2|q|$, or by $\sup|\varphi_0-1|$, which controls the dilatation of the map of \cite{NPS}, the answer is no, for all constants at the same time, if only solutions with $0<\inf\varphi\le\sup\varphi<\infty$ are admitted (A7).
 \end{itemize}
 There is no contradiction with Theorem~P: its function $\varphi$ depends on $F$ at all small scales, and by (A3) it is not a solution in general.
 
@@ -342,7 +342,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 {\raggedright
 Audit records: \texttt{targets/bilipschitz-factorization-literal/AUDIT.md} (Theorem~P), \texttt{targets/bilipschitz-factorization-3/} (Theorems A5--A10 and the second proof of Theorem~P), \texttt{targets/bilipschitz-factorization-2/AUDIT.md} (A1--A4), \texttt{targets/bilipschitz-factorization/AUDIT.md} (Part~B).\\
-Paper on Theorem~P and on version~(S): Curated by Paata Ivanisvili, \emph{A $C^1$ version of the factorization of Nazarov, Polterovich and Sodin} (\texttt{paper/bilipschitz-factorization-perturbative/main.pdf}, 22~pp., 29~December 2026; draft, paper audit pending). It contains Theorem~P with the third proof (Theorem~1.1), a sketch of the first two proofs, and (A5)--(A10) with complete proofs (Theorems~4.1--4.6).\\
+Paper on Theorem~P and on version~(S): Curated by Paata Ivanisvili, \emph{A $C^1$ version of the factorization of Nazarov, Polterovich and Sodin} (\texttt{paper/bilipschitz-factorization-perturbative/main.pdf}, 23~pp., 29~December 2026; paper final, passed two independent paper audits). It contains Theorem~P with the third proof (Theorem~1.1), a sketch of the first two proofs, and (A5)--(A10) with complete proofs (Theorems~4.1--4.6).\\
 Paper on Part~B: Curated by Paata Ivanisvili, \emph{The quasiconformal factorization of Nazarov--Polterovich--Sodin is not uniformly Lipschitz}
 (\texttt{paper/bilipschitz-factorization/main.pdf}, version~2.2, 20~pp.; paper final, passed two independent paper audits for each of versions~1 and~2; version~2 contains the second pass, item (5), and version~2.2 adds notes on later results).\par}
 
