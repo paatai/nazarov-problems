@@ -31,7 +31,7 @@ The second reading of Addition B is positive (`second_reader_addition_B.md`: VAL
 - `problems/N055-growth-at-infinity-of-nonzero-reflectionless-mea/problem.tex`: new theorem on all large radii in the subsection "The orders 1<s<=3", with an outline; new md5 12f42863f46e7d3a030227037b3088ea, base eea929bdb0a75195e7cca71c09a976a9, 13 pages.
 - `problems.yaml`: `EX/integration/n055/final_B/yaml_changes_B.yaml` replaces `yaml_changes.yaml`.
 - `AUDIT.md`: Addition B, the second reader, the paper.
-- New paper `paper/reflectionless-growth-small-order` (draft, paper audit pending). It contains both theorems.
+- New paper `paper/reflectionless-growth-small-order` (draft when this was written; final since 30 December 2026, version 1.1, two independent paper audits). It contains both theorems.
 - Dated notes for two older papers: `EX/integration/n055/final_B/DONE_B.txt`.
 
 Second line for the block P104-Q3 of `catalog/openness/B_riesz.md`:

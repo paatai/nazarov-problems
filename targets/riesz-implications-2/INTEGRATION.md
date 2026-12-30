@@ -14,7 +14,7 @@ The exact new texts are in `final/YAML.txt` (valid YAML): `our_status`, `short_t
 | `targets/riesz-implications-2/` | the same folder (new) |
 | `YAML.txt`, `FINAL.txt` | not needed in the repository |
 
-The panel reports `EX/panels/panel_A_N058.md`, `_B`, `_C` go to `catalog/recheck/`; the sheet quotes them there. The paper `paper/square-function-sio-averages/` (new; `EX/integration/n058/paper/`) is a draft, paper audit pending.
+The panel reports `EX/panels/panel_A_N058.md`, `_B`, `_C` go to `catalog/recheck/`; the sheet quotes them there. The paper `paper/square-function-sio-averages/` (new; `EX/integration/n058/paper/`) is final since 30 December 2026 (version 2.2, two independent paper audits).
 
 ## (d) Proposed dated notes for the two older papers (both are final; the notes do not change any statement)
 1. `paper/square-function-riesz-all-odd-kernels/main.tex`, end of Section 1.8 ("What stays open"): "\emph{Note added on 30 December 2026.} For all pairs $(s,d)$, $0<s<d$, a proof of (iii)$\Rightarrow$(i) and of (ii)$\Rightarrow$(iii)$\Rightarrow$(i) that does not use the energies is now given in the companion paper \emph{From a square function to singular integrals: averages with cancellation in place of energies}. It uses Sections~8 and~9 of this paper, and it bounds the averages with cancellation by a compactness argument. For the pairs that are not listed in Theorem~1.2 the following stays open: a proof without compactness, and whether the Riesz transform alone suffices."
@@ -23,4 +23,4 @@ The panel reports `EX/panels/panel_A_N058.md`, `_B`, `_C` go to `catalog/recheck
 No other sheet needs a change: N056 and N059 mention N058 only for the definition of the square function.
 
 ## (e) Not done
-- Paper audits.
+- The dated notes of (d). (The paper audits are done: two independent readers, both ACCEPT WITH FIXES, all fixes applied in version 2.2.)

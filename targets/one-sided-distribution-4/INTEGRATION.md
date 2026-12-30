@@ -60,6 +60,6 @@ On the sheet the only changes against the base are: the header; the sentence aft
 
 ## (e) Open points
 
-- The paper needs two paper audits.
+- The paper is final (30 December 2026, two paper audits: ACCEPT WITH FIXES, all fixes applied).
 - The Russian sentences of 1992 were not compared with the scan by me.
-- The sheet says "Paper ... draft, paper audit pending".
+- The sheet says "paper final, passed two independent paper audits" (30 December 2026).

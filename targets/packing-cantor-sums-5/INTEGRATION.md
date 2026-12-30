@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Proposals for the coordinator, 29 December 2026 (PT). None of the central files was edited. N191 keeps `literature_status: STILL OPEN`, `progress: partial`, `result: partial`.
 
-**Form of the paper.** A separate paper, `paper/packing-cantor-sums-exceptional/` ("Packing measure of sums of Cantor sets: exceptional sets of dimension zero", 12 pages, draft). Reasons: the first paper `paper/packing-cantor-sums` is final after two audits, its method (transversality) is different, and the new results are self-contained. The first paper is not changed; all its statements stay true.
+**Form of the paper.** A separate paper, `paper/packing-cantor-sums-exceptional/` ("Packing measure of sums of Cantor sets: exceptional sets of dimension zero", 13 pages, final after two paper audits). Reasons: the first paper `paper/packing-cantor-sums` is final after two audits, its method (transversality) is different, and the new results are self-contained. The first paper is not changed; all its statements stay true.
 
 ## (a) `problems.yaml`, N191
 

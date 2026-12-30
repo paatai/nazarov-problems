@@ -15,7 +15,7 @@ Theorem M2. Let E = E_1 ∪ E_2 with E_1 ⊂ [x_1−c, x_1], E_2 ⊂ [x_2, x_2+c
 | M2, x_1 < x_2 | `A/section_M2.md` (00b30f29…) | valid; new as far as we can tell | PROVED, level 1 (`blind_reconstruction_M2.md`) |
 | M2, x_1 = x_2 | same | valid; known (Abreu–Speckbacher 2026), new proof | PROVED, level 1 (`blind_reconstruction_M2.md`) |
 | exponent π and the constant of two intervals for these pairs | same | valid, in the sense of I5 | PROVED, level 1 (`blind_reconstruction_M2.md`) |
-| equality only for two intervals (paper, Theorem 1.2) | paper, Section 8 | not part of the audited text | none; confirmed by paper audit 1 (29 December 2026) |
+| equality only for two intervals (paper, Theorem 1.2) | paper, Section 8 | not part of the audited text | none; confirmed by both paper audits (29 and 30 December 2026) |
 
 **Independence.** The integrator is the reader who wrote the hostile audit. So the integration is not a third independent reading. The two paper audits should be given to other readers.
 
@@ -44,6 +44,6 @@ Theorem M2. Let E = E_1 ∪ E_2 with E_1 ⊂ [x_1−c, x_1], E_2 ⊂ [x_2, x_2+c
 Each of these was checked by the integrator; those that are on the sheet were also checked by paper auditor 1, who recomputed R_1 = 1.02673… and R_2 = 0.72225… with 40 digits. `constructor_B.md` (the version with arbitrary inner functions, "(D)", is false for unequal lengths) and the log `constructor_A.md` were not audited; nothing from them is used, except Theorem M2 itself.
 
 ## Credits
-Boole 1857 (the map m; also Letac 1977); Slepian and Pollak 1961 (commuting differential operator); Donoho and Stark 1989, 1993 (conjecture for one interval); Abreu and Speckbacher 2026 (one interval); Zelent 2026 (equality case for one interval); Nazarov 1993 (inequality and question); Nicola and Tilli 2022 (level-set method, sheet only). Stein and Weiss 1959 (Lemma 3: the quotient B/A); Colzani, Laeng and Monzón 2010 (Boole's change of variable); Oganesyan 2025 (indicator functions of two intervals). The shorter positivity argument in Section 5 of version 1.1 of the paper is Lemma 3 of the blind reconstruction.
+Boole 1857 (the map m; also Letac 1977); Slepian and Pollak 1961 (commuting differential operator); Donoho and Stark 1989, 1993 (conjecture for one interval); Abreu and Speckbacher 2026 (one interval); Zelent 2026 (equality case for one interval); Nazarov 1993 (inequality and question); Nicola and Tilli 2022 (level-set method, sheet only). Stein and Weiss 1959 (Lemma 3: the quotient B/A); Colzani, Laeng and Monzón 2010 (Boole's change of variable); Oganesyan 2025 (indicator functions of two intervals). The shorter positivity argument in Section 5 of version 1.1 of the paper is Lemma 3 of the blind reconstruction; paper audit 2 confirms it. The paper is final (version 1.2, 30 December 2026).
 
 All checks were made by automated readers, not by human referees.

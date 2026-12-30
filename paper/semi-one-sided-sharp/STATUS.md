@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-**29 December 2026, 23:38 PT: note on two half-lines.** In the open question on conditions on two half-lines: with exp(exp(Cab)) the answer is yes (new paper `paper/one-sided-uncertainty-distribution`, draft). One reference added; no theorem and no proof changed. `main.tex` md5 4f2d2d9c0922016c3a1549749d9813ab (before: 49a5bf9f5f5d913eb96088ebe04b8cbf).
+**29 December 2026, 23:38 PT: note on two half-lines.** In the open question on conditions on two half-lines: with exp(exp(Cab)) the answer is yes (new paper `paper/one-sided-uncertainty-distribution`, final since 30 December 2026). One reference added; no theorem and no proof changed. `main.tex` md5 4f2d2d9c0922016c3a1549749d9813ab (before: 49a5bf9f5f5d913eb96088ebe04b8cbf).
 
 "The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous". Version 1.0, final text of 29 December 2026, 18:55 PT. Problem N134; target `targets/semi-one-sided-7`; source: F. L. Nazarov, Algebra i Analiz 5 (1993), no. 4, end of § 2.3 (Theorem 2.4 and the remark after it).
 

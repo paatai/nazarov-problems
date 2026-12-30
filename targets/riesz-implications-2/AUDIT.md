@@ -65,6 +65,9 @@ The constructor and blind reader 1: both are proofs by contradiction with weak l
 * **Section 9.1 of the paper (reduction of s <= 1 to s+1; fix F2 of audit 2):** written by the author of audit 2, who is also the integrator. Afterwards all three members of the status panel checked it (A line by line; B derived it again; C line by line, with a small numerical test): correct.
 * **Proposition 1.5 (comparison with the energies):** author of audit 1 and the integrator; two readers. It is not used in the proofs of the theorems. For s not an integer the statement is close to a theorem of Chousionis, Prat and Tolsa.
 
+## Paper audits
+Two independent paper audits of version 2.1 of `paper/square-function-sio-averages`, 29 and 30 December 2026: both ACCEPT WITH FIXES, no fatal and no major problem. Both readers read every proof line by line and derived the key steps again, also the passages of the last section: Section 3 of the paper, the factor 2^i in (6.2) and (6.6), Section 9.1, Proposition 1.5. All of them are correct. Version 2.2 has all fixes: `paper/square-function-sio-averages/STATUS.md`, `AUDIT_paper_1.md`, `AUDIT_paper_2.md`.
+
 ## Status panel (29 December 2026)
 Members A, B, C (`panel_A_N058.md`, `panel_B_N058.md`, `panel_C_N058.md`): GREEN, each about 70:30. Reasons: the only condition of the source, "without going through (iv)", is met for all pairs; "without compactness" and "direct" are words of our sheet; for integers s the deep step (iv) => (i) of Girela-Sarrion is avoided. Main objection: for s not an integer the intermediate quantity is comparable to the Wolff energy, by an argument at one scale. Three votes of 22 December, before Theorem 5, had been "partial"; the gap that they named (the range of the pairs) is closed.
 | Condition for the text | Where |
@@ -81,7 +84,7 @@ Member C, remark 4: nu x dv with Theorem 3 for (s+1, d+1) gives (A) and (B) for 
 Mattila-Preiss 1995 and [JNT18, Lemmas 4.2-4.4] (growth lemma); [JNT18, Theorem 3.1] (statement of Theorem 1 for s not an integer); [JNT18, Section 11] (cylindrical blow-up); Chousionis-Prat-Tolsa 2016 (differences of densities and the Wolff energy); G. David (growth from boundedness).
 
 ## Known and new
-Known: the equivalence of (i)-(iv); Theorem 1 for s not an integer; both implications for the pairs in the two earlier papers, there even without compactness and with the Riesz transform alone. New as far as we can tell: Theorem 1 for integers s and its proof for all s; Theorem 1.2 of the paper; (iii) => (i) without (iv) for the pairs s > 14, d-s > 14, d >= 59 that were open.
+Known: the equivalence of (i)-(iv); Theorem 1 for s not an integer; both implications for the pairs in the two earlier papers, there even without compactness and with the Riesz transform alone. New as far as we can tell: Theorem 1 for integers s (for s > 1, the pairs of `square-function-riesz-all-odd-kernels` and large N it also follows from Lemma 7.2 and the proof of Theorem 1.5 of that paper) and its proof for all s; Theorem 1.2 of the paper; (iii) => (i) without (iv) for the pairs s > 14, d-s > 14, d >= 59 that were open.
 
 ## What it does not give
 No explicit constants (compactness). No statement on the Riesz transform alone: (ii) => (i) uses all kernels of the random-sign argument. For s not an integer the intermediate quantity is comparable to the Wolff energy.
