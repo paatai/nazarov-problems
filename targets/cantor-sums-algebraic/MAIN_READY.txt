@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+MAIN READY: N189 and N190 (a) for all algebraic ratios. Time: 29 December 2026, 05:04 PM PT.
+
+Claims. Let beta, gamma > 2 be real algebraic numbers with log beta / log gamma irrational and log 2/log beta + log 2/log gamma > 1, let X = sum omega_j beta^{-j}, Y = sum omega'_j gamma^{-j} with independent fair bits, let lambda != 0 be real, and let nu_lambda be the law of X + lambda Y. If lambda is algebraic, or if at least one of beta, gamma is neither a rational integer nor a Pisot number nor a Salem number, then the Fourier transform of nu_lambda belongs to L^p(R) for some p < 2 that depends only on beta and gamma; hence nu_lambda has a density in L^t(R) for every 1 <= t <= p/(p-1), where p/(p-1) > 2 (Theorem 1). Consequently, for all algebraic numbers 0 < a, b < 1/2 with log b / log a irrational and d_a + d_b > 1 and for every real algebraic lambda != 0, in particular lambda = 1, the measure mu_a * (mu_b o S_lambda^{-1}) has a density in L^t for some t > 2, and Leb(C_a + lambda C_b) > 0; if at least one of 1/a, 1/b is neither a rational integer nor a Pisot number nor a Salem number (for example not an algebraic integer), this holds for every real lambda != 0 (Corollary 2). So the questions N189 and N190 (a) have the answer yes for every pair of algebraic numbers.
+
+Status: complete written proof (constructor_A.md, Sections 0-12), read from the beginning by two of its automated authors; not yet audited by an independent reader, no blind reconstruction yet. Quoted theorems: Matveev (linear forms in logarithms), Evertse-Ferretti (interval form of the quantitative Subspace Theorem over a number field), the S-unit theorem, Hausdorff-Young. The method is that of S. Hokanson's preprint for integer bases; credits are given at each step.
+
+md5  c0c19ad639745a671029135bc7d45270  constructor_A.md
+md5  8baaf89368d349b5f068eaba7c2a1903  blind_statements_A.md
