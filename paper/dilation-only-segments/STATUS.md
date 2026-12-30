@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Later result (30 December 2026, 07:01 PT; the paper stays FINAL and is not changed).** The sharp inequality follows from the dimension-free one for all convex bodies in all dimensions, already from the one for discs in the plane (`paper/dilation-averages`, draft; `targets/dilation-averages/AUDIT.md`). In this derivation the dimension-free inequality only returns averages of the definition of A_δ, and it can be left out; the exponent 1/n comes from the known proof by localization in dual form. N104 is labelled solved since 30 December 2026, 06:53 PT, as a remark about a method. The derivation uses maps that are not affine and a limit, so it is outside of the class of this paper: Theorems 1.2 and 1.4 stay as they are. Remark 6.1 has a derivation for one pair; now there is one for all pairs. The sentence below that the label of N104 stays partial describes the state of 03:06 PT.
+
 - **Title:** On deriving the sharp dilation inequality from the dimension-free one: through affine maps, other bodies do not help unless they look like segments. **Version:** 1.1, 03:06 PT, 30 December 2026 (1.0: 02:16 PT the same day). **Pages:** 12, 9 references, `amsart`.
 - **Problem:** N104 (Bobkov and Nazarov 2007, Section 1, p. 55). The label of N104 stays partial.
 - **Target:** `targets/dilation-self-improvement-2/`.

@@ -1789,6 +1789,7 @@ problems:
   - reflectionless-higher-codimension
   - reflectionless-first-variation
   - reflectionless-scheme
+  - reflectionless-codimension-one-growth
   target: constant-potential-flat
   progress: partial
   result: partial
@@ -1851,6 +1852,7 @@ problems:
   - reflectionless-below-codimension-one
   - riesz-max-principle-integers
   - riesz-comparable-balls
+  - reflectionless-codimension-one-growth
   target: constant-potential-flat
   progress: partial
   result: partial
@@ -4105,7 +4107,7 @@ problems:
   year: 2008
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for n = 1 the answer is yes; for n ≥ 2 it is no for a precise class of derivations, and derivations outside of this class are not excluded. Let A_δ be the set of the points x of A such that A has density at least 1 − δ on every segment of K that contains x. The dimension-free inequality is μ(A) ≥ μ(A_δ)^δ for log-concave probability measures μ on K (for the volume |A| ≥ |A_δ|^δ|K|^{1−δ}), the sharp one is |A|^{1/n} ≥ δ|A_δ|^{1/n} + (1−δ)|K|^{1/n}. Both are theorems; the question is about a method: can the second be derived from the first, for example by a change of scale, as for the Brunn–Minkowski inequality? This is narrower than the printed words, which do not say which ways are meant. For n = 1 a change of scale works. For n ≥ 2 take a sector K of a ball, a smaller sector C and all sets A with C ⊂ A_δ. One may apply the dimension-free inequality to all convex sets and log-concave measures in all dimensions, to preimages of A under affine maps, with sets added outside of K, and with other values of δ; the definition of A_δ may be used to find core points that serve for all these A. (1) A finite family of such applications that is fixed before A never gives the sharp inequality for this pair, even if several affine copies of A are used in one application. (2) Applications with one copy of A, also infinitely many, and also if they are chosen after A as in the step that works for the Brunn–Minkowski inequality, do not give it either, unless some of them look, on a given ball, like measures near a segment, or use values of δ close to 0 and leave out a part of the outside of K: one explicit set satisfies the conclusions of all others and violates the sharp inequality. (3) Applications to segments are enough, and then one segment that is chosen after A suffices; this is in essence the known proof by localization (Bobkov and Nazarov; Fradelizi 2009). Not covered: cores that are chosen after A (there the method fails, with an example), sets that are built from A in other ways (unions of preimages, preimages under maps that are not affine), several copies of A in infinite families or in applications that are chosen after A. If the core points may be chosen after A and a map that is not affine is allowed, then the dimension-free inequality gives the sharp one for this pair, by the insertion of a ball at the apex of K (argument of a reader of the second status vote, checked by one further reader). New as far as we can tell: (1) and (2). Earlier results, also verified: the formal properties of A ↦ A_δ alone (affine invariance, monotonicity, restrictions, liftings) do not suffice, because a larger operation A ↦ A^♯ has them and violates the sharp inequality; the dimension-free inequality for all log-concave measures, used for one pair of sets, gives no better volume bound than the inequality for the volume alone; with one more property, the extension property on intervals, the implication holds for a whole class of operations, whose largest member is A ↦ A_δ, with a proof by localization (as a statement this follows from the theorem of Bobkov and Nazarov); special classes of derivations (averages, certificates on one gap). Open: for n ≥ 2, derivations of the kinds that are not covered (the insertion of a ball is known only for this pair); for κ < 0, a conjecture on level splittings'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: a remark about a method, answered in a precise sense and not by a bare “yes” or “no”. One can go from (1.1) to (1.3), for all convex bodies in all dimensions, already from (1.1) for discs in the plane. But (1.1) then gives no more than the definition of A_δ, averaged over segments, and it can be left out of the proof; the exponent 1/n comes from a statement about K and a part C of A_δ that is proved with the Brunn–Minkowski inequality. This is no accident: every bound |K∖A| ≤ c that holds for all A with C ⊂ A_δ follows from such an average and from C ⊂ A. The source asks no precise question, so the label is a judgment; three independent readers voted for it (3 of 3). In detail: let K ⊂ ℝⁿ be a convex body and let A_δ be the set of the points x of A such that A has density at least 1 − δ on every segment of K that contains x. The dimension-free inequality is (1.1) |A| ≥ |A_δ|^δ|K|^{1−δ}, the sharp one is (1.3) |A|^{1/n} ≥ δ|A_δ|^{1/n} + (1−δ)|K|^{1/n}. Bobkov and Nazarov write about the way from (1.1) to (1.3): “it is not clear whether one can go in the opposit direction”. Both are theorems, so the question is about a method. (1) A derivation. Fix a compact part C of A_δ. There are maps from large discs to K, which depend only on K, C and δ, such that (1.1), applied to preimages of A (slightly changed, with a disc added), gives (1.3) in the limit, together with C ⊂ A and a statement about K and C alone. (2) What (1.1) contributes. It gives an average of the definition of A_δ over segments that start in C. This average is also an immediate consequence of the definition. The exponent 1/n comes from the statement about K and C, which is proved with the Brunn–Minkowski inequality and a decomposition into segments; this is the dual form of the known proof of (1.3) by Fradelizi (2009). (3) All bounds of this kind. Every bound |K∖A| ≤ c that holds for all A with C ⊂ A_δ follows from one average of the definition over segments that start in C and from C ⊂ A. This is a statement about the bounds, not about the possible ways to prove them. The same holds for κ-concave measures with κ ≤ 1/2, also for κ < 0. New as far as we can tell: (3), the maps from discs, and the form of the statement about K and C. Earlier results, also verified: formal properties of A ↦ A_δ do not suffice for a derivation; for n ≥ 2 applications of (1.1), and of its form for log-concave measures, through affine maps, with one copy of A in each and with core points that serve for all A, do not suffice, unless some of them look like measures near a segment (or use values of δ close to 0 and leave out a part of the outside of K); for n = 1 a change of scale suffices. One step in the proof of (3), from functions to sets, is on the sheet and in the paper with a shorter proof by the auditor, which one further reader has derived again; the proof of this step by the constructor passed both checks (targets/dilation-averages). Votes on 30 December 2026: three independent readers, 3 of 3 for “solved”, with the odds 60 to 40, 65 to 35 and 65 to 35 (catalog/recheck/panel_N104_v3_G.md, panel_N104_v3_H.md, panel_N104_v3_I.md); all three ask for a sentence in place of “yes” or “no”. Two earlier votes (29 December: 3 of 3 for “partial”; the night to 30 December: 2 for “solved” and 1 for “partial”, where a change needs 3 of 3) were on versions of the sheet without the derivation. Paper: dilation-averages (9 pages, draft, paper audits pending). Not known, a wish without a precise form and not a part of the source: for n ≥ 2, a derivation in which (1.1) cannot be left out, that is, cannot be replaced by the definition of A_δ, or in which the exponent 1/n comes from a change of scale, as for the Brunn–Minkowski inequality. Also open: a conjecture on level splittings for κ < 0, which is no longer needed for a derivation'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: M. Fradelizi, O. Guédon, Discrete Comput. Geom. 31 (2004), 327–335; the localization theorem used in the proof
@@ -4117,13 +4119,14 @@ problems:
   - label: B. Klartag, Mem. Amer. Math. Soc. 249 (2017), no. 1180; needle decompositions, used in the proof for n ≥ 2
     url: https://doi.org/10.1090/memo/1180
   papers:
+  - dilation-averages
   - dilation-only-segments
   - dilation-lifting
   - dilation-from-dimension-free
-  target: dilation-self-improvement-2
-  progress: partial
-  result: partial
-  short_title: 'Deriving the sharp dilation inequality from the dimension-free one: for n ≥ 2 applications to other bodies through affine maps do not suffice unless they look like segments (a class of derivations)'
+  target: dilation-averages
+  progress: full
+  result: solved
+  short_title: 'Deriving the sharp dilation inequality from the dimension-free one: possible in all dimensions, already from planar discs; every bound of this kind is an average of the definition of A_δ over segments'
   keywords:
   - dilation inequalities
   - log-concave measures
@@ -4137,8 +4140,12 @@ problems:
   - Borell liftings
   - gamma mixtures
   - core operations
-  recorded: '2026-12-30 02:25 PT'
-  recorded_commit: 'df0d7c18'
+  - duality
+  - minimax theorem
+  - linear programming
+  - planar discs
+  recorded: '2026-12-30 06:53 PT'
+  recorded_commit: '0a5eb57b'
 - id: N105
   slug: a-transport-proof-of-the-sharp-dilation-inequali
   title: a transport proof of the sharp dilation inequalities

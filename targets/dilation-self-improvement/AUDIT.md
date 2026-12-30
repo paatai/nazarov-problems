@@ -81,3 +81,5 @@ For A -> A_delta and n >= 2: a derivation of (1.3) from (1.1) or (1.2) that appl
 ## Decision on the status (29 December 2026, 9:55 PM PT)
 
 A panel of three readers voted 3 to 0 for "stays partial" (80 to 20, 85 to 15, 80 to 20): `catalog/recheck/panel_N104_A.md`, `_B.md`, `_C.md`. Reason: for the operation of the source and n ≥ 2 the dimension-free inequality plays no role in the proof. What is missing: a derivation of (1.3) that applies (1.1) to other bodies and sets, or a theorem that excludes a natural class of such derivations.
+
+**Added on 30 December 2026, 07:01 PT.** N104 is labelled solved since 06:53 PT (3 of 3): a derivation applies (1.1) to discs in the plane, `../dilation-averages/AUDIT.md`. A derivation in the strict sense of Section 8, which does not repeat a known proof of (1.3), is still not known: the second part of the new one is the known proof by localization in dual form.

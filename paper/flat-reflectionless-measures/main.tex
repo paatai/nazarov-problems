@@ -111,7 +111,7 @@ u(x)=c+m\,|x\cdot e-a|\quad(x\in\R^d),\qquad \mu=\frac{2m}{\omega_d}\,\cH^{d-1}\
 In particular this holds if $u$ is constant on $\supp\mu$.
 \end{theorem}
 
-Theorem~\ref{th:inf} does not assume any lower bound for $\mu$. We do not claim that reflectionless measures without a lower bound have stationary potentials.
+Theorem~\ref{th:inf} does not assume any lower bound for $\mu$. We do not claim that reflectionless measures without a lower bound have stationary potentials. (\emph{Note added on 30 December 2026.} They do have them; see the note at the end of Section~\ref{ss:open}.)
 
 \subsection{What was known}\label{ss:known}
 For $d=2$ Theorem~\ref{th:main} is due to Jaye and Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, who also assume that the Cauchy transform is bounded in $L^2(\mu)$; they used it for a new proof of the theorem of Mattila, Melnikov and Verdera. For $n=1$ Tolsa \cite[after Question~4.10]{Tol26} states the answer as known in every dimension, with a reference to \cite{JN14}; the proof in \cite{JN14} is written for the plane. For $2\le n\le d-1$ the question was open. In his survey for the International Congress of 2026, Tolsa writes that it is not known whether the reflectionless measures are flat ``even in the $n$-Ahlfors regular case with $n=d-1$'', and he states the question for measures with $\mu(B(x,r))\le Cr^n$ \cite[Question~4.10]{Tol26}; see also \cite[Section~1]{Tol25}. For $d\ge3$ Theorem~\ref{th:main} is new as far as we know.
@@ -130,7 +130,7 @@ In general the support need not be smooth. We use Theorem~\ref{th:blowdown} in a
 If the supremum is not attained, we take points $y_j$ with $F(y_j)\to M$. By compactness the support is almost flat near $y_j$ at the scale of the distance of $y_j$ from the support. We follow the support to larger scales. Suppose that $s_j$ is the first scale at which it is not almost flat any more. At a slightly smaller scale there is still a harmonic function $v_j$ as above in a ball of radius comparable to $s_j$, and $|\nabla v_j(y_j)|^2\to M$. So after rescaling, the limit measure attains its supremum, and it is flat. This contradicts the choice of $s_j$. Hence $\mu$ is almost flat at all large scales, and Theorem~\ref{th:blowdown} applies.
 
 \subsection{What stays open}\label{ss:open}
-The question of Jaye and Nazarov stays open for $2\le n\le d-2$ if no blow-down is close to an $n$-plane. (If the support lies in an affine $(n+1)$-plane, the answer is yes; see Section~\ref{ss:codim}.) For these $n$ the function $|x|^{1-n}$ is not harmonic, and $|\nabla u|^2$ need not be subharmonic for the corresponding potential $u$. The question of Tolsa for reflectionless measures with $\mu(B(x,r))\le Cr^n$ and no lower bound stays open for all $2\le n\le d-1$.
+The question of Jaye and Nazarov stays open for $2\le n\le d-2$ if no blow-down is close to an $n$-plane. (If the support lies in an affine $(n+1)$-plane, the answer is yes; see Section~\ref{ss:codim}.) For these $n$ the function $|x|^{1-n}$ is not harmonic, and $|\nabla u|^2$ need not be subharmonic for the corresponding potential $u$. The question of Tolsa for reflectionless measures with $\mu(B(x,r))\le Cr^n$ and no lower bound stays open for all $2\le n\le d-1$. (\emph{Note added on 30 December 2026.} For $n=d-1$ the answer is yes: every measure $\mu\ne0$ on $\R^d$ with $\mu(B(x,r))\le Cr^{d-1}$ that is reflectionless for the $(d-1)$-dimensional Riesz transform is flat \cite[Theorem~1]{CO}; in particular it has a stationary potential. For $2\le n\le d-2$ the answer is yes if the support lies in an affine $(n+1)$-plane \cite[Corollary~2]{CO}, and in general the question is open.)
 
 \section{Preliminaries}\label{s:prelim}
 
@@ -655,6 +655,9 @@ L.~Chen, H.~Liu and H.~Liu, \emph{Rigidity of reflectionless Riesz measures and 
 
 \bibitem{CW25}
 L.~Cheng and L.~Wang, \emph{A regularity theory for stationary two-valued harmonic functions}, preprint, 2025, arXiv:2503.23318.
+
+\bibitem{CO}
+Curated by Paata Ivanisvili, \emph{Reflectionless measures of codimension one without a lower mass bound}, manuscript, December 2026 (\path{paper/reflectionless-codimension-one-growth/main.pdf} in the same repository).
 
 \bibitem{DS93}
 G.~David and S.~Semmes, \emph{Analysis of and on uniformly rectifiable sets}, Mathematical Surveys and Monographs \textbf{38}, American Mathematical Society, Providence, RI, 1993.

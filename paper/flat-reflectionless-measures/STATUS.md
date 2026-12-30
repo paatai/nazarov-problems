@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**30 December 2026, 07:01 PT: note on a later paper.** Dated notes in Sections 1.2 and 1.5: for n = d − 1 the question of Tolsa has a positive answer without a lower mass bound (`paper/reflectionless-codimension-one-growth`, version 1.0, draft of 30 December 2026). One reference added; no theorem and no proof changed. `main.tex` md5 8d0a4d5a75ab430a90ea8a75de503b1e (before: 78e1248686ea3304008118bb7c45750e), `main.pdf` 16 pages.
+
 - Title: "Ahlfors–David regular reflectionless measures of codimension one are flat". 16 pages, `amsart`, 17 references. Final version of 22 December 2026, 02:52 PT.
 - Target: `targets/constant-potential-flat` (problems N051 and N052(b)); verdict there: `AUDIT.md`, 22 December 2026, 00:03 PT. Linked from the sheets N051 and N052.
 

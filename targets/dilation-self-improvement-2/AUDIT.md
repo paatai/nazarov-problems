@@ -56,3 +56,5 @@ Localization and needles: Lovász–Simonovits, Kannan–Lovász–Simonovits, K
 ## Status of N104
 
 **Decided on 30 December 2026: partial.** Second vote: readers G and I "solved", reader H "partial" (`catalog/recheck/panel_N104_G.md` to `_I.md`); a change of the label needs 3 to 0. At the time of this record: not decided, three fresh readers decide; the sheet has two headers for this (`header_partial.tex`, `header_solved.tex`). All checks were made by automated readers.
+
+**Added on 30 December 2026, 07:01 PT.** N104 is labelled solved since 06:53 PT, by a third vote (3 of 3): there is a derivation of (1.3) from (1.1) for all convex bodies in all dimensions, `../dilation-averages/AUDIT.md`. It uses maps that are not affine and a limit, so it lies outside of the class of this target. The theorems of this target do not change.

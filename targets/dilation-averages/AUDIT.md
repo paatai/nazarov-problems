@@ -38,3 +38,7 @@ Curated by Paata Ivanisvili
 
 ## Read by the integrator (third reader)
 Whole text and both reports: no error found. D1 of the hostile audit was derived again: correct. The paper uses D1 in place of the random construction, and the form of Theorem 2(a) of the blind reconstruction (no condition on R).
+
+## Recorded
+
+30 December 2026, 07:01 PT. Published in commit 0a5eb57bb (06:53 PT), with the draft paper `dilation-averages` and the three votes. Entered: `problems.yaml` (N104; its target is this folder now), `catalog/openness/D_convex.md` (P051-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `STATUS.md` of the three older papers. N104: **partial → solved**, as a remark about a method (3 of 3; `catalog/recheck/panel_N104_v3_G.md` to `panel_N104_v3_I.md`); literature status UNCLEAR. Counts: 112 solved here (95 solved, 17 disproved), 43 partial, 82 solved in the literature, 0 open.
