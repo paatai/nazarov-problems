@@ -12,7 +12,7 @@ Version 3, 29 December 2026, 20:40 PT. 35 pages, `amsart`, 27 references. Proble
 |---|---|---|
 | `AUDIT_paper_1.md` | bbf6345ade051adda16e41b5f9436896 | ACCEPT WITH FIXES: 0 fatal, 0 major, 4 minor, 2 cosmetic |
 | `AUDIT_paper_2.md` | e104da4f5f51afb92887b38c95043d21 | ACCEPT WITH FIXES: 0 fatal, 0 major, 3 minor, 5 cosmetic |
-| `appendixA_reading.md` (Appendix A of version 2, main.tex md5 ad581c7565ade3fb949efa194c9976ae) | @@MD5@@ | ACCEPT WITH FIXES: 0 fatal, 0 major, 2 minor, 2 cosmetic |
+| `appendixA_reading.md` (Appendix A of version 2, main.tex md5 ad581c7565ade3fb949efa194c9976ae) | f09d418efce8660e272e68bfb780fc4e | ACCEPT WITH FIXES: 0 fatal, 0 major, 2 minor, 2 cosmetic |
 
 Both auditors derived all proofs of Sections 4 to 17 again. No proof, no constant and no number of a theorem, lemma or equation was changed by the merge.
 
