@@ -1,0 +1,40 @@
+Curated by Paata Ivanisvili
+
+Second, hostile reading of Remark 9.2 and of the other new sentences in "Martingale methods for the coefficient problem in Banach spaces".
+Start: Wed Dec 30 01:30:45 AM PST 2026. End: Wed Dec 30 02:05:21 AM PST 2026.
+md5 of the main.tex that I read: 0ad745c7fde4f157425df02a74471ddb (main.pdf, 20 pages: 9ba962e065a909ea094a838ea2238aef)
+
+**Result.** I could not break the remark. All 13 items are VALID. No fix is necessary; three optional changes of wording are at the end.
+
+| Item | Verdict | Reason (derived again, unless something else is said) |
+|---|---|---|
+| A1 | VALID | T(b)=(y_j(b))_j has norm <= D on the self-adjoint part, so <= 2^{1/2}D on the algebra. Haagerup: sum\|y_j(b)\|^2 <= 2D^2(w1(b\*b)+w2(bb\*)) <= 4D^2 psi(b\*b+bb\*), because w1, w2 <= 2psi. To M: Kaplansky gives a bounded net that converges sigma-strong\*, so psi(b\*b), psi(bb\*) and the y_j(b) converge. |
+| A2 | VALID | omega(1-p)=0 gives psi(1-p)=0 and y_j^{+-}(1-p)=0; by Cauchy–Schwarz psi and y_j do not see 1-p on either side. Self-adjointness of y_j is really used (\|y_j\|=y_j^+ + y_j^-). omega is faithful on pMp, hence phi is; phi is normal; psi <= 2phi. |
+| A3 | VALID | \|y(s)(b)\| <= \|s\| 2D (2phi(b\*b+bb\*))^{1/2} = \|s\| 2D (2\|\|bh^{1/2}\|\|^2+2\|\|h^{1/2}b\|\|^2)^{1/2} <= 4D\|s\| \|\|b\|\|_(2). The first bound is trivial, and the norm of y(s) on pMp is the full norm. |
+| A4 | VALID (as a quotation; see notes) | Text opened (arXiv v2, 26 Feb 2007, Theorem 1.1(a), p. 6). It is stated for 1<=q<p<=infinity, 1/r=(1-theta)/p+theta/q, any von Neumann algebra with a normal faithful state, Haagerup L_p spaces, the norm max(\|\|d^{1/r-1/p}x\|\|_r, \|\|xd^{1/r-1/p}\|\|_r) on the completion of L_p(N), constants depending only on p,q,r. With p=infinity, q=2, r=4, theta=1/2 this is exactly the quotation, with absolute constants. The remark needs the non-trivial inclusion (interpolation norm <= C\|\|b\|\|_(4)), and the theorem contains it. Then the three lines lemma for the scalar function y(s)(f(z)). See the notes below. |
+| A5 | VALID | \|\|h^{1/4}\|\|_4=1, so \|\|b\|\|_(4) <= \|\|b\|\|_+ <= 2^{1/4}\|\|b\|\|; N(s) >= D\|\|y(s)\|\| >= \|\|sum s_jx_j\|\|; N(s) <= CD(D\|s\| D\|\|sum s_jx_j\|\|)^{1/2} = CD^2(...)^{1/2}. This is (1.8) with theta=1/2, A=CD^2. |
+| A6 | VALID | (a+3b)^2-(a+b)^2-4ab = 8b^2 >= 0 for a=\|\|u\|\|^2, b=\|\|v\|\|^2. The step from fourth powers to squares is the power mean inequality. u=(h^{1/4}b, bh^{1/4}) has \|\|u\|\|_{L^4(N+N)}=\|\|b\|\|_+. Duality turns the constant 3 into 1/3 (test with f(x)=\|\|f\|\|^2=\|\|x\|\|^2, g(y)=\|\|g\|\|^2/3, \|\|y\|\|=\|\|g\|\|/3; phases are free, since the dual norm is that of a complex space). Lemma 7.1 derived again: gamma >= kappa/2 = 1/6. |
+| A7 | VALID | Theorem 5(b) and Lemma 3.1 derived again, with shifts: Lambda^{1/2} <= 162 A^2 gamma^{-1} c^{-2}. With A=CD^2 this is CD^8c^{-4}, z_j arbitrary; the passage to X costs a factor 2 (Helly). Infinite families: bounded solutions F_m have a weak\* cluster point in X\*\*, and the closed conditions \|z_j+x_j(F)\| >= a_j survive. |
+| B1 | VALID | X=Y\*, x_j=y_j/M: (1.1) holds, \|\|x_j\|\|=1/M, Z lies in Y, R=identity, D=1. Theorem 9(a) gives finite solutions with norm <= C(Y)M^4; the y_j are weak\* continuous on Y\*, so a cluster point in Y\* works. Theorem 11 treats countable families directly (<= CM^6); I also derived its proof again. Strict inequality and any square-summable (w_j): replace w_j by w_j+2^{-j} and scale. |
+| B2 | VALID | The new norm sup(sum\|\|x_i\|\|^2)^{1/2} over (sum\|x_i\|^2)^{1/2}=\|x\| is a lattice norm, 2-concave with constant 1, and K_Y-equivalent. So D becomes K_Y D, A <= 2(K_Y D)^2, gamma >= 1/6, and the bound is C K_Y^8 D^8 c^{-4}. Lemma 7.2 derived again; D enters only through H. |
+| B3 | VALID | T(open unit ball) is open in T(X) and dense in V, so L(V)V lies in T(open ball of radius lambda) for lambda > L(V). Zero coordinates of a and \|a\| < 1: approximate by positive unit vectors a' >= (1-delta)a and scale. This is also true for dependent x_j and infinite-dimensional X. |
+| B4 | VALID | Theorem 5(a),(b) for X_n=span V_n: L(V_n) <= (CA^2 beta_+^2 c^{-4})^{1/(1-theta)} and <= (CA^2 gamma^{-1}c^{-2})^{1/(1-theta)}, with h_n(e_j) >= d(V_n) >= c. A and theta are fixed. The bodies come from [RED, Theorem 2]; its text says the same. |
+| B5 | VALID | All transfers in 2.2 checked (mean of \|cos\| = 2/pi; isometry x -> Re x; beta, beta_+, kappa of real subspaces). Section 8: the norm of Re x_j is that of x_j, N is used for real y, and (1/2)(\|z+w\|^p+\|z-w\|^p) for complex numbers reduces to the real two-point inequality. The constants 6 and 6D^{1/2} are right. Optional wording: change 2. |
+| B6 | VALID | [CPB, Prop. 11]: the same walk; its jump probabilities t_tau b_j/a_j and time steps t_tau are the jump chain and the mean holding times of the rates b_j/a_j. M^2 <= 4/gamma(N) gives L(V) <= 64/(gamma c^2), which is the case theta=0, A=1; independence of the x_j makes N a norm. [HI]: the best bound is pi 6^{1/2} beta^{-2}, so the order c^{-2} is right. |
+
+**Notes on A4.** I read the whole proof of Theorem 1.1, including the limit argument, which treats p=infinity explicitly (Lemma 1.13(iii)). In Lemma 1.8 there, the map Lambda is printed with the exponent alpha_theta, but its proof uses alpha. With alpha all four end-point estimates hold; with alpha_theta one of them fails. Only Lambda(x,x)=x is needed, so this is a harmless misprint. I did not derive two ingredients that the authors quote: the interpolation of triangular matrices with the end point infinity (their Theorem 1.4, Pisier/Xu) and Haagerup's reduction to finite algebras.
+
+**Numerical attempts to break it.** (1) If the interpolation failed at p=infinity, the ratio of the \|\|.\|\|_+-dual norm of y to the geometric mean of its two end-point norms (the second one taken for phi(b\*b+bb\*)^{1/2}) would grow with n. Maximizing over y, b and h for n <= 16 gives at most 1.043, without growth; Hilbert-type functionals give at most 1.017 for n = 16, 64 (five geometric densities each) and 1.000 for n = 160 (one density; I stopped the run there). (2) Steps 1–6 on 24 random examples in M_n(C), n, m <= 5, some with a proper support p: A1 holds, N/\|\|y\|\| >= 1.000, N/(\|\|y\|\|\|s\|)^{1/2} <= 1.01, and the convexity constant is at least 0.70 (needed: 1/3). This is evidence, not proof.
+
+**Opened:** the arXiv text and source of [JP]; the 1983 paper of Haagerup (Theorem 3.2 has exactly the quoted form, constant 1, two states; I followed its proof); the relevant parts of main.tex of [CPB], [HI], [RED], [CP]. **Not opened:** the journal version of [JP], so the number 1.1(a) is that of arXiv v2; [LT79], [BCL], [LT]. So these are taken over and not derived: a Banach lattice of cotype 2 is 2-concave (B1, B2), the two-point inequality (B2, B5; checked numerically only), the contraction principle in Lemma 2.1 (B4).
+
+**Optional changes (none is needed for correctness).**
+1. Remark 9.2 (the quoted theorem asks for a normal faithful state).
+   Old: `and the state $\varphi=\frac12(\psi+\omega)$ of $\fN=p\fM p$ is faithful, with $\psi\le2\varphi$.`
+   New: `and the normal state $\varphi=\frac12(\psi+\omega)$ of $\fN=p\fM p$ is faithful, with $\psi\le2\varphi$.`
+2. Section 2.2. The complex case of Theorem 10 does follow from the real one, up to an absolute constant: write f=u+iv as a real function on two copies of the measure space. So "not a special case" is true only literally.
+   Old: `so that the complex case is not a special case of the real one; see Section~\ref{sec:proj}.)`
+   New: `so that the real case does not apply directly; see Section~\ref{sec:proj}.)`
+3. Remark 9.2, last sentence. For X=Y\* and x_j in Y the limit stays in X; in the question of Ball this gives CM^4 in place of CM^6, with shifts.
+   Old: `For infinite families this argument gives only a solution in $X^{**}$, as a weak$^*$ limit.`
+   New: `For infinite families this argument gives only a solution in $X^{**}$, as a weak$^*$ limit; if $X$ is a dual space and the $x_j$ are weak$^*$ continuous, the limit can be taken in $X$.`

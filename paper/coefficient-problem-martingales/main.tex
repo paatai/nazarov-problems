@@ -27,6 +27,7 @@
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\fA}{\mathfrak{A}}
 \newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fN}{\mathfrak{N}}
 \newcommand{\sa}{\mathrm{sa}}
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\spa}{span}
@@ -35,13 +36,13 @@
 
 \title[Martingale methods for the coefficient problem]{Martingale methods for the coefficient problem\\ in Banach spaces}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.0, 30 December 2026}
+\date{Version 1.1, 30 December 2026}
 
 \subjclass[2020]{Primary 46B20, 42C15; Secondary 46B09, 46B42, 46L05, 60G44, 60H10}
 \keywords{coefficient problem, large spaces, dual condition, UMD spaces, martingales, cotype 2, Banach lattices, $C^*$-algebras}
 
 \begin{abstract}
-Let $\{x_j\}$ be a finite or countable family of functionals on a Banach space $X$ with $\sum_j|x_j(f)|^2\le\|f\|^2$ for all $f\in X$. The coefficient problem asks for $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$, where $a_j\ge0$ and $\sum_ja_j^2\le1$. A conjecture that Nazarov recalled in 1997, and believed to be false, says that it can be solved with a bound for $\|F\|$ if and only if the following dual condition holds: $\sup_{\|f\|\le1}\sum_jb_j|x_j(f)|\ge c(\sum_jb_j^2)^{1/2}$ for some $c>0$ and all $b_j\ge0$. We prove the conjecture if the closed span of the $x_j$ in $X^*$ is a UMD space, with a bound of order $\beta^2c^{-4}$, where $\beta$ is the UMD constant. More generally it is enough that some norm between the norm of $X^*$ and a geometric mean of this norm and the Euclidean norm of the coefficients has one of two martingale properties. This gives the conjecture for the spaces $C(T;Y)$ with a UMD space $Y$, and for real scalars also for the self-adjoint part of every $C^*$-algebra and for the Banach lattices whose dual has cotype~$2$. For an arbitrary Banach space and $m$ functionals we find a solution with $\|F\|\le Cc^{-6}\ln(em)$, where $C$ is absolute. In the proofs we study a random walk on the vectors of signs, and a diffusion that moves only those coordinates at which the inequality still fails. For infinite families there is a solution outside a set of indices on which $\sum a_j^2$ is small. The conjecture remains open for general Banach spaces.
+Let $\{x_j\}$ be a finite or countable family of functionals on a Banach space $X$ with $\sum_j|x_j(f)|^2\le\|f\|^2$ for all $f\in X$. The coefficient problem asks for $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$, where $a_j\ge0$ and $\sum_ja_j^2\le1$. A conjecture that Nazarov recalled in 1997, and believed to be false, says that it can be solved with a bound for $\|F\|$ if and only if the following dual condition holds: $\sup_{\|f\|\le1}\sum_jb_j|x_j(f)|\ge c(\sum_jb_j^2)^{1/2}$ for some $c>0$ and all $b_j\ge0$. We prove the conjecture if the closed span of the $x_j$ in $X^*$ is a UMD space, with a bound of order $\beta^2c^{-4}$, where $\beta$ is the UMD constant. More generally, for finite families it is enough that some norm between the norm of $X^*$ and a geometric mean of this norm and the Euclidean norm of the coefficients has one of two martingale properties. This criterion, together with an approximation by finite-dimensional spaces, gives the conjecture for the spaces $C(T;Y)$ with a UMD space $Y$ and, for real scalars, for the Banach lattices whose dual has cotype~$2$. With Bang's method we prove it, for real scalars, also for the self-adjoint part of every $C^*$-algebra. For an arbitrary Banach space and $m$ functionals we find a solution with $\|F\|\le Cc^{-6}\ln(em)$, where $C$ is absolute. In the proofs we study a random walk on the vectors of signs, and a diffusion that moves only those coordinates at which the inequality still fails. For infinite families there is a solution outside a set of indices on which $\sum a_j^2$ is small. The conjecture remains open for general Banach spaces.
 \end{abstract}
 
 \maketitle
@@ -63,7 +64,7 @@ If $X$ is large, then for some $c\in(0,1]$ the \emph{dual condition}
 \begin{equation}\label{eq:D}
 \sup_{\|f\|\le1}\sum_{j\in J}b_j|x_j(f)|\ge c\,\Bigl(\sum_{j\in J}b_j^2\Bigr)^{1/2}\qquad\text{for all finitely supported }b_j\ge0
 \end{equation}
-holds; see \cite[p.~272]{Na}. According to a conjecture recalled in \cite[p.~273]{Na}, conversely, the dual condition implies that $X$ is large. Nazarov writes that ``a lot of people now (me among them) believe that it is false''. A second question \cite[p.~282]{Na} is whether $X$ is large if all finite subfamilies of $\{x_j\}$ can be solved with one bound. A space with this property satisfies \eqref{eq:D}, so that a counterexample to the second question would also be one to the conjecture. Both questions are open for general Banach spaces. By \cite{RED} the conjecture is equivalent to a statement on convex bodies in $\R^m$ with constants that do not depend on $m$, and this statement would also give a positive answer to the second question.
+holds; see \cite[p.~272]{Na}. According to a conjecture recalled in \cite[p.~273]{Na}, conversely, the dual condition implies that $X$ is large. Nazarov writes that ``a lot of people now (me among them) believe that it is false''. A second question \cite[p.~282]{Na} is whether $X$ is large if all finite subfamilies of $\{x_j\}$ can be solved with one bound. A space with this property satisfies \eqref{eq:D}, so that a counterexample to the second question would also be one to the conjecture. Both questions are open for general Banach spaces. By \cite{RED} the conjecture for all Banach spaces over $\K$ is equivalent to a statement on absolutely convex bodies in $\K^m$ with constants that do not depend on $m$, and this statement would also give a positive answer to the second question.
 
 In this paper we prove the conjecture for several classes of spaces, and for all Banach spaces with a loss of one logarithm.
 
@@ -97,7 +98,7 @@ If $\kappa=\kappa(Z)<\infty$, then \eqref{eq:mass} holds with $\|F\|\le C\,c^{-4
 \begin{equation}\label{eq:dL}
 d(V)=\inf_b\max_{v\in V}\sum_{j=1}^mb_j|v_j|,\qquad L(V)=\sup_a\min\bigl\{\lambda\ge0:\ |v_j|\ge a_j\ (1\le j\le m)\ \text{for some }v\in\lambda V\bigr\},
 \end{equation}
-where $a$ and $b$ run through the vectors with positive coordinates and Euclidean norm $1$. If $V$ is the set of the vectors $(x_j(f))_{j\le m}$, $\|f\|\le1$, then $d(V)\ge c$ is the dual condition, and $L(V)$ is the best bound in the coefficient problem with $z_j=0$. The conjecture is equivalent to the statement that $L(V)$ has a bound that depends only on $d(V)$ \cite{RED}. By the \emph{norm of $V$} we mean the norm on $\spa V$ with the unit ball $V$.
+where $a$ and $b$ run through the vectors with positive coordinates and Euclidean norm $1$, and $\min\emptyset=\infty$. If $V$ is the closure of the set of the vectors $(x_j(f))_{j\le m}$, $\|f\|\le1$, then $d(V)\ge c$ is the dual condition, and $L(V)$ is the infimum of the bounds with which the coefficient problem with $z_j=0$ is solvable. The conjecture is equivalent to the statement that $L(V)$ has a bound that depends only on $d(V)$ \cite{RED}. By the \emph{norm of $V$} we mean the norm on $\spa V$ with the unit ball $V$.
 
 \begin{maincor}\label{cor:fd}
 For every $m$ and every compact absolutely convex set $V\subset B^m$ with $d(V)>0$
@@ -162,7 +163,7 @@ Let \eqref{eq:B} and \eqref{eq:D} hold.
 \begin{theorem}\label{thm:latt}
 Let $\K=\R$, let \eqref{eq:B} hold, and let $\|x_j\|\ge c>0$ for all $j$.
 \begin{enumerate}
-\item[(a)] Let $J$ be finite, let $Y$ be a Banach lattice of cotype~$2$ and $R\colon Z\to Y$ linear with $D^{-1}\|x\|\le\|Rx\|\le D\|x\|$. Then the coefficient problem is solvable with the bound $C(Y,D)c^{-4}$.
+\item[(a)] Let $J$ be finite, let $Y$ be a Banach lattice of cotype~$2$ and $R\colon Z\to Y$ linear with $D^{-1}\|x\|\le\|Rx\|\le D\|x\|$. Then the coefficient problem is solvable with the bound $C(Y)D^8c^{-4}$.
 \item[(b)] Let $X$ be a Banach lattice such that $X^*$ has cotype~$2$. Then the coefficient problem is solvable with the bound $C(X)c^{-4}$, for all finite and countable families.
 \end{enumerate}
 \end{theorem}
@@ -171,7 +172,9 @@ Let $\K=\R$, let \eqref{eq:B} hold, and let $\|x_j\|\ge c>0$ for all $j$.
 Let $\mu$ be a probability measure and $P$ an orthogonal projection in $L^2(\mu)$ (over $\K$) whose transpose $P'$, defined by $\int(Pf)g\,d\mu=\int f(P'g)\,d\mu$, satisfies $\mu(|P'g|>t)\le D\|g\|_{L^1}/t$ for all $g\in L^2(\mu)$ and $t>0$, with $D\ge1$. Let $X=\{f\in L^\infty(\mu):Pf=f\}$ and $x_j(f)=\int f\psi_j\,d\mu$ for a Bessel family $\{\psi_j\}$ in $L^2(\mu)$, and let $\|x_j\|\ge c>0$ for all $j$. Then the coefficient problem is solvable with the bound $C\,D^2c^{-4}$.
 \end{theorem}
 
-An example is $X=H^\infty$ on the circle, with the Riesz projection $P$ and complex scalars. Then Theorem~\ref{thm:proj} gives another proof of a result of \cite{HI}. The last class does not follow from the criterion; here we use Bang's method.
+An example is $X=H^\infty$ on the circle, with the Riesz projection $P$ and complex scalars. Then Theorem~\ref{thm:proj} gives another proof of the theorem of \cite{HI} that $H^\infty$ is large if $\inf_j\|x_j\|>0$, with a bound of the order $c^{-4}$; the best bound in \cite{HI} has the order $c^{-2}$.
+
+For the next class of spaces we use Bang's method. For finite families the criterion can be used, too, together with an interpolation theorem of Junge and Parcet \cite{JP}; see Remark~\ref{rem:JP}.
 
 For a $C^*$-algebra $\fA$ let $\fA_\sa$ be the real Banach space of its self-adjoint elements. Its dual $\fA^*_\sa$ is the space of the self-adjoint functionals.
 
@@ -187,19 +190,21 @@ Examples are $X=\fA_\sa$ for every $C^*$-algebra $\fA$, for instance the self-ad
 \subsection{Earlier results}\label{ssec:earlier}
 \emph{Classes of spaces.} Nazarov's theorem \cite{Na} for $L^p$, $2\le p\le\infty$, and for continuous functions was extended in \cite[Theorem~5, Corollary~6]{CP}: the conjecture and the second question have positive answers if $Z$ is isomorphic to a $2$-uniformly PL-convex space ($\K=\C$), or to a $2$-uniformly convex space or a subspace of an $L^1$-space ($\K=\R$). This contains, for complex scalars, all $C^*$-algebras and all spaces whose dual is isomorphic to a Banach lattice of cotype~$2$; so Theorems~\ref{thm:latt} and~\ref{thm:cstar} are of interest for real scalars. A UMD space need not have an equivalent norm of this kind. For example the space $L^{p'}$ with $p'>2$ is not of cotype~$2$; so Theorem~\ref{thm:umd} for $X=L^p$, $1<p<2$, is not contained in these results. If $\fA$ is a von Neumann algebra with a finite trace $\tau$ and if the Bessel inequality holds in $L^2(\tau)$, then Theorem~\ref{thm:cstar} is due to Lust-Piquard \cite[Theorem~5]{LP}; her proof treats self-adjoint elements and signs $\pm1$ first. New in Theorem~\ref{thm:cstar} is that no trace is needed and that only the upper $2$-estimate in the dual norm is used. For $X=H^\infty$ see \cite{HI}.
 
-\emph{All Banach spaces.} In \cite[Theorems~1 and~2, Corollary~3]{CPB} it was proved that $L(V)\le C(c,\gamma)(\ln(em))^{\gamma/2}$ for $d(V)\ge c$ and every $\gamma>2+4\log_2\frac1c$, and that \eqref{eq:mass} holds with $\|F\|\le9c^{-3}\rho^{-1/2}$ and with $\|F\|\le C(c,\gamma)(\ln\frac e\rho)^{\gamma/2}$. For a fixed $c$ and $m\to\infty$ or $\rho\to0$ Theorem~\ref{thm:log} is better, since the exponent of the logarithm is $1$. For a fixed $\rho$ and $c\to0$ the bound $9c^{-3}\rho^{-1/2}$ is better. If $c=1-\eps$ with a small $\eps$, then the bounds $L(V)\le(1+C\eps^{1/8})(\ln(em))^{C\sqrt\eps}$ of \cite[Theorem~8]{CPB} and $L(V)\le C(\ln(em))^{C\eps}$ of \cite[Theorem~8]{RED} are better. Another result of \cite{CPB} is that for infinite families the whole problem is solvable if $\sum_ja_j^2(\ln\frac e{a_j})^\gamma<\infty$; Theorem~\ref{thm:log} gives no such statement. In a special case the first power of the logarithm was known: for equal weights $a_j=m^{-1/2}$ and $m$ unit vectors with biorthogonal functionals of norm $1$ in a space of cotype~$2$ see W.~B.~Johnson's answer in \cite{MO}.
+\emph{All Banach spaces.} In \cite[Theorems~1 and~2, Corollary~3]{CPB} it was proved that $L(V)\le C(c,\gamma)(\ln(em))^{\gamma/2}$ for $d(V)\ge c$ and every $\gamma>2+4\log_2\frac1c$, and that \eqref{eq:mass} holds with $\|F\|\le9c^{-3}\rho^{-1/2}$ and with $\|F\|\le C(c,\gamma)(\ln\frac e\rho)^{\gamma/2}$. For a fixed $c$ and $m\to\infty$ or $\rho\to0$ Theorem~\ref{thm:log} is better, since the exponent of the logarithm is $1$. For a fixed $\rho$ and $c\to0$ the bound $9c^{-3}\rho^{-1/2}$ is better. If $c=1-\eps$ with a small $\eps$, then the bounds $L(V)\le(1+C\eps^{1/8})(\ln(em))^{C\sqrt\eps}$ of \cite[Theorem~8]{CPB} and, for $\K=\R$, $L(V)\le C(\ln(em))^{C\eps}$ of \cite[Theorem~8]{RED} are better. Another result of \cite{CPB} is that for infinite families the whole problem is solvable if $\sum_ja_j^2(\ln\frac e{a_j})^\gamma<\infty$; Theorem~\ref{thm:log} gives no such statement. In a special case the first power of the logarithm was known: for equal weights $a_j=m^{-1/2}$ and $m$ unit vectors with biorthogonal functionals of norm $1$ in a space of cotype~$2$ see W.~B.~Johnson's answer in \cite{MO}.
 
-\emph{Random signs.} By duality \eqref{eq:D} says that $\max_\pm\|\sum_j\pm b_jx_j\|\ge c|b|$ for all $b$. We need the same lower bound for the mean over all signs. This is Lemma~\ref{lem:signs}; the Bessel inequality is essential for it. If such a hypothesis is made for all finite families of a Banach space, the passage from the best signs to random signs belongs to the subject of the Orlicz property and cotype~$2$; see Talagrand \cite{TalQ,TalO} and Junge \cite{Jun}. For $q>2$ Talagrand proves that both properties are equivalent, and for $q=2$ that they are not.
+\emph{Random signs.} By duality \eqref{eq:D} says that $\max_\pm\|\sum_j\pm b_jx_j\|\ge c|b|$ for all $b$. We need the same lower bound for the mean over all signs. This is Lemma~\ref{lem:signs}; the Bessel inequality is essential for it. If such a hypothesis is made for all finite families of a Banach space, the passage from the best signs to random signs belongs to the subject of the Orlicz property and cotype~$2$; see Talagrand \cite{TalQ,TalO} and Junge \cite{Jun}. Talagrand proves that the corresponding two properties with an exponent $q>2$ in place of $2$ are equivalent \cite{TalQ}, and that the Orlicz property does not imply cotype~$2$ \cite{TalO}.
 
-\emph{Tools.} The random walk in Section~\ref{sec:walk} was used in \cite[Proposition~11]{CPB} for another purpose. The one-sided constants $\beta_+$ were introduced by Garling, see \cite[Section~4.2]{HNVW}. The other tools are named at the places where they are used.
+\emph{Tools.} The random walk in Section~\ref{sec:walk} is that of \cite[Proposition~11]{CPB}, in continuous time. Up to the absolute constant that proposition contains, for real scalars, $z_j=0$ and linearly independent $x_j$, the case $\theta=0$ of Theorem~\ref{thm:crit}(b) for the norm $N(y)=\|\sum_jy_jx_j\|$. New here are the use of \eqref{eq:D} by means of random signs in Theorem~\ref{thm:crit}(a), and the comparison with a power $\theta>0$ of the Euclidean norm. The one-sided constants $\beta_+$ were introduced by Garling \cite{Gar}, see also \cite[Section~4.2]{HNVW}. The other tools are named at the places where they are used.
+
+\emph{A question of Ball.} For real scalars, Theorem~\ref{thm:latt}(a) with $X=Y^*$ and a weak$^*$ limit, and Theorem~\ref{thm:cstar}, give positive answers to the question of Ball that is discussed in \cite[Corollary~4]{CPB}, for the Banach lattices $Y$ of cotype~$2$ and for the closed subspaces $Y$ of $\fA^*_\sa$.
 
 \subsection{The idea of the proofs}\label{ssec:idea}
-\emph{Theorems \ref{thm:umd} and \ref{thm:crit}.} Suppose that the coefficient problem has no solution with $\|F\|\le\Lambda$. By separation there are for every vector $\tau$ of signs numbers $b^\tau_j\ge0$ with $\sum_ja_jb^\tau_j=1$ such that $\|\sum_j\tau_jb^\tau_jx_j\|$ is at most of order $1/\Lambda$. Let the $j$-th sign change at the rate $b^\tau_j/a_j$. Then the vector $S=(\tau_ja_j)_j$ performs a random walk whose drift $-2(\tau_jb^\tau_j)_j$ has a norm of order $1/\Lambda$. Up to a time of order $\Lambda$ both the walk and the sum of the drifts are bounded in the norm of $X^*$, and so is the martingale part $W$. But the quadratic variation of $W$ is of order $\Lambda$. If $Z$ is a UMD space, we may multiply the increments of $W$ by random signs, and by the lower bound for random signs the norm becomes at least of order $c^2\Lambda^{1/2}$. This bounds $\Lambda$. In general we have only the trivial estimate $\Lambda^{1/2}$ for the randomized sum, by \eqref{eq:B}, and this is of the same order as the lower bound. So every gain is enough, and this is why the criterion allows a power $\theta<1$ of the Euclidean norm.
+\emph{Theorems \ref{thm:umd} and \ref{thm:crit}.} Let $z_j=0$, and suppose that the coefficient problem has no solution with $\|F\|\le\Lambda$. By separation there are for every vector $\tau$ of signs numbers $b^\tau_j\ge0$ with $\sum_ja_jb^\tau_j=1$ such that $\|\sum_j\tau_jb^\tau_jx_j\|$ is at most of order $1/\Lambda$. Let the $j$-th sign change at the rate $b^\tau_j/a_j$. Then the vector $S=(\tau_ja_j)_j$ performs a random walk whose drift $-2(\tau_jb^\tau_j)_j$ has a norm of order $1/\Lambda$. Up to a time of order $\Lambda$ both the walk and the sum of the drifts are bounded in the norm of $X^*$, and so is the martingale part $W$. But the quadratic variation of $W$ is of order $\Lambda$. If $Z$ is a UMD space, we may multiply the increments of $W$ by random signs, and by the lower bound for random signs the norm becomes at least of order $c^2\Lambda^{1/2}$. This bounds $\Lambda$. In general we have only the trivial estimate $\Lambda^{1/2}$ for the randomized sum, by \eqref{eq:B}, and this is of the same order as the lower bound. So every gain is enough, and this is why the criterion allows a power $\theta<1$ of the Euclidean norm.
 
 \emph{Theorem \ref{thm:log}.} By the lower bound for random signs and by duality there is for all $b_j>0$ a function $f$ of independent Gaussian variables $g_1,\dots,g_m$ with values in a ball of $X$ of radius $C|b|/c^2$ and with $\E g_jx_j(f)\ge b_j$ for all $j$. We reveal the variables $g_j$ gradually, by independent Brownian motions, and follow the conditional expectation $F$ of $f$; it stays in the ball. The $j$-th Brownian motion runs only as long as the $j$-th inequality fails, and it is stopped for good if a budget of time is used up. The coefficient $x_j(F)$ is a martingale. By its own noise it leaves the critical interval $|z_j+x_j(F)|<2a_j$ in a time that is not too long, but the noise of the other coordinates may bring it back. We estimate the total time in the critical interval with a Lyapunov function. The weights $b_j$, which also determine the influence of the coordinates on each other, are found with Brouwer's fixed point theorem. The logarithm comes from large deviations: each index has to be successful with probability $1-\rho$.
 
 \subsection{What remains open}
-The conjecture and the second question are open for general Banach spaces. By Theorem~\ref{thm:crit} a counterexample needs bodies $V_n$ with $d(V_n)\ge c$ such that for all $A$ and $\theta<1$ the constants in the two martingale inequalities tend to infinity for all seminorms $N_n$ with $h_n\le N_n\le A\,h_n^{1-\theta}|\cdot|^\theta$, where $h_n(y)=\max_{v\in V_n}\sum_jy_jv_j$. We do not know whether $\ln(em)$ in Corollary~\ref{cor:fd} can be replaced by a constant. A natural next case is that of the spaces for which $Z$ has cotype~$2$. Then \eqref{eq:D} follows from $\inf_j\|x_j\|>0$, but we do not know in general whether $X$ is large.
+The conjecture and the second question are open for general Banach spaces. By \cite{RED} and Theorem~\ref{thm:crit} a counterexample needs bodies $V_n$ with $d(V_n)\ge c$ and $L(V_n)\to\infty$, and then for all $A$ and $\theta<1$ the numbers $\beta_+(N_n)$ and $1/\gamma(N_n)$ tend to infinity for every choice of seminorms $N_n$ with $h_n\le N_n\le A\,h_n^{1-\theta}|\cdot|^\theta$, where $h_n(y)=\max_{v\in V_n}|\sum_jy_jv_j|$. We do not know whether $\ln(em)$ in Corollary~\ref{cor:fd} can be replaced by a constant. A natural next case is that of the spaces for which $Z$ has cotype~$2$. Then \eqref{eq:D} follows from $\inf_j\|x_j\|>0$, but we do not know in general whether $X$ is large.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -212,10 +217,10 @@ and \eqref{eq:D} says that for all finitely supported $b_j\ge0$ the largest of t
 
 In the coefficient problem indices with $a_j=0$ may be dropped, and the other $a_j$ may be enlarged. So we may assume that $a_j>0$ for all $j$ and $\sum_ja_j^2=1$.
 
-\emph{Finite families.} Let $x_1,\dots,x_m\in X^*$, let $E$ be their span with the norm of $X^*$, and $X_0=E^*$. The map that takes $f\in X$ to the functional $x\mapsto x(f)$ on $E$ maps the open unit ball of $X$ onto the open unit ball of $X_0$. So $x_1,\dots,x_m$ as functionals on $X_0$ satisfy \eqref{eq:B} and \eqref{eq:D} with the same constant, and a solution $F_0\in X_0$ of the coefficient problem gives a solution $F\in X$ with $\|F\|\le2\|F_0\|$. Therefore we may assume for finite families that $X$ has finite dimension and that the $x_j$ span $X^*$. If the coefficient problem has in a space of finite dimension solutions with $\|F\|\le L'$ for every $L'>L$, then by compactness it also has one with $\|F\|\le L$.
+\emph{Finite families.} Let $x_1,\dots,x_m\in X^*$, let $E$ be their span with the norm of $X^*$, and $X_0=E^*$. The map that takes $f\in X$ to the functional $x\mapsto x(f)$ on $E$ maps the open unit ball of $X$ onto the open unit ball of $X_0$ (Helly's theorem). So $x_1,\dots,x_m$ as functionals on $X_0$ satisfy \eqref{eq:B} and \eqref{eq:D} with the same constant, and a solution $F_0\in X_0$ of the coefficient problem gives a solution $F\in X$ with $\|F\|\le2\|F_0\|$. Therefore we may assume for finite families that $X$ has finite dimension and that the $x_j$ span $X^*$. If the coefficient problem has in a space of finite dimension solutions with $\|F\|\le L'$ for every $L'>L$, then by compactness it also has one with $\|F\|\le L$.
 
 \subsection{Complex scalars}\label{ssec:complex}
-Let $\K=\C$. We regard $X$ as a real space and put $u_j=\re x_j$. Then \eqref{eq:B} holds for the $u_j$. For $\|f\|\le1$ the mean of $\sum_jb_j|u_j(e^{i\vartheta}f)|$ over $\vartheta$ is $\frac2\pi\sum_jb_j|x_j(f)|$. So \eqref{eq:D} holds for the $u_j$ with $\frac{2c}\pi$ in place of $c$. The map $x\mapsto\re x$ is a real-linear isometry of $X^*$ onto the dual of the real space $X$; so $\|\sum_jy_ju_j\|=\|\sum_jy_jx_j\|$ for real $y_j$, and the closed real span of the $u_j$ is isometric to a real subspace of $Z$. Its constants $\beta$, $\beta_+$ and $\kappa$ are at most those of $Z$, and it is reflexive if $Z$ is. Finally $|z_j+x_j(F)|\ge|\re z_j+u_j(F)|$. Therefore, if one of Theorems~\ref{thm:umd}--\ref{thm:kconv}, \ref{thm:crit}, \ref{thm:inf}, \ref{thm:ct} or~\ref{thm:proj} holds for real scalars, it also holds for complex scalars, with another absolute constant. (The seminorms in Theorems~\ref{thm:crit} and~\ref{thm:inf} are used for real $y$ only.) \emph{From now on all scalars are real}, unless the contrary is said.
+Let $\K=\C$. We regard $X$ as a real space and put $u_j=\re x_j$. Then \eqref{eq:B} holds for the $u_j$. For $\|f\|\le1$ the mean of $\sum_jb_j|u_j(e^{i\vartheta}f)|$ over $\vartheta$ is $\frac2\pi\sum_jb_j|x_j(f)|$. So \eqref{eq:D} holds for the $u_j$ with $\frac{2c}\pi$ in place of $c$. The map $x\mapsto\re x$ is a real-linear isometry of $X^*$ onto the dual of the real space $X$; so $\|\sum_jy_ju_j\|=\|\sum_jy_jx_j\|$ for real $y_j$, and the closed real span of the $u_j$ is isometric to a real subspace of $Z$. Its constants $\beta$, $\beta_+$ and $\kappa$ are at most those of $Z$, and it is reflexive if $Z$ is. Finally $|z_j+x_j(F)|\ge|\re z_j+u_j(F)|$. Therefore, if one of Theorems~\ref{thm:umd}--\ref{thm:kconv}, \ref{thm:crit}, \ref{thm:inf} or~\ref{thm:ct} holds for real scalars, it also holds for complex scalars, with another absolute constant. (The seminorms in Theorems~\ref{thm:crit} and~\ref{thm:inf} are used for real $y$ only. In Theorem~\ref{thm:proj} the projection $P$ is linear over $\K$, so that the real case does not apply directly; see Section~\ref{sec:proj}.) \emph{From now on all scalars are real}, unless the contrary is said.
 
 \subsection{Random signs}\label{ssec:signs}
 
@@ -310,7 +315,7 @@ Here $\K$ may be $\R$ or $\C$. Let $R\colon X\to Z^*$, $(RF)(x)=x(F)$. For $x\in
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{thm:umd}]
-For a finite family we use Theorem~\ref{thm:crit}(a) with $N(y)=\|\sum_jy_jx_j\|$, $\theta=0$, $A=1$. Then $\beta_+(N)\le\beta(Z)$. Let $J=\N$. For every finite $I\subset J$ there is a solution for the indices in $I$ with the bound $C\beta(Z)^2c^{-4}$. UMD spaces are superreflexive (Maurey \cite{Mau}, Aldous \cite{Ald}; see \cite[Theorem~4.3.3]{HNVW}). So $Z$ is reflexive, and Proposition~\ref{prop:refl} gives a solution for all $j$.
+For a finite family we use Theorem~\ref{thm:crit}(a) with $N(y)=\|\sum_jy_jx_j\|$, $\theta=0$, $A=1$. Then $\beta_+(N)\le\beta(Z)$. Let $J=\N$. For every finite $I\subset J$ there is a solution for the indices in $I$ with the bound $C\beta(Z)^2c^{-4}$. UMD spaces are reflexive, and even superreflexive (Maurey \cite{Mau}, Aldous \cite{Ald}; see \cite[Theorem~4.3.3 and Corollary~4.3.8]{HNVW}). So $Z$ is reflexive, and Proposition~\ref{prop:refl} gives a solution for all $j$.
 \end{proof}
 
 \begin{proof}[Proof of the last inequality in Corollary \ref{cor:fd}]
@@ -494,7 +499,7 @@ So $V_k^*$ is $2$-concave with the constant $M$. By \eqref{eq:B} $\|\sum_jy_jT_k
 \end{proof}
 
 \section{Projections of weak type \texorpdfstring{$(1,1)$}{(1,1)}: proof of Theorem \ref{thm:proj}}\label{sec:proj}
-Let first the family be finite and the scalars real; for complex scalars see Section~\ref{ssec:complex}, where the seminorm $N$ below is used for real coefficients and the functionals $\re x_j$. Let $\mathcal S=\{k\in L^2(\mu):P'k=0\}$. Then $X=\{f\in L^\infty(\mu):\int fk\,d\mu=0\text{ for all }k\in\mathcal S\}$. So $X$ is the dual of $L^1(\mu)/\overline{\mathcal S}$, where the closure is taken in $L^1(\mu)$, and for $g\in L^2(\mu)$ the functional $x_g\colon f\mapsto\int fg\,d\mu$ on $X$ has the norm $\inf_{k\in\mathcal S}\|g-k\|_{L^1}$. For $g\in L^2(\mu)$ we have
+Let first the family be finite. If $\K=\C$, we regard $X$ as a real space and solve the problem for the functionals $\re x_j$ and the numbers $\re z_j$; this is enough, and by Section~\ref{ssec:complex} the $\re x_j$ satisfy \eqref{eq:B} and $\|\sum_jy_j\re x_j\|=\|\sum_jy_jx_j\|$ for real $y_j$. So in both cases Theorem~\ref{thm:crit}(b) for real scalars will be applied, and the seminorm $N$ below is used for $y\in\R^m$. The spaces $L^p(\mu)$ and the projections $P$, $P'$ are those over $\K$. Let $\mathcal S=\{k\in L^2(\mu):P'k=0\}$. Then $X=\{f\in L^\infty(\mu):\int fk\,d\mu=0\text{ for all }k\in\mathcal S\}$. So $X$ is the dual of $L^1(\mu)/\overline{\mathcal S}$, where the closure is taken in $L^1(\mu)$, and for $g\in L^2(\mu)$ the functional $x_g\colon f\mapsto\int fg\,d\mu$ on $X$ has the norm $\inf_{k\in\mathcal S}\|g-k\|_{L^1}$. For $g\in L^2(\mu)$ we have
 \begin{equation}\label{eq:P1}
 \|x_g\|\le\|P'g\|_{L^1},\qquad\|P'g\|_{L^2}\le\|g\|_{L^2},\qquad\mu(|P'g|>t)\le\frac{2D\|x_g\|}t\quad(t>0).
 \end{equation}
@@ -583,6 +588,22 @@ We use the following criterion \cite[Proposition~5.2]{CP}, which is a general fo
 \]
 Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is $F\in X$ with $\|F\|\le3\Lambda/\kappa_0$ and $|x_j(F)|\ge a_j$ for all $j\in J$.} By Proposition~\ref{prop:gain} the function $G(z)=U(Rz)$ has this property, with $\Lambda=D$ and for all sequences $(a_j)$ at once. So $\|F\|\le3D/\kappa_0=C\,D^{15}c^{-6}$.
 \end{proof}
+
+\begin{remark}\label{rem:JP}
+\emph{Finite families and the criterion.} Let $J=\{1,\dots,m\}$. Under the hypotheses of Theorem~\ref{thm:cstar} the criterion, together with an interpolation theorem of Junge and Parcet, shows that the coefficient problem is solvable with the bound $C\,D^8c^{-4}$; so here the $z_j\in\R$ are arbitrary. Let $y(s)=\sum_js_jy_j$ for $s\in\R^m$. With $\psi=\frac12(\omega_1+\omega_2)$ Haagerup's inequality gives, as for \eqref{eq:G1}, $\sum_j|y_j(b)|^2\le4D^2\psi(b^*b+bb^*)$ for all $b\in\fM$. Let $\omega$ be the normal state that is a multiple of $\psi+\sum_j|y_j|$, and let $p$ be its support. Then $\psi(b)=\psi(pbp)$ and $y_j(b)=y_j(pbp)$ for $b\in\fM$, and the normal state $\varphi=\frac12(\psi+\omega)$ of $\fN=p\fM p$ is faithful, with $\psi\le2\varphi$. Let $h$ be the density of $\varphi$ in Haagerup's space $L^1(\fN)$, and for $b\in\fN$ and $q=2,4$ let $\|b\|_{(q)}=\max(\|h^{1/q}b\|_{L^q(\fN)},\|bh^{1/q}\|_{L^q(\fN)})$. Since $\varphi(b^*b)=\|bh^{1/2}\|_{L^2}^2$ and $\varphi(bb^*)=\|h^{1/2}b\|_{L^2}^2$, we have
+\[
+|y(s)(b)|\le\|y(s)\|\,\|b\|\qquad\text{and}\qquad|y(s)(b)|\le4D|s|\,\|b\|_{(2)}\qquad(b\in\fN) .
+\]
+By \cite[Theorem~1.1(a)]{JP} the norm of the complex interpolation space with the exponent $\frac12$ between $\fN$ and the completion of $\fN$ with respect to $\|\cdot\|_{(2)}$ is equivalent to $\|\cdot\|_{(4)}$ on $\fN$, with absolute constants. Hence $|y(s)(b)|\le C(D|s|\,\|y(s)\|)^{1/2}\|b\|_{(4)}$. Let
+\[
+\|b\|_\oplus=\bigl(\|h^{1/4}b\|_{L^4}^4+\|bh^{1/4}\|_{L^4}^4\bigr)^{1/4},\qquad N(s)=2^{1/4}D\,\sup\{|y(s)(b)|:\ b\in\fN,\ \|b\|_\oplus\le1\} .
+\]
+Since $\|b\|_{(4)}\le\|b\|_\oplus\le2^{1/4}\|b\|$ and $D^{-1}\|\sum_js_jx_j\|\le\|y(s)\|\le D\|\sum_js_jx_j\|$, the seminorm $N$ satisfies \eqref{eq:between} with $\theta=\frac12$ and $A=CD^2$. For $u$, $v$ in the space $L^4$ of a von Neumann algebra we have $|u\pm v|^2=(u^*u+v^*v)\pm(u^*v+v^*u)$, and the parallelogram identity in $L^2$ gives
+\[
+\tfrac12\bigl(\|u+v\|^4+\|u-v\|^4\bigr)=\|u^*u+v^*v\|_{L^2}^2+\|u^*v+v^*u\|_{L^2}^2\le(\|u\|^2+\|v\|^2)^2+4\|u\|^2\|v\|^2\le(\|u\|^2+3\|v\|^2)^2 .
+\]
+For the algebra $\fN\oplus\fN$ this shows that $\frac12(\|b+b'\|_\oplus^2+\|b-b'\|_\oplus^2)\le\|b\|_\oplus^2+3\|b'\|_\oplus^2$. By duality $\frac12(N(s+t)^2+N(s-t)^2)\ge N(s)^2+\frac13N(t)^2$, so that $\gamma(N)\ge\frac16$ by Lemma~\ref{lem:subgrad}. Theorem~\ref{thm:crit}(b) gives the bound $(CD^4c^{-2})^2$. For infinite families this argument gives only a solution in $X^{**}$, as a weak$^*$ limit; if $X$ is a dual space and the $x_j$ are weak$^*$ continuous, the limit can be taken in $X$.
+\end{remark}
 
 \section{All Banach spaces: proofs of Theorems \ref{thm:log} and \ref{thm:kconv}}\label{sec:log}
 In Sections~\ref{ssec:gauss}--\ref{ssec:logproof} the family is finite, $J=\{1,\dots,m\}$, $X$ has finite dimension, the $x_j$ span $X^*$, $a_j>0$ and $\sum_ja_j^2=1$; see Section~\ref{ssec:conv}. Let $c_1=\frac{c^2}{41}$. By $g$ and $g'$ we denote independent standard Gaussian vectors in $\R^m$, and by $\gamma_m$ their law.
@@ -794,10 +815,13 @@ Curated by Paata Ivanisvili, \emph{The coefficient problem in general Banach spa
 Curated by Paata Ivanisvili, \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, companion preprint, 2026.
 
 \bibitem{RED}
-Curated by Paata Ivanisvili, \emph{The duality conjecture for the coefficient problem is a finite-dimensional question}, companion preprint, 2026.
+Curated by Paata Ivanisvili, \emph{The duality conjecture for the coefficient problem is a finite-dimensional question}, companion preprint, version~1.1, 2026.
 
 \bibitem{dLKK}
 K.~de~Leeuw, Y.~Katznelson, J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{285} (1977), no.~16, A1001--A1003.
+
+\bibitem{Gar}
+D.~J.~H.~Garling, \emph{Random martingale transform inequalities}, in: Probability in Banach spaces 6 (Sandbjerg, 1986), Progr. Probab., vol.~20, Birkh\"auser, Boston, 1990, pp.~101--119.
 
 \bibitem{Haa}
 U.~Haagerup, \emph{Solution of the similarity problem for cyclic representations of $C^*$-algebras}, Ann. of Math. (2) \textbf{118} (1983), no.~2, 215--240.
@@ -809,7 +833,10 @@ T.~Hyt\"onen, J.~van~Neerven, M.~Veraar, L.~Weis, \emph{Analysis in Banach space
 W.~B.~Johnson, answer to the question \emph{A bound on linear functionals over cotype~2 spaces} by B.~Rodgers, MathOverflow (2010), \url{https://mathoverflow.net/questions/22587}.
 
 \bibitem{Jun}
-M.~Junge, \emph{Cotype and summing properties in Banach spaces}, preprint, 1993, arXiv:math/9312206.
+M.~Junge, \emph{On cotype and summing properties in Banach spaces}, Illinois J. Math. \textbf{46} (2002), no.~2, 331--356.
+
+\bibitem{JP}
+M.~Junge, J.~Parcet, \emph{Rosenthal's theorem for subspaces of noncommutative $L_p$}, Duke Math. J. \textbf{141} (2008), no.~1, 75--122, arXiv:math/0604510.
 
 \bibitem{LT}
 M.~Ledoux, M.~Talagrand, \emph{Probability in Banach spaces. Isoperimetry and processes}, Springer, Berlin, 1991.
