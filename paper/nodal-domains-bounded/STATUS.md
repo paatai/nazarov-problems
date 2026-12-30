@@ -2,20 +2,21 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/nodal-domains-bounded
 
-Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+Status: FINAL, version 1.1 (version 1: two independent paper audits, ACCEPT WITH FIXES, all fixes applied; version 1.1, 29 December 2026, 22:13 PT: five changes in quotations and references, no statement and no proof changed, see `REVISIONS.md`)
 
-- Title: "On the boundedness of nodal domains of planar Gaussian fields". 25 pages, 30 references, `amsart`. 22 December 2026, 04:35 PT.
+- Title: "On the boundedness of nodal domains of planar Gaussian fields". 25 pages, 32 references, `amsart`. Version 1.1, 29 December 2026, 22:13 PT (version 1: 22 December 2026, 04:35 PT, 30 references).
 - Problem N093 (Nazarov–Sodin 2016, Section 1.1.3), partial. Targets: `nodal-slit-plane`, `nodal-half-plane`, `nodal-domain-bounded`; Appendix A: planar case of `nodal-large-components` (N091).
 - **The random plane wave in the whole plane stays open.** The abstract, Section 1.1 and Section 1.6 say so.
 - Paper audits: `AUDIT_paper_1.md` (final version of 04:26 PT, md5 4023ca99973eea8aecd3291e41e19e52): fatal 0, major 1 (credit), minor 6. `AUDIT_paper_2.md` (md5 63157f3c232757322920522e9d16727a): fatal 0, major 0, minor 10. Both read draft 1 (24 pages, `main.tex` md5 a59ece1e22700a293384a9b4089f7f00) line by line and found all proofs complete and correct.
+- **Version 1.1.** The quotation of Alexander's Theorem 3.4 (Ann. Probab. 24 (1996)) now contains the condition that is missing there, the invariance under the reflections in two orthogonal axes, and the reason: his Theorem 2.2, from which he derives it, is false as printed. The new paper `paper/nodal-domains-infinite-volume` (Section 8) gives the counterexample. The point was found in the hostile audit of `targets/nodal-domain-volume-literal` and confirmed with the text of the journal by both paper audits of the new paper. Audit 1 of the new paper also read the draft of the five changes (md5 9a2af15d5f1b4d989304ac23441bd12c): correct; the diff contains nothing else; no proof here uses Theorem 2.2 or 3.4 of Alexander. The longer text of change 2 was written in the merge of these audits.
 - Changes against draft 1, with old and new text: `REVISIONS.md`. In short: credits (Köhler-Schindler–Tassion, Beliaev–Muirhead–Wigman, Vernotte, Klausen–Kravitz Corollary 1.3, Alexander Example 1.1, equal variances in Muirhead's Theorem 1.8), scope of two sentences of the abstract, one line each in the proofs of Lemma 6.1 and of Theorem 4, notation in Remark 7.2, three bibliographic data.
 
 | File | md5 |
 |---|---|
-| `main.tex` (1032 lines) | c6df25ab8d8cb91b9a7a5e55bbca34ff |
-| `main.pdf` (25 pages) | ebd4b21d669a532ea09619e4a5cc933f |
+| `main.tex` (1036 lines) | 4eeb0c9f9af184e71c72cea18b838536 (version 1: c6df25ab8d8cb91b9a7a5e55bbca34ff) |
+| `main.pdf` (25 pages) | ad22641534d80afab99c5a31a557f165 (version 1: ebd4b21d669a532ea09619e4a5cc933f) |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. After the merge the whole paper was read once from the beginning to the end.
+Build of version 1.1: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull lines; page 1 is 1.1 pt too high (not visible). Pages 1 and 2 (changes 1 and 2) and the text of change 3 were read again in the PDF. Version 1 was read once from the beginning to the end after its merge.
 
 ## Deviations from the audits
 

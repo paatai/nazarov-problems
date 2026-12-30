@@ -2,6 +2,82 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/nodal-domains-bounded
 
+## Version 1.1 (final), 29 December 2026, 22:13 PT
+
+- Base: version 1, `main.tex` md5 `c6df25ab8d8cb91b9a7a5e55bbca34ff`. Draft of version 1.1 (29 December 2026, 21:24 PT): md5 `9a2af15d5f1b4d989304ac23441bd12c`. New: 25 pages, 32 references, `main.tex` md5 `4eeb0c9f9af184e71c72cea18b838536`, `main.pdf` md5 `ad22641534d80afab99c5a31a557f165`.
+- Reason: Theorem 3.4 of Alexander (Ann. Probab. 24 (1996)) was quoted without a remark on the reflections. This was found in the hostile audit of `targets/nodal-domain-volume-literal` (N093), and both paper audits of `paper/nodal-domains-infinite-volume` confirmed it with the text of the journal (`AUDIT_paper_1.md`, Sections 3 and 5, and `AUDIT_paper_2.md`, Section 2, item 6, there).
+- Five changes, all in quotations and references. **No statement and no proof of this paper is changed.** No proof of this paper uses Theorem 2.2 or Theorem 3.4 of Alexander; it uses his Proposition 2.7, Lemma 2.6 and Remark 2.10, which do not depend on them (checked in audit 1).
+- Audit 1 read the draft of the five changes and found them correct; its proposal to give the reason in change 2 is carried out here, with a longer text. Every old text occurs exactly once in version 1.
+
+### 1.1-1. Section 1.1, third paragraph
+
+the new result on planar fields whose covariance does not tend to 0 (companion paper `nodal-domains-infinite-volume`).
+
+Old:
+```latex
+In dimension $m\ge3$ the probability is smaller than $1$ for many fields \cite{DRRV23,Riv21,Mui22}. This paper is about the plane.
+```
+New:
+```latex
+In dimension $m\ge3$ the probability is smaller than $1$ for many fields \cite{DRRV23,Riv21,Mui22}. There are also planar fields with ($\rho$1)--($\rho$4) for which it is smaller than $1$ \cite[Theorem~1.1]{NDV}; the covariance of these fields does not tend to $0$ in one direction. This paper is about the plane.
+```
+
+### 1.1-2. Section 1.1, third paragraph
+
+correction of the quotation, with the reason: Alexander derives his Theorem 3.4 from his Theorem 2.2. This is false as printed, because the invariance under reflections is missing; Theorem 3.4 is not refuted, but its proof is complete only with this invariance. The draft of version 1.1 had a shorter text without the reason. The word "The" before "proof is based on" became "Alexander's", because Theorem 4 is mentioned just before.
+
+Old:
+```latex
+Alexander \cite[Theorem~3.4]{Ale96} proved that all level lines of $F$ are bounded if $\kappa\ge0$ and $\kappa(x)\to0$ as $|x|\to\infty$; then $G_0$ is bounded. The proof is based on the inequality
+```
+New:
+```latex
+Alexander \cite[Theorem~3.4]{Ale96} proved that all level lines of $F$ are bounded if $\kappa\ge0$, if $\kappa(x)\to0$ as $|x|\to\infty$, and if the law of $F$ is invariant under the reflections in two orthogonal axes; then $G_0$ is bounded. The last condition is missing in the printed statement. The theorem is derived there from a general result \cite[Theorem~2.2]{Ale96}, whose proof refers to the proof of a theorem of Gandolfi, Keane and Russo \cite{GKR88}. They assume that the law is invariant under the reflections in the two coordinate axes, and their proof uses this. Without this assumption, which does not occur in \cite[Theorem~2.2]{Ale96}, the general result is false; a counterexample is $g(x_1-x_2)$ with a suitable stationary Gaussian process $g$ \cite[Section~8]{NDV}. It does not contradict \cite[Theorem~3.4]{Ale96}, and we do not know whether that theorem is true without the reflections; for fields with \eqref{eq:S} it is, by Theorem~\ref{thm:bounded}. Alexander's proof is based on the inequality
+```
+
+### 1.1-3. Section 1.3, after Theorem 4
+
+the same correction: Theorem 4 needs no symmetry.
+
+Old:
+```latex
+so for fields with \eqref{eq:S} the theorem contains Alexander's theorem.
+```
+New:
+```latex
+so for fields with \eqref{eq:S} the theorem contains Alexander's theorem, and no invariance under reflections is needed.
+```
+
+### 1.1-4. References, [GKR88]
+
+new entry.
+
+Old:
+```latex
+\bibitem[Gri99]{Gri99}
+```
+New:
+```latex
+\bibitem[GKR88]{GKR88} A.~Gandolfi, M.~Keane, L.~Russo, \emph{On the uniqueness of the infinite occupied cluster in dependent two-dimensional site percolation}, Ann.\ Probab.\ \textbf{16} (1988), no.~3, 1147--1157.
+
+\bibitem[Gri99]{Gri99}
+```
+
+### 1.1-5. References, [Iva26]
+
+new entry (companion paper).
+
+Old:
+```latex
+\bibitem[Jan97]{Jan97}
+```
+New:
+```latex
+\bibitem[Iva26]{NDV} Curated by Paata Ivanisvili, \emph{Nodal domains of infinite volume and slowly decaying volume tails for stationary Gaussian fields}, companion preprint, 2026.
+
+\bibitem[Jan97]{Jan97}
+```
+
 ## Version 1 (final), 22 December 2026, 04:35 PT
 
 - Audited draft: 24 pages, `main.tex` md5 `a59ece1e22700a293384a9b4089f7f00`, `main.pdf` md5 `6565278df40f3df734b9bd6594df13fe`.

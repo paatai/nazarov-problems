@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+
+Proof of Lemma 5.1: 'A occurs => A* for the bad small squares, or A* for the very bad large squares'
+  n= 8  small 0.10  large 0.25: A in 3179 of 4000; small 1349, large 1830, COUNTEREXAMPLES 0
+  n= 8  small 0.25  large 0.15: A in 3308 of 4000; small 2646, large 662, COUNTEREXAMPLES 0
+  n=12  small 0.30  large 0.10: A in 1272 of 1500; small 1149, large 123, COUNTEREXAMPLES 0
+  n=16  small 0.33  large 0.20: A in  740 of 800; small 636, large 104, COUNTEREXAMPLES 0
+  n= 5  small 0.20  large 0.30: A in 3612 of 4000; small 2336, large 1276, COUNTEREXAMPLES 0
+  n= 4  small 0.15  large 0.35: A in 3628 of 4000; small 1942, large 1686, COUNTEREXAMPLES 0
+Lemma 5.3 with independent marks (D=1): P(A*) <= 4 pi/(1-8 pi)
+  pi=0.01: simulated 0.0391, bound 0.0435
+  pi=0.03: simulated 0.1162, bound 0.1579
+  pi=0.05: simulated 0.1863, bound 0.3333
+  pi=0.08: simulated 0.2869, bound 0.8889
+  pi=0.10: simulated 0.3373, bound 2.0000
+Lemma 3.3: largest |F-beta Phi|/beta over random data that satisfy (3.4), extreme values included
+  d=1: 0.2134 (<= 0.25)
+  d=2: 0.2132 (<= 0.25)
+  d=3: 0.2093 (<= 0.25)
+  d=6: 0.1990 (<= 0.25)
+Diagonal site percolation omega(i,j)=eta(i-j): 989 of 4000 neighbouring pairs of diagonals are both occupied; each pair contains an infinite nearest-neighbour cluster

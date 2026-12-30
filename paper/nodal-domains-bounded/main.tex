@@ -67,7 +67,7 @@ We always assume that $\rho\ne0$. Let $Z(F)=\{F=0\}$. The components of $\R^m\se
 The random variable $\operatorname{vol}(G_0)$ is, perhaps, even more mysterious than $N(R;F)$. Our theorem shows that $\mathcal P\{\operatorname{vol}(G_0)<+\infty\}>0$, but we still do not even know how to prove that this probability is $1$, not mentioning any efficient tail estimate for its distribution.
 \end{quote}
 
-In dimension $m\ge3$ the probability is smaller than $1$ for many fields \cite{DRRV23,Riv21,Mui22}. This paper is about the plane. For $m=2$ almost surely every unbounded nodal domain has infinite area \cite[Proposition~2.7]{Ale96}, so the question is whether $G_0$ is almost surely bounded. Alexander \cite[Theorem~3.4]{Ale96} proved that all level lines of $F$ are bounded if $\kappa\ge0$ and $\kappa(x)\to0$ as $|x|\to\infty$; then $G_0$ is bounded. The proof is based on the inequality of Fortuin, Kasteleyn and Ginibre (FKG), which for Gaussian fields is equivalent to $\kappa\ge0$ \cite{Pit82}. If $\kappa$ changes its sign, little is known. The most prominent case is the \emph{random plane wave}, for which $\rho$ is the uniform probability measure on the unit circle and $\kappa(x)=J_0(|x|)$. Muirhead, Rivera and Vanneuville \cite[Conjecture~1.11]{MRV23} state as a conjecture that the nodal lines are bounded for a wide class of fields with the symmetries of the square, the random plane wave included. For the random plane wave this is open, and this paper does not settle it; see also \cite[Section~1.2]{MW25}.
+In dimension $m\ge3$ the probability is smaller than $1$ for many fields \cite{DRRV23,Riv21,Mui22}. There are also planar fields with ($\rho$1)--($\rho$4) for which it is smaller than $1$ \cite[Theorem~1.1]{NDV}; the covariance of these fields does not tend to $0$ in one direction. This paper is about the plane. For $m=2$ almost surely every unbounded nodal domain has infinite area \cite[Proposition~2.7]{Ale96}, so the question is whether $G_0$ is almost surely bounded. Alexander \cite[Theorem~3.4]{Ale96} proved that all level lines of $F$ are bounded if $\kappa\ge0$, if $\kappa(x)\to0$ as $|x|\to\infty$, and if the law of $F$ is invariant under the reflections in two orthogonal axes; then $G_0$ is bounded. The last condition is missing in the printed statement. The theorem is derived there from a general result \cite[Theorem~2.2]{Ale96}, whose proof refers to the proof of a theorem of Gandolfi, Keane and Russo \cite{GKR88}. They assume that the law is invariant under the reflections in the two coordinate axes, and their proof uses this. Without this assumption, which does not occur in \cite[Theorem~2.2]{Ale96}, the general result is false; a counterexample is $g(x_1-x_2)$ with a suitable stationary Gaussian process $g$ \cite[Section~8]{NDV}. It does not contradict \cite[Theorem~3.4]{Ale96}, and we do not know whether that theorem is true without the reflections; for fields with \eqref{eq:S} it is, by Theorem~\ref{thm:bounded}. Alexander's proof is based on the inequality of Fortuin, Kasteleyn and Ginibre (FKG), which for Gaussian fields is equivalent to $\kappa\ge0$ \cite{Pit82}. If $\kappa$ changes its sign, little is known. The most prominent case is the \emph{random plane wave}, for which $\rho$ is the uniform probability measure on the unit circle and $\kappa(x)=J_0(|x|)$. Muirhead, Rivera and Vanneuville \cite[Conjecture~1.11]{MRV23} state as a conjecture that the nodal lines are bounded for a wide class of fields with the symmetries of the square, the random plane wave included. For the random plane wave this is open, and this paper does not settle it; see also \cite[Section~1.2]{MW25}.
 
 We prove two kinds of positive results that need no positive correlations. The first one covers the random plane wave, but only if the plane is cut along a ray. The second one is about the whole plane, but needs spectral mass near the origin. From now on $F$ is a field on $\R^2$.
 
@@ -128,7 +128,7 @@ If \eqref{eq:C} holds with an integrable $\kappa_0\not\equiv0$, the last two con
 Assume \eqref{eq:C} and \eqref{eq:S}. Then almost surely all nodal domains of $F$ and all components of all level sets $\{F=a\}$, $a\in\R$, are bounded.
 \end{theorem}
 
-No symmetry and no rate of decay of $\kappa$ is assumed. If $\kappa\ge0$, we can take $\rho_0=\rho$; so for fields with \eqref{eq:S} the theorem contains Alexander's theorem.
+No symmetry and no rate of decay of $\kappa$ is assumed. If $\kappa\ge0$, we can take $\rho_0=\rho$; so for fields with \eqref{eq:S} the theorem contains Alexander's theorem, and no invariance under reflections is needed.
 
 \begin{corollary}\label{cor:examples}
 The conclusion of Theorem~\ref{thm:bounded} holds in the following cases.
@@ -995,9 +995,13 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[DRRV23]{DRRV23} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension $d\ge3$}, Ann.\ Probab.\ \textbf{51} (2023), no.~1, 228--276; erratum, ibid.\ \textbf{52} (2024), no.~1, 381--385.
 
+\bibitem[GKR88]{GKR88} A.~Gandolfi, M.~Keane, L.~Russo, \emph{On the uniqueness of the infinite occupied cluster in dependent two-dimensional site percolation}, Ann.\ Probab.\ \textbf{16} (1988), no.~3, 1147--1157.
+
 \bibitem[Gri99]{Gri99} G.~Grimmett, \emph{Percolation}, 2nd ed., Grundlehren der mathematischen Wissenschaften, vol.~321, Springer, Berlin, 1999.
 
 \bibitem[HN01]{HN01} C.~D.~Howard, C.~M.~Newman, \emph{Geodesics and spanning trees for Euclidean first-passage percolation}, Ann.\ Probab.\ \textbf{29} (2001), no.~2, 577--623.
+
+\bibitem[Iva26]{NDV} Curated by Paata Ivanisvili, \emph{Nodal domains of infinite volume and slowly decaying volume tails for stationary Gaussian fields}, companion preprint, 2026.
 
 \bibitem[Jan97]{Jan97} S.~Janson, \emph{Gaussian Hilbert spaces}, Cambridge Tracts in Mathematics, vol.~129, Cambridge University Press, Cambridge, 1997.
 

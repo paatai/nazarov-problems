@@ -50,15 +50,15 @@ Numbers elsewhere: Theorems C, D, E of the sheet N093; Theorems 1.1, 1.2, 1.3 of
 
 ## Which proofs were used
 
-The paper and the sheet follow the **blind reconstruction** for all three theorems. Its proofs are shorter: ω is arbitrary, the paths are entire, the amplitudes are fixed before the frequencies, and one lemma on two scales replaces the multi-scale argument. The hostile audit read the constructor's proofs. So the printed proof of the two-scale lemma (Lemma 5.1 of the paper) was checked by its author and by the integrator only. In fact (i) before Lemma 2.3 the integrator replaced a citation by a short proof.
+The paper and the sheet follow the **blind reconstruction** for all three theorems. Its proofs are shorter: ω is arbitrary, the paths are entire, the amplitudes are fixed before the frequencies, and one lemma on two scales replaces the multi-scale argument. The hostile audit read the constructor's proofs. So the printed proof of the two-scale lemma (Lemma 5.1 of the paper) was checked by its author, by the integrator and, line by line, by both auditors of the paper. In fact (i) before Lemma 2.3 the integrator replaced a citation by a short proof.
 
-## Side result (one reader only)
+## Side result (three readers)
 
-Theorem 2.2 of K. S. Alexander (Ann. Probab. 24 (1996), p. 1656) is false as printed. Its proof uses the theorem of Gandolfi, Keane and Russo (1988), which assumes the invariance under the two axis reflections. Counterexample: rotate F₀(s,y) = g₀(s) + ½(g₁(s)cos y + g₂(s)sin y) by 45°. Found in the hostile audit (Section 3 there, with the field of Theorem 1); this simpler example is by the integrator, who is the same person. A second reader is needed before this is used outside the project. Theorems 1–3 do not depend on it.
+Theorem 2.2 of K. S. Alexander (Ann. Probab. 24 (1996), p. 1656) is false as printed. Its proof uses the theorem of Gandolfi, Keane and Russo (1988), which assumes the invariance under the two axis reflections. Counterexample: rotate F₀(s,y) = g₀(s) + ½(g₁(s)cos y + g₂(s)sin y) by 45°. Found in the hostile audit (Section 3 there, with the field of Theorem 1); this simpler example is by the integrator, who is the same person. Both auditors of the paper compared it with the text of the journal and confirmed it. A simpler counterexample is g(t_1−t_2) with one stationary Gaussian process g. Theorems 1–3 do not depend on it.
 
 ## Independence
 
-The integrator (sheet, paper, this record) was the hostile auditor of the target. Constructor, hostile auditor and blind reader were three different readers. All checks were made by automated readers. The paper has had no paper audit. The status of N093 is decided by a status panel and not by this record.
+The integrator (sheet, paper, this record) was the hostile auditor of the target. Constructor, hostile auditor and blind reader were three different readers. All checks were made by automated readers. The paper is final (two independent paper audits: ACCEPT WITH FIXES, all fixes applied). The status of N093 is decided by a status panel and not by this record.
 
 ## Decision on the status (29 December 2026, 9:46 PM PT)
 

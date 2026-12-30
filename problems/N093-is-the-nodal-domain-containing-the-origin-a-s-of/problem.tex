@@ -158,7 +158,7 @@ monochromatic case $h_1$), it is not known whether there is percolation at criti
 \end{itemize}
 
 \section{Our progress}\label{sec:ours}
-verified (passed hostile audit and blind reconstruction) --- partial. Section~\ref{sec:literal} treats the question in the generality of the source, for all $m\ge2$; the other sections contain partial results for $m=2$. Two exceptions: the remark on a quoted theorem at the end of Section~\ref{sec:literal} was checked by one reader only; and item (8) in Section~\ref{sec:cond} was for $k\ge5$ checked by the audit only.
+verified (passed hostile audit and blind reconstruction) --- partial. Section~\ref{sec:literal} treats the question in the generality of the source, for all $m\ge2$; the other sections contain partial results for $m=2$. One exception: item (8) in Section~\ref{sec:cond} was for $k\ge5$ checked by the audit only.
 
 \subsection{In the generality of the source: infinite volume, and arbitrarily slow tails}\label{sec:literal}
 A field with $(\rho1)$--$(\rho4)$ can have a nodal domain $G_0$ of infinite volume with probability as close to $1$ as we like, and the finite part of the law of $\operatorname{vol}(G_0)$ has no universal tail bound.
@@ -219,19 +219,19 @@ Let $m\ge3$ and $k(x)=e^{-|x|^2/2}$. Then $\P\{\operatorname{vol}(G_0)=\infty\}>
 \noindent \cite[Theorem~1.1]{DRRV23} states that $\{F\ge\ell\}$ has an unbounded component for some $\ell>0$. The step to infinite volume is short. Almost surely $|\nabla F|\le C\sqrt{\log n}$ on $\{|x|\le n\}$ for all large $n$. An unbounded connected set in $\{F\ge\ell\}$ meets $\{|x|=n\}$ for every large
 $n$, so its component in $\{F>0\}$ contains disjoint balls of radius $c(\log n)^{-1/2}$, and $\sum_n(\log n)^{-m/2}=\infty$. By stationarity the origin lies in such a component with positive probability.
 
-\medskip\noindent\textbf{What is answered and what is not.} Theorem~C concerns the class of all fields with $(\rho1)$--$(\rho4)$, for which Theorem~1 of the source is stated. It says nothing about a given natural field. For $m=2$ the following stays open: whether $\P\{\operatorname{vol}(G_0)<\infty\}=1$ if $k$ changes sign and
+\medskip\noindent\textbf{What is answered and what is not.} Theorem~C concerns the class of all fields with $(\rho1)$--$(\rho4)$, for which Theorem~1 of the source is stated. It says nothing about a given natural field. For $m=2$ the following stays open: whether $\P\{\operatorname{vol}(G_0)<\infty\}=1$ for every field with
 $k(x)\to0$, in particular for the random plane wave; the same question for the larger class of planar fields whose spectral measure charges no line; and tail bounds for such fields. For $m\ge3$ the monochromatic wave in moderate dimensions is open, and so is the size of the finite part $\P\{t<\operatorname{vol}(G_0)<\infty\}$ for natural fields.
 A planar field with $k(x)\to0$ and $\P\{\operatorname{vol}(G_0)=\infty\}>0$ that satisfies the hypotheses of Alexander's alternative \cite[Theorem~3.10]{Ale96} would contradict his conjecture that no stationary Gaussian field on $\R^2$ is treelike \cite[Conjecture~3.11]{Ale96}.
 
 \medskip\noindent\textbf{A hypothesis that is missing in a quoted theorem.} Alexander's theorem on nonnegative covariances (Section~\ref{sec:prev}) is derived from his general result \cite[Theorem~2.2]{Ale96}: ``Suppose $\psi$ is a stationary $C^1$ random field on $\R^2$, ergodic in each coordinate, with the FKG property and property (2.1). Then $\psi$ has bounded level lines.''
-Here (2.1) means that for each fixed level there is almost surely no critical point at this level. As it is printed, this statement is false; one more hypothesis is needed. The proof applies the theorem of Gandolfi, Keane and Russo \cite{GKR88}, which assumes that the law is invariant under the reflections in the two axes, and with this assumption we see no gap in the argument.
-Without it there is the following counterexample. Let $g_0,g_1,g_2$ be independent stationary Gaussian processes with covariance $e^{-(s-t)^2}$, and let $\psi$ be the rotation by $45^\circ$ of the field
+Here (2.1) means that for each fixed level there is almost surely no critical point at this level. As it is printed, this statement is false; one more hypothesis is needed. The proof refers to the proof of a theorem of Gandolfi, Keane and Russo \cite{GKR88}, who assume that the law is invariant under the reflections in the two axes; with this assumption we see no gap in the argument.
+Without it the simplest counterexample is $\psi(t_1,t_2)=g(t_1-t_2)$ with one stationary Gaussian process $g$ with covariance $e^{-(s-t)^2}$: property (2.1) holds for it by \cite[Lemma~3.3]{Ale96}, and its level sets contain straight lines. The following one is less degenerate. Let $g_0,g_1,g_2$ be independent stationary Gaussian processes with covariance $e^{-(s-t)^2}$, and let $\psi$ be the rotation by $45^\circ$ of the field
 \[
 F_0(s,y)=g_0(s)+\tfrac12\bigl(g_1(s)\cos y+g_2(s)\sin y\bigr)\qquad\text{with covariance }\ e^{-s^2}\bigl(1+\tfrac14\cos y\bigr)>0 .
 \]
 The covariance is positive, so $\psi$ has the FKG property (Pitt \cite{Pit82}). It tends to $0$ along both axes after the rotation, so $\psi$ is ergodic in each coordinate. Property (2.1) holds, because $(F_0,\nabla F_0)$ has a nondegenerate law. If $g_0(s)>\frac12(g_1(s)^2+g_2(s)^2)^{1/2}$, then $F_0(s,y)>0$ for all $y$; if $-g_0(s)>\frac12(g_1(s)^2+g_2(s)^2)^{1/2}$,
 then $F_0(s,y)<0$ for all $y$. Almost surely both happen, for different $s$, and between two such lines $\{F_0=0\}$ has an unbounded component. This does not contradict \cite[Theorem~3.4]{Ale96}, where $k\ge0$ and $k\to0$ in all directions. But the printed proof of that theorem is complete only for laws that are invariant under the two reflections. We do not know whether this condition can
-be dropped in general. Under conditions on the spectral measure it can: see (1) in Section~\ref{sec:bounded}, and for lattice models with finite energy Carstens \cite[Corollary~1]{Car11}. (This remark was found in the audit of Theorems~C and~D. It has not been checked by a second reader.)
+be dropped in general. Under conditions on the spectral measure it can: see (1) in Section~\ref{sec:bounded}, and for lattice models with finite energy Carstens \cite[Corollary~1]{Car11}. (This remark was found in the audit of Theorems~C and~D. Both auditors of the paper on this section compared it with the text of the journal and confirmed it.)
 
 \subsection{In the plane cut along a ray all nodal domains are bounded}\label{sec:slit}
 A \emph{path to infinity} is a continuous $\gamma:[0,\infty)\to\R^2$ with $|\gamma(t)|\to\infty$ as $t\to\infty$. Its \emph{argument} about $x\in\R^2$ is a continuous branch of
@@ -644,7 +644,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \end{itemize}
 
 \smallskip
-{\raggedright\noindent Paper on Section~\ref{sec:literal}: Curated by Paata Ivanisvili, \emph{Nodal domains of infinite volume and slowly decaying volume tails for stationary Gaussian fields} (\texttt{paper/\allowbreak nodal-domains-infinite-volume/\allowbreak main.pdf}; draft, paper audit pending). It contains Theorems~C, D and~E and the remark on \cite[Theorem~2.2]{Ale96}, with complete proofs.\par}
+{\raggedright\noindent Paper on Section~\ref{sec:literal}: Curated by Paata Ivanisvili, \emph{Nodal domains of infinite volume and slowly decaying volume tails for stationary Gaussian fields} (\texttt{paper/\allowbreak nodal-domains-infinite-volume/\allowbreak main.pdf}, 12~pp.; paper final, passed two independent paper audits). It contains Theorems~C, D and~E and the remark on \cite[Theorem~2.2]{Ale96}, with complete proofs.\par}
 
 \smallskip
 \noindent Paper: Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar Gaussian fields} (\texttt{paper/nodal-domains-bounded/main.pdf}, 25~pp.; paper final, passed
