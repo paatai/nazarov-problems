@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Theorem 1.1, 240 triples, d=1..4, eight values of s: largest relative error 1.29e-14
+s=1: Melnikov and Corollary 1.2(a): largest relative error 4.08e-15
+0<s<1: p_s/lower bound >= 1.0000, p_s/upper bound <= 0.6856; p_s L^(2s) between 0.250 and 1.918
+s>1: I_s L^(s+1) l^(s-1) <= 2.693

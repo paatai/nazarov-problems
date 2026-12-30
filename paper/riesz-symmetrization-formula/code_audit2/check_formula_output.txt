@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Theorem 1.1, d = 1..6, about 300 triples for each s (also collinear and nearly collinear ones); largest relative error:
+  s=0.10: 6e-15, s=0.30: 1e-14, s=0.50: 5e-14, s=0.80: 5e-13, s=0.95: 7e-13, s=1.00: 2e-10, s=1.20: 2e-13, s=1.50: 9e-14, s=2.00: 2e-13, s=3.00: 3e-13, s=4.70: 1e-14
+Corollary 1.2 (a) and both inequalities p_s >= (1-s) I_s/(2 c_s), p_s <= I_s/c_s hold in all cases. p_s L^(2s) for s < 1 lies in
+  s=0.10: [0.995, 1.514] (2-2^s = 0.928, 2^(1+s) = 2.144), s=0.30: [0.947, 1.588] (2-2^s = 0.769, 2^(1+s) = 2.462), s=0.50: [0.828, 1.688] (2-2^s = 0.586, 2^(1+s) = 2.828), s=0.80: [0.451, 1.866] (2-2^s = 0.259, 2^(1+s) = 3.482), s=0.95: [0.132, 1.965] (2-2^s = 0.068, 2^(1+s) = 3.864)
+Corollary 1.3, s = 1.05: I_s L^(s+1) l^(s-1) in [1.218, 7.909] for l/L down to 1e-3
+Corollary 1.3, s = 1.50: I_s L^(s+1) l^(s-1) in [0.838, 1.932] for l/L down to 1e-3
+Corollary 1.3, s = 2.50: I_s L^(s+1) l^(s-1) in [0.383, 1.206] for l/L down to 1e-3
+Corollary 1.3, unit ball in R^3, s = 1.2: 3 int |R mu|^2 d mu = 1.2936 (radial integral), mean of p_s = 1.2934 +- 0.0009 (4e6 random triples)

@@ -66,10 +66,10 @@ Names in the texts: "constructor_E_L", "[L]" = text L; "constructor_E_N", "[N]" 
 
 # Part 2: an exact symmetrization formula; a condition at a density maximum that fails (text D6 of constructor D)
 
-## Verdict: Theorem A VERIFIED. Theorem C is a correct implication, but its hypothesis (M\*) fails for many pairs (s,d) by a computation with large margins (not a rigorous proof), so it is no reduction of N045 or N050 there
+## Verdict: Theorem A VERIFIED (true, but known in another notation, see the table). Theorem C is a correct implication, but its hypothesis (M\*) fails for many pairs (s,d) by a computation with large margins (not a rigorous proof), so it is no reduction of N045 or N050 there
 | Statement of D6 | Hostile audit (09:08–10:28 PT) | Blind reconstruction (09:09–09:28 PT) | Where |
 |---|---|---|---|
-| **Theorem A** (exact formula for K(x)·K(x−y)+K(y)·K(y−x)+K(x)·K(y), every real s > 0) | VALID; 400 random triples, error below 2·10⁻⁷ | PROVED, level 1; own numerical test | paper note `riesz-symmetrization-formula`, sheet N041 |
+| **Theorem A** (exact formula for K(x)·K(x−y)+K(y)·K(y−x)+K(x)·K(y), every real s > 0) | VALID; 400 random triples, error below 2·10⁻⁷ | PROVED, level 1; own numerical test | paper note `riesz-symmetrization-formula` (final, version 1.1), sheet N041. **Known in another notation** (found by paper audit 2): Davydychev and Tausk, Phys. Rev. D 53 (1996), arXiv:hep-ph/9504431, (42), and Tarasov, Phys. Rev. D 54 (1996), arXiv:hep-th/9606018, (32) (numbers of the arXiv versions), for two-loop vacuum Feynman integrals in the dimensions 3−s and 1−s with the sides of the triangle as masses. Only the connection with the Riesz kernels is ours, as far as two searches show; what `audit_hostile_D6.md` says on the novelty of Theorem A is superseded |
 | Lemma B1 (moments at the density maximum) | VALID | PROVED, level 1 | – |
 | Lemma B2 | VALID (not used) | not in the statements | – |
 | **Theorem B** (dilation invariant reflectionless measures with the density maximum at the vertex are flat) | VALID (wording fixes F3, F4) | PROVED, level 1, other proof | **known in this project:** Theorem 1.6(a) of `paper/reflectionless-all-dimensions` (final). D6 has another proof |
@@ -95,7 +95,7 @@ Names in the texts: "constructor_E_L", "[L]" = text L; "constructor_E_N", "[N]" 
 Constructor's own additions (`constructor_D6_fixes.md`, F1 to F4): the picture behind Theorem A was found independently by constructor E (his log, 07:59 PT); the trace version of (M\*) is false.
 
 ## Integrator
-Derived Theorem A, Lemma B1 and the implication C again; no error found. Found that Theorem B is contained in an earlier paper. The text of the note `riesz-symmetrization-formula` was written by the integrator; its Corollary 1.2 (two-sided bounds for 0 < s < 1, after Prat) uses the formula and has not been read by anybody else.
+Derived Theorem A, Lemma B1 and the implication C again; no error found. Found that Theorem B is contained in an earlier paper. The text of the note `riesz-symmetrization-formula` was written by the integrator; its Corollaries 1.2 (two-sided bounds for 0 < s < 1, after Prat) and 1.3 were derived again by both paper auditors (VALID).
 
 ## Files of Part 2
 `constructor_D6_audited.md` (md5 1c4d26bd4dc14a410f0e2a6d8ba868f1), `constructor_D6_fixes.md` (md5 265b8c081fdc37dd281e103e96be1646), `blind_statements_D6.md` (md5 ea6be57bfde54a27629e95e0aaf6f0fe), `blind_reconstruction_D6.md`, `audit_hostile_D6.md` (md5 e44c01f9edcf0a3236422a811deb95e1), programs `code_D6/`, `code_audit_D6/` (with `outputs.txt`), `code_blind_D6/`, `code_integrator/`.
@@ -166,7 +166,7 @@ Names in the texts: "EK", "constructor_E_K" = text K*; "[L]" = text L (Part 1); 
 # Recorded (all three parts)
 
 - Part 1: published in commit 10264144f (30 December 2026, 10:39 PT), entered at 10:59 PT: `problems.yaml` (N041, N045), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1).
-- Part 2: published in commit b1351a45e (10:46 PT), entered at 10:59 PT: `problems.yaml` (N041, one paper and one keyword), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1).
+- Part 2: published in commit b1351a45e (10:46 PT), entered at 10:59 PT: `problems.yaml` (N041, one paper and one keyword), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1). Corrected later: the formula of Theorem A is known in another notation (see the table of Part 2); the note is final, version 1.1.
 - Part 3: published in commit eb11302e2 (11:09 PT), entered at 11:15 PT: `catalog/openness/B_riesz.md` (P075-Q1, P053-Q1); no change of `problems.yaml`.
 
 Each part has its entry in `catalog/recheck/LOG.md` and `PROGRESS.md` and a clause in `STATE.md`. N041, N045, N050 stay **partial**, literature status STILL OPEN; no count changed.
