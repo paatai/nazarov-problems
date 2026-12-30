@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+all statements of Section 8.3 hold: True ; largest R 12 ; most triples 28

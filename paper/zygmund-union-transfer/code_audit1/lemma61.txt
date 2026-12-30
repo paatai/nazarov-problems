@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+Lemma 6.1: largest quotients 0.0009 0.001 (must be <= 1)

@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+p=2: #Lambda=96, 16 clusters of 6 points, R({s_L}u{t_H})=1, R(cluster)=1, most representations across clusters=2
+p=3: #Lambda=648, 81 clusters of 8 points, R({s_L}u{t_H})=1, R(cluster)=1, most representations across clusters=2

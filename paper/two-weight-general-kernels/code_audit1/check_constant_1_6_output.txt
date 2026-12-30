@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of check_constant_1_6.py
+
+T   >= 1.788854   (2 (4/5)^(1/2) = 1.788854)
+B_0  = 1.601534 on the grid, at a = 1.06, b = 2.29e+03   ((4/5)^(1/2) + (1/2)^(1/2) = 1.601534)
+T / B_0 >= 1.1170

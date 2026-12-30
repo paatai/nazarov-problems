@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of check_line.py
+
+1/(x-y)                          N=4: 0.369   N=8: 0.397   N=16: 0.398   N=32: 0.387
+1/|x-y|                          N=4: 0.369   N=8: 0.410   N=16: 0.381   N=32: 0.386
+cos(3 log|x-y|)/|x-y|            N=4: 0.369   N=8: 0.379   N=16: 0.385   N=32: 0.382
+(1 + sin log(|x-y|+|x|))/(x-y)   N=4: 0.538   N=8: 0.567   N=16: 0.571   N=32: 0.547

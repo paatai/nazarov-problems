@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+p 2 R1 1 R2 1 values of M [1, 2] popular 72 = #I 72
+   clusters: 16 of size {6} R(cluster) 1 largest multiplicity between different clusters 2
+p 3 R1 1 R2 1 values of M [1, 3] popular 432 = #I 432
+   clusters: 81 of size {8} R(cluster) 1 largest multiplicity between different clusters 2
+p 5 counts ok, #I 4500

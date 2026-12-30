@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+q=3 N=91 #A=13 #B=10 R(A)=3 R(B)=1 values of M_G=[1, 4] #K_G=13 R(K_G)=3
+   integers: n=7 (>= 2.25) R(A)=2 R(B)=1 R(K_1)=2  energy 73 >= n^2/64=0.8, max M=3 <= q+1
+q=4 N=273 #A=21 #B=17 R(A)=3 R(B)=1 values of M_G=[1, 5] #K_G=21 R(K_G)=3
+   integers: n=12 (>= 4) R(A)=3 R(B)=1 R(K_1)=2  energy 192 >= n^2/64=2.2, max M=5 <= q+1
+q=5 N=651 #A=31 #B=26 R(A)=3 R(B)=1 values of M_G=[1, 6] #K_G=31 R(K_G)=3
+   integers: n=16 (>= 6.25) R(A)=2 R(B)=1 R(K_1)=3  energy 328 >= n^2/64=4.0, max M=5 <= q+1
+q=7 N=2451 #A=57 #B=50 R(A)=3 R(B)=1 values of M_G=[1, 8] #K_G=57 R(K_G)=3
+   integers: n=33 (>= 12.25) R(A)=3 R(B)=1 R(K_1)=3  energy 1327 >= n^2/64=17.0, max M=7 <= q+1

@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+Lemma 6.1: 300 trials, no violation;  largest quotients: all r 0.062, r outside S 0.066

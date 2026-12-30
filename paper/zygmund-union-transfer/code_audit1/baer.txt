@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+q 3 N 91 R(A_G) 3 R(B_G) 1 #K_G 13 R(K_G) 3
+   integers: n 7 >= q^2/4: True R(A) 2 R(B) 1 R(K_1) 2 max M 3 sum/n^2 1.490 >= 1/64: True M(0) 0
+q 4 N 273 R(A_G) 3 R(B_G) 1 #K_G 21 R(K_G) 3
+   integers: n 12 >= q^2/4: True R(A) 3 R(B) 1 R(K_1) 2 max M 5 sum/n^2 1.333 >= 1/64: True M(0) 0
+q 5 N 651 R(A_G) 3 R(B_G) 1 #K_G 31 R(K_G) 3
+   integers: n 16 >= q^2/4: True R(A) 2 R(B) 1 R(K_1) 3 max M 5 sum/n^2 1.281 >= 1/64: True M(0) 0
+q 7 N 2451 R(A_G) 3 R(B_G) 1 #K_G 57 R(K_G) 3
+   integers: n 33 >= q^2/4: True R(A) 3 R(B) 1 R(K_1) 3 max M 7 sum/n^2 1.219 >= 1/64: True M(0) 0
