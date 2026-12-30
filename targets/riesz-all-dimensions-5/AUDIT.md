@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# AUDIT: target `riesz-all-dimensions-5` (problems N041, N045, N050, N052(a); 30 December 2026, PT)
+# AUDIT: target `riesz-all-dimensions-5` (problems N041, N045, N050, N052(a); 30 December 2026, PT; Part 3 added at 05:05 PT)
 
-**Subject.** Let 1 < s < d, s not an integer. Mateu, Prat and Verdera conjectured that a measure without atoms whose s-Riesz transform is bounded on L²(μ) satisfies the Wolff energy bound (N041). For all measures this is known if d ≤ 58 or min(s, d−s) ≤ 14. This target treats one class of measures for every d and s: measures with *comparable balls*, that is, μ(B(x,r)) ≤ C₀ μ(B(y,r)) for all x, y in the support and all r > 0. Nothing else is assumed; the density may be very small on long ranges of scales. Part 1: s not an integer (N041, N045, N052(a)). Part 2: s = n an integer, with an additional condition (L) (N050). A third part, which removes (L), is in its checks and is not recorded here.
+**Subject.** Let 1 < s < d, s not an integer. Mateu, Prat and Verdera conjectured that a measure without atoms whose s-Riesz transform is bounded on L²(μ) satisfies the Wolff energy bound (N041). For all measures this is known if d ≤ 58 or min(s, d−s) ≤ 14. This target treats one class of measures for every d and s: measures with *comparable balls*, that is, μ(B(x,r)) ≤ C₀ μ(B(y,r)) for all x, y in the support and all r > 0. Nothing else is assumed; the density may be very small on long ranges of scales. Part 1: s not an integer (N041, N045, N052(a)). Part 2: s = n an integer, with an additional condition (L) (N050). Part 3: s = n an integer without (L); this is the final form for N050. For s < 1 the results are known for all measures (Mateu, Prat, Verdera). So for this class the question whether a bounded Riesz transform implies finite Wolff energy (s not an integer) or rectifiability (s an integer) is answered for all 0 < s < d.
 
 # Part 1: s not an integer (text D)
 
@@ -86,7 +86,39 @@ Both proofs of Theorem 5 use two published theorems: Edelen, Naber and Valtorta 
 
 **Points of the audit (C1–C10).** C1 (one incomplete sentence in Lemma 2.1(b)), C2 to C6 (cosmetic) concern the constructor's text; the complete replacements are in the report. C7: boundedness of R_μ is used only for the growth bound and for R_μ1 ∈ L². C8, C9 (credits): on the sheet N050, and in the planned paper. C10: n = 1 is not treated.
 
-**What it does not give.** N050 stays open for sets with light and heavy parts at the same scale and for sets without (L), if d ≥ 60 and min(n, d−n) ≥ 15 (some of these pairs are settled).
+**What it does not give.** See Part 3: the condition (L) is not needed.
+
+
+# Part 3: s = n an integer, 2 ≤ n < d, without the condition (L) (text D3)
+
+**Subject.** The same as in Part 2, without (L): μ may look (n−1)-dimensional on long ranges of scales, that is, h(r′) ≈ (r′/r)^{n−1}h(r) there. This is the final form for N050: the only hypothesis on μ = ℋ^n|_E, besides the bounded Riesz transform, is that balls of the same small radius with centres in the support have comparable masses.
+
+**Verdict. VERIFIED: hostile audit VALID, blind reconstruction PROVED at level 1.**
+
+| Statement | Hostile audit | Blind reconstruction (level 1) |
+|---|---|---|
+| Main new step (Proposition 7.2; Theorem A of the blind report): P(r) ≤ A₀ max(h(r)r^{1−n}, r²T(r)), P(r) = ∫₀^r h(t)t^{−n}dt, T(r) = ∫_r^∞ h(t)t^{−n−2}dt | VALID | PROVED, other proof |
+| Theorem 7: C^{−1}(r′/r)^{n−1+k} ≤ h(r′)/h(r) ≤ C(r′/r)^{n+1−k} for a reflectionless measure with comparable balls and a weak growth bound | VALID | PROVED, also with P(1) + T(1) < ∞ in place of the growth bound |
+| Theorem 6*: a reflectionless measure with growth n and comparable balls is AD-regular, with constants depending only on n, d, C₀ | VALID | PROVED |
+| Theorem 5*: μ finite, no atoms, comparable balls up to some radius, R_μ bounded, limsup h(r)r^{−n} > 0 ⇒ liminf h(r)r^{−n} > 0 and μ is n-rectifiable; in particular μ = ℋ^n\|_E, 0 < ℋ^n(E) < ∞ | VALID | PROVED |
+
+*Two proofs of the main step.* Constructor: a long (n−1)-dimensional range has a large energy A of the small scales, like a membrane with the tension A; at a place where the energy density is almost minimal it is a single sheet; the coordinates normal to the sheet have an approximate mean value property at every point of the support, so the heights fall below A^{−3/4}; but the normal stress of the small scale structure is of order 1 and needs heights ≥ cA^{−1/2}. Blind reader: a Gaussian monotonicity formula shows that a decrease of h(r)r^{1−n} towards small scales costs normal energy; on ranges without such a decrease flatness improves by compactness until this is impossible. The bound from above without (L) is also proved in two ways. The rest follows from Part 2; the blind report lists every place where (L) was used there, and its replacement.
+
+*The integrator* took no part in the checks. He derived every step of Sections 1–7 of the text D3 again, and Sections 1 and 5–7 of the blind report, and found no error.
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_D3.md` | f540c1c5dab9e4a0c4333381aa7f780e | the audited text |
+| `blind_statements_D3.md` | 64ca7dedb1b162fcfa0d46bc108dde07 | statements given to the blind reader |
+| `audit_hostile_D3.md` | 32e9c748b3a81dcb8641488418ecdcb7 | hostile audit, 30 December, 04:25–04:41 PT |
+| `blind_reconstruction_D3.md` | 3d7064526af1ee2a37ff234a001b12d0 | blind reconstruction, 30 December, 04:25–04:55 PT |
+| `code_audit_D3/` | | two programs of the auditor with outputs (evidence only, no proof depends on them); in one line blanks were added around the matrix product |
+
+**Points of the audit (Section 6 of the report).** C1: one line on the smallest scales is missing in the proof of Lemma 5.1; its text is in the report. C2, C3 (one half-sentence each in 1.3 and Lemma 4.2), C4 (wording), C5 (notation) are cosmetic. C6: the case n = 1 follows from n = 2 by a product with a line; not used here, for sets it is the theorem of Léger. C7: it is enough that μ has growth and liminf ∫|R_εμ|²dμ < ∞. C8: credit to Ambrosio and Soner (matrix-valued stationary measures) and, for the choice of a place with almost constant density, to Naber and Valtorta.
+
+**AD-regular sets: nothing new is claimed** (see Part 2). New as far as we can tell: Theorems 7, 6*, 5* for densities with dips of any kind.
+
+**What is left of N050.** Sets E for which light and heavy balls of the same radius occur in every unrectifiable part: Theorem 5* can be applied to every measurable subset E′ of E with ℋ^n(E′) > 0, because boundedness passes to subsets. So if E is a counterexample, then no subset of positive measure of its purely unrectifiable part has comparable balls up to some radius. The same remark holds for N045. For general sets N050 stays open if d ≥ 60 and min(n, d−n) ≥ 15 (some of these pairs are settled). The auditor's example E4 shows where the method needs comparable balls: a light sheet that splits off is not seen.
 
 **Labels: N041, N045 and N050 stay partial.** All checks were made by automated readers.
 
