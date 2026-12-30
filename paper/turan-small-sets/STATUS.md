@@ -1,5 +1,9 @@
 Curated by Paata Ivanisvili
 
+## Version 2.1, revision 6 (15:22 PT, 30 December 2026): formula (1.2) corrected; the paper stays FINAL
+
+Formula (1.2) quotes Nazarov's theorem on the circle. It was printed with norms that are not normalized, as in the preprint of 1995, and so it was false for n = 1. Now the norms are normalized, as in the published paper; three later places are adapted (Section 1.3, Remark 5.1, Section 10.1). No theorem, proof or number of a statement changed; Proposition 10.1 and its proof stay correct. Both paper auditors of `paper/small-exceptional-sets` had found the point; the new sentences were not read by a paper auditor. Details: `REVISIONS.md`. `main.tex` md5 `4bb47b66bcb56c5261bcdafd5f611ca2` (before: `f129d9fe0d96b4990ba51ba45d6ce79a`), `main.pdf` md5 `3a3f683b132308965a3287999f138638` (changes with every build), 31 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+
 ## Version 2.1, revision 5 (13:13 PT, 30 December 2026): a credit is added; the paper stays FINAL
 
 In the passage on the history of the inequality for measurable sets there is a dated note and one reference (Tsirelson 1974). No theorem, proof or number of a statement changed. The new sentence was not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `f129d9fe0d96b4990ba51ba45d6ce79a` (before: `906655a43477e44ce8b68bf5d03a08e8`), `main.pdf` md5 `246c1ee9be954e4074aa7f418d60d192` (changes with every build), 31 pages.

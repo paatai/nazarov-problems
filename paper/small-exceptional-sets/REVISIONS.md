@@ -66,3 +66,7 @@ No other sentence, proof or constant of version 1 was changed. The exact differe
 No theorem, no proof and no number of version 2 changed. The exact texts are in `version2_to_version2.1.diff`. **Pages:** 27, as before.
 
 On the sheet N234 the corresponding sentences were adapted (header, first theorem, checks, open points).
+
+## Version 2.1, revision 1 (30 December 2026, 15:22 PT): a credit
+
+30 December 2026, 15:22 PT: from `main.tex` md5 `f2d18197c8dddd06f86da8a66f282055` to `f7e73ccee4123a1a1ab3e7b89796ed4b`. Section 1.2, *General sets*: one sentence on an older theorem of B. S. Tsirelson (1974), from which an inequality for measurable sets with an unspecified constant follows, as in `paper/turan-small-sets`; new reference [Ts]. No theorem, proof or number of a statement changed.

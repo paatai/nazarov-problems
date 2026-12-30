@@ -48,7 +48,7 @@
 
 \title[Tur\'an's lemma with small exceptional sets]{Tur\'an's lemma with small exceptional sets:\\ partial results on a question of Nazarov}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 2.1, revision 5, 30 December 2026}
+\date{Version 2.1, revision 6, 30 December 2026}
 
 \subjclass[2020]{Primary 42A05; Secondary 41A17, 30D15}
 \keywords{Tur\'an's lemma, exponential sums, Remez inequality, Nazarov's inequality, exceptional sets of small measure}
@@ -94,11 +94,11 @@ Problem~Q has a positive answer if and only if $\beta(x)\to0$ as $x\to0$.
 The proof is in Section~\ref{sec:E}. For $\kappa>0$ we also use the extremal function $M_n(x;\kappa)$, defined in the same way with the additional condition $\Lambda(P)\le\kappa(n-1)$.
 
 \subsection{Origin of the question}\label{sec:origin}
-Nazarov's paper \cite{Na00} proves a ``complete'' Tur\'an lemma for trigonometric polynomials on the unit circle. Its preprint version, dated 1995 on his list of preprints, states the main aim as follows \cite{Na95}: for every $0\le q\le2$, every trigonometric polynomial $p$ with $n$ terms and every measurable $E\subset\T$ with $\mu(E)\ge\frac13$,
+Nazarov's paper \cite{Na00} proves a ``complete'' Tur\'an lemma for trigonometric polynomials on the unit circle: for every $0\le q\le2$, every trigonometric polynomial $p$ with $n$ terms and every measurable $E\subset\T$ with $\mu(E)\ge\frac13$,
 \begin{equation}\label{eq:star}
 \|p\|_{L^q(\T)}\le e^{A(n-1)\mu(\T\setminus E)}\|p\|_{L^q(E)},
 \end{equation}
-with an absolute constant $A$, where $\mu$ is the normalized Haar measure, $\|f\|_{L^q(H)}=(\int_H|f|^q\dd\mu)^{1/q}$ and $\|f\|_{L^0(H)}=\exp\int_H\log|f|\dd\mu$. Its concluding remarks begin with the following paragraph, which we quote verbatim from the archived file \texttt{turan2.tex} (Internet Archive capture of 22 March 2023 of Nazarov's preprint directory):
+with an absolute constant $A$, where $\mu$ is the normalized Haar measure and the norms are normalized, too: $\|f\|_{L^q(H)}=\bigl(\frac1{\mu(H)}\int_H|f|^q\dd\mu\bigr)^{1/q}$ for $q>0$ and $\|f\|_{L^0(H)}=\exp\bigl(\frac1{\mu(H)}\int_H\log|f|\dd\mu\bigr)$. (The preprint version \cite{Na95}, dated 1995 on his list of preprints, defines the norms without the factor $\frac1{\mu(H)}$. With these norms~\eqref{eq:star} is false already for $n=1$, where $|p|$ is constant.) The concluding remarks of the preprint begin with the following paragraph, which we quote verbatim from the archived file \texttt{turan2.tex} (Internet Archive capture of 22 March 2023 of Nazarov's preprint directory):
 \begin{quote}
 First of all it should be noticed that the classical Turan lemma (as well as its generalization for ``small'' sets remain valid for exponential polynomials $p(t)=\sum_{k=1}^n c_ke^{i\lambda_kt}$ ($c_k\in\CC$, $\lambda_k\in\R$), no a priori separation condition being imposed on $\lambda$'s. So, for every interval $I\subset\R$, every measurable set $E\subset I$ and every $q\in [0,+\infty]$ we have again
 \[
@@ -117,7 +117,7 @@ for every measurable $F\subset I$ of positive measure. With $F=I\setminus E$ thi
 \begin{equation}\label{eq:lowerB}
 B(x)\ge L(x):=\log\frac{1+\sqrt x}{1-\sqrt x}=2\artanh\sqrt x\ \ge\ 2\sqrt x,
 \end{equation}
-because of Chebyshev polynomials (Theorem~B below). On the circle, \eqref{eq:star} gives $B(x)=Ax$ for $L^q$ norms, $q\le2$. For the interval and arbitrary real frequencies we found no inequality with $B(0+)=0$ in the literature that covers all measurable $E$; for intervals $E$ there is one, by a theorem of Hal\'asz (Sections~\ref{sec:related} and~\ref{sec:few}).
+because of Chebyshev polynomials (Theorem~B below). On the circle, \eqref{eq:star} gives $B(x)=Ax$ for the normalized $L^q$ norms, $q\le2$. For the interval and arbitrary real frequencies we found no inequality with $B(0+)=0$ in the literature that covers all measurable $E$; for intervals $E$ there is one, by a theorem of Hal\'asz (Sections~\ref{sec:related} and~\ref{sec:few}).
 
 \subsection{Results}\label{sec:results}
 Our first result settles Problem~Q when the frequencies are not too spread out compared with $n/|E|$.
@@ -510,7 +510,7 @@ By Proposition~E, Problem~Q is equivalent to an inequality of the form
 \[
 \int_{I\setminus F}|P|^2\ge e^{-\varphi(|F|)n-o(n)}\int_I|P|^2,\qquad\varphi(0+)=0.
 \]
-This is the interval analogue of~\eqref{eq:star} with $q=2$, the case of Nazarov's remark quoted in Section~\ref{sec:origin}.
+This is the interval analogue of~\eqref{eq:star} with $q=2$, the case of Nazarov's remark quoted in Section~\ref{sec:origin}. The factor $|I\setminus F|$, by which the normalized norm in~\eqref{eq:star} differs, is absorbed by the term $o(n)$.
 \end{remark}
 
 \begin{remark}[an $L^0$ bound]\label{rem:L0}
@@ -1045,7 +1045,7 @@ x_0=\min\Bigl\{\frac1{32},\frac1{960\pi(\kappa'+1)},\frac1{8K_G}\Bigr\},\qquad B
 Proposition~\ref{prop:P3} is \emph{conditional}: it assumes a statement from the literature whose proof we did not check. Propositions~\ref{prop:P4} and~\ref{prop:P5} follow from an inequality of Hal\'asz. His proof was not accessible to us; for real frequencies, the only case that we need, the inequality also follows from a result of Lorch and Russell (Section~\ref{sec:few}).
 
 \subsection{Frequencies on a lattice}
-We assume~\eqref{eq:star} for $q=2$, which is the main result of \cite{Na00} as stated in the preprint version \cite{Na95}: there is an absolute constant $A$ such that $\|p\|_{L^2(\T)}\le e^{A(n-1)\mu(\T\setminus F)}\|p\|_{L^2(F)}$ for every trigonometric polynomial $p$ with at most $n$ terms and every measurable $F\subset\T$ with $\mu(F)\ge\frac13$.
+We assume~\eqref{eq:star} for $q=2$, which is contained in the main result of \cite{Na00}: there is an absolute constant $A$ such that $\|p\|_{L^2(\T)}\le e^{A(n-1)\mu(\T\setminus F)}\|p\|_{L^2(F)}$ for every trigonometric polynomial $p$ with at most $n$ terms and every measurable $F\subset\T$ with $\mu(F)\ge\frac13$, where $\|p\|_{L^2(F)}=\bigl(\frac1{\mu(F)}\int_F|p|^2\dd\mu\bigr)^{1/2}$.
 
 \begin{proposition}[conditional on~\eqref{eq:star}]\label{prop:P3}
 Assume~\eqref{eq:star} for $q=2$. If all frequencies of $P\in\cE_n$ lie in $\omega\Z$ for some $\omega\ge2\pi$, and $E\subset I$ is measurable with $|E|\le x\le\frac13$, then $\sup_I|P|\le\sqrt n\,e^{2A(n-1)x}\sup_{I\setminus E}|P|$.

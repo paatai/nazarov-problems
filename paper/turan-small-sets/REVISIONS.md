@@ -685,3 +685,7 @@ B.~S.~Tsirel'son, \emph{On the sum of periodic functions and an extension operat
 \bibitem[Tu]{Tu}
 P.~Tur\'an,
 ```
+
+## Version 2.1, revision 6 (30 December 2026, 15:22 PT): normalized norms in formula (1.2)
+
+30 December 2026, 15:22 PT: from `main.tex` md5 `f129d9fe0d96b4990ba51ba45d6ce79a` to `4bb47b66bcb56c5261bcdafd5f611ca2`. Formula (1.2), Nazarov's theorem on the circle, was printed with the norms of the preprint of 1995, which are not normalized; so it was false for n = 1. Section 1.2 now has the normalized norms of the published paper [Na00] and a note on the preprint. Adapted to this: Section 1.3 ("the normalized L^q norms"), Remark 5.1 (one sentence: the factor |I∖F| is absorbed by the term o(n)), Section 10.1 (the norm over F is written out; the reference to the preprint is removed). All other places that use (1.2) were checked and need no change: Sections 1.4, 1.6, 10.2 and 12, and Proposition 10.1 with its proof, where the normalized norm over F is at most the supremum over F. No theorem, proof or number of a statement changed.

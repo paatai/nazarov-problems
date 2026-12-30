@@ -6,6 +6,10 @@ Curated by Paata Ivanisvili
 
 *Turán's lemma with a small exceptional set*. Problem N234 (solved on 29 December 2026). Targets: `targets/small-exceptional-sets`, `targets/small-exceptional-sets-2`.
 
+## Version 2.1, revision 1 (15:22 PT, 30 December 2026): a credit is added; the paper stays FINAL
+
+Section 1.2 has one more sentence and one more reference: an older theorem of B. S. Tsirelson (1974), as in `paper/turan-small-sets`. No theorem, proof or number of a statement changed. The new sentence was not read by a paper auditor. `main.tex` md5 `f7e73ccee4123a1a1ab3e7b89796ed4b` (before: `f2d18197c8dddd06f86da8a66f282055`), `main.pdf` md5 `c9239cefd4deacdc8b105119330f7494` (contains a time stamp), 27 pages, 19 references. Build: three runs, no errors, no undefined references, no overfull boxes.
+
 ## Version 2.1 (30 December 2026, 14:22 PT): one remark on the L^q norms; the paper stays FINAL
 
 **New: Remark 9.12(d).** For fixed q < ∞ a power of x is possible for all n ≥ 1, without an error term: ‖P‖_{L^q(I)} ≤ exp{C_q(x^{1/21}(log(e/x))^{2/3} + x^{1/max{2,q}}log(e/x))n}·‖P‖_{L^q(I∖E)} for |E| ≤ x ≤ 1/2; for q < 21 the second term can be omitted. So the logarithmic rate for all n is necessary only for q = ∞, or if the constant shall not depend on q. The proof is that of paper auditor 1 of version 2 (`AUDIT_paper_v2_1.md`, O1).
