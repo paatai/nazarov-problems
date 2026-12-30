@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+b/a = 1.01      mass of atom 0.995037, total 1.0000000000, 4 R b_2 = 0.01931425
+b/a = 2         mass of atom 0.707107, total 1.0000000000, 4 R b_2 = 0.66135837
+b/a = 10        mass of atom 0.316228, total 1.0000000000, 4 R b_2 = 1.00850088
+b/a = 1000      mass of atom 0.031623, total 1.0000000000, 4 R b_2 = 1.08196029
+b/a = 1e+06     mass of atom 0.001000, total 1.0000000000, 4 R b_2 = 1.08268197

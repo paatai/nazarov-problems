@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+example z^{-1}((z^2-a^2)/(z^2-b^2))^{1/2}, a = 1, b = 2
+  atom 0.500000000000, total mass 1.000000000000, |F^2 - formula| at a test point 1.3e-15
+  C(nu)(x): integral 0.000000000000 | residue of F^2/(2 m1) 0.000000000000
+  (1/2pi) int dv/(Z-x) over a level curve -0.000000000000 | -m1 beta 0.000000000000 | mean of F over a circle -0.000000000000
+not symmetric
+  atom 0.452033588713, total mass 1.000000000000, |F^2 - formula| at a test point 2.5e-15
+  C(nu)(x): integral -0.185219692157 | residue of F^2/(2 m1) -0.185219692157
+  (1/2pi) int dv/(Z-x) over a level curve -0.185219692157 | -m1 beta -0.185219692157 | mean of F over a circle -0.185219692157
+not symmetric, but balanced: b2 = -3.714286
+  atom 0.418330013267, total mass 1.000000000000, |F^2 - formula| at a test point 1.0e-15
+  C(nu)(x): integral 0.000000000000 | residue of F^2/(2 m1) 0.000000000000
+  (1/2pi) int dv/(Z-x) over a level curve 0.000000000000 | -m1 beta 0.000000000000 | mean of F over a circle 0.000000000000

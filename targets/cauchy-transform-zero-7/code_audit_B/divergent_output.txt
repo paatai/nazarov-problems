@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+sum over |w| > r of dnu/(-w): first Fourier coefficient of the density: 8.326672684688674e-17
+circle k= 3: levels between -2.331255 and -2.314527;  max |int_(C minus D_u) dnu/(-w)| = 0.05443   (|w|^-1-mass of one circle = 0.2)
+circle k= 6: levels between -4.433005 and -4.430832;  max |int_(C minus D_u) dnu/(-w)| = 0.05399   (|w|^-1-mass of one circle = 0.2)
+circle k=10: levels between -7.208535 and -7.208398;  max |int_(C minus D_u) dnu/(-w)| = 0.05387   (|w|^-1-mass of one circle = 0.2)
+circle k=15: levels between -10.674460 and -10.674456;  max |int_(C minus D_u) dnu/(-w)| = 0.05387   (|w|^-1-mass of one circle = 0.2)
+circle k=20: levels between -14.140202 and -14.140202;  max |int_(C minus D_u) dnu/(-w)| = 0.05387   (|w|^-1-mass of one circle = 0.2)
+circle k=30: levels between -21.071674 and -21.071674;  max |int_(C minus D_u) dnu/(-w)| = 0.05387   (|w|^-1-mass of one circle = 0.2)

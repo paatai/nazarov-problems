@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(c) y0 = (0.4+0.2j)  energy difference 0.013554081476   -m^2 log(r(x)/r(x_j)) 0.013554081476
+(c) y0 = (-0-0.5j)  energy difference 0.149597172203   -m^2 log(r(x)/r(x_j)) 0.149597172203
+(c) y0 = 0.05  energy difference -0.017315672512   -m^2 log(r(x)/r(x_j)) -0.017315672512
+(d) double integral 0.0293969571   sum 2 m c h(x) + sum r_a h(a) 0.0293969571

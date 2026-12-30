@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+random general combs: 1500 violating (G1)-(G5): 0 | truncations: 3000 violating (C1)-(C5): 0 | control: atoms folded by l -> l + half instead of l -> -l: violations 1338
+runs 684 atoms 1706 violations of (G1)-(G5): 0 two atoms in one class: 0
+  d, N = ('1/5', 12)  mean / max share of S where the atoms differ: 0.139 / 0.604
+  d, N = ('1/12', 40)  mean / max share of S where the atoms differ: 0.057 / 0.247
