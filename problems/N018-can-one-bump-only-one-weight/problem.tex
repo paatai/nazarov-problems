@@ -61,6 +61,7 @@ Is there a reasonable Young function $\Phi$ (for instance with $\int^\infty dt/\
 \item \emph{Two-sided bumps.} $\sup_I\|v\|_{L^{\Phi_1}(I)}\|w\|_{L^{\Phi_2}(I)}<\infty$ with $\int^\infty dt/\Phi_i<\infty$ suffices for all CZOs \cite{NRTV13} (for all $1<p<\infty$: Lerner \cite{Le13}).
 \item \emph{Weak type.} Nazarov, Reznikov and Volberg \cite{NRV}, Theorem~3.2: for $\Phi$ satisfying the hypotheses of their Theorem~3.1, the condition $\langle w\rangle_I\|v\|_{L^\Phi(I)}\le C$ implies $\|T(fw)\|_{L^{2,\infty}(v)}\le C\|f\|_{L^2(w)}$ for every CZO $T$ (the strong-type question is untouched there).
 \item \emph{The answer in the literature.} Let $u(x)=(x\log x\log\log x)^{-1}$ on $[e^e,\infty)$ and $u=0$ elsewhere, and let $M_*=M_{L\log L}$. Then $\|u\|_{L\log L(I)}\,(M_*u(x))^{-1}\le1$ for all $x\in I$, but the Hilbert transform is not of weak type $(2,2)$ from $L^2(M_*u)$ to $L^2(u)$ (an example of Muckenhoupt, see Cruz-Uribe and P\'erez \cite[Section~4]{CUP99}). For $w=u$ and $v=1/M_*u$ the condition $\sup_I\langle w\rangle_I\|v\|_{L^\Phi(I)}<\infty$ holds for every $\Phi$, and by duality $M_{v^{1/2}}HM_{w^{1/2}}$ is unbounded. The example is used again in \cite[Theorem~1.2]{CMP07}. So the literal question had a negative answer before it was asked. \emph{Later work} concerns the separated version, with two one-sided conditions (see problem N020).
+\item \emph{An older bump condition; the other weight is $1$.} Chang, Wilson and Wolff \cite{ChWW} proved in 1985 that $\int_{\R^n}|u|^2V\,dx\le C\int_{\R^n}|\nabla u|^2\,dx$, $n\ge3$, holds if $\sup_B|B|^{2/n-1}\int_BV\,\varphi\bigl(V(\operatorname{diam}B)^2\bigr)\,dx<\infty$, where $B$ runs through all balls, $\varphi\ge1$ is increasing and $\int_1^\infty\frac{d\tau}{\tau\varphi(\tau)}<\infty$; the last condition is sharp (quoted from the survey of Maz'ya \cite{Maz07}; we did not open the original).
 \item \emph{Most recent confirmation of openness:} none found after the source. No later paper restates the question; citing works of \cite{NRTV13} and \cite{NRV} were scanned (openness check, 2026-12-06).
 \end{itemize}
 
@@ -92,5 +93,7 @@ coauthors} (\texttt{paper/mini-observations/main.pdf}, version~2.2, 10~pp.; pape
 \bibitem{NRV} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653.
 \bibitem{Zh} Y.~Zhou, \emph{The Separated Orlicz Bump Theorem in $L^2$}, unrefereed preprint (24 October 2026; version~2 of 8 November 2026), arXiv:2610.35949.
 \bibitem{Pa} M.~Pavlov, \emph{Entropy packing and the separated Orlicz bump conjecture}, unrefereed preprint, version~1.0 (public since 20 December 2026), Zenodo, DOI 10.5281/zenodo.25449018.
+\bibitem{ChWW} S.-Y.~A.~Chang, J.~M.~Wilson, T.~H.~Wolff, \emph{Some weighted norm inequalities concerning the Schr\"odinger operators}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 217--246.
+\bibitem{Maz07} V.~Maz'ya, \emph{Analytic criteria in the qualitative spectral analysis of the Schr\"odinger operator}, Proc.\ Sympos.\ Pure Math.\ \textbf{76.1} (2007), 257--288; arXiv:math/0702427.
 \end{thebibliography}
 \end{document}

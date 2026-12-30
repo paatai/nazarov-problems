@@ -61,6 +61,7 @@ Determine $\mathbb B(x)$ for $1<x<\sqrt3$: give a formula, or describe the extre
 \item \emph{Values at infinitely many points.} Eriksson \cite[Theorems~1 and~6]{Er26} (26~December 2026; not refereed; automated assistance disclosed by the author; proof checked independently twice by automated readers of this project) determines the constant $c$ (problem N033), a majorant of $\mathbb B$ on $[1,\sqrt3]$ and infinitely many points where it is attained. Let $Q=\Phi/\sqrt{2\pi}$, $C=\sqrt{2\pi}\,c$, $M(a,b)=(a+b)/\sqrt{4+(b-a)^2}$,
 and let $F$ be the limit of $F_0=Q$, $F_{n+1}(a)=\min_{b\ge\sqrt3}\{2F_n(M(a,b))-Q(b)\}$ for $1\le a<\sqrt3$, $F_{n+1}=Q$ on $[\sqrt3,\infty)$. Then $\mathbb B\le C\,F$ on $[1,\sqrt3]$, with equality at $a_0=1$ and at $a_{i+1}=M(a_i,b_i)$, where $b_i$ is a minimizer for $a_i$; the $a_i$ increase to $\sqrt3$. So at $a_{i+1}$ the splitting into $a_i$ and $b_i>\sqrt3$ is extremal: $2\mathbb B(a_{i+1})=\mathbb B(a_i)+\mathbb B(b_i)$; for $i=0$ this is the long jump from $a_1\approx1.4075$ to $1$ and $b_0\approx2.6438$, in agreement with the numerics at the end of the next section.
 The difference $c\,\Phi(x)-\mathbb B(x)$ has the exact order $(\sqrt3-x)^5$ as $x\uparrow\sqrt3$. The author leaves $\mathbb B$ between the points $a_i$ open.
+\item \emph{A related problem that is solved.} For martingales $M_n=X_1+\dots+X_n$ with conditionally symmetric differences and $|X_k|\le1$ Dzindzalieta \cite{Dz06} found $\sup\P\{M_n\ge x\}$ explicitly. There the constraint is on every step and not on the sum of the squares; the result says nothing about $\mathbb B$.
 \item \emph{Most recent confirmation of openness:} \cite{Er26}, after Theorem~1 (``We leave the full pointwise identification of $B$ between the contact levels open''), and the source itself, quoted above.
 \end{itemize}
 
@@ -93,5 +94,6 @@ Paper: Curated by Paata Ivanisvili, \emph{On the Gaussian constant of a Bellman 
 \bibitem{BD15} V.~K. Bentkus and D.~Dzindzalieta, \emph{A tight Gaussian bound for weighted sums of Rademacher random variables}, Bernoulli \textbf{21} (2015), no.~2, 1231--1237; DOI 10.3150/14-BEJ603; arXiv:1307.3451.
 \bibitem{SVZZ} D.~Stolyarov, V.~Vasyunin, P.~Zatitskiy and I.~Zlotnikov, \emph{Sharp moment estimates for martingales with uniformly bounded square functions}, Math.\ Z. \textbf{302} (2022), no.~1, 181--217; DOI 10.1007/s00209-022-03064-x; arXiv:2102.11568.
 \bibitem{Er26} L.~Eriksson, \emph{The sharp Gaussian comparison constant for dyadic martingales with bounded square function}, working paper ARR-2026-2M2WDV9TGY8A4SVH, version~1, 26~December 2026, 15~pp.\ (not refereed; automated assistance disclosed by the author), \url{https://airr.science/papers/ARR-2026-2M2WDV9TGY8A4SVH/}.
+\bibitem{Dz06} D.~Dzindzalieta, \emph{An exact bound for tail probabilities for a class of conditionally symmetric bounded martingales}, Liet.\ Mat.\ Rink.\ \textbf{46} (2006), special issue, 433--438.
 \end{thebibliography}
 \end{document}
