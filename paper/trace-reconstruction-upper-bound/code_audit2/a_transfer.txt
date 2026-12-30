@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+cases 1031
+identity (2.2): largest relative error 2.3e-10
+smallest margin (right - left) in Lemma 2.1: 28.171
+smallest margin in log(1/eps)<=(2R+1)(a+W'+k log 32): 3.964 ; largest quotient left/right 0.519
+Step 4, both sides of the strip: largest log(|F|/bound) = -1.885 (must be <= 0)

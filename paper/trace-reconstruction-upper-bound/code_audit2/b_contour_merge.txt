@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+n=6 k=1 m=1 Delta[Pi]=-0.647880+0.088487i  (5.11)=-0.647880+0.088487i  |diff|=5.1e-14  types=1  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=6 k=1 m=1 Delta[Pi]=-1.206808+0.040561i  (5.11)=-1.206808+0.040561i  |diff|=6.7e-14  types=1  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=6 k=1 m=1 Delta[Pi]=0.421913-0.296588i  (5.11)=0.421913-0.296588i  |diff|=1.1e-14  types=1  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=6 k=2 m=1 Delta[Pi]=0.028321+0.042757i  (5.11)=0.028321+0.042757i  |diff|=1.1e-14  types=1  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=6 k=2 m=1 Delta[Pi]=0.239322+0.595557i  (5.11)=0.239322+0.595557i  |diff|=1.7e-14  types=1  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=6 k=2 m=1 Delta[Pi]=0.287278+0.288996i  (5.11)=0.287278+0.288996i  |diff|=1.7e-14  types=1  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=6 k=1 m=2 Delta[Pi]=-1.286974+0.015747i  (5.11)=-1.286974+0.015747i  |diff|=2.1e-14  types=3  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=6 k=1 m=2 Delta[Pi]=-1.070127-0.018967i  (5.11)=-1.070127-0.018967i  |diff|=1.8e-14  types=3  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=6 k=1 m=2 Delta[Pi]=-2.891883+0.099856i  (5.11)=-2.891883+0.099856i  |diff|=3.3e-15  types=3  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=6 k=1 m=2 Delta[Pi]=0.278665-0.044012i  (5.11)=0.278665-0.044012i  |diff|=6.5e-15  types=3  max height/(H_f^m(1+1/b)^(m-1))=1.000
+n=5 k=2 m=2 Delta[Pi]=4.307045-0.408764i  (5.11)=4.307045-0.408764i  |diff|=8.2e-14  types=13  max height/(H_f^m(1+1/b)^(m-1))=0.558
+n=5 k=2 m=2 Delta[Pi]=-0.216404+0.005065i  (5.11)=-0.216404+0.005065i  |diff|=1.7e-14  types=13  max height/(H_f^m(1+1/b)^(m-1))=0.628
+n=5 k=2 m=2 Delta[Pi]=-0.057425+0.053833i  (5.11)=-0.057425+0.053833i  |diff|=7.0e-15  types=13  max height/(H_f^m(1+1/b)^(m-1))=0.848
+n=5 k=2 m=2 Delta[Pi]=-0.075011+0.005004i  (5.11)=-0.075011+0.005004i  |diff|=6.8e-15  types=13  max height/(H_f^m(1+1/b)^(m-1))=0.651
+n=5 k=3 m=2 Delta[Pi]=0.000048-0.000015i  (5.11)=0.000048-0.000015i  |diff|=9.1e-16  types=43  max height/(H_f^m(1+1/b)^(m-1))=0.083
+n=5 k=3 m=2 Delta[Pi]=0.000000+0.000000i  (5.11)=0.000000+0.000000i  |diff|=0.0e+00  types=43  max height/(H_f^m(1+1/b)^(m-1))=0.125
+n=5 k=1 m=3 Delta[Pi]=-0.426854+0.097551i  (5.11)=-0.426854+0.097551i  |diff|=8.8e-12  types=13  max height/(H_f^m(1+1/b)^(m-1))=0.565
+n=5 k=1 m=3 Delta[Pi]=0.926174-0.015091i  (5.11)=0.926174-0.015091i  |diff|=7.7e-12  types=13  max height/(H_f^m(1+1/b)^(m-1))=0.565
+n=5 k=1 m=3 Delta[Pi]=1.000000+0.000000i  (5.11)=1.000000+0.000000i  |diff|=9.4e-11  types=13  max height/(H_f^m(1+1/b)^(m-1))=0.565
+n=4 k=2 m=3 Delta[Pi]=-0.212698-0.817915i  (5.11)=-0.212698-0.817915i  |diff|=1.0e-12  types=139  max height/(H_f^m(1+1/b)^(m-1))=0.004
+n=4 k=2 m=3 Delta[Pi]=-0.037813+0.066774i  (5.11)=-0.037813+0.066774i  |diff|=6.0e-16  types=139  max height/(H_f^m(1+1/b)^(m-1))=0.033

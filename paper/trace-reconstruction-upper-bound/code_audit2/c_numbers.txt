@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+2 int m_r at r=2.12: 0.7155374552  tail: 0.0025466424  exact tail: 0.0025466289
+0.7155-0.0052 = 0.7103  2.004/0.71 = 2.8225352  M = 0.46154023
+quadratic: coefficients 2.6634 -1.275 0.245250431779  0.71/2.895 = 0.245250431779  min at R= 2.599384  value 1.00629283
+check (Lemma 2.1): log 32 = 3.46574
+delta_0 = 0.001997004  C_4 = 20258.633  K >= 5546.7186  beta <= 5.66466e-8  eta_0 <= 6.28405e-9  beta K/eta_0 = 50000.0
+Lemma 5.2: exponents/E: 3.125 125000.0   Lemma 5.4(a): c_1K^2/1024 = 30.0
+5.79 = 2*2.895: True ; margin for the contradiction in Step 4: 0.009*10^4 - log 32 = 86.5343
+log_2 5.714 = 2.514501 ; log_2 5.79 = 2.5335633 ; log_2 5.8 = 2.5360529 ; log_2 5.84 = 2.5459684 ; log_2 7.98 = 2.9963887 ; log_2 6 = 2.5849625 ; 
+smallest possible number in place of 5.79 with one R for all lambda: 5.7139 at |lambda|<=2.120 ; exponent log_2 = 2.5145
+eta = 6.28405e-9
+schedule: S_N>1/n in 0 cases; min log(1/S_N)/log n = 2.172e+836 ; max of A_0 Y^{alpha+log2 5.84}/((log n) X^{1.55}) = 70.4207
+sup_Y Y^{-0.003}(1+log Y) = 122.995 at log Y = 332.333

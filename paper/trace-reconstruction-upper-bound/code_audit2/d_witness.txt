@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Lemma 3.1: largest violation of m(v)+m(v+r)<=rho(v): 0.0e+00, of m>=0: 0.0e+00 (truncated series)
+Lemma 3.2 (one R, 0.71, |lambda|<=2.12): cheapest adversary for c=2.895: 1.0072 (needs > 1.002) at theta=2.0023; theta=0: 1.0584
+limit of the method with one R: 2c = 5.714, log_2 = 2.5144
+R depending on |lambda|, |lambda|<=2.12: 2c = 5.510, log_2 = 2.4620
+R depending on |lambda|, |lambda|<=3: 2c = 5.478, log_2 = 2.4537
+R depending on |lambda|, |lambda|<=5: 2c = 5.478, log_2 = 2.4536
+R depending on |lambda|, |lambda|<=10: 2c = 5.478, log_2 = 2.4537

@@ -1,0 +1,100 @@
+--- a/paper/trace-reconstruction-upper-bound/main.tex
++++ b/paper/trace-reconstruction-upper-bound/main.tex
+@@ -39,7 +39,7 @@
+ \keywords{trace reconstruction, deletion channel, sample complexity, generating functions, Fourier sums, contour integrals}
+ 
+ \begin{abstract}
+-A trace of a word $x\in\{0,1\}^n$ is obtained by deleting each letter independently with probability $q$. Let $T(n)$ be the least number of independent traces from which every word of length $n$ can be recovered with probability at least $\frac23$. We prove that $\log T(n)\le C(\log n)^{2.55}$ for every fixed $q\in(0,1)$, with a constant $C=C(q)$. More precisely, $\log T(n)\le C(1-q)^{-1}(\log n)\,\cX^{1.55}$ with $\cX=1+\frac{\log n}{1+\log(1/q)}$ and an absolute constant $C$. Any two different words of length $n$ are separated by the mean of a product of at most $C\cX^2$ letters of the trace at fixed places. The proof is an induction over length scales. One step replaces a statistic of $k$ letters of the word by a statistic of at most $4k$ letters and about squares the length scale. There are two main points. One step multiplies the logarithm of the accuracy by less than $6$, and the passage from the word to its traces does not cost a power of $n$ for each letter. The best known lower bound for $\log T(n)$ is of the order $(\log n)\log\log n$, so the order of growth remains open.
++A trace of a word $x\in\{0,1\}^n$ is obtained by deleting each letter independently with probability $q$. Let $T(n)$ be the least number of independent traces from which every word of length $n$ can be recovered with probability at least $\frac23$. We prove that $\log T(n)\le C(\log n)^{2.55}$ for every fixed $q\in(0,1)$ and all $n\ge2$, with a constant $C=C(q)$. Before, the exponent was $3$, by two recent manuscripts that are not refereed; we combine their methods. More precisely, $\log T(n)\le C(1-q)^{-1}(\log n)\,\cX^{1.55}$ with $\cX=1+\frac{\log n}{1+\log(1/q)}$ and an absolute constant $C$. Any two different words of length $n$ are separated by the mean of a product of at most $C\cX^2$ letters of the trace at fixed places. The proof is an induction over length scales. One step replaces a statistic of $k$ letters of the word by a statistic of at most $4k$ letters and about squares the length scale. There are two new points. One step multiplies the logarithm of the accuracy by less than $6$ (before: by about $8$), and the passage from the word to its traces does not cost a power of $n$ for each letter. The best lower bound for $\log T(n)$ that we know is of the order $(\log n)\log\log n$; it is from an unrefereed manuscript. So the order of growth remains open.
+ \end{abstract}
+ 
+ \maketitle
+@@ -51,7 +51,7 @@
+ \begin{quote}
+ Given $\delta>0$, how many samples are needed so that there is a choice of $\widehat X$ that satisfies $\P_x[\widehat X=x]\ge1-\delta$ for every $x\in\{0,1\}^n$?
+ \end{quote}
+-Here $\P_x$ is the law of the traces if the original word is $x$. Let $T(n,q,\delta)$ be this number; the estimator may be randomized. For fixed $q\in(0,1)$ and fixed $\delta<\frac12$ the best bounds known to us before this work are
++Here $\P_x$ is the law of the traces if the original word is $x$. Let $T(n,q,\delta)$ be this number; the estimator may be randomized. For fixed $q,\delta\in(0,1)$ the best bounds known to us before this work are
+ \begin{equation}\label{eq:known}
+ c\,(\log n)\log\log n\le\log T(n,q,\delta)\le C(\log n)^3\qquad\text{for large }n ,
+ \end{equation}
+@@ -82,14 +82,14 @@
+ \]
+ \end{theorem}
+ 
+-So for fixed $q$ at most $C_q(\log n)^2$ letters of the trace, at suitable fixed places, tell $x$ from $y$ with the accuracy $\exp(-C_q(\log n)^{2.55})$. Many fewer letters are not enough: for fixed $q$ and large $n$ there are two words that cannot be separated by more than $\exp(-n^{1/(7k)})$ by any function of $k$ letters with values in $[-1,1]$, if $k\le\log n/(100\log\log n)$ \cite[Theorem~1]{FL}. The exponent $2.55$ is not optimal for the method; see Section~\ref{sec:remarks}.
++So for fixed $q$ at most $C_q(\log n)^2$ letters of the trace, at suitable places that depend only on $x$ and $y$, tell $x$ from $y$ with the accuracy $\exp(-C_q(\log n)^{2.55})$. Many fewer letters are not enough: for fixed $q$ and large $n$ there are two words that cannot be separated by more than $\exp(-n^{1/(7k)})$ by any function of $k$ letters with values in $[-1,1]$, if $k\le\log n/(100\log\log n)$ \cite[Theorem~1]{FL}. The exponent $2.55$ is not optimal for the method; see Section~\ref{sec:remarks}.
+ 
+ \subsection{Sources, and what is new}\label{ss:sources}
+-The proof combines two manuscripts of October 2026, \cite{UB1} and \cite{UB2}. They have no named human authors, and they are not refereed. Therefore we prove everything that we use from them, and we name the corresponding statement. The present paper can be read without them.
++The proof combines two manuscripts of October 2026, \cite{UB1} and \cite{UB2}. Their author line names an organization and no person, and according to the accompanying documents they were produced by an automated system. They are not refereed. Therefore we prove everything that we use from them, and we name the corresponding statement. The present paper can be read without them. Both manuscripts build on the strategy of Burudgunte, Valiant and Wang \cite{BVW}: one considers the means $\E_xT_I$ of products of letters at arbitrary places of the trace \cite[Definition~3]{BVW}; one starts with a single letter near the first difference of $x$ and $y$ and passes to products of more and more letters on larger and larger scales; one step about squares the scale and multiplies the number of letters by a bounded factor; and differences of phases are detected by products of a few Fourier sums.
+ 
+ \emph{From \cite{UB2}} we take the statistics and their signals (Section~\ref{ss:features}), the scheme of the induction, the contour integral that turns a product of Fourier sums into a new statistic (Sections~\ref{ss:contour} and \ref{ss:merge}), the choice of the scales and the bound for the parameters (Section~\ref{sec:induction}), and the use of a single complex variable for the passage to traces (Section~\ref{sec:transfer}). There, an arbitrary positive functional on polynomials of low degree takes the place of the second word; this gives a decoding algorithm whose running time is polynomial in $n$, in the number of traces and in the binary length of a rational $q$. One step of the induction multiplies the logarithm of the accuracy by $7.98$. For rational $q$ the manuscript states the bound $\log T(n,q,\frac13)\le C(1-q)^{-1}(\log n)\,\cX^2(1+\log\cX)^6$. The last factor can be omitted, because $\log_27.98<3$; see \cite[Section~1.4]{FL}. This gives the upper bound in \eqref{eq:known}.
+ 
+-\emph{From \cite{UB1}} we take the phase test: the chain of pairs of frequencies with prescribed differences, the normalization by the sizes of the values, and the quadratic minimization in Lemma~\ref{lem:witness}. The induction in \cite{UB1} is different, and one step costs the factor $8$.
++\emph{From \cite{UB1}} we take the phase test: the chain of pairs of frequencies with prescribed differences, the normalization by the sizes of the values, and the quadratic minimization in Lemma~\ref{lem:witness}. The induction in \cite{UB1} is different, and one step costs the factor $8$. The bound for $\log T(n,q,\frac13)$ in \cite[Theorem~1]{UB1} is the same as the one in \cite{UB2} that we have quoted, for all real $q\in[0,1)$.
+ 
+ \emph{New as far as we know} are the following two points. First, for two words the phase test can be used inside the step of \cite{UB2}. This lowers the cost of one step from $7.98$ to $5.84$ (Lemma~\ref{lem:chain} and Proposition~\ref{prop:step}). Second, the passage to traces does not cost a factor $n$ for each letter (Lemma~\ref{lem:transfer}). In \cite{UB1} geometric sums strictly inside a disc are used for those gaps between letters that are fixed to be $1$; here we use them for all gaps. The factor $7.98$ per step alone and the factor $n$ per letter alone each lead to a power of about $3$ in \eqref{eq:known}, so both changes are needed.
+ 
+@@ -98,7 +98,7 @@
+ 
+ \emph{One step.} Let the signal at the scale $s\approx S$ be $e^{-E}$. We look at the numbers $f_j$ through a Gaussian window whose length is a large multiple of $\sqrt E/S'$, where $S'$ is the next scale. Let $F_1(t)$ and $F_2(t)$ be the Fourier sums for $x$ and $y$. By Jensen's inequality, $\log(1/|F_2-F_1|)$ has a mean of at most about $E$ with respect to a Cauchy measure of width about $S$. Suppose that every product of at most four values of $F_1$ and $\overline{F_1}$, at frequencies whose signed sum is at most a small multiple of $S'$, agrees with the same product for $F_2$ up to $e^{-5.8E}$. We put $|F_1|\approx|F_2|\approx e^{-gE}$ and $|F_2-F_1|\approx e^{-(g+h)E}$, with functions $g,h\ge0$. For a pair $(t,t')$ the product $F_2(t)\overline{F_2(t')}$, divided by the same product for $F_1$, is a number $z(t,t')$ close to the unit circle. If two pairs have nearly the same difference $t-t'$, then a product of four values shows that their numbers $z$ are nearly equal. So one can go in small steps from the difference $0$, where $z=1$, to a frequency $\lambda$, and $F_2(\lambda)/F_1(\lambda)$ is almost $1$. The errors are small if the pairs and $\lambda$ are chosen such that $g$ is not large there. If $h(\lambda)$ is not too large, this is a contradiction. An adversary who wants to prevent it has to make $g$ or $h$ large at all frequencies near $0$, but the mean of $g+h$ is at most about $1$. A quadratic minimization shows that this is impossible.
+ 
+-So some product of at most four values differs for $x$ and $y$ by at least $e^{-5.8E}$. It is a sum over at most $4k$ places. The window functions are written as Gaussian integrals over complex lines, and one of the lines is bent. In this way the product becomes an average of statistics of the first kind at the scale $S'$. One of them has a signal of at least $e^{-5.84E}$.
++So some product of at most four values differs for $x$ and $y$ by at least $e^{-5.8E}$. It is a weighted sum over families of at most $4k$ places. The window functions are written as Gaussian integrals over complex lines, and one of the lines is bent. In this way the product becomes an average of statistics of the first kind at the scale $S'$. One of them has a signal of at least $e^{-5.84E}$.
+ 
+ \emph{The induction.} The scale $S'$ can be chosen of the order $S^2$, up to factors that depend on $q$ and powers of $\log n$. So about $\log_2\cX$ steps lead from $S=4$ to $S\le1/n$, and $E$ grows to about $5.84^{\log_2\cX}=\cX^{2.546}$ times its first value. The number of letters grows to about $4^{\log_2\cX}=\cX^2$.
+ 
+@@ -417,7 +417,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-(a) We have $|\sum_rt_r|\le b$ and $m\le4$, so $|\Omega|\le2|u|+b$ and
++(a) Let $|u|$ be the Euclidean norm of $u$. We have $|\sum_rt_r|\le b$ and $m\le4$, so $|\Omega|\le2|u|+b$ and
+ \[
+ \sum_{r=1}^m(\re v_r)^2=(m-1)b^2+(mb+\rho|\Omega|)^2\le3b^2+\bigl(2\rho|u|+(4+\rho)b\bigr)^2\le(1-c_1)|u|^2+C_4b^2 .
+ \]
+@@ -439,9 +439,9 @@
+ \subsection{Merging the places}\label{ss:merge}
+ We expand the product $\Pi$ from Lemma~\ref{lem:balanced} into a sum over $m$ increasing $k$-tuples of places, which we call the copies. The \emph{type} $\cI$ of such a family is the weak order of its $mk$ labelled places, including all coincidences. There are at most $(mk)^{mk}\le(4k)^{4k}\le e^{0.001E}$ types. We fix a type and number the copies such that their largest places satisfy $j_1\le\dots\le j_m$. The numbers $t_r$ are arranged in the same order; let $\nu_\cI$ be the measure of Lemma~\ref{lem:contour} for this order.
+ 
+-Let $i_1<\dots<i_v=j_m$ be the different places of the family, $1\le v\le mk$. Consider the graph on these places with the following edges: the $k-1$ edges between consecutive places of each copy, and the \emph{links} from $j_r$ to $j_{r+1}$ for $r<m$ with $j_r<j_{r+1}$. An edge of a copy has as weight the corresponding parameter $z_h$ or $\overline{z_h}$, and a link has the weight $\zeta_r$. An edge \emph{crosses} the gap $(i_a,i_{a+1})$ if its ends are at most $i_a$ and at least $i_{a+1}$. Let $z_a'$ be the product of the weights of all edges that cross this gap.
++Let $i_1<\dots<i_v=j_m$ be the different places of the family, $1\le v\le mk$. Consider the graph on these places with the following edges: the $k-1$ edges between consecutive places of each copy, and the \emph{links} from $j_r$ to $j_{r+1}$ for $r<m$ with $j_r<j_{r+1}$. (If $j_r=j_{r+1}$, then the corresponding factor in \eqref{eq:gauss} is $\zeta_r^0=1$.) An edge of a copy has as weight the corresponding parameter $z_h$ or $\overline{z_h}$, and a link has the weight $\zeta_r$. An edge \emph{crosses} the gap $(i_a,i_{a+1})$ if its ends are at most $i_a$ and at least $i_{a+1}$. Let $z_a'$ be the product of the weights of all edges that cross this gap.
+ 
+-The graph is connected, because every copy is a path to its largest place, and the links join the largest places. So every gap is crossed by some edge, and $|z'_a|<1$. The length of an edge is the sum of the gaps that it crosses. Hence the product of (weight)$^{\text{length}}$ over all edges is $\prod_{a<v}(z_a')^{i_{a+1}-i_a}$. By $X_i^2=X_i$ the letters give $X_{i_1}\cdots X_{i_v}$. The families of the type $\cI$ correspond to all $i_1<\dots<i_v$ in $\{1,\dots,n\}$. So \eqref{eq:gauss} shows that the sum over all families of the type $\cI$, after application of $\Delta$, is a signal of the feature $f^{\cI,u}$ of order $v$ with the parameters $z'_1,\dots,z'_{v-1}$, integrated over $u$. Altogether
++The graph is connected, because every copy is a path to its largest place, and the links join the largest places. So every gap is crossed by some edge, and $|z'_a|<1$. The length of an edge is the sum of the gaps that it crosses. Hence the product of (weight)$^{\text{length}}$ over all edges is $\prod_{a<v}(z_a')^{i_{a+1}-i_a}$. By $X_i^2=X_i$ the letters give $X_{i_1}\cdots X_{i_v}$. The families of the type $\cI$ correspond to all $i_1<\dots<i_v$ in $\{1,\dots,n\}$. So \eqref{eq:gauss} shows that the sum over all families of the type $\cI$, after application of $\Delta$, is a signal of the feature $f^{\cI,u}$ of order $v$ with the parameters $z'_1,\dots,z'_{v-1}$, integrated over $u$. Altogether, as in \cite[(3.29)]{UB2},
+ \begin{equation}\label{eq:merged}
+ \Delta[\Pi]=\sum_\cI\int_{\R^m}\cS_{f^{\cI,u}}(s',\Omega)\dd\nu_\cI(u)\qquad\text{with }s',\Omega\text{ from \eqref{eq:contour} and \eqref{eq:gauss}}.
+ \end{equation}
+@@ -590,14 +590,14 @@
+ 
+ \section{Remarks and open questions}\label{sec:remarks}
+ 
+-\subsection{The exponent} For fixed $q$ the proof gives the exponent $\log_2(5.84)+0.001<2.547$ of $\log n$, up to a factor of the order $\log\log n$. The number $5.84=5.8+0.04$ comes from Lemma~\ref{lem:witness} and from the loss $0.04E$ in the contour integral, and $0.001$ is the number $\alpha$ in the choice of the scales. We did not optimize them. The constant $C$ in Theorem~\ref{thm:main} is absolute but huge (it contains the factor $5.84^{3003}$), so the theorem is a statement on the order of growth only. As for the exponent, in Lemma~\ref{lem:witness} one could use a number $R$ that depends on $|\lambda|$. This would give a slightly smaller exponent, but not less than $2$, for the reasons in the next remark.
++\subsection{The exponent} For fixed $q$ the proof gives the exponent $\log_2(5.84)+0.001<2.547$ of $\log n$, up to a factor of the order $\log\log n$. The number $5.84=5.8+0.04$ comes from Lemma~\ref{lem:witness} and from the loss $0.04E$ in the contour integral, and $0.001$ is the number $\alpha$ in the choice of the scales. We did not optimize them. The constant $C$ in Theorem~\ref{thm:main} is absolute but huge (it contains the factor $5.84^{3003}$), so the theorem is a statement on the order of growth only. As for the exponent, in Lemma~\ref{lem:witness} one could use a number $R$ that depends on $|\lambda|$. By a numerical computation, which we do not use, this would give an exponent of about $2.47$. In its present form the method does not give an exponent below $2$, for the reasons in the next remark.
+ 
+ \subsection{Limits of the method} The following is a remark and not a theorem. One step may multiply the number of letters by $4$, and about $\log_2\log n$ steps are needed. So the last statistic may have about $(\log n)^2$ letters, and the term $W$ in Lemma~\ref{lem:transfer} may be of the order $(\log n)^2$ up to logarithms. Moreover, a link of the chain in Lemma~\ref{lem:chain} has four factors, and the bound $\int(g+h)\dd\mu_\theta\le1.002$ alone does not exclude that $g\approx1$ and $h\approx0$ at all frequencies. Then a link costs about $e^{4E}$, and one step multiplies the logarithm of the accuracy by at least $4$. So in its present form the method does not give an exponent below $2$. We do not know words for which these losses really occur.
+ 
+ \subsection{What is not improved} The proof uses that $y$ is a word, because the evaluation at $y$ is multiplicative. It does not apply to the positive functionals in \cite{UB2}. So the bound for the running time of the decoding algorithm there is not improved. The estimator in Section~\ref{sec:main} compares the data with all words of length $n$.
+ 
+ \subsection{Open questions}
+-(1) For fixed $q,\delta\in(0,1)$, $\delta<\frac12$, and large $n$ one knows now
++(1) For fixed $q,\delta\in(0,1)$ and large $n$ one knows now
+ \[
+ c\,(\log n)\log\log n\le\log T(n,q,\delta)\le C(\log n)^{2.55},
+ \]
+@@ -632,11 +632,11 @@
+ 
+ \bibitem[NP17]{NP17} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2017), 1042--1046; arXiv:1612.03599.
+ 
+-\bibitem[QLB]{QLB} \emph{Quantitative lower bounds for trace reconstruction}, unrefereed manuscript without named human authors, 24~September 2026, DOI 10.83295/x4x9-capg. Automated assistance is disclosed there.
++\bibitem[QLB]{QLB} \emph{Quantitative lower bounds for trace reconstruction}, unrefereed manuscript, 24~September 2026, DOI 10.83295/x4x9-capg. The author line names an organization and no person; according to the accompanying documents the text was produced by an automated system.
+ 
+-\bibitem[UB1]{UB1} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, unrefereed manuscript without named human authors, 5~October 2026, DOI 10.83295/argy-99np. Automated assistance is disclosed there.
++\bibitem[UB1]{UB1} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, unrefereed manuscript, 5~October 2026, DOI 10.83295/argy-99np. Author line and origin as for \cite{QLB}.
+ 
+-\bibitem[UB2]{UB2} \emph{Uniform quasipolynomial-time trace reconstruction}, unrefereed manuscript without named human authors, 5~October 2026, DOI 10.83295/wutv-gb4e. Automated assistance is disclosed there.
++\bibitem[UB2]{UB2} \emph{Uniform quasipolynomial-time trace reconstruction}, unrefereed manuscript, 5~October 2026, DOI 10.83295/wutv-gb4e. Author line and origin as for \cite{QLB}.
+ 
+ \end{thebibliography}
+ 

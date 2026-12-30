@@ -1,0 +1,64 @@
+Curated by Paata Ivanisvili
+Outputs of the programs of paper audit 1 (N203). Evidence only; no proof uses them.
+
+== constants.py
+3.2(i) 2*int m_r at r=2.12                                 0.715537455235 > 0.7155 OK
+3.2(i) tail                                                0.00254664244967 < 0.0026 OK
+3.2 R max                                                  2.82253521127 < 2.895 OK
+3.2(ii) mass of J at |theta|=2.0023                        0.461540231113 > 0.46 OK
+3.2(ii) coefficient 1.275 (exact)                          1.0 > 0.9999999 OK
+3.2(ii) minimum of the quadratic                           1.0062928257 > 1.006 OK
+5: delta_0                                                 0.00199700399501 > 0 OK
+   c1=0.000998502 C4=20258.6 K=5546.72 beta=5.66466e-8 eta0=6.28405e-9
+5.2: exponent delta^2 s^2 sigma^2/8 per E                  3.125 > 3 OK
+5.2: 2.002/0.9999                                          2.00220022002 < 2.0023 OK
+5.3: 2.2*4.0004 (coefficient of 1/b)                       8.80088 < 9 OK
+5.3: 250*1.0001                                            250.025 < 251 OK
+5.4(c): 3*(251+1/16)                                       753.1875 < 754 OK
+6: log2(5.84)+0.001                                        2.54696836911 < 2.547 OK
+6: 4^(-3005/3000)                                          0.249423044132 < 0.25 OK
+6.3: 1-e^-2                                                0.864664716763 > 0.86 OK
+6.3: 0.86/9                                                0.0955555555556 > 0.09 OK
+2.1: log 32                                                3.4657359028 < 3.5 OK
+
+== cauchy_lemmas.py
+Lemma 3.1 r= 0.05: min m=4.0e-04, max(m(v)+m(v+r)-rho)=1.6e-11, 2*mass=0.99988 formula 1.00000
+Lemma 3.1 r= 0.50: min m=4.0e-04, max(m(v)+m(v+r)-rho)=1.6e-13, 2*mass=0.99750 formula 0.99762
+Lemma 3.1 r= 1.00: min m=3.9e-04, max(m(v)+m(v+r)-rho)=4.0e-14, 2*mass=0.94489 formula 0.94501
+Lemma 3.1 r= 2.12: min m=3.6e-04, max(m(v)+m(v+r)-rho)=8.9e-15, 2*mass=0.71541 formula 0.71554
+Lemma 3.1 r= 5.00: min m=3.1e-04, max(m(v)+m(v+r)-rho)=1.6e-15, 2*mass=0.37589 formula 0.37601
+Lemma 3.1 r=30.00: min m=1.4e-05, max(m(v)+m(v+r)-rho)=4.5e-17, 2*mass=0.06642 formula 0.06655
+Lemma 3.2(ii) theta=0.0000: mass of J 0.7194, smallest mean of g+h for which no witness exists: 1.0571 at R=2.820 (hypothesis allows 1.002)
+Lemma 3.2(ii) theta=1.0000: mass of J 0.6693, smallest mean of g+h for which no witness exists: 1.0496 at R=2.820 (hypothesis allows 1.002)
+Lemma 3.2(ii) theta=1.5000: mass of J 0.5909, smallest mean of g+h for which no witness exists: 1.0379 at R=2.820 (hypothesis allows 1.002)
+Lemma 3.2(ii) theta=2.0023: mass of J 0.4615, smallest mean of g+h for which no witness exists: 1.0072 at R=2.605 (hypothesis allows 1.002)
+
+== transfer_small_words.py
+pairs tested 1176 | max of log(1/eps)/bound = 0.0335 (Lemma 2.1 says <= 1) | identity (2.2): relative error 1.1e-15
+
+== merging.py
+merged features: relative error 2.6e-15; 98470 types; gaps without a factor or with two factors of one copy/two links: 0
+Lemma 5.5: max of H(merged)/(product over all edges) = 1.0000 (<= 1)
+
+== contour.py
+(5.10): max error m=1: 5.7e-07, m=2: 2.9e-04
+Lemma 6.3: min of Re((1+Z)/(1-Z))/gamma = 1.255 (>= 0.09)
+
+== contour_refine.py
+901 error 5.14e-06
+1801 error 1.29e-06
+3601 error 3.21e-07
+7201 error 8.04e-08
+
+== one_step_words.py
+pairs 300 E between 2.0 and 15.4; largest cost log(1/difference)/E = 0.108 (Lemma 4.1: <= 5.8)
+
+== remark_8_1.py
+variant | smallest 2c | log2(2c) | log2(2c+0.05)
+R fixed      , g<=c | 5.716 | 2.515 | 2.528
+R fixed      , free  | 5.610 | 2.488 | 2.501
+R = R(|lambda|), g<=c | 5.480 | 2.454 | 2.467
+R = R(|lambda|), free  | 5.272 | 2.398 | 2.412
+
+== scales.py
+eta_0=6.28e-09; S_N <= 1/n in all cases (smallest log(1/S_N)/log n = 1e+09); largest log(1/S_j)/(2^j A_0) = 5.96

@@ -82,7 +82,7 @@ T(n,q,\delta)\ge n^{c\log\log n}\qquad\text{for all }n\ge n_0 .
 The construction starts with a new pair of exponent $2.2$. (The step with $b=2$ needs $D>2$, and for the pair of \cite{Cha21a} the known exponent is only $\frac32$.) About $\frac{\log\log n}{b\log2}$ steps are possible below the length $n$. So the final exponent is about $\frac{b-1}{4b\log2}\log\log n$. Since $b$ can be taken large, this gives every $c<\frac1{4\log2}$.
 
 \smallskip
-\noindent\emph{Status of the proof.} The manuscript \cite{QLB} has no named human authors and is not refereed; automated assistance is disclosed. It contains a complete human-readable proof. Two automated readers of this project read this proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md} and \texttt{deep\_check\_N203\_B.md}). A machine-checked formalization of the statement is public; it was not used, and the status does not rest on it. No objection was found (December 2026). The status should be revisited if a critique appears.
+\noindent\emph{Status of the proof.} The author line of the manuscript \cite{QLB} names an organization and no person, and according to the accompanying documents it was produced by an automated system. It is not refereed. It contains a complete human-readable proof. Two automated readers of this project read this proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md} and \texttt{deep\_check\_N203\_B.md}). A machine-checked formalization of the statement is public; it was not used, and the status does not rest on it. No objection was found (December 2026). The status should be revisited if a critique appears.
 
 \subsection*{The quasipolynomial upper bound}
 \begin{theorem*}[Burudgunte--Valiant--Wang {\cite[Theorem~43]{BVW}}, preprint of July 2026]
@@ -119,11 +119,10 @@ independent traces.
 \end{itemize}
 
 \smallskip
-\noindent\emph{Status of the proof.} The manuscript has no named human authors and is not refereed; automated assistance is disclosed. Two automated readers of this project read the complete proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md}, Section~10, and \texttt{deep\_check\_N203\_B.md}, Part~2). The public formalization mentioned above does not cover this bound. No objection was found (December 2026).
+\noindent\emph{Status of the proof.} The manuscript has the same origin as \cite{QLB} and is not refereed. Two automated readers of this project read the complete proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md}, Section~10, and \texttt{deep\_check\_N203\_B.md}, Part~2). The public formalization mentioned above does not cover this bound. No objection was found (December 2026).
 
 \smallskip
-\noindent\emph{The bound without the factor $\log\log n$, and an algorithm.} In a third manuscript of the same family (no named human authors, not refereed,
-automated assistance disclosed), \cite[Theorem~1.1]{UB2}, the bound of \cite{UB1} is proved by a different argument for rational $q$, together with a decoding algorithm whose running time is polynomial in $n$, in the
+\noindent\emph{The bound without the factor $\log\log n$, and an algorithm.} In a third manuscript of the same origin (not refereed), \cite[Theorem~1.1]{UB2}, the bound of \cite{UB1} is proved by a different argument for rational $q$, together with a decoding algorithm whose running time is polynomial in $n$, in the
 number of traces and in the binary length of $q$. Here the second word $y$ is replaced by an arbitrary positive functional on polynomials of low degree in
 the bits, so that a wrong beginning of $x$ is recognized by a semidefinite program. The statistics are products of at most $C(\log n)^2$ letters of the
 trace at fixed places \cite[Theorem~2.2]{UB2}. Two automated readers of this project read the complete proof line by line, independently of each other, and found no
@@ -161,9 +160,9 @@ $\exp(-C(1-q)^{-1}(\log n)\,\mathcal X^{1.55})$. The number $2.55$ has no specia
 
 \smallskip
 \noindent\emph{Idea of the proof.} We follow the induction of \cite{UB2} and change two steps. Let $d$ be the first place where $x$ and $y$ differ. The
-induction uses sums of products of $k$ letters of a word, with weights that decay exponentially in the gaps between the letters. One looks at such a
-statistic through a window of length about $1/S$ behind the place $d$. Let $F(t)$ and $G(t)$ be its Fourier sums for $x$ and for $y$. The \emph{signal} is the
-size of the generating function of the difference at a point close to $1$. One step passes from $S$ to a number of the order $S^2$, up to factors that depend
+induction uses sums of products of $k$ letters of a word, with weights that decay exponentially in the gaps between the letters. The \emph{signal} of such a statistic at the scale $S$ is the size of the generating function of the difference at a point whose distance from $1$ is of the
+order $S$; it sees about $1/S$ letters behind the place $d$. Let $F(t)$ and $G(t)$ be the Fourier sums of the statistic for $x$ and for $y$ in a much longer
+Gaussian window, which is adapted to the next scale. One step passes from $S$ to a number of the order $S^2$, up to factors that depend
 on $q$ and $\log n$; after about $\log_2\log n$ steps the whole word is reached. In \cite{UB2} one step multiplies $\log(1/\mathrm{signal})$ by $7.98$ and the number of
 letters by at most $4$, and at the end each letter costs a factor $n$. There are then about $(\log n)^2$ letters, so both give the power $3$.
 \begin{itemize}
@@ -173,8 +172,8 @@ pairs of frequencies with slowly growing differences, from $0$ to a frequency at
 the chain has four factors. It is normalized by the sizes $|F|\approx e^{-gE}$ of the values, and not by the differences $|G-F|\approx e^{-(g+h)E}$ as in
 \cite{UB2}. The mean of $g+h$ with respect to a Cauchy measure is at most about $1$, and a quadratic minimization gives the number $5.8$. By the
 contour integral of \cite{UB2} the product becomes again a statistic of the first kind. So one step costs the factor $5.84$ in place of $7.98$.
-\item \emph{The end.} The substitution $z=q+(1-q)u$ leads from generating functions of words to those of traces. In \cite{UB2} one goes to the boundary of the
-disc $|u|\le1$ and counts the places of the letters. We stop strictly inside this disc. Then the sums over the places are geometric series, and all letters
+\item \emph{The end.} The substitution $z=q+(1-q)u$ leads from generating functions of words to those of traces. In \cite{UB2} only the bound $|u|\le1$ is used
+at this point, and the places of the letters are counted. We move a little further into this disc, so that $1-|u|$ is bounded from below. Then the sums over the places are geometric series, and all letters
 together cost less than the induction.
 \end{itemize}
 So the power is $\log_2(5.84)+0.001<2.55$, where $0.001$ comes from the choice of the scales.
@@ -185,7 +184,7 @@ of four factors costs the factor $4$. So in its present form the method does not
 apply to the positive functionals of \cite{UB2}, and the decoding algorithm there is not improved.
 
 \smallskip
-\noindent\emph{Credits.} The induction, the contour integral and the transfer to traces are from \cite{UB2}. The chain of pairs, the normalization by the values and
+\noindent\emph{Credits.} The strategy is due to \cite{BVW}, and \cite{UB1} and \cite{UB2} build on it: means of products of more and more letters of the trace on larger and larger scales, and products of a few Fourier sums that detect differences of phases. The form of the induction used here, the contour integral and the transfer to traces are from \cite{UB2}. The chain of pairs, the normalization by the values and
 the quadratic minimization are from the phase test of \cite{UB1}. Geometric sums strictly inside the disc are used in \cite{UB1} for the gaps that are fixed to be
 $1$. Their use for all letters and the combination of the two methods are new as far as we can tell.
 
@@ -312,8 +311,8 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 \smallskip
 \noindent Papers. (1) Curated by Paata Ivanisvili, \emph{An improved upper bound for worst-case trace reconstruction}
-(\texttt{paper/\allowbreak trace-reconstruction-upper-bound/\allowbreak main.pdf}; draft, paper audit pending). It contains a complete proof of the upper bound,
-with proofs of all parts of \cite{UB2} that are used, so it does not depend on an unrefereed manuscript.
+(\texttt{paper/\allowbreak trace-reconstruction-upper-bound/\allowbreak main.pdf}, 14~pp., version~1.0; paper final, passed two independent paper audits). It contains a complete proof of the upper bound,
+with proofs of all parts of \cite{UB1} and \cite{UB2} that are used, so it does not depend on these unrefereed manuscripts.
 (2) Curated by Paata Ivanisvili, \emph{Lower bounds for trace reconstruction from few letters of each trace} (\texttt{paper/\allowbreak trace-reconstruction-few-letters/\allowbreak main.pdf}, 12~pp.; paper final, passed two independent paper audits). It contains a complete proof of the theorem on statistics of few letters. For fixed $k$ it has a better exponent: for $k=2$ and $k=3$ the bounds in (1) and (2) hold with $\exp(-n^{1/9-o(1)})$. It also extends (1) to estimators that know the length of each trace and choose the places of the $k$ letters one after another.
 
 \section{What remains open}\label{sec:open}
@@ -338,9 +337,9 @@ $\exp(-(\log n)^A)$ for some fixed $A$: it lies between $c_A\log n/\log\log n$ a
 \bibitem{Cha21a} Z.~Chase, \emph{New lower bounds for trace reconstruction}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021), no.~2, 627--643; arXiv:1905.03031.
 \bibitem{HL} N.~Holden, R.~Lyons, \emph{Lower bounds for trace reconstruction}, Ann.\ Appl.\ Probab.\ \textbf{30} (2020), no.~2, 503--525; erratum, ibid.\ \textbf{32} (2022), no.~4, 3201--3203; arXiv:1808.02336.
 \bibitem{BVW} A.~Burudgunte, P.~Valiant, H.~Wang, \emph{Quasipolynomial trace reconstruction}, arXiv:\allowbreak2607.04073v1 (5~July 2026), 46~pp.; preprint, not refereed.
-\bibitem{QLB} \emph{Quantitative lower bounds for trace reconstruction}, manuscript without named human authors, 24~September 2026 (released 6~October 2026, version~1), 42~pp., DOI 10.83295/x4x9-capg. Not refereed; automated assistance disclosed.
-\bibitem{UB1} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, manuscript without named human authors, 5~October 2026 (version~1), DOI 10.83295/argy-99np. Not refereed; automated assistance disclosed.
-\bibitem{UB2} \emph{Uniform quasipolynomial-time trace reconstruction}, manuscript without named human authors, 5~October 2026 (version~1), DOI 10.83295/wutv-gb4e. Not refereed; automated assistance disclosed.
+\bibitem{QLB} \emph{Quantitative lower bounds for trace reconstruction}, manuscript, 24~September 2026 (released 6~October 2026, version~1), 42~pp., DOI 10.83295/x4x9-capg. Not refereed. The author line names an organization and no person; according to the accompanying documents the text was produced by an automated system.
+\bibitem{UB1} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, manuscript, 5~October 2026 (version~1), DOI 10.83295/argy-99np. Not refereed. Author line and origin as for \cite{QLB}.
+\bibitem{UB2} \emph{Uniform quasipolynomial-time trace reconstruction}, manuscript, 5~October 2026 (version~1), DOI 10.83295/wutv-gb4e. Not refereed. Author line and origin as for \cite{QLB}.
 \bibitem{Gre} B.~Green, \emph{100 open problems}, \url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf} (version of 2026), Problem~92.
 \bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, Approximation, Randomization, and Combinatorial Optimization (APPROX/RANDOM 2024), LIPIcs \textbf{317}, 52:1--52:24, DOI 10.4230/LIPIcs.APPROX/RANDOM.2024.52; arXiv:2407.11177.
 \bibitem{CGLSZ} K.~Cheng, E.~Grigorescu, X.~Li, M.~Sudan, M.~Zhu, \emph{On $k$-mer-based and maximum likelihood estimation algorithms for trace reconstruction}, IEEE Trans.\ Inform.\ Theory \textbf{71} (2025), no.~4, 2591--2603; arXiv:2308.14993 (theorem number of the arXiv version).
