@@ -1,0 +1,2 @@
+# Curated by Paata Ivanisvili
+seed 3 max ratio Lemma 3 (60 digits): 0.845499

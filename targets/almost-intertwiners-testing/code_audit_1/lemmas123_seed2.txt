@@ -1,0 +1,10 @@
+# Curated by Paata Ivanisvili
+1 random max over 60: Lemma1 1.000000  Lemma2 1.261  Lemma3 1.129
+1 lacunary max over 60: Lemma1 1.000000  Lemma2 1.234  Lemma3 1.069
+1 cluster max over 60: Lemma1 1.000000  Lemma2 1.235  Lemma3 1.750
+2 random max over 60: Lemma1 1.000000  Lemma2 1.191  Lemma3 1.033
+2 lacunary max over 60: Lemma1 1.000000  Lemma2 1.185  Lemma3 1.106
+2 cluster max over 60: Lemma1 1.000001  Lemma2 1.157  Lemma3 3.168
+3 random max over 60: Lemma1 1.000000  Lemma2 1.178  Lemma3 1.000
+3 lacunary max over 60: Lemma1 1.000000  Lemma2 1.298  Lemma3 1.044
+3 cluster max over 60: Lemma1 1.000000  Lemma2 1.140  Lemma3 1.162

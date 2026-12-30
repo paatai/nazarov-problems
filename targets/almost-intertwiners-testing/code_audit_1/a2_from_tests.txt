@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+r=2 n=8 seed=6  A2/max(T0,T0*): random 2.000 | lac 2.000 | rot 2.000
+r=2 n=8 seed=5  A2/max(T0,T0*): random 2.000 | lac 2.000 | rot 2.000
+r=2 n=3 seed=3  A2/max(T0,T0*): random 2.000 | lac 2.000 | rot 2.000
+r=2 n=5 seed=4  A2/max(T0,T0*): random 2.000 | lac 2.000 | rot 2.000
+r=1 n=8 seed=2  A2/max(T0,T0*): random 2.000 | lac 2.000 | rot 2.000
