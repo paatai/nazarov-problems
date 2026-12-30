@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+0.2 53 states with eigenvalue: 10  e/(|y-Psi|^2+g) in [0.250,4.523]  (e-g)/|y-Psi|^2 <= 4.523  g(s')/e<= 0.3213292797991622
+0.14 54 states with eigenvalue: 5  e/(|y-Psi|^2+g) in [0.240,4.306]  (e-g)/|y-Psi|^2 <= 4.306  g(s')/e<= 0.2813341706585885
+0.1 50 states with eigenvalue: 7  e/(|y-Psi|^2+g) in [0.241,3.753]  (e-g)/|y-Psi|^2 <= 3.753  g(s')/e<= 0.12112112296559735

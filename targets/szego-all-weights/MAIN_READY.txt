@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N149, target szego-all-weights, constructor A. Ready for the checks: Tuesday, 29 December 2026, 07:20 PM PT.
+Claims (exact statements: blind_statements_A.md): (1) exact local condition for Lambda_A(J) < infinity for every polynomial A >= 0 and every J in the class of the sheet: p_n -> 1, q_n -> 0, the pairs (q_n,p_{n+1}) satisfy an explicit nonlinear recursion up to an error in l^2, and, only if A(2)A(-2) = 0, one more series of explicit nonnegative terms converges; the linear part of the recursion is (r2) if A(2)A(-2) is not 0. (2) A one-term sufficient condition for every A. (3) The recursion is given by an algebraic system; complete solution for one double zero; A = x^2 worked out. (4) Classification: "(r2) and dj in l^r" is a characterization exactly if A has in [-2,2] no zeros, or only double zeros, or exactly the zeros 2 and -2 with equal multiplicities, or only one zero, at 2 or -2, of multiplicity 4; in particular A = (2-x)^4 has the condition (r2) and dj in l^6. (5) On the circle: exact local condition for every weight.
+constructor_A.md md5 f65642c865493b4994faca8d014317b9
+blind_statements_A.md md5 7698f8356f60edbf375d64502129ea25
+Not to be read by the blind reconstructor: constructor_A.md, working_notes_A.md, code_A/.
