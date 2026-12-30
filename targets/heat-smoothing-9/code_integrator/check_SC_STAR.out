@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+# output of check_SC_STAR.py
+(1) fourth derivative formula, difference: 0
+    p >= 3: smallest value of (p/8)<u*-v*,u-v>/G_p(u,v): 1.0 (>= 1)
+(2) largest value of log(E_A|E_A f|^p/|f|^p) + d s^2/3 found: -0.10203 (<= 0)
+(3) rho(2.5,4), rho(4,oo), rho(3,6), rho(10,oo) = [1.0197, 1.0648, 1.0378, 1.0292] (> 1)
+(4) homogeneous f of degree d: largest value of sum|E_j f|^p/|f|^p - (n-d): 0.0e+00   dual form, all g of degree <= k, largest value of sum|D_j g|^p/|g|^p - k: -1.2e-15
+(5) smallest k_p(f)/min(p,d) found, n <= 5: 0.7082
+(6) blind reader, S2: smallest E f P_t r P_t v for kt <= 1/200: 0.9902 (>= 1/8);  largest quotient in Lemma 1: 0.4967 (<= 1)

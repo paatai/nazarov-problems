@@ -1,0 +1,7 @@
+# Curated by Paata Ivanisvili
+# output of check_P2.py (PYTHONHASHSEED=0)
+(1) norms: 1.8e-15  -Laplace F - F_(Nf): 2.9e-07
+(2) Theorem 9: n E|f|^4 - sum E|E_j f|^4 - c E|f|^4 minus the mean of the two sums over M (for f and with shifted factors): 9.1e-13  splitting of M: 8.9e-16
+(3) Theorem 8, splitting of G and membership of the pairs in P_u, largest error: 1.8e-14
+(4) Lemma 11, difference of the two sides: 0
+(5) Proposition 6, p = 4, d = 40, T = 0.8: lower bound for M_f(T) - log|f|_p = -17.139  against -dT = -32.0

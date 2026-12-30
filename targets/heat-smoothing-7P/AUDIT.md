@@ -22,7 +22,7 @@ Audited text: `constructor_P.md`, md5 304d13131928498f41028d49c25ddede (frozen 0
 
 **Third reading (integrator).** I derived Theorem 1 and Proposition C again completely, and read the other proofs in both reports against each other. No gap. Programs of mine: `code_integrator/` (Proposition C on all 256 points for p = 4, m = 8; Theorem 1 in dimension one; the formulas used in the paper).
 
-**Independent refutation by the constructor.** At 10:27 PT, before the audit was finished, the constructor refuted Conjecture 5 himself (Section 5a of his later text, md5 48df6a1ace68c219f7fc301d95e49eb4): functions of one variable in Gauss space, cos(ξx) and cosh(βx), and the central limit theorem. This proof is not audited and is not used here.
+**Independent refutation by the constructor.** At 10:27 PT, before the audit was finished, the constructor refuted Conjecture 5 himself (Section 5a of his later text, md5 48df6a1ace68c219f7fc301d95e49eb4): functions of one variable in Gauss space, cos(ξx) and cosh(βx), and the central limit theorem. This proof was not audited at the time of this record and is not used here. (It is Proposition 6 of the second text and has both checks now, see part P2 at the end.)
 
 ## Fixes of the hostile audit, all carried out in `constructor_P_v2.md` (marked [F1] … [F7])
 F1 (I6) growth of Φ in Step 1 of Theorem 1 · F2 (I7) Costa's theorem at time 0 · F3 (I3) Lemma 2.1: the Phragmén–Lindelöf principle with the right reason · F4 (I1) Conjecture 5 deleted, Proposition C with its proof inserted, last sentence of Theorem 3(b), title and status lines · F5 (I2) the table of numerical tests: the tests missed all counterexamples, and one row was wrong · F6 (I4) remark at the end of Section 4 · F7 (I8) the paragraph "Meaning for N213" is heuristic · I5: Theorem 2 is not new, see `targets/heat-smoothing-7W` and item (xii) of the sheet. No statement of a theorem was changed.
@@ -75,7 +75,42 @@ All checks were made by automated readers, not by human referees.
 ## Times (30 December 2026, PT)
 Text frozen 08:50; hostile audit 08:53–10:58; blind reconstruction 08:56–11:01; integration 11:26–12:01.
 
+# Part P2: the second text of the same author (30 December 2026, afternoon)
+**Verdict: VERIFIED (all theorems); the conjecture of N213 is NOT proved, and the text does not claim it. N213 stays partial.**
+Audited text: `constructor_P2.md`, md5 c442b7f11aa2d5d975b7b93aef23d64f. It contains Theorems 1 to 4 of the first text again; new are Proposition 6, Theorems 7 to 9, Proposition 10 and Lemma 11. The blind reader had only `blind_statements_P2.md`, in the version with two optional hints (for S1 and S6), which he had read before they were removed; so S1 and S6 are at level 2.
+
+| Claim | Hostile audit (14:08–15:09 PT) | Blind reconstruction (14:08–14:34 PT) |
+|---|---|---|
+| Theorem 1 / S1 (entropy inequality) | VALID | PROVED, level 2 |
+| Theorem 2 / S2 (constant 1/(p−1) in flat space) | VALID WITH FIXES (F1) | PROVED, level 1, with explicit functions \|x\|^{2m}·(Bessel function) |
+| Theorem 3, 4 / S3 to S5 | VALID (F2 wording, F3 one normalisation) | PROVED, level 1 |
+| **Proposition 6** / S6: M_f is not convex for 0 < α < 1 | VALID, also with explicit functions; the weaker statement "with errors" is refuted as well (F2) | PROVED, level 2, by another argument |
+| **Theorem 7** / S7: the cube is a special case of matrix-valued flat space | VALID; the embedding is known (Lust-Piquard; Ben Efraim and Lust-Piquard; Junge, Mei and Parcet) | PROVED, level 1 |
+| **Theorems 8, 9** / S8, S9: for p = 4 two (three) functions of four variables with positivity properties would give the full rate | VALID as implications | PROVED as implications, level 1 |
+| **Proposition 10** / S10: such functions cannot be real-analytic up to 0 | VALID | PROVED, level 1 (with c ≤ s_0) |
+| **Lemma 11** / S11 | VALID | PROVED, level 1 |
+| **Conjecture 5** (convexity of M_f) | **REFUTED** for 0 < α < 1 | refuted by S6 |
+| numerical values in Sections 7 and 8 | **TO BE CORRECTED** (F4, F5) | not in the statements |
+
+**Third reading (integrator).** I read all proofs and derived the identities behind Theorems 7 to 9 and Lemma 11 again; `code_integrator/check_P2.py` tests them with random matrices, and Proposition 6 with an explicit function (p = 4, d = 40). No gap.
+**Fixes**, all carried out in `constructor_P2_v2.md` (marked [F1] to [F6]): F1 the Phragmén–Lindelöf step in Lemma 2.1 · F2 title, Section 3, Conjecture 5: the convexity is false, Proposition 6 stands behind Theorem 3, the version with errors is false, too · F3 normalisation in Theorem 4(b) · F4 table of values for Theorems 8 and 9: four values were too large, three not optimal, the explicit β is not a pattern · F5 the upper bounds of Section 8 hold for analytic certificates only · F6 growth of Φ, n ≥ 2, unbounded u, references, marks at what rests on the notes.
+**What it means for N213.** Theorems 7 to 9 reduce p = 4 on the cube to a positivity problem for functions of four variables. The numerical evidence is mixed: the values go down when more levels are added, and no bound that is uniform in the number of levels is known, not even numerically. So the reduction is not on the sheet; it stands in full in `constructor_P2_v2.md`, Sections 6 and 7.
+**Few readers:** the stronger form of Theorems 8 and 9 with one more function was found by the hostile auditor and derived again by the integrator (two readers); all his numerical values have one reader.
+
+| File | md5 | |
+|---|---|---|
+| `constructor_P2.md` | c442b7f11aa2d5d975b7b93aef23d64f | audited version |
+| `constructor_P2_v2.md` | eb670660b54a09234a90837aa19d215c | with the fixes F1 to F6 |
+| `audit_hostile_P2.md` | 0e029eb2ccce5845e8424fcc68da5412 | hostile audit |
+| `blind_reconstruction_P2.md` | d6f7752976d6711fe6f983dba32a9cb5 | blind reconstruction |
+| `blind_statements_P2.md` | 95d7cc050d20b08b3e87e273cb62c109 | the file that the blind reader read first, with two hints |
+| `code_P2/` | – | two programs of the author that the text names |
+| `code_audit_P2/`, `code_blind_P2/` | – | programs of the readers |
+| `code_integrator/check_P2.py`, `.out` | – | check of the integrator |
+
 ## Recorded
 30 December 2026, 12:08 PT. Published in commit 4d924857a (12:04 PT). Entered: `problems.yaml` (N213; its target stays `heat-smoothing-7W`), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
 
 Added at 14:07 PT: the paper `heat-smoothing-duality-functional` is final since commit 10ea50e94 (13:19 PT; version 1.0, two independent paper audits). Entered: `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; no count changed.
+
+Part P2: (to be filled in by the coordinator: time, commit, files)
