@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Lemma 4.1: B={0}: max of sum_{j!=0}|a_j|^2 = 0.20570403460647665 (claimed <= 4/9);  general B: max of log(sum|a_j|^2)/b = 0.13953102859438907 (claimed <= 20)
+Lemma 4.2(a): max of K(x,x) d/q = 0.5526569048199612 (paper: 11; Borwein-Erdelyi 2006: 2)
+Lemma 4.2(b), B=W: max of log K - log(bound) = -216.56434819146784 (must be <= 0)

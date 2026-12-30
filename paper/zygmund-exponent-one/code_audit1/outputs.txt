@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+== python3 sharpness_blocks.py
+blocks 11 elements 195 differences 18915 repeated 0
+constants ok
+3 max|f_p| on J_p / bound: 0.016511
+5 max|f_p| on J_p / bound: 0.00047958
+7 max|f_p| on J_p / bound: 1.2548e-5
+11 max|f_p| on J_p / bound: 1.1548e-8
+13 max|f_p| on J_p / bound: 4.0968e-10
+== python3 lemmas_4_1_4_2.py
+relation residual 9.733509776437455e-14  max log(sum|a|^2)/b = 0.217 (bound 20);  B={0}: max sum_{j!=0}|a_j|^2 = 0.242 (bound 0.444)
+Lemma 4.2(b): violations 0  max(lhs-rhs) = 0

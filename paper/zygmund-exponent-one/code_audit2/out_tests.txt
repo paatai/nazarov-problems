@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+(1) blocks in [2D,3D): True  #Lambda = 56  max multiplicity of a nonzero difference = 1
+(2) True True min of log(e^{2(p-1)}/(p|J_p|)) - 2p = 1.838377441701141
+    p=5: max|f_p| on J_p = 1.9641e-5, bound p^{1/2}e^{-(p-1)} = 0.040955
+    p=7: max|f_p| on J_p = 8.2292e-8, bound p^{1/2}e^{-(p-1)} = 0.0065582
+    p=11: max|f_p| on J_p = 1.7389e-12, bound p^{1/2}e^{-(p-1)} = 0.00015057
+(3) violations: 0
+(4) n=100: s=49.9, P(|Z|>=s) (limit distribution, 2e5 samples) = 0.0e+00, needed < 1.0e-02, bound 4/(5n) = 8.0e-03
+(4) n=200: s=74.3, P(|Z|>=s) (limit distribution, 2e5 samples) = 0.0e+00, needed < 5.0e-03, bound 4/(5n) = 4.0e-03
+(4) n=400: s=110.3, P(|Z|>=s) (limit distribution, 2e5 samples) = 0.0e+00, needed < 2.5e-03, bound 4/(5n) = 2.0e-03
+(5) True 0.005553353639508021 <= 1/2

@@ -41,7 +41,7 @@
 
 \title[The exponent in Nazarov's Zygmund theorem]{The exponent in Nazarov's quantitative Zygmund theorem}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 29 December 2026}
+\date{Version 1.2, 29 December 2026}
 
 \subjclass[2020]{Primary 42A55; Secondary 42A05, 26D05, 42A61}
 \keywords{Zygmund theorem, lacunary Fourier series, uncertainty principle, Tur\'an lemma, Remez-type inequality, exponential sums, logarithmic integrability}
@@ -158,11 +158,17 @@ Thus the cost per relative gain is about $n$, and not $n^2$.
 \subsection{Related work and credit}\label{ss:credit}
 \emph{Zygmund's theorem.} With a logarithm in place of $\eps$ the bound \eqref{eq:naz} was stated by Kovrizhkin \cite[Lemma~1]{Ko}; the bound $\log C(E,\Lambda)\le CR^2/|E|^2$, without logarithm, is in \cite{N133}. The exponent $1$, up to logarithms, was known for special classes: for arcs $E$ it follows from a theorem of Mandelbrojt, which is quoted in \cite[\S4.3]{N93}; for unions of a bounded number of arcs, for spectra in intervals of bounded length, and for some sets with holes at many scales see \cite{Iv1}, \cite{Iv3}, \cite{N133}. For these classes the bounds of \cite{Iv1}, \cite{Iv3}, \cite{N133} have fewer logarithms than \eqref{eq:main}. For subclasses of spectra there are better exponents: $\frac4q+\eps$ if the differences of $\Lambda$ form a $\Lambda(q)$-set (Nazarov \cite{N95}; Sartori \cite[Theorem~4.3]{Sa} for integers $q$), and powers of $\log\frac2{|E|}$ if $\Lambda$ has Hadamard gaps \cite{N95}, \cite{Iv4}.
 
-\emph{Inequalities of Remez type.} The inequality \eqref{eq:TN} is due to Tur\'an for intervals and to Nazarov \cite[Theorem~1.5]{N93} for measurable sets; Friedland \cite{Fr} gives a recent proof with a different structure. For small removed sets two results without logarithms are known. Nazarov \cite{N00} proved that
+\emph{Inequalities of Remez type.} The inequality \eqref{eq:TN} is due to Tur\'an for intervals and to Nazarov \cite[Theorem~1.5]{N93} for measurable sets; Friedland \cite{Fr} gives a recent proof with a different structure. For small removed sets three results without a logarithm of $n$ are known. Two of them concern other systems. Nazarov \cite{N00} proved that
 \[
 \|p\|_{L^q(\T)}\le e^{A(n-1)|\T\setminus E|}\,\|p\|_{L^q(E)}\qquad(0\le q\le2,\ |E|\ge\tfrac13)
 \]
-for trigonometric polynomials $p$ with $n$ terms on the circle, with an absolute constant $A$. There the frequencies are integers and $E$ is a subset of the whole period. In Theorem~\ref{t:local} the frequencies are arbitrary, and the inequality is local. Borwein and Erd\'elyi \cite{BE} considered sums $p(x)=a_0+\sum_{j\le n}a_je^{\lambda_jx}$ with real $a_j$ and $\lambda_j$. If $|p|\le1$ on $[-1,1]$ outside a set of measure $s$, $0<s\le\frac12$, then $|p(0)|\le e^{Cns}$; see also \cite[Theorem~14.5]{Er} for a sharper form if $ns$ is small. This is the analogue of Theorem~\ref{t:local} for the other half of the exponential systems. For algebraic polynomials the estimate goes back to Remez. Inequalities of Nikolskii type for sums with real frequencies, such as Lemma~\ref{l:point}(a), are also in \cite[Section~2]{Er}.
+for trigonometric polynomials $p$ with $n$ terms on the circle, with an absolute constant $A$. There the frequencies are integers and $E$ is a subset of the whole period. In Theorem~\ref{t:local} the frequencies are arbitrary, and the inequality is local. Borwein and Erd\'elyi \cite{BE} considered sums $p(x)=a_0+\sum_{j\le n}a_je^{\lambda_jx}$ with real $a_j$ and $\lambda_j$. If $|p|\le1$ on $[-1,1]$ outside a set of measure $s$, $0<s\le\frac12$, then $|p(0)|\le e^{Cns}$; see also \cite[Theorem~14.5]{Er} for a sharper form if $ns$ is small. This is the analogue of Theorem~\ref{t:local} for the other half of the exponential systems. For algebraic polynomials the estimate goes back to Remez. Lemma~\ref{l:point}(a) is known: Borwein and Erd\'elyi \cite{BE2} proved it, with the factor $\frac{2q}d$, for all translation invariant spaces of dimension $q$; see also \cite[Theorem~14.7]{Er}. Inequalities of this type at an end point of the interval are in \cite[Section~2]{Er}.
+
+\emph{Small removed sets and arbitrary real frequencies.} Nazarov asked whether the loss in \eqref{eq:TN}, for an interval $I$ of length $1$, is at most $e^{B(|I\setminus G|)n+o(n)}$ with a function $B(x)\to0$ as $x\to0$. This is true \cite[Theorem~1.1]{Iv5}: if $p\in\cE_n$, $I$ is a bounded interval, $H\subset I$ is measurable and $|H|\le\varrho|I|$, $0<\varrho\le\frac1{10}$, then
+\[
+\sup_I|p|\le\exp\Bigl\{\frac{C(\log\log\frac1\varrho)^2}{\log\frac1\varrho}\,n\Bigr\}\sup_{I\setminus H}|p| .
+\]
+This estimate holds up to the end points of $I$ and contains no logarithm of $n$. But for $\varrho\approx\frac1n$ the exponent is still almost of the order $n$, and in Section~\ref{s:red} it would give only the exponent $2$ of $\frac1{|E|}$. If $n$ is large and $\frac1n\le\varrho\le\log^{-15}(en)$, then Theorem~\ref{t:local} is better. Up to powers of $\log(en)$ in the exponent it also answers the question in \cite[Section~9.2]{Iv5} whether $|p(0)|\le Cn^Ce^{C|X|n}\sup_{[-1,1]\setminus X}|p|$ for all $p\in\cE_n$ and all measurable $X\subset[-1,1]$ with $|X|\le\frac12$.
 
 \emph{What is taken from the literature.} The exceptional subspace, the use of shifts and the growth of $E$ in small steps are Nazarov's \cite{N93}, and so are the two theorems about exponential sums that we quote: \eqref{eq:TN} and the uncertainty principle \eqref{eq:UP}. Gram determinants of shifts were used in \cite{N133} for the bound $CR^2/|E|^2$. The choice of columns of a matrix with a probability proportional to their Gram determinant, which is behind Lemma~\ref{l:sel}, is known as volume sampling \cite{DRVW}. Theorems~\ref{t:main} and~\ref{t:local} are new as far as we can tell.
 
@@ -589,7 +595,7 @@ then
 \end{lemma}
 
 \begin{proof}
-We may assume $\xi=0$; otherwise we replace $Q$ by $Q(y)e(-\xi y)$. We construct a polynomial $\mathcal P$ with $\mathcal P(0)=1$ and $\mathcal P(D)Q=0$, $D=\frac1{2\pi i}\frac d{dy}$, and integrate by parts.
+The first condition in \eqref{eq:dampass} follows from the second one, because $N(\xi,t_*)\ge1$. We may assume $\xi=0$; otherwise we replace $Q$ by $Q(y)e(-\xi y)$. We construct a polynomial $\mathcal P$ with $\mathcal P(0)=1$ and $\mathcal P(D)Q=0$, $D=\frac1{2\pi i}\frac d{dy}$, and integrate by parts.
 
 \emph{The polynomial $\mathcal P$.} Put $b=\eta\Delta t_*$ and, for $i\ge0$,
 \[
@@ -650,7 +656,7 @@ Let $\phi$ be the function of Lemma~\ref{l:window} and $f=Q\phi$. Let $\gamma=\f
 \begin{equation}\label{eq:t0}
 \gamma (\eta\Delta t_0)^\alpha\ge2g .
 \end{equation}
-Let $\Sigma=\Sigma_1\cup\Sigma_2$, where $\Sigma_1$ is the set of all $\xi$ with $\dist(\xi,\Omega)\le t_0$, and $\Sigma_2$ is the set of all $\xi$ with $N(\xi,t)>\frac\gamma{20}(\eta\Delta t)^\alpha$ for some $t>0$. Then $|\Sigma_1|\le2N_0t_0$. For $\xi\in\Sigma_2$ we choose such a number $t=t_\xi$; so $t_\xi<\frac1{\eta\Delta}(20\,N(\xi,t_\xi)/\gamma)^{1/\alpha}$. By Vitali's covering lemma there are finitely many $\xi_i\in\Sigma_2$ such that the intervals $[\xi_i\pm t_{\xi_i}]$ are disjoint and $|\Sigma_2|\le7\sum_it_{\xi_i}$. As these intervals are disjoint, $\sum_iN(\xi_i,t_{\xi_i})\le q$. Since $\frac1\alpha\ge1$,
+Let $\Sigma=\Sigma_1\cup\Sigma_2$, where $\Sigma_1$ is the set of all $\xi$ with $\dist(\xi,\Omega)\le t_0$, and $\Sigma_2$ is the set of all $\xi$ with $N(\xi,t)>\frac\gamma{20}(\eta\Delta t)^\alpha$ for some $t>0$. Then $|\Sigma_1|\le2N_0t_0$. The set $\Sigma_2$ is open and bounded. For $\xi\in\Sigma_2$ we choose such a number $t=t_\xi$; so $t_\xi<\frac1{\eta\Delta}(20\,N(\xi,t_\xi)/\gamma)^{1/\alpha}$. By Vitali's covering lemma there are finitely many $\xi_i\in\Sigma_2$ such that the intervals $[\xi_i\pm t_{\xi_i}]$ are disjoint and $|\Sigma_2|\le7\sum_it_{\xi_i}$. As these intervals are disjoint, $\sum_iN(\xi_i,t_{\xi_i})\le q$. Since $\frac1\alpha\ge1$,
 \[
 |\Sigma_2|\le\frac7{\eta\Delta}\sum_i\Bigl(\frac{20\,N(\xi_i,t_{\xi_i})}\gamma\Bigr)^{1/\alpha}\le\frac7{\eta\Delta}\Bigl(\frac{20\,q}\gamma\Bigr)^{1/\alpha} .
 \]
@@ -696,7 +702,7 @@ We split the integral of $|k|$ at $|t|=\frac1{(n+1)\sigma}$ and at $|t|=\frac N\
 \end{proof}
 
 \begin{lemma}[Taylor approximation]\label{l:taylor}
-Let $n\ge n_1(A)$, $f\in\cE_n$ and $|f(y)|\le(A(1+|y|))^n$ on $\R$. Let all frequencies of $f$ lie in $[\lambda_0-\omega,\lambda_0+\omega]$. Let $0<a\le1$, $a\omega\ge n^4$, $|z|\le3$, $X\ge1$, $|f|\le X$ on $[z\pm a]$, $0<h\le\frac1{2\omega}$, and let $m\ge1$ be an integer. Then there is a polynomial $t(y)$ of degree less than $m$ with
+Let $n\ge n_1(A)$ (we increase $n_1(A)$ if necessary), $f\in\cE_n$ and $|f(y)|\le(A(1+|y|))^n$ on $\R$. Let all frequencies of $f$ lie in $[\lambda_0-\omega,\lambda_0+\omega]$. Let $0<a\le1$, $a\omega\ge n^4$, $|z|\le3$, $X\ge1$, $|f|\le X$ on $[z\pm a]$, $0<h\le\frac1{2\omega}$, and let $m\ge1$ be an integer. Then there is a polynomial $t(y)$ of degree less than $m$ with
 \[
 |f(y)-e(\lambda_0y)\,t(y)|\le C_6\,\ell\,X\,(h\omega)^m\qquad(|y-z|\le h).
 \]
@@ -923,7 +929,7 @@ e^{u(a)-D/2}\le\sup_{B(R_i)}|p_{S_G}|\le C_5\ell\sup_I|p_{G_r}|+e^{-n^2},\qquad\
 \]
 By (T2) $C_5\ell\,e^{u(r)}+e^{-n^2}\ge\frac1{2C_5\ell}\exp\{u(a)-\frac D2-10\ell\,\#G_r\}$. The right-hand side is at least $\frac{e^{-10n\ell}}{2C_5\ell}\ge2e^{-n^2}$, because $u(a)\ge D$. So the term $e^{-n^2}$ on the left can be absorbed, and \eqref{eq:keep} follows.
 
-\emph{Clusters of similar size.} The numbers $\lfloor\log_2\#G\rfloor$ take at most $1+\log_2n\le2\ell$ values. So there is $\nu\ge0$ such that the set $\mathcal G_\nu$ of the $G$ with $2^\nu\le\#G<2^{\nu+1}$ has at least $\frac{N_*}{2\ell}$ elements and is not empty. The sets $G$ are disjoint, hence
+\emph{Clusters of similar size.} The number of the clusters $G$ is an integer and at least $N_*>0$, so it is at least $1$. The numbers $\lfloor\log_2\#G\rfloor$ take at most $1+\log_2n\le2\ell$ values. So there is $\nu\ge0$ such that the set $\mathcal G_\nu$ of the $G$ with $2^\nu\le\#G<2^{\nu+1}$ has at least $\frac{N_*}{2\ell}$ elements and is not empty. The sets $G$ are disjoint, hence
 \begin{equation}\label{eq:nu}
 n\ge\sum_{G\in\mathcal G_\nu}\#G\ge\frac{2^\nu N_*}{2\ell} .
 \end{equation}
@@ -1025,7 +1031,7 @@ The function $x\mapsto e(2D_ix)f_{p_i}(b_ix)$ has norm $1$ and spectrum in $B_i$
 \]
 \end{proposition}
 
-By (i) the term $n\varrho$ in \eqref{eq:local} is necessary. In (ii) we have $\varrho=\frac1n$, so $n\varrho+1=2$, but the logarithm of the loss is at least $\frac12\log n-\frac12\log\log(5n)-\log2$. So \eqref{eq:local} is false without the logarithm. The example (ii) concerns the supremum over $W$. For the mean value of $|p|^2$ over $W$, which is all that is used in Section~\ref{s:red}, we do not know whether a logarithm is needed.
+By (i) the term $n\varrho$ in \eqref{eq:local} is necessary. In (ii) we have $\varrho=\frac1n$, so $n\varrho+1=2$, but the logarithm of the loss is at least $\frac12\log n-\frac12\log\log(5n)-\log2$. So \eqref{eq:local} is false without the logarithm. The sums in the proof of (ii), and the passage to independent random variables, are used for the same purpose in \cite[Section~1.2, proof of (1.6)]{Iv5}, there for removed sets of measure $e^{-cn}$. The example (ii) concerns the supremum over $W$. For the mean value of $|p|^2$ over $W$, which is all that is used in Section~\ref{s:red}, we do not know whether a logarithm is needed.
 
 \begin{proof}
 (i) Let $d=\lfloor\frac{n-1}2\rfloor$, $b=\frac52$, $a=\varrho b$, $H=[-a,a]$, and let $T_d$ be the Chebyshev polynomial. The polynomial
@@ -1088,7 +1094,7 @@ Indeed, let $g$ be the orthogonal projection of $\one_G$ onto the functions with
 \]
 \item \emph{Lemmas~\textup{\ref{l:fill}} and~\textup{\ref{l:sel}}} use only the bound $16n$ for the dimensions, the definitions of $\delta$ and $M$, and $\frac1\nu\le n$. The last inequality is replaced by $\frac1\nu\le n^{q/2}$. So $\kappa_1^2\le Cn^{C_q}$, and in \eqref{eq:dist} and \eqref{eq:window} the bound $Cn^5$ becomes $Cn^{C_q}$. The same change in Section~\ref{s:red} gives $B\le Cn^{C_q}$, and only the constant $C_{10}$ in $g(\varrho)=F(m,3\varrho)+C_{10}\ell$ and the constant $C_{11}$ in \eqref{eq:gainb} have to be replaced by constants $C_q$.
 \item \emph{Lemma~\textup{\ref{l:win}} and the windows} depend only on $\delta$ and $\ell$.
-\item \emph{Iteration.} We have $n(\frac{|E|}2)\le2n(|E|)$ and $\sum_jc_j\le2\log\frac2{|E|}\le C_q\log(2en)$ with $n=n(|E|)$.
+\item \emph{Constant modulus and iteration.} Let $n=n(|E|)$. Since $R,K\ge1$, we have $\frac1{|E|}\le n^{q/2}$. So $\log\frac1{|E|}\le\frac q2\,n\le\frac q2\,\Phi_F(2n)$ if $|f|$ is constant, and the factor $\frac4{|E|}$ in the last line of the proof of Theorem~\ref{t:red} is at most $4n^{q/2}$. Moreover $n(\frac{|E|}2)\le2n$ and $\sum_jc_j\le2\log\frac2{|E|}\le C_q\log(2en)$.
 \end{itemize}
 So Theorem~\ref{t:red} holds with $n=RK^2|E|^{-2/q}$ and a constant that depends on $q$. The bound for $\Phi_F(2n)$ in the proof of Theorem~\ref{t:main} is a statement about all $n\ge1$. This gives the theorem.
 \end{proof}
@@ -1096,9 +1102,9 @@ So Theorem~\ref{t:red} holds with $n=RK^2|E|^{-2/q}$ and a constant that depends
 \section{Remarks and open questions}\label{s:rem}
 
 \subsection{Other proofs of the local estimate}\label{ss:other}
-The proof in Sections~\ref{s:remez} to~\ref{s:steps} was found after three other ones. Its author knew the statement and the statements of the key lemmas of two of them (A and B below), but not their proofs. The typical point, the clusters, the charged frequencies and the jump come from there. The three earlier proofs are contained in the records of the collection of problems to which \cite{N133} belongs (folder \texttt{targets/zygmund-exponent-7}).
+The proof in Sections~\ref{s:remez} to~\ref{s:steps} was found after three other ones and independently of their proofs: only the statement of the theorem and the statements of the key lemmas of two of them (A and B below) were known when it was written. The typical point, the clusters, the charged frequencies and the jump come from these statements. The three earlier proofs are contained in the records of the collection of problems to which \cite{N133} belongs (folder \texttt{targets/zygmund-exponent-7}).
 \begin{itemize}
-\item \emph{Proof A} gives \eqref{eq:local} with $\log^{17}(en)$. The function $u(r)$ is followed in steps $r_{k+1}\approx e^{-h}r_k$ with $h=\log^4n$. A step with a large loss is paid by \emph{one} cluster, the one with the smallest number of effective frequencies among the relevant ones. A step with a small loss is paid by the gaps between the frequencies. The proof uses \eqref{eq:TN} and \eqref{eq:UP}. In place of Proposition~\ref{p:remez} it has an inequality of the same form with a different proof: by a trace estimate there are few exceptional directions, so there is a short linear relation between translates of $P$ whose coefficient vector has norm $1$, and this recurrence is solved from both sides of the exceptional intervals.
+\item \emph{Proof A} gives \eqref{eq:local} with $\log^{17}(en)$, and so \eqref{eq:main} with $\log^{20}$; these are the forms stated in \cite{N133}. The function $u(r)$ is followed in steps $r_{k+1}\approx e^{-h}r_k$ with $h=\log^4n$. A step with a large loss is paid by \emph{one} cluster, the one with the smallest number of effective frequencies among the relevant ones. A step with a small loss is paid by the gaps between the frequencies. The proof uses \eqref{eq:TN} and \eqref{eq:UP}. In place of Proposition~\ref{p:remez} it has an inequality of the same form with a different proof: by a trace estimate there are few exceptional directions, so there is a short linear relation between translates of $P$ whose coefficient vector has norm $1$, and this recurrence is solved from both sides of the exceptional intervals.
 \item \emph{Proof B} gives \eqref{eq:local} with $C_\eps n^\eps(n\varrho+1)$ in the exponent, for every $\eps>0$. It uses only \eqref{eq:TN}. In place of the uncertainty principle it uses the same inequality for $n^{1-\delta}$ frequencies. This gives a recursion in $n$.
 \item \emph{Proof C} gives the same as proof B and also uses only \eqref{eq:TN}. It is an induction on $n$. The frequencies are divided at the first scale at which no cluster contains more than $(1-\kappa)n$ of them, where $\kappa>0$ depends on $\eps$, and the induction hypothesis is applied to each cluster of this scale. One has to show that these clusters are small outside a set that is only slightly larger than $H$; a set of measure $C|H|$ would not be enough. The same text has a second version of the reduction in Section~\ref{s:red}.
 \end{itemize}
@@ -1109,8 +1115,8 @@ With Theorem~\ref{t:red} each of these proofs gives $\beta^*=1$ and Theorem~\ref
 \item[(1)] Is the logarithm in Theorem~\ref{t:main} necessary? In other words, is $\log C(E,\Lambda)\le C(R)/|E|$ for all $\Lambda$ with $R(\Lambda)\le R$ and all measurable $E$? For arcs $E$ this is true \cite{N133}. The proof in Section~\ref{s:red} gives at least $\log^4$, also if the local estimate had no loss at all: a factor $\log^3$ comes from the choice of the windows and from the iteration, and one more factor from the term $\log(en)$ in \eqref{eq:Phi}.
 \item[(2)] Which functions $\varphi$ between $\log x/(\log\log x)^a$, $a>18$, and $\log x/\log\log\log x$ are possible in Havin's question?
 \item[(3)] Is $\frac1{|W|}\int_W|p|^2\le e^{C(n\varrho+1)}\sup_{5W\setminus H}|p|^2$ in the situation of Theorem~\ref{t:local}? For the supremum over $W$ this is false by Proposition~\ref{p:nec}(ii).
-\item[(4)] What is the best exponent of $\frac1{|E|}$ if the differences of $\Lambda$ form a $\Lambda(q)$-set? Theorem~\ref{t:lp} gives $\frac2q+\eps$. Nazarov \cite{N95} remarks that $\frac1{2q-1}-\eps$ is not possible.
-\item[(5)] Let $\Lambda$ be the union of two sets $\Lambda_1$, $\Lambda_2$ with $R(\Lambda_i)<\infty$. Nazarov \cite[\S3.4]{N93} asked whether $C(E,\Lambda)$ can still be bounded in terms of $|E|$. Theorem~\ref{t:main} says nothing about this question.
+\item[(4)] What is the best exponent of $\frac1{|E|}$ if the differences of $\Lambda$ form a $\Lambda(q)$-set? Theorem~\ref{t:lp} gives $\frac2q+\eps$. Nazarov \cite{N95} remarks that $\frac1{2q-1}-\eps$ is not possible, even for arcs $E$, at least for $q=4,6,\dots$.
+\item[(5)] Let $\Lambda$ be the union of two sets $\Lambda_1$, $\Lambda_2$ with $R(\Lambda_i)<\infty$. Nazarov \cite[\S3.4]{N93} asked whether $C(E,\Lambda)$ can still be bounded in terms of $|E|$. Theorem~\ref{t:main} says nothing about this question. Partial answers are in \cite{Iv6} and \cite{Iv7}; for example, there is such a bound for all $E$ with $|E|>\frac12$ \cite{Iv7}.
 \end{enumerate}
 
 \subsection*{Acknowledgments}
@@ -1121,11 +1127,14 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[BE]{BE}
 P.~Borwein and T.~Erd\'elyi, \emph{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}, Math. Ann. \textbf{316} (2000), no.~1, 39--60, \href{https://doi.org/10.1007/s002080050003}{doi:10.1007/s002080050003}.
 
+\bibitem[BE2]{BE2}
+P.~Borwein and T.~Erd\'elyi, \emph{Nikolskii-type inequalities for shift invariant function spaces}, Proc. Amer. Math. Soc. \textbf{134} (2006), no.~11, 3243--3246, \href{https://doi.org/10.1090/S0002-9939-06-08533-9}{doi:10.1090/S0002-9939-06-08533-9}.
+
 \bibitem[DRVW]{DRVW}
 A.~Deshpande, L.~Rademacher, S.~S.~Vempala and G.~Wang, \emph{Matrix approximation and projective clustering via volume sampling}, Theory Comput. \textbf{2} (2006), 225--247, \href{https://doi.org/10.4086/toc.2006.v002a012}{doi:10.4086/toc.2006.v002a012}.
 
 \bibitem[Er]{Er}
-T.~Erd\'elyi, \emph{Inequalities for exponential sums}, preprint, 2016, \href{https://arxiv.org/abs/1602.02315}{arXiv:1602.02315}.
+T.~Erd\'elyi, \emph{Inequalities for exponential sums}, Sb. Math. \textbf{208} (2017), no.~3, 433--464, \href{https://doi.org/10.1070/SM8670}{doi:10.1070/SM8670}; numbering of \href{https://arxiv.org/abs/1602.02315}{arXiv:1602.02315}.
 
 \bibitem[ET]{ET}
 P.~Erd\H{o}s and P.~Tur\'an, \emph{On a problem of Sidon in additive number theory, and on some related problems}, J. London Math. Soc. \textbf{16} (1941), no.~4, 212--215, \href{https://doi.org/10.1112/jlms/s1-16.4.212}{doi:10.1112/jlms/s1-16.4.212}.
@@ -1147,6 +1156,15 @@ Curated by Paata Ivanisvili, \emph{The quantitative Zygmund theorem for sets wit
 
 \bibitem[Iv4]{Iv4}
 Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}, preprint, 2026.
+
+\bibitem[Iv5]{Iv5}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}, preprint, 2026.
+
+\bibitem[Iv6]{Iv6}
+Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra}, preprint, 2026.
+
+\bibitem[Iv7]{Iv7}
+Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}, preprint, 2026.
 
 \bibitem[Ko]{Ko}
 O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J. Math. Anal. Appl. \textbf{288} (2003), no.~2, 606--633, \href{https://doi.org/10.1016/j.jmaa.2003.09.015}{doi:10.1016/j.jmaa.2003.09.015}.
