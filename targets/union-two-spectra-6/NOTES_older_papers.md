@@ -1,7 +1,7 @@
 Curated by Paata Ivanisvili
 
 # Dated notes for the older papers and targets on N132 (30 December 2026, PT)
-The coordinator decides where they are added. No theorem of the older papers changes. "Paper 7" = `paper/zygmund-union-three-sums` (draft, two paper audits pending).
+The coordinator decides where they are added. No theorem of the older papers changes. "Paper 7" = `paper/zygmund-union-three-sums` (final, version 1.1).
 
 ## 1. An open question of the second paper is answered (paper `zygmund-union-large-sets`, final)
 Section 1.8, last sentence: "We also do not know ... whether a bound in terms of μ(E) holds for all unions of a lacunary sequence and a Sidon set." (Sidon set there: R ≤ 1.)

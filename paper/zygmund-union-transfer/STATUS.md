@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**Later result (30 December 2026, 06:41 PT; the paper stays FINAL and is not changed).** For two spectra Theorem 1.7 and Corollary 1.3(a) are joined in `paper/zygmund-union-lambda-q` (draft), Theorem 1.4.
+
 # STATUS: paper/zygmund-union-transfer
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**

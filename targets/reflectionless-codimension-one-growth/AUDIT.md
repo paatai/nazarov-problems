@@ -36,3 +36,7 @@ A first blind reader began earlier and did not finish; his notes contain no proo
 ## What is answered, what stays open
 
 Answered: Question 4.10 of Tolsa (ICM 2026) for n = d−1, for measures with polynomial growth and for Ahlfors regular ones; his L² assumption is not needed. Also for all n, if the support lies in an (n+1)-plane. Open: Question 4.10 for 2 ≤ n ≤ d−2; part (b) of N052 for these n; part (a) as listed on N052. Both problems stay partial.
+
+## Recorded
+
+30 December 2026, 06:26 PT. Published in commit 7045e242d (06:15 PT). Entered: `problems.yaml` (N052, N051), `catalog/openness/B_riesz.md` (P092-Q2, P091-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N052 stays **partial** (literature status PARTIALLY SOLVED), N051 stays **partial** (STILL OPEN); no count changed.

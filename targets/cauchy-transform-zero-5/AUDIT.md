@@ -76,3 +76,5 @@ No earlier statement of Theorems A, B, C was found by the constructor (five sear
 ## Recorded
 
 30 December 2026, 04:48 PT. Published in commit efcd7647c (04:44 PT). Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** until three readers vote on the general version; literature status STILL OPEN; no count changed.
+
+**Added on 30 December 2026, 06:26 PT.** The theorem of this folder (no atoms, compact support) is a special case of the theorem in `targets/cauchy-transform-zero-7` now, which is Theorem 1 of the sheet. The paper `cauchy-combs` is on the branch (version 1, draft, commit e59b43d0e; paper audits pending); it has complete proofs, and the case of this folder is its Corollary 1.9.

@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**Later result (30 December 2026, 06:41 PT; the paper stays FINAL and is not changed).** `paper/zygmund-union-lambda-q` (draft), Theorem 1.1, contains Theorem 1.1 of this paper. Lemma 4.1 and the first part of Proposition 3.1 are used there; the open questions of Section 8 are smaller now.
+
 # STATUS: paper/zygmund-union-three-sums
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**

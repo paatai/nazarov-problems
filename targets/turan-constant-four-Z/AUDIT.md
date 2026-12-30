@@ -42,3 +42,7 @@ No step had to be changed. The hostile report covers also the second version of 
 Item (a) of the theorem on all lists in Section 3.2 of the sheet N129. It prints 1/200, which both checks cover. Complete proofs are in this folder; no paper yet.
 
 `code_constructor/`, `code_audit/`, `code_blind/`: the programs of the three readers; numerical tests, no part of a proof.
+
+## Recorded
+
+30 December 2026, 06:41 PT. This folder was published in commit 45dc4edc0 (06:34 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.

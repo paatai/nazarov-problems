@@ -60,3 +60,5 @@ Not in this folder: `constructor_B3.md` (unfinished work on two B_2-sets, not au
 ## Recorded
 
 30 December 2026, 04:24 PT. Published in commit 7c2b267d2 (03:46 PT). Entered: `problems.yaml` (N132; its target is this folder now), `catalog/openness/E1_uncertainty.md` (P005-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N132 stays **partial**, literature status STILL OPEN; no count changed. The notes of `NOTES_older_papers.md`, Sections 1 and 2, are in the `STATUS.md` of the two papers and in `../union-two-spectra-2/AUDIT.md`. Left out: the same sentence in `constructor_A.md` there (its md5 is recorded), and the additions proposed in Section 3, because the sentences in question stay correct.
+
+**Added on 30 December 2026, 06:41 PT.** Theorem 5 is contained in a stronger theorem (one spectrum a Λ(q)-set, q > 6, or a B₂-set with few proper relations), see `targets/union-two-spectra-7/AUDIT.md`. The paper `zygmund-union-three-sums` is final (version 1.1).

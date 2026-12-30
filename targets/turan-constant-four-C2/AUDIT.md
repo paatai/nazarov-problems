@@ -102,3 +102,5 @@ The third text of the constructor (`constructor_C3.md`, 04:51 PT and later: ever
 ## Recorded
 
 30 December 2026, 06:15 PT. Published in commit 5374beaf8 (05:54 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.
+
+30 December 2026, 06:41 PT. The second text was published in commit 45dc4edc0 (06:34 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the better rate of Theorem G in item (i) of the sheet N234. N129 stays **partial**, literature status STILL OPEN; no count changed.

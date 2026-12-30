@@ -47,7 +47,7 @@ Not in this folder: `notes_Q.md`, `FOR_A_and_others.md` and the programs on the 
 | 7: heuristic remarks | left out; note 7 |
 
 ## What the paper changes against the audited text
-1. The inequality at one time (inequality (★) in D2 of the audit) is a theorem of its own (Theorem 4.1). Part (a) follows by integration over the whole segment t + T = const. The text chose one good starting point on it. This step is by the integrator and was read by nobody else.
+1. The inequality at one time (inequality (★) in D2 of the audit) is a theorem of its own (Theorem 4.1). Part (a) follows by integration over the whole segment t + T = const. The text chose one good starting point on it. This step is by the integrator; both paper auditors derived it again (30 December 2026) and found it correct.
 2. Parts (b), (c): proof of the blind reader; (b) follows from (c). Theorem 7.1: proof of the blind reader.
 3. For q = 2 (p = 4) the paper takes m = 0 (the text takes m = 1).
 4. Credit added for d = 1 (Heilman–Mossel–Oleszkiewicz, Cattiaux–Guillin–Roberto).

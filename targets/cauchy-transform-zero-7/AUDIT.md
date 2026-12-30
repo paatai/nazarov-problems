@@ -81,3 +81,7 @@ The label is decided by a panel. The sheet for the panel is written without a pr
 ## Literature
 
 No earlier statement of the theorems was found by the constructor and by the auditors (short searches). For what is close see the credits for Theorem 1 on the sheet: Melnikov, Poltoratski and Volberg; Eremenko and Yuditskii; Brelot and Choquet; Nazarov, Sodin and Volberg; Lin and Rohde; Ahlfors and Beurling; Stahl, Gonchar and Rakhmanov; Strebel; Haegi; and the credits for part (J).
+
+## Recorded
+
+30 December 2026, 06:26 PT. Published in commit 8e4e75001 (06:16 PT); the paper `cauchy-combs` (version 1, draft, 40 pages) in commit e59b43d0e. Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md` (P097-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** until three readers vote; literature status STILL OPEN; no count changed.

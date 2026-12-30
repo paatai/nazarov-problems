@@ -7,3 +7,4 @@ Curated by Paata Ivanisvili
 * Papers with complete proofs (drafts, paper audits pending): `paper/turan-constant-four-lists` (lines M and P), `paper/turan-constant-four-sets` (line C2).
 * Fields for `problems.yaml`, the line for `catalog/openness/E1_uncertainty.md`, and the texts for the records: package `EX/integration/n129D`, files `N129_fields.yaml` and `INTEGRATION.md`. The coordinator enters them.
 * Nothing in this folder was changed after the checks, except for the names of the files (see the table with the md5 values in `AUDIT.md`).
+* 30 December 2026, 06:46 PT: `paper/turan-constant-four-lists` is final (version 1.1, two paper audits; commit 8230fe309).

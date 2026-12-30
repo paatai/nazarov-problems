@@ -73,3 +73,5 @@ Yu. G. Dutkevich 1976, P. R. Scott 1989, H. G. Eggleston 1969 (centroid and circ
 ## Recorded
 
 30 December 2026, 04:58 PT. Published in commit 9614eba4a (04:54 PT). Entered: `problems.yaml` (N121; its target stays `centres-all-dimensions`), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**; no count changed.
+
+30 December 2026, 06:41 PT. Version 4 of the sheet, part 1, was published in commit 588de7cc8 (06:35 PT). Entered: `problems.yaml` (N121, `our_status`), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**; no count changed.

@@ -63,3 +63,7 @@ Curated by Paata Ivanisvili
 Proposition 1.3, Theorem 1.4 with 𝒫 ≠ ∅, Theorem 1.1 with (ii) for J > 2, Corollary 1.2 (its last step), Corollary 6.2, and the second and third property in Section 7. They are marked in the STATUS.md of the paper.
 
 Not in this folder: unfinished work of the two constructors on two B_2-sets (Section 2 of `constructor_B3.md` is a log of it).
+
+## Recorded
+
+30 December 2026, 06:41 PT. Published in commit 3a39aa522 (06:34 PT), with the draft paper `zygmund-union-lambda-q`. Entered: `problems.yaml` (N132; its target is this folder now), `catalog/openness/E1_uncertainty.md` (P005-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the dated notes of `INTEGRATION.md`, part (d). N132 stays **partial**, literature status STILL OPEN; no count changed.

@@ -62,13 +62,13 @@ N142: new are (FD-U), (FD-S), item (iv) in a stronger form, items (xvi) to (xvii
 
 ## Paper
 
-`paper/coefficient-problem-finite-subsystems` (draft 1, 14 pages). For all theorems except E and Corollary 3 it contains the proofs of the blind reader, because they are shorter: the example for one right side needs only a quotient of ℓ¹, and the proof of (FD-S) ⇒ N142 needs neither ℓ¹ nor the bidual. **These proofs were not the object of the hostile audit; the integrator has read them line by line and found no error.** Differences from the audited statements: 12C² in place of 128C² in Theorem B; Theorem D for every non-summable right side with norms 1 (the last extension is by the integrator, with the same proof); Theorem G without the condition on d^i_j for large j.
+`paper/coefficient-problem-finite-subsystems` (version 1.1, 15 pages, final: two independent paper audits, 30 December 2026). For all theorems except E and Corollary 3 it contains the proofs of the blind reader, because they are shorter: the example for one right side needs only a quotient of ℓ¹, and the proof of (FD-S) ⇒ N142 needs neither ℓ¹ nor the bidual. **These proofs were not the object of the hostile audit; the integrator has read them line by line and found no error; both paper auditors have derived them again and found no error.** Differences from the audited statements: 12C² in place of 128C² in Theorem B; Theorem D for every non-summable right side with norms 1 (the last extension is by the integrator, with the same proof); Theorem G without the condition on d^i_j for large j.
 
 **Independence.** The hostile report states that no blind reconstruction was read; the blind report states that only the statements and the check brief were opened. The integrator wrote none of the three texts. The files do not say who the readers were; the coordinator arranged this. All checks were made by automated readers, not by human referees.
 
 ## Known and new
 
-Known: Corollary 4; two functions are enough (item (x)); sections on all intervals (item (iv), old form); homogeneous spaces on the circle (item (vi)). Tools: gliding blocks, Mazur, Ramsey, Bang's choice of signs, Ball's plank theorem. New as far as we can tell: all other statements. The only literature search for them is a short one by the hostile auditor (30 December 2026).
+Known: Corollary 4; Corollary 1 for real scalars (paper `coefficient-problem-banach`, Section 1.3); two functions are enough (item (x)); sections on all intervals (item (iv), old form); homogeneous spaces on the circle (item (vi)). Tools: gliding blocks, Mazur, Ramsey, Bang's choice of signs, Ball's plank theorem. New as far as we can tell: all other statements. The only literature search for them is a short one by the hostile auditor (30 December 2026).
 
 ## Status
 

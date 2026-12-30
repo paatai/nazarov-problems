@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**Later results (30 December 2026, 06:46 PT; the paper stays FINAL and is not changed).** (1) Section 1.3 says that the theorems do not allow mixtures of the different kinds of lists. Mixtures of lists with large spread, small gaps, few different frequencies and few small groups are treated in the second text of `targets/turan-constant-four-C2` (both checks). (2) For all lists the constant is 4 + O((log(|I|/|E|))^(−1/2)), uniformly in n (`targets/turan-constant-four-Z`, both checks). Both are on the sheet N129 and not yet in a paper.
+
 "Turán's lemma for measurable sets: clustered frequencies and blocks of a progression". **Version 1.1, final**, 30 December 2026, 06:38 PT. Problem N129 (stays PARTIAL; the paper says what is open, Section 1.3). Targets `targets/turan-constant-four-M`, `targets/turan-constant-four-P`.
 
 | | |

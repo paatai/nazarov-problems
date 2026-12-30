@@ -185,3 +185,5 @@ Both proofs of Theorem 5 use two published theorems: Edelen, Naber and Valtorta 
 30 December 2026, 05:51 PT. The text of part (d) of `INTEGRATION.md` is on the sheet N052 now (paragraph "Measures with comparable balls").
 
 30 December 2026, 06:15 PT. The paper `riesz-comparable-balls` (draft) and the present form of this file were published in commit f9727f728 (05:55 PT). Entered: `papers` of N041, N045, N050 and N052 in `problems.yaml`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`.
+
+30 December 2026, 06:41 PT. Part 4 was published in commit 4d5353cdb (06:34 PT). Entered: `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. `problems.yaml` does not change.

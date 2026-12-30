@@ -214,6 +214,7 @@ $\sup_I|P|\le e^{7.2u(n-1)}\sup_{I\setminus E}|P|$; the blind reconstruction giv
 has a positive answer for sums with $\Lambda\le K(n-1)$, with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$ for $x\le\min\{\frac14,\frac1{8K}\}$ and
 $\epsilon_n=0$. Consequently, if $\sup_{I\setminus E}|P|\le e^{-cn}\sup_I|P|$ with $c>0$ and $|E|<\min\{\frac14,(c/7.2)^2\}$, then
 $\Lambda|E|\ge\min\{\frac18,(c/7.2)^3\}(n-1)$.
+\emph{A better rate} (30 December 2026): for $x\le\frac1{30}$ also $\sup_I|P|\le n\exp\{6(n-1)\sqrt x+7.5\,\Lambda x\}\sup_{I\setminus E}|P|$. So for sums with $\Lambda\le K(n-1)$ one can take $B(x)=6\sqrt x+7.5Kx$ and $\epsilon_n=\log n$. This has the optimal order $\sqrt x$ if $K\le x^{-1/2}$. Proof and checks: Theorem~G in the second text of \texttt{targets/turan-constant-four-C2} (hostile audit, valid; blind reconstruction, proved with these constants).
 \item[(ii)] \emph{Sharp rate for small spread.} Let $\mathcal M_n(x;\kappa)$ be the supremum of $\sup_I|P|/\sup_{I\setminus E}|P|$ over
 $n$-term sums with $\Lambda\le\kappa(n-1)$ and measurable sets with $|E|\le x$. Then
 $\lim_{\kappa\to0}\limsup_{n\to\infty}\frac1{n-1}\log\mathcal M_n(x;\kappa)=L(x)$; the lower bound comes from the Chebyshev example recalled

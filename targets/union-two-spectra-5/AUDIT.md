@@ -72,3 +72,5 @@ Corollary 1.8(a), (b) (consequences of Theorem 1.7; known before by other proofs
 
 ## Independence
 The author of the text and the blind reader are different readers, and neither saw the work of the other. The integrator is the hostile auditor of this target; so the paper needed two auditors who did not take part. Two such audits followed on 30 December 2026 (ACCEPT WITH FIXES, all fixes applied); the paper is final (version 1.1). All checks were made by automated readers.
+
+**Added on 30 December 2026, 06:41 PT.** The text of constructor A has a fourth addendum (Section 8, components of the popular graph); audit, blind reconstruction and integration are in `targets/union-two-spectra-7`.
