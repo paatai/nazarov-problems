@@ -45,7 +45,7 @@
 \keywords{Tur\'an's lemma, exponential sums, Remez inequality, exceptional sets of small measure, Nazarov's inequality}
 
 \begin{abstract}
-Let $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ be an exponential sum with real frequencies and complex coefficients, and let $E$ be a measurable subset of $I=[0,1]$. Nazarov's form of Tur\'an's lemma bounds $\sup_I|P|$ by $(A/(1-|E|))^{n-1}\sup_{I\setminus E}|P|$ with an absolute constant $A>1$; this factor stays exponentially large when the measure of $E$ becomes small. We prove that $\sup_I|P|\le e^{B(|E|)n}\sup_{I\setminus E}|P|$ with an absolute function $B$ such that $B(x)\to0$ as $x\to0$. One can take $B(x)=C(\log\log\frac1x)^2/\log\frac1x$ for $0<x\le\frac1{10}$. There is no condition on the frequencies, on the structure of $E$ or on $n$. This answers a question of F.~Nazarov. The same inequality holds for the $L^q$ norms, $0<q<\infty$, with a constant $C$ that depends on $q$. The only result that we quote is Nazarov's theorem. We filter $P$ around a point of the frequency axis, scale by scale; the number of scales is not bounded. We show that the set where the filtered sum exceeds a suitable level keeps its measure at all scales except for a bounded number of them, and that at these scales it keeps a fixed proportion.
+Let $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ be an exponential sum with real frequencies and complex coefficients, and let $E$ be a measurable subset of $I=[0,1]$. Nazarov's form of Tur\'an's lemma bounds $\sup_I|P|$ by $(A/(1-|E|))^{n-1}\sup_{I\setminus E}|P|$ with an absolute constant $A>1$; this factor stays exponentially large when the measure of $E$ becomes small. We prove that $\sup_I|P|\le e^{B(|E|)n}\sup_{I\setminus E}|P|$ with an absolute function $B$ such that $B(x)\to0$ as $x\to0$. One can take $B(x)=C(\log\log\frac1x)^2/\log\frac1x$ for $0<x\le\frac1{10}$. There is no condition on the frequencies, on the structure of $E$ or on $n$. This answers a question of F.~Nazarov. As a bound for all $n$ this rate is optimal up to the factor $(\log\log\frac1x)^2$; for fixed $x$ and $n\to\infty$ the best rate is not known. The same inequality holds for the $L^q$ norms, $0<q<\infty$, with a constant $C$ that depends on $q$. The only result that we quote is Nazarov's theorem. We filter $P$ around a point of the frequency axis, scale by scale; the number of scales is not bounded. We show that the set where the filtered sum exceeds a suitable level keeps its measure at all scales except for a bounded number of them, and that at these scales it keeps a fixed proportion.
 \end{abstract}
 
 \maketitle
@@ -90,20 +90,20 @@ For every $q\in(0,\infty)$ there is a constant $C_q$ such that
 for all $n\ge1$, all $P\in\cE_n$, all $x\in(0,\frac1{10}]$ and all measurable $E\subset I$ with $|E|\le x$.
 \end{theorem}
 
-By a change of variables the results hold for every bounded interval $I$, with $|E|/|I|$ in place of $|E|$. In Theorem~\ref{thm:main} one can replace $n$ by $n-1$, with $2C$ in place of $C$: for $n=1$ the modulus of $P$ is constant, and for $n\ge2$ we have $n\le2(n-1)$. If $|E|=0$, then the two suprema are equal, because $P$ is continuous.
+By a change of variables the results hold for every bounded interval $I$, with $|E|/|I|$ in place of $|E|$. In Theorem~\ref{thm:main} one can replace $n$ by $n-1$, with $2C$ in place of $C$: for $n=1$ the modulus of $P$ is constant, and for $n\ge2$ we have $n\le2(n-1)$. If $|E|=0$, then the two suprema are equal, because $P$ is continuous. The inequality in Theorem~\ref{thm:main} holds for all $n$ and has no error term. For such an inequality the rate is optimal up to the factor $(\log\log\frac1x)^2$, by \eqref{eq:lowerlog} below. If the norm over $I\setminus E$ in Theorem~\ref{thm:Lq} is normalized, then the constant does not depend on $q$; see Proposition~\ref{prop:normalized}.
 
 \subsection{What was known}\label{sec:known}
 \emph{General sets.} Nazarov \cite[Theorem~1.5]{Na93} proved that
 \begin{equation}\label{eq:N}
 \sup_\cJ|P|\ \le\ \Bigl(\frac{A|\cJ|}{|G|}\Bigr)^{n-1}\sup_G|P|
 \end{equation}
-for all $n\ge1$, all $P\in\cE_n$, all compact intervals $\cJ$ and all measurable $G\subset\cJ$ with $|G|>0$, where $A$ is an absolute constant; $A=316$ is admissible. For intervals $G$ this is Tur\'an's lemma \cite{Tu}. With $\cJ=I$ and $G=I\setminus E$ the exponent in \eqref{eq:N} is $(n-1)\log\frac A{1-|E|}$, and this does not become small compared with $n$ when $|E|\to0$. Friedland \cite{Fr} gave a new proof of \eqref{eq:N}, with an unspecified constant $A$. Friedland and Yomdin \cite{FY} replaced $|G|$ by a larger geometric quantity, and Yu and Huang \cite{YH} proved an inequality of this type for integer frequencies and for sets $G$ of positive Hausdorff content. These papers do not consider sets $G$ that are close to the whole interval.
+for all $n\ge1$, all $P\in\cE_n$, all compact intervals $\cJ$ and all measurable $G\subset\cJ$ with $|G|>0$, where $A$ is an absolute constant; $A=316$ is admissible. For intervals $G$ this is Tur\'an's lemma \cite{Tu}. With $\cJ=I$ and $G=I\setminus E$ the exponent in \eqref{eq:N} is $(n-1)\log\frac A{1-|E|}$, and this does not become small compared with $n$ when $|E|\to0$. Friedland \cite{Fr} gave a new proof of \eqref{eq:N}, with an unspecified constant $A$. Friedland and Yomdin \cite{FY} replaced $|G|$ by a geometric quantity that is at least $|G|$, and Yu and Huang \cite{YH} proved an inequality of this type for integer frequencies and for sets $G$ of positive Hausdorff content, with a constant that also depends on the spread of the frequencies. These papers do not consider sets $G$ that are close to the whole interval.
 
 \emph{A lower bound.} The function $B$ in Corollary~\ref{cor:B} satisfies
 \begin{equation}\label{eq:lower}
 B(x)\ \ge\ \log\frac{1+\sqrt x}{1-\sqrt x}\ \ge\ 2\sqrt x\qquad(0<x<1).
 \end{equation}
-Indeed, $\bigl((e^{i\eps t}-1)/(i\eps)\bigr)^k\to t^k$ uniformly on $I$ as $\eps\to0$, so every polynomial of degree less than $n$ is a uniform limit of sums in $\cE_n$. Let $U(t)=T_{n-1}\bigl(\frac{2t}{1-x}-1\bigr)$ with the Chebyshev polynomial $T_{n-1}$, and let $E=(1-x,1]$. Then $\sup_{I\setminus E}|U|=1$ and $U(1)=T_{n-1}\bigl(\frac{1+x}{1-x}\bigr)\ge\frac12\bigl(\frac{1+\sqrt x}{1-\sqrt x}\bigr)^{n-1}$. The same example gives the same lower bound for the rate in the $L^q$ norms. By the inequality of Remez \cite{Re} the right side of \eqref{eq:lower} is the exact rate for polynomials and all measurable sets $E$.
+Indeed, $\bigl((e^{i\eps t}-1)/(i\eps)\bigr)^k\to t^k$ uniformly on $I$ as $\eps\to0$, so every polynomial of degree less than $n$ is a uniform limit of sums in $\cE_n$. Let $U(t)=T_{n-1}\bigl(\frac{2t}{1-x}-1\bigr)$ with the Chebyshev polynomial $T_{n-1}$, and let $E=(1-x,1]$. Then $\sup_{I\setminus E}|U|=1$ and $U(1)=T_{n-1}\bigl(\frac{1+x}{1-x}\bigr)\ge\frac12\bigl(\frac{1+\sqrt x}{1-\sqrt x}\bigr)^{n-1}$. The same example gives the same lower bound for the rate in the $L^q$ norms. By the inequality of Remez \cite{Re}, $\log\frac{1+\sqrt x}{1-\sqrt x}$ is the exact rate for polynomials and all measurable sets $E$. For small $x$ there is a better lower bound for $B$, see \eqref{eq:lowerlog}.
 
 \emph{Exceptional intervals.} If $E$ is an interval, then the question was answered long ago. Hal\'asz \cite[Theorem~1]{Hal} proved in 1983 that
 \begin{equation}\label{eq:halasz}
@@ -113,9 +113,15 @@ for all $f\in\cE_n$, and more generally for all sums $\sum_{k\le n}b_ke^{\lambda
 
 \emph{Real exponents.} For sums $f(t)=a_0+\sum_{k=1}^na_ke^{\lambda_kt}$ with real $a_k$ and real $\lambda_k$, Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} proved that $|f(0)|\le e^{cn|X|}\sup_{[-1,1]\setminus X}|f|$ for all measurable $X\subset[-1,1]$ with $0<|X|\le\frac12$, with an absolute constant $c$. The method needs real exponents.
 
-\emph{The circle.} For trigonometric polynomials $p(z)=\sum_{k=1}^nc_kz^{m_k}$ with integers $m_k$, Nazarov \cite{Na00} proved a ``complete version'' of Tur\'an's lemma: if $0\le q\le2$ and $\mu(E)\le\frac23$, where $\mu$ is the normalized measure on the circle $\T$, then $\|p\|_{L^q(\T)}\le e^{A(n-1)\mu(E)}\|p\|_{L^q(\T\setminus E)}$ with an absolute constant $A$. In the preprint version of that paper, from 1995, he remarks that the proof uses the group structure of $\T$, and that he has ``no idea how to get the good estimate for arbitrary exponential polynomials and sets $E$ close to the whole interval $I$'' \cite{Na95}; there $E$ stands for the large set. The question above is the version of this remark for the sup norm. Theorems~\ref{thm:main} and~\ref{thm:Lq} give an estimate of this kind for all $0<q\le\infty$, but with a weaker rate than on the circle. By \eqref{eq:lower} an exponent that is linear in $|E|$ is not possible on an interval.
+\emph{The circle.} For trigonometric polynomials $p(z)=\sum_{k=1}^nc_kz^{m_k}$ with integers $m_k$, Nazarov \cite{Na00} proved a ``complete version'' of Tur\'an's lemma: if $0\le q\le2$ and $\mu(E)\le\frac23$, where $\mu$ is the normalized measure on the circle $\T$, then $\|p\|_{L^q(\T)}\le e^{A(n-1)\mu(E)}\|p\|_{L^q(\T\setminus E)}$ with an absolute constant $A$. Here the norm over a set $H\subset\T$ is normalized, that is, it is taken with respect to the probability measure $\mu/\mu(H)$ on $H$, and for $q=0$ it is the geometric mean; without this normalization constant functions are counterexamples. For $q>2$ the inequality is not true for all $n$ \cite[Sections~0 and~3]{Na95}, but it is true with the additional factor $\sqrt n$, because $\|p\|_{L^\infty(\T)}\le\sqrt n\,\|p\|_{L^2(\T)}$. In the preprint version of that paper, from 1995, he remarks that the proof uses the group structure of $\T$, and that he has ``no idea how to get the good estimate for arbitrary exponential polynomials and sets $E$ close to the whole interval $I$'' \cite{Na95}; there $E$ stands for the large set. The question above is the version of this remark for the sup norm. Theorem~\ref{thm:main} and Proposition~\ref{prop:normalized} give estimates of this kind for all $0\le q\le\infty$; for $0<q\le2$ the rate is weaker than on the circle. By \eqref{eq:lower} an exponent that is linear in $|E|$ is not possible on an interval if $q>0$.
 
-\emph{Companion papers.} Partial answers for the interval and general real frequencies are in \cite{Iv1,Iv2} and in \cite[item~(vii)]{Iv3}. They concern special classes of pairs $(P,E)$. That the question has a positive answer for these classes is now contained in Theorem~\ref{thm:main}. The rates in these papers are better, however, and are not contained in it. Let $\Lambda$ be the difference between the largest and the smallest frequency of $P$. If $u=\max\{|E|^{1/2},(\Lambda|E|/(n-1))^{1/3}\}\le\frac12$, then one can take $7.2\,u\,(n-1)$ as the exponent \cite[Theorem~A]{Iv1}, and in the regime $\Lambda=o(n)$ the right side of \eqref{eq:lower} is the exact rate \cite[Theorem~B]{Iv1}. If $E$ is a union of $m$ intervals, then the exponent $C(m|E|)^{1/3}n$ is possible, up to a power of $n$ as a factor, and in general $C\max\{|E|^{1/6},(\Lambda|E|^2/n)^{1/12}\}\,n$ \cite[Corollary~1.4, Theorem~1.5]{Iv2}. If $E\subset[\frac25,\frac35]$, then the exponent is linear, $Cn|E|$ \cite{Iv3}. The necessary conditions for counterexamples in \cite[Section~12]{Iv1} and \cite[Theorem~1.7]{Iv2} have lost their purpose, because there are no counterexamples.
+\emph{The rate for all $n$.} The inequality in Corollary~\ref{cor:B} holds for all $n\ge1$ and contains no error term. For such an inequality more than \eqref{eq:lower} is true if $x$ is small: there is an absolute constant $c>0$ such that
+\begin{equation}\label{eq:lowerlog}
+B(x)\ \ge\ \frac c{\log\frac1x}\qquad\Bigl(0<x\le\frac12\Bigr).
+\end{equation}
+So, as a bound for all $n$, the rate in Theorem~\ref{thm:main} is optimal up to the factor $(\log\log\frac1x)^2$. For integer frequencies on the circle this is contained, without proof, in the second concluding remark of \cite{Na95}, which says that for $q=\infty$ the quotient of the two norms stays bounded only if $\mu(E)\le e^{-\mathrm{const}\,n}$. Here is a proof. Let $P(t)=\sum_{k=1}^ne^{2\pi iN^kt}$ with an integer $N$. If $a\in\Z^n\setminus\{0\}$ and $N>2\max_k|a_k|$, then $\sum_ka_kN^k$ is an integer different from $0$, and $\int_I\exp\{2\pi i\sum_ka_kN^kt\}\dd t=0$. Hence, as $N\to\infty$, the joint distribution of the functions $e^{2\pi iN^kt}$, $1\le k\le n$, on $I$ converges to that of independent random variables $\xi_1,\dots,\xi_n$ with the uniform distribution on $\T$. If $|\sum_k\xi_k|\ge\frac n2$, then one of the four sums $\pm\sum_k\re\xi_k$, $\pm\sum_k\operatorname{Im}\xi_k$ is at least $\frac n{2\sqrt2}$. For $s>0$ the mean value of $e^{\pm s\re\xi_k}$ and of $e^{\pm s\operatorname{Im}\xi_k}$ is $\sum_{i\ge0}\frac{(s/2)^{2i}}{(i!)^2}\le e^{s^2/4}$. With $s=\frac1{\sqrt2}$ and Markov's inequality we see that the event $|\sum_k\xi_k|\ge\frac n2$ has probability at most $4e^{-n/8}$. So for large $N$ the set $E_0=\{t\in I:|P(t)|\ge\frac n2\}$ has measure at most $5e^{-n/8}$, while $P(0)=n$. Given $x$, let $n$ be the smallest integer with $5e^{-n/8}\le x$, and let $E\supset E_0$ be a measurable subset of $I$ with $|E|=x$. Then $e^{B(x)n}\ge2$ and $n\le C\log\frac1x$, which gives \eqref{eq:lowerlog}. These sums have only about $8\log\frac5x$ terms. For fixed $x$ and $n\to\infty$ we know no better lower bound than \eqref{eq:lower}; see Section~\ref{sec:open}.
+
+\emph{Companion papers.} Partial answers for the interval and general real frequencies are in \cite{Iv1,Iv2} and in \cite[item~(vii)]{Iv3}. They concern special classes of pairs $(P,E)$. That the question has a positive answer for these classes is now contained in Theorem~\ref{thm:main}. In large parts of these classes the rates in these papers are better, however (powers of $|E|$ in place of powers of logarithms), and these rates are not contained in it. Let $\Lambda$ be the difference between the largest and the smallest frequency of $P$. If $u=\max\{|E|^{1/2},(\Lambda|E|/(n-1))^{1/3}\}\le\frac12$, then one can take $7.2\,u\,(n-1)$ as the exponent \cite[Theorem~A]{Iv1}, and in the regime $\Lambda=o(n)$ the logarithm in \eqref{eq:lower}, with $x=|E|$, is the exact rate \cite[Theorem~B]{Iv1}. If $E$ is a union of $m$ intervals, then the exponent $C(m|E|)^{1/3}n$ is possible, up to a power of $n$ as a factor, and in general $C\max\{|E|^{1/6},(\Lambda|E|^2/n)^{1/12}\}\,n$ \cite[Corollary~1.4, Theorem~1.5]{Iv2}. If $E\subset[\frac25,\frac35]$, then the exponent is linear, $Cn|E|$, with the additional factor $Cn$ \cite{Iv3}. The necessary conditions for counterexamples in \cite[Section~12]{Iv1} and \cite[Theorem~1.7]{Iv2} have lost their purpose, because there are no counterexamples.
 
 As far as we know, Theorems~\ref{thm:main} and~\ref{thm:Lq} are new. We found no earlier result in which $B(x)\to0$ for all measurable sets $E$ and all real frequencies.
 
@@ -134,14 +140,14 @@ The difficulty is that the number $J$ of scales is not bounded; it depends on th
 \[
 |t-s|\ \le\ \frac{HX^2}{M_jw_j}.
 \]
-We need that $\log|P_{j+1}|>\mu-\kappa M_j$ on a set near $s$ whose measure is comparable with $|t-s|$. If $X\le CM_j$, then this follows from a mean value inequality for $\log|P_{j+1}|$, because $P_{j+1}$ has exponential type at most $Q^2w_j$. A higher peak is not changed much by some further filters. It is still present in $P_{j-l}$, where $2^l$ is about $X/M_j$, and $P_{j-l}$ has the much smaller type $Q^{1-l}w_j$. A covering argument completes the proof.
+We need that $\log|P_{j+1}|>\mu-\kappa M_j$ on a set near $s$ whose measure is comparable with $|t-s|$. If $X\le CM_j$, then this follows from a mean value inequality for $\log|P_{j+1}|$, because $P_{j+1}$ has exponential type at most $Q^2w_j$. A higher peak is not changed much by some further filters, if the levels of the coarser sums do not grow too fast, that is, if $\lambda_{j-i}+Cz_{j-i}\le\mu+C(\beta)2^iM_j$ for all $i\ge0$; for most levels $\mu$ this is true at all critical steps. Then the peak is still present in $P_{j-l}$, where $2^l$ is about $X/M_j$, and $P_{j-l}$ has the much smaller type $Q^{1-l}w_j$. A covering argument completes the proof.
 
 \emph{Conclusion.} If $\lambda_0\ge\beta n$, then at some scale $|P_j|>e^\mu$ on a set of measure larger than $\vr$. We follow this set to the finest scale. It loses measure only in the critical steps, of which there are at most $C(\beta)$, and in each of them it keeps a fixed proportion. The level remains positive. So $|P|>1$ on a set of measure at least $x(\beta)$. This is impossible if $|E|<x(\beta)$.
 
 The size $M_j$ of a step has two roles: it determines the decay of the filter, and it bounds the jump $\lambda_j-\lambda_{j+1}$ of the levels, which itself depends on the filter. Therefore we choose the filters recursively, from fine to coarse, by a continuity argument.
 
 \subsection{Organization}
-Section~\ref{sec:tools} contains the tools and the list of all constants. Section~\ref{sec:filters} contains the construction of the filtered sums, Section~\ref{sec:step} the step lemma, Section~\ref{sec:level} the choice of the level, and Section~\ref{sec:path} the way from coarse to fine. In Section~\ref{sec:end} we return to $P$, and Section~\ref{sec:proofs} contains the proofs of the theorems. Section~\ref{sec:open} says what remains open. An \emph{absolute} constant does not depend on anything; the letter $C$ denotes absolute constants that may change from line to line, while $C_0,C_1,\dots$ and $C_*$ are fixed.
+Section~\ref{sec:tools} contains the tools and the list of all constants. Section~\ref{sec:filters} contains the construction of the filtered sums, Section~\ref{sec:step} the step lemma, Section~\ref{sec:level} the choice of the level, and Section~\ref{sec:path} the way from coarse to fine. In Section~\ref{sec:end} we return to $P$, and Section~\ref{sec:proofs} contains the proofs of the theorems and two complements. Section~\ref{sec:open} says what remains open. An \emph{absolute} constant does not depend on anything; the letter $C$ denotes absolute constants that may change from line to line, while $C_0,C_1,\dots$ and $C_*$ are fixed.
 
 \section{Tools}\label{sec:tools}
 
@@ -152,10 +158,10 @@ We fix a constant $A\ge2$ for which \eqref{eq:N} holds for all $n\ge1$. The firs
 \end{equation}
 For the proof let $\bar t=\max\{1,|t|\}$. We use \eqref{eq:N} with $\cJ=[-\bar t,\bar t+1]$ and $G=I\setminus E$. Since $|\cJ|/|G|\le\frac43(2\bar t+1)\le4\bar t$, we get $|P(t)|\le(4A\bar t)^{n-1}\le(4A(1+|t|))^n$.
 
-The second consequence is a bound for the value of a sum at a point near an interval. It contains, up to the constants and the power of $n$, the inequality \eqref{eq:halasz} of Hal\'asz for real frequencies, the inequality of Zhang \cite[Theorem~1.1]{Zh} and the Nikolskii-type inequality $\sup_I|P|\le\frac{\pi n}2(\int_I|P|^2)^{1/2}$ of Erd\'elyi \cite[Theorem~2.3]{Er}. One could quote these results. We include a short proof, which is a dual version of the argument of Zhang \cite[Section~3]{Zh}.
+The second consequence is a bound for the value of a sum at a point near an interval. It contains, up to the constants and the power of $n$, the inequality \eqref{eq:halasz} of Hal\'asz for real frequencies, the inequality of Zhang \cite[Theorem~1.1, formula~(3)]{Zh} for points whose distance from the interval is at most half its length, and the Nikolskii-type inequality $\sup_I|P|\le\frac{\pi n}2(\int_I|P|^2)^{1/2}$ of Erd\'elyi \cite[Theorem~2.3]{Er}. One could quote these results. We include a short proof, which is a dual version of the argument of Zhang \cite[Section~3]{Zh}.
 
 \begin{lemma}\label{lem:ends}
-There is an absolute constant $C_*\ge1$ such that
+There is an absolute constant $C_*\ge4$ such that
 \[
 |f(0)|\ \le\ C_*\,n^{3/2}\,e^{C_*n\sqrt a}\,\Bigl(\int_a^{a+1}|f(y)|^2\dd y\Bigr)^{1/2}
 \]
@@ -725,23 +731,92 @@ with an absolute constant $C$. If $x\le\frac1{20}$, this follows from Theorem~\r
 The factor $2$ is at most $e^{C_q\psi(x)n}$, and \eqref{eq:Lq} follows.
 \end{proof}
 
+We add two complements, which are not used elsewhere in this paper. The first one says that the factor $(\log\log\frac1x)^2$ in Theorem~\ref{thm:main} is not needed if $n$ is not large.
+
+\begin{proposition}\label{prop:small}
+Let $C_8=8C_*^2$ and $c_1=C_8^{-2/3}$. If $0<x\le\frac1{10}$, $1\le n\le c_1x^{-1/3}$, $P\in\cE_n$, and $E\subset I$ is measurable with $|E|\le x$, then
+\begin{equation}\label{eq:small}
+\sup_I|P|\ \le\ \exp\Bigl\{\frac{144\,n}{\log\frac1x}\Bigr\}\ \sup_{I\setminus E}|P| .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We may assume that $\sup_I|P|=1$. Let $m=\sup_{I\setminus E}|P|$ and $y=\log\frac1x$. If $n=1$, then $m=1$. Let $n\ge2$. For an integer $k\ge1$ the function $P^k$ is a sum of at most $N_k=\binom{n+k-1}k$ exponentials with real frequencies. By Corollary~\ref{cor:nik}
+\[
+1=\sup_I|P^k|^2\ \le\ 4C_*^2N_k^3\int_I|P|^{2k}\ \le\ \tfrac12C_8N_k^3\bigl(x+m^{2k}\bigr).
+\]
+If $C_8N_k^3\le\frac1x$, it follows that $m^{-2k}\le C_8N_k^3\le\frac1x$, so $\log\frac1m\le\frac y{2k}$. The numbers $N_k$ increase to $\infty$. Let $k$ be the largest integer with $C_8N_k^3\le\frac1x$. Since $n\ge1$, we have $x\le c_1^3=C_8^{-2}$. Hence $\log C_8\le\frac y2$. Moreover $C_8N_1^3=C_8n^3\le C_8c_1^3x^{-1}\le\frac1x$, so $k\ge1$.
+
+Let $K=k+1$. The number $N_K$ is at most $\bigl(e(1+\frac nK)\bigr)^K$ and at most $\bigl(e(1+\frac Kn)\bigr)^n$. We use the first bound if $K\le n$ and the second one if $K>n$. Since $1+\log(1+v)\le2\sqrt v$ for $v\ge1$, we obtain $\log N_K\le2\sqrt{nK}$ in both cases. By the choice of $k$
+\[
+y\ <\ \log C_8+3\log N_K\ \le\ \frac y2+6\sqrt{nK} .
+\]
+So $2k\ge K>\frac{y^2}{144\,n}$, and $\log\frac1m\le\frac y{2k}<\frac{144\,n}y$.
+\end{proof}
+
+If $n$ is of the order $\log\frac1x$, then the exponent in \eqref{eq:small} is the best possible one, up to a constant: in the proof of \eqref{eq:lowerlog} the number $n$ is about $8\log\frac5x$, and the quotient of the two suprema is at least $2$. If $|E|\le e^{-cn}$ with a fixed $c>0$, then by \eqref{eq:small} this quotient stays bounded as $n\to\infty$; for integer frequencies on the circle this, too, is in the second remark of \cite{Na95}.
+
+For Proposition~\ref{prop:beta} this means the following. If $n\le c_1|E|^{-1/3}$, then the condition $|E|\le e^{-36/\beta}$ is sufficient for the inequality $\sup_I|P|\le e^{4\beta n}\sup_{I\setminus E}|P|$. The condition $|E|\le5e^{-1/(96\beta)}$ is not sufficient if $\beta$ is small. To see this, let $n$ be the integer part of $\frac1{6\beta}$, and take $P$ and $E_0$ from the proof of \eqref{eq:lowerlog}. Then $n\ge\frac1{12\beta}$, so $|E_0|\le5e^{-n/8}\le5e^{-1/(96\beta)}$, while $\sup_I|P|\ge2\sup_{I\setminus E_0}|P|>e^{4\beta n}\sup_{I\setminus E_0}|P|$, because $4\beta n\le\frac23<\log2$. So the condition \eqref{eq:smallE} is optimal up to the factor $(\log\frac e\beta)^2$ in the exponent.
+
+The second complement is a form of Theorem~\ref{thm:Lq} with a constant that does not depend on $q$. For this the norm over $I\setminus E$ has to be normalized, as on the circle.
+
+\begin{proposition}\label{prop:normalized}
+There is an absolute constant $C$ with the following property. Let $n\ge1$, $P\in\cE_n\setminus\{0\}$, $x\in(0,\frac1{10}]$, and let $E\subset I$ be measurable with $|E|\le x$. Let $G=I\setminus E$. Then
+\begin{equation}\label{eq:normalized}
+\Bigl(\int_I|P|^q\Bigr)^{1/q}\ \le\ \exp\Bigl\{\frac{C\,(\log\log\frac1x)^2}{\log\frac1x}\,(n-1)\Bigr\}\ \Bigl(\frac1{|G|}\int_G|P|^q\Bigr)^{1/q}\qquad(0<q<\infty),
+\end{equation}
+and for the geometric means
+\[
+\exp\Bigl(\int_I\log|P|\Bigr)\ \le\ (2eA)^{|E|(n-1)}\,\exp\Bigl(\frac1{|G|}\int_G\log|P|\Bigr) .
+\]
+\end{proposition}
+
+\begin{proof}
+We may assume that $\sup_I|P|=1$. Let $m_q$ be the last factor in \eqref{eq:normalized}, and let $m_0$ be the last factor in the second inequality. If $n=1$, then $|P|=1$, and both sides are equal to $1$. Let $n\ge2$, $a=\log(2eA)$ and $y=\log\frac1x$, and let $\psi$ be as in the proof of Corollary~\ref{cor:B}.
+
+For $s>0$ let $G_s=\{t\in G:|P(t)|\le e^{-s}\}$. By \eqref{eq:N} with $G_s$ in place of $G$ we have $|G_s|\le Ae^{-s/(n-1)}$. Therefore
+\[
+\log\frac1{m_0}=\frac1{|G|}\int_0^\infty|G_s|\dd s\ \le\ \frac1{|G|}\int_0^\infty\min\bigl\{|G|,\,Ae^{-s/(n-1)}\bigr\}\dd s\ =\ (n-1)\Bigl(1+\log\frac A{|G|}\Bigr)\ \le\ a(n-1),
+\]
+because $|G|\ge\frac12$. Since $\log|P|\le0$ on $E$, it follows that
+\[
+\int_I\log|P|\ \le\ |G|\log m_0\ =\ \log m_0+|E|\log\frac1{m_0}\ \le\ \log m_0+a|E|(n-1).
+\]
+This is the inequality for the geometric means. Now let $0<q<\infty$. By Jensen's inequality $m_q\ge m_0\ge e^{-a(n-1)}$. Moreover $m_q\le1$, and
+\[
+\int_I|P|^q\ \le\ |G|m_q^q+|E|\ =\ m_q^q+|E|(1-m_q^q)\ \le\ m_q^q\bigl(1+x(m_q^{-q}-1)\bigr).
+\]
+
+\emph{Case 1: $z=aq(n-1)\le\frac y2$.} Then $m_q^{-q}\le e^z\le x^{-1/2}$, so $x(m_q^{-q}-1)\le xze^z\le z\sqrt x$. The $q$-th root of $1+z\sqrt x\le e^{z\sqrt x}$ is at most $e^{a\sqrt x(n-1)}$, and $\sqrt x\le C\psi(x)$.
+
+\emph{Case 2: $aq(n-1)>\frac y2$.} In Case~2 of the proof of Theorem~\ref{thm:Lq} we have seen that $\sup_I|P|\le e^{C\psi(x)n}x^{-1/q}(\int_G|P|^q)^{1/q}$ with an absolute constant $C$; the assumption of that case was not used for this. So $x\le e^{Cq\psi(x)n}m_q^q$, and
+\[
+\int_I|P|^q\ \le\ |G|m_q^q+x\ \le\ 2\,e^{Cq\psi(x)n}\,m_q^q .
+\]
+Here $\frac1q<\frac{2a(n-1)}y\le C\psi(x)(n-1)$, because $\psi(x)y=(\log y)^2\ge(\log\log10)^2$. So the $q$-th root of the factor $2$ is at most $e^{C\psi(x)(n-1)}$. Finally $n\le2(n-1)$.
+\end{proof}
+
+Since $|G|^{-1/q}\le e^{2x/q}$, the inequality \eqref{eq:normalized} contains Theorem~\ref{thm:Lq}, with $C_q\le C(1+\frac1q)$. For $q=\infty$ the corresponding inequality is Theorem~\ref{thm:main}, with $n-1$ in place of $n$. For the geometric means the exponent is linear in $|E|$, as on the circle.
+
 \section{What remains open}\label{sec:open}
 
 \subsection{The best rate}
-For $0<x<1$ and $n\ge1$ let $\cM_n(x)$ be the supremum of $\sup_I|P|/\sup_{I\setminus E}|P|$ over all $P\in\cE_n\setminus\{0\}$ and all measurable $E\subset I$ with $|E|\le x$, and let $B_\infty(x)=\limsup_{n\to\infty}\frac1n\log\cM_n(x)$. A factor that grows like a power of $n$ has no influence on $B_\infty$. By \eqref{eq:lower} and Theorem~\ref{thm:main}
+For all $n\ge1$ at once and without an error term the best rate is known up to the factor $(\log\log\frac1x)^2$. By \eqref{eq:lowerlog} and Theorem~\ref{thm:main} it lies between $c/\log\frac1x$ and $C(\log\log\frac1x)^2/\log\frac1x$ for $0<x\le\frac1{10}$. We do not know whether this factor is necessary; by Proposition~\ref{prop:small} it can be necessary only for $n>c_1x^{-1/3}$.
+
+For fixed $x$ and $n\to\infty$ much more may be true. For $0<x<1$ and $n\ge1$ let $\cM_n(x)$ be the supremum of $\sup_I|P|/\sup_{I\setminus E}|P|$ over all $P\in\cE_n\setminus\{0\}$ and all measurable $E\subset I$ with $|E|\le x$, and let $B_\infty(x)=\limsup_{n\to\infty}\frac1n\log\cM_n(x)$. A factor that grows like a power of $n$ has no influence on $B_\infty$. By the example after \eqref{eq:lower} and by Theorem~\ref{thm:main}
 \[
 \log\frac{1+\sqrt x}{1-\sqrt x}\ \le\ B_\infty(x)\ \le\ \frac{C(\log\log\frac1x)^2}{\log\frac1x}\qquad\Bigl(0<x\le\frac1{10}\Bigr).
 \]
-The gap is large. We do not know whether $B_\infty(x)=O(\sqrt x)$, and not even whether $B_\infty(x)=O(x^c)$ for some $c>0$. The order $\sqrt x$ is correct if one admits only intervals $E$ \cite{Hal}, and for all measurable $E$ if one admits only sums $P$ for which the spread $\Lambda$ of the frequencies is at most $|E|^{1/2}(n-1)$ \cite[Theorem~A]{Iv1}.
+Here the gap is large. The sums in the proof of \eqref{eq:lowerlog} have only about $8\log\frac5x$ terms and say nothing about $B_\infty$; from below only the bound on the left side is known, which is about $2\sqrt x$. We do not know whether $B_\infty(x)=O(\sqrt x)$, and not even whether $B_\infty(x)=O(x^c)$ for some $c>0$. The order $\sqrt x$ is correct if one admits only intervals $E$ \cite{Hal}, and for all measurable $E$ if one admits only sums $P$ for which the spread $\Lambda$ of the frequencies is at most $|E|^{1/2}(n-1)$ \cite[Theorem~A]{Iv1}.
 
-The upper bound has its form for the following reason. In each critical step the proof guarantees only that the set $Y_j$ keeps the proportion $\vt$ of its measure. Here $\vt$ is a power of $\beta$, and the number of critical steps is bounded only by a multiple of $\beta^{-1}\log\frac e\beta$. If one could bound the number of critical steps by an absolute constant, then the same proof would give $B_\infty(x)=O(x^c)$ for some $c>0$. We did not try to optimize the powers of the logarithms.
+The upper bound has its form for the following reason. In each critical step the proof guarantees only that the set $Y_j$ keeps the proportion $\vt$ of its measure. Here $\vt$ is bounded from below only by a power of $\beta$, and the number of critical steps is bounded only by a multiple of $\beta^{-1}\log\frac e\beta$. If one could bound the number of critical steps by an absolute constant, then the same proof would give $B_\infty(x)=O(x^c)$ for some $c>0$. We did not try to optimize the powers of the logarithms.
 
 \subsection{Sets in the middle of the interval}
 Is there an absolute constant $C$ such that
 \begin{equation}\label{eq:central}
 |f(0)|\ \le\ Cn^C\,e^{C|X|n}\sup_{[-1,1]\setminus X}|f|
 \end{equation}
-for all $n\ge1$, all $f\in\cE_n$ and all measurable $X\subset[-1,1]$ with $|X|\le\frac12$? This is known for real exponents \cite{BE00}, and for sets $X$ that keep away from the ends of $[-1,1]$, for example for $X\subset[-\frac15,\frac15]$ \cite{Iv3}; for intervals $X$ with centre $0$ it was expected by Hal\'asz \cite[p.~260]{Hal}. By Corollary~\ref{cor:B} the inequality holds with $B(\frac12|X|)$ in place of $C|X|$. If \eqref{eq:central} is true for all $X$, then $B_\infty(x)=O(x^{1/3})$. To see this one applies \eqref{eq:central} on an interval of length $2r$ around a maximum point of $|P|$ on $[r,1-r]$, where $r=|E|^{2/3}$, and one passes to the ends of $I$ with Lemma~\ref{lem:ends}; compare \cite[Proposition~1.1]{Iv2}.
+for all $n\ge1$, all $f\in\cE_n$ and all measurable $X\subset[-1,1]$ with $|X|\le\frac12$? This is known for real exponents \cite{BE00}, and for sets $X\subset[-\frac12,\frac12]$; the latter is what the proof of \cite[item~(vii)(b)]{Iv3} gives. (For sets $X$ at a distance $\delta$ from the ends of $[-1,1]$ the same method gives a constant that depends on $\delta$.) For intervals $X$ with centre $0$ it was expected by Hal\'asz \cite[p.~260]{Hal}. By Corollary~\ref{cor:B} the inequality holds with $B(\frac12|X|)$ in place of $C|X|$. If \eqref{eq:central} is true for all $X$, then $B_\infty(x)=O(x^{1/3})$. To see this one applies \eqref{eq:central} on an interval of length $2r$ around a maximum point of $|P|$ on $[r,1-r]$, where $r=|E|^{2/3}$, and one passes to the ends of $I$ with Lemma~\ref{lem:ends}; compare \cite[Proposition~1.1]{Iv2}.
 
 \subsection{Complex exponents}
 Nazarov's theorem \eqref{eq:N} holds for all sums $\sum_{k=1}^nc_ke^{\lambda_kt}$ with complex $\lambda_k$, if the right side is multiplied by $e^{|\cJ|\max_k|\re\lambda_k|}$ \cite{Na93}. The proof in this paper uses real frequencies in the construction of the filters and in Lemma~\ref{lem:mean}. We did not study complex exponents.
@@ -785,7 +860,7 @@ L.~Lorch and D.~Russell, \emph{On some contributions of Hal\'asz to the Tur\'an 
 F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
 
 \bibitem[Na95]{Na95}
-F.~Nazarov, \emph{Complete version of the Turan lemma for trigonometric polynomials on the unit circumference}, preprint (\TeX\ file \texttt{turan2.tex}), 1995, Section~3, remark~(i); Internet Archive capture of 22 March 2023 of the author's preprint directory, \url{https://web.archive.org/web/20230322035409/https://users.math.msu.edu/users/fedja/Preprints/turan2.tex}.
+F.~Nazarov, \emph{Complete version of the Turan lemma for trigonometric polynomials on the unit circumference}, preprint (\TeX\ file \texttt{turan2.tex}), 1995, Section~3, first and second remark; Internet Archive capture of 22 March 2023 of the author's preprint directory, \url{https://web.archive.org/web/20230322035409/https://users.math.msu.edu/users/fedja/Preprints/turan2.tex}.
 
 \bibitem[Na00]{Na00}
 F.~L.~Nazarov, \emph{Complete version of Tur\'an's lemma for trigonometric polynomials on the unit circumference}, in: Complex Analysis, Operators, and Related Topics, Operator Theory: Advances and Applications \textbf{113}, Birkh\"auser, Basel, 2000, 239--246.

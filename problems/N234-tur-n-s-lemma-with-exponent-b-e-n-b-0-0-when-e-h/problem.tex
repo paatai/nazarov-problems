@@ -39,9 +39,11 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes (29 December 2026, 5:56 PM PT): for all real frequencies and all
 measurable $E$ at the same time, and even without the term $o(n)$, there is an absolute function $B$ with $B(x)\to0$ as $x\to0$ such that
 $\sup_I|P|\le e^{B(|E|)n}\sup_{I\setminus E}|P|$ for all $n\ge1$. One can take $B(x)=C(\log\log\frac1x)^2/\log\frac1x$ for $x\le\frac1{10}$. The same holds for the
-$L^q$ norms, $0<q<\infty$. The best order of $B$ remains open; it lies between $2\sqrt x$ and this function. Items (i)--(viii) below contain earlier results
+$L^q$ norms, $0<q<\infty$, with a constant that depends on $q$ (with an absolute constant, if the norm over $I\setminus E$ is normalized). For all $n$ at once, without a term $o(n)$, this rate is
+optimal up to the factor $(\log\log\frac1x)^2$, because $B(x)\ge c/\log\frac1x$ is necessary (Section~\ref{sec:prev}). If a term $o(n)$ is admitted, the best order of $B$ remains open; it
+lies between $2\sqrt x$ and this function. Items (i)--(viii) below contain earlier results
 with better rates for special classes: bounded spread of the frequencies, clusters of frequencies, few intervals, sets in the middle of $I$, sets with small
-neighbourhoods. Two papers on these classes are final; the paper on the general theorem is a draft (paper audit pending) --- see the section \emph{Our progress} below.
+neighbourhoods. The two papers on these classes are final, and so is the paper on the general theorem (paper final, passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -86,13 +88,19 @@ It says nothing about sets $E'$ close to $I$.
 frequencies $k\varepsilon$, $\varepsilon\to0$, approximate every algebraic polynomial of degree $n-1$ uniformly on $I$. For
 $Q(t)=T_{n-1}\bigl(\frac{2t}{1-x}-1\bigr)$ ($T_{n-1}$ the Chebyshev polynomial) and $E=[1-x,1]$ one has
 $\sup_{I\setminus E}|Q|=1$ and $\sup_I|Q|=T_{n-1}\bigl(\frac{1+x}{1-x}\bigr)\approx\frac12e^{2(n-1)\sqrt x}$. This
-suggests that the right order is $B(x)\asymp\sqrt x$ (catalog assessment).
+suggests that the right order is $B(x)\asymp\sqrt x$ (catalog assessment), if a term $o(n)$ is admitted as in the question.
+\item \emph{Lower bound for an inequality without the term $o(n)$.} If $\sup_I|P|\le e^{B(|E|)n}\sup_{I\setminus E}|P|$ for all $n\ge1$, all $P$ and all measurable $E\subset I$, then
+$B(x)\ge c/\log\frac1x$ for $0<x\le\frac12$, with an absolute constant $c>0$. For small $x$ this is much larger than $2\sqrt x$. In essence it is contained, without proof, in the second
+concluding remark of \cite{Naz95}: on the circle and for the sup norm the quotient of the two norms stays bounded only if $\mu(\mathbb T\setminus E)\le e^{-\mathrm{const}\,n}$. For a proof
+take $P(t)=\sum_{k\le n}e^{2\pi iN^kt}$ with a large integer $N$. Then $P(0)=n$, but $|P|\ge\frac n2$ only on a set of measure at most $5e^{-n/8}$, because the terms are almost
+independent. For the smallest $n$ with $5e^{-n/8}\le x$ it follows that $e^{B(x)n}\ge2$ (details: \texttt{paper/small-exceptional-sets}, formula (1.6)). These sums have about $8\log\frac5x$ terms;
+they say nothing about the question itself, in which a term $o(n)$ is admitted.
 \item \emph{Periodic analogue} (openness check): for integer frequencies on the unit circle $\mathbb T$, Nazarov's complete
 Tur\'an lemma \cite{Naz00} gives, for $0\le q\le2$ and $\mu(E)\ge1/3$ ($\mu$ normalized Lebesgue measure),
-$\|p\|_{L^q(\mathbb T)}\le e^{A(n-1)\mu(\mathbb T\setminus E)}\|p\|_{L^q(E)}$. With $q=2$ and the Cauchy--Schwarz bound
+$\|p\|_{L^q(\mathbb T)}\le e^{A(n-1)\mu(\mathbb T\setminus E)}\|p\|_{L^q(E)}$, with the normalized norm $\bigl(\frac1{\mu(E)}\int_E|p|^q\,d\mu\bigr)^{1/q}$ on the right side. With $q=2$ and the Cauchy--Schwarz bound
 $\sup_{\mathbb T}|p|\le\sum_k|c_k|\le\sqrt n\,\|p\|_{L^2(\mathbb T)}$ this gives $\sup_{\mathbb T}|p|\le\sqrt n\,
 e^{A(n-1)\mu(\mathbb T\setminus E)}\sup_E|p|$, i.e.\ the analogue of the problem with $B(x)=Ax$.
-\item \emph{Origin.} Nazarov's 1995 preprint version of \cite{Naz00} ends with remark (i), on the analogue of the theorem
+\item \emph{Origin.} Nazarov's 1995 preprint version of \cite{Naz00} contains, in its concluding section, a remark on the analogue of the theorem
 on $\mathbb T$ for exponential polynomials with real frequencies on an interval $I$, where the norm over $I$ is to be
 controlled by the norm over a subset that is close to the whole of $I$: ``I have no idea how to get the good estimate for
 arbitrary exponential polynomials and sets E close to the whole interval I'' \cite{Naz95} (there $E$ denotes the large
@@ -132,8 +140,9 @@ next section.
 MathOverflow; re-checks of 21~Dec and 29~Dec 2026).
 \item \emph{Most recent confirmation of openness} (general $E$, before the theorem of the next section): the 1995 remark above; the December 2026 check found no proof of the
 expected bound $e^{A(n-1)\sqrt\varepsilon}$ for complex coefficients ($\varepsilon=|E|/|I|$), and the 2026 paper
-\cite{Fri} does not address it. That expected bound is still not proved.
-\item \emph{Best known results now:} $2\sqrt x\,(1+o(1))\le B_{\mathrm{opt}}(x)\le C(\log\log\frac1x)^2/\log\frac1x$ for general $E$ and $x\le\frac1{10}$, by the theorem of the next section; in print
+\cite{Fri} does not address it. For the sup norm, for all $n$ at once and without a further factor this bound is false (sums of about $\log\frac1\varepsilon$ almost independent exponentials,
+see the second lower bound above). With an additional factor $e^{o(n)}$ it is still not proved.
+\item \emph{Best known results now:} $2\sqrt x\,(1+o(1))\le B_{\mathrm{opt}}(x)\le C(\log\log\frac1x)^2/\log\frac1x$ for general $E$ and $x\le\frac1{10}$, by the theorem of the next section (for an inequality without the term $o(n)$ the lower bound is $c/\log\frac1x$); in print
 there is only $B_{\mathrm{opt}}(x)\le\log A+O(x)$ with $A=316$. Better rates in special cases:
 $B(x)=O(\sqrt x)$ when $E$ is an interval \cite{Hal83}, $B(x)=O(x)$ when $E\subset[\frac25,\frac35]$ (item~(vii) of the next section), and a rate $O((m|E|)^{1/3})$ for unions of $m$ intervals (item~(viii) there);
 $B(x)=Ax$ in the periodic setting.
@@ -154,7 +163,7 @@ For every $q\in(0,\infty)$ the same holds with the norms of $L^q(I)$ and $L^q(I\
 \noindent For $|E|>\frac1{10}$ one can use Nazarov's theorem. So there is a nondecreasing function $B:(0,1)\to(0,\infty)$ with $B(0+)=0$ such that
 $\sup_{I\setminus E}|P|\ge e^{-B(|E|)n}\sup_I|P|$ for all $n\ge1$, all $P$ and all measurable $E\subset I$ with $0<|E|<1$. There is no condition on the frequencies, on
 the structure of $E$, or on the relation between $n$, $|E|$ and the spread. The question has the answer yes, and the term $o(n)$ is not needed. The statement for the
-$L^q$ norms gives an estimate of the kind that the closing remark (i) of the 1995 preprint asks for, but with a weaker rate than on the circle; a rate that is linear in $|E|$ is not possible on an interval, by the lower bound in
+$L^q$ norms gives an estimate of the kind that the first concluding remark of the 1995 preprint asks for, but with a weaker rate than on the circle; a rate that is linear in $|E|$ is not possible on an interval, by the lower bound in
 Section~\ref{sec:prev}.
 
 \medskip
@@ -174,10 +183,11 @@ terms, $\sum_jz_j\le2n$, and it is at most $2e^{\lambda_j}$ outside a set of mea
 chosen by a continuity argument such that $M_j=\max\{z_j,\lambda_j-\lambda_{j+1}\}$; hence $\sum_jM_j\le Cn$.
 
 \emph{High level sets persist.} (1)~If $g=\mu-\lambda_j$ is large compared with $z_j$, then $|P_{j+1}|>\exp\{\mu-2e^{-g/2}\}$ at all points where $|P_j|>e^\mu$. No measure is lost, and the number of
-such steps does not matter. (2)~In a critical step, that is, if $\mu-\lambda_j\le\Gamma M_j$ with $\Gamma\approx C\log\frac e\beta$, one has $|\{|P_{j+1}|>e^{\mu-\kappa M_j}\}|\ge\vartheta\,|\{|P_j|>e^\mu\}|$, where $\vartheta$ is a power of
-$\beta$. For the proof, let $|P_j(t)|>e^\mu$. Since $P_j=P_{j+1}*\nu_j$, there is a peak: a point $s$ with $\log|P_{j+1}(s)|=\mu-\kappa M_j+X$, $X>0$, and $|t-s|\le HX^2/(M_jw_j)$. The same peak is present in
+such steps does not matter. (2)~Consider a critical step, that is, $\mu-\lambda_j\le\Gamma M_j$ with $\Gamma\approx C\log\frac e\beta$, and suppose that the coarser levels do not grow too fast:
+$\lambda_{j-i}+Cz_{j-i}\le\mu+2^iDM_j$ for $0\le i\le j$, and $n\le2^jDM_j$, where $D$ is bounded by a power of $1/\beta$. Then $|\{|P_{j+1}|>e^{\mu-\kappa M_j}\}|\ge\vartheta\,|\{|P_j|>e^\mu\}|$, where
+$\vartheta$ is at least a power of $\beta$ (small intervals at the ends of $I$ are neglected here). For the proof, let $|P_j(t)|>e^\mu$. Since $P_j=P_{j+1}*\nu_j$, there is a peak: a point $s$ with $\log|P_{j+1}(s)|=\mu-\kappa M_j+X$, $X>0$, and $|t-s|\le HX^2/(M_jw_j)$. The same peak is present in
 $P_{j-l}$, where $2^l\approx X/M_j$, and $P_{j-l}$ has the much smaller exponential type $Q^{1-l}w_j$. A mean value inequality for $\log|P_{j-l}|$ shows that $\log|P_{j+1}|>\mu-\kappa M_j$ on a set near $s$ whose measure
-is comparable with $|t-s|$. A covering lemma completes the proof. (3)~By averaging over $\mu\in[\frac{\beta n}2,\beta n)$ one finds a level for which at most $C\beta^{-1}\log\frac e\beta$ steps are critical, and for which
+is comparable with $|t-s|$. A covering lemma completes the proof. (3)~By averaging over $\mu\in[\frac{\beta n}2,\beta n)$ one finds a level for which at most $C\beta^{-1}\log\frac e\beta$ steps are critical, for which this growth condition holds at each of them, and for which
 all losses in the level are small compared with the gaps $\mu-\lambda_j$.
 
 \emph{Conclusion.} If $\lambda_0\ge\beta n$, then $|P_j|>e^\mu$ on a set of measure larger than $\varrho$ for some $j$, and by (1)--(3) $|P|>1$ on a set of measure at least $2x(\beta)$. This is a contradiction. So
@@ -194,7 +204,7 @@ products of sinc functions, mean values of $\log|P|$ and covering lemmas are sta
 its proof (level sets that persist at all but a bounded number of scales, and filters whose decay is adapted to the jumps of the levels).
 
 \subsection*{Earlier results with better rates for special classes}
-The following results were obtained before the theorem; they passed their own checks, see the audit records at the end of this section. That one can take some $B$ with $B(0+)=0$ in all these cases is now contained in the theorem. The rates below are better and are not contained in it.
+The following results were obtained before the theorem; they passed their own checks, see the audit records at the end of this section. That one can take some $B$ with $B(0+)=0$ in all these cases is now contained in the theorem. In large parts of these classes the rates below are better, and they are not contained in it.
 \begin{quote}
 For $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ let $\Lambda=\max_k\rho_k-\min_k\rho_k$ be the
 spread of its frequencies, let $x=|E|$, and let $L(x)=\log\frac{1+\sqrt x}{1-\sqrt x}=2\sqrt x\,(1+O(x))$.
@@ -229,8 +239,8 @@ side. Then the theorem is applied to $t_*$ and $G$. (This is Proposition~10.3 of
 $E\subset[0,\delta]$ or $E\subset[1-\delta,1]$ with $0<\delta\le\frac12$, then $\sup_I|P|\le30\,n^2\exp\bigl(6n\sqrt{\delta/(1-\delta)}\,\bigr)\sup_{I\setminus E}|P|$; if
 $E\subset[b,b+\delta]\subset I$ with $0<\delta\le\frac13$, the same holds with $2\delta/(1-\delta)$ under the root.)
 \item[(vii)] \emph{A gap in the middle, and sets $E$ in the middle of $I$.} This concerns two questions. It confirms the expectation of Hal\'asz of
-1983 (``A gap in the middle'' in Section~\ref{sec:prev}), and it answers the question of this sheet (problem~6 of Nazarov's page and the closing
-remark of his preprint of 1995) for some sets $E$, with a linear rate. By $C$ we denote absolute constants.
+1983 (``A gap in the middle'' in Section~\ref{sec:prev}), and it answers the question of this sheet (problem~6 of Nazarov's page and the first
+concluding remark of his preprint of 1995) for some sets $E$, with a linear rate. By $C$ we denote absolute constants.
 
 (a) For every $f(x)=\sum_{j=1}^nb_je^{\lambda_jx}$ with complex $b_j$ and $\lambda_j$, and $0<a\le\frac12$,
 \[
@@ -292,7 +302,7 @@ $B(x)=Cx$; this is known for sets $X\subset[-\frac15,\frac15]$, by (vii).
 \noindent\emph{Open.} The question of the source is answered. What remains open is quantitative.
 \begin{itemize}
 \item \emph{The best order of $B$.} Let $B_\infty(x)$ be the upper limit, as $n\to\infty$, of $\frac1n$ times the logarithm of the largest possible quotient $\sup_I|P|/\sup_{I\setminus E}|P|$ with $|E|\le x$. Then
-$\log\frac{1+\sqrt x}{1-\sqrt x}\le B_\infty(x)\le C(\log\log\frac1x)^2/\log\frac1x$ for $x\le\frac1{10}$. Is $B_\infty(x)=O(\sqrt x)$? It is not even known whether $B_\infty(x)=O(x^c)$ for some $c>0$. The proof allows about $\beta^{-1}\log\frac e\beta$ critical steps, and
+$\log\frac{1+\sqrt x}{1-\sqrt x}\le B_\infty(x)\le C(\log\log\frac1x)^2/\log\frac1x$ for $x\le\frac1{10}$. (For all $n$ at once, without an error term, the rate of the theorem is optimal up to the factor $(\log\log\frac1x)^2$, see Section~\ref{sec:prev}; this factor can be necessary only for $n>c\,x^{-1/3}$, by Proposition~8.2 of the paper.) Is $B_\infty(x)=O(\sqrt x)$? It is not even known whether $B_\infty(x)=O(x^c)$ for some $c>0$. The proof allows about $\beta^{-1}\log\frac e\beta$ critical steps, and
 in each of them the measure of the set may go down by a factor that is a power of $\beta$; this gives the logarithms. For quadratic and Cantor-type sets of frequencies, small fixed $|E|$ and general measurable $E$, a case that was open before, no better rate than that of the theorem is known.
 \item \emph{A linear rate at the centre.} Is $|f(0)|\le Cn^Ce^{C|X|n}\sup_{[-1,1]\setminus X}|f|$ for all $n$-term sums $f$ with real frequencies and all measurable $X\subset[-1,1]$ with $|X|\le\frac12$? By the argument of (viii)(c), with $\rho=|E|^{2/3}$, this would give $B_\infty(x)=O(x^{1/3})$.
 \item \emph{Complex exponents.} The proof of the theorem uses that the frequencies are real. Complex exponents $\lambda_k$, with the additional factor $e^{\max_k|\mathrm{Re}\,\lambda_k|}$, were not studied.
@@ -411,8 +421,8 @@ Audit records: \texttt{targets/small-exceptional-sets/AUDIT.md} (the theorem);\\
 \texttt{targets/halasz-gap-inequality/AUDIT.md} (item (vii));\\
 \texttt{targets/turan-small-sets-3/AUDIT.md} (item (viii)).\\
 Paper on the theorem: Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}
-(\texttt{paper/small-exceptional-sets/main.pdf}, version~1, 15~pp.; draft, paper audit pending). The two papers named next contain earlier results. That the question has a positive answer for their special classes is now a
-consequence of the theorem, but their rates are better and remain of interest.\\
+(\texttt{paper/small-exceptional-sets/main.pdf}, version~1, 18~pp.; paper final, passed two independent paper audits). The two papers named next contain earlier results. That the question has a positive answer for their special classes is now a
+consequence of the theorem, but in large parts of these classes their rates are better and remain of interest.\\
 Paper: Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: partial results on a question of Nazarov}
 (\texttt{paper/turan-small-sets/main.pdf}, version~2.1, 31~pp.; paper final; versions~1 and~2 passed two independent paper audits each; version~2 contains the second pass, item (v); in version~2.1 the results of item (vi) no longer depend on a hypothesis; items (vii) and (viii) are not proved in this paper, and a note in its Section~1.5 refers to (viii)).\\
 Paper on item (viii): Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods}
@@ -429,7 +439,7 @@ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 circumference}, in: Complex Analysis, Operators, and Related Topics (V.~P.~Havin, N.~K.~Nikolski, eds.), Oper.\ Theory
 Adv.\ Appl.\ \textbf{113}, Birkh\"auser, Basel, 2000, 239--246; DOI~10.1007/978-3-0348-8378-8\_20.
 \bibitem{Naz95} F.~L.~Nazarov, preprint version of \cite{Naz00}, dated 1995, from the author's archived preprint page;
-closing remark (i).
+Section~3 (concluding remarks), first and second remark.
 \bibitem{Hal83} G.~Hal\'asz, \emph{On the first and second main theorem in Tur\'an's theory of power sums}, in: Studies in Pure
 Mathematics. To the Memory of Paul Tur\'an (P.~Erd\H{o}s et al., eds.), Birkh\"auser, Basel, 1983, 259--269;
 DOI~10.1007/978-3-0348-5438-2\_24.

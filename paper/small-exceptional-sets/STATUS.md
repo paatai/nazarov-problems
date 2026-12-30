@@ -2,48 +2,101 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/small-exceptional-sets
 
-Status: DRAFT, paper audit pending. The target has passed both checks (hostile audit A and blind reconstruction B, 29 December 2026); problem N234 is solved: yes.
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-- **Title:** *Turán's lemma with a small exceptional set*. Version 1, 29 December 2026, 17:57 PT. 15 pages, 17 references, `amsart`.
-- **Problem:** N234 (Nazarov's page of unsolved problems, problem 6). The answer is yes: Theorem 1.1, Corollary 1.2; L^q form for all 0 < q < ∞: Theorem 1.3.
-- **Target:** `targets/small-exceptional-sets` (record: `AUDIT.md` there).
+*Turán's lemma with a small exceptional set*. Version 1, 29 December 2026, 19:14 PT. Problem N234 (Nazarov's page of unsolved problems, problem 6): the answer is yes. Target: `targets/small-exceptional-sets`.
+
+| | |
+|---|---|
+| Pages | 18 (audited draft: 15), 17 references, `amsart` |
+| `main.tex` | md5 `2f9441abbae39cc1f5b62d834543d801` (audited draft: `b05abce96bbc80cb1209eb3828df458e`) |
+| `main.pdf` | md5 `2bbca02bc260da3f29db22358f0b09a6` (contains a time stamp, changes with every build) |
+| Audit 1 | `AUDIT_paper_1.md`, md5 `212f211d868696afbbc17db527c8ccee`: ACCEPT WITH FIXES (0 fatal, 1 major, 4 minor, 8 cosmetic); programs in `code_audit1/` |
+| Audit 2 | `AUDIT_paper_2.md`, md5 `cb003d657a9ea1768320d829253a6440`: ACCEPT WITH FIXES (0 fatal, 0 major, 9 minor, 7 cosmetic); its programs stayed on the auditor's machine and are described in the report |
+| Changes | `code_audit1/merged_fixes.diff` (audited draft against the final text) |
+
+Both auditors derived every step of all proofs again, independently of each other. No theorem, proof or constant was wrong. Both found, independently, that the text did not say how sharp Theorem 1.1 is (major in report 1, minor in report 2); this is now (1.6).
+
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory: no errors, no warnings, no undefined references, no overfull or underfull boxes. The paper relies on no computation; the folders `code/` and `code_audit1/` are evidence only.
+
+## Main statements
+
+- **Theorem 1.1.** sup_I|P| ≤ exp{C(log log(1/x))²/log(1/x)·n}·sup_{I∖E}|P| for all n ≥ 1, all sums P of n exponentials with real frequencies, all 0 < x ≤ 1/10 and all measurable E ⊂ I with |E| ≤ x.
+- **Corollary 1.2.** One nondecreasing B on (0,1), B(0+) = 0, for all measurable E with 0 < |E| < 1; no term o(n).
+- **(1.6), new in the merge.** Every B as in Corollary 1.2 satisfies B(x) ≥ c/log(1/x) for 0 < x ≤ 1/2. So the rate of Theorem 1.1 is optimal up to (log log(1/x))² for the inequality without an error term. For n → ∞ and fixed x (B_∞) only the lower bound log((1+√x)/(1−√x)) ≥ 2√x is known.
+- **Theorem 1.3.** The same for the L^q norms, 0 < q < ∞, with C_q.
+- **Proposition 7.2.** For |E| ≤ x(β), log(1/x(β)) ≤ Cβ^{−1}log²(e/β): sup_I|P| ≤ 6C_*n^{5/2}e^{3βn}sup_{I∖E}|P|, for all n ≥ 1.
+- **Proposition 8.2, new.** For n ≤ c_1x^{−1/3} the exponent 144n/log(1/x) is enough.
+- **Proposition 8.3, new.** For the normalized norm over I∖E the constant in Theorem 1.3 does not depend on q, with n−1 in place of n; for the geometric means (q = 0) the exponent is linear in |E|.
+- The only quoted theorem is Nazarov's Theorem 1.5 of 1993.
+
+## Fixes of the two paper audits
+
+| Item | Place | What was done |
+|---|---|---|
+| Audit 1 M1 = audit 2 no. 1 (major / minor) | abstract; Section 1.1, last paragraph; Section 1.2, *A lower bound* and new paragraph *The rate for all n*; Section 9.1; [Na95] | second lower bound (1.6) with a complete proof: text of audit 2 (independence of the exponentials, exponential moments) with the frame of audit 1; credit to the second concluding remark of Nazarov 1995; Section 9.1 separates the bound for all n from B_∞. The paragraph stands after (1.5), so that no equation number changes |
+| Audit 1 m1 = audit 2 no. 2 (minor) | Section 1.2, *The circle* | normalized norms, as in the published paper (pp. 239–240, read by auditor 1); q ≤ 2 in the comparison of the rates; q > 2: not for all n without a factor, true with the factor √n (audit 2, O5) |
+| Audit 1 m2 = audit 2 no. 4 (minor) | Section 2.1, before Lemma 2.1 | Zhang's formula (3), points at a distance of at most half the length; text of audit 2 |
+| Audit 1 c1 = audit 2 no. 3 (minor) | Section 1.2, two places | "the logarithm in (1.4)" in place of "the right side" |
+| Audit 2 no. 5 (minor), audit 1 optional 5 | Section 1.2, *Companion papers*; sheet, two places; Section "Older papers" below | "In large parts of these classes the rates … are better" |
+| Audit 2 no. 6 (minor), audit 1 c6 | Section 9.2 | X ⊂ [−1/2, 1/2], constant depending on δ; text of audit 2, checked again in the proof of (vii)(b) on the sheet |
+| Audit 1 m3 = audit 2 C5 | Section 1.3, *The step lemma* | growth condition on the coarser levels |
+| Audit 1 m4 = audit 2 no. 7 (minor) | sheet, outline, items (2), (3) | the same condition |
+| Audit 1 M1 = audit 2 no. 8 (minor) | sheet, header, Section 2, *Open* | second lower bound; the "expected bound" e^{A(n−1)√ε} is false for the sup norm, for all n and without a factor |
+| Audit 1 m1 = audit 2 no. 9 (minor) | sheet, *Periodic analogue* | normalized norm |
+| Audit 1 c2 | Lemma 2.1 | C_* ≥ 4, so that (2.10) follows from the statement |
+| Audit 1 c3 = audit 2 C2 | Section 1.2, *General sets* | Friedland–Yomdin, Yu–Huang |
+| Audit 1 c4 = audit 2 C3 | Section 1.2, *Companion papers* | additional factor Cn |
+| Audit 1 c5 | Section 9.1 | "bounded from below only by a power of β" |
+| Audit 2 C1 | Section 9.1 | "By the example after (1.4)" |
+| Audit 2 C4 | [Na95]; sheet, four places | the remarks of 1995 have no numbers: first, second concluding remark |
+| Audit 1 c7 = audit 2 C6 | `code/check_tools.py`, output | new numbers of the lemmas; program run again |
+| Audit 1 c8 | this file | the archived sources were opened by both auditors |
+| Audit 2 C7 | sheet, header | constant depends on q; absolute for the normalized norm |
+
+**Optional points that were taken** (complete proof, two readings each):
+- Proposition 8.2: proved by both auditors independently, with different proofs (audit 1, optional 1; audit 2, O7). Text of audit 1; it has the larger range of n and an explicit constant.
+- Sharpness of (8.1), text after Proposition 8.2: audit 2, O4; read again and written out by auditor 1.
+- Proposition 8.3: audit 2, O1, Appendix 1; every step derived again by auditor 1 and tested (`code_audit1/normalized_norms.py`).
+- One sentence of the abstract (both reports).
+
+**Not taken:** audit 1, optional 3 and 6; audit 2, O2, O3, O6 (matters of taste, no error); audit 1, optional 4 (lower bound c_q·x^{2/q} for q > 2): it rests on a remark that is stated without proof in the source.
+
+No number of a section, theorem, lemma or equation changed; new numbers: (1.6), Proposition 8.2 with (8.2), Proposition 8.3 with (8.3). Merged by paper auditor 1; every changed place was read again in the compiled PDF.
+
+## Relation to the older papers of the project on this problem
+
+- `paper/turan-small-sets` (version 2.1, final) and `paper/turan-small-sets-2` (final). **Superseded:** the statement that Problem Q is open; as far as the existence of B with B(0+) = 0 is concerned, all positive answers for special classes; the necessary conditions for counterexamples (Section 12 of the first, Theorem 1.7 of the second paper).
+- **Not superseded:** the rates (powers of |E|), which are better in large parts of these classes; the sharp rate for small spread and the lower bound B(x) ≥ log((1+√x)/(1−√x)) (Theorem B); the equivalence with the L² form (Proposition E) and with the central version (Proposition 1.1 of the second paper); the local bound (Theorem 3.1); the vector form of the zero-counting lemma (Theorem 9.2); the lattice inequality with holes; the linear rate for E ⊂ [2/5, 3/5] (sheet, item (vii)).
+- Suggested sentence for both papers: `targets/small-exceptional-sets/INTEGRATION.md`, Section 4. The first paper quotes Nazarov's theorem on the circle with the norms of the preprint of 1995, which are not normalized (formula (1.2)); its Proposition 10.1 is not affected. See CHANGES of the merge.
+
+---
+
+## Record of the draft (29 December 2026, 17:57 PT; `main.tex` md5 `b05abce96bbc80cb1209eb3828df458e`, 15 pages)
+
+### Sources (folder `targets/small-exceptional-sets/`)
 
 | File | md5 |
 |---|---|
-| `main.tex` | b05abce96bbc80cb1209eb3828df458e |
-| `main.pdf` | 4828b443aedf1e15c85131d49089c45b (contains a time stamp, changes with every build) |
-
-| Source | md5 |
-|---|---|
-| `targets/small-exceptional-sets/constructor_A.md` | 5f74b4980ed176cd2f65898b7b61f081 |
-| `targets/small-exceptional-sets/audit_hostile_A.md` | 81676f48bb105e12cd0cbe9e7d920c28 |
-| `targets/small-exceptional-sets/blind_reconstruction_B.md` (level 2) | b27fa7216abdf415fd152d3690773bde |
+| `constructor_A.md` | 5f74b4980ed176cd2f65898b7b61f081 |
+| `audit_hostile_A.md` | 81676f48bb105e12cd0cbe9e7d920c28 |
+| `blind_reconstruction_B.md` (level 2) | b27fa7216abdf415fd152d3690773bde |
 | sheet N234 (before this work) | f04faea43c1953c7dac013d637b8a0ae |
 
-**Build:** three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
-The paper relies on no computation. The folder `code/` contains three small programs with their output (all inequalities between the constants; the choice of the level and Section 6 on artificial sequences; the tools). They are evidence only and are not mentioned in the paper.
+### Origin of every part, and who has checked it
 
-## 1. Main statements
-
-- **Theorem 1.1.** sup_I|P| ≤ exp{C(log log(1/x))²/log(1/x)·n}·sup_{I∖E}|P| for all n ≥ 1, all sums P of n exponentials with real frequencies, all 0 < x ≤ 1/10 and all measurable E ⊂ I with |E| ≤ x. C is absolute.
-- **Corollary 1.2.** One nondecreasing B on (0,1), B(0+) = 0, for all measurable E with 0 < |E| < 1; no term o(n).
-- **Theorem 1.3.** The same for the L^q norms, with C_q.
-- **Proposition 7.2.** For |E| ≤ x(β), log(1/x(β)) ≤ Cβ^{−1}log²(e/β): sup_I|P| ≤ 6C_*n^{5/2}e^{3βn}sup_{I∖E}|P|, for all n ≥ 1.
-- The only quoted theorem is Nazarov's Theorem 1.5 of 1993.
-
-## 2. Origin of every part, and who has checked it
-
-H = hostile audit A; B = blind reconstruction B (own proof); I = the integrator (derived again while writing). The paper itself has been read by I only.
+H = hostile audit A of the target; B = blind reconstruction B (own proof); I = the integrator; A1, A2 = the two paper auditors. A1 and A2 derived every statement of the draft again; they are named only where they add something.
 
 | Paper | Source | Checked by |
 |---|---|---|
+| (1.6) | Nazarov 1995, second concluding remark, without proof; proofs in both paper audits | A1, A2 |
 | (2.1) growth outside I | constructor (0.1) | H, B, I |
 | Lemma 2.1, Corollary 2.2 | auditor's Lemmas H′ and Ni′ (audit, 5.5), joined | auditor, coordinator, I |
 | Lemmas 2.3, 2.4 | constructor, Lemmas 1, 1′; better constants | H, I; B proves a version with circles in place of discs |
 | Kernel φ, (2.6) | integrator; found independently by B (2.2) | B, I |
 | Kernels b_m, b_M, Lemma 2.5 | constructor's Lemma 2(ii), other product, M real | I; B has the same construction with another product |
 | Lemma 2.6 | standard | I |
-| Constants, Section 2.5 | constructor P3, changed; Γ as in B | I; `code/check_constants.py` |
+| Constants, Section 2.5 | constructor P3, changed; Γ as in B | I; `code/check_constants.py`, `code_audit1/constants.py` |
 | Section 3, Lemma 3.1, Remark 3.2 | constructor P4, Lemma 3; the remark from B, Section 9 | H, B (with a floor for M_j in place of the factor b_n), I |
 | Lemma 4.1 (step lemma) | constructor Lemma 4; cases (c), (d) merged | H (original form), B (Lemma B, also merged), I |
 | Lemma 5.1 (level) | constructor Lemma 5, with 2^i in place of e^i | H, B (Lemma C), I |
@@ -52,34 +105,13 @@ H = hostile audit A; B = blind reconstruction B (own proof); I = the integrator 
 | Proposition 8.1 (all n ≥ 1, no error term) | auditor 5.4 (Theorem 1⁺), with the new x(β) | auditor, coordinator for the original rate, I |
 | Rate in Theorem 1.1 | integrator and B (Section 8), independently | B (n → ∞), I (all n) |
 | Theorem 1.3 | B, 7.2; Case 1 (small n) by the integrator | B (with an error term), H (other proof), I |
-| Section 1.2, Section 9 | integrator | I |
+| Proposition 8.2 | both paper audits, two different proofs | A1, A2 |
+| Sharpness of (8.1); Proposition 8.3 | audit 2, O4 and O1 | A2, A1 |
+| Sections 1.2 and 9 | integrator; changes of both paper audits | I, A1, A2 |
 
-## 3. Points that a paper auditor should attack (hardest first)
+What the STATUS of the draft called "read by one reader only" (Proposition 8.1 with the new rate, the case of small n in Theorem 1.3, Sections 1.2 and 9) has now been read by both paper auditors.
 
-1. **Lemma 4.1, Steps 2 and 3:** the choice of l, (4.6), the comparison (4.8) of P_{j+1} with P_{j−l}, the bound |t−s| + 8R ≤ C_βR when R = 2^{−15}X/W, the case l = j (second half of (4.1)), small X (l = −1, X ≥ (3/4)κM only).
-2. **Lemma 4.1, Step 1:** the same number M = M_j in the decay of the filter, in the penalty p_M and in the loss κM. No constant may depend on n, J, P, the centre or ϱ.
-3. **Proposition 8.1** for small n (powers of P), and the choice β = C_7(log y)²/y in the proof of Theorem 1.1. This is the only step to the final form of Theorem 1.1 (all n, no error term, new rate) that one reader alone has seen.
-4. **The rate:** (2.6), and (2.9): every constant except N is bounded by a power of 1/β.
-5. **Section 3.3:** continuity of Δ on [z_j, ∞), existence of the smallest zero, M_j = max{z_j, λ_j − λ_{j+1}}, ΣM_j ≤ C_2n.
-6. **Lemma 5.1:** three exceptional sets of levels, each of measure ≤ βn/16; "poor" indices and the sum over i with the weights 2^{1−i}.
-7. **Proposition 6.1:** the level μ − κΣ_j, (6.1), harmless steps (Γ ≥ 2 log(2/κ) depends on β), the hypotheses of Lemma 4.1 at critical steps, at most N + 1 of them.
-8. **Lemma 3.1(iv):** a bound outside a set of measure 2ϱ gives a bound on all of [0,1], by Nazarov's theorem for z_j terms.
-9. **(3.4)** and the parts of the integrals outside I; the choice of K; Remark 3.2.
-10. **Lemma 2.1:** convolution identities, U∗V_a = δ_0 + g(y)dy with g = 0 on (0,a), Plancherel on the line Re ζ = −α/2, the cancellation of e^{αa/2}, the case a = 0.
-11. **Theorem 1.3:** both cases, uniformity in n and x for fixed q; 1/20 < x ≤ 1/10.
-12. **Section 1.2:** every sentence on the literature and on the companion papers; (1.4) for the L^q norms. **Section 9:** the definition of B_∞ and the two implications stated there without proof (bounded number of critical steps ⇒ power rate; (9.1) ⇒ B_∞(x) = O(x^{1/3})).
+### Notes
 
-## 4. Relation to the older papers of the project on this problem
-
-- `paper/turan-small-sets` (version 2.1, final) and `paper/turan-small-sets-2` (final). **Superseded:** the statement that Problem Q is open; as far as the existence of B with B(0+) = 0 is concerned, all positive answers for special classes (Theorems A, C, D, F, Propositions 10.1–10.3 of the first paper; Corollaries 1.3, 1.4, 1.6 of the second one); the necessary conditions for counterexamples (Section 12 of the first, Theorem 1.7 of the second paper).
-- **Not superseded:** the better rates in these classes (powers of |E|); the sharp rate for small spread and the lower bound B(x) ≥ log((1+√x)/(1−√x)) (Theorem B); the equivalence with the L² form (Proposition E) and with the central version (Proposition 1.1 of the second paper); the local bound (Theorem 3.1); the vector form of the zero-counting lemma (Theorem 9.2); the lattice inequality with holes; the linear rate for E ⊂ [2/5, 3/5] (sheet, item (vii)).
-- Suggested sentence for both papers: `targets/small-exceptional-sets/INTEGRATION.md`, Section 4.
-
-## 5. Notes
-
-- The two quotations from Nazarov's web page and from his preprint of 1995 were taken from the companion papers, where they had been compared with the archived files; the Internet Archive refused access on 29 December 2026.
-- Not opened: the originals of Nazarov 1993 and 2000, Halász 1983, Lorch–Russell 1988, Remez 1936, Turán 1953 (statements from the sheet and from the companion papers, where they were compared with the originals or, for Halász, with pages 259 and 260).
-
-## 6. Pending
-
-- Two paper audits.
+- Sources opened by the two auditors: Nazarov's web page (captures of 2008 and 2010) and his preprint of 1995 (both quotations are verbatim); Nazarov 1993 (TeX source of the English text: Theorem 1.5 with A = 316, Theorem I); Nazarov 2000, pp. 239–240; Halász 1983, pp. 259–260; Lorch–Russell 1988; Borwein–Erdélyi 2000; the arXiv papers. Not opened: Remez 1936, Turán 1953.
+- Section 9.2, the parenthesis on sets at a distance δ from the ends: not proved in the paper; both auditors followed the proof of (vii)(b) on the sheet with N ≈ n/δ.

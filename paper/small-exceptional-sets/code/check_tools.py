@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Numerical sanity checks of the tools (Lemma 2.2, Lemma 2.4, kernels of Section 2.4). Evidence only; the paper does not depend on this program.
+# Numerical sanity checks of the tools (Lemma 2.1, Lemma 2.3, kernels of Section 2.3). Evidence only; the paper does not depend on this program. Run with OMP_NUM_THREADS=1 (about 30 s).
 import numpy as np, math
 rng=np.random.default_rng(7)
 # (1) L1 norm of the trapezoid kernel against (Q+2)/(Q-3)
@@ -16,7 +16,7 @@ mx=-1e9
 for v in np.concatenate([np.linspace(0.1,200,2000),np.logspace(2.3,6,2000)]):
     x=ai*v; lg=np.sum(np.log(np.abs(np.sin(x)/x)+1e-300)); mx=max(mx,lg-(1-math.sqrt(v/(8*math.e))))
 print("max of log|b(v)| - (1-(v/8e)^(1/2)):",round(mx,4),"(must be <=0)")
-# (3) Lemma 2.2 for random sums: |f(0)| <= C* n^{3/2} e^{C* n sqrt a} ||f||_{L2[a,a+1]}; smallest constant needed, by a generalized eigenvalue problem
+# (3) Lemma 2.1 for random sums: |f(0)| <= C* n^{3/2} e^{C* n sqrt a} ||f||_{L2[a,a+1]}; smallest constant needed, by a generalized eigenvalue problem
 worst=0
 for trial in range(300):
     n=int(rng.integers(1,7)); a=float(rng.choice([0,0.01,0.05,0.2,0.5,1.0])); W=float(rng.choice([1,5,30,200]))
@@ -32,8 +32,8 @@ for trial in range(300):
         if m*n**1.5*math.exp(m*n*math.sqrt(a))<val: lo=m
         else: hi=m
     worst=max(worst,hi)
-print("largest constant needed in Lemma 2.2 for the tested sums:",round(worst,3)," (constant of the proof for A=316: %.2f)"%(2*math.sqrt(2*math.log(632)+4)))
-# (4) mean value lemma: S near a peak
+print("largest constant needed in Lemma 2.1 for the tested sums:",round(worst,3)," (constant of the proof for A=316: %.2f)"%(2*math.sqrt(2*math.log(632)+4)))
+# (4) Lemma 2.3: the bounds for the kernel k_R
 def kR(R,v,m=400):
     th=(np.arange(m)+0.5)*np.pi/m
     # k_R(v)=(1/(pi R^2)) int_{disc} P_|y|(v-x) dx dy

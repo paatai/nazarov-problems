@@ -1,0 +1,75 @@
+Curated by Paata Ivanisvili
+
+== constants.py
+inequalities 5194 failures 0
+tightest ratios lhs/rhs:
+  2e^{-Gam/2}<=k                   1.0  at ('2.5', '1e-40')
+  (i) 2 sig C2<=b/16               1.0  at ('2.0', '0.9')
+  (ii) Gam C2/N<=b/16              1.0  at ('4.0', '0.03')
+  (iii) meas                       1.0  at ('2.0', '0.9999999')
+  WR0<=b/8                         1.0  at ('2.5', '0.9999999')
+  Cs sqrt(8r)<=b                   1.0  at ('2.0', '0.9999999')
+  1+k/16<=e^                       1.0  at ('2.0', '1e-40')
+  |v|<=128 case                    1.0  at ('2.0', '0.9999999')
+  theta=1/(16C_beta) a             1.0  at ('2.0', '0.9999999')
+  theta=1/(16C_beta) b             1.0  at ('2.0', '0.9999999')
+  kap/sig<=1/8                     1.0  at ('2.0', '0.9999999')
+  C0/Gam<=1/4                      1.0  at ('316.0', '0.9999999')
+  norm phi<=1+k/16                 1.0  at ('1.0e+9', '1e-40')
+  e^{-k/8}+k/16<=1                 1.0  at ('1.0e+9', '1e-40')
+  (3.4) sum                        0.99234119  at ('1.0e+9', '1e-40')
+  Q-3>=125/k                       0.97657702  at ('2.0', '0.9999999')
+  C0<C1                            0.88537813  at ('1.0e+9', '0.9999999')
+  hR^1/2<=a/80                     0.88388348  at ('2.0', '0.9999999')
+  (iii) sum                        0.84253929  at ('1.0e+9', '0.9999999')
+  vr<R0/4                          0.8  at ('2.0', '0.99')
+  C0>1                             0.72134752  at ('2.0', '0.9999999')
+  128/(8e)>=4                      0.67957046  at ('2.0', '0.9999999')
+  1/(1-8r)<=2                      0.51916417  at ('2.0', '0.9999999')
+  (ii) 2^n||phi||<=4^n (n=1)       0.50001239  at ('2.0', '0.9999999')
+  2*k/32=k/16                      0.50001239  at ('2.0', '0.9999999')
+  case2: 2^14..+8<=C_beta          0.5  at ('2.0', '0.9999999')
+  nazarov 2<=2A                    0.5  at ('2.0', '0.9999999')
+  T: C1+k C2 + log2 <= C3          0.48437178  at ('1.0e+9', '0.9999999')
+  X<=C3 n                          0.47088066  at ('1.0e+9', '0.9999999')
+  C1(2b^2/2^14C3^2)^1/2<=b/80      0.41613643  at ('1.0e+9', '0.75')
+
+== tools.py
+max k_1 = 0.40528602058043806  (claim <=1, 2/pi=0.6366)
+max v^2 k_1(v), v>=2: 0.14269372790899693 (claim <=1)
+int k_1|v|^1/2 ~ 1.013186369680636 (claim <=5; paper bound 3*sqrt2=4.243)
+int_{|v|>8} k_1 ~ 0.03380664662122466 (claim<=1/4)
+Lemma 2.5: max(log|b_M| - bound) = -0.05625 (claim <=0)
+Lemma 2.1: max best-constant/bound (A=2) = 0.19212888075938137 (claim <=1)
+Cor 2.2 (value at the end point): max ratio = 0.06792754764016345
+
+== step_lemma.py
+cases 60000 {'l=-1': 57661, '0<=l<j': 1640, 'l=j': 699} failures {}
+
+== level.py
+sequences 2977 violations 0 path failures 0
+largest measure / (beta n/16) for (i),(ii),(iii): [0.3375, 0, 0.0057]  largest number of critical steps / N: 0.0245
+
+== peak_and_symbol.py
+Lemma 2.4: tests 1135 violations 0  smallest measure/(R/4) = 55.78
+(3.2): failures 0
+
+== second_lower_bound.py
+I_0(s)<=e^{s^2/4}: True
+exponent per term: -0.125
+n=12 Prob(|S|>=n/2)=4.64e-02 <= 4e^{-n/8}=8.93e-01
+n=16 Prob(|S|>=n/2)=1.59e-02 <= 4e^{-n/8}=5.41e-01
+n=20 Prob(|S|>=n/2)=5.42e-03 <= 4e^{-n/8}=3.28e-01
+n=24 Prob(|S|>=n/2)=1.86e-03 <= 4e^{-n/8}=1.99e-01
+c = min log2*log(1/x)/n = 0.025287000732536914
+O4: n=[1/(6 beta)] ok: True  condition is below 1 for beta < 0.006472238901662624
+144/36 = 4.0
+vanishing integer combinations for N=7, |a_k|<=3: 0
+
+== small_n.py
+(i) max log N_K / (2 sqrt(nK)) = (0.6931471747463728, 1000000000, 1000000000)
+tests 346 failures 0  max (l/(2k))/(n/l) = 12.5  (claimed <144)
+
+== normalized_norms.py
+cases 21555 violations {'a': np.int64(0), 'b': np.int64(0), 'c': np.int64(0), 'jensen': np.int64(0)}
+largest log(||P||_q/N_q)/(psi(x)(n-1)) by q (q=0: divided by |E|(n-1)): {0: 1.757, 0.0001: 0.349, 0.01: 0.373, 0.1: 0.349, 0.5: 0.349, 1: 0.349, 2: 0.349, 3: 0.349, 8: 0.349, 40: 0.402}
