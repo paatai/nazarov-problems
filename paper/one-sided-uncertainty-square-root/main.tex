@@ -45,7 +45,7 @@
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 42A38; Secondary 30H10, 42B10}
-\keywords{Uncertainty principle, decay in distribution, Amrein--Berthier theorem, Morgan's theorem, Hardy space, corona theorem, phase plane}
+\keywords{Uncertainty principle, decay in distribution, Morgan's theorem, Hardy space, corona theorem, phase plane}
 
 \begin{abstract}
 Let $f\in L^2(\R)$, $f\ne0$. Let $A(M)$ be the smallest measure of a set outside of which $f$ has norm at most $e^{-M}$ on the half-line $(-\infty,0)$, and let $B(M)$ be the same quantity for the Fourier transform $\hat f$. We prove that $(1+A(M))(1+B(M))\ge c\log^2M$ for all large $M$, with an absolute constant $c>0$. Nothing is assumed about the exceptional sets except their measures. For example, $f=0$ if $|f|$ and $|\hat f|$ are majorized in distribution on $(-\infty,0)$ by $\exp(-e^{\eps t^p})$ and $\exp(-e^{\eps t^q})$ with $\frac1p+\frac1q<2$. The proof is an induction over the corners $(T,S)$ of the quadrants $\{x<T,\ \xi<S\}$ of the phase plane. We show that the part of $f$ on the left of $T$ has almost no frequencies below $S$. One corner is reduced to two earlier ones. So exceptional sets of measure $a$ and $b$ cost about $\sqrt{ab}$ steps, although there are about $ab$ corners. Whether $\log^2M$ can be replaced by $M$, as for conditions on the whole line, remains open.
@@ -94,17 +94,17 @@ There is an absolute constant $c>0$ such that for every $f\in L^2(\R)$, $f\ne0$,
 \end{equation}
 \end{theorem}
 
-In \cite[Theorems~1.1 and~1.2]{OSU} there is $ab$ in place of $\sqrt{ab}$, and $\log M$ in place of $\log^2M$. The number $M(f)$ must depend on $f$, because $f$ and $\hat f$ can both be concentrated far away from $\Rm$.
+In \cite[Theorems~1.1 and~1.2]{OSU} there is $ab$ in place of $\sqrt{ab}$, and $\log M$ in place of $\log^2M$. Since $\sqrt{ab}/(ab)\to0$ for $a,b\to\infty$, \cite[Theorem~1.1]{OSU} is now true with every positive constant in place of the constant $C_*$ there. The number $M(f)$ must depend on $f$, because $f$ and $\hat f$ can both be concentrated far away from $\Rm$.
 
 \begin{corollary}\label{c:V}
-Let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$, and let $p,q>0$. Then $f=0$ in each of the following two cases, for $t\to\infty$:
+Let $f\in L^2(\R)$, let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\Rm$, and let $p,q>0$. Then $f=0$ in each of the following two cases, for $t\to\infty$:
 \begin{enumerate}
 \item[(a)] $\Phi(t)=O(\exp(-e^{\eps t^p}))$ and $\Psi(t)=O(\exp(-e^{\eps t^q}))$ with $\eps>0$ and $\frac1p+\frac1q<2$;
 \item[(b)] $\Phi(t)=O(\exp(-e^{Bt^p}))$ and $\Psi(t)=O(\exp(-e^{B't^q}))$ with $B,B'>0$, $\frac1p+\frac1q=2$ and $B^{1/p}B'^{1/q}>C_*^2$.
 \end{enumerate}
 \end{corollary}
 
-For example, $\exp(-e^{\eps t^p})$ is allowed on both sides if $p>1$, and $\exp(-e^{Bt})$ if $B$ is large. In \cite[Corollary~1.3]{OSU} the condition in (a) is $\frac1p+\frac1q<1$, and (b) is the border case $\frac1p+\frac1q=1$.
+For example, $\exp(-e^{\eps t^p})$ is allowed on both sides if $p>1$, and $\exp(-e^{Bt})$ if $B$ is large. In \cite[Corollary~1.3]{OSU} the condition in (a) is $\frac1p+\frac1q<1$, and (b) is the border case $\frac1p+\frac1q=1$. Both cases there are contained in case (a) here.
 
 The main step is a statement about corners. For $S\in\R$ let $\Pl S$ be the orthogonal projection of $L^2(\R)$ onto the functions whose Fourier transform vanishes a.e.\ on $(S,\infty)$, and let $\Pg S=1-\Pl S$. Let $\ol T$ be the indicator function of $(-\infty,T)$.
 
@@ -145,12 +145,12 @@ A positive answer to (Q1) implies one to (Q2), and this implies one to (Q3). The
 \end{equation}
 The majorants in (Q3) give $A_f(M)=O(M^{1/p})$ and $B_f(M)=O(M^{1/q})$. So the answer to (Q3) would be yes for all $p,q$ with $\frac1p+\frac1q<\theta$. We do not know whether \eqref{eq:power} is true for any $\theta>0$.
 
-The three questions have positive answers if one of the two majorants is a majorant on the whole line \cite[Theorem~2.4]{N93}, \cite[Theorem~C]{SHARP}. They have positive answers if one of the two conditions is replaced by a condition on a tail, for example $\alpha_f(a)$ by $\int_{-\infty}^{-a}|f|^2$ in (Q1), or by a pointwise bound in (Q2) \cite{SOU,OSM}. Every admissible $C$ in (Q1) is at least $4\pi^2$ \cite{SOU}. The model for (Q2) is Morgan's theorem \cite{Mor}; if both functions decay pointwise on $\Rm$, the one-sided form of this theorem is known with its sharp constant \cite[Section~2.3]{N93}, \cite[Theorem~1.6.5]{Dem}, \cite[Theorem~7.2]{BD}. For more on the literature we refer to \cite[Section~1.3]{OSU}.
+The three questions have positive answers if one of the two majorants is a majorant on the whole line \cite[Theorem~2.4]{N93}, \cite[Theorem~C]{SHARP}. They have positive answers if one of the two conditions is replaced by a condition on a tail, for example $\alpha_f(a)$ by $\int_{-\infty}^{-a}|f|^2$ in (Q1), or by a pointwise bound in (Q2) \cite{SOU,OSM}. Every constant $C$ as in (Q1) is at least $4\pi^2$ \cite[Corollary~4(iv)]{SOU}. The model for (Q2) is Morgan's theorem \cite{Mor}; if both functions decay pointwise on $\Rm$, the one-sided form of this theorem is known with its sharp constant \cite[Section~2.3]{N93}, \cite[Theorem~1.6.5]{Dem}, \cite[Theorem~7.2]{BD}. For more on the literature we refer to \cite[Section~1.3]{OSU}.
 
 \subsection{The idea of the proof}\label{ss:idea}
 We call the quadrant $\{x<T,\ \xi<S\}$ of the phase plane the \emph{corner} $(T,S)$. It is \emph{clean} if the two norms in \eqref{eq:clean} are tiny. If $T=-\infty$ or $S=-\infty$, both functions are $0$, and the corner is clean.
 
-\emph{One corner.} Let $T'<T$ and $S'<S$, and suppose that the corners $(T',S)$ and $(T,S')$ are clean. We remove from $f$ the part on the left of $T'$, and then the frequencies below $S'$. The result is $v=\Pg{S'}(f\one_{(T',\infty)})$. Then $\hat v=0$ on $(-\infty,S')$. Since the two corners are clean, $\hat v$ is almost equal to $\hat f$ on $(S',S)$, $v$ is almost equal to $f$ on $(T',T)$, and $v$ is tiny on $(-\infty,T')$. So on the left of $T$ and below $S$ the function $v$ sees only the pieces $E\cap(T',T)$ and $\Sigma\cap(S',S)$ of the exceptional sets. If the product of their measures is small, then the method of \cite[Section~3]{OSU} applies to $v$: Nazarov's one-sided combinations of translates for a continuum of periods, which are glued by the corona theorem. It shows that $(T,S)$ is clean, too, and the level $M$ is divided by a constant.
+\emph{One corner.} Let $T'<T$ and $S'<S$, and suppose that the corners $(T',S)$ and $(T,S')$ are clean. We remove from $f$ the part on the left of $T'$, and then the frequencies below $S'$. The result is $v=\Pg{S'}(f\one_{(T',\infty)})$. Then $\hat v=0$ on $(-\infty,S')$. Since the two corners are clean, $\hat v$ is almost equal to $\hat f$ on $(S',S)$, $v$ is almost equal to $f$ on $(T',T)$, and $v$ is tiny on $(-\infty,T')$. So on the left of $T$ and below $S$ the function $v$ sees only the pieces $E\cap(T',T)$ and $\Sigma\cap(S',S)$ of the exceptional sets. If the product of their measures is small, then the method of \cite[Section~3]{OSU} applies to $v$: Nazarov's one-sided combinations of translates \cite[Section~2.5]{N93}, here for a continuum of periods, which are glued by the corona theorem. It shows that $(T,S)$ is clean, too, and the level $M$ is divided by a constant.
 
 \emph{The grid.} In \cite{OSU} the set $\Sigma$ is not cut. The set $E$ is cut into pieces of measure $c/b$, and there are about $ab$ steps. Here we cut both sets: $E$ at points $T_1<\dots<T_n$ and $\Sigma$ at points $S_1<\dots<S_m$, into pieces of measure at most $a/r$ and $b/r$ with $r=C\sqrt{ab}$. There are $nm$ corners, that is, about $ab$. But the corner $(T_i,S_j)$ needs only $(T_{i-1},S_j)$ and $(T_i,S_{j-1})$, see Figure~\ref{f:grid}. So it is reached after $i+j$ steps, and the level is divided by a constant only $n+m\approx\sqrt{ab}$ times.
 
@@ -322,7 +322,7 @@ and we ask whether $P_-(u\one_{\Rm})$ is small. The first two propositions are P
 There is an absolute constant $C$ with the following property. Let $b>0$, $|\Sigma|\le b$ and $|E|\le\frac1{2400\,b}$, and suppose that \eqref{eq:small} holds. Then $\nm{P_-(u\one_{\Rm})}\le C\eps^{1/4}$.
 \end{proposition}
 
-There is no assumption on the number, the size or the position of the pieces of $E$ and $\Sigma$.
+Apart from the sparseness of $E$ at $0$, there is no assumption on the number, the size or the position of the pieces of $E$ and $\Sigma$.
 
 \begin{proof}
 The statement is trivial for $\eps=1$; so let $\eps<1$.
@@ -415,7 +415,7 @@ By hypothesis $B=e^{4\pi bw}\le\eps^{-4\pi/200}\le\eps^{-0.063}$, and $\frac7{48
 The following lemma is used only in the proof of Theorem~\ref{t:R}. Here the condition on $\hat u$ is much stronger than in \eqref{eq:small}, and there is no set $\Sigma$.
 
 \begin{lemma}\label{l:strip}
-Let $a>0$ and $s\ge0$, let $|E|\le a$, $\nm{u\one_{\Rm\sm E}}\le\eps$ and $\hat u=0$ a.e.\ on $(-\infty,-s)$. Then $\nm{P_-(u\one_{\Rm})}\le4\,e^{12\pi as}\,\eps^{7/16}$.
+Let $a>0$ and $s\ge0$, let $E$ be sparse at $0$, $|E|\le a$, $\nm{u\one_{\Rm\sm E}}\le\eps$ and $\hat u=0$ a.e.\ on $(-\infty,-s)$. Then $\nm{P_-(u\one_{\Rm})}\le4\,e^{12\pi as}\,\eps^{7/16}$.
 \end{lemma}
 
 \begin{proof}
@@ -462,7 +462,7 @@ Let $f\in L^2(\R)$, $\nm f\le1$, let $E,\Sigma\subset\Rm$, $|E|\le a$, $|\Sigma|
 \[
 e(T,S)=\max\bigl(\nm{\Pl S(f\ol T)},\ \nm{\ol T\,\Pl Sf}\bigr),
 \]
-and $e(T,S)=0$ if $T=-\infty$ or $S=-\infty$. By (S2) this number does not change if we exchange $(f,T)$ and $(f^\sharp,S)$.
+and $e(T,S)=0$ if $T=-\infty$ or $S=-\infty$. By (S2) this number does not change if we replace $(f,T,S)$ by $(f^\sharp,S,T)$.
 
 \begin{proposition}[one corner]\label{p:corner}
 There is an absolute constant $C_3\ge1$ with the following property. Let $-\infty\le T'<T\le0$ and $-\infty\le S'<S\le0$, let $T$ be good for $E$, let $S$ be good for $\Sigma$, and suppose that $\delta:=\eps+e(T',S)+e(T,S')\le1$. Suppose also that one of the following conditions holds:
@@ -518,7 +518,7 @@ Let $T_0=-\infty$. Suppose that $T_{i-1}\in\cG\cup\{-\infty\}$, $T_{i-1}<T$, is 
 \[
 Y=\{x\in\cG:\ T_{i-1}<x\le T,\ |E\cap(T_{i-1},x)|\le a_*\}.
 \]
-\emph{Small step:} if $Y\ne\emptyset$, let $T_i=\max Y$, which exists, since $\cG$ is closed. \emph{Dense step:} let $Y=\emptyset$. Then $T_{i-1}>-\infty$, and there are no good points in $(T_{i-1},T_{i-1}+s)$ for some $s>0$. So $T_{i-1}$ is the left end point of a component $I$ of $(-\infty,0]\sm\cG$. As $T$ is good, $I$ lies to the left of $T$. Let $T_i=\sup I\le T$. This point is good, $T_i-T_{i-1}\le16a$, and $|E\cap(T_{i-1},T_i)|>a_*$, because $T_i\notin Y$. The construction stops if $T_n=T$.
+\emph{Small step:} if $Y\ne\emptyset$, let $T_i=\max Y$, which exists, since $\cG$ is closed. \emph{Dense step:} let $Y=\emptyset$. Then $T_{i-1}>-\infty$, because there are good points arbitrarily far on the left and $|E\cap(-\infty,x)|\to0$ for $x\to-\infty$. Since $|E\cap(T_{i-1},x)|\le a_*$ for $x$ close to $T_{i-1}$, there are no good points in $(T_{i-1},T_{i-1}+s)$ for some $s>0$. So $T_{i-1}$ is the left end point of a component $I$ of $(-\infty,0]\sm\cG$. As $T$ is good, $I$ lies to the left of $T$. Let $T_i=\sup I\le T$. This point is good, $T_i-T_{i-1}\le16a$, and $|E\cap(T_{i-1},T_i)|>a_*$, because $T_i\notin Y$. The construction stops if $T_n=T$.
 
 \emph{The number of steps.} If step $i$ is small and $T_i<T$, then $|E\cap(T_{i-1},x)|>a_*$ for all good $x$ with $T_i<x\le T$, in particular for $x=T_{i+1}$. If step $i$ is dense, then $|E\cap(T_{i-1},T_i)|>a_*$. So $|E\cap(T_{i-1},T_{i+1})|>a_*$ for any two consecutive steps. We count disjoint pairs of steps and get $\frac{n-1}2\le\frac a{a_*}$. In particular the construction stops.
 \end{proof}
@@ -532,7 +532,7 @@ Let $T=T_n$, $S=S_m$ and $e_{ij}=e(T_i,S_j)$. We have $e_{ij}=0$ if $i=0$ or $j=
 \[
 \delta_k=\eps+2\max\{e_{ij}:\ i\le n,\ j\le m,\ i+j\le k\},\qquad M_k=\log\frac1{\delta_k}.
 \]
-So $\delta_1=\eps$ and $M_1=M$. Let $i,j\ge1$ and $i+j=k\ge2$. We use Proposition~\ref{p:corner} for $T'=T_{i-1}$, $T=T_i$, $S'=S_{j-1}$, $S=S_j$. The number $\delta$ there is at most $\delta_{k-1}$, because both earlier corners have the index sum $k-1$. If (i) of Lemma~\ref{l:cut} holds for $T_i$ and for $S_j$, then (A) is true, because $a_*b_*=c_5$. If (ii) holds for $T_i$, then (B) is true, and if (ii) holds for $S_j$, then (C) is true, provided that $M_{k-1}\ge3200\,ab$. Hence
+So $\delta_1=\eps$ and $M_1=M$. Let $i,j\ge1$ and $i+j=k\ge2$. We use Proposition~\ref{p:corner} for $T'=T_{i-1}$, $T=T_i$, $S'=S_{j-1}$, $S=S_j$. The number $\delta$ there is at most $\delta_{k-1}$, because both earlier corners have the index sum $k-1$; and $\delta_{k-1}<1$ if $M_{k-1}\ge3200\,ab$. If (i) of Lemma~\ref{l:cut} holds for $T_i$ and for $S_j$, then (A) is true, because $a_*b_*=c_5$. If (ii) holds for $T_i$, then (B) is true, and if (ii) holds for $S_j$, then (C) is true, provided that $M_{k-1}\ge3200\,ab$. Hence
 \[
 \delta_k\le\delta_{k-1}+2C_3\,\delta_{k-1}^{1/32}\le3C_3\,\delta_{k-1}^{1/32}\qquad\text{if }M_{k-1}\ge3200\,ab .
 \]
@@ -646,7 +646,7 @@ and in case (a) $\sqrt{ab}=(s/\eps)^{(1/p+1/q)/2}=o(s)$. So in both cases $C_*\s
 \section{Remarks and open questions}\label{s:rem}
 
 \begin{remark}[the square root is the limit of this method]
-Suppose that we cut $E$ and $\Sigma$ into pieces of measure at most $a_*$ and $b_*$, and that a step costs a constant fraction of $M$ if $a_*b_*\le c$. Then the number of steps is about $\frac a{a_*}+\frac b{b_*}\ge2\sqrt{ab/c}$, and our choice of $a_*$ and $b_*$ is the best one. Smaller pieces do not help either. If $\kappa=a_*b_*$ is small, then the multiplier $q_L$ and the functions $O_L$ in the proof of Proposition~\ref{p:small} cost only a fraction of the order $\sqrt\kappa$ of $M$, for the best period $L$. But there are $2\sqrt{ab/\kappa}$ steps, so the total loss is again $\exp(-C\sqrt{ab})$. A better bound needs a step in which the loss does not grow in proportion to $M$.
+Suppose that we cut $E$ and $\Sigma$ into pieces of measure at most $a_*$ and $b_*$, and that a step costs a constant fraction of $M$ if $a_*b_*\le c$. Then the number of steps is about $\frac a{a_*}+\frac b{b_*}\ge2\sqrt{ab/c}$, and our choice of $a_*$ and $b_*$ is the best one. Smaller pieces do not help either. If $\kappa=a_*b_*$ is small, then the multiplier $q_L$ and the functions $O_L$ in the proof of Proposition~\ref{p:small} cost only a fraction of the order $\sqrt\kappa$ of $M$, for the best period $L$. But there are $2\sqrt{ab/\kappa}$ steps, so already these two losses give the factor $\exp(-C\sqrt{ab})$ again. The other losses, on the vertical line in Step~6 of that proof and in Lemma~\ref{l:transfer}, are a constant fraction of $M$ for every $\kappa$. A better bound needs a step in which the loss does not grow in proportion to $M$.
 \end{remark}
 
 \begin{remark}[examples]\label{r:examples}

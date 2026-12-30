@@ -2,46 +2,56 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/one-sided-uncertainty-square-root/` (problem N130, fourth paper)
 
-Status: DRAFT, paper audit pending
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-**Version 0.9 (draft)**, 30 December 2026, 01:11 PT. "A one-sided uncertainty principle for decay in distribution, II: induction over corners". 13 pages, 14 references, one figure (LaTeX `picture`, no package), `amsart`. Target: `targets/one-sided-distribution-4B/` (record of the checks: `AUDIT.md` there).
+Version 1.0, 30 December 2026, 01:49 PT. "A one-sided uncertainty principle for decay in distribution, II: induction over corners". 13 pages, 14 references, one figure. Target: `targets/one-sided-distribution-4B/`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | e551d4ba2022dc0fb9f46b33a9dea891 |
-| `main.pdf` (contains a time stamp, changes with every build) | c99d71dd16772da36ea9e112976f5cc6 |
+| `main.tex` | d319a3133c2f68697aa36fc901f67b9d |
+| `main.pdf` (contains a time stamp) | fd95ffbdf3a232d681e4a1aa7886230b |
+| `AUDIT_paper_1.md` | dbeabfc0c66c7fb2654698a933b06abf: 0 fatal, 0 major, 2 minor, 5 cosmetic |
+| `AUDIT_paper_2.md` | ac287ec989bfe23b1bbf8c1eb5cf76a6: 0 fatal, 0 major, 1 minor, 3 cosmetic |
+| audited version 0.9 | e551d4ba2022dc0fb9f46b33a9dea891 |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no undefined references, no overfull boxes; auxiliary files removed.
+Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes.
 
-## Relation to `paper/one-sided-uncertainty-distribution` (final, md5 of main.tex 0b00d8ca85c58d2d621a73ab05340cc0)
+## Fixes (exact texts in `REVISIONS.md`)
 
-That paper has log M (Theorem 1.2) and exp(exp(Cab)) (Theorem 1.1); here it is log²M and exp(exp(C√(ab))). The new paper does not use the results of the first one: the tools and the two estimates at a sparse point are proved again, the first one with a different end of the proof. So the new paper can be read alone. The first paper stays correct and stays final.
-
-## Theorems, and where the proofs come from
-
-| Paper | Name on the sheet | Proof taken from | Checks before the paper audit |
+| No. | Audit | Class | Place |
 |---|---|---|---|
-| Theorem 1.4 (clean corners), Section 4 | Theorem C | the blind reader (`blind_reconstruction_B.md`, Sections 1 to 4), with one simplification from the constructor: only the corners (T′,S) and (T,S′) are needed, not (T′,S′) | hostile audit VALID and blind reconstruction PROVED for the claim with A₀ ≥ 2000a, B₀ ≥ 2000b; the form for all A₀, B₀ ≥ 0 by the blind reader, read line by line by the integrator |
-| Theorem 1.2, Section 5 | Theorem B, second form | the blind reader (Section 5, Proposition 8) | both checks |
-| Theorem 1.1 | Theorem B, first form | deduced from Theorem 1.2 | both checks |
-| Corollary 1.3 (a) | Corollary D | constructor, Section 7 | both checks |
-| Corollary 1.3 (b), border case 1/p+1/q = 2 | not on the sheet | optional addition in the hostile audit | **one reader only (auditor = integrator)** |
-| Proposition 3.1 | none | Steps 1 to 4 as in the first paper; Steps 5 and 6 as in Proposition 5 of the constructor (duality, outer function φ of the right half-line), with a vertical line in place of a ray | both checks for each source; the combination is new |
-| Proposition 3.2 | none | first paper, Proposition 4.1 | final paper |
-| Theorem 1.5 (removal, with √(ab)) and Lemma 3.3 | not on the sheet | **new in the integration** | **one reader only (integrator)**, and a small numerical test that looks for errors |
+| 1 | 1-1 | minor | Remark 6.1: counts only two of the losses of a step |
+| 2 | 2-1 (and 1-4) | minor | sentence after Proposition 3.1: E has to be sparse at 0; the text of audit 2 is used |
+| 3 | 1-2 | minor | Section 1.4, "One corner": credit for the combinations of translates |
+| 4 | 1-3 | cosmetic | Corollary 1.3: hypothesis f in L^2 added |
+| 5 | 1-5 | cosmetic | Lemma 3.3: hypothesis "sparse at 0" named in the lemma |
+| 6 | 1-6 | cosmetic | Section 4.3: what is exchanged by (S2) |
+| 7 | 1-7 | cosmetic | keywords: a theorem that the text does not mention |
+| 8 | 2-2 | cosmetic | Section 1.3: "admissible" was not defined; exact place in [SOU] |
+| 9 | 2-3 | cosmetic | proof of Lemma 4.3, dense step: two reasons added |
+| 10 | 2-4 | cosmetic | proof of Theorem 1.4: Proposition 4.2 needs delta <= 1 |
+| 11 | 2, optional 2 | optional | Section 1.2, after Theorem 1.2: relation to the first paper |
+| 12 | 2, optional 1 | optional | Section 1.2, after Corollary 1.3: relation to the first paper |
 
-## Points that a paper auditor should attack
+Audit 1, item 4, and audit 2, item 1, are the same point; the text of audit 2 was taken. Numbers 11 and 12 are optional points of audit 2 with a proof of one line, which both readings support.
 
-1. **Theorem 1.5 and Lemma 3.3** (new): the contour in the half-strip of height 6a, the factor e^{12πas}, no hypothesis on Σ near 0. Is the first norm at (T, 0) really a consequence of the second norm at (T, S), S ≥ −17b?
-2. **Proposition 3.1, Steps 5 and 6:** ‖P₋(uφ)‖ is small although u is not small on ℝ₊; the identity in Theorem 2.4 on the real line; 1/φ is unbounded near ℝ₊ but at most ε^{−1/2} in the left quarter-plane; the point 0 in Lemma 2.3.
-3. **Proposition 4.2, case (A):** the function v = P_{>S′}(f 1_{(T′,∞)}) with sharp cuts in x and ξ; estimate (4.2) with only two earlier corners; T′ = −∞ and S′ = −∞.
-4. **The induction (Section 4.5):** δ_k controls all corners with index sum at most k; the condition M_{k−1} ≥ 3200ab; the order of the constants C₃, C₁, C₂.
-5. **Lemma 4.3** for sets with infinitely many pieces, and with A₀ = 0.
-6. **Proposition 5.1:** the multipliers m_k; the sequences T_k, S_k go to −∞ only like log²M_k.
-7. **Corollary 1.3 (b)**, and Remark 6.3 (wave packet with a low frequency).
-8. The comparison with the literature in Section 1.3; Remarks 6.1 and 6.2 are comments, not theorems.
+**Not applied, all optional.** Remark 6.2 without the number η (audit 1, only one reading supports it). The macro `\cH`, which is not used (audit 2).
 
-## Checks so far
+## Checks
 
-- See `AUDIT.md` of the target. All numerical constants of the paper were recomputed by the integrator.
-- No paper audit yet.
+| Statement | Hostile audit | Blind reconstruction | Both paper audits |
+|---|---|---|---|
+| Theorems 1.1, 1.2, Corollary 1.3 (a) | VALID | PROVED | VALID |
+| Theorem 1.4 | VALID for A₀ ≥ 2000a, B₀ ≥ 2000b, intervals of length 200a, 200b | PROVED for all A₀, B₀ ≥ 0, length 17a, 17b | VALID as printed |
+| Theorem 1.5, Lemma 3.3 | no | no | VALID (before only the integrator) |
+| Corollary 1.3 (b), Remark 6.3 | no | no | VALID (before only the auditor of the target, who is also the integrator) |
+
+The hostile auditor and the integrator are the same reader. The two paper auditors are new readers; the merger is auditor 1. Neither of them could open Nazarov's file of 1993; the quotation and Corollary 2.3 were confirmed from it by auditor 2 of the first paper on 29 December 2026.
+
+`code_audit1/` contains the two programs of audit 1. They were added at the merge; the report still says that they are not kept.
+
+## Older record (version 0.9, 30 December 2026, 01:11 PT)
+
+- **Relation to `paper/one-sided-uncertainty-distribution`** (final): that paper has log M and exp(exp(Cab)); here it is log²M and exp(exp(C√(ab))). The new paper does not use the results of the first one and can be read alone. The first paper stays correct.
+- **Sources of the proofs.** Theorem 1.4, Section 4, and Theorem 1.2, Section 5: `blind_reconstruction_B.md`, with one simplification of the constructor (only two earlier corners are needed). Corollary 1.3 (a): `constructor_B.md`. Proposition 3.1: Steps 1 to 4 as in the first paper, Steps 5 and 6 after Proposition 5 of the constructor. Proposition 3.2: first paper. Theorem 1.5 and Lemma 3.3: new in the integration.
+- The eight points for the paper auditors are answered in Section 3 of audit 1 and Section 2 of audit 2. No objection remains.

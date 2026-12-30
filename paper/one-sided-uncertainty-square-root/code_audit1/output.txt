@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of cut_points.py and lemmas.py (paper audit 1; numpy is needed for the second one)
+Step 4: max of the sum of 1/k over t/2<=k<=t, 0<t<40: (1.5, 2.0)
+Lemma 4.3: 4000 random sets, all conditions true; largest n/(1+2a/a_*) = 0.714
+Lemma 2.2: largest left/right: (a) 0.345, (b) 0.283; Lemma 2.1: 0.663  (400 cases, must be <= 1)
+Lemma 2.3 (a), (b): largest error of the identity 1.4e-04
