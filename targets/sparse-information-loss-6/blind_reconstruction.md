@@ -1,12 +1,12 @@
 Curated by Paata Ivanisvili
 
-# N028, further statements: blind reconstruction (skeleton)
+# N028, further statements: blind reconstruction
 
-Input: blind_inputs/n028_B2B3_blind_statements.md (md5 eceae46b06db55c29976f06804436bf2), blind_inputs/n028_A5A6_blind_statements.md (md5 a57a6034baa4c2b9ab095d2d721641b5). Checked: both md5 sums agree.
+Input: blind_inputs/n028_B2B3_blind_statements.md (md5 eceae46b06db55c29976f06804436bf2), blind_inputs/n028_A5A6_blind_statements.md (md5 a57a6034baa4c2b9ab095d2d721641b5); level 2 for the sixth part: blind_inputs/n028_A6_blind_level2.md (md5 b73a1a2acefa105be33f0a09da5f526a). Checked: the md5 sums agree.
 
 Known and allowed: the four papers paper/sparse-information-loss-different-weights, paper/sparse-loss-one-weight, paper/multilinear-llogl, paper/sparse-information-loss-multilinear, and published literature. Nothing else of the project was read.
 
-## Verdicts (provisional; filled in as the work goes on)
+## Verdicts
 
 | part | claim | verdict | level |
 |---|---|---|---|
@@ -21,9 +21,11 @@ Known and allowed: the four papers paper/sparse-information-loss-different-weigh
 | B3 | Consequences (a), (b), (c) | PROVED, Section 7 | 1 |
 | A5 (fifth part) | Claim 2 flat sigma | PROVED, Section 13 | 1 |
 | A5 | Claim 1 L log L with bad set | PROVED, Sections 9–12 | 1 |
-| A6 (sixth part, n = 3, m = 2) | Claim 1 | NOT DONE (yet) | 1 |
-| A6 | Claim 2 | NOT DONE (yet) | 1 |
-| A6 | Claim 3 | NOT DONE (yet) | 1 |
+| A6, level 2 file | Lemmas 1, 2, 3 and the consequence (3.1)–(3.3) (all n, m) | PROVED, Section 18 | 2 |
+| A6, level 2 file | (3.2) for (n,m) = (3,2) | PROVED with δ = 0.005, computer-assisted: own semidefinite certificates at 1025 nodes, own check in ball arithmetic at and between the nodes, Section 19 | 2 |
+| A6 (sixth part, n = 3, m = 2) | Claim 1 | PROVED (Sections 18, 19, 20.1, 20.2; two ways from (3.3) to the claim: directly with Section 9, or with the fifth part) | 2 |
+| A6 | Claim 2 | PROVED: Claim 1 ⟹ Claim 2 (level 1, Sections 15, 16), Claim 1 (level 2), Section 20.3 | 2 |
+| A6 | Claim 3 | PROVED: Claim 2 ⟹ Claim 3 (level 1, Sections 13(b), 16), Section 20.3 | 2 |
 
 ## Log
 
@@ -357,11 +359,13 @@ Let 𝒮 be finite and ½-thin and 𝔑 = Σ_{R∈𝒮,R⊂Q}1_R. Then |{𝔑 > 
  ‖A_{𝒮,m}‖ ≤ CΣ_a(2^aκ_a)^{1/p}+C min(N_2[w]^{1/(mp+p′)},N_2^{1+1/(m−1+p′)}), (2^aκ_a)^{1/p} ≤ CN_2κ_a^{1/2}, κ_a ≤ C(N_2^p2^{−a})^{2/(2−p)}.
 Put ω = 2/(2mp+p−2). If κ_a ≤ 2^{aω}, then (2^aκ_a)^{1/p} ≤ CN_22^{aω/2}; if κ_a > 2^{aω}, then 1 ≤ CN_2κ_a^{−m} gives (2^aκ_a)^{1/p} ≤ CN_22^{a/p}κ_a^{1/p−m} ≤ CN_22^{a/p−aω(m−1/p)} = CN_22^{aω/2}. Sum over 2^a ≤ [w]: CN_2[w]^{1/(2mp+p−2)}. For the power of the norm (2^aκ_a)^{1/p} ≤ C min(2^{a/p}N_2^{1/(mp)},N_2(N_2^p2^{−a})^{1/(2−p)}); both entries are N_2^{1+1/(2m)} for 2^a = N_2^{p−(2−p)/(2m)}, one increases and one decreases geometrically; the sum is ≤ CN_2^{1+1/(2m)}. This gives (b) for finite thin 𝒮; a finite Λ-Carleson family is a union of C(n,Λ) thin ones, and monotone convergence gives the general case. ∎
 
-**Remarks.** 1. The proof of Claim 1 shows more: the constants K and ε_1 can be taken with K large and ε_1 small, and only the part of 𝔅 over (5/4)I^{…}, 0 < t < cℓ(I), matters. 2. The only place where "t|DF| ≤ ε_1P" is used is Lemma 10. If for some n, m the inequality
+**Remarks.** 1. The proof of Claim 1 shows more: the constants K and ε_1 can be taken with K large and ε_1 small, and only the points of 𝔅 with x in a cube slightly larger than (5/4)I and 0 < t < cℓ(I) matter. 2. The only place where "t|DF| ≤ ε_1P" is used is Lemma 10. If for some n, m the inequality
  ∫∫w|F|^{q−2}(t|A|²−(2−q)t|Ae|²+D(P−tD−(2−q)te·Ae)) dxdt ≥ c∫∫w|F|^{q−2}(t|A|²+PD) dxdt − (small multiples of E_1+E_2) − C (★)
 holds for all f ≥ 0 and slowly varying cut-offs w supported in {|V| ≤ KP}, then Claim 1 holds without the term with 𝔅. For the sixth part (n = 3, m = 2, q = ½) one has to prove such an inequality.
 
-## 14. Sixth part (n = 3, m = 2): working notes, state of the matter
+## 14. Sixth part (n = 3, m = 2): working notes, state of the matter at the end of level 1
+
+(These are the notes of level 1; they are superseded by Part III, Sections 18–20, where Claim 1 is proved.)
 
 (Notes; what is proved is marked.) In Section 12 only the points of 𝔅 (t|DF| > ε_1P, |V| ≤ KP) are not controlled. Two reductions, valid for all n, m:
 (1) *Gap lemma* (proof in Section 15): the part of 𝔅 near cubes E with ⟨f⟩_E^m ≤ τP(x_E,ℓ(E)) is controlled by ∫|T(f)|^{1/m}. So only points where f is doubling at the scales near t, but not flat, remain.
@@ -398,3 +402,102 @@ If J is a gap cube (Lemma 12), the numbers a_J|J| = P_J^q|J| add up to ≤ C∫_
 **Claim 3 from Claim 2.** This is Section 13(b) with m = 2: κ_a ≤ CN_*^{1/2}; 2mp+p−2 = 5p−2, mp+p′ = 2p+p′, m−1+p′ = 1+p′, 2m = 4. The exponents cannot be lowered by MSR Theorem 2(c), which holds for all n ≥ 1, m ≥ 2, p < 2 (and Λ > 1, LL proof of Theorem 4(c)). ∎
 
 So the sixth part is reduced to its Claim 1.
+
+**Correction to the numerical evidence in Section 14 (added later).** With a better adversary (f = clusters on shells R_i = ρ^i whose directions rotate with i, so that h_s(x) is almost constant in s while ∇h_s(x) rotates; plus a free far field V_0) the linear program is NOT feasible with small ν: for 56 functions Φ(u,P,V) of the types above the minimum of 24ν_1+6ν_2 is ≥ 3.7 (ν_1 ≥ 0.15), while νC_2 < 1 with C_2 ≥ 8 (the value near constants) would be needed. So a purely pointwise certificate with functions of (u,P,V) most likely does not exist, and (†) has to be replaced by an inequality in the mean (with higher derivatives, or with another potential). This is the exact point where the reconstruction of Claim 1 of the sixth part stops at level 1.
+
+## 17. Summary
+
+- **First file: every claim and every consequence is PROVED at level 1** (Sections 1–7). Changes: the powers of the logarithms are smaller than claimed (upper bounds with log¹ and log², lower bound with log^{−3/2}); in the definitions of γ_2 and β_∗ one has to assume Λ > 1. Used from DW without new proof: Lemmas 2.1–2.4, 3.4, 5.1, 6.5, the case distinction of Section 5.3 with its estimates (1.4), the tree of Section 5.4 with (N1)–(N3), and Section 6.4 (with the computer-verified fields of DW Lemma 6.3) for Claim 4 of the second part.
+- **Fifth part: Claims 1 and 2 are PROVED at level 1** for all n ≥ 1, m ≥ 2 (Sections 9–13). Main new points: the comparison of all second order quantities with ∫∫|∇h_s|²/h_s (Lemma 8), and positivity in the mean by passing to derivatives of high order (Lemmas 9, 10).
+- **Sixth part: Claims 1, 2, 3 are PROVED at level 2** (Part III, Sections 18–20). At level 1: the contribution of all points except those of 𝔅 (Section 12), the gap lemma (Lemma 12), and Claim 1 ⟹ Claim 2 ⟹ Claim 3 with constants that depend only on p (Section 16). From the level 2 file: the functional with the null forms, the list of the constraints (a)–(e), and the functions for n = 3, m = 2. Own: the proofs of Lemmas 1–3, the certificate for (3.2) and its rigorous check (computer-assisted, Section 19), and the passage from (3.3) to Claim 1 (Section 20; it is short and works for every pair (n,m) for which (3.2) holds with some functions).
+- Not checked: the proofs in the quoted papers. Read: DW and LL completely, MSR Sections 1–5, of sparse-loss-one-weight only the list of its statements (it is not used). Programs (folder n028_more_blind_code): Section 19 is a computer-assisted proof (`poly.py`, `sym.py`, `solve.py`, `search.py`, `check.py`, `constants.py`); the other programs are tests or experiments and are not part of any proof.
+
+---
+
+# Part III. Sixth part, Claim 1, with level 2 information
+
+Input: blind_inputs/n028_A6_blind_level2.md (md5 b73a1a2acefa105be33f0a09da5f526a, checked). Notation of that file: D = DV (in Part II: D_x V), Q = (∂_t²+Δ)U = −∂_tP−div V (in Part II this function was called D), S = −∂_tQ, π = ∇P = ∂_tV, N = mn. Section 18: Lemmas 1–3 and the consequence. Section 19: verification of (3.2). Section 20: Claims 1–3.
+- (level 2, first hour) The form 𝓘_1 was programmed twice (agreement to 1e−13). Non-rigorous minimization over 𝒦: min 𝓘_1/(κ+c|data|²) ≈ 0.0138, at c ≈ 0.964; so (3.2) looks true. An own semidefinite certificate (degree ≤ 4, invariant under the rotations around V, blocks of size ≤ 18, multipliers κ, z, 7−z−κ, their products, κz−½|𝐩|², and 𝓑) gives δ = 0.0218, 0.0136, 0.036, 0.096, 0.17, 0.22, 0.17, 0.10, 0.075, 0.10 for ω = 0.02, 0.1348, 0.3, 0.5, …, 0.9, 0.97, 0.995 (c = (1−ω²)/(1+ω²)), i.e. almost the true minimum. Next step: rigorous version for all c (nodes in ω, interpolation, ball arithmetic).
+* 11:50 (Pacific). The rigorous verification of (3.2) for (n,m) = (3,2) is finished (own symmetric certificate of degree 4 at 1025 nodes, checked with ball arithmetic at and between the nodes; result δ = 0.005). Programs: folder `n028_more_blind_code/`. The text (Section 19) follows.
+
+## 18. Lemmas 1, 2, 3 of the level 2 file and the consequence (level 2, PROVED)
+
+Rules used everywhere (U smooth for t > 0): ∂_tV = π, ∂_tD = ∇π =: H (symmetric), ∂_t div V = div π = tr H, ∂_tπ = ∇τ with τ := ∂_tP, ∂_kD_{ij} symmetric in (i,j,k) (third derivatives of −U), ∂_iD_{ij} = ∂_j div V, Q = −τ−div V.
+
+**Lemma 1.** With
+ X_0 = Φ_V·π−Φ_P div V, X = τΦ_V−Φ_Pπ, Y = −Ψ(F)(V div V−DV),
+ Y_{3,k} = Σα_{ij}(π_kD_{ij}−D_{ik}π_j)+Σ_jα_{kj}(div V π_j−(Dπ)_j)+Σβ_i(−π_kπ_i+D_{ik}τ)+β_k(|π|²−div V τ)
+the identity of Lemma 1 holds, and |sX_0|, |sX|, |sY|, |s²Y_3|, |s²𝒩|, |sQh|, |s²Q²h_2| ≤ C|F|^q for 0 ≤ s ≤ t.
+
+*Proof.* (i) −∂_tΦ = −Φ_Pτ−Φ_V·π = Φ_P(Q+div V)−Φ_V·π = Φ_PQ−X_0.
+(ii) ∂_t(sX_0) = X_0+s∂_tX_0, and
+ ∂_tX_0 = (∂_tΦ_V)·π+Φ_V·∇τ−(∂_tΦ_P)div V−Φ_P div π, div X = ∇τ·Φ_V+τ div(Φ_V)−∇(Φ_P)·π−Φ_P div π. The second derivatives ∇τ, div π cancel. With ∂_tΦ_V = Φ_{PV}τ+Φ_{VV}π, ∂_tΦ_P = Φ_{PP}τ+Φ_{PV}·π, div(Φ_V) = Φ_{PV}·π+Φ_{VV}:D, ∇(Φ_P)·π = Φ_{PP}|π|²+Φ_{PV}·Dπ we get
+ ∂_tX_0−div X = Φ_{PP}(|π|²−τ div V)+Φ_{VV}:(π⊗π−τD)+Φ_{PV}·(Dπ−div V π)
+(the two terms ±τΦ_{PV}·π cancel). (iii) div(V div V−DV) = (div V)²+V·∇div V−|D|²−V_j∂_iD_{ij} = (div V)²−|D|², so div Y = −Ψ((div V)²−|D|²)−∇(Ψ(F))·(V div V−DV).
+(iv) ∂_t(−sQh) = −Qh+sSh−sQ∂_th = −h(Q−sS)−sQ∂_th, ∂_t(s²Q²h_2) = 2sQ²h_2−2s²QSh_2+s²Q²∂_th_2.
+(v) ∂_t(s²𝒩) = 2s𝒩+s²∂_t𝒩, and it remains to see ∂_t𝒩−div Y_3 = 𝒯. The terms of both sides in which α or β is differentiated give exactly (2.1). In the others the coefficients of α_{ij} (symmetrized in i,j) and of β_i must cancel. For α: ∂_tN_{ij} = tr H D_{ij}+div V H_{ij}−(DH+HD)_{ij}, and
+ ∂_k(π_kD_{ij}−D_{ik}π_j)+∂_i(div V π_j−(Dπ)_j) = [tr H D_{ij}+π_k∂_kD_{ij}−∂_i(div V)π_j−D_{ik}H_{kj}]+[∂_i(div V)π_j+div V H_{ij}−π_k∂_iD_{jk}−D_{jk}H_{ik}] = ∂_tN_{ij} (after symmetrization), since ∂_kD_{ij} = ∂_iD_{jk}.
+For β: ∂_tL_i = (Hπ)_i+(D∇τ)_i−tr H π_i−div V∂_iτ, and
+ ∂_k(−π_kπ_i+D_{ik}τ)+∂_i(|π|²−div V τ) = −tr H π_i−(Hπ)_i+∂_i(div V)τ+(D∇τ)_i+2(Hπ)_i−∂_i(div V)τ−div V∂_iτ = ∂_tL_i.
+Adding (i)–(v), with ∂_ts = 1: −∂_tΦ+∂_t(sX_0)−div(sX) = Φ_PQ+s{Φ_{PP}…}, and the other terms are as in (2.2).
+*Sizes.* By Lemma 2 below (𝒦 bounded) t|DF| ≤ CP ≤ C|F|, tQ ≤ CP; each of the fields is a sum of terms s^j·(homogeneous function of degree q−j)·(product of j first derivatives of F), j = 1 or 2, and functions of the form |F|^dχ(P/|F|), χ a polynomial, are ≤ C|F|^d. The same count gives |Y_3| ≤ C|F|^{q−2}|DF|². ∎
+*Test.* `test_lemma1.py` compares both sides for a random polynomial U(x,t), n = 3, with 100 digits and difference quotients, for the functions of the table and for random polynomials χ: difference < 10^{−42}.
+
+**Lemma 2.** *Proof.* f ≥ 0 bounded, compact support, f ≠ 0; all differentiations under the integral are allowed for t > 0. *Kernel form.* Let w = Σ_i(x−y_i), A = |w|²−Σ|x−y_i|², and let ⟨g⟩ be the average of g(y) with the density Πf(y_i)ρ^{−N−1}. As P = (N−1)t∫Πfρ^{−N−1}, V = (N−1)∫Πfρ^{−N−1}w, ∇ρ² = 2w:
+ T = 1−(N+1)⟨t²/ρ²⟩, 𝐩 = −(N+1)t⟨w/ρ²⟩, 𝐃 = m Id−(N+1)⟨w⊗w/ρ²⟩, κ = −T−tr 𝐃 = (N+1)⟨A/ρ²⟩, 𝐒 = (N+1)(N+3)⟨t²A/ρ⁴⟩
+(the last one from Q = (N+1)(N−1)∫Πfρ^{−N−3}A, A independent of t). So z = (N+1)⟨t²/ρ²⟩ > 0 and 𝓑 = (N+1)⟨ρ^{−2}(t,−w)⊗(t,−w)⟩ ⪰ 0: (c). By Cauchy–Schwarz A ≤ (m−1)Σ|x−y_i|² = (m−1)(ρ²−t²), so κ ≤ (m−1)(N+1−z) = (m−1)(N+T): (b), since q/(1−q) = 1/(m−1). Also, by Jensen for r ↦ r−r²,
+ 𝐒 ≤ (m−1)(N+1)(N+3)⟨(t²/ρ²)(1−t²/ρ²)⟩ ≤ (m−1)(N+3)(z−z²/(N+1)) ≤ (m−1)z(N+3−z): (e), upper part.
+*Heat form.* Let G_r be the heat kernel, h = G_r∗f. From ρ^{1−N} = c∫_0^∞r^{−(N+1)/2}e^{−ρ²/4r}dr: U = C∫_0^∞E h^mdr, E = r^{−1/2}e^{−t²/4r}. As ∂_t²E = ∂_rE, ∂_rh = Δh, and E h^m → 0 for r → 0 and r → ∞, integration by parts gives Q = (∂_t²+Δ)U = Cm(m−1)∫E h^{m−2}|∇h|²dr ≥ 0. With the average ⟨·⟩_h with the density r^{−3/2}e^{−t²/4r}h^m (so P = ½Ct∫…):
+ z = ⟨t²/2r⟩_h, 𝐩 = mt⟨∇h/h⟩_h, κ = m(m−1)⟨2r|∇h|²/h²⟩_h ≥ 0, 𝐒 = m(m−1)t²⟨|∇h|²/h²⟩_h.
+Cauchy–Schwarz: κz ≥ m(m−1)t²⟨|∇h|/h⟩_h² ≥ ((m−1)/m)|𝐩|²: (d); 𝐒 ≥ m(m−1)t²|⟨∇h/h⟩_h|² = ((m−1)/m)|𝐩|²: (e), lower part. ∎ (𝒦 is bounded: tr 𝓑 = N+1+κ, κ ≤ (m−1)(N+T), T < 1, so 0 ⪯ 𝓑 and |𝓑| ≤ tr 𝓑 ≤ m(N+1); in particular t|DF| ≤ CP, tQ ≤ CP, t²S ≤ CP.)
+
+**Lemma 3.** *Proof.* For the new data z_λ = 1−λ+λz > 0, κ_λ = λκ ≥ 0, 𝓑_λ = (1−λ)diag(1,m Id)+λ𝓑 ⪰ 0, and N+λT−λκ/(m−1) = (1−λ)N+λ(N+T−κ/(m−1)) ≥ 0. (d): κ_λz_λ ≥ λκ·λz ≥ (1−q)|λ𝐩|². (e): the lower part is homogeneous. Upper part: G(z) = z(N+3−z) is concave, G(1) = N+2 > 0, and G(z) ≥ 0 because 0 < z ≤ N+1 by (a), (b); so G(z_λ) ≥ (1−λ)G(1)+λG(z) ≥ λG(z) ≥ λ²G(z), and λ²𝐒 ≤ (m−1)λ²G(z) ≤ (m−1)G(z_λ). ∎
+
+**Consequence.** In (2.2)·t/(P|F|^{q−1}) with s = λt, a term with a function of degree q−j and j factors out of τ = TP/t, π = 𝐩P/t, D = 𝐃P/t, Q = κP/t gets the factor (P/|F|)^{j−1}(s/t)^{j−1}, the term shS gets λ, and s²QSh_2 gets λ²c. So 𝓘_λ = (y−η)κ+λη𝐒+λc q_2−2λ²cη_2κ𝐒+λ²c²q_3 with a quadratic form q_2 and a cubic form q_3 in (T,𝐃,𝐩), and the second formula of (3.1) follows by counting the powers of λ. By Lemma 3 and (3.2), λ𝓘_λ = 𝓘_1(λT,λ𝐃,λ𝐩,λ²𝐒) ≥ δ(λκ+cλ²(T²+|𝐃|²+|𝐩|²)); division by λ, then multiplication by P|F|^{q−1}/t gives I_s ≥ δ(|F|^{q−1}Q+s|F|^{q−2}(τ²+|D|²+|π|²)), that is (3.3) (with δ/2 if ∇P = ∂_tV is counted twice in |DF|²). The points V = 0 and s = 0 follow by continuity, as stated in the file. ∎
+
+## 19. The inequality (3.2) for (n,m) = (3,2): PROVED (level 2, own certificate, ball arithmetic), with δ = 0.005
+
+**19.1. Notation.** N = 6, q = ½, V/|V| = e_1, x = (T,𝐩,D_11,D_12,D_13,D_22,D_23,D_33) ∈ ℝ^{10} (D_{ij} = entries of 𝐃), nrm = T²+|𝐩|²+|𝐃|² ≥ |x|², κ = −T−tr 𝐃, z = 1−T, w := 6+T−κ = 7−z−κ. On 𝒦: κ ≥ 0, z > 0, w ≥ 0, 𝓑 ⪰ 0, q_4 := κz−½|𝐩|² ≥ 0. Parameter ω ∈ [0,1]: c = (1−ω²)/(1+ω²), |V|/|F| = 2ω/(1+ω²). By (2.2) and η = cη_1,
+ 𝓘_1/c = ((y−η)/c)κ+E_ω(x)+(𝐒−½|𝐩|²)(η_1−2η_2κ), (19.1)
+where E_ω is the rest with 𝐒 replaced by ½|𝐩|²; it is a polynomial with monomials of degree 2 and 3 only, and its coefficients are rational functions of ω without poles.
+
+**19.2. The variable 𝐒.** Interval arithmetic (`constants.py`, 20000 subintervals): η_1 > 7.86, η_2 > 0.562, 14η_2−η_1 < 0.0113 on [0,1]. *On 𝒦: (𝐒−½|𝐩|²)(η_1−2η_2κ) ≥ −2·10^{−4}κ.* Proof: 𝐒 ≥ ½|𝐩|². If the second factor is negative, then 2η_2κ > η_1 > 14η_2−0.0113, so κ > 7−0.0101, z ≤ 7−κ < 0.0101 and 0 ≤ 𝐒−½|𝐩|² ≤ z(9−z) < 0.091; as κ < 7, the second factor is ≥ η_1−14η_2 > −0.0113; the product is > −0.00103 > −2·10^{−4}κ.
+
+**19.3. Certificates at nodes.** Let δ_0 = 0.005, δ_1 = 0.0085, ω_j = j/1024, 0 ≤ j ≤ 1024. For each j a semidefinite program (`search.py`; about one minute for all) gives a number ℓ_j and positive definite matrices with
+ ℓ_jκ+E_{ω_j}−δ_1nrm = C_j(x)+ρ_j(x), C_j = Σ_g g·σ_g+Σ_{g'}g'·⟨𝓑,Σ_{g'}⟩+(constants ≥ 0)·{q_4z, q_4κ, q_4w, κzw}, (19.2)
+g ∈ {1, κ, z, w, κz, κw, zw, q_4}, g' ∈ {1, κ, z, w}; σ_g are sums of squares of polynomials of degree ≤ 1 (for g = 1: of degree 1 and 2), Σ_{g'} = Σv⊗v with vectors v ∈ ℝ⁴ of polynomials of degree ≤ 1 in x. All are invariant under the rotations and reflections that fix e_1; in the corresponding bases (T, p_1, D_11, ½(D_22+D_33); p_2+ip_3, D_12+iD_13; ½(D_22−D_33)+iD_23 and products) the Gram matrices split into 46 blocks of size ≤ 15 (`sym.py`, exact rational coefficients). For g = 1 only those products of degree 2 are used that contain a factor T, κ or 𝐩 (this is necessary for positive definite solutions). Every such C_j is ≥ 0 on 𝒦.
+
+**19.4. The rigorous check** (`check.py`, python-flint, balls of 128 bits; the entries of the certificates are floating point numbers, i.e. exact dyadic numbers; the coefficients of E_ω, κ, nrm and of the products are exact rational functions of ω):
+(a) all blocks for all 1025 nodes are positive definite (LDLᵀ in balls), the constants are ≥ 0;
+(b) the coefficients of ρ_j are enclosed. The constant term of ρ_j is 0 and its linear part is exactly r_jκ (`constants.py`: the matrix rows for T, D_11, D_22, D_33 agree, and the rows for 1, p_i, D_12, D_13, D_23 are 0);
+(c) for ω ∈ [ω_j,ω_{j+1}] let ℓ, C, r be the linear interpolations (C is again ≥ 0 on 𝒦, because convex combinations of positive matrices are positive). Then ℓκ+E_ω−δ_1nrm = C+rκ+ρ, and a coefficient of ρ (degree ≥ 2) is at most max(|ρ_j|,|ρ_{j+1}|)+(h²/8)sup|∂_ω²E_ω|, h = 1/1024, where the supremum over the interval is enclosed with power series in ω over the ball [ω_j,ω_{j+1}];
+(d) on 𝒦 |x| ≤ X := 14+√13, because T²+2|𝐩|²+|𝐃|² = |diag(1,2,2,2)−𝓑|² and |𝓑| ≤ tr 𝓑 = 7+κ < 14. So |ρ(x)| ≤ (‖ρ^{(2)}‖+X‖ρ^{(3)}‖+X²‖ρ^{(4)}‖)|x|² (ℓ²-norms of the coefficients of degree 2, 3, 4). *Output: the bracket is ≤ 0.00053 for all 1024 intervals; allowed is δ_1−δ_0 = 0.0035;*
+(e) G(ω) := y−η−δ_0−(ℓ(ω)+|r_j|+|r_{j+1}|+2·10^{−4})c satisfies G > 0 on every interval (values at the end points minus (h²/8)sup|G″|). *Output: G > 0.00056 for all intervals.*
+
+**19.5. Conclusion.** For ω ∈ [0,1), (T,𝐃,𝐩,𝐒) ∈ 𝒦, by (19.1), 19.2, (c), (d), (e)
+ 𝓘_1/c−(δ_0/c)κ−δ_0nrm ≥ [(y−η−δ_0)/c−ℓ−|r|−2·10^{−4}]κ+C+((δ_1−δ_0)|x|²−|ρ(x)|) ≥ 0,
+that is 𝓘_1 ≥ 0.005(κ+c(T²+|𝐃|²+|𝐩|²)) for all c ∈ (0,1) and (by rotation) all directions of V. So **(3.2) holds for (n,m) = (3,2)**. ∎
+*Remarks.* The non-rigorous minimum of the quotient is about 0.0138 (at c ≈ 0.964), so δ cannot be much larger for these functions. *Tests of the programs:* `form.py` (direct definition of 𝓘_1) and `poly.py` agree; `test_scaling.py`: 𝓘_1 equals t·I_t/(P|F|^{q−1}) for an explicit U, where I_t is computed in `test_lemma1.py` from (2.2) and agrees with the divergence form of Lemma 1; `test_certificate.py`: at random points of 𝒦 (19.2) holds with the blocks evaluated directly (relative error 10^{−10}); `test_series.py`: ∂_ω²E_ω against difference quotients. `test_exact.py`: at the nodes j = 0, 136, 512, 1000, 1024 the residual and the LDLᵀ pivots are recomputed in exact rational arithmetic (all blocks positive definite, residual norms < 10^{−10}, linear part a multiple of κ). The whole computation was repeated from a clean copy of the folder with the same result.
+
+## 20. Sixth part: Claims 1, 2, 3 (PROVED, level 2, computer-assisted through Section 19)
+
+**20.1. The energy inequality.** *Let n, m be such that functions as in Section 1 of the level 2 file with (3.2) exist (for (n,m) = (3,2) this is Section 19). Then for every cube I and every bounded f ≥ 0, f ≢ 0, f = 0 off I^**
+ ∫_{I^∘}∫_0^{ℓ(I)}(|F|^{q−1}Q+t|F|^{q−2}|DF|²)dtdx ≤ C(∫_{I^*}|T(f)|^qdx+∫_{I^*}f dx). (20.1)
+*Proof.* Both sides scale in the same way under dilations and f → λf (F(λf) = λ^mF(f), T(λf) = λ^mT(f), mq = 1); so let ℓ(I) = 1, ∫f = 1. Take ζ ∈ C_c^∞((7/4)I), 0 ≤ ζ ≤ 1, ζ = 1 on I^∘ = (3/2)I, η ∈ C^∞, η = 1 for t ≤ 1, η = 0 for t ≥ 2, ϖ = ζ²η. P > 0 for t > 0, so F ≠ 0, and all functions of F are smooth. Let 0 < ε < 1, s = t−ε, and write Lemma 1 as I_s = −∂_t(Φ(F))+∂_t𝒜+div ℬ, 𝒜 = s(X_0−Qh)+s²Q²h_2+s²𝒩, ℬ = s(Y−X)−s²Y_3. We multiply by ϖ and integrate over ℝⁿ×(ε,∞). At t = ε: s = 0, so 𝒜 = 0, and ϖ = ζ². Hence
+ ∫_ε^∞∫ϖI_{t−ε}dxdt = ∫ζ²Φ(F(x,ε))dx+∫_ε^∞∫(Φ(F)∂_tη ζ²−𝒜∂_tϖ−ℬ·∇ϖ)dxdt. (20.2)
+|Φ(F)|, |𝒜|, |ℬ| ≤ C|F|^q (sizes in Lemma 1, 0 ≤ s ≤ t), and the derivatives of ϖ are bounded and live in (7/4)I×(0,2). By (9.4) (∫_{2I}|F(x,t)|^qdx ≤ C(1+log(1/t)), 0 < t ≤ 1) and |F|^q ≤ C(∫f)t^{−n} ≤ C for 1 ≤ t ≤ 2, the last integral in (20.2) is ≤ C = C∫f, uniformly in ε. For the first one: F(x,ε) → F(x,0) = (cf^m,(d−1)mT(f)) for a.e. x, and F(·,ε) is bounded in L² (Section 9.5), so |F(·,ε)|^q is uniformly integrable on 2I and
+ lim_{ε→0}∫ζ²|F(x,ε)|^qdx = ∫ζ²|F(x,0)|^qdx ≤ C∫_{I^*}(f+|T(f)|^q)dx.
+By (3.3) the left side of (20.2) is ≥ δ∫_ε^∞∫ϖ(|F|^{q−1}Q+(t−ε)|F|^{q−2}|DF|²)dxdt, and this increases for ε ↓ 0 to δ∫∫ϖ(|F|^{q−1}Q+t|F|^{q−2}|DF|²) (monotone convergence). ∎
+
+**20.2. From (20.1) to L log L (direct; only Section 9 is used, not Sections 10–12).** *For every (n,m) for which (3.2) holds with some functions of this form: ∫_If log(e+f/⟨f⟩_{I^*})dx ≤ C(∫_{I^*}|T(f)|^{1/m}dx+∫_{I^*}f dx), C = C(n,m); for (n,m) = (3,2) this is Claim 1.*
+*Proof.* ℓ(I) = 1, ∫f = 1, f ≢ 0. Now ∇, Δ, div are taken in the n+1 variables (x,t), F = −∇U, A = DF is the full symmetric matrix −D²U (|A|² ≤ 2|DF|²), so div F = −Q, ΔF = −∇Q, 0 ≤ Q ≤ √(n+1)|A|. Let u be the Poisson extension of f, ϖ = ζ²η the cut-off of 9.4 with t_0 = 1/8 (support in (5/4)I×(0,¼)), E_0 = ∫∫tϖ|∇u|²/u and 𝖤 = ∫∫ϖ(|F|^{q−1}Q+t|F|^{q−2}|A|²); by (20.1) 𝖤 ≤ C(∫_{I^*}|T(f)|^q+1). Put 𝖲 = u log(u/|F|^q). By (9.3) u ≤ C|F|^q, so |𝖲| ≤ C|F|^q; by t|∇u| ≤ Cu, t|A| ≤ CP ≤ C|F| also t|∇𝖲| ≤ C|F|^q, and 𝖲(·,t) → 𝖲(·,0), |𝖲(x,0)| ≤ C|F(x,0)|^q, t∂_t𝖲 → 0 a.e. (at points with F(x,0) = 0 because of these bounds). So (9.6) gives
+ ∫∫tϖΔ𝖲 dxdt ≤ C∫_{I^*}(f+|T(f)|^q)dx+C. (20.3)
+Since Δu = 0, ∇|F| = Ae with e = F/|F|, and Δlog|F| = |F|^{−2}(|A|²−2|Ae|²−F·∇Q) (as in (10.2)),
+ |∇u|²/u = Δ𝖲+2q∇u·∇log|F|+qu|F|^{−2}(|A|²−2|Ae|²)−qu|F|^{−2}F·∇Q.
+With u ≤ C|F|^q: 2q|∇u||A||F|^{−1} ≤ ¼|∇u|²/u+C|F|^{q−2}|A|², and the third term is ≤ C|F|^{q−2}|A|². In the last term we integrate by parts (the boundary term at t = ε is ≤ ∫ζ²u|F|^{−2}P·εQ(x,ε)dx → 0, because εQ ≤ CP and εQ → 0 a.e., Section 9.5):
+ −q∫∫tϖu|F|^{−2}F·∇Q = q∫∫Q{ϖu|F|^{−2}P+tu|F|^{−2}F·∇ϖ+tϖ|F|^{−2}F·∇u−2tϖu|F|^{−2}e·Ae−tϖu|F|^{−2}Q}.
+The five terms: the first is ≤ Cϖ|F|^{q−1}Q; the second is ≤ C|F|^q|∇ϖ| (tQ ≤ CP), its integral is ≤ C by (9.4); the third is ≤ ¼tϖ|∇u|²/u+Ctϖu|F|^{−2}Q² ≤ ¼tϖ|∇u|²/u+Ctϖ|F|^{q−2}|A|²; the fourth is ≤ Ctϖ|F|^{q−2}|A|²; the fifth is ≤ 0. Altogether E_0 ≤ ∫∫tϖΔ𝖲+½E_0+C𝖤+C. E_0 is finite by (9.7) (f is bounded). So by (20.3), (20.1) E_0 ≤ C(∫_{I^*}|T(f)|^qdx+1), and by (9.7) ∫_If log(e+f/⟨f⟩_{I^*}) ≤ 𝓘+C ≤ ∫ζ²f log f+C ≤ E_0+C. As 1 = ∫f, this is the assertion. ∎
+
+*Second proof (through the fifth part).* Let ε_1, K be the constants of Claim 1 of the fifth part (Section 12). On its set 𝔅 P ≤ |F| ≤ (1+K²)^{1/2}P and t|DF| > ε_1P, so P^q/t ≤ ε_1^{−2}(1+K²)^{(2−q)/2}t|F|^{q−2}|DF|², and by (20.1) ∫∫_𝔅P^qdxdt/t ≤ C(∫_{I^*}|T(f)|^q+∫f). Insert this in Claim 1 of the fifth part. ∎
+
+**20.3. Claims 2 and 3.** Claim 1 is the hypothesis of Proposition 13 for n = 3, m = 2. So (16.1) holds: Σ_{R∈𝒮,R⊂Q}∫_Rf ≤ C(∫_Q|T(f)|^{1/2}+∫_Qf) for f ≥ 0 bounded, f = 0 off Q, 𝒮 ½-thin. Claim 2 follows from it with f = min(σ,L)1_Q, and Claim 3 from Claim 2, exactly as written at the end of Section 16. **So Claims 1, 2, 3 of the sixth part are proved** (Claim 1 with the computer-assisted Section 19). ∎
