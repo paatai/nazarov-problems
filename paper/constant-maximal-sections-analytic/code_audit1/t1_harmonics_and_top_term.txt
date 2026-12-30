@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Monte Carlo (6000 rotations): largest relative deviation in (2.10): 0.124 ; in the limit formula of (c): 0.137 ; relative deviation in (5.2) at t=9: 8.2e-06
+(4.6): largest |error|/r^4 over 20000 cases, t >= 0.3: 4.67 ; violations of (i) with c = c'/2, C = 20: 0
+
+real	0m11.763s
+user	0m10.824s
+sys	0m0.875s

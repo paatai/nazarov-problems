@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+(1a) representations of k nu_ij in K+K differ from the paper's list in 0 of 12 cases (J=6)
+(1b) J=4, |nu|<=4 (308 modes): 163 iterations, last step 9e-15, residual of (9.6) 6.6e-14; m_ij in [-2.831, -2.784], -(J-2) = -2; max |q| outside +-nu_ij: 0.592
+(1b) J=5, |nu|<=3 (470 modes): 48 iterations, last step 6e-15, residual of (9.6) 2.4e-14; m_ij in [-3.179, -2.596], -(J-2) = -3; max |q| outside +-nu_ij: 0.274
+(1c) J=4: variation of the line means in z for 14 directions u_nu: 6.2e-14 from the frequencies |nu|<=L ; terms outside the truncated set: up to 3.1e+00
+(1c) J=5: variation of the line means in z for 14 directions u_nu: 1.7e-14 from the frequencies |nu|<=L ; terms outside the truncated set: up to 5.1e-01
+(2) first good t <= 1/2 with N^{3-d/2} e^{2(L(t)-L(0))} >= B (T=0, h=1):
+    d= 7 N0=1e+09  N0/(1-t): t=0.0001 ; N0 (1-t)^-6: t=0.0001 ; N0 (1+1e-3/(0.51-t)^2), t<0.505: t=0.0001 ; N0 4^floor(12t): t=0.0001
+    d= 7 N0=1e+12  N0/(1-t): t=0.0001 ; N0 (1-t)^-6: t=0.0001 ; N0 (1+1e-3/(0.51-t)^2), t<0.505: t=0.0001 ; N0 4^floor(12t): t=0.0001
+    d= 9 N0=1e+09  N0/(1-t): t=0.0001 ; N0 (1-t)^-6: t=0.0001 ; N0 (1+1e-3/(0.51-t)^2), t<0.505: t=0.0001 ; N0 4^floor(12t): t=0.0001
+    d= 9 N0=1e+12  N0/(1-t): t=0.0001 ; N0 (1-t)^-6: t=0.0001 ; N0 (1+1e-3/(0.51-t)^2), t<0.505: t=0.0001 ; N0 4^floor(12t): t=0.0001
+    d=12 N0=1e+09  N0/(1-t): t=0.0001 ; N0 (1-t)^-6: t=0.0001 ; N0 (1+1e-3/(0.51-t)^2), t<0.505: t=0.0001 ; N0 4^floor(12t): t=0.0001
+    d=12 N0=1e+12  N0/(1-t): t=0.0001 ; N0 (1-t)^-6: t=0.0001 ; N0 (1+1e-3/(0.51-t)^2), t<0.505: t=0.0001 ; N0 4^floor(12t): t=0.0001
+    d=20 N0=1e+09  N0/(1-t): t=0.0001 ; N0 (1-t)^-6: t=0.0001 ; N0 (1+1e-3/(0.51-t)^2), t<0.505: t=0.0001 ; N0 4^floor(12t): t=0.0001
+    d=20 N0=1e+12  N0/(1-t): t=0.0001 ; N0 (1-t)^-6: t=0.0001 ; N0 (1+1e-3/(0.51-t)^2), t<0.505: t=0.0001 ; N0 4^floor(12t): t=0.0001
+
+real	0m6.412s
+user	0m5.777s
+sys	0m0.306s

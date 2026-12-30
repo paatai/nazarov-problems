@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
-# Evidence only (no proof uses it). (A) Proposition 6.6: (P_K-M_K)/(V_f/2)-1 = O(eps), also at directions where V_f(u) is very small.
-# (B) Remark 6.7: the body of revolution with h-yh'=(1+eps y^3)^{1/n} has constant projections; M_K is not constant.
+# Evidence only (no proof uses it). (A) Proposition 6.15: (P_K-M_K)/(V_f/2)-1 = O(eps), also at directions where V_f(u) is very small.
+# (B) Remark 6.17: the body of revolution with h-yh'=(1+eps y^3)^{1/n} has constant projections; M_K is not constant.
 import numpy as np, sys
 from itertools import combinations
 from scipy.special import roots_jacobi, binom

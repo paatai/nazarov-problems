@@ -1,0 +1,87 @@
+# Curated by Paata Ivanisvili
+diff -ru a/paper/constant-maximal-sections-analytic/code/check_second_order_c2.py b/paper/constant-maximal-sections-analytic/code/check_second_order_c2.py
+--- a/paper/constant-maximal-sections-analytic/code/check_second_order_c2.py	2026-12-30 04:49:20.864119219 +0000
++++ b/paper/constant-maximal-sections-analytic/code/check_second_order_c2.py	2026-12-30 04:49:20.972119138 +0000
+@@ -1,6 +1,6 @@
+ # Curated by Paata Ivanisvili
+-# Evidence only (no proof uses it). (A) Proposition 6.6: (P_K-M_K)/(V_f/2)-1 = O(eps), also at directions where V_f(u) is very small.
+-# (B) Remark 6.7: the body of revolution with h-yh'=(1+eps y^3)^{1/n} has constant projections; M_K is not constant.
++# Evidence only (no proof uses it). (A) Proposition 6.15: (P_K-M_K)/(V_f/2)-1 = O(eps), also at directions where V_f(u) is very small.
++# (B) Remark 6.17: the body of revolution with h-yh'=(1+eps y^3)^{1/n} has constant projections; M_K is not constant.
+ import numpy as np, sys
+ from itertools import combinations
+ from scipy.special import roots_jacobi, binom
+diff -ru a/paper/constant-maximal-sections-analytic/main.tex b/paper/constant-maximal-sections-analytic/main.tex
+--- a/paper/constant-maximal-sections-analytic/main.tex	2026-12-30 04:49:20.844119233 +0000
++++ b/paper/constant-maximal-sections-analytic/main.tex	2026-12-30 04:49:20.972119138 +0000
+@@ -50,7 +50,7 @@
+ \keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, spherical harmonics, maximum modulus, Wiman--Valiron method}
+ 
+ \begin{abstract}
+-Bonnesen asked whether a convex body in $\R^d$, $d\ge3$, is a ball if all its maximal hyperplane sections have the same volume and all its projections to hyperplanes have the same volume. The question is open, also for bodies near the ball, and we do not answer it. We prove that the ball is locally unique in a class of real-analytic bodies. For every $d\ge3$ there are $\rho_d<\infty$ and $\eps_d>0$ with the following property. Let $K\subset\R^d$ be a convex body whose support function on the unit sphere is $1+f$, where $f$ extends to a holomorphic function with $|f|\le\eps_d$ on the complex neighbourhood $\{z\in\C^d:z\cdot z=1,\ |\im z|<\sinh\rho_d\}$ of the sphere. If the maximal section function and the projection function of $K$ are constant on a nonempty open set of directions, then $K$ is a ball. The main step concerns the equation of second order: if an odd function $\varphi$ is holomorphic on this neighbourhood, and if the variance of the derivative $\pa_u\varphi$ on the great sphere orthogonal to $u$ does not depend on $u$, then $\varphi$ is linear. For smaller neighbourhoods we reduce the local uniqueness of the ball to this equation. The proofs study a holomorphic function near a point of maximum modulus, as in the method of Wiman and Valiron. For smooth functions the situation is different: we show that a model equation in the plane, which describes waves of high frequency, has nontrivial almost periodic solutions.
++Bonnesen asked whether a convex body in $\R^d$, $d\ge3$, is a ball if all its maximal hyperplane sections have the same volume and all its projections to hyperplanes have the same volume. The question is open, also for bodies near the ball, and we do not answer it. We prove that the ball is locally unique in a class of real-analytic bodies. For every $d\ge3$ there are $\rho_d<\infty$ and $\eps_d>0$ with the following property. Let $K\subset\R^d$ be a convex body whose support function on the unit sphere is $1+f$, where $f$ extends to a holomorphic function with $|f|\le\eps_d$ on the complex neighbourhood $\{z\in\C^d:z\cdot z=1,\ |\im z|<\sinh\rho_d\}$ of the sphere. If the maximal section function and the projection function of $K$ are constant on a nonempty open set of directions, then $K$ is a ball. The main step concerns the equation of second order: if an odd function $\varphi$ is holomorphic on this neighbourhood, and if the variance of the derivative $\pa_u\varphi$ on the great sphere orthogonal to $u$ does not depend on $u$, then $\varphi$ is linear. For smaller neighbourhoods we reduce the local uniqueness of the ball to this equation. The proofs study a holomorphic function near a point of maximum modulus, as in the method of Wiman and Valiron. For smooth functions the situation is different: we show that a model equation in the plane, which describes waves of high frequency, has nontrivial solutions whose gradient is almost periodic.
+ \end{abstract}
+ 
+ \maketitle
+@@ -109,7 +109,7 @@
+ 
+ Some comments may be useful.
+ 
+-(1) The proofs use compactness arguments and do not give values of $\rho_d$ and $\eps_d$. They work only if $\rho_d$ is large. We prove nothing new for bodies near the ball that are only smooth. For real-analytic bodies with a smaller neighbourhood $Q_\rho$ we have only the reduction in Theorem~\ref{t:red}. So the words ``even in a small neighborhood of the unit ball'' in \cite{ANRY23} remain justified.
++(1) The proofs use compactness arguments and do not give values of $\rho_d$ and $\eps_d$. They work only if $\rho_d$ is large. For bodies near the ball that are only smooth we prove no new case of Bonnesen's question. For real-analytic bodies with a smaller neighbourhood $Q_\rho$ we have only the reduction in Theorem~\ref{t:red}. So the words ``even in a small neighborhood of the unit ball'' in \cite{ANRY23} remain justified.
+ 
+ (2) The functions $f$ in Theorem~\ref{t:ball} form a neighbourhood of $0$ in a space of infinite dimension. It contains the functions $h_K-1$ of many bodies with constant $P_K$ that are not balls; see Remark~\ref{ex:brightness}. So the hypothesis on $M_K$ cannot be omitted.
+ 
+@@ -134,7 +134,7 @@
+ Theorems~\ref{t:V}--\ref{t:red} have a second proof by a different method, which was found independently: it uses weighted supremum norms on $Q_\rho$ and compactness in place of good radii, and for Theorem~\ref{t:V} a quadratic functional of holomorphic functions on the unit disc. It is contained in the records of the problem \cite{N110}. Our Lemma~\ref{l:comp} and Lemma~\ref{l:section} are taken from it.
+ 
+ \subsection{Smooth functions}\label{ss:smooth}
+-In Theorem~\ref{t:red} waves of high frequency are excluded by the equation, because the functions are holomorphic on a fixed neighbourhood of the sphere. For smooth functions there is no such argument. If $d=3$ and if $\varphi$ looks like $\varphi_0+\lambda^{-1}g(\lambda\,\cdot)$ near a point, where $\lambda$ is large, then a formal computation leads from $V_\varphi=\mathrm{const}$ to an equation for the function $g$ on $\R^2$: for every unit vector $u$ the mean value of $(\pa_ug-m(u))^2$ over the lines orthogonal to $u$ is the same for all these lines. Here $m$ is an odd function on the unit circle. We show in Section~\ref{s:waves} that this equation has real-analytic almost periodic solutions that are not affine. So it is unlikely that high frequencies can be excluded for smooth functions by an argument at small scales. This does not give a function on the sphere with constant $V_\varphi$. The question whether every odd function $\varphi\in C^\infty(\Sd)$ with constant $V_\varphi$ is linear is open for every $d\ge3$.
++In Theorem~\ref{t:red} waves of high frequency are excluded by the equation, because the functions are holomorphic on a fixed neighbourhood of the sphere. For smooth functions there is no such argument. If $d=3$ and if $\varphi$ looks like $\varphi_0+\lambda^{-1}g(\lambda\,\cdot)$ near a point, where $\lambda$ is large, then a formal computation leads from $V_\varphi=\mathrm{const}$ to an equation for the function $g$ on $\R^2$: for every unit vector $u$ the mean value of $(\pa_ug-m(u))^2$ over the lines orthogonal to $u$ is the same for all these lines. Here $m$ is an odd function on the unit circle. We show in Section~\ref{s:waves} that this equation has real-analytic solutions that are not affine and whose gradient is almost periodic. So it is unlikely that high frequencies can be excluded for smooth functions by an argument at small scales. This does not give a function on the sphere with constant $V_\varphi$. The question whether every odd function $\varphi\in C^\infty(\Sd)$ with constant $V_\varphi$ is linear is open for every $d\ge3$.
+ 
+ \subsection{Organization and conventions}\label{ss:conventions}
+ Section~\ref{s:prelim} contains the complex sphere, spherical harmonics and the form $V$ in complex directions. Good radii are treated in Section~\ref{s:radii}, and the lower bound at a good radius in Section~\ref{s:lower}. Theorem~\ref{t:V} is proved in Section~\ref{s:V}. Section~\ref{s:bodies} is about bodies near the ball, and Theorems~\ref{t:ball} and~\ref{t:red} and Corollary~\ref{c:haus} are proved in Section~\ref{s:proofs}. Section~\ref{s:compl} contains some complements, Section~\ref{s:waves} the plane waves, and Section~\ref{s:open} open questions.
+@@ -189,7 +189,7 @@
+ \]
+ 
+ \begin{lemma}\label{l:convex}
+-The function $\log\mu_f$ is finite, convex and nondecreasing on $[0,\rho)$, and $\mu_f(t)=\max\{|f(z)|:t(z)=t\}$. The same holds for $\max(\mu_f,\mu_{f_1})$ if $f_1$ is a second function of this kind. The right derivative $N_f$ of $\log\mu_f$ is finite and nondecreasing on $[0,\rho)$, and $\log\mu_f(t')-\log\mu_f(t)=\int_t^{t'}N_f(s)\dd s$.
++The function $\log\mu_f$ is finite, convex and nondecreasing on $[0,\rho)$, and $\mu_f(t)=\max\{|f(z)|:t(z)=t\}$. The same holds for $\max(\mu_f,\mu_{f_1})$ if $f_1$ is a second holomorphic function on $Q_\rho$; here $f_1=0$ is allowed, with $\mu_0=0$. The right derivative $N_f$ of $\log\mu_f$ is finite and nondecreasing on $[0,\rho)$, and $\log\mu_f(t')-\log\mu_f(t)=\int_t^{t'}N_f(s)\dd s$.
+ \end{lemma}
+ 
+ \begin{proof}
+@@ -635,11 +635,11 @@
+ \[
+ h_K(v)=1+\sum_{j\ge1}\frac1{1-3j}\binom{1/n}j\eps^jy^{3j}.
+ \]
+-We claim that $K$ is not a ball, that $P_K$ is constant, and that $h_K-1$ is holomorphic on $Q_\rho$ and tends to $0$ uniformly on $Q_\rho$ as $\eps\to0$. In fact, let $\pi(y)=(1+\eps y^3)^{1/n}$, and write $h_K(v)=h(y)$. Then $h-yh'=\pi$. For a function of the form $h(y)$ the matrix $\nabla^2h+h\,g_{\Sd}$ has the eigenvalue $h-yh'=\pi$ with multiplicity $n-1$, and the eigenvalue $(1-y^2)h''-yh'+h=\pi-(1-y^2)\pi'/y$. So its determinant is
++We claim that $K$ is not a ball, that $P_K$ is constant, and that $h_K-1$ is holomorphic on $Q_\rho$ and tends to $0$ uniformly on $Q_\rho$ as $\eps\to0$. The body $K$ is not a ball, because $h_K$ is not the sum of a constant and a linear function: the coefficient of $y^3$ is $-\frac{\eps}{2n}\ne0$. Now let $\pi(y)=(1+\eps y^3)^{1/n}$, and write $h_K(v)=h(y)$. Then $h-yh'=\pi$. For a function of the form $h(y)$ the matrix $\nabla^2h+h\,g_{\Sd}$ has the eigenvalue $h-yh'=\pi$ with multiplicity $n-1$, and the eigenvalue $(1-y^2)h''-yh'+h=\pi-(1-y^2)\pi'/y$. So its determinant is
+ \[
+ \pi^n-\frac{1-y^2}{ny}(\pi^n)'=1+\eps\Big(y^3-\frac3n(1-y^2)y\Big).
+ \]
+-For small $\eps$ the matrix is positive definite, so $h_K$ is a support function, and $P_K$ is constant by \eqref{e:cauchyproj}, because the bracket is an odd function of $v$. On $Q_\rho$ we have $|z\cdot e|\le\cosh\rho$, so the series converges on $Q_\rho$ and $|h_K-1|\le C\eps\cosh^3\rho$ if $\eps\cosh^3\rho\le\frac12$. The same construction works with every odd polynomial $w$ with $w'(0)=0$ in place of $y^3$. By Theorem~\ref{t:ball}, or by \cite[Theorem~A]{CS}, $M_K$ is not constant.
++For small $\eps$ the matrix is positive definite, so $h_K$ is a support function, and $P_K$ is constant by \eqref{e:cauchyproj}, because the bracket is an odd function of $v$. On $Q_\rho$ we have $|z\cdot e|\le\cosh\rho$, so the series converges on $Q_\rho$ and $|h_K-1|\le C\eps\cosh^3\rho$ if $\eps\cosh^3\rho\le\frac12$. The same construction works with every odd polynomial $w\ne0$ with $w'(0)=0$ in place of $y^3$. By Theorem~\ref{t:ball}, or by \cite[Theorem~A]{CS}, $M_K$ is not constant.
+ \end{remark}
+ 
+ \section{Proofs of Theorems~\ref{t:red} and~\ref{t:ball} and of Corollary~\ref{c:haus}}\label{s:proofs}
+@@ -751,7 +751,7 @@
+ \begin{equation}\label{e:waves}
+ \mathfrak M_{u,z}\big[(\pa_ug-m(u))^2\big]\ \text{ exists and does not depend on $z$, for every unit vector $u$.}
+ \end{equation}
+-Affine functions satisfy \eqref{e:waves} for every $m$. If $g$ depends on one variable only, say on $\ip v{u_0}$, then \eqref{e:waves} for $u=u_0$ says that $(\pa_{u_0}g-m(u_0))^2$ is constant, and $g$ is affine because $\pa_{u_0}g$ is continuous. In two variables there are other solutions, but not if $m$ is linear.
++Affine functions satisfy \eqref{e:waves} for every $m$. If $g$ depends on one variable only, say on $\ip v{u_0}$, then \eqref{e:waves} for $u=u_0$ says that $(\pa_{u_0}g-m(u_0))^2$ is constant, and $g$ is affine because $\pa_{u_0}g$ is continuous. In two variables there are other solutions, also with bounded derivatives and an almost periodic gradient; solutions of this kind do not exist if $m$ is linear.
+ 
+ \begin{proposition}\label{p:waves}
+ \begin{enumerate}
+diff -ru a/problems/N110-constant-maximal-sections-together-with-constant/problem.tex b/problems/N110-constant-maximal-sections-together-with-constant/problem.tex
+--- a/problems/N110-constant-maximal-sections-together-with-constant/problem.tex	2026-12-30 04:49:20.892119197 +0000
++++ b/problems/N110-constant-maximal-sections-together-with-constant/problem.tex	2026-12-30 04:49:20.972119138 +0000
+@@ -297,7 +297,7 @@
+ 
+ There are two complete proofs by different methods. The second one was found by a reader who knew only the statements; it uses weighted norms on $Q_\rho$ and compactness, and for (a) a quadratic functional of functions of one complex variable.
+ 
+-\item[(viii)] \emph{Why the smooth case is different: waves of high frequency in the plane.} There are a bounded odd function $m$ on the unit circle and a real-analytic function $g$ on $\R^2$, not affine, such that $\nabla g$ is almost periodic with mean value $0$ and such that for every unit
++\item[(viii)] \emph{Why the smooth case is different: waves of high frequency in the plane.} There are a bounded odd function $m$ on the unit circle and a real-analytic function $g$ on $\R^2$, not affine, such that all derivatives of $g$ of order $\ge1$ are bounded, $\nabla g$ is almost periodic with mean value $0$, and for every unit
+ vector $u$ the mean value of $(\partial_ug-m(u))^2$ over the line $\{y:\langle y,u\rangle=z\}$ exists and does not depend on $z$. If $m(u)=\langle p,u\rangle$ for a fixed vector $p$, there is no such $g$. This is the equation to which $V_\varphi=\mathrm{const}$ leads (by a heuristic
+ computation, $d=3$) for functions that look like $\varphi_0+\lambda^{-1}g(\lambda\,\cdot)$ near a point, $\lambda\to\infty$. This suggests that for smooth functions high frequencies cannot be excluded by an argument at small scales only, while in (vii) they are excluded by the equation itself.
+ This is not an example of a function on the sphere with constant $V_\varphi$. (These two statements on the plane were checked line by line by one reader only.)

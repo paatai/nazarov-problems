@@ -50,7 +50,7 @@
 \keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, spherical harmonics, maximum modulus, Wiman--Valiron method}
 
 \begin{abstract}
-Bonnesen asked whether a convex body in $\R^d$, $d\ge3$, is a ball if all its maximal hyperplane sections have the same volume and all its projections to hyperplanes have the same volume. The question is open, also for bodies near the ball, and we do not answer it. We prove that the ball is locally unique in a class of real-analytic bodies. For every $d\ge3$ there are $\rho_d<\infty$ and $\eps_d>0$ with the following property. Let $K\subset\R^d$ be a convex body whose support function on the unit sphere is $1+f$, where $f$ extends to a holomorphic function with $|f|\le\eps_d$ on the complex neighbourhood $\{z\in\C^d:z\cdot z=1,\ |\im z|<\sinh\rho_d\}$ of the sphere. If the maximal section function and the projection function of $K$ are constant on a nonempty open set of directions, then $K$ is a ball. The main step concerns the equation of second order: if an odd function $\varphi$ is holomorphic on this neighbourhood, and if the variance of the derivative $\pa_u\varphi$ on the great sphere orthogonal to $u$ does not depend on $u$, then $\varphi$ is linear. For smaller neighbourhoods we reduce the local uniqueness of the ball to this equation. The proofs study a holomorphic function near a point of maximum modulus, as in the method of Wiman and Valiron. For smooth functions the situation is different: we show that a model equation in the plane, which describes waves of high frequency, has nontrivial almost periodic solutions.
+Bonnesen asked whether a convex body in $\R^d$, $d\ge3$, is a ball if all its maximal hyperplane sections have the same volume and all its projections to hyperplanes have the same volume. The question is open, also for bodies near the ball, and we do not answer it. We prove that the ball is locally unique in a class of real-analytic bodies. For every $d\ge3$ there are $\rho_d<\infty$ and $\eps_d>0$ with the following property. Let $K\subset\R^d$ be a convex body whose support function on the unit sphere is $1+f$, where $f$ extends to a holomorphic function with $|f|\le\eps_d$ on the complex neighbourhood $\{z\in\C^d:z\cdot z=1,\ |\im z|<\sinh\rho_d\}$ of the sphere. If the maximal section function and the projection function of $K$ are constant on a nonempty open set of directions, then $K$ is a ball. The main step concerns the equation of second order: if an odd function $\varphi$ is holomorphic on this neighbourhood, and if the variance of the derivative $\pa_u\varphi$ on the great sphere orthogonal to $u$ does not depend on $u$, then $\varphi$ is linear. For smaller neighbourhoods we reduce the local uniqueness of the ball to this equation. The proofs study a holomorphic function near a point of maximum modulus, as in the method of Wiman and Valiron. For smooth functions the situation is different: we show that a model equation in the plane, which describes waves of high frequency, has nontrivial solutions with almost periodic gradients.
 \end{abstract}
 
 \maketitle
@@ -66,7 +66,7 @@ where $K|u^\perp$ is the orthogonal projection of $K$ to $u^\perp$. We call $M_K
 \begin{quote}
 Does there exist a convex body $K\subset\R^3$ for which all maximal sections and all projections have the same area (possibly different for sections and projections) but which is not a ball?
 \end{quote}
-The authors write that they do not know the answer ``even in a small neighborhood of the unit ball''. Nazarov, Ryabogin and Zvavitch note that ``in any dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$'' \cite[p.~2]{NRZ13}. If $c_1=c_2$, then $K$ is a ball \cite[remark after Question~10]{RYZ12}. A body that is not a ball and for which $M_K$ and $P_K$ are constant will be called a \emph{counterexample}. \emph{We do not answer the question.} We show that there is no counterexample among the convex bodies whose support functions are close to that of the ball on a fixed large complex neighbourhood of the sphere.
+The authors write that they do not know the answer ``even in a small neighborhood of the unit ball''. Nazarov, Ryabogin and Zvavitch note that ``in any dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$'' \cite[p.~2]{NRZ13}. If $c_1=c_2$, then $K$ is a ball \cite[remark after Question~10]{RYZ12}; for $d=3$ this is already in a paper of Bonnesen \cite[p.~271]{Bon26}. A body that is not a ball and for which $M_K$ and $P_K$ are constant will be called a \emph{counterexample}. \emph{We do not answer the question.} We show that there is no counterexample among the convex bodies whose support functions are close to that of the ball on a fixed large complex neighbourhood of the sphere.
 
 \subsection{Results}\label{ss:results}
 Let $z\cdot w=\sum_jz_jw_j$ be the bilinear product on $\C^d$, let $|z|$ be the Hermitian norm, and let
@@ -109,7 +109,7 @@ Let $d\ge3$, let $\rho_d$ be as in Theorem~\textup{\ref{t:ball}}, and let $\rho>
 
 Some comments may be useful.
 
-(1) The proofs use compactness arguments and do not give values of $\rho_d$ and $\eps_d$. They work only if $\rho_d$ is large. We prove nothing new for bodies near the ball that are only smooth. For real-analytic bodies with a smaller neighbourhood $Q_\rho$ we have only the reduction in Theorem~\ref{t:red}. So the words ``even in a small neighborhood of the unit ball'' in \cite{ANRY23} remain justified.
+(1) The proofs use compactness arguments and do not give values of $\rho_d$ and $\eps_d$. They work only if $\rho_d$ is large. For bodies near the ball that are only smooth we prove no new case of Bonnesen's question. For real-analytic bodies with a smaller neighbourhood $Q_\rho$ we have only the reduction in Theorem~\ref{t:red}. So the words ``even in a small neighborhood of the unit ball'' in \cite{ANRY23} remain justified.
 
 (2) The functions $f$ in Theorem~\ref{t:ball} form a neighbourhood of $0$ in a space of infinite dimension. It contains the functions $h_K-1$ of many bodies with constant $P_K$ that are not balls; see Remark~\ref{ex:brightness}. So the hypothesis on $M_K$ cannot be omitted.
 
@@ -120,7 +120,7 @@ Each of the two conditions alone has solutions that are not balls. For constant 
 
 Near the ball the following was known for $d=3$. The expansion \eqref{e:secondorder} holds with an error $O(\|f\|_{C^2}^3)$ \cite[Theorem~B]{CS}. If $\varphi$ is an odd spherical polynomial and $V_\varphi$ is constant, then $\varphi$ is linear \cite[Theorem~C]{CS}. Hence for every $L$ there is $\eps_L>0$ such that there is no counterexample with $h_K=1+f$, where $f$ is a spherical polynomial of degree at most $L$ and $|f|\le\eps_L$ \cite[Theorem~D]{CS}. In these theorems $\eps_L$ depends on the degree. In Theorem~\ref{t:ball} there is no bound for the degree, and $f$ need not be a polynomial. If the second term of \eqref{e:V} is omitted, then the equation $\int_{C_u}(\pa_u\varphi)^2\dd\sigma=\mathrm{const}$ has only the solution $\varphi=0$ among all odd functions of class $C^3$; this is proved with a maximum principle in \cite[Theorem~1.5]{BC}. The second term comes from the choice of the largest section among the parallel ones, and the maximum principle does not apply to \eqref{e:V}.
 
-According to the update of Gardner's book from September 2026, parts (ii) and (iii) of its Problem~8.9 ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is Bonnesen's question \cite[Section~4]{GRYZ12}. The report \cite{BIRS26} of a workshop mentions ``the Klee and Bonnesen problems'' among the problems that have been resolved, without a statement or a reference; we understand this as a reference to \cite{NRZ13,NRZ14}. As far as we know, the theorems of this paper are new.
+According to the update of Gardner's book from September 2026, parts (ii) and (iii) of its Problem~8.9 ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is Bonnesen's question \cite[Section~4]{GRYZ12}. Part~(i), which is also attributed to Bonnesen \cite[p.~2]{NRZ13}, asks whether $M_K$ and $P_K$ determine $K$ up to congruence. The answer is negative: see \cite[Theorem~2]{NRZ13} for even $d\ge4$, and \cite[Theorem~1]{BQ} for all $d\ne4$, where the two bodies are smooth and arbitrarily close to the ball. The report \cite{BIRS26} of a workshop mentions ``the Klee and Bonnesen problems'' among the problems that have been resolved, without a statement or a reference; we understand this as a reference to \cite{NRZ13,NRZ14}. As far as we know, the theorems of this paper are new.
 
 \subsection{Ideas of the proofs}\label{ss:ideas}
 \emph{Complex directions.} Let $G=SO(d,\C)$ and $\tau(g)=\log\|g\|$ for $g\in G$, where $\|g\|$ is the operator norm. If $\varphi$ is holomorphic on $Q_\rho$ and $\tau(g)<\rho$, then the image under $g$ of the great sphere $\Sigma=\Sd\cap e_d^\perp$ is a compact subset of $Q_\rho$. So the integrals in \eqref{e:V} over $C_u=g\Sigma$, $u=ge_d$, are defined for complex $g$ also, and they are holomorphic functions of $g$. If $V_\varphi$ is constant for real directions, then it is constant for complex directions.
@@ -134,7 +134,7 @@ According to the update of Gardner's book from September 2026, parts (ii) and (i
 Theorems~\ref{t:V}--\ref{t:red} have a second proof by a different method, which was found independently: it uses weighted supremum norms on $Q_\rho$ and compactness in place of good radii, and for Theorem~\ref{t:V} a quadratic functional of holomorphic functions on the unit disc. It is contained in the records of the problem \cite{N110}. Our Lemma~\ref{l:comp} and Lemma~\ref{l:section} are taken from it.
 
 \subsection{Smooth functions}\label{ss:smooth}
-In Theorem~\ref{t:red} waves of high frequency are excluded by the equation, because the functions are holomorphic on a fixed neighbourhood of the sphere. For smooth functions there is no such argument. If $d=3$ and if $\varphi$ looks like $\varphi_0+\lambda^{-1}g(\lambda\,\cdot)$ near a point, where $\lambda$ is large, then a formal computation leads from $V_\varphi=\mathrm{const}$ to an equation for the function $g$ on $\R^2$: for every unit vector $u$ the mean value of $(\pa_ug-m(u))^2$ over the lines orthogonal to $u$ is the same for all these lines. Here $m$ is an odd function on the unit circle. We show in Section~\ref{s:waves} that this equation has real-analytic almost periodic solutions that are not affine. So it is unlikely that high frequencies can be excluded for smooth functions by an argument at small scales. This does not give a function on the sphere with constant $V_\varphi$. The question whether every odd function $\varphi\in C^\infty(\Sd)$ with constant $V_\varphi$ is linear is open for every $d\ge3$.
+In Theorem~\ref{t:red} waves of high frequency are excluded by the equation, because the functions are holomorphic on a fixed neighbourhood of the sphere. For smooth functions there is no such argument. If $d=3$ and if $\varphi$ looks like $\varphi_0+\lambda^{-1}g(\lambda\,\cdot)$ near a point, where $\lambda$ is large, then a formal computation leads from $V_\varphi=\mathrm{const}$ to an equation for the function $g$ on $\R^2$: for every unit vector $u$ the mean value of $(\pa_ug-m(u))^2$ over the lines orthogonal to $u$ is the same for all these lines. Here $m$ is an odd function on the unit circle. We show in Section~\ref{s:waves} that this equation has real-analytic solutions that are not affine and have almost periodic gradients. So it is unlikely that high frequencies can be excluded for smooth functions by an argument at small scales. This does not give a function on the sphere with constant $V_\varphi$. The question whether every odd function $\varphi\in C^\infty(\Sd)$ with constant $V_\varphi$ is linear is open for every $d\ge3$.
 
 \subsection{Organization and conventions}\label{ss:conventions}
 Section~\ref{s:prelim} contains the complex sphere, spherical harmonics and the form $V$ in complex directions. Good radii are treated in Section~\ref{s:radii}, and the lower bound at a good radius in Section~\ref{s:lower}. Theorem~\ref{t:V} is proved in Section~\ref{s:V}. Section~\ref{s:bodies} is about bodies near the ball, and Theorems~\ref{t:ball} and~\ref{t:red} and Corollary~\ref{c:haus} are proved in Section~\ref{s:proofs}. Section~\ref{s:compl} contains some complements, Section~\ref{s:waves} the plane waves, and Section~\ref{s:open} open questions.
@@ -189,7 +189,7 @@ For a holomorphic function $f\ne0$ on $Q_\rho$ let
 \]
 
 \begin{lemma}\label{l:convex}
-The function $\log\mu_f$ is finite, convex and nondecreasing on $[0,\rho)$, and $\mu_f(t)=\max\{|f(z)|:t(z)=t\}$. The same holds for $\max(\mu_f,\mu_{f_1})$ if $f_1$ is a second function of this kind. The right derivative $N_f$ of $\log\mu_f$ is finite and nondecreasing on $[0,\rho)$, and $\log\mu_f(t')-\log\mu_f(t)=\int_t^{t'}N_f(s)\dd s$.
+The function $\log\mu_f$ is finite, convex and nondecreasing on $[0,\rho)$, and $\mu_f(t)=\max\{|f(z)|:t(z)=t\}$. The same holds for $\max(\mu_f,\mu_{f_1})$ if $f_1$ is a second holomorphic function on $Q_\rho$; here $f_1=0$ is allowed, with $\mu_0=0$. The right derivative $N_f$ of $\log\mu_f$ is finite and nondecreasing on $[0,\rho)$, and $\log\mu_f(t')-\log\mu_f(t)=\int_t^{t'}N_f(s)\dd s$.
 \end{lemma}
 
 \begin{proof}
@@ -635,11 +635,11 @@ Let $\rho>0$ and $e\in\Sd$, and let $\eps>0$ be small. For $v\in\Sd$ let $y=\ip 
 \[
 h_K(v)=1+\sum_{j\ge1}\frac1{1-3j}\binom{1/n}j\eps^jy^{3j}.
 \]
-We claim that $K$ is not a ball, that $P_K$ is constant, and that $h_K-1$ is holomorphic on $Q_\rho$ and tends to $0$ uniformly on $Q_\rho$ as $\eps\to0$. In fact, let $\pi(y)=(1+\eps y^3)^{1/n}$, and write $h_K(v)=h(y)$. Then $h-yh'=\pi$. For a function of the form $h(y)$ the matrix $\nabla^2h+h\,g_{\Sd}$ has the eigenvalue $h-yh'=\pi$ with multiplicity $n-1$, and the eigenvalue $(1-y^2)h''-yh'+h=\pi-(1-y^2)\pi'/y$. So its determinant is
+We claim that $K$ is not a ball, that $P_K$ is constant, and that $h_K-1$ is holomorphic on $Q_\rho$ and tends to $0$ uniformly on $Q_\rho$ as $\eps\to0$. The body $K$ is not a ball, because $h_K$ is not the sum of a constant and a linear function: the coefficient of $y^3$ is $-\frac{\eps}{2n}\ne0$. Now let $\pi(y)=(1+\eps y^3)^{1/n}$, and write $h_K(v)=h(y)$. Then $h-yh'=\pi$. For a function of the form $h(y)$ the matrix $\nabla^2h+h\,g_{\Sd}$ has the eigenvalue $h-yh'=\pi$ with multiplicity $n-1$, and the eigenvalue $(1-y^2)h''-yh'+h=\pi-(1-y^2)\pi'/y$. So its determinant is
 \[
 \pi^n-\frac{1-y^2}{ny}(\pi^n)'=1+\eps\Big(y^3-\frac3n(1-y^2)y\Big).
 \]
-For small $\eps$ the matrix is positive definite, so $h_K$ is a support function, and $P_K$ is constant by \eqref{e:cauchyproj}, because the bracket is an odd function of $v$. On $Q_\rho$ we have $|z\cdot e|\le\cosh\rho$, so the series converges on $Q_\rho$ and $|h_K-1|\le C\eps\cosh^3\rho$ if $\eps\cosh^3\rho\le\frac12$. The same construction works with every odd polynomial $w$ with $w'(0)=0$ in place of $y^3$. By Theorem~\ref{t:ball}, or by \cite[Theorem~A]{CS}, $M_K$ is not constant.
+For small $\eps$ the matrix is positive definite, so $h_K$ is a support function, and $P_K$ is constant by \eqref{e:cauchyproj}, because the bracket is an odd function of $v$. On $Q_\rho$ we have $|z\cdot e|\le\cosh\rho$, so the series converges on $Q_\rho$ and $|h_K-1|\le C\eps\cosh^3\rho$ if $\eps\cosh^3\rho\le\frac12$. The same construction works with every odd polynomial $w\ne0$ with $w'(0)=0$ in place of $y^3$. By Theorem~\ref{t:ball}, or by \cite[Theorem~A]{CS}, $M_K$ is not constant.
 \end{remark}
 
 \section{Proofs of Theorems~\ref{t:red} and~\ref{t:ball} and of Corollary~\ref{c:haus}}\label{s:proofs}
@@ -651,7 +651,7 @@ The functions $M_K$ and $P_K$ do not change if $K$ is translated, and they are m
 \[
 \eps_i:=\sup_{Q_\rho}|f_i|\to0 .
 \]
-As $K_i$ is not a ball, $f_i\ne0$. Let $M_{K_i}\equiv\omega_n-\gamma_i$; so $\gamma_i\ge0$. Let $f_i=o_i+e_i$ be the decomposition into the odd and the even part. We put $\mu_i=\max(\mu_{o_i},\mu_{e_i})$ and denote by $N_i$ the right derivative of $\log\mu_i$; see Lemma~\ref{l:convex}. Then $\mu_i\le\mu_{f_i}\le2\mu_i$ and $\mu_i\le\eps_i$ on $[0,\rho)$.
+As $K_i$ is not a ball, $f_i\ne0$. Let $M_{K_i}\equiv\omega_n-\gamma_i$; so $\gamma_i\ge0$. Let $f_i=o_i+e_i$ be the decomposition into the odd and the even part. We put $\mu_i=\max(\mu_{o_i},\mu_{e_i})$, with $\mu_0=0$, and denote by $N_i$ the right derivative of $\log\mu_i$; see Lemma~\ref{l:convex}. Then $\mu_i\le\mu_{f_i}\le2\mu_i$ and $\mu_i\le\eps_i$ on $[0,\rho)$.
 
 \subsection{The growth is bounded}\label{ss:claim1}
 \emph{Claim~1. For every $t_*\in(0,\rho)$ the sequence $N_i(t_*)$ is bounded.}
@@ -751,7 +751,7 @@ In this section we consider the model equation of Section~\ref{ss:smooth}. For a
 \begin{equation}\label{e:waves}
 \mathfrak M_{u,z}\big[(\pa_ug-m(u))^2\big]\ \text{ exists and does not depend on $z$, for every unit vector $u$.}
 \end{equation}
-Affine functions satisfy \eqref{e:waves} for every $m$. If $g$ depends on one variable only, say on $\ip v{u_0}$, then \eqref{e:waves} for $u=u_0$ says that $(\pa_{u_0}g-m(u_0))^2$ is constant, and $g$ is affine because $\pa_{u_0}g$ is continuous. In two variables there are other solutions, but not if $m$ is linear.
+Affine functions satisfy \eqref{e:waves} for every $m$. If $g$ depends on one variable only, say on $\ip v{u_0}$, then \eqref{e:waves} for $u=u_0$ says that $(\pa_{u_0}g-m(u_0))^2$ is constant, and $g$ is affine because $\pa_{u_0}g$ is continuous. In two variables there are other solutions, also with bounded derivatives and an almost periodic gradient; solutions of this kind do not exist if $m$ is linear.
 
 \begin{proposition}\label{p:waves}
 \begin{enumerate}
@@ -843,6 +843,12 @@ Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and c
 
 \bibitem[BIRS26]{BIRS26}
 A.~Koldobsky, D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{Applications of Harmonic Analysis to Convex Geometry}, report of the workshop 26w5574 (April~26--May~1, 2026), Banff International Research Station, \url{https://www.birs.ca/workshops/2026/26w5574/report26w5574.pdf}.
+
+\bibitem[Bon26]{Bon26}
+T.~Bonnesen, \emph{Beweis f\"ur die Maximaleigenschaft der Kugel nebst einem Beitrag zur Theorie der konvexen K\"orper}, Math. Ann. \textbf{95} (1926), 267--276.
+
+\bibitem[BQ]{BQ}
+Curated by Paata Ivanisvili, \emph{A negative answer to Bonnesen's uniqueness question for maximal sections and projections}, companion paper, 2026.
 
 \bibitem[BRS08]{BRS08}
 W.~Bergweiler, P.~J. Rippon and G.~M. Stallard, \emph{Dynamics of meromorphic functions with direct or logarithmic singularities}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 368--400; arXiv:0704.2712.
