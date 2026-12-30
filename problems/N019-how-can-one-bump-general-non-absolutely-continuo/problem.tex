@@ -34,8 +34,8 @@ $\sup_Q\langle\mu\rangle_Q\langle\nu\rangle_Q\bigl(1+|\log\langle\mu\rangle_Q|+|
 A second condition of this kind contains the Orlicz bump condition of the source.
 Among the nondecreasing functions $\theta\ge1$ of the larger one of the two averages, exactly those with $\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$ can be used as a bump.
 \emph{Limits:} no condition with one bump for each measure, computed cube by cube, and no family of such conditions, all of them required, is
-sufficient and also necessary for the boundedness of all $T_\mu$; this is so already for weights. If all $T_\mu$ are bounded, then
-$\langle\mu\rangle_Q\langle\nu\rangle_Q$ tends to $0$ at almost every point of the singular parts of $\mu$ and $\nu$, so every sufficient condition forces this.
+sufficient and also necessary for the boundedness of all $T_\mu$; this is so already for weights. If all $T_\mu$ are bounded and $\mu$, $\nu$ have no common atoms, then
+$\langle\mu\rangle_Q\langle\nu\rangle_Q$ tends to $0$ at almost every point of the singular parts of $\mu$ and $\nu$.
 \emph{Credits:} for sparse operators bumps by the averages were known (Rahm and Spencer, Lerner, Rahm). By the standards of the subject the sufficiency is a corollary of the papers quoted in Section~\ref{sec:our}.
 \emph{Not claimed:} that the average is the only or the best choice, or a criterion for one operator; see \emph{Beyond the question} at the end of Section~\ref{sec:our}.
 
@@ -234,7 +234,7 @@ digits $0$ and $3$, and $\nu^\circ=\sum_{k\ge0}\sum_I8^{-k}\delta_{z_I}$, where 
 such that $|\int(z_I-t)^{-1}d\mu^\circ(t)|\ge2^k/8$; the proof is the same, with the exponents $\frac12$ and $\frac32$ in place of $n-1$ and $n+1$. If a family of conditions characterized $\mathcal B$, then each of them would be necessary,
 so $(\mu^\circ,\nu^\circ)$ would satisfy all of them and would belong to $\mathcal B$. For weights one takes, on the $x_n$-axis and in the gap of every interval of the $k$-th step of this Cantor set, two atoms of the first measure with the mass
 $2^{-k}/((k+1)(k+2))$ and two atoms of the second one with the mass $(k+1)2^k4^{-2nk}$, and spreads every atom over a small cube; the first potential is then at least $c4^{nk}2^{-k}/(k+1)$ on one of the two cubes of the second measure. The complete proof
-is in Section~7 of \texttt{targets/bumps-no-exact/blind\_reconstruction\_A.md}.
+is in the paper named below (Theorem~9.14).
 
 \emph{Step 3} (f). By symmetry it is enough to treat $\mu_{\rm sing}$, and every cube lies in a cube of comparable size of one of finitely many dyadic lattices. If $\mu$ and $\nu$ have no common atoms and all $T_\mu$ are bounded, then
 \begin{equation}\label{eq:nec}
@@ -260,7 +260,7 @@ be restored, under the hypotheses made there, for a bump that is finite for poin
 
 \smallskip\noindent\emph{Credits for} (e)--(g). For $n=1$ the pair in (e) is, with base $4$ in place of $3$ and another choice of the points, a pair of Lacey, Sawyer and Uriarte-Tuero \cite[\S10]{LSU} (see also \cite[\S9]{Lprimer}): for it the $A_2$ condition with two Poisson averages holds, but the
 Hilbert transform is unbounded. That the condition with two Poisson averages is not sufficient for the Hilbert transform is due to Nazarov (1997; see \cite[Theorem~2.1]{NiT}). New as far as we can tell is that one pair defeats every condition of this form, together with (f) and (g). Related facts for
-weights: the inequality $\|Tf\|_{L^2(w)}\le C\|f\|_{L^2(Mw)}$ fails (P\'erez \cite{Pe94}); there is a pair of weights with the two-weight inequality for the maximal operator for which no Banach function space, even chosen after the pair, gives a bump condition of the known sufficient
+weights: the inequality $\|Tf\|_{L^2(w)}\le C\|f\|_{L^2(Mw)}$ fails (Wilson \cite{Wi}; see also P\'erez \cite{Pe94}); there is a pair of weights with the two-weight inequality for the maximal operator for which no Banach function space, even chosen after the pair, gives a bump condition of the known sufficient
 type (Slav\'ikov\'a \cite[Theorem~1.2]{Sla}).
 
 \smallskip\noindent\textbf{Beyond the question.} \emph{(1) The notion of a bump.} The source does not say which further properties a bump for singular measures should have, and we do not claim that the average is the right notion. Our
@@ -277,7 +277,7 @@ Riesz transforms see problem N017. (Treil and Volberg \cite[\S1]{TV} write that 
 pair of the Cantor measure and point masses in its gaps in \cite[\S10]{LSU}, for which the Hilbert transform is bounded if the points are chosen in a suitable way. A sufficient condition that covers this pair must be a condition for one operator and must use the cancellation of its
 kernel: if the point masses are moved inside the gaps in a suitable way, the averages stay comparable, but the Hilbert transform is unbounded \cite[\S10]{LSU}.
 
-\smallskip\noindent Paper: Curated by Paata Ivanisvili, \emph{Bump conditions for arbitrary measures in the two-weight problem} (\texttt{paper/bumps-for-measures/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
+\smallskip\noindent Paper: Curated by Paata Ivanisvili, \emph{Bump conditions for arbitrary measures in the two-weight problem} (\texttt{paper/bumps-for-measures/main.pdf}, 31~pp.; paper final, version~1.3: Sections~1--8 passed two independent paper audits, the new Section~9 passed one).
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
@@ -305,6 +305,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \bibitem{Lprimer} M.~T. Lacey, \emph{The two weight inequality for the Hilbert transform: a primer}, arXiv:1304.5004 (2013).
 \bibitem{NiT} N.~Nikolski and S.~Treil, \emph{Linear resolvent growth of rank one perturbation of a unitary operator does not imply its similarity to a normal operator}, J. Anal.\ Math.\ \textbf{87} (2002), 415--431; DOI 10.1007/BF02868483.
 \bibitem{Pe94} C.~P\'erez, \emph{Weighted norm inequalities for singular integral operators}, J. London Math.\ Soc.\ (2) \textbf{49} (1994), 296--308; DOI 10.1112/jlms/49.2.296.
+\bibitem{Wi} J.~M.~Wilson, \emph{Weighted norm inequalities for the continuous square function}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{314} (1989), 661--692; DOI 10.1090/S0002-9947-1989-0972707-9.
 \bibitem{Sla} L.~Slav\'ikov\'a, \emph{On the necessity of bump conditions for the two-weighted maximal inequality}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{145} (2017), 109--118; DOI 10.1090/proc/13355; arXiv:1509.08958.
 \bibitem{Tk} A.~Tkachman, \emph{Necessary and sufficient condition for boundness of positive dyadic operator}, question 496561 on \url{https://mathoverflow.net/q/496561}, June 2025.
 \end{thebibliography}

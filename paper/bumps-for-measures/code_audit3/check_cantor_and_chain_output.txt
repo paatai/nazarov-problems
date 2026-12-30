@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Lemma 9.8(a): smallest distance of two intervals of I_k, in units of 4^-k: 2 (claim: >= 2)
+Lemma 9.8(a): largest number of intervals of I_k met by an interval of length <= 2*4^-k: 1 (claim: <= 2)
+Lemma 9.8(b): sup m(B(x,rho))/rho^(1/2) found: 1.3976 (claim: <= 4)
+Lemma 9.8(c), D = fifths   : smallest hole/length found 0.06282 (claim: >= 1/512 = 0.00195)
+Lemma 9.8(c), D = random   : smallest hole/length found 0.06608 (claim: >= 1/512 = 0.00195)
+Lemma 9.8(c), D = adversary: smallest hole/length found 0.02712 (claim: >= 1/512 = 0.00195)
+Section 9.3 (iii), n = 2: smallest hole/length found on a 16x16 grid: 0.2932 (claim: >= kappa(n) > 0)
+Proposition 9.6: min of 48 u(x)u(y)/(6*2^j l), claim >= 1: 2.141
+(9.18), n = 1, k = -3..3: number of violations of m_inf(G) = m_inf(G*) = 2^-k: 0
+

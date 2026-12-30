@@ -25,11 +25,16 @@
 \newcommand{\cG}{\mathcal{G}}
 \newcommand{\cR}{\mathcal{R}}
 \newcommand{\cC}{\mathcal{C}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cI}{\mathcal{I}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\Dini}{\mathrm{Dini}}
 \newcommand{\sing}{\mathrm{sing}}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\dist}{dist}
 
 \begin{document}
 
@@ -40,7 +45,7 @@
 \keywords{Two-weight inequalities, singular measures, bump conditions, Calder\'on--Zygmund operators, sparse operators, testing conditions}
 
 \begin{abstract}
-Nazarov, Reznikov, Treil and Volberg asked how one can bump general measures in the two-weight problem for Calder\'on--Zygmund operators. The classical bump conditions use Orlicz norms of densities, and they make no sense for singular measures. We show that it is enough to bump the averages. Let $\mu$ and $\nu$ be locally finite measures on $\R^n$, possibly singular, and let $\ave\mu_Q=\mu(Q)/|Q|$. If for some $\eps>0$ the numbers $\ave\mu_Q\ave\nu_Q(1+|\log\ave\mu_Q|+|\log\ave\nu_Q|)^{1+\eps}$ are bounded, then every Calder\'on--Zygmund operator is bounded from $L^2(\mu)$ to $L^2(\nu)$. For $\eps=0$ this is false, even if $\mu$ is a point mass. It is enough to bump one of the two measures in this way, and a nondecreasing function $\theta\ge1$ of the larger one of the two averages can be used as a bump if and only if $\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$. A second condition of this kind contains the Orlicz bumps for densities. For weights and sparse operators such bumps are due to Rahm and Spencer, Li, and Lerner. The main step for measures is a reduction of bounds for Calder\'on--Zygmund operators to bounds for sparse forms, which holds for all locally finite measures and all $1<p<\infty$. We also treat other exponents and prove a converse of the reduction.
+Nazarov, Reznikov, Treil and Volberg asked how one can bump general measures in the two-weight problem for Calder\'on--Zygmund operators. The classical bump conditions use Orlicz norms of densities, and they make no sense for singular measures. We show that it is enough to bump the averages. Let $\mu$ and $\nu$ be locally finite measures on $\R^n$, possibly singular, and let $\ave\mu_Q=\mu(Q)/|Q|$. If for some $\eps>0$ the numbers $\ave\mu_Q\ave\nu_Q(1+|\log\ave\mu_Q|+|\log\ave\nu_Q|)^{1+\eps}$ are bounded, then every Calder\'on--Zygmund operator is bounded from $L^2(\mu)$ to $L^2(\nu)$. For $\eps=0$ this is false, even if $\mu$ is a point mass. It is enough to bump one of the two measures in this way, and a nondecreasing function $\theta\ge1$ of the larger one of the two averages can be used as a bump if and only if $\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$. A second condition of this kind contains the Orlicz bumps for densities. For weights and sparse operators such bumps are due to Rahm and Spencer, Li, and Lerner. On the other hand, for measures without common atoms no condition of this form is both sufficient and necessary, not even for weights: there is a pair $(\mu,\nu)$ for which a Riesz transform is unbounded, but which satisfies every condition $\sup_Q\beta_Q(\mu)\gamma_Q(\nu)<\infty$ with $\beta_Q(\sigma),\gamma_Q(\sigma)\ge\ave\sigma_Q$ that is necessary for the boundedness of all Calder\'on--Zygmund operators. If all these operators are bounded and there are no common atoms, then $\ave\mu_Q\ave\nu_Q$ tends to $0$ at almost every point of the singular parts of $\mu$ and $\nu$. The main step for measures is a reduction of bounds for Calder\'on--Zygmund operators to bounds for sparse forms, which holds for all locally finite measures and all $1<p<\infty$. We also treat other exponents and prove a converse of the reduction.
 \end{abstract}
 
 \maketitle
@@ -179,6 +184,23 @@ Let $\mu=\delta_0$, let $\nu$ be a measure on $\R^n$ with $\nu(\{0\})=0$, and le
 \end{enumerate}
 \end{theorem}
 
+The conditions in Theorems~\ref{thm:onelog}--\ref{thm:joint} are sufficient, and one may ask for a condition of the same form that is also necessary. There is none. To state this, we call $\beta$ a \emph{bump} if it assigns to every cube $Q$ and every measure $\sigma$ with $\sigma(Q)>0$ a number $\beta_Q(\sigma)$ with $\ave\sigma_Q\le\beta_Q(\sigma)\le\infty$. Nothing else is assumed; $\beta_Q(\sigma)$ may even depend on $\sigma$ outside of $Q$. For two bumps $\beta$ and $\gamma$ let
+\begin{equation}\label{eq:bumpcondition}
+[\mu,\nu]_{\beta,\gamma}=\sup_Q\,\beta_Q(\mu)\,\gamma_Q(\nu),
+\end{equation}
+where again the cubes with $\mu(Q)\nu(Q)=0$ are omitted. Each of the conditions in Theorems~\ref{thm:onelog}--\ref{thm:joint}, and also \eqref{eq:orlicz}, is equivalent to one or two conditions of the form $[\mu,\nu]_{\beta,\gamma}<\infty$; constant factors do not matter, because a functional that is at least $c\,\ave\sigma_Q$ with $c>0$ can be divided by $c$. For \eqref{eq:exact} this is true because $ab\,\theta(\max\{a,b\})$ is the maximum of $a\theta(a)\,b$ and $a\,b\theta(b)$ if $\theta$ is nondecreasing, and by \eqref{eq:large} the condition $K_\eps(\mu,\nu)<\infty$ is equivalent to \eqref{eq:exact} with $\theta(t)=(1+\log^+t)^{1+\eps}$. The Orlicz norms are defined as $\infty$ if the measure has a singular part on $Q$. Let $\cB$ be the set of all pairs $(\mu,\nu)$ of measures on $\R^n$ without common atoms such that $T_\mu$ is bounded from $L^2(\mu)$ to $L^2(\nu)$ for every Calder\'on--Zygmund operator $T$. We call the pair $(\beta,\gamma)$ \emph{necessary} if $[\mu,\nu]_{\beta,\gamma}<\infty$ for all $(\mu,\nu)\in\cB$, and \emph{sufficient} if $[\mu,\nu]_{\beta,\gamma}<\infty$ implies that $(\mu,\nu)\in\cB$.
+
+\begin{theorem}\label{thm:limits}
+\begin{enumerate}
+\item[(a)] There are finite measures $\mu^\circ$ and $\nu^\circ$ on $\R^n$ without common atoms such that $(\mu^\circ,\nu^\circ)\notin\cB$, but $[\mu^\circ,\nu^\circ]_{\beta,\gamma}<\infty$ for every necessary pair $(\beta,\gamma)$ of bumps. So no pair of bumps is both necessary and sufficient, and no family of conditions of the form $[\mu,\nu]_{\beta,\gamma}<\infty$, all of them required, characterizes the pairs in $\cB$. This is also true if only measures with densities are considered.
+\item[(b)] If $(\mu,\nu)\in\cB$, then $\ave\mu_Q\ave\nu_Q\to0$ as $\ell(Q)\to0$, $Q\ni x$, for almost every $x$ with respect to $\mu_\sing$ and for almost every $x$ with respect to $\nu_\sing$.
+\end{enumerate}
+\end{theorem}
+
+Alternatives are not excluded by (a), for example one of two conditions in each cube, or a condition with a function $\psi$ that may be chosen after the pair is known; see Remark~\ref{rem:alternatives}. (For \eqref{eq:joint} and \eqref{eq:exact} such a choice does not help, by Theorem~\ref{thm:point}(d) and Proposition~\ref{prop:averages}(b).) Numbers that are computed from both measures at the same time are not excluded either; see Remark~\ref{rem:claims}(2). The theorem says nothing about conditions for a single operator, except that in (a) one can replace $\cB$ by the set of the pairs for which $T_\mu$ is bounded for all $T$ in a given set of operators that contains the first Riesz transform (Corollary~\ref{cor:nofamily} and Theorem~\ref{thm:weights}; see also Remark~\ref{rem:claims}(3)). For the question ``how one can bump general measures?'' of \cite{NRTV} this means that a condition of the form $[\mu,\nu]_{\beta,\gamma}<\infty$, or a family of such conditions that are all required, can be sufficient, as above, but never both sufficient and necessary; the question does not ask for a necessary condition and does not say what a bump is, and so it remains open-ended.
+
+The theorem also shows that every condition, of whatever form, that implies $(\mu,\nu)\in\cB$ excludes the pairs for which $\ave\mu_Q\ave\nu_Q$ does not tend to $0$ at the singular parts. In Section~\ref{ss:singular} we use this to compare bumps with averages. Let $(\beta,\gamma)$ be a sufficient pair, and let $\gamma$ be dominated by the supremum norm on bounded densities, that is, $\gamma_Q(u\,dx)\le C\sup_Qu$, as is the case for the Orlicz norms. Let $\mu$ be a measure with $\mu_\sing\ne0$ whose maximal function is not identically infinite, for example a finite singular measure $\mu\ne0$. Then $\beta_Q(\mu)/\ave\mu_Q$ is unbounded. (For finite $\mu$ this is true also without a singular part, because of the large cubes; see Remark~\ref{rem:hypotheses}(2).) There is also a local version: if $\mu_\sing(B)>0$ for an open ball $B$, and if $\beta_Q(\mu)$ is bounded on the cubes with $\ell(Q)\ge\eps$ that intersect $B$, then the quotient is unbounded on the smaller cubes that intersect $B$. If $\beta$ is in addition invariant under translations and dilations and monotone up to constants, then $\beta_Q$ is infinite for point masses in the interior of $Q$ (Theorem~\ref{thm:singular}).
+
 \subsection{Known results}\label{ss:known}
 \emph{Orlicz bumps.} The sufficiency of \eqref{eq:orlicz} was proved in \cite{NRTV} and, independently and for all $1<p<\infty$, by Lerner \cite{Le13}. Li \cite[Theorem~5.5 and Remark~5.7]{Li} showed that one can replace the Orlicz norms by quotients that are, up to constants, smaller. For $p=2$ these are the numbers $\ave s_Q^2/\|s^{1/2}\|_{A,Q}^2$. So Theorem~\ref{thm:joint} for densities, with the second number in \eqref{eq:Lambda} in place of $\Lambda_Q$, and the comparison with \eqref{eq:orlicz} are due to him. One can also try to bump only one weight at a time. This is the separated bump conjecture of Cruz-Uribe, Reznikov and Volberg \cite{CURV}, which for $p=2$ is the one-sided bump conjecture of \cite{NRV}. Partial results are contained in \cite{CURV,NRV} and in papers of Lacey \cite{La}, Treil and Volberg \cite{TV}, Lacey and Spencer \cite{LS}, and Lerner \cite{Le22}. Recently Zhou \cite{Zh} proved the conjecture for $p=2$ and a class of doubling Young functions, and in the last section of his paper he outlined a proof for all Young functions and all $1<p<\infty$. Pavlov \cite{Pa} gave a proof in this generality. Both papers are unrefereed preprints. Wu \cite{Wu} (unrefereed preprint) showed that in the separated conditions one cannot use Li's quotients in place of the Orlicz norms. So, for suitable $A$, the estimate in Theorem~\ref{thm:joint}(a) fails if the product $\Lambda_Q(\mu)\Lambda_Q(\nu)$ in \eqref{eq:joint} is replaced by the sum $\Lambda_Q(\mu)+\Lambda_Q(\nu)$. All these results are for weights, that is, for measures with densities.
 
@@ -186,18 +208,22 @@ Let $\mu=\delta_0$, let $\nu$ be a measure on $\R^n$ with $\nu(\{0\})=0$, and le
 
 \emph{Bumps by the averages.} For weights and sparse operators, conditions with $\psi(\ave\mu_Q)$ were introduced by Rahm and Spencer \cite[Theorem~1.2]{RS}. Lerner \cite[Theorem~4.1]{Le22} relaxed the assumptions on $\psi$ and stated the result for all Calder\'on--Zygmund operators; for measures with densities, Theorem~\ref{thm:onelog}(a) follows from his theorem. He also discusses both numbers in \eqref{eq:Lambda} as examples of one packing property \cite[\S\S3, 5, 6]{Le22}, which is our Lemma~\ref{lem:carleson}. Rahm \cite[\S1]{Ra} points out that such results ``apply to general measures, rather than to measures that are absolutely continuous and have a density''. His theorems are about fractional sparse operators from $L^p$ to $L^q$ with $p<q$. The question of \cite{NRTV} is not mentioned in these papers.
 
-\emph{General measures.} The conditions for $T_\mu$ and arbitrary measures that we found in the literature are of other types. For positive dyadic operators the testing conditions are necessary and sufficient \cite{NTV99,LSUd,Tr,HHL}. For the Hilbert transform there are characterizations by testing conditions and an $A_2$ condition with tails, due to Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSU}, Lacey \cite{L14} and Hyt\"onen \cite{Hy}, after earlier work of Nazarov, Treil and Volberg \cite{NTV10} under a pivotal condition. For the vector of the Riesz transforms Li, Shen, Volberg and Wick \cite[Theorem~1.1]{LSVW} (unrefereed preprint of 19~December 2026) characterize the boundedness for all pairs of measures by the two testing conditions on cubes. For positive dyadic operators a post on MathOverflow \cite{Tk} describes, with a sketch of a proof, a characterization by a factorization into two Carleson sequences, and it points out that this leads to many bump conditions; \eqref{eq:joint} gives such a factorization.
+\emph{General measures.} The conditions for $T_\mu$ and arbitrary measures that we found in the literature are of other types. For positive dyadic operators the testing conditions are necessary and sufficient \cite{NTV99,LSUd,Tr,HHL}. For the Hilbert transform there are characterizations by testing conditions and an $A_2$ condition with tails, due to Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSU}, Lacey \cite{L14} and Hyt\"onen \cite{Hy}, after earlier work of Nazarov, Treil and Volberg \cite{NTV10} under a pivotal condition. For the vector of the Riesz transforms Li, Shen, Volberg and Wick \cite[Theorem~1.1]{LSVW} (unrefereed preprint of 19~December 2026) characterize the boundedness for all pairs of measures by the two testing conditions on cubes; for all $1<p<\infty$ Li, Sawyer, Shen and Wick \cite[Theorem~1.1]{LSSW} (unrefereed preprint of 22~December 2026) do this with quadratic testing conditions. For positive dyadic operators a post on MathOverflow \cite{Tk} describes, with a sketch of a proof, a characterization by a factorization into two Carleson sequences, and it points out that this leads to many bump conditions; \eqref{eq:joint} gives such a factorization.
 
 \emph{Doubling measures.} If $\mu$ and $\nu$ are doubling, characterizations by testing conditions and an $A_2$ condition with tails were known before: for the Hilbert transform by the results of \cite{NTV10}, see \cite[\S1]{LSU}, and for the vector of the Riesz transforms by a theorem of Lacey and Wick \cite[Theorem~1.4]{LW}. For other elliptic operators with smooth kernels Alexis, Sawyer and Uriarte-Tuero \cite[Theorem~2]{ASU} proved a similar characterization, in which one of the two testing conditions is replaced by a stronger one. Doubling does not make \eqref{eq:A2} sufficient: there are pairs of weights with doubling constants arbitrarily close to that of the Lebesgue measure that satisfy \eqref{eq:A2}, but for which the Hilbert transform is unbounded (Kakaroumpas and Treil \cite[Theorem~1.4]{KT}, who extended an unpublished result of Nazarov). Alexis, Luna-Garcia, Sawyer and Uriarte-Tuero \cite[\S7.3]{ALSU} show that a quantity which controls the norms of all sparse operators cannot be equivalent to the norm of an individual Riesz transform in $\R^n$, $n\ge2$, not even for doubling measures.
 
+\emph{Necessary conditions.} It is well known that bump conditions are not necessary; see \cite[\S6]{CU}. For the two-weight inequality of the maximal operator Slav\'ikov\'a \cite[Theorem~1.2]{Sl} found a pair of weights that satisfies the inequality, but for which no Banach function space, even if it may depend on the pair, gives a bump condition of the known sufficient type. For the Hilbert transform the $A_2$ condition with two Poisson averages is necessary; for weights this is due to Treil, see \cite[\S0]{Na}, and for measures without common atoms see \cite[Proposition~2.1]{LSU}. Nazarov \cite{Na} (unpublished; see also \cite[Theorem~2.1]{NiT} and \cite[\S1.4]{L17}) showed that it is not sufficient. He constructed weights whose averages over the two halves of every interval are almost equal. For such weights this condition is equivalent to \eqref{eq:A2}, and he concludes that ``no slight modification of the Muckenhoupt condition can be necessary and sufficient simultaneously'' \cite[\S0]{Na}. Theorem~\ref{thm:limits}(a) is a statement of this kind for arbitrary bumps. For $n=1$ our pair of singular measures is, with base $4$ in place of $3$ and another choice of the points, a pair of Lacey, Sawyer and Uriarte-Tuero \cite[\S\S10.1, 10.2]{LSU}, namely the natural measure of the Cantor set and point masses in its gaps. They show that this pair satisfies the condition with two Poisson averages, but that the Hilbert transform is not bounded; see also \cite[Theorem~9.1(1)]{L17}. By duality, Theorem~\ref{thm:singular}(a) says that for singular measures $\mu\ne0$ with $M\mu\not\equiv\infty$ the inequality $\int|Tf|^2\,d\mu\le C\int|f|^2M\mu\,dx$ fails for the truncations of some Calder\'on--Zygmund operator $T$. For densities it is known that this inequality is true with $M^3\mu$ in place of $M\mu$, but not with $M^2\mu$. This is due to Wilson \cite[\S3]{Wi}; P\'erez \cite[Theorems~1.1 and~3.1]{Pe94} extended it to all exponents and all Calder\'on--Zygmund operators, and in his counterexample $n=1$ and the density is $\one_{(-1,1)}$. For $\mu=\delta_0$ see Section~\ref{s:exact} and, for $n=1$, \cite[\S9.4.1]{L17}.
+
 \emph{Reduction to sparse forms.} Theorem~\ref{thm:transfer} rests on Lerner's pointwise sparse domination theorem \cite{Le16}. For weights, the equivalence of bounds for all Calder\'on--Zygmund operators and bounds for all sparse operators is stated in \cite[Theorem~D]{La}. For doubling measures the reduction is used in \cite[\S7.3]{ALSU}. The pointwise theorem holds almost everywhere with respect to the Lebesgue measure, so singular measures need an additional argument, which we give in Section~\ref{s:transfer}. With the theorem of Liaw and Treil \cite[Proposition~2.12 and Theorem~3.4]{LT} on regularizations of singular integrals this argument can be shortened.
 
-\emph{What is new.} As far as we know, the following is new: the sufficiency of bumps by the averages for $T_\mu$ and measures with a singular part; the condition \eqref{eq:joint}, which covers densities and singular parts at the same time; Theorem~\ref{thm:exact} and its analogue for other exponents in Section~\ref{s:exact}; and Theorem~\ref{thm:point}. The inequality behind Theorem~\ref{thm:exact} was conjectured by Lerner. The proofs combine known tools.
+\emph{What is new.} As far as we know, the following is new: the sufficiency of bumps by the averages for $T_\mu$ and measures with a singular part; the condition \eqref{eq:joint}, which covers densities and singular parts at the same time; Theorem~\ref{thm:exact} and its analogue for other exponents in Section~\ref{s:exact}; Theorem~\ref{thm:point}; and Theorem~\ref{thm:limits} and the other statements of Section~\ref{s:limits}, apart from the examples and facts that are credited above or in that section. The inequality behind Theorem~\ref{thm:exact} was conjectured by Lerner. The proofs combine known tools.
 
 \subsection{Idea of the proofs}\label{ss:idea}
 Let $\cS$ be a sparse family and let $R$ be a cube. For every measure $\mu$, the sum of the numbers $\mu(Q)$ over all $Q\in\cS$ with $Q\subset R$ for which $\ave\mu_Q$ lies in a given dyadic interval is at most $4\mu(R)$ (Lemma~\ref{lem:packing}). This is the reason why functions of the averages can serve as bumps. For Theorem~\ref{thm:onelog} we sort the cubes of $\cS$ by the size of $\ave\mu_Q\ave\nu_Q$. If this product is about $2^{-m}K_\eps(\mu,\nu)$, then only about $2^{m/(1+\eps)}$ dyadic values of $\ave\mu_Q$ are possible. So the testing conditions for these cubes hold with a constant that decays geometrically in $m$. For Theorem~\ref{thm:joint} we use that the sequence $\mu(Q)/\Lambda_Q(\mu)$, $Q\in\cS$, satisfies a Carleson condition with respect to $\mu$. To pass from sparse forms to $T_\mu$ we replace $f\,d\mu$ and $g\,d\nu$ by their averages over the cubes of a fine grid. These are functions, so the sparse domination theorem can be applied. Before $\mu$ and $\nu$ are used again, the cubes of the sparse family are enlarged and moved to dyadic lattices.
 
-Section~\ref{s:dyadic} contains the dyadic tools. Theorems~\ref{thm:transfer}, \ref{thm:onelog}(a) and \ref{thm:joint} are proved in Sections~\ref{s:transfer}, \ref{s:onelog} and~\ref{s:joint}. Section~\ref{s:examples} contains the examples and the proofs of Theorems~\ref{thm:point} and~\ref{thm:onelog}(b). In Section~\ref{s:exact} we prove Theorem~\ref{thm:exact} and its analogue for other exponents. Section~\ref{s:converse} contains complements.
+For Theorem~\ref{thm:limits}(a) we prove that a necessary bump is at most a constant times an average with a tail on every measure whose support has holes of proportional size in all cubes, by testing it with one measure that consists of small pieces in such holes, and we give a pair of measures of this kind for which the products of the averages with tails are bounded, but a Riesz transform is unbounded. Theorem~\ref{thm:limits}(b) follows from the converse of Theorem~\ref{thm:transfer} in Section~\ref{s:converse}, applied to a sparse family that covers a Lebesgue null set many times.
+
+Section~\ref{s:dyadic} contains the dyadic tools. Theorems~\ref{thm:transfer}, \ref{thm:onelog}(a) and \ref{thm:joint} are proved in Sections~\ref{s:transfer}, \ref{s:onelog} and~\ref{s:joint}. Section~\ref{s:examples} contains the examples and the proofs of Theorems~\ref{thm:point} and~\ref{thm:onelog}(b). In Section~\ref{s:exact} we prove Theorem~\ref{thm:exact} and its analogue for other exponents. Section~\ref{s:converse} contains a converse of Theorem~\ref{thm:transfer} and a remark on common atoms. In Section~\ref{s:limits} we prove Theorem~\ref{thm:limits} and more general statements, and Section~\ref{s:open} contains open points.
 
 Constants $C$ may change from line to line; $C(\dots)$ depends only on the quantities in the brackets. The numbers of theorems, formulas and sections of papers that are available on arXiv refer to the arXiv versions.
 
@@ -362,7 +388,7 @@ For $Q\in\cR$ let $Q^\sharp=3Q$ if $\ell(Q)>\kappa$, and $Q^\sharp=3P_Q$ if $\el
 \[
 Q\subset Q^\sharp,\qquad\frac1{|Q|}\int_Q|f_\kappa|\,dx\le\frac{3^n}{|Q^\sharp|}\int_{Q^\sharp}|f|\,d\mu,\qquad\frac1{|Q|}\int_Q|g_\kappa|\,dx\le\frac{3^n}{|Q^\sharp|}\int_{Q^\sharp}|g|\,d\nu .
 \]
-Indeed, if $\ell(Q)>\kappa$, then all cubes of $\cG_\kappa$ that intersect $Q$ lie in $3Q$, and so $\int_Q|f_\kappa|\,dx\le\int_{3Q}|f|\,d\mu$. If $\ell(Q)\le\kappa$, then every point of $Q$ lies in $P_Q$ or in one of its neighbours in $\cG_\kappa$, so $Q\subset3P_Q$ and $|f_\kappa|\le\kappa^{-n}\int_{3P_Q}|f|\,d\mu$ on $Q$. The same holds for $g$ and $\nu$.
+Indeed, if $\ell(Q)>\kappa$, then all cubes of $\cG_\kappa$ that intersect $Q$ lie in $3Q$, and so $\int_Q|f_\kappa|\,dx\le\int_{3Q}|f|\,d\mu$. If $\ell(Q)\le\kappa$, then every point of $Q$ lies in $P_Q$ or in one of its neighbors in $\cG_\kappa$, so $Q\subset3P_Q$ and $|f_\kappa|\le\kappa^{-n}\int_{3P_Q}|f|\,d\mu$ on $Q$. The same holds for $g$ and $\nu$.
 
 By Lemma~\ref{lem:lattices} there is a cube $R_Q\supset Q^\sharp$ of one of the $2^n$ lattices of that lemma with $\ell(R_Q)<6\,\ell(Q^\sharp)$. Let $\cR^t$ be the set of the cubes $R_Q$ that are chosen in the $t$-th lattice, $1\le t\le2^n$. For $R\in\cR^t$ the cubes $Q\in\cR$ with $R_Q=R$ lie in $R$, so the sum of their Lebesgue measures is at most $\eta^{-1}|R|$. Therefore
 \begin{equation}\label{eq:moved}
@@ -555,7 +581,7 @@ Moreover $Q$ contains an interval $[m4^{-k-1},(m+1)4^{-k-1})$ with $m\in\Z$, so 
 \end{example}
 
 \begin{remark}\label{rem:invariant}
-\emph{Why the bump depends on the scale.} For $t>0$ let $\sigma_t$ be the image of the measure $\sigma$ under $x\mapsto tx$. Condition \eqref{eq:A2} holds for $\mu$ and $\nu$ if and only if it holds for $\mu_t$ and $\nu_t$, but $\ave{\mu_t}_{tQ}=t^{-n}\ave\mu_Q$, and so the bumps $\psi(\ave\mu_Q)$ depend on the scale. This cannot be avoided. Let $\Lambda_Q(\sigma)\in[1,\infty]$ be defined for all measures and cubes with $\sigma(Q)>0$, and suppose that $\sum_{Q\in\cS,\,Q\subset R}\sigma(Q)/\Lambda_Q(\sigma)\le C\sigma(R)$ for all sparse families, as in \eqref{eq:carleson}. If $\Lambda_{tQ}(\sigma_t)=\Lambda_Q(\sigma)$ for all $t$, $Q$ and $\sigma$, then $\Lambda_Q(\delta_0)=L$ for all cubes $Q=[0,2^{-m})^n$, $m\in\Z$. Any $N$ consecutive cubes of this sequence form a sparse family. So $N/L\le C$ for all $N$, and $L=\infty$.
+\emph{Why the bump depends on the scale.} For $t>0$ let $\sigma_t$ be the image of the measure $\sigma$ under $x\mapsto tx$. Condition \eqref{eq:A2} holds for $\mu$ and $\nu$ if and only if it holds for $\mu_t$ and $\nu_t$, but $\ave{\mu_t}_{tQ}=t^{-n}\ave\mu_Q$, and so the bumps $\psi(\ave\mu_Q)$ depend on the scale. This cannot be avoided. Let $\Lambda_Q(\sigma)\in[1,\infty]$ be defined for all measures and cubes with $\sigma(Q)>0$, and suppose that $\sum_{Q\in\cS,\,Q\subset R}\sigma(Q)/\Lambda_Q(\sigma)\le C\sigma(R)$ for all sparse families, as in \eqref{eq:carleson}. If $\Lambda_{tQ}(\sigma_t)=\Lambda_Q(\sigma)$ for all $t$, $Q$ and $\sigma$, then $\Lambda_Q(\delta_0)=L$ for all cubes $Q=[0,2^{-m})^n$, $m\in\Z$. Any $N$ consecutive cubes of this sequence form a sparse family. So $N/L\le C$ for all $N$, and $L=\infty$. For a similar statement without the packing condition see Theorem~\ref{thm:singular}(c).
 \end{remark}
 
 \section{The exact condition on the averages, and other exponents}\label{s:exact}
@@ -596,7 +622,7 @@ and for all Calder\'on--Zygmund operators $T$, the operator $T_\mu$ is bounded f
 
 For densities, the testing inequality behind Proposition~\ref{thm:separated}(a), which is Proposition~\ref{prop:sep} below, was conjectured by Lerner \cite[(6.4)]{Le22}. He proved it for the cubes with $\ave\mu_Q\ge1$ if $\psi(t)\le Ce^{\sqrt t}$, and with an additional factor for the other cubes \cite[Theorem~4.1]{Le22}. Before, Rahm and Spencer \cite[Theorem~1.2]{RS} proved it under the stronger assumption $\sum_k\psi(2^k)^{-1/p}<\infty$. For sparse operators and general measures, Proposition~\ref{thm:separated}(a) is the case $\alpha=0$ of \cite[Conjecture~2.1]{Ra}. A different proof for densities is contained in the companion paper \cite{Sep}.
 
-Nazarov, Reznikov, Treil and Volberg also ask whether it is enough to bump one of the two weights \cite[\S5.1]{NRTV}. For $p=2$ and bumps by the averages this is true, by Theorem~\ref{thm:exact}(a). For Orlicz bumps it is false. If $\mu=\delta_0$ and $d\nu=|x|^ndx$, then even the numbers $\ave\mu_Q\,\||x|^n\|_{L^\infty(Q)}$ are bounded, but by Theorem~\ref{thm:point}(a) not all $T_\mu$ are bounded, because $\int|x|^{-2n}\,d\nu=\infty$. The densities $\one_{[0,1)^n}$ of $\mu$ and $(1+|x|)^n$ of $\nu$ have the same properties, because the first Riesz transform of $\one_{[0,1)^n}$ is at least $c|x|^{-n}$ if $2x_1\ge|x|$ and $|x|$ is large; see also \cite{Rem}. So a bump on the density of one of the two measures is not sufficient. The averages are different, because \eqref{eq:A2} relates a large average of one measure to a small average of the other one.
+Nazarov, Reznikov, Treil and Volberg also ask whether it is enough to bump one of the two weights \cite[\S5.1]{NRTV}. For $p=2$ and bumps by the averages this is true, by Theorem~\ref{thm:exact}(a). For Orlicz bumps it is false. If $\mu=\delta_0$ and $d\nu=|x|^ndx$, then even the numbers $\ave\mu_Q\,\||x|^n\|_{L^\infty(Q)}$ are bounded, but by Theorem~\ref{thm:point}(a) not all $T_\mu$ are bounded, because $\int|x|^{-2n}\,d\nu=\infty$. The densities $\one_{[0,1)^n}$ of $\mu$ and $(1+|x|)^n$ of $\nu$ have the same properties, because the first Riesz transform of $\one_{[0,1)^n}$ is at least $c|x|^{-n}$ if $2x_1\ge|x|$ and $|x|$ is large; see also \cite{Rem}. For similar examples with other measures $\mu$ see Theorem~\ref{thm:singular}(a). So a bump on the density of one of the two measures is not sufficient. The averages are different, because \eqref{eq:A2} relates a large average of one measure to a small average of the other one.
 
 \subsection{The testing inequality}
 
@@ -669,9 +695,9 @@ For $p<2$ it is not sufficient that $M_2$ is finite. Let $r=p'-1>1$, $0<\eps\le 
 imply that $T_\mu$ is bounded from $L^2(\mu)$ to $L^2(\nu)$ for every Calder\'on--Zygmund operator $T$. For weights this contains the separated bump theorem for $p=2$.
 \end{remark}
 
-\section{A converse, common atoms, and open points}\label{s:converse}
+\section{A converse, and common atoms}\label{s:converse}
 
-\subsection{A converse of Theorem \ref{thm:transfer}}
+\subsection{A converse of Theorem \ref{thm:transfer}}\label{ss:conv}
 A smooth version of a sparse operator is a Calder\'on--Zygmund operator with a positive kernel. This gives the following converse. For weights the resulting equivalence is \cite[Theorem~D]{La}.
 
 \begin{proposition}\label{prop:converse}
@@ -727,14 +753,492 @@ The first two terms are at most $N$ in absolute value. Let $E$ be a random subse
 
 So Theorem~\ref{thm:onelog}(a) holds for all measures if $K_\eps(\mu,\nu)$ is replaced by the supremum of $K_\eps(\mu|_Y,\nu|_Z)$ over all pairs of Borel sets $Y$, $Z$ for which $\mu|_Y$ and $\nu|_Z$ have no common atoms.
 
-\subsection{Open points}\label{ss:open}
-(1) Let $p=2$. If the condition of Theorem~\ref{thm:onelog}(a) or of Theorem~\ref{thm:joint} holds, or if \eqref{eq:exact} holds with a function $\theta$ as in Theorem~\ref{thm:exact}(b)(i), then $\ave\mu_Q\ave\nu_Q$ tends to $0$ along the dyadic cubes $Q$ that shrink to $x$, for almost every $x$ with respect to $\mu_\sing$ and $\nu_\sing$. By Corollary~\ref{cor:testing}, a pair without common atoms for which all $T_\mu$ are bounded from $L^2(\mu)$ to $L^2(\nu)$ satisfies
-\[
-\sum_{Q\in\cS,\,Q\subset R}\ave\mu_Q\ave\nu_Q\,\mu(Q)\le C\,\mu(R)
-\]
-for all sparse families $\cS$ and $R\in\cS$, and the same with $\nu(Q)$ and $\nu(R)$. Between this necessary condition and \eqref{eq:exact} there is a gap. Treil and Volberg \cite[\S1]{TV} write that it would be extremely interesting to find a sufficient condition that is also necessary for the boundedness of all Calder\'on--Zygmund operators. We do not know whether there is a natural condition that involves one cube at a time and is weaker than those in this paper.
+\section{The limits of one-cube conditions}\label{s:limits}
 
-(2) The conditions in this paper are for all Calder\'on--Zygmund operators at the same time. It would be interesting to have a condition for a single operator, for instance for the Hilbert transform, that is as simple as a bump condition and holds for critical pairs such as those of \cite[\S10]{LSU}.
+In this section we prove Theorem~\ref{thm:limits} and some more general statements. Part (a) of this theorem is contained in Theorem~\ref{thm:nobump}, Corollary~\ref{cor:nofamily} and Theorem~\ref{thm:weights}, and part (b) is Theorem~\ref{thm:decay}. We use the definitions that precede Theorem~\ref{thm:limits}: bumps, the numbers $[\mu,\nu]_{\beta,\gamma}$, the set $\cB$, and necessary and sufficient pairs of bumps. Constant factors do not matter, because a functional $\beta$ with $\beta_Q(\sigma)\ge c\,\ave\sigma_Q$, $c>0$, becomes a bump if it is divided by $c$. The set $\cB$ is symmetric in $\mu$ and $\nu$, because one can pass to the adjoint operators. If $[\mu,\nu]_{\beta,\gamma}<\infty$ for some pair of bumps, then $\mu$ and $\nu$ have no common atoms, because $\ave\mu_Q\ave\nu_Q\to\infty$ for cubes $Q$ that shrink to a common atom. We call a condition \emph{exact} if, for measures without common atoms, it holds if and only if $(\mu,\nu)\in\cB$.
+
+We denote by $B(x,r)$ the open ball with center $x$ and radius $r$, and by $x_Q$ the center of the cube $Q$. The kernel of the first Riesz transform is $c_n(x_1-y_1)|x-y|^{-n-1}$. For $n=1$ this operator is the Hilbert transform.
+
+\subsection{One pair of measures for all necessary bumps}\label{ss:onepair}
+
+\begin{theorem}\label{thm:nobump}
+For every $n\ge1$ there are finite measures $\mu^\circ$ and $\nu^\circ$ on $\R^n$ without common atoms that have the following properties.
+\begin{enumerate}
+\item[(a)] The first Riesz transform does not define a bounded operator from $L^2(\mu^\circ)$ to $L^2(\nu^\circ)$.
+\item[(b)] $[\mu^\circ,\nu^\circ]_{\beta,\gamma}<\infty$ for every necessary pair $(\beta,\gamma)$ of bumps.
+\end{enumerate}
+\end{theorem}
+
+For a set $\cT$ of Calder\'on--Zygmund operators let $\cB_\cT$ be the set of all pairs $(\mu,\nu)$ of measures without common atoms such that $T_\mu$ is bounded from $L^2(\mu)$ to $L^2(\nu)$ for all $T\in\cT$. So $\cB\subset\cB_\cT$, and $\cB=\cB_\cT$ if $\cT$ is the set of all Calder\'on--Zygmund operators.
+
+\begin{corollary}\label{cor:nofamily}
+Let $\cT$ be a set of Calder\'on--Zygmund operators that contains the first Riesz transform. There is no family $\mathfrak F$ of pairs of bumps such that for all measures $\mu$ and $\nu$ without common atoms
+\[
+(\mu,\nu)\in\cB_\cT\quad\text{if and only if}\quad[\mu,\nu]_{\beta,\gamma}<\infty\ \text{ for all }(\beta,\gamma)\in\mathfrak F .
+\]
+In particular, no pair of bumps is both necessary and sufficient.
+\end{corollary}
+
+\begin{proof}
+Suppose that $\mathfrak F$ is such a family. Since $\cB\subset\cB_\cT$, all pairs in $\mathfrak F$ are necessary. So $[\mu^\circ,\nu^\circ]_{\beta,\gamma}<\infty$ for all $(\beta,\gamma)\in\mathfrak F$ by Theorem~\ref{thm:nobump}(b), and therefore $(\mu^\circ,\nu^\circ)\in\cB_\cT$. This contradicts Theorem~\ref{thm:nobump}(a). For the last statement let $\cT$ be the set of all Calder\'on--Zygmund operators, and let $\mathfrak F$ have one element.
+\end{proof}
+
+\begin{remark}\label{rem:claims}
+\emph{What is claimed and what is not.} (1) All conditions of the family $\mathfrak F$ are required to hold. Alternatives are not excluded; see Remark~\ref{rem:alternatives}.
+
+(2) It is essential that one of the two numbers is computed from $\mu$ and the other one from $\nu$. The numbers $N_2(\mu|_Q,\nu|_Q)$ are computed from both measures. Their supremum over all cubes is $N_2(\mu,\nu)$, and for measures without common atoms it is finite if and only if $(\mu,\nu)\in\cB$, by Theorem~\ref{thm:transfer} and Proposition~\ref{prop:converse}.
+
+(3) About single operators nothing is claimed that is not contained in the corollary. For $n=1$ it applies to the Hilbert transform alone. For $n\ge2$ it has content only if \eqref{eq:A2} is necessary for $\cB_\cT$, for example if $\cT$ contains all $n$ Riesz transforms. If $\cT$ consists of the first Riesz transform alone, then no pair of bumps is necessary for $\cB_\cT$. Indeed, the kernel vanishes if $x_1=y_1$, so $\cB_\cT$ contains all pairs of measures without common atoms on the hyperplane $x_1=0$, also those for which \eqref{eq:A2} fails.
+\end{remark}
+
+\subsection{Necessary bumps are at most averages with a tail}\label{ss:tail}
+For a measure $\sigma$, a cube $Q$ and $x\in\R^n$ let
+\begin{equation}\label{eq:tail}
+\cP_Q(\sigma)=|Q|\int\frac{d\sigma(y)}{(\ell(Q)+|y-x_Q|)^{2n}},\qquad V_\sigma(x)=\int\frac{d\sigma(y)}{|x-y|^{2n}} .
+\end{equation}
+These numbers can be infinite. The number $\cP_Q(\sigma)$ is an average with a tail. It is at least $c(n)\ave\sigma_Q$, so that a multiple of $\cP$ is a bump, and it is comparable with $\sum_{k\ge0}2^{-kn}\ave\sigma_{2^kQ}$, where $2^kQ$ is the cube with the same center as $Q$ and $\ell(2^kQ)=2^k\ell(Q)$. For $n=1$ it is a Poisson average.
+
+The next lemma puts the tests of a sequence of cubes into one measure.
+
+\begin{lemma}\label{lem:test}
+Let $\sigma\ne0$ be a measure with support $F$. For $j\ge1$ let $Q_j$ be a cube, and let $a_j\in Q_j\setminus F$ be a point with $V_\sigma(a_j)<\infty$. Then there is a measure $\tau$ with a density such that $(\sigma,\tau)\in\cB$, $(\tau,\sigma)\in\cB$, and $\tau(Q_j)\ge2^{-j}/V_\sigma(a_j)$ for all $j\ge1$.
+\end{lemma}
+
+\begin{proof}
+Choose $r_0$ with $\sigma(B(0,r_0))>0$. If $|x|\le r$, then
+\begin{equation}\label{eq:Vlower}
+V_\sigma(x)\ge(r+r_0)^{-2n}\,\sigma(B(0,r_0))>0 .
+\end{equation}
+Choose $\eps_j\in(0,1]$ so small that the cube $S_j=a_j+[0,\eps_j)^n$ is contained in $Q_j$ and that $|x-a_j|\le\frac12\dist(a_j,F)$ for all $x\in S_j$. Let $t_j=2^{-j}/V_\sigma(a_j)$, and let $\tau$ be the measure with the density $\sum_jt_j|S_j|^{-1}\one_{S_j}$. If $S_j$ intersects $B(0,r)$, then $|a_j|\le r+\sqrt n$, and \eqref{eq:Vlower} gives $t_j\le C(r,\sigma)\,2^{-j}$. So $\tau$ is locally finite. For $x\in S_j$ and $y\in F$ we have $|x-y|\ge\frac12|a_j-y|$, and so $V_\sigma\le4^nV_\sigma(a_j)$ on $S_j$. Hence
+\begin{equation}\label{eq:HS}
+\iint\frac{d\sigma(y)\,d\tau(x)}{|x-y|^{2n}}=\sum_{j\ge1}\frac{t_j}{|S_j|}\int_{S_j}V_\sigma\,dx\le4^n\sum_{j\ge1}t_jV_\sigma(a_j)=4^n .
+\end{equation}
+Let $T$ be a Calder\'on--Zygmund operator with kernel $K$. Since $|K_\delta(x,y)|\le C_K|x-y|^{-n}$, the Cauchy--Schwarz inequality and \eqref{eq:HS} show that the operators $T_{\sigma,\delta}$ from $L^2(\sigma)$ to $L^2(\tau)$ and $T_{\tau,\delta}$ from $L^2(\tau)$ to $L^2(\sigma)$ have norms at most $2^nC_K$ for all $\delta>0$. Moreover $\tau$ has no atoms. So $(\sigma,\tau)$ and $(\tau,\sigma)$ belong to $\cB$. Finally $\tau(Q_j)\ge\tau(S_j)\ge t_j$.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+Let $(\beta,\gamma)$ be a necessary pair of bumps, and let $\sigma\ne0$ be a measure with support $F$.
+\begin{enumerate}
+\item[(a)] There is a constant $C_1<\infty$ such that for all cubes $Q$ with $\sigma(Q)>0$ and all points $a\in Q\setminus F$
+\[
+\beta_Q(\sigma)\le C_1|Q|\,V_\sigma(a)\qquad\text{and}\qquad\gamma_Q(\sigma)\le C_1|Q|\,V_\sigma(a).
+\]
+\item[(b)] Suppose that for some $\kappa\in(0,1)$ every cube $Q$ with $\sigma(Q)>0$ contains a point $a$ with $\dist(a,F)\ge\kappa\,\ell(Q)$. Then there is a constant $C_2<\infty$ such that $\beta_Q(\sigma)\le C_2\,\cP_Q(\sigma)$ and $\gamma_Q(\sigma)\le C_2\,\cP_Q(\sigma)$ for all cubes $Q$ with $\sigma(Q)>0$.
+\end{enumerate}
+If $\sigma$ has a density, then this is also true if $\beta$ and $\gamma$ are defined only for measures with densities and $[\mu,\nu]_{\beta,\gamma}<\infty$ for all pairs $(\mu,\nu)\in\cB$ of measures with densities.
+\end{lemma}
+
+\begin{proof}
+(a) Suppose that there is no such constant for $\beta$. Then for every $j\ge1$ there are a cube $Q_j$ with $\sigma(Q_j)>0$ and a point $a_j\in Q_j\setminus F$ such that $\beta_{Q_j}(\sigma)>4^j|Q_j|V_\sigma(a_j)$. In particular $V_\sigma(a_j)<\infty$. Let $\tau$ be the measure of Lemma~\ref{lem:test}. Since $(\sigma,\tau)\in\cB$ and $(\beta,\gamma)$ is necessary, $[\sigma,\tau]_{\beta,\gamma}<\infty$. But $\gamma_{Q_j}(\tau)\ge\ave\tau_{Q_j}\ge2^{-j}|Q_j|^{-1}V_\sigma(a_j)^{-1}$, and so $\beta_{Q_j}(\sigma)\gamma_{Q_j}(\tau)\ge2^j$ for all $j$. This is a contradiction. For $\gamma$ we use the pair $(\tau,\sigma)$ in the same way. If $\sigma$ has a density, then only pairs of measures with densities are used.
+
+(b) Let $a\in Q$ and $\dist(a,F)\ge\kappa\,\ell(Q)$. For $y\in F$ we have $\ell(Q)\le\kappa^{-1}|a-y|$ and $|y-x_Q|\le|a-y|+\sqrt n\,\ell(Q)$. So $\ell(Q)+|y-x_Q|\le C(n)\kappa^{-1}|a-y|$, and $|Q|V_\sigma(a)\le C(n)\kappa^{-2n}\cP_Q(\sigma)$. Now (b) follows from (a).
+\end{proof}
+
+By the next proposition the pair that consists of two suitable multiples of $\cP$ is itself necessary. So on measures as in Lemma~\ref{lem:upper}(b) the average with a tail is the largest necessary bump, up to a constant that depends on the measure and on the pair of bumps. If these averages are finite for such a measure $\sigma$, then the quotient of $\beta_Q(\sigma)$ and $\sum_{k\ge0}2^{-kn}\ave\sigma_{2^kQ}$ is bounded on the set of the cubes with $\sigma(Q)>0$; an additional factor that is unbounded on these cubes, such as a power of $\log\ave\sigma_Q$ if the averages are unbounded, is impossible. For the Hilbert transform the necessity of the condition with two Poisson averages is known; see \cite[Proposition~2.1]{LSU}. For $n\ge2$ and the vector of the Riesz transforms the two conditions with one tail, in which $\cP_Q$ is used for one of the measures and the average for the other one, are known to be necessary; see \cite[Section~4]{SSU}.
+
+\begin{proposition}\label{prop:tails}
+Let $(\mu,\nu)\in\cB$ and $\mu,\nu\ne0$. Then $\cP_Q(\mu)$ and $\cP_Q(\nu)$ are finite, and
+\[
+\cP_Q(\mu)\,\cP_Q(\nu)\le C(n)\,N_2(\mu,\nu)^2<\infty\qquad\text{for all cubes }Q .
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:converse}, $N=N_2(\mu,\nu)$ is finite. Let $\ell=\ell(Q)$ and $u(x)=\ell+|x-x_Q|$. For $j\ge0$ let $R_j\supset2^jQ$ be a cube of one of the $2^n$ lattices of Lemma~\ref{lem:lattices} with $\ell(R_j)<6\cdot2^j\ell$. Let $R_i$ and $R_j$ belong to the same lattice, and let $i\ge j+3$. Both cubes contain $Q$, and $\ell(R_i)\ge8\cdot2^j\ell>\ell(R_j)$. Since the side lengths are powers of $2$, it follows that $R_j\subset R_i$ and $|R_j|\le2^{-n}|R_i|\le\frac12|R_i|$. So the cubes $R_j$ in one lattice with $j$ in one residue class modulo $3$ form a chain, and all finite parts of such a chain are sparse families. There are at most $3\cdot2^n$ chains, and therefore
+\[
+\sum_{j\ge0}\frac1{|R_j|}\int_{R_j}f\,d\mu\int_{R_j}g\,d\nu\le3\cdot2^nN\,\|f\|_{L^2(\mu)}\|g\|_{L^2(\nu)}
+\]
+for all Borel functions $f,g\ge0$. For $x,y\in\R^n$ let $j$ be the least index with $x,y\in2^jQ$. If $j\ge1$, then one of the two points does not lie in $2^{j-1}Q$, and its distance from $x_Q$ is at least $2^{j-2}\ell$. So $2^j\ell\le4(u(x)+u(y))$ for all $j\ge0$. Since $\ell\,(u(x)+u(y))\le2u(x)u(y)$, we get $|R_j|^{-1}\ge c(n)\,\ell^n\,u(x)^{-n}u(y)^{-n}$. Hence
+\[
+c(n)\,\ell^n\int fu^{-n}\,d\mu\int gu^{-n}\,d\nu\le3\cdot2^nN\,\|f\|_{L^2(\mu)}\|g\|_{L^2(\nu)} .
+\]
+Let $f=g=u^{-n}\one_{B(0,r)}$. If $r$ is large, both norms are positive and finite, and we can divide by them. For $r\to\infty$ the squares of the norms tend to $\cP_Q(\mu)/|Q|$ and $\cP_Q(\nu)/|Q|$, and the claim follows.
+\end{proof}
+
+The following criterion for the condition with two tails is used for the pairs in Theorem~\ref{thm:nobump}.
+
+\begin{lemma}\label{lem:growth}
+Let $E\subset\R^n$ be compact, $0<s<n$ and $A\ge1$. Let $\mu$ and $\nu$ be measures with $\mu(\R^n\setminus E)=0$ such that $\mu(B(x,\rho))\le A\rho^s$ for all $x\in\R^n$ and all $\rho>0$, and $\nu(B(x,\rho))\le A\rho^{2n-s}$ for all $x\in\R^n$ and all $\rho>0$ with $\rho\ge\frac12\dist(x,E)$. Then $\cP_Q(\mu)\cP_Q(\nu)\le C(n,s,A)$ for all cubes $Q$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell=\ell(Q)$ and $d=\max\{\ell,\dist(x_Q,E)\}$. For $x\in E$ we have $\ell+|x-x_Q|\ge d$. We divide $E$ into the parts with $|x-x_Q|<2d$ and with $2^jd\le|x-x_Q|<2^{j+1}d$, $j\ge1$, and get
+\[
+\int\frac{d\mu(x)}{(\ell+|x-x_Q|)^{2n}}\le\sum_{j\ge0}(2^jd)^{-2n}\mu(B(x_Q,2^{j+1}d))\le C\,d^{\,s-2n},\qquad\cP_Q(\mu)\le C\,\ell^n d^{\,s-2n},
+\]
+where $C=C(n,s,A)$. The balls $B(x_Q,2^jd)$ with $j\ge-1$ have radii at least $\frac12\dist(x_Q,E)$, so the assumption on $\nu$ applies to them. Therefore
+\[
+\int_{|x-x_Q|\ge d/2}\frac{d\nu(x)}{(\ell+|x-x_Q|)^{2n}}\le\sum_{j\ge0}(2^{j-1}d)^{-2n}\nu(B(x_Q,2^jd))\le C\sum_{j\ge0}(2^jd)^{-s}\le C\,d^{\,-s},
+\]
+and the integral over $\{|x-x_Q|<d/2\}$ is at most $\ell^{-2n}\nu(B(x_Q,d/2))\le C\,\ell^{-2n}d^{\,2n-s}$. Since $d\ge\ell$, we have $d^{\,-s}\le\ell^{-2n}d^{\,2n-s}$, and so $\cP_Q(\nu)\le C\,\ell^{-n}d^{\,2n-s}$. The product of the two bounds is a constant.
+\end{proof}
+
+\subsection{The two pairs of measures: proof of Theorem \ref{thm:nobump}}\label{ss:pairs}
+We take different pairs for $n\ge2$ and for $n=1$. In both cases we check that the first Riesz transform is unbounded, that Lemma~\ref{lem:growth} can be applied, and that the supports have holes in all cubes, as in Lemma~\ref{lem:upper}(b).
+
+\emph{The case $n\ge2$.} We write $x=(x_1,x')$ with $x'\in\R^{n-1}$. Let $E=\{0\}\times[0,1]^{n-1}$, and let $\mu^\circ$ be the $(n-1)$-dimensional Lebesgue measure on $E$. For $k\ge1$ let $\cI_k$ be the set of the $2^{k(n-1)}$ dyadic cubes $I\subset[0,1)^{n-1}$ of side $2^{-k}$. For $I\in\cI_k$ let $z_I=(2^{-k},x_I)$, where $x_I$ is the center of $I$, and put
+\[
+\nu^\circ=\sum_{k\ge1}\,\sum_{I\in\cI_k}2^{-k(n+1)}\,\delta_{z_I} .
+\]
+Then $\mu^\circ(\R^n)=1$ and $\nu^\circ(\R^n)=\sum_{k\ge1}4^{-k}$, and there are no common atoms.
+
+(i) \emph{The first Riesz transform is unbounded.} Let $f=\one_E$, $I\in\cI_k$ and $0<\delta\le2^{-k-1}$. For $y\in E$ we have $|z_I-y|\ge2^{-k}\ge2\delta$. So the truncation has no effect at $z_I$. The kernel is positive there, and if we keep only the points $y=(0,y')$ with $y'\in I$, we get
+\[
+c_n\int_E\frac{2^{-k}}{|z_I-y|^{n+1}}\,d\mu^\circ(y)\ge c(n)\,2^{-k}\cdot2^{k(n+1)}\cdot2^{-k(n-1)}=c(n)\,2^k .
+\]
+Since $\cI_k$ has $2^{k(n-1)}$ elements, the sum of $2^{-k(n+1)}(2^k)^2$ over $I\in\cI_k$ is $1$. So the square of the norm in $L^2(\nu^\circ)$ of the truncated operator applied to $f$ is at least $c(n)^2$ times the number of the integers $k\ge1$ with $2^{-k-1}\ge\delta$. This tends to $\infty$ as $\delta\to0$, while $\|f\|_{L^2(\mu^\circ)}=1$.
+
+(ii) \emph{Growth.} The assumptions of Lemma~\ref{lem:growth} hold with $s=n-1$. For $\mu^\circ$ this is clear. Let $\rho\ge\frac12\dist(x,E)$ and $z_I\in B(x,\rho)$, $I\in\cI_k$. Then $2^{-k}\le|x_1|+\rho\le\dist(x,E)+\rho\le3\rho$. For such $k$ the number of the cubes $I\in\cI_k$ with $|x_I-x'|\le\rho$ is at most $(2^{k+1}\rho+1)^{n-1}\le(5\cdot2^k\rho)^{n-1}$. So
+\[
+\nu^\circ(B(x,\rho))\le\sum_{k\colon2^{-k}\le3\rho}(5\cdot2^k\rho)^{n-1}\,2^{-k(n+1)}=(5\rho)^{n-1}\sum_{k\colon2^{-k}\le3\rho}4^{-k}\le C(n)\,\rho^{n+1},
+\]
+and $n+1=2n-s$.
+
+(iii) \emph{Holes.} The set $F_0=E\cup\{z_I\colon I\in\cI_k,\,k\ge1\}$ is closed and contains the supports of $\mu^\circ$ and $\nu^\circ$. We show that every cube $Q$ contains a point $a$ with $\dist(a,F_0)\ge\kappa\,\ell(Q)$, where $\kappa>0$ depends only on $n$. Let $\ell=\ell(Q)$ and $Q=[h,h+\ell)\times Q'$. If $h<-\ell/4$, we take $a=(h,x_{Q'})$, because $F_0$ lies in $\{x_1\ge0\}$. Let $h\ge-\ell/4$. The points of $U=[h+\frac\ell2,h+\ell)\times Q'$ satisfy $x_1\ge\ell/4$, so their distance from $E$ is at least $\ell/4$. Since $h+\ell\le3(h+\frac\ell2)$, there are at most two numbers $2^{-k}$ in the interval $[h+\frac\ell2,h+\ell)$. They are at least $\ell/4$, so for such $k$ at most $4^{n-1}$ of the points $x_I$, $I\in\cI_k$, lie in $Q'$. Hence $U$ contains at most $2\cdot4^{n-1}$ of the points $z_I$. Let $U_0$ be the box with the same center as $U$ and half of its side lengths. Its points have distance at least $\ell/8$ from the complement of $U$. If $\kappa\le\frac18$ is small enough, then the balls of radius $\kappa\ell$ around the points $z_I\in U$ do not cover $U_0$, because $|U_0|=4^{-1}2^{1-n}\ell^n$. A point $a\in U_0$ outside of these balls has the required property.
+
+\emph{A Cantor set.} In the case $n=1$, and also in Sections~\ref{ss:weights} and~\ref{ss:singular}, we use the following set. Let $\cI_0=\{[0,1]\}$. If $\cI_k$ is a set of intervals $I=[a,a+4^{-k}]$, let $\cI_{k+1}$ consist of the two intervals $[a,a+4^{-k-1}]$ and $[a+3\cdot4^{-k-1},a+4^{-k}]$ for all $I\in\cI_k$. We call $J_I=(a+4^{-k-1},a+3\cdot4^{-k-1})$ the \emph{gap} of $I$. Let $E$ be the intersection of the sets $\bigcup\cI_k$, $k\ge0$. It is the set of all numbers that have a base-$4$ expansion $\sum_{k\ge1}d_k4^{-k}$ with digits $d_k\in\{0,3\}$, and $[0,1]\setminus E$ is the disjoint union of all gaps. Let $m$ be the probability measure on $E$ with $m(I)=2^{-k}$ for all $I\in\cI_k$, $k\ge0$. It has no atoms.
+
+\begin{lemma}\label{lem:cantor}
+\begin{enumerate}
+\item[(a)] Two different intervals of $\cI_k$ have distance at least $2\cdot4^{-k}$. So an interval of length at most $2\cdot4^{-k}$ intersects at most two intervals of $\cI_k$.
+\item[(b)] $m(B(x,\rho))\le4\rho^{1/2}$ for all $x\in\R$ and $\rho>0$.
+\item[(c)] Let $D\subset[0,1]\setminus E$ be a set that contains at most four points of every gap. Then every interval $Q$ of length $\ell\in(0,\infty)$ contains a point $a$ with $\dist(a,E\cup D)\ge\ell/512$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Two different intervals of $\cI_k$ are separated by the gap of an interval of $\cI_j$ with $j<k$, and this gap has length $2\cdot4^{-j-1}\ge2\cdot4^{-k}$.
+
+(b) This is clear if $\rho\ge1$. If $4^{-k-1}\le\rho<4^{-k}$ with $k\ge0$, then $B(x,\rho)$ intersects at most two intervals of $\cI_k$ by (a), and $m(B(x,\rho))\le2\cdot2^{-k}=4\,(4^{-k-1})^{1/2}\le4\rho^{1/2}$.
+
+(c) If $Q\setminus[0,1]$ contains an interval of length $\ell/4$, let $a$ be its midpoint. Otherwise $Q'=Q\cap[0,1]$ is an interval of length at least $\ell/2$. Let $k$ be the least integer with $4^{-k}<\frac14|Q'|$. Then $k\ge1$ and $4^{-k}\ge\frac1{16}|Q'|$, and $Q'$ contains two adjacent intervals of the form $[i4^{-k},(i+1)4^{-k}]$, $i\in\Z$. By (a) one of them, $V$, does not belong to $\cI_k$. The interval $[0,1]$ is the union of the intervals of $\cI_k$ and of the closed gaps $\overline{J_I}$ with $I\in\cI_j$, $j<k$, and each of these closed gaps is a union of intervals of the form $[i4^{-k},(i+1)4^{-k}]$. So $V$ is contained in one of the closed gaps, and only the endpoints of $V$ and at most four other points of $V$ can belong to $E\cup D$. The points of $V$ that have distance less than $\frac1{16}|V|$ from one of these at most six points cover at most $\frac58$ of $V$. Any other point $a\in V$ has distance at least $\frac1{16}|V|\ge\frac1{256}|Q'|\ge\frac1{512}\ell$ from $E\cup D$.
+\end{proof}
+
+\emph{The case $n=1$.} Let $E$ be this Cantor set, let $\mu^\circ=m$, and let $h(z)=\int(z-t)^{-1}\,dm(t)$ for $z\notin E$. Let $I=[a,a+4^{-k}]\in\cI_k$. On the gap $J_I$ we have
+\[
+h'(z)=-\int\frac{dm(t)}{(z-t)^2}\le-m(I)\,16^k=-8^k .
+\]
+The points $a+\frac32\cdot4^{-k-1}$ and $a+\frac52\cdot4^{-k-1}$ lie in $J_I$, and their distance is $4^{-k-1}$. So the values of $h$ at these points differ by at least $\frac14\cdot2^k$, and we can choose one of the two points, $z_I$, such that $|h(z_I)|\ge\frac18\cdot2^k$. Let
+\[
+\nu^\circ=\sum_{k\ge0}\,\sum_{I\in\cI_k}8^{-k}\,\delta_{z_I} .
+\]
+Then $\nu^\circ(\R)=\sum_{k\ge0}4^{-k}$, there are no common atoms, and $\dist(z_I,E)=\frac18\cdot4^{-k}$ for $I\in\cI_k$.
+
+(i) \emph{The Hilbert transform is unbounded.} Let $f=\one_E$, $I\in\cI_k$ and $0<\delta\le\frac1{16}\cdot4^{-k}$. Then the truncation has no effect at $z_I$, and the value of the truncated operator applied to $f$ is $c_1h(z_I)$. The sum of $8^{-k}h(z_I)^2$ over the $2^k$ intervals $I\in\cI_k$ is at least $\frac1{64}$. So the norms in $L^2(\nu^\circ)$ are not bounded as $\delta\to0$, while $\|f\|_{L^2(\mu^\circ)}=1$.
+
+(ii) \emph{Growth.} The assumptions of Lemma~\ref{lem:growth} hold with $s=\frac12$. For $\mu^\circ$ this is Lemma~\ref{lem:cantor}(b). Let $\rho\ge\frac12\dist(x,E)$ and $z_I\in B(x,\rho)$, $I\in\cI_k$. Then $\frac18\cdot4^{-k}=\dist(z_I,E)\le\rho+\dist(x,E)\le3\rho$. So $4^{-k}\le24\rho$ and $I\subset B(x,25\rho)$. For given $k$ the number of such intervals is at most $2^k\,m(B(x,25\rho))\le20\cdot2^k\rho^{1/2}$. Hence
+\[
+\nu^\circ(B(x,\rho))\le\sum_{k\colon4^{-k}\le24\rho}20\cdot2^k\rho^{1/2}\,8^{-k}=20\,\rho^{1/2}\sum_{k\colon4^{-k}\le24\rho}4^{-k}\le C\rho^{3/2},
+\]
+and $\frac32=2n-s$.
+
+(iii) \emph{Holes.} The set $F_0=E\cup\{z_I\colon I\in\cI_k,\,k\ge0\}$ is closed and contains the supports of $\mu^\circ$ and $\nu^\circ$. By Lemma~\ref{lem:cantor}(c) every bounded interval $Q$ contains a point $a$ with $\dist(a,F_0)\ge\ell(Q)/512$.
+
+\emph{End of the proof.} Part (a) is (i). Let $(\beta,\gamma)$ be a necessary pair of bumps. By (iii) we can apply Lemma~\ref{lem:upper}(b) to $\sigma=\mu^\circ$ and to $\sigma=\nu^\circ$. If $\mu^\circ(Q)\nu^\circ(Q)>0$, we get $\beta_Q(\mu^\circ)\gamma_Q(\nu^\circ)\le C\,\cP_Q(\mu^\circ)\cP_Q(\nu^\circ)$, where $C$ does not depend on $Q$. By (ii) and Lemma~\ref{lem:growth} this is bounded. This proves (b).\qed
+
+\begin{remark}\label{rem:classes}
+\emph{Other classes of pairs.} The proof uses the necessity of $(\beta,\gamma)$ only for the pairs in Lemma~\ref{lem:test}, for which the double integral in \eqref{eq:HS} is finite. So Theorem~\ref{thm:nobump}(b) and Corollary~\ref{cor:nofamily} remain true if $\cB$ and $\cB_\cT$ are replaced by any set of pairs of measures that contains all pairs with $\iint|x-y|^{-2n}\,d\mu(y)\,d\nu(x)<\infty$, but not the pair $(\mu^\circ,\nu^\circ)$. An example is the set of the pairs without common atoms for which $T_\mu$ is bounded for all operators $T$ that are bounded on $L^2(\R^n)$ and have a Borel kernel $K(x,y)$, defined for all $x\ne y$, with $|K(x,y)|\le C|x-y|^{-n}$, without any smoothness.
+\end{remark}
+
+\subsection{More general conditions, and functions of the averages}\label{ss:general}
+The next lemma gives simple examples of pairs in $\cB$.
+
+\begin{lemma}\label{lem:dipoles}
+Let $a_j,b_j>0$, $j\ge1$, be numbers with $\sup_ja_jb_j<\infty$. There are integers $0<R_1<R_2<\dots$ such that the measures
+\[
+\mu=\sum_{j\ge1}a_j\,\delta_{R_je_1}\qquad\text{and}\qquad\nu=\sum_{j\ge1}b_j\,\delta_{(R_j+1/2)e_1}
+\]
+satisfy $(\mu,\nu)\in\cB$. The cubes $Q_j=R_je_1+[-\frac14,\frac34)^n$ satisfy $\ave\mu_{Q_j}=a_j$ and $\ave\nu_{Q_j}=b_j$.
+\end{lemma}
+
+\begin{proof}
+Let $x_j=R_je_1$ and $y_j=(R_j+\frac12)e_1$. We choose the integers $R_j$ one after the other and so large that $(b_ia_j+b_ja_i)(R_j-R_i-\frac12)^{-2n}\le4^{-j}$ for all $i<j$. Then $M=\sum_{i\ne j}b_ia_j|y_i-x_j|^{-2n}<\infty$. The measures are locally finite and have no common atoms. Since the numbers $R_j$ are different integers, $Q_j$ contains the atoms $x_j$ and $y_j$ and no other ones, and $|Q_j|=1$. Let $T$ be a Calder\'on--Zygmund operator, and let $f$ be bounded with compact support. Then
+\[
+T_{\mu,\delta}f(y_i)=a_iK_\delta(y_i,x_i)f(x_i)+\sum_{j\ne i}a_jK_\delta(y_i,x_j)f(x_j).
+\]
+Since $|y_i-x_i|=\frac12$, the square of the norm in $L^2(\nu)$ of the first term is at most $4^nC_K^2\sum_ib_ia_i^2|f(x_i)|^2\le4^nC_K^2\sup_i(a_ib_i)\,\|f\|_{L^2(\mu)}^2$. By the Cauchy--Schwarz inequality the square of the norm of the second term is at most $C_K^2M\|f\|_{L^2(\mu)}^2$. These bounds do not depend on $\delta$, and so $(\mu,\nu)\in\cB$.
+\end{proof}
+
+By the next theorem suprema of products of bumps and monotone functions of two bumps do not give exact conditions either.
+
+\begin{theorem}\label{thm:general}
+Let $(\beta^\alpha,\gamma^\alpha)$, $\alpha\in\mathfrak A$, be pairs of bumps, and let $\Phi_\alpha\colon(0,\infty]^2\to[0,\infty]$ be functions that are nondecreasing in each variable and satisfy $\Phi_\alpha(a,b)\ge ab$. If
+\begin{equation}\label{eq:general}
+\sup_{\alpha\in\mathfrak A}\,\sup_Q\,\Phi_\alpha\bigl(\beta^\alpha_Q(\mu),\gamma^\alpha_Q(\nu)\bigr)<\infty
+\end{equation}
+for all $(\mu,\nu)\in\cB$, then \eqref{eq:general} also holds for the pair $(\mu^\circ,\nu^\circ)$ of Theorem~\textup{\ref{thm:nobump}}. So for measures without common atoms \eqref{eq:general} is not equivalent to $(\mu,\nu)\in\cB$, and also not to $(\mu,\nu)\in\cB_\cT$ for the sets $\cT$ in Corollary~\textup{\ref{cor:nofamily}}.
+\end{theorem}
+
+\begin{proof}
+We may assume that $\mathfrak A\ne\emptyset$. Suppose that \eqref{eq:general} holds for all $(\mu,\nu)\in\cB$. Let $\bar\beta_Q(\sigma)=\sup_\alpha\beta^\alpha_Q(\sigma)$ and $\bar\gamma_Q(\sigma)=\sup_\alpha\gamma^\alpha_Q(\sigma)$. These are bumps. Since
+\[
+\beta^\alpha_Q(\mu)\ave\nu_Q\le\beta^\alpha_Q(\mu)\gamma^\alpha_Q(\nu)\le\Phi_\alpha\bigl(\beta^\alpha_Q(\mu),\gamma^\alpha_Q(\nu)\bigr),
+\]
+the pair that consists of $\bar\beta$ and of the averages is necessary. In the same way the pair that consists of the averages and of $\bar\gamma$ is necessary. So, as at the end of Section~\ref{ss:pairs}, there is a constant $C_0$ with $\bar\beta_Q(\mu^\circ)\,\bar\gamma_Q(\nu^\circ)\le C_0$ for all $Q$ with $\mu^\circ(Q)\nu^\circ(Q)>0$. Hence it is enough to show that the numbers $\Phi_\alpha(a,b)$ with $\alpha\in\mathfrak A$, $a,b\in(0,\infty)$ and $ab\le C_0$ are bounded. If they are not bounded, then for every $j\ge1$ there are $\alpha_j\in\mathfrak A$ and $a_j,b_j\in(0,\infty)$ with $a_jb_j\le C_0$ and $\Phi_{\alpha_j}(a_j,b_j)\ge j$. Let $(\mu,\nu)\in\cB$ and $Q_j$ be as in Lemma~\ref{lem:dipoles}. By monotonicity
+\[
+\Phi_{\alpha_j}\bigl(\beta^{\alpha_j}_{Q_j}(\mu),\gamma^{\alpha_j}_{Q_j}(\nu)\bigr)\ge\Phi_{\alpha_j}(a_j,b_j)\ge j\qquad\text{for all }j\ge1,
+\]
+which contradicts our assumption. The last statement follows, because $(\mu^\circ,\nu^\circ)\notin\cB_\cT\supset\cB$.
+\end{proof}
+
+For functions of the two averages one can say more. By (b) of the next proposition it does not help if the function $\theta$ in \eqref{eq:exact} may be chosen after the pair is known.
+
+\begin{proposition}\label{prop:averages}
+\begin{enumerate}
+\item[(a)] Let $F\colon(0,\infty)^2\to[0,\infty]$ be a function such that $\sup_QF(\ave\mu_Q,\ave\nu_Q)<\infty$ for all $(\mu,\nu)\in\cB$. Then $F$ is bounded on the set $\{(a,b)\colon ab\le C\}$ for every $C>0$. So the condition $\sup_QF(\ave\mu_Q,\ave\nu_Q)<\infty$ follows from \eqref{eq:A2}, and it is not sufficient.
+\item[(b)] There is a pair $(\mu,\nu)\in\cB$ such that the supremum in \eqref{eq:exact} is infinite for every nondecreasing function $\theta\colon(0,\infty)\to[1,\infty)$ with $\int_1^\infty\frac{dt}{t\,\theta(t)}<\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Otherwise there are $a_j,b_j>0$ with $a_jb_j\le C$ and $F(a_j,b_j)\ge j$ for all $j\ge1$. For the pair of Lemma~\ref{lem:dipoles} we get $\sup_QF(\ave\mu_Q,\ave\nu_Q)=\infty$, a contradiction. The condition is not sufficient, because \eqref{eq:A2} is not sufficient by Theorem~\ref{thm:onelog}(b).
+
+(b) Take the pair of Lemma~\ref{lem:dipoles} for $a_j=2^j$ and $b_j=2^{-j}$. If the supremum in \eqref{eq:exact} is a number $M<\infty$, then the cubes $Q_j$ show that $\theta(2^j)\le M$ for all $j\ge1$. So $\theta\le M$, and the integral diverges.
+\end{proof}
+
+For densities, (b) is contained in Example~\ref{ex:min}: the densities $2^j$ and $2^{-j}$ on the cubes $I_j$ there satisfy \eqref{eq:orlicz}.
+
+\begin{remark}\label{rem:alternatives}
+\emph{Alternatives are not excluded.} (1) For $(\mu_0,\nu_0)\in\cB$ let $\beta_Q(\mu_0)=\ave{\mu_0}_Q$ and $\gamma_Q(\nu_0)=\ave{\nu_0}_Q$, and let all other values of $\beta$ and $\gamma$ be $\infty$. This pair of bumps is sufficient, and a pair of measures belongs to $\cB$ if and only if it satisfies at least one of the conditions that arise in this way.
+
+(2) There are also bumps $\beta^1$, $\beta^2$, $\gamma^1$, $\gamma^2$ such that for all measures $\mu$ and $\nu$
+\[
+(\mu,\nu)\in\cB\quad\text{if and only if}\quad\sup_Q\,\min\bigl\{\beta^1_Q(\mu)\gamma^1_Q(\nu),\,\beta^2_Q(\mu)\gamma^2_Q(\nu)\bigr\}<\infty .
+\]
+Indeed, let $\mathcal N$ be the set of all pairs of measures without common atoms that do not belong to $\cB$. A measure is determined by its values on the cubes with rational vertices, so $\mathcal N$ has at most the cardinality of the continuum. If $(\mu_0,\nu_0)\in\mathcal N$, then $\mu_0,\nu_0\ne0$, and there are continuum many cubes $Q$ with $\mu_0(Q)\nu_0(Q)>0$. By transfinite recursion \textup(that is, by the axiom of choice\textup) we can choose such a cube $Q(\mu_0,\nu_0)$ for every pair in $\mathcal N$ in such a way that different pairs have different cubes. Let all bumps be equal to the averages, except that $\gamma^1_Q(\nu_0)=\beta^2_Q(\mu_0)=\infty$ if $Q=Q(\mu_0,\nu_0)$. The two products are both infinite if and only if $(\mu,\nu)\in\mathcal N$ and $Q=Q(\mu,\nu)$, and in all other cases the minimum is $\ave\mu_Q\ave\nu_Q$. This product is bounded for the pairs in $\cB$, and it is unbounded if $\mu$ and $\nu$ have a common atom.
+
+These examples are of no use as conditions. They show that Corollary~\ref{cor:nofamily} and Theorem~\ref{thm:general} become false if in the family, or in each cube, only one of several conditions has to hold.
+\end{remark}
+
+\subsection{Weights}\label{ss:weights}
+The pairs in Section~\ref{ss:pairs} are singular. One may ask whether an exact condition of this form exists at least for weights, that is, for all pairs of measures with densities. It does not.
+
+\begin{theorem}\label{thm:weights}
+For every $n\ge1$ there are nonnegative integrable functions $w$ and $v$ on $\R^n$ with bounded supports such that the measures $\mu^\circ=w\,dx$ and $\nu^\circ=v\,dx$ have the following properties.
+\begin{enumerate}
+\item[(a)] The first Riesz transform does not define a bounded operator from $L^2(\mu^\circ)$ to $L^2(\nu^\circ)$.
+\item[(b)] $[\mu^\circ,\nu^\circ]_{\beta,\gamma}<\infty$ for every pair $(\beta,\gamma)$ of bumps, defined for measures with densities, such that $[\mu,\nu]_{\beta,\gamma}<\infty$ for all pairs $(\mu,\nu)\in\cB$ of measures with densities.
+\end{enumerate}
+Consequently, let $\cT$ be a set of Calder\'on--Zygmund operators that contains the first Riesz transform. There is no family $\mathfrak F$ of pairs of bumps, defined for measures with densities, such that for all measures $\mu$ and $\nu$ with densities: $(\mu,\nu)\in\cB_\cT$ if and only if $[\mu,\nu]_{\beta,\gamma}<\infty$ for all $(\beta,\gamma)\in\mathfrak F$.
+\end{theorem}
+
+Again all conditions of the family are required, and if $\cT$ is the set of all Calder\'on--Zygmund operators, this is the statement for $\cB$. For smaller classes of weights the answer can be different; the following fact is well known. If $w$ and $v$ are $A_\infty$ weights, then $\sum_{Q\in\cS,\,Q\subset R}w(Q)\le Cw(R)$ for all sparse families $\cS$ and all $R$, and the same holds for $v$. By the computation in Section~\ref{s:onelog} it follows that \eqref{eq:A2} is sufficient, and so it is necessary and sufficient for these weights. The functions $w$ and $v$ that we construct vanish on large sets.
+
+\begin{proof}[Proof of Theorem \textup{\ref{thm:weights}}]
+In this proof $C$ denotes constants that depend only on $n$, and in particular not on the number $\eta$ below. Let $E$ be the Cantor set of Section~\ref{ss:pairs}, with the sets $\cI_k$ of intervals and the gaps $J_I$. The idea is to place in every gap two small cubes that carry a part of $\mu^\circ$ and two small cubes that carry a part of $\nu^\circ$.
+
+\emph{Step 1: the pair.} For $I=[a,a+4^{-k}]\in\cI_k$ let
+\[
+y_I^-=a+\tfrac75\,4^{-k-1},\qquad z_I^-=a+\tfrac95\,4^{-k-1},\qquad z_I^+=a+\tfrac{11}5\,4^{-k-1},\qquad y_I^+=a+\tfrac{13}5\,4^{-k-1}.
+\]
+These points divide the gap $J_I$ into five intervals of the same length $\frac1{10}4^{-k}$. Let $Y_k$ be the set of the points $y_I^\pm$ and $Z_k$ the set of the points $z_I^\pm$ with $I\in\cI_k$, and let $Y=\bigcup_kY_k$ and $Z=\bigcup_kZ_k$. For $p\in Y_k\cup Z_k$ put $g(p)=4^{-k}$. Then
+\begin{equation}\label{eq:gaps}
+|p-q|\ge\tfrac1{10}\max\{g(p),g(q)\}\quad(p,q\in Y\cup Z,\ p\ne q),\qquad\tfrac1{10}g(p)\le\dist(p,E)\le g(p).
+\end{equation}
+Let
+\[
+a_k=\frac{2^{-k}}{(k+1)(k+2)},\qquad b_k=(k+1)\,2^k\,4^{-2nk}.
+\]
+Let $\eta\in(0,\frac1{40}]$ be a small number that depends only on $n$ and is chosen below. For $p\in Y\cup Z$ let $B_p$ be the cube with center $pe_1$ and side $\eta\,g(p)$. By \eqref{eq:gaps} these cubes are disjoint. Let $\mu^\circ$ be the measure with the density $\sum_k\sum_{p\in Y_k}a_k|B_p|^{-1}\one_{B_p}$, and let $\nu^\circ$ be the measure with the density $\sum_k\sum_{p\in Z_k}b_k|B_p|^{-1}\one_{B_p}$. So $\mu^\circ(B_p)=a_k$ for $p\in Y_k$ and $\nu^\circ(B_p)=b_k$ for $p\in Z_k$. We compare them with the measures
+\[
+\mu_1=\sum_{k\ge0}a_k\sum_{p\in Y_k}\delta_p\qquad\text{and}\qquad\nu_1=\sum_{k\ge0}b_k\sum_{p\in Z_k}\delta_p
+\]
+on $\R$. Since $Y_k$ and $Z_k$ have $2^{k+1}$ elements, the total masses are finite, and the densities are integrable. An interval $I\in\cI_k$ contains $2^{j-k}$ intervals of $\cI_j$ for every $j\ge k$. So
+\begin{equation}\label{eq:massI}
+\mu_1(I)=\sum_{j\ge k}2^{j-k}\cdot2a_j=2^{1-k}\sum_{j\ge k}\frac1{(j+1)(j+2)}=\frac{2^{1-k}}{k+1}\qquad(I\in\cI_k).
+\end{equation}
+
+\emph{Step 2: mass bounds.} Let $L(r)=1+\log^+(1/r)$ for $r>0$. We show that for every $A\ge1$ there is a constant $C(n,A)$ such that
+\begin{equation}\label{eq:mass}
+\mu_1(B(s,r))\le C(n,A)\,\frac{r^{1/2}}{L(r)},\qquad\nu_1(B(s,r))\le C(n,A)\,r^{2n-1/2}L(r)\qquad\text{if }\dist(s,E)\le Ar .
+\end{equation}
+There is a point $p\in E$ with $B(s,r)\subset[p-(A+1)r,p+(A+1)r]$, and $L(r)$ and $L((A+1)r)$ are comparable. So it is enough to prove these bounds for the intervals $[p-r,p+r]$ with $p\in E$. If $r\ge1$, they follow from the bounds for the total masses. Let $4^{-i-1}<r\le4^{-i}$ with $i\ge0$, and let $i'=\max\{i-1,0\}$. If a point $q\in Y_j\cup Z_j$ satisfies $|q-p|\le r$, then $\frac1{10}4^{-j}\le4^{-i}$ by \eqref{eq:gaps}, and so $j\ge i'$. By Lemma~\ref{lem:cantor}(a) the interval $[p-r,p+r]$ intersects at most two intervals of $\cI_{i'}$. So it contains at most $4\cdot2^{j-i'}$ points of $Y_j$ and at most $4\cdot2^{j-i'}$ points of $Z_j$. Hence
+\begin{align*}
+\mu_1([p-r,p+r])&\le\sum_{j\ge i'}4\cdot2^{j-i'}a_j=\frac{4\cdot2^{-i'}}{i'+1},\\
+\nu_1([p-r,p+r])&\le\sum_{j\ge i'}4\cdot2^{j-i'}b_j=4\cdot2^{-i'}\sum_{j\ge i'}(j+1)4^{(1-2n)j}\le C(i'+1)\,2^{i'}4^{-2ni'}.
+\end{align*}
+Since $4^{-i'}$ is comparable with $r$ and $i'+1$ is comparable with $L(r)$, this proves \eqref{eq:mass}.
+
+\emph{Step 3: the potentials.} We show that, if $\eta$ is small enough, every cube $Q$ with $\mu^\circ(Q)\nu^\circ(Q)>0$ contains a point $x$ that does not belong to the supports of $\mu^\circ$ and $\nu^\circ$ and satisfies
+\begin{equation}\label{eq:potentials}
+|Q|^2\,V_{\mu^\circ}(x)\,V_{\nu^\circ}(x)\le C .
+\end{equation}
+Let $\ell=\ell(Q)$, and let $J$ be the projection of $Q$ to the first coordinate axis, an interval of length $\ell$. There are $y\in Y$ and $z\in Z$ such that $Q$ intersects $B_y$ and $B_z$. So there are $y',z'\in J$ with $|y-y'|\le\eta g(y)$ and $|z-z'|\le\eta g(z)$. By Lemma~\ref{lem:cantor}(c) there is a point $s\in J$ with distance at least $\ell/512$ from $E\cup Y\cup Z$. Let $x$ be a point of $Q$ whose first coordinate is $s$.
+
+Let $p\in Y\cup Z$. At least one of the points $y$ and $z$ is different from $p$; we call it $q$, and we write $q'$ for $y'$ or $z'$, respectively. By \eqref{eq:gaps}
+\[
+\tfrac1{10}\max\{g(p),g(q)\}\le|p-q|\le|p-s|+|s-q'|+|q'-q|\le|p-s|+\ell+\eta\,g(q).
+\]
+Since $\eta\le\frac1{20}$ and $\ell\le512\,|p-s|$, we get $g(p)\le C|p-s|$. If $\eta$ is small enough, it follows that $\eta\,g(p)\le\frac12|p-s|$, and for all $x'\in B_p$ the first coordinate $x_1'$ satisfies
+\[
+|x-x'|\ge|s-x_1'|\ge|s-p|-\eta\,g(p)\ge\tfrac12|s-p|\ge\tfrac1{1024}\,\ell .
+\]
+So $x$ has a positive distance from the supports of $\mu^\circ$ and $\nu^\circ$, and
+\begin{equation}\label{eq:Vmu}
+V_{\mu^\circ}(x)\le4^n\int|s-p|^{-2n}\,d\mu_1(p),\qquad V_{\nu^\circ}(x)\le4^n\int|s-p|^{-2n}\,d\nu_1(p).
+\end{equation}
+In the same way $\frac1{10}\max\{g(y),g(z)\}\le|y-z|\le\ell+2\eta\max\{g(y),g(z)\}$, and since $\eta\le\frac1{40}$, we get $g(y)\le20\ell$. By \eqref{eq:gaps}, $\dist(s,E)\le|s-y'|+|y'-y|+\dist(y,E)\le\ell+2g(y)\le41\ell$.
+
+Let $r_j=2^j\ell/512$ for $j\ge0$. The points $p\in Y\cup Z$ satisfy $|s-p|\ge r_0$, and $\dist(s,E)\le C r_j$. So \eqref{eq:mass} gives
+\begin{align*}
+\int|s-p|^{-2n}\,d\mu_1(p)&\le\sum_{j\ge0}r_j^{-2n}\mu_1(B(s,2r_j))\le C\sum_{j\ge0}\frac{r_j^{1/2-2n}}{L(r_j)}\le C\,\frac{\ell^{1/2-2n}}{L(\ell)},\\
+\int|s-p|^{-2n}\,d\nu_1(p)&\le\sum_{j\ge0}r_j^{-2n}\nu_1(B(s,2r_j))\le C\sum_{j\ge0}r_j^{-1/2}L(r_j)\le C\,\ell^{-1/2}L(\ell),
+\end{align*}
+because $L(\ell)\le C(j+1)L(r_j)$ and $L(r_j)\le C\,L(\ell)$. By \eqref{eq:Vmu} the product of $|Q|^2=\ell^{2n}$ and the two potentials is at most $C$. This proves \eqref{eq:potentials}.
+
+\emph{Step 4: proof of} (b). Let $(\beta,\gamma)$ be as in (b). We apply Lemma~\ref{lem:upper}(a), in the version for measures with densities, to $\sigma=\mu^\circ$ and to $\sigma=\nu^\circ$, with the point $a=x$ of Step~3. So $\beta_Q(\mu^\circ)\gamma_Q(\nu^\circ)\le C_1^2|Q|^2V_{\mu^\circ}(x)V_{\nu^\circ}(x)$ is bounded on the set of the cubes with $\mu^\circ(Q)\nu^\circ(Q)>0$.
+
+\emph{Step 5: proof of} (a). Let $K(\xi)=\xi_1|\xi|^{-n-1}$ for $\xi\in\R^n\setminus\{0\}$, and let $h(t)=K(te_1)=t|t|^{-n-1}$ for $t\ne0$. Let $H_k=4^{nk}2^{-k}/(k+1)$. We put
+\[
+U(x)=\int K(x-x')\,d\mu^\circ(x')\quad\Bigl(x\in\bigcup\nolimits_{z\in Z}B_z\Bigr),\qquad G(z)=\int h(z-p)\,d\mu_1(p)\quad(z\in Z)
+\]
+and compare these two functions. Let $z\in Z_k$ and $x\in B_z$, and let $p\in Y$ and $x'\in B_p$. By \eqref{eq:gaps} the distance of the vectors $x-x'$ and $(z-p)e_1$ is at most $\sqrt n\,\eta\max\{g(z),g(p)\}\le10\sqrt n\,\eta\,|z-p|$. If $\eta$ is small enough, this is at most $\frac12|z-p|$. Since $|\nabla K(\xi)|\le C|\xi|^{-n-1}$, we get $|K(x-x')-h(z-p)|\le C\eta|z-p|^{-n}$. Let $r_j=\frac1{10}\,2^j4^{-k}$. Since $|z-p|\ge r_0$ for all $p\in Y$ and $\dist(z,E)\le4^{-k}\le10\,r_j$, \eqref{eq:mass} gives
+\[
+|U(x)-G(z)|\le C\eta\int|z-p|^{-n}\,d\mu_1(p)\le C\eta\sum_{j\ge0}r_j^{-n}\mu_1(B(z,2r_j))\le C\eta\sum_{j\ge0}\frac{r_j^{1/2-n}}{L(r_j)}\le C\eta\,H_k,
+\]
+because $n>\frac12$, $(4^{-k})^{1/2-n}=4^{nk}2^{-k}$ and $k+1\le L(4^{-k})\le C(j+1)L(r_j)$.
+
+Now let $I\in\cI_k$. The interval $[z_I^-,z_I^+]$ contains no point of $Y$. So for every $p\in Y$ the numbers $z_I^--p<z_I^+-p$ have the same sign. The function $h$ is decreasing on $(-\infty,0)$ and on $(0,\infty)$, and $h'(t)=-n|t|^{-n-1}$. Hence $h(z_I^--p)-h(z_I^+-p)$ is positive for all $p\in Y$, and for $p\in Y\cap I$ it is at least $\frac1{10}4^{-k}\cdot n\,4^{k(n+1)}=\frac n{10}4^{nk}$. By \eqref{eq:massI}
+\[
+G(z_I^-)-G(z_I^+)\ge\frac n{10}\,4^{nk}\mu_1(I)=\frac n5\,H_k .
+\]
+We fix $\eta$ so small that the two values of $|U-G|$ add up to at most $\frac n{10}H_k$. Then $U(x)-U(\tilde x)\ge\frac n{10}H_k$ for all $x\in B_{z_I^-}$ and $\tilde x\in B_{z_I^+}$. So $|U|\ge\frac n{20}H_k$ on the whole cube $B_{z_I^-}$ or on the whole cube $B_{z_I^+}$. Both cubes have $\nu^\circ$-measure $b_k$. Since $\cI_k$ has $2^k$ elements,
+\[
+\int U^2\,d\nu^\circ\ge\sum_{k\ge0}2^kb_k\Bigl(\frac n{20}\Bigr)^2H_k^2=\Bigl(\frac n{20}\Bigr)^2\sum_{k\ge0}\frac1{k+1}=\infty .
+\]
+Let $f=\one_{[-2,2)^n}$, so that $f=1$ on the support of $\mu^\circ$. We have seen that $|x-x'|\ge\frac12|z-p|\ge\frac1{20}4^{-k}$ for $x\in B_z$, $z\in Z_k$ and $x'\in B_p$, $p\in Y$. So for every $x\in\bigcup_{z\in Z}B_z$ the truncated first Riesz transform of $f\,d\mu^\circ$ at $x$ is equal to $c_nU(x)$ if $\delta$ is small enough. By Fatou's lemma its norm in $L^2(\nu^\circ)$ tends to $\infty$ as $\delta\to0$, while $\|f\|_{L^2(\mu^\circ)}$ is finite. This proves (a).
+
+\emph{Step 6: the last statement.} Suppose that there is such a family $\mathfrak F$ for the set $\cT$. Since $\cB\subset\cB_\cT$, every $(\beta,\gamma)\in\mathfrak F$ satisfies the assumption in (b). So $[\mu^\circ,\nu^\circ]_{\beta,\gamma}<\infty$ for all $(\beta,\gamma)\in\mathfrak F$, and $(\mu^\circ,\nu^\circ)\in\cB_\cT$. This contradicts (a).
+\end{proof}
+
+\subsection{The product of the averages at the singular parts}\label{ss:decay}
+
+\begin{theorem}\label{thm:decay}
+Let $(\mu,\nu)\in\cB$. Then $\ave\mu_Q\ave\nu_Q\to0$ as $\ell(Q)\to0$, $Q\ni x$, for almost every $x$ with respect to $\mu_\sing$ and for almost every $x$ with respect to $\nu_\sing$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:testing} there is a constant $C$ such that
+\begin{equation}\label{eq:necessary}
+\sum_{Q\in\cS,\,Q\subset R}\ave\mu_Q\ave\nu_Q\,\mu(Q)\le C\,\mu(R)
+\end{equation}
+for all sparse families $\cS$ and all $R\in\cS$, and the same is true with $\nu(Q)$ and $\nu(R)$ in place of $\mu(Q)$ and $\mu(R)$. Indeed, the first integral in \eqref{eq:sparsetesting} is at least $\sum\ave\mu_Q^2\,\nu(Q)=\sum\ave\mu_Q\ave\nu_Q\,\mu(Q)$. So by symmetry it is enough to consider $\mu_\sing$.
+
+Let $Z$ be a Borel set with $|Z|=0$ and $\mu_\sing(\R^n\setminus Z)=0$. By Lemma~\ref{lem:lattices} every cube $Q$ lies in a cube $P$ of one of $2^n$ dyadic lattices with $\ell(P)<6\,\ell(Q)$, and then $\ave\mu_P\ave\nu_P\ge36^{-n}\ave\mu_Q\ave\nu_Q$. Suppose that the assertion for $\mu_\sing$ is false. Then there are one of these lattices, $\cD$, and a number $\eta>0$ such that $\mu(Y)>0$ for the set $Y$ of all $x\in Z$ that lie in arbitrarily small cubes $P\in\cD$ with $\ave\mu_P\ave\nu_P\ge\eta$. (The points $x\in Z$ at which the product does not tend to $0$ lie in the union of these sets over the $2^n$ lattices and over $\eta=1,\frac12,\frac13,\dots$. The sets are Borel sets, because $\cD$ is countable.) Choose $R\in\cD$ with $\mu(Y\cap R)>0$.
+
+For $P\in\cD$ let $O_P\supset Y\cap P$ be an open set with $|O_P|\le\frac12|P|$, and let $\cF(P)$ be the set of the maximal cubes among all $P'\in\cD$ with $P'\subsetneq P$, $P'\subset O_P$ and $\ave\mu_{P'}\ave\nu_{P'}\ge\eta$. The cubes of $\cF(P)$ are disjoint, they cover $Y\cap P$, and the sum of their Lebesgue measures is at most $\frac12|P|$. Let $\cS_0=\{R\}$ and $\cS_{k+1}=\bigcup_{P\in\cS_k}\cF(P)$ for $k\ge0$. By induction the cubes of $\cS_k$ are disjoint and cover $Y\cap R$. If a cube of $\bigcup_k\cS_k$ is strictly contained in $P\in\cS_k$, then it lies in a cube of $\cF(P)$. So all finite subfamilies of $\bigcup_k\cS_k$ are sparse.
+
+Let $K\ge1$. For $1\le k\le K$ choose finitely many cubes of $\cS_k$ whose union has $\mu$-measure at least $\frac12\mu(Y\cap R)$, and let $\cS$ consist of all these cubes and of $R$. The products $\ave\mu_Q\ave\nu_Q$ are at least $\eta$ for all $Q\in\cS$ with $Q\ne R$. So \eqref{eq:necessary} gives $\frac12K\eta\,\mu(Y\cap R)\le C\,\mu(R)$ for all $K\ge1$, a contradiction.
+\end{proof}
+
+So every condition, of whatever kind, that implies $(\mu,\nu)\in\cB$ also implies that the products $\ave\mu_Q\ave\nu_Q$ tend to $0$ at almost every point of the singular parts. (Common atoms have to be excluded here: if $\mu=\nu=\delta_0$, then all truncated operators are $0$, but $\ave\mu_Q\ave\nu_Q\to\infty$ at the point $0$.) For the pairs of \cite{LSU} in Section~\ref{ss:conv} these products are equal to $\frac95$ for all construction intervals, so none of these pairs belongs to $\cB$.
+
+\subsection{Bumps on singular measures}\label{ss:singular}
+Let $M\sigma(x)=\sup\{\ave\sigma_Q\colon Q\ni x\}$ be the maximal function of a measure $\sigma$. For $\lambda>0$ and $b\in\R^n$ let $\sigma^{\lambda,b}$ be the image of $\sigma$ under the map $x\mapsto\lambda x+b$. Let $\mathbf m=m\times\dots\times m$ on $\R^n$, where $m$ is the natural measure of the Cantor set in Section~\ref{ss:pairs}.
+
+\begin{theorem}\label{thm:singular}
+\begin{enumerate}
+\item[(a)] Let $\mu$ be a measure with $\mu_\sing\ne0$ and $M\mu(x)<\infty$ for at least one $x$; for example, $\mu$ is a finite measure with a singular part. Then $v=1/M\mu$ is a locally bounded Borel function, $v>0$ almost everywhere, and $\ave\mu_Q\sup_Qv\le1$ for all cubes $Q$. But $(\mu,v\,dx)\notin\cB$, and even $(\mu,\one_Bv\,dx)\notin\cB$ for every open ball $B$ with $\mu_\sing(B)>0$.
+\item[(b)] Let $(\beta,\gamma)$ be a sufficient pair of bumps, and suppose that there is a constant $C_\gamma$ with
+\begin{equation}\label{eq:supnorm}
+\gamma_Q(u\,dx)\le C_\gamma\sup_Qu
+\end{equation}
+for all cubes $Q$ and all locally bounded Borel functions $u\ge0$ with $\int_Qu\,dx>0$. Let $\mu$ and $B$ be as in \textup{(a)}. Then the quotient $\beta_Q(\mu)/\inf_QM\mu$, and so also $\beta_Q(\mu)/\ave\mu_Q$, is unbounded on the set of the cubes with $\mu(Q)>0$. If $\eps>0$ and $\beta_Q(\mu)$ is bounded on the set of the cubes with $\mu(Q)>0$ and $\ell(Q)\ge\eps$ that intersect $B$, then these quotients are unbounded on the set of the cubes with $\mu(Q)>0$ and $\ell(Q)<\eps$ that intersect $B$.
+\item[(c)] Let $(\beta,\gamma)$ be as in \textup{(b)}. Suppose that for all $\sigma$ and $Q$ with $\sigma(Q)>0$
+\begin{equation}\label{eq:invariance}
+\begin{gathered}
+\beta_{\lambda Q+b}(\sigma^{\lambda,b})=\lambda^{-n}\beta_Q(\sigma)\quad\text{for }\lambda>0,\ b\in\R^n,\\
+\beta_Q(\sigma)\le C_0\,\beta_{Q'}(\sigma)\quad\text{if }Q\subset Q'\text{ and }\ell(Q')\le2\,\ell(Q).
+\end{gathered}
+\end{equation}
+Then $\beta_Q(\delta_a)=\infty$ for every cube $Q$ and every interior point $a$ of $Q$.
+\item[(d)] Suppose in addition that $\beta_Q(t\sigma)=t\,\beta_Q(\sigma)$ for $t>0$ and that $\beta_Q(\sigma)$ depends only on the restriction of $\sigma$ to $Q$. Then $\beta_Q(\mathbf m)=\infty$ for every cube $Q$ with $\mathbf m(Q)>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) \emph{The function $v$.} We put $v(x)=0$ if $M\mu(x)=\infty$. Let $M\mu(x)>t\ge0$, and let $Q\ni x$ be a cube with $\mu(Q)>t|Q|$. A slightly larger cube $Q'$ with the same center still satisfies $\mu(Q)>t|Q'|$, and $Q$ lies in the interior of $Q'$. So $M\mu>t$ in the interior of $Q'$. Hence the sets $\{M\mu>t\}$ are open, and $M\mu$ and $v$ are Borel functions. Let $M\mu(x_0)<\infty$, and let $r,\eps>0$. Every cube $Q$ with $\ell(Q)\ge\eps$ that intersects $B(0,r)$ lies in a cube $Q^*\ni x_0$ with $|Q^*|\le C(r,\eps,x_0)|Q|$. So
+\begin{equation}\label{eq:large-cubes}
+\sup\bigl\{\ave\mu_Q\colon\ell(Q)\ge\eps,\ Q\cap B(0,r)\ne\emptyset\bigr\}\le C(r,\eps,x_0)\,M\mu(x_0)<\infty .
+\end{equation}
+The averages over the cubes with $\ell(Q)<1$ that intersect $B(0,r)$ are averages of the restriction of $\mu$ to $B(0,r+\sqrt n)$. This is a finite measure, and by the weak type inequality its maximal function is finite almost everywhere. So $M\mu<\infty$ and $v>0$ almost everywhere. If $Q\supset B(0,r)$ is a cube with $\mu(Q)>0$, then $M\mu\ge\ave\mu_Q>0$ on $B(0,r)$, and so $v$ is bounded on $B(0,r)$. Finally $M\mu\ge\ave\mu_Q$ on every cube $Q$, and this gives $\ave\mu_Q\sup_Qv\le1$.
+
+\emph{The pairs.} It is enough to prove that $(\mu,\one_Bv\,dx)\notin\cB$ if $\mu_\sing(B)>0$. For $x\in\R^n$ and $t>0$ let $Q(x,t)=x+[-\frac t2,\frac t2)^n$ and $h_x(t)=\ave\mu_{Q(x,t)}$. By the theorem on the differentiation of measures $h_x(t)\to\infty$ as $t\to0$ for $\mu_\sing$-almost every $x$. Fix such a point $x\in B$. By \eqref{eq:large-cubes} the numbers $m_j=\sup\{h_x(t)\colon t\ge2^{-j}\}$ are finite, and $m_j\to\infty$. For large $j$ choose $t_j\ge2^{-j}$ with $h_x(t_j)\ge\frac12m_j$. Since $h_x$ is bounded on $[\eps,\infty)$ for every $\eps>0$, we have $t_j\to0$. Moreover
+\begin{equation}\label{eq:almostmax}
+h_x(t)\le m_j\le2h_x(t_j)\qquad\text{for all }t\ge t_j .
+\end{equation}
+Let $t=t_j$ and $Q=Q(x,t)$. We claim that there is a number $\Lambda=\Lambda(n)$ with
+\begin{equation}\label{eq:half}
+\bigl|\{y\in Q\colon M\mu(y)>\Lambda\ave\mu_Q\}\bigr|\le\tfrac12|Q| .
+\end{equation}
+Let $y\in Q$, and let $P\ni y$ be a cube. If $\ell(P)\ge t$, then $P\subset Q(x,4\ell(P))$, and \eqref{eq:almostmax} gives $\ave\mu_P\le4^nh_x(4\ell(P))\le2\cdot4^n\ave\mu_Q$. If $\ell(P)<t$, then $P\subset Q(x,4t)$, and so $\ave\mu_P$ is at most the value at $y$ of the maximal function of the restriction of $\mu$ to $Q(x,4t)$. By the weak type inequality and \eqref{eq:almostmax} the set where this maximal function is larger than $\Lambda\ave\mu_Q$ has measure at most $C(n)\,\mu(Q(x,4t))/(\Lambda\ave\mu_Q)\le2\cdot4^nC(n)\,|Q|/\Lambda$. So \eqref{eq:half} holds if $\Lambda$ is large enough.
+
+By \eqref{eq:half}, $\ave v_Q\ge\frac12(\Lambda\ave\mu_Q)^{-1}$, that is, $\ave\mu_Q\ave v_Q\ge\frac1{2\Lambda}$ for the cubes $Q=Q(x,t_j)$. They contain $x$ and shrink to $x$, and for large $j$ they lie in $B$. So the products of the averages of $\mu$ and $\one_Bv\,dx$ do not tend to $0$ at $x$. This holds for $\mu_\sing$-almost every $x\in B$. By Theorem~\ref{thm:decay}, $(\mu,\one_Bv\,dx)\notin\cB$.
+
+(b) If $\mu(Q)>0$, then $0<\inf_QM\mu<\infty$ and $\sup_Qv=1/\inf_QM\mu$. Suppose that $\beta_Q(\mu)\le A\inf_QM\mu$ for all $Q$ with $\mu(Q)>0$. By \eqref{eq:supnorm}
+\[
+\beta_Q(\mu)\,\gamma_Q(v\,dx)\le A\inf_QM\mu\cdot C_\gamma\sup_Qv=AC_\gamma .
+\]
+So $[\mu,v\,dx]_{\beta,\gamma}<\infty$, and $(\mu,v\,dx)\in\cB$ because $(\beta,\gamma)$ is sufficient. This contradicts (a). For the second statement suppose that $\beta_Q(\mu)\le A\inf_QM\mu$ for all cubes with $\mu(Q)>0$ and $\ell(Q)<\eps$ that intersect $B$, and that $\beta_Q(\mu)\le A'$ for all cubes with $\mu(Q)>0$ and $\ell(Q)\ge\eps$ that intersect $B$. Only cubes that intersect $B$ occur in $[\mu,\one_Bv\,dx]_{\beta,\gamma}$. If $\ell(Q)<\eps$, then $\beta_Q(\mu)\gamma_Q(\one_Bv\,dx)\le AC_\gamma$ as before, because $\one_Bv\le v$. Otherwise this product is at most $A'C_\gamma\sup_Bv<\infty$. So $(\mu,\one_Bv\,dx)\in\cB$, which contradicts (a). Since $\inf_QM\mu\ge\ave\mu_Q$, the quotients $\beta_Q(\mu)/\ave\mu_Q$ are not smaller.
+
+In (c) and (d) we may assume that $C_0\ge1$. If $P\subset P'$ are cubes with $\sigma(P)>0$ and $\ell(P')\le2^N\ell(P)$, then there are cubes $P=P_0\subset P_1\subset\dots\subset P_N=P'$ with $\ell(P_{i+1})\le2\ell(P_i)$. So
+\begin{equation}\label{eq:chain}
+\beta_P(\sigma)\le C_0^N\beta_{P'}(\sigma)\qquad\text{if }P\subset P',\ \sigma(P)>0,\ \ell(P')\le2^N\ell(P).
+\end{equation}
+
+(c) Suppose that $\beta_Q(\delta_a)<\infty$ for a cube $Q$ and an interior point $a$ of $Q$. By \eqref{eq:invariance} with $\lambda=1$ we may assume that $a=0$. Choose $r>0$ and $N$ with $(-r,r)^n\subset Q$ and $\ell(Q)\le2^Nr$. Let $P$ be any cube with $0\in P$, and let $\lambda=r/\ell(P)$. The cube $\lambda P$ contains $0$ and has the side length $r$, and so it lies in $(-r,r)^n\subset Q$. The image of $\delta_0$ under $x\mapsto\lambda x$ is $\delta_0$. By \eqref{eq:invariance} and \eqref{eq:chain}
+\[
+\beta_P(\delta_0)=\lambda^n\beta_{\lambda P}(\delta_0)\le\lambda^nC_0^N\beta_Q(\delta_0)=r^nC_0^N\beta_Q(\delta_0)\,\ave{\delta_0}_P .
+\]
+So $\beta_P(\delta_0)/\ave{\delta_0}_P$ is bounded, which contradicts (b) for $\mu=\delta_0$.
+
+(d) \emph{A Cantor measure on all scales.} Let $\mathbb A$ be the set of all integers $i\ge0$ whose base-$4$ digits are $0$ or $3$. They are multiples of $3$, so two different elements of $\mathbb A$ differ by at least $3$. For $k\in\Z$ and $i\in\mathbb A^n$ let
+\[
+G_{k,i}=4^{-k}(i+[0,1]^n),\qquad G_{k,i}^*=4^{-k}(i+[-1,2)^n).
+\]
+If $i,i'\in\mathbb A^n$ are different, then $G_{k,i'}$ does not intersect $G_{k,i}^*$. Since $m$ is the distribution of a sum $\sum_{l\ge1}d_l4^{-l}$ with independent digits $d_l$ that are $0$ or $3$ with probability $\frac12$, we have
+\begin{equation}\label{eq:selfsimilar}
+\mathbf m=2^{-kn}\sum_{i\in\mathbb A^n\cap[0,4^k)^n}\mathbf m^{4^{-k},4^{-k}i}\qquad(k\ge0).
+\end{equation}
+Let $\mathbf m_\infty=\sum_{i\in\mathbb A^n}\mathbf m^{1,i}$. This is a locally finite singular measure, and $\mathbf m$ is its restriction to $[0,1]^n$. If we apply \eqref{eq:selfsimilar}, for $k\ge0$ to the measures $\mathbf m^{1,i}$ and for $k<0$, with $-k$ in place of $k$, to the measures $\mathbf m^{4^{-k},4^{-k}i}$, we get
+\[
+\mathbf m_\infty=2^{-kn}\sum_{i\in\mathbb A^n}\mathbf m^{4^{-k},4^{-k}i}\qquad\text{for all }k\in\Z .
+\]
+The $i$-th term of this sum lives on $G_{k,i}$. So the restriction of $\mathbf m_\infty$ to $G_{k,i}^*$ is equal to the restriction of $2^{-kn}\,\mathbf m^{4^{-k},4^{-k}i}$. Let $b_0=\beta_{[-1,2)^n}(\mathbf m)$. By the assumptions in (c) and (d)
+\begin{equation}\label{eq:cells}
+\beta_{G_{k,i}^*}(\mathbf m_\infty)=2^{-kn}\,4^{kn}\,\beta_{[-1,2)^n}(\mathbf m)=2^{kn}b_0\qquad(k\in\Z,\ i\in\mathbb A^n).
+\end{equation}
+
+\emph{We show that $b_0=\infty$.} Suppose that $b_0<\infty$. Let $Q$ be a cube with $\mathbf m_\infty(Q)>0$, and let $4^{-k-1}<\ell(Q)\le4^{-k}$, $k\in\Z$. Then $Q$ intersects one of the cubes $G_{k,i}$, so that $Q\subset G_{k,i}^*$, and $\ell(G_{k,i}^*)=3\cdot4^{-k}<12\,\ell(Q)$. By \eqref{eq:chain} and \eqref{eq:cells}, $\beta_Q(\mathbf m_\infty)\le C_0^4\,2^{kn}b_0$. On the other hand $M\mathbf m_\infty\ge\ave{\mathbf m_\infty}_{G_{k,i}^*}=2^{-kn}(3\cdot4^{-k})^{-n}=3^{-n}2^{kn}$ on $Q$. So $\beta_Q(\mathbf m_\infty)\le3^nC_0^4\,b_0\inf_QM\mathbf m_\infty$ for all cubes $Q$ with $\mathbf m_\infty(Q)>0$. We check that $\mathbf m_\infty$ satisfies the assumption in (a). Let $P$ be a cube that contains $x_0=(-1,\dots,-1)$ and satisfies $\mathbf m_\infty(P)>0$. Then $\ell(P)>1$. Choose $j\ge1$ with $4^{j-1}<\ell(P)\le4^j$. Then $P\cap[0,\infty)^n\subset[0,4^j]^n=G_{-j,0}$, so $\mathbf m_\infty(P)\le2^{jn}$ and $\ave{\mathbf m_\infty}_P\le2^{jn}4^{-(j-1)n}\le2^n$. Hence $M\mathbf m_\infty(x_0)<\infty$, and we have a contradiction to (b) for $\mu=\mathbf m_\infty$.
+
+\emph{All cubes.} Let $\mathbf m(Q)>0$. The faces of $Q$ are $\mathbf m$-null sets, because $m$ has no atoms. So there is a point $x$ of the support of $\mathbf m$ in the interior of $Q$. For every $k\ge0$ it lies in a cube $G_{k,i}\subset[0,1]^n$, and if $k$ is large, then $G_{k,i}^*\subset Q$. The measures $\mathbf m$ and $\mathbf m_\infty$ have the same restriction to $G_{k,i}^*$. So $\beta_{G_{k,i}^*}(\mathbf m)=2^{kn}b_0=\infty$ by \eqref{eq:cells}, and \eqref{eq:chain} gives $\beta_Q(\mathbf m)=\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:hypotheses}
+\emph{The hypotheses.} (1) The Orlicz norms satisfy \eqref{eq:supnorm}, because $\|u\|_{\Phi,Q}\le t_0^{-1}\sup_Qu$ if $t_0>0$ and $\Phi(t_0)\le1$. The numbers $\ave\sigma_Q\Lambda_Q(\sigma)$ satisfy it, too. Indeed, Lemma~\ref{lem:young}(a) gives
+\[
+\ave u_Q\le\bigl(\sup\nolimits_Qu\bigr)^{1/2}\ave{u^{1/2}}_Q\le C_A\bigl(\sup\nolimits_Qu\bigr)^{1/2}\|u^{1/2}\|_{A,Q},
+\]
+and so $\ave u_Q\Lambda_Q(u\,dx)\le\ave u_Q^2/\|u^{1/2}\|_{A,Q}^2\le C_A^2\sup_Qu$.
+
+(2) For finite measures the first statement in (b) is true for a simple reason and also without a singular part, because of the large cubes: \emph{if $\mu\ne0$ is finite, then $(\mu,(M\mu)^{-1}dx)\notin\cB$.} Indeed, let $f=\one_{B(0,\rho)}$ with $\mu(B(0,\rho))>0$. If $|x|\ge2\rho$, then the length of the vector $\int(x-y)|x-y|^{-n-1}f(y)\,d\mu(y)$ is at least $c|x|^{-n}$, where $c>0$ depends on $\mu$, $\rho$ and $n$. By the weak type inequality $M\mu\le CR^{-n}$ on at least one half of the set $\{R<|x|<2R\}$. So the integral of the square of this length with respect to $(M\mu)^{-1}dx$ over this set is at least a positive constant that does not depend on $R\ge2\rho$, and the integral over $\{|x|>R\}$ diverges for every $R$. Since the truncations have no effect for large $|x|$, at least one of the Riesz transforms does not define a bounded operator. The second statement in (b) is about small cubes. Its assumption on the cubes with $\ell(Q)\ge\eps$ holds, for example, for $\beta_Q(\sigma)=\ave\sigma_Q\psi(\ave\sigma_Q)$ if $t\,\psi(t)$ is bounded on bounded sets, by \eqref{eq:large-cubes}.
+\end{remark}
+
+\begin{remark}\label{rem:invariance}
+\emph{The price of the invariance under dilations.} The Orlicz norms \textup(with the value $\infty$ if $\sigma$ has a singular part on $Q$\textup) are homogeneous and invariant under translations and dilations. Let $(\beta,\beta)$ be a sufficient pair, and let $\beta$ be dominated by the supremum norm on bounded densities, as in \eqref{eq:supnorm}, invariant under translations and dilations, and monotone up to constants, as in \eqref{eq:invariance}. Then $\beta_Q(\delta_a)=\infty$ for every cube $Q$ and every interior point $a$ of $Q$. If $\beta$ is moreover homogeneous and local, as in (d), then $\beta_Q(\mathbf m)=\infty$ for every cube $Q$ with $\mathbf m(Q)>0$. For bumps with the packing property \eqref{eq:carleson} the statement on point masses is contained in Remark~\ref{rem:invariant}. Homogeneity alone is no obstacle. For given $\Phi_1$, $\Phi_2$ as in \eqref{eq:orlicz} let $A=A_1+A_2$ be as in Theorem~\ref{thm:joint}(b), and let
+\[
+\beta_Q(\sigma)=C_A\ave\sigma_Q\min\Bigl\{\psi_0(\ell(Q)),\ \frac{\ave\sigma_Q}{\|s^{1/2}\|_{A,Q}^2}\Bigr\},\qquad\psi_0\ge1,\quad\sum_{k\in\Z}\frac1{\psi_0(2^k)}<\infty .
+\]
+This bump is homogeneous and finite for all measures, the pair $(\beta,\beta)$ is sufficient, and \eqref{eq:orlicz} implies $[\mu,\nu]_{\beta,\beta}<\infty$. Indeed, the cubes of one side length in a lattice are disjoint, so $\sum_{Q\in\cS,\,Q\subset R}\sigma(Q)/\psi_0(\ell(Q))\le\sum_k\psi_0(2^k)^{-1}\sigma(R)$, and the proof of Theorem~\ref{thm:joint} applies with $\psi_0(\ell(Q))$ in place of $\psi(\ave\sigma_Q)$. But this bump is not invariant under dilations.
+\end{remark}
+
+\section{Open points}\label{s:open}
+
+(1) \emph{All operators.} Treil and Volberg \cite[\S1]{TV} write that it would be extremely interesting to find a sufficient condition that is also necessary for the boundedness of all Calder\'on--Zygmund operators. By Corollary~\ref{cor:nofamily} a family of conditions of the form $[\mu,\nu]_{\beta,\gamma}<\infty$ cannot have this property, and by Theorem~\ref{thm:weights} this is so also if only weights are considered. The conditions in Corollary~\ref{cor:testing} are exact, but they involve sums over all sparse families, and we do not know whether there is a simpler exact condition. Between the necessary condition \eqref{eq:necessary} and the sufficient conditions in this paper there is a gap. By Theorem~\ref{thm:decay} every condition that implies $(\mu,\nu)\in\cB$ excludes the pairs for which $\ave\mu_Q\ave\nu_Q$ does not tend to $0$ at the singular parts. We do not know whether there is a natural sufficient condition that involves one cube at a time and is weaker than those in this paper.
+
+(2) \emph{Positive weights.} The functions $w$ and $v$ in Theorem~\ref{thm:weights} vanish on large sets. We do not treat the case of weights that are positive almost everywhere.
+
+(3) \emph{One operator.} The conditions in this paper are for all Calder\'on--Zygmund operators at the same time. It would be interesting to have a condition for a single operator, for instance for the Hilbert transform, that is as simple as a bump condition and holds for critical pairs such as those of \cite[\S10]{LSU}. By Theorem~\ref{thm:decay} such a condition cannot be sufficient for all operators. A family of conditions $[\mu,\nu]_{\beta,\gamma}<\infty$ cannot characterize the boundedness of the Hilbert transform either; this is Corollary~\ref{cor:nofamily} for $n=1$.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -746,6 +1250,9 @@ M.~Alexis, J.~L.~Luna-Garcia, E.~T.~Sawyer, and I.~Uriarte-Tuero, \emph{Stabilit
 
 \bibitem{ASU}
 M.~Alexis, E.~T.~Sawyer, and I.~Uriarte-Tuero, \emph{A weak to strong type T1 theorem for general smooth Calder\'on--Zygmund operators with doubling weights, II}, preprint, arXiv:2111.06277v5 (2024). This is the corrected version of a paper in J. Funct. Anal. \textbf{285} (2023), no.~11, 110139; see the corrigendum, \textbf{287} (2024), no.~8, 110531.
+
+\bibitem{CU}
+D.~Cruz-Uribe, \emph{Two weight inequalities for fractional integral operators and commutators}, Advanced courses of mathematical analysis VI, World Sci. Publ., Hackensack, NJ, 2017, pp.~25--85, \href{https://doi.org/10.1142/9789813147645_0002}{doi:10.1142/9789813147645\_0002}; arXiv:1412.4157.
 
 \bibitem{CURV}
 D.~Cruz-Uribe, A.~Reznikov, and A.~Volberg, \emph{Logarithmic bump conditions and the two-weight boundedness of Calder\'on--Zygmund operators}, Adv. Math. \textbf{255} (2014), 706--729, \href{https://doi.org/10.1016/j.aim.2014.01.016}{doi:10.1016/j.aim.2014.01.016}; arXiv:1112.0676.
@@ -770,6 +1277,9 @@ M.~T.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real varia
 
 \bibitem{La}
 M.~T.~Lacey, \emph{On the separated bumps conjecture for Calder\'on--Zygmund operators}, Hokkaido Math. J. \textbf{45} (2016), no.~2, 223--242, \href{https://doi.org/10.14492/hokmj/1470139402}{doi:10.14492/hokmj/1470139402}; arXiv:1310.3507.
+
+\bibitem{L17}
+M.~T.~Lacey, \emph{The two weight inequality for the Hilbert transform: a primer}, Harmonic analysis, partial differential equations, Banach spaces, and operator theory, Vol.~2, Assoc. Women Math. Ser., vol.~5, Springer, Cham, 2017, pp.~11--84, \href{https://doi.org/10.1007/978-3-319-51593-9_3}{doi:10.1007/978-3-319-51593-9\_3}; arXiv:1304.5004.
 
 \bibitem{LSSU}
 M.~T.~Lacey, E.~T.~Sawyer, C.-Y.~Shen, and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math. J. \textbf{163} (2014), no.~15, 2795--2820, \href{https://doi.org/10.1215/00127094-2826690}{doi:10.1215/00127094-2826690}; arXiv:1201.4319.
@@ -798,11 +1308,17 @@ A.~K.~Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operato
 \bibitem{Li}
 K.~Li, \emph{Two weight inequalities for bilinear forms}, Collect. Math. \textbf{68} (2017), no.~1, 129--144, \href{https://doi.org/10.1007/s13348-016-0182-2}{doi:10.1007/s13348-016-0182-2}; arXiv:1511.07250.
 
+\bibitem{LSSW}
+J.~Li, E.~T.~Sawyer, C.-Y.~Shen, and B.~D.~Wick, \emph{Quadratic testing for the {H}ilbert transform and the {R}iesz transforms}, unrefereed preprint (2026), arXiv:2612.37913.
+
 \bibitem{LSVW}
 J.~Li, C.-Y.~Shen, A.~Volberg, and B.~D.~Wick, \emph{Two-weight {$T1$} theorem for the {R}iesz transform}, unrefereed preprint (2026), arXiv:2612.32079.
 
 \bibitem{LT}
 C.~Liaw and S.~Treil, \emph{Regularizations of general singular integral operators}, Rev. Mat. Iberoam. \textbf{29} (2013), no.~1, 53--74, \href{https://doi.org/10.4171/RMI/712}{doi:10.4171/RMI/712}; arXiv:1010.6184.
+
+\bibitem{Na}
+F.~Nazarov, \emph{A counterexample to Sarason's conjecture}, preprint, Michigan State University, 1997, \url{https://web.archive.org/web/2005/http://www.math.msu.edu/~fedja/Preprints/Sarason.ps}.
 
 \bibitem{NRTV}
 F.~Nazarov, A.~Reznikov, S.~Treil, and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal. Math. \textbf{121} (2013), 255--277, \href{https://doi.org/10.1007/s11854-013-0035-9}{doi:10.1007/s11854-013-0035-9}; arXiv:1202.2406.
@@ -816,8 +1332,14 @@ F.~Nazarov, S.~Treil, and A.~Volberg, \emph{The Bellman functions and two-weight
 \bibitem{NTV10}
 F.~Nazarov, S.~Treil, and A.~Volberg, \emph{Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures}, preprint (2010), arXiv:1003.1596.
 
+\bibitem{NiT}
+N.~Nikolski and S.~Treil, \emph{Linear resolvent growth of rank one perturbation of a unitary operator does not imply its similarity to a normal operator}, J. Anal. Math. \textbf{87} (2002), 415--431, \href{https://doi.org/10.1007/BF02868483}{doi:10.1007/BF02868483}.
+
 \bibitem{Pa}
 M.~Pavlov, \emph{Entropy packing and the separated {O}rlicz bump conjecture}, unrefereed preprint, version~1.0 (20 December 2026), Zenodo, \href{https://doi.org/10.5281/zenodo.25449018}{doi:10.5281/zenodo.25449018}.
+
+\bibitem{Pe94}
+C.~P\'erez, \emph{Weighted norm inequalities for singular integral operators}, J. London Math. Soc. (2) \textbf{49} (1994), no.~2, 296--308, \href{https://doi.org/10.1112/jlms/49.2.296}{doi:10.1112/jlms/49.2.296}.
 
 \bibitem{Pe}
 C.~P\'erez, \emph{On sufficient conditions for the boundedness of the Hardy--Littlewood maximal operator between weighted $L^p$-spaces with different weights}, Proc. London Math. Soc. (3) \textbf{71} (1995), no.~1, 135--157, \href{https://doi.org/10.1112/plms/s3-71.1.135}{doi:10.1112/plms/s3-71.1.135}.
@@ -828,6 +1350,12 @@ R.~Rahm, \emph{Off-diagonal two weight bumps for fractional sparse operators}, A
 \bibitem{RS}
 R.~Rahm and S.~Spencer, \emph{Entropy bumps and another sufficient condition for the two-weight boundedness of sparse operators}, Israel J. Math. \textbf{223} (2018), no.~1, 197--204, \href{https://doi.org/10.1007/s11856-017-1613-9}{doi:10.1007/s11856-017-1613-9}; arXiv:1609.08214.
 
+\bibitem{SSU}
+E.~T.~Sawyer, C.-Y.~Shen, and I.~Uriarte-Tuero, \emph{A two weight theorem for $\alpha$-fractional singular integrals with an energy side condition}, Rev. Mat. Iberoam. \textbf{32} (2016), no.~1, 79--174, \href{https://doi.org/10.4171/rmi/882}{doi:10.4171/rmi/882}; arXiv:1302.5093.
+
+\bibitem{Sl}
+L.~Slav\'ikov\'a, \emph{On the necessity of bump conditions for the two-weighted maximal inequality}, Proc. Amer. Math. Soc. \textbf{145} (2017), no.~1, 109--118, \href{https://doi.org/10.1090/proc/13355}{doi:10.1090/proc/13355}; arXiv:1509.08958.
+
 \bibitem{Tk}
 A.~Tkachman, \emph{Necessary and sufficient condition for boundness of positive dyadic operator}, question 496561 on MathOverflow, June 2025, \url{https://mathoverflow.net/q/496561}.
 
@@ -836,6 +1364,9 @@ S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators},
 
 \bibitem{TV}
 S.~Treil and A.~Volberg, \emph{Entropy conditions in two weight inequalities for singular integral operators}, Adv. Math. \textbf{301} (2016), 499--548, \href{https://doi.org/10.1016/j.aim.2016.06.021}{doi:10.1016/j.aim.2016.06.021}; arXiv:1408.0385.
+
+\bibitem{Wi}
+J.~M.~Wilson, \emph{Weighted norm inequalities for the continuous square function}, Trans. Amer. Math. Soc. \textbf{314} (1989), no.~2, 661--692, \href{https://doi.org/10.1090/S0002-9947-1989-0972707-9}{doi:10.1090/S0002-9947-1989-0972707-9}.
 
 \bibitem{Wu}
 Y.~Wu, \emph{Sharp logarithmic thresholds in two-weight quotient estimates}, unrefereed preprint (2026), arXiv:2612.24322.

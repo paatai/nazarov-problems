@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+1. Lemma 9.10, a_j b_j <= 1: largest norm of (b_i^(1/2)|y_i-x_j|^-1 a_j^(1/2)): 2.1197 (bound of the proof: 2 + M^(1/2))
+2. Cantor measure (2^8 cells)         min of <mu>_Q<1/M mu>_Q over the cubes Q(x,t_j): 0.290, over the smaller half: 0.299
+2. random atoms 2^-j                  min of <mu>_Q<1/M mu>_Q over the cubes Q(x,t_j): 0.244, over the smaller half: 0.244
+2. Lebesgue on [0,1] + point mass     min of <mu>_Q<1/M mu>_Q over the cubes Q(x,t_j): 0.209, over the smaller half: 0.209
+3. mu = nu = delta_0: values of T_{mu,delta}1 on the support of nu for delta = 1, 0.1, 0.01: [0.0, 0.0, 0.0] ; product of the averages for |Q| = 1, 0.1, 0.01: [1, 100, 10000]

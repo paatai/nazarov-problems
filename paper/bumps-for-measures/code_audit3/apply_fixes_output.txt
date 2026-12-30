@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Fix 1 : 2 replacement(s), each old text found exactly once
+Fix 2 : 3 replacement(s), each old text found exactly once
+Fix 3 : 2 replacement(s), each old text found exactly once
+Fix 4 : 1 replacement(s), each old text found exactly once
+Fix 5 : 3 replacement(s), each old text found exactly once
+Fix 6 : 1 replacement(s), each old text found exactly once
+Fix 7 : 1 replacement(s), each old text found exactly once
+Fix 8 : 1 replacement(s), each old text found exactly once
+Fix 9 : 2 replacement(s), each old text found exactly once
+Fix 10: 2 replacement(s), each old text found exactly once
+Fix 11: 2 replacement(s), each old text found exactly once
+Fix 12: 1 replacement(s), each old text found exactly once
+total: 21 replacements
