@@ -9,7 +9,7 @@ Curated by Paata Ivanisvili
 | | |
 |---|---|
 | Pages | 18 (audited draft: 15), 17 references, `amsart` |
-| `main.tex` | md5 `2f9441abbae39cc1f5b62d834543d801` (audited draft: `b05abce96bbc80cb1209eb3828df458e`) |
+| `main.tex` | md5 `e70763daad7cd56437f16b6c62642ae3` (audited draft: `b05abce96bbc80cb1209eb3828df458e`) |
 | `main.pdf` | md5 `2bbca02bc260da3f29db22358f0b09a6` (contains a time stamp, changes with every build) |
 | Audit 1 | `AUDIT_paper_1.md`, md5 `212f211d868696afbbc17db527c8ccee`: ACCEPT WITH FIXES (0 fatal, 1 major, 4 minor, 8 cosmetic); programs in `code_audit1/` |
 | Audit 2 | `AUDIT_paper_2.md`, md5 `cb003d657a9ea1768320d829253a6440`: ACCEPT WITH FIXES (0 fatal, 0 major, 9 minor, 7 cosmetic); its programs stayed on the auditor's machine and are described in the report |
@@ -115,3 +115,5 @@ What the STATUS of the draft called "read by one reader only" (Proposition 8.1 w
 
 - Sources opened by the two auditors: Nazarov's web page (captures of 2008 and 2010) and his preprint of 1995 (both quotations are verbatim); Nazarov 1993 (TeX source of the English text: Theorem 1.5 with A = 316, Theorem I); Nazarov 2000, pp. 239–240; Halász 1983, pp. 259–260; Lorch–Russell 1988; Borwein–Erdélyi 2000; the arXiv papers. Not opened: Remez 1936, Turán 1953.
 - Section 9.2, the parenthesis on sets at a distance δ from the ends: not proved in the paper; both auditors followed the proof of (vii)(b) on the sheet with N ≈ n/δ.
+
+Note of 29 December 2026: one dated note and one reference (paper zygmund-exponent-one) were added after the audits; no statement, proof or number changed.

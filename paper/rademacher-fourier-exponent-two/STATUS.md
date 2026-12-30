@@ -11,7 +11,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` | 3d6b3b6231cb8d410e2903d074cb1106 |
+| `main.tex` | e1fd8c0a11e69bd7808860256226e182 |
 | `main.pdf` (13 pages) | 6694ab2d30d759aee573b32fd5a5da47 |
 
 **New in the paper.** Theorem 3: for functions on the circle with spectrum in a set with Hadamard gaps the inequality holds with the power 2 (Nazarov 1995: 10), for every measurable set E of positive measure; the bound (C(q)p)^{2p} for the moments of log|f|; the power 2 is optimal for the frequencies 2^k. Section 7: the proof.
@@ -86,3 +86,5 @@ origin of ϑ, Θ, of the repeated integration (Nazarov 1993, Ch. III, Lemma 3.2,
 | Theorem 3 (general systems), Remark 3.2, Section 7.1 | both paper audits, line by line |
 
 Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull lines. Auxiliary files removed. The disclosure sentence appears exactly once.
+
+Note of 29 December 2026: one dated note and one reference (paper zygmund-exponent-one) were added after the audits; no statement, proof or number changed.

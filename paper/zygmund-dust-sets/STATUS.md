@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-**Dated notes added.** 29 December 2026, 23:00 PT: dated notes: the exponent β* is 1 (paper `zygmund-exponent-one`). No theorem and no proof changed. Now `main.tex` md5 b20d596b40a187427131e834fc220456, `main.pdf` md5 db06379b1c379ce85f5e17682ac01140 (other values in this file belong to the version before).
+**Dated notes added.** 29 December 2026, 23:00 PT: dated notes: the exponent β* is 1 (paper `zygmund-exponent-one`). No theorem and no proof changed. Now `main.tex` md5 92c0bbf175e2dafba84a60e2308f86c4, `main.pdf` md5 db06379b1c379ce85f5e17682ac01140 (other values in this file belong to the version before).
 
 - **Title:** The quantitative Zygmund theorem for sets with holes at many scales
 - **Pages:** 11 (5 references)
