@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+3 R = 1  max|f| on E_q = 0.0e+00  max|f| = 1.732  mu(E_q) = 0.2222, formula 0.2222  q*max|u^| = 1.0000
+5 R = 2  max|f| on E_q = 1.1e-16  max|f| = 3.618  mu(E_q) = 0.3200, formula 0.3200  q*max|u^| = 1.0000
+7 R = 2  max|f| on E_q = 1.1e-16  max|f| = 4.767  mu(E_q) = 0.3673, formula 0.3673  q*max|u^| = 1.0000
+11 R = 2  max|f| on E_q = 3.4e-16  max|f| = 6.365  mu(E_q) = 0.4132, formula 0.4132  q*max|u^| = 1.0000
+13 R = 2  max|f| on E_q = 5.0e-16  max|f| = 7.002  mu(E_q) = 0.4260, formula 0.4260  q*max|u^| = 1.0000

@@ -2,18 +2,50 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/sidon-spectra-uniform
 
-Status: DRAFT, paper audit pending
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"A uniform Zygmund theorem for Sidon sets". Version 1.0 (draft 1), 29 December 2026, 16:52 PT. 16 pages, 32 references, `amsart`. Problems N132, N233, N127. Target: `targets/sidon-spectra-uniform`, Part A.
+"A uniform Zygmund theorem for Sidon sets". Version 1.0, 29 December 2026, 18:01 PT. Problems N132, N233, N127. Target: `targets/sidon-spectra-uniform`, Part A.
 
-| File | md5 |
+| | |
 |---|---|
-| `main.tex` | `2a92be889fbbec1660e439e2b55c42c9` |
-| `main.pdf` | `31094cdd92d4caaacad7f99c64431f4a` (contains a time stamp, changes with every build) |
+| Pages | 17 (audited draft: 16), 32 references, `amsart` |
+| `main.tex` | md5 `301bd87129319f997aea245fed9df1b7` (audited draft: `2a92be889fbbec1660e439e2b55c42c9`) |
+| `main.pdf` | md5 `82a35e82e6a6df4d3b10f5ce03d18695` (contains a time stamp, changes with every build) |
+| Audit 1 | `AUDIT_paper_1.md`, md5 `b0db3e335a6aa703a644e560c9d94181`: ACCEPT WITH FIXES (0 fatal, 1 major, 2 minor, 9 cosmetic or optional); program in `code_audit1/` |
+| Audit 2 | `AUDIT_paper_2.md`, md5 `3b41b02b772c6f4e0aff08cb4b212e28`: ACCEPT WITH FIXES (0 fatal, 1 major, 4 minor, 4 cosmetic); program in `code_audit2/` |
+| Changes | `code_audit1/merged_fixes.diff` (audited draft against the final text) |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory: no errors, no warnings, no undefined references, no overfull or underfull boxes. Only `main.tex` and `main.pdf` are kept.
+Both auditors re-derived every step of all proofs, independently of each other; no theorem, proof or constant was wrong. (The proof of Theorem 1.2(b) is now written for μ(E) ≥ m instead of μ(E) = m.) The one major issue (in both reports) was a sentence of the abstract that claimed more than Corollary 1.5 proves.
+In the reports the program folders are called `sidon_code_audit1/` and `sidon_code_audit2/`; the patches named in report 1 are contained in `code_audit1/merged_fixes.diff`.
 
-## Sources (folder `targets/sidon-spectra-uniform/`)
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory: no errors, no warnings, no undefined references, no overfull or underfull boxes.
+
+## Fixes of the two paper audits
+
+| Item | Place | What was done |
+|---|---|---|
+| Audit 1 no. 1 = audit 2 no. 1 (major) | abstract | the hypothesis R(Λ_j) ≤ R of Corollary 1.5, the size n^p, p < 1, of the random set and "with probability tending to 1" are now in the sentence; text of audit 2 (abstract: 1772 characters) |
+| Audit 2 no. 2 (minor) | after Theorem 1.2; Section 5.1; sheet N132 (xiv) | F can be chosen nonincreasing, i.e. the bound is uniform for μ(E) ≥ m; the proof in 5.1 is written for μ(E) ≥ m; one clause with the reason was added in the merge |
+| Audit 1 no. 2 (minor) | after Theorem 1.2 | "sums of two elements" with the condition on R |
+| Audit 1 no. 3 = audit 2 no. 4 (minor) | end of Section 8.3 | [Iv2, Theorem 3] instead of Theorem 2 |
+| Audit 1 no. 4 = audit 2 no. 3 (minor) | Section 8.2 | Pisier's criterion for Λ ⊂ Γ∖{0} |
+| Audit 1 no. 8 = audit 2 no. 6 (minor) | Section 9.3 | four additions: how (9.1) follows from [Wa, (3.4)]; X_n is real without frequency 0; the 2k Sidon sets in the limit group; the last statement is conditional; texts of audit 2 |
+| Audit 1 no. 5 (credit) | Section 8.3 | (8.1) is credited to Bonami, Chapter II, Theorem 5, for all groups |
+| Audit 1 no. 9 (credit) | end of Section 8.2 | Rudin's corollary; Stechkin and Helson |
+| Audit 1 no. 6 = audit 2 no. 5 (cosmetic) | Section 9.2 | where connectedness is used; text of audit 2 |
+| Audit 1 no. 7 = audit 2 no. 7 (cosmetic) | Section 1.2 | the trivial group; text of audit 2 |
+| Audit 1 no. 12 (cosmetic) | Theorem 1.2(a) | q ≥ 2 |
+| Audit 2 no. 8 (cosmetic) | proof of Lemma 4.1 | I_1 = ℕ |
+| Audit 1 no. 11, audit 2 no. 9 (cosmetic) | sheet N132 | "B₂-set" instead of "Sidon set" in (vii), (x) and the credit line; "and also if" in the summary |
+| Audit 1 no. 10 (optional) | – | not applied: a reference to Chapter 9 of López and Ross, *Sidon sets* (1975); neither auditor has seen the book |
+
+No number of a theorem, lemma or equation changed. Merged by paper auditor 1; every changed place was read again in the compiled PDF.
+
+---
+
+## Record of the draft (29 December 2026, 16:52 PT; `main.tex` md5 `2a92be889fbbec1660e439e2b55c42c9`)
+
+### Sources (folder `targets/sidon-spectra-uniform/`)
 
 | File | md5 | Used for |
 |---|---|---|
@@ -22,7 +54,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | `blind_reconstruction_A.md` | `85ef825c4a021e74dbc8d68dc0d53193` | dimension bound, limit objects without nonstandard analysis, Sidon facts, by-product 6 |
 | `blind_statements_A.md` | `63857fa1843f7e02ee0c4b9e263b6c81` | statements A1–A5 |
 
-## Which statement was checked by whom
+### Which statement was checked by whom
 
 | Paper | Target | Checked by |
 |---|---|---|
@@ -43,17 +75,6 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | Example 9.1 and the text after it | A5; Section 1.7 of the audit, Section 13 of the blind reconstruction | both |
 | Section 9.3 | Section 1.8 of the hostile audit | the auditor (proof); the writer, who also read the quoted parts of Wang's preprint |
 
-## Points that a paper auditor should attack
-
-1. Proposition 3.1, Step 1: the count of the large diagonal elements (almost disjoint translates Λ_l − v_i) and (3.3). Step 2: every component has at most k elements. All constants.
-2. Lemma 4.3: one number D for all Z′ ⊂ Z with μ(Z∖Z′) ≤ κ. This is what makes the short proof of Proposition 5.1 possible.
-3. Proposition 5.1: the choice of c and of the shifts (5.1), and the use of the largest set Z_f.
-4. Section 5.2: convergence of the integrals for functions with two jumps; density of polynomials; (5.2) for H_f.
-5. Theorem 1.2(a) in the general form, Proposition 7.1(b) and Corollary 1.5: they had fewer readers, see the table.
-6. Section 8.2: the uniform form of Pisier's theorem (gluing in a direct sum), and the exponents in Lemma 8.1.
-7. Section 9.3 rests on an unrefereed preprint (Wang, 28 December 2026). Nothing else depends on it. Check (9.1) against Section 3.4 of that text, and the last statement (no elements of small order in place of connectedness).
-8. Section 1.5: completeness and wording of the comparison with the literature. The words "as far as we know" rest on the searches in Section 5 of the hostile audit and on a few more searches of the writer on 29 December 2026. They led to Déchamps-Gondim 1972, who quotes Bonami's theorem for a single set E.
-
-## Literature opened by the writer
+### Literature opened by the writer
 
 Bourgain 1983 and 1985 (Numdam, complete), Kahane arXiv:0709.4386 (complete), Rudin 1960 (Theorems 3.1 and 3.6, scan), Bonami 1970 (statements of Chapters II, III, IV), Hare 1988 (introduction, Theorems A and B, Lemmas 2.1 and 2.2; the constant of Lemma 2.2 depends on an open set that depends on the spectrum and on the set, so it is not a uniform estimate), Déchamps-Gondim 1972 (Numdam, Sections 1 and 6 with Remarque 6.2), Nazarov 1993 (author's English text: Theorems 1.4, 3.6, Corollary 3.7 and the remark after it), Nazarov–Nishry–Sodin arXiv:1301.0529 (introduction, Theorem 1.1), Wang (complete), Bonami–Révész arXiv:0711.0676 (Sections with Miheev's theorem), Bonami–Demange 2006 (Theorem 2.12). Only the abstract: Hare 1994 (publisher's page), Fan–Zhang 2005 (also the zbMATH review). Bibliographic data of the other references: zbMATH or Crossref. Not opened: Zygmund 1948, Miheev 1975, Fournier 1987, Pisier 1983, Drury 1970, Horn 1955, Offord 1967, Ullrich 1988, Favorov 1998, Asmar–Montgomery-Smith 1993, Kovrizhkin 2003, Saucedo–Tikhonov 2026, Nazarov 1995 (bound for Hadamard gaps, see `paper/rademacher-fourier-exponent-two`). These are quoted from the audit, from the other papers of this project or from the texts named above.

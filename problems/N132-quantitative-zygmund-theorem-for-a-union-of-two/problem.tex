@@ -32,8 +32,8 @@ function of $J$, $R$ and $\mu(E)$ for all $E$ with $\mu(E)>1-1/J$. The case $\mu
 measure such a bound is proved if $\Lambda$ lies in $J$ translates of one spectrum, uniformly in the translations; for anchored unions, including any
 two lacunary sequences; for sets of integers that have boundedly many nonzero digits, of bounded size, with respect to a sequence of integers that grows fast
 enough, without any condition on $R(\Lambda)$; and, for every union, if $E$ is a union of at most $k$ arcs. New on 29~December 2026: such a bound holds for all
-sets $E$ of positive measure if both spectra have bounded Sidon constants (in the sense of harmonic analysis), and more generally if $R(\Lambda_1),R(\Lambda_2)\le R$
-and the $\Lambda(q)$-constants of $\Lambda_1\cup\Lambda_2$ are $O(q)$; and for every union if $E$ is not too rough, in a sense made precise in item (xiv). The smallest
+sets $E$ of positive measure if both spectra have bounded Sidon constants (in the sense of harmonic analysis), and also if $R(\Lambda_1),R(\Lambda_2)\le R$
+and the $\Lambda(q)$-constants of $\Lambda_1\cup\Lambda_2$ are $O(q)$ (for unions of any bounded number of spectra this second statement contains the first one); and for every union if $E$ is not too rough, in a sense made precise in item (xiv). The smallest
 open case, two sets with $R\le1$ and sets $E$ with $\mu(E)\le1/2$, stays open. The weak and the strong form of the question are equivalent.
 See the section \emph{Our progress} below.
 
@@ -232,10 +232,10 @@ the interaction between clusters by a Hilbert--Schmidt norm; in (iv) the expansi
 Item (i) glues finite near-extremal configurations along a sparse sequence of dilations, and (v) is a quantitative form of Zygmund's argument
 for finite unions of lacunary sequences (smoothing of $\chi_E$ and removal of finitely many frequencies).
 
-\emph{Further results.} Here and in (x) a \emph{Sidon set} is a set $A\subset\Z$ with $R(A)\le1$ (a $B_2$-set); this is not the notion of a Sidon set in harmonic analysis, which is used in item (xiii). In the \emph{test case} of Section~9 of the paper
-$\Lambda_1=A$ is a finite Sidon set, and $\Lambda_2=\{a+i(a):a\in A\}$ is a displaced copy with $R(\Lambda_2)\le2$; the values $i(a)\in\N$ are arbitrary.
-(vii) \emph{Reduction} (Lemma~10.1): a uniform inequality in the test case is equivalent to the uniform inequality for all unions of one Sidon set and one
-set with $R\le2$ (one adds geometrically spaced points far away); with $R(\Lambda_2)\le1$ it is equivalent to the case of two Sidon sets.
+\emph{Further results.} A set $A\subset\Z$ with $R(A)\le1$ is called a \emph{$B_2$-set}. (Such sets are also called Sidon sets; this is not the notion of a Sidon set in harmonic analysis, which is used in item (xiii).) In the \emph{test case} of Section~9 of the paper
+$\Lambda_1=A$ is a finite $B_2$-set, and $\Lambda_2=\{a+i(a):a\in A\}$ is a displaced copy with $R(\Lambda_2)\le2$; the values $i(a)\in\N$ are arbitrary.
+(vii) \emph{Reduction} (Lemma~10.1): a uniform inequality in the test case is equivalent to the uniform inequality for all unions of one $B_2$-set and one
+set with $R\le2$ (one adds geometrically spaced points far away); with $R(\Lambda_2)\le1$ it is equivalent to the case of two $B_2$-sets.
 (viii) \emph{Arbitrary texture below the scale of $\Lambda$} (Proposition~10.5): if $\Lambda=\Lambda_1\cup\Lambda_2$ is finite, $F_1$ is a union of $k_1$ arcs,
 $H$ is any measurable set, $D_1\mid D_2$ and $D_2\ge2\operatorname{diam}\Lambda$, then $C(E,\Lambda)$ is bounded in terms of $k_1$, $R$ and $\mu(E)$ for
 $E=\{D_1x\in F_1\}\cap\{D_2x\in H\}$; such sets need not have bounded arc complexity. (ix) \emph{The constants are small} (Proposition~10.3,
@@ -256,7 +256,7 @@ Then $\Lambda_1\cap\Lambda_2=\emptyset$ and $R(\Lambda_1),R(\Lambda_2)\le1$. If 
 every $r\ne0$ has at most $K$ representations $r=\lambda-\lambda'$ with $\lambda,\lambda'$ in different sets $C_\alpha$, then $A\le R'+2K$.
 
 The incidence graph of the points and lines of the projective plane over a field with $q$ elements has no $4$-cycle, and $A=q+1$. So no numbers $R'$, $K$ work for all
-pairs of Sidon sets, and the method of (ii) and (iii), which splits the spectrum into such clusters, does not extend to all unions.
+pairs of $B_2$-sets, and the method of (ii) and (iii), which splits the spectrum into such clusters, does not extend to all unions.
 \item[(xi)] \emph{Sums with few digits.} Let $s\in\Z$ and $\Lambda\subset s+\Sigma_{d,D}(N)$. There is no hypothesis on $R(\Lambda)$.
 
 (a) For every $m\in(0,1]$ there are $Q\in\N$ and $F<\infty$, depending only on $d$, $D$ and $m$, such that $C(E,\Lambda)\le F$ if $\mu(E)\ge m$ and $N_{j+1}\ge QN_j$ for
@@ -306,7 +306,7 @@ replaced by independent phases, where $J$ is of order $\log^{1/(d+\kappa)}(1/\va
 \cite[Theorem~1.4]{N93}. In (c) $\mathcal G$ is the disjoint union of the incidence graphs of the projective planes over all prime fields, and the $r_v$ are the numbers $2^{4^j}$; so
 $\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$ with $N_j=2^{4^j}$.
 
-\emph{Credit.} New as far as we can tell: the use of graphs without $4$-cycles in (x) (their relation to Sidon sets is well known), (xi), and (xii) with a power of $\varepsilon$ in this
+\emph{Credit.} New as far as we can tell: the use of graphs without $4$-cycles in (x) (their relation to $B_2$-sets is well known), (xi), and (xii) with a power of $\varepsilon$ in this
 generality. With $C\log^{-c}(1/\varepsilon)$ in place of $C\varepsilon^c$, (xii) follows from the
 inequality of Carbery and Wright \cite{CW} for polynomials on a cube, if one replaces the exponentials by Taylor polynomials, and this would be enough for (xi) with other bounds. For linear sums
 $\sum_ja_jz_j$ the estimate is known, also for vectors $a_j$ and with negative moments (Ullrich \cite{Ull}, Favorov \cite{Fav}). Ullrich also noted a logarithmic form for sums
@@ -330,7 +330,7 @@ condition on the numbers $R(\Lambda_j)$, which can be infinite.
 
 (b) If $R(\Lambda_j)\le R$ for all $j$ and $\|f\|_{L^q}\le aq\,\|f\|$ for all $f\in L^2_\Lambda$ and all even $q$, then $C(E,\Lambda)\le F_{k,R,a}(\mu(E))$ for all measurable $E$
 with $\mu(E)>0$.
-\item[(xiv)] \emph{Sets that are not rough} (Theorem~1.2(b), Proposition~7.1). For all $k,R$ and every function $A$ there is $F$ such that
+\item[(xiv)] \emph{Sets that are not rough} (Theorem~1.2(b), Proposition~7.1). For all $k,R$ and every function $A$ there is a nonincreasing $F$ such that
 $C(E,\Lambda_1\cup\dots\cup\Lambda_k)\le F(\mu(E))$ for all $\Lambda_1,\dots,\Lambda_k\in\mathcal Z_R$ and all $E\in\mathcal E(A)$ with $\mu(E)>0$. One class $\mathcal E(A)$ contains
 all Boolean combinations of at most $n$ sets $\{x:Dx\in I\}$ with $D\in\N$ and arcs $I$; this contains (iv). Another one contains all sets $\{\operatorname{Re}g>s\}$, where $s\in\R$ and
 $g$ is a trigonometric polynomial whose spectrum has Sidon constant at most $S$.
@@ -358,7 +358,7 @@ $\|f\|_{L^q}\le Cq\|f\|$ for sums of two terms \cite[Chapter~II, Corollary~4]{Bo
 \emph{Credit and state of the checks.} For each single set $E$ the finiteness of $C(E,\Lambda)$ in (xiii) and (xv) is known, by the theorems of Bonami (\cite{Bon}, and \cite[Remarque~6.2]{Dec} for Sidon sets) and Mikheev \cite{Mik}; the new point is again
 that the bound depends on $E$ only through $\mu(E)$. A preprint of Wang \cite{Wan} of 28~December 2026 on limit laws of Sidon sums does not consider small values, but together with Tur\'an's lemma
 and a theorem of Hare it gives a second proof of (xiii)(a). Items (xiii)(a) and (xiv) passed a hostile audit and a blind reconstruction. Item (xiii)(b) is a by-product of the blind reconstruction, with
-the same proof; (xv) was added when the paper was written. The paper audit is pending.
+the same proof; (xv) was added when the paper was written. The paper is final; it passed two independent paper audits.
 
 \subsection*{What remains open}
 The question itself for $\mu(E)\le1/2$, in both forms, which are equivalent by (i). The smallest open case is that of two $B_2$-sets, that is, of two sets with $R\le1$; the test case is, by
@@ -386,7 +386,7 @@ version~2; paper final, passed two independent paper audits). It contains items 
 Second paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}
 (\texttt{paper/zygmund-union-large-sets/main.pdf}, 18~pp.; paper final, passed two independent paper audits). It contains the results on sets of measure larger than $1/2$, with an explicit
 bound, and on the cube model, items (x)--(xii) with complete proofs, where in (xi)(b) the condition $N_{j+1}\ge(2D+2)N_j$ is not needed, and the theorem on sequences with $N_j\mid N_{j+1}$.\\
-Third paper: Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets} (\texttt{paper/sidon-spectra-uniform/main.pdf}, 16~pp.; draft, paper audit pending). It contains items
+Third paper: Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets} (\texttt{paper/sidon-spectra-uniform/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains items
 (xiii)--(xv) with complete proofs.
 
 \begin{thebibliography}{99}
