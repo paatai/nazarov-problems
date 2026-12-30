@@ -20,7 +20,7 @@ The version before: `main.tex` md5 `979a36ff23eefc6f6f2171f444f70e67`, `main.pdf
 
 **Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied).** (21 December 2026; merged version built at 17:22 PT.)
 
-**Dated notes added.** 29 December 2026, 23:00 PT, version 1.3: dated notes: in the question of Havin every power s < 1 of the logarithm is allowed (paper `zygmund-exponent-one`). No theorem and no proof changed. Now `main.tex` md5 33d521e98961cc6292eab6e1d208cf62, `main.pdf` md5 c251081c3672c7d6c4a045fdb462a079 (other values in this file belong to the version before).
+**Dated notes added.** 29 December 2026, 23:00 PT, version 1.3: dated notes: in the question of Havin every power s < 1 of the logarithm is allowed (paper `zygmund-exponent-one`). No theorem and no proof changed. Now `main.tex` md5 9934086ba2c0ef65fd6dec6116333057, `main.pdf` md5 c251081c3672c7d6c4a045fdb462a079 (other values in this file belong to the version before).
 
 The results passed the hostile audits and the blind reconstructions of both targets (coordinator's verdicts of 16:12 PT) and are recorded on the problem
 sheets: N128, and N127, items (6) and (7).
