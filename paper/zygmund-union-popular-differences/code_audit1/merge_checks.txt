@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+1. translates: popular differences 1483 , not equal to s_j - s_i: 0
+2. (iv): largest quotient count / bound 0.1186
+3. N_j = 2^j - j: ratios >= 2: True , differences 0,1,2,...: True
+4. old definition satisfied by A, {}, {}, B: True , A < B: False

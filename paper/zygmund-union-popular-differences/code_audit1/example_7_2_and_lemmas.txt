@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+7.2(a) 2 2 generic choice found at attempt 0
+7.2(a) 2 3 generic choice found at attempt 0
+7.2(a) 2 4 generic choice found at attempt 0
+7.2(a) 3 2 generic choice found at attempt 0
+7.2(a) 3 3 generic choice found at attempt 0
+7.2(a) 3 4 generic choice found at attempt 0
+7.2(a) 4 2 generic choice found at attempt 0
+7.2(a) 4 3 generic choice found at attempt 0
+7.2(a) 4 4 generic choice found at attempt 0
+7.2(a) 5 2 generic choice found at attempt 0
+7.2(a) 5 3 generic choice found at attempt 0
+7.2(a) 5 4 generic choice found at attempt 0
+7.2(a) 6 2 generic choice found at attempt 0
+7.2(a) 6 3 generic choice found at attempt 0
+7.2(a) 7 2 generic choice found at attempt 0
+7.2(a) 7 3 generic choice found at attempt 0
+Lemma 2.4 min slack 5.870134911489799e-07
+potentials ok
+Step 2 min slack 5.899725152858082e-13
+run count ok

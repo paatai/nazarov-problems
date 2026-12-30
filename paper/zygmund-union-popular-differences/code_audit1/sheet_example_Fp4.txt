@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+5 E2 max 2 E3 max 2 labels with common value 23 p^2 = 25
+7 E2 max 2 E3 max 3 labels with common value 49 p^2 = 49
+11 E2 max 2 E3 max 4 labels with common value 121 p^2 = 121
+13 E2 max 2 E3 max 4 labels with common value 169 p^2 = 169
+17 E2 max 2 E3 max 4 labels with common value 289 p^2 = 289
