@@ -161,4 +161,20 @@ Previous version: `main.tex` md5 `56f6967314415e0801a51b4b38c6c185`, `main.pdf` 
    - New: "with arbitrary integer frequencies, such as [Na, Theorem 1.4] or Corollary 6.2 below, which costs a larger exponent"
 6. New references: [AV], [DoS], [Na2].
 
-The new parts have not been read by the paper auditors.
+(At that time the new parts had not been read by the paper auditors; see the next section.)
+
+## Version 2.0, final (18:10 PT, 29 December 2026): fixes of the two paper audits of Section 6
+
+Audits: `AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md` (both ACCEPT WITH FIXES). Audited draft: `main.tex` md5 `7e66beeb0cea82d342af5e05151f3e7d`, 10 pages. Final: `main.tex` md5 `453f3aafe3f16265f66a8b1a10b63707`, 11 pages. The complete difference is in `code_audit1_v2/merged_fixes.diff`. No number of a theorem, lemma or equation changed; Proposition 6.6 is new at the end of Section 6.
+
+1. **Introduction, last paragraph** (audit 2, no. 1). New: "with a bound for the coefficients of sparse polynomials by Mahler measures (Dobrowolski and Smyth [DoS], Akhtari and Vaaler [AV]) in place of his Turán lemma".
+2. **Text after Theorem 6.1** (audit 2, no. 1; credit). Old: "For sparse polynomials an estimate of this type, with a worse constant, was proved before by Dobrowolski and Smyth." New: their Theorem 1 is quoted, max|c_n| ≤ 2^(N−1)M(f), and it is said that it would also be sufficient for Theorem 6.3.
+3. **After Theorem 6.3** (audit 1, no. 4). New sentence: A_δ is explicit and very large for small δ, so for small δ the bound is better than 130e^(66|E||Σ|) only for large |E||Σ|.
+4. **Proof of Theorem 6.3, step (iii)** (audit 2, no. 5). "By (ii), N_v < ∞ for almost every v. For these v let …" in place of "If N_v < ∞, let …".
+5. **Remark 6.4(a)** (both audits). "The constant 2^(1/m) in the first inequality of (6.1) …".
+6. **Remark 6.4(b)** (both audits). The sentence "With the estimate used there one needs A ≥ 24" is deleted; for A = 9 log 2 the remark refers to the new Proposition 6.6. Because of the deletion the sentence before it now says "with the values of A that we can prove this does not improve 8 log 2" (before: "this does not improve 8 log 2"; the best A is not known).
+7. **Text before Corollary 6.5** (audit 1, no. 3). "improves the exponents" in place of "improves the constants", with a clause on the factor A_δ^(−1).
+8. **Proof of Corollary 6.5(a)** (audit 2, no. 4). The existence of a set of measure exactly a is proved in three sentences.
+9. **Proposition 6.6** (both audits; new, at the end of Section 6): ∫_F|p|² ≥ 2^(−9n(1−|F|))∫_0^1|p|² for polynomials with n terms and |F| ≥ 1/3. Both auditors found complete proofs, by the same splitting of the frequencies into even and odd ones and with different estimates. The text follows the shorter proof of audit 2 (own derivation, no. 4); auditor 1 checked it line by line during the merge. The proof of audit 1 is in its report, issue 1a.
+
+Not applied: the sentence of audit 1, no. 2, that the method with |E| = 1/2 cannot give an exponent below 4 log(1+√2) (optional; it had only one reader; the shorter text of audit 2 is used).

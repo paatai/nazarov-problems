@@ -94,7 +94,7 @@ C(E,\Sigma)\le\Bigl(\frac{2\pi}\eta+\frac32\Bigr)e^{(\pi+\eta)T}\qquad\text{and}
 By Proposition~\ref{prop:intervals}, the exponent $\pi$ cannot be lowered, even for two intervals.
 \end{theorem}
 
-The other set in Theorem~\ref{thm:main} is arbitrary; for instance, it may be unbounded with infinitely many components. The proof (Section~\ref{sec:main}) combines Nazarov's angle formulas with a sharp Remez-type inequality for Fourier transforms of functions supported on an interval (Lemma~\ref{lem:remez}). We obtain this inequality from the sharp Remez inequality for trigonometric polynomials of Tikhonov and Yuditskii \cite[Theorem~1.1]{TY} by a limiting argument. We have not found Theorem~\ref{thm:main} in the literature. However, once \cite{TY} is available it is a short consequence, and we present it as such. A recent unrefereed preprint of Abreu and Speckbacher \cite{AS}, if correct, implies a stronger result for the same pairs of sets, namely $C(E,\Sigma)\le C(I,J)\le2e^{\pi T}+\frac32$, where $I$ and $J$ are intervals with $|I|=|E|$ and $|J|=|\Sigma|$ (Remark~\ref{rem:AS}). Our proof of Theorem~\ref{thm:main} is unconditional and does not depend on \cite{AS}. In Remark~\ref{rem:second} we indicate a second proof: Nazarov's own argument, run with \cite[Theorem~1.2]{TY} in place of his Turán lemma \cite[Theorem~1.4]{Na}. For two general sets of finite measure the optimal exponent is open (Section~\ref{sec:open}). In Section~\ref{sec:general}, which was added in version~2.0, we show that it is at most $8\log2=5.545\ldots$: for every $\delta>0$ there is $A_\delta$ with $C(E,\Sigma)\le A_\delta e^{(8\log2+\delta)|E||\Sigma|}$ for all $E$ and $\Sigma$ of finite measure (Theorem~\ref{thm:general}). The proof is Nazarov's, with a bound for the coefficients of sparse polynomials by Akhtari and Vaaler \cite{AV} in place of his Tur\'an lemma. We have not found this observation in the literature.
+The other set in Theorem~\ref{thm:main} is arbitrary; for instance, it may be unbounded with infinitely many components. The proof (Section~\ref{sec:main}) combines Nazarov's angle formulas with a sharp Remez-type inequality for Fourier transforms of functions supported on an interval (Lemma~\ref{lem:remez}). We obtain this inequality from the sharp Remez inequality for trigonometric polynomials of Tikhonov and Yuditskii \cite[Theorem~1.1]{TY} by a limiting argument. We have not found Theorem~\ref{thm:main} in the literature. However, once \cite{TY} is available it is a short consequence, and we present it as such. A recent unrefereed preprint of Abreu and Speckbacher \cite{AS}, if correct, implies a stronger result for the same pairs of sets, namely $C(E,\Sigma)\le C(I,J)\le2e^{\pi T}+\frac32$, where $I$ and $J$ are intervals with $|I|=|E|$ and $|J|=|\Sigma|$ (Remark~\ref{rem:AS}). Our proof of Theorem~\ref{thm:main} is unconditional and does not depend on \cite{AS}. In Remark~\ref{rem:second} we indicate a second proof: Nazarov's own argument, run with \cite[Theorem~1.2]{TY} in place of his Turán lemma \cite[Theorem~1.4]{Na}. For two general sets of finite measure the optimal exponent is open (Section~\ref{sec:open}). In Section~\ref{sec:general}, which was added in version~2.0, we show that it is at most $8\log2=5.545\ldots$: for every $\delta>0$ there is $A_\delta$ with $C(E,\Sigma)\le A_\delta e^{(8\log2+\delta)|E||\Sigma|}$ for all $E$ and $\Sigma$ of finite measure (Theorem~\ref{thm:general}). The proof is Nazarov's, with a bound for the coefficients of sparse polynomials by Mahler measures (Dobrowolski and Smyth \cite{DoS}, Akhtari and Vaaler \cite{AV}) in place of his Tur\'an lemma. We have not found this observation in the literature.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -292,7 +292,7 @@ Let $f(t)=\sum_{n=0}^Nc_ne^{2\pi im_nt}$ be a trigonometric polynomial that is n
 \]
 \end{theorem}
 
-Some of the $c_n$ may be zero. For $m_n=n$ this is a classical inequality of Mahler. For sparse polynomials an estimate of this type, with a worse constant, was proved before by Dobrowolski and Smyth \cite{DoS}. The proof in \cite{AV} is short: one applies Mahler's inequality $M(P')\le\deg P\cdot M(P)$ to the polynomial and to the reversed polynomial and uses induction on $N$ and Pascal's rule.
+Some of the $c_n$ may be zero. For $m_n=n$ this is a classical inequality of Mahler. For sparse polynomials an estimate of this type was proved before by Dobrowolski and Smyth \cite[Theorem~1]{DoS}: $\max_n|c_n|\le2^{N-1}M(f)$ for $N\ge1$. Since $\sum_n|c_n|\le(N+1)\max_n|c_n|$, their estimate would also be sufficient for Theorem~\ref{thm:general}; the additional factor $N+1$ changes only the constant $A_\delta$. We use the inequality of \cite{AV} because it gives \eqref{eq:turan} without such a factor. The proof in \cite{AV} is short: one applies Mahler's inequality $M(P')\le\deg P\cdot M(P)$ to the polynomial and to the reversed polynomial and uses induction on $N$ and Pascal's rule.
 
 \begin{corollary}\label{cor:turan}
 Let $f$ be as in Theorem~\textup{\ref{thm:AV}}, and let $F\subset\R/\Z$ be a measurable set with $m=|F|>0$. Then
@@ -314,6 +314,8 @@ C(E,\Sigma)\le A_\delta\,e^{(8\log2+\delta)|E||\Sigma|}
 \end{equation}
 for all measurable sets $E,\Sigma\subset\R$ of finite measure.
 \end{theorem}
+
+The proof gives an explicit constant $A_\delta$, which is very large for small $\delta$; so for small $\delta$ the bound \eqref{eq:general} is better than Nazarov's bound $130e^{66|E||\Sigma|}$ only if $|E||\Sigma|$ is large.
 
 Let $\kappa^*$ be the infimum of all $\kappa$ for which $C(E,\Sigma)\le A\,e^{\kappa|E||\Sigma|}$ holds for all $E$ and $\Sigma$ of finite measure, with a constant $A=A(\kappa)$. By Proposition~\ref{prop:intervals} and Theorem~\ref{thm:general},
 \[
@@ -343,7 +345,7 @@ Since $\int_0^1\sum_n|f(v(t+n))|\dd t=\int_\R|f(vt)|\dd t<\infty$, the series co
 \frac1\kappa\int_{\Sigma''}(\kappa|s|+1)(1+\kappa)|s|\,\frac{\dd s}{s^2}=(1+\kappa)\int_{\Sigma''}\Bigl(1+\frac1{\kappa|s|}\Bigr)\dd s\le(1+\kappa)^2|\Sigma| .
 \]
 
-\emph{(iii) The remainder.} If $N_v<\infty$, let $P_v$ be the sum of the terms $\hat G_v(n)e^{2\pi int}$ with $n=0$ or $n/v\in\Sigma$, and let $R_v=G_v-P_v$. With the substitution $s=n/v$, $\dd v/v=\dd s/|s|$, the mean value of $\|R_v\|_2^2=\sum v^{-1}|\hat f(n/v)|^2$, where the sum is over all $n\ne0$ with $n/v\notin\Sigma$, is
+\emph{(iii) The remainder.} By (ii), $N_v<\infty$ for almost every $v$. For these $v$ let $P_v$ be the sum of the terms $\hat G_v(n)e^{2\pi int}$ with $n=0$ or $n/v\in\Sigma$, and let $R_v=G_v-P_v$. With the substitution $s=n/v$, $\dd v/v=\dd s/|s|$, the mean value of $\|R_v\|_2^2=\sum v^{-1}|\hat f(n/v)|^2$, where the sum is over all $n\ne0$ with $n/v\notin\Sigma$, is
 \[
 \int_{\R\setminus\Sigma}|\hat f(s)|^2K(s)\dd s,\qquad K(s)=\frac{\#\{n\ge1:|s|\le n\le(1+\kappa)|s|\}}{\kappa|s|}.
 \]
@@ -364,12 +366,12 @@ We integrate \eqref{eq:pointwise} over $\Sigma$. Since $|\Sigma|=2T$, we have $2
 \end{proof}
 
 \begin{remark}[on the constant $8\log2$]\label{rem:constant}
-(a) If one normalizes $|E|=\alpha\in(0,1)$ instead of $|E|=\frac12$, then $G_v$ vanishes on a set of measure at least $1-\alpha$, and there are about $T/\alpha$ frequencies. The same proof gives the exponent $\frac{2\log2}{\alpha(1-\alpha)}$, which is smallest for $\alpha=\frac12$. The constant $2^{1/m}$ in \eqref{eq:turan} is best possible for $m=1$, as $f(t)=(1+e^{2\pi it})^N$ shows. We do not know the best constant for $m=\frac12$, and we do not expect that this method leads to $\pi$.
+(a) If one normalizes $|E|=\alpha\in(0,1)$ instead of $|E|=\frac12$, then $G_v$ vanishes on a set of measure at least $1-\alpha$, and there are about $T/\alpha$ frequencies. The same proof gives the exponent $\frac{2\log2}{\alpha(1-\alpha)}$, which is smallest for $\alpha=\frac12$. The constant $2^{1/m}$ in the first inequality of \eqref{eq:turan} is best possible for $m=1$, as $f(t)=(1+e^{2\pi it})^N$ shows. We do not know the best constant for $m=\frac12$, and we do not expect that this method leads to $\pi$.
 
-(b) In a later paper Nazarov \cite{Na2} proved a version of Tur\'an's lemma that is adapted to large sets: there is an absolute constant $A$ such that $\int_F|p|^2\ge e^{-An(1-|F|)}\int_0^1|p|^2$ for all trigonometric polynomials $p$ with $n$ terms and all sets $F\subset\R/\Z$ with $|F|\ge\frac13$. If one uses this inequality in the proof above, for any $\alpha\le\frac23$, one obtains the exponent $A$. But this does not improve $8\log2$. The proof in \cite{Na2} is an induction that starts from an estimate for $\frac13\le|F|\le\frac23$. With the estimate used there one needs $A\ge24$. If one starts from \eqref{eq:turan}, one can take $A=9\log2=6.23\ldots$, because $\frac{2\log2}{t(1-t)}\le9\log2$ for $\frac13\le t\le\frac23$.
+(b) In a later paper Nazarov \cite{Na2} proved a version of Tur\'an's lemma that is adapted to large sets: there is an absolute constant $A$ such that $\int_F|p|^2\ge e^{-An(1-|F|)}\int_0^1|p|^2$ for all trigonometric polynomials $p$ with $n$ terms and all sets $F\subset\R/\Z$ with $|F|\ge\frac13$. If one uses this inequality in the proof above, for any $\alpha\le\frac23$, one obtains the exponent $A$. But with the values of $A$ that we can prove this does not improve $8\log2$. The proof in \cite{Na2} is an induction that starts from an estimate for $\frac13\le|F|\le\frac23$. If one starts from \eqref{eq:turan}, one can take $A=9\log2=6.23\ldots$, because $\frac{2\log2}{t(1-t)}\le9\log2$ for $\frac13\le t\le\frac23$; see Proposition~\ref{prop:largeF} at the end of this section.
 \end{remark}
 
-Theorem~\ref{thm:general} also improves the constants in Nazarov's theorem on the distribution of $|f|$ and $|\hat f|$ \cite[Corollary~2.3]{Na}. Following \cite{Na} we say that a nonincreasing function $\Phi:(0,\infty)\to[0,\infty]$ majorizes $|f|$ in distribution if $|\{|f|>y\}|\le|\{\Phi>y\}|$ for all $y>0$.
+Theorem~\ref{thm:general} also improves the exponents in Nazarov's theorem on the distribution of $|f|$ and $|\hat f|$ \cite[Corollary~2.3]{Na}; the factor $A_\delta^{-1}$ in the next statement is much smaller than his factor $\frac1{130}$, so the gain is for large $ab$. Following \cite{Na} we say that a nonincreasing function $\Phi:(0,\infty)\to[0,\infty]$ majorizes $|f|$ in distribution if $|\{|f|>y\}|\le|\{\Phi>y\}|$ for all $y>0$.
 
 \begin{corollary}\label{cor:distribution}
 Let $f\in L^2(\R)$, and let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution.
@@ -386,12 +388,61 @@ where $A_\delta$ is the constant of Theorem~\textup{\ref{thm:general}}.
 In \cite{Na} this is proved with $\frac1{130}e^{-66ab}$ in (a) and with the condition $B^{1/p}B'^{1/p'}>33$ in (b).
 
 \begin{proof}
-(a) Let $f^*$ be the nonincreasing rearrangement of $|f|$. Then $f^*\le\Phi$ almost everywhere. There is a set $E$ with $|E|=a$ such that $|f|\ge f^*(a)$ on $E$ and $|f|\le f^*(a)$ outside $E$, and then $\int_{\R\setminus E}|f|^2=\int_a^\infty(f^*)^2\le\int_a^\infty\Phi^2$. In the same way we choose $\Sigma$ with $|\Sigma|=b$ for $\hat f$, and we apply Theorem~\ref{thm:general}.
+(a) Let $f^*$ be the nonincreasing right-continuous rearrangement of $|f|$. Then $f^*\le\Phi$. Let $y=f^*(a)$. Since $f\in L^2$, all sets $\{|f|>\eta\}$ with $\eta>0$ have finite measure, and therefore $|\{|f|>y\}|\le a\le|\{|f|\ge y\}|$. As Lebesgue measure has no atoms, there is a set $E$ with $\{|f|>y\}\subset E\subset\{|f|\ge y\}$ and $|E|=a$. The function $|f|\one_{\R\setminus E}$ has the rearrangement $x\mapsto f^*(a+x)$, so $\int_{\R\setminus E}|f|^2=\int_a^\infty(f^*)^2\le\int_a^\infty\Phi^2$. In the same way we choose $\Sigma$ with $|\Sigma|=b$ for $\hat f$, and we apply Theorem~\ref{thm:general}.
 
 (b) Let $\beta=B^{1/p}B'^{1/p'}$. For $s\ge1$ let $a=(s/B)^{1/p}$ and $b=(s/B')^{1/p'}$, so that $Ba^p=B'b^{p'}=s$ and $ab=s/\beta$. Since $x^p\ge a^p+pa^{p-1}(x-a)$ for $x\ge a$, we have $\int_a^\infty\Phi^2\le M^2e^{-2s}/(2Bpa^{p-1})$, and there is a similar bound for $\Psi$. So the left side in (a) is at most $C\,e^{-2s}$ with a constant $C$ that does not depend on $s\ge1$. If $\beta>4\log2$, we choose $\delta$ with $(8\log2+\delta)/\beta<2$. For $s\to\infty$ the inequality in (a) is possible only if $f=0$.
 \end{proof}
 
 The questions whether statements of this kind hold if one has information on $f$ or on $\hat f$ only on a half-line, which are also raised in \cite{Na}, are not touched by this argument.
+
+Finally we prove the statement on the number $9\log2$ in Remark~\ref{rem:constant}(b). It is the case of square integrals of the theorem in \cite{Na2}, with an explicit constant. We do not use it.
+
+\begin{proposition}\label{prop:largeF}
+Let $p$ be a trigonometric polynomial with $n$ terms, and let $F\subset\R/\Z$ be a measurable set with $|F|\ge\frac13$. Then
+\[
+\int_F|p|^2\ge2^{-9n(1-|F|)}\int_0^1|p|^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $A=9\log2$ and $t=1-|F|$. We have to show that $\int_F|p|^2\ge e^{-Ant}\int_0^1|p|^2$ for $0\le t\le\frac23$.
+
+\emph{The case $\frac13\le t\le\frac23$.} Let $m=1-t$. By \eqref{eq:turan} with $N=n-1$ we have $\int_0^1|p|^2\le(\sum_j|c_j|)^2\le2^{2(n-1)/m}\,\frac1m\int_F|p|^2\le2^{2n/m}\int_F|p|^2$, since $\frac1m\le2^{2/m}$. Moreover $\frac{2\log2}m\le At$, because $t(1-t)\ge\frac29$.
+
+\emph{The case $t<\frac13$.} We use induction on the difference $L$ of the largest and the smallest frequency of $p$. If $L=0$, then $|p|$ is constant and $n=1$, and the claim is $1-t\ge e^{-At}$. This is true, because the function $\log(1-t)+At$ is concave, vanishes for $t=0$ and is positive for $t=\frac13$. Let $L\ge1$. We write $p(x)=p_0(2x)+e^{2\pi ix}p_1(2x)$ with trigonometric polynomials $p_0$ and $p_1$ (one of them may be zero), which have $n_0$ and $n_1$ terms, $n_0+n_1=n$. The difference of the largest and the smallest frequency of $p_0$ and of $p_1$ is at most $L/2$. For $i=0,1,2$ let $G_i$ be the set of all $w\in\R/\Z$ for which exactly $i$ of the two solutions $x$ of $2x=w$ lie in $F$, and let $u=|G_0|$ and $v=|G_1|$. Then $u+\frac v2=t$ and $|G_2|=1-u-v\ge1-2t\ge\frac13$. Let
+\[
+X_i=\int_{G_i}|p_0|^2,\qquad Y_i=\int_{G_i}|p_1|^2,\qquad X=\int_0^1|p_0|^2,\qquad Y=\int_0^1|p_1|^2 .
+\]
+At the two solutions $x$ of $2x=w$ the polynomial $p$ has the values $p_0(w)\pm\omega p_1(w)$ with a number $\omega=\omega(w)$ of modulus $1$. If $w\in G_1$, we choose its sign such that $p_0(w)+\omega p_1(w)$ belongs to the solution in $F$. Then
+\[
+Q:=\int_F|p|^2=\int_{G_2}\bigl(|p_0|^2+|p_1|^2\bigr)+\frac12\int_{G_1}|p_0+\omega p_1|^2\ge X_2+Y_2+\frac12\bigl(\sqrt{X_1}-\sqrt{Y_1}\,\bigr)^2 .
+\]
+Let
+\[
+a=e^{-An_0(u+v)},\qquad a'=e^{-An_0u},\qquad b=e^{-An_1(u+v)},\qquad b'=e^{-An_1u},\qquad r=(aa'bb')^{1/2}=e^{-Ant}.
+\]
+By the induction hypothesis or by the first case, applied to the sets $G_2$ and $G_1\cup G_2$,
+\[
+X_2\ge aX,\qquad X_1+X_2\ge a'X,\qquad Y_2\ge bY,\qquad Y_1+Y_2\ge b'Y .
+\]
+We have to show that $Q\ge r(X+Y)$. Since $r^2\le ab$, one of the numbers $a$, $b$ is at least $r$, and by symmetry we may assume that $b\ge r$. For $0<\lambda\le1$ we have $(\sqrt{X_1}-\sqrt{Y_1}\,)^2\ge(1-\lambda)X_1-(\frac1\lambda-1)Y_1$. With $Y_1\le Y-Y_2$ this gives
+\[
+2Q\ge(1+\lambda)X_2+(1-\lambda)(X_1+X_2)+\Bigl(1+\frac1\lambda\Bigr)Y_2-\Bigl(\frac1\lambda-1\Bigr)Y\ge\alpha X+\beta Y,
+\]
+where $\alpha=(1+\lambda)a+(1-\lambda)a'$ and $\beta=(1+\frac1\lambda)b-(\frac1\lambda-1)$.
+
+If $b=1$, then $\beta=2\ge2r$, and $\alpha\to a+a'\ge2(aa')^{1/2}\ge2r$ as $\lambda\to0$. So $Q\ge r(X+Y)$.
+
+Let $b<1$ and $\lambda=\frac{1-b}{1+b-2r}$. Since $r\le b$, we have $1+b-2r\ge1-b>0$ and $0<\lambda\le1$. Then $\beta=2r$. Furthermore $\alpha\ge2r$ is equivalent to $(1-b)(a'-a)\le(a+a'-2r)(1+b-2r)$, that is, to $h(r)\ge0$ for the function
+\[
+h(\xi)=a+a'b-\xi(1+a+a'+b)+2\xi^2 .
+\]
+Let $s=(aa'b)^{1/2}$. Then $r\le s\le s^{1/2}=(1\cdot a\cdot a'\cdot b)^{1/4}\le\frac14(1+a+a'+b)$, and $h$ is nonincreasing for $\xi\le\frac14(1+a+a'+b)$. Hence
+\[
+h(r)\ge h(s)=(1-s)\bigl(\sqrt a-\sqrt{a'b}\,\bigr)^2+s(1-a')(1-b)\ge0 .
+\]
+So $2Q\ge2r(X+Y)$ also in this case.
+\end{proof}
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(A) max of [log W - (N/m)log2 - mean_F log|f|]/N  (must be <= 0 up to quadrature): 0.0019894253318510913
+(B) min f1, min f2, min(Q-r) (must be >= -1e-15): (np.float64(1.0105789800408065e-38), np.float64(1.0967787689118686e-39), np.float64(1.4898780523726575e-36))
+(C) 8log2=5.545177 9log2=6.238325 4log2=2.772589; at m=.155: 2^(1/m)=87.524, 16e/(pi m)=89.317
+    w = min 2/alpha log(16e/(pi(1-alpha))) = 10.589067540044518

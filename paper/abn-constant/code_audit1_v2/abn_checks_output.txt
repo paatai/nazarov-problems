@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+crossover m = 0.15410; f(1) = -1.935 < 0
+w = 10.5891
+max |c_n|/(binom M) = 1.0000 (<=1);  max of log(lhs/rhs) in (6.1): first -0.0000, second -0.3472 (<=0)
