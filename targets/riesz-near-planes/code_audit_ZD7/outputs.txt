@@ -1,0 +1,39 @@
+Curated by Paata Ivanisvili
+
+Outputs of the programs of the hostile audit of n045_ZD7 (30 December 2026).
+
+=== z1_algebra.py
+(5.3):
+  0.1111047651 0.1111047651 | (5.4) 1.4e-17
+  0.0721387876 0.0721387876 | (5.4) 0.0e+00
+  0.1063446361 0.1063446361 | (5.4) 1.4e-17
+  0.0838684472 0.0838684472 | (5.4) 1.4e-17
+A_tau:
+  1.2180133892 1.2180133892
+  0.2367808871 0.2367808871
+  -0.1655130092 -0.1655130092
+Sig: det 0.009981 = tau-3tau^2/16 0.009981 ; third Gaussian eigenvalues [2.4937578e-03 3.9975000e+00]
+Sig: det 0.098125 = tau-3tau^2/16 0.098125 ; third Gaussian eigenvalues [0.02438272 3.975     ]
+Sig: det 0.238281 = tau-3tau^2/16 0.238281 ; third Gaussian eigenvalues [0.05871212 3.9375    ]
+7.3: tau0 0.01 tau 0.01 eig [0.0037375 2.0037625]
+7.3: tau0 0.01 tau 1.00 eig [0.38071601 2.61678399]
+7.3: tau0 0.01 tau 30.00 eig [ 0.96545362 31.03204638]
+7.3: tau0 0.05 tau 0.05 eig [0.01843755 2.01906245]
+7.3: tau0 0.05 tau 1.00 eig [0.37571601 2.61178399]
+7.3: tau0 0.05 tau 30.00 eig [ 0.96045362 31.02704638]
+
+=== lemma61_check.py
+n 4 s 2.0 c=4.000 min LP/(2T^2/y^2) = 0.52883  with 0.8c: 0.21422  div G identity error 2.9e-15
+n 5 s 2.3 c=2.941 min LP/(2T^2/y^2) = 0.72121  with 0.8c: 0.20110  div G identity error 2.7e-15
+n 6 s 3.5 c=4.000 min LP/(2T^2/y^2) = 2.86417  with 0.8c: 1.98527  div G identity error 3.7e-15
+n 8 s 2.0 c=1.600 min LP/(2T^2/y^2) = 0.47430  with 0.8c: -0.62098  div G identity error 3.9e-15
+
+=== z1_leading.py
+k 2 offset 0.01656; delta 0.1, 0.05, 0.025: ratio 0.9594, 0.9751, 0.9828
+k 3 offset 0.02109; delta 0.1, 0.05, 0.025: ratio 0.9701, 0.9800, 0.9849
+
+=== thmN_check.py
+(a) max F 1.5000, min (3/2-F)/min(1,sum a) 0.1634; P_1 1_Gamma<=p: True; (d) c_0=0.44112
+s 200 (log(t/tau_2)=-8,-6,-4,-2,-1,0): own -0.420 -0.395 -0.313 -0.087 0.260 1.970; 2cross 14.102 8.526 1.024 0 0 0
+s 2000: own -0.401 -0.343 -0.204 -0.281 0.450 4.053; 2cross 23.105 1.467 0 0 0 0
+s 20000 (large Monte Carlo error): own -0.338 -0.186 -0.245 -0.293 -0.096 7.733; 2cross 1.716 0 0 0 0 0

@@ -1,10 +1,10 @@
 Curated by Paata Ivanisvili
 
-# AUDIT: target `riesz-near-planes` (problems N041, N045, N050; 30 December 2026, PT)
+# AUDIT: target `riesz-near-planes` (problems N041, N045, N050, and N052 in Part 4; 30 December 2026, PT)
 
-**Subject.** Let 1 < s < d, s not an integer, m = ⌊s⌋, k = ⌈s⌉. A measure ν ≥ 0 is *reflectionless* if its s-Riesz transform is constant on ν in the weak sense of Jaye and Nazarov, and *nice* if ν(B(x,r)) ≤ Λr^s for all balls. A nonzero nice reflectionless measure exists if N045 fails for (s,d); nobody knows whether there is one for the open pairs. This target describes such measures near planes and at places where they are light.
+**Subject.** Let 1 < s < d, s not an integer, m = ⌊s⌋, k = ⌈s⌉. A measure ν ≥ 0 is *reflectionless* if its s-Riesz transform is constant on ν in the weak sense of Jaye and Nazarov, and *nice* if ν(B(x,r)) ≤ Λr^s for all balls. A nonzero nice reflectionless measure exists if N045 fails for (s,d); nobody knows whether there is one for the open pairs. This target describes such measures near planes and at places where they are light. (In Part 4 the number s may be an integer.)
 
-**State of the labels: N041, N045, N050 stay PARTIAL. No new pair (s,d) or (n,d) is settled.** What stays open is said at the end of each part.
+**State of the labels: N041, N045, N050, N052 stay PARTIAL. No new pair (s,d) or (n,d) is settled.** What stays open is said at the end of each part.
 
 # Part 1: planes and light places (text L of constructor E)
 
@@ -97,6 +97,8 @@ Constructor's own additions (`constructor_D6_fixes.md`, F1 to F4): the picture b
 ## Integrator
 Derived Theorem A, Lemma B1 and the implication C again; no error found. Found that Theorem B is contained in an earlier paper. The text of the note `riesz-symmetrization-formula` was written by the integrator; its Corollaries 1.2 (two-sided bounds for 0 < s < 1, after Prat) and 1.3 were derived again by both paper auditors (VALID).
 
+(Added on 30 December 2026: version 2 of this text, with all these fixes and with Theorem C for reflectionless measures only, is `constructor_D6_v2.md`; see Part 5.)
+
 ## Files of Part 2
 `constructor_D6_audited.md` (md5 1c4d26bd4dc14a410f0e2a6d8ba868f1), `constructor_D6_fixes.md` (md5 265b8c081fdc37dd281e103e96be1646), `blind_statements_D6.md` (md5 ea6be57bfde54a27629e95e0aaf6f0fe), `blind_reconstruction_D6.md`, `audit_hostile_D6.md` (md5 e44c01f9edcf0a3236422a811deb95e1), programs `code_D6/`, `code_audit_D6/` (with `outputs.txt`), `code_blind_D6/`, `code_integrator/`.
 
@@ -163,11 +165,87 @@ Credits asked for by the auditor: the energy at the exponent α plays the role o
 
 Names in the texts: "EK", "constructor_E_K" = text K*; "[L]" = text L (Part 1); "[N]" = `../riesz-all-dimensions-5/constructor_N.md`; "[C]" = `../riesz-all-dimensions-3/constructor_C.md`; "constructor_E_M.md" is not part of this target (it was not checked).
 
-# Recorded (all three parts)
+# Part 4: planes are isolated among reflectionless measures with a density maximum, uniformly for exponents near an integer (text Z of constructor E)
+
+## Verdict: VERIFIED (hostile audit VALID with one small fix, a missing reference, carried out; blind reconstruction PROVED at level 1, by another proof)
+Let 1 < s < d be real, d ≥ 3, and let ν be a reflectionless measure for the s-Riesz transform with ν(B(x,r)) ≤ Λr^s for all balls. Its Gaussian density is Θ(z,t) = t^{−s/2}∫e^{−|x−z|²/2t}dν(x). *Density maximum at (0,1)*: Θ(z,t) ≤ Θ(0,1) for all z ∈ ℝ^d and t > 0, Θ(0,1) > 0. Then μ = Θ(0,1)^{−1}e^{−|x|²/2}ν is a probability measure with mean 0, and its covariance matrix C satisfies 0 ≤ C ≤ 1, tr C = s. For an integer k let κ_k(ν) = min_W ∫dist(x,W)²dμ, W over the affine k-planes. *(Z\*)_{s,d}*: every such ν with a density maximum at (0,1) is c·ℋ^s on an s-dimensional linear subspace (for s not an integer: there is none).
+
+| Statement (text Z) | Hostile audit (11:42–12:15 PT) | Blind reconstruction (11:42–12:26 PT) |
+|---|---|---|
+| **Theorem Z1.** Let 2 ≤ k ≤ d−1. There is ω = ω(k,d) > 0: if \|s−k\| ≤ ω, ν has a density maximum at (0,1) and κ_k(ν) ≤ ω, then s = k and ν = c·ℋ^k on a k-dimensional linear subspace | VALID (fix Z-1) | PROVED, level 1 |
+| **Corollary Z2.** (a) If (Z\*)_{k,d} holds for an integer k, 2 ≤ k ≤ d−1, there is ε > 0 such that for 0 < \|s−k\| < ε the only reflectionless measure with growth s in ℝ^d is 0; so N045 holds for these s. (b) The set of all s ∈ (1,d) with (Z\*)_{s,d} is open. (c) A measure as above with s close to k that is not flat has κ_k(ν) ≥ ω | VALID | PROVED, level 1 ((a), (b)) |
+| Lemma E (the equation holds for test fields with Gaussian decay) | proved in the audit (fix Z-1) | not in the statements; he uses his own class of test fields |
+
+**Two different proofs of Theorem Z1.** Both are indirect: s_j → k, κ_k(ν_j) → 0. *Constructor:* let T be the scale up to which ν is close to the plane. The heights over the best plane decrease by the power 4/5 of the scale from T down to 1, so they are at most CT^{−4/5} at the scale 1. The equation is tested with the field x_tan e^{−|x|²/2}. After an exact splitting two terms remain, the loss of density at larger scales and the heights at larger scales. *Both have the same sign*, and their sum is at least c/T. All other terms are quadratic and at most CT^{−6/5}. *Blind reader:* one number, the defect, contains the loss of density and the heights at all scales ≥ 1. The normal part of the equation (Liouville theorem for (−Δ)^{1/2}) shows that the heights at bounded scales are o(defect); the tangential part is a sum of non-negative terms up to o(defect). So the defect is 0.
+The density maximum is used for the signs, for C ≤ 1 and for the bound of the density from above at all places. For a measure near a plane without a density maximum nothing is claimed.
+
+## The fixes of the hostile audit
+| Fix | Content | Carried out |
+|---|---|---|
+| **Z-1** (needed) | (5.1) quotes a step of text D6 that is no longer in its version 2 | Lemma E with the auditor's proof in `constructor_Z_v2.md`, Section 5 |
+| Z-2, Z-3 (cosmetic) | names; the cut-off in Lemma 2.2, (2) | Section 0, Lemma 2.2 |
+
+## What it means for the problems
+- **No new pair (s,d) of N041, N045 or N050 is settled.** (Z\*)_{k,d} is known for k = d−1 (sheet N052, Theorem 1′), where Corollary Z2(a) gives another proof of Theorem V there. For 2 ≤ k ≤ d−2 it is not known, also not for the pairs for which N045 and N050 are solved. For s slightly larger than k the conclusion of Corollary Z2(a) is known without the hypothesis for the pairs (k,d) of Theorem IV on the sheet N052 (for example for d ≤ 11); for s slightly smaller than k, 2 ≤ k ≤ d−2, it is not.
+- *N045:* the problem for all non-integer s near an integer k follows from one statement for the integer k: every reflectionless measure with growth k and a density maximum is flat. Conversely, if reflectionless measures ν_j ≠ 0 exist for s_j → k, s_j ≠ k, then there is one for k with a density maximum that is not flat.
+- *N050:* (Z\*)_{n,d} is enough for the pair (n,d) (`constructor_D6_v2.md`, Theorem C(b); the hostile audit has read this version; the blind reconstruction of D6 proved the version with (M\*) in place of (Z\*), by the same steps). By Theorem Z1 a counterexample to (Z\*)_{n,d} has its density maximum at a place that is far from every n-plane.
+- *N052:* the hypothesis "every reflectionless measure with growth k is flat" is Tolsa's Question 4.10 for measures with polynomial growth, but without his assumption that the Riesz transform is bounded on L²(μ). The hostile auditor recommends this sheet for the theorem, because the statement is about reflectionless measures. It says for s near k what Theorems IV and V there say in other ranges: planes do not deform into measures for s ≠ k.
+- *N041:* nothing follows (its constants have to be uniform over all measures).
+- *Compared with Parts 1 and 3:* there closeness to a ⌈s⌉-plane at any place is enough, but s is not an integer and the constants are not uniform as s tends to an integer. Here integers are allowed and ω does not depend on s, but the place has to be a density maximum.
+
+*Novelty (search of the auditor, 30 December 2026):* no result was found that needs closeness to a plane at one scale only. Known: flatness if the measure is flat outside of a compact set, or has finite orthogonal energy, with a lower mass bound at large scales (Chen, Liu and Liu, arXiv:2609.32179); for AD-regular measures Theorem B on the sheet N052. The decay of heights by the energy of the normal components is a known mechanism (preprint DOI 10.83295/x64v-efgw).
+
+**Integrator (third reader):** read the text and the blind proof completely; derived Lemma E, (1.1), (5.3) to (5.6) and the lower bounds in Section 8 of the text again, and (2.3), (2.7), (2.8) and the end of the blind proof. No error found.
+
+# Part 5: no pair of radial weights that is fixed in advance works in all dimensions (text D7 of constructor D); text D6, version 2
+
+## Verdict: Theorem N and Lemma 6.1 of D7 VERIFIED (hostile audit VALID WITH FIXES, all carried out; blind reconstruction PROVED at level 1). The other sections of D7 are numerical and were not checked
+After the failure of (M\*) (Part 2) constructor D looked for a better pair: a density D(z,t) = ∫r(l)Θ(z,te^l)dl with a weight r ≥ 0, and a test field X_{W,t}(x) = x∫W(l)(te^l)^{−(s+1)/2}e^{−|x|²/(2te^l)}dl with a weight W ≥ 0. For a reflectionless measure I(ν;X) = ½∬K(x−y)·(X(x)−X(y))dν dν = 0 (after centring). So I(ν;X_{W,t}) > 0 for all measures that are not flat and have a maximum of D at (0,t) would prove (Z\*). The case of Part 2 is r = W = unit mass at 0 (with the trace of the matrix).
+
+| Statement (text D7) | Hostile audit | Blind reconstruction |
+|---|---|---|
+| **Theorem N** (not to be confused with Theorem N of `riesz-all-dimensions-5`). Let r, W ≥ 0 be bounded, integrable, not 0, continuous up to finitely many jumps, W(l) → 0 for l → ∞ and W(l) ≤ Ce^{δl} for l ≤ 0 with some δ > 1/2. There is s₀ = s₀(r,W) such that for all integers s ≥ s₀ and all d ≥ 3s there is a measure ν with growth s for which D attains its supremum, only at points (0,t\*), and I(ν;X_{W,t\*}) < 0 | VALID WITH FIXES N-1, N-2 | PROVED, level 1, with another measure |
+| **Lemma 6.1** (Lemma P in the blind statements): for n−s > 1 and c ≥ n/(n−s−1) the function (∂_yU)² + c\|∇_zU\|² of the extended potential U of ν on ℝⁿ×(0,∞) is a subsolution of the extension equation | VALID; own numerical test | PROVED, level 1 |
+
+**What Theorem N says and what it does not say.** One pair (r,W) that is chosen before the dimension cannot prove the inequality for all (s,d). It is a statement about a method. It says nothing about reflectionless measures, about pairs of weights that depend on s, about codimensions d−s < 2s, or about s < s₀; and s₀ is very large in both proofs. The measures consist of densities on three orthogonal s-planes.
+**Lemma 6.1 decides nothing** (D7, 6.2): the supremum in the resulting maximum principle lies off the support of ν, where nothing is known.
+
+## The fixes of the hostile audit
+| Fix | Content | Carried out in `constructor_D7_v2.md` |
+|---|---|---|
+| **N-1, N-2** (small gaps) | maximum points z ≠ 0 outside the window of scales; the part of an integral with large τ | Section 5, (c) and (e) |
+| N-3, N-4, N-5 (cosmetic) | size of an error; conditioning; the word "strict", range of (s,d) in the title | Section 5 |
+| **D6-1** | status of (M\*) in text D6 | `constructor_D6_v2.md`, ledger; see also the next part of this file, if there is one |
+| D6-2 | compactness and Preiss' theorem with proofs; continuity of the profile in Remark 2 | `constructor_D6_v2.md`, after Theorem C (the proofs were inserted by the constructor from the audit of version 1) |
+| Z-1 | (M\*) uses that the matrix 𝕀(ν) is 0 for reflectionless measures | reference to Lemma E in `constructor_D6_v2.md`, Section 5 |
+Not used: the auditor's strengthening of Theorem N (the condition with δ > 1/2 can be dropped; his Section 4; read by nobody else).
+
+**Text D6, version 2** (`constructor_D6_v2.md`) replaces the text of Part 2. New is the form of Theorem C: *(Z\*)_{s,d} (called property (Z) there) is equivalent to the non-existence of nonzero reflectionless measures with growth s, if s is not an integer; it implies N045 for (s,d), and for integers s = n it implies N050 for (n,d).* The auditor found this version VALID WITH FIXES. (M\*) is only an example of a stronger condition, and it is false for many pairs.
+
+**Integrator:** read both proofs of Theorem N; derived the formula for the pairs in different planes, the inequality in (a) at the vertices, the blind reader's Lemma 4.1, and Lemma 6.1 again. No error found. The numerical sections of D7 were not repeated, except the computation in the addendum to Part 2.
+
+## Files of Parts 4 and 5
+| File | Content |
+|---|---|
+| `constructor_Z_v2.md` | text Z with all fixes (md5 6afabee5e28f8c1dd937a207f7071a40): **use this one** |
+| `constructor_Z_audited.md` | the audited text (md5 3a2176cfeb44f4b5e8951b800dce9bf7) |
+| `constructor_D7_v2.md` | text D7 with all fixes (md5 36be2ab77f6c0e38c577e2791b16015a): **use this one** |
+| `constructor_D7_audited.md` | the audited text (md5 f04fc8effe7f9605a68de60688c19b88) |
+| `constructor_D6_v2.md` | text D6, version 2, with all fixes (md5 6530ce0ce9d9010621c0f021f1fd0a55): **use this one instead of `constructor_D6_audited.md`** |
+| `constructor_D6_v2_audited.md` | the version that the second auditor has read (md5 e3da28be53fa7833fe71ba79a549a01c) |
+| `audit_hostile_ZD7.md`, `code_audit_ZD7/` | hostile audit (md5 77e0b68ad929bf6161a01e5f5ee506ff), programs and outputs |
+| `blind_statements_Z.md`, `blind_statements_D7.md` | statements for the blind reader (md5 bd0f1d5db8dcfaa99b342bed4534a419, 70e4d53ca7dc56c1501b17844e3b420f) |
+| `blind_reconstruction_ZD7.md`, `code_blind_ZD7/` | blind reconstruction, final version of 12:26 PT (md5 a6bbbbcd6a078d1a40cad31c1e725b79), programs |
+| `code_Z/`, `code_D7/` | programs of the constructors; those in `code_D7/` belong to the numerical sections (`dp3.c` has to be compiled first, see `count_c.py`) |
+
+Names in the texts: "constructor_E_Z", "[Z]" = text Z; "[D6]" = text D6; "[D5]" = `../riesz-all-dimensions-5/constructor_D5.md`; "[C]" = `../riesz-all-dimensions-3/constructor_C.md`; "zero field" = reflectionless measure with growth; "constructor S1", "density-maximum-search" = the search for counterexamples to (M\*); "constructor_E_M.md" (trace version of (M\*)) is not part of this target and was not checked.
+
+# Recorded
 
 - Part 1: published in commit 10264144f (30 December 2026, 10:39 PT), entered at 10:59 PT: `problems.yaml` (N041, N045), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1).
 - Part 2: published in commit b1351a45e (10:46 PT), entered at 10:59 PT: `problems.yaml` (N041, one paper and one keyword), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1). Corrected later: the formula of Theorem A is known in another notation (see the table of Part 2); the note is final, version 1.1.
 - Part 3: published in commit eb11302e2 (11:09 PT), entered at 11:15 PT: `catalog/openness/B_riesz.md` (P075-Q1, P053-Q1); no change of `problems.yaml`.
 - The second paper is final since commit b318a611e (12:14 PT), the first one is version 1.1; entered at 12:20 PT: `problems.yaml` (N045, one sentence), `catalog/openness/B_riesz.md` (P053-Q1).
+- Parts 4 and 5: published in commit {{COMMIT}}, entered at {{TIME}} PT: `problems.yaml` (N045, N050, N052, one sentence each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P092-Q2).
 
-Each part has its entry in `catalog/recheck/LOG.md` and `PROGRESS.md` and a clause in `STATE.md`. N041, N045, N050 stay **partial**, literature status STILL OPEN; no count changed.
+Each part has its entry in `catalog/recheck/LOG.md` and `PROGRESS.md` and a clause in `STATE.md`. N041, N045, N050 stay **partial**, literature status STILL OPEN; N052 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
