@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+(1) n=50  n^2 max|P~^k-J_k|, r<=9:  ['k=0: 1.2042', 'k=1: 1.7574', 'k=3: 3.8502', 'k=6: 11.4381']
+(1) n=100  n^2 max|P~^k-J_k|, r<=9:  ['k=0: 1.2150', 'k=1: 1.7715', 'k=3: 3.8786', 'k=6: 11.5278']
+(1) n=200  n^2 max|P~^k-J_k|, r<=9:  ['k=0: 1.2207', 'k=1: 1.7795', 'k=3: 3.8954', 'k=6: 11.5791']
+(1) n=400  n^2 max|P~^k-J_k|, r<=9:  ['k=0: 1.2237', 'k=1: 1.7838', 'k=3: 3.9045', 'k=6: 11.6064']
+(2) r=1.00  (J2 J3'-J3 J2')/r^4 = 0.002346
+(2) r=0.30  (J2 J3'-J3 J2')/r^4 = 0.002580
+(2) r=0.10  (J2 J3'-J3 J2')/r^4 = 0.002601
+(2) r=0.03  (J2 J3'-J3 J2')/r^4 = 0.002604
+(3) Lemma 1, exponents of n: (2) -0.23; (1) -0.38; (3a) -0.60; (3b) -0.38+log^2; (4) -0.19+log^2; (5) -1.78+log
+    Lemma 9 (i), exponents of theta relative to n^2 s: (c1) 40; (c2) 67; (c3) with K s: 99, with T=s/eta^2: 79; (c4) 23; all must be >= 20
+(4),(5) exponents of theta: K s: 100; shift at the circle l s/eta: 90 (larger than K s); T: 80 (larger than the shift)

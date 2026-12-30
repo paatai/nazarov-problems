@@ -8,7 +8,7 @@ Curated by Paata Ivanisvili
 
 π₄(r): probability that a saddle with the value 0 has four arms to the distance r (unit 1/n; Palm law).
 1. **Theorem A: VERIFIED** (hostile audit and blind reconstruction passed). (a) π₄(r) ≥ cr^{−C₂} for the random plane wave, r ≥ 1. (b) The same for f_n, n ≥ n₀, 1 ≤ r ≤ n^{c₂}. (c) For even n and every r > 0, π₄(r) ≥ 2/((n−1)(n+2)) (this sharp form is from the blind reconstruction; the constructor has n^{−2} for r < πN/2).
-2. **Theorem B and Corollary: VERIFIED** (hostile audit and blind reconstruction passed). The proof uses the upper bound π₄(r) ≤ Cr^{−a} (Theorem 1 of `targets/nodal-variance-power`, VERIFIED on 30 December 2026, 00:34 PT). Statement: for small β > 0 and large n the mean number of nodal components with diameter between n^{−1+β} and n^{−1+C_*β} is at least n^{2−C_*β}. So for α < 1 close to 1 the mean number of components of diameter ≥ n^{−α} is at least n^{2−C_*(1−α)}. The analogue for the plane wave.
+2. **Theorem B and Corollary: VERIFIED** (hostile audit and blind reconstruction passed). The proof uses the upper bound π₄(r) ≤ Cr^{−a} (Theorem 1 of `targets/nodal-variance-power`, VERIFIED on 30 December 2026, 00:34 PT). Statement: for small β > 0 and large n the mean number of nodal components with diameter between n^{−1+β} and n^{−1+C_*β} is at least n^{2−C_*β}. So for α < 1 close to 1 the mean number of components of diameter ≥ n^{−α} is at least n^{2−C_*(1−α)}. The analogue for the plane wave. *Note of 30 December 2026: `targets/large-components-flips` proves the lower bound for the number of components without the upper bound for π₄ and at all scales.*
 
 *Not claimed:* α far from 1; a single dyadic window; explicit constants. The label of N091 stays "partial".
 
@@ -24,14 +24,17 @@ Curated by Paata Ivanisvili
 
 | File | md5 | Content |
 |---|---|---|
-| `constructor.md` | d4f8253ce15fed7531123b4e337a0d5f | current text (23:40 PT) |
+| `constructor.md` | d4f8253ce15fed7531123b4e337a0d5f | present text (29 December, 23:40 PT); **not** the audited file, see "Version" |
 | `code/` | | four illustrations; no proof uses them |
 | `blind_statements.md` | 5d4ab0fd… | statements for the blind reader |
-| `audit_hostile.md` | 293d0bfdfd34e6833cf7c7e62dfab323 | hostile audit of the version 9925eb8ba5515a7a6fe15646a12acab9 |
+| `audit_hostile.md` | 293d0bfdfd34e6833cf7c7e62dfab323 | hostile audit; its verdicts are for the version 9925eb8ba5515a7a6fe15646a12acab9 (29 December, 23:28 PT), which is not preserved |
 | `blind_reconstruction.md`, `code_blind/` | 0a8976a6885b42f682c7d26e02912b13 | second complete proof, two programs |
 | `older/first_bound_text.md`, `older/audit_hostile.md` | 059733691a803187dea3a8d06591c2b4, d06e5238… | older text and its audit; its blind reader had not started |
 
-**Version.** The text was changed after the audit (23:28 → 23:40). The audited version is not in the exchange folder, so the changed lines are not listed here. The integrator read the current text completely: issue 2 of the audit is settled in 4.3 (ii), no error was found, and the results are those that were audited. The blind reconstruction does not depend on this text at all.
+**Version.** Audited file and present file differ.
+- *Audited:* the hostile auditor read the version 97196684fdfb95309e16c1497f1a5146 (23:06 PT) completely and compared it with 9925eb8ba5515a7a6fe15646a12acab9. Six places differ ((Q3), the new Lemma 1.6, (K), (iii), (iv), 5.3(c)), all on non-degenerate zeros in the Kac–Rice formula; he checked all six. His verdicts are for 9925eb8b….
+- *Present:* d4f8253ce15fed7531123b4e337a0d5f (23:40 PT). The version 9925eb8b… is neither in the repository nor in the exchange folder, so nobody could compare the two files.
+- *Why the results stand:* the blind reconstruction proves all of them and does not depend on this text. The integrator read the present text completely and found no error; issue 2 of the audit is settled in 4.3 (ii). On 30 December 2026 the hostile auditor of `targets/large-components-flips` checked an earlier write-up of Theorem A line by line (Theorem 4 of the notes with md5 903581e6a9ab4499db34219bca6efe10; `audit_hostile_S.md` there, Sections 1 and 5): VALID. For Theorem B there is now also a second route without the upper bound for π₄ (same target).
 
 ## Fixes of the audit
 
@@ -45,7 +48,7 @@ Curated by Paata Ivanisvili
 
 ## Paper
 
-`paper/nodal-four-arms-projective/` (15 pp., 30 December 2026, DRAFT): Theorem 1.1 = Theorem A (c), Theorem 1.2 = Theorem A (a), (b), Theorem 1.3 = Theorem B, Corollary 1.4. From the blind reconstruction: the exact count (n−1)(n+2), the path from f to −f, the non-degeneracy for two points, and the crude estimates next to the saddle in Section 7. From the constructor: the loops on the projective plane, Sections 4 to 6, Lemmas 7.1 and 7.2. The value of C_* is larger than in the constructor's text (it is not explicit in any case). Details in STATUS.md of the paper.
+`paper/nodal-four-arms-projective/`, version 2.0 (20 pp., 30 December 2026, DRAFT): Theorem 1.3 = Theorem A (c), Theorem 1.4 = Theorem A (a), (b). Theorem B and the Corollary are contained in Theorem 1.1 and Corollary 1.2, which are proved there without the upper bound for π₄, by the results of `targets/large-components-flips`. From the blind reconstruction: the exact count (n−1)(n+2), the path from f to −f, the non-degeneracy for two points. From the constructor: the loops on the projective plane, Sections 4 to 6. (Version 1.0, 15 pp., had the proof of Theorem B of this target as Section 7; it is replaced.) Details in STATUS.md and REVISIONS.md of the paper.
 
 ## Known and new
 

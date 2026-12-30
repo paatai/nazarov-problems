@@ -41,8 +41,8 @@ $Cn^{1+\alpha-c(1-\alpha)}$, less by a power than the bound from the nodal lengt
 \emph{Lower bounds:} the conjectured order $n^{2\alpha-o(1)}$ is a lower bound if closed curves of $\{f_n>0\}$ around a disc of radius $n^{-\alpha}$, in annuli of ratio $n^{o(1)}$, have
 probability at least $n^{-o(1)}$; this is not known. Without any hypothesis: with probability $1-O(n^{-\alpha})$ the nodal components of diameter at least $n^{-\alpha}$ contain at least
 $c\,n^{2\alpha}$ disjoint arcs whose end points have distance $n^{-\alpha}$, and their total length is at least $c\,n^\alpha$. To how many components these arcs belong is not known.
-For $\alpha$ close to $1$ there is a lower bound for the number of components: there is an absolute constant $C_*$ such that for every $\alpha<1$ close enough to $1$ the mean number of nodal components of diameter at least $n^{-\alpha}$ is at least $n^{2-C_*(1-\alpha)}$ for all large $n$; so it tends to infinity.
-\emph{Open:} the order (conjecturally $n^{2\alpha+o(1)}$); for $\alpha$ not close to $1$ any unconditional lower bound that tends to infinity; and for all $\alpha<1$ such a bound for the diameters between $n^{-\alpha}$ and $2n^{-\alpha}$.
+For the number of nodal components there is a power bound at all scales, also without a hypothesis: $\mathbb EN_R\ge c\,n^2R^{-C}$ for the level $0$ and $1\le R\le cn$, with absolute constants $c,C>0$. So the mean number of nodal components of diameter at least $n^{-\alpha}$ is at least $c\,n^{2-C(1-\alpha)}$ for all large $n$; for $\alpha$ close to $1$ it tends to infinity.
+\emph{Open:} the exponent. Conjecturally $\mathbb EN_R=n^2R^{-2+o(1)}$, that is, $n^{2\alpha+o(1)}$ for diameters of at least $n^{-\alpha}$; proved is only that the exponent of $R$ lies between $-C$ ($C$ large) and $-1-c$ ($c$ small). No unconditional lower bound that tends to infinity is known for $\alpha$ not close to $1$, and for no $\alpha<1$ is one known for the diameters between $n^{-\alpha}$ and $2n^{-\alpha}$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -118,8 +118,8 @@ nodal components of diameter $n^{-\alpha+o(1)}$ is at least $n^{2\alpha-o(1)}$, 
 probability is bounded below, already in annuli of a fixed ratio. See (4) and (5).
 \item \emph{Lower bounds without a hypothesis.} With probability close to one, nodal components of diameter at least $n^{-\alpha}$ come close to almost every point of the sphere, contain at least $c\,n^{2\alpha}$
 disjoint arcs whose end points have distance $n^{-\alpha}$, and have total length at least $c\,n^\alpha$. But all these arcs could belong to few components. See (6).
-\item \emph{Lower bound for $\alpha$ close to $1$, without a hypothesis.} The mean number of nodal components of diameter at least $n^{-\alpha}$ is at least $n^{2-C_*(1-\alpha)}$ with an absolute constant $C_*$ that is not explicit. It rests on lower and upper bounds, by powers of $r$, for the probability that a saddle with
-the value $0$ has four arms to the distance $r/n$. See (7) and (8).
+\item \emph{Power bounds from both sides at all scales, without a hypothesis.} Let $N_R$ be the number of nodal components of diameter at least $R/n$. There are absolute constants $c,C>0$ such that $c\,n^2R^{-C}\le\E N_R\le C\,n^2R^{-1-c}$ for $1\le R\le cn$. So the mean number of nodal
+components of diameter at least $n^{-\alpha}$ is at least $c\,n^{2-C(1-\alpha)}$, which tends to infinity for $\alpha$ close to $1$. The lower bound rests on a lower bound, by a power of $r$, for the probability that a saddle with the value $0$ has four arms to the distance $r/n$. See (7), (9) and (10).
 \end{itemize}
 
 \subsection*{Upper bounds: a power less than the length bound}
@@ -211,8 +211,8 @@ $\asymp\sqrt R$ of the zonal function $P_n(\cos d(y,\cdot))$, which has differen
 
 \smallskip\noindent Complete proofs of (4)--(6), with two independent versions, are in the folder \texttt{targets/large-components-lower/}: files \texttt{constructor\_A.md} and \texttt{blind\_reconstruction\_A.md}.
 
-\subsection*{Four arms at a saddle with the value $0$, and large components for $\alpha$ close to $1$}
-The results of this subsection were added on 29~December 2026. They use no hypothesis. A \emph{zero saddle} is a point $x$ with $f_n(x)=0$, $\nabla f_n(x)=0$. Near it $\{f_n\ne0\}$ has four sectors. The saddle has \emph{four arms to the distance $r$} if no two of them are joined by a curve in
+\subsection*{Four arms at a saddle with the value $0$, and lower bounds at all scales}
+The results of this subsection use no hypothesis. (7) and (8) were added on 29~December 2026, (9) and (10) on 30~December 2026. A \emph{zero saddle} is a point $x$ with $f_n(x)=0$, $\nabla f_n(x)=0$. Near it $\{f_n\ne0\}$ has four sectors. The saddle has \emph{four arms to the distance $r$} if no two of them are joined by a curve in
 $\{f_n\ne0\}$ inside the disc of radius $r/n$ about $x$. Let $\pi_4(r)$ be the probability of this event for $f_n$ under the condition that a given point is a zero saddle (Palm law, see Theorem~6 on the sheet of problem N096).
 \begin{quote}
 \begin{itemize}
@@ -220,9 +220,20 @@ $\{f_n\ne0\}$ inside the disc of radius $r/n$ about $x$. Let $\pi_4(r)$ be the p
 $1\le r\le n^{c_2}$. For the random plane wave (with discs of radius $r$) the last inequality holds for all $r\ge1$.
 \item[(8)] \emph{Large components.} There are absolute constants $C_*<\infty$ and $\beta_0>0$ such that for $0<\beta\le\beta_0$ and $n\ge n_0(\beta)$ the mean number of nodal components of $f_n$ with diameter between $n^{-1+\beta}$ and $n^{-1+C_*\beta}$ is at least $n^{2-C_*\beta}$. So for every $\alpha<1$ close enough
 to $1$ the mean number of nodal components of diameter at least $n^{-\alpha}$ is at least $n^{2-C_*(1-\alpha)}$ for all large $n$, and it tends to infinity. For the random plane wave the mean number per unit area of the nodal components with diameter between $R$ and $R^{C_*}$ is at least $R^{-C_*}$ for all large $R$.
+\item[(9)] \emph{From four arms to many large components.} Let $N_R$ be the number of nodal components of $f_n$ of diameter at least $R/n$. There are absolute constants $c,C>0$ and $R_0$ such that for all $n$ and $R_0\le R\le cn$
+\[
+\E N_R\ \ge\ c\,n^2\Bigl(\frac{\pi_4(4R)}R\Bigr)^C-C .
+\]
+Moreover $\E N_{R/4}\ge c\,n^{0.01}\,\pi_4(R)-3$ for $R_0\le R\le n^{0.4}$ and large $n$. No upper bound for $\pi_4$ is used.
+\item[(10)] \emph{Power bounds from both sides at all scales.} There are absolute constants $c,C>0$ such that for all $n\ge1$ and $1\le R\le cn$
+\[
+c\,n^2R^{-C}\ \le\ \E N_R\ \le\ C\,n^2R^{-1-c} .
+\]
+So for $0<\alpha<1$ and all large $n$ the mean number of nodal components of diameter at least $n^{-\alpha}$ is at least $c\,n^{2-C(1-\alpha)}$. For $\alpha$ close to $1$ this tends to infinity.
 \end{itemize}
 \end{quote}
-The constants $C_*$ and $\beta_0$ are not explicit. (8) does not say in which part of the window the diameters lie, and it says nothing about $\alpha$ far from $1$.
+The constants $C_*$, $\beta_0$, $c$ and $C$ are not explicit. (8) does not say in which part of the window the diameters lie. None of the bounds says anything about $\alpha$ far from $1$: for $R\ge n^{2/C}$ the lower bound in (10) is at most $1$. The bound for the number of components in (8) also follows from (10), with other constants, because by the length at most
+$Cn^2/R'$ components have a diameter of at least $R'/n$. So the upper bound for $\pi_4$, which is used in the proof of (8) below, is not necessary.
 
 \smallskip\noindent\emph{Idea of the proof of (7).} Let $n$ be even. If $f_n$ has no zero saddle, then exactly one nodal domain is mapped to itself by $x\mapsto-x$. Let $s(f_n)=\pm1$ be the sign of $f_n$ on it. Take an independent copy $g$ of $f_n$ and move from $f_n$ to $-f_n$ along $\cos\theta\,f_n+\sin\theta\,g$,
 $0\le\theta\le\pi$. As $s(-f_n)=-s(f_n)$, the sign $s$ changes on the way. This happens only when the path passes a pair $\pm x$ of zero saddles at which no two sectors are joined at all: otherwise the domain could be led around the saddle. By the Kac--Rice formula the mean number of all zero saddles on the path is exactly
@@ -237,9 +248,26 @@ distance $R_2$, if $C'$ is large. Then two sectors of one sign are joined betwee
 nodal component with a diameter between $R_1-2$ and $2R_2$. By the Kac--Rice formula there are many critical points with such small values. A bound for the second moment of their number in a disc shows that a given disc of radius $2R_2$ contains such a component with probability at least a power of $1/R_1$. Disjoint discs give
 different components.
 
-\smallskip\noindent\emph{Credit and checks.} For percolation, the fact that on the projective plane exactly one of two complementary colours contains an essential loop, so that each colour has it with probability $\frac12$, is due to M.~H.~Freedman \cite{Fre97}. To count the points at which a topological property changes along a path to an independent copy is a
+\smallskip\noindent\emph{Idea of the proof of (9)} (lengths in the unit $1/n$). Let $s$ be a high power of $\pi_4(4R)/R$. The critical points of $f_n$ with values between $-s$ and $s$ are far apart. Those among them that have four arms to the distance $4R$ are called \emph{contacts}. The mean of their number $V$ is about $n^2s\,\pi_4(4R)$; this may
+be much larger than $n$. Set the values at all contacts to $0$ by local changes.
+\begin{itemize}
+\item \emph{Euler's formula.} The nodal components that contain contacts form a graph on the sphere with $V$ vertices of degree $4$. So there are at least $V+2$ faces with a corner at a contact, and at least $\frac59V$ of them have at most $8$ corners. This is true for every picture, for instance for a single tree-like nodal line.
+\item \emph{These faces are large.} The nodal lines that bound a corner have to leave the disc of radius about $4R$ around it, because of the four arms.
+\item \emph{One face at a time.} Take a face with at most $8$ corners, and change the values of $f_n$ at the corners so that the face is cut off at every corner. Then it is, up to small changes, a nodal domain of diameter at least $2R$. At most $8$ values at distant points are changed, so the law of $f_n$ changes only by a bounded factor.
+The change can be undone, since the contacts next to the new domain are the old corners. Exceptions are possible only near saddles whose value is close to $\pm s$ or to $0$, or which have four arms only just; they are few in comparison with $V$.
+\item So the mean number of nodal domains of diameter at least $2R$ is at least $c\,\E V-C$. The nodal domains and the nodal components are the vertices and the edges of a tree. If $m$ domains have a diameter of at least $2R$, then at least $m-1$ components have a diameter of at least $R$.
+\end{itemize}
+
+\smallskip\noindent\emph{Proof of (10).} The upper bound is (1). For $R_0\le R\le n^\beta$, with a small absolute constant $\beta>0$, the lower bound follows from (9) and (7). For $R\le R_0$ use $N_R\ge N_{R_0}$. For $n^\beta\le R\le cn$ there is by (6) a nodal component of diameter at least $R/n$ with probability at least $\frac12$, and
+$\frac12\ge\frac12n^2R^{-2/\beta}$. $\square$
+
+\smallskip\noindent\emph{Credit and checks of (7)--(10).} For percolation, the fact that on the projective plane exactly one of two complementary colours contains an essential loop, so that each colour has it with probability $\frac12$, is due to M.~H.~Freedman \cite{Fre97}. To count the points at which a topological property changes along a path to an independent copy is a
 known method; for Gaussian fields see Beliaev, Muirhead and Rivera \cite{BMR20}. New as far as we can tell: the use of the projective plane for a lower bound of the four-arm probability, the repair of a single small critical value, (7) and (8). For (7) there are two complete and different proofs, for (8) as well; the second proof of (8) uses the upper bound for
 $\pi_4$ in the same way. Files: \texttt{constructor.md} and \texttt{blind\_reconstruction.md} in the folder \texttt{targets/nodal-large-components-uncond/}.
+
+The scheme of the proof of (9) is due to Nazarov and Sodin \cite{NS20}, who used it for the variance of the number of nodal components: few and widely separated critical points with very small values, independence of the signs of these values, the graph with vertices of degree $4$ and Euler's formula, faces with few corners, and the faces with two antipodal corners.
+New as far as we can tell: its use for \emph{large} components, by means of the saddles with four long arms; the comparison for one face at a time, which allows many more saddles than the dimension $2n+1$ of the space of spherical harmonics; (9) and (10). For (9) there are two complete and different proofs: \texttt{constructor\_S.md} (with \texttt{errata.md}) and
+\texttt{blind\_reconstruction\_S.md} in the folder \texttt{targets/large-components-flips/}.
 
 \subsection*{Credit and novelty of (1)--(6)}
 For the nodal set ($u=0$) of random spherical harmonics or of the random plane wave we found no bound better than the
@@ -253,16 +281,23 @@ application of the barrier method; for fixed $R$ it is contained in substance in
 known \cite{EJN07}.
 
 \subsection*{What remains open}
-The order of $M_\alpha(n)$, conjecturally $n^{2\alpha+o(1)}$; an unconditional lower bound for $M_\alpha(n)$ that tends to infinity, for any $\alpha<1$ ((8) concerns larger windows and $\alpha$ close to $1$); the exponent of the four-arm probability $\pi_4$; an upper bound with a
-realistic exponent; the boundedness of the nodal lines of the random plane wave \cite[Conjecture~1.11]{MRV23}. By (4) the lower bound $n^{2\alpha-o(1)}$ for the number of components of diameter $n^{-\alpha+o(1)}$ would follow if circuits
+The question asks for the size of the mean number of large nodal components. For the number $N_R$ of nodal components of diameter at least $R/n$ we now have $c\,n^2R^{-C}\le\E N_R\le C\,n^2R^{-1-c}$ for $1\le R\le cn$. The following is open.
+\begin{itemize}
+\item \emph{The exponent.} Conjecturally $\E N_R=n^2R^{-2+o(1)}$, that is, $n^{2\alpha+o(1)}$ for diameters of at least $n^{-\alpha}$. The exponent of $R$ is only known to lie between $-C$ and $-1-c$, where $C$ is large, $c$ is small, and both are not explicit.
+\item \emph{Growth for every $\alpha$.} For $R\ge n^{2/C}$, that is, for $\alpha$ not close to $1$, no unconditional lower bound that tends to infinity is known. There we only have the one or two components and the arcs in (6). Even with the exponent $\frac54$ of critical percolation for $\pi_4$ the method of (9) would not reach all $\alpha\in(0,1)$.
+\item \emph{One dyadic window.} For $M_\alpha(n)$, the diameters between $n^{-\alpha}$ and $2n^{-\alpha}$, there is no unconditional lower bound that tends to infinity, for any $\alpha<1$. (8) and (10) give such bounds for windows from $R/n$ to $R^{C_*}/n$, for $\alpha$ close to $1$.
+\item \emph{Tools.} Crossing estimates at the level $0$; the exponent of $\pi_4$; an upper bound with a realistic exponent; the boundedness of the nodal lines of the random plane wave \cite[Conjecture~1.11]{MRV23}.
+\end{itemize}
+By (4) the lower bound $n^{2\alpha-o(1)}$ for the number of components of diameter $n^{-\alpha+o(1)}$ would follow if circuits
 around a disc of radius $n^{-\alpha}$, in annuli of ratio $n^\varepsilon$, had probability at least $n^{-\varepsilon}$ for every $\varepsilon>0$ and all large $n$; this is not known.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-{\raggedright\noindent Audit records: \texttt{targets/nodal-large-components/AUDIT.md} (for (1)--(3)), \texttt{targets/large-components-lower/AUDIT.md} (for (4)--(6)), \texttt{targets/nodal-large-components-uncond/AUDIT.md} (for (7) and (8)) and \texttt{targets/nodal-variance-power/AUDIT.md} (for the upper bound for $\pi_4$ that is used in (8)).\par}
+{\raggedright\noindent Audit records: \texttt{targets/nodal-large-components/AUDIT.md} (for (1)--(3)), \texttt{targets/large-components-lower/AUDIT.md} (for (4)--(6)), \texttt{targets/nodal-large-components-uncond/AUDIT.md} (for (7) and (8)), \texttt{targets/large-components-flips/AUDIT.md} (for (9) and (10)) and \texttt{targets/nodal-variance-power/AUDIT.md} (for the upper bound for $\pi_4$ that is used in (8)).\par}
 
-\noindent Paper on (7) and (8): Curated by Paata Ivanisvili, \emph{Four arms on the projective plane and large nodal components of random spherical harmonics} (\texttt{paper/\allowbreak nodal-four-arms-projective/\allowbreak main.pdf}, 15~pp.; draft, paper audits pending). It contains (7) and (8) with complete proofs. The upper bound for $\pi_4$ that is used in (8) is proved in: Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics} (\texttt{paper/nodal-four-arms/main.pdf}, 25~pp.; draft, paper audits pending).
+\noindent Paper on (7)--(10): Curated by Paata Ivanisvili, \emph{Four arms on the projective plane and large nodal components of random spherical harmonics} (\texttt{paper/\allowbreak nodal-four-arms-projective/\allowbreak main.pdf}, version~2.0, 20~pp.; draft, paper audits pending). It contains (7), (9) and (10) with complete proofs, (8) as a consequence of (10),
+and (10) also for the random plane wave; its proof of (9) is shorter and gives explicit exponents. The upper bound for $\pi_4$ that is used in the proof of (8) above is proved in: Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics} (\texttt{paper/nodal-four-arms/main.pdf}, 25~pp.; draft, paper audits pending).
 
 \noindent Paper on (4)--(6): Curated by Paata Ivanisvili, \emph{Lower bounds for large nodal components of random spherical harmonics} (\texttt{paper/\allowbreak large-nodal-components-lower/\allowbreak main.pdf}, 15~pp.; paper final, passed two independent paper audits). It contains (4)--(6) with complete proofs, (4) and (5) without the factor $K$ in the
 range of the diameters and in the condition on $nr$. Its Theorem~6 has exponentially small error terms: for $C\frac{\log^2n}n\le r\le\frac1{CK}$ the mean number of nodal components with diameter in $[\frac r{C\log n},2Kr]$ is at least
@@ -303,6 +338,7 @@ DOI 10.1214/23-EJP994; arXiv:2302.06309.
 \bibitem{AB99} M.~Aizenman, A.~Burchard, \emph{H\"older regularity and dimension bounds for random curves}, Duke Math.\ J.\ \textbf{99} (1999), no.~3, 419--453;
 arXiv:math/9801027.
 \bibitem{GPS26} L.~Gass, G.~Peccati, M.~Stecconi, \emph{Scars in random waves and the $\mathrm{FGF}(\frac12)$ universality class}, arXiv:2606.07842v3 (2026).
+\bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730.
 \bibitem{Fre97} M.~H.~Freedman, \emph{Percolation on the projective plane}, Math.\ Res.\ Lett.\ \textbf{4} (1997), no.~6, 889--894, DOI 10.4310/MRL.1997.v4.n6.a8.
 \bibitem{BMR20} D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann.\ Probab.\ \textbf{48} (2020), no.~6, 2845--2893, DOI 10.1214/20-AOP1438; arXiv:1811.08169.
 \end{thebibliography}
