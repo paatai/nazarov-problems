@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+k=2 s=1.55 kappa'=0.001: min T/I over 12 mixtures = 25.51
+k=2 s=1.55 kappa'=0.05: min T/I over 12 mixtures = 27.56
+k=2 s=1.55 kappa'=0.3: min T/I over 12 mixtures = 46.8
+k=2 s=1.8 kappa'=0.001: min T/I over 12 mixtures = 20.03
+k=2 s=1.8 kappa'=0.05: min T/I over 12 mixtures = 20.85
+k=2 s=1.8 kappa'=0.3: min T/I over 12 mixtures = 28.5
+k=2 s=1.95 kappa'=0.001: min T/I over 12 mixtures = 18.83
+k=2 s=1.95 kappa'=0.05: min T/I over 12 mixtures = 19.58
+k=2 s=1.95 kappa'=0.3: min T/I over 12 mixtures = 24.61

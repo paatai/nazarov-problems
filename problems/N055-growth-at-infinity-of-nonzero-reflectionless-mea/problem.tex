@@ -36,7 +36,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S10 ``Behaviour at Infinity'', Question~10.4, p.~28 (context p.~25) \cite{JN19}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for $2<s<\frac{1+\sqrt{17}}2\approx2.561$, and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$ there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, with some $\varepsilon=\varepsilon(s)>0$; for $s=2$ this is true for every $\varepsilon\le\frac13$. For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$, for $s=2$ with every $b<\frac45$, for $s=3$ with every $b<1$, and for $s=4$, $6\le d\le15$, with every $b<\frac87$ (the case $s=4$ was checked by two paper auditors; there is no blind reconstruction). Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the other $s$, in particular for integer $s$; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer to Question~10.4 is yes for every non-integer $s\in(1,3)$, in every dimension $d>s+1$} \textbf{(30~December 2026), and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.288$.} (For $1<s<\frac43+\eta_d$, and for $s$ slightly larger than an integer $n\ge2$ for many pairs $(n,d)$, there is no nonzero measure of this kind, see problem N052.) Along a sequence of radii $R\to\infty$ the bound $\mu(B(0,R))\ge R^{s/2+\varepsilon}$ holds for every $s\in(1,d-1)$, integer or not, with some $\varepsilon=\varepsilon(s)>0$; for $s=2$ this is true for every $\varepsilon\le\frac13$. For all large $R$ and all other $s\in(1,d-1)$, integer or not, we have only smaller exponents: $\mu(B(0,R))\ge cR^b$ with an explicit $b=b(s)>0$, for $s=2$ with every $b<\frac45$, for $s=3$ with every $b<1$, and for $s=4$, $6\le d\le15$, with every $b<\frac87$ (the case $s=4$ was checked by two paper auditors; there is no blind reconstruction). Open: the exponent $\frac s2+\varepsilon$ for all large $R$ and the integers $s\ge2$, and for non-integer $s>3$ in general; the strong form $\varepsilon=\frac s2$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -70,6 +70,30 @@ For integer $s$ the flat measures $c\,\mathcal H^s|_L$ are reflectionless and ha
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
+\subsection*{All large radii: the non-integer orders between $1$ and $3$}
+The following theorem was added on 30~December 2026. It concerns Question~10.4 as it is printed, for all large $R$.
+
+\begin{theorem*}
+Let $\frac43<s<3$, $s\ne2$, and $d>s+1$. Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
+\[
+\lim_{R\to\infty}R^{-g}\mu(B(0,R))=\infty\quad\text{for every }g<g_1(s),\qquad g_1(s)=\begin{cases}\dfrac{3s^2-4s+4}{6s-5}&(s<2),\\[2ex]\dfrac{s^2-2s+2}{2s-3}&(s>2).\end{cases}
+\]
+\end{theorem*}
+\noindent We have $2g_1(s)-s=\frac{8-3s}{6s-5}>0$ for $s<2$ and $2g_1(s)-s=\frac{4-s}{2s-3}>0$ for $s>2$. For $s\le\frac43$ there is no such $\mu$ (problem N052). \emph{So the answer to Question~10.4 is yes for all non-integer $s\in(1,3)$ with $s<d-1$, in every dimension, with an $\varepsilon>0$ that depends only on $s$.} The radius from which the bound holds depends on $\mu$. For $d=3$ there is no integer in the range $1<s<d-1$, and the question is answered completely, except for the strong form $\varepsilon=\frac s2$. The proof gives the same, with $g_1(s)=\frac{3s+(s-1)u}{3+2u}$, $u=3s-2\lceil s\rceil$, for $3<s<\frac{11}3$ and for $4<s<\frac{13}3$, if $d\le11$ (checks for these $s$: hostile audit and integrator, no blind reconstruction).
+
+\medskip\noindent\emph{Main ideas of the proof.} Let $k=\lceil s\rceil$, $\theta(r)=r^{-s}\mu(B(0,r))$, and suppose that $\mu(B(0,T))\le C_*T^g$ for some large radius $T$. Nothing is assumed about other radii.
+\begin{itemize}
+\item[1.] \emph{A cubic estimate at every scale.} The method of the first Theorem below gives, for every $\kappa<2(k-s)$ and for all large $R$, that $\theta(R)^3R^{s-\kappa}\ge c>0$, up to the influence of the part of $\mu$ far from $B(0,R)$, which is controlled. For $R=T$ this gives the exponent in part~(a) of the first Theorem. We use it at a much smaller radius.
+\item[2.] \emph{Inner cluster and far field.} Let $M=\mu(B(0,T))$ and $a=\int_{|y|\ge T/8}|y|^{-s-1}d\mu(y)\le C/T$. The charges at distance at least $T/8$ act near $0$ like the field $q+\mathbf Dx+O(a|x|^2/T)$ with $\mathbf D=\int_{|y|\ge T/8}|y|^{-s-1}\bigl(I-(s+1)\frac{yy^{\mathsf T}}{|y|^2}\bigr)d\mu(y)$. At the radius $t=(M/a)^{1/(s+1)}$ this field and the density $\theta$ have the same size. If $t$ is comparable with $T$, step~1 is enough.
+\item[3.] \emph{The cluster is thin.} On $\operatorname{supp}\mu\cap B(0,\frac T{32})$ the total far field is at most $C\,at$: where it is stronger, it pushes the charges in one direction, and the density is too small to hold them. The sum of the $k+1$ smallest eigenvalues of $\mathbf D$ is at least $(k-s)a>0$. So there is a $k$-dimensional subspace $L$ such that the field expands in all directions orthogonal to $L$. The repulsion between the charges expands, too, and only the quadratic part of the field can hold a charge. Hence $\operatorname{supp}\mu\cap B(0,t)$ lies in the $\frac{Ct^2}T$-neighbourhood of $L$. One proves this with the test field $\Psi_+\nabla\Psi$, $\Psi(x)=|x_N-b|-\frac1T(C_1|x_L|^2+C_2t^2)$, where $x_L$ and $x_N$ are the components of $x$ in $L$ and $L^\perp$, and $b\in L^\perp$ is the point where the linear part of the field vanishes.
+\item[4.] \emph{A Liouville theorem on $\R^k$.} Between the scales $\frac{t^2}T$ and $t$ the measure looks like a measure on $\R^k$, $k-1<s<k$. A measure $\nu$ on $\R^k$ whose Riesz transform vanishes on $\nu$ in the weak sense and whose density decreases like a power, $\nu(B(p,r))\le C\rho^{-\lambda}(\rho/r)^Ar^s$ for $|p|\le\rho$, $r\le\rho$, with some $\lambda>0$ and $A<1$, is zero, if it satisfies in addition the cubic bound of step~1 for some $\kappa$ close to $2(k-s)$. Formally, a component $v$ of $K*\nu$ satisfies $(-\Delta)^{(k+1-s)/2}v=c\,\partial\nu$ with a directional derivative of $\nu$ on the right, and $v=0$ on $\operatorname{supp}\nu$; so $|v|$ is subharmonic for this fractional Laplacian. It tends to $0$ in the mean at infinity, so $v=0$ and $\nu=0$. For $s\ge k-\frac12$ this needs more regularity of $\nu$ than is given; it comes from the identity in the first Theorem with exponents $\kappa$ slightly above $2(k-s)$. The Liouville theorem shows that $\theta$ cannot be much larger at the scale $\frac{t^2}T$ than at the scale $t$, where it is $at$.
+\item[5.] \emph{End.} Step~1 at the radius $\frac{t^2}T$ gives $c\le T^{o(1)}(at)^3(\frac{t^2}T)^{s-\kappa}$. With $a\le C/T$ and $\kappa\to2(k-s)$ this is $M\ge T^{g_1(s)-o(1)}$.
+\end{itemize}
+
+\noindent\emph{Novelty and credit.} The theorem is new as far as we can tell (searches on 29 and 30~December 2026). The cubic identity is that of the first Theorem below. For nice measures, that is, for $A=0$, the Liouville theorem of step~4 is due to Jaye and Nazarov: there is no nonzero nice reflectionless measure in $\R^k$ for $k-1<s<k$ \cite[Proposition~3.3]{JN19}. New are the weaker hypothesis at small scales, the estimate at every scale, and the use of a thin inner cluster. Steps~3 and~4 are given in the form of the independent reconstruction, which is shorter than the first proof.
+
+\subsection*{The first result, for all large radii and along a sequence of radii}
+
 \begin{theorem*}
 Let $s\in(1,d-1)$ be not an integer, let $k=\lceil s\rceil$, and suppose that $s\le3$, or $s\ge d-3$, or $d\le11$. Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$. Then
 \begin{itemize}
@@ -77,7 +101,7 @@ Let $s\in(1,d-1)$ be not an integer, let $k=\lceil s\rceil$, and suppose that $s
 \item[\textup{(b)}] $\displaystyle\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g\le\dfrac{2k}3$.
 \end{itemize}
 \end{theorem*}
-\noindent For $1<s<\frac43+\eta_d$ the theorem is empty: by Theorem~I on the sheet of problem N052 there is no such $\mu$. (Here $\eta_d>0$ is not explicit.) For $\frac43<s<2$ the exponents are $\frac4{3s-1}$ in (a) and $\frac43$ in (b). Theorems~II and~III on the sheet of problem N052 describe $\mu$ at small scales: for $\mu$-almost every $x$ we have $\mu(B(x,r))=o(r^t)$ as $r\to0$ for every $t<k$, and in the normalization $r^{-k}$ the measure approaches the set of multiples of $\mathcal H^k$ on $k$-planes (the multiple may tend to $0$).
+\noindent For $1<s<\frac43+\eta_d$ the theorem is empty: by Theorem~I on the sheet of problem N052 there is no such $\mu$. (Here $\eta_d>0$ is not explicit.) For $\frac43<s<2$ the exponents are $\frac4{3s-1}$ in (a) and $\frac43$ in (b). For $\frac43<s<3$ the exponent $g_1(s)$ above is larger than the one in (a). Theorems~II and~III on the sheet of problem N052 describe $\mu$ at small scales: for $\mu$-almost every $x$ we have $\mu(B(x,r))=o(r^t)$ as $r\to0$ for every $t<k$, and in the normalization $r^{-k}$ the measure approaches the set of multiples of $\mathcal H^k$ on $k$-planes (the multiple may tend to $0$).
 
 \begin{corollary*}
 Let $\mu\ne0$ be a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform in $\R^d$, $d\ge3$.
@@ -222,7 +246,7 @@ Let $1<s\le3$ and $d>s$, and let $\mu\ne0$ be a $\Lambda$-nice reflectionless me
 \lim_{R\to\infty}R^{-g}\mu(B(0,R))=\infty\qquad\text{for every }g<\frac{2s}{s+3} .
 \]
 \end{theorem*}
-\noindent For $s=2$ these are the exponents $g<\frac45$, for $s=3$ the exponents $g<1$. In these two cases the earlier results below give only $g<b_*(2)=\frac15$ and $g<b_*(3)\approx0.0105$. For non-integer $s<3$ part~(a) of the first Theorem is better; its exponent $\frac{2k}{3s+3-2k}$ becomes $\frac{2s}{s+3}$ for $k=s$. (Checks: this proof was found in the blind reconstruction of the preceding theorem, and a second reader derived every step of it again.)
+\noindent For $s=2$ these are the exponents $g<\frac45$, for $s=3$ the exponents $g<1$. (For non-integer $s<3$ the exponents at the beginning of this section are larger.) In these two cases the earlier results below give only $g<b_*(2)=\frac15$ and $g<b_*(3)\approx0.0105$. For non-integer $s<3$ part~(a) of the first Theorem is better; its exponent $\frac{2k}{3s+3-2k}$ becomes $\frac{2s}{s+3}$ for $k=s$. (Checks: this proof was found in the blind reconstruction of the preceding theorem, and a second reader derived every step of it again.)
 
 \medskip\noindent\emph{Outline of the proof.} If the theorem fails for some $g$, then there are arbitrarily large $R$ with $\mu(B(0,8R))\le C\mu(B(0,R))$ and $\mu(B(0,8R))\le CR^{g'}$, where $g'$ is slightly larger than $g$. For such an $R$ the Riesz transform of $\nu=\chi_R\mu$, renormalized at infinity, is on $\nu$ a bounded function $V$ with $|V(x)-V(x')|\le C\frac{|x-x'|}R\bigl(1+\log^+\frac R{|x-x'|}\bigr)$. Since $K$ is odd,
 \[
@@ -356,16 +380,17 @@ chains of dense balls along a ray (radial filaments) make the cut bounds of (10)
 
 \noindent\emph{What remains open.}
 \begin{itemize}
-\item An exponent above $\frac s2$ for all large $R$, for the $s\in(1,d-1)$ that are not covered by part (i) of the Corollary.
+\item An exponent above $\frac s2$ for all large $R$, for the integers $s\in[2,d-1)$ and for the non-integer $s>3$ that are not covered above. If $d\le11$, these are the non-integer $s$ in $[\frac{11}3,4)$, in $[\frac{13}3,5)$ and above $5$; if $d\ge12$, all non-integer $s\in(3,d-1)$ are open.
 \item The best exponent along a sequence of radii. For $s=2$ it is at least $\frac43$ and, because of the planes, at most $2$.
-\item The strong form $\mu(B(0,R))\ge cR^s$ for all large $R$, for every $s\in(1,d-1)$ for which nonzero $\Lambda$-nice reflectionless measures exist. For non-integer $s\ge\frac43+\eta_d$ it is not known whether there are any (problem N052).
+\item The strong form $\mu(B(0,R))\ge cR^s$ for all large $R$, for every $s\in(1,d-1)$ for which nonzero $\Lambda$-nice reflectionless measures exist. For non-integer $s$ outside of the ranges on the sheet of problem N052 it is not known whether there are any.
 \end{itemize}
 
 
 {\raggedright
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.\\
-Audit records: \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem and Corollary), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (second Theorem, Part~B there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} (the two theorems on all dimensions; 29~December 2026), \texttt{targets/riesz-all-dimensions/AUDIT.md} (light balls), \texttt{targets/riesz-s2-sequence/AUDIT.md} (the two theorems for $1<s\le3$; 29~December 2026; with two complete proofs of the first one), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\\
+Audit records: \texttt{targets/riesz-growth-all-radii/AUDIT.md} (all large radii, non-integer orders between $1$ and $3$; 30~December 2026), \texttt{targets/reflectionless-square-function/AUDIT.md} (first Theorem and Corollary), \texttt{targets/riesz-reflectionless-additions/AUDIT.md} (second Theorem, Part~B there: one audit and one independent reconstruction, 29~December 2026), \texttt{targets/riesz-all-dimensions-3/AUDIT.md} (the two theorems on all dimensions; 29~December 2026), \texttt{targets/riesz-all-dimensions/AUDIT.md} (light balls), \texttt{targets/riesz-s2-sequence/AUDIT.md} (the two theorems for $1<s\le3$; 29~December 2026; with two complete proofs of the first one), \texttt{targets/reflectionless-growth/AUDIT.md} (earlier results).\\
+Paper on all large radii: Curated by Paata Ivanisvili, \emph{Growth of reflectionless measures for Riesz transforms at all large radii} (\texttt{paper/\allowbreak reflectionless-growth-all-radii/\allowbreak main.pdf}, 18~pp.; draft, paper audit pending).\\
 Paper with the complete proofs of the first Theorem and the Corollary (Theorem~3 and Corollary~4 there): Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}
 (\texttt{paper/\allowbreak reflectionless-cubic-identity/\allowbreak main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
 Paper on the second Theorem and on the earlier results: Curated by Paata Ivanisvili, \emph{Power growth of reflectionless measures for Riesz transforms} (\texttt{paper/reflectionless-growth/main.pdf};
