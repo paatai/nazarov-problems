@@ -6,6 +6,8 @@ Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applie
 
 **Version 1.1, final**, 30 December 2026, 02:32 PT. "Short intervals and optimal shapes in the Amrein–Berthier–Nazarov uncertainty inequality". 13 pages, 17 references, `amsart`. Target: `targets/abn-exponent-3/`.
 
+**Dated note (30 December 2026, 14:47 PT); the final text is not changed.** (1) For two intervals of lengths a < b the exponent π is now proved for every ratio a/b (`targets/abn-exponent-4`); the paper calls the question open for the ratios that Theorem 1.1 does not cover, and says in Section 1.3 that the first step is open already if each set consists of two intervals of different lengths. (2) The answer to Question 1.6 is probably no: for E = (−1,1) ∪ (2,2.05), Σ = (−1,−0.1) ∪ (0.1,1) and x = 2.025 two independent programs find an excess that grows linearly in t. This is numerical evidence, no proof. The tests in the paper (four pairs of fixed shapes and 200 random pairs) did not contain such a pair. Corollary 1.7 is not concerned, but its hypothesis is probably false; for the exponent only the maximum over x ∈ E matters.
+
 | File | md5 |
 |---|---|
 | `main.tex` | e050b78308ead5c55a2c481b214df28e |

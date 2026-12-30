@@ -142,3 +142,7 @@ A reader who had not written, audited or merged the paper read the final version
   of one point of {−1,1}²). The passage now states it for 1 ≤ p ≤ 2, with the reason, and names the range in which the quoted statement fails. This is a remark on the literature; no result of the paper uses it. No theorem, proof or number of the paper
   changed; no new reference. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`. Origin: `catalog/recheck/sheetcheck_f.md`, Section 3, item 9; checked a second time.
   `main.tex` md5 699eee180f7f7712f8ab770455bf6029, `main.pdf` 18 pages, md5 46b7d0d5ceb095db788c5c0064bd7056; clean log. The paper stays FINAL.
+
+## Later result (not in the paper)
+
+- 2026-12-30 14:37 PT: Proposition 1.3(a) says T_p < 1 for 1 ≤ p ≤ 1.1122. Now T_p < 1 for every p in [1, p*), where p* is the only number in (1,2) for which the best constant Λ(p) for odd functions of one Gaussian variable is 1, and 1.115575 < p* ≤ 1.11558. So the number p_c of Section 1 satisfies p_c ≥ p*. Sheet N207, item (4); `targets/poincare-cube-lp-3/AUDIT.md`. The paper is unchanged.

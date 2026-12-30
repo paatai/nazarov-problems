@@ -105,3 +105,5 @@ Both statements come from paper audit 1 of version 2 (`paper/small-exceptional-s
 | sup_I\|P\| ≤ exp{Cx^{1/3}(log(en))^{14/3}n + C(log(en))^{14}} sup_{I∖E}\|P\| for all n ≥ 1 and \|E\| ≤ x ≤ 1/2 (from N133, Theorem 1.4) | VALID, derived again; not fully blind, because the form of the bound was known to the reader | paper, Section 10.2; sheet, "A linear rate at the centre" |
 
 The first statement rests on Theorem 1.4 of the paper, so on Theorem P, and on the inequality of Nikolskii type of Erdélyi (Theorems 2.3 and 2.4 of the preprint). Addition 1 above gives C_q/log(1/x) for the L^q norms; for fixed q < ∞ this order is not optimal. Version 2.1 of the paper stays final.
+
+Published in commit aec80ad7a (14:37 PT). Entered at 14:47 PT: `problems.yaml` (N234: `our_status`, `short_title`), `catalog/openness/E1_uncertainty.md` (P017), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N234 stays **solved**; no count changed.

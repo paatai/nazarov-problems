@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 14:38 PT: later results; the paper stays FINAL and is not changed.** Not in a paper: `targets/leja-general-3/constructor_B8_v2.md` and `constructor_B9_v2.md` (sheet N162, "The best known upper bound" and "Connected sets"). (1) For tau <= e^{-6} polynomial growth is false for tau-quasi Leja sequences of some continuum; for the Leja sequences (tau = 1) of connected sets the question is open. Question (a) in Section 9.2 concerns tau = 1 and stays open. (2) For all uniformly perfect sets Lambda_n <= exp(C log^2 n (1+loglog n)^7), n >= 3. It replaces exp(C log^3 n loglog n) in the notes in Sections 1.3 and 9.2(b).
+
 **30 December 2026, 11:36 PT: a better upper bound; the paper stays FINAL.** Note added that the bound for all uniformly perfect sets is now exp(C log^3 n loglog n) (N162, theorem on the upper bound on the sheet; paper `leja-all-compact-sets`, draft). No theorem or proof changed. Place: Section 1.3 (upper bounds for general sets) and Section 9.2(b). `main.tex` md5 c8a7f15b51ada77816d9c255e4ed9f50 (before: 7c596c564904d9421037a6148e71b3f6).
 
 *A uniformly perfect plane set whose Leja points have Lebesgue constants of superpolynomial growth*. **Version 1.0, final**, 30 December 2026, 10:56 PT. Problem N162 (solved, the answer is no; after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2).

@@ -93,3 +93,7 @@ The integrator read the constructor's text and all reports line by line, and der
 | `INTEGRATION.md` | 42386ef373bb43de2c8c6162a02a318d |
 | `log.md` | e57f13aba45dd26d266feaf20bcfc564 |
 | `second_reading_supplements.md` | 71ea0ba473cf83e3dd68f9fa1253bde5 |
+
+## Recorded
+
+30 December 2026, 14:47 PT. This folder was published in commit 88e51ab61 (14:37 PT). Entered: `problems.yaml` (N207, N205), `catalog/openness/G_prob_comb.md` (P120-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, a dated note in `paper/cube-poincare-duality/STATUS.md`. N207 stays **partial**, the label of N205 does not change; no count changed.

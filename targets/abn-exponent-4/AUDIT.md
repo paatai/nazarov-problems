@@ -87,3 +87,7 @@ The pointwise inequality that the sheet and the paper `abn-short-intervals` (Que
 Known: Nazarov (1993) and Jaming (2007), exponential bounds with constants that are not sharp; one interval (Abreu and Speckbacher 2026, preprint); periodic unions of intervals against an interval (Slepian 1978, Reznikov 2010); two intervals of equal length (`abn-two-intervals`). New as far as we can tell (short searches of the auditors, 30 December 2026): all statements in the table above. Tools: Boole's map, comb functions, rearrangement inequalities, polarization, Loewner's equation, the L² theorem for ∂̄ in vector bundles, Wiener–Masani factorization.
 
 *Names in the texts.* "Round 3" is `../abn-exponent-3/constructor_A.md`. "[L]" and limit_theorem.md are in `R_reflection`; constructor_A.md, near_intervals.md, many_intervals.md in `E_two_intervals`; one_set.md in `O_one_set`. "The sheet" is `problems/N131-…/problem.tex` in its version before this package. In file names of the reports O2 belongs to part R, and D was called BOUND. In the programs only one path was changed (`code_blind_E1/slit.py`), and three output files got a first line.
+
+## Recorded
+
+30 December 2026, 14:47 PT. This folder was published in commit fdc414e0a (14:39 PT). Entered: `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N131 stays **partial**, literature status STILL OPEN; no count changed.

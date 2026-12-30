@@ -8,6 +8,8 @@ Status: **FINAL** (two independent paper audits: ACCEPT WITH FIXES, all fixes ap
 
 **Dated note (30 December 2026, 02:51 PT); the final text is not changed.** The introduction says that Nazarov "raised the question of the best exponent". The source says more: Nazarov (1993, § 2.2) calls his bound "very far from the conjectured inequality C ≤ A_δ e^((π/2+δ)μ(E)μ(Σ))", with every δ > 0 (quoted from the sheet N131). This inequality is false already for two intervals, where the exponent is π (classical asymptotics, see the sheet). No theorem of the paper is concerned.
 
+**Dated note (30 December 2026, 14:47 PT); the final text is not changed.** Section 1.4 says that the question on the exponent is open already for two intervals of different lengths, or for three intervals, against an arbitrary set. For two intervals of any lengths the exponent π is now proved, and for three intervals if each has at least a quarter of the total length, and in further cases (`targets/abn-exponent-4`, sheet N131). The exact inequality for two intervals of different lengths is still open.
+
 | File | md5 |
 |---|---|
 | `main.tex` | 2c804df82011206d21a2953d39ff1450 |

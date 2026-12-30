@@ -58,3 +58,7 @@ The equivalence of the binary forms ⟨1,1⟩ and ⟨ν,ν⟩ over 𝔽_p, which
 | `INTEGRATION.md` | – | texts for `problems.yaml` and the records |
 
 In the reports the texts are called `n132_A5_audit_version/constructor_A5.md` and `constructor_A4.md`. The programs of the two readers were not saved; they are described in the reports. Not in a paper.
+
+## Recorded
+
+30 December 2026, 14:47 PT. This folder was published in commit a27e3d3c8 (14:37 PT). Entered: `problems.yaml` (N132, one sentence), `catalog/openness/E1_uncertainty.md` (P005-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, a correction in `../union-two-spectra-6/AUDIT.md`. N132 stays **partial**; no count changed.

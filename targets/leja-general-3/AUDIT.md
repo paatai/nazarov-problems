@@ -314,3 +314,7 @@ The blind reader disclosed that he knew the paper on the Main Theorem (`paper/le
 **No contradiction** between the parts: the hostile report on B9, Section 4a, compares B9 with B8 and with the positive theorems. For the sets of B9 the loss is of the order M and log n of the order M/sqrt(p); B8 needs M >= p^{1-o(1)}, and this holds in the proof, because there log M >= c p^2/P_0 with an absolute number P_0.
 
 **Integrator (third reader):** read both texts and the four reports completely; no error found beyond the points above. The proofs were not derived again line by line. Neither text is in a paper yet.
+
+## Recorded (fourth and fifth part)
+
+30 December 2026, 14:47 PT. Published in commit aae5ea0f5 (14:38 PT). Entered: `problems.yaml` (N162; its target stays `leja-general-2`, and its date stays the time of the solution), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, dated notes in `../leja-general-2/AUDIT_U.md`, `../leja-general-2/AUDIT.md` and in `STATUS.md` of four papers. N162 stays **solved**, the answer is no; no count changed.

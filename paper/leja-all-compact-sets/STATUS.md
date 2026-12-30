@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 14:38 PT: later results; the paper stays FINAL and is not changed.** Not in a paper: `targets/leja-general-3/constructor_B8_v2.md` and `constructor_B9_v2.md` (sheet N162, "The best known upper bound" and "Connected sets"). (1) For all uniformly perfect sets Lambda_n <= exp(C log^2 n (1+loglog n)^7), n >= 3. This improves Corollary 3 by one factor log n. Theorem 1 stays true, and its bound is still the better one if delta_n is extremely small. (2) For tau <= e^{-6} polynomial growth is false for tau-quasi Leja sequences of some continuum; for the Leja sequences (tau = 1) of connected sets the question is open. Older than these results: Section 7, questions 1 and 3, as far as they name the best bound.
+
 *Lebesgue constants of Leja points in the plane: an upper bound for all compact sets*. **Version 1.0, final**, 30 December 2026, 12:48 PT. Problem N162 (solved, the answer is no; this paper treats the size of the growth, a question of our own; after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607).
 
 | | |

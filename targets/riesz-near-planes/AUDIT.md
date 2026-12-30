@@ -369,6 +369,6 @@ Let ν ≥ 0, ν(B(x,r)) ≤ Cr^s, Θ(z,t) = (2πt)^{−s/2}∫e^{−|x−z|²/2
 - Part 3: published in commit eb11302e2 (11:09 PT), entered at 11:15 PT: `catalog/openness/B_riesz.md` (P075-Q1, P053-Q1); no change of `problems.yaml`.
 - The second paper is final since commit b318a611e (12:14 PT), the first one is version 1.1; entered at 12:20 PT: `problems.yaml` (N045, one sentence), `catalog/openness/B_riesz.md` (P053-Q1).
 - Parts 4 and 5: published in commit 9a627ee5e (13:28 PT), entered at 14:07 PT: `problems.yaml` (N045, N050, N052, one sentence each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P092-Q2).
-- Parts 6 and 7: published in commit {{COMMIT}}, entered at {{TIME}} PT: `problems.yaml` (N045, N050, N051, N052, one sentence or clause each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P091-Q1, P092-Q2).
+- Parts 6 and 7: published in commit 79cfd3340 (30 December 2026, 14:38 PT), entered at 14:47 PT: `problems.yaml` (N045, N050, N051, N052, one sentence or clause each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P091-Q1, P092-Q2).
 
 Each part has its entry in `catalog/recheck/LOG.md` and `PROGRESS.md` and a clause in `STATE.md`. N041, N045, N050 stay **partial**, literature status STILL OPEN; N051 and N052 stay **partial**, their literature status is not changed; no count changed.

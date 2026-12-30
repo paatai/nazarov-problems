@@ -63,4 +63,4 @@ Method of the Gauss text: Berndtsson; Berndtsson and Păun; Hörmander (as on th
 No proof uses a program. All checks were made by automated readers, not by human referees.
 
 ## Recorded
-(to be filled in by the coordinator: time, commit, files)
+30 December 2026, 14:47 PT. This folder (texts V and Gauss) was published in commit 6de8abee7 (14:38 PT). Entered: `problems.yaml` (N213), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; no count changed.

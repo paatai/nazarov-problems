@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 14:38 PT: later results; the paper stays FINAL and is not changed.** Not in a paper: `targets/leja-general-3/constructor_B8_v2.md` and `constructor_B9_v2.md` (sheet N162, "The best known upper bound" and "Connected sets"). (1) For all uniformly perfect sets Lambda_n <= exp(C log^2 n (1+loglog n)^7), n >= 3. It replaces exp(C log^3 n loglog n) in the note after Corollary 5. (2) For tau <= e^{-6} polynomial growth is false for tau-quasi Leja sequences of some continuum; for the Leja sequences (tau = 1) of connected sets the question is open.
+
 **30 December 2026, 11:36 PT: a better upper bound; the paper stays FINAL.** Note added that the bound for all uniformly perfect sets is now exp(C log^3 n loglog n) (N162, theorem on the upper bound on the sheet; paper `leja-all-compact-sets`, draft). No theorem or proof changed. Place: after Corollary 5. `main.tex` md5 8fe79af21d38fb6eb180eb04f1704a68 (before: b179713ddf4cba469234d71fd861f57e).
 
 **30 December 2026, 10:09 PT: the general question is answered; the paper stays FINAL.** Note added that polynomial growth is false for some uniformly perfect sets in the plane (N162, Main Theorem of the sheet; paper leja-superpolynomial-uniformly-perfect). No theorem or proof changed. Places: Section 1.3 (lower bounds) and Section 1.5, question (a): the answer is no in general, yes for all finite unions of line segments, open for connected sets. The new sentences were not read by the paper auditors. `main.tex` md5 b179713ddf4cba469234d71fd861f57e (before: 1f279f2b1aa3ce13a0a3aac8ff35bf45), `main.pdf` 23 pages.
