@@ -8,7 +8,7 @@
 %   No progress yet.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,array}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
@@ -21,10 +21,8 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
-% The dimensions below n_0 in which the problem is settled, and those in which it is open. The text uses only these two lines
-% (and, in the outline of the proof of the computer-assisted theorem, the table of the computations).
+% The dimensions below n_0 of our computer-assisted theorem of 22 December 2026.
 \newcommand{\settled}{5\le n\le13}
-\newcommand{\unsettled}{n=3,4\text{ and }14\le n<n_0}
 
 \title{N112. The fifth Busemann--Petty problem}
 \author{Curated by Paata Ivanisvili}
@@ -42,20 +40,21 @@ M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry
 counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal.
 Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; \S5, p.~15 of the authors' preprint,
 \url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf} \cite{ANRY23}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $\settled$ and for all sufficiently large $n$ the problem is solved in the section \emph{Our progress}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- \emph{the answer is yes for $\settled$ and in all sufficiently high dimensions}: for $\settled$ and for $n\ge n_0$, where $n_0$ is an
+\textbf{Literature status:} SOLVED (see Section~\ref{sec:prev}): the answer is yes in every dimension $n\ge3$. This is Theorem~1.1 of S.~Shao, \emph{Central sections, polarity, and the fifth problem of Busemann and Petty}, arXiv:2612.41854v1 \cite{Sha26} (25~December 2026, 84~pages; not refereed; computer-assisted; automated assistance disclosed by the author). Two automated readers of this project checked the
+proof independently of each other. They found one wrong constant, for dimensions between $90$ and $164$, and repaired the proof. The data of its computer-assisted part were not public on 30~December 2026. This project has replaced them by its own certificates, so that there is now a complete proof for every $n\ge3$ with public data (Section~\ref{sec:check}; there also: which text proves which dimension, and what is used from outside).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- earlier partial results with other proofs, all found before the preprint \cite{Sha26} appeared (9 to 22~December 2026): \emph{the answer is yes for $\settled$ and in all sufficiently high dimensions}, that is, for $\settled$ and for $n\ge n_0$, where $n_0$ is an
 absolute constant that is not computed, every origin-symmetric convex body $K\subset\R^n$ satisfying (1) is an ellipsoid; no smoothness and no
-closeness to an ellipsoid is assumed. (The proof for $\settled$ is computer-assisted.) The problem stays open for $\unsettled$. (For $n\ge n_0$, and for the solutions with symmetries named below, there are earlier proposed
+closeness to an ellipsoid is assumed. (The proof for $\settled$ is computer-assisted.) The other dimensions are settled in \cite{Sha26}, not by us. (For $n\ge n_0$, and for the solutions with symmetries named below, there are earlier proposed
 proofs by A.~V\'azquez, of 14~December 2026, unrefereed; see Section~\ref{sec:prev}.) For $n\ge n_0$ an inequality for \emph{all} origin-symmetric convex bodies, between the deficits in the
 inequalities of Blaschke--Santal\'o and Minkowski, contains this result, a stability statement, and the positive answer to Problem~8 (problem N113). In every dimension $n\ge3$ every body of revolution
 solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=n$, is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
 An explicit neighbourhood of the ellipsoids contains no other solutions, in every dimension $n\ge3$ (item (xiii)).
 An explicit polytope $K\subset\R^3$ with $h_K(u)\,\mathrm{vol}_2(K\cap u^\perp)>\frac34\mathrm{vol}_3(K)$ for all unit vectors $u$ answers, for dimension $3$, a question of
 Mustafaev (2006) and of Martini and Mustafaev (2010), who guessed that no such body exists; it closes a natural way to settle the problem in $\R^3$. The inequality
-$\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, which would settle the problem if it held for all $K$, is proved near ellipsoids and, for $n\ge n_0$, for all $K$ whose volume product $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ is not almost maximal.
+$\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, which would give another proof of the answer if it held for all $K$, is proved near ellipsoids and, for $n\ge n_0$, for all $K$ whose volume product $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ is not almost maximal.
 In $\R^3$ a solution is an ellipsoid if its boundary is $C^2$ and its Gauss curvature is nowhere smaller than $\frac23$ of the value that it would have for an ellipsoid (item (xii)); and a solution
 that is not an ellipsoid has only finitely many linear symmetries, at most an absolute constant.
-Item (xiv) has sharp inequalities for all convex bodies in $\R^3$, and an inequality, proved near ellipsoids for every $n\ge3$, that would settle Problems~5 and~8 if it held,
+Item (xiv) has sharp inequalities for all convex bodies in $\R^3$, and an inequality, proved near ellipsoids for every $n\ge3$, that would give another proof of the answers to Problems~5 and~8 if it held,
 with equality only for ellipsoids, for all origin-symmetric convex bodies.
 
 \section{Statement}
@@ -97,6 +96,7 @@ $GL(n)$-invariant: if $K$ satisfies (1), then $TK$ satisfies it with constant $C
 \begin{problem*}[Busemann--Petty Problem 5]
 Let $n\ge3$. If an origin-symmetric convex body $K\subset\R^n$ satisfies (1), must $K$ be an ellipsoid?
 \end{problem*}
+The answer is yes for every $n\ge3$ \cite{Sha26}.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -108,7 +108,15 @@ the argument is given in \cite[\S5]{ANRY23}.
 \item \textbf{An infinitesimal version.} Alfonseca, Ryabogin, Stancu and Yaskin \cite[Proposition~4.1]{ARSY25} replace the central sections by sections near the boundary
 for which the cones have a small constant volume $\delta$. They prove for $C^\infty$ bodies with positive Gauss curvature that $K$ is an ellipsoid if the convex body bounded by the
 hyperplanes of these sections is homothetic to $K$ with respect to the origin.
-\item \textbf{No global result in journals or on arXiv, as far as we know.} Milman--Shabelman--Yehudayoff \cite{MSY25}, who classified the solutions of
+\item \textbf{Every dimension $n\ge3$ is solved.} S.~Shao \cite[Theorem~1.1]{Sha26} (submitted to arXiv on 25~December 2026, 07:00~UTC; preprint, not refereed; computer-assisted; automated assistance disclosed by the author):
+\begin{quote}
+\emph{Let $n\ge3$ and let $K\subset\R^n$ be a convex body with $0$ in its interior. If $u\mapsto h_K(u)\,\mathrm{vol}_{n-1}(K\cap u^\perp)$ is constant on $S^{n-1}$, then $K$ is an ellipsoid centred at the origin.}
+\end{quote}
+This is the complete answer to Problem~5; the theorem and the priority are Shao's. It is not assumed that $K$ is symmetric, smooth or close to an ellipsoid. (The section volume is an even function of $u$. So $h_K$ is even, that is, $K=-K$.) What was checked by this project, and what had to be repaired, is in Section~\ref{sec:check}.\\
+Idea of the proof. Equation (1) is invariant under linear maps, so a solution can be moved to a convenient position: either its covariance matrix is a multiple of the identity, or a certain volume ratio is maximal. In these positions an ellipsoid with centre $0$ is a ball, so one has to show that $K$ is a ball. For $3\le n\le89$ one collects inequalities between a few numbers that belong to $K$. They come from convexity ($h_K\ge\varrho_K$ and an inequality between the gradients of $h_K$ and $\varrho_K$), from the size of the
+multipliers of the spherical Radon transform on harmonic polynomials, and, in higher dimensions, from moments of log-concave measures. A finite computation shows that they contradict each other unless $K$ is a ball. For $n\ge90$ two estimates of the same volume deficit are compared: Gaussian optimal transport gives a lower bound, equation (1) gives an upper bound. They contradict each other unless $K$ is an ellipsoid. For $n\ge248$ one computation serves for all dimensions at once. For $n\ge6$ the preprint also has a stability estimate for bodies close to the
+ball, for which no computer is used \cite[Theorem~1.2]{Sha26}.
+\item \textbf{Before 25~December 2026: no global result in journals or on arXiv, as far as we know.} Milman--Shabelman--Yehudayoff \cite{MSY25}, who classified the solutions of
 $I^2K=cK$, state that their method does not extend to Problem~5 (quotation below). According to the openness check, the
 works citing \cite{ANRY21} contain no global result. A related planar reformulation: by Zawalski \cite{Zaw25}, for
 origin-symmetric planar bodies at density $1/2$, the homothety question for bodies of flotation is equivalent to the
@@ -123,7 +131,7 @@ Martini \cite{Mar89}, as quoted in \cite[(4.3)]{Mus06}. So a solution of (1) is 
 \item[(b)] \emph{$n=3$.} Fei \cite[Theorem~2]{Fei26} proves $\mathrm{vol}_3(K)^2\,\mathrm{vol}_3((IK)^\circ)\le\frac{64}{27}$
 for every origin-symmetric convex body $K\subset\R^3$, with equality only for ellipsoids, and deduces a solution of the sixth
 Busemann--Petty problem in $\R^3$. For a solution of (1) one has $(IK)^\circ=C^{-1}K$, hence $C\ge\frac34\mathrm{vol}_3(K)$, with equality
-only for ellipsoids. So the fifth problem in $\R^3$ is equivalent to the inequality $C\le\frac34\mathrm{vol}_3(K)$ for all solutions of (1).
+only for ellipsoids. So the fifth problem in $\R^3$ is equivalent to the inequality $C\le\frac34\mathrm{vol}_3(K)$ for all solutions of (1). (By \cite{Sha26} this inequality is true; his proof does not use this reduction.)
 (We checked the proof of the inequality that is needed here, and there is a second proof; see item (x)\,(d) of \emph{Our progress}.)
 A further proof of the inequality and of the solution of the sixth problem in $\R^3$ is in \cite[Theorems~1 and~2]{RTYZ26} (22~December 2026), where it is also shown that the analogous inequality
 $|K|^{n-1}|(IK)^\circ|\le(\kappa_n/\kappa_{n-1})^n$ is false for every $n\ge5$, also for bodies close to the ball. So the reduction does not carry over to $n\ge5$ in this form.
@@ -146,9 +154,8 @@ $n\ge n_0$ is of 22~December.
 21~December. Our results on bodies of revolution in even dimensions (items (vi) and (vii)) are of 10~December.
 \end{itemize}
 \item \textbf{The seventh problem, for comparison.} Prymak \cite{Pry26} (23~December 2026, preprint; only the abstract read) shows that in dimension $3$ the Euclidean ball does not have the smallest Busemann--Hausdorff area of the unit sphere: the icosidodecahedron has a smaller one.
-\item \textbf{Best known now:} ellipsoids are the only solutions in a Banach--Mazur neighbourhood of the ball
-\cite{ANRY21}; for all solutions in the dimensions named at the beginning of this sheet, and for solutions with symmetries in every dimension, see the preceding item and the section \emph{Our progress}.
-\item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``Problem 5 of
+\item \textbf{Best known now:} the problem is solved in every dimension (\cite{Sha26} for $n\ge3$, with the checks and repairs of Section~\ref{sec:check}; for $n=2$ the answer is negative).
+\item \textbf{Last confirmation of openness before the preprint \cite{Sha26}:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``Problem 5 of
 Busemann and Petty [16], whose equivalent formulation (see [47, Open Problem 12.6]) asks whether the only
 (origin-symmetric) convex bodies satisfying $(IK)^*=cK$ for some $c>0$ are centered ellipsoids; this is known to be false
 in dimension $n=2$ but remains open for $n\ge3$. We do not see how to extend our results in this direction.'' ([16] $=$
@@ -156,8 +163,65 @@ in dimension $n=2$ but remains open for $n\ge3$. We do not see how to extend our
 \cite{BP56} only Problem~1 ``has been solved completely'', and quote \cite{ANRY21} for Problem~5.
 \end{itemize}
 
-\section{Our progress}
-Write $|\cdot|$ for the volume in the respective dimension and $\kappa_m$ for the volume of the unit ball of $\R^m$. Two theorems settle the problem in certain dimensions, for all bodies: the first one for
+\section{How the answer was checked, and which text proves which dimension}\label{sec:check}
+The theorem is Shao's \cite{Sha26}. His text is not refereed. Two automated readers of this project, called A and B, checked it independently of each other on 29 and 30~December 2026. This section says what they found, what had to be repaired, and which complete proof with public data exists for each $n$.
+
+\subsection*{The part of the proof that is done by hand}
+Both readers read the whole text and derived its inequalities again. The plan of the proof is right in all dimensions. The readers found one real error and several slips without consequences.
+
+\smallskip\noindent\emph{The error.} Section~24 of the preprint contains a ``sharper test'' for the Poincar\'e constant of even functions. Its proof uses the inequality
+\[
+2sp-\Bigl(1+\frac H\lambda\Bigr)s^2-\gamma\lambda(p-s)^2\;\le\;\frac{p^2(1-\gamma H)}{1+H/\lambda+\gamma\lambda}\qquad(s\in\R),
+\]
+where $H,\lambda,\gamma,p>0$. This is false. The largest value of the left side is $p^2(1+\gamma\lambda-\gamma H)/(1+H/\lambda+\gamma\lambda)$; for $H=\lambda=\gamma=p=1$ it is $\frac13$, and the right side is $0$. So the test is not proved, and the constant that it gives is too small, by about $1.5$ per cent for $n=90$ and $0.8$ per cent for $n=164$. The preprint uses the test for $90\le n\le164$, and some of the final
+inequalities there hold only with a margin of about $10^{-5}$. So the printed proof is not complete in these dimensions.
+
+\smallskip\noindent\emph{The repair.} Reader A replaced the constant by the right one. For $n\ge124$ the comparison of the preprint still works with it. For $90\le n\le123$ reader A made a new computation, with a better choice of the free functions. Reader B found another repair: he replaces the factor $2$ in the preceding estimate $p^2\le2b_1$ by a smaller number, and this outweighs the error for all $90\le n\le164$. The proofs in Table~\ref{tab:n} use the right constant, or they do not use the test at all.
+
+\subsection*{The part of the proof that is done by computer}
+The preprint reduces the theorem to a finite number of inequalities between explicit numbers. For $n=3$, $n=4$ and $n\ge26$ it prints how many tests a computer has made, but not the data that one needs to repeat them. The data are announced under the DOI 10.5281/zenodo.25622421. This DOI was not active on 30~December 2026. So by reading alone nobody can confirm these dimensions.
+
+This project therefore proved these dimensions again, and also $14\le n\le25$, with its own programs and its own \emph{certificates}. A certificate is a finite list of rational numbers. It turns several proved inequalities for a solution of (1) into a contradiction, for all solutions whose parameters lie in a given box, and this is verified in exact or interval arithmetic. How the numbers were found plays no role for the proof. For a part of the dimensions the mathematical argument is different, too. The result is the following statement, with the
+proofs named in Table~\ref{tab:n}.
+
+\smallskip\noindent\textbf{Theorem} (Shao \cite{Sha26}; complete proof with public data: this project). \emph{Let $n\ge3$ and let $K\subset\R^n$ be a convex body with $0$ in its interior for which $h_K(u)\,|K\cap u^\perp|$ does not depend on $u\in S^{n-1}$. Then $K$ is an ellipsoid with centre $0$.}
+
+\begin{table}[tp]\centering
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.085\textwidth}|>{\raggedright\arraybackslash}p{0.155\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+$n$ & the preprint: Sections, finite part & complete proof in this project (30~December 2026, if no other date is given) & who checked it, and how\\\hline
+$3$ & 7--12; $1682$ records & \texttt{n003\_n004/PROOF\_n3\_n4.md}, Part~1: covariance position, one parameter $\min\varrho_K$; $23$ certificates & whole text derived again by a second reader, with a second program\\\hline
+$4$ & 2--6, 12; $146$ records & the same text, Part~2; $13$ certificates & as for $n=3$; also proved with the test of the preprint and own data, by reader A ($240$ records, two programs) and by reader B ($184$ certificates, two programs)\\\hline
+$5$--$13$ & $5$: 2--6, 12; $6$--$13$: 18, 19 & Theorem ``Low dimensions'' of Section~\ref{sec:ours} (22~December 2026, before the preprint); $113$ to $237$ certificates for each $n$ & audit with own programs; second proof with other certificates and programs\\\hline
+$14$--$64$ & $14$--$25$: 18, 19; $26$--$64$: 20, 21; more than $10^4$ tests & \texttt{n014\_n064/PROOF\_n14\_n64.pdf}: covariance position, three parameters; $16\,327$ boxes & two independent programs accept every box; the whole text read by reader B, the lemmas on transport and variance derived again by another reader; for $14\le n\le24$ also a separate proof of reader B\\\hline
+$65$--$76$ & 20, 21 & \texttt{n065\_n076/PROOF\_strip.md}, with \texttt{n077\_n079/SYSTEM.md}: both positions together, two parameters; $519$ records for $408$ intervals & whole text derived again by a second reader; two independent programs for each of the two positions\\\hline
+$77$--$123$ & $77$--$89$: 20, 21; $90$--$115$: 22--26 ($242$ intervals); $116$--$123$: 22--25 & \texttt{n077\_n079/SYSTEM.md} and \texttt{n080\_n123/SYSTEM.md}: the second position, with the right constant; $618$ intervals & all formulas derived again by a second reader; two independent programs, the second one with own certificates (\texttt{second\_77\_123}, $645$ intervals); for $n\ge105$ also a computation of reader B\\\hline
+$124$--$199$ & 22--25; $4206$ cells for $116$--$247$ & \texttt{n124\_up/PROOFS.md}: the plan of the preprint, with the right constant; $384$ cells & also a separate computation of reader B\\\hline
+$\ge200$ & 22--25; $38$ strips for all $n\ge248$ & \texttt{n124\_up/PROOFS.md}, Part~U: one computation for all $n\ge200$; $76$ strips & also a separate computation of reader B (each $n\le247$; all $n\ge248$ at once)\\
+\end{tabular}
+\caption{The theorem for each $n$: the text that proves it, and who checked it (30~December 2026).}\label{tab:n}
+\end{table}
+The folders are in \texttt{catalog/recheck/code\_deep\_check\_N112\_A/}. The reports of the two readers are \texttt{catalog/recheck/deep\_check\_N112\_A.md} and \texttt{deep\_check\_N112\_B.md}.
+
+\smallskip\noindent\emph{Remarks on Table~\ref{tab:n}.} (1)~For $65\le n\le123$ both programs for the second position follow the same text, \texttt{SYSTEM.md}. An error in the mathematics of this text would be in both programs; two readers derived the text again and found no error that affects a result. (2)~The separate proof of reader B for $14\le n\le24$ uses both positions and other certificates (\texttt{catalog/recheck/code\_deep\_check\_N112\_B/n14\_24/}). (3)~``Independent'' means: written by another reader, from the text and not from the first program. But most of the programs use the same library (python-flint) for rational numbers and ball arithmetic.
+
+\subsection*{What is used from outside}
+\begin{itemize}
+\item For $3\le n\le18$ there are proofs that use only classical facts (Brunn--Minkowski and Blaschke--Santal\'o inequalities, spherical harmonics): those in Table~\ref{tab:n} for $n\le13$, and the separate proof of reader B for $14\le n\le18$.
+\item \emph{Letwin's inequality} \cite[Theorem~1.2]{Let26}: $\mathrm{Var}\langle MX,X\rangle\le8\,\mathrm{tr}\,M^2$ for every isotropic log-concave random vector $X$ in $\R^n$ and every symmetric matrix $M$. The preprint of Shao needs it for $n\ge26$. The proofs in Table~\ref{tab:n} use it for all $n\ge14$; the separate proof of reader B for $14\le n\le23$ does not use it. So the theorem depends on it for $n\ge24$. The source is itself a preprint that is not refereed. This is the weakest link of the whole proof. Both readers read Letwin's proof and found no gap. A complete version of it, which uses only published theorems, is Appendix~C of
+the text for $14\le n\le64$; another reader checked it line by line.
+\item \emph{Gaussian transport} (for large $n$; in our proofs for $n\ge18$): existence and regularity of the Brenier map and Caffarelli's contraction theorem. The inequalities that Shao takes from the unrefereed preprint of Kipp and Milman \cite{KM26} are proved again in our texts, and so is an inequality of Barthe and Klartag \cite[Proposition~10]{BK20}.
+\item L\'evy's isoperimetric inequality on the sphere, and, in our proofs for $65\le n\le79$, the isoperimetric theorem in real projective space (Viana \cite[Corollary~1.3]{Via23}).
+\end{itemize}
+
+\subsection*{Whose ideas these are}
+For $5\le n\le13$ and for all large $n$ our proofs are older than the preprint and independent of it. For $n=3,4$ and $n\ge14$ the proofs in Table~\ref{tab:n} were written after the preprint had been read. They use many of its ideas: the two positions, the comparison of marginals, the inequality for gradients, the transport estimates, the comparison of the volume deficits. They complete and confirm Shao's proof; they are not independent discoveries, and no priority is claimed. New in them are the certificates, the
+proof for $14\le n\le64$ in one position only, the combination of both positions for $65\le n\le76$ through two numbers that are invariant under linear maps, and some constants (for instance $\mathrm{Var}|X|^2\le5.36\,n$ for every even isotropic log-concave random vector $X$).
+
+Neither the preprint nor our texts are refereed. All readers named here were automated.
+
+\section{Our progress}\label{sec:ours}
+Write $|\cdot|$ for the volume in the respective dimension and $\kappa_m$ for the volume of the unit ball of $\R^m$. The results of this section are of 9 to 22~December 2026, before the preprint \cite{Sha26}, which answers Problem~5 for every $n\ge3$ with a different proof. Two theorems settle the problem in certain dimensions, for all bodies: the first one for
 $\settled$, the second one for $n\ge n_0$.
 
 \subsection*{Low dimensions: a computer-assisted theorem}
@@ -237,7 +301,7 @@ $13$&$12,\,15,\,6,\,21$&$237$&$682\,684$&$789\,609$&$1.928$&$194$
 How the coefficients were found (by semidefinite programming) is irrelevant for the proof. (The last column has the number of certificates of a second proof, see below.) $\square$
 
 \smallskip
-The complete proof, the programs and the certificates are in the first folder under \emph{Audit records} below. In the plane Radon curves are solutions, so there are no certificates for them; there $|\nu_k|=1$ for all even $k$. For $n=4$, $15$ and $16$ numerical experiments suggest that further inequalities are needed.
+The complete proof, the programs and the certificates are in the first folder under \emph{Audit records} below. In the plane Radon curves are solutions, so there are no certificates for them; there $|\nu_k|=1$ for all even $k$. For $n=4$, $15$ and $16$ numerical experiments suggest that further inequalities are needed; the proofs named in Section~\ref{sec:check} have such inequalities.
 
 \smallskip\noindent\emph{How it was checked.} An audit derived every step of the part that is done by hand again and found no gap. It confirmed all certificates and the covering of the triples $(c,v,w)$ with programs that were written
 independently (exact rational and ball arithmetic, another way to bound $\Psi$, another division of the set of triples). A second proof was written by a reader who knew the statements of the Theorem and of the Proposition and some hints on
@@ -568,7 +632,7 @@ local theorem \cite{ANRY21} $K_j$ is an ellipsoid for large $j$, a contradiction
 $\int_Kh_{\Pi K}\le C^2$ that is behind (x)\,(d), and ends with a computer verification of an elementary inequality in three parameters.
 \item[(xiii)] \emph{An explicit neighbourhood of the ellipsoids.} \emph{Let $n\ge3$, let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (1), and let $B$ be the unit ball. If
 $B\subset TK\subset\bigl(1+\frac1{90n^2}\bigr)B$ for some linear map $T$, then $K$ is an ellipsoid. For $n\ge7$ the factor $1+\frac3{5n^2}$ is enough.} No smoothness is assumed. That some
-neighbourhood has this property is the theorem of \cite{ANRY21}; its size is not computed there, nor in \cite{dM26}, nor in item~(xi). For $\settled$ and for $n\ge n_0$ the statement is contained in the theorems on all bodies
+neighbourhood has this property is the theorem of \cite{ANRY21}; its size is not computed there, nor in \cite{dM26}, nor in item~(xi). The statement is contained in \cite{Sha26} for every $n\ge3$; for $\settled$ and for $n\ge n_0$ it is contained in the theorems on all bodies
 above. Together with (xii)\,(a) it says: a solution $K\subset\R^3$ that is not an ellipsoid satisfies $\mathcal E\subset K\subset1.285\,\mathcal E$ for some ellipsoid $\mathcal E$, but
 $\mathcal E\subset K\subset1.0012\,\mathcal E$ for none. For Problem~8 see problem N113, item~(iii).
 
@@ -600,7 +664,7 @@ surface area measure (the cone measures of $K$ and of $K^\circ$). \emph{Let $n\g
 \emph{with equality only for ellipsoids, whenever $\mathcal E\subset K\subset(1+\varepsilon_n)\mathcal E$ for some ellipsoid $\mathcal E$.} No smoothness is assumed, and $\varepsilon_n$ is not computed. \emph{Consequence: let $K$ be such a body. If $A_K$
 is constant, or if $d\nu_K=F(A_K)\,d\nu_K^\circ$ with a nondecreasing function $F\ge0$, then $K$ is an ellipsoid}; for in both cases the right-hand side of (4) is at least the left-hand side. The first case is Problem~5. If $S_K$ has a density
 $f_K$ and $F(t)=ct^q$, $q\ge0$, the second condition is the equation $f_Kh_K^{n+1}=c'A_K^q$; $q=n+1$ is Problem~8. For these two problems items (xi), (xiii) and problem N113 give more; new is the uniqueness for general $F$. If (4), with
-this case of equality, held for \emph{all} origin-symmetric convex bodies in $\R^n$, both problems would have a positive answer in $\R^n$. This is open; numerical tests in $\R^3$, also far from ellipsoids, gave no counterexample.
+this case of equality, held for \emph{all} origin-symmetric convex bodies in $\R^n$, this would be another proof of the positive answers to both problems in $\R^n$. Whether it holds is open; numerical tests in $\R^3$, also far from ellipsoids, gave no counterexample.
 
 \emph{Idea of the proof of} (b). By a linear map one removes the part of degree $2$ of $\varphi=\log\varrho_K$. For smooth perturbations of the ball the difference of the two sides of (4) is then, to second order,
 $\sum_{k\ge4}(1+m_k)\bigl(k(k+n-2)-2n\bigr)\|\varphi_k\|^2$, where $\varphi_k$ is the part of $\varphi$ of degree $k$ and $m_k\ge-\frac58$ is $n-1$ times the multiplier of the spherical Radon transform. In general the derivatives of $\varphi$ are not
@@ -608,9 +672,8 @@ close to those of the ball. The critical term is the mean of $a(u(\theta))-a(\th
 from $\theta$ to $u(\theta)$: the intermediate points have a distribution with bounded density except near the end of the arc, and there $a$ is semiconcave. (A second proof, written from the statement alone, uses the outer parallel surfaces
 of $K$ in place of the arc.)
 \end{itemize}
-\noindent\emph{Still open:} the problem itself in the dimensions $\unsettled$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$ (if the
-proposed proof (c) in Section~\ref{sec:prev} is right, also not under a product of groups $O(d_i)$ of which at most two have $d_i<3$), and that are
-outside the neighbourhood in item (xiii); no value of $n_0$ is known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1); we know $C<0.8091\,|K|$. Also open: the best factor in (2); the inequality (4) of item (xiv) for all bodies; the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
+\noindent\emph{What these results leave open:} the problem itself for $n=3$, $4$ and $14\le n<n_0$, for bodies without the symmetries in item (viii) and outside the neighbourhood in item (xiii). These dimensions are settled in \cite{Sha26} (see Section~\ref{sec:check}). So also $C=\frac34|K|$ for all solutions of (1) in $\R^3$; our item (xii) has only $C<0.8091\,|K|$.
+\emph{Still open:} the best factor in (2); the inequality (4) of item (xiv) for all bodies; the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
 inequality are left. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$, which lies between $0.75019$ and $0.80902$ (items (ix) and (xii)).
 
 \noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim (for $n\ge5$ also their Theorem~5.4); in (iv) the Radon results, $r_er_p=RZ$ and the jet count are new as far as we can tell, while the equatorial curvature formula for $n\ge5$ is in Alfonseca--Kim (Lemma~5.2) and the even-dimensional inversion formula is classical; (v)--(vii) are new as far as we can tell (the crossing lemmas are elementary and may be folklore; the planar facts about normals used in (vii) are classical); the statement of (viii) is contained in the earlier proposed proof (c) of V\'azquez \cite{Vaz26} (Section~\ref{sec:prev}), and our proof was found independently of it; the exclusions of polytopes, double cones and cylinders are known (cited above).
@@ -657,6 +720,7 @@ DOI 10.6084/m9.figshare.35184340.
 10.1007/s11856-020-2027-7; arXiv:1803.02949.
 \bibitem[BK26]{BK26} K.~Balasubramanian, S.~Kasiviswanathan, \emph{A dimension-free bound on the Poincar\'e constant of isotropic log-concave measures}, arXiv:2610.07728v3 (2026).
 \bibitem[BKL26]{BKL26} P.~Bizeul, B.~Klartag, J.~Lehec, \emph{Presenting a proof of the Kannan--Lov\'asz--Simonovits conjecture}, arXiv:2610.05474v2 (2026).
+\bibitem[BK20]{BK20} F.~Barthe, B.~Klartag, \emph{Spectral gaps, symmetries and log-concave perturbations}, Bull. Hellenic Math. Soc. \textbf{64} (2020), 1--31; arXiv:1907.01823.
 \bibitem[BP56]{BP56} H.~Busemann, C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
 \bibitem[Caf96]{Caf96} L.~A.~Caffarelli, \emph{Boundary regularity of maps with convex potentials.~II}, Ann. of Math. (2) \textbf{144} (1996), no.~3, 453--496, DOI 10.2307/2118564.
 \bibitem[CW01]{CW01} A.~Carbery, J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math. Res. Lett. \textbf{8} (2001), no.~3,
@@ -679,6 +743,7 @@ DOI 10.6084/m9.figshare.35184340.
 \bibitem[IS20]{IS20} H.~Iriyeh, M.~Shibata, \emph{Symmetric Mahler's conjecture for the volume product in the $3$-dimensional case}, Duke Math. J.
 \textbf{169} (2020), 1077--1134, DOI 10.1215/00127094-2019-0072.
 \bibitem[Kla23]{Kla23} B.~Klartag, \emph{Logarithmic bounds for isoperimetry and slices of convex sets}, Ars Inveniendi Analytica (2023), Paper No.~4; arXiv:2303.14938.
+\bibitem[KM26]{KM26} C.~Kipp, E.~Milman, \emph{A simple proof of the slicing theorem via Gaussian transport}, arXiv:2611.41211 (2026), preprint, not refereed.
 \bibitem[Koi26]{Koi26} A.~Koide, \emph{Central sections, maximal cones, and curvature rigidity}, preprint, version~1, 23~December 2026, 31~pp., DOI 10.6084/m9.figshare.35478157; not refereed.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
 Math. Soc., Providence, RI, 2005.
@@ -686,6 +751,7 @@ Math. Soc., Providence, RI, 2005.
 DOI 10.17323/1609-4514-2020-20-1-67-91; arXiv:1807.07002.
 \bibitem[KT94]{KT94} H.~K\"onig, N.~Tomczak-Jaegermann, \emph{Norms of minimal projections}, J. Funct. Anal. \textbf{119} (1994), no.~2, 253--280, DOI 10.1006/jfan.1994.1010;
 arXiv:math/9211211 (we quote the formula numbers of the arXiv version).
+\bibitem[Let26]{Let26} B.~Letwin, \emph{The KLS constant is $O(\log^{1/4}n)$}, arXiv:2607.24164 (2026), preprint, not refereed.
 \bibitem[LXY26]{LXY26} Y.-D.~Liu, G.~Xiong, K.-W.~Yang, \emph{Sharp quantitative stability for the Minkowski first inequality via a quadratic estimate for the cone-volume measure}, Adv. Math.
 \textbf{492} (2026), 110886, DOI 10.1016/j.aim.2026.110886.
 \bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry,
@@ -707,11 +773,13 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 \bibitem[Pet61]{Pet61} C.~M.~Petty, \emph{Surface area of a convex body under affine transformations}, Proc. Amer. Math. Soc. \textbf{12} (1961), 824--828, DOI
 10.1090/S0002-9939-1961-0130618-0.
 \bibitem[Pry26]{Pry26} A.~Prymak, \emph{On the seventh Busemann--Petty problem}, arXiv:2612.39407 (23~December 2026), preprint.
+\bibitem[Sha26]{Sha26} S.~Shao, \emph{Central sections, polarity, and the fifth problem of Busemann and Petty}, arXiv:2612.41854v1 (25~December 2026), 84~pp., preprint, not refereed; programs and data announced under DOI 10.5281/zenodo.25622421 (not active on 30~December 2026).
 \bibitem[Spe26]{Spe26} S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two-dimensional degeneracy},
 arXiv:2607.09412 (2026).
 \bibitem[SZ26]{SZ26} Z.~Song, X.~Zhang, \emph{An $O(1)$ bound for the KLS constant}, arXiv:2610.01447v3 (2026).
 \bibitem[V\'az26]{Vaz26} {\raggedright A.~V\'azquez, public repository, \url{https://github.com/aadrianvv/kiwi-math-slopdrop}, texts of 14~December 2026 in the folders \texttt{busemann-petty-fifth}, \texttt{busemann-petty-fifth-two-blocks} and
 \texttt{busemann-petty-second}; on the main branch \texttt{projects/busemann-petty-section-rigidity} (\texttt{FIFTH.md}, \texttt{TWO-BLOCKS.md}, \texttt{MANY-BLOCKS.md}, \texttt{SECTION-ESTIMATES.md}) (no longer public on 29~December 2026).\par}
+\bibitem[Via23]{Via23} C.~Viana, \emph{Isoperimetry and volume preserving stability in real projective spaces}, J. Differential Geom. \textbf{125} (2023), no.~1, 187--205, DOI 10.4310/jdg/1695236595.
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
 on a plane}, arXiv:2507.11850 (2025).
 \bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, arXiv:2611.17926 (2026).

@@ -247,3 +247,6 @@ consistent with m = 2 and m = 3 (and sign anti-alignment allows m = 3, 5) — si
 revolution in ℝ⁵ with R = Z = 1 and finitely many crossings is the ball.
 Coordinator's decision (2026-12-10 09:15 PT, owner directive): modest results that do not change the status of N112 (PARTIAL (stronger)); recorded unaudited, no audit
 commissioned now.
+
+## Dated note, 2026-12-30 05:37 PT
+Problem 5 of Busemann and Petty is solved in the literature for every n ≥ 3: S. Shao, arXiv:2612.41854v1 (submitted on 24 December 2026, 23:00 PT; unrefereed; computer-assisted), Theorem 1.1. Two readers of this project checked the proof independently, repaired one wrong constant (90 ≤ n ≤ 164) and, because the data of the computer tests are not public, the project proved n = 3, 4 and n ≥ 14 again with own certificates (`catalog/recheck/deep_check_N112_A.md`, `catalog/recheck/deep_check_N112_B.md`, `catalog/recheck/code_deep_check_N112_A/`). The results of this record on solutions of Problem 5 (faces, bodies of revolution; 9 and 10 December) are earlier, with other proofs, and stay valid. N112 is now listed as solved in the literature.

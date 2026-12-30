@@ -174,3 +174,6 @@ No statement in the papers on Problems 5 and 8 becomes outdated by Part 2.
 ## 2.11. Verdict (22 December 2026): VERIFIED
 
 Recorded on the sheet N112 as item (xiv) at 15:08 PT; status unchanged (partial). The sheet has complete proofs for the inequalities of Theorem E without test function and an outline for Theorem G. Not contained in a paper. The sheet N113 was not changed.
+
+## Dated note, 2026-12-30 05:37 PT
+Problem 5 of Busemann and Petty is solved in the literature for every n ≥ 3: S. Shao, arXiv:2612.41854v1 (submitted on 24 December 2026, 23:00 PT; unrefereed; computer-assisted), Theorem 1.1. Two readers of this project checked the proof independently, repaired one wrong constant (90 ≤ n ≤ 164) and, because the data of the computer tests are not public, the project proved n = 3, 4 and n ≥ 14 again with own certificates (`catalog/recheck/deep_check_N112_A.md`, `catalog/recheck/deep_check_N112_B.md`, `catalog/recheck/code_deep_check_N112_A/`). In ℝ³ every solution is an ellipsoid, so the statements of this record about solutions (curvature, the constant C, symmetries) are contained in that result; they are earlier (22 December), with other proofs. The inequalities for all convex bodies in ℝ³ are not contained in it. N112 is now listed as solved in the literature.

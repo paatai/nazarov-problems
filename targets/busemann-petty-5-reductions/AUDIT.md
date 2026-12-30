@@ -69,3 +69,6 @@ Items (ix) and (x) make no statement in `paper/busemann-petty-5` or `paper/busem
 ## Verdict (22 December 2026, 00:35 PT): VERIFIED
 
 Recorded on the sheet N112 (partial result) as items (ix) and (x). Not contained in a paper.
+
+## Dated note, 2026-12-30 05:37 PT
+Problem 5 of Busemann and Petty is solved in the literature for every n ≥ 3: S. Shao, arXiv:2612.41854v1 (submitted on 24 December 2026, 23:00 PT; unrefereed; computer-assisted), Theorem 1.1. Two readers of this project checked the proof independently, repaired one wrong constant (90 ≤ n ≤ 164) and, because the data of the computer tests are not public, the project proved n = 3, 4 and n ≥ 14 again with own certificates (`catalog/recheck/deep_check_N112_A.md`, `catalog/recheck/deep_check_N112_B.md`, `catalog/recheck/code_deep_check_N112_A/`). The statements of this record about all solutions are contained in that result; they are earlier (22 December), with other proofs. The explicit body in ℝ³ that answers a printed question is not affected. N112 is now listed as solved in the literature.
