@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+
+MAIN READY: N141 / N142, constructor A. Time: Tuesday 29 December 2026, 21:13 PT.
+
+Claims (short). For systems x_j in X* with Bessel's inequality and the dual condition (D) with constant c the coefficient problem |z_j+x_j(F)| >= a_j (all j), sum a_j^2 <= 1, is solvable with a norm bound that does not depend on the number of functionals in the following cases, for finite and countable systems: (A) the closed span Z of the x_j in X* is a UMD space (bound C beta^2 c^{-4}); (G) real scalars and Z isomorphic to a real subspace of the dual of a C*-algebra, in particular X = the self-adjoint part of any C*-algebra, for example the self-adjoint compact operators on l^2 (the 'natural open case' of the sheet of N141; z_j = 0 there); (H1) X = C(T;Y), Y a UMD space; (H2) X a real Banach lattice whose dual has cotype 2; (H3) spaces defined by an orthogonal projection of weak type (1,1), e.g. H^infty. General criterion (E, F): it suffices that some norm N between the dual norm and the l^2-norm, N <= A ||.||^{1-theta} |.|^theta, satisfies a one-sided randomized UMD inequality or has martingale cotype 2. For ALL compact symmetric convex K in the Euclidean ball of R^m: L(K) <= C d(K)^{-6} ln(em) (B), and L(K) <= C d(K)^{-4} kappa (ln(em))^{1/2} with the K-convexity constant kappa (C). N142 has a positive answer whenever Z is reflexive (D). FD-Q3, N141 and N142 remain open for general spaces.
+
+md5:
+5a9fcc44ad8df4e2a42083e38f117bbb  constructor_A.md
+c8cb6ffcd75a436cd4d81fadc55f58f6  blind_statements_A.md
