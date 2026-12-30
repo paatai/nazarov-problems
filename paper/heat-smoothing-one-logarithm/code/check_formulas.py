@@ -1,4 +1,5 @@
-# Curated by Paata Ivanisvili. Numerical test of the formulas of the paper as printed: (4.1)-(4.6), Lemma 3.1, Lemma 3.2, (5.2), Lemma 6.1 for vectors.
+# Curated by Paata Ivanisvili
+# Numerical test of the formulas of the paper as printed: (4.1)-(4.6), Lemma 3.1, Lemma 3.2, (5.2), Lemma 6.1 for vectors.
 import numpy as np
 rng=np.random.default_rng(2026); n=5; N=1<<n; idx=np.arange(N)
 lev=np.array([bin(k).count("1") for k in range(N)]); X=1-2*((idx[:,None]>>np.arange(n))&1)

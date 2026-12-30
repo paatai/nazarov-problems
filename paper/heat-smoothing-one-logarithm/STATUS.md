@@ -1,22 +1,47 @@
 Curated by Paata Ivanisvili
 
-# STATUS — paper/heat-smoothing-one-logarithm
+# STATUS: paper/heat-smoothing-one-logarithm
 
-Status: DRAFT, paper audit pending
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-- Version 1, 30 December 2026, 01:12 PT. Title: "Heat smoothing on the Hamming cube for exponents between two and four". 8 pages, 10 references, `amsart`.
-- Problem N213 (heat smoothing conjecture of Mendel and Naor, exponents p > 2), partial. Target: `targets/heat-smoothing-7`.
-- **The conjecture stays open for every p > 2.** For 2 ≤ p ≤ 4 the paper proves the rate c·d/log(ed) with an absolute constant (before: c_p·d/(log d)², Cortooms), for the heat semigroup, for the weak form and for the form E|f|^{p−2}fΔf, also with values in a Hilbert space and in Gauss space.
-- **Places for a stronger theorem.** Three helpers work on the full rate c_p d for 2 < p < 4. The title fits both versions. If it is proved, the text changes at the comment lines "PLACE" in `main.tex` (after Theorem 1.1, in Section 1.4, after Remark 8.2), in the abstract and in Theorem 1.1.
+Version 1.1, 30 December 2026, 01:49 PT. Title: "Heat smoothing on the Hamming cube for exponents between two and four". 8 pages, 11 references, `amsart`. The paper itself has no date line.
+Problem N213 (heat smoothing conjecture of Mendel and Naor, exponents p > 2), partial. **The conjecture stays open for every p > 2.** For 2 ≤ p ≤ 4 the paper proves the rate c·d/log(ed) with an absolute constant (before: c_p·d/(log d)², Cortooms), also with values in a Hilbert space and in Gauss space.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 26d4e72d5eb3bd6fe191150226564202 |
-| `main.pdf` (8 pages) | 2445d928b44bd4fcaaa3a6bfdc9e4dd5 |
+| `main.tex` | dd43052d5a4bfa0e3f787450911c5e57 |
+| `main.pdf` | 3a9be5dfd8cde3696bf87be5820d2a5f |
+| `AUDIT_paper_1.md` (`n213_AUDIT_paper_log_1.md`) | 8a74de470eef0838e295b814af5a9dc9 |
+| `AUDIT_paper_2.md` (`n213_AUDIT_paper_log_2.md`) | 64a2191bf46f3e543c654a870ff358d5 |
 
-Numerical test of the printed formulas (no proof value): `code/check_formulas.py`, output `code/check_formulas_output.txt`.
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no undefined references, no overfull or underfull boxes. No program is needed for the proofs. Numerical tests without proof value: `code/` (author; run again by the merger with the same output, up to rounding errors of the difference quotients), `code_audit1/` (audit 1).
 
-Build: three runs of `TZ=America/Los_Angeles nice -n 10 pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no overfull or underfull boxes. No program is needed for the proofs.
+## The audits
+
+Both auditors derived every step again and found all statements true as printed, with the printed constants. This includes the two parts that nobody had checked before: Theorem 1.2 in Gauss space, and the last sentence of Theorem 1.3. All fixes concern credit and wording. Merger: paper auditor 1. The merger read every changed place again in the compiled PDF; nobody else has read the merged text.
+
+| Fix | Report | Place in `main.tex` | Change in `REVISIONS.md` |
+|---|---|---|---|
+| Lemma 6.1 and two estimates in Section 6 are in the preprint of Cortooms | audit 2, 1 (the most important one; audit 1 had missed it) | Section 6 after Lemma 6.1; end of Section 1.3 | 11, 8 |
+| origin of the name "heat smoothing" | audit 1, 1; audit 2, 2 | Section 1.1 | 1 |
+| results of Eskenazis and Ivanisvili in Gauss space | audit 1, 2; audit 2, 3 | Section 1.2, reference [EI23] | 5, 13 |
+| bound for small times in the formal project of Cortooms | audit 1, 3 | Sections 1.1, 1.2 | 3, 4 |
+| relation to the theorem of Poon | audit 1, 4; audit 2, 5 | Section 1.3 | 6 |
+| condition L ≥ log(e/T₁) | audit 2, 6 | Section 1.3 | 7 |
+| where p ≤ 4 is used | audit 2, 4 | Section 3 | 9 |
+| meaning of d; reference to the definition of f_M | audit 1, 6 and 5 | Lemma 3.1; Section 7.2 | 10, 12 |
+| the two forms of the question are equivalent for fixed p | optional in both reports | Section 1.1, new reference [HSR] | 1, 15 |
+| numbers of the theorems in [HMO17] | audit 1, optional 5 | Section 1.1, reference [HMO17] | 2, 14 |
+| comment lines "PLACE" deleted | audit 1, 7; audit 2, optional 5 | – | 16 |
+
+Every necessary change of both reports is applied. **Not applied (optional items only):**
+- Audit 2, optional 1: 9/8 in place of 2 in Lemma 6.1, and then 1/42 in place of 1/75 in Theorem 1.1(c). The proof in the report is complete (the merger checked it), but it changes the constants of the main theorem after both audits, and the rate stays the same.
+- Audit 2, optional 2 (another proof for values in a Hilbert space) and 4 (P. Cattiaux, d = 1, p = 4 in Gauss space).
+- Audit 1, optional 2 (what Lemma 3.1 says on log E(P_tu)^q), 3 (the rate of Cortooms in Gauss space) and 4 (date line).
+
+**Places for a stronger theorem** (rate c_p d for 2 < p < 4, work in progress): after Theorem 1.1, end of Section 1.4, after Remark 8.2; also the abstract. The title fits both versions.
+
+# Record of version 1 (30 December 2026, 01:12 PT; draft, `main.tex` md5 26d4e72d5eb3bd6fe191150226564202)
 
 ## Sources
 
@@ -46,15 +71,6 @@ Build: three runs of `TZ=America/Los_Angeles nice -n 10 pdflatex -interaction=no
 1. The proof of Theorem 1.2 in Gauss space (Section 7.2) and the density argument for all of L^p(γ_m; H).
 2. The explanation of the method in Section 1.3: log‖P_t f‖_p^p cannot be convex in t for p > 2, because of Theorem 5 of Cortooms.
 3. Remark 8.2 (Theorem 1.2 is sharp up to its factor, by Walsh functions).
-
-## Points that a paper auditor should attack
-
-1. Section 4: the coefficients in F″−4E Y² (terms with α², α, 1), and the sign in the last step, where (4.5) is used.
-2. Lemma 3.1: the expansion of R_jk and the sum over the four points of a face.
-3. Section 5: the choice L(T) = log(e/T), the times τ and τ+T, and the constant 27.
-4. Section 6: the constants 3/4, 2, 8/3 and 1/75, and p = 2.
-5. Section 7.2: the uniformity of the central limit theorem in s, the extension of (7.1) to functions on the set of values of S, and the passage of the convexity to the limit.
-6. The comparison with Cortooms in Section 1.1 (version 2 of the preprint). His Theorem 5 is a bound for the form E|f|^{p−2}fΔf, A_p(d) ≤ 2/p+O(√(log(d+1)/d)); it bounds every rate in (1.1) with the constant 1 in front.
 
 ## Literature opened for this draft
 

@@ -24,11 +24,6 @@
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\sgn}{sgn}
 
-% ---------------------------------------------------------------------
-% PLACES FOR A STRONGER THEOREM (rate c_p d for 2 < p < 4, work in progress):
-% the title and the running title fit both versions; change the abstract,
-% Theorem 1.1, the places marked "PLACE" in Sections 1.4 and 8, STATUS.md.
-% ---------------------------------------------------------------------
 
 \begin{document}
 
@@ -51,13 +46,13 @@ We equip $\cube$ with the uniform probability measure; $\E$ is its expectation a
 \begin{equation}\label{eq:HS}
 \|P_tf\|_p\le e^{-c_pdt}\|f\|_p\qquad(t\ge0)
 \end{equation}
-and, as a weaker statement, $\|\Delta f\|_p\ge c_pd\|f\|_p$. They call this heat smoothing; the first statement implies the second by integration in $t$. For $p=2$ both are trivial, with $c_2=1$. For $1<p<2$ both are false: Heilman and Ivanisvili \cite{HI26} found counterexamples. For $p>2$ the question is open.
+and, as a formally weaker statement, $\|\Delta f\|_p\ge c_pd\|f\|_p$. The name \emph{heat smoothing} for \eqref{eq:HS} is used in \cite[Conjecture~1.1]{HMO17}. The first statement implies the second by integration in $t$; for each fixed $p$ the two statements are equivalent, with other constants \cite[Theorem~A and the paragraph after it]{HSR}. For $p=2$ both are trivial, with $c_2=1$. For $1<p<2$ both are false: Heilman and Ivanisvili \cite{HI26} found counterexamples. For $p>2$ the question is open.
 
-For $p\ge2$, Mendel and Naor included a proof, due to Meyer \cite{Mey84}, of the bound \eqref{eq:HS} with $\min\{t,t^2\}$ in place of $t$ \cite[Lemma~5.4]{MN14}. Heilman, Mossel and Oleszkiewicz \cite{HMO17} proved \eqref{eq:HS} for $d=1$, and for every $d$ for functions with values in $\{-1,0,1\}$. Bounds with other powers of $t$ and $d$ were proved by Eskenazis and Ivanisvili \cite{EI20} and by Ivanisvili and Nazarov \cite{IN22}. Recently Cortooms \cite[Theorem~1]{Cort26} proved for all $p\ge2$, all $n\ge d\ge1$ and all $d$-tails $f$, also with values in a Hilbert space, that
+For $p\ge2$, Mendel and Naor included a proof, due to Meyer \cite{Mey84}, of the bound \eqref{eq:HS} with $\min\{t,t^2\}$ in place of $t$ \cite[Lemma~5.4]{MN14}. Heilman, Mossel and Oleszkiewicz \cite[Theorems~1.2 and~1.3]{HMO17} proved \eqref{eq:HS} for $d=1$, and for every $d$ for functions with values in $\{-1,0,1\}$. Bounds with other powers of $t$ and $d$ were proved by Eskenazis and Ivanisvili \cite{EI20} and by Ivanisvili and Nazarov \cite{IN22}. Recently Cortooms \cite[Theorem~1]{Cort26} proved for all $p\ge2$, all $n\ge d\ge1$ and all $d$-tails $f$, also with values in a Hilbert space, that
 \begin{equation}\label{eq:Cort}
 \E|f|^{p-2}f\,\Delta f\ge\lambda\,\E|f|^p,\qquad\text{hence}\qquad\|P_tf\|_p\le e^{-\lambda t}\|f\|_p\ (t\ge0),\quad\|\Delta f\|_p\ge\lambda\|f\|_p ,
 \end{equation}
-with $\lambda=\frac{p-1}{256\,p^2}\,\frac d{(1+\lfloor\log_2d\rfloor)^2}$. He also showed that for fixed $p$ no rate larger than $(\frac2p+o(1))d$ is possible as $d\to\infty$ \cite[Theorem~5]{Cort26}.
+with $\lambda=\frac{p-1}{256\,p^2}\,\frac d{(1+\lfloor\log_2d\rfloor)^2}$. He also showed that for fixed $p$ no rate larger than $(\frac2p+o(1))d$ is possible as $d\to\infty$ \cite[Theorem~5]{Cort26}. The formal proofs that accompany \cite{Cort26} (see Section~8 there) contain, for real functions and $0<t\le1$, also a bound for $\|P_tf\|_p$ in which $1+\log_2\frac1t$ takes the place of $1+\lfloor\log_2d\rfloor$, with a smaller constant.
 
 \subsection{Results}
 We write $\log$ for the natural logarithm.
@@ -70,9 +65,8 @@ Let $2\le p\le4$, let $n\ge d\ge1$, and let $f$ be a $d$-tail on $\cube$. Then:
 \item[(c)] $\E|f|^{p-2}f\,\Delta f\ge\frac1{75}\,\frac d{\log(ed)}\,\E|f|^p$. Hence $\|P_tf\|_p\le\exp\bigl(-\frac{dt}{75\log(ed)}\bigr)\|f\|_p$ for all $t\ge0$.
 \end{itemize}
 \end{theorem}
-% PLACE: a stronger theorem for 2 < p < 4 (rate c_p d) would replace Theorem 1.1 or follow it here.
 
-The constants are absolute; we made no attempt to find good ones. For $2<p\le4$ this improves the rate of \eqref{eq:Cort} by one factor $\log d$. For $t\ge d^{-\eps}$ the rate in (a) is at least $\frac d{27(1+\eps\log d)}$. For $p>4$ our method gives nothing new; the best rate is still that of \eqref{eq:Cort}.
+The constants are absolute; we made no attempt to find good ones. For $2<p\le4$ part (c) improves the rate of \eqref{eq:Cort} by one factor $\log d$, and part (a) improves the bound for small times mentioned after \eqref{eq:Cort} by one factor $\log(e/t)$. For $t\ge d^{-\eps}$ the rate in (a) is at least $\frac d{27(1+\eps\log d)}$. For $p>4$ our method gives nothing new; the best rate is still that of \eqref{eq:Cort}.
 
 The proof is based on a function of two times. Let $1<q\le2$, let $f\colon\cube\to\R$, $f\ne0$, and put
 \begin{equation}\label{eq:B}
@@ -102,20 +96,19 @@ Theorems~\ref{thm:main} and~\ref{thm:C} hold with the same constants
 In Gauss space, the bounds for $\|e^{-tN}f\|_p$ in (a) and (c) of Theorem~\ref{thm:main} hold for all $f\in L^p(\gamma_m;H)$ whose Hermite components of degree less than $d$ vanish.
 \end{theorem}
 
-In Gauss space, for $2<p\le4$, Theorem~\ref{thm:ext} gives the Gaussian form of the conjecture with the additional factor $\log(ed)$ in all dimensions. For $p=4$ and Hermite degrees in certain finite windows, explicit rates close to $d$ are known in all dimensions \cite{HSL4}.
+In Gauss space, for $2<p\le4$, Theorem~\ref{thm:ext} gives the Gaussian form of the conjecture with the additional factor $\log(ed)$ in all dimensions. For polynomials of one variable the lower bound for $N$ is known without this factor: Eskenazis and Ivanisvili proved $\|Nf\|_p\ge c_pd\,\|f\|_p$ for all $1<p<\infty$ and all $d$-tails $f$ on $\R$ \cite[Corollary~2]{EI23}, and with $c_p=1$ for analytic polynomials on $\C^m$ in all dimensions \cite[Theorem~3]{EI23}. For $p=4$ and Hermite degrees in certain finite windows, explicit rates close to $d$ are known in all dimensions \cite{HSL4}.
 
 \subsection{The method}
-Let $p=2q$. For $q=1$ the function $B(t,0)=\|P_tf\|_2^2$ is log-convex in $t$. So its logarithmic derivative increases to its limit, which is at most $-2d$ for a $d$-tail; this gives the rate $d$. This is the simplest case of the monotonicity of the parabolic frequency function of Poon \cite{Poon96}. For $q>1$, $\log\|P_tf\|_{2q}^{2q}$ is not convex in $t$ in general: otherwise \eqref{eq:HS} would hold with $c_p=1$, in contradiction to \cite[Theorem~5]{Cort26}. We average the square $(P_tf)^2$ with $P_T$ before we take the power $q$. Then Lemma~\ref{lem:taylor} and Lemma~\ref{lem:four} show that on the line $T=T_1+Lt$
+Let $p=2q$. For $q=1$ the function $B(t,0)=\|P_tf\|_2^2$ is log-convex in $t$. So its logarithmic derivative increases to its limit, which is at most $-2d$ for a $d$-tail; this gives the rate $d$. In Gauss space this log-convexity is, after a change of variables, the monotonicity of the parabolic frequency function of Poon \cite{Poon96} for the heat equation on $\R^m$. For $q>1$, $\log\|P_tf\|_{2q}^{2q}$ is not convex in $t$ in general: otherwise \eqref{eq:HS} would hold with $c_p=1$, in contradiction to \cite[Theorem~5]{Cort26}. We average the square $(P_tf)^2$ with $P_T$ before we take the power $q$. Then Lemma~\ref{lem:taylor} and Lemma~\ref{lem:four} show that on the line $T=T_1+Lt$
 \[
 \frac{d^2}{dt^2}\log B\ \ge\ \frac2{e^{2T}-1}\,\frac d{dt}\log B .
 \]
-The factor $2/(e^{2T}-1)$ comes from the kernel of $P_T$, and its integral along the line is at most $\frac1L\log\frac1{1-e^{-2T_1}}$. So the loss is bounded if $L\ge\log\frac1{T_1}$. But on a line with a large slope $T$ grows $L$ times faster than $t$, and the decay in $t$ which we obtain in the end is $d/L$. With $L\approx\log(1/T)$ one logarithm is lost.
+The factor $2/(e^{2T}-1)$ comes from the kernel of $P_T$, and its integral along the line is at most $\frac1L\log\frac1{1-e^{-2T_1}}$. So for $0<T_1\le1$ the loss is bounded if $L\ge\log\frac e{T_1}$. But on a line with a large slope $T$ grows $L$ times faster than $t$, and the decay in $t$ which we obtain in the end is $d/L$. With $L\approx\log(1/T)$ one logarithm is lost.
 
-The proof of \eqref{eq:Cort} by Cortooms is different. It tests $P_tf$ with powers of polynomials of low degree and uses random restrictions, hypercontractivity and an inequality for repeated random deletion of coordinates.
+The proof of \eqref{eq:Cort} by Cortooms is different. It tests $P_tf$ with powers of polynomials of low degree and uses random restrictions, hypercontractivity and an inequality for repeated random deletion of coordinates. Only the passage from a bound for $\|P_sf\|_p$ at one small time $s$ to part~(c) of Theorem~\ref{thm:main} follows his argument; see Section~\ref{sec:c}.
 
 \subsection{What remains open}
 The question \eqref{eq:HS} is open for every $p>2$. For $2<p\le4$ the factor $\log(ed)$ in Theorem~\ref{thm:main}(c) remains to be removed. We do not know whether it is necessary, and we have no example in which it occurs. For $p>4$ our method fails at one point: the inequality of Lemma~\ref{lem:four} is false for $\beta>1$, see Remark~\ref{rem:p4}.
-% PLACE: if the rate c_p d is proved for 2 < p < 4, state it here and in Theorem 1.1, and say what is left (p = 4, p > 4).
 
 \subsection{Notation}
 For $x\in\cube$ let $x^j$ be the point $x$ with the $j$-th sign changed. For a function $u$ on $\cube$ we write $u_j(x)=u(x^j)$ and
@@ -140,7 +133,7 @@ Sum over $j$ and use $\partial_j\partial_ju=0$. \eqref{eq:Dir} follows from $\De
 
 \section{Two inequalities}\label{sec:two}
 
-The first inequality concerns positive functions. It is the only place where $p\le4$ is used.
+The first inequality concerns positive functions. It is the only place where $p\le4$ is essential; in Lemma~\ref{lem:two} this condition only gives the constant $\frac34$.
 
 \begin{lemma}\label{lem:four}
 Let $0<\beta\le1$ and let $u>0$ be a function on $\cube$. Then
@@ -165,7 +158,7 @@ The first term changes its sign if $x$ is replaced by $x^j$, so its mean is $0$.
 \[
 S=(1-\beta)\bigl(u_ju_k^\beta+u_j^\beta u_k\bigr)+2\beta u^{\beta-1}u_ju_k-2u^{1-\beta}(u_ju_k)^\beta .
 \]
-We compute the sum of $S$ over the four points $x$, $x^j$, $x^k$ and $(x^j)^k$, at which $u$ has the values $a$, $b$, $c$ and $d$ (new meaning of $a$, $b$). At the points with the values $a$ and $d$ the two neighbours have the values $b$ and $c$, and at the points with the values $b$ and $c$ they have the values $a$ and $d$. Let $\lambda=bc/(ad)$. Then $bc\,a^{\beta-1}=\lambda a^\beta d$ and $(bc)^\beta a^{1-\beta}=\lambda^\beta ad^\beta$, and similarly for the other points. So the sum of $S$ over the four points is
+We compute the sum of $S$ over the four points $x$, $x^j$, $x^k$ and $(x^j)^k$, at which $u$ has the values $a$, $b$, $c$ and $d$ (new meaning of $a$, $b$ and $d$). At the points with the values $a$ and $d$ the two neighbours have the values $b$ and $c$, and at the points with the values $b$ and $c$ they have the values $a$ and $d$. Let $\lambda=bc/(ad)$. Then $bc\,a^{\beta-1}=\lambda a^\beta d$ and $(bc)^\beta a^{1-\beta}=\lambda^\beta ad^\beta$, and similarly for the other points. So the sum of $S$ over the four points is
 \[
 2\bigl(ad^\beta+a^\beta d\bigr)\bigl(1-\beta+\beta\lambda-\lambda^\beta\bigr)+2\bigl(bc^\beta+b^\beta c\bigr)\bigl(1-\beta+\beta\lambda^{-1}-\lambda^{-\beta}\bigr).
 \]
@@ -301,7 +294,7 @@ Let $a>b$. By the Cauchy--Schwarz inequality
 and $\frac{p^2}{4(p-1)}\le\frac43$, because $(p-4)(3p-4)\le0$. For the right inequality we may assume, by homogeneity and because both sides do not change under $(a,b)\mapsto(b,a)$ and $(a,b)\mapsto(-a,-b)$, that $a=1$ and $b=\pm v$ with $0\le v\le1$. For $b=v$ the middle term is $1+v^p-v-v^{p-1}\le1+v^p-2v^{p/2}=(1-v^{p/2})^2$. For $b=-v$ it is $1+v^p+v+v^{p-1}$, and $(1-v)(1-v^{p-1})\ge0$ gives $v+v^{p-1}\le1+v^p$. So it is at most $2(1+v^p)\le2(1+v^{p/2})^2$.
 \end{proof}
 
-The left inequality in \eqref{eq:two} is well known and is often called the Stroock--Varopoulos inequality; the proof gives it with the constant $4(p-1)/p^2$ in place of $\frac34$, which is best possible because of the points $a$ near $b\ne0$.
+Both inequalities in \eqref{eq:two}, the left one with the constant $4(p-1)/p^2$ in place of $\frac34$, and their proofs are in \cite[Section~4, (7)]{Cort26}. The left inequality is well known and is often called the Stroock--Varopoulos inequality; the constant $4(p-1)/p^2$ is best possible because of the points $a$ near $b\ne0$. Also the two displayed estimates before \eqref{eq:short} in the following proof are those of \cite[Section~4, (8), and Section~5]{Cort26}; there they are combined with other bounds for $P_sf$.
 
 \begin{proof}[Proof of Theorem \ref{thm:main}\textup{(c)}]
 Let $f$ be a $d$-tail, $A=\E\varphi(f)\Delta f$, and $s>0$. The kernel $K_s(x,y)$ of $P_s$ is symmetric, $K_s\ge0$ and $\sum_yK_s(x,y)=1$. By the right inequality in \eqref{eq:two},
@@ -356,7 +349,7 @@ if $G$ is continuous, the functions $G_M$ are defined on the set of the possible
 
 \emph{Theorem~\ref{thm:main}.} By \eqref{eq:clt}, $\|f_{M}\|_p\to\|f\|_p$, $\|P_tf_{M}\|_p\to\|e^{-tN}f\|_p$, $\|\Delta f_{M}\|_p\to\|Nf\|_p$ and $\E\langle\varphi(f_{M}),\Delta f_{M}\rangle\to\E\langle\varphi(f),Nf\rangle$. So the statements for the $d$-tails $f_{M}$ pass to the limit. Let now $f\in L^p(\gamma_m;H)$, and suppose that its Hermite components of degree less than $d$ vanish. Polynomials are dense in $L^p(\gamma_m;H)$, and for each $k$ the projection $\pi_kh=\sum_{|\alpha|=k}\frac1{\alpha!}\,\E[hH_\alpha]\,H_\alpha$ to the degree $k$ is bounded on $L^p$, because $|\E[hH_\alpha]|\le\|h\|_p\|H_\alpha\|_{p'}$. So $f$ is the limit in $L^p$ of polynomials without terms of degree less than $d$. Since $e^{-tN}$ is a contraction in $L^p$, the bounds for $\|e^{-tN}f\|_p$ in (a) and (c) hold for $f$.
 
-\emph{Theorem~\ref{thm:C}.} Let $f\ne0$ be a polynomial, let $B$ be the function \eqref{eq:B} for $f$ in Gauss space, that is $B(t,T)=\E\bigl(e^{-TN}(|e^{-tN}f|^2)\bigr)^q$, and let $B_M$ be the function \eqref{eq:B} for $f_M$ on $\{-1,1\}^{mM}$. We claim that $B_M(t,T)\to B(t,T)$ for all $t\ge0$ and $T>0$. Let $v=e^{-tN}f$, and write $P_tf_M=V_M(S)$, where the polynomials $V_M$ converge to $v$ by the last paragraph. The value of $P_T(|P_tf_M|^2)$ at the point $\eps$ is the conditional expectation of $|V_M(S')|^2$ given $\eps$, where $S'$ is formed with the signs $\eps_{i,l}\zeta_{i,l}$ and the $\zeta_{i,l}$ are independent of $\eps$ and of each other, with $\mathbb P(\zeta_{i,l}=1)=\frac{1+\rho}2$, $\rho=e^{-T}$. Given $\eps$, the law of $S'$ depends only on $S$. If $S=s$, then $S'$ has the mean $\rho s$, and its coordinates are independent sums of $M$ independent terms bounded by $M^{-1/2}$ with total variance $1-\rho^2$. So by the central limit theorem $S'$ converges in law to $\rho s+\sqrt{1-\rho^2}\,Z$, uniformly for $s$ in bounded sets, and the moments of $S'$ given $S=s$ are bounded by $C(1+|s|)^r$. Hence $P_T(|P_tf_M|^2)=W_M(S)$, where $W_M$ converges to $W(s)=\E|v(\rho s+\sqrt{1-\rho^2}\,Z)|^2=e^{-TN}(|v|^2)(s)$ uniformly on bounded sets and is bounded by $C(1+|s|)^r$. By \eqref{eq:clt}, $B_M(t,T)=\E W_M(S)^q\to\E W(Z)^q=B(t,T)$.
+\emph{Theorem~\ref{thm:C}.} Let $f\ne0$ be a polynomial, let $B$ be the function \eqref{eq:B} for $f$ in Gauss space, that is $B(t,T)=\E\bigl(e^{-TN}(|e^{-tN}f|^2)\bigr)^q$, and let $B_M$ be the function \eqref{eq:B} for $f_M$ on $\{-1,1\}^{mM}$. We claim that $B_M(t,T)\to B(t,T)$ for all $t\ge0$ and $T>0$. Let $v=e^{-tN}f$, and write $P_tf_M=V_M(S)$, where the polynomials $V_M$ converge to $v$, because $P_tf_M=(e^{-tN}f)_M$. The value of $P_T(|P_tf_M|^2)$ at the point $\eps$ is the conditional expectation of $|V_M(S')|^2$ given $\eps$, where $S'$ is formed with the signs $\eps_{i,l}\zeta_{i,l}$ and the $\zeta_{i,l}$ are independent of $\eps$ and of each other, with $\mathbb P(\zeta_{i,l}=1)=\frac{1+\rho}2$, $\rho=e^{-T}$. Given $\eps$, the law of $S'$ depends only on $S$. If $S=s$, then $S'$ has the mean $\rho s$, and its coordinates are independent sums of $M$ independent terms bounded by $M^{-1/2}$ with total variance $1-\rho^2$. So by the central limit theorem $S'$ converges in law to $\rho s+\sqrt{1-\rho^2}\,Z$, uniformly for $s$ in bounded sets, and the moments of $S'$ given $S=s$ are bounded by $C(1+|s|)^r$. Hence $P_T(|P_tf_M|^2)=W_M(S)$, where $W_M$ converges to $W(s)=\E|v(\rho s+\sqrt{1-\rho^2}\,Z)|^2=e^{-TN}(|v|^2)(s)$ uniformly on bounded sets and is bounded by $C(1+|s|)^r$. By \eqref{eq:clt}, $B_M(t,T)=\E W_M(S)^q\to\E W(Z)^q=B(t,T)$.
 
 Let now $L$, $T_1$, $t_1$ and $T(t)$ be as in Theorem~\ref{thm:C}, and let
 \[
@@ -373,7 +366,6 @@ For $q>2$, that is $p>4$, we have $\beta>1$, and Lemma~\ref{lem:four} is false: 
 \begin{remark}
 The factor $\log(e/t)$ in Theorem~\ref{thm:main}(a) comes only from the term $g/\sigma$ in Lemma~\ref{lem:taylor}, that is, from the kernel of $P_T$ for small $T$. If $f=w_S$ with $|S|=d$, then $u$, $g$ and $k$ are constant and $\cQ(t)=d$ for all $t$; so Theorem~\ref{thm:C} is sharp up to the factor $(1-e^{-2T_1})^{-1/L}$.
 \end{remark}
-% PLACE: remarks on a stronger theorem (rate c_p d for 2 < p < 4), if it is proved.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -384,13 +376,15 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[EI20]{EI20} A.~Eskenazis, P.~Ivanisvili, \emph{Polynomial inequalities on the Hamming cube}, Probab.\ Theory Related Fields \textbf{178} (2020), no.~1--2, 235--287; arXiv:1902.02406.
 
-\bibitem[EI23]{EI23} A.~Eskenazis, P.~Ivanisvili, \emph{Sharp growth of the Ornstein--Uhlenbeck operator on Gaussian tail spaces}, Israel J.\ Math.\ \textbf{253} (2023), no.~1, 469--485; arXiv:2011.01359 (section number of the arXiv version).
+\bibitem[EI23]{EI23} A.~Eskenazis, P.~Ivanisvili, \emph{Sharp growth of the Ornstein--Uhlenbeck operator on Gaussian tail spaces}, Israel J.\ Math.\ \textbf{253} (2023), no.~1, 469--485; arXiv:2011.01359 (numbers of the arXiv version).
 
 \bibitem[HI26]{HI26} S.~Heilman, P.~Ivanisvili, \emph{A counterexample to Mendel--Naor heat smoothing for $1<p<2$}, unrefereed preprint, 22~December 2026, arXiv:2612.36345. See also S.~Heilman, P.~Ivanisvili, \emph{Markov--Bernstein inequalities and heat smoothing below $L^2$}, unrefereed preprint, 18~November 2026, available on the web page of the second author.
 
-\bibitem[HMO17]{HMO17} S.~Heilman, E.~Mossel, K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{369} (2017), no.~7, 4843--4863; arXiv:1406.7855.
+\bibitem[HMO17]{HMO17} S.~Heilman, E.~Mossel, K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{369} (2017), no.~7, 4843--4863; arXiv:1406.7855 (numbers of the arXiv version).
 
 \bibitem[HSL4]{HSL4} Curated by Paata Ivanisvili, \emph{Heat smoothing in Gauss space: a criterion in $L^4$ and a comparison with one variable}, companion preprint, 2026.
+
+\bibitem[HSR]{HSR} Curated by Paata Ivanisvili, \emph{The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra}, companion preprint, version~2.1, 2026.
 
 \bibitem[IN22]{IN22} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359.
 
