@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+(1) t=0.1 integral -5.67e-17, integral of the modulus 2.19e+00, ratio -2.6e-17
+(1) t=0.3 integral -7.57e-17, integral of the modulus 6.84e+00, ratio -1.1e-17
+(1) t=0.6 integral -3.03e-16, integral of the modulus 1.49e+01, ratio -2.0e-17
+(1') a field that does not satisfy (F4): ratio 1.6e-02
+(2) smallest value of integrand/(g psi''): 0.5163 (claimed at least 0.5)
+(3) Laplace p = -3.70000, -|Dw|^2 = -3.70000
