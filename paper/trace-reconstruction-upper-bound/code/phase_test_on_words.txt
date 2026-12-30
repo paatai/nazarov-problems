@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+cases 847 ; no pair found: 0 ; no witness found: 0 ; violations of the explicit form of Lemma 4.1: 0
+observed cost log(1/eps)/E: median -0.68, 99% quantile 2.35, maximum for E > 3: 2.18 at (x, y, k, s_1, omega/s_1, E, L) = ('00110', '01100', 2, 0.1696, -0.88, 3.34, 60)

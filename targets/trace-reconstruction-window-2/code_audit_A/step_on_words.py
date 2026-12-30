@@ -1,0 +1,66 @@
+# Curated by Paata Ivanisvili
+# N203, hostile audit A. Lemmas 5.2-5.4 as a whole on REAL pairs of words (n <= 10), without any "E large" assumption.
+# Normalisation: E := (int Lambda dmu + log 2)/1.002, so that int (g+q) dmu <= 1.002 holds exactly as in (5.1). Then the proofs give
+#   (a) pairs t-t' = y with g(t)+g(t') <= R = 2G/0.715 for all |y| <= 2.12 s_1;   (b) a witness lambda in [-2.12 s_1, 2.12 s_1];
+#   (c) eps := max |Delta[Pi]| over the balanced products used in the chain satisfies
+#          eps >= e^{-5.79 E} min(1/16, 2/(160 J + 8))          (explicit form of Lemma 5.4; the three ways to fail in (a), (b), (d) of its proof)
+# Pairs with |B_x| = |B_y| at all frequencies (y = reversal of x, wide window) are included: there the squared moduli |A(t)|^2 do not see the difference.
+import itertools, math
+import numpy as np
+rng = np.random.default_rng(29)
+Tp, rho, cp = 5.79, 2.12, 0.7150
+M = 2**13; tt = (np.arange(M) + .5) / M * 2 * np.pi - np.pi
+
+def coeffs(word, k, z, d, sg):
+    n = len(word); f = np.zeros(n + 1, complex)
+    for q in itertools.combinations(range(1, n + 1), k):
+        if all(word[i - 1] for i in q): f[q[-1]] += np.prod([z[h]**(q[h + 1] - q[h]) for h in range(k - 1)])
+    return f[1:] * np.exp(-(np.arange(1, n + 1) - d)**2 / (2 * sg**2)), np.arange(1, n + 1) - d
+def ev(c, l, t): return np.exp(1j * np.multiply.outer(t, l)) @ c
+
+stat = dict(cases=0, nopair=0, nowit=0, fail=0); hi = -9; hi_info = None; hist = []
+def test(x, y, k, z, sg, s1, om, beta):
+    global hi, hi_info
+    n = len(x); d = next(i for i in range(n) if x[i] != y[i]) + 1
+    cx, l = coeffs(x, k, z, d, sg); cy, _ = coeffs(y, k, z, d, sg)
+    U = max(1.0, np.abs(cx).sum(), np.abs(cy).sum())
+    gq = lambda t: (lambda X, Y: (X, Y, np.maximum(abs(X), abs(Y)), abs(Y - X)))(ev(cx, l, t), ev(cy, l, t))
+    X, Y, m, D = gq(tt)
+    if D.max() < 1e-9 or m.max() < 1e-9: return
+    r = math.exp(-s1); pk = (1 - r * r) / (1 + r * r - 2 * r * np.cos(tt - om)) / M
+    E = ((np.log(U / np.maximum(D, 1e-300)) * pk).sum() + math.log(2)) / 1.002
+    g = lambda m: np.minimum(50, np.log(U / np.maximum(m, 1e-300)) / E); q = lambda m, D: np.minimum(50, np.log(2 * m / np.maximum(D, 1e-300)) / E)
+    G = (g(m) * pk).sum(); R = 2 * G / cp * (1 + 1e-6); stat['cases'] += 1
+    lam = np.linspace(-rho * s1, rho * s1, 801); X, Y, m, D = gq(lam); gl, ql = g(m), q(m, D)
+    marg = np.where(2 * gl <= Tp, Tp - R - np.maximum(gl, R) - ql, -9); i = int(marg.argmax())
+    if marg[i] < 0: stat['nowit'] += 1; return
+    la = lam[i]; b = beta * s1; J = max(1, math.ceil(abs(la) / b - 1e-12))
+    A = lambda t: (complex(ev(cx, l, np.array([t]))[0]), complex(ev(cy, l, np.array([t]))[0]))
+    ax, ay = A(la)
+    if J == 1: prods = [abs(ay - ax)]
+    else:
+        prods = [abs(abs(ay)**2 - abs(ax)**2)]; prev = None
+        L = min(math.pi, 2600 * s1)
+        for j in range(1, J):
+            yj = la * j / J; t = tt[np.abs(tt) <= L]; tp = t - yj
+            s = g(gq(t)[2]) + g(gq(tp)[2]); e = int(s.argmin())
+            if s[e] > R: stat['nopair'] += 1; return
+            (a1, a2), (b1, b2) = A(t[e]), A(tp[e]); cur = (a1 * np.conj(b1), a2 * np.conj(b2))
+            prods += [abs(abs(a2)**2 - abs(a1)**2), abs(abs(b2)**2 - abs(b1)**2)]
+            prods.append(abs(cur[1] - cur[0]) if prev is None else abs(cur[1] * np.conj(prev[1]) - cur[0] * np.conj(prev[0]))); prev = cur
+        prods.append(abs(ay * np.conj(prev[1]) - ax * np.conj(prev[0])))
+    eps = max(prods); bound = -Tp * E + math.log(min(1 / 16, 2 / (160 * J + 8)))
+    if math.log(max(eps, 1e-300)) < bound: stat['fail'] += 1
+    cost = -math.log(max(eps, 1e-300)) / E; hist.append(cost)
+    if E > 3 and cost > hi: hi = cost; hi_info = ("".join(map(str, x)), "".join(map(str, y)), k, round(s1, 4), round(om / s1, 2), round(E, 2), J)
+
+for trial in range(9000):
+    n = int(rng.integers(3, 11)); k = 1 if trial % 3 else 2; x = list(map(int, rng.integers(0, 2, n)))
+    if trial % 2: y = x[::-1]; sg = 1e6
+    else: y = list(map(int, rng.integers(0, 2, n))); sg = 10**rng.uniform(0.3, 2)
+    if x == y or sum(x) < 1 or sum(y) < 1: continue
+    z = [np.exp(-10**rng.uniform(-1.5, .3) + 1j * rng.uniform(-1, 1))] * (k - 1); s1 = 10**rng.uniform(-2.8, 0.3)
+    test(x, y, k, z, sg, s1, rng.uniform(-2.0023, 2.0023) * s1, 10**rng.uniform(-1.5, -.3))
+h = np.array(hist)
+print("cases %d ; no pair found: %d ; no witness found: %d ; violations of the explicit form of Lemma 5.4: %d" % (stat['cases'], stat['nopair'], stat['nowit'], stat['fail']))
+print("observed cost log(1/eps)/E: median %.2f, 99%% quantile %.2f, maximum for E > 3: %.2f at (x, y, k, s_1, w/s_1, E, J) = %s" % (np.median(h), np.quantile(h, .99), hi, hi_info))

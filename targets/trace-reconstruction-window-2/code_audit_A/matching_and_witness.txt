@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+(1) matching: chains v + j r, |j| <= J; edge weights by alternating tails
+  r=0.30: min edge 1.11e-09, min residual at the centre 7.41e-08, 2*mass 0.999911, c(r) 0.999964, 1-int R 0.999964
+  r=1.00: min edge 9.95e-11, min residual at the centre 3.37e-05, 2*mass 0.944997, c(r) 0.945013, 1-int R 0.945013
+  r=2.00: min edge 2.49e-11, min residual at the centre 7.18e-05, 2*mass 0.739028, c(r) 0.739036, 1-int R 0.739036
+  r=2.12: min edge 2.21e-11, min residual at the centre 7.22e-05, 2*mass 0.715530, c(r) 0.715537, 1-int R 0.715537
+(2) dual certificate: h(v) = 1 if cos(pi v/r) ... : sup of pair mass under the marginal constraint
+  r=1.00: dual value 0.472427  vs c(r)/2 = 0.472506
+  r=2.00: dual value 0.369478  vs c(r)/2 = 0.369518
+  r=2.12: dual value 0.357731  vs c(r)/2 = 0.357769
+(3) Lemma 5.3 by linear programming (g-levels on a grid, exact masses of cells)
+  centre 0.0000: cheapest total without witness at T'=5.79: 1.03496 (needed > 1.002), at R = 2.895
+  centre 1.0000: cheapest total without witness at T'=5.79: 1.03496 (needed > 1.002), at R = 2.895
+  centre 1.5000: cheapest total without witness at T'=5.79: 1.03496 (needed > 1.002), at R = 2.895
+  centre 2.0000: cheapest total without witness at T'=5.79: 1.01278 (needed > 1.002), at R = 2.598
+  centre 2.0023: cheapest total without witness at T'=5.79: 1.01236 (needed > 1.002), at R = 2.591
+  threshold for T' at centre 2.0023: 5.7307
+
+real	0m52.069s
+user	0m42.420s
+sys	0m9.094s

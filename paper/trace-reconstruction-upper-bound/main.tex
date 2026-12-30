@@ -1,0 +1,643 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An improved upper bound for worst-case trace reconstruction},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\qs}{q_*}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\sgn}{sgn}
+
+\begin{document}
+
+\title[An upper bound for trace reconstruction]{An improved upper bound\\ for worst-case trace reconstruction}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 62C20, 68W32; Secondary 30C80, 60C05, 94A40}
+\keywords{trace reconstruction, deletion channel, sample complexity, generating functions, Fourier sums, contour integrals}
+
+\begin{abstract}
+A trace of a word $x\in\{0,1\}^n$ is obtained by deleting each letter independently with probability $q$. Let $T(n)$ be the least number of independent traces from which every word of length $n$ can be recovered with probability at least $\frac23$. We prove that $\log T(n)\le C(\log n)^{2.55}$ for every fixed $q\in(0,1)$, with a constant $C=C(q)$. More precisely, $\log T(n)\le C(1-q)^{-1}(\log n)\,\cX^{1.55}$ with $\cX=1+\frac{\log n}{1+\log(1/q)}$ and an absolute constant $C$. Any two different words of length $n$ are separated by the mean of a product of at most $C\cX^2$ letters of the trace at fixed places. The proof is an induction over length scales. One step replaces a statistic of $k$ letters of the word by a statistic of at most $4k$ letters and about squares the length scale. There are two main points. One step multiplies the logarithm of the accuracy by less than $6$, and the passage from the word to its traces does not cost a power of $n$ for each letter. The best known lower bound for $\log T(n)$ is of the order $(\log n)\log\log n$, so the order of growth remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $0\le q<1$ and $p=1-q$. A \emph{trace} of a word $x=x_1\dots x_n\in\{0,1\}^n$ is the random word that arises if each letter of $x$ is deleted with probability $q$, independently of the others, and the remaining letters are written down in their order. In trace reconstruction the word $x$ is unknown, and one has $T$ independent traces of it. An estimator $\widehat X$ is a function of these traces. Nazarov and Peres \cite[Section~1]{NP17} state the main question as follows.
+\begin{quote}
+Given $\delta>0$, how many samples are needed so that there is a choice of $\widehat X$ that satisfies $\P_x[\widehat X=x]\ge1-\delta$ for every $x\in\{0,1\}^n$?
+\end{quote}
+Here $\P_x$ is the law of the traces if the original word is $x$. Let $T(n,q,\delta)$ be this number; the estimator may be randomized. For fixed $q\in(0,1)$ and fixed $\delta<\frac12$ the best bounds known to us before this work are
+\begin{equation}\label{eq:known}
+c\,(\log n)\log\log n\le\log T(n,q,\delta)\le C(\log n)^3\qquad\text{for large }n ,
+\end{equation}
+where $c,C>0$ depend on $q$ and $\delta$. The lower bound is \cite[Theorem~1.1]{QLB}. The upper bound follows from the proof in \cite{UB2}; see Section~\ref{ss:sources}. The first bound of the form $\exp((\log n)^C)$ is due to Burudgunte, Valiant and Wang \cite{BVW}. These texts are recent, and they are not refereed. The best refereed bounds are $\widetilde\Omega(n^{3/2})\le T(n,q,\delta)\le\exp(\widetilde O(n^{1/5}))$, both due to Chase \cite{Cha21a,Cha21b}. The upper bound $\exp(O(n^{1/3}))$, which uses only the means of single letters of the trace, was proved in \cite{NP17} and independently by De, O'Donnell and Servedio \cite{DOS19}.
+
+\subsection{Results}
+Let
+\begin{equation}\label{eq:X}
+\cX=\cX(n,q)=1+\frac{\log n}{1+\log(1/q)}\quad(0<q<1),\qquad\cX(n,0)=1 .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that for all $n\ge2$ and $0\le q<1$
+\[
+\log T(n,q,\tfrac13)\le C(1-q)^{-1}(\log n)\,\cX(n,q)^{1.55}.
+\]
+Consequently, for all $q,\delta\in(0,1)$ there is a constant $C_{q,\delta}$ with $\log T(n,q,\delta)\le C_{q,\delta}(\log n)^{2.55}$ for all $n\ge3$.
+\end{theorem}
+
+If $q\le n^{-\kappa}$ with a fixed $\kappa>0$, then $\cX\le1+\frac1\kappa$, and polynomially many traces are enough. This was known \cite{UB1,UB2}.
+
+For a set $I=\{\ell_1<\dots<\ell_k\}\subseteq\{1,\dots,n\}$ let $T_I$ be the product of the letters of the trace at the places $\ell_1,\dots,\ell_k$, and let $T_I=0$ if the trace has fewer than $\ell_k$ letters. Let $\E_xT_I$ be its mean if the original word is $x$.
+
+\begin{theorem}\label{thm:pairs}
+There is an absolute constant $C$ such that for all $n\ge2$, all $0<q<1$ and all $x\ne y$ in $\{0,1\}^n$ there is a nonempty set $I\subseteq\{1,\dots,n\}$ with at most $C\cX^2$ elements and
+\[
+|\E_xT_I-\E_yT_I|>\exp\bigl(-C(1-q)^{-1}(\log n)\,\cX^{1.55}\bigr).
+\]
+\end{theorem}
+
+So for fixed $q$ at most $C_q(\log n)^2$ letters of the trace, at suitable fixed places, tell $x$ from $y$ with the accuracy $\exp(-C_q(\log n)^{2.55})$. Many fewer letters are not enough: for fixed $q$ and large $n$ there are two words that cannot be separated by more than $\exp(-n^{1/(7k)})$ by any function of $k$ letters with values in $[-1,1]$, if $k\le\log n/(100\log\log n)$ \cite[Theorem~1]{FL}. The exponent $2.55$ is not optimal for the method; see Section~\ref{sec:remarks}.
+
+\subsection{Sources, and what is new}\label{ss:sources}
+The proof combines two manuscripts of October 2026, \cite{UB1} and \cite{UB2}. They have no named human authors, and they are not refereed. Therefore we prove everything that we use from them, and we name the corresponding statement. The present paper can be read without them.
+
+\emph{From \cite{UB2}} we take the statistics and their signals (Section~\ref{ss:features}), the scheme of the induction, the contour integral that turns a product of Fourier sums into a new statistic (Sections~\ref{ss:contour} and \ref{ss:merge}), the choice of the scales and the bound for the parameters (Section~\ref{sec:induction}), and the use of a single complex variable for the passage to traces (Section~\ref{sec:transfer}). There, an arbitrary positive functional on polynomials of low degree takes the place of the second word; this gives a decoding algorithm whose running time is polynomial in $n$, in the number of traces and in the binary length of a rational $q$. One step of the induction multiplies the logarithm of the accuracy by $7.98$. For rational $q$ the manuscript states the bound $\log T(n,q,\frac13)\le C(1-q)^{-1}(\log n)\,\cX^2(1+\log\cX)^6$. The last factor can be omitted, because $\log_27.98<3$; see \cite[Section~1.4]{FL}. This gives the upper bound in \eqref{eq:known}.
+
+\emph{From \cite{UB1}} we take the phase test: the chain of pairs of frequencies with prescribed differences, the normalization by the sizes of the values, and the quadratic minimization in Lemma~\ref{lem:witness}. The induction in \cite{UB1} is different, and one step costs the factor $8$.
+
+\emph{New as far as we know} are the following two points. First, for two words the phase test can be used inside the step of \cite{UB2}. This lowers the cost of one step from $7.98$ to $5.84$ (Lemma~\ref{lem:chain} and Proposition~\ref{prop:step}). Second, the passage to traces does not cost a factor $n$ for each letter (Lemma~\ref{lem:transfer}). In \cite{UB1} geometric sums strictly inside a disc are used for those gaps between letters that are fixed to be $1$; here we use them for all gaps. The factor $7.98$ per step alone and the factor $n$ per letter alone each lead to a power of about $3$ in \eqref{eq:known}, so both changes are needed.
+
+\subsection{Idea of the proof}\label{ss:idea}
+Let $x\ne y$, and let $d$ be the first place where they differ. We use statistics $f=(f_j)_{j\le n}$ of the following kind: $f_j$ is the sum of all products $X_{i_1}\cdots X_{i_k}$ with $i_1<\dots<i_k=j$, with weights that decay exponentially in the gaps $i_{h+1}-i_h$. Let $\Delta[f_j]$ be the difference of the values of $f_j$ for $y$ and for $x$. It is zero for $j<d$. The \emph{signal} of $f$ is the number $\sum_j\Delta[f_j]e^{(-s+\ii\omega)(j-d)}$ with $|\omega|\le2.002s$. A signal at the scale $s$ sees about $1/s$ letters behind the place $d$. For $k=1$ and $s=4$ it is at least $\frac12$ in absolute value. We want a signal at the scale $s\le1/n$ that is not too small, because then the whole word is used.
+
+\emph{One step.} Let the signal at the scale $s\approx S$ be $e^{-E}$. We look at the numbers $f_j$ through a Gaussian window whose length is a large multiple of $\sqrt E/S'$, where $S'$ is the next scale. Let $F_1(t)$ and $F_2(t)$ be the Fourier sums for $x$ and $y$. By Jensen's inequality, $\log(1/|F_2-F_1|)$ has a mean of at most about $E$ with respect to a Cauchy measure of width about $S$. Suppose that every product of at most four values of $F_1$ and $\overline{F_1}$, at frequencies whose signed sum is at most a small multiple of $S'$, agrees with the same product for $F_2$ up to $e^{-5.8E}$. We put $|F_1|\approx|F_2|\approx e^{-gE}$ and $|F_2-F_1|\approx e^{-(g+h)E}$, with functions $g,h\ge0$. For a pair $(t,t')$ the product $F_2(t)\overline{F_2(t')}$, divided by the same product for $F_1$, is a number $z(t,t')$ close to the unit circle. If two pairs have nearly the same difference $t-t'$, then a product of four values shows that their numbers $z$ are nearly equal. So one can go in small steps from the difference $0$, where $z=1$, to a frequency $\lambda$, and $F_2(\lambda)/F_1(\lambda)$ is almost $1$. The errors are small if the pairs and $\lambda$ are chosen such that $g$ is not large there. If $h(\lambda)$ is not too large, this is a contradiction. An adversary who wants to prevent it has to make $g$ or $h$ large at all frequencies near $0$, but the mean of $g+h$ is at most about $1$. A quadratic minimization shows that this is impossible.
+
+So some product of at most four values differs for $x$ and $y$ by at least $e^{-5.8E}$. It is a sum over at most $4k$ places. The window functions are written as Gaussian integrals over complex lines, and one of the lines is bent. In this way the product becomes an average of statistics of the first kind at the scale $S'$. One of them has a signal of at least $e^{-5.84E}$.
+
+\emph{The induction.} The scale $S'$ can be chosen of the order $S^2$, up to factors that depend on $q$ and powers of $\log n$. So about $\log_2\cX$ steps lead from $S=4$ to $S\le1/n$, and $E$ grows to about $5.84^{\log_2\cX}=\cX^{2.546}$ times its first value. The number of letters grows to about $4^{\log_2\cX}=\cX^2$.
+
+\emph{Passage to traces.} The last signal is the value of a polynomial $F(Z_0,\dots,Z_{k-1})$ in the unit polydisc. By a known identity, $F(q+pu_0,\dots,q+pu_{k-1})$ is, up to simple factors, the generating function of the numbers $\E_yT_I-\E_xT_I$. If $|u_r|<1$ for all $r$, then the series over the places of the letters converge, and $F$ is small if all these numbers are small. An interpolation in one complex variable (the three lines theorem) leads from there to the point of the signal. The strip has a width of about $1/p$, and this gives the factor $(1-q)^{-1}$.
+
+\subsection{Conventions}
+Logarithms are natural unless a base is written. $C$ is an absolute constant that may change from line to line. Constants with an index are fixed. We write $z^{(1)}=z$ and $z^{(-1)}=\overline z$ for $z\in\C$. Always $p=1-q$.
+
+\section{From words to traces}\label{sec:transfer}
+
+Let $x,y\in\{0,1\}^n$ and $1\le k\le n$. Consider the polynomial
+\begin{equation}\label{eq:F}
+F(Z_0,\dots,Z_{k-1})=\sum_{1\le i_1<\dots<i_k\le n}(y_{i_1}\cdots y_{i_k}-x_{i_1}\cdots x_{i_k})\,Z_0^{i_1}\prod_{r=1}^{k-1}Z_r^{i_{r+1}-i_r}.
+\end{equation}
+
+\begin{lemma}[transfer]\label{lem:transfer}
+Let $0<q<1$, $\kappa>0$ and $a\in\R$. Let $Z^*\in\C^k$ be a point with $|Z^*_r|<1$ and $\re\frac{1+Z^*_r}{1-Z^*_r}\ge\kappa$ for all $r$, and with $|F(Z^*)|\ge e^{-a}$. Then there is a set $I\subseteq\{1,\dots,n\}$ with exactly $k$ elements such that
+\[
+\log\frac1{|\E_yT_I-\E_xT_I|}\le14\Bigl(1+\frac q{p\kappa}\Bigr)(a+k+W),\qquad W=\sum_{r=0}^{k-1}\log\frac1{1-|Z^*_r|}.
+\]
+\end{lemma}
+
+The number $n$ does not occur on the right-hand side. The scheme of the proof is that of \cite[Section~4.4]{UB2}, where the bound contains the additional term $k\log(n/p)$. The identity \eqref{eq:gen} is \cite[(4.14)]{UB2}; it was known before, see \cite[Theorem~6]{CDLSS} and \cite[Fact~20]{CDLS}.
+
+\begin{proof}
+Let $\eps$ be the maximum of $|\E_yT_I-\E_xT_I|$ over all $I$ with $k$ elements.
+
+\emph{Step 1: the generating function of the traces.} For $u\in\C^k$ let
+\[
+G(u)=\sum_{1\le\ell_1<\dots<\ell_k\le n}\bigl(\E_yT_{\{\ell_1,\dots,\ell_k\}}-\E_xT_{\{\ell_1,\dots,\ell_k\}}\bigr)\,u_0^{\ell_1-1}\prod_{r=1}^{k-1}u_r^{\ell_{r+1}-\ell_r-1}.
+\]
+If $Z_r=q+pu_r$ for $0\le r<k$, then
+\begin{equation}\label{eq:gen}
+\Bigl(\prod_{r=0}^{k-1}Z_r\Bigr)G(u)=p^kF(Z).
+\end{equation}
+To see this, fix places $i_1<\dots<i_k$ in the word. All of them are retained with probability $p^k$. Then $i_1$ gets the place $\ell_1$ in the trace, where $\ell_1-1$ is the number of retained letters before $i_1$, and $\ell_{r+1}-\ell_r-1$ is the number of retained letters strictly between $i_r$ and $i_{r+1}$. Each of the $i_1-1$ letters before $i_1$ contributes independently the mean factor $q+pu_0=Z_0$, each of the $i_{r+1}-i_r-1$ letters between $i_r$ and $i_{r+1}$ the factor $Z_r$, and the letters after $i_k$ the factor $1$. We multiply by $y_{i_1}\cdots y_{i_k}-x_{i_1}\cdots x_{i_k}$ and by $\prod_rZ_r$ and sum over all $i_1<\dots<i_k$.
+
+\emph{Step 2: a half plane.} Let $|Z|<1$, $w=\frac{1+Z}{1-Z}$ and $u=(Z-q)/p$. Then $Z=\frac{w-1}{w+1}$ and
+\begin{equation}\label{eq:cayley}
+1-|Z|^2=\frac{4\re w}{|w+1|^2}.
+\end{equation}
+Since $Z-q=\frac{pw-(1+q)}{w+1}$ and $p^2|w+1|^2-|pw-(1+q)|^2=2p(p+1+q)\re w+p^2-(1+q)^2=4p\re w-4q$, we have $1-|u|^2=\frac{4(p\re w-q)}{p^2|w+1|^2}$. So
+\begin{equation}\label{eq:inside}
+\re w\ge\frac{2q}p\quad\text{implies}\quad1-|u|^2\ge\frac{2\re w}{p|w+1|^2}=\frac{1-|Z|^2}{2p}>0 .
+\end{equation}
+
+\emph{Step 3: one strip for all variables.} Let $w_r=\frac{1+Z_r^*}{1-Z_r^*}=\xi_r+\ii\eta_r$ with $\xi_r\ge\kappa$, and let $R=\frac{2q}{p\kappa}>0$. For $-\frac12\le\re v\le R$ put
+\[
+w_r(v)=(1+v)\xi_r+\ii\eta_r,\qquad Z_r(v)=\frac{w_r(v)-1}{w_r(v)+1}.
+\]
+Then $\re w_r(v)=(1+\re v)\xi_r>0$. So $Z_r(v)$ is analytic in $v$, $|Z_r(v)|<1$ and $Z_r(0)=Z_r^*$. We have $\xi_r\le|w_r+1|$ and therefore $|w_r(v)+1|\le(1+|v|)|w_r+1|$. By \eqref{eq:cayley},
+\begin{equation}\label{eq:Zv}
+1-|Z_r(v)|^2\ge\frac{(1+\re v)(1-|Z_r^*|^2)}{(1+|v|)^2}.
+\end{equation}
+Let $W'=\sum_r\log\frac1{1-|Z_r^*|^2}\le W$.
+
+\emph{Step 4: the two sides of the strip.} Let $\re v=-\frac12$. The coefficients of $F$ are $0$, $1$ or $-1$. We sum over $i_1\ge1$ and over all gaps $i_{r+1}-i_r\ge1$ and use $\frac{|Z|}{1-|Z|}\le\frac2{1-|Z|^2}$ and \eqref{eq:Zv}:
+\[
+|F(Z(v))|\le\prod_{r=0}^{k-1}\frac2{1-|Z_r(v)|^2}\le4^k(1+|v|)^{2k}e^{W'}.
+\]
+Now let $\re v=R$. Then $\re w_r(v)\ge R\kappa=2q/p$, so \eqref{eq:inside} applies to $u_r=(Z_r(v)-q)/p$. Different sets $I$ give different exponents $(\ell_1-1,\ell_2-\ell_1-1,\dots)$ in $G$. So $|G(u)|\le\eps\prod_r\frac1{1-|u_r|}$, and by \eqref{eq:gen}, \eqref{eq:inside} and \eqref{eq:Zv}
+\[
+|F(Z(v))|\le p^{-k}|G(u)|\le p^{-k}\eps\prod_{r=0}^{k-1}\frac2{1-|u_r|^2}\le\eps\prod_{r=0}^{k-1}\frac4{1-|Z_r(v)|^2}\le\eps\,4^k(1+|v|)^{2k}e^{W'}.
+\]
+The factor $p^{-k}$ is cancelled by \eqref{eq:inside}. There is no factor $n^k$, because the series are summed at points with $|u_r|<1$.
+
+\emph{Step 5: interpolation.} The function $g(v)=F(Z(v))/(2+v)^{2k}$ is analytic and bounded in the strip, and $|2+v|^2\ge|v|^2+2\ge\frac12(1+|v|)^2$ there. So $|g|\le8^ke^{W'}$ on the left side and $|g|\le\eps\,8^ke^{W'}$ on the right side. At $v=0$ the three lines theorem has the weights $\frac{2R}{2R+1}$ for the left side and $\frac1{2R+1}$ for the right side. Since $|g(0)|=4^{-k}|F(Z^*)|\ge4^{-k}e^{-a}$, this gives
+\[
+4^{-k}e^{-a}\le8^ke^{W'}\eps^{1/(2R+1)}.
+\]
+In particular $\eps>0$; for $\eps=0$ the theorem, with arbitrarily small positive numbers in place of $\eps$, would give $g(0)=0$. Hence $\log\frac1\eps\le(2R+1)(a+W'+k\log32)$. The geometric series give also $e^{-a}\le|F(Z^*)|\le e^W$, so $a+W\ge0$. As $W'\le W$ and $\log32<3.5$, we get $a+W'+k\log32\le3.5\,(a+k+W)$. Finally $2R+1\le4(1+\frac q{p\kappa})$.
+\end{proof}
+
+\section{Two lemmas on the Cauchy measure}\label{sec:cauchy}
+
+Let $\varrho(v)=\frac1{\pi(1+v^2)}$, and for $\theta\in\R$ let $\mu_\theta$ be the probability measure with the density $\varrho(t-\theta)$. We need two facts. The first one says that a large part of the mass of $\mu_\theta$ can be arranged in pairs with a given difference.
+
+\begin{lemma}[matching; {\cite[Lemma~3.2]{UB2}}]\label{lem:matching}
+Let $r>0$. There is a measurable function $m_r\colon\R\to[0,\infty)$ with $m_r(v)+m_r(v+r)\le\varrho(v)$ for all $v\in\R$ and
+\begin{equation}\label{eq:mass}
+2\int_\R m_r(v)\dd v=1-\frac4\pi\arctan(e^{-\pi/r}).
+\end{equation}
+\end{lemma}
+
+One may think of the measure that gives the pair $(v,v-r)$ the density $m_r(v)$. The number $v$ is the upper point of the pair $(v,v-r)$ and the lower point of the pair $(v+r,v)$. So the lemma says that the two marginals of this measure have a sum of at most $\varrho(v)\dd v$.
+
+\begin{proof}
+For $v\ge\frac r2$ let $m_r(v)=\sum_{j\ge0}(-1)^j\varrho(v+jr)$, and for $v<\frac r2$ let $m_r(v)=\sum_{j\ge0}(-1)^j\varrho(v-(j+1)r)$. In both cases the terms decrease in modulus, so $m_r\ge0$. If $v\ge\frac r2$ or $v<-\frac r2$, then the two series for $m_r(v)$ and $m_r(v+r)$ telescope, and $m_r(v)+m_r(v+r)=\varrho(v)$. If $-\frac r2\le v<\frac r2$, then
+\[
+\varrho(v)-m_r(v)-m_r(v+r)=\sum_{j\in\Z}(-1)^j\varrho(v+jr)=:\sigma(v).
+\]
+The Fourier transform of $\varrho$ is $e^{-|\xi|}$. We apply the Poisson summation formula with the period $2r$ and subtract the translate by $r$. With $\tau=e^{-\pi/r}$ and $\alpha=\pi v/r\in[-\frac\pi2,\frac\pi2]$ we get
+\[
+\sigma(v)=\frac2r\sum_{j\ge0}\tau^{2j+1}\cos((2j+1)\alpha)=\frac2r\re\frac{\tau e^{\ii\alpha}}{1-\tau^2e^{2\ii\alpha}}=\frac2r\cdot\frac{\tau(1-\tau^2)\cos\alpha}{|1-\tau^2e^{2\ii\alpha}|^2}\ge0 .
+\]
+This proves the inequality. Integration over $\R$ gives $2\int m_r=1-\int_{-r/2}^{r/2}\sigma$, and $\int_{-r/2}^{r/2}\sigma=\frac4\pi\sum_{j\ge0}\frac{(-1)^j\tau^{2j+1}}{2j+1}=\frac4\pi\arctan\tau$.
+\end{proof}
+
+The second fact is the choice of the frequencies for the phase test. It is contained in the section ``Weighted phase step'' of \cite{UB1}, with other parameters.
+
+\begin{lemma}[pairs and a witness]\label{lem:witness}
+Let $|\theta|\le2.0023$, and let $g,h\colon\R\to[0,\infty]$ be measurable with $\int(g+h)\dd\mu_\theta\le1.002$. Put $G=\int g\dd\mu_\theta$ and $R=2G/0.71$. Then $R<2.895$, and the following is true.
+\begin{itemize}
+\item[(i)] For every real $\lambda$ with $0<|\lambda|\le2.12$ there are $t,t'\in[-250,250]$ with $t-t'=\lambda$ and $g(t)+g(t')\le R$.
+\item[(ii)] There is $\lambda\in[-2.12,2.12]$ with $g(\lambda)\le2.895$ and $h(\lambda)\le5.79-R-\max\{g(\lambda),R\}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+We have $G\le1.002$, so $R\le2.004/0.71<2.895$.
+
+(i) Let $r=|\lambda|$. By \eqref{eq:mass} and since $r\le2.12$, we have $2\int m_r\ge1-\frac4\pi\arctan(e^{-\pi/2.12})>0.7155$. For $v\in\R$ put $t=\theta+v$ and $t'=\theta+v-r$. Let $A$ be the set of all $v$ with $|t|\le250$ and $|t'|\le250$. By Lemma~\ref{lem:matching},
+\[
+\int_{\R\setminus A}m_r(v)\dd v\le\int_{|\theta+v|>250}\bigl(m_r(v)+m_r(v+r)\bigr)\dd v\le\mu_\theta(\{|t|>250\})\le\frac1\pi\Bigl(\frac1{250-\theta}+\frac1{250+\theta}\Bigr)<0.0026 .
+\]
+So $2\int_Am_r>0.7155-0.0052>0.71$. Again by Lemma~\ref{lem:matching},
+\[
+\int_A\bigl(g(\theta+v)+g(\theta+v-r)\bigr)m_r(v)\dd v\le\int_\R g(\theta+v)\bigl(m_r(v)+m_r(v+r)\bigr)\dd v\le G .
+\]
+Hence there is $v\in A$ with $g(t)+g(t')\le G/\int_Am_r\le2G/0.71=R$. If $\lambda=r$, we take the pair $(t,t')$; if $\lambda=-r$, we take $(t',t)$.
+
+(ii) Put $c=2.895$ and $J=[-2.12,2.12]$. Suppose that there is no such $\lambda$. We claim that
+\begin{equation}\label{eq:pointwise}
+h(\lambda)\ge2(c-R)\Bigl(1-\frac{g(\lambda)}c\Bigr)\qquad\text{for all }\lambda\in J .
+\end{equation}
+If $g(\lambda)>c$, the right-hand side is negative. If $g(\lambda)\le c$, then $h(\lambda)>2c-R-\max\{g(\lambda),R\}$. For $g(\lambda)\le R$ this lower bound is $2(c-R)$, and \eqref{eq:pointwise} is clear. For $R<g(\lambda)\le c$ the difference between the lower bound and the right-hand side of \eqref{eq:pointwise} is
+\[
+2c-R-g(\lambda)-2(c-R)\Bigl(1-\frac{g(\lambda)}c\Bigr)=R\Bigl(1-\frac{g(\lambda)}c\Bigr)+g(\lambda)\Bigl(1-\frac Rc\Bigr)\ge0 .
+\]
+So \eqref{eq:pointwise} holds. Let $M=\mu_\theta(J)=\frac1\pi(\arctan(2.12-\theta)+\arctan(2.12+\theta))$. This is an even function of $\theta$ that decreases in $|\theta|$, so $M\ge\frac1\pi(\arctan0.1177+\arctan4.1223)>0.46$. We integrate \eqref{eq:pointwise} over $J$ and use $\int_Jg\dd\mu_\theta\le G=0.355R$ and $c>R$:
+\[
+1.002\ge G+\int_Jh\dd\mu_\theta\ge0.355R+2(c-R)\Bigl(0.46-\frac{0.355R}c\Bigr)=2.6634-1.275R+\frac{0.71}{2.895}R^2 .
+\]
+The minimum of the right-hand side over all real $R$ is $2.6634-\frac{1.275^2\cdot2.895}{4\cdot0.71}>1.006$. This is a contradiction.
+\end{proof}
+
+The number $5.79$ determines the exponent in Theorem~\ref{thm:main}. The other numbers are convenient choices.
+
+\section{The phase test}\label{sec:chain}
+
+The following lemma is about two arbitrary functions. In the next section they will be the Fourier sums of a statistic for the words $x$ and $y$.
+
+\begin{lemma}[phase test]\label{lem:chain}
+Let $|\theta|\le2.0023$, $E\ge10^4$ and $0<b\le1$ with $\log(1+\frac{2.2}b)\le0.001E$. Let $F_1,F_2\colon\R\to\C$ be measurable with $|F_1|,|F_2|\le U$ for a number $U\ge1$, and suppose that
+\begin{equation}\label{eq:loghyp}
+\int_\R\log\frac U{|F_2-F_1|}\dd\mu_\theta\le1.001E .
+\end{equation}
+Then there are $m\in\{1,2,3,4\}$, numbers $t_1,\dots,t_m\in[-250,250]$ and signs $\epsilon_1,\dots,\epsilon_m\in\{1,-1\}$ such that $|\sum_r\epsilon_rt_r|\le b$ and
+\begin{equation}\label{eq:chain}
+\Bigl|\prod_{r=1}^mF_2(t_r)^{(\epsilon_r)}-\prod_{r=1}^mF_1(t_r)^{(\epsilon_r)}\Bigr|\ge e^{-5.8E}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: two functions $g$ and $h$.} Let $N=\max(|F_1|,|F_2|)\le U$ and $D=|F_2-F_1|\le2N$, and
+\[
+g=\frac1E\log\frac UN\in[0,\infty],\qquad h=\frac1E\log\frac{2N}D\in[0,\infty]
+\]
+with $g=\infty$ where $N=0$ and $h=\infty$ where $D=0$. The integral in \eqref{eq:loghyp} is finite and its integrand is at least $-\log2$. So $D>0$ almost everywhere, and there $g+h=\frac1E(\log\frac UD+\log2)$. Hence $\int(g+h)\dd\mu_\theta\le1.001+\frac{\log2}E\le1.002$, and Lemma~\ref{lem:witness} applies. It gives $R<2.895$, pairs for all differences up to $2.12$, and a point $\lambda$. At all points that it gives, $g$ is at most $2.895$, and $h(\lambda)<\infty$. At these points
+\begin{equation}\label{eq:sizes}
+N=Ue^{-gE}\ge e^{-gE}>0,\qquad D(\lambda)=2N(\lambda)e^{-h(\lambda)E}.
+\end{equation}
+
+\emph{Step 2: the assumption.} We call a product as in \eqref{eq:chain}, with $m\le4$, $|t_r|\le250$ and $|\sum_r\epsilon_rt_r|\le b$, \emph{balanced}. Suppose that the two values of every balanced product, for $F_1$ and for $F_2$, differ by less than $\eps:=e^{-5.8E}$. We derive a contradiction.
+
+If $|t|\le250$ and $g(t)\le2.895$, then
+\begin{equation}\label{eq:half}
+|F_1(t)|\ge\tfrac12N(t).
+\end{equation}
+Indeed, $F_j(t)\overline{F_j(t)}$ is a balanced product, so $\bigl||F_2(t)|^2-|F_1(t)|^2\bigr|<\eps$, and $N(t)^2\ge e^{-5.79E}=e^{0.01E}\eps\ge\frac43\eps$. Hence $|F_1(t)|^2\ge N(t)^2-\eps\ge\frac14N(t)^2$. This holds for $t=\lambda$ and for both points of each pair, because $g\le R<2.895$ there.
+
+\emph{Step 3: the chain.} Let $L\ge1$ be the least integer with $Lb\ge|\lambda|$, and let $\lambda_i=\frac iL\lambda$ for $0\le i\le L$. Then $|\lambda_i-\lambda_{i-1}|\le b$ and $L\le1+\frac{2.12}b\le e^{0.001E}$. For $0<i<L$ let $(t_i,t_i')$ be a pair from Lemma~\ref{lem:witness}(i) with $t_i-t_i'=\lambda_i$. For $j=1,2$ let
+\[
+P_{j,0}=1,\qquad P_{j,i}=F_j(t_i)\overline{F_j(t_i')}\quad(0<i<L),\qquad P_{j,L}=F_j(\lambda),
+\]
+and let $z_i=P_{2,i}/P_{1,i}$. By \eqref{eq:sizes} and \eqref{eq:half},
+\[
+|P_{1,i}|\ge\tfrac14e^{-RE}\quad(0<i<L),\qquad|P_{1,L}|\ge\tfrac12N(\lambda)\ge\tfrac12e^{-g(\lambda)E}.
+\]
+Put $\xi=16\,\eps\exp\bigl((R+\max\{R,g(\lambda)\})E\bigr)$. For $1\le i\le L$ the product $P_{j,i}\overline{P_{j,i-1}}$ is balanced: it has at most four factors, and its signed frequencies have the sum $\lambda_i-\lambda_{i-1}$. We divide the difference of its two values by $P_{1,i}\overline{P_{1,i-1}}$ and get
+\begin{equation}\label{eq:links}
+|z_i\overline{z_{i-1}}-1|\le\frac\eps{|P_{1,i}P_{1,i-1}|}\le\xi\qquad(1\le i\le L).
+\end{equation}
+For $0<i<L$ also $|P_{j,i}|^2$ is balanced, with four factors and the frequency sum $0$. So $\bigl||z_i|^2-1\bigr|\le16\,\eps\,e^{2RE}\le\xi$. This is trivial for $i=0$.
+
+By Lemma~\ref{lem:witness}(ii) and $h(\lambda)\ge0$ we have $R+\max\{R,g(\lambda)\}\le5.79$. Hence $\xi\le16e^{-0.01E}<\frac14$ and $|z_{i-1}|\ge\frac12$ for $1\le i\le L$. So
+\[
+|z_i-z_{i-1}|=\frac{\bigl|z_i\overline{z_{i-1}}-|z_{i-1}|^2\bigr|}{|z_{i-1}|}\le4\xi\quad(1\le i\le L),\qquad|z_L-1|\le4L\xi .
+\]
+
+\emph{Step 4: the contradiction.} On the one hand
+\[
+D(\lambda)=|F_1(\lambda)|\,|z_L-1|\le4L\,\xi\,N(\lambda)=64L\,N(\lambda)\exp\bigl((-5.8+R+\max\{R,g(\lambda)\})E\bigr).
+\]
+On the other hand, by \eqref{eq:sizes} and Lemma~\ref{lem:witness}(ii),
+\[
+D(\lambda)=2N(\lambda)e^{-h(\lambda)E}\ge2N(\lambda)\exp\bigl((-5.79+R+\max\{R,g(\lambda)\})E\bigr).
+\]
+So $2e^{0.01E}\le64L\le64e^{0.001E}$ and $e^{0.009E}\le32$. This is false for $E\ge10^4$.
+\end{proof}
+
+\begin{remark}\label{rem:phase}
+In short: the error in a link of the chain is divided by the product of its four values, and this costs at most a factor $e^{2RE}$. The last link costs $e^{(R+g(\lambda))E}$. The difference at $\lambda$ is smaller than the values there by the factor $e^{-h(\lambda)E}$. So one needs $h(\lambda)+R+\max\{R,g(\lambda)\}<5.8$. This is the reasoning in \cite{UB1}. In \cite[Lemmas~3.3--3.5]{UB2} the links are normalized by lower bounds that come from the differences $|F_2-F_1|\approx e^{-(g+h)E}$, and the largest possible values of the single terms are added; this gives $7.94$ in place of $5.8$. That argument uses only the positivity of a functional, and it works without a second word. Here the numbers $z_i$ are quotients of two values of the same product. So we need that the evaluation at $y$ is multiplicative.
+\end{remark}
+
+\section{One step of the induction}\label{sec:step}
+
+\subsection{Statistics, signals, and the statement}\label{ss:features}
+In this section $x\ne y$ are words in $\{0,1\}^n$, and $d$ is the first place with $x_d\ne y_d$. For a polynomial $P$ in the letters $X_1,\dots,X_n$ with complex coefficients let $\Delta[P]=P(y)-P(x)$. If $P$ contains only letters $X_i$ with $i<d$, then $\Delta[P]=0$. Since the letters are $0$ or $1$, we may use $X_i^2=X_i$.
+
+A \emph{feature of order $k\ge1$} with the parameters $z_h=e^{-a_h+\ii\varphi_h}$, where $a_h>0$ and $\varphi_h\in\R$ for $1\le h<k$, is the sequence of the polynomials
+\begin{equation}\label{eq:feature}
+f_j=\sum_{i_1<\dots<i_k=j}X_{i_1}\cdots X_{i_k}\prod_{h=1}^{k-1}z_h^{i_{h+1}-i_h},\qquad1\le j\le n .
+\end{equation}
+For $k=1$ this is $f_j=X_j$. The \emph{height} of $f$ is $H_f=\prod_{h=1}^{k-1}(1+\frac1{a_h})$, and its \emph{signal} at $s>0$ and $\omega\in\R$ is
+\begin{equation}\label{eq:signal}
+\cS_f(s,\omega)=\sum_{j=1}^n\Delta[f_j]\,e^{(-s+\ii\omega)(j-d)} .
+\end{equation}
+The sum of the moduli of the coefficients of $f_j$ is at most $\prod_h(e^{a_h}-1)^{-1}\le H_f$. So $|f_j(v)|\le H_f$ for every word $v$, and $|\Delta[f_j]|\le H_f$. The terms with $j<d$ in \eqref{eq:signal} are $0$. These notions are taken from \cite[Section~2.3]{UB2}.
+
+\begin{proposition}[one step]\label{prop:step}
+There are absolute constants $0<\beta,\eta_0<1$ and $C_0,C_1\ge1$ with the following property. Let $f$ be a feature of order $k$, and let $0<S\le4$, $0<S'\le\min\{1,\eta_0S\}$, $\beta S\le s\le S$ and $|\omega|\le2.002s$. Suppose that
+\begin{equation}\label{eq:hyp}
+|\cS_f(s,\omega)|\ge e^{-E},\qquad E\ge C_0\Bigl(1+k\log(2k)+\log H_f+\log\frac1{S'}\Bigr).
+\end{equation}
+Then there are a feature $f'$ of an order $k'$ with $1\le k'\le4k$ and numbers $s',\omega'$ such that
+\begin{equation}\label{eq:concl}
+|\cS_{f'}(s',\omega')|\ge e^{-5.84E},\qquad\beta S'\le s'\le S',\qquad|\omega'|\le2.002s',\qquad H_{f'}\le H_f^4\Bigl(1+\frac1{\beta S'}\Bigr)^3 .
+\end{equation}
+Moreover, there are at most four lists, each equal to the list of the parameters of $f$ or to the list of their complex conjugates, such that every parameter of $f'$ is a nonempty product of at most one entry of each list and of at most one further number $e^{-a+\ii\varphi}$ with $a\ge\beta S'$ and $|\varphi|\le C_1S$.
+\end{proposition}
+
+This is \cite[Proposition~3.1]{UB2} with $5.84$ in place of $7.98$. (There, $\Delta$ comes from a more general functional of order $2D$, and $4k\le D$ is assumed. For the evaluation at a word there is no such condition.) The proof follows \cite{UB2} except for Lemma~\ref{lem:balanced}, where we use Lemma~\ref{lem:chain}. It fills the rest of this section.
+
+\emph{The constants} are chosen in the following order. Let
+\[
+\rho=\tfrac1{2.002},\quad\delta_0=1-4\rho^2>0,\quad c_1=\tfrac{\delta_0}2,\quad C_4=3+(4+\rho)^2\bigl(1+\tfrac{8\rho^2}{\delta_0}\bigr),\quad C_1=754 .
+\]
+Choose $K\ge1$ with $c_1K^2\ge30\cdot1024$, then $\beta\le\frac14$ with $C_4K^2\beta^2\le0.002$, then $\eta_0=\min\{\frac12,\frac{\beta K}{50000}\}$, and at last $C_0$. Put
+\begin{equation}\label{eq:window}
+\sigma=\frac{K\sqrt E}{S'},\qquad b=\beta S',\qquad W(l)=\exp\Bigl(-\frac{l^2}{2\sigma^2}\Bigr).
+\end{equation}
+By \eqref{eq:hyp} and $S'\le1$ we can choose $C_0$ so large that $E\ge10^4$ and that the logarithms of the numbers
+\begin{equation}\label{eq:small}
+3H_f(1+\tfrac1b),\quad6H_f(1+\sigma),\quad3.2+\tfrac9b,\quad(4k)^{4k},\quad H_f^4(1+\tfrac1b)^4,\quad(1+\rho)\bigl(\tfrac2{c_1}\bigr)^2
+\end{equation}
+are at most $0.001E$. Indeed, they are at most $C(1+k\log(2k)+\log H_f+\log\frac1{S'})+\log E$, where $C$ depends only on $K$ and $\beta$.
+
+\subsection{The window}
+For $t\in\R$ let
+\[
+A(t)=\sum_{j=1}^nf_jW(j-d)e^{\ii t(j-d)} .
+\]
+This is a polynomial in the letters. Its value at an arbitrary word is at most $H_f\sum_{l\in\Z}W(l)\le H_f(1+\sigma\sqrt{2\pi})\le U$ in modulus, where $U:=3H_f(1+\sigma)\ge1$. Let
+\[
+P(z)=\sum_{j=d}^n\Delta[f_j]W(j-d)z^{j-d},\qquad\text{so that}\qquad P(e^{\ii t})=\Delta[A(t)] .
+\]
+
+\begin{lemma}[{\cite[(3.5)--(3.10)]{UB2}}]\label{lem:window}
+There is $s_1$ with $|s_1-s|\le10^{-4}s$ and $|P(e^{-s_1+\ii\omega})|\ge\frac12e^{-E}$. Moreover,
+\begin{equation}\label{eq:jensen}
+\int_\R\log\frac U{|\Delta[A(t)]|}\cdot\frac{s_1\dd t}{\pi(s_1^2+(t-\omega)^2)}\le1.001E .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $V$ be a normal random variable with mean $0$ and variance $\sigma^{-2}$. Then $W(l)\,\E e^{Vl}=1$ for all $l$, so $\cS_f(s,\omega)=\E P(e^{-s+V+\ii\omega})$. Let $\delta=10^{-4}$. For $l\ge0$ the law of $V$ with the additional density $W(l)e^{Vl}$ is the normal law with mean $l/\sigma^2$ and variance $\sigma^{-2}$. So
+\[
+W(l)\,\E\bigl[e^{Vl};\,|V|>\delta s\bigr]=\P\Bigl(\Bigl|V+\frac l{\sigma^2}\Bigr|>\delta s\Bigr)\le
+\begin{cases}2e^{-\delta^2s^2\sigma^2/8},&0\le l\le\frac12\delta s\sigma^2,\\1,&\text{otherwise}.\end{cases}
+\]
+Hence the part of the mean where $|V|>\delta s$ is at most
+\[
+H_f\sum_{l\ge0}e^{-sl}\,\P\Bigl(\Bigl|V+\frac l{\sigma^2}\Bigr|>\delta s\Bigr)\le H_f\Bigl(1+\frac1s\Bigr)\bigl(2e^{-\delta^2s^2\sigma^2/8}+e^{-\delta s^2\sigma^2/2}\bigr).
+\]
+We have $s\sigma\ge\beta S\cdot\frac{K\sqrt E}{S'}\ge\frac{\beta K}{\eta_0}\sqrt E\ge50000\sqrt E$, so both exponents are at most $-3E$. Also $s\ge\beta S\ge b$. By \eqref{eq:small} this part is at most $3H_f(1+\frac1b)e^{-3E}\le e^{-2E}$. So $\sup_{|v|\le\delta s}|P(e^{-s+v+\ii\omega})|\ge e^{-E}-e^{-2E}\ge\frac12e^{-E}$, and the first claim follows.
+
+In particular $P\ne0$. For a polynomial, $\log|P(z)|$ is at most the Poisson integral of $\log|P|$ over the unit circle, if $|z|<1$. The density $\frac{s_1}{\pi(s_1^2+(t-\omega)^2)}$ has the Fourier transform $e^{-s_1|j|+\ii\omega j}$ at the integers $j$. So the sum of its translates by $2\pi\Z$ is the Poisson kernel of the point $e^{-s_1+\ii\omega}$. Therefore the left-hand side of \eqref{eq:jensen} is at most $\log U-\log|P(e^{-s_1+\ii\omega})|\le E+\log(2U)\le1.001E$.
+\end{proof}
+
+\subsection{A balanced product with a large difference}
+
+\begin{lemma}\label{lem:balanced}
+There are $m\in\{1,2,3,4\}$, signs $\epsilon_1,\dots,\epsilon_m\in\{1,-1\}$ and real numbers $t_1,\dots,t_m$ with $|t_r|\le251S$ and $|t_1+\dots+t_m|\le b$ such that the polynomial
+\begin{equation}\label{eq:Pi}
+\Pi=\prod_{r=1}^mA_r,\qquad A_r=\sum_{j=1}^nf_j^{(r)}W(j-d)e^{\ii t_r(j-d)},
+\end{equation}
+satisfies $|\Delta[\Pi]|\ge e^{-5.8E}$. Here $f^{(r)}=f$ if $\epsilon_r=1$, and $f^{(r)}$ is the feature with the conjugate parameters if $\epsilon_r=-1$.
+\end{lemma}
+
+\begin{proof}
+For $\tau\in\R$ let $F_1(\tau)$ and $F_2(\tau)$ be the values of $A(s_1\tau)$ at $x$ and at $y$, and let $\theta=\omega/s_1$. Then $|\theta|\le\frac{2.002}{0.9999}<2.0023$ and $|F_1|,|F_2|\le U$. The substitution $t=s_1\tau$ in \eqref{eq:jensen} gives \eqref{eq:loghyp}, because $F_2-F_1=\Delta[A(s_1\,\cdot)]$. We use Lemma~\ref{lem:chain} with $\min\{1,b/s_1\}$ in place of $b$. This is allowed, since $s_1\le4.001$ and $\log(1+2.2+2.2\frac{s_1}b)\le\log(3.2+\frac9b)\le0.001E$. We get $m\le4$, signs $\epsilon_r$ and numbers $\tau_r\in[-250,250]$ with $|\sum_r\epsilon_r\tau_r|\le b/s_1$. Put $t_r=\epsilon_rs_1\tau_r$. Then $|t_r|\le250\cdot1.0001\,S\le251S$ and $|\sum_rt_r|\le b$. For real values of the letters $\overline{A(t)}$ is the sum in \eqref{eq:Pi} for the conjugate feature and the frequency $-t$. So the value of $A_r$ at $x$ is $F_1(\tau_r)^{(\epsilon_r)}$, and at $y$ it is $F_2(\tau_r)^{(\epsilon_r)}$. Now \eqref{eq:chain} is the claim.
+\end{proof}
+
+\subsection{A bent contour}\label{ss:contour}
+Let $m$, $\epsilon_r$, $t_r$ be as in Lemma~\ref{lem:balanced}, or let $t_1,\dots,t_m$ be the same numbers in another order. For $u\in\R^m$ let
+\begin{equation}\label{eq:contour}
+\Omega=\sum_{r=1}^m(u_r+t_r),\qquad v_r=b+\ii u_r\quad(r<m),\qquad v_m=-mb-\rho|\Omega|+\ii u_m,
+\end{equation}
+and let $\nu$ be the complex measure on $\R^m$ with
+\[
+\dd\nu(u)=\Bigl(\frac\sigma{\sqrt{2\pi}}\Bigr)^m\exp\Bigl(\frac{\sigma^2}2\sum_{r=1}^mv_r^2\Bigr)(1+\ii\rho\sgn\Omega)\dd u .
+\]
+
+\begin{lemma}[{\cite[(3.19)--(3.27)]{UB2}}]\label{lem:contour}
+Let $\cB=\{u\in\R^m\colon\max_r|u_r|\le S'/16\}$.
+\begin{itemize}
+\item[(a)] $\int_{\R^m}\dd|\nu|\le e^{0.002E}$ and $\int_{\R^m\setminus\cB}\dd|\nu|\le e^{-29E}$.
+\item[(b)] Let $j_1\le\dots\le j_m$ be integers. Then
+\begin{equation}\label{eq:gauss}
+\prod_{r=1}^mW(j_r-d)e^{\ii t_r(j_r-d)}=\int_{\R^m}e^{(-s'+\ii\Omega)(j_m-d)}\prod_{r=1}^{m-1}\zeta_r^{\,j_{r+1}-j_r}\dd\nu(u),
+\end{equation}
+where $s'=b+\rho|\Omega|$ and $\zeta_r=\exp\bigl(-rb-\ii\sum_{l\le r}(u_l+t_l)\bigr)$.
+\item[(c)] Always $s'\ge b$ and $|\Omega|\le2.002s'$. For $u\in\cB$ also $s'\le S'$, and the argument $-\sum_{l\le r}(u_l+t_l)$ of $\zeta_r$ is at most $C_1S$ in modulus.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) We have $|\sum_rt_r|\le b$ and $m\le4$, so $|\Omega|\le2|u|+b$ and
+\[
+\sum_{r=1}^m(\re v_r)^2=(m-1)b^2+(mb+\rho|\Omega|)^2\le3b^2+\bigl(2\rho|u|+(4+\rho)b\bigr)^2\le(1-c_1)|u|^2+C_4b^2 .
+\]
+In the last step we used $(X+Y)^2\le(1+e)X^2+(1+\frac1e)Y^2$ with $e=\frac{\delta_0}{8\rho^2}$; then $(1+e)4\rho^2=1-\frac{\delta_0}2$. Since $\sigma b=K\beta\sqrt E$ and $C_4K^2\beta^2\le0.002$, it follows that
+\[
+\dd|\nu|\le(1+\rho)\Bigl(\frac\sigma{\sqrt{2\pi}}\Bigr)^me^{0.001E}e^{-c_1\sigma^2|u|^2/2}\dd u .
+\]
+The first bound in (a) follows by integration and \eqref{eq:small}. Outside $\cB$ we have $\frac14c_1\sigma^2|u|^2\ge\frac{c_1K^2E}{1024}\ge30E$. So the integral over $\R^m\setminus\cB$ is at most $(1+\rho)(2/c_1)^{m/2}e^{0.001E-30E}\le e^{-29E}$.
+
+(b) By the Gaussian integral, $W(l)=\frac{\sigma}{\ii\sqrt{2\pi}}\int_{\ii\R}e^{\sigma^2v^2/2+vl}\dd v$ for every real $l$. The integrand is an entire function of $v$. For the factors with $r<m$ we shift the line of integration to $\re v=b$. For the last factor we fix $u_1,\dots,u_{m-1}$ and replace $\ii\R$ by the curve $u_m\mapsto v_m$ in \eqref{eq:contour}, on which $\dd v=\ii(1+\ii\rho\sgn\Omega)\dd u_m$. On the horizontal segments at the height $\pm T$ between the two paths, $|\re v|\le\rho T+C'$ with a number $C'$ that does not depend on $T$. So the integrand is there at most $\exp(-\frac12\sigma^2(1-\rho^2)T^2+C''(T+1))$ in modulus, and the contribution of the segments tends to $0$ as $T\to\infty$. We multiply the $m$ formulas for $l=j_r-d$. By the Gaussian bound in the proof of (a) the resulting integral over $\R^m$ converges absolutely. So
+\[
+\prod_{r=1}^mW(j_r-d)e^{\ii t_r(j_r-d)}=\int_{\R^m}\exp\Bigl(\sum_{r=1}^mg_r(j_r-d)\Bigr)\dd\nu(u),\qquad g_r=v_r+\ii t_r .
+\]
+Now $\sum_rg_r(j_r-d)=(\sum_rg_r)(j_m-d)-\sum_{r<m}(g_1+\dots+g_r)(j_{r+1}-j_r)$. Here $\sum_rg_r=-s'+\ii\Omega$ and $g_1+\dots+g_r=rb+\ii\sum_{l\le r}(u_l+t_l)$ for $r<m$.
+
+(c) The first two inequalities are clear from $s'=b+\rho|\Omega|$ and $\rho=1/2.002$. For $u\in\cB$ we have $|\Omega|\le(\frac14+\beta)S'\le\frac12S'$ and $s'\le(\beta+\frac\rho2)S'\le S'$. The argument of $\zeta_r$ is at most $3(251S+\frac1{16}S')\le754S$, because $S'\le S$.
+\end{proof}
+
+\subsection{Merging the places}\label{ss:merge}
+We expand the product $\Pi$ from Lemma~\ref{lem:balanced} into a sum over $m$ increasing $k$-tuples of places, which we call the copies. The \emph{type} $\cI$ of such a family is the weak order of its $mk$ labelled places, including all coincidences. There are at most $(mk)^{mk}\le(4k)^{4k}\le e^{0.001E}$ types. We fix a type and number the copies such that their largest places satisfy $j_1\le\dots\le j_m$. The numbers $t_r$ are arranged in the same order; let $\nu_\cI$ be the measure of Lemma~\ref{lem:contour} for this order.
+
+Let $i_1<\dots<i_v=j_m$ be the different places of the family, $1\le v\le mk$. Consider the graph on these places with the following edges: the $k-1$ edges between consecutive places of each copy, and the \emph{links} from $j_r$ to $j_{r+1}$ for $r<m$ with $j_r<j_{r+1}$. An edge of a copy has as weight the corresponding parameter $z_h$ or $\overline{z_h}$, and a link has the weight $\zeta_r$. An edge \emph{crosses} the gap $(i_a,i_{a+1})$ if its ends are at most $i_a$ and at least $i_{a+1}$. Let $z_a'$ be the product of the weights of all edges that cross this gap.
+
+The graph is connected, because every copy is a path to its largest place, and the links join the largest places. So every gap is crossed by some edge, and $|z'_a|<1$. The length of an edge is the sum of the gaps that it crosses. Hence the product of (weight)$^{\text{length}}$ over all edges is $\prod_{a<v}(z_a')^{i_{a+1}-i_a}$. By $X_i^2=X_i$ the letters give $X_{i_1}\cdots X_{i_v}$. The families of the type $\cI$ correspond to all $i_1<\dots<i_v$ in $\{1,\dots,n\}$. So \eqref{eq:gauss} shows that the sum over all families of the type $\cI$, after application of $\Delta$, is a signal of the feature $f^{\cI,u}$ of order $v$ with the parameters $z'_1,\dots,z'_{v-1}$, integrated over $u$. Altogether
+\begin{equation}\label{eq:merged}
+\Delta[\Pi]=\sum_\cI\int_{\R^m}\cS_{f^{\cI,u}}(s',\Omega)\dd\nu_\cI(u)\qquad\text{with }s',\Omega\text{ from \eqref{eq:contour} and \eqref{eq:gauss}}.
+\end{equation}
+The edges of one copy do not overlap, and the links do not overlap. So $z_a'$ has at most one factor from each copy and at most one factor $\zeta_r$.
+
+\begin{lemma}[{\cite[Lemma~3.6 and (3.28)]{UB2}}]\label{lem:height}
+For every type $\cI$ and every $u\in\R^m$ we have $H_{f^{\cI,u}}\le H_f^4(1+\frac1b)^3$.
+\end{lemma}
+
+\begin{proof}
+We show first that one can assign to the gaps $(i_a,i_{a+1})$, $1\le a<v$, pairwise different edges such that each gap is crossed by its edge. Take a spanning tree of the graph; it has $v-1$ edges. Let $B$ be the square matrix with $B_{e,a}=1$ if the tree edge $e$ crosses the gap $a$, and $B_{e,a}=0$ otherwise. Suppose that $Bg=0$ for a vector $g\in\R^{v-1}$. Put $y_1=0$ and $y_{a+1}=y_a+g_a$. Then the numbers $y$ at the two ends of each tree edge are equal, so $y$ is constant and $g=0$. Hence $\det B\ne0$, and some term in its expansion is not $0$. This term gives the assignment.
+
+Write $|z|=e^{-a(z)}$. The number $a(z_a')$ is the sum of the $a(\cdot)$ of all edges that cross the gap, so it is at least that of the assigned edge. Since $1+\frac1a$ is decreasing in $a$ and larger than $1$, $H_{f^{\cI,u}}$ is at most the product of $1+\frac1{a(\cdot)}$ over all edges. The edges of the copies give at most $H_f^m$, and the links give at most $(1+\frac1b)^{m-1}$, because $a(\zeta_r)=rb\ge b$.
+\end{proof}
+
+\subsection{End of the proof of Proposition~\ref{prop:step}}
+Since $s'\ge b$ and the terms with $j<d$ vanish, Lemma~\ref{lem:height} and \eqref{eq:small} give for all $\cI$ and all $u\in\R^m$
+\[
+|\cS_{f^{\cI,u}}(s',\Omega)|\le H_f^4\Bigl(1+\frac1b\Bigr)^3\sum_{l\ge0}e^{-bl}\le H_f^4\Bigl(1+\frac1b\Bigr)^4\le e^{0.001E}.
+\]
+Suppose that $|\cS_{f^{\cI,u}}(s',\Omega)|<e^{-5.84E}$ for all $\cI$ and all $u\in\cB$. Then by \eqref{eq:merged} and Lemma~\ref{lem:contour}(a)
+\[
+|\Delta[\Pi]|\le e^{0.001E}\bigl(e^{0.002E-5.84E}+e^{0.001E-29E}\bigr)<e^{-5.8E},
+\]
+and this contradicts Lemma~\ref{lem:balanced}. So there are $\cI$ and $u\in\cB$ such that $f'=f^{\cI,u}$, $s'$ and $\omega'=\Omega$ satisfy the first inequality in \eqref{eq:concl}. The order is $v\le mk\le4k$. The other inequalities in \eqref{eq:concl} follow from Lemma~\ref{lem:contour}(c) and Lemma~\ref{lem:height}, since $b=\beta S'$. The statement on the parameters of $f'$ was shown before Lemma~\ref{lem:height}; the further numbers are the $\zeta_r$, with $a(\zeta_r)\ge b=\beta S'$ and an argument of at most $C_1S$.\qed
+
+\section{The induction over the scales}\label{sec:induction}
+
+In this section we prove Theorem~\ref{thm:pairs}. The scheme is that of \cite[Sections~4.1--4.3]{UB2}, with $5.84$ in place of $7.98$ and with Lemma~\ref{lem:transfer} at the end. Let $n\ge2$, $0<q<1$ and $x\ne y$ in $\{0,1\}^n$, and let $d$ be the first place with $x_d\ne y_d$.
+
+\subsection{Parameters}
+Let
+\[
+\qs=\max\{q,\tfrac1n\},\qquad\ell=1+\log\tfrac1{\qs},\qquad\cY=1+\frac{\log n}\ell,\qquad A_0=\ell+\log\cY .
+\]
+If $q\ge\frac1n$, then $\cY=\cX$. If $q<\frac1n$, then $\ell=1+\log n$ and $\cY<2\le2\cX$. So always $1\le\cY\le2\cX$, and
+\begin{equation}\label{eq:lY}
+\ell\,\cY=\ell+\log n\le1+2\log n\le4\log n .
+\end{equation}
+Let $\beta,\eta_0,C_0,C_1$ be the constants of Proposition~\ref{prop:step}. Put $\alpha=0.001$ and
+\[
+N=\lceil\log_2\cY\rceil+3003,\qquad D=4^N\le4^{3004}\cY^2,\qquad\eta=\min\{\eta_0,\tfrac14,\tfrac1e,4^{-3005/3000}\},\qquad\vartheta=\eta\,\qs\,\cY^{-\alpha}<1 .
+\]
+The scales are $S_0=4$ and
+\begin{equation}\label{eq:scales}
+S_j=\vartheta\,S_{j-1}\min\{1,D\,S_{j-1}\},\qquad1\le j\le N .
+\end{equation}
+
+\begin{lemma}\label{lem:scales}
+For $1\le j\le N$ we have $0<S_j\le\min\{1,\eta_0S_{j-1}\}$ and $\log\frac1{S_j}\le C\,2^jA_0$. Moreover, $S_N\le\frac1n$.
+\end{lemma}
+
+\begin{proof}
+The first inequality follows from $S_j\le\eta S_{j-1}$. For the second one note that $\log\frac1\vartheta\le CA_0$ and that $\max\{0,\log\frac1{S_j}\}\le\log\frac1\vartheta+2\max\{0,\log\frac1{S_{j-1}}\}$, because $D\ge1$. For the last one let $\tau_j=DS_j$. Then $\tau_j=\vartheta\tau_{j-1}\min\{1,\tau_{j-1}\}$ and $\tau_0\le4^{3005}\cY^2$. So
+\[
+\tau_{3000}\le\vartheta^{3000}\tau_0\le\eta^{3000}\,4^{3005}\,\cY^{2-3000\alpha}\le1 .
+\]
+For $j>3000$ it follows that $\tau_j=\vartheta\tau_{j-1}^2$, and therefore $\tau_N\le\vartheta^{2^{N-3000}-1}$. Here $2^{N-3000}\ge8\cY$ and $\log\frac1\vartheta\ge\log\frac1\eta+\log\frac1{\qs}\ge\ell$. So $S_N\le\tau_N\le e^{-\ell(8\cY-1)}\le e^{-\ell(\cY-1)}=\frac1n$.
+\end{proof}
+
+\subsection{The iteration}
+\begin{lemma}\label{lem:iteration}
+There is an absolute constant $C_5$ such that with $E_j=C_5A_0\cdot5.84^j$ for $0\le j\le N$ the following is true. There are features $f^{(j)}$ of orders $k_j\le4^j$ and numbers $s_j,\omega_j$ with
+\[
+\beta S_j\le s_j\le S_j,\qquad|\omega_j|\le2.002s_j,\qquad|\cS_{f^{(j)}}(s_j,\omega_j)|\ge e^{-E_j},\qquad\log H_{f^{(j)}}\le C\,4^jA_0 .
+\]
+For $j\ge1$, the feature $f^{(j)}$ arises from $f^{(j-1)}$ as in Proposition~\ref{prop:step} with $S=S_{j-1}$ and $S'=S_j$.
+\end{lemma}
+
+\begin{proof}
+For $j=0$ take $f^{(0)}_i=X_i$, $s_0=4$ and $\omega_0=0$. Since $|\Delta[X_d]|=1$ and $|\Delta[X_i]|\le1$ for $i>d$, the signal is at least $1-\sum_{r\ge1}e^{-4r}>\frac12$ in modulus. The height is $1$.
+
+We use Proposition~\ref{prop:step} for the step from $j-1$ to $j$, with $E=E_{j-1}$. The bound for the heights does not depend on the signals: by \eqref{eq:concl} and Lemma~\ref{lem:scales},
+\[
+\log H_{f^{(j)}}\le4\log H_{f^{(j-1)}}+3\log\Bigl(1+\frac1{\beta S_j}\Bigr)\le4\log H_{f^{(j-1)}}+C2^jA_0 ,
+\]
+and this recursion gives $\log H_{f^{(j)}}\le C4^jA_0$ with a constant that does not depend on $C_5$. So by Lemma~\ref{lem:scales} the hypothesis on $E$ in \eqref{eq:hyp} is satisfied if
+\[
+C\bigl(1+j\,4^{j-1}+4^{j-1}A_0+2^jA_0\bigr)\le C_5A_0\cdot5.84^{j-1}
+\]
+with a constant $C$ that does not depend on $C_5$. Since $4<5.84$ and $A_0\ge1$, this is true for all $j\ge1$ if $C_5$ is large. We also take $C_5\ge1$, so that $e^{-E_0}\le\frac12$. The new signal is at least $e^{-5.84E_{j-1}}=e^{-E_j}$.
+\end{proof}
+
+\subsection{The parameters of the last feature}
+Let $f=f^{(N)}$, $k=k_N\le D$, $s=s_N\le\frac1n$ and $\omega=\omega_N$. Let $z_1,\dots,z_{k-1}$ be the parameters of $f$, and let $z_0=e^{-s+\ii\omega}$. We have $k\le n$, because otherwise $f=0$ and the signal would be $0$. Put
+\[
+Z_0^*=z_0,\qquad Z_r^*=z_rz_0\quad(1\le r<k),\qquad\gamma=c_2\,\qs\,\cY^{-\alpha},\qquad c_2=\frac{\beta\eta}{3C_1^2}.
+\]
+
+\begin{lemma}[{\cite[(4.9) and Lemma~4.1]{UB2}}]\label{lem:sector}
+For $0\le r<k$ we have $\re\dfrac{1+Z_r^*}{1-Z_r^*}\ge0.09\,\gamma$.
+\end{lemma}
+
+\begin{proof}
+We call the following numbers \emph{elementary}: $z_0$, and the further numbers $e^{-a+\ii\varphi}$ that are added in Proposition~\ref{prop:step} in the $N$ steps. All elementary numbers $e^{-a+\ii\varphi}$ satisfy
+\begin{equation}\label{eq:elementary}
+a\ge\gamma\min\{|\varphi|,D\varphi^2\}.
+\end{equation}
+For $z_0$ this is true, because $s\ge|\omega|/2.002$ and $\gamma\le\frac13$. A number that is added in the $j$-th step has $a\ge\beta S_j$ and $|\varphi|\le C_1S_{j-1}$. So $\min\{|\varphi|,D\varphi^2\}\le C_1^2S_{j-1}\min\{1,DS_{j-1}\}=C_1^2S_j/\vartheta$, and this is at most $\frac{C_1^2}{\beta\vartheta}a=\frac a{3\gamma}$.
+
+By Proposition~\ref{prop:step} every parameter of $f^{(j)}$ is a product of at most $N_j$ elementary numbers or conjugates of such numbers, where $N_0=0$ and $N_j\le4N_{j-1}+1$, so $N_j\le\frac{4^j-1}3$. Hence each $Z_r^*$ is a nonempty product of at most $\frac{4^N-1}3+1\le D$ such factors. Let
+\[
+Z=e^{-T+\ii\psi}=\prod_{i=1}^{D'}e^{-a_i+\ii\varphi_i},\qquad1\le D'\le D,
+\]
+be such a product, where all factors satisfy \eqref{eq:elementary}. Let $U_1$ be the sum of the $|\varphi_i|$ with $|\varphi_i|\ge\frac1D$, and let $V_1$ be the sum of the others. By the Cauchy--Schwarz inequality,
+\[
+T=\sum_ia_i\ge\gamma(U_1+V_1^2)\ge\tfrac\gamma2\min\{1,(U_1+V_1)^2\}\ge\tfrac\gamma2\min\{1,\psi^2\}.
+\]
+If $T\le1$, then $1-|Z|^2=1-e^{-2T}\ge0.86\,T$, and
+\[
+|1-Z|^2\le(1-e^{-T})^2+\min\{4,\psi^2\}\le T^2+4\min\{1,\psi^2\}\le T+\frac{8T}\gamma\le\frac{9T}\gamma .
+\]
+So $\re\frac{1+Z}{1-Z}=\frac{1-|Z|^2}{|1-Z|^2}\ge0.09\,\gamma$. If $T>1$, this quotient is at least $\frac14(1-e^{-2})>0.09\,\gamma$.
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{thm:pairs}}
+Let $F$ be the polynomial \eqref{eq:F} for $x$, $y$ and this $k$. In $F(Z^*)$ the exponents of $z_0$ add up to $i_k$. So
+\[
+F(Z^*)=\sum_{i_1<\dots<i_k}\Delta[X_{i_1}\cdots X_{i_k}]\,z_0^{i_k}\prod_{r=1}^{k-1}z_r^{i_{r+1}-i_r}=z_0^d\,\cS_f(s,\omega),
+\]
+and $|z_0^d|=e^{-sd}\ge e^{-1}$. Hence $|F(Z^*)|\ge e^{-a}$ with $a=E_N+1$. We use Lemma~\ref{lem:transfer} with this $a$ and with $\kappa=0.09\,\gamma$. If $|z_r|=e^{-a_r}$, then $\frac1{1-|Z_r^*|}=\frac1{1-e^{-a_r-s}}\le1+\frac1{a_r}$ for $r\ge1$, and $\frac1{1-|Z_0^*|}\le1+\frac1s$. So by Lemmas~\ref{lem:scales} and \ref{lem:iteration}
+\[
+W\le\log H_f+\log\Bigl(1+\frac1{\beta S_N}\Bigr)\le C\,4^NA_0 .
+\]
+Since $q\le\qs$, we have $1+\frac q{p\kappa}\le\frac Cp\cY^\alpha$. The lemma gives a set $I$ with $k\le D\le C\cX^2$ elements and
+\[
+\log\frac1{|\E_yT_I-\E_xT_I|}\le\frac Cp\,\cY^\alpha(E_N+1+k+W)\le\frac Cp\,\cY^\alpha A_0\bigl(5.84^N+4^N\bigr)\le\frac Cp\,A_0\,\cY^{\alpha+\log_25.84}.
+\]
+Here $\alpha+\log_25.84<2.547$ and $A_0\le\ell(1+\log\cY)$. By \eqref{eq:lY} the right-hand side is at most
+\[
+\frac Cp\,(\ell\cY)\,\cY^{1.547}(1+\log\cY)\le\frac Cp(\log n)\,\cY^{1.55}\le\frac Cp(\log n)\,\cX^{1.55},
+\]
+because $\cY^{-0.003}(1+\log\cY)$ is bounded for $\cY\ge1$. If the constant $C$ is increased, the inequality in Theorem~\ref{thm:pairs} is strict.\qed
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+If $q=0$, one trace is enough. Let $0<q<1$, let $C$ be the constant of Theorem~\ref{thm:pairs}, and put $\Gamma=p^{-1}(\log n)\,\cX^{1.55}$ and $\eps=e^{-C\Gamma}$. Let $0<\delta<1$. We take $M=\lceil2\eps^{-2}\log(2^{n+1}/\delta)\rceil$ independent traces of the unknown word $x$. For each nonempty set $I\subseteq\{1,\dots,n\}$ let $\widehat T_I$ be the mean of the $M$ values of $T_I\in\{0,1\}$. By Hoeffding's inequality \cite{Hoe63}
+\[
+\P\bigl(|\widehat T_I-\E_xT_I|\ge\tfrac\eps2\bigr)\le2e^{-M\eps^2/2}\le\delta2^{-n}.
+\]
+There are fewer than $2^n$ sets $I$. So with probability at least $1-\delta$ all these differences are less than $\frac\eps2$. The estimator is the first word $z\in\{0,1\}^n$, in the lexicographic order, with $|\widehat T_I-\E_zT_I|<\frac\eps2$ for all $I$, and the word $0^n$ if there is no such $z$. In the event just described $x$ has this property. If a word $y\ne x$ had it, then $|\E_xT_I-\E_yT_I|<\eps$ for all $I$, and this contradicts Theorem~\ref{thm:pairs}. So the estimator gives $x$, and
+\[
+\log T(n,q,\delta)\le\log M\le2C\Gamma+\log\bigl(2(n+1)\log2+2\log\tfrac1\delta+1\bigr).
+\]
+For $\delta=\frac13$ the last term is at most $C\log n\le C\Gamma$. This is the first statement. For fixed $q,\delta\in(0,1)$ and $n\ge3$ we have $\cX\le1+\log n\le2\log n$, and the second statement follows.\qed
+
+\section{Remarks and open questions}\label{sec:remarks}
+
+\subsection{The exponent} For fixed $q$ the proof gives the exponent $\log_2(5.84)+0.001<2.547$ of $\log n$, up to a factor of the order $\log\log n$. The number $5.84=5.8+0.04$ comes from Lemma~\ref{lem:witness} and from the loss $0.04E$ in the contour integral, and $0.001$ is the number $\alpha$ in the choice of the scales. We did not optimize them. The constant $C$ in Theorem~\ref{thm:main} is absolute but huge (it contains the factor $5.84^{3003}$), so the theorem is a statement on the order of growth only. As for the exponent, in Lemma~\ref{lem:witness} one could use a number $R$ that depends on $|\lambda|$. This would give a slightly smaller exponent, but not less than $2$, for the reasons in the next remark.
+
+\subsection{Limits of the method} The following is a remark and not a theorem. One step may multiply the number of letters by $4$, and about $\log_2\log n$ steps are needed. So the last statistic may have about $(\log n)^2$ letters, and the term $W$ in Lemma~\ref{lem:transfer} may be of the order $(\log n)^2$ up to logarithms. Moreover, a link of the chain in Lemma~\ref{lem:chain} has four factors, and the bound $\int(g+h)\dd\mu_\theta\le1.002$ alone does not exclude that $g\approx1$ and $h\approx0$ at all frequencies. Then a link costs about $e^{4E}$, and one step multiplies the logarithm of the accuracy by at least $4$. So in its present form the method does not give an exponent below $2$. We do not know words for which these losses really occur.
+
+\subsection{What is not improved} The proof uses that $y$ is a word, because the evaluation at $y$ is multiplicative. It does not apply to the positive functionals in \cite{UB2}. So the bound for the running time of the decoding algorithm there is not improved. The estimator in Section~\ref{sec:main} compares the data with all words of length $n$.
+
+\subsection{Open questions}
+(1) For fixed $q,\delta\in(0,1)$, $\delta<\frac12$, and large $n$ one knows now
+\[
+c\,(\log n)\log\log n\le\log T(n,q,\delta)\le C(\log n)^{2.55},
+\]
+where the lower bound is from the unrefereed text \cite{QLB}. What is the order of $\log T(n,q,\delta)$? Is it $(\log n)^{1+o(1)}$?
+
+(2) Let $A>2.55$. What is the least number $k=k(n)$ such that for fixed $q$ and all large $n$ any two different words of length $n$ are separated by the mean of a function of $k$ letters of the trace, with values in $[-1,1]$, with an accuracy of at least $\exp(-(\log n)^A)$? By Theorem~\ref{thm:pairs} and \cite[Corollary~4]{FL} it lies between $c\,\frac{\log n}{\log\log n}$ and $C(\log n)^2$, where $c,C>0$ depend on $q$ and $A$.
+
+(3) Can the factor $(1-q)^{-1}$ in Theorem~\ref{thm:main} be improved? In the present proof it comes from the width of the strip in Lemma~\ref{lem:transfer}. A factor $(1-q)^{-\alpha}$ with some $\alpha<1$ would improve the bound $O(\sqrt n)$ in the deck problem by a power of $n$; see \cite[Section~3]{N203}.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{CDLSS}
+
+\bibitem[BVW]{BVW} A.~Burudgunte, P.~Valiant, H.~Wang, \emph{Quasipolynomial trace reconstruction}, unrefereed preprint, arXiv:2607.04073v1, 5~July 2026.
+
+\bibitem[Cha21a]{Cha21a} Z.~Chase, \emph{New lower bounds for trace reconstruction}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021), no.~2, 627--643.
+
+\bibitem[Cha21b]{Cha21b} Z.~Chase, \emph{Separating words and trace reconstruction}, Proceedings of the 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021), 21--31.
+
+\bibitem[CDLS]{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, Approximation, Randomization, and Combinatorial Optimization. Algorithms and Techniques (APPROX/RANDOM 2024), LIPIcs \textbf{317}, 52:1--52:24; arXiv:2407.11177 (number of the arXiv version).
+
+\bibitem[CDLSS]{CDLSS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, S.~Sinha, \emph{Polynomial-time trace reconstruction in the smoothed complexity model}, Proceedings of the 2021 ACM-SIAM Symposium on Discrete Algorithms (SODA), 54--73; arXiv:2008.12386 (theorem number of the arXiv version).
+
+\bibitem[DOS19]{DOS19} A.~De, R.~O'Donnell, R.~A.~Servedio, \emph{Optimal mean-based algorithms for trace reconstruction}, Ann.\ Appl.\ Probab.\ \textbf{29} (2019), no.~2, 851--874.
+
+\bibitem[FL]{FL} Curated by Paata Ivanisvili, \emph{Lower bounds for trace reconstruction from few letters of each trace}, preprint, December 2026.
+
+\bibitem[Hoe63]{Hoe63} W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J.\ Amer.\ Statist.\ Assoc.\ \textbf{58} (1963), 13--30.
+
+\bibitem[N203]{N203} Curated by Paata Ivanisvili, \emph{Sample complexity of worst-case trace reconstruction}, problem sheet N203 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NP17]{NP17} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2017), 1042--1046; arXiv:1612.03599.
+
+\bibitem[QLB]{QLB} \emph{Quantitative lower bounds for trace reconstruction}, unrefereed manuscript without named human authors, 24~September 2026, DOI 10.83295/x4x9-capg. Automated assistance is disclosed there.
+
+\bibitem[UB1]{UB1} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, unrefereed manuscript without named human authors, 5~October 2026, DOI 10.83295/argy-99np. Automated assistance is disclosed there.
+
+\bibitem[UB2]{UB2} \emph{Uniform quasipolynomial-time trace reconstruction}, unrefereed manuscript without named human authors, 5~October 2026, DOI 10.83295/wutv-gb4e. Automated assistance is disclosed there.
+
+\end{thebibliography}
+
+\end{document}

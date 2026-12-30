@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+(1) window tail: largest left/right = 0.3952 (must be <= 1)
+(2) log U - log|P(z)| - Poisson average of log(U/|P|): smallest value -1.87e-13 (must be >= 0 up to the quadrature error)
+(6) F(Z*) = z0^d S_f(s,w): largest error 7.2e-16
+(3) Lemma 4.1: smallest Re((1+z)/(1-z))/gamma = 0.868 (own proof: c_3 = 0.096 is enough)
+(4) (4.20): smallest left/right = 2.001 (must be >= 1)
+(5) N_h + 1 = (4^h+2)/3 <= 4^h for h < 60: True
+
+real	0m25.419s
+user	0m24.037s
+sys	0m1.273s

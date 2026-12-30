@@ -1,0 +1,29 @@
+--- a/paper/trace-reconstruction-few-letters/main.tex	2026-12-30 04:12:53.606787536 +0000
++++ b/paper/trace-reconstruction-few-letters/main.tex	2026-12-30 04:12:53.622787494 +0000
+@@ -51,7 +51,7 @@
+ \begin{equation}\label{eq:Tn}
+ c\,(\log n)\log\log n\le\log T(n)\le C_q(\log n)^3\qquad\text{for large }n .
+ \end{equation}
+-They come from recent texts that are not refereed.
++They come from recent texts that are not refereed. (Note added on 29 December 2026: the upper bound can be replaced by $C_{q,\delta}(\log n)^{2.55}$ \cite[Theorem~1.1]{UB}.)
+ \begin{itemize}
+ \item For every $c<\frac1{4\log2}$ and all large $n$ one has $T(n)\ge n^{c\log\log n}$ \cite[Theorem~1.1]{QLB}.
+ \item Burudgunte, Valiant and Wang \cite[Theorem~43]{BVW} proved that $\exp(p^{-7/3}(\log_2n)^C)$ traces are enough, with an absolute constant $C$.
+@@ -112,7 +112,7 @@
+ \]
+ \end{corollary}
+ 
+-In the other direction, \cite[Theorem~2.2]{UQT} shows for fixed $q$ that for every pair of different words the expectations of some product of at most $C(\log n)^2$ letters of the trace (with blanks read as zeros) differ by more than $\exp(-(\log n)^{3+o(1)})$. So, for fixed $A>3$ and large $n$, the least $k$ for which the hypothesis of Corollary~\ref{cor:size} holds lies between $c_A\log n/\log\log n$ and $C(\log n)^2$.
++In the other direction, \cite[Theorem~2.2]{UQT} shows for fixed $q$ that for every pair of different words the expectations of some product of at most $C(\log n)^2$ letters of the trace (with blanks read as zeros) differ by more than $\exp(-(\log n)^{3+o(1)})$. So, for fixed $A>3$ and large $n$, the least $k$ for which the hypothesis of Corollary~\ref{cor:size} holds lies between $c_A\log n/\log\log n$ and $C(\log n)^2$. (Note added on 29 December 2026: this is true for every fixed $A>2.55$ \cite[Theorem~1.2]{UB}.)
+ 
+ \begin{remark}[lengths of the traces, and places chosen one after another]\label{rem:length}
+ After an increase of $n_0(q)$, the bound in Theorem~\ref{thm:main}(a) is also true for every function $f$ of the trace with values in $[-1,1]$ that can be computed as follows: one reads first the length of the trace and then at most $k$ of its letters, one after another, where each place may depend on the length and on the letters that have been read before. So Corollary~\ref{cor:traces} is also true for estimators that know the lengths of all $T$ traces and read at most $k$ letters of each trace, in an arbitrary adaptive way. In particular, for fixed $\delta<\frac12$, fixed $A\ge1$ and large $n$ an estimator that uses at most $\exp((\log n)^A)$ traces and recovers every word of length $n$ with probability at least $1-\delta$ must read at least $c_A\log n/\log\log n$ letters of some trace. The proofs are in Section~\ref{sec:length}.
+@@ -483,6 +483,8 @@
+ 
+ \bibitem[QLB]{QLB} \emph{Quantitative lower bounds for trace reconstruction}, unrefereed preprint without named human authors, 24~September 2026, DOI 10.83295/x4x9-capg.
+ 
++\bibitem[UB]{UB} Curated by Paata Ivanisvili, \emph{An improved upper bound for worst-case trace reconstruction}, companion paper, December 2026.
++
+ \bibitem[UQT]{UQT} \emph{Uniform quasipolynomial-time trace reconstruction}, unrefereed preprint without named human authors, 5~October 2026, DOI 10.83295/wutv-gb4e.
+ 
+ \end{thebibliography}

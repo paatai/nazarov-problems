@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+(A) largest error of the bent-contour identity: {1: '2.3e-16', 2: '4.5e-16', 3: '3.5e-16', 4: '2.8e-16'}
+(B) violations of (3.23) and of the output sector: 0 ; largest left/right = 0.999913 ; C4 = 20259
+(C) 4000 random interleavings (m <= 4, k <= 4, ties included): failures 0
+(D) k=1, m=3: Delta[product] = (2.2416151-1.43509072j), contour side = (2.2416151-1.43509072j), difference 2.1e-15
+(D) k=2, m=3: Delta[product] = (-0.08477126+0.53675239j), contour side = (-0.08477126+0.53675239j), difference 3.7e-16
+
+real	0m9.384s
+user	0m7.102s
+sys	0m2.196s

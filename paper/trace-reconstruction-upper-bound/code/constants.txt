@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+OK      Lemma 3.2(i): 1-(4/pi)arctan(exp(-pi/2.12)) > 0.7155   [0.7155375]
+OK      Lemma 3.2(i): tail < 0.0026   [0.0025466]
+OK      Lemma 3.2(i): 0.7155 - 2*0.0026 > 0.71
+OK      Lemma 3.2: 2*1.002/0.71 < 2.895   [2.8225352]
+OK      Lemma 3.2(ii): M > 0.46   [0.4615402]
+OK      Lemma 3.2(ii): the quadratic polynomial is 2.6634-1.275R+(0.71/2.895)R^2
+OK      Lemma 3.2(ii): its minimum > 1.006 > 1.002   [1.0062928]
+OK      Lemma 4.1: 4/3 < e^{100}, 16 e^{-100} < 1/4, e^{90} > 32
+OK      Lemma 4.1: 1.001 + log 2/10^4 < 1.002 (log 2 < 1)
+OK      Section 5.1: delta_0 = 1-4 rho^2 > 0   [0.0019970]
+OK      Lemma 5.2: 10^-8*50000^2/8 > 3 and 10^-4*50000^2/2 > 3
+OK      Lemma 5.3: 2.002/0.9999 < 2.0023, 4*1.0001 < 4.001, 2.2*4.001 < 9, 250*1.0001 < 251
+OK      Lemma 5.4: 3(251+1/16) < 754, 1/4+rho/2 < 1
+OK      Section 5.6: 0.001+0.002-5.84 < -5.8-0.03, 0.002-29 < -28
+OK      Lemma 6.3: 1-e^{-2} > 0.86, 0.86/9 > 0.09, (1-e^{-2})/4 > 0.09
+OK      Lemma 6.2: 1/(e^4-1) < 1/2
+OK      Lemma 2.1: log 32 < 3.5
+OK      Section 6: log_2 5.84 + 0.001 < 2.547
+OK      Section 6: 1 + 2 log n <= 4 log n for n >= 2 (log 2 > 1/2)
+all inequalities hold

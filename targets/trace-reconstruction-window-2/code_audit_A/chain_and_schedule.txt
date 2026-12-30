@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+(1) phase chain: |r(lambda)-1| <= (160J+8) eps e^{max(2R,g+R)E}
+  J=  2: admissible instances 142373, largest ratio left/right = 0.0061 (must be <= 1)
+  J=  3: admissible instances 139722, largest ratio left/right = 0.0061 (must be <= 1)
+  J= 10: admissible instances 137271, largest ratio left/right = 0.0057 (must be <= 1)
+  J= 60: admissible instances 138848, largest ratio left/right = 0.0047 (must be <= 1)
+(2) schedule and final comparison, mu = 5.84, alpha = 0.001
+  224 cases: S_j <= min(1, eta S_{j-1}) and S_h <= 1/n always; sup_j log(1/S_j)/(2^j A_0) = 1.000 (UB2, (4.5))
+  sup of the two terms of the final bound (without the constants 5.84^H, 4^H, C_5, 1/p): 554.245 and 17.528 times (log n) X^1.55
+  bracket of (3.1) over mu^{j-1}: sup j(4/mu)^{j-1} = 1.407, sup (4/mu)^{j-1} = 1, sup 2^j/mu^{j-1} = 2
+(3) remarks of Section 8 (numerical): threshold with R(lambda) = 2G/c(|lambda|)
+  centre 2.0023: threshold T' = 5.494, exponent log2(T'+0.05) = 2.471
+  centre 0.0000: threshold T' = 4.396, exponent log2(T'+0.05) = 2.153
+
+real	0m52.733s
+user	0m52.323s
+sys	0m0.048s

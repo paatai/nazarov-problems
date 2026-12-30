@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+c0 = 1.22474
+identity (4.14): largest |lhs-rhs|/p^k = 1.10e-13
+(G): largest log( |F(Z)| / (eps 4^k prod 1/(1-|Z_r|)) ) = -1.3863  (must be <= 0), at (n,q,k) = (2, 0.999, 1)
+(T): 3680790 points; largest log(1/eps) - right side = -5.6019 (must be <= 0), at (n,q,k,left,right) = (3, 1e-06, 1, 2.0000000000119346e-06, 5.6019203573241345)
+
+real	0m15.067s
+user	0m14.245s
+sys	0m0.081s
