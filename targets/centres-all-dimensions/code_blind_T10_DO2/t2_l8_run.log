@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+t in [0.0000,0.9900], mu >= 0.0000: boxes 104782 infeasible 13294 unresolved 0  (positive margins, SAFE=1e-07 subtracted)
+t in [0.9900,1.0000], mu >= 0.0800: boxes 27162 infeasible 20924 unresolved 0  (positive margins, SAFE=1e-07 subtracted)
+t in [0.0000,0.9900], mu >= 0.0000: boxes 131412 infeasible 13303 unresolved 0  (positive margins, SAFE=1e-03 subtracted)
+t in [0.9900,1.0000], mu >= 0.0800: boxes 28054 infeasible 20924 unresolved 0  (positive margins, SAFE=1e-03 subtracted)
+t in [0.0000,0.9900], mu >= 0.0000: boxes 183204 infeasible 13314 unresolved 0  (positive margins, SAFE=2e-03 subtracted)
+t in [0.9900,1.0000], mu >= 0.0800: boxes 29444 infeasible 20924 unresolved 0  (positive margins, SAFE=2e-03 subtracted)

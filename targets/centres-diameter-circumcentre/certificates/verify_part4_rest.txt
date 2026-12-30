@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Lemma 24: 19 directions, max |w|/T = 0.999901 : VERIFIED
+Lemma 25, inequality (5.6): verified, 4800 boxes, smallest quotient 1.267
+cells 285 bad 0 uncovered elementary rectangles 0  : COVERING VERIFIED

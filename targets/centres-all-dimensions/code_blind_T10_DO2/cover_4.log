@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+d=4 segment [0.9,1.0] statement 3 ok number 1 [(1.0, 0.9, 2, 2, 0.69130675)] time 3s
+d=4 segment [0.8,0.9] statement 3 ok number 2 [(0.9, 0.80541, 2, 2, 0.68799387), (0.80541, 0.8, 2, 2, 0.68064303)] time 2s
+d=4 segment [0.75,0.8] statement 3 ok number 2 [(0.8, 0.76414, 2, 2, 0.68008436), (0.76414, 0.75, 2, 2, 0.67608434)] time 4s
+d=4 segment [0.7,0.75] statement 3 ok number 2 [(0.75, 0.73466, 2, 2, 0.67437715), (0.73466, 0.7, 3, 2, 0.666357)] time 28s
+d=4 segment [0.66,0.7] statement 3 ok number 2 [(0.7, 0.66712, 3, 2, 0.6611179), (0.66712, 0.66, 3, 2, 0.65553115)] time 40s
+d=4 segment [0.62,0.66] statement 3 ok number 2 [(0.66, 0.63255, 3, 2, 0.65422806), (0.63255, 0.62, 3, 2, 0.64883596)] time 42s
+d=4 segment [0.58,0.62] statement 3 ok number 2 [(0.62, 0.59259, 3, 2, 0.64617104), (0.59259, 0.58, 3, 2, 0.63988863)] time 22s
+d=4 segment [0.54,0.58] statement 3 ok number 2 [(0.58, 0.54661, 3, 2, 0.63677499), (0.54661, 0.54, 3, 2, 0.62775901)] time 40s
+d=4 segment [0.5,0.54] statement 3 ok number 1 [(0.54, 0.5, 3, 2, 0.62583482)] time 11s
+d=4 segment [0.46,0.5] statement 3 ok number 1 [(0.5, 0.46, 3, 2, 0.61304775)] time 31s
+d=4 segment [0.43,0.46] statement 3 ok number 2 [(0.46, 0.43186, 2, 2, 0.61269718), (0.43186, 0.43, 2, 2, 0.60177525)] time 4s
+d=4 segment [0.4,0.43] statement 3 ok number 1 [(0.43, 0.4, 2, 2, 0.60100022)] time 3s
+d=4 segment [0.38,0.4] statement 4 ok number 1 [(0.4, 0.38, 3, 2, 0.56883571)] time 26s
+d=4 segment [0.36,0.38] statement 4 ok number 1 [(0.38, 0.36, 3, 2, 0.55677594)] time 15s
+d=4 segment [0.33,0.36] statement 4 ok number 2 [(0.36, 0.345, 2, 2, 0.5655432), (0.345, 0.33, 2, 2, 0.55590861)] time 1s
+d=4 segment [0.3,0.33] statement 4 ok number 1 [(0.33, 0.3, 2, 2, 0.54531888)] time 0s
+d=4 segment [0.25,0.3] statement 4 ok number 1 [(0.3, 0.25, 2, 2, 0.52065036)] time 0s

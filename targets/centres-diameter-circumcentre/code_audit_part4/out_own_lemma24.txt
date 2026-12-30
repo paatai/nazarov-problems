@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+Lemma 24: 19 directions, all matrices positive definite, max |w|/T = 0.9999014: VERIFIED

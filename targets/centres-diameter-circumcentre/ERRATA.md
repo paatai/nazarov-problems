@@ -33,3 +33,16 @@ There is no gap in Theorem 13, Corollary 14 and Lemmas 15 to 18. The complete te
 - *C-4 (Section 2).* "The proof works for every d ≥ 3" needs an extra word for d = 3 (there ε = .612 is larger than c_3 = .597); read "for every d ≥ 4".
 - *C-5 (Lemma 16 (b)).* The zero is .6981, not .6982; the numbers after it are right.
 - *C-6 (Lemma 18).* Ball's theorem without symmetry: for 1/t = 1/r+1/s one has t(x+y) = (t/r)(rx)+(t/s)(sy), so his one-dimensional lemma applies.
+
+# Corrections to Part 4 (from the hostile audit `audit_hostile_part4.md` and the blind reconstruction `blind_reconstruction_part4.md`)
+
+There is no gap in Theorem 19 and in Lemmas 20 to 28 by the hostile audit. The complete texts are in Section 7 of the audit.
+
+- **P4-1 (Section 6, documentation).** The Gram matrices are not stored (about 270 MB). `code/store3.cpp` generates them from `cells_part4.txt`, and every generated matrix is verified; the proof is the verified run. The auditor's exact verification (`code_audit_part4/own_verify_p4.py`) is a second proof of Proposition 26.
+- **W (Lemma 28, wording; remark of the blind reader).** The title "from five to four contact points" is short for: the images Φ(p_j) lie in the ball, in general not on the sphere, because |Φ(p_j)|² = 1−a(1−⟨p_j,v⟩)²/(1+a)². They are points of the body Φ(K), not contact points.
+- *P4-2 (Section 6, item 1).* Rump's criterion is applied to the factorization of the library, under the standard error analysis; the exact verification of the audit does not need it.
+- *P4-3 (Lemma 25).* The letter f is used for the function and for the unit vector: read f(ω_f) with ω_f = f.
+- *P4-4 (end of Section 5, χ_0 > 119.2°).* For ξ_2 = .02 the cosine is ≥ .4848 (not .4849); it is larger than cos 62°.
+- *P4-5 (Section 2).* One contact point is impossible; if o is on a side of the triangle, its end points are antipodal. So otherwise o is in the interior and the triangle is acute.
+- *P4-6 (Section 6).* The inclusion of Q can be checked at the four corners of a cell only.
+- *P4-7 (Lemma 28).* a ≤ 1, and for a = 0 the map is the identity.

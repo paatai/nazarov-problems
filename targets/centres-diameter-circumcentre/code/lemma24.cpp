@@ -1,0 +1,6 @@
+// Curated by Paata Ivanisvili
+// Certificates for Lemma 24: chord +-(1-3e-4)(0,1) (and the point 0), directions nu=(0,sin phi,cos phi), tan(phi)>=0.075.  Output: binary stream for verify24.py
+#include "sos.hpp"
+int main(){ const double s=1-3e-4; double Q[6]={0,0,0,s,0,-s}; int n=3; double hd[12]={0,0,0,0,(double)n,Q[0],Q[1],Q[2],Q[3],Q[4],Q[5],0}; fwrite("C",1,1,stdout); fwrite(hd,8,12,stdout); vector<std::array<double,4>> R={{Q[0],Q[1],0,0},{Q[2],Q[3],0,0},{Q[4],Q[5],0,0}};
+  double ph=std::atan(.0749); while(true){ double d[3]={0,std::sin(ph),std::cos(ph)}; if(ph>=M_PI/2){d[1]=1;d[2]=0;} double l=std::sqrt(d[1]*d[1]+d[2]*d[2]); Prob P;P.build(3,n,n,true,R,{0,d[1]/l,d[2]/l,0}); Sol S=solve(P,1e-6); fprintf(stderr,"phi %.4f value/c4 %.6f perr %.1e\n",ph,S.pobj/.68964,S.perr); double h[4]={d[0],d[1],d[2],(double)n}; fwrite("N",1,1,stdout); fwrite(h,8,4,stdout); for(auto&X:S.X){int k=X.rows();double sh=1e-11*X.trace();vector<double> b;for(int i=0;i<k;i++)for(int j=0;j<=i;j++)b.push_back(X(i,j)+(i==j?sh:0));fwrite(b.data(),8,b.size(),stdout);} if(ph>=M_PI/2)break; double st=ph<.1?.01:ph<.2?.03:ph<.5?.08:.15; ph=std::min(ph+st,M_PI/2+1e-15); if(ph>M_PI/2-1e-9)ph=M_PI/2; }
+  fwrite("E",1,1,stdout); fwrite("Z",1,1,stdout); }

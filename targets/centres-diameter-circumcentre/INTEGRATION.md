@@ -7,3 +7,4 @@ Curated by Paata Ivanisvili
 - `problems.yaml`: field `our_status` of N121. N121 stays partial.
 - Related folders: `../centroid-circumcentre-diameter-large-d/` (asymptotics), `../centroid-circumcentre-diameter/` (d = 3), `../centroid-circumcentre/` (the constant c_d).
 - Part 2 (version 5 of the sheet): Theorem K(d), (e), Table 2, list of the open entries. Part 3: second statement in Theorem K(e). Neither part is in a paper yet.
+- Part 4 (version 6 of the sheet): Theorem 19 is not entered as a theorem, because the blind reconstruction of the whole statement is not finished; the list of the open entries names the proof. It is not in a paper yet.
