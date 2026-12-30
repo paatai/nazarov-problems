@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+D=12 D2=24 grid 192x384: iterations 119, max psi=4.132, strain=0.132, min d2psi on H=1.6e-04, min d1psi=1.0e-03, max speed 1.67
+   phi_*(x2)=u2(0,x2) at x2=.5,1,2,4: 0.07 0.13 0.28 0.61   U0(x1) at .5,1,2,4: 0.07 0.13 0.27 0.53   Theta=1 for x1=x2>=3.12
+D=16 D2=32 grid 256x512: iterations 69, max psi=5.655, strain=0.186, min d2psi on H=5.8e-05, min d1psi=6.6e-04, max speed 2.00
+   phi_*(x2)=u2(0,x2) at x2=.5,1,2,4: 0.09 0.19 0.39 0.83   U0(x1) at .5,1,2,4: 0.09 0.19 0.39 0.80   Theta=1 for x1=x2>=2.75
+   J(h) at start / after descent: 1974.55/-5.2e-02 225.12/-1.8e-01 1276.15/-3.2e-02 6.88/-2.9e-03 5964.75/-4.4e-04 46.22/-3.3e-02 526.52/-3.5e+00 22.89/-1.6e-02
+   minimum of J found: -3.50e+00 (cell area element 1.6e-02)
+D=16 D2=64 grid 256x1024: iterations 69, max psi=5.886, strain=0.186, min d2psi on H=1.7e-06, min d1psi=6.6e-04, max speed 2.08
+   phi_*(x2)=u2(0,x2) at x2=.5,1,2,4: 0.09 0.19 0.39 0.83   U0(x1) at .5,1,2,4: 0.09 0.19 0.39 0.81   Theta=1 for x1=x2>=2.75
+   J(h) at start / after descent: 1367.01/-3.0e-03 24.06/-1.0e-14 1262.64/-3.4e-04 12.60/-2.9e-04 533.86/-7.7e-05 105.67/-1.0e-14 803.54/-1.0e-02 28.16/-2.9e-04
+   minimum of J found: -1.05e-02 (cell area element 1.6e-02)
+D=16 D2=96 grid 256x1536: iterations 69, max psi=5.893, strain=0.186, min d2psi on H=5.9e-08, min d1psi=6.6e-04, max speed 2.08
+   phi_*(x2)=u2(0,x2) at x2=.5,1,2,4: 0.09 0.19 0.39 0.83   U0(x1) at .5,1,2,4: 0.09 0.19 0.39 0.81   Theta=1 for x1=x2>=2.75
+   J(h) at start / after descent: 1562.60/-2.5e-04 2047.98/-1.3e-04 501.34/9.1e-03 16.55/-4.8e-05 1347.98/-2.7e-04 420.77/9.7e-15 461.66/-3.2e-04 14.68/-2.7e-04
+   minimum of J found: -3.19e-04 (cell area element 1.6e-02)
+D=24 D2=48 grid 384x768: iterations 56, max psi=8.557, strain=0.232, min d2psi on H=2.1e-05, min d1psi=2.1e-04, max speed 2.39
+   phi_*(x2)=u2(0,x2) at x2=.5,1,2,4: 0.11 0.23 0.48 0.99   U0(x1) at .5,1,2,4: 0.11 0.23 0.48 0.99   Theta=1 for x1=x2>=2.50
+D=32 D2=64 grid 512x1024: iterations 55, max psi=11.430, strain=0.245, min d2psi on H=1.1e-05, min d1psi=1.0e-04, max speed 2.65
+   phi_*(x2)=u2(0,x2) at x2=.5,1,2,4: 0.12 0.25 0.52 1.06   U0(x1) at .5,1,2,4: 0.12 0.25 0.52 1.06   Theta=1 for x1=x2>=2.50
+D=64 D2=64 grid 1024x1024: iterations 51, max psi=18.574, strain=0.271, min d2psi on H=2.0e-05, min d1psi=2.0e-05, max speed 2.94
+   phi_*(x2)=u2(0,x2) at x2=.5,1,2,4: 0.14 0.27 0.57 1.16   U0(x1) at .5,1,2,4: 0.14 0.27 0.57 1.16   Theta=1 for x1=x2>=2.38

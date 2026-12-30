@@ -28,7 +28,7 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), no.~3, 445--453; arXiv:math/0604185, DOI 10.1007/s00222-006-0020-3 \cite{KNV}. Location: \S1, remark immediately after the Theorem and estimate (1), p.~2 of arXiv v1.\\
 \textbf{Literature status:} PARTIALLY SOLVED: the double exponential in (1) is not sharp. One has $G(M)\le Ce^{CM}$ on $\R^2$ (Miao--Xue \cite[Theorem~1.1]{MX}, 2012) and on $\T^2$ (from Dabkowski--Kiselev--Silvestre--Vicol \cite[Section~3]{DKSV}, 2014, where it is not stated); see Section~\ref{sec:prev}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for every $\alpha<\frac23$ there is $c_\alpha>0$ such that $G(M)\ge c_\alpha M^\alpha$ for all large $M$, on $\T^2$ and on $\R^2$. With the known upper bound, $c_\alpha M^\alpha\le G(M)\le Ce^{CM}$; so $G$ grows at least like a power of $M$. Open: the true growth of $G$, in particular whether $G$ is bounded by a power of $M$ --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for every $\alpha<1$ there is $c_\alpha>0$ such that $G(M)\ge c_\alpha M^\alpha$ for all large $M$, on $\T^2$ and on $\R^2$. With the known upper bound, $c_\alpha M^\alpha\le G(M)\le Ce^{CM}$; so $G$ grows at least like a power of $M$. Open: the true growth of $G$, in particular whether $G$ is bounded by a power of $M$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -67,18 +67,42 @@ Their equation contains a parameter $\alpha\in(0,2)$; the critical SQG equation 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial
 
-\subsection*{Theorem A: every exponent below $\frac23$}
+\subsection*{Theorem A: every exponent below $1$}
 \begin{theorem*}[A]
-For every $\alpha<\frac23$ there are $c_\alpha,M_\alpha>0$ such that
+For every $\alpha<1$ there are $c_\alpha,M_\alpha>0$ such that
 \[
 G_\T(M)\ge c_\alpha M^\alpha\qquad\text{and}\qquad G_\R(M)\ge c_\alpha M^\alpha\qquad(M\ge M_\alpha).
 \]
 \end{theorem*}
-\noindent So $c_\alpha M^\alpha\le G(M)\le Ce^{CM}$ for every $\alpha<\frac23$ and all large $M$ on both domains. The lower bound is new as far as we can tell. The form that is proved is the following. Let $\Lambda=(-\Delta)^{1/2}$ and consider the equation with small viscosity
+\noindent So $c_\alpha M^\alpha\le G(M)\le Ce^{CM}$ for every $\alpha<1$ and all large $M$ on both domains. The lower bound is new as far as we can tell. The form that is proved is the following. Let $\Lambda=(-\Delta)^{1/2}$ and consider the equation with small viscosity
 \begin{equation}\tag{$\kappa$}
 \Theta_t+u\cdot\nabla\Theta+\kappa\Lambda\Theta=0,\qquad u=\nabla^\perp\Lambda^{-1}\Theta .
 \end{equation}
-For every $\eps\in(0,\frac1{500}]$ there are $\kappa_0,c,C>0$ such that for every $\kappa\in(0,\kappa_0]$ there is $\Theta_0\in C^\infty(\T^2)$ with mean zero and $\|\Theta_0\|_\infty+\|\nabla\Theta_0\|_\infty\le C$ whose solution satisfies $\sup_{0\le t\le\log(1/\kappa)}\|\nabla\Theta(t)\|_\infty\ge c\,\kappa^{-\frac23+10\eps}$. Since $\kappa^{-1}\Theta(x,t/\kappa)$ solves the equation with $\kappa=1$ and has the same growth ratio, this gives Theorem~A on $\T^2$.
+For every $\eps\in(0,\frac1{100}]$ there are $\kappa_0,C>0$ such that for every $\kappa\in(0,\kappa_0]$ there are a number $D_2=\kappa^{-\eps+o(1)}$ and a smooth function $\Theta_0$ on $(\R/2D_2\Z)^2$, odd in $x_1$, with $\|\Theta_0\|_\infty\le1$ and $\|\nabla\Theta_0\|_\infty\le C\log\frac1\kappa$, whose solution satisfies $\|\nabla\Theta(t)\|_\infty\ge\kappa^{-1+3\eps}$ for some $t\le C\log\frac1\kappa$. With $\nu=D_2/\pi$ the function $\kappa^{-1}\Theta(\nu x,\nu t/\kappa)$ solves the equation with $\kappa=1$ on $\T^2$ and has the same growth ratio. This gives Theorem~A on $\T^2$; the plane follows from step~(vi) of the proof of Theorem~B below, because $\Theta_0$ is odd. The period $D_2$ depends on $\kappa$. So this is not a statement on data that are bounded in $C^1(\T^2)$; for such data see Theorem~A$'$.
+
+(Checks: hostile audit, valid. Blind reconstruction, proved at level~2: the reader knew the definitions and the statements of the lemmas, but no proofs. From the theorem alone, at level~1, he did not find a proof.)
+
+\emph{Proof in brief} (complete proof in the second paper quoted at the end of this section). Let $a=\kappa^\eps$ and $\ell=\log\frac1\kappa$.
+
+(i) \emph{Steady flow.} On a cylinder of the length scale $D=\lfloor\ell^8\rfloor$ there is a solution of $\Lambda\psi_*=F(\psi_*)$, odd in $x_1$ and $x_2$, where $F(s)=\operatorname{sgn}(s)\min\{1,(|s|-1)_+\}$; it is the limit of a monotone iteration. The origin is a hyperbolic point with a strain $\sigma\ge c$. The scalar $\Theta_*=F(\psi_*)$ is $0$ near the axes. The fluid that comes to the origin has started far away on the $x_1$-axis, and the fluid that leaves along the $x_2$-axis does not return in the time $C\ell$.
+
+(ii) \emph{Stability.} Let $\Phi'=F$, and let $\Phi^*$ be the convex conjugate. The Fenchel gap $\Phi^*(\Theta)+\Phi(\psi)-\Theta\psi\ge\frac12|\Theta-F(\psi)|^2$ enters an energy--Casimir functional whose remaining part is nonnegative, up to small errors, by a nonlocal calibration with the translates of $\psi_*$ and with sub- and supersolutions. So $\Theta-F(\psi)$ stays small in $L^2$. Since $u\cdot\nabla F(\psi)=0$, $\psi_t$ is small, too, and $\psi-\psi_*$ grows at most linearly in time. No spectral gap is needed.
+
+(iii) \emph{Near the axes} $|\Theta|\le Ca$ up to the time $C\ell$. A large value can only come from the region where $|\psi_*|\ge1$. In the layer that it has to cross large values have one sign. So the velocity that such values produce themselves nearly cancels by antisymmetry, and nested cut-offs gain a power of $\kappa$ at each step.
+
+(iv) \emph{Front.} The datum is $(1-2a)\Theta_*$, made periodic, plus a front $\frac{2a}\pi\arctan\frac{x_1}a$. The strain compresses the front to the width $\kappa^{1-\eps}$ in the time $T\le\sigma^{-1}\ell$. Up to this width the dissipation, the velocity of the front and the change of the background are perturbations of the transport by the steady flow, of a relative size $\kappa^{c\eps}$. Finitely many iterations give an approximate front $B$ with the error $\kappa^K$, for every $K$.
+
+(v) \emph{Comparison.} Let $p(x,t)=\max_e\{e\,\Theta(x,t)-\int_0^eB(x_1+s,x_2,t)\,ds\}\ge0$, the maximum over small $|e|$. If $e$ is the maximum point at $x$, then $p(x+z)$ is at least the expression with the same $e$ at $x+z$. So the dissipation has a sign, for every function $B$. In a weighted integral of $p$ the velocity of $w=\Theta-B$ cancels by antisymmetry up to a factor $a$, and the integral grows at most by a fixed power of $\kappa^{-1}$. If $K$ is large, then $\Theta$ is close to $B$ at the time $T$, and the gradient is about $a/\kappa^{1-\eps}=\kappa^{-1+2\eps}$, up to powers of $\ell$.
+
+\emph{Why the exponent $1$ is the limit of this method.} If $\|\nabla u\|_\infty\le S$ up to some time, then the nonlinear maximum principle \cite{CV} gives $\|\nabla\theta\|_\infty\le\max\{\|\nabla\theta_0\|_\infty,CMS\}$ up to this time. In the proof the strain is that of the steady flow.
+
+\emph{Credit.} For the compression of fronts at hyperbolic points, energy--Casimir functionals and the density $p$ of wave activity see the credits of Theorem~A$'$. Without the weight and the periodic setting the calibration in (ii) is in substance that of Cabr\'e, Erneta and Felipe-Navarro \cite[Theorem~1.3(b)]{CEF} for the fractional Laplacian; in the local case see Alberti, Ambrosio and Cabr\'e \cite{AAC}. Chen and Zhang \cite{CZ} (preprint, November 2026) prove double exponential growth of the vorticity gradient for the Euler equation on $\R^2$ at a hyperbolic point, also with an energy--Casimir argument, but with a coercive second variation. New as far as we can tell: the steady flow without return of fluid, the stability without a spectral gap for the evolution equation, the approximate front of arbitrary order, and $p$ in the form of a maximum.
+
+\subsection*{Theorem A$'$: data bounded in $C^1(\T^2)$, every exponent below $\frac23$}
+\begin{theorem*}[A$'$]
+For every $\eps\in(0,\frac1{500}]$ there are $\kappa_0,c,C>0$ such that for every $\kappa\in(0,\kappa_0]$ there is $\Theta_0\in C^\infty(\T^2)$ with mean zero and $\|\Theta_0\|_\infty+\|\nabla\Theta_0\|_\infty\le C$ whose solution of $(\kappa)$ satisfies $\sup_{0\le t\le\log(1/\kappa)}\|\nabla\Theta(t)\|_\infty\ge c\,\kappa^{-\frac23+10\eps}$.
+\end{theorem*}
+\noindent This is the theorem that earlier versions of this sheet called Theorem~A. It gives $G(M)\ge c_\alpha M^\alpha$ for every $\alpha<\frac23$, on both domains. For $G$ it is contained in Theorem~A. But here the data are bounded in $C^1$ on a fixed torus, and the proof is different.
 
 \emph{Mechanism.} It is convenient to use the periods $\frac{8\pi}3$ in $x$ and $4\pi$ in $y$; both divide $8\pi$, so a scaling leads back to $\T^2$. The datum is close to a steady state of the equation without dissipation, with the stream function $-\psi$, $\psi\approx\sin\frac{3x}4\sin y$. Near the lines $x\in\frac{4\pi}3\Z$ and $y\in\pi\Z$ the steady state is equal to $b=\kappa^{1/3+10\eps}$ for $0<y<2\pi$ and to $-b$ for $-2\pi<y<0$; in the datum its jump on $y\in2\pi\Z$ is smoothed at the width $b$. Near $O=(0,0)$ the velocity is $(\lambda_0x,-\lambda_0y)$, $\lambda_0\approx\frac34$, up to small errors; so $O$ is, up to an error of size $b$, a hyperbolic point. The strain compresses the front on $y=0$ to the width $\kappa$ in the time $T\approx\lambda_0^{-1}\log(b/\kappa)$, and the gradient becomes about $b/\kappa=\kappa^{-\frac23+10\eps}$.
 
@@ -98,7 +122,7 @@ In a box around $O$, up to an error that comes from outside the box, one has poi
 
 \emph{Credit.} That a hyperbolic point of the flow compresses fronts is classical for this equation \cite{CMT}. For the two-dimensional Euler equation Denisov \cite{De} put a perturbation, small in $L^2$, at hyperbolic points of a steady state that conserved quantities and symmetries keep in place, and obtained superlinear growth of the vorticity gradient; see also Jeong, Yao and Zhou \cite{JYZ}, and He and Kiselev \cite{HK} for the inviscid equation considered here. The function $p$ is the density of the finite-amplitude wave activity of Killworth and McIntyre \cite[(5.15)]{KM}, and $-p$ is \cite[(7.11)]{McS}; Dritschel \cite{Dr} proved stability bounds for monotone profiles from conserved quantities of this kind. The functional in (i) is an energy--Casimir functional in the sense of Arnold (see \cite{HMRW}). New as far as we can tell: the inequality for $p$ with the strain and the fractional dissipation, the steady state with a plateau, and the use of both for a lower bound.
 
-\emph{A second proof.} There is a second, independent proof of Theorem~A (in the audit records; read by one further reader). It uses a steady state that vanishes near the lines $x_1\in\pi\Z$ and $x_2\in\pi\Z$ and that is stable, up to translations, in the symmetry class used there. The dissipation is represented by a random perturbation of the particle paths, and the level lines of the front are compared with smooth reference curves. It gives the same range of exponents.
+\emph{A second proof.} There is a second, independent proof of Theorem~A$'$ (in the audit records; read by one further reader). It uses a steady state that vanishes near the lines $x_1\in\pi\Z$ and $x_2\in\pi\Z$ and that is stable, up to translations, in the symmetry class used there. The dissipation is represented by a random perturbation of the particle paths, and the level lines of the front are compared with smooth reference curves. It gives the same range of exponents.
 
 \subsection*{Theorem B: one function for all amplitudes}
 \begin{theorem*}[B]
@@ -160,16 +184,24 @@ if $c_2$ is small and $T$ is large. So $\Theta(\cdot,T)\ge\frac{3v}2$ at the poi
 \emph{Unboundedness on the torus from the inviscid equation.} As long as the inviscid solution is smooth, the solutions of (a) with small $\kappa$ converge to it in $C^1$. So $G_\T(M)\to\infty$, without a rate, follows from the growth theorem of \cite{DEJ} (corrected version), and also from the finite-time singularity of Silvestre \cite[Theorem~1.1]{Sil26} (preprint; proof checked twice by automated readers of this project, see N169). Both are contained in the theorems above.
 
 \subsection*{What remains open}
-The true growth of $G(M)$ as $M\to\infty$, between $c_\alpha M^\alpha$, $\alpha<\frac23$, and $Ce^{CM}$. In particular: is $G$ bounded by a power of $M$? A heuristic count suggests that the construction in Theorem~A does not give an exponent above $\frac23$; for more one would need repeated compression. Also open is the threshold $\inf\{M:G(M)>1\}\in[0.112,\frac{32}3]$.
+The true growth of $G(M)$ as $M\to\infty$. Known: $c_\alpha M^\alpha\le G(M)\le Ce^{CM}$ for every $\alpha<1$ and all large $M$. The following questions are open.
+\begin{itemize}
+\item Is $G$ bounded by a power of $M$, or does it grow faster than every power? Our results say nothing for or against the exponential bound.
+\item Is $G(M)\ge cM$? The proof of Theorem~A loses two factors $\kappa^{-\eps}$, one because the front has to be weak and one because it is stopped before the dissipation acts.
+\item Is there a lower bound with an exponent larger than $1$? This needs a time at which $\|\nabla u\|_\infty$ exceeds $\|\nabla\theta_0\|_\infty$ by a power of $M$, for example a second compression, or a strain that is produced by the front itself. In our construction the front is transported passively up to small errors.
+\item What is the threshold $\inf\{M:G(M)>1\}$? It lies in $[0.112,\frac{32}3]$.
+\end{itemize}
 
 \medskip
-\noindent Audit records: \texttt{targets/sqg-gradient-growth-4/AUDIT.md} (Theorem~A);\\
-\texttt{targets/sqg-gradient-growth-3/AUDIT.md} (an earlier, weaker form of Theorem~A);\\
+\noindent Audit records: \texttt{targets/sqg-gradient-growth-7/AUDIT.md} (Theorem~A);\\
+\texttt{targets/sqg-gradient-growth-4/AUDIT.md} (Theorem~A$'$);\\
+\texttt{targets/sqg-gradient-growth-3/AUDIT.md} (an earlier, weaker form of Theorem~A$'$);\\
 \texttt{targets/sqg-gradient-growth-2/AUDIT.md} (Theorem~B);\\
 \texttt{targets/sqg-gradient-growth/AUDIT.md} (earlier results).\\
-Paper: \texttt{paper/sqg-gradient-growth/main.pdf} (version~3, 23~pp.).
+Papers: \texttt{paper/sqg-gradient-growth/main.pdf} (version~3, 23~pp.) and\\
+\texttt{paper/sqg-gradient-growth-2/main.pdf} (version~1, 13~pp.; draft, paper audits pending).
 
-{\emergencystretch=3em\noindent Curated by Paata Ivanisvili, \emph{Lower bounds for gradient growth in the critical surface quasi-geostrophic equation}. Version~3 contains Theorem~A with a complete proof and the comparison $G_\T(M)\le G_\R(2M)$. Version~2 (\texttt{main\_v2.pdf} in the same folder, 11~pp.) contains Theorem~B, the same comparison, and short proofs of the first two earlier results without the exact rate and the explicit constant; these are in version~1.1 (15~pp., see \texttt{REVISIONS.md} there). Versions~2 and~3 each passed two independent paper audits.\par}
+{\emergencystretch=3em\noindent Curated by Paata Ivanisvili, \emph{Lower bounds for gradient growth in the critical surface quasi-geostrophic equation}. Version~3 contains Theorem~A$'$ with a complete proof and the comparison $G_\T(M)\le G_\R(2M)$. Version~2 (\texttt{main\_v2.pdf} in the same folder, 11~pp.) contains Theorem~B, the same comparison, and short proofs of the first two earlier results without the exact rate and the explicit constant; these are in version~1.1 (15~pp., see \texttt{REVISIONS.md} there). Versions~2 and~3 each passed two independent paper audits. Second paper: Curated by Paata Ivanisvili, \emph{Every power below one for the gradient growth in the critical surface quasi-geostrophic equation}. It contains Theorem~A with a complete proof.\par}
 
 \medskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
@@ -195,6 +227,9 @@ All checks of this project mentioned on this sheet were made by automated reader
 \bibitem{McS} M.~E.~McIntyre, T.~G.~Shepherd, \emph{An exact local conservation theorem for finite-amplitude disturbances to non-parallel shear flows, with remarks on Hamiltonian structure and on Arnol'd's stability theorems}, J.\ Fluid Mech.\ \textbf{181} (1987), 527--565.
 \bibitem{MX} C.~Miao, L.~Xue, \emph{Global well-posedness for a modified critical dissipative quasi-geostrophic equation}, J.\ Differential Equations \textbf{252} (2012), 792--818; arXiv:0901.1368.
 \bibitem{Sil26} L.~Silvestre, \emph{Formation of singularities for the surface quasi-geostrophic equation}, preliminary version, December 2026, \url{https://math.uchicago.edu/~luis/sqg.pdf}; also Hexagon preprint 2612.02082v1 (14 Dec 2026). Unrefereed; automated assistance disclosed by the author.
+\bibitem{AAC} G.~Alberti, L.~Ambrosio, X.~Cabr\'e, \emph{On a long-standing conjecture of E.~De Giorgi: symmetry in 3D for general nonlinearities and a local minimality property}, Acta Appl.\ Math.\ \textbf{65} (2001), 9--33.
+\bibitem{CEF} X.~Cabr\'e, I.~U.~Erneta, J.~C.~Felipe-Navarro, \emph{A Weierstrass extremal field theory for the fractional Laplacian}, Adv.\ Calc.\ Var.\ \textbf{17} (2024), 1067--1093; arXiv:2211.16536.
+\bibitem{CZ} X.~Chen, Z.~Zhang, \emph{Double exponential growth for the Euler equation on the whole plane}, preprint, 9~November 2026; arXiv:2611.11705.
 \bibitem{Na} N.~S.~Nadirashvili, \emph{Wandering solutions of Euler's D-2 equation}, Funct.\ Anal.\ Appl.\ \textbf{25} (1991), 220--221.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,525 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Every power below one for the gradient growth in the critical surface quasi-geostrophic equation},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\allowdisplaybreaks[1]
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal G}
+
+\begin{document}
+\title[Every power below one for critical SQG]{Every power below one for the gradient growth in the critical surface quasi-geostrophic equation}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 35Q35; Secondary 35B35, 35B45, 35Q86, 76U60}
+\keywords{Surface quasi-geostrophic equation, critical dissipation, gradient growth, front, hyperbolic point, energy--Casimir method, calibration, wave activity}
+\begin{abstract}
+For the critical dissipative surface quasi-geostrophic equation $\theta_t+u\cdot\nabla\theta+(-\Delta)^{1/2}\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, let $G(M)$ be the supremum of the ratio $\|\nabla\theta(t)\|_\infty/\|\nabla\theta(0)\|_\infty$ over all times $t\ge0$ and all smooth solutions with $\|\theta(0)\|_\infty\le M$. We prove that for every $\alpha<1$ there is $c_\alpha>0$ such that $G(M)\ge c_\alpha M^\alpha$ for all large $M$, on the torus and on the plane. The best known upper bound is $Ce^{CM}$. The solutions are perturbations of a steady flow with a hyperbolic point; the scalar of the steady flow vanishes near the stable and the unstable direction of this point. A weak front is compressed there until its width is almost that at which the dissipation acts. The steady flow is stable for the time that is needed; the proof uses convex duality and a nonlocal calibration, and it needs no spectral gap. The front is compared with an approximate solution of arbitrary order by means of a functional for which the dissipation has a sign.
+\end{abstract}
+\maketitle
+\section{Introduction}\label{s:intro}
+\subsection{The question and the result}
+Let $\Lambda=(-\Delta)^{1/2}$. We consider the critical dissipative surface quasi-geostrophic equation
+\begin{equation}\label{eq:sqg}
+\theta_t+u\cdot\nabla\theta+\Lambda\theta=0,\qquad u=\nabla^\perp\Lambda^{-1}\theta,\qquad\nabla^\perp=(-\partial_2,\partial_1),
+\end{equation}
+on $\T^2=(\R/2\pi\Z)^2$ with smooth data and on $\R^2$ with Schwartz data. For $M>0$ let
+\[
+G(M)=\sup\Bigl\{\sup_{t\ge0}\frac{\|\nabla\theta(t)\|_\infty}{\|\nabla\theta_0\|_\infty}:\ \theta_0\text{ not constant},\ \|\theta_0\|_\infty\le M\Bigr\},
+\]
+where $\theta$ is the solution with the datum $\theta_0$. We write $G_\T$ and $G_\R$ for the two domains. The quotient does not change under the scaling $\theta(x,t)\mapsto\theta(\nu x,\nu t)$, $\nu>0$. Kiselev, Nazarov and Volberg \cite{KNV} proved that smooth periodic solutions exist for all times and that $G_\T(M)\le C\exp\exp(CM)$, and they wrote that they did not know how sharp this bound is. Miao and Xue \cite{MX} proved $G_\R(M)\le Ce^{CM}$; on the torus the same bound follows from the method of Dabkowski, Kiselev, Silvestre and Vicol \cite{DKSV}, or from the plane \cite[Theorem~3]{L1}. In the other direction it was known that for every $\alpha<\frac23$ both functions are at least $c_\alpha M^\alpha$ for large $M$ \cite[Theorem~1]{L1}. We prove the following.
+
+\begin{theorem}\label{t:G}
+For every $\alpha<1$ there are $c_\alpha,M_\alpha>0$ such that
+\[
+G_\T(M)\ge c_\alpha M^\alpha\qquad\text{and}\qquad G_\R(M)\ge c_\alpha M^\alpha\qquad\text{for all }M\ge M_\alpha .
+\]
+\end{theorem}
+
+So $c_\alpha M^\alpha\le G(M)\le Ce^{CM}$ for every $\alpha<1$ and all large $M$. We do not know whether $G$ is bounded by a power of $M$, and we do not know whether $G(M)\ge cM$. The datum depends on $M$. Theorem~\ref{t:G} follows from a statement on the equation with a small viscosity,
+\begin{equation}\label{SQG}
+\Theta_t+u\cdot\nabla\Theta+\kappa\Lambda\Theta=0,\qquad u=\nabla^\perp\psi=(-\partial_2\psi,\partial_1\psi),\quad\psi=\Lambda^{-1}\Theta .
+\end{equation}
+
+\begin{theorem}\label{t:main}
+Let $\eps\in(0,\frac1{100}]$. There are $\kappa_0,C>0$, which depend only on $\eps$, with the following property. Let $0<\kappa\le\kappa_0$, $\ell=\log\frac1\kappa$, $D=\lfloor\ell^8\rfloor$ and $D_2=D\lceil\kappa^{-\eps}\rceil$. There is a smooth function $\Theta_0$ on $\R^2$, odd in $x_1$, with the periods $2D$ in $x_1$ and $2D_2$ in $x_2$, such that $\|\Theta_0\|_\infty\le1$, $\|\nabla\Theta_0\|_\infty\le C\ell$, and the solution of \eqref{SQG} satisfies $\|\nabla\Theta(t)\|_\infty\ge\kappa^{-1+3\eps}$ for some $t\le C\ell$.
+\end{theorem}
+
+The size of the periods depends on $\kappa$. If one scales back to $\T^2$ and keeps the viscosity $\kappa$, then the gradient of the datum is of the order $\kappa^{-\eps}$, up to powers of $\ell$. So Theorem~\ref{t:main} is not a statement on data that are bounded in $C^1(\T^2)$; for such data the best result that we know is \cite[Theorem~2]{L1}, with the exponent $\frac23-10\eps$. Only the quotient in the definition of $G$ matters for Theorem~\ref{t:G}, and it is invariant under scaling.
+
+\subsection{Comparison with the literature}\label{ss:lit}
+\emph{Growth of gradients.} We found no lower bound for $G$ with a rate in the literature, except for \cite{L1}. That $G$ is unbounded, without a rate, follows from estimates in the proof of norm inflation by Guo and Luo \cite{GL}. That a hyperbolic point of the flow compresses fronts strongly is classical for this equation, see Constantin, Majda and Tabak \cite{CMT}; for the equation without dissipation see also Kiselev and Nazarov \cite{KN} and He and Kiselev \cite{HK}. Denisov \cite{De} obtained superlinear growth for the two-dimensional Euler equation from perturbations at the hyperbolic points of a stable steady state. Recently Chen and Zhang \cite{CZ} proved double exponential growth of the vorticity gradient for the Euler equation on $\R^2$, at the hyperbolic point behind a travelling dipole, with an energy--Casimir argument in which the second variation is coercive. In our problem it is not.
+
+\emph{Stability.} The functional in Section~\ref{s:2} is an energy--Casimir functional in the sense of Arnold, see \cite{HMRW}. Its lower bound (Lemma~\ref{l:min}) is based on a family of ordered sub- and supersolutions. Without the weight $\varrho$ this is in substance the nonlocal calibration of Cabr\'e, Erneta and Felipe-Navarro \cite[Theorem~1.3(b)]{CEF1}, for the fractional Laplacian of order one; for more general functionals see \cite{CEF2}. In the local case minimality of monotone solutions was proved in this way by Alberti, Ambrosio and Cabr\'e \cite{AAC}. The weight, the odd periodic setting and the use for an evolution equation are new as far as we can tell.
+
+\emph{The functional $p$.} The function $p$ in Section~\ref{s:5} is a density of finite-amplitude wave activity, see Killworth and McIntyre \cite{KM}, McIntyre and Shepherd \cite{McS} and Dritschel \cite{Dr}. It was used for a front in \cite{L1}. Here it is written as a maximum. In this form the dissipation has a sign for every reference function.
+
+\subsection{Idea of the proof}\label{ss:idea}
+In \cite{L1} three effects limit the exponent to $\frac23$: the fluid of the front returns to the hyperbolic point, the viscous tail of the front disturbs its surroundings, and errors grow by the factor $e^{\sigma t}$ with the strain $\sigma$. Here the steady flow lives on a long cylinder. The scalar $\Theta_*$ is $0$ near the axes. The fluid that comes to the hyperbolic point has started far away, and the fluid that leaves it does not return in the time $C\ell$ (Section~\ref{s:1}). By convex duality the distance of $\Theta$ to a function of its own stream function is controlled for all times. So the flow can drift along a family of steady flows at most linearly in time (Section~\ref{s:2}). Near the axes $|\Theta|\le Ca$, $a=\kappa^\eps$ (Section~\ref{s:3}). A front of the height $a$ is compressed to the width $\kappa^{1-\eps}$. Up to this width the dissipation, the velocity of the front and the change of the background are perturbations of the transport by the steady flow, of a relative size that is a power of $\kappa$. After finitely many iterations the error is $\kappa^K$ with a large $K$ (Section~\ref{s:4}). The distance of the solution to this approximation grows at most like a fixed power of $\kappa^{-1}$ (Section~\ref{s:5}).
+
+The two factors $\kappa^{-\eps}$ that are lost come from the height of the front and from its final width. An exponent above $1$ would need another mechanism: see Remark~\ref{r:one}.
+
+\section{Setting}\label{s:0}
+We prove Theorem~\ref{t:main}. Fix $\eps\in(0,\frac1{100}]$. Let $0<\kappa\le\kappa_0(\eps)$, $\ell=\log\frac1\kappa$, and
+\[
+a=\kappa^\eps,\qquad D=\lfloor\ell^8\rfloor,\qquad D_3=\kappa^{-\eps/2},\qquad D_2=D\lceil\kappa^{-\eps}\rceil .
+\]
+$c,C$ are positive constants that depend only on $\eps$ (and on the number of derivatives, if derivatives are estimated); $\ell^C$ is a power of $\ell$ with such an exponent; both may change from line to line.
+
+\emph{Domain.} All functions are functions on the cylinder $\mathsf C=(\R/2D\Z)\times\R$ and odd in $x_1$; so they are also odd with respect to $x_1=D$. The solution $\Theta(\cdot,t)$ is in addition $2D_2$-periodic in $x_2$. Let $H=(0,D)\times\R$, $k(z)=\frac1{2\pi}|z|^{-3}$. Let $p_s$ be the heat kernel of $H$ with zero boundary values. From $\Lambda^{-1}=\pi^{-1/2}\int_0^\infty s^{-1/2}e^{s\Delta}ds$ and $\Lambda=\frac1{2\sqrt\pi}\int_0^\infty s^{-3/2}(1-e^{s\Delta})ds$ we get for bounded odd $f$ and $x\in H$
+\begin{equation}\label{kern}
+\Lambda^{-1}f(x)=\int_Hg(x,y)f(y)\,dy,\qquad\Lambda f(x)=\int_H(f(x)-f(y))k^-(x,y)\,dy+e(x_1)f(x)
+\end{equation}
+(the second formula for $f\in C^{1,\alpha}_{loc}$, principal value), where $g,k^-$ are symmetric, depend on $x_2,y_2$ only through $|x_2-y_2|$,
+\[
+0<g\le\frac1{2\pi|x-y|},\quad0<k^-\le k(x-y),\quad e(x_1)\ge\frac c{x_1}\ (0<x_1\le\tfrac D2),\quad e(D-x_1)=e(x_1),
+\]
+and $|\nabla^jg|\le C|x-y|^{-1-j}e^{-c|x-y|/D}$, $k^-\le C|x-y|^{-3}e^{-c|x-y|/D}$. (The bounds from above follow from $p_s\le\frac1{4\pi s}e^{-|x-y|^2/4s}$ and $p_s\le Cs^{-1}e^{-|x-y|^2/Cs-cs/D^2}$; $e$ is the killing rate, which is larger than for the half-plane, where it is $\frac2{\pi x_1}$.) By domain monotonicity of heat kernels $g$ is at least the corresponding kernel of every subdomain.
+
+\emph{Hypothesis for contradiction.} Let $T_0=C_0\ell$ with an absolute constant $C_0$ chosen in Section~\ref{s:4}. We assume
+\begin{equation}\label{hyp}
+\|\nabla\Theta(t)\|_\infty\le\kappa^{-1}\qquad(0\le t\le T_0).
+\end{equation}
+Then $\|u\|_\infty\le C\ell$ for $t\le T_0$, by \eqref{kern} and $|\Theta|\le1$ (split the integral at $|x-y|=\kappa$).
+
+\emph{Order of the constants.} $\eps$; the absolute constants $A$ (Section~\ref{s:1}) and $C_0$; $K$; $N$; $k_0=2N+4$ (Section~\ref{s:5}); $C_1$ (Section~\ref{s:4}); the exponents $C$ of $\ell$; $\kappa_0$. Every constant depends only on those before it.
+\section{A steady flow with a hyperbolic point}\label{s:1}
+Let $F(s)=\operatorname{sgn}(s)\min\{1,(|s|-1)_+\}$ and $\Phi(s)=\int_0^sF$. $F$ is odd, non-decreasing, $1$-Lipschitz, and $F=0$ on $[-1,1]$.
+
+\begin{proposition}\label{p:kink}
+There is an absolute constant $A>0$ such that for large $D$ there is $\psi_*\in C^{1}(\mathsf C)$, odd in $x_1$ and in $x_2$, with $\Lambda\psi_*=F(\psi_*)=:\Theta_*$ and the following properties. Let $u_*=\nabla^\perp\psi_*$, $\varphi_*(x_2)=u_{*2}(0,x_2)=\partial_1\psi_*(0,x_2)$, $U_0(x_1)=-u_{*1}(x_1,0)=\partial_2\psi_*(x_1,0)$.
+\begin{enumerate}
+\item[(a)] $\partial_2\psi_*\ge0$ on $H$; $\psi_*(D-x_1,x_2)=\psi_*(x)$; $\partial_1\psi_*\ge0$ for $0<x_1<\frac D2$, $x_2>0$.
+\item[(b)] $\Theta_*=1$ on $E=\{A\le x_1\le D-A,\ x_2\ge A\}$. $|\psi_*|\le CD$, $|\nabla\psi_*|\le C\log D$. For $0<x_1\le\frac D2$, $x_2>0$: $\psi_*(x)\ge c\min\{1,x_1\}\min\{1,x_2\}$.
+\item[(c)] $\varphi_*'\ge0$ on $\R$ and $\varphi_*'\ge c$ on $[-1,1]$; $U_0'\ge0$ on $[0,\frac D2)$ and $U_0'\ge c$ on $[0,1]$. So $\varphi_*(s)\ge c\min\{1,s\}$ and $U_0(s)\ge c\min\{1,s\}$ for $s>0$ ($s\le\frac D2$ for $U_0$).
+\item[(d)] For $m\ge1$: $|\nabla^m\psi_*|\le C(\log D)^m$ on $\{|\psi_*|\le\frac34\}$, and $|\nabla^m\psi_*|\le C$ on $\{|\psi_*|\le\frac34,\ |x|\le2\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Existence.} Let $Q=(0,D)\times(0,\infty)$. For functions that are odd in $x_2$ too, \eqref{kern} holds with $Q$ and $g^{o}(x,y)=g(x,y)-g(x,(y_1,-y_2))$, the kernel that belongs to the Dirichlet heat kernel of $Q$; so $g^o>0$. Let $S=\operatorname{sgn}(x_1)\operatorname{sgn}(x_2)$ for $|x_1|<D$, $\psi_0=\Lambda^{-1}S$, $\psi_{n+1}=\Lambda^{-1}F(\psi_n)$. As $F\le1$ is non-decreasing and $g^o>0$, the sequence is decreasing on $Q$ and $\ge0$. Let $\psi_*$ be its limit; $\psi_*=\Lambda^{-1}F(\psi_*)$ by dominated convergence. Clearly $0\le\psi_*\le\psi_0\le CD$ on $Q$.
+
+\emph{Lower bound.} Let $w_E=\Lambda^{-1}1_E$ (extended by oddness in both variables). For $x\in E$ the disc $B(x,A)$ lies in $Q$, so $g^o(x,y)\ge\frac c{|x-y|}$ for $|x-y|\le\frac A2$ by domain monotonicity and scaling, and $E\cap B(x,\frac A2)$ contains a quarter of this disc. Hence $w_E\ge c'A\ge2$ on $E$, if we fix $A\ge2/c'$. So $F(w_E)\ge1_E$ and $\Lambda^{-1}F(w_E)\ge w_E$. As $w_E\le\psi_0$, induction gives $\psi_n\ge w_E$, so $\psi_*\ge w_E$, and $\Theta_*=1$ on $E$. For $0<x_1\le\frac D2$, $x_2>0$ there is a disc $B\subset E$ of radius $\frac A4$ with distance at most $4A$ from $x$, and $g^o(x,y)\ge c\min\{1,x_1\}\min\{1,x_2\}$ for $y\in B$ (compare with the heat kernel of a rectangle of side $\approx8A$ that has $x$ and $B$ inside and its sides on $\partial Q$ where $x_i\le1$). This gives the last claim of (b).
+
+\emph{Regularity.} $\Theta_*$ is bounded, so $\psi_*\in C^{1/2}$, $\Theta_*\in C^{1/2}$, and $\psi_*\in C^{1,1/4}$. Let $N=\|\nabla\psi_*\|_\infty$. $\Theta_*$ is $N$-Lipschitz; splitting $\nabla\Lambda^{-1}\Theta_*$ at $|x-y|=1/N$ gives $N\le C(1+\log(ND))$, so $N\le C\log D$.
+
+\emph{Monotonicity.} For $x_1\in(0,D)$ the function $S$ is non-decreasing in $x_2$. The operator $\Lambda^{-1}$ is a convolution in $x_2$ with a positive kernel on $H$, and $F$ is non-decreasing. So all $\psi_n$, and $\psi_*$, are non-decreasing in $x_2$ on $H$. The reflection $x_1\mapsto D-x_1$ preserves $S$, hence every $\psi_n$. So $\psi_n$ is even with respect to $x_1=\pm\frac D2$, and $\partial_1\psi_n$ is odd with respect to these lines and odd in $x_2$. On $Q'=(-\frac D2,\frac D2)\times(0,\infty)$ we have $\partial_1S=2\delta_{\{x_1=0\}}\ge0$ in the sense of measures. $\partial_1$ commutes with $\Lambda^{-1}$, and on functions with these two oddness properties $\Lambda^{-1}$ has the Dirichlet kernel of $Q'$, which is positive. By induction $\partial_1\psi_n\ge0$ on $Q'$. This proves (a).
+
+(c) Let $x=(0,x_2)$. By (a) $\nu=\partial_2\Theta_*\ge0$ on $H$, and $\varphi_*'(x_2)=\partial_1\partial_2\psi_*(x)=\int_H\partial_{x_1}g(x,y)\nu(dy)$ with $\partial_{x_1}g\ge0$ at $x_1=0$. For $|x_2|\le1$, $y_1\in[A,2A]$, $|y_2|\le A$ we have $\partial_{x_1}g(x,y)\ge c$, and $\int_{-A}^{A}\nu(y_1,dy_2)=2$ by (b) and oddness. This gives the statements on $\varphi_*'$. In the same way $\nu_1=\partial_1\Theta_*\ge0$ on $Q'$, it is odd in $x_2$, and $U_0'(x_1)=\partial_2(\partial_1\psi_*)(x_1,0)$ is the integral over $Q'$ of the non-negative normal derivative of the kernel of $Q'$ against $\nu_1$. For $0\le x_1\le1$ the part $y_2\in[A,2A]$, $|y_1|\le A$ gives $U_0'\ge c\int_{-A}^A\nu_1(dy_1,y_2)=2c$.
+
+(d) Let $|\psi_*(x)|\le\frac34$. Then $\Theta_*=0$ in the disc of radius $\frac c{\log D}$ about $x$, by (b). We differentiate the kernel: $|\nabla^m\psi_*(x)|\le C\int_{c/\log D}^\infty s^{-m}e^{-cs/D}ds$. Now let $|x|\le4$. The derivatives of $g^o$ in $x$ are at most $C|y|^{-3}$ for $|y|\ge8$, because $g^o$ is odd in $x_1$ and in $x_2$. So the part $|y|\ge8$ of $\Theta_*$ contributes at most $C$ to $\nabla^m\psi_*(x)$. The part $|y|\le8$ contributes a function whose norm in $C^{1/2}$ is at most $C$. Hence $\Theta_*$ has a norm $\le C$ in $C^{1/2}(\{|x|\le4\})$, and then $|\nabla\psi_*|\le C$ for $|x|\le3$. So the disc about $x$, $|x|\le2$, in which $\Theta_*=0$ has a radius $\ge c$, and the second claim follows as the first one. This proves (d).
+\end{proof}
+
+\emph{Leaves.} Let $\psi_\infty(x_1)=\lim_{x_2\to\infty}\psi_*(x)$ and $\psi_n^\infty(x_1)=\lim_{x_2\to\infty}\psi_n(x)$ (monotone limits). By dominated convergence $\Lambda\psi_\infty=F(\psi_\infty)$, $\psi_{n+1}^\infty=\Lambda^{-1}F(\psi_n^\infty)$, $\psi_0^\infty=\Lambda^{-1}\operatorname{sgn}$; the sequence $\psi_n^\infty$ decreases to a function $\psi_m\ge\psi_\infty$ with $\Lambda\psi_m=F(\psi_m)$.
+
+\begin{lemma}\label{l:limit}
+$\psi_m=\psi_\infty$ if $D$ is large.
+\end{lemma}
+\begin{proof}
+By (b) $\psi_\infty\ge w_E$ and $\psi_\infty\ge2$ on $[A,D-A]$. For $0<x_1\le A/2$, we have \[\psi_\infty(x_1)\ge\int_H g(x,y)1_{\{y_1\in[A,D-A]\}}dy\ge cx_1\int_A^{D/4}\frac{dy_1}{y_1}\ge cx_1\log D .\] So $\{\psi_\infty<2\}\cap(0,D)$ lies in $\{\min(x_1,D-x_1)\le\delta\}$ with $\delta=\frac C{\log D}$. Let $f=\psi_m-\psi_\infty\ge0$ on $(0,D)$. Then $\Lambda f=F(\psi_m)-F(\psi_\infty)$ vanishes where $\psi_\infty\ge2$, and is at most $f$ elsewhere. By \eqref{kern} (one period in $x_1$, functions of $x_1$ only) $\frac c\delta\int_{\{\psi_\infty<2\}}f^2\le\int ef^2\le\int f\Lambda f\le\int_{\{\psi_\infty<2\}}f^2$. For small $\delta$ this gives $\int f\Lambda f=0$, so $f=0$.
+\end{proof}
+
+\begin{lemma}\label{l:far}
+For $x_2\ge D^3$ we have $|\psi_\infty-\psi_*|+|\nabla(\psi_\infty-\psi_*)|\le e^{-x_2/D^2}$ if $D$ is large. On $\{|\psi_\infty|\le\frac34\}$ the same holds for the derivatives of order $m$, with $Ce^{-x_2/D^2}$ on the right.
+\end{lemma}
+\begin{proof}
+Let $f=\psi_\infty-\psi_*$; $0\le f\le CD$ on $H$. Then $\Lambda f=Vf$ with $0\le V\le1$, and $V=0$ where $\psi_*\ge2$. For $x_2\ge D$ the estimate in the proof of Lemma~\ref{l:limit}, with the part $|y_2-x_2|\le\frac D2$ of $E$, gives $\psi_*(x)\ge cx_1\log D$ for $x_1\le\frac A2$; so there $\{V\ne0\}\subset\{\min(x_1,D-x_1)\le\frac C{\log D}\}$. Let $\mu=c'/D$, $R\ge D^2$, and let $q(x_2)>0$ be a smooth function with $q=e^{2\mu x_2}$ for $x_2\le R$, $q\le e^{2\mu(2R+1-x_2)}$ for $x_2\ge R$, $|q'|\le3\mu q$, $|q''|\le C\mu^2q$; so the integrals below converge. By \eqref{kern} and since $k^-$ is even in $x_2-y_2$,
+\[
+\int_HqVf^2=\int_Hqf\Lambda f\ge\int_Hqef^2+\frac12\int_Hf^2(x)\int_H(q(x_2)-q(y_2))k^-dy\,dx\ge\int_Hqef^2-CD\mu^2\int_Hqf^2 .
+\]
+(We dropped the term with $(f(x)-f(y))^2$.) The left side is at most $\frac C{\log D}\int qef^2+\int_{\{x_2<D\}}qf^2\le\frac C{\log D}\int qef^2+D^C$. As $e\ge c/D$, we get $\int_Hqf^2\le D^C$ if $c'$ is small. Let $R\to\infty$: $\int_{|x_2-s|\le1}f^2\le D^Ce^{-2c's/D}$. Interpolation with the bounds of $f$ in $C^{1,1/4}$ gives the first claim. The second one follows from $f=\Lambda^{-1}(Vf)$, since $V=0$ within the distance $c/\log D$.
+\end{proof}
+
+\emph{The periodic background.} Since $\psi_*$ is odd with respect to $x_1=0$ and even with respect to $x_1=\frac D2$, we have $\psi_*(x_1+D,x_2)=-\psi_*(x)$. Let $\Theta_b$, $\psi_b$ be the functions on $\mathsf C$ with
+\begin{equation}\label{per}
+f(x_1+D,x_2+D_2)=f(x)
+\end{equation}
+that are equal to $\Theta_*$, $\psi_*$ for $|x_2|\le\frac14D_2$, equal to $F(\psi_\infty)$, $\psi_\infty$ for $\frac14D_2+1\le x_2\le\frac12D_2$ and to the negatives of these functions for $-\frac12D_2\le x_2\le-\frac14D_2-1$, with a smooth partition of unity in between. By Lemma~\ref{l:far}
+\begin{equation}\label{bstar}
+|\Theta_b-\Theta_*|+|\psi_b-\psi_*|+|\nabla(\psi_b-\psi_*)|\le e^{-\kappa^{-\eps/2}}\qquad\text{for }|x_2|\le\tfrac34D_2 ,
+\end{equation}
+and all statements of Proposition~\ref{p:kink}(d) hold for $\psi_b$. The equation \eqref{SQG} and the class of odd functions are invariant under translations by $D$ in $x_1$ and by any number in $x_2$; so near $x_2=D_2$ the background is a steady state of the same kind.
+\section{Stability for a time of order \texorpdfstring{$\log(1/\kappa)$}{log(1/kappa)}}\label{s:2}
+Let $|z_0|\le\frac12D_2$ and $\varrho(x_2)=\exp\{-(1+(x_2-z_0)^2/D_3^2)^{1/2}\}$. So $|\varrho'|\le\varrho/D_3$, $\varrho(y_2)\le e^{|x_2-y_2|/D_3}\varrho(x_2)$ and $\int_{\mathsf C}\varrho\le CDD_3$.
+
+\emph{A family of leaves.} For $x\in H$ let $\Psi^\lambda(x)=\psi_*(x_1,x_2+\tan\frac{\pi\lambda}2)$ if $|\lambda|<1$. For $1\le\lambda\le2$ let $\Psi^\lambda$ be a path from $\psi_\infty$ to $\psi_0^\infty$ that runs through all $\psi_n^\infty$ and is linear between $\psi_{n+1}^\infty$ and $\psi_n^\infty$; let $\Psi^\lambda=(\lambda-1)\psi_0^\infty$ for $\lambda\ge2$, and $\Psi^\lambda=-\Psi^{-\lambda}$ for $\lambda\le-1$. By (a) and Lemma~\ref{l:limit} $\lambda\mapsto\Psi^\lambda(x)$ is continuous, non-decreasing and onto $\R$; $\Psi^0=\psi_*$. Moreover
+\begin{equation}\label{leaf}
+\Lambda\Psi^\lambda-F(\Psi^\lambda)\ \begin{cases}=0,&|\lambda|<1,\\ \ge0,&\lambda\ge1,\\ \le0,&\lambda\le-1.\end{cases}
+\end{equation}
+For $\Psi=(1-s)\psi_{n+1}^\infty+s\psi_n^\infty$ this holds because $\Lambda\Psi\ge\Lambda\psi^\infty_{n+1}=F(\psi_n^\infty)\ge F(\Psi)$ (note that $\Lambda\psi_n^\infty\ge\Lambda\psi_{n+1}^\infty$), and $\Lambda((\lambda-1)\psi_0^\infty)=\lambda-1\ge1\ge F$ for $\lambda\ge2$.
+
+The next lemma is a weighted form of a known nonlocal calibration, see Section~\ref{ss:lit}.
+
+\begin{lemma}\label{l:min}
+Let $h$ be a $C^{1,1/4}$ function on $\mathsf C$, odd in $x_1$, with $|h|\le\ell^C$, $|\nabla h|\le\ell^C$. Then
+\[
+J_\varrho(h):=\frac12\int_{\mathsf C}\varrho\,h\Lambda h-\int_{\mathsf C}\varrho\,[\Phi(\psi_*+h)-\Phi(\psi_*)-F(\psi_*)h]\ \ge\ -\frac{\ell^C}{D_3}\int_{\mathsf C}\varrho|h| .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\psi=\psi_*+h$, and for $x\in H$ let $\lambda(x)$ be a number with $\Psi^{\lambda(x)}(x)=\psi(x)$ (the one closest to $0$). As $|\psi(x)|\le\ell^C\min(x_1,D-x_1)\le\ell^C\psi_0^\infty(x)$, we have $|\lambda(x)|\le\ell^C$. For all leaves that occur $|\Psi^\lambda(x)-\Psi^\lambda(y)|\le\ell^C\max\{|x-y|,|x-y|^{3/4}\}$ (the $\Psi^\lambda$ with $|\lambda|<1$ and the $\psi_n^\infty$, $n\ge1$, have a gradient $\le C\log D$; the gradient of $\psi_0^\infty$ has a logarithmic singularity at $x_1\in D\Z$). Let $x,y\in H$, $a_\lambda=\Psi^\lambda(x)$, $b_\lambda=\Psi^\lambda(y)$, $\nu=\lambda(x)$, $\mu=\lambda(y)$. We claim
+\begin{equation}\label{pair}
+\tfrac12(a_\nu-b_\mu)^2-\tfrac12(a_0-b_0)^2\ \ge\ \int_0^\nu(a_\lambda-b_\lambda)\,da_\lambda+\int_0^\mu(b_\lambda-a_\lambda)\,db_\lambda .
+\end{equation}
+By symmetry let $\mu\le\nu$. The left side is $\int_0^\mu(a_\lambda-b_\lambda)(da_\lambda-db_\lambda)+\int_\mu^\nu(a_\lambda-b_\mu)\,da_\lambda$, and it exceeds the right side by $\int_\mu^\nu(b_\lambda-b_\mu)\,da_\lambda\ge0$.
+
+Let $\bar\varrho(x,y)=\frac12(\varrho(x_2)+\varrho(y_2))$, multiply \eqref{pair} by $\bar\varrho k^-$ and integrate over $H^2$; add $\int_H\varrho e(\psi^2-\psi_*^2)=2\int_H\varrho\int_0^{\lambda(x)}e\Psi^\lambda\,d_\lambda\Psi^\lambda$. (Both sides of \eqref{pair} are $O(\ell^C|x-y|^{3/2})$ for $|x-y|\le1$, since $|a_\nu-a_\mu|\le|\psi(x)-\psi(y)|+|\Psi^\mu(y)-\Psi^\mu(x)|$; so the integrals converge absolutely; the two terms on the right are separated by cutting out $|x-y|<\delta$, $\delta\to0$. The truncated integrals $\int_{|x-y|>\delta}(\Psi^\lambda(x)-\Psi^\lambda(y))k^-dy$ are in modulus at most $\ell^C(1+\log^2\min\{x_1,D-x_1\})$, uniformly in $\delta$ and $\lambda$; so dominated convergence applies.) The result is
+\begin{equation}\label{Rlow}
+R:=\iint\bar\varrho k^-\bigl[\tfrac12(\psi-\psi')^2-\tfrac12(\psi_*-\psi_*')^2\bigr]+\int_H\varrho e(\psi^2-\psi_*^2)\ \ge\ 2\int_H\int_0^{\lambda(x)}\bigl[\varrho\Lambda\Psi^\lambda+E_\lambda\bigr]d_\lambda\Psi^\lambda\,dx,
+\end{equation}
+where $\psi'=\psi(y)$ etc.\ and $E_\lambda(x)=\frac12\int_H(\varrho(y_2)-\varrho(x_2))(\Psi^\lambda(x)-\Psi^\lambda(y))k^-dy$. Since $|\varrho(y_2)-\varrho(x_2)|\le D_3^{-1}|x-y|e^{|x-y|/D_3}\varrho(x_2)$ and $\int|x-y|\max\{|x-y|,|x-y|^{3/4}\}k^-dy\le CD$, we have $|E_\lambda|\le\ell^CD_3^{-1}\varrho$. By \eqref{leaf} $\int_0^{\lambda(x)}(\Lambda\Psi^\lambda-F(\Psi^\lambda))d_\lambda\Psi^\lambda\ge0$, and $\int_0^{\lambda(x)}F(\Psi^\lambda)d_\lambda\Psi^\lambda=\Phi(\psi)-\Phi(\psi_*)$. Hence $R\ge2\int_H\varrho[\Phi(\psi)-\Phi(\psi_*)]-\ell^CD_3^{-1}\int_H\varrho|h|$.
+
+It remains to compare $R$ with $J_\varrho(h)$. We have $\frac12(\psi-\psi')^2-\frac12(\psi_*-\psi_*')^2=\frac12(h-h')^2+(h-h')(\psi_*-\psi_*')$, and
+\[
+\varrho h-\varrho'h'=\bar\varrho(h-h')+\tfrac12(\varrho-\varrho')(h+h').
+\]
+Therefore $R=\int_H\varrho h\Lambda h+2\int_H\varrho h\Lambda\psi_*-R_1-R_2$ with $R_1=\frac12\int_Hh^2(x)\int_H(\varrho-\varrho')k^-dy\,dx$ and $R_2=\iint(\varrho-\varrho')h(x)(\psi_*-\psi_*')k^-dx\,dy$. As above $|R_2|\le\ell^CD_3^{-1}\int\varrho|h|$. Since $k^-$ is even in $x_2-y_2$, the inner integral in $R_1$ is at most $CDD_3^{-2}\varrho$, so $|R_1|\le\ell^CD_3^{-1}\int\varrho|h|$. Finally $J_\varrho(h)=\int_H\varrho h\Lambda h+2\int_H\varrho h\Lambda\psi_*-2\int_H\varrho[\Phi(\psi)-\Phi(\psi_*)]$, because all integrands are even in $x_1$ and $F(\psi_*)=\Lambda\psi_*$.
+\end{proof}
+
+\begin{proposition}\label{p:stab}
+Let $\Theta$ be a solution of \eqref{SQG} as in Section~\ref{s:0}, with $\|\Theta_0\|_\infty\le1$, \eqref{hyp}, and $|\Theta_0-\Theta_b|\le4a$. Then for $0\le t\le T_0$ and every $z_0\in\R$
+\[
+\int_{|x_2-z_0|\le D_3}\bigl(|\Theta-\Theta_b|^2+|\psi-\psi_b|^2\bigr)dx\le\kappa^{\eps/5}.
+\]
+\end{proposition}
+
+\begin{proof}
+By \eqref{per} we may assume $|z_0|\le\frac12D_2$ (if $z_0$ is nearer to $D_2$, translate; the solution $\Theta$ need not have the symmetry \eqref{per}, only $\Theta_b$ has it). For $|x_2-z_0|\le\frac14D_2$ we have $|\Theta_0-\Theta_*|\le5a$, by \eqref{bstar}.
+Let $\Gamma(\theta)=|\theta|+\frac12\theta^2$, $|\theta|\le1$ (the Legendre transform of $\Phi$), and $r(\theta,s)=\Gamma(\theta)+\Phi(s)-\theta s$. For $|\theta|\le1$
+\begin{equation}\label{dual}
+\tfrac12(\theta-F(s))^2\le r(\theta,s)\le(2+|s|)|\theta-F(s)| .
+\end{equation}
+Indeed $\Gamma(\theta)-\frac12\theta^2$ is convex, and $\theta\mapsto r(\theta,s)$ has its minimum $0$ at $\theta=F(s)$ and the Lipschitz constant $2+|s|$. Let $\zeta=\Theta-\Theta_*$, $h=\psi-\psi_*=\Lambda^{-1}\zeta$ and
+\[
+\begin{gathered}
+\mathcal A(t)=\int_{\mathsf C}\varrho\,[\Gamma(\Theta)-\Gamma(\Theta_*)-\psi_*\zeta-\tfrac12\zeta h]\,dx,\\
+z_1=\Bigl(\int\varrho|\Theta-F(\psi)|^2\Bigr)^{1/2},\quad z=\Bigl(\int\varrho\zeta^2\Bigr)^{1/2},\quad y=\Bigl(\int\varrho h^2\Bigr)^{1/2}.
+\end{gathered}
+\]
+Put $\delta=\ell^CD_3^{-1/2}$; then $\ell^CD_3^{-1}\int\varrho|f|\le\delta(\int\varrho f^2)^{1/2}$.
+
+\emph{Bound from below.} $\Gamma(\Theta_*)=\Theta_*\psi_*-\Phi(\psi_*)$ and \eqref{dual} give $\Gamma(\Theta)-\Gamma(\Theta_*)-\psi_*\zeta\ge\frac12|\Theta-F(\psi)|^2+\zeta h-[\Phi(\psi)-\Phi(\psi_*)-\Theta_*h]$. So by Lemma~\ref{l:min}
+\begin{equation}\label{Alow}
+\mathcal A\ge\tfrac12z_1^2+J_\varrho(h)\ge\tfrac12z_1^2-\delta y .
+\end{equation}
+
+\emph{Growth of $\mathcal A$.} We put $\Gamma'(\theta)=\operatorname{sgn}\theta+\theta$ with $\operatorname{sgn}0=0$. This is a subgradient of $\Gamma$, and $\mathcal A$ is Lipschitz continuous in $t$; the following formula for $\mathcal A'$ holds for almost every $t$. Let $\mathcal C\zeta=\Lambda^{-1}(\varrho\zeta)-\varrho\Lambda^{-1}\zeta$. Since $\int\varrho\zeta\Lambda^{-1}\Theta_t=\int\Theta_t(\varrho h+\mathcal C\zeta)$ and $\psi=\psi_*+h$,
+\[
+\mathcal A'=\int\varrho(\Gamma'(\Theta)-\psi)\Theta_t-\tfrac12\int\Theta_t\,\mathcal C\zeta .
+\]
+The transport part of the first integral is $\int(\Gamma(\Theta)-\Theta\psi)\,u\cdot\nabla\varrho=\int r(\Theta,\psi)\,u\cdot\nabla\varrho$, because $u\cdot\nabla\psi=0$ and $\int\Phi(\psi)u\cdot\nabla\varrho=-\int\varrho\,u\cdot\nabla\Phi(\psi)=0$. By \eqref{dual} and $|\psi|\le CD$ it is at most $\ell^CD_3^{-1}\int\varrho|\Theta-F(\psi)|\le\delta z_1$.
+
+The operator $\mathcal C$ has the kernel $g(x,y)(\varrho(y_2)-\varrho(x_2))$. So
+\[
+|\nabla\mathcal C\zeta(x)|\le CD_3^{-1}\varrho(x_2)\int_H\Bigl(\frac1{|x-y|}+g(x,y)\Bigr)e^{-c|x-y|/D}|\zeta(y)|\,dy,
+\]
+and the transport part of the second integral is at most $\int|\Theta||u||\nabla\mathcal C\zeta|\le\ell^CD_3^{-1}\int\varrho|\zeta|\le\delta z$.
+
+The dissipation contributes $-\kappa\int\varrho\Gamma'(\Theta)\Lambda\Theta+\kappa\int\varrho\psi\Lambda\Theta+\frac\kappa2\int\Theta\,\Lambda\mathcal C\zeta$. Since $\Gamma$ is convex, the first term is at most $-\kappa\int\varrho\Lambda\Gamma(\Theta)=-\kappa\int\Gamma(\Theta)\Lambda\varrho\le C\kappa D$ (here $\Lambda\varrho=|\partial_2|\varrho$, and its integral over $\R$ is bounded in modulus). In the other two terms $\Lambda(\varrho\psi)=\varrho\Theta+[\Lambda,\varrho]\psi$ and $\Lambda\mathcal C\zeta=-[\Lambda,\varrho]h$; the commutators are bounded by $\ell^C\varrho$ on $\psi$, $h$. So these terms are at most $\kappa\ell^CD_3\le\kappa^{1/2}$. Altogether
+\begin{equation}\label{Agr}
+\mathcal A'\le\delta(z_1+z)+C\kappa^{1/2}.
+\end{equation}
+
+\emph{Growth of $y$.} Since $\nabla\cdot(uF(\psi))=u\cdot\nabla F(\psi)=0$, we have
+\[
+h_t=\psi_t=\Lambda^{-1}\Theta_t=-\Lambda^{-1}\nabla\cdot\bigl(u(\Theta-F(\psi))\bigr)-\kappa\Theta .
+\]
+The operators $\Lambda^{-1}\partial_j$ have norm $\le1$ on $L^2(\mathsf C)$, and their kernels decay like $e^{-c|x-y|/D}$ on the functions that occur here ($\partial_1$ kills the part that does not depend on $x_1$, and $u_2(\Theta-F(\psi))$ is odd); conjugation with $\varrho^{1/2}$ changes them by an operator with the kernel $\le\frac C{D_3|x-y|}e^{-c|x-y|/D}$, whose norm is at most $CD/D_3$. As $\|u\|_\infty\le C\ell$,
+\begin{equation}\label{ygr}
+y'\le C\ell z_1+\kappa^{1/2}.
+\end{equation}
+
+\emph{Conclusion.} As $F$ is $1$-Lipschitz, $z\le z_1+y$. Let $Z=\sup_{[0,t]}z_1$. By \eqref{ygr} $y\le y(0)+C\ell^2Z+\kappa^{1/3}$ on $[0,t]$, $t\le T_0$. With \eqref{Alow} and \eqref{Agr} we get $\frac12Z^2\le\mathcal A(0)+\ell^C\delta(Z+y(0)+\kappa^{1/3})+\kappa^{1/3}$, so
+\[
+Z\le C\bigl(\mathcal A(0)+\ell^C\delta\,y(0)+\kappa^{1/3}\bigr)^{1/2}+\ell^C\delta .
+\]
+At $t=0$ we have $|\zeta|\le5a$ for $|x_2-z_0|\le\frac14D_2$, and $\varrho\le\exp(-\frac14\kappa^{-\eps/2})$ for the other $x_2$. Hence $z(0)\le CaD\,D_3^{1/2}$ and $y(0)\le CDz(0)$ (the frequencies of odd functions are at least $\pi/D$, and $\varrho$ varies slowly, as above); since $\Gamma$ is $2$-Lipschitz and $|\psi_*|+|h|\le CD$, $\mathcal A(0)\le\ell^CaD_3$. With $a=\kappa^\eps$, $D_3=\kappa^{-\eps/2}$, $\delta=\ell^C\kappa^{\eps/4}$ this gives $Z\le\ell^C\kappa^{\eps/4}$, $y\le\ell^C\kappa^{\eps/4}$, $z\le\ell^C\kappa^{\eps/4}$, and the claim follows from \eqref{bstar}, since $\varrho\ge e^{-2}$ for $|x_2-z_0|\le D_3$.
+\end{proof}
+
+\begin{remark}
+There is no spectral gap in this argument, and no modulation: the drift of the flow in the $x_2$-direction is contained in $y$, which may grow linearly in time.
+\end{remark}
+\section{Large values stay away from the axes}\label{s:3}
+\begin{lemma}\label{l:size}
+Let $\Theta$ be as in Proposition~\ref{p:stab}. There is $C$ (depending on $\eps$) with $|\Theta(x,t)|\le Ca$ for $|\psi_b(x)|\le\frac12$ and $0\le t\le T_0$.
+\end{lemma}
+\begin{proof}
+Let $b=4a$, let $n\ge C/\eps$ be an integer, $s_i=\frac34-\frac i{8n}$ for $0\le i\le n$, $s_{-1}=\frac78$. Let $\chi_i\in C^\infty(\R)$ be non-increasing, $\chi_i(s)=1$ for $s\le s_i$ and $\chi_i(s)=0$ for $s\ge\frac12(s_i+s_{i-1})$. Fix $z_0\in\R$, let $\varpi(x_2)=(1+(x_2-z_0)^2D^{-4})^{-1}$ (made $2D_2$-periodic), and
+\[
+v_i=(\Theta-(2+i)b)_+,\qquad v_i^-=(-\Theta-(2+i)b)_+,\qquad m_i(t)=\int\varpi\,\chi_i(\psi_b)\,v_i\,dx ,
+\]
+integrals over one period. Let $t_*$ be the supremum of the $t\le T_0$ such that $\Theta\le(n+4)b$ on $\{\psi_b\le\frac14\}$ during $[0,t]$. As $\Theta$ and $\psi_b$ are odd in $x_1$, for $t<t_*$
+\begin{equation}\label{oneside}
+v_i^-\le(n+4)b\quad\text{on }\{\psi_b\ge-\tfrac14\}.
+\end{equation}
+We claim: with $c_1=\eps/25$, $m_i'\le\kappa^{c_1}(m_{i-1}+m_i)+\ell D^{-2}Cm_i$ for $1\le i\le n$, $t<t_*$. Let $A=\{\Theta>(2+i)b\}$. Then $\partial_tv_i=-u\cdot\nabla v_i-\kappa1_A\Lambda\Theta$ and $v_{i-1}\ge v_i$, $v_{i-1}\ge b$ on $A$.
+
+\emph{Dissipation.} On $A$ we have $\Lambda\Theta\ge\Lambda v_i$. Let $\xi$ be a smooth function of $\psi_b$ with $\xi=1$ near $\operatorname{supp}\chi_i(\psi_b)$ and $\chi_{i-1}(\psi_b)=1$ on $\operatorname{supp}\xi$. Since $\Lambda(\xi v_i)\le0$ where $\xi v_i=0$, $-\int\varpi\chi_i1_A\Lambda(\xi v_i)\le-\int\xi v_i\Lambda(\varpi\chi_i(\psi_b))\le\ell^Cm_{i-1}$. The rest $(1-\xi)v_i$ has a distance $\ge c/\ell$ from $\operatorname{supp}\chi_i(\psi_b)$ and contributes at most $\ell^C\int\varpi\chi_i1_A\le\ell^Cb^{-1}m_{i-1}$. With the factor $\kappa$ both are at most $\kappa^{1/2}m_{i-1}$.
+
+\emph{Transport.} It contributes $\int v_i\chi_iu_2\varpi'+\int v_i\varpi\,u\cdot\nabla\chi_i(\psi_b)$; the first term is at most $C\ell D^{-2}m_i$. In the second one $u\cdot\nabla\psi_b=(u-\nabla^\perp\psi_b)\cdot\nabla\psi_b$ and $u-\nabla^\perp\psi_b=\nabla^\perp\Lambda^{-1}f$, where $f=\Theta-\Lambda\psi_b$ differs from $\Theta-\Theta_b$ by at most $e^{-\kappa^{-\eps/3}}$. We integrate over $\Omega=\operatorname{supp}\nabla\chi_i(\psi_b)\subset\{\frac58\le\psi_b\le\frac34\}$ (recall $i\ge1$). Let $\bar\xi$ be a smooth function of $|\psi_b|$, $\bar\xi=1$ for $|\psi_b|\le\frac{27}{32}$, $\bar\xi=0$ for $|\psi_b|\ge\frac78$; for $\bar\xi$ we need only $|\nabla\psi_b|\le C\log D$. Where $\bar\xi\ne0$, $\Theta_b=0$. So up to the tiny error $f=f_1+f_2+f_3$,
+\[
+\begin{gathered}
+f_1=(1-\bar\xi)f-\bar\xi(v_i^--(n+4)b)_+,\qquad f_3=\bar\xi v_i,\\
+f_2=\bar\xi\bigl(\max\{-(2+i)b,\min\{\Theta,(2+i)b\}\}-\min\{v_i^-,(n+4)b\}\bigr).
+\end{gathered}
+\]
+Let $\mathbf k$ be the kernel of $\nabla^\perp\Lambda^{-1}$ on the torus of the periods $2D$, $2D_2$ (symbol $0$ at the frequency $0$). It is odd, and $|\mathbf k(z)|\le C|z|^{-2}+\frac C{D(1+|z_2|)}$. (1) By \eqref{oneside} $f_1$ has a distance $\ge c/\ell$ from $\Omega$, and $|f_1|\le|f|$. By Proposition~\ref{p:stab} (all $z_0$) and Cauchy--Schwarz on the blocks $|x_2-y_2|\in[jD,(j+1)D]$, its field is at most $\ell^C\kappa^{\eps/10}$ on $\Omega$. (2) $|f_2|\le Cna$ and $|\nabla f_2|\le C\kappa^{-1}$, so its field is at most $Cna\ell^2$. Together (1) and (2) contribute at most $\kappa^{c_1}m_{i-1}$. (3) On $\Omega$ $v_i=f_3$. With $G=\varpi\nabla\chi_i(\psi_b)$ the contribution of $f_3$ is
+\[
+\begin{aligned}
+\iint f_3(x)f_3(y)\,\mathbf k(x-y)\cdot G(x)&=\frac12\iint f_3(x)f_3(y)\,\mathbf k(x-y)\cdot(G(x)-G(y))\\
+&\le\ell^C\int_{\Omega}\varpi v_i(x)\int f_3(y)\Bigl(\frac1{|x-y|}+\frac1{D(1+|x_2-y_2|)}\Bigr)dy\,dx .
+\end{aligned}
+\]
+As $f_3\le\min\{1,|f|\}$, the inner integral is at most $\ell^C\kappa^{\eps/20}$ by Proposition~\ref{p:stab}. This proves the claim.
+
+\emph{Conclusion.} $\Theta_0\le|\Theta_0-\Theta_b|\le b$ on $\{\psi_b\le1\}$, so $m_i(0)=0$ and $t_*>0$. As $m_0\le D^C$, we get $m_n\le(C\ell\kappa^{c_1})^nD^C\le\kappa^5$ on $[0,t_*)$, for every $z_0$. If $\Theta(x,t)\ge(n+3)b$ for some $t<t_*$ and $\psi_b(x)\le\frac12$, then by \eqref{hyp} $v_n\ge\frac b2$ in the disc of radius $\frac12\kappa b$ about $x$, where $\psi_b\le\frac58$; with $z_0=x_2$ this gives $m_n\ge c\kappa^2b^3\ge\kappa^3$, a contradiction. So $\Theta\le(n+3)b$ on $\{\psi_b\le\frac12\}$ for $t<t_*$, and by continuity $t_*=T_0$. By oddness $\Theta\ge-(n+3)b$ on $\{\psi_b\ge-\frac12\}$.
+\end{proof}
+\section{The equation near the axes and an approximate front}\label{s:4}
+\subsection{Data} Let $r=a$, and let $\eta_0\in C^\infty(\R)$ be odd, $2D$-periodic, even with respect to $\frac D2$, $\eta_0(x_1)=\frac{2a}\pi\arctan\frac{x_1}r$ for $|x_1|\le\frac D4$, $|\eta_0|\le a$, $|\eta_0'|\le1$. Let $K\ge1$ be an integer, fixed in Section~\ref{s:5}; it depends only on $\eps$. The datum is
+\begin{equation}\label{datum}
+\Theta_0=(1-2a)\Theta_b+\eta_0(x_1),\quad\text{convolved with a radial mollifier at the scale }\kappa^{10K}.
+\end{equation}
+It is smooth, odd in $x_1$, has the periods $2D$, $2D_2$, $\|\Theta_0\|_\infty\le1$, $\|\nabla\Theta_0\|_\infty\le C\log D$, $|\Theta_0-\Theta_b|\le4a$. So Proposition~\ref{p:stab} and Lemma~\ref{l:size} apply.
+
+\subsection{Localization} Let $s_1=\ell^{-C_1}$, $L=\ell^4$, $\iota=\ell^{-3C_1}$, where $C_1$ is large; it depends only on $\eps$ (it is larger than the constants $C$ in the exponents of $\log D$ and $\ell$ that occur in the estimates of $u_*$ below up to the order $k_0$, a number that depends on $K$ and $\eps$). For $1\le\lambda\le2$ let
+\[
+\mathcal D_\lambda=\{x:\ |\psi_*(x)|<\lambda s_1,\ |x_1|<\lambda L,\ |x_2|<\lambda L\},\qquad\mathcal D_\sharp=\{x:\ |\psi_*(x)|<2s_1,\ |x_1|,|x_2|<\tfrac52L\}.
+\]
+By Proposition~\ref{p:kink}(b) $\min\{1,|x_1|\}\min\{1,|x_2|\}\le Cs_1$ on $\mathcal D_\sharp$. Let $\vartheta$ be a radial cut-off, $\vartheta=1$ on $B(0,\frac12)$, $\vartheta=0$ outside $B(0,1)$, $q_1(z)=\frac{\vartheta(z/\iota)}{2\pi|z|}$, $k_1=\vartheta(\cdot/\iota)k$, $\kappa_\iota=\kappa\int(k-k_1)\le\ell^C\kappa$, and
+\[
+v[f]=\nabla^\perp(q_1*f),\qquad\Lambda_1f(x)=\int(f(x)-f(x+z))k_1(z)\,dz,\qquad g=\kappa\,(k-k_1)*\Theta .
+\]
+On $\mathcal D_\sharp$ the solution satisfies
+\begin{equation}\label{loc}
+\Theta_t+(u_*+V+v[\Theta])\cdot\nabla\Theta+\kappa\Lambda_1\Theta+\kappa_\iota\Theta=g,\qquad V=\nabla^\perp\bigl[(\Lambda^{-1}-q_1*)(\Theta-\Theta_b)+\Lambda^{-1}(\Theta_b-\Theta_*)\bigr],
+\end{equation}
+because $\Lambda^{-1}\Theta=\psi_*+\Lambda^{-1}(\Theta_b-\Theta_*)+\Lambda^{-1}(\Theta-\Theta_b)$, and $\Theta_b=\Theta_*=0$ within the distance $\iota$ of $\mathcal D_\sharp$. The functions $V_1$ and $g$ are odd in $x_1$. The function $\Theta_b-\Theta_*$ vanishes for $|x_2|\le\frac14D_2$, so by \eqref{bstar} and the exponential decay of the kernel its part of $V$ is at most $e^{-\kappa^{-\eps/3}}$ on $\mathcal D_\sharp$, with all derivatives. The other kernels of $V$ and $g$ are smooth. So by Proposition~\ref{p:stab}, for all orders $m\le k_0$,
+\begin{equation}\label{Vg}
+|\nabla^mV|\le\kappa^{\eps/11},\qquad|\nabla^mg|\le\ell^C\kappa .
+\end{equation}
+By Lemma~\ref{l:size} and \eqref{hyp}, $|\Theta|\le Ca$ and $|v[\Theta]|\le Ca\ell$ on $\mathcal D_\sharp$.
+
+\subsection{The steady flow near the axes} Let $X(s)=X(s;t,x)$ be the trajectory of $u_*$ with $X(t)=x$. The speed is at most $C\log D$, $\psi_*$ is constant along it. So for $x\in\mathcal D_\sharp$, $0\le s\le t\le C\ell$, it stays in $\mathcal D^*=\{|\psi_*|<2s_1,\ |x_1|,|x_2|<3L\}$. We write $\gamma=(\log D)^C$ for factors that may change from line to line; $\gamma\le\ell^{o(1)}$. We use Proposition~\ref{p:kink}: $u_{*1}$ is odd in $x_1$ and even in $x_2$, $u_{*2}$ is even in $x_1$ and odd in $x_2$; on both axes
+\begin{equation}\label{axes}
+\partial_1u_{*1}(0,x_2)=-\varphi_*'(x_2)\le0,\qquad\partial_1u_{*1}(x_1,0)=-U_0'(x_1)\le0 .
+\end{equation}
+
+\emph{Width.} For $|x_2|\le3L$ let $h(x_2,t)=r\exp\bigl(-\int_0^t\varphi_*'(X_2(s))ds\bigr)$, $X(s)=X(s;t,(0,x_2))$. Then $h\le r$, $(\partial_t+\varphi_*\partial_2)h=-\varphi_*'h$, and since $\frac d{ds}\log|\varphi_*(X_2)|=\varphi_*'(X_2)$,
+\begin{equation}\label{h}
+h(x_2,t)=r\,\frac{\varphi_*(X_2(0))}{\varphi_*(x_2)},\qquad\Bigl|\frac{\partial_2h}h\Bigr|=\Bigl|\frac{\varphi_*'(X_2(0))-\varphi_*'(x_2)}{\varphi_*(x_2)}\Bigr|\le\gamma,
+\end{equation}
+with the bound $C$ for $|x_2|\le2$ ($\varphi_*'$ is even). Let $\rho(x,t)=\min\{1,|x_1|+h(x_2,t)\}$. \emph{The time $T$} is the first time at which $\min_{|x_2|\le3L}h(x_2,T)=\kappa^{1-\eps}$. As $h(0,t)=re^{-\sigma t}$, $\sigma=\varphi_*'(0)\ge c$, we have $T\le\sigma^{-1}\ell$; we take $C_0=1/c$ in Section~\ref{s:0}. If $|x_2|\ge\ell^2$, then $|X_2(0)|\ge1$ and $h\ge r/\gamma$; so the minimum is attained at a point $x_2^*$ with $|x_2^*|\le\ell^2$.
+
+\begin{lemma}\label{l:flow}
+Let $x\in\mathcal D_\sharp$, $0\le s\le t\le T$, $X=X(s;t,x)$, $\rho=\rho(x,t)$, $\rho_s=\rho(X,s)$. For $1\le i+j\le k_0$
+\[
+|\partial_1^i\partial_2^jX_1|\le\ell^C\rho_s\rho^{-i},\qquad|\partial_1^i\partial_2^jX_2|\le\ell^C\rho^{-i},\qquad\text{and}\qquad\partial_1X_1\ge c\,\rho_s/\rho .
+\]
+Moreover $|X_1(0;t,x)|\le CL|x_1|\,r/h(x_2,t)$, and $|X_1(0;t,x)|\ge c|x_1|r/h(x_2,t)$ if $|X_1(0;t,x)|\le\frac12$.
+\end{lemma}
+\begin{proof}
+Let $x_1\ge0$, $\tau=t-s$, and $M(\tau)=\operatorname{diag}(\rho_s^{-1},1)\,DX\,\operatorname{diag}(\rho,1)$, so $M(0)=1$ and $\frac{dM}{d\tau}=\mathbb BM$ with
+\[
+\mathbb B=\begin{pmatrix}-\partial_1u_{*1}+\rho_s^{-1}(\partial_s+u_*\cdot\nabla)\rho&-\rho_s^{-1}\partial_2u_{*1}\\-\rho_s\partial_1u_{*2}&-\partial_2u_{*2}\end{pmatrix}\quad\text{at }(X,s).
+\]
+Backwards in time $X_1$ increases where $X_1\ge\frac12$, and the trajectory passes $x_1=\frac12$ at most once, since there $|x_2|\le Cs_1$ and $u_{*1}\le-c$.
+
+\emph{Front zone, $X_1\le\frac12$.} Here $\rho=x_1+h$. Let $e=C|X_1|^2$ if $|X|\le2$, $e=s_1^{1/2}$ otherwise (then $X_1\le Cs_1$). By Taylor's formula in $x_1$, the oddness properties and \eqref{h}: $\mathbb B_{11}=O(e)$; $\mathbb B_{12}=O(\gamma)$; $\mathbb B_{21}=O(s_1^{1/2})$, because $\partial_1u_{*2}=\partial_1^2\psi_*$ is odd in $x_1$ and in $x_2$; $\mathbb B_{22}=-\varphi_*'(X_2)+O(e)\le O(e)$. The integral $\int e\,d\tau$ is at most $C$: for $|X_2|\le1$ $X_1$ grows exponentially in $\tau$ at a rate $\ge c$, and for $1\le|X_2|$ we have $X_1\le Cs_1$.
+\emph{Channel, $X_1\ge\frac12$.} Here we replace $\rho_s$ by $1$ (this changes $M$ at most by a factor $2$). Since $|X_2|\le Cs_1$, $\mathbb B_{11}=U_0'(X_1)+O(s_1^{1/2})$, $\mathbb B_{12},\mathbb B_{21}=O(s_1^{1/2})$, $\mathbb B_{22}=-U_0'(X_1)+O(s_1^{1/2})$, and $\int U_0'(X_1)d\tau\le1+\log\frac{U_0(3L)}{U_0(1/2)}\le\log\gamma$, because $\frac{dX_1}{d\tau}=U_0(X_1)+O(s_1^{1/2})$.
+
+\emph{First order.} Let $m_1,m_2$ be the norms of the rows of $M$. In the front zone $|m_1'|\le Ce\,m_1+\gamma m_2$ and $m_2'\le Ce\,m_2+s_1^{1/2}m_1$; the time is at most $C\ell$. As $s_1^{1/2}\gamma\ell^3\ll1$, we get $m_2\le C$, $m_1\le\ell^2$. In the channel $m_1$ grows at most by a factor $\gamma$, and $m_2$ stays bounded. So $|M|\le\ell^3$, and the same bound holds for the propagator of $\mathbb B$ between any two times. Moreover $|M_{21}|\le s_1^{1/2}\ell^4$ (it vanishes at $\tau=0$, and $\mathbb B_{22}\le O(e)$ or $O(s_1^{1/2})$). So $M_{11}'=\mathbb B_{11}M_{11}+O(\gamma s_1^{1/2}\ell^4)$, and $\int\mathbb B_{11}\ge-C$ over every time interval. Hence $M_{11}\ge c$. This is the claim for $i+j=1$ and for $\partial_1X_1$.
+
+\emph{Higher orders.} For fixed $x$ let $Y_{ij}=(\rho_s^{-1}\rho^i\partial_1^i\partial_2^jX_1,\ \rho^i\partial_1^i\partial_2^jX_2)$, $i+j=m\ge2$. Then $\frac{d}{d\tau}Y_{ij}=\mathbb BY_{ij}+R_{ij}$, $Y_{ij}(0)=0$, where $R_{ij}$ is a sum of products of $\rho_s^{p-1}\partial_1^p\partial_2^qu_{*1}(X)$ or $\rho_s^p\partial_1^p\partial_2^qu_{*2}(X)$, $2\le p+q\le m$, with components of $Y$ of lower order. These coefficients are at most $\gamma$; for $p=0$ one uses $|\partial_2^qu_{*1}|\le\gamma\min\{1,|x_1|\}$. The claim follows by induction on $m$.
+
+\emph{The last statement.} In the front zone $\frac d{d\tau}\log X_1=\varphi_*'(X_2)+O(e)=\frac d{d\tau}\log h(X_2,s)+O(e)$. So $X_1(s)/x_1$ is comparable with $h(X_2(s),s)/h(x_2,t)$, and $h=r$ at $s=0$. If the trajectory leaves the front zone at the time $s_*$, then $\frac12\le C\frac{x_1}{h(x_2,t)}h(X_2(s_*),s_*)\le C\frac{x_1r}{h(x_2,t)}$, while $X_1(0)\le3L$.
+\end{proof}
+
+\subsection{Classes of functions} Let $\Xi(x,t)=X_1(0;t,x)$, an odd function of $x_1$, and
+\[
+\cG(x,t)=\frac{a\,r}{r+|\Xi(x,t)|}\,;\qquad\frac{ar}{4L}\le\cG\le a .
+\]
+$\cG$ is constant along the trajectories of $u_*$. By the last statement of Lemma~\ref{l:flow} and $h\le r$, $h\ge\kappa^{1-\eps}$,
+\begin{equation}\label{Grho}
+\frac a{\rho(x,t)}\le\frac{CL\,\cG(x,t)}{h(x_2,t)}\le\ell^C\kappa^{-1+\eps}\cG(x,t).
+\end{equation}
+Let $\lambda_n=2-\frac n{8N}$, $0\le n\le 4N$, and $\mathcal D^{(n)}_t=\{|\psi_*|<\lambda_ns_1,\ |x_1|,|x_2|<\lambda_nL+C_2\ell(T-t)\}$ with $C_2\ell\ge\|u_*\|_\infty$ on $\mathcal D^*$; so $\mathcal D^{(n)}_t\subset\mathcal D_\sharp$. These domains are backward invariant: if $x\in\mathcal D^{(n)}_t$, then $X(s;t,x)\in\mathcal D^{(n)}_s$. The $\iota$-neighbourhood of $\mathcal D^{(n+1)}_t$ lies in $\mathcal D^{(n)}_t$. For $m\ge0$, $\mathsf M>0$ let $\mathfrak S_m(\mathsf M)$ be the set of the functions $f$ on $\bigcup_t\mathcal D^{(n)}_t\times\{t\}$, odd in $x_1$, with
+\[
+|\partial_1^i\partial_2^jf|\le\mathsf M\rho^{-i}\cG\qquad(0\le i+j\le m).
+\]
+Let $\mathfrak S'_m(\mathsf M)$ be defined in the same way, with the condition $|f|\le\mathsf Ma$ for $i=j=0$. On a disc $B(x,\ell^{-C}\rho(x,t))$ the functions $\rho$ and $\cG$ change at most by the factor $2$, by \eqref{h} and Lemma~\ref{l:flow}.
+
+\begin{lemma}\label{l:transport}
+If $f_t+u_*\cdot\nabla f=S$ on $\mathcal D^{(n)}$, $f(\cdot,0)=0$ and $S\in\mathfrak S_m(\mathsf M)$, then $f\in\mathfrak S_m(\ell^C\mathsf M)$. The function $B^{(0)}=\eta_0(\Xi)$ is in $\mathfrak S'_m(\ell^C)$, $B^{(0)}_t+u_*\cdot\nabla B^{(0)}=0$ and $B^{(0)}=\eta_0$ at $t=0$. Here $m\le k_0$.
+\end{lemma}
+\begin{proof}
+$f(x,t)=\int_0^tS(X(s;t,x),s)\,ds$. By the chain rule $\partial_1^i\partial_2^jf$ is an integral of a sum of terms $\partial_1^p\partial_2^qS(X,s)$ times $p$ derivatives of $X_1$ and $q$ derivatives of $X_2$ with total orders $i$, $j$. By Lemma~\ref{l:flow} such a term is at most $\mathsf M\rho_s^{-p}\cG\cdot\ell^C\rho_s^p\rho^{-i}$. The second claim follows in the same way from $|\eta_0^{(p)}(\Xi)|\le Car(r+|\Xi|)^{-1-p}$, $p\ge1$, since $\rho(X(0),0)\le r+|\Xi|$.
+\end{proof}
+
+\begin{lemma}\label{l:ops}
+Let $f\in\mathfrak S'_{m+2}(\mathsf M)$ on $\mathcal D^{(n)}$ (in particular this holds if $f\in\mathfrak S_{m+2}(\mathsf M)$), $m+2\le k_0$. Then on $\mathcal D^{(n+1)}$ for $i+j\le m$
+\begin{gather*}
+|v_1[f]|\le\ell^C\mathsf Ma|x_1|,\qquad|\partial_1^i\partial_2^jv_1[f]|\le\ell^C\mathsf Ma\,\rho^{1-i},\qquad|\partial_1^i\partial_2^jv_2[f]|\le\ell^C\mathsf Ma\,\rho^{-i},\\
+|\partial_1^i\partial_2^j\kappa\Lambda_1f|\le\kappa^\eps\ell^C\mathsf M\rho^{-i}\cG .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+Let $R=\ell^{-C}\rho(x,t)$ be so small that $\rho$ and $\cG$ change at most by the factor $2$ on $B(x,R)$. The kernel $\mathbf k_2=\partial_1q_1$ of $v_2$ is odd, and $|\nabla^p\mathbf k_2(z)|\le\ell^C|z|^{-2-p}$. Write $\mathbf k_2=\mathbf k_2\vartheta(\cdot/R)+\mathbf k_2(1-\vartheta(\cdot/R))$. In the first part we put all derivatives on $f$; it contributes at most $\int_{|z|\le R}\ell^C|z|^{-1}dz\cdot\sup_{B(x,R)}|\nabla\partial_1^i\partial_2^jf|\le\ell^CR\,\mathsf M\rho^{-i-1}a$. In the second part we put $\partial_2^j$ on $f$ and $\partial_1^i$ on the kernel; since $|\partial_2^jf|\le\mathsf Ma$, it contributes at most $\ell^CR^{-i}\mathsf Ma$. This is the bound for $v_2$. Since $\partial_1v_1=-\partial_2v_2$, it gives the bound for $\partial_1^i\partial_2^jv_1$, $i\ge1$; and $v_1$ is odd in $x_1$, so $|\partial_2^jv_1(x)|\le|x_1|\sup|\partial_2^{j+1}v_2|$, where the supremum is over the segment from $(0,x_2)$ to $x$, which lies in $\mathcal D^{(n+1)}$ because $|\psi_*|$ increases in $|x_1|$. For $\Lambda_1$ we proceed as for $v_2$, with the even kernel $k_1$. The first part is at most $\int_{|z|\le R}|z|^2k_1dz\,\sup_{B(x,R)}|\nabla^2\partial_1^i\partial_2^jf|\le\ell^C\mathsf M\rho^{-i-1}a$, the second one at most $\ell^CR^{-1-i}\mathsf Ma$. By \eqref{Grho} $\kappa\rho^{-1}a\le\ell^C\kappa^\eps\cG$.
+\end{proof}
+
+\subsection{The approximate front}\label{ss:B} Put $c_2=\frac\eps{12}$. For $1\le n\le N$ let $B^{(n)}$ be the solution of $B^{(n)}_t+u_*\cdot\nabla B^{(n)}=S^{(n)}$, $B^{(n)}(\cdot,0)=0$,
+\[
+S^{(n)}=-(V\cdot\nabla+\kappa\Lambda_1+\kappa_\iota)B^{(n-1)}-\sum_{i+j=n-1}v[B^{(i)}]\cdot\nabla B^{(j)}+\delta_{n1}\,g .
+\]
+\begin{proposition}\label{p:front}
+Let $k_0=2N+4$. Then $B^{(n)}\in\mathfrak S_{k_0-2n}(\kappa^{nc_2})$ on $\mathcal D^{(n)}$ for $1\le n\le N$ and small $\kappa$. Let $B=\sum_{n=0}^NB^{(n)}$, $b=\partial_1B$, $U=u_*+V+v[B]$. Then on $\mathcal D^{(N+1)}$
+\begin{equation}\label{Beq}
+B_t+U\cdot\nabla B+\kappa\Lambda_1B+\kappa_\iota B=g+S_B,\qquad|S_B|\le\kappa^{Nc_2}\cG,
+\end{equation}
+$B(\cdot,0)=\eta_0$, $|B|\le2a$, and
+\begin{equation}\label{Bprop}
+\ell^{-C}\rho^{-1}\cG\le b\le\ell^C\rho^{-1}\cG,\qquad|\partial_2B|\le\ell^C\cG .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Induction.} Suppose that $B^{(i)}\in\mathfrak S_{k_0-2i}(\ell^C\kappa^{ic_2'})$ for $1\le i<n$, $c_2'=\frac\eps{11}$, and $B^{(0)}\in\mathfrak S'_{k_0}(\ell^C)$. By Lemma~\ref{l:ops}, \eqref{Vg} and the oddness of $V_1$, $v_1[B^{(i)}]\partial_1B^{(j)}$ and $v_2[B^{(i)}]\partial_2B^{(j)}$ are in $\mathfrak S_{k_0-2n}(\ell^Ca\kappa^{(i+j)c_2'})$, $V\cdot\nabla B^{(n-1)}$ is in $\mathfrak S_{k_0-2n}(\ell^C\kappa^{nc_2'})$ (for $V_1$ we use $|V_1|\le\kappa^{\eps/11}|x_1|$ and $\rho\le1$), and $\kappa\Lambda_1B^{(n-1)}$ is in $\mathfrak S_{k_0-2n}(\ell^C\kappa^\eps\kappa^{(n-1)c_2'})$. As $\cG\ge\frac{ar}{4L}=\frac{\kappa^{2\eps}}{4L}$, $\kappa_\iota B^{(n-1)}$ and $g$ are in the classes with the constants $\ell^C\kappa^{1-\eps}\kappa^{(n-1)c_2'}$ and $\ell^C\kappa^{1-2\eps}$. So $S^{(n)}\in\mathfrak S_{k_0-2n}(\ell^C\kappa^{nc_2'})$, and Lemma~\ref{l:transport} gives $B^{(n)}\in\mathfrak S_{k_0-2n}(\ell^C\kappa^{nc_2'})$.
+
+\emph{The equation of $B$.} We add the equations. The terms with $V,\Lambda_1,\kappa_\iota$ leave $(V\cdot\nabla+\kappa\Lambda_1+\kappa_\iota)B^{(N)}$, and the products leave $\sum_{i,j\le N,\,i+j\ge N}v[B^{(i)}]\cdot\nabla B^{(j)}$. Both are at most $\ell^C\kappa^{(N+1)c_2'}\cG$. This is \eqref{Beq}.
+
+\emph{The bounds.} The upper bounds follow from the classes. For the lower bound of $b$ let $|\Xi|\le3L$; then $\partial_1B^{(0)}=\eta_0'(\Xi)\partial_1\Xi$ with $\eta_0'(\Xi)=\frac{2a}\pi\frac r{r^2+\Xi^2}\ge\frac{c\,\cG}{r+|\Xi|}$, and $\partial_1\Xi\ge c\rho(X(0),0)/\rho\ge c\,\frac{r+|\Xi|}{L\rho}$ by Lemma~\ref{l:flow}. So $\partial_1B^{(0)}\ge\ell^{-C}\rho^{-1}\cG$, while $|\partial_1B^{(n)}|\le\kappa^{nc_2}\rho^{-1}\cG$ for $n\ge1$.
+\end{proof}
+\section{Stability of the front and end of the proof}\label{s:5}
+Let $w=\Theta-B$ on $\mathcal D_{3/2}\times[0,T]$; note that $\mathcal D_{3/2}$ and its $\iota$-neighbourhood lie in $\mathcal D^{(N+1)}_t$. We have $|w|\le Ca$, $|\nabla w|\le2\kappa^{-1}$, and so $|v[w]|\le Ca\ell$ on $\mathcal D_{3/2-1/100}$. By \eqref{loc} and \eqref{Beq} $u=u_*+V+v[\Theta]=U+v[w]$.
+
+\subsection{The functional} Let $\mathbf e_1=(1,0)$, $d=\ell^{-2C_1}$ and for $x\in\mathcal D_{3/2}$
+\begin{equation}\label{p}
+p(x,t)=\max_{|e|\le d}P(x,t;e),\qquad P(x,t;e)=e\,\Theta(x,t)-\int_0^eB(x+s\mathbf e_1,t)\,ds .
+\end{equation}
+(The points $x+s\mathbf e_1$ lie in $\mathcal D^{(N+1)}_t$, because $|\nabla\psi_*|\,d\le\ell^{-C_1-1}$.) $p\ge P(x,t;0)=0$, and $p$ is Lipschitz continuous. If $e$ is the maximum point, then $e$ has the sign of $w(x)$; if $|e|<d$, then $\Theta(x)=B(x+e\mathbf e_1)$; if $e=d$, then $\delta_w:=\Theta(x)-B(x+d\mathbf e_1)\ge0$ (for $e=-d$ let $\delta_w=\Theta(x)-B(x-d\mathbf e_1)\le0$; $\delta_w=0$ if $|e|<d$). So
+\begin{equation}\label{pw}
+w(x)=\int_0^eb(x+s\mathbf e_1)ds+\delta_w,\qquad p(x)=\int_0^es\,b(x+s\mathbf e_1)ds+e\,\delta_w ,
+\end{equation}
+where both terms of $p$ are $\ge0$.
+
+\begin{lemma}\label{l:pw}
+On $\mathcal D_{3/2}$: $\rho w^2\le\ell^Ca\,p$, $\ a|\delta_w|\le\ell^Ca\,p$, $\ e^2\le\ell^C\kappa^{-2\eps}p$.
+\end{lemma}
+\begin{proof}
+The second claim follows from $p\ge d|\delta_w|$, the third one from $b\ge\ell^{-C}\cG\ge\ell^{-C}ar$. For the first one let $e>0$; the case $e<0$ is the same. Let $\beta=\cG/\rho$. On the horizontal line through $x$ the functions $\rho$ and $|\Xi|$ are even in $x_1$ and nondecreasing in $|x_1|$, because $\partial_1\Xi>0$. So $\beta$ is even in $x_1$ and nonincreasing in $|x_1|$, and $\beta\le a/\rho$. By \eqref{Bprop} $\ell^{-C}\beta\le b\le\ell^C\beta$. We write $\beta(s)$, $\rho(s)$ for the values at $x+s\mathbf e_1$, and $\rho=\rho(0)$. Let $I=\int_0^e\beta\,ds$ and $P_0=\int_0^es\beta\,ds$; then $P_0\le\ell^Cp$. We claim that $\rho I^2\le\ell^CaP_0$.
+
+If $0\le\beta\le m$ on a set $S\subset[0,e]$, then $\int_Ss\beta\,ds\ge\frac1{2m}(\int_S\beta\,ds)^2$ (the left side is smallest if $\beta$ is $m$ on an interval $[0,l]$ and $0$ elsewhere). On the set $S$ where $\rho(s)\ge\frac12\rho$ we have $\beta\le2a/\rho$. So the part $I_1$ of $I$ over $S$ satisfies $\rho I_1^2\le4aP_0$. If $x_1\ge0$ or $|x_1|\le h$, then $S=[0,e]$. Let $x_1<0$ and $|x_1|>h$. Then $[0,\frac12|x_1|]\cap[0,e]\subset S$. For the rest $I_2$ of $I$ we have $s\ge\frac12|x_1|\ge\frac14\rho$, so $P_0\ge\frac14\rho I_2$, and $I_2\le\int_0^e\frac{a\,ds}{\rho(s)}\le Ca\ell$. Hence $\rho I_2^2\le Ca\ell\cdot\rho I_2\le4Ca\ell P_0$. This proves the claim. Finally $\rho\delta_w^2\le Ca|\delta_w|\le\ell^Cap$.
+\end{proof}
+
+\subsection{Evolution of \texorpdfstring{$p$}{p}} Let $x\in\mathcal D_{5/4}$, and let $p$ be differentiable at $(x,t)$, with the maximum point $e$. The function $p-P(\cdot,\cdot;e)\ge0$ vanishes at $(x,t)$. So the derivatives of $p$ there are those of $P(\cdot,\cdot;e)$, with $e$ fixed. By \eqref{loc}, \eqref{Beq} and $u=U+v[w]$ we get $p_t+u\cdot\nabla p=I_1+I_2+I_3+I_4$, where $x_s=x+s\mathbf e_1$ and
+\begin{align*}
+I_1&=\int_0^e(U(x_s)-U(x))\cdot\nabla B(x_s)\,ds,\qquad I_2=-v[w](x)\cdot\int_0^e\nabla B(x_s)\,ds,\\
+I_3&=-\kappa\Bigl(e\,\Lambda_1\Theta(x)-\int_0^e\Lambda_1B(x_s)\,ds\Bigr),\\
+I_4&=-\kappa_\iota\int_0^e(\Theta(x)-B(x_s))\,ds+\int_0^e(g(x)-g(x_s))\,ds-\int_0^eS_B(x_s)\,ds .
+\end{align*}
+
+\begin{lemma}\label{l:I}
+For small $\kappa$, at almost every point,
+\[
+p_t+u\cdot\nabla p+\kappa\Lambda_1p\le p-w\,v_1[w]+\ell^C\rho|w||v_2[w]|+\kappa^{Nc_2}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{$I_3$: the dissipation.} For every $z$ we have $p(x+z)\ge P(x+z;e)$. So
+\[
+p(x)-p(x+z)\le e(\Theta(x)-\Theta(x+z))-\int_0^e(B(x_s)-B(x_s+z))\,ds .
+\]
+We multiply by $k_1(z)$ and integrate: $\Lambda_1p(x)\le e\Lambda_1\Theta(x)-\int_0^e\Lambda_1B(x_s)ds$. Hence $I_3\le-\kappa\Lambda_1p$.
+
+\emph{$I_4$.} If $0\le s\le e$, then $B(x_s)\le B(x_e)\le\Theta(x)$, and similarly for $e<0$; so the first term is $\le0$. By \eqref{Vg} and Lemma~\ref{l:pw} the second one is at most $\ell^C\kappa e^2\le\kappa^{1/2}p$. The third one is at most $\kappa^{Nc_2}$.
+
+\emph{$I_1$.} We have $\partial_1u_{*1}\le\gamma s_1$ on $\mathcal D^*$. Indeed $\partial_1u_{*1}$ is even in $x_1$ and in $x_2$, it is $\le0$ on the axes by \eqref{axes}, its second derivatives are at most $\gamma$, and one of the numbers $|x_1|$, $|x_2|$ is at most $(Cs_1)^{1/2}$. (The sign matters: on all of $\mathcal D^*$ we know only $|\partial_1u_{*1}|\le\gamma$, and $e^{\gamma T}$ is not bounded by a power of $\kappa^{-1}$.) Moreover $|\partial_1V_1|\le\kappa^{\eps/11}$ and $|\partial_1v_1[B]|\le\ell^Ca$. So $\int_0^e(U_1(x_s)-U_1(x))b(x_s)ds\le\ell^{-1}\int_0^es\,b(x_s)ds\le\ell^{-1}p$. For the second component let $\rho'=\rho(x_s,t)$; by \eqref{Bprop} $|\partial_2B(x_s)|\le\ell^{C_4}\rho'b(x_s)$. The exponent $C_4$ does not depend on $C_1$: only $B^{(0)}$ and Lemma~\ref{l:flow} matter in \eqref{Bprop}. On $\mathcal D_\sharp$ $|\partial_1u_{*2}|\le\gamma s_1$ (see the proof of Lemma~\ref{l:flow}), so the contribution of $u_{*2}+V_2$ is at most $\ell^{C_4}(\gamma s_1+\kappa^{\eps/11})\int_0^es\,b(x_s)ds\le\ell^{-1/2}p$ if $C_1>C_4+1$. Finally $|v_2[B](x_s)-v_2[B](x)|\le\ell^Ca\min\{1,|s|/\rho'\}$: if $|s|\le\frac12\rho'$, then $\rho\ge\frac12\rho'$ on the segment and $|\partial_1v_2[B]|\le\ell^Ca/\rho'$. So this contribution is at most $\ell^Ca\int_0^es\,b(x_s)ds\le\ell^{-1}p$.
+
+\emph{$I_2$.} By \eqref{pw} the first component is $-v_1[w](w-\delta_w)$, and $|v_1[w]\delta_w|\le Ca\ell|\delta_w|\le\ell^Ca\,p$, by Lemma~\ref{l:pw}. For the second one $|\int_0^e\partial_2B(x_s)ds|\le\ell^C\int_0^e(\rho(x)+|s|)b(x_s)ds\le\ell^C(\rho|w|+p)$, and $|v_2[w]|\le Ca\ell$. All coefficients of $p$ together are at most $1$.
+\end{proof}
+
+\subsection{The weighted integral} Let $\chi\in C^\infty(\R)$ be non-decreasing, $\chi=0$ on $(-\infty,\frac12]$, $\chi=1$ on $[1,\infty)$, and
+\[
+\omega(x)=\chi_c(x)\exp\Bigl\{-2K\ell\Bigl[\chi\Bigl(\frac{|\psi_*(x)|}{s_1}\Bigr)+\chi\Bigl(\frac{|x_1|}L\Bigr)+\chi\Bigl(\frac{|x_2|}L\Bigr)\Bigr]\Bigr\},
+\]
+where $\chi_c$ is a smooth cut-off, $\chi_c=1$ on $\mathcal D_1$, $\chi_c=0$ outside $\mathcal D_{9/8}$, $|\nabla^m\chi_c|\le\ell^C$ for $m\le2$. So $\omega=1$ on $\mathcal D_{1/2}$, and $\omega\le\kappa^{2K}$ outside $\mathcal D_1$. Where $\chi_c=1$, $|\nabla^m\omega|\le(\ell^{C_1+3})^m\omega$, $m\le2$; since $\iota\,\ell^{C_1+3}\le1$, $\omega$ changes on discs of radius $\iota$ at most by a constant factor, up to an error $\le\kappa^{2K}$. Let $\mathcal W(t)=\int\omega p\,dx$. We have $0\le p\le1$, and the domains have the area $\le\ell^C$.
+
+\begin{lemma}\label{l:A2}
+$\int\omega\rho\,v_2[w]^2dx\le\ell^C\int\omega\rho w^2dx+\kappa^K$.
+\end{lemma}
+\begin{proof}
+The kernel of $v_2$ is supported in $|z|\le\iota$. Hence it is enough to bound $v_2$ in $L^2(\rho\,dx)$ for functions supported in a disc of radius $\iota$; there $h(x_2,t)$ is comparable with a constant $h$, and $\rho$ with $\min\{1,|x_1|+h\}$. Let $S_m=\{2^{-m-1}<\rho\le2^{-m}\}$, $0\le m\le C\ell$. The norm of $f\mapsto1_{S_m}v_2[1_{S_{m'}}f]$ in $L^2(dx)$ is at most $C2^{-|m-m'|/2}$: for $|m-m'|\le2$ by the $L^2$ boundedness of the singular integral; for $|m-m'|>2$ the distance in $x_1$ is at least $c2^{-\min(m,m')}$, the kernel is at most $C|z|^{-2}$, its integral in $z_2$ is at most $C2^{\min(m,m')}$, and the Hilbert--Schmidt norm in $x_1$ of this constant on sets of the lengths $C2^{-m}$, $C2^{-m'}$ is $C2^{\min(m,m')-(m+m')/2}$. The weights change this by at most $2^{|m-m'|/2}$. There are $C\ell$ strips.
+\end{proof}
+
+\begin{proposition}\label{p:W}
+If $K$ is large (depending on $\eps$), then $\mathcal W(T)\le\kappa^{10}$.
+\end{proposition}
+\begin{proof}
+Since $\nabla\cdot u=0$, $\mathcal W'=\int p\,(u\cdot\nabla\omega)dx+\int\omega(p_t+u\cdot\nabla p)dx$. (1) We have $u_*\cdot\nabla|\psi_*|=0$ and $|u_*|\ell/L\le\ell^{-1}$, and $|u-u_*|\ell^{C_1+3}\le\kappa^{\eps/12}\ell^C$. So the first integral is at most $\mathcal W+\kappa^K$. (2) $p(\cdot,t)$ is a maximum of functions with uniformly bounded second derivatives, hence semiconvex; so the truncated integrals of $\Lambda_1p$ are bounded from above, and Fatou's lemma gives $-\kappa\int\omega\Lambda_1p\le-\kappa\int p\,\Lambda_1\omega\le\kappa\ell^C\mathcal W+\kappa^K$. (3) The kernel $\mathbf k_1=-\partial_2q_1$ of $v_1$ is odd. So, with Lemma~\ref{l:pw},
+\begin{align*}
+-\int\omega w\,v_1[w]&=-\frac12\iint(\omega(x)-\omega(y))\,\mathbf k_1(x-y)w(x)w(y)\,dx\,dy\\
+&\le\ell^C\iint_{|x-y|\le\iota}\frac{\omega(x)}{|x-y|}\,a\Bigl(\frac{p(x)}{\rho(y)}+\frac{p(y)}{\rho(x)}\Bigr)dx\,dy+\kappa^K\le\ell^Ca\,\mathcal W+2\kappa^K ,
+\end{align*}
+because $|w(x)w(y)|\le\ell^Ca\bigl(\frac{p(x)p(y)}{\rho(x)\rho(y)}\bigr)^{1/2}$ and $\int_{|x-y|\le\iota}\frac{dy}{\rho(y)|x-y|}\le C\ell^2$, as $\rho(y)\ge c\min\{1,|y_1|+\kappa\}$. (4) By Cauchy--Schwarz, Lemma~\ref{l:A2} and Lemma~\ref{l:pw}, $\ell^C\int\omega\rho|w||v_2[w]|\le\ell^C\int\omega\rho w^2+\ell^C\kappa^{K/2}a\le\ell^Ca\mathcal W+\kappa^{K/2}$. Altogether, if $Nc_2\ge K$,
+\[
+\mathcal W'\le3\,\mathcal W+\kappa^{K/3}.
+\]
+At $t=0$ we have $B=\eta_0$ and $|w|\le\kappa^{9K}$ on $\mathcal D_{3/2}$ by \eqref{datum}, so $\mathcal W(0)\le\kappa^{8K}$. As $T\le C_0\ell$, $\mathcal W(T)\le\kappa^{K/4-3C_0}$. We fix $K\ge40+12C_0$, and then $N\ge K/c_2$ and $k_0=2N+4$.
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{t:main}} If \eqref{hyp} fails, there is nothing to prove. Otherwise all estimates above hold. Let $x_2^*$ be the point with $h(x_2^*,T)=\kappa^{1-\eps}$, $|x_2^*|\le\ell^2$ (Section~\ref{s:4}). By the last statement of Lemma~\ref{l:flow} there is $x_1^*\in(0,C\kappa^{1-\eps}]$ with $\Xi(x^*,T)=r$, $x^*=(x_1^*,x_2^*)$. Then $B^{(0)}(x^*,T)=\eta_0(r)=\frac a2$ and $B(x^*,T)\ge\frac a4$ by Proposition~\ref{p:front}. The point $x^*$ and its $\iota$-neighbourhood lie in $\mathcal D_{1/2}$, where $\omega=1$. Suppose that $|w(x^*,T)|\ge\frac a8$. Since $|\nabla w|\le2\kappa^{-1}$, $|w|\ge\frac a{16}$ on the disc of radius $\kappa^2$ about $x^*$, and by Lemma~\ref{l:pw} $p\ge\ell^{-C}\rho w^2/a\ge\kappa^2$ there. So $\mathcal W(T)\ge c\kappa^6$, which contradicts Proposition~\ref{p:W}. Hence $\Theta(x^*,T)\ge\frac a8$. As $\Theta(0,x_2^*,T)=0$, we get
+\[
+\|\nabla\Theta(T)\|_\infty\ge\frac a{8x_1^*}\ge c\,\kappa^{\eps-1+\eps}\ge\kappa^{-1+3\eps}.\qquad\qed
+\]
+
+\section{The torus and the plane}\label{s:6}
+\begin{proof}[Proof of Theorem \textup{\ref{t:G}}]
+Let $\alpha<1$, and choose $\eps\in(0,\frac1{100}]$ with $4\eps\le1-\alpha$. Let $M\ge1/\kappa_0(\eps)$ and $\kappa=1/M$, and let $\Theta$ be the solution of Theorem~\ref{t:main}. Since $D_2/D$ is an integer, $\Theta$ has the period $2D_2$ in both variables. With $\nu=D_2/\pi$ the function
+\[
+\theta(x,t)=\kappa^{-1}\Theta(\nu x,\nu\kappa^{-1}t)
+\]
+is $2\pi$-periodic in both variables. It solves \eqref{eq:sqg}, because $\Lambda$ and $\nabla$ are homogeneous of degree $1$ and $\Theta\mapsto u$ is homogeneous of degree $0$. We have $\|\theta_0\|_\infty\le M$, and
+\[
+\sup_{t\ge0}\frac{\|\nabla\theta(t)\|_\infty}{\|\nabla\theta_0\|_\infty}\ge\frac{\kappa^{-1+3\eps}}{C\ell}\ge\kappa^{-1+4\eps}\ge M^\alpha
+\]
+if $M$ is large. This is the inequality for $G_\T$. The function $\theta_0$ is odd in $x_1$, so it has mean zero, and it is not $0$. For such data the quotient on the left side is at most $G_\R(M)$ by \cite[Theorem~3]{L1}. This is the inequality for $G_\R$.
+\end{proof}
+
+\begin{remark}\label{r:one}
+The exponent $1$ is the limit for a strain of the size of the initial gradient. Suppose that $\|\nabla u(t)\|_\infty\le S$ for $0\le t\le t_0$. At a point where $|\nabla\theta(t)|$ is maximal the nonlinear maximum principle of Constantin and Vicol \cite{CV} bounds the contribution of the dissipation to $\partial_t|\nabla\theta|^2$ from above by $-c|\nabla\theta|^3/M$, and the transport contributes at most $2S|\nabla\theta|^2$. So $\|\nabla\theta(t)\|_\infty\le\max\{\|\nabla\theta_0\|_\infty,CMS\}$ for $t\le t_0$. To obtain an exponent larger than $1$ one needs solutions for which $\|\nabla u\|_\infty$ becomes larger than $\|\nabla\theta_0\|_\infty$ by a power of $M$ and remains so large for a sufficiently long time. In the proof above the strain at the hyperbolic point is that of the steady flow, and the front is transported passively up to small errors.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{HMRW}
+\bibitem[AAC]{AAC} G.~Alberti, L.~Ambrosio, and X.~Cabr\'e, \emph{On a long-standing conjecture of E.~De Giorgi: symmetry in 3D for general nonlinearities and a local minimality property}, Acta Appl. Math. \textbf{65} (2001), no.~1--3, 9--33.
+\bibitem[CEF1]{CEF1} X.~Cabr\'e, I.~U.~Erneta, and J.~C.~Felipe-Navarro, \emph{A Weierstrass extremal field theory for the fractional Laplacian}, Adv. Calc. Var. \textbf{17} (2024), no.~4, 1067--1093; arXiv:2211.16536.
+\bibitem[CEF2]{CEF2} X.~Cabr\'e, I.~U.~Erneta, and J.~C.~Felipe-Navarro, \emph{Null-Lagrangians and calibrations for general nonlocal functionals and an application to the viscosity theory}, preprint, arXiv:2312.11636 (2023).
+\bibitem[CZ]{CZ} X.~Chen and Z.~Zhang, \emph{Double exponential growth for the Euler equation on the whole plane}, preprint, arXiv:2611.11705 (2026).
+\bibitem[CMT]{CMT} P.~Constantin, A.~J.~Majda, and E.~Tabak, \emph{Formation of strong fronts in the 2-D quasigeostrophic thermal active scalar}, Nonlinearity \textbf{7} (1994), 1495--1533.
+\bibitem[CV]{CV} P.~Constantin and V.~Vicol, \emph{Nonlinear maximum principles for dissipative linear nonlocal operators and applications}, Geom. Funct. Anal. \textbf{22} (2012), 1289--1321.
+\bibitem[DKSV]{DKSV} M.~Dabkowski, A.~Kiselev, L.~Silvestre, and V.~Vicol, \emph{Global well-posedness of slightly supercritical active scalar equations}, Anal. PDE \textbf{7} (2014), 43--72.
+\bibitem[De]{De} S.~A.~Denisov, \emph{Infinite superlinear growth of the gradient for the two-dimensional Euler equation}, Discrete Contin. Dyn. Syst. \textbf{23} (2009), 755--764.
+\bibitem[Dr]{Dr} D.~G.~Dritschel, \emph{Nonlinear stability bounds for inviscid, two-dimensional, parallel or circular flows with monotonic vorticity, and the analogous three-dimensional quasi-geostrophic flows}, J. Fluid Mech. \textbf{191} (1988), 575--581.
+\bibitem[GL]{GL} D.~Guo and X.~Luo, \emph{Norm inflation for the critical SQG equation}, Int. Math. Res. Not. IMRN (2026), no.~11, rnag108; arXiv:2512.08816.
+\bibitem[HK]{HK} S.~He and A.~Kiselev, \emph{Small-scale creation for solutions of the SQG equation}, Duke Math. J. \textbf{170} (2021), 1027--1041.
+\bibitem[HMRW]{HMRW} D.~D.~Holm, J.~E.~Marsden, T.~Ratiu, and A.~Weinstein, \emph{Nonlinear stability of fluid and plasma equilibria}, Phys. Rep. \textbf{123} (1985), 1--116.
+\bibitem[KM]{KM} P.~D.~Killworth and M.~E.~McIntyre, \emph{Do Rossby-wave critical layers absorb, reflect, or over-reflect?}, J. Fluid Mech. \textbf{161} (1985), 449--492.
+\bibitem[KN]{KN} A.~Kiselev and F.~Nazarov, \emph{A simple energy pump for the surface quasi-geostrophic equation}, in: Nonlinear Partial Differential Equations, Abel Symp. \textbf{7}, Springer, 2012, 175--179.
+\bibitem[KNV]{KNV} A.~Kiselev, F.~Nazarov, and A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent. Math. \textbf{167} (2007), 445--453.
+\bibitem[L1]{L1} Curated by Paata Ivanisvili, \emph{Lower bounds for gradient growth in the critical surface quasi-geostrophic equation}, preprint, version~3, 2026.
+\bibitem[McS]{McS} M.~E.~McIntyre and T.~G.~Shepherd, \emph{An exact local conservation theorem for finite-amplitude disturbances to non-parallel shear flows, with remarks on Hamiltonian structure and on Arnol'd's stability theorems}, J. Fluid Mech. \textbf{181} (1987), 527--565.
+\bibitem[MX]{MX} C.~Miao and L.~Xue, \emph{Global well-posedness for a modified critical dissipative quasi-geostrophic equation}, J. Differential Equations \textbf{252} (2012), 792--818.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N165, target sqg-gradient-growth-7, constructor A. 30 December 2026, 00:53 PT.
+READY FOR THE CHECKS.
+Claims: for every alpha < 1 there are c, M_0 > 0 with G_T(M) >= c M^alpha and G_R(M) >= c M^alpha for M >= M_0 (critical SQG, growth of the gradient; before: alpha < 2/3). Form that is proved: for eps in (0,1/100] and small kappa a datum on a torus, odd in x_1, |Theta_0| <= 1, |grad Theta_0| <= C log(1/kappa), whose solution with viscosity kappa has a gradient >= kappa^{-1+3 eps} before the time C log(1/kappa).
+Proof: proof_A.tex (14 pages). Read completely once by the constructor after writing (Sections 2-4 twice); checked by nobody else.
+md5: proof_A.tex c21b921b956a8ccd98573608d59ad23e, constructor_A.md 88b5031e5354cd6825bf77705ea70603, blind_statements_A.md 1704c44cae7791920fafa64fda0fc8f1
