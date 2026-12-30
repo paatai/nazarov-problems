@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+d=3 eta=0.72 eps=0.51: beta_d >= [0.525731072872 +/- 4.01e-13] > 0.525  True
+d=4 eta=0.82 eps=0.32: beta_d >= [0.642151135535 +/- 2.40e-14] > 0.642  True
+d=5 eta=0.87 eps=0.23: beta_d >= [0.715709124172 +/- 1.93e-13] > 0.715  True
+d=6 eta=0.90 eps=0.19: beta_d >= [0.765170645327 +/- 1.34e-13] > 0.765  True
+ALL TRUE

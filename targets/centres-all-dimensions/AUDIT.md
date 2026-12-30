@@ -24,7 +24,7 @@ With Theorem A of `../centres-table-complete/HIGHER_1.md` (d = 3) Theorems 1 and
 | `audit_hostile.md` | 233484b1dcbd671fc6ab7de2017cd6b1 | hostile audit of Theorems 1 to 4 and, in Part 4, of `../centres-table-complete/HIGHER_1.md`, Theorem A; final 30 December, 02:57 PT; programs in `code_audit/` |
 | `thm34_blind_reconstruction.md` | ee887a8c64e131248bac6f3e3de39838 | blind reconstruction of Theorems 3 and 4, level 1 (from the statements only), final 30 December, 02:47 PT: all parts PROVED; program with output in `code_thm34_blind/` |
 | `thm34_blind_statements.md` | 7a23d141c89e19604b550fbc4227886e | the input of this blind reader |
-| `../centres-table-complete/higher_blind_reconstruction.md` | f0393b69f88ae39aa78dd4d683335d8a | blind reconstruction of Theorems 1 and 2 and of Theorem 3(b), by another reader |
+| `../centres-table-complete/higher_blind_reconstruction.md` | 5fee10f373414902258be315abaf843a | blind reconstruction of Theorems 1 and 2 and of Theorem 3(b), by another reader |
 | `HIGHER_1_repair.md` | f95e4c857a8c9d1119267cc635c21942 | passages of `HIGHER_1.md` (version 3) that change because d = 4, 5 are settled, and a second program for d = 3 |
 | `code/` | | programs of the author with outputs; for Theorem 2: `thm2_region1.cpp`, `thm2_region2.cpp`, `nu_table.py`; for Theorem 3: `thm3_check.py`; second program for d = 3: `cert_N121_d3_sb_iv_log.cpp`, `check_N121_d3_sb_boxes.cpp`. The lists of boxes (about 2.3 million) are not kept; the programs make them again in about one minute |
 
@@ -34,7 +34,11 @@ The file `code/cert_N121_d3_sb_iv.cpp` of the author's folder was not copied: it
 
 None that concerns a proof. *Theorem 3:* (1) credit: Durocher proved in dimension three only the lower bound 𝓔₃ and conjectured equality (thesis, Theorem 4.22 and Conjecture 4.23; read by the integrator in the full text); Lemma 3.1 proves the conjecture. (2) In the check of (3.3) a sentence on cells with a negative bracket is missing; the printed table is right. (3) Reference for Steinhagen's theorem. *Theorem 4:* (4) in (d) the error of the area of ∂K_ε is O(ε), not O(ε²); the conclusion does not change; (5) improvement of the auditor in (b): |s−o| ≤ 𝓔̂_d R with 𝓔̂_d = max over 0 ≤ α ≤ π/2 of 𝓔′_d(α), 𝓔̂_3 = (3+√5)/8, in place of σ_d. The blind reader of Theorem 4 improved the constant 0.91 in (b), too: the contact points and McMullen's bound for |s−x| give R²+|s−o|² < (w̄/(2γ_d))², hence |s−o| < w̄/(2√2γ_d). (6) the bound for b, o relative to the mean width should be stated in (c). All of this is carried out in the paper; the two improvements are also on the sheet (Theorem H(a)); the integrator derived both again. The sheet has the credit; the paper has (1) and (3) (it proves Theorem 3(b) in the shorter way of the blind reconstruction, where (2) is not needed). *Theorems 1 and 2,* cosmetic: credit of Lemma 1.1 (it is the case of a lowest point in Theorem 5(a) of the paper `centres-of-convex-bodies`; Sz.-Nagy 1949 for d = 2, 3; Minkowski and Radon for the centroid); a word on the signs of κ′ and c_*; closed forms of the constants for d = 4; the value f ≥ 0.9597. All of them are carried out in the paper `centres-higher-dimensions`. While writing that paper the integrator corrected some last digits in the case d = 5: ϱ̄ ≤ 0.640718 (not 0.640717), slope 0.565885 (not 0.565884), and the limit of Case 2 is 0.288146; every printed inequality was checked again. The first inequality of Theorem 4(c) is also in the paper `centres-of-convex-bodies`, Section 10, and Theorem 4(d) for s, g is Remark 9.4 there.
 
-## What is not claimed
+## Later result
+
+Section 5 of `constructor_A.md` (Theorem 5: s and i relative to R and to the diameter for every d ≥ 8) has passed both checks on 30 December 2026; the records are in `../centres-steiner-incentre-all-dimensions/AUDIT.md`. With it the entries s, i are complete for every d ≥ 3.
+
+## What is not claimed (in Theorems 1 to 4)
 
 The sharp constants for the entries marked "open" in Table 2 of the sheet; in particular s, i for d ≥ 8, b, o relative to the mean width for 3 ≤ d ≤ 11, and s, o.
 

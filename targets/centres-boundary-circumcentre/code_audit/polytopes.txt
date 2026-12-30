@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+antipodal contact points at the height 0, N = 100: 0.52577
+antipodal contact points at the height 0, N = 200: 0.52648
+antipodal contact points at the height 0, N = 400: 0.52659
+antipodal contact points at the height 0, N = 800: 0.52442

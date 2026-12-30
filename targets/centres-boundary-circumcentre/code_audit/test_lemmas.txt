@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(1) 4000 random polytopes: min of (right-left)/E f in (2.1): 0.0286; min of 2+E<x,nu>-3 beta: 1.0020; min of (1-beta^2)^(1/2)-E<x,nu>: 0.3799  (all have to be >= 0)
+(2) eps = 0.1: |b - centroid of the plate| = 0.00719; needle: b_x = 0.58155, int x f/int f = 0.57059
+(2) eps = 0.01: |b - centroid of the plate| = 0.00011; needle: b_x = 0.57179, int x f/int f = 0.57059
+(2) eps = 0.001: |b - centroid of the plate| = 0.00000; needle: b_x = 0.57071, int x f/int f = 0.57059

@@ -24,7 +24,7 @@ On the sheet these are Theorem B(f) and Theorem E(c).
 
 | Claim | Statement | Hostile audit 3 | Blind reconstruction |
 |---|---|---|---|
-| `HIGHER_1.md` (version 3), Theorem A | d = 3: \|s(K)−c(∂K)\| < w̄(K)/3, sharp (computer-assisted) | VALID (first version: VALID WITH FIXES; both fixes are in version 3, addendum H) | PROVED (level 1, final 30 December, 03:21 PT; another method; the last step is a covering in three parameters with interval arithmetic, `code_higher_blind/s1_cover.cpp`; the integrator ran it again completely: 14389 boxes, no failure) |
+| `HIGHER_1.md` (version 3), Theorem A | d = 3: \|s(K)−c(∂K)\| < w̄(K)/3, sharp (computer-assisted) | VALID (first version: VALID WITH FIXES; both fixes are in version 3, addendum H) | PROVED (level 1, final 30 December, 03:21 PT; another method; the last step is a covering in three parameters with interval arithmetic, `code_higher_blind/s1_cover.cpp`; the integrator ran it again completely: 14389 boxes, no failure; on 30 December, 03:44 PT, the blind reader added his own complete run with outward rounding, 15 minutes, with the same number of boxes) |
 | `HIGHER_1.md`, Theorem B | d ≥ 6: \|s(K)−c(∂K)\| < ((d−2)/(2dγ_d)) w̄(K), sharp | VALID | PROVED (level 1) |
 | `HIGHER_2.md`, Theorem A | d = 3: \|c(K)−o\| < w̄(K)/2, sharp (computer-assisted) | VALID; all program statements proved again with own programs | PROVED, with another finite covering; it uses \|c(K)−o\| < c₃R from the paper `centres-of-convex-bodies` |
 | `HIGHER_2.md`, Theorem B | d ≥ 12: \|c(∂K)−o\| < ((d−2)/(2dγ_d)) w̄(K), sharp | VALID | PROVED (level 1) |
@@ -41,7 +41,7 @@ Theorem A of `HIGHER_1.md`, version 3, was audited a second time (`../centres-al
 | `audit_hostile_2.md` | 34c850f5e1e98e723f8d756c3c78f92a | hostile audit 2, final 23:08 PT; programs in `code_audit_2/` |
 | `case1_comparison.md` | 3077df63c70f0ddad6bdcf9d31a07478 | comparison of the two proofs of case 1 (23:10 PT) |
 | `audit_hostile_3.md` | b4495000ab682b815d629e8156575cee | hostile audit 3, final 30 December (addendum H: 01:58 PT); programs in `code_audit_3/` |
-| `higher_blind_reconstruction.md` | f0393b69f88ae39aa78dd4d683335d8a | blind reconstruction for d ≥ 3; programs in `code_higher_blind/`; all statements proved |
+| `higher_blind_reconstruction.md` | 5fee10f373414902258be315abaf843a | blind reconstruction for d ≥ 3; programs in `code_higher_blind/`; all statements proved |
 | `../centres-planar-mean-width/constructor_1.md` | fb2f5e1ab9b1ee76a2faf735e8b90691 | second proof of case 1 (22:28 PT) |
 | `errata.md` | 352afa01bdb1cbd0cea7ce8b6b45e805 | two remarks of the authors (no effect on proofs) |
 | `code/` | | programs of the authors |

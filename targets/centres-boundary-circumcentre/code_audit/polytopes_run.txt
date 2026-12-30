@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+antipodal pair, N = 400, 6000 steps, seed 1: 0.52677
+antipodal pair, N = 400, 6000 steps, seed 2: 0.52674
+antipodal pair, N = 700, 9000 steps, seed 3: 0.52501
+best value 0.52677; facets with n_v < -0.05 carry 0.583 of the area; area share of those with a vertex below the level of b that is no contact point: 0.0000
+vertices: 402, on the sphere (|x| > 1-1e-6): 402; lowest height of the free vertices on the sphere: 0.610
+other contact sets, 150 free points, 1200 steps
+   antipodal, height 0 (reference): 0.5262
+   antipodal, tilt 0.1: 0.5250
+   regular triangle: 0.4201
+   triangle 0, pi-0.1, pi+0.1: 0.5045
+   square: 0.3815
+   pair at -0.05 and the top: 0.5032
+   random triples and quadruples (40): best five: [(np.float64(0.5075), 3, [-0.23, 0.18, 0.31]), (np.float64(0.4819), 3, [-0.17, -0.01, 0.75]), (np.float64(0.4703), 3, [-0.23, -0.05, 0.17]), (np.float64(0.4364), 3, [-0.36, 0.2, 0.36]), (np.float64(0.4263), 3, [-0.05, -0.03, 0.05])]

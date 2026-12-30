@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+d = 3, contact circle at the height 0.0: max <b,v> over bodies of revolution about v: 0.33090; heights of the other points on the sphere: 0.500 to 1.000
+d = 3, contact circle at the height -0.05: max <b,v> over bodies of revolution about v: 0.30378; heights of the other points on the sphere: 0.471 to 1.000
+d = 3, contact circle at the height -0.1: max <b,v> over bodies of revolution about v: 0.27752; heights of the other points on the sphere: 0.441 to 1.000
+d = 3, contact circle at the height -0.2: max <b,v> over bodies of revolution about v: 0.22813; heights of the other points on the sphere: 0.380 to 1.000
+d = 3, contact circle at the height -0.4: max <b,v> over bodies of revolution about v: 0.13993; heights of the other points on the sphere: 0.372 to 1.000
+d = 4, contact circle at the height 0.0: max <b,v> over bodies of revolution about v: 0.29496; heights of the other points on the sphere: 0.500 to 1.000
+d = 4, contact circle at the height -0.05: max <b,v> over bodies of revolution about v: 0.26769; heights of the other points on the sphere: 0.471 to 1.000
+d = 4, contact circle at the height -0.1: max <b,v> over bodies of revolution about v: 0.24155; heights of the other points on the sphere: 0.441 to 1.000
+d = 4, contact circle at the height -0.2: max <b,v> over bodies of revolution about v: 0.19335; heights of the other points on the sphere: 0.380 to 1.000
+d = 4, contact circle at the height -0.4: max <b,v> over bodies of revolution about v: 0.11501; heights of the other points on the sphere: 0.403 to 1.000
+d = 3: exact family circle + cap: half ball 0.33333, maximum 0.33353 at h = 0.301
+d = 4: exact family circle + cap: half ball 0.29796, maximum 0.29842 at h = 0.321
+d = 5: exact family circle + cap: half ball 0.27273, maximum 0.27344 at h = 0.322
+d = 3, polygonal profile with 40 nodes: 0.32813
+d = 3, polygonal profile with 80 nodes: 0.33087
+d = 3, polygonal profile with 160 nodes: 0.33206
