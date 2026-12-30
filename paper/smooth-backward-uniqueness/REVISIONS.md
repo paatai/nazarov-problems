@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions after paper audits 1 and 2: `paper/smooth-backward-uniqueness/main.tex`
 
 Both audits returned PASS WITH MINOR REVISIONS:
@@ -448,3 +450,5 @@ The question of [NZ, Section 5] under (1.2) (the "Question") and Problem 6.3 hav
 - l. 977 (Section 8, "General smooth nonlinearities"): "was open when this paper was written", followed by a dated note with the result (no proof; "will be given elsewhere"). The last sentence ("a positive answer to Problem 6.3 would settle it") was deleted.
 - l. 979 (Section 8, "Intermediate regularity"): "it was open when this paper was written. By the note above the answer is yes, even for G in C^∞"; the remark that the results of the paper do not apply was deleted.
 No statement, proof, number or reference of the paper changed. `main.tex` md5 3c066f1e366bc5576f590c1e267fcac8; `main.pdf` 26 pages, md5 e0938c7a43c33aebd9bbc01a5b77fbb8; four runs, clean log.
+
+**30 December 2026, 15:17 PT: one reference.** Section 8, note of 21 December 2026. Old: `The proofs will be given elsewhere (problem N181 of this collection).` New: `The proof is in the companion paper \emph{Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations} (2026), Theorem~1.1 \cite{Iv2}; the statement on Problem~\ref{prob:ML} follows by Proposition~\ref{prop:ML}(i).` Checked there: Theorem 1.1 with M_l = (l!)^s, s > 1, is the statement of the note (same operator, bound, solutions and extinction time). The negative answer to Problem 6.3 follows from it by Proposition 6.4(i), as the new sentence says. New reference [11]; the old references [11] to [27] are now [12] to [28]. No other change. `main.tex` md5 `480abfcabcdc55536c95e81af113d760` (before: `4f55b7e20bec36239d92087c3ebafb71`), `main.pdf` md5 `445b14c61896eb36e5b11317da1b0801` (changes with every build), 27 pages (before: 26; the old last page was full).

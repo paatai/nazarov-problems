@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions after paper audits #1 and #2
 
 Both audits returned PASS WITH MINOR REVISIONS. Every required change from both reports is applied below. Labels A1 and A2 refer to `AUDIT_paper_1.md` and `AUDIT_paper_2.md`; numbers are those of the compiled PDF.
@@ -248,3 +250,5 @@ The question of [NZ, Section 5] for smooth nonlinearities under (1.2) has been a
 - l. 859 (Section 7.3, "The smooth case"): "To our knowledge, the question remains open in general" → "was open when this paper was written", followed by a dated note with the result (no proof; "will be given elsewhere"); at the end of the paragraph the answer (negative) to the linear question.
 - l. 861 (Section 7.3, "Intermediate regularity"): the answer (yes, even for G in C^∞); the remarks that follow concern the constructions of the paper.
 No statement, proof, number or reference of the paper changed. `main.tex` md5 b820b3207a46093390661d99afdd5633; `main.pdf` 21 pages, md5 078215fd57b7425607800d26d4ff2d9e; four runs, clean log.
+
+**30 December 2026, 15:17 PT: one reference.** Section 7.3, note of 21 December 2026. Old: `The proof will be given elsewhere (problem N181 of this collection).` New: `The proof is in the companion paper \emph{Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations} (2026), Theorem~1.1 \cite{Iv}.` Checked there: Theorem 1.1 with M_l = (l!)^s, s > 1, is the statement of the note (same operator, bound, solutions and extinction time). New reference [11]; the old references [11] to [23] are now [12] to [24]. No other change. `main.tex` md5 `306456cd42c7018928e95b93d71ebb6c` (before: `fe88d0463ac9db22498097f7c37aa6fc`), `main.pdf` md5 `fd246e9efd74e869bb355cc8f1c8993b` (changes with every build), 21 pages as before.

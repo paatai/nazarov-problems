@@ -1,3 +1,7 @@
+Curated by Paata Ivanisvili
+
+**30 December 2026, 15:17 PT: one reference; the paper stays FINAL.** Section 8, note of 21 December 2026: in place of "will be given elsewhere" the note now names the companion paper `smooth-backward-nonuniqueness` (final), Theorem 1.1. Checked there: Theorem 1.1 with M_l = (l!)^s, s > 1, is the statement of the note (same operator, bound, solutions and extinction time). The negative answer to Problem 6.3 follows from it by Proposition 6.4(i), as the new sentence says. New reference [11]; the old references [11] to [27] are now [12] to [28]. No theorem, proof or number of a statement changed. `main.tex` md5 `480abfcabcdc55536c95e81af113d760` (before: `4f55b7e20bec36239d92087c3ebafb71`), `main.pdf` md5 `445b14c61896eb36e5b11317da1b0801` (changes with every build), 27 pages (before: 26; the old last page was full).
+
 # Status — paper/smooth-backward-uniqueness
 
 `main.tex` and `main.pdf` are now **version 2** (26 pp.); see the part "Version 2" at the end of this file. Everything before that
