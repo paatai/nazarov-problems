@@ -1,0 +1,115 @@
+Curated by Paata Ivanisvili
+
+Outputs of the small tests of the hostile audit of route B (N233), 29 December 2026
+
+== constants_check.py
+(beta)  (sum 2^{-j/2})^2 <= 12 : 11.6568542494923801952067548968
+(gamma1) sqrt2*2*2*sum_{i>J}2^{-i/2} * 2^{J/2} <= 14 : 13.6568542494923801952067548968
+(gamma2) sqrt2*sum_{i>=1}2^{-i/2} <= 4 : 3.41421356237309504880168872421
+(gamma2) sum_k 2^{-k/2}((k+1)^{1/2}+4) <= 20 : 19.5188322603680752466252629507
+(H.3) sum_{i>j} 2^{-(i-j)/2} * 2 <= C*3? (2.414*||gamma||*||Gamma||<=2.414*2): 2.41421356237309504880168872421
+D constants 0.5 0.6 {'J': 26, 'd1': '0.00058962', 'C3': '5.5227e+9', 'theta': '4.8285e-10', 'rho': '5.9366e-29', 'eps': '1.3118e-31', 'C2': '5.5227e+9', 'C4': '6.7378e+30', 'C': '6.8995e+33', 'all_ok': True}
+D constants 0.1 0.9 {'J': 33, 'd1': '9.3284e-5', 'C3': '8.8257e+11', 'theta': '3.0215e-12', 'rho': '5.8185e-35', 'eps': '3.2143e-38', 'C2': '8.8257e+11', 'C4': '2.7499e+37', 'C': '7.0397e+41', 'all_ok': True}
+D constants 0.01 0.3 {'J': 37, 'd1': '8.3333e-6', 'C3': '1.5799e+13', 'theta': '1.6879e-13', 'rho': '1.4491e-39', 'eps': '5.6035e-42', 'C2': '1.5799e+13', 'C4': '1.5774e+41', 'C': '4.0381e+47', 'all_ok': True}
+Lemma 8: 6*(1+1+2)+4 = 28  eta_A/4 = 28 eps_2 with eps_2=eta_A/112
+(1+sqrt2*tau)^2 <= 2 at tau=1/4: 1.8321067811865475244008443621
+Case I: 3*(2+15/112) <= 7: 6.40178571428571428571428571429
+Case II: 3(2+1/112) <= 9: 6.02678571428571428571428571429
+(F.9): (6tau^2+2*sqrt(30)*tau)/tau <= 18: 12.454451150103322269139395656
+t_v check: (1+T1)exp(-T1)<= c2/8
+Section H constants ok
+exponents q, q1, r ok;  8/39 = 0.205128205128205128205128205128
+
+== lemma_tests.py
+T1 (A.2): max (empirical-3sd)/bound = 0.05
+T2 Lemma 1 packing: min (number found)/(#D/(v^2N)) = 3.429
+T3 kernel [1] 0.5 L,#H,min hatK on Q (>=1-kappa): (1, 2, 0.5)
+T3 kernel [1] 0.2 L,#H,min hatK on Q (>=1-kappa): (4, 5, 0.8)
+T3 kernel [1, -1] 0.5 L,#H,min hatK on Q (>=1-kappa): (2, 5, 0.8)
+T3 kernel [1, -1] 0.2 L,#H,min hatK on Q (>=1-kappa): (5, 11, 0.9090909090909091)
+T3 kernel [1, -1, 7, -7] 0.5 L,#H,min hatK on Q (>=1-kappa): (3, 49, 0.8571428571428571)
+T3 kernel [1, -1, 7, -7] 0.2 L,#H,min hatK on Q (>=1-kappa): (5, 81, 0.9135802469135802)
+T3 kernel [3, -3, 5, -5, 11, -11] 0.5 L,#H,min hatK on Q (>=1-kappa): (3, 107, 0.897196261682243)
+T3 kernel [3, -3, 5, -5, 11, -11] 0.2 L,#H,min hatK on Q (>=1-kappa): (6, 221, 0.9502262443438914)
+
+== lemma_tests2.py
+T4 Lemma 9 kind 0 M 1 #A° 50 theta 0.3  E int|..|^2 /(21/(theta M)) = 0.013
+T4 Lemma 9 kind 0 M 4 #A° 200 theta 0.1  E int|..|^2 /(21/(theta M)) = 0.006
+T4 Lemma 9 kind 0 M 16 #A° 300 theta 0.2  E int|..|^2 /(21/(theta M)) = 0.01
+T4 Lemma 9 kind 0 M 64 #A° 400 theta 0.5  E int|..|^2 /(21/(theta M)) = 0.019
+T4 Lemma 9 kind 0 M 30 #A° 400 theta 0.05  E int|..|^2 /(21/(theta M)) = 0.006
+T4 Lemma 9 kind 1 M 1 #A° 50 theta 0.3  E int|..|^2 /(21/(theta M)) = 0.017
+T4 Lemma 9 kind 1 M 4 #A° 200 theta 0.1  E int|..|^2 /(21/(theta M)) = 0.009
+T4 Lemma 9 kind 1 M 16 #A° 300 theta 0.2  E int|..|^2 /(21/(theta M)) = 0.015
+T4 Lemma 9 kind 1 M 64 #A° 400 theta 0.5  E int|..|^2 /(21/(theta M)) = 0.021
+T4 Lemma 9 kind 1 M 30 #A° 400 theta 0.05  E int|..|^2 /(21/(theta M)) = 0.019
+T4 Lemma 9 kind 2 M 1 #A° 50 theta 0.3  E int|..|^2 /(21/(theta M)) = 0.013
+T4 Lemma 9 kind 2 M 4 #A° 200 theta 0.1  E int|..|^2 /(21/(theta M)) = 0.005
+T4 Lemma 9 kind 2 M 16 #A° 300 theta 0.2  E int|..|^2 /(21/(theta M)) = 0.011
+T4 Lemma 9 kind 2 M 64 #A° 400 theta 0.5  E int|..|^2 /(21/(theta M)) = 0.019
+T4 Lemma 9 kind 2 M 30 #A° 400 theta 0.05  E int|..|^2 /(21/(theta M)) = 0.006
+T4 Lemma 9 kind 3 M 1 #A° 50 theta 0.3  E int|..|^2 /(21/(theta M)) = 0.012
+T4 Lemma 9 kind 3 M 4 #A° 200 theta 0.1  E int|..|^2 /(21/(theta M)) = 0.006
+T4 Lemma 9 kind 3 M 16 #A° 300 theta 0.2  E int|..|^2 /(21/(theta M)) = 0.012
+T4 Lemma 9 kind 3 M 64 #A° 400 theta 0.5  E int|..|^2 /(21/(theta M)) = 0.02
+T4 Lemma 9 kind 3 M 30 #A° 400 theta 0.05  E int|..|^2 /(21/(theta M)) = 0.007
+T5 max ratio first terms / bound, second terms / bound: {'g1': np.float64(0.20347772088517718), 'g2': np.float64(0.09774651444812327)}
+
+== lemma11_test.py
+Dirichlet 100000 0.5 {'iota': np.float64(0.9), 'T': 4551, 'I': np.float64(0.907), 'EX': np.float64(0.958), 'need': np.float64(0.225), 'Epsi2': np.float64(0.958)}
+half interval+half random 100000 0.5 {'iota': np.float64(0.46), 'T': 8904, 'I': np.float64(0.467), 'EX': np.float64(0.502), 'need': np.float64(0.115), 'Epsi2': np.float64(0.502)}
+noisy Dirichlet 100000 0.5 {'iota': np.float64(0.32), 'T': 12800, 'I': np.float64(0.325), 'EX': np.float64(0.365), 'need': np.float64(0.08), 'Epsi2': np.float64(0.365)}
+Dirichlet 100000 0.2 {'iota': np.float64(0.79), 'T': 32405, 'I': np.float64(0.794), 'EX': np.float64(0.892), 'need': np.float64(0.198), 'Epsi2': np.float64(0.893)}
+half interval+half random 100000 0.2 None
+noisy Dirichlet 100000 0.2 None
+Dirichlet 250000 0.5 {'iota': np.float64(0.94), 'T': 4357, 'I': np.float64(0.948), 'EX': np.float64(0.971), 'need': np.float64(0.235), 'Epsi2': np.float64(0.972)}
+half interval+half random 250000 0.5 {'iota': np.float64(0.6), 'T': 6827, 'I': np.float64(0.605), 'EX': np.float64(0.628), 'need': np.float64(0.15), 'Epsi2': np.float64(0.628)}
+noisy Dirichlet 250000 0.5 {'iota': np.float64(0.37), 'T': 11070, 'I': np.float64(0.371), 'EX': np.float64(0.383), 'need': np.float64(0.092), 'Epsi2': np.float64(0.383)}
+Dirichlet 250000 0.2 {'iota': np.float64(0.9), 'T': 28444, 'I': np.float64(0.901), 'EX': np.float64(0.924), 'need': np.float64(0.225), 'Epsi2': np.float64(0.924)}
+half interval+half random 250000 0.2 {'iota': np.float64(0.42), 'T': 60952, 'I': np.float64(0.425), 'EX': np.float64(0.58), 'need': np.float64(0.105), 'Epsi2': np.float64(0.58)}
+noisy Dirichlet 250000 0.2 None
+
+== adaptive_min.py (arguments: p m starts seed n-list)
+p=0.6 m=0.4 n=64 #A=12 starts=400 min ratio=1.250e-02 effective number of terms=4.0 time=0s
+p=0.6 m=0.4 n=128 #A=18 starts=400 min ratio=6.501e-03 effective number of terms=2.5 time=1s
+p=0.6 m=0.4 n=256 #A=27 starts=400 min ratio=2.570e-04 effective number of terms=3.1 time=2s
+p=0.6 m=0.4 n=512 #A=42 starts=400 min ratio=5.437e-03 effective number of terms=4.5 time=7s
+p=0.6 m=0.4 n=1024 #A=63 starts=400 min ratio=2.715e-04 effective number of terms=3.1 time=18s
+p=0.6 m=0.4 n=2048 #A=97 starts=400 min ratio=5.021e-04 effective number of terms=3.3 time=44s
+p=0.6 m=0.4 n=4096 #A=147 starts=400 min ratio=5.793e-03 effective number of terms=4.5 time=114s
+p=0.6 m=0.4 n=64 #A=12 starts=400 min ratio=2.092e-03 effective number of terms=3.2 time=0s
+p=0.6 m=0.4 n=128 #A=18 starts=400 min ratio=3.022e-03 effective number of terms=4.1 time=1s
+p=0.6 m=0.4 n=256 #A=27 starts=400 min ratio=6.171e-04 effective number of terms=2.8 time=2s
+p=0.6 m=0.4 n=512 #A=42 starts=400 min ratio=4.594e-03 effective number of terms=4.5 time=7s
+p=0.6 m=0.4 n=1024 #A=63 starts=400 min ratio=1.934e-03 effective number of terms=4.5 time=17s
+p=0.6 m=0.4 n=2048 #A=97 starts=400 min ratio=2.116e-03 effective number of terms=2.9 time=44s
+p=0.6 m=0.4 n=4096 #A=147 starts=400 min ratio=5.750e-03 effective number of terms=4.5 time=120s
+p=0.75 m=0.4 n=64 #A=22 starts=400 min ratio=5.432e-05 effective number of terms=3.1 time=1s
+p=0.75 m=0.4 n=128 #A=38 starts=400 min ratio=2.743e-05 effective number of terms=3.0 time=2s
+p=0.75 m=0.4 n=256 #A=64 starts=400 min ratio=8.556e-05 effective number of terms=4.2 time=7s
+p=0.75 m=0.4 n=512 #A=107 starts=400 min ratio=1.382e-04 effective number of terms=4.7 time=32s
+p=0.75 m=0.4 n=1024 #A=181 starts=400 min ratio=5.082e-05 effective number of terms=3.1 time=131s
+p=0.75 m=0.4 n=2048 #A=304 starts=400 min ratio=2.395e-05 effective number of terms=3.1 time=599s
+p=0.75 m=0.4 n=64 #A=22 starts=400 min ratio=7.568e-06 effective number of terms=3.2 time=1s
+p=0.75 m=0.4 n=128 #A=38 starts=400 min ratio=7.776e-05 effective number of terms=3.1 time=2s
+p=0.75 m=0.4 n=256 #A=64 starts=400 min ratio=2.336e-06 effective number of terms=3.2 time=7s
+p=0.75 m=0.4 n=512 #A=107 starts=400 min ratio=7.787e-06 effective number of terms=3.4 time=32s
+p=0.75 m=0.4 n=1024 #A=181 starts=400 min ratio=1.902e-05 effective number of terms=3.1 time=130s
+p=0.75 m=0.4 n=2048 #A=304 starts=400 min ratio=2.917e-05 effective number of terms=3.4 time=602s
+
+== dim_test.py (arguments: p m starts seed n-list)
+p=0.6 m=0.4 n=128 #A=18: M=1: 6.62e-04 (eff.terms 3)  M=2: 2.30e-02 (eff.terms 4)  M=4: 9.47e-02 (eff.terms 10)  M=8: 1.98e-01 (eff.terms 18)  time 1s
+p=0.6 m=0.4 n=256 #A=27: M=1: 2.18e-03 (eff.terms 3)  M=2: 3.14e-02 (eff.terms 5)  M=4: 7.17e-02 (eff.terms 12)  M=8: 1.44e-01 (eff.terms 19)  time 4s
+p=0.6 m=0.4 n=512 #A=42: M=1: 3.05e-04 (eff.terms 3)  M=2: 1.41e-02 (eff.terms 5)  M=4: 4.36e-02 (eff.terms 9)  M=8: 9.15e-02 (eff.terms 17)  M=16: 1.89e-01 (eff.terms 37)  time 15s
+p=0.6 m=0.4 n=1024 #A=63: M=1: 4.79e-03 (eff.terms 5)  M=2: 1.47e-02 (eff.terms 5)  M=4: 4.90e-02 (eff.terms 12)  M=8: 8.49e-02 (eff.terms 19)  M=16: 1.84e-01 (eff.terms 46)  time 36s
+p=0.6 m=0.4 n=2048 #A=97: M=1: 1.47e-03 (eff.terms 3)  M=2: 1.17e-02 (eff.terms 5)  M=4: 2.89e-02 (eff.terms 12)  M=8: 6.42e-02 (eff.terms 17)  M=16: 1.67e-01 (eff.terms 40)  time 92s
+p=0.75 m=0.4 n=128 #A=38: M=1: 3.17e-04 (eff.terms 4)  M=2: 1.02e-03 (eff.terms 6)  M=4: 5.51e-03 (eff.terms 10)  M=8: 4.60e-02 (eff.terms 25)  M=16: 1.33e-01 (eff.terms 35)  time 2s
+p=0.75 m=0.4 n=256 #A=64: M=1: 3.39e-05 (eff.terms 4)  M=2: 4.71e-05 (eff.terms 6)  M=4: 2.05e-03 (eff.terms 11)  M=8: 1.01e-02 (eff.terms 19)  M=16: 5.22e-02 (eff.terms 38)  time 9s
+p=0.75 m=0.4 n=512 #A=107: M=1: 5.44e-05 (eff.terms 4)  M=2: 1.46e-03 (eff.terms 6)  M=4: 2.78e-03 (eff.terms 11)  M=8: 7.88e-03 (eff.terms 24)  M=16: 2.54e-02 (eff.terms 44)  time 33s
+p=0.75 m=0.4 n=1024 #A=181: M=1: 1.98e-04 (eff.terms 3)  M=2: 2.45e-04 (eff.terms 6)  M=4: 1.21e-03 (eff.terms 11)  M=8: 7.08e-03 (eff.terms 21)  M=16: 3.17e-02 (eff.terms 45)  time 109s
+
+== flat_test.py (arguments: p m n number-of-D seed)
+p=0.6 m=0.4 n=2048 #A=97 worst over 40 dilations D: Lev=1: 2.183e-03  Lev=4: 7.660e-03  Lev=8: 4.112e-02  Lev=16: 6.674e-02  Lev=32: 1.684e-01  Lev=64: 2.579e-01  (19s)
+p=0.6 m=0.4 n=8192 #A=222 worst over 30 dilations D: Lev=1: 2.183e-03  Lev=4: 1.865e-02  Lev=8: 5.495e-02  Lev=16: 7.890e-02  Lev=32: 1.209e-01  Lev=64: 2.178e-01  (25s)
+p=0.75 m=0.4 n=1024 #A=181 worst over 25 dilations D: Lev=1: 1.691e-06  Lev=4: 6.135e-04  Lev=8: 1.420e-03  Lev=16: 5.084e-03  Lev=32: 2.055e-02  Lev=64: 4.876e-02  (23s)
+p=0.75 m=0.4 n=2048 #A=304 worst over 15 dilations D: Lev=1: 6.911e-06  Lev=4: 5.619e-04  Lev=8: 1.533e-03  Lev=16: 3.521e-03  Lev=32: 1.003e-02  Lev=64: 3.751e-02  (19s)

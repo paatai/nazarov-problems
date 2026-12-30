@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection, problem N233 (catalog id W001-Q5).
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
 %   verified (passed hostile audit and blind reconstruction)
@@ -29,25 +30,16 @@
 \begin{document}
 \maketitle
 
+
 \noindent\textbf{Area:} Problems from Nazarov's own problem page.\\
 \textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~5
 (anchor \texttt{\#pr5}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q5.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: the question reduces to sets $E$
-that are unions of at most $n-1$ arcs; with probability tending to $1$, arithmetic progressions in $A_n$ force every admissible $F$ to
-satisfy $F(x)\le\gamma x^{2\ell-1}$ with $\ell=\lceil2/(1-p)\rceil-1\ge4$; with probability tending to $1$ a bound depending only on $|E|$
-holds for every dilate of a union of up to about $n^{1-p-\varepsilon}$ arcs, with sharp exponents for arcs and periodized arcs; at a fixed
-confidence level, large sets, every fixed set and dilates of unions of up to about $n^{2(1-p)-\varepsilon}$ arcs are covered; second pass: every
-fixed set uniformly and at a polynomial rate without Bourgain's theorem, polynomial-size deterministic families, and at every confidence level all
-bounded-rank Bohr-type sets, which settles the paper's open test family of rank-2 boxes; third pass: for polynomials with few terms (at most
-$s_n$ terms, where $s_n\to\infty$ slowly) the question is equivalent, except for one value of $p$, to a deterministic small-ball estimate for
-polynomials on tori, and for polynomials with few terms the inequality holds for all $E$ with $\mu(E)>1-1/k$, $k=\lfloor1/(1-p)\rfloor+1$; fourth pass
-(29~December 2026): this small-ball estimate is true, and for every $p<1$ and every $B$, with probability tending to $1$, the inequality of the question holds for
-\emph{all} sets $E$ of positive measure and all polynomials with at most $B\log n$ terms; for polynomials with more terms and general
-(adaptive) sets the question remains open; paper final, version~2
-with the second pass (passed two independent paper audits); paper with the fourth pass final (passed two independent paper audits) --- see the section
-\emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the answer is yes for every $p<1$. There is a function $F>0$ that depends
+only on $p$ such that, with probability tending to $1$ as $n\to\infty$, the inequality of the question holds for all trigonometric polynomials with spectrum
+in $A_n$ and all measurable sets $E$ of positive measure. The set $E$ may depend on $A_n$ and on the polynomial. The paper gives an explicit, but very small function $F$; the true
+order is not known. The paper is a draft, and its audit is pending. See the section \emph{Our progress} below; the earlier partial results of this project are listed at its end.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -100,128 +92,128 @@ $\{1,\dots,n\}$ has a $\Lambda(q)$ constant bounded by $C_{q,B}$ with probabilit
 realized as a random subset of such a set, so the same holds for $A_n$. This handles $|E|$ close to $2\pi$: by H\"older's inequality,
 $\int_{[0,2\pi]\setminus E}|P|^2\le C\,|[0,2\pi]\setminus E|^{1-2/q}\int_0^{2\pi}|P|^2$. No estimate uniform in small $|E|$ is
 known for $\Lambda(q)$ sets.
+\item \emph{Single sets $E$.} If $\Lambda$ is a $\Lambda(q)$ set with $q>2$, then $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$. This is a theorem of
+Miheev \cite{Mi}; Fournier \cite{Fo} and Hare \cite{Ha} extended it to larger classes of spectra. The constant depends on $E$ and $\Lambda$. For random spectra and sets
+$E$ of measure close to $1$ see also Iosevich, Jaming and Mayeli \cite[Theorem~3.7]{IJM}.
 \item \emph{Related open problems.} Whether the $\Lambda(p)$ property implies uniform estimates of this kind is the
 Kislyakov-type conjecture in Nazarov's note \cite[p.~122 of the Russian original]{Naz92} (problem N127 of this collection, catalog id P004-Q3);
 the quantitative Zygmund theorem for a union of two Zygmund-lacunary spectra is posed in \cite[\S3.4]{Naz93} (problem N132,
 catalog id P005-Q3). Both are still open (checked December 2026). Problem W001-Q5 is a random special case of these
 uniformity questions.
-\item \emph{Literature.} No work on this random model was found (searches of 6 and 22~December 2026 in arXiv, OpenAlex and the web).
+\item \emph{Literature.} No work on this random model was found (searches of 6, 22 and 29~December 2026 in arXiv, OpenAlex and the web).
 \item \emph{Most recent confirmation of openness:} indirect only --- the neighbouring deterministic questions P004-Q3 and
 P005-Q3 are still open (December 2026); nothing specific to the random model was found.
-\item \emph{Best known results now:} for $p<\frac12$ a positive answer with $F(x)=\exp(-B/x^{2+\varepsilon})$; for
+\item \emph{Best known results in the literature:} for $p<\frac12$ a positive answer with $F(x)=\exp(-B/x^{2+\varepsilon})$; for
 $\frac12<p<1$ only the case of $|E|$ close to $2\pi$, from the uniform $\Lambda(q)$ property.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- solved.
 
 \begin{quote}
-\textbf{Partial result; the question remains open.} Write $m=\mu(E)=|E|/(2\pi)$, and for $j\in\{1,2\}$ let $\ell_j=\lceil j/(1-p)\rceil-1$,
-the largest $\ell$ with $\ell(1-p)<j$; thus $\ell_2\ge4$. A \emph{periodized arc} is a set $\{x:Dx\in I\}$ with $D\in\N$ and $I$ an arc.
+\textbf{Theorem (answer: yes for every $p<1$).} \emph{Let $0<p<1$, and let $A_n$ be a uniformly random subset of $\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements. There is a function $F\colon(0,1]\to(0,1]$ that depends only on $p$ such that,
+with probability tending to $1$ as $n\to\infty$,
+\[
+\int_E|P|^2\,d\mu\ \ge\ F(\mu(E))\int_{\mathbb T}|P|^2\,d\mu
+\]
+for all trigonometric polynomials $P$ with spectrum in $A_n$ and all measurable $E\subset\mathbb T$ with $\mu(E)>0$. With another function $F$ this is true with probability at least $0.99$ for every $n$.}
+\end{quote}
+The set $E$ may depend on $A_n$ and on $P$, and there is no restriction on the number of terms of $P$. So the answer to the question is yes. (Here $\mu(E)=|E|/(2\pi)$. For $p<\frac12$ the answer was known, see Section~\ref{sec:prev}.) The theorem is true for all
+random sets $A_n\subset\{1,\dots,n\}$ with $\P(S\subset A_n)\le n^{-(1-p)\#S}$ for all $S$, for example for independent selectors with mean $n^{p-1}$.
+
+\medskip\noindent\emph{Quantitative form} (Theorem~1.1 of the paper; not yet checked by a paper auditor). For every $\alpha\ge1$ there is a number $C=C(p,\alpha)$ such that for every $n$, with probability at least $1-n^{-\alpha}$, the inequality holds with
+$F(x)=\exp\bigl(-\exp(\exp(C\,x^{-C}))\bigr)$.
+
+\subsection*{Outline of the proof}
+We write $A=A_n$ and $e_a(x)=e^{2\pi iax}$.
+
+\emph{Step 1: one weight that is fixed in advance.} Let $0\le\varphi\le1$ and $\int\varphi\,d\mu\ge m$. We write $\varphi=\varphi_1+2\varphi_2$, where $\varphi_1\ge0$ has a bounded number of
+frequencies and all Fourier coefficients of $\varphi_2$ are small. With high probability the frequencies of $\varphi_1$ divide $A$, up to boundedly many elements, into clusters of at most $1/(1-p)$
+elements, and Tur\'an's lemma for polynomials with so few terms \cite[Theorem~1.4]{Naz93} gives a lower bound for $\int\varphi_1|f|^2$. To see that $\varphi_2$ is harmless, suppose that
+$|\int\varphi_2u\bar v\,d\mu|\ge\delta\sigma$ for $u=\sum_{a\in S}c_ae_a$, $v=\sum_{b\in S'}d_be_b$ with $S,S'\subset A$, $\#S=\#S'=\sigma$ and $|c_a|,|d_b|\le1$. Then many $b\in S'$ belong to the set of the $O(\sigma)$
+integers at which $\varphi_2u$ has a large Fourier coefficient. This set is determined by $u$, but the union bound over all $S$ fails for $p>\frac12$. However, since the coefficients of $\varphi_2$ are small, a random part $S_0\subset S$ with only
+$\theta\sigma$ elements is enough to determine a set of $O(\sigma)$ integers that contains at least $c\,\delta^2\sigma$ elements of $A$. For a given $S_0$ this has a probability of at most $n^{-(1-p)c\delta^2\sigma/2}$, and there are
+only $n^{O(\theta\sigma)}$ sets $S_0$. The result is: up to an event of probability $O(n^{-\alpha-1})$ that does not depend on $\varphi$ and $s$, and up to an event of probability $n^{-(\alpha+6)s}$,
+\begin{equation}\label{eq:low}
+\int_{\mathbb T}\varphi|f|^2\,d\mu\ge c(p,m)\|f\|_2^2\quad\text{for all $f$ with spectrum in $A$ and }\max_a|\hat f(a)|^2\le\frac{\|f\|_2^2}{C(p,m)\,s}.
+\end{equation}
+So \eqref{eq:low} is true at the same time for families of $n^s$ weights that are fixed in advance, for all $s$. There is a version for vector-valued polynomials $f$, with constants that do not depend on the dimension.
+
+\emph{Step 2: a bound for the dimension.} \emph{For all $m$ there are $M$ and $\epsilon>0$ such that, with probability at least $1-n^{-\alpha}$ for large $n$, no linear space $U$ of polynomials with spectrum in $A$ and $\dim U=M$ satisfies
+$\int_Z|f|^2\,d\mu\le\epsilon\|f\|_2^2$ on $U$ for a set $Z$ with $\mu(Z)\ge m$.} Here we use that, with probability at least $1-n^{-\alpha-1}$, $\|f\|_q\le B\|f\|_2$ for all $f$ with spectrum in $A$, for some $q>2$ and with a constant $B$ that does not depend on $n$. (This follows from
+\cite{Bou,BIK}; the paper contains a short proof for $q=2+\frac{2(1-p)}{31-p}$ by the method of Step~1.) Let $f=(f_1,\dots,f_M)$ be an orthonormal basis of such a space. We order the frequencies $a$ by their weights $\sum_j|\hat f_j(a)|^2$. By Step~1, applied to
+vector-valued polynomials, the parts of $f$ with large and with small weights are almost orthogonal, so each of them is small on $Z$. If the energy is spread over many scales, then each new scale makes the common zero set smaller by a fixed amount, and this
+can happen only a bounded number of times. Otherwise a positive part of the energy lies on one scale with about $s$ frequencies. Let $f_0$ be the part of $f$ that belongs to a random set of $\theta s$ of these frequencies. By the law of large numbers over the $M$ components,
+$|f_0|^2/(\theta M)$ is for large $M$ close in $L^1$ to $\theta|f|^2/M$ plus a constant. So the set where $f$ is small is determined, up to a set of small measure, by $\theta s$ frequencies. For small $\theta$ this contradicts \eqref{eq:low}.
+
+\emph{Step 3: from Step 2 to the theorem.} This step is deterministic, and it works for every finite set $A\subset\Z$ for which there is a dimension bound as in Step~2. Suppose that a normalized polynomial $f$ is extremely small on a set $E$. We construct spaces
+$V_1,V_2,\dots,V_M$ of polynomials with spectrum in $A$ and with $\dim V_k=k$ that are small on slowly decreasing sets, in contradiction to Step~2. We start with $V_1=\C f$. If $V=V_k$ is small on $Z$, then the shifted space $V_y=\{g(\cdot+y)\colon g\in V\}$ is small on $Z-y$. The distance of $V_y$ from $V$ depends
+continuously on $y$, and it is $0$ for $y=0$. It cannot be very small for all $y$, since then $V$ would be close to a space that is spanned by $k$ characters, and by Tur\'an's lemma such a space contains no function that is small on $Z$. So there is a shift for which the distance has a prescribed small value. Then $V_y$ contains a function that gives a new
+direction, and the space spanned by $V$ and this function is still small on a set that is almost as large as $Z$. All constants can be followed, and this gives an explicit $F$. If one uses Nazarov's method from \cite[\S\S3.3, 3.4]{Naz93} instead of this argument, one gets the better bound
+$C(E,A_n)\le\exp(\exp(C m^{-C}))$ for all $E$ with $\mu(E)\ge m$ and all $n\ge\exp(\exp(C m^{-C}))$. \hfill$\square$
+
+\medskip\noindent\emph{A second proof.} There is a second, independent proof of the dimension bound. It gives more: for all $\delta>0$ there are $\varepsilon>0$ and $M$ such that, with probability at least $1-n^{-\alpha}$ for large $n$, for \emph{all} real functions $\varphi$ with $|\varphi|\le1$
+and $\sup_r|\hat\varphi(r)|\le\varepsilon$ (which may depend on $A_n$) the matrix $(\hat\varphi(b-a))_{a,b\in A_n}$ has fewer than $M$ eigenvalues $\ge\delta$.
+
+\medskip\noindent\emph{Novelty and credit.} The theorem, the dimension bound and \eqref{eq:low} are new as far as we can tell (searches of 29~December 2026). For a single $\Lambda(q)$ set and a single set $E$ the inequality is Miheev's theorem \cite{Mi} (see also \cite{Fo,Ha}); there the constant
+depends on $E$. The deduction of the inequality from a bound for the dimension, and small shifts, go back to Zygmund and Nazarov. The union bound over random parts is related to Maurey's empirical method and to the container method for hypergraphs.
+
+\subsection*{What remains open}
+The true order of $F$. A necessary condition is item (ii) below: with probability tending to $1$ there are sets $E$ with $\mu(E)=m$ and $C(E,A_n)\ge\gamma m^{-(2\ell_2-1)}$, $\ell_2=\lceil2/(1-p)\rceil-1$. This is a power of $m$, while the quantitative form of the theorem gives iterated exponentials.
+We do not know whether for fixed $m$ and $n\to\infty$ a power of $m$ is sufficient. The proof uses the randomness of $A_n$. It gives no information on the deterministic problems N127 (general $\Lambda(p)$ sets) and N132 (unions of two Zygmund-lacunary sets).
+
+\subsection*{State of the checks}
+Two independent proofs were written (routes A and B). Each of them passed a hostile audit without a mathematical correction. A blind reader who knew only the statements of the theorems and of the key lemmas of route~B reconstructed complete proofs of all of them (blind reconstruction at level~2,
+29~December 2026); some of these proofs are used in the paper. A second blind reader, who knows only the statements of the theorems (level~1), is still at work. These checks concern the theorem, the bound in Step~2, \eqref{eq:low} and the estimate for $\|f\|_q$. The additional statement in the paragraph ``A second proof'' (route~A) has passed the hostile audit, but there is no blind reconstruction of it. The quantitative form and the paper as a whole are not yet audited.
+
+\subsection*{Earlier partial results}
+Qualitatively the following results are contained in the theorem. They were found before it, and they give more explicit constants, exponents or rates in special cases. Write $m=\mu(E)=|E|/(2\pi)$, and for $j\in\{1,2\}$ let $\ell_j=\lceil j/(1-p)\rceil-1$,
+the largest $\ell$ with $\ell(1-p)<j$; thus $\ell_2\ge4$ for $p>\frac12$. In (i)--(viii) let $\frac12<p<1$.
 \begin{itemize}
-\item[(i)] \emph{Reduction.} The question has a positive answer if and only if it has a positive answer for sets $E$ that are unions of at
-most $n-1$ arcs.
+\item[(i)] \emph{Reduction.} The question has a positive answer if and only if it has a positive answer for sets $E$ that are unions of at most $n-1$ arcs.
 \item[(ii)] \emph{Necessary decay of $F$.} With probability tending to $1$, $A_n$ contains arithmetic progressions of length $\ell_2$, and
-then $C(E,A_n)\ge\gamma\,m^{-(2\ell_2-1)}$ for some periodized arc $E$ with $\mu(E)=m$. Hence every admissible $F$ satisfies
+then $C(E,A_n)\ge\gamma\,m^{-(2\ell_2-1)}$ for some periodized arc $E=\{x:Dx\in I\}$ ($D\in\N$, $I$ an arc) with $\mu(E)=m$. Hence every admissible $F$ satisfies
 $F(x)\le\gamma'x^{2\ell_2-1}$, with constants depending only on $p$.
 \item[(iii)] \emph{Dilates of unions of arcs.} For every $\varepsilon>0$ there is $s=s(p,\varepsilon)$ such that, on one event of probability
-tending to $1$, $C(E,A_n)\le4\cdot28^{2s-2}m^{-(2s-1)}$ for every set $E=\{x:Dx\in F\}$ with $D\in\N$ and $F$ a union of at most
-$\kappa(m,n)$ arcs, where $\kappa(m,n)\ge c(m)\,n^{1-p-\varepsilon}/\log n$. In particular the question has a positive answer when $E$ is
-restricted to dilates of unions of at most $k$ arcs, for every fixed $k$.
-\item[(iv)] \emph{Sharp exponents.} Let $m$ be fixed and $j\in\{1,2\}$ with $j/(1-p)\notin\Z$. With probability tending to $1$, the largest
+tending to $1$, $C(E,A_n)\le4\cdot28^{2s-2}m^{-(2s-1)}$ for every set $E=\{x:Dx\in F\}$ with $D\in\N$ and $F$ a union of at most $c(m)\,n^{1-p-\varepsilon}/\log n$ arcs.
+\item[(iv)] \emph{Sharp exponents.} For fixed $m$ and $j\in\{1,2\}$ with $j/(1-p)\notin\Z$, with probability tending to $1$ the largest
 value of $C(E,A_n)$ over arcs $E$ ($j=1$), respectively over periodized arcs $E$ ($j=2$), with $\mu(E)=m$ lies between
 $\gamma\,m^{-(2\ell_j-1)}$ and $4\cdot28^{2\ell_j-2}m^{-(2\ell_j-1)}$.
-\item[(v)] \emph{Large sets and fixed sets.} At any fixed confidence level, for instance $0.99$, and with constants independent of $n$:
-$C(E,A_n)\le2$ when $\mu(E)$ is close to $1$ (as recalled above), and, using \cite{Bou}, $C(E,A_n)$ is bounded in terms of $\mu(E)$ for every
+\item[(v)] \emph{Large sets and fixed sets.} At any fixed confidence level, $C(E,A_n)\le2$ when $\mu(E)$ is close to $1$, and, using \cite{Bou}, $C(E,A_n)$ is bounded in terms of $\mu(E)$ for every
 fixed set $E$, and uniformly over every family of sets that is compact in $L^1$.
-\item[(vi)] \emph{Many arcs at a fixed confidence level} (Theorem~1.10 of the paper; beyond the target's verified list, checked by both
-paper audits). For every $\eta\in(0,1)$ and $n\ge n_0$, with probability at least $1-\eta$: $C(E,A_n)\le4/c_*(m)$ for every $m\in(0,1]$
-and every set $E=\{x:Dx\in F\}$ with $D\in\N$ and $F$ a union of at most $\kappa'_\eta(m,n)$ arcs with $\mu(F)\ge m$, where
-$\kappa'_\eta(m,n)\ge a_\eta(m)\,n^{2(1-p)-\varepsilon}$ for large $n$ and $c_*(m)>0$ is explicit (exponentially small in $m^{-3}$).
-\item[(vii)] \emph{Fixed sets, uniformly} (second pass). For $s(1-p)>p$ and every measurable $E$ chosen independently of $A_n$ with $\mu(E)\ge m$, $C(E,A_n)\le2/c_s(m)$ with probability $1-O(n^{p-s(1-p)}\log^{3s}n)$, uniformly in $E$ and without Bourgain's theorem (decoupling and a matrix Bernstein inequality for random principal submatrices); for $s=\lfloor1/(1-p)\rfloor$ the exponent $2s-1$ of $m$ is attained by an arc when $1/(1-p)\notin\Z$. The same holds simultaneously for every deterministic family of at most $n^{A_0}$ sets when $s(1-p)-p>A_0$, e.g.\ Boolean combinations of boundedly many periodized arcs with moduli at most $n^{C_0}$ (for fixed $m$, or uniformly for $m\ge n^{-\theta}$; not for all $m\in(0,1]$ at once, by short arcs). (The qualitative statement for each fixed set was in (v).)
-\item[(viii)] \emph{Bohr-type sets of bounded rank} (second pass). For fixed $K$ and $0<\varepsilon<1-p$, at every confidence level below $1$, $C(E,A_n)$ is bounded in terms of $\mu(E)$, uniformly over all sets $E=\{x:(D_1x,\dots,D_Kx)\in B\}$ with $D\in\Z^K$ and $B$ a union of cells of a product partition of $\mathbb T^K$ into at most $\asymp n^{(1-p-\varepsilon)/K}$ arcs per coordinate (using Bourgain's theorem as in the paper). This settles the concrete test family left open in the paper (rank $2$, boxes).
-\item[(ix)] \emph{Polynomials with few terms} (third pass). For $\beta\in(0,1]$ let $(D_\beta)$ be the statement
+\item[(vi)] \emph{Many arcs at a fixed confidence level.} As in (iii), for unions of at most $a_\eta(m)\,n^{2(1-p)-\varepsilon}$ arcs, with probability at least $1-\eta$ and with a bound that is exponential in $m^{-3}$.
+\item[(vii)] \emph{Fixed sets, uniformly.} If $s(1-p)>p$, then for every measurable $E$ that is chosen independently of $A_n$, with $\mu(E)\ge m$, $C(E,A_n)\le3\cdot28^{2s-2}m^{-(2s-1)}$ with probability $1-O(n^{p-s(1-p)}\log^{3s}n)$, without Bourgain's theorem; the same
+holds simultaneously for deterministic families of at most $n^{A_0}$ sets if $s(1-p)-p>A_0$. For the least such $s$ and $1/(1-p)\notin\Z$ the exponent of $m$ is sharp.
+\item[(viii)] \emph{Bohr-type sets of bounded rank.} At every confidence level below $1$, $C(E,A_n)$ is at most a constant times a fixed power of $1/m$ for all sets $E=\{x:(D_1x,\dots,D_Kx)\in B\}$ with $D\in\Z^K$ and $B$ a union of cells of a product partition of $\mathbb T^K$
+into at most $c(m)\,n^{(1-p-\varepsilon)/K}$ arcs per coordinate.
+\item[(ix)] \emph{Polynomials with few terms.} For $\beta\in(0,1]$ let $(D_\beta)$ be the statement
 \[
 \sup\ \bigl|\{y\in\mathbb T^t:\ |Q(y)|\le\eta\|Q\|_2\}\bigr|\ \longrightarrow\ 0\qquad(\eta\to0),
 \]
-where $|\cdot|$ is the normalized measure, and the supremum is over all $t\in\N$, all finite $M\subset\Z^t$ with $\operatorname{rank}Y\ge\beta\,\#Y$
-for every $Y\subset M$, and all $Q(y)=\sum_{v\in M}c_ve^{2\pi i\langle v,y\rangle}\ne0$. (For $\beta=1/k$ these $M$ are exactly the unions of $k$
-linearly independent sets, by a theorem of Horn \cite{Horn}.) This statement contains no random set, and it becomes weaker when $\beta$ grows. Let
-$\beta^*$ be the infimum of all $\beta$ for which $(D_\beta)$ holds; then $\beta^*\le\frac12$, by \cite[Theorem~3.6]{Naz93}.
-\begin{itemize}
-\item[--] If $p<1-\beta^*$, there is $F>0$ such that, with probability tending to $1$, the inequality of the question holds for all $P$ with spectrum
-in $A_n$ and at most $(\log n)^{1/3}$ terms, and all $E$ of positive measure.
-\item[--] If $p>1-\beta^*$, the question has a negative answer: for every $F$ and every $s_n\to\infty$, with probability tending to $1$ the inequality
-fails for some $P$ with spectrum in $A_n$ and at most $s_n$ terms, and some $E$.
-\end{itemize}
-(Since 29~December 2026 we know that $(D_\beta)$ holds for every $\beta>0$, see (x). So $\beta^*=0$, the first alternative holds for every $p<1$, and the second one does not occur.)
-So for polynomials with few terms the question is equivalent, except for the one value $p=1-\beta^*$, to a deterministic small-ball estimate for
-polynomials on tori. In particular, a positive answer to the question for one $p\in(\frac12,1)$ would imply $(D_{1/2})$, a small-ball estimate that is
-uniform over all Laurent polynomials whose exponents form a union of two linearly independent sets; a positive answer to problem N132 for two spectra
-with $R\le1$ would also imply $(D_{1/2})$. \emph{Unconditionally:} with probability tending to $1$, all $P$ with spectrum in $A_n$ and at most
-$c(p)(\log n/\log\log n)^{1/2}$ terms satisfy $\int_{\mathbb T}|P|^2\le M(p,\mu(E))\int_E|P|^2$ for all $E$ with $\mu(E)>1-\frac1k$,
-$k=\lfloor1/(1-p)\rfloor+1$. (For all polynomials this was known only when $\mu(E)$ is close to $1$, see (v).)
-\item[(x)] \emph{All sets $E$, polynomials with at most $B\log n$ terms} (fourth pass).
-
-(a) $(D_\beta)$ holds for every $\beta\in(0,1]$. More precisely, there is a function $F_\beta\colon(0,1]\to[1,\infty)$ with
-\[
-\int_{\mathbb T^t}|Q|^2\,d\mu\le F_\beta(\mu(E))\int_E|Q|^2\,d\mu
-\]
-for all $t\in\N$, all measurable $E\subset\mathbb T^t$ with $\mu(E)>0$, all finite $M\subset\Z^t$ with $\operatorname{rank}Y\ge\beta\,\#Y$ for every $Y\subset M$, and all
-$Q(y)=\sum_{v\in M}c_ve^{2\pi i\langle v,y\rangle}$.
-
-(b) For all $p<1$ and $B\ge1$ there is a function $F_{p,B}\colon(0,1]\to[1,\infty)$ such that with probability $1-O(1/n)$
-\[
-\int_{\mathbb T}|P|^2\,d\mu\le F_{p,B}(\mu(E))\int_E|P|^2\,d\mu
-\]
-for all measurable $E\subset\mathbb T$ with $\mu(E)>0$ and all $P$ with spectrum in $A_n$ and at most $B\log n$ terms.
-
-The functions $F_\beta$ and $F_{p,B}$ are not explicit.
+where the supremum is over all $t\in\N$, all finite $M\subset\Z^t$ with $\operatorname{rank}Y\ge\beta\,\#Y$
+for every $Y\subset M$, and all $Q(y)=\sum_{v\in M}c_ve^{2\pi i\langle v,y\rangle}\ne0$. If $(D_\beta)$ fails for some $\beta>1-p$, then the question has a negative answer for this $p$, already for polynomials with few terms. So the theorem above gives a new proof of
+the first statement in (x). Conversely, $(D_\beta)$ for some $\beta<1-p$ gives the inequality for all polynomials with at most $(\log n)^{1/3}$ terms. The proofs are in \texttt{targets/random-spectra-small-ball}.
+\item[(x)] \emph{Polynomials with at most $B\log n$ terms.} $(D_\beta)$ holds for every $\beta\in(0,1]$, and, for all $p<1$ and $B\ge1$, with probability $1-O(1/n)$ the inequality of the question holds for all $E$ and all
+polynomials with at most $B\log n$ terms. Both statements follow from the uniform Zygmund theorem for Sidon sets (item (xiii) on the sheet of N132), with Horn's theorem \cite{Horn} and Pisier's theorem \cite{Pis}, see \cite[Section~2]{Bou85}.
 \end{itemize}
 
-\noindent\emph{Proof of (x).} Both parts follow from the uniform Zygmund theorem for Sidon sets (Theorem~1.1 of the paper \emph{A uniform Zygmund theorem for Sidon sets}, see item (xiii) of problem N132): if
-$\Lambda$ is a union of $k$ sets of characters of a compact connected abelian group whose Sidon constants are at most $S$, then $C(E,\Lambda)\le F_{S,k}(\mu(E))$ for all $E$ of positive measure. (a) Let
-$k=\lceil1/\beta\rceil$. By Horn's theorem \cite{Horn}, $M$ is a union of $k$ linearly independent sets. The characters of $\mathbb T^t$ that belong to a linearly independent set take arbitrary values of modulus $1$ independently
-of each other, so the Sidon constant of such a set is $1$. (b) A set is quasi-independent if it has no nontrivial relation $\sum\varepsilon_yy=0$ with $\varepsilon_y\in\{-1,0,1\}$. Let
-$\alpha=\frac{1-p}{2(1+B\log3)}$. Suppose that $X\subset A_n$ has $\sigma\le B\log n$ elements and that the largest quasi-independent $Y\subset X$ has $b\le\alpha\sigma$ elements. Then every $x\in X\setminus Y$ is one of
-the at most $3^b$ sums $\sum_{y\in Y}\varepsilon_yy$. So for given $b$ and $\sigma$ there are at most $n^b3^{b\sigma}\le n^{\alpha\sigma(1+B\log3)}=n^{(1-p)\sigma/2}$ such sets, and each one is contained in $A_n$ with
-probability at most $n^{-(1-p)\sigma}$. As $b\ge1$, we have $\sigma\ge1/\alpha$, and the sum of $n^{-(1-p)\sigma/2}\le n^{-1-B\log3}$ over all $b$ and $\sigma$ is $O(1/n)$. So with probability $1-O(1/n)$ every nonempty $X\subset A_n$
-with at most $B\log n$ elements contains a quasi-independent set with more than $\alpha\#X$ elements. By a theorem of Pisier \cite{Pis}, see \cite[Section~2]{Bou85}, the Sidon constants of all these $X$ are then bounded by a
-number that depends only on $\alpha$. \hfill$\square$
-
-\noindent\emph{State of the checks for (x):} (a), and with (ix) also (b) for polynomials with at most $(\log n)^{1/3}$ terms, passed a hostile audit and a blind reconstruction. The proof of (b) for $B\log n$ terms was found by the
-hostile auditor and was checked line by line by one more reader; the paper is final (passed two independent paper audits).
-
-\noindent\emph{Open:} the question itself, for general sets $E$, which may be chosen after $A_n$, and polynomials with more than $B\log n$ terms. By (i) and (iii) it remains to treat
-unions of more than about $n^{1-p-\varepsilon}$ and at most $n-1$ arcs that are not dilates of unions of fewer arcs (at a fixed confidence
-level, by (vi), unions of more than about $n^{2(1-p)-\varepsilon}$ arcs). The number $\log n$ in (x) is a natural limit of the method, because a subset of $\{1,\dots,n\}$ with Sidon constant at most $S$ has at most
-$C_S\log n$ elements.
-\end{quote}
-Mechanism: for a fixed spectrum in $\{1,\dots,n\}$ the worst set of given measure is a sublevel set of $|P|^2$, a trigonometric polynomial
-of degree at most $n-1$, which gives (i). A progression $a+d\{0,\dots,\ell-1\}$ in $A_n$ carries the polynomial $e^{iat}(e^{idt}-1)^{\ell-1}$,
-which is small on a short periodized arc around the points where $e^{idt}=1$; such progressions exist with high probability when
-$\ell(1-p)<2$, which gives (ii). For (iii) and (iv), with high probability every arithmetic progression of length $n^{1-p-\varepsilon}$
-contains at most $s$ points of $A_n$; this splits $A_n$ into bounded clusters, each cluster is controlled by Nazarov's form of Tur\'an's
-lemma \cite[Theorem~1.4]{Naz93}, and the interaction between clusters is bounded by a Schur test.
-
-For (ix): with high probability every small set $S\subset A_n$ has few independent linear relations with bounded integer coefficients. Modulo these
-relations $S$ becomes a set of exponents in some $\Z^t$ whose subsets $Y$ have rank at least $(1-p-\varepsilon)\#Y$, and the distribution of $|P|$ on
-$\mathbb T$ is close to that of a polynomial on $\mathbb T^t$ with these exponents. Conversely, if the subsets $Y$ of a finite $M\subset\Z^t$ have rank at
-least $\beta\,\#Y$ with some $\beta>1-p$, then $A_n$ contains, with probability tending to $1$, affine images $\{\langle v,\theta\rangle+\theta_0:v\in M\}$ of $M$ for which
-the distribution of $|P|$ on $\mathbb T$ is almost the same as that of $|Q|$ on $\mathbb T^t$. This is a second-moment argument; the existence of such
-images is known in substance, see \cite[Theorem~1.2]{RSZ}. For $\beta>\frac12$ every nonzero difference of two elements of $M$ has at most $1/(2\beta-1)$ representations, so that
-\cite[Theorem~3.6]{Naz93} applies. For the unconditional statement, Horn's theorem splits $S$ into $k$ sets with $R\le1$, and one uses
-the bound for unions of $k$ such spectra on sets of measure larger than $1-\frac1k$ (\texttt{paper/zygmund-union-large-sets}).
-
-The proofs in this section were generated using Grok Bot using Grok Build.
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Audit records: \texttt{targets/random-sparse-zygmund/AUDIT.md} (first and second pass),\\
-\texttt{targets/random-spectra-small-ball/AUDIT.md} for (ix),\\
-\texttt{targets/sidon-spectra-uniform/AUDIT.md} for (x).\\
-Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about polynomials with random sparse spectrum}
-(\texttt{paper/random-sparse-zygmund/main.pdf}, 26~pp., version~2.1 with the second pass, items (vii), (viii); paper final, passed two independent paper audits).\\
-Paper with item (x): Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets} (\texttt{paper/sidon-spectra-uniform/main.pdf}, 17~pp.; paper final, passed two independent paper audits).
+\medskip\noindent Audit records: \texttt{targets/random-spectra-compactness/AUDIT.md} (the theorem);\\
+\texttt{targets/random-sparse-zygmund/AUDIT.md} for (i)--(viii);\\
+\texttt{targets/random-spectra-small-ball/AUDIT.md} for (ix);\\
+\texttt{targets/sidon-spectra-uniform/AUDIT.md} for (x).
+
+\medskip\noindent Papers (all: Curated by Paata Ivanisvili):
+\begin{itemize}
+\item \emph{Polynomials with random sparse spectrum on sets of positive measure},\\
+\texttt{paper/random-spectra-zygmund/main.pdf}, 34~pp.; draft, paper audit pending. It contains a complete proof of the theorem.
+\item \emph{On Nazarov's question about polynomials with random sparse spectrum},\\
+\texttt{paper/random-sparse-zygmund/main.pdf}, 26~pp., version~2.1; paper final, passed two independent paper audits. It contains (i)--(viii); it was written before the theorem and calls the question open.
+\item \emph{A uniform Zygmund theorem for Sidon sets},\\
+\texttt{paper/sidon-spectra-uniform/main.pdf}, 17~pp.; paper final, passed two independent paper audits. It contains (x).
+\end{itemize}
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
@@ -243,8 +235,13 @@ failure bounds}, arXiv:2609.12566v1 (11 September 2026).
 DOI~10.5802/aif.1003.
 \bibitem{Pis} G.~Pisier, \emph{Arithmetic characterizations of Sidon sets}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{8} (1983), no.~1, 87--89;
 DOI~10.1090/S0273-0979-1983-15092-9.
-\bibitem{RSZ} J.~Ru\'e, C.~Spiegel, A.~Zumalac\'arregui, \emph{Threshold functions and Poisson convergence for systems of equations in random sets},
-Math.\ Z.\ \textbf{288} (2018), no.~1--2, 333--360, DOI~10.1007/s00209-017-1891-2, arXiv:1212.5496.
+\bibitem{Mi} I.~M.~Miheev, \emph{On lacunary series}, Mat.\ Sb.\ (N.S.) \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl.:
+Math.\ USSR-Sb.\ \textbf{27} (1975), no.~4, 481--502; DOI~10.1070/SM1975v027n04ABEH002525.
+\bibitem{Fo} J.~J.~F.~Fournier, \emph{Uniformizable $\Lambda(2)$ sets and uniform integrability}, Colloq.\ Math.\ \textbf{51} (1987), no.~1, 119--129;
+DOI~10.4064/cm-51-1-119-129.
+\bibitem{Ha} K.~E.~Hare, \emph{Strict-$2$-associatedness for thin sets}, Colloq.\ Math.\ \textbf{56} (1988), no.~2, 367--381; DOI~10.4064/cm-56-2-367-381.
+\bibitem{IJM} A.~Iosevich, P.~Jaming, A.~Mayeli, \emph{Uncertainty principle, annihilating pairs and Fourier restriction}, Acta Math.\ Hungar.\ \textbf{178} (2026), no.~1, 220--238;
+DOI~10.1007/s10474-026-01589-9, arXiv:2502.13786 (the number of the theorem is that of the arXiv version).
 \bibitem{Horn} A.~Horn, \emph{A characterization of unions of linearly independent sets}, J.\ London Math.\ Soc.\ \textbf{30} (1955), 494--496,
 DOI~10.1112/jlms/s1-30.4.494.
 \end{thebibliography}

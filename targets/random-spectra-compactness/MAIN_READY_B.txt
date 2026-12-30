@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+
+READY for checks, Tue 29 Dec 2026 16:56 PT. Text: constructor_B.md md5 19ccf68e5eef034b6e4e0ae1ddd6804d; statements: blind_statements_B.md md5 a313a055ebb2f73afcafa17c503f2159.
+
+Claims: for every p in (0,1) there is F > 0 depending only on p such that, with probability tending to 1 as n -> infinity, the integral of |P|^2 over E is at least F(|E|) times its integral over the circle, for ALL polynomials P with spectrum in the random set A_n (n^p elements of {1,...,n}; only P(S subset of A_n) <= n^{-(1-p)#S} is used) and ALL measurable sets E of positive measure (E may depend on A_n and P). So the answer to Nazarov's problem 5 (N233) is YES, for all p < 1, with probability at least 0.99 for every n after lowering F. Also claimed: a dimension bound (no M-dimensional space of such polynomials is almost zero on a set of measure >= m, M = M(p,m)); a uniform lower bound for families of n^s fixed functions and polynomials with coefficients at most (Cs)^{-1/2}; a short proof that A_n is a Lambda(q) set for some q(p) > 2 with probability tending to 1. F is not explicit. Not yet checked by anybody else.

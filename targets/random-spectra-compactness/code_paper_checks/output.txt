@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Lipschitz 2.9986289493900062 product 1.998971735319241
+theta 0.02 E|N|^4 / bound 0.6209489206785614 E|N|^2/bound 0.9839378608632992
+theta 0.1 E|N|^4 / bound 0.4206152199243437 E|N|^2/bound 0.9008784087611781
+theta 0.4 E|N|^4 / bound 0.17849759860355027 E|N|^2/bound 0.6000569723719081
+all constants verified
+statements (a),(b),(c): 60 random tests passed

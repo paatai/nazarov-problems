@@ -1,0 +1,1490 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomials with random sparse spectrum on sets of positive measure},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ball}{\mathbb{B}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\hs}[1]{\|#1\|_{\mathrm{HS}}}
+\newcommand{\heavy}{A^{\mathrm{hv}}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+
+\title[Polynomials with random sparse spectrum]{Polynomials with random sparse spectrum\\ on sets of positive measure}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A05; Secondary 42A55, 42A61, 43A46, 60C05, 05D40}
+\keywords{Random sets of integers, lacunary series, Zygmund's theorem, uncertainty principle, Tur\'an's lemma, $\Lambda(q)$-sets, union bound, containers}
+
+\begin{abstract}
+Let $0<p<1$, and let $A_n$ be a random subset of $\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements. We show that there is a positive function $F$, which depends only on $p$ and is given explicitly, such that with probability tending to $1$ as $n\to\infty$ the inequality $\int_E|P|^2\ge F(|E|)\int|P|^2$ holds for all trigonometric polynomials $P$ with spectrum in $A_n$ and all measurable subsets $E$ of the circle of positive measure. The set $E$ may depend on $A_n$ and on $P$. This answers a question of Nazarov, who asked it for $\frac12<p<1$. The main step is a bound for the dimension of linear spaces of polynomials with spectrum in $A_n$ that are almost zero on a given set of positive measure. It rests on a union bound in which a set of frequencies is replaced by a small random part of it. The same method gives lower bounds for $\int\varphi|P|^2$, for all weights $\varphi$ from a deterministic family of $n^s$ functions and all $P$ whose energy is spread over at least $Cs$ frequencies, and a short proof of a weak form of Bourgain's theorem on random $\Lambda(q)$-sets. The inequality follows from the dimension bound by an elementary argument with small shifts. The proof is self-contained. The function $F$ that we obtain is very small, and its optimal order remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question and the answer}\label{ss:question}
+The following question is problem~5 on F.~Nazarov's web page \emph{Unsolved problems} \cite{Na0}. We keep the original spelling.
+\begin{quote}
+\textbf{5) Polynomials with random sparce spectrum}
+
+Let $1/2<p<1$. Let $I=[0,2\pi]$. Let $A$ be a random subset of the set $1,2,\dots,n$ with $n^p$ elements. Is it true that there exists a positive function $F$ independent of $n$ such that, with probability $0.99$, for any trigonometric polynomial $P$ with spectrum $A$ and for any measurable subset $E$ of $I$ of positive measure, the integral of $|P|^2$ over $E$ is at least $F(|E|)$ times the integral of $|P|^2$ over $I$?
+\end{quote}
+Here the function $F$ is chosen first. Then the inequality is required, for a typical set $A$, for all polynomials $P$ and all sets $E$ at once. So the set $E$ may be adapted to $A$ and to $P$; for example, $E$ can be the set where $|P|$ is small. We show that the answer is yes, for every $p<1$.
+
+Let $\T=\R/\Z$ be the circle with Lebesgue measure $\mu$, so that $\mu(\T)=1$. We write $e_r(x)=e^{2\pi irx}$ for $r\in\Z$, $[n]=\{1,\dots,n\}$, and $\|\cdot\|_q$ for the norm of $L^q(\T)$. The number of elements of a set $S$ is denoted by $\#S$. For a finite set $A\subset\Z$ let $L^2_A$ be the space of the trigonometric polynomials $f=\sum_{a\in A}c_ae_a$. For $n\in\N$ let $A_n$ be a random subset of $[n]$ that is uniformly distributed among the subsets with $\lfloor n^p\rfloor$ elements.
+
+\begin{theorem}\label{thm:main}
+Let $0<p<1$ and $\alpha\ge1$. There is a number $C\ge1$, which depends only on $p$ and $\alpha$, such that for the function
+\begin{equation}\label{eq:F}
+F(x)=\exp\bigl(-\exp(\exp(C\,x^{-C}))\bigr)\qquad(0<x\le1)
+\end{equation}
+and for every $n\in\N$ the following holds. With probability at least $1-n^{-\alpha}$ we have
+\begin{equation}\label{eq:main}
+\int_E|f|^2\,d\mu\ \ge\ F(\mu(E))\int_\T|f|^2\,d\mu
+\end{equation}
+for all $f\in L^2_{A_n}$ and all measurable sets $E\subset\T$ with $\mu(E)>0$.
+\end{theorem}
+
+The function $F$ is very small, and we do not think that its form is of interest. The important point is that it does not depend on $n$. Since $2^{-7}<0.01$ and \eqref{eq:main} is trivial for $n=1$, the theorem with $\alpha=7$ and the substitution $t=2\pi x$ give the answer in the form in which the question is asked.
+
+\begin{corollary}\label{cor:answer}
+Let $0<p<1$. There is a function $F_p\colon(0,2\pi]\to(0,\infty)$ such that for every $n\in\N$ the following holds with probability at least $0.99$:
+\[
+\int_E|P(t)|^2\,dt\ \ge\ F_p(|E|)\int_0^{2\pi}|P(t)|^2\,dt
+\]
+for all polynomials $P(t)=\sum_{a\in A_n}c_ae^{iat}$ and all measurable $E\subset[0,2\pi]$ with $|E|>0$.
+\end{corollary}
+
+The only property of $A_n$ that we use is
+\begin{equation}\label{eq:model}
+\P(S\subset A_n)\le n^{-(1-p)\#S}\qquad\text{for all }S\subset[n],
+\end{equation}
+see Section~\ref{ss:random}. Theorem~\ref{thm:main} is true, with the same number $C$, for all random sets $A_n\subset[n]$ with this property, for example if the events $a\in A_n$ $(a\in[n])$ are independent and have the probability $n^{p-1}$. By the Borel--Cantelli lemma, the theorem with $\alpha=2$ implies that for any sequence $A_1,A_2,\dots$ of such random sets, with an arbitrary joint distribution, almost surely \eqref{eq:main} holds for all but finitely many $n$.
+
+\subsection{What was known}\label{ss:known}
+For $\Lambda\subset\Z$ let $R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda\times\Lambda\colon\lambda-\lambda'=r\}$. A theorem of Zygmund \cite{Zy}, see \cite[\S3.4]{N93}, says that if $R(\Lambda)<\infty$, then for every set $E$ of positive measure there is a constant $C(E,\Lambda)$ with
+\begin{equation}\label{eq:C}
+\int_\T|f|^2\,d\mu\ \le\ C(E,\Lambda)\int_E|f|^2\,d\mu\qquad(f\in L^2(\T),\ \hat f=0\text{ outside }\Lambda).
+\end{equation}
+Nazarov \cite[Theorem~3.6]{N93} proved that $C(E,\Lambda)$ can be bounded by a function of $\mu(E)$ and $R(\Lambda)$ alone; for every $\eps>0$ one can take $C(E,\Lambda)=\exp\{B(\eps,R(\Lambda))\,\mu(E)^{-2-\eps}\}$. This explains the range of $p$ in the question. If $p<\frac12$, then with probability tending to $1$ the numbers $R(A_n)$ stay below a bound that depends only on $p$, and the answer is yes by Nazarov's theorem. If $p>\frac12$, then $R(A_n)\ge cn^{2p-1}$ for all sets with $\lfloor n^p\rfloor$ elements, because these sets have about $n^{2p}$ pairs of elements and fewer than $2n$ differences; for $p=\frac12$ the numbers $R(A_n)$ are not bounded in probability either. For $p=1$ the inequality is false: the polynomial $\sum_{a=1}^ne_a$ is large only near $0$. So the question is whether randomness can replace the arithmetic condition $R(\Lambda)<\infty$.
+
+For $q>2$ a set $\Lambda\subset\Z$ is called a $\Lambda(q)$-set if $\|f\|_q\le B\|f\|_2$ for all trigonometric polynomials $f$ with spectrum in $\Lambda$, with a constant $B$. By a theorem of Bourgain \cite{Bo} the random sets $A_n$ are $\Lambda(q)$-sets for all $q<2/p$, with a constant that does not depend on $n$; see Section~\ref{ss:bourgain} for the exact statements. By H\"older's inequality this gives \eqref{eq:main} for sets $E$ whose measure is close to $1$. For $\Lambda(q)$-sets $\Lambda$ and arbitrary $E$ of positive measure, Miheev \cite{Mi} proved \eqref{eq:C} with a constant that depends on $\Lambda$ and on the set $E$; Fournier \cite{Fo} and Hare \cite{Ha} extended this to larger classes of spectra. It is not known whether for general $\Lambda(q)$-sets this constant can be chosen as a function of $\mu(E)$ and of the $\Lambda(q)$-constant, see the discussion of a conjecture of Kislyakov in \cite{N92}.
+
+For random spectra with $p>\frac12$ and sets of small measure, the following was known. In \cite{RS} the inequality \eqref{eq:main} was proved, with probability tending to $1$, for each set $E$ that is chosen independently of $A_n$, and for all sets $\{x\colon Dx\in E'\}$, where $D\in\N$ and $E'$ is a union of at most $c\,n^{1-p-\eps}$ arcs; by the same paper it is enough to consider unions of at most $n-1$ arcs. In \cite{Si} it was proved for all sets $E$ and all polynomials with at most $B\log n$ terms, for every fixed $B$. The difficulty is that $E$ may depend on $A_n$. For a fixed set $E$, for example for an arc, the probability that the inequality fails for some $f\in L^2_{A_n}$ is only polynomially small in $n$, and there are far too many sets $E$ for a union bound. In particular, these results do not apply to a polynomial with $n^p$ terms and the set where it is small.
+
+\subsection{The main steps}\label{ss:steps}
+The proof of Theorem~\ref{thm:main} has two parts. The main part is the following bound for the dimension of linear spaces of polynomials that are almost zero on a given set.
+
+\begin{theorem}[dimension bound]\label{thm:dim}
+Let $0<p<1$, $\alpha\ge1$, $q>2$ and $B\ge1$. For every $m\in(0,1]$ there are $M\in\N$, $\epsilon>0$ and $n_0\in\N$ such that for $n\ge n_0$ the probability of the following event is at most $n^{-\alpha}$: we have $\|f\|_q\le B\|f\|_2$ for all $f\in L^2_{A_n}$, and there are a measurable set $Z\subset\T$ with $\mu(Z)\ge m$ and a linear space $U\subset L^2_{A_n}$ of dimension $M$ such that
+\[
+\int_Z|f|^2\,d\mu\le\epsilon\,\|f\|_2^2\qquad\text{for all }f\in U .
+\]
+One can take $M\le\exp(Cm^{-C})$, $\frac1\epsilon\le Cm^{-C}$ and $n_0\le\exp(\exp(Cm^{-C}))$, where $C$ depends only on $p,\alpha,q$ and $B$.
+\end{theorem}
+
+For $R(\Lambda)<\infty$ a bound of this kind is a simple Hilbert--Schmidt estimate \cite[\S3.4]{N93}, and it is the only place in Nazarov's proof where the condition on $\Lambda$ is used. For $p>\frac12$ the Hilbert--Schmidt norms are not bounded. We prove Theorem~\ref{thm:dim} by a probabilistic argument. Its core is a statement about sets, or more generally weights, that do not depend on $A_n$.
+
+\begin{theorem}[weights of low complexity]\label{thm:low}
+Let $0<p<1$, $\alpha\ge1$ and $0<m\le1$. There are $c>0$, $C\ge1$ and $n_0\in\N$ with the following property. Let $n\ge n_0$, and for all integers $1\le s\le n$ let $\Phi_{n,s}$ be a family of at most $n^s$ measurable functions $\varphi\colon\T\to[0,1]$ with $\int_\T\varphi\,d\mu\ge m$; these families are fixed in advance and do not depend on $A_n$. With probability at least $1-n^{-\alpha}$ we have
+\[
+\int_\T\varphi|f|^2\,d\mu\ \ge\ c\,\|f\|_2^2
+\]
+for all $s\in\{1,\dots,n\}$, all $\varphi\in\Phi_{n,s}$ and all $f\in L^2_{A_n}$ with $\max_a|\hat f(a)|^2\le\|f\|_2^2/(Cs)$.
+\end{theorem}
+
+The number $s$ measures the complexity of the family: a weight $\varphi\in\Phi_{n,s}$ is described by at most $s$ elements of $[n]$. The condition on $f$ means that the energy of $f$ is spread over at least $Cs$ frequencies. The union bound needs such a condition: a polynomial $f$ with $s$ terms and with coefficients from a fixed finite set is itself determined by $s$ elements of $[n]$, and so is the set where $|f|$ is small. The theorem says that a set that is determined by $s$ frequencies in this way is not almost a zero set of a polynomial in $L^2_{A_n}$ whose energy is spread over many more than $s$ frequencies. (By Theorem~\ref{thm:main} the condition on $f$ can be dropped afterwards, with another number $c$.)
+
+To pass from Theorem~\ref{thm:dim} to Theorem~\ref{thm:main} we need that the sets $A_n$ satisfy the condition $\|f\|_q\le B\|f\|_2$ for some $q>2$. This is true by the theorem of Bourgain. We also give a short proof of what we need.
+
+\begin{theorem}[a uniform $\Lambda(q)$-estimate]\label{thm:lambdaq}
+Let $0<p<1$, $\alpha\ge1$ and
+\begin{equation}\label{eq:q}
+q=2+\frac{2(1-p)}{31-p}>2 .
+\end{equation}
+There is $B\ge1$, which depends only on $p$ and $\alpha$, such that for every $n\in\N$, with probability at least $1-n^{-\alpha}$, we have $\|f\|_q\le B\|f\|_2$ for all $f\in L^2_{A_n}$.
+\end{theorem}
+
+This is much weaker than Bourgain's theorem, in which $q$ can be any number smaller than $2/p$. But the proof uses only \eqref{eq:model}, it uses the same idea as the proof of Theorem~\ref{thm:low}, and it makes the paper self-contained.
+
+The second part of the proof of Theorem~\ref{thm:main} is the deduction from Theorem~\ref{thm:dim}. This part is deterministic. It is an elementary argument with small shifts, and it works for all finite sets $A\subset\Z$: a bound for the dimension as in Theorem~\ref{thm:dim} implies that $\int_E|f|^2\,d\mu\ge c\,\|f\|_2^2$ for all $f\in L^2_A$ and all $E$ with $\mu(E)\ge2m$, where $c>0$ depends only on $m$, $M$ and $\epsilon$. No other condition on $A$ is needed (Proposition~\ref{prop:deduction}). If one uses Nazarov's method from \cite[\S\S3.3, 3.4]{N93} instead, one gets a better bound for sets whose measure is not too small in comparison with $n$.
+
+\begin{theorem}[sets of a fixed measure]\label{thm:explicit}
+Let $0<p<1$ and $\alpha\ge1$. There is a number $C\ge1$, which depends only on $p$ and $\alpha$, such that for all $m\in(0,1]$ and all $n\ge\exp(\exp(Cm^{-C}))$, with probability at least $1-n^{-\alpha}$,
+\[
+\int_\T|f|^2\,d\mu\ \le\ \exp\bigl(\exp(Cm^{-C})\bigr)\int_E|f|^2\,d\mu
+\]
+for all $f\in L^2_{A_n}$ and all measurable sets $E\subset\T$ with $\mu(E)\ge m$.
+\end{theorem}
+
+In Theorem~\ref{thm:low} the weights do not depend on $A_n$. For functions with small Fourier coefficients there is also a statement that is true for all of them at once.
+
+\begin{theorem}[functions that may depend on $A_n$]\label{thm:all}
+Let $0<p<1$, $\alpha\ge1$, $2<q\le3$, $B\ge1$ and $0<\delta\le1$. There are $\eps>0$, $M\in\N$ and $n_0\in\N$ such that for $n\ge n_0$ the probability of the following event is at most $n^{-\alpha}$: we have $\|f\|_q\le B\|f\|_2$ for all $f\in L^2_{A_n}$, and there is a real measurable function $\varphi$ on $\T$ with $|\varphi|\le1$ and $|\hat\varphi(r)|\le\eps$ for all $r\in\Z$ such that the Hermitian matrix $(\hat\varphi(b-a))_{b,a\in A_n}$ has at least $M$ eigenvalues $\ge\delta$.
+\end{theorem}
+
+With $-\varphi$ in place of $\varphi$ we see that, apart from fewer than $2M$ exceptions, all eigenvalues lie between $-\delta$ and $\delta$. So the compressions to $L^2_{A_n}$ of the multiplications by such functions are compact, uniformly in $n$ and $\varphi$. If $R(A_n)$ is bounded, this follows from the estimate $\sum_{a\ne b}|\hat\varphi(b-a)|^2\le R(A_n)\|\varphi\|_2^2$. For $p>\frac12$ and functions $\varphi$ that depend on $A_n$ this sum is not bounded. The proof of Theorem~\ref{thm:all} in Section~\ref{s:all} uses a different method, and it gives a second proof of the dimension bound. It is not needed for Theorem~\ref{thm:main}.
+
+In the other direction, the function $F$ cannot be too large, because $A_n$ contains arithmetic progressions.
+
+\begin{proposition}[necessary decay, see {\cite[Theorem~1.4]{RS}}]\label{prop:decay}
+Let $0<p<1$, and let $\ell=\lceil2/(1-p)\rceil-1$ be the largest integer with $\ell(1-p)<2$. There is $\gamma>0$, which depends only on $p$, such that with probability tending to $1$ as $n\to\infty$ the following holds: for every $m\in(0,1]$ there are a set $E$ with $\mu(E)=m$ and a polynomial $f\in L^2_{A_n}$, $f\ne0$, with $\int_E|f|^2\,d\mu\le\gamma\,m^{2\ell-1}\int_\T|f|^2\,d\mu$. Consequently, if \eqref{eq:main} holds with some function $F$ and with probability at least $0.99$ for infinitely many $n$, then $F(m)\le\gamma\,m^{2\ell-1}$ for all $m$.
+\end{proposition}
+
+We recall the short proof in Section~\ref{ss:decay}. For $p>\frac12$ we have $\ell\ge4$, and $\ell\to\infty$ as $p\to1$. So the constants must depend on $p$. If $m$ is not fixed, then short arcs are worse than progressions: by \cite[Proposition~1.5]{RS}, for $\frac12<p<1$ every function $F$ for which \eqref{eq:main} holds with probability at least $0.99$ for all large $n$ satisfies $\log\frac1{F(m)}\ge c\,m^{-p/(1-p)}$ for all small $m$, with some $c>0$ that depends on $p$.
+
+\subsection{Idea of the proof}\label{ss:idea}
+\emph{(1) One weight.} Let $\varphi$ be a function that is fixed before $A_n$ is chosen, $0\le\varphi\le1$, $\int\varphi\,d\mu\ge m$. We write $\varphi=\varphi_1+2\varphi_2$, where $\varphi_1\ge0$ has a bounded number of frequencies and all Fourier coefficients of $\varphi_2$ are small. The form $\int\varphi_1|f|^2$ connects only frequencies $a,b\in A_n$ whose difference belongs to a fixed bounded set. With high probability this splits $A_n$, up to boundedly many elements, into clusters of at most $1/(1-p)$ elements, and on polynomials with so few terms Tur\'an's lemma gives a lower bound. It remains to show that the form $\int\varphi_2|f|^2$ is small if the energy of $f$ is spread over many frequencies.
+
+\emph{(2) A small random part of a set of frequencies.} Suppose that $S,S'\subset A_n$ have $\sigma$ elements and that $\bigl|\int\varphi_2u\bar v\,d\mu\bigr|\ge\delta\sigma$ for $u=\sum_{a\in S}e_a$ and some $v=\sum_{b\in S'}d_be_b$ with $|d_b|\le1$. Then $|(\varphi_2u)^\wedge(b)|\ge\delta/2$ for many $b\in S'$. By Plancherel's formula only $4\sigma/\delta^2$ integers $b$ have this property, and they are determined by $S$. So $A_n$ contains at least $c\delta^2\sigma$ elements of a set of $O(\sigma)$ numbers that is determined by $S$. For a given set $S$ this has a probability of about $n^{-(1-p)c\delta^2\sigma}$. But there are about $n^{p\sigma}$ sets $S\subset A_n$ with $\sigma$ elements, and the union bound fails. The remedy is that we do not need to know $S$. Let $S_0\subset S$ be a random part of $S$ that contains each element with a small probability $\theta$. For most $b$ the number $(\varphi_2u)^\wedge(b)=\sum_{a\in S}\hat\varphi_2(b-a)$ is close to $\theta^{-1}\sum_{a\in S_0}\hat\varphi_2(b-a)$, since the coefficients of $\varphi_2$ are small. So a set of $O(\sigma)$ numbers that contains many elements of $S'$ is already determined by $S_0$, and there are only $n^{O(\theta\sigma)}$ sets $S_0$. If $\theta$ is small compared with $(1-p)\delta^2$, then the union bound works, and it leaves an exceptional probability $n^{-c'\sigma}$. Therefore it is possible to treat $n^s$ weights at once if $\sigma\ge Cs$. In the language of combinatorics $S_0$ is a \emph{fingerprint}, and the set that it determines is a \emph{container}, as in the container method for hypergraphs \cite{BMS,ST}. Random parts of this kind are also well known in analysis as Maurey's empirical method \cite{Pi}.
+
+\emph{(3) The dimension bound.} The set where a single polynomial $f$ is small is in general not determined by a small part of its frequencies: a random part of $f$ has fluctuations of the same order as $f$. This changes if we have many orthonormal polynomials $f_1,\dots,f_M$ that are small on the same set $Z$. Let $f=(f_1,\dots,f_M)$, and suppose for simplicity that the energy $\sum_j|\hat f_j(a)|^2$ is spread evenly over a set of $s$ frequencies. Let $f_0$ be the part of $f$ that belongs to a random part with $\theta s$ frequencies. The fluctuations of $|f_0|^2$ are now averaged over $j$, and for large $M$ they are close to a constant: with a small error in $L^1(\T)$ we have
+\[
+\tfrac1{\theta M}|f_0|^2\ \approx\ \theta\,\tfrac1M|f|^2+(1-\theta).
+\]
+So, up to a set of small measure, $Z$ is contained in the set where $|f_0|^2/(\theta M)$ is at most $1-\theta$ plus a small number. This set is determined by $\theta s$ frequencies, and $f$ is small on it, too. By (1) and (2) this is impossible, because the energy of $f$ is spread over $s$ frequencies, which is much more than $\theta s$. This contradiction bounds $M$. In general the energy of $f$ is distributed over many scales. We use (2) once more to show that the parts of $f$ that belong to separated scales are almost orthogonal in a strong sense, so that each of them is small on $Z$. If the energy is spread over many scales, then each new scale makes the common zero set smaller by a fixed amount, and this can happen only a bounded number of times. Otherwise a fixed part of the energy lies on one scale, and we are in the case that we have described.
+
+\emph{(4) From the dimension bound to the inequality.} Suppose that a normalized polynomial $f\in L^2_{A_n}$ is extremely small on a set $E$ with $\mu(E)\ge m$. The shift $f(\cdot+y)$ is small on $E-y$. So for small $y$ both $f$ and $f(\cdot+y)$ are small on $E\cap(E-y)$, and this set is only a little smaller than $E$. If $f$ and $f(\cdot+y)$ are not almost linearly dependent, then they span a space of dimension $2$ that is small on $E\cap(E-y)$. We repeat this with the space instead of $f$, and we get spaces of dimension $3,4,\dots$ that are small on slowly decreasing sets, until we have a contradiction to (3). In each step we need a shift that produces a new direction. If there were no such shift, then the space would be almost invariant under all shifts. So it would be close to a space that is spanned by a few characters, and by Tur\'an's lemma the functions in such a space are not small on a set of positive measure. The distance between the space and the shifted space depends continuously on $y$, and so we can choose $y$ such that this distance has a prescribed small value. Then the shifted space contains a new direction, and the two spaces are still so close to each other that the set on which both are small is almost as large as before. All this is quantitative. The combination of a bound for the dimension with small shifts goes back to Zygmund and Nazarov.
+
+\subsection{What is not proved}\label{ss:open}
+We do not know the order of the best function $F$. If $m$ is fixed and $n\to\infty$, then Theorem~\ref{thm:explicit} gives a constant that is doubly exponential in a power of $1/m$, while the necessary condition in Proposition~\ref{prop:decay} is only a power of $m$. For the sets $\{x\colon Dx\in I\}$ with an arc $I$ and $D\in\N$ this power is sharp if $2/(1-p)$ is not an integer \cite[Theorem~1.8]{RS}, and we do not know whether other sets can be worse. \emph{Is there a number $K=K(p)$ such that, for every fixed $m$ and with probability tending to $1$, the constant in Theorem~\textup{\ref{thm:explicit}} can be replaced by $Km^{-K}$?}
+
+The proofs use that $A_n$ is random. They give no information about two deterministic questions: whether \eqref{eq:C} holds with a constant that depends only on $\mu(E)$ for general $\Lambda(q)$-sets, and whether this is true for unions of two sets with $R(\Lambda)<\infty$, as Nazarov asks in \cite[\S3.4]{N93}. We also do not consider infinite random sets.
+
+\subsection{Credits}\label{ss:credits}
+The question is Nazarov's, and so is the method by which the inequality is deduced from a bound for the dimension \cite{N93}. The argument with small shifts in Section~\ref{s:shifts} is a finite version of the argument in \cite[Section~5]{Si}, where a limit along an ultrafilter is used. In \cite[Section~10]{RS} the question was reduced to a bound for the number of small eigenvalues of the compression of the multiplication by $\one_E$ to $L^2_{A_n}$, uniformly in $E$; Theorem~\ref{thm:dim} is a bound of this kind. The existence of random $\Lambda(q)$-sets of the maximal size is Bourgain's theorem \cite{Bo}; other proofs are due to Talagrand \cite{Ta} and to Burstein, Iosevich and Krause \cite{BIK}, see also \cite{JLOV}. For a single $\Lambda(q)$-set and a single set $E$ the inequality \eqref{eq:C} is due to Miheev \cite{Mi}, with extensions by Fournier \cite{Fo} and Hare \cite{Ha}. Uncertainty principles for random spectra and for sets $E$ whose measure is close to $1$ were derived from Bourgain's theorem by Iosevich, Mayeli and Jaming \cite{IM,IJM}. Our union bound is related to the method of containers \cite{BMS,ST}, whose idea goes back to Kleitman and Winston \cite{KW}, and to Maurey's empirical method \cite{Pi}. In the theory of selector processes, too, rare events are covered by small families of simple ``witnesses'', see Talagrand \cite{Ta2} and Park and Pham \cite{PP}. The proof of Theorem~\ref{thm:all} follows the maximum of a concave functional while the frequencies are inserted one after the other; union bounds over the histories of such a process, controlled by a potential, are used in \cite{BIK} for Bourgain's theorem. As far as we know, Theorems~\ref{thm:main}, \ref{thm:dim}, \ref{thm:low}, \ref{thm:explicit} and~\ref{thm:all} are new.
+
+\subsection{Organization}\label{ss:org}
+Section~\ref{s:prelim} contains the random model, two inequalities for polynomials on sets of positive measure, and two lemmas on finite sets of frequencies. In Section~\ref{s:flat} we decompose polynomials into flat ones, and Section~\ref{s:union} contains the main union bound. Theorem~\ref{thm:low} is proved in Section~\ref{s:low}, Theorem~\ref{thm:dim} in Section~\ref{s:dim}, Theorem~\ref{thm:main} in Section~\ref{s:shifts} and Theorem~\ref{thm:explicit} in Section~\ref{s:nazarov}. Theorem~\ref{thm:lambdaq} is proved in Section~\ref{s:lambdaq}. Sections~\ref{s:prelim}--\ref{s:shifts} and~\ref{s:lambdaq} contain a complete proof of Theorem~\ref{thm:main}, which does not use other results. Section~\ref{s:all} is independent of them and contains the proof of Theorem~\ref{thm:all}. Section~\ref{s:remarks} contains the proof of Proposition~\ref{prop:decay} and remarks.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Conventions}\label{ss:conventions}
+Throughout, $0<p<1$ and $\alpha\ge1$ are fixed,
+\[
+\beta=1-p,\qquad v_0=\lfloor1/\beta\rfloor .
+\]
+All constants may depend on $p$ and $\alpha$, also if this is not mentioned. All sets and functions are measurable. A trigonometric polynomial (t.p.) is a finite sum $\sum c_re_r$; the number of its terms is the number of its nonzero coefficients. For $f\in L^1(\T)$ let $\hat f(r)=\int_\T f\,e_{-r}\,d\mu$; for longer expressions we write $(f)^\wedge(r)$. By $\one_E$ we denote the indicator of a set, and by $\one[\,\cdot\,]$ that of a condition.
+
+We need functions with values in $\C^M$, where $M\in\N$ may be large. Let $\ip vw$ be the scalar product of $\C^M$, linear in $v$, $|v|$ the norm, and $\ball_M$ the closed unit ball. For $u\in\C^M$ let $u\otimes u^*$ be the operator $w\mapsto\ip wu\,u$. We write $\|\cdot\|_{\mathrm{op}}$ and $\hs{\cdot}$ for the operator norm and the Hilbert--Schmidt norm on the space $\End(\C^M)$ of linear operators; $\|\cdot\|_{\mathrm{op}}\le\hs\cdot$. Fourier coefficients of functions with values in $\C^M$ or in $\End(\C^M)$ are defined as above, and Plancherel's formula holds for the norms $|\cdot|$ and $\hs\cdot$. A vector-valued t.p.\ with spectrum in $A$ is a sum $g=\sum_{a\in A}G(a)e_a$ with $G(a)\in\C^M$.
+
+A \emph{$\tau$-net} of a set is a finite subset such that every point of the set has distance at most $\tau$ from it. The ball $\ball_M$ has a $\tau$-net with at most $(1+\frac2\tau)^{2M}$ elements.
+
+A \emph{selector} with mean $\theta$ is a random variable that takes the value $1$ with probability $\theta$ and the value $0$ with probability $1-\theta$. There are two kinds of randomness in this paper. The first one is the random set $A_n$, with probability $\P$ and expectation $\E$. The second one consists of auxiliary selectors. We use them, for a given realization of $A_n$, to prove that a set has a subset with certain properties; then we fix a subset with these properties. Probabilities and expectations with respect to auxiliary selectors are denoted by $\P_\zeta$ and $\E_\zeta$.
+
+``For $n\ge n_0(\dots)$'' means: for all $n$ that are larger than a number that depends only on $p$, $\alpha$ and the parameters in brackets. Since $A_n$ takes only finitely many values, all events that we consider are measurable.
+
+\subsection{The random set}\label{ss:random}
+From now on $A=A_n$ is a random subset of $[n]$ with the property \eqref{eq:model}, that is,
+\begin{equation}\label{eq:beta}
+\P(S\subset A)\le n^{-\beta\,\#S}\qquad(S\subset[n]).
+\end{equation}
+If $A$ is uniformly distributed among the subsets with $N=\lfloor n^p\rfloor$ elements and $\#S=k\le N$, then $\P(S\subset A)=\prod_{i<k}\frac{N-i}{n-i}\le(N/n)^k\le n^{-\beta k}$, and for $k>N$ the probability is $0$. If the events $a\in A$ are independent with probability $n^{-\beta}$, then equality holds in \eqref{eq:beta}. We shall use only \eqref{eq:beta}. In particular, all constants and all numbers $n_0$ below do not depend on the distribution of $A$.
+
+\begin{lemma}\label{lem:tails}
+Let $k>0$ be a real number, and let $D\subset\Z$ be a fixed set with $\#D\le\Lambda k$, where $\Lambda>0$ and $e\Lambda n^{-\beta}\le1$. Then $\P(\#(A\cap D)\ge k)\le(e\Lambda n^{-\beta})^k$.
+\end{lemma}
+
+\begin{proof}
+Let $k'=\lceil k\rceil$. If $\#(A\cap D)\ge k$, then $A$ contains a subset of $D$ with $k'$ elements. There are at most $(e\,\#D/k')^{k'}\le(e\Lambda)^{k'}$ such subsets. So by \eqref{eq:beta} the probability is at most $(e\Lambda n^{-\beta})^{k'}\le(e\Lambda n^{-\beta})^k$.
+\end{proof}
+
+The lemma will be used in the following way. If a set $D$ of $O(k)$ integers is known in advance, then $A$ contains $k$ elements of $D$ only with a probability of about $n^{-\beta k}$. We shall also use that $[n]$ has at most $n^{2k}$ subsets with at most $k$ elements ($n\ge2$, $k\ge0$ real); indeed their number is at most $(n+1)^k$.
+
+\subsection{Two inequalities for polynomials on sets of positive measure}\label{ss:turan}
+The first inequality is for polynomials with few terms and arbitrary frequencies. The second one is for all polynomials with spectrum in $[n]$; its constant depends on $n$, and we use it only for those $n$ that are small in comparison with $1/\mu(E)$.
+
+\begin{lemma}[Tur\'an's lemma]\label{lem:turan}
+Let $v\in\N$ and $t_v(m)=\frac m{2v}\bigl(\frac m4\bigr)^{2\cdot4^v}$ for $0<m\le1$. Then $\int_E|P|^2\,d\mu\ge t_v(\mu(E))\,\|P\|_2^2$ for all t.p.\ $P$ with at most $v$ terms and all $E\subset\T$ with $\mu(E)>0$.
+\end{lemma}
+
+This is a form of Tur\'an's lemma that is due to Nazarov. By \cite[Theorem~1.4]{N93} the sum of the moduli of the coefficients of $P$ is at most $(14/\mu(E))^{v-1}\sup_E|P|$, and this gives the lemma with the much better function $\frac m2\bigl(\frac m{28}\bigr)^{2v-2}$. We use the lemma for $v=v_0$ and, in Section~\ref{s:shifts}, for a large number $v$. In both cases the size of the constant is not important, and the following short proof is sufficient.
+
+\begin{proof}
+We first show by induction on $v$ that
+\begin{equation}\label{eq:turansup}
+\max_j|c_j|\le\Bigl(\frac2m\Bigr)^{4^v}\sup_E|P|\qquad\text{if }P=\sum_{j=1}^vc_je_{r_j},\ \ \mu(E)\ge m,
+\end{equation}
+where $r_1,\dots,r_v$ are different integers. This is clear for $v=1$. Let $v\ge2$, let $|P|\le\eta$ on $E$, and let $|c_1|=\max_j|c_j|$. For $t\in\T$ the t.p.
+\[
+Q_t(x)=P(x+t)-e_{r_2}(t)P(x)=\sum_{j\ne2}c_j\bigl(e_{r_j}(t)-e_{r_2}(t)\bigr)e_{r_j}(x)
+\]
+has at most $v-1$ terms, $|Q_t|\le2\eta$ on $E\cap(E-t)$, and the modulus of its coefficient at $e_{r_1}$ is $|c_1|\,|e_{r_1-r_2}(t)-1|$. The mean value over $t$ of $\mu(E\cap(E-t))$ is $\mu(E)^2\ge m^2$, so $\mu(E\cap(E-t))\ge m^2/2$ for all $t$ in a set of measure at least $m^2/2$. On the other hand, for every integer $r\ne0$ the set $\{t\colon|e_r(t)-1|<m^2/2\}$ has measure at most $m^2/4$, since
+\begin{equation}\label{eq:sine}
+|e^{2\pi iy}-1|\ge4|y|\qquad\text{for }|y|\le\tfrac12 .
+\end{equation}
+So we can choose $t$ with $\mu(E\cap(E-t))\ge m^2/2$ and $|e_{r_1-r_2}(t)-1|\ge m^2/2$. The induction hypothesis for $Q_t$ gives $|c_1|\,\frac{m^2}2\le2\eta\,(4/m^2)^{4^{v-1}}$, that is, $|c_1|\le(2/m)^{2+2\cdot4^{v-1}}\eta\le(2/m)^{4^v}\eta$.
+
+Now let $m=\mu(E)$, and let $E'$ be the set of all $x\in E$ with $|P(x)|^2\le\frac2m\int_E|P|^2\,d\mu$. Then $\mu(E')\ge\frac m2$, and \eqref{eq:turansup} for $E'$ gives $\|P\|_2^2\le v\max_j|c_j|^2\le v\bigl(\frac4m\bigr)^{2\cdot4^v}\frac2m\int_E|P|^2\,d\mu$.
+\end{proof}
+
+\begin{lemma}\label{lem:remez}
+Let $n\in\N$, $f\in L^2_{[n]}$ and $\mu(E)\ge m>0$. Then $\int_E|f|^2\,d\mu\ge\bigl(\frac m{20}\bigr)^{2n+1}\|f\|_2^2$.
+\end{lemma}
+
+\begin{proof}
+This is well known; we give the proof by interpolation. The set of all $x\in E$ with $|f(x)|^2\le\frac2m\int_E|f|^2\,d\mu$ has measure at least $\frac m2$. So it contains a compact set $E'$ with $m':=\mu(E')\ge\frac m3$. We identify $\T$ with $[0,1)$, and for $1\le j\le n$ let $x_j$ be the smallest $y\in[0,1]$ with $\mu(E'\cap[0,y])=\frac jnm'$. Then $E'\cap[y,x_j]$ has positive measure for every $y<x_j$, and so $x_j\in E'$. For $i<j$ we have $x_j-x_i\ge\frac{j-i}nm'$ and $1-(x_j-x_i)\ge\frac{n-(j-i)}nm'$. So by \eqref{eq:sine} the points $z_j=e^{2\pi ix_j}$ satisfy $|z_i-z_j|\ge\frac{4m'}n\min\{|i-j|,n-|i-j|\}$, and for every $j$
+\[
+\prod_{i\ne j}|z_i-z_j|\ge\Bigl(\frac{4m'}n\Bigr)^{n-1}\prod_{k=1}^{n-1}\min\{k,n-k\}\ge\Bigl(\frac{4m'}n\Bigr)^{n-1}\frac{(n-1)!}{2^{n-1}}\ge\frac{(2m')^{n-1}}{e^n}.
+\]
+Here we have used that the product over $k$ is $\lfloor\frac n2\rfloor!\,\lfloor\frac{n-1}2\rfloor!\ge2^{-(n-1)}(n-1)!$ and that $n!\ge(n/e)^n$. We have $|f(x)|=|Q(e^{2\pi ix})|$ with an algebraic polynomial $Q$ of degree at most $n-1$. By Lagrange's interpolation formula, for $|z|=1$,
+\[
+|Q(z)|\le\sum_{j=1}^n|Q(z_j)|\prod_{i\ne j}\frac{|z-z_i|}{|z_j-z_i|}\le n\,2^{n-1}\frac{e^n}{(2m')^{n-1}}\max_j|Q(z_j)|\le\Bigl(\frac{2e}{m'}\Bigr)^n\max_j|f(x_j)| .
+\]
+Since $x_j\in E'$, we get $\|f\|_2^2\le\sup_\T|f|^2\le\bigl(\frac{6e}m\bigr)^{2n}\frac2m\int_E|f|^2\,d\mu$.
+\end{proof}
+
+\subsection{Clusters of frequencies}\label{ss:clusters}
+Let $Q\subset\Z\setminus\{0\}$ be a finite set with $Q=-Q$. We join two elements $a,a'$ of $A$ by an edge if $a-a'\in Q$. A pattern of $v$ elements that is given up to translation occurs in $A$ with probability at most $n\cdot n^{-\beta v}$. So one expects that all connected components of this graph have at most $v_0=\lfloor1/\beta\rfloor$ elements, up to a bounded number of exceptions. Let $X_Q\subset A$ be the union of all components with more than $v_0$ elements.
+
+\begin{lemma}\label{lem:components}
+There is a number $C$ such that for every $N\in\N$ and all $n\ge n_0(N)$, with probability at least $1-n^{-\alpha-1}$, we have $\#X_Q\le D(N):=CN^2$ for all symmetric sets $Q\subset\Z\setminus\{0\}$ with at most $N$ elements.
+\end{lemma}
+
+\begin{proof}
+Let $v=v_0+1$, so that $\beta v>1$. All vertices have degree at most $N$. We claim that a component $\Delta$ with at least $v$ elements contains at least $\#\Delta/(v^2N)$ pairwise disjoint connected sets with $v$ elements. Let $\Delta_1,\dots,\Delta_k$ be a maximal family of such sets; $k\ge1$. The components of $\Delta\setminus\bigcup_i\Delta_i$ have fewer than $v$ elements, and each of them contains a neighbour of an element of $\bigcup_i\Delta_i$. So there are at most $kvN$ of them, and $\#\Delta\le kv+kvN(v-1)\le kv^2N$.
+
+Let $k_0=\lceil(N+\alpha+2)/(\beta v-1)\rceil$. Then $k_0v^2N\le CN^2$ if $C$ is large enough. If $\#X_Q>k_0v^2N$, then $A$ contains $k_0$ pairwise disjoint sets with $v$ elements that are connected in the graph on $[n]$ that is defined by $Q$. For a given set $Q$ there are at most $n(vN)^v$ connected sets with $v$ elements in $[n]$: one chooses one element, and then successively new elements that differ from an earlier one by an element of $Q$. Only $Q\cap[-n,n]$ matters, and there are at most $(n+1)^N$ such sets. By \eqref{eq:beta} the probability that $\#X_Q>k_0v^2N$ for some $Q$ is at most
+\[
+(n+1)^N\bigl(n(vN)^v\bigr)^{k_0}n^{-\beta vk_0}\le2^N(vN)^{vk_0}\,n^{N-(\beta v-1)k_0}\le2^N(vN)^{vk_0}\,n^{-\alpha-2}.\qedhere
+\]
+\end{proof}
+
+\subsection{A smoothing kernel}\label{ss:kernel}
+To separate the large Fourier coefficients of a function from the small ones we convolve it with the following kernel. It is the normalized square of a Dirichlet kernel for a multidimensional progression that is adapted to a given set of frequencies.
+
+\begin{lemma}\label{lem:kernel}
+Let $Q\subset\Z$ be a set with at most $N$ elements, $N\ge1$, and let $0<\kappa<1$. There is a t.p.\ $k\ge0$ with $\int_\T k\,d\mu=1$, $0\le\hat k\le1$, $\hat k(r)\ge1-\kappa$ for $r\in Q$, and $\#\{r\colon\hat k(r)\ne0\}\le(3N/\kappa)^{4N}$.
+\end{lemma}
+
+\begin{proof}
+For integers $L\ge0$ let $H_L=\{\sum_{r\in Q}j_rr\colon j_r\in\{0,1,\dots,L\}\}$. Then $\#H_L\le(L+1)^N$. Let $L_1=\lfloor(2N/\kappa)^2\rfloor+1$. Since $\log(1+\kappa)\ge\frac\kappa2$ and $\log(1+L_1)\le L_1^{1/2}$, we have $(1+\kappa)^{L_1}\ge\exp(\frac\kappa2L_1)>\exp(NL_1^{1/2})\ge(L_1+1)^N$. So there is $L<L_1$ with $\#H_{L+1}\le(1+\kappa)\,\#H_L$, since otherwise $\#H_{L_1}\ge(1+\kappa)^{L_1}$. Put $k=(\#H_L)^{-1}\bigl|\sum_{h\in H_L}e_h\bigr|^2$. Then $\hat k(r)=\#(H_L\cap(H_L+r))/\#H_L$. For $r\in Q$ both $H_L$ and $H_L+r$ are contained in $H_{L+1}$, so $\#(H_L\cap(H_L+r))\ge2\,\#H_L-\#H_{L+1}\ge(1-\kappa)\,\#H_L$. The number of frequencies of $k$ is at most $(\#H_L)^2\le(L_1+1)^{2N}\le(3N/\kappa)^{4N}$.
+\end{proof}
+
+\section{Flat polynomials}\label{s:flat}
+
+The union bounds in this paper are for polynomials whose nonzero coefficients have about the same modulus. In this section we decompose a general polynomial into such polynomials, and we show that they are almost orthogonal to every function that is known in advance.
+
+\subsection{Decomposition}\label{ss:blocks}
+For real $\sigma\ge1$ and $M\in\N$ let $\cF_M(\sigma)$ be the set of all $u=\sum_{a\in A}c_ae_a$ with $c_a\in\C^M$ that have at most $\sigma$ nonzero coefficients and satisfy $|c_a|\le\sigma^{-1/2}$ for all $a$. Then $\|u\|_2\le1$. We call these polynomials \emph{flat} and think of the case that there are about $\sigma$ coefficients of modulus about $\sigma^{-1/2}$. The set $\cF_M(\sigma)$ depends on the random set $A$.
+
+\begin{lemma}\label{lem:blocks}
+Let $\sigma_0\ge1$, $\sigma_k=2^k\sigma_0$ and $u=\sum_{a\in A}c_ae_a$ with $\sum_a|c_a|^2\le1$ and $|c_a|^2\le1/\sigma_0$ for all $a$. Then $A$ is the disjoint union of sets $S_0,\dots,S_{k_1}$ with $2^{k_1}\le4n$ such that $\sum_{a\in S_k}c_ae_a=\alpha_ku_k$ with $u_k\in\cF_M(\sigma_k)$, $\alpha_k\ge0$ and $\sum_k\alpha_k^2\le5$.
+\end{lemma}
+
+\begin{proof}
+We order $A$ such that $|c_a|$ decreases. Let $S_0$ consist of the first $\lfloor\sigma_0\rfloor$ elements, $S_1$ of the next $\lfloor\sigma_1\rfloor$ elements, and so on, until all elements of $A$ are used. Let $\alpha_k=\sigma_k^{1/2}\max_{a\in S_k}|c_a|$ and $u_k=\alpha_k^{-1}\sum_{a\in S_k}c_ae_a$ (and $u_k=0$ if $\alpha_k=0$). Then $u_k\in\cF_M(\sigma_k)$ and $\alpha_0^2\le1$. If $k\ge1$ and $S_k\ne\emptyset$, then $S_{k-1}$ has $\lfloor\sigma_{k-1}\rfloor\ge\frac12\sigma_{k-1}$ elements, and $|c_{a'}|\ge|c_a|$ for $a'\in S_{k-1}$ and $a\in S_k$. So $\alpha_k^2\le\sigma_k\cdot\frac2{\sigma_{k-1}}\sum_{a\in S_{k-1}}|c_a|^2=4\sum_{a\in S_{k-1}}|c_a|^2$, and the sum over $k$ gives $\sum_k\alpha_k^2\le5$. Moreover $2^{k-1}\le\sigma_{k-1}\le2\,\#S_{k-1}\le2n$.
+\end{proof}
+
+\subsection{Functions that are known in advance}\label{ss:fixed}
+\begin{lemma}\label{lem:large}
+Let $\sigma\ge1$, $\tau>0$ and $h\in L^2(\T;\C^M)$ with $\|h\|_2\le1$, and let $D=\{b\in\Z\colon|\hat h(b)|\ge\frac\tau2\,\sigma^{-1/2}\}$. Then $\#D\le4\sigma/\tau^2$. If $\bigl|\int_\T\ip hv\,d\mu\bigr|>\tau$ for some $v\in\cF_M(\sigma)$, then $A$ contains at least $\tau^2\sigma/4$ elements of $D$.
+\end{lemma}
+
+\begin{proof}
+The first statement follows from $\sum_b|\hat h(b)|^2\le1$. Let $v=\sum_{b\in S}d_be_b$ with $S\subset A$, $\#S\le\sigma$ and $|d_b|\le\sigma^{-1/2}$. Then $\tau<\sum_{b\in S}|\hat h(b)|\,|d_b|\le\sigma^{-1/2}\sum_{b\in S}|\hat h(b)|$. The $b\in S\setminus D$ contribute at most $\frac\tau2$ to the right side. By the Cauchy--Schwarz inequality, $\frac\tau2\le\sigma^{-1/2}(\#(S\cap D))^{1/2}$.
+\end{proof}
+
+So if $h$ is fixed before $A$ is chosen, then by Lemma~\ref{lem:tails} the probability that $\bigl|\int\ip hv\,d\mu\bigr|>\tau$ for some $v\in\cF_M(\sigma)$ is at most about $n^{-\beta\tau^2\sigma/4}$. Therefore we can treat a family of $n^{c\sigma}$ functions $h$ at once, if $c$ is small compared with $\beta\tau^2$. The next lemma applies this to functions $h$ that are determined by far fewer frequencies than $v$.
+
+\begin{lemma}[separated scales]\label{lem:far}
+For every $K\ge1$ there is $J(K)\in\N$, which depends only on $K$ and $p$, such that the following holds for all $n\ge n_0$, all $M\in\N$, all real $\sigma\ge1$ and all integers $j\ge J(K)$ with $2^j\le4n$. Let $\cH$ be a fixed family of at most $n^{K(j+1)\sigma}$ functions $h\in L^2(\T;\C^M)$ with $\|h\|_2\le1$. With probability at least $1-n^{-K(j+1)\sigma}$ we have
+\begin{equation}\label{eq:farscales}
+\Bigl|\int_\T\ip hv\,d\mu\Bigr|\le\tfrac12\,2^{-\beta j/8}\qquad\text{for all }h\in\cH\text{ and all }v\in\cF_M(2^j\sigma).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\sigma'=2^j\sigma$, $\tau=\frac12\,2^{-\beta j/8}$ and $k=\tau^2\sigma'/4$. If \eqref{eq:farscales} fails for some $h\in\cH$, then by Lemma~\ref{lem:large} the set $A$ contains at least $k$ elements of a set that is determined by $h$ and has at most $4\sigma'/\tau^2=16\tau^{-4}k$ elements. Here $16\tau^{-4}=256\cdot2^{\beta j/2}\le512\,n^{\beta/2}$. So for given $h$ the probability is, by Lemma~\ref{lem:tails}, at most $(512\,e\,n^{-\beta/2})^k\le n^{-\beta k/4}$ for $n\ge n_0$. Moreover
+\[
+\frac{\beta k}4=\frac\beta{64}\,2^{j-\beta j/4}\sigma\ge\frac\beta{64}\,2^{3j/4}\sigma\ge2K(j+1)\sigma,
+\]
+if $j\ge J(K)$ and $J(K)$ is large enough. The sum of these probabilities over $h\in\cH$ is at most $n^{-K(j+1)\sigma}$.
+\end{proof}
+
+\section{Functions with small Fourier coefficients: the main union bound}\label{s:union}
+
+In this section we consider a function that is fixed in advance and whose Fourier coefficients are all small, and we show that it is almost uncorrelated with the products $u\bar v$ of all polynomials $u,v\in L^2_A$ with small coefficients. We need this for vector-valued polynomials. The scalar case $M=1$ contains all ideas, and the reader may think of it at first.
+
+\begin{proposition}\label{prop:union}
+For every $\delta\in(0,1)$ there are $\eps(\delta)\in(0,1)$ and $C(\delta)\ge1$ such that the following holds for all $M\in\N$, all $n\ge n_0(\delta,M)$ and all real $s\ge1$, with $\eps=\eps(\delta)$ and $C=C(\delta)$. Let $\Psi\colon\T\to\End(\C^M)$ be a fixed measurable function with $\hs{\Psi(x)}\le1$ for all $x$ and $\hs{\hat\Psi(r)}\le\eps$ for all $r\in\Z$. With probability at least $1-n^{-(\alpha+6)s}$ we have
+\begin{equation}\label{eq:union}
+\Bigl|\int_\T\ip{\Psi u}v\,d\mu\Bigr|\le\delta
+\end{equation}
+for all $u=\sum_{a\in A}c_ae_a$ and $v=\sum_{b\in A}d_be_b$ with coefficients $c_a,d_b\in\C^M$ that satisfy
+\begin{equation}\label{eq:flat}
+\sum_a|c_a|^2\le1,\qquad\sum_b|d_b|^2\le1,\qquad|c_a|^2\le\frac1{Cs},\qquad|d_b|^2\le\frac1{Cs}\quad(a,b\in A).
+\end{equation}
+\end{proposition}
+
+Three points are important for the applications. The numbers $\eps(\delta)$ and $C(\delta)$ do not depend on $M$. The number $n_0(\delta,M)$ depends neither on $s$ nor on $\Psi$. And the exceptional probability is so small that one can treat $n^{4s}$ functions $\Psi$ at the same time.
+
+We decompose $u$ and $v$ into flat polynomials. If $u\in\cF_M(\sigma)$ and $v\in\cF_M(\sigma')$ and $\sigma'$ is much larger than $\sigma$, then the integral in \eqref{eq:union} is small by Lemma~\ref{lem:far}, because the function $\Psi u$ is determined by $\sigma$ frequencies and their coefficients. Here the coefficients of $\Psi$ need not be small. If $\sigma$ and $\sigma'$ are comparable, there are too many functions $\Psi u$ for a union bound, and we replace $u$ by a small random part of it (Section~\ref{ss:comparable}). For this we need an estimate for the rows of the matrix $(\hat\Psi(b-a))_{b,a\in A}$ (Section~\ref{ss:rows}). We shall use the formulas
+\begin{equation}\label{eq:form}
+(\Psi u)^\wedge(b)=\sum_{a\in A}\hat\Psi(b-a)c_a\quad(b\in\Z),\qquad\int_\T\ip{\Psi u}v\,d\mu=\overline{\int_\T\ip{\Psi^*v}u\,d\mu},
+\end{equation}
+and $\|\Psi u\|_2\le\|u\|_2$, which is true because $\|\Psi(x)\|_{\mathrm{op}}\le1$.
+
+\subsection{Rows with a large norm}\label{ss:rows}
+For $b\in A$ the sum of the numbers $\hs{\hat\Psi(b-a)}^2$ over all $a\in\Z$ is at most $\int_\T\hs\Psi^2\,d\mu\le1$. If $a$ runs only through the sparse set $A$, one expects a much smaller number. There can be exceptional $b$, and the following lemma bounds their number.
+
+\begin{lemma}\label{lem:rows}
+Let $0<\rho<1$ and $\eps_0(\rho)=(\beta\rho/144)^{1/2}$. Let $(\pi_r)_{r\in\Z}$ be fixed numbers with $0\le\pi_r\le\eps_0(\rho)^2$ and $\sum_r\pi_r\le1$. For all real $K>0$ and all $n\ge n_0(\rho)$,
+\begin{equation}\label{eq:rows}
+\P\Bigl(\#\Bigl\{a\in[n]\colon\sum_{b\in A}\pi_{b-a}\ge\rho\Bigr\}\ge K\Bigr)\le n^{-\beta\rho K/8}.
+\end{equation}
+\end{lemma}
+
+Some smallness of the numbers $\pi_r$ is necessary. If $\pi_\lambda=1$ for one $\lambda\ne0$, then the condition on $a$ says that $a+\lambda\in A$, and all elements of $A-\lambda$ have this property.
+
+\emph{Idea of the proof.} If the sum for $a$ is at least $\rho$, then it has many terms, because the $\pi_r$ are small. So $A$ contains many elements of a set that is determined by $a$. If there are at least $8/\beta$ such elements, then the probability of this is so small that we can afford the $n$ possible choices of $a$. For several $a$ we choose these elements of $A$ successively, such that no element is used twice; then the probabilities multiply. Since the sum of $\pi_{b-a}$ over all $a$ is at most $1$ for every $b$, we need at least $\rho K/2$ elements of $A$ to produce $K$ large sums.
+
+\begin{proof}
+We write $\eps_0=\eps_0(\rho)$. For integers $j\ge0$ let $R_j=\{r\colon2^{-j-1}\eps_0^2<\pi_r\le2^{-j}\eps_0^2\}$, so that $\#R_j\le2^{j+1}\eps_0^{-2}$, and let
+\[
+k'_j=\frac{\rho\,2^j}{8(j+1)^2\eps_0^2},\qquad k_j=\lceil k'_j\rceil,\qquad j_*=\Bigl\lfloor\log_2\frac{4n}\rho\Bigr\rfloor .
+\]
+Since $2^j\ge\frac49(j+1)^2$ for all $j\ge0$, we have $k_j\ge\frac\rho{18\eps_0^2}=\frac8\beta$.
+
+\emph{Step 1. If $a\in[n]$, $A'\subset A$ and $\sum_{b\in A'}\pi_{b-a}\ge\frac\rho2$, then $A'$ contains at least $k_j$ elements of $a+R_j$ for some $j\le j_*$.} Indeed, the $b\in A'$ with $\pi_{b-a}\le\frac\rho{4n}$ contribute at most $\frac\rho4$ to the sum, since $\#A'\le n$. For every other $b$ there is a $j$ with $b-a\in R_j$, and $\frac\rho{4n}<2^{-j}\eps_0^2\le2^{-j}$, so that $j\le j_*$. If the assertion were false, there would be at most $k_j-1<k'_j$ such $b$ for each $j$, and all these $b$ would contribute at most
+\[
+\sum_{j\ge0}k'_j\,2^{-j}\eps_0^2=\frac\rho8\sum_{j\ge0}\frac1{(j+1)^2}<\frac\rho4 .
+\]
+
+\emph{Step 2. Disjoint sets.} Let $X$ be the set in \eqref{eq:rows}, and let $X\ne\emptyset$. We choose successively $a_i\in X$, $j_i\le j_*$ and disjoint sets $B_i\subset A$. If $B_1,\dots,B_{i-1}$ are chosen and if there is an $a_i\in X$ with $\sum_{b\in A'}\pi_{b-a_i}\ge\frac\rho2$ for $A'=A\setminus(B_1\cup\dots\cup B_{i-1})$, then by Step~1 we find $j_i\le j_*$ and a set $B_i\subset A'\cap(a_i+R_{j_i})$ with exactly $k_{j_i}$ elements. This procedure stops after some number $m\ge1$ of steps. Let $B=B_1\cup\dots\cup B_m$. Then $\sum_{b\in B}\pi_{b-a}\ge\frac\rho2$ for all $a\in X$. We take the sum over $a\in X$ and use that $\sum_a\pi_{b-a}\le1$ for every $b$:
+\[
+\frac\rho2\,\#X\le\#B=k_{j_1}+\dots+k_{j_m} .
+\]
+
+\emph{Step 3. Union bound.} Let $\#X\ge K$. By Step~2 there are $m\ge1$, $j_1,\dots,j_m\le j_*$, elements $a_1,\dots,a_m\in[n]$ and pairwise disjoint sets $B_i\subset a_i+R_{j_i}$ with $\#B_i=k_{j_i}$ such that $\sum_ik_{j_i}\ge\frac{\rho K}2$ and $B_1\cup\dots\cup B_m\subset A$. For given $j$ the number of pairs $(a_i,B_i)$ with $j_i=j$ is at most
+\[
+n\Bigl(\frac{e\,\#R_j}{k_j}\Bigr)^{k_j}\le n\Bigl(\frac{16e(j+1)^2}\rho\Bigr)^{k_j}\le n^{\beta k_j/4}\qquad(n\ge n_0(\rho)),
+\]
+because $n\le n^{\beta k_j/8}$ and $16e(j_*+1)^2/\rho\le n^{\beta/8}$. For given pairs $(a_i,B_i)$ with disjoint $B_i$ the probability that $B_1\cup\dots\cup B_m\subset A$ is at most $n^{-\beta\sum_ik_{j_i}}$ by \eqref{eq:beta}. So the probability in \eqref{eq:rows} is at most
+\[
+\sum_{m\ge1}\ \sum_{\substack{j_1,\dots,j_m\\\sum_ik_{j_i}\ge\rho K/2}}n^{-\frac34\beta\sum_ik_{j_i}}\le n^{-\beta\rho K/8}\sum_{m\ge1}\Bigl(\sum_jn^{-\beta k_j/2}\Bigr)^m,
+\]
+where all indices $j$ and $j_i$ run through $\{0,\dots,j_*\}$. The last sum over $j$ is at most $(j_*+1)\,n^{-4}\le\frac12$ for $n\ge n_0(\rho)$, and then the sum over $m$ is at most $1$.
+\end{proof}
+
+\subsection{Comparable scales}\label{ss:comparable}
+\begin{lemma}\label{lem:near}
+Let $0<\delta_1<1$ and $J\in\N$. There are $\eps\in(0,1)$ and $c_1\in(0,1)$, which depend only on $\delta_1$, $J$ and $p$, with the following property. Let $M\in\N$ and $n\ge n_0(\delta_1,J,M)$, let $\sigma,\sigma'\ge1$ be real numbers with $2^{-J}\le\sigma/\sigma'\le2^J$, and let $\Psi\colon\T\to\End(\C^M)$ be a fixed measurable function with $\hs{\Psi(x)}\le1$ for all $x$ and $\hs{\hat\Psi(r)}\le\eps$ for all $r$. With probability at least $1-2n^{-c_1\sigma'}$ we have $\bigl|\int_\T\ip{\Psi u}v\,d\mu\bigr|\le\delta_1$ for all $u\in\cF_M(\sigma)$ and all $v\in\cF_M(\sigma')$.
+\end{lemma}
+
+\emph{Idea.} Let $S\subset A$ be the spectrum of $u$. If the integral is not small, then by Lemma~\ref{lem:large} the set $A$ contains many elements of a set of $O(\sigma')$ numbers that is determined by $u$. For a fixed $u$ the probability of this is about $n^{-c\sigma'}$ with a small number $c$, but there are far more than $n^{c\sigma'}$ sets $S$. The remedy is that we do not need to know $S$. Let $S_0$ be a random part of $S$ with a small density $\theta$. For most $b\in A$ the number $(\Psi u)^\wedge(b)=\sum_{a\in S}\hat\Psi(b-a)c_a$ is close to $\theta^{-1}\sum_{a\in S_0}\hat\Psi(b-a)c_a$, because the rows of the matrix $(\hat\Psi(b-a))_{b,a\in A}$ have small norms, with few exceptions. So a set of $O(\sigma')$ numbers that contains many elements of $A$ is already determined by $S_0$, and there are only $n^{O(\theta\sigma)}$ sets $S_0$.
+
+\begin{proof}
+Let
+\[
+\tau=\frac{\delta_1}2,\qquad\theta=\frac{\beta\tau^2}{576\cdot2^J},\qquad\rho=\frac{\theta\tau^2}{128\cdot2^J},\qquad\eps=\eps_0(\rho)=\Bigl(\frac{\beta\rho}{144}\Bigr)^{1/2},\qquad c_1=\frac{\beta\rho\tau^2}{128}.
+\]
+Let $\cN$ be a $\tau$-net of $\ball_M$ with at most $(3/\tau)^{2M}$ elements. If we replace the coefficients of $u\in\cF_M(\sigma)$ by close elements of $\sigma^{-1/2}\cN$, then $u$ changes by at most $\tau$ in the norm of $L^2$, and $\int\ip{\Psi u}v\,d\mu$ changes by at most $\tau$. So it is enough to show that this integral is at most $\tau$ for all $u\in\cF_M(\sigma)$ with coefficients in $\sigma^{-1/2}\cN$ and all $v\in\cF_M(\sigma')$.
+
+\emph{Exceptional rows.} Let $H$ be the set of all $b\in A$ with $\sum_{a\in A}\hs{\hat\Psi(b-a)}^2\ge\rho$. By Lemma~\ref{lem:rows} for $\pi_r=\hs{\hat\Psi(-r)}^2$ and $K=\tau^2\sigma'/16$ we have $\#H<\tau^2\sigma'/16$ with probability at least $1-n^{-c_1\sigma'}$.
+
+Suppose that this is true and that $\bigl|\int\ip{\Psi u}v\,d\mu\bigr|>\tau$ for some $u=\sum_{a\in S}c_ae_a$ and $v$ as above, $\#S\le\sigma$. By Lemma~\ref{lem:large} for $h=\Psi u$ there are at least $\tau^2\sigma'/4$ elements $b\in A$ with $|\hat h(b)|\ge\frac\tau2\sigma'^{-1/2}$. Let $B$ be the set of all these $b$ that do not belong to $H$; then $\#B\ge\frac3{16}\tau^2\sigma'$.
+
+\emph{Sampling.} Let $\zeta_a$ $(a\in S)$ be independent auxiliary selectors with mean $\theta$, let $S_0=\{a\in S\colon\zeta_a=1\}$, $u_0=\theta^{-1}\sum_{a\in S_0}c_ae_a$ and $h_0=\Psi u_0$. Then $\E_\zeta\hat h_0(b)=\hat h(b)$. For $b\in B$ we have, since $S\subset A$ and $b\notin H$,
+\begin{equation}\label{eq:variance}
+\E_\zeta|\hat h_0(b)-\hat h(b)|^2\le\frac1\theta\sum_{a\in S}|\hat\Psi(b-a)c_a|^2\le\frac1{\theta\sigma}\sum_{a\in A}\hs{\hat\Psi(b-a)}^2\le\frac\rho{\theta\sigma},
+\end{equation}
+and therefore, by Chebyshev's inequality and the choice of $\rho$,
+\[
+\P_\zeta\Bigl(|\hat h_0(b)-\hat h(b)|\ge\frac\tau4\,\sigma'^{-1/2}\Bigr)\le\frac{16\,\sigma'}{\tau^2}\cdot\frac\rho{\theta\sigma}\le\frac{16\cdot2^J\rho}{\theta\tau^2}=\frac18 .
+\]
+Moreover $\E_\zeta\#S_0\le\theta\sigma$. By Markov's inequality we can fix the selectors such that $\#S_0\le4\theta\sigma$ and such that $|\hat h_0(b)|\ge\frac\tau4\,\sigma'^{-1/2}$ for at least $\frac12\,\#B$ elements $b\in B$. Hence $A$ contains at least $k:=\tau^2\sigma'/16$ elements of the set
+\[
+D_0=\Bigl\{b\in\Z\colon|\hat h_0(b)|\ge\frac\tau4\,\sigma'^{-1/2}\Bigr\},\qquad\#D_0\le\frac{16\,\sigma'}{\tau^2}\,\|h_0\|_2^2\le\frac{64\,\sigma'}{\theta\tau^2}=\frac{1024}{\theta\tau^4}\,k ,
+\]
+since $\|h_0\|_2^2\le\|u_0\|_2^2\le\theta^{-2}\,\#S_0\,\sigma^{-1}\le4/\theta$.
+
+\emph{Union bound.} The set $D_0$ is determined by $S_0$ and by the coefficients $c_a$ with $a\in S_0$. If these are given, then by Lemma~\ref{lem:tails} the probability that $A$ contains at least $k$ elements of $D_0$ is at most $n^{-\beta k/2}$ for $n\ge n_0(\delta_1,J)$. There are at most $n^{8\theta\sigma}$ sets $S_0\subset[n]$ with $\#S_0\le4\theta\sigma$, and for each of them at most $(\#\cN)^{4\theta\sigma}\le n^{\theta\sigma}$ choices of the coefficients, if $n\ge(\#\cN)^4$. By the choice of $\theta$ we have $9\theta\sigma\le9\cdot2^J\theta\sigma'=\beta k/4$. So the probability that such $u$ and $v$ exist is at most $n^{-\beta k/4}\le n^{-c_1\sigma'}$.
+\end{proof}
+
+\begin{remark}\label{rem:fingerprint}
+The set $S_0$ is a fingerprint of $S$, and the set $D_0$ is a container for a large part of the spectrum of $v$. It is essential that $\#D_0=O(\sigma)$ and that the number of possible fingerprints is only $n^{O(\theta\sigma)}$, where $\theta$ can be made small compared with $\beta\delta_1^2$. For this we need that the coefficients of $\Psi$ are small. If $|\hat\Psi(\lambda)|$ is close to $1$ for some $\lambda\ne0$, then the assertion is false for $p>\frac12$, as one sees from sets $S\subset A$ with $S+\lambda\subset A$. In the proof this appears in \eqref{eq:variance}: in this case many elements of $A$ belong to $H$.
+\end{remark}
+
+\subsection{Summation over the scales}\label{ss:unionproof}
+\begin{proof}[Proof of Proposition \ref{prop:union}]
+We fix $\delta$ and choose the following numbers, in this order: an integer $J\ge J(3)$, where $J(3)$ is the number from Lemma~\ref{lem:far} for $K=3$, such that $\sum_{j>J}2^{-\beta j/8}\le\frac\delta{20}$; then $\delta_1=\frac\delta{10(2J+1)}$; then the numbers $\eps(\delta)=\eps$ and $c_1$ from Lemma~\ref{lem:near} for $\delta_1$ and $J$; and finally $C=C(\delta)=(\alpha+8)/c_1$. They do not depend on $M$, and only $C$ depends on $\alpha$.
+
+Let $\sigma_k=2^kCs$ for integers $k\ge0$. We consider all $k$ and $l$ with $2^k\le4n$ and $2^l\le4n$. There are at most $\log_2n+3$ such numbers $k$.
+
+\emph{Case 1: $|k-l|\le J$.} By Lemma~\ref{lem:near} we have $\bigl|\int\ip{\Psi u}v\,d\mu\bigr|\le\delta_1$ for all $u\in\cF_M(\sigma_k)$ and $v\in\cF_M(\sigma_l)$, with probability at least $1-2n^{-c_1Cs}=1-2n^{-(\alpha+8)s}$.
+
+\emph{Case 2: $l=k+j$ with $j>J$.} Let $\kappa=\frac12\,2^{-\beta j/8}$, and let $\cH$ be the set of all functions $\Psi u^\circ$, where $u^\circ=\sum_{a\in S}\sigma_k^{-1/2}y_ae_a$ with $S\subset[n]$, $\#S\le\sigma_k$ and with $y_a$ in a $\kappa$-net of $\ball_M$ that has at most $(3/\kappa)^{2M}=36^M2^{\beta jM/4}$ elements. For $n\ge n_0(M)$ this number is at most $n^{1+j}$, so $\cH$ has at most $n^{2\sigma_k}n^{(1+j)\sigma_k}\le n^{3(j+1)\sigma_k}$ elements. Every $u\in\cF_M(\sigma_k)$ has distance at most $\kappa$ from one of the functions $u^\circ$. So Lemma~\ref{lem:far} with $K=3$ and $\sigma=\sigma_k$ gives
+\[
+\Bigl|\int_\T\ip{\Psi u}v\,d\mu\Bigr|\le\kappa+\tfrac12\,2^{-\beta j/8}=2^{-\beta j/8}\qquad\text{for all }u\in\cF_M(\sigma_k)\text{ and }v\in\cF_M(\sigma_l),
+\]
+with probability at least $1-n^{-3(j+1)\sigma_k}\ge1-n^{-(\alpha+8)s}$.
+
+\emph{Case 3: $k=l+j$ with $j>J$.} The same estimate holds, with the same probability. This follows from the second formula in \eqref{eq:form} and from Case~2 for $\Psi^*$ in place of $\Psi$.
+
+For $n\ge n_0(\delta,M)$ the exceptional probabilities add up to at most $2(\log_2n+3)^2n^{-(\alpha+8)s}\le n^{-(\alpha+6)s}$. Suppose that none of the exceptional events occurs, and let $u$ and $v$ satisfy \eqref{eq:flat}. By Lemma~\ref{lem:blocks} with $\sigma_0=Cs$ we have $u=\sum_k\alpha_ku_k$ and $v=\sum_l\alpha'_lv_l$ with $u_k\in\cF_M(\sigma_k)$, $v_l\in\cF_M(\sigma_l)$ and $\sum_k\alpha_k^2,\sum_l\alpha_l'^2\le5$. By the Cauchy--Schwarz inequality $\sum_k\alpha_k\alpha'_{k+j}\le5$ for every $j\in\Z$. Hence
+\[
+\Bigl|\int_\T\ip{\Psi u}v\,d\mu\Bigr|\le\sum_{k,l}\alpha_k\alpha'_l\,\Bigl|\int_\T\ip{\Psi u_k}{v_l}\,d\mu\Bigr|\le5\Bigl((2J+1)\,\delta_1+2\sum_{j>J}2^{-\beta j/8}\Bigr)\le5\Bigl(\frac\delta{10}+\frac\delta{10}\Bigr)=\delta .\qedhere
+\]
+\end{proof}
+
+\section{Weights of low complexity}\label{s:low}
+
+Now let $\varphi$ be a weight, $0\le\varphi\le1$, $\int\varphi\,d\mu\ge m$, or more generally a function with values in $\End(\C^M)$, that is fixed before $A$ is chosen. We separate its large Fourier coefficients from the small ones, use clusters and Tur\'an's lemma for the first part and Proposition~\ref{prop:union} for the second part. For $N\in\N$ let $\cC_n(N)$ be the event that $\#X_Q\le D(N)$ for all symmetric $Q\subset\Z\setminus\{0\}$ with $\#Q\le N$. By Lemma~\ref{lem:components} its probability is at least $1-n^{-\alpha-1}$ for $n\ge n_0(N)$.
+
+\subsection{Splitting a function}\label{ss:splitting}
+Let $\Psi\colon\T\to\End(\C^M)$ be measurable, $\hs{\Psi(x)}\le1$ for all $x$, and let $0<\eps<1$. Let $Q$ be the set of all $r\ne0$ with $\hs{\hat\Psi(r)}\ge\eps$ or $\hs{\hat\Psi(-r)}\ge\eps$. Then $Q=-Q$ and $\#Q\le2\eps^{-2}$. Let $k$ be the kernel of Lemma~\ref{lem:kernel} for this $Q$, $N=\lceil2\eps^{-2}\rceil$ and $\kappa=\eps$, and let
+\[
+\Psi_1(x)=\int_\T\Psi(x-y)\,k(y)\,d\mu(y),\qquad\Psi_2=\tfrac12(\Psi-\Psi_1),\qquad\text{so that }\ \Psi=\Psi_1+2\Psi_2 .
+\]
+Since $k\ge0$ and $\int k\,d\mu=1$, we have $\hs{\Psi_1(x)}\le1$ and $\hs{\Psi_2(x)}\le1$ for all $x$. Moreover $\hat\Psi_1=\hat k\,\hat\Psi$, and
+\begin{equation}\label{eq:psi2}
+\hs{\hat\Psi_2(r)}=\tfrac12\bigl(1-\hat k(r)\bigr)\hs{\hat\Psi(r)}\le\eps\qquad(r\in\Z).
+\end{equation}
+Indeed, this number is $0$ for $r=0$, at most $\frac\eps2$ for $r\in Q$ because $1-\hat k(r)\le\eps$, and at most $\frac\eps2$ for the other $r$. The set $Q_1=\{r\ne0\colon\hat k(r)\ne0\}$ is symmetric, and $\#Q_1\le N(\eps):=\lceil(3N/\eps)^{4N}\rceil$ with $N=\lceil2\eps^{-2}\rceil$.
+
+On the event $\cC_n(N(\eps))$ let $X_1=X_{Q_1}$, so that $\#X_1\le D(N(\eps))$, and let $\Delta$ run through the connected components with at most $v_0$ elements of the graph that is defined by $Q_1$. For a vector-valued polynomial $g=\sum_{a\in A}G(a)e_a$ and $S\subset A$ let $g_S=\sum_{a\in S}G(a)e_a$. If $a$ and $b$ lie in different components, then $b-a\notin Q_1\cup\{0\}$ and $\hat\Psi_1(b-a)=0$. Hence
+\begin{equation}\label{eq:blocks}
+\int_\T\ip{\Psi_1g}g\,d\mu=\int_\T\ip{\Psi_1g_{X_1}}{g_{X_1}}\,d\mu+\sum_\Delta\int_\T\ip{\Psi_1g_\Delta}{g_\Delta}\,d\mu .
+\end{equation}
+
+\subsection{Two estimates}\label{ss:two}
+Part (b) of the next proposition is the lower bound of Theorem~\ref{thm:low}, for vector-valued polynomials. Part (a) is an upper bound for the correlation of a fixed bounded function $u$ with a vector-valued polynomial $g$. It will be used to show that the parts of a space $U$ that belong to separated scales are almost orthogonal. If $u$ and $g$ are normalized such that $|u|\le1$ and $\int|g|^2\,d\mu\le M$, then the trivial bound for the left side of \eqref{eq:upper} is of the order $M$. The bound in \eqref{eq:upper} is small compared with $M$ if $M$ is large.
+
+\begin{proposition}\label{prop:two}
+\begin{enumerate}
+\item[(a)] For every $\delta\in(0,1)$ there are numbers $C_\delta$ and $N_\delta$ with the following property. Let $M\in\N$, $n\ge n_0(\delta,M)$ and $s\ge1$, and let $u\colon\T\to\ball_M$ be a fixed measurable function. On the event $\cC_n(N_\delta)$ and outside of an event of probability at most $n^{-(\alpha+6)s}$, which depends on $u$ and $s$, we have
+\begin{equation}\label{eq:upper}
+\int_\T|\ip gu|^2\,d\mu\le v_0\int_\T|u|^2\,d\mu+\delta M
+\end{equation}
+for all $g=\sum_{a\in A}G(a)e_a$ with $\sum_{a\in A}G(a)\otimes G(a)^*\le I_M$ and $|G(a)|^2\le\frac M{C_\delta s}$ for all $a$.
+\item[(b)] For every $m\in(0,1]$ there are numbers $c_*(m)>0$, $C_*(m)$ and $N_*(m)$ with the following property. Let $n\ge n_0(m)$ and $s\ge1$, and let $\varphi\colon\T\to[0,1]$ be a fixed measurable function with $\int_\T\varphi\,d\mu\ge m$. On the event $\cC_n(N_*(m))$ and outside of an event of probability at most $n^{-(\alpha+6)s}$, which depends on $\varphi$ and $s$, we have
+\begin{equation}\label{eq:lower}
+\int_\T\varphi|g|^2\,d\mu\ge c_*(m)\,W,\qquad W=\sum_{a\in A}|G(a)|^2=\int_\T|g|^2\,d\mu,
+\end{equation}
+for all $M\in\N$ and all $g=\sum_{a\in A}G(a)e_a$ with $G(a)\in\C^M$ and $|G(a)|^2\le\frac W{C_*(m)s}$ for all $a$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of \textup{(a)}]
+Let $\Psi=u\otimes u^*$. Then $\hs{\Psi(x)}=|u(x)|^2\le1$ and $\ip{\Psi g}g=|\ip gu|^2$. We split $\Psi=\Psi_1+2\Psi_2$ as in Section~\ref{ss:splitting} with the number $\eps=\eps(\frac\delta4)$ from Proposition~\ref{prop:union}. Let
+\[
+N_\delta=N(\eps),\qquad C_\delta=\max\Bigl\{C(\tfrac\delta4),\ \frac{2D(N_\delta)}\delta\Bigr\}.
+\]
+We apply Proposition~\ref{prop:union} with $\frac\delta4$ in place of $\delta$ to the function $\Psi_2$ and to $c_a=d_a=M^{-1/2}G(a)$. The conditions \eqref{eq:flat} hold, because $\sum_a|c_a|^2=M^{-1}\tr\sum_aG(a)\otimes G(a)^*\le1$ and $|c_a|^2\le\frac1{C_\delta s}$. So outside of an event of probability at most $n^{-(\alpha+6)s}$ we have $2\bigl|\int\ip{\Psi_2g}g\,d\mu\bigr|\le2M\frac\delta4=\frac{\delta M}2$.
+
+For $\Psi_1$ we use \eqref{eq:blocks}. The first term on the right is at most $\|g_{X_1}\|_2^2\le\#X_1\cdot\frac M{C_\delta s}\le\frac{\delta M}2$. For the other terms let $w\in\C^M$. Since $\#\Delta\le v_0$, the Cauchy--Schwarz inequality gives for every $x$
+\[
+\sum_\Delta|\ip{g_\Delta(x)}w|^2\le v_0\sum_{a\in A}|\ip{G(a)}w|^2\le v_0|w|^2 .
+\]
+We use this for $w=u(x-y)$ and obtain
+\[
+\sum_\Delta\int_\T\ip{\Psi_1g_\Delta}{g_\Delta}\,d\mu=\iint k(y)\sum_\Delta|\ip{g_\Delta(x)}{u(x-y)}|^2\,d\mu(y)\,d\mu(x)\le v_0\int_\T|u|^2\,d\mu .
+\]
+The three estimates together give \eqref{eq:upper}.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+Let $c_2=\frac m8\,t_{v_0}(\frac m2)$ with the function $t_{v_0}$ of Lemma~\ref{lem:turan}.
+
+\emph{The case $M=1$.} We split $\varphi=\varphi_1+2\varphi_2$ as in Section~\ref{ss:splitting} with $\eps=\eps(c_2)$. Then $0\le\varphi_1\le1$ and $\int\varphi_1\,d\mu=\int\varphi\,d\mu\ge m$. So the set $\{\varphi_1\ge\frac m2\}$ has measure at least $\frac m2$, and for every t.p.\ $P$ with at most $v_0$ terms
+\[
+\int_\T\varphi_1|P|^2\,d\mu\ge\frac m2\,t_{v_0}\Bigl(\frac m2\Bigr)\|P\|_2^2=4c_2\|P\|_2^2 .
+\]
+Let $N_*=N(\eps)$ and $C'=\max\{C(c_2),4D(N_*)\}$, and let $f\in L^2_A$ with $|\hat f(a)|^2\le\|f\|_2^2/(C's)$ for all $a$. By Proposition~\ref{prop:union} with $\delta=c_2$ and $M=1$ we have $2|\int\varphi_2|f|^2\,d\mu|\le2c_2\|f\|_2^2$ outside of an event of probability at most $n^{-(\alpha+6)s}$. By \eqref{eq:blocks} and because of $\varphi_1\ge0$,
+\[
+\int_\T\varphi_1|f|^2\,d\mu\ge\sum_\Delta\int_\T\varphi_1|f_\Delta|^2\,d\mu\ge4c_2\sum_\Delta\|f_\Delta\|_2^2=4c_2\bigl(\|f\|_2^2-\|f_{X_1}\|_2^2\bigr)\ge3c_2\|f\|_2^2,
+\]
+since $\|f_{X_1}\|_2^2\le\#X_1\|f\|_2^2/(C's)\le\frac14\|f\|_2^2$. Together we get
+\begin{equation}\label{eq:lowerscalar}
+\int_\T\varphi|f|^2\,d\mu\ge c_2\|f\|_2^2\qquad\text{if }f\in L^2_A,\ |\hat f(a)|^2\le\frac{\|f\|_2^2}{C's}\text{ for all }a .
+\end{equation}
+
+\emph{General $M$, on the same event.} We write $|g|^2$ as a mean value of functions $|\ip gz|^2$. The coefficients of $\ip gz$ can be large for some $z$, and so we need a truncation. Let $T_1\ge1$ be the least number with $(1+T_1)e^{-T_1}\le\frac{c_2}8$, and let $C_*=4T_1C'$ and $c_*=\frac{c_2}8$. Let $z$ be a random vector in $\C^M$ with the standard complex Gaussian distribution, normalized by $\E_z|\ip wz|^2=|w|^2$ for $w\in\C^M$. Let $g$ be as in (b), and
+\[
+c_a=\ip{G(a)}z,\qquad c'_a=c_a\,\one\bigl[|c_a|^2\le T_1|G(a)|^2\bigr],\qquad f=\ip gz=\sum_ac_ae_a,\qquad f'=\sum_ac'_ae_a .
+\]
+If $G(a)\ne0$, then $|c_a|^2/|G(a)|^2$ has the exponential distribution with mean $1$. So $\E_z|c_a-c'_a|^2=(1+T_1)e^{-T_1}|G(a)|^2$, and therefore $\E_z\|f-f'\|_2^2\le\frac{c_2W}8$ and $\E_z\|f'\|_2^2\ge W-\frac{c_2W}8\ge\frac{3W}4$. If $\|f'\|_2^2\ge\frac W4$, then $|c'_a|^2\le T_1|G(a)|^2\le\frac{T_1W}{C_*s}=\frac W{4C's}\le\frac{\|f'\|_2^2}{C's}$, and \eqref{eq:lowerscalar} holds for $f'$. Hence in all cases $\int\varphi|f'|^2\,d\mu\ge c_2(\|f'\|_2^2-\frac W4)$, and so $\E_z\int\varphi|f'|^2\,d\mu\ge\frac{c_2W}2$. Since $|f|^2\ge\frac12|f'|^2-|f-f'|^2$, we conclude that
+\[
+\int_\T\varphi|g|^2\,d\mu=\E_z\int_\T\varphi|f|^2\,d\mu\ge\frac12\cdot\frac{c_2W}2-\frac{c_2W}8=\frac{c_2W}8=c_*W .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:low}]
+Let $c=c_2$ and $C=C'$ be the numbers from the proof of Proposition~\ref{prop:two}(b). For given $n$, $s$ and $\varphi\in\Phi_{n,s}$ the inequality \eqref{eq:lowerscalar} holds on the event $\cC_n(N_*)$ and outside of an event of probability at most $n^{-(\alpha+6)s}$. The probability that one of these events occurs or that $\cC_n(N_*)$ does not occur is at most $n^{-\alpha-1}+\sum_{s\ge1}n^s\,n^{-(\alpha+6)s}\le n^{-\alpha}$ for $n\ge n_0(m)$.
+\end{proof}
+
+\subsection{Functions that are determined by few frequencies}\label{ss:families}
+In the proof of the dimension bound we apply Proposition~\ref{prop:two} to functions and sets that are defined by a small part of the frequencies of a vector-valued polynomial. We have to round the coefficients, so that there are only finitely many such functions. Let $M\in\N$ and $0<\tau<\frac14$. For $n\ge n_0(M,\tau)$ there is a set $\cN_n\subset\ball_M$ with $0\in\cN_n$ and $\#\cN_n\le n^{1/2}$ and a map $w\mapsto w'$ from $\ball_M$ to $\cN_n$ such that $|w-w'|\le\tau|w|$ if $|w|\ge\frac1n$, and $w'=0$ if $|w|<\frac1n$: let $\cN_n$ consist of $0$ and of all vectors $2^{-k}y$ with integers $0\le k\le\log_2n$ and $y$ in a $\frac\tau2$-net of $\ball_M$. For a function $F\colon A\to\ball_M$ let $F'(a)=F(a)'$. Then
+\begin{equation}\label{eq:rounding}
+\sum_{a\in S}|F(a)-F'(a)|^2\le\tau^2\sum_{a\in S}|F(a)|^2+\frac1n\qquad(S\subset A).
+\end{equation}
+For $1\le s\le n$ let $\cU_s$ be the set of all functions $u/|u|$, where $u=\sum_{a\in S}y_ae_a$ with $S\subset[n]$, $\#S\le s$ and $y_a\in\cN_n$; here and below $u/|u|$ has the value $0$ where $u=0$. These functions have values in $\ball_M$. Let $L\in\N$, and let $\cT\subset(0,\infty)$ be a finite set. Let $\cY_s$ be the family of all sets
+\begin{equation}\label{eq:Ysets}
+Y=\bigl\{x\in\T\colon|u_i(x)|^2\le t_iM\text{ for }i=1,\dots,l\bigr\},\qquad u_i=\sum_{a\in S_i}y_ae_a,
+\end{equation}
+with $1\le l\le L+1$, $t_i\in\cT$, $S_1\subset\dots\subset S_l\subset[n]$, $\#S_l\le s$ and $y_a\in\cN_n$. For $n\ge n_0(M,\tau,L,\cT)$ and all $s$ we have $\#\cU_s\le n^{3s}$ and $\#\cY_s\le n^{4s}$. Indeed, there are at most $n^{2s}$ sets $S_l$ and for each of them at most $n^{s/2}$ choices of the $y_a$. The chain $S_1\subset\dots\subset S_l$ is given by $S_l$ and the numbers $\min\{i\colon a\in S_i\}$, so there are at most $(L+1)^s$ chains for each $l$ and $S_l$. Finally, there are at most $(L+1)(\#\cT)^{L+1}$ choices of $l$ and of the $t_i$.
+
+\begin{corollary}\label{cor:families}
+Let $0<\delta<1$ and $0<m\le1$, and let $M,\tau,L,\cT$ be fixed. For $n\ge n_0(\delta,m,M,\tau,L,\cT)$, with probability at least $1-4n^{-\alpha-1}$, the following holds for all integers $s$ with $1\le s\le n$.
+\begin{enumerate}
+\item[(i)] For every $u\in\cU_s$ the estimate \eqref{eq:upper} is true for all $g$ as in Proposition~\textup{\ref{prop:two}(a)}.
+\item[(ii)] For every $Y\in\cY_s$ with $\mu(Y)\ge\frac m2$ the estimate \eqref{eq:lower} is true with $\varphi=\one_Y$ and with the constants $c_*(\frac m2)$ and $C_*(\frac m2)$, for all $g$ as in Proposition~\textup{\ref{prop:two}(b)}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For every $n$ these are finitely many functions that do not depend on $A$. The exceptional probabilities of Proposition~\ref{prop:two} add up to at most $\sum_{s\ge1}(n^{3s}+n^{4s})\,n^{-(\alpha+6)s}\le2n^{-\alpha-1}$. The two events $\cC_n(N_\delta)$ and $\cC_n(N_*(\frac m2))$ have a probability of at least $1-n^{-\alpha-1}$ each.
+\end{proof}
+
+\section{The dimension bound}\label{s:dim}
+
+In this section we prove Theorem~\ref{thm:dim}. Let $m,q,B$ be as in the theorem. The numbers $M$ and $\epsilon$ will be chosen in Section~\ref{ss:parameters}. Let $n$ be large. We consider a realization of $A$ such that $\|h\|_q\le B\|h\|_2$ for all $h\in L^2_A$ and such that the conclusions of Corollary~\ref{cor:families} hold for the parameters that are chosen below. By the corollary the second condition fails with probability at most $4n^{-\alpha-1}\le n^{-\alpha}$. We assume that there are a set $Z$ with $\mu(Z)\ge m$ and a linear space $U\subset L^2_A$ with $\dim U=M$ and $\int_Z|h|^2\,d\mu\le\epsilon\|h\|_2^2$ for all $h\in U$, and we derive a contradiction.
+
+\subsection{Levels}\label{ss:setup}
+Let $f_1,\dots,f_M$ be an orthonormal basis of $U$ and $f=(f_1,\dots,f_M)\colon\T\to\C^M$. Then $f=\sum_{a\in A}F(a)e_a$ with $F(a)=(\hat f_1(a),\dots,\hat f_M(a))$, and
+\begin{equation}\label{eq:setup}
+\sum_{a\in A}F(a)\otimes F(a)^*=I_M,\qquad w_a:=|F(a)|^2\le1,\qquad\sum_{a\in A}w_a=M,\qquad\int_Z|f|^2\,d\mu\le\epsilon M .
+\end{equation}
+The number $w_a$ is the energy of the frequency $a$. If the energy is spread evenly over $s$ frequencies, then $w_a=M/s$ for each of them. So for $w_a>0$ we call $\ell(a)=M/w_a\in[M,\infty)$ the \emph{level} of $a$. For an interval $I\subset(0,\infty)$ let
+\[
+f^I=\sum_{\ell(a)\in I}F(a)e_a,\qquad\nu(I)=\frac1M\sum_{\ell(a)\in I}w_a,\qquad f^{\le s}=f^{(0,s]},\qquad f^{>s}=f^{(s,\infty)} .
+\]
+Then $\nu$ is a probability measure on $(0,\infty)$, $\nu((0,M))=0$ and $\int_\T|f^I|^2\,d\mu=\nu(I)M$. We shall use the following facts.
+\begin{itemize}
+\item The number of $a$ with $\ell(a)\le s$ is at most $s$, because each of them has $w_a\ge M/s$. So $f^{\le s}$ is determined by at most $s$ frequencies and their coefficients.
+\item If $I\subset(t,\infty)$, then the coefficients $G(a)$ of $f^I$ satisfy $|G(a)|^2<\frac Mt$, and $\sum_aG(a)\otimes G(a)^*\le I_M$. So $f^{>t}$ is spread over many frequencies.
+\item For every $G\subset\T$ and every interval $I$,
+\begin{equation}\label{eq:ui}
+\int_G|f^I|^2\,d\mu\le B^2\mu(G)^{1-2/q}\,\nu(I)M .
+\end{equation}
+This follows from H\"older's inequality and the condition on $A$, applied to the $M$ components of $f^I$. We shall use it only once, in Section~\ref{ss:many}, and this is the only place where the condition $\|h\|_q\le B\|h\|_2$ is needed.
+\end{itemize}
+Since $|F(a)|\le1$, the rounded function $F'$ from Section~\ref{ss:families} is defined. By \eqref{eq:rounding}, for $n\ge\tau^{-2}$,
+\begin{equation}\label{eq:roundlow}
+\int_\T|u-f^{\le s}|^2\,d\mu\le2\tau^2M\qquad\text{for }\ u=\sum_{\ell(a)\le s}F'(a)e_a .
+\end{equation}
+
+\emph{Plan.} We first show that $f^{\le s}$ is small on $Z$ if there is a gap above the level $s$, that is, if $\nu((s,Hs])$ is small for a certain large number $H$ (Lemma~\ref{lem:separation}). By the pigeonhole principle there are many gaps. Then we prove two statements that contradict each other. There is a window $[t,H_1t]$ of levels, where $H_1/H$ is again a large number, that contains at least the part $\frac1{4L}$ of the energy (Lemma~\ref{lem:many}). Otherwise we could find $L$ separated scales, and each of them would make the common zero set smaller by a fixed amount $c'$; this is impossible if $L>1/c'$. On the other hand, there is no such window (Lemma~\ref{lem:one}). This is proved by sampling.
+
+\subsection{The parameters}\label{ss:parameters}
+We choose the parameters in the following order. Each of them depends only on $m,q,B$ and on the earlier ones (and on $p$ and $\alpha$).
+\begin{enumerate}
+\item[(1)] $\bar c=c_*(\frac m2)$ and $\bar C=C_*(\frac m2)$ from Proposition~\ref{prop:two}(b); $c'=\bigl(\frac{\bar c}{2B^2}\bigr)^{q/(q-2)}$; $L=\lfloor1/c'\rfloor+1$ (the number of scales in Lemma~\ref{lem:many}); $\eta=\frac{\bar c}{16L}$.
+\item[(2)] $\eta_1\in(0,1)$ with $3L\eta_1^{1/2}\le\frac m2$, $7\eta_1^{1/2}\le\frac{\bar c}{4L}$ and $36\eta_1\le\eta m$ (this will be the bound for $\frac1M\int_Z|f^{\le s}|^2$); $\eps_2=\frac{\eta_1}{64}$ (the energy that is allowed in a gap).
+\item[(3)] $H=\max\{2,C_\delta,2L\bar C\}$ with $C_\delta$ from Proposition~\ref{prop:two}(a) for $\delta=\eps_2$ (the length of a gap); $H_1=H^{\lceil1/\eps_2\rceil+1}$; $H_2=(H_1/H)^3$.
+\item[(4)] $\theta=\frac1{20LH_2\bar C}$ (the density of the random part in Lemma~\ref{lem:one}), and the finite set of thresholds $\cT=\{\eta_1^{1/2}\}\cup\{j\theta^2\eta\colon j\in\N,\ j\le\frac2{\theta\eta}+2\}$.
+\item[(5)] $\tau\in(0,\frac14)$ with $\tau^2\le\eps_2$ and $18\tau\le\frac{\theta\eta m}8$ (the precision of the rounding).
+\item[(6)] $M\in\N$ with $M\ge\frac{v_0}{\eps_2}$, $M\ge4L\bar C$ and $\bigl(\frac{105}{\theta M}\bigr)^{1/2}\le\frac{\theta\eta m}8$; and $\epsilon=\eps_2$.
+\end{enumerate}
+Finally $n\ge n_0$, where $n_0$ depends on all these numbers. It is important that $M$ is chosen after $H$ and $\theta$. This is possible because $C_\delta$ and $\bar C$ do not depend on $M$, and this in turn is true because $\eps$ and $C$ in Proposition~\ref{prop:union} do not depend on $M$.
+
+\subsection{Separation of scales}\label{ss:separation}
+\begin{lemma}\label{lem:separation}
+If $s>0$ and $\nu((s,Hs])\le\eps_2$, then $\int_Z|f^{\le s}|^2\,d\mu\le\eta_1M$.
+\end{lemma}
+
+\emph{Idea.} On $Z$ the sum of $f^{\le s}$ and $f^{>Hs}$ is small. By Proposition~\ref{prop:two}(a) the function $f^{>Hs}$, which is spread over more than $Hs$ frequencies, is almost orthogonal, at most points of $\T$, to the direction of $f^{\le s}$, which is determined by $s$ frequencies. If the sum of two almost orthogonal vectors is small, then each of them is small.
+
+\begin{proof}
+If $s<M$, then $f^{\le s}=0$. Let $s\ge M$, $\bar s=\min\{\lfloor s\rfloor,n\}$, $u=\sum_{\ell(a)\le s}F'(a)e_a$ and $\bar u=u/|u|$. Then $\bar u\in\cU_{\bar s}$, and at every point
+\begin{equation}\label{eq:direction}
+|u|=\ip u{\bar u}=\ip{u-f^{\le s}}{\bar u}+\ip f{\bar u}-\ip{f^{(s,Hs]}}{\bar u}-\ip{f^{>Hs}}{\bar u} .
+\end{equation}
+The coefficients of $g=f^{>Hs}$ satisfy $|G(a)|^2<\frac M{Hs}\le\frac M{C_\delta\bar s}$ and $\sum_aG(a)\otimes G(a)^*\le I_M$. So by Corollary~\ref{cor:families}(i)
+\begin{equation}\label{eq:almostorth}
+\int_\T|\ip{f^{>Hs}}{\bar u}|^2\,d\mu\le v_0+\eps_2M\le2\eps_2M .
+\end{equation}
+We take the square in \eqref{eq:direction} and integrate over $Z$. In the last term we replace $Z$ by $\T$ and use \eqref{eq:almostorth}. By \eqref{eq:roundlow} and since $|\bar u|\le1$, we get
+\[
+\int_Z|u|^2\,d\mu\le4\bigl(2\tau^2+\epsilon+\eps_2+2\eps_2\bigr)M\le24\,\eps_2M,
+\]
+and $\int_Z|f^{\le s}|^2\,d\mu\le2\int_Z|u|^2\,d\mu+4\tau^2M\le52\,\eps_2M\le\eta_1M$.
+\end{proof}
+
+The set $Z$ may depend on $A$ and on $f$ in an arbitrary way. It has disappeared from the estimate \eqref{eq:almostorth}, because the integrand is not negative; only the function $\bar u$ of low complexity remains.
+
+\subsection{Gaps}\label{ss:gaps}
+We say that there is a \emph{gap above} $s$ if $\nu((s,Hs])\le\eps_2$. \emph{For every $t>0$ there is an $s\in[t,tH_1/H^2]$ with a gap above $s$; then $Hs\le tH_1/H$.} Indeed, the $\lceil1/\eps_2\rceil$ intervals $(tH^i,tH^{i+1}]$ with $0\le i<\lceil1/\eps_2\rceil$ are disjoint, so one of them has $\nu$-measure at most $\eps_2$, and we take $s=tH^i$.
+
+\subsection{Many scales}\label{ss:many}
+\begin{lemma}\label{lem:many}
+There is $t>0$ with $\nu([t,H_1t])\ge\frac1{4L}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\nu([t,H_1t])<\frac1{4L}$ for all $t>0$. We shall find $L$ disjoint subsets of $\T$ of measure at least $c'$. This is impossible, because $L>1/c'$.
+
+\emph{Construction of $L$ windows.} Let $s_1=\frac M{2H}$. There is a gap above $s_1$, because $Hs_1<M$. Suppose that $s_1<\dots<s_l$ with $l\le L$ are constructed such that there is a gap above each of them and $\nu((0,Hs_l])\le\frac{3(l-1)}{4L}$. Then $\nu((Hs_l,\infty))\ge1-\frac{3(L-1)}{4L}\ge\frac1{2L}$. So there is a smallest number $t_l$ with $\nu((Hs_l,t_l])\ge\frac1{2L}$, and $\nu((Hs_l,t_l))<\frac1{2L}$. Let $s_{l+1}\in[t_l,t_lH_1/H^2]$ be a number with a gap above it, and let
+\[
+I_l=(Hs_l,s_{l+1}],\qquad e_l=\nu(I_l)\ge\frac1{2L}.
+\]
+Since $Hs_{l+1}\le H_1t_l$, we have $\nu((Hs_l,Hs_{l+1}])\le\nu((Hs_l,t_l))+\nu([t_l,H_1t_l])\le\frac1{2L}+\frac1{4L}=\frac3{4L}$. So the construction can be continued until we have $s_1,\dots,s_{L+1}$ and the windows $I_1,\dots,I_L$, each with an energy of at least $\frac1{2L}$.
+
+\emph{A decreasing sequence of sets.} For $1\le l\le L+1$ let $u_l=\sum_{\ell(a)\le s_l}F'(a)e_a$ (so $u_1=0$) and
+\[
+Y_l=\bigl\{x\in\T\colon|u_i(x)|^2\le\eta_1^{1/2}M\text{ for }i=1,\dots,l\bigr\}.
+\]
+By Lemma~\ref{lem:separation} and \eqref{eq:roundlow}, $\int_Z|u_l|^2\,d\mu\le2\eta_1M+4\tau^2M\le3\eta_1M$. By Chebyshev's inequality $\mu(Z\setminus Y_{L+1})\le3L\eta_1^{1/2}\le\frac m2$. So $\mu(Y_l)\ge\frac m2$ for all $l\le L+1$. This lower bound is the only thing for which we use $Z$. The set $Y_l$ itself is determined by the frequencies of level at most $s_l$. Precisely, $Y_l\in\cY_{\bar s_l}$ with $\bar s_l=\min\{\max\{\lfloor s_l\rfloor,1\},n\}$. We claim that $\mu(Y_l\setminus Y_{l+1})\ge c'$ for $1\le l\le L$.
+
+\emph{Lower bound on $Y_l$.} Let $W=\int_\T|f^{I_l}|^2\,d\mu=e_lM\ge\frac M{2L}$. We check that the coefficients of $f^{I_l}$ are small enough for Corollary~\ref{cor:families}(ii). If $s_l\ge1$, then $|F(a)|^2<\frac M{Hs_l}\le\frac{2LW}{Hs_l}\le\frac W{\bar C\bar s_l}$ for $\ell(a)\in I_l$, because $H\ge2L\bar C$. If $s_l<1$, then $\bar s_l=1$ and $|F(a)|^2\le1\le\frac{2LW}M\le\frac W{\bar C}$, because $M\ge4L\bar C$. Hence
+\begin{equation}\label{eq:lowerY}
+\int_{Y_l}|f^{I_l}|^2\,d\mu\ge\bar c\,e_lM .
+\end{equation}
+
+\emph{Upper bound on $Y_{l+1}$.} We have $f^{I_l}=f^{\le s_{l+1}}-f^{\le s_l}-f^{(s_l,Hs_l]}=u_{l+1}-u_l+h$ with $\int_\T|h|^2\,d\mu\le3(2\tau^2+2\tau^2+\eps_2)M\le15\eps_2M$. On $Y_{l+1}$ both $|u_l|^2$ and $|u_{l+1}|^2$ are at most $\eta_1^{1/2}M$. So
+\[
+\int_{Y_{l+1}}|f^{I_l}|^2\,d\mu\le3\bigl(2\eta_1^{1/2}+15\eps_2\bigr)M\le7\eta_1^{1/2}M\le\frac{\bar c}{4L}M\le\frac{\bar c}2\,e_lM .
+\]
+With \eqref{eq:lowerY} and \eqref{eq:ui} we get
+\[
+\frac{\bar c}2\,e_lM\le\int_{Y_l\setminus Y_{l+1}}|f^{I_l}|^2\,d\mu\le B^2\mu(Y_l\setminus Y_{l+1})^{1-2/q}e_lM,\qquad\text{that is,}\qquad\mu(Y_l\setminus Y_{l+1})\ge c' .
+\]
+The sets $Y_l\setminus Y_{l+1}$ with $1\le l\le L$ are disjoint, and the proof is complete.
+\end{proof}
+
+\subsection{One scale}\label{ss:one}
+Next we show that the set where a part $f^\circ$ of $f$ is small is determined by a small random part of the frequencies of $f^\circ$. For this we need that $M$ is large. The following lemma is a law of large numbers over the $M$ components of $f$.
+
+\begin{lemma}\label{lem:sampling}
+Let $A^\circ\subset A$, $f^\circ=\sum_{a\in A^\circ}F(a)e_a$, $\Phi^\circ=|f^\circ|^2/M$ and $e^\circ=\int_\T\Phi^\circ\,d\mu$. Let $0<\theta<1$, let $\zeta_a$ $(a\in A^\circ)$ be independent auxiliary selectors with mean $\theta$, and let $g_0=\sum_{a\in A^\circ}\zeta_aF(a)e_a$. Then
+\[
+\E_\zeta\int_\T\Bigl|\frac{|g_0|^2}{\theta M}-\theta\Phi^\circ-(1-\theta)e^\circ\Bigr|^2d\mu\le\frac{21}{\theta M}.
+\]
+\end{lemma}
+
+\begin{proof}
+We fix $x$ and put $\xi_a=\zeta_a-\theta$. These are independent variables with mean $0$, $|\xi_a|\le1$ and $\E_\zeta\xi_a^2=\theta(1-\theta)$. Let $\Xi=\sum_{a\in A^\circ}\xi_aF(a)e_a(x)$. Then $g_0(x)=\theta f^\circ(x)+\Xi$ and
+\[
+|g_0(x)|^2=\theta^2|f^\circ(x)|^2+2\theta\re\ip\Xi{f^\circ(x)}+\sum_{a}\xi_a^2w_a+\sum_{a\ne b}\xi_a\xi_b\ip{F(a)}{F(b)}e_{a-b}(x),
+\]
+where $a,b$ run through $A^\circ$. The mean value of the right side is $\theta^2|f^\circ(x)|^2+\theta(1-\theta)e^\circ M$. We estimate the variances of the last three terms. By \eqref{eq:setup}, $\sum_a|\ip{F(a)}w|^2\le|w|^2$ for $w\in\C^M$. So the second term has a variance of at most $4\theta^2\cdot\theta\sum_a|\ip{F(a)}{f^\circ(x)}|^2\le4\theta^3|f^\circ(x)|^2$. The third one has a variance of at most $\sum_a\E_\zeta\xi_a^4\,w_a^2\le\theta\sum_aw_a^2\le\theta M$. For the last one it is at most $2\theta^2\sum_{a,b}|\ip{F(a)}{F(b)}|^2\le2\theta^2\sum_a|F(a)|^2\le2\theta^2M$. Hence the variance of $|g_0(x)|^2/(\theta M)$ is at most
+\[
+\frac3{\theta^2M^2}\bigl(4\theta^3|f^\circ(x)|^2+\theta M+2\theta^2M\bigr)=3\Bigl(\frac{4\theta\Phi^\circ(x)}M+\frac1{\theta M}+\frac2M\Bigr)\le\frac{12\Phi^\circ(x)+9}{\theta M}.
+\]
+We integrate over $x$ and use $e^\circ\le1$.
+\end{proof}
+
+The term $\sum_a\xi_a^2w_a$, which comes from the diagonal, does not depend on $x$, and this is the reason why the fluctuations are almost constant. For $M=1$ the off-diagonal terms are not small.
+
+\begin{lemma}\label{lem:one}
+There is no $t>0$ with $\nu([t,H_1t])\ge\frac1{4L}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that there is such a $t$. We may assume that $t\ge M$; if $t<M$, we replace $t$ by $M$, since $\nu((0,M))=0$. By Section~\ref{ss:gaps}, applied to $t/H_1$ and to $H_1t$, there are numbers
+\[
+s_1\in\Bigl[\frac t{H_1},\frac t{H^2}\Bigr]\qquad\text{and}\qquad s_2\in\Bigl[H_1t,\frac{H_1^2t}{H^2}\Bigr]
+\]
+with a gap above each of them. Let $I=(Hs_1,s_2]$ and $A^\circ=\{a\in A\colon\ell(a)\in I\}$, and let $f^\circ=f^I$, $\Phi^\circ$, $e^\circ=\nu(I)$, $\zeta_a$ and $g_0$ be as in Lemma~\ref{lem:sampling}, with the number $\theta$ from Section~\ref{ss:parameters}. Since $Hs_1<t$, the interval $I$ contains $[t,H_1t]$, and so $e^\circ\ge\frac1{4L}$. We have $\#A^\circ\le s_2$ and $\frac{s_2}{Hs_1}\le(H_1/H)^3=H_2$. By Lemma~\ref{lem:separation} for $s_1$ and $s_2$, and since $f^\circ=f^{\le s_2}-f^{\le s_1}-f^{(s_1,Hs_1]}$,
+\begin{equation}\label{eq:smallZ}
+\int_Z\Phi^\circ\,d\mu\le3(2\eta_1+\eps_2)\le9\eta_1 .
+\end{equation}
+
+\emph{The set where $f^\circ$ is small is determined by a random part.} Let $S_0=\{a\in A^\circ\colon\zeta_a=1\}$. We have $\E_\zeta\#S_0\le\theta s_2$ and $\E_\zeta\sum_{a\in S_0}w_a\le\theta M$. By Markov's inequality we can fix the selectors such that $\#S_0\le5\theta s_2$, $\sum_{a\in S_0}w_a\le5\theta M$, and the integral in Lemma~\ref{lem:sampling} is at most $\frac{105}{\theta M}$. Let
+\[
+u=\sum_{a\in S_0}F'(a)e_a\qquad\text{and}\qquad\Phi=\frac{|u|^2}{\theta M}.
+\]
+By \eqref{eq:rounding}, $\|u-g_0\|_2^2\le5\tau^2\theta M+\frac1n\le6\tau^2\theta M$ for $n\ge n_0$, and $\|g_0\|_2^2\le5\theta M$. So
+\[
+\int_\T\Bigl|\Phi-\frac{|g_0|^2}{\theta M}\Bigr|\,d\mu\le\frac1{\theta M}\|u-g_0\|_2\bigl(\|u-g_0\|_2+2\|g_0\|_2\bigr)\le18\tau .
+\]
+Together with Lemma~\ref{lem:sampling} and the Cauchy--Schwarz inequality this gives
+\begin{equation}\label{eq:L1close}
+\int_\T\bigl|\Phi-\theta\Phi^\circ-(1-\theta)e^\circ\bigr|\,d\mu\le\varsigma:=18\tau+\Bigl(\frac{105}{\theta M}\Bigr)^{1/2}\le\frac{\theta\eta m}4 .
+\end{equation}
+Let $t_0$ be a multiple of $\theta\eta$ with $(1-\theta)e^\circ+\theta\eta\le t_0\le(1-\theta)e^\circ+2\theta\eta$, and let
+\[
+Z^*=\{x\in\T\colon\Phi(x)\le t_0\}=\{x\in\T\colon|u(x)|^2\le\theta t_0M\}.
+\]
+Since $\theta t_0\in\cT$, we have $Z^*\in\cY_{\bar s}$ with $\bar s=\min\{\max\{\lfloor5\theta s_2\rfloor,1\},n\}$.
+
+On $Z\setminus Z^*$ we have $\theta\Phi^\circ+|\Phi-\theta\Phi^\circ-(1-\theta)e^\circ|>\theta\eta$. So \eqref{eq:smallZ} and \eqref{eq:L1close} give
+\[
+\mu(Z\setminus Z^*)\le\frac{9\theta\eta_1+\varsigma}{\theta\eta}\le\frac m4+\frac m4,\qquad\text{and therefore}\qquad\mu(Z^*)\ge\frac m2 .
+\]
+On $Z^*$ we have $\theta\Phi^\circ\le2\theta\eta+|\Phi-\theta\Phi^\circ-(1-\theta)e^\circ|$. So
+\begin{equation}\label{eq:smallZstar}
+\int_{Z^*}\Phi^\circ\,d\mu\le2\eta+\frac\varsigma\theta\le3\eta .
+\end{equation}
+
+\emph{Contradiction.} We apply Corollary~\ref{cor:families}(ii) to $Y=Z^*$ and $g=f^\circ$. Let $W=\int_\T|f^\circ|^2\,d\mu=e^\circ M\ge\frac M{4L}$. The coefficients of $f^\circ$ satisfy $|F(a)|^2<\frac M{Hs_1}\le\frac{H_2M}{s_2}$. If $\bar s\le5\theta s_2$, then
+\[
+|F(a)|^2\le\frac{4LH_2W}{s_2}\le\frac{20\,\theta LH_2W}{\bar s}=\frac W{\bar C\bar s}
+\]
+by the choice of $\theta$. Otherwise $\bar s=1$, and $|F(a)|^2\le1\le\frac{4LW}M\le\frac W{\bar C}$ because $M\ge4L\bar C$. So the corollary gives
+\[
+\int_{Z^*}\Phi^\circ\,d\mu\ge\bar c\,e^\circ\ge\frac{\bar c}{4L}=4\eta,
+\]
+in contradiction to \eqref{eq:smallZstar}.
+\end{proof}
+
+Lemma~\ref{lem:many} and Lemma~\ref{lem:one} contradict each other. This proves the first part of Theorem~\ref{thm:dim}.
+
+\subsection{The size of the constants}\label{ss:size}
+It remains to prove the bounds for $M$, $\epsilon$ and $n_0$. We only need their rough order. In this section $C$ denotes numbers that depend only on $p,\alpha,q$ and $B$ and that can change. We call a positive quantity that depends on $m\in(0,1]$ \emph{moderate} if it lies between $(\frac m2)^C$ and $(\frac2m)^C$, and \emph{large} if it lies between $1$ and $\exp((\frac2m)^C)$, for some $C$. Products and quotients of moderate quantities are moderate. Sums and products of large quantities are large, and if $X$ is large and $Y\ge1$ is moderate, then $X^Y$ is large.
+
+(1) In Section~\ref{ss:unionproof} we can choose $J\le C\log\frac2\delta$, because $J(3)$ depends only on $p$. So $2^J$ and $1/\delta_1$ are at most $(2/\delta)^C$. The same is then true for the numbers $1/\theta$, $1/\rho$, $1/\eps$ and $1/c_1$ in Lemma~\ref{lem:near}, and for $1/\eps(\delta)$ and $C(\delta)$. The number $N(\eps)$ in Section~\ref{ss:splitting} is at most $\exp((2/\eps)^C)$, and $D(N)=CN^2$. Hence in Proposition~\ref{prop:two}(a) both $N_\delta$ and $C_\delta$ are at most $\exp((2/\delta)^C)$. In part (b) the numbers $t_{v_0}(\frac m2)$, $c_2$ and $c_*(m)$ are moderate by the formula in Lemma~\ref{lem:turan}. So $N_*(m)$ and $C'$ are large, and so is $C_*(m)=4T_1C'$, since $T_1\le C\log\frac2{c_2}$.
+
+(2) In Section~\ref{ss:parameters} we choose every parameter as large or as small as the conditions allow. Then $\bar c,c',L,\eta,\eta_1$ and $\eps_2$ are moderate, and $\bar C$ is large. So $H=\max\{2,C_\delta,2L\bar C\}$ is large, since $\delta=\eps_2$. Since $1/\eps_2$ is moderate, $H_1=H^{\lceil1/\eps_2\rceil+1}$ and $H_2$ are large, and so are $1/\theta=20LH_2\bar C$, $\#\cT$, $1/\tau$ and $M$. The number $\epsilon=\eps_2$ is moderate.
+
+(3) The conditions on $n$ in Lemma~\ref{lem:components} are satisfied if $\log n\ge CN^2$, and those in Lemma~\ref{lem:rows} if $\log n\ge C\log\frac2\rho$. In Section~\ref{s:union} all conditions are satisfied if $\log n\ge(2M/\delta)^C$. There $M$ enters only through the nets; for the net in Lemma~\ref{lem:near} we need $\log n\ge4\log\#\cN$, where $\log\#\cN\le CM\log\frac2{\delta_1}$. In Section~\ref{ss:families} it is enough that $\log n\ge CM\log\frac2\tau+CL\log(L+\#\cT)$, and in this section that $n\ge\tau^{-2}$ and $n\ge1/(\tau^2\theta M)$. We use these conditions with the parameters from (2), with moderate numbers $\delta$ and with $N\in\{N_\delta,N_*(\frac m2)\}$. So all of them are satisfied if $\log n$ is at least a certain large quantity.
+
+This shows that $M\le\exp((\frac2m)^C)$, $\frac1\epsilon\le(\frac2m)^C$ and $n_0\le\exp(\exp((\frac2m)^C))$. Since $(\frac2m)^C\le C'm^{-C'}$ for $C'=2^C+C$, the proof of Theorem~\ref{thm:dim} is complete.\qed
+
+\begin{remark}\label{rem:averaged}
+The proof uses the assumption on $U$ only in the form $\int_Z\sum_j|f_j|^2\,d\mu\le\epsilon M$ for one orthonormal basis. So it gives a little more: with the same $M$, $\epsilon$ and $n_0$ and for $n\ge n_0$, with probability at least $1-n^{-\alpha}$ either the condition $\|h\|_q\le B\|h\|_2$ on $L^2_{A_n}$ is violated, or
+\begin{equation}\label{eq:averaged}
+\sum_{j=1}^N\int_Z|f_j|^2\,d\mu\ge\epsilon N
+\end{equation}
+for all measurable $Z$ with $\mu(Z)\ge m$, all $N\ge M$ and all orthonormal $f_1,\dots,f_N\in L^2_{A_n}$. For $N=M$ this is what we have proved, and for $N>M$ we take the mean value over all subsets with $M$ elements of $\{1,\dots,N\}$.
+\end{remark}
+
+\section{From the dimension bound to the inequality: small shifts}\label{s:shifts}
+
+In this section we prove Theorem~\ref{thm:main}. All information about random sets that we need is contained in Theorems~\ref{thm:dim} and~\ref{thm:lambdaq}. The rest of the argument is deterministic, and it works for all finite sets of integers for which there is a dimension bound. For $M\in\N$ and $\epsilon,m\in(0,1]$ let $\cG(M,\epsilon,m)$ be the class of all finite sets $A\subset\Z$ with the following property.
+\begin{quote}
+(G) \emph{There are no measurable set $Z\subset\T$ with $\mu(Z)\ge\frac m2$ and linear space $U\subset L^2_A$ with $\dim U=M$ such that $\int_Z|f|^2\,d\mu\le\epsilon\|f\|_2^2$ for all $f\in U$.}
+\end{quote}
+
+\begin{proposition}\label{prop:deduction}
+Let $M\in\N$ and $0<\epsilon,m\le1$, and let $t=t_M(\frac m2)$ be the number from Lemma~\ref{lem:turan}. There is $c>0$ with
+\begin{equation}\label{eq:cbound}
+\log\frac1c\le\Bigl(\frac{10M}m\Bigr)^{M+1}\Bigl(1+\log\frac1\epsilon+\log\frac1t\Bigr)
+\end{equation}
+such that $\int_E|f|^2\,d\mu\ge c\,\|f\|_2^2$ for all $A\in\cG(M,\epsilon,m)$, all $f\in L^2_A$ and all $E\subset\T$ with $\mu(E)\ge m$.
+\end{proposition}
+
+\emph{Idea.} Suppose that a normalized $f\in L^2_A$ is extremely small on $E$. We construct linear spaces $V_1,V_2,\dots$ in $L^2_A$ with $\dim V_k=k$ that are small on sets whose measure decreases slowly. For $k=M$ this contradicts (G). Let $V=V_k$ be small on a set $Z$. For $y\in\T$ the shifted space $V_y=\{g(\cdot+y)\colon g\in V\}$ is small on $Z-y$. We need a shift for which $V_y$ contains a function that has a certain distance $\gamma$ from $V$, and for which $Z\cap(Z-y)$ is almost as large as $Z$. The distance between $V_y$ and $V$ depends continuously on $y$, and it is $0$ for $y=0$. It cannot be smaller than $\gamma$ for all $y$. Otherwise $V$ would be close to its average over all shifts. This average is invariant under translations, so $V$ would be close to a space that is spanned by $k$ characters. But this is impossible by Tur\'an's lemma, because the functions in $V$ are small on $Z$. So the distance is equal to $\gamma$ for some $y$. If $\gamma$ is small, then the functions in $V$, which are close to functions in $V_y$, are not large on most of $Z-y$. This means that most points of $Z-y$ belong to $Z$, if we choose $Z$ as a set of the form $\{x\colon|g(x)|^2\le\lambda\|g\|_2^2\text{ for all }g\in V\}$ and if this set does not grow much when $\lambda$ is replaced by a certain multiple of $\lambda$. By the pigeonhole principle there is such a level $\lambda$.
+
+\begin{proof}
+\emph{Notation.} For a linear space $V\subset L^2_A$ of dimension $k\ge1$ with an orthonormal basis $f_1,\dots,f_k$ let
+\begin{equation}\label{eq:N}
+N_V(x)=\sum_{j=1}^k|f_j(x)|^2=\max\bigl\{|g(x)|^2\colon g\in V,\ \|g\|_2\le1\bigr\}\qquad(x\in\T).
+\end{equation}
+Let $P_V$ be the orthogonal projection of $L^2_A$ onto $V$. For $y\in\T$ let $V_y=\{g(\cdot+y)\colon g\in V\}$. Then $V_y\subset L^2_A$ and $N_{V_y}(x)=N_V(x+y)$.
+
+\emph{Constants.} Let $\omega=\frac m{4M}$ and $I=\lceil\frac2\omega\rceil$. For $\lambda\in(0,1]$ let
+\[
+Q(\lambda)=2+\frac{20M}{\lambda\,\omega},\qquad\psi(\lambda)=\frac{t\,\lambda}{245\,Q(\lambda)^I}.
+\]
+
+\emph{Claim. Let $1\le k<M$, $\lambda\in(0,1]$, and let $V\subset L^2_A$ be a linear space with $\dim V=k$ and $\mu\{N_V\le\psi(\lambda)\}\ge\frac m2$. Then there is a linear space $V'\subset L^2_A$ with $\dim V'=k+1$ and $\mu\{N_{V'}\le\lambda\}\ge\mu\{N_V\le\psi(\lambda)\}-\omega$.}
+
+For the proof let $\lambda_i=Q(\lambda)^i\psi(\lambda)$, $\gamma_i=(5\lambda_i/\lambda)^{1/2}$ and $Z_i=\{x\colon N_V(x)\le\lambda_i\}$ for $0\le i\le I$. Then $\lambda_I=t\lambda/245$, and so $\gamma_i\le\gamma_I=\frac17t^{1/2}\le\frac17$. The sets $Z_0\subset Z_1\subset\dots\subset Z_I$ increase, so there is $i<I$ with $\mu(Z_{i+1}\setminus Z_i)\le\frac1I\le\frac\omega2$. We fix this $i$ and write $Z=Z_i$ and $\gamma=\gamma_i$. For $y\in\T$ let $d(y)=\|P_V-P_{V_y}\|_{\mathrm{op}}$. This is a continuous function with $d(0)=0$.
+
+\emph{\textup{(a)} There is $y$ with $d(y)\ge\gamma$.} Suppose that $d(y)<\gamma$ for all $y$. For $a,b\in A$ we have $\ip{P_{V_y}e_a}{e_b}=e_{b-a}(y)\ip{P_Ve_a}{e_b}$. So the average $\bar P=\int_\T P_{V_y}\,d\mu(y)$ is the diagonal part of $P_V$: we have $\bar Pe_a=\varrho_ae_a$ with $\varrho_a=\ip{P_Ve_a}{e_a}=\|P_Ve_a\|_2^2$. Moreover $\|P_V-\bar P\|_{\mathrm{op}}\le\gamma$, and therefore
+\[
+\varrho_a-\varrho_a^2=\|P_Ve_a-\varrho_ae_a\|_2^2=\|(P_V-\bar P)e_a\|_2^2\le\gamma^2\qquad(a\in A).
+\]
+So the distance of $\varrho_a$ from $\{0,1\}$ is at most $2\gamma^2\le\gamma$. Let $P_0$ be the orthogonal projection of $L^2_A$ onto the span of the $e_a$ with $\varrho_a>\frac12$. Then $\|P_V-P_0\|_{\mathrm{op}}\le\gamma+\gamma<1$, and hence $P_0$ has the rank $k$. We take $g\in V$ with $\|g\|_2=1$. The t.p.\ $g_0=P_0g$ has at most $k\le M$ terms, $\|g-g_0\|_2\le2\gamma$ and $\|g_0\|_2\ge1-2\gamma\ge\frac12$. On $Z$ we have $|g|^2\le N_V\le\lambda_i\le\gamma^2$. Since $\mu(Z)\ge\mu(Z_0)\ge\frac m2$, Lemma~\ref{lem:turan} gives
+\[
+\tfrac12\,t^{1/2}\le\Bigl(\int_Z|g_0|^2\,d\mu\Bigr)^{1/2}\le\Bigl(\int_Z|g|^2\,d\mu\Bigr)^{1/2}+2\gamma\le3\gamma\le\tfrac37\,t^{1/2},
+\]
+a contradiction.
+
+\emph{\textup{(b)} Choice of the shift.} By (a) and since $\T$ is connected, there is $y$ with $d(y)=\gamma$. We have $Z-y=\{N_{V_y}\le\lambda_i\}$. We show that $\mu((Z-y)\setminus Z)\le\omega$. Let $f_1,\dots,f_k$ be an orthonormal basis of $V$, and let $h_j=f_j-P_{V_y}f_j$, so that $\|h_j\|_2\le\gamma$. For fixed $x$ the linear functional $g\mapsto(P_{V_y}g)(x)$ on $L^2_A$ has the norm $N_{V_y}(x)^{1/2}$, and Bessel's inequality gives $\sum_j|(P_{V_y}f_j)(x)|^2\le N_{V_y}(x)$. So on $Z-y$ we have
+\[
+N_V\le2\sum_j|P_{V_y}f_j|^2+2\sum_j|h_j|^2\le2\lambda_i+2\sum_j|h_j|^2 .
+\]
+If $x\in Z-y$ and $x\notin Z_{i+1}$, then $N_V(x)>\lambda_{i+1}=Q(\lambda)\lambda_i=2\lambda_i+4M\gamma^2/\omega$, and so $\sum_j|h_j(x)|^2>2M\gamma^2/\omega$. By Chebyshev's inequality these $x$ form a set of measure at most $k\gamma^2\cdot\frac\omega{2M\gamma^2}\le\frac\omega2$. Together with $\mu(Z_{i+1}\setminus Z)\le\frac\omega2$ this gives the estimate for $(Z-y)\setminus Z$, and we obtain
+\begin{equation}\label{eq:smallloss}
+\mu(Z\cap(Z-y))=\mu(Z-y)-\mu((Z-y)\setminus Z)\ge\mu(Z)-\omega\ge\mu(Z_0)-\omega .
+\end{equation}
+
+\emph{\textup{(c)} A new direction.} For orthogonal projections $P$ and $P'$ we have $(P-P')^2=P(1-P')P+(1-P)P'(1-P)$. The two terms act on orthogonal subspaces, and so $\|P-P'\|_{\mathrm{op}}$ is the maximum of $\|(1-P')P\|_{\mathrm{op}}$ and $\|(1-P)P'\|_{\mathrm{op}}$. Hence for $(V_1,V_2)=(V,V_y)$ or for $(V_1,V_2)=(V_y,V)$ there is $f\in V_2$ with $\|f\|_2=1$ such that $g=f-P_{V_1}f$ has the norm $\gamma$. Let $V'=V_1\oplus\C g$. Then $V'\subset L^2_A$, $\dim V'=k+1$ and $N_{V'}=N_{V_1}+\gamma^{-2}|g|^2$. On $Z\cap(Z-y)$ both $N_{V_1}$ and $N_{V_2}$ are at most $\lambda_i$. So $|f|^2\le\lambda_i$, $|P_{V_1}f|^2\le\lambda_i$ and $|g|^2\le4\lambda_i$ on this set, and
+\[
+N_{V'}\le\lambda_i+\frac{4\lambda_i}{\gamma^2}\le\frac{5\lambda_i}{\gamma^2}=\lambda .
+\]
+Since $Z_0=\{N_V\le\psi(\lambda)\}$, this and \eqref{eq:smallloss} prove the claim.
+
+\emph{End of the proof.} Let $\lambda^{(M)}=\epsilon$, $\lambda^{(k)}=\psi(\lambda^{(k+1)})$ for $k=M-1,\dots,1$, and $c=\omega\lambda^{(1)}$. Suppose that $f\in L^2_A$, $\|f\|_2=1$, $\mu(E)\ge m$ and $\int_E|f|^2\,d\mu<c$. For $V_1=\C f$ we have $N_{V_1}=|f|^2$, and by Chebyshev's inequality $\mu\{N_{V_1}\le\lambda^{(1)}\}\ge m-\omega$. We apply the claim $M-1$ times and obtain linear spaces $V_k\subset L^2_A$ with
+\[
+\dim V_k=k\qquad\text{and}\qquad\mu\{N_{V_k}\le\lambda^{(k)}\}\ge m-k\omega\ge\tfrac34m\qquad(1\le k\le M).
+\]
+Let $U=V_M$ and $Z=\{N_U\le\epsilon\}$. Since $|g|^2\le\|g\|_2^2\,N_U$ for $g\in U$, this contradicts (G).
+
+It remains to estimate $c$. We have $I\le\frac{9M}m$ and $Q(\lambda)\le\frac{82M^2}{\lambda m}$, so that
+\[
+\log\frac1{\psi(\lambda)}\le\frac{10M}m\log\frac1\lambda+b,\qquad b=\log\frac{245}t+\frac{9M}m\log\frac{82M^2}m .
+\]
+By iteration $\log\frac1{\lambda^{(1)}}\le\bigl(\frac{10M}m\bigr)^{M-1}\bigl(\log\frac1\epsilon+b\bigr)$. The inequality $\log x\le x^{1/2}$ gives $b+\log\frac1\omega\le\log\frac1t+\bigl(\frac{10M}m\bigr)^2$, and \eqref{eq:cbound} follows.
+\end{proof}
+
+\begin{remark}\label{rem:compact}
+One can also argue by compactness, as in \cite[Sections~4 and~5]{Si}. In a sequence of counterexamples one passes to the limit along an ultrafilter. Then ``small on $Z$'' becomes ``zero on $Z$'', and one enlarges a space of functions that vanish on a set of positive measure by small shifts as long as possible. The argument above is a finite version of this proof. The compactness argument gives no value of $c$.
+\end{remark}
+
+\subsection{Proof of Theorem \ref{thm:main}}\label{ss:mainproof}
+Let $q$ and $B$ be the numbers from Theorem~\ref{thm:lambdaq} for $\alpha+1$ in place of $\alpha$. They depend only on $p$ and $\alpha$. In this proof $C$ denotes numbers that depend only on $p$ and $\alpha$ and that can change. For $m\in(0,1]$ we apply Theorem~\ref{thm:dim} with $\frac m2$ in place of $m$ and with $\alpha+1$ in place of $\alpha$. This gives numbers $M(m)$, $\epsilon(m)\le1$ and $n_0(m)$ with
+\begin{equation}\label{eq:sizes}
+M(m)\le\exp(Cm^{-C}),\qquad\frac1{\epsilon(m)}\le Cm^{-C},\qquad n_0(m)\le\exp(\exp(Cm^{-C})).
+\end{equation}
+We may assume that $n_0(m)\ge\exp(\frac1m)$. Let $\cG_m=\cG(M(m),\epsilon(m),m)$, and let $c(m)$ be the number $c$ from Proposition~\ref{prop:deduction} for this class. For $M=M(m)$ and $t=t_M(\frac m2)$ we have $\log\frac1t=\log\frac{4M}m+2\cdot4^M\log\frac8m\le\exp(\exp(Cm^{-C}))$, and also $(10M/m)^{M+1}\le\exp(\exp(Cm^{-C}))$. So \eqref{eq:cbound} gives
+\begin{equation}\label{eq:cm}
+c(m)\ge\exp\bigl(-\exp(\exp(Cm^{-C}))\bigr).
+\end{equation}
+
+Let $n\in\N$, and let $\mathcal J$ be the set of all $j\in\N$ with $n_0(2^{-j})\le n$. Since $n_0(2^{-j})\ge\exp(2^j)\ge e^j$, it has at most $\log n$ elements. By Theorem~\ref{thm:lambdaq}, with probability at least $1-n^{-\alpha-1}$ we have
+\begin{equation}\label{eq:G1}
+\|f\|_q\le B\|f\|_2\qquad\text{for all }f\in L^2_{A_n}.
+\end{equation}
+If \eqref{eq:G1} is true, but $A_n$ does not belong to $\cG_{2^{-j}}$ for some $j\in\mathcal J$, then the event in Theorem~\ref{thm:dim} occurs for $m=2^{-j-1}$. So the probability that $A_n\notin\cG_{2^{-j}}$ for some $j\in\mathcal J$ is at most $n^{-\alpha-1}(1+\log n)\le n^{-\alpha}$.
+
+Now suppose that $A_n\in\cG_{2^{-j}}$ for all $j\in\mathcal J$. Let $f\in L^2_{A_n}$ and $\mu(E)=x>0$, and let $j\in\N$ be the least number with $2^{-j}\le x$. Then $\frac x2\le2^{-j}\le x$. If $j\in\mathcal J$, then Proposition~\ref{prop:deduction} and \eqref{eq:cm} give
+\[
+\int_E|f|^2\,d\mu\ge c(2^{-j})\,\|f\|_2^2\ge\exp\bigl(-\exp(\exp(Cx^{-C}))\bigr)\|f\|_2^2 .
+\]
+If $j\notin\mathcal J$, then $n<n_0(2^{-j})\le\exp(\exp(Cx^{-C}))$. In this case we use Lemma~\ref{lem:remez} and get
+\[
+\int_E|f|^2\,d\mu\ge\Bigl(\frac x{20}\Bigr)^{2n+1}\|f\|_2^2\ge\exp\Bigl(-3n\log\frac{20}x\Bigr)\|f\|_2^2\ge\exp\bigl(-\exp(\exp(Cx^{-C}))\bigr)\|f\|_2^2 .
+\]
+So \eqref{eq:main} holds with the function \eqref{eq:F}, if the number $C$ there is large enough, depending on $p$ and $\alpha$. This proves Theorem~\ref{thm:main}. We have used only the property \eqref{eq:model} of the sets $A_n$, and none of the constants depends on their distribution.\qed
+
+\section{Sets of a fixed measure: Nazarov's method}\label{s:nazarov}
+
+The constant $c$ in Proposition~\ref{prop:deduction} is very small, because each of the $M-1$ steps of the construction replaces the level $\lambda$ by a high power of $\lambda$. In this section we use Nazarov's method from \cite{N93} instead. It gives a much larger constant, and it leads to Theorem~\ref{thm:explicit}. Here the dimension bound is used only for one step: it shows that $M+1$ equidistant small shifts of $f$ are almost linearly dependent, if $f$ is small on $E$. Such functions behave like exponential polynomials with $M$ terms, and Nazarov shows that one can enlarge the set on which $f$ is small. This is repeated until the set has a measure close to $1$. This section depends on a theorem from \cite{N93} that we do not prove here. It is not needed for Theorem~\ref{thm:main}.
+
+Let $l\in\N$ and $\tau,\kappa>0$. A function $f\in L^2(\T)$ belongs to the class $EP^l_{\mathrm{loc}}(\tau,\kappa)$ if for every $t\in(0,\tau)$ there are $a_0,\dots,a_l\in\C$ with $\sum_j|a_j|^2=1$ and $\bigl\|\sum_{j=0}^la_jf(\cdot+jt)\bigr\|_2\le\kappa$.
+
+\begin{theorem}[Nazarov {\cite[Corollary~3.5$'$]{N93}}]\label{thm:N}
+There is an absolute constant $A_0\ge1$ with the following property. Let $l\in\N$, $0<\tau\le1$ and $\kappa,\tilde\kappa>0$, and let $\tilde E\subset\T$ be a set with $0<\mu(\tilde E)<1$ and $\nu:=\mu(\tilde E\setminus(\tilde E+l\tau))>0$. If $f\in EP^l_{\mathrm{loc}}(\tau,\kappa)$ and $\int_{\T\setminus\tilde E}|f|^2\,d\mu\le\tilde\kappa^2$, then there is a set $\tilde E'\subset\tilde E$ with $\mu(\tilde E')\ge\frac\nu2$ and
+\[
+\int_{(\T\setminus\tilde E)\cup\tilde E'}|f|^2\,d\mu\le\Bigl(\frac{A_0\,l^3\mu(\tilde E)^2}{\nu^2}\Bigr)^{2l}(\tilde\kappa^2+\kappa^2).
+\]
+\end{theorem}
+
+In \cite{N93} the circle is the set of complex numbers of modulus $1$, and the shifts are rotations. The conditions $\tau\le1$ and $\mu(\tilde E)<1$ are stated there in the text before the corollary.
+
+\begin{proposition}\label{prop:nazarov}
+Let $q>2$ and $B\ge1$. For all $A\in\cG(M,\epsilon,m)$ with $\|h\|_q\le B\|h\|_2$ for all $h\in L^2_A$, all $f\in L^2_A$ and all $E$ with $\mu(E)\ge m$ we have $\|f\|_2^2\le2\,\cW^{\lceil4l/m\rceil}\int_E|f|^2\,d\mu$, where
+\[
+l=\max\bigl\{M,\bigl\lceil\tfrac12(2B^2)^{q/(q-2)}\bigr\rceil\bigr\},\qquad\cW=\Bigl(\frac{4A_0l^5}{m^2}\Bigr)^{2l}\Bigl(1+\frac{l+1}\epsilon\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+This is the proof of \cite[Theorem~3.6]{N93}, in which the Hilbert--Schmidt estimate is replaced by (G). It is enough to consider sets $E$ with $\mu(E)=m$. Let $\mu_*=1-(2B^2)^{-q/(q-2)}$. If $\mu(G)\ge\mu_*$, then the condition on $A$ and H\"older's inequality give $\int_{\T\setminus G}|f|^2\,d\mu\le\frac12\|f\|_2^2$, and so
+\begin{equation}\label{eq:large}
+\|f\|_2^2\le2\int_G|f|^2\,d\mu\qquad\text{if }\mu(G)\ge\mu_* .
+\end{equation}
+Let $m<\mu_*$ and $\eta>0$. We construct sets $E=E_0\subset E_1\subset\dots\subset E_J$ with $\mu(E_J)\ge\mu_*$ and
+\begin{equation}\label{eq:expand}
+\mu(E_{j+1})\ge\mu(E_j)+\frac m{4l},\qquad\int_{E_{j+1}}|f|^2\,d\mu\le\cW\Bigl(\int_{E_j}|f|^2\,d\mu+\eta\Bigr)\qquad(0\le j<J).
+\end{equation}
+Then $J\le\lceil4l/m\rceil$ and $\int_{E_J}|f|^2\,d\mu\le\cW^J\bigl(\int_E|f|^2\,d\mu+J\eta\bigr)$, and the assertion follows from \eqref{eq:large} if $\eta\to0$.
+
+Let $G=E_j$ be constructed with $m':=\mu(G)\in[m,\mu_*)$, and let $\tilde\kappa^2=\int_G|f|^2\,d\mu+\eta$. For $s\in[0,1]$ let $\psi(s)=\mu(G\setminus(G+s))$. This is a continuous function, and $\psi(0)=0$. We have $\psi(s)=m'-\mu(G\cap(G+s))$, and therefore also $\mu(G\setminus(G-s))=\psi(s)$, and $\mu(\tilde E\setminus(\tilde E+s))=\psi(s)$ for $\tilde E=\T\setminus G$. The mean value of $\psi$ is $m'(1-m')>m'(1-\mu_*)\ge\frac{m'}{2l}$ by the choice of $l$. So there is a smallest number $\sigma\in(0,1]$ with $\psi(\sigma)=\frac{m'}{2l}$, and $\psi(s)<\frac{m'}{2l}$ for $0\le s<\sigma$. Let $\tau=\frac\sigma l$.
+
+\emph{Near linear dependence.} We claim that $f\in EP^l_{\mathrm{loc}}(\tau,\kappa)$ with $\kappa^2=\frac{l+1}\epsilon\tilde\kappa^2$. Let $0<t<\tau$ and $G_t=\bigcap_{i=0}^l(G-it)$. Since $it<\sigma$ for $i\le l$, we have $\mu(G\setminus(G-it))<\frac{m'}{2l}$ for $1\le i\le l$, and so $\mu(G_t)\ge\frac{m'}2\ge\frac m2$. Let $V$ be the span of the eigenvectors with eigenvalues at most $\epsilon$ of the quadratic form $g\mapsto\int_{G_t}|g|^2\,d\mu$ on $L^2_A$. By (G) we have $\dim V<M\le l$. The $l+1$ functions $f(\cdot+it)$ with $0\le i\le l$ belong to $L^2_A$. So there are $a_0,\dots,a_l$ with $\sum_i|a_i|^2=1$ such that $g=\sum_ia_if(\cdot+it)$ is orthogonal to $V$. For $x\in G_t$ all points $x+it$ belong to $G$. Hence
+\[
+\epsilon\,\|g\|_2^2\le\int_{G_t}|g|^2\,d\mu\le\sum_{i=0}^l\int_{G_t}|f(x+it)|^2\,d\mu(x)\le(l+1)\int_G|f|^2\,d\mu\le(l+1)\tilde\kappa^2,
+\]
+and this proves the claim.
+
+\emph{Expansion.} We apply Theorem~\ref{thm:N} to $\tilde E=\T\setminus G$. We have $\nu=\psi(l\tau)=\frac{m'}{2l}$. The theorem gives a set $\tilde E'\subset\T\setminus G$ with $\mu(\tilde E')\ge\frac{m'}{4l}\ge\frac m{4l}$ such that $E_{j+1}=G\cup\tilde E'$ satisfies
+\[
+\int_{E_{j+1}}|f|^2\,d\mu\le\Bigl(\frac{4A_0l^5}{m'^2}\Bigr)^{2l}\Bigl(1+\frac{l+1}\epsilon\Bigr)\tilde\kappa^2\le\cW\Bigl(\int_G|f|^2\,d\mu+\eta\Bigr).
+\]
+This is \eqref{eq:expand}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:explicit}]
+We use the notation of Section~\ref{ss:mainproof}. For $n\ge n_0(m)$, $n\ge2$, the probability that \eqref{eq:G1} fails or that $A_n\notin\cG_m$ is at most $2n^{-\alpha-1}\le n^{-\alpha}$. Otherwise the inequality of the theorem holds with the constant from Proposition~\ref{prop:nazarov}. The logarithm of this constant is
+\[
+\log2+\Bigl\lceil\frac{4l}m\Bigr\rceil\Bigl(2l\log\frac{4A_0l^5}{m^2}+\log\Bigl(1+\frac{l+1}{\epsilon(m)}\Bigr)\Bigr),\qquad l\le M(m)+C,
+\]
+and by \eqref{eq:sizes} it is at most $\exp(Cm^{-C})$.
+\end{proof}
+
+\section{A uniform $\Lambda(q)$-estimate for one exponent $q>2$}\label{s:lambdaq}
+
+\subsection{Bourgain's theorem}\label{ss:bourgain}
+Theorem~\ref{thm:lambdaq} is used in this paper only for \eqref{eq:G1}. The following known result can be used instead.
+
+\begin{quote}
+\emph{Let $0<p<1$ and $2<q<2/p$. For every $\eta\in(0,1)$ there are $B$ and $n_0$ such that for all $n\ge n_0$, with probability at least $1-\eta$, we have $\|f\|_q\le B\|f\|_2$ for all $f\in L^2_{A_n}$, where $A_n$ is uniformly distributed among the subsets of $[n]$ with $\lfloor n^p\rfloor$ elements.}
+\end{quote}
+This is contained in Bourgain's theorem \cite[Theorem~1]{Bo} in its probabilistic form. The theorem is often stated for independent selectors with mean $n^{2/q-1}$ and as a bound for the expectation of the $\Lambda(q)$-constant or of one of its moments, see \cite[Theorem~1.1 and (2.7)]{Ta} and \cite[(3.16) and Theorem~3.9 of the arXiv version]{JLOV}. The statement above follows by Markov's inequality, because $n^p$ is much smaller than $n^{2/q}$ and $A_n$ can be realized, up to an event of small probability, as a random subset of a set that is selected in this way; the details are in \cite[Lemma~7.3]{RS}. If one uses this result in place of Theorem~\ref{thm:lambdaq}, then the proof in Section~\ref{ss:mainproof} gives \eqref{eq:main} with probability at least $1-2\eta$ for all large $n$, with a number $C$ that depends on $p$ and $\eta$. This is enough for Corollary~\ref{cor:answer}. In the unrefereed preprint \cite[Corollary~1.2]{BIK} it is shown that for every $q>2$ and $\alpha>0$ a uniformly random subset of $[n]$ with $\lceil n^{2/q}\rceil$ elements has a $\Lambda(q)$-constant of at most $C_{q,\alpha}$ with probability at least $1-n^{-\alpha}$. Since $A_n$ is distributed like a random subset of such a set if $q<2/p$, this implies Theorem~\ref{thm:lambdaq} for all these $q$ and for uniformly distributed $A_n$. The authors remark that such probabilities can also be obtained from Talagrand's method.
+
+The proof of Theorem~\ref{thm:lambdaq} below gives only a small $q>2$. It is another application of the idea of Section~\ref{s:union}, and it uses only \eqref{eq:beta}.
+
+\subsection{Flat polynomials}\label{ss:flatpol}
+The first step is an estimate for the distribution of $|P|$ for polynomials $P=\sum_{a\in S}c_ae_a$ with $S\subset A$, $\sigma=\#S\ge1$ and $|c_a|\le1$ for all $a$. For these polynomials $\|P\|_2^2\le\sigma$ and $|P|\le\sigma$.
+
+\begin{lemma}\label{lem:flat}
+There is a number $C_7$ such that for $n\ge n_0$, with probability at least $1-\frac12n^{-\alpha-1}$, we have
+\begin{equation}\label{eq:flatest}
+\int_{\{|P|^2\ge T\sigma\}}|P|^2\,d\mu\le C_7\,T^{-1/5}\,\sigma
+\end{equation}
+for all $T$ with $1\le T\le n^{\beta/3}$ and all polynomials $P$ of this kind.
+\end{lemma}
+
+\emph{Idea.} Suppose that a fixed part of the energy of $P$ lies on the set where $|P|^2\ge T\sigma$ and that $T$ is large. Let $P_0$ be the polynomial that belongs to a random part $S_0$ of $S$ with density $\theta$, multiplied by $1/\theta$. The error $P_0-P$ is of the order $(\sigma/\theta)^{1/2}$. This is small compared with $(T\sigma)^{1/2}$ if $T$ is much larger than $1/\theta$. So $P_0$ is a good approximation to $P$ where $|P|$ is large. Let $\Phi(P)$ be the function that is equal to $P$ where $|P|^2\ge T\sigma$ and that is continuously cut off below this level. It is correlated with $P$, and so many of its Fourier coefficients at the elements of $S$ are not small. The same is true for $\Phi(P_0)$, and this function is determined by about $\theta\sigma$ frequencies and their coefficients. So a set of $O(\sigma)$ integers that contains many elements of $S$ is determined by $S_0$. For small $\theta$ this is impossible by the union bound.
+
+\begin{proof}
+\emph{Notation and reduction.} Let $C_6=640\alpha/\beta$ and $\iota(T)=C_6T^{-1/5}$. For given $\sigma$ and $T$ let $\lambda=(T\sigma)^{1/2}$ and
+\[
+\Phi(z)=\chi\Bigl(\frac{|z|}\lambda\Bigr)z\quad(z\in\C),\qquad\chi(r)=\min\{1,\max\{0,2r-1\}\} .
+\]
+Then $\Phi(z)=0$ for $|z|\le\frac\lambda2$, $\Phi(z)=z$ for $|z|\ge\lambda$, $|\Phi(z)|^2\le\Phi(z)\bar z\le|z|^2$ and $|\Phi(z)-\Phi(z')|\le3|z-z'|$. Let $\cN$ be a $\frac1n$-net of the unit disc with at most $n^3$ elements ($n\ge n_0$). We shall show that, with probability at least $1-\frac12n^{-\alpha-1}$,
+\begin{equation}\label{eq:IP}
+\int_\T\Phi(P)\,\bar P\,d\mu\le\iota(T)\,\sigma
+\end{equation}
+for all $P$ with coefficients in $\cN$ and all $T\in\{1,2,4,8,\dots\}$ with $T\le\min\{\sigma,n^{\beta/3}\}$ and $\iota(T)\le1$.
+
+This implies the lemma with $C_7=2C_6$. Indeed, let $P$ and $T$ be as in the lemma. If $T>\sigma$, then the left side of \eqref{eq:flatest} is $0$, because $|P|\le\sigma$. Let $T\le\sigma$, and let $T_1$ be the largest power of $2$ with $T_1\le T$. If $\iota(T_1)>1$, then \eqref{eq:flatest} is trivial. Otherwise we replace the coefficients of $P$ by elements of $\cN$ and obtain a polynomial $P'$ with $\|P-P'\|_2\le\sigma^{1/2}/n$. Since $|\Phi(z)\bar z-\Phi(z')\bar z'|\le3(|z|+|z'|)|z-z'|$, the left side of \eqref{eq:flatest} is at most
+\[
+\int_\T\Phi(P)\bar P\,d\mu\le\int_\T\Phi(P')\bar P'\,d\mu+\frac{6\sigma}n\le\Bigl(\iota(T_1)+\frac6n\Bigr)\sigma\le2C_6T^{-1/5}\sigma\qquad(n\ge n_0),
+\]
+where $\Phi$ belongs to $T_1$.
+
+\emph{Large Fourier coefficients.} Let $\sigma\le n$ and $T$ be given, $\iota=\iota(T)$, and suppose that \eqref{eq:IP} fails for some $P=\sum_{a\in S}c_ae_a$ with $\#S=\sigma$ and $c_a\in\cN$. Let $h=\Phi(P)$ and $\int_\T h\bar P\,d\mu=\iota_1\sigma$. Then $\iota<\iota_1\le1$, $\|h\|_2^2\le\iota_1\sigma$ and $\iota_1\sigma=\sum_{a\in S}\hat h(a)\bar c_a\le\sum_{a\in S}|\hat h(a)|$. The $a\in S$ with $|\hat h(a)|<\frac{\iota_1}2$ contribute at most $\frac12\iota_1\sigma$ to the last sum. By the Cauchy--Schwarz inequality the set $B$ of the other $a\in S$ satisfies $\frac12\iota_1\sigma\le(\#B)^{1/2}(\iota_1\sigma)^{1/2}$, and so
+\begin{equation}\label{eq:manylarge}
+\#B\ge\frac{\iota\sigma}4\qquad\text{and}\qquad|\hat h(a)|\ge\frac\iota2\quad(a\in B).
+\end{equation}
+
+\emph{Sampling.} Let $\theta=\alpha T^{-1/5}=\beta\iota/640$. Since $T\le\sigma$, we have $\theta\sigma\ge\alpha\sigma^{4/5}\ge\alpha\ge1$. Let $\zeta_a$ $(a\in S)$ be independent auxiliary selectors with mean $\theta$, let $S_0=\{a\in S\colon\zeta_a=1\}$ and
+\[
+P_0=\frac1\theta\sum_{a\in S_0}c_ae_a=P+N,\qquad N=\sum_{a\in S}\Bigl(\frac{\zeta_a}\theta-1\Bigr)c_ae_a .
+\]
+For every $x$ the number $N(x)$ is a sum of $\sigma$ independent variables with mean $0$, whose second and fourth absolute moments are at most $\theta^{-1}$ and $\theta^{-3}$. So
+\begin{equation}\label{eq:moments}
+\E_\zeta|N(x)|^2\le\frac\sigma\theta,\qquad\E_\zeta|N(x)|^4\le\frac{3\sigma^2}{\theta^2}+\frac\sigma{\theta^3}\le\frac{4\sigma^2}{\theta^2}.
+\end{equation}
+If $\Phi(P_0)\ne\Phi(P)$ at $x$, then $|P(x)|\ge\frac\lambda4$ or $|N(x)|>\frac\lambda4$, since otherwise $|P(x)|$ and $|P_0(x)|$ are at most $\frac\lambda2$. Moreover $\mu\{|P|\ge\frac\lambda4\}\le16\sigma/\lambda^2=16/T$. Hence
+\[
+\E_\zeta\|\Phi(P_0)-h\|_2^2\le9\,\E_\zeta\int_{\{|P|\ge\lambda/4\}\cup\{|N|>\lambda/4\}}|N|^2\,d\mu\le9\Bigl(\frac{16}T\cdot\frac\sigma\theta+\frac{16}{\lambda^2}\cdot\frac{4\sigma^2}{\theta^2}\Bigr)\le\frac{720\,\sigma}{T\theta^2} .
+\]
+By Markov's inequality we can fix the selectors such that $\#S_0\le4\theta\sigma$ and
+\[
+\|\Phi(P_0)-h\|_2^2\le\frac{2880\,\sigma}{T\theta^2}\le\frac{\iota^3\sigma}{128};
+\]
+here the last inequality holds because $T\theta^2\iota^3=(\beta/640)^2\,T\iota^5=(\beta/640)^2C_6^5\ge640^3$. So there are at most $\frac{16}{\iota^2}\cdot\frac{\iota^3\sigma}{128}=\frac{\iota\sigma}8$ integers $a$ at which the Fourier coefficients of $\Phi(P_0)$ and $h$ differ by at least $\frac\iota4$. By \eqref{eq:manylarge} the set $A$ contains at least $k:=\frac{\iota\sigma}8$ elements of
+\[
+D_0=\Bigl\{a\in\Z\colon|\Phi(P_0)^\wedge(a)|\ge\frac\iota4\Bigr\},\qquad\#D_0\le\frac{16}{\iota^2}\,\|\Phi(P_0)\|_2^2\le\frac{20\,\sigma}{\iota^2}=\frac{160}{\iota^3}\,k ,
+\]
+where we have used that $\|\Phi(P_0)\|_2\le\|h\|_2+(\sigma/128)^{1/2}$ and $\|h\|_2^2\le\sigma$.
+
+\emph{Union bound.} For given $\sigma$ and $T$ the set $D_0$ is determined by $S_0$ and by the $c_a$ with $a\in S_0$. If these are given, then the probability that $A$ contains at least $k$ elements of $D_0$ is, by Lemma~\ref{lem:tails}, at most $(160\,e\,\iota^{-3}n^{-\beta})^k\le n^{-\beta k/2}$ for $n\ge n_0$, because $\iota^{-3}\le T^{3/5}\le n^{\beta/5}$. There are at most $n^{8\theta\sigma}\cdot n^{12\theta\sigma}$ choices of $S_0$ and of the $c_a$, and $20\,\theta\sigma=\frac{\beta\iota\sigma}{32}=\frac{\beta k}4$. So \eqref{eq:IP} fails, for given $\sigma$ and $T$, with probability at most $n^{-\beta k/4}=n^{-20\theta\sigma}\le n^{-20\alpha}$. The sum over all $\sigma\le n$ and all powers $T\le n$ of $2$ is at most $\frac12n^{-\alpha-1}$ for $n\ge n_0$.
+\end{proof}
+
+Let $q_1=2+\frac{2\beta}{15}$. \emph{On the event of Lemma~\ref{lem:flat} and for $n\ge n_0$ we have, with a constant $C_8$,}
+\begin{equation}\label{eq:flatq}
+\|u\|_{q_1}\le C_8\qquad\text{for all real }\sigma\ge1\text{ and all }u\in\cF_1(\sigma).
+\end{equation}
+For the proof let $\sigma_1\ge1$ be the number of the nonzero coefficients of $u$. Then $\sigma_1\le\sigma$, and $P=\sigma^{1/2}u$ is a polynomial as in Lemma~\ref{lem:flat} with $\#S=\sigma_1$. It is enough to show that $\|P\|_{q_1}\le C_8\sigma_1^{1/2}$. Let $\varrho=\frac\beta{15}$, so that $q_1=2+2\varrho$. We consider separately the set where $|P|^2<\sigma_1$, the sets where $2^i\sigma_1\le|P|^2<2^{i+1}\sigma_1$ with $2^i\le n^{\beta/3}$, and the set where $|P|^2\ge n^{\beta/3}\sigma_1$. On the last set we use that $|P|^2/\sigma_1\le\sigma_1\le n$. Then \eqref{eq:flatest} gives
+\[
+\sigma_1^{-q_1/2}\int_\T|P|^{q_1}\,d\mu=\frac1{\sigma_1}\int_\T|P|^2\Bigl(\frac{|P|^2}{\sigma_1}\Bigr)^\varrho d\mu\le1+\sum_{i\ge0}2^{(i+1)\varrho}\,C_7\,2^{-i/5}+n^\varrho\,C_7\,n^{-\beta/15}\le1+2C_7\sum_{i\ge0}2^{-2i/15}+C_7 .
+\]
+
+\subsection{General polynomials: proof of Theorem \ref{thm:lambdaq}}\label{ss:generalpol}
+Let $q=\frac{4q_1}{q_1+2}$. This is the number in \eqref{eq:q}, and we have
+\begin{equation}\label{eq:qq1}
+2<q<q_1<3,\qquad\frac12=\frac1{q_1}+\frac{q-2}q .
+\end{equation}
+In this section $C$ denotes constants that depend only on $p$ and $\alpha$ and can change from one occurrence to the next. It is enough to consider $n\ge n_0$, because $\|f\|_q\le\|f\|_\infty\le n^{1/2}\|f\|_2$ for all $f\in L^2_{[n]}$.
+
+Let $f\in L^2_A$ with $\|f\|_2=1$. If we round the real and the imaginary parts of the coefficients towards $0$ to multiples of $n^{-2}$, then $f$ changes by at most $2n\cdot n^{-2}\le1$ in the supremum norm, and its norm in $L^2$ does not increase. So we may assume that $\|f\|_2\le1$ and that the coefficients of $f$ belong to a fixed set $\cN_1$ with at most $n^5$ elements ($n\ge n_0$).
+
+\emph{Partial sums.} We decompose $f$ by Lemma~\ref{lem:blocks} with $\sigma_0=1$. So $f=g_0+\dots+g_{k_1}$ with $g_k=\alpha_kf_k$, $f_k\in\cF_1(2^k)$, $\sum_k\alpha_k^2\le5$ and $2^{k_1}\le4n$. By \eqref{eq:flatq},
+\begin{equation}\label{eq:levelq}
+\|g_k\|_{q_1}\le C\alpha_k .
+\end{equation}
+Let $F_k=g_0+\dots+g_k$ and $F_{-1}=0$. This is the part of $f$ that belongs to a certain set of fewer than $2^{k+1}$ frequencies. Let $X=\max\{1,\max_k\|F_k\|_q\}$. We shall show that $X\le C$.
+
+Let $\Theta(z)=|z|^{q-2}z$. For $z,w\in\C$ we have
+\begin{equation}\label{eq:elementary}
+|z+w|^q\le|z|^q+q\re\bigl(\Theta(z)\bar w\bigr)+C\bigl(|z|^{q-2}|w|^2+|w|^q\bigr),\qquad|\Theta(z+w)-\Theta(z)|\le C\,|w|\,(|z|+|w|)^{q-2}.
+\end{equation}
+We integrate the first inequality with $z=F_{i-1}$ and $w=g_i$. By H\"older's inequality and \eqref{eq:levelq} the integral of the last term is at most $C(X^{q-2}\alpha_i^2+\alpha_i^q)\le CX^{q-2}\alpha_i^2$. The sum over $i\le k$ gives
+\begin{equation}\label{eq:telescope}
+\|F_k\|_q^q\le q\sum_{i\le k}\Bigl|\int_\T\Theta(F_{i-1})\,\bar g_i\,d\mu\Bigr|+C\,X^{q-2}\qquad(0\le k\le k_1).
+\end{equation}
+Let $D_j=\Theta(F_j)-\Theta(F_{j-1})$, so that $\Theta(F_{i-1})=\sum_{j<i}D_j$. By the second inequality in \eqref{eq:elementary}, by H\"older's inequality with the exponents in \eqref{eq:qq1} and by \eqref{eq:levelq},
+\begin{equation}\label{eq:Dj}
+\|D_j\|_2\le C\,\|g_j\|_{q_1}\,\bigl\|\,|F_{j-1}|+|g_j|\,\bigr\|_q^{q-2}\le C\,X^{q-2}\alpha_j ,
+\end{equation}
+because $|g_j|\le|F_j|+|F_{j-1}|$.
+
+\emph{Union bound.} Let $j<i\le k_1$. The function $D_j$ is determined by $F_{j-1}$ and $F_j$. These are partial sums of a polynomial with fewer than $2^{j+1}$ terms and with coefficients in $\cN_1$. So if $D_j\ne0$, then $D_j/\|D_j\|_2$ belongs to a fixed family with at most
+\[
+n^{2\cdot2^{j+1}}\cdot n^{5\cdot2^{j+1}}\cdot2^{2^{j+1}}\le n^{16\cdot2^j}
+\]
+elements; the three factors count the sets of frequencies, the coefficients and the partial sums. We apply Lemma~\ref{lem:far} with $K=16\alpha$, $M=1$, $\sigma=2^j$ and with $i-j$ in place of $j$. Let $J=J(16\alpha)$. The number of pairs $(j,i)$ is at most $(\log_2n+3)^2$, and the exceptional probability for each pair is at most $n^{-32\alpha}$. So for $n\ge n_0$, with probability at least $1-\frac12n^{-\alpha-1}$, we have $\bigl|\int D_j\bar f_i\,d\mu\bigr|\le2^{-\beta(i-j)/8}\|D_j\|_2$ for all $f$ as above and all $j<i$ with $i-j\ge J$. For $i-j<J$ we use the trivial bound $\bigl|\int D_j\bar f_i\,d\mu\bigr|\le\|D_j\|_2$. Together with \eqref{eq:Dj} we obtain
+\begin{equation}\label{eq:unionD}
+\Bigl|\int_\T D_j\,\bar g_i\,d\mu\Bigr|\le C\,2^{-\beta(i-j)/8}\,\alpha_i\,\|D_j\|_2\le C\,X^{q-2}\,2^{-\beta(i-j)/8}\,\alpha_j\alpha_i\qquad(0\le j<i\le k_1).
+\end{equation}
+
+\emph{Conclusion.} By \eqref{eq:unionD} and the Cauchy--Schwarz inequality,
+\[
+\sum_{i\le k_1}\Bigl|\int_\T\Theta(F_{i-1})\,\bar g_i\,d\mu\Bigr|\le\sum_{j<i\le k_1}\Bigl|\int_\T D_j\,\bar g_i\,d\mu\Bigr|\le C\,X^{q-2}\sum_{d\ge1}2^{-\beta d/8}\sum_j\alpha_j\alpha_{j+d}\le C\,X^{q-2}.
+\]
+With \eqref{eq:telescope} we get $\|F_k\|_q^q\le C\,X^{q-2}$ for all $k$. Hence $X^q\le\max\{1,C\,X^{q-2}\}$, and so $X\le C$. In particular $\|f\|_q\le X\le C$. The two exceptional events, in Lemma~\ref{lem:flat} and before \eqref{eq:unionD}, together have a probability of at most $n^{-\alpha-1}$. This proves Theorem~\ref{thm:lambdaq}.\qed
+
+\section{Functions that depend on the random set}\label{s:all}
+
+In this section we prove Theorem~\ref{thm:all}. The proof does not use Sections~\ref{s:flat}--\ref{s:dim}. For $\eps>0$ let $\cS_\eps$ be the set of all real measurable functions $\varphi$ on $\T$ with $|\varphi|\le1$ and $|\hat\varphi(r)|\le\eps$ for all $r\in\Z$. In contrast to Section~\ref{s:union} the function $\varphi\in\cS_\eps$ may now depend on $A=A_n$.
+
+\emph{Idea.} Suppose that for some $\varphi\in\cS_\eps$ the matrix $(\hat\varphi(b-a))_{b,a\in A}$ has $M$ eigenvalues that are at least $\delta$. The eigenvectors give a vector-valued polynomial $f=\sum_af_ae_a$ with
+\[
+\int_\T\varphi|f|^2\,d\mu\ge\delta,\qquad\sum_a|f_a|^2=1,\qquad\sum_{a,b}|\ip{f_a}{f_b}|^2=\frac1M .
+\]
+We know nothing about $\varphi$. So we replace $\varphi$ by the function in $\cS_\eps$ that maximizes $\int\varphi|f|^2\,d\mu-\frac12\int\varphi^2\omega\,d\mu$ with a suitable weight $\omega$; this function is determined by $f$. We insert the frequencies in the order of decreasing $|f_a|$ and follow the maximum. The terms of second order in its increments are small, because $\sum|\ip{f_a}{f_b}|^2$ is small. The terms of first order contain the numbers $(\varphi'f_S)^\wedge(b)$, where $S$ is the set of the frequencies that were inserted before, $f_S$ is the corresponding part of $f$, $\varphi'$ is the maximizer that belongs to $f_S$, and $b$ is a new frequency. The function $\varphi'f_S$ is determined by $S$ and the coefficients. So, as in Section~\ref{s:union}, $A$ contains at most $O(\#S)$ elements $b$ for which such a number is large, and we can again replace $S$ by a small random part of $S$. It follows that the maximum is small, a contradiction.
+
+\subsection{A second proof of the dimension bound}\label{ss:second}
+Theorem~\ref{thm:all} implies the following statement, which contains the first part of Theorem~\ref{thm:dim} for $q\le3$ and hence for all $q>2$. \emph{Let $2<q\le3$, $B\ge1$ and $0<m\le1$. There are $c>0$, $D_0<\infty$ and $n_0$ such that for $n\ge n_0$ the probability of the following event is at most $n^{-\alpha}$: $\|f\|_q\le B\|f\|_2$ for all $f\in L^2_{A_n}$, and there is a measurable $\varphi\colon\T\to[0,1]$ with $\int\varphi\,d\mu\ge m$ for which no subspace $L\subset L^2_{A_n}$ of codimension at most $D_0$ satisfies $\int\varphi|g|^2\,d\mu\ge c\|g\|_2^2$ for all $g\in L$.}
+
+To see this, let $c_2=\frac m8t_{v_0}(\frac m2)$ as in the proof of Proposition~\ref{prop:two}(b), and let $\eps$ and $M$ be the numbers from Theorem~\ref{thm:all} for $\delta=c_2$ and with $\alpha+1$ in place of $\alpha$. We write $\varphi=\varphi_1+2\varphi_2$ as in Section~\ref{ss:splitting}. Then $\varphi_1\ge0$, $\int\varphi_1\,d\mu\ge m$ and $-\varphi_2\in\cS_\eps$. On the event $\cC_n(N(\eps))$ let $L$ be the space of all $g\in L^2_A$ with $\hat g=0$ on $X_1$ that are orthogonal to the eigenvectors of $(-\hat\varphi_2(b-a))_{b,a\in A}$ with eigenvalues of at least $c_2$. If the event in Theorem~\ref{thm:all} does not occur, then the codimension of $L$ is less than $D(N(\eps))+M=:D_0$, and by \eqref{eq:blocks} and Tur\'an's lemma, as in the proof of Proposition~\ref{prop:two}(b),
+\[
+\int_\T\varphi|g|^2\,d\mu\ge\sum_\Delta\int_\T\varphi_1|g_\Delta|^2\,d\mu+2\int_\T\varphi_2|g|^2\,d\mu\ge4c_2\|g\|_2^2-2c_2\|g\|_2^2\qquad(g\in L).
+\]
+So $c=2c_2$ is possible. The weights $\varphi$ may depend on $A_n$ here, and no smallness of the coefficients of $g$ is needed; the price is the finite codimension. If a space $U\subset L^2_{A_n}$ satisfies $\int_Z|f|^2\,d\mu\le c_2\|f\|_2^2$ on $U$ and $\mu(Z)\ge m$, then $U\cap L=\{0\}$ for the space $L$ that belongs to $\varphi=\one_Z$, and so $\dim U\le D_0$.
+
+\subsection{Prediction, and heavy rows for all weights}\label{ss:predict}
+For every $n$ let $\cL_n$ and $\mathcal I_n$ be finite sets with at most $n$ elements. A \emph{code} is a triple $c=(S,\lambda,\iota)$ with $\emptyset\ne S\subset[n]$, $\lambda\colon S\to\cL_n$ and $\iota\in\mathcal I_n$. The next lemma says that a set $S\subset A$ with $s$ elements, together with one label for each of its elements, predicts only $O(s)$ further elements of $A$.
+
+\begin{lemma}\label{lem:predict}
+Let $M\in\N$ and $B_1\ge1$, and for every $n$ and every code $c$ let a function $Z_c\in L^2(\T;\C^M)$ with $\|Z_c\|_2\le B_1$ be given. Let $C_9=2(\alpha+6)/\beta$. For $n\ge n_0(B_1)$, with probability at least $1-n^{-\alpha-1}$, we have for all codes $c=(S,\lambda,\iota)$ with $S\subset A$ and all $t\in[n^{-3},B_1]$
+\begin{equation}\label{eq:predict}
+\#\{b\in A\setminus S\colon|\hat Z_c(b)|\ge t\}\le C_9\,\#S+12\,n^{-\beta/2}\,\frac{\|Z_c\|_2^2}{t^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We fix a code $c$ with $\#S=s$ and an integer $\nu$ with $\frac12n^{-3}\le2^{-\nu}\le B_1$. Let $D=\{b\in[n]\setminus S\colon|\hat Z_c(b)|\ge2^{-\nu}\}$. Then $\#D\le4^\nu\|Z_c\|_2^2$. Let $w=C_9s+3n^{-\beta/2}4^\nu\|Z_c\|_2^2$. Then $\#D\le\frac13n^{\beta/2}w$, and by Lemma~\ref{lem:tails} the probability that $A$ contains at least $w$ elements of $D$ is at most $(\frac e3n^{-\beta/2})^w\le n^{-\beta w/2}\le n^{-(\alpha+6)s}$. The number of pairs $(c,\nu)$ with $\#S=s$ is at most $n^s\cdot n^s\cdot n\cdot n$ for $n\ge n_0(B_1)$. The sum of $n^{2s+2-(\alpha+6)s}$ over $s\ge1$ is at most $n^{-\alpha-1}$ for $n\ge2$. So outside of an event of at most this probability we have $\#(A\cap D)<w$ for all $c$ and $\nu$. For given $t$ we choose $\nu$ with $\frac t2<2^{-\nu}\le t$; then $4^\nu<4t^{-2}$, and \eqref{eq:predict} follows.
+\end{proof}
+
+Lemma~\ref{lem:rows} concerns one fixed sequence $(\pi_r)$. Now we need a statement for all sequences at once. In return, the exceptional probability is only a fixed power of $1/n$.
+
+\begin{lemma}\label{lem:rowsall}
+For $0<\delta_1\le1$ there are $m_0\in\N$ and $\eps_1>0$, which depend only on $\delta_1$, $p$ and $\alpha$, such that for $n\ge n_0(\delta_1)$, with probability at least $1-n^{-\alpha-1}$, the following holds. If $\pi_r\ge0$ $(r\in\Z)$, $\sum_r\pi_r\le1$ and $\max_r\pi_r\le\eps_1^2$, then fewer than $m_0$ elements $a\in[n]$ satisfy $\sum_{b\in A}\pi_{b-a}\ge\delta_1$.
+\end{lemma}
+
+\begin{proof}
+Let $m_0=\lceil\frac8{\beta\delta_1}\rceil$, $L=m_0+\lceil\alpha\rceil+2$, $N=\lceil4L(m_0^2+1)/\delta_1\rceil$ and $\eps_1=\frac{\delta_1}N$. Suppose that different $a_1,\dots,a_{m_0}\in[n]$ satisfy $\sum_{b\in A}\pi_{b-a_i}\ge\delta_1$. Since only $r$ with $|r|<n$ occur, we may assume that $\pi_r=0$ for $|r|\ge n$. Let $\Pi=\sum_r\pi_r\in[\delta_1,1]$, and let $r_1,\dots,r_N$ be independent random integers with $\P(r_k=r)=\pi_r/\Pi$. Let $X$ be the number of pairs $(i,k)$ with $a_i+r_k\in A$. Then $\E X\ge\delta_1m_0N$. The probability that $r_1,\dots,r_N$ are not all different is at most $\frac{N^2}2\cdot\frac{\eps_1^2}{\delta_1}=\frac{\delta_1}2$, and $X\le m_0N$. So there are different $r_1,\dots,r_N$ with $X\ge\frac{\delta_1}2m_0N$. Let $I_k=\{i\colon a_i+r_k\in A\}$. The number of $k$ with $\#I_k\ge\frac{\delta_1m_0}4$ is at least $\frac{\delta_1N}4\ge L(m_0^2+1)$. For these $k$ let $B_k=\{a_i+r_k\colon i\in I_k\}\subset A$. If $B_k\cap B_{k'}\ne\emptyset$, then $r_{k'}=r_k+a_i-a_j$ for some $i,j$, and for given $k$ this is true for at most $m_0^2$ indices $k'$. So we can choose successively $L$ pairwise disjoint sets $B_k$. Each of them has at least $\frac{\delta_1m_0}4\ge\frac2\beta$ elements.
+
+There are at most $n^{m_0}(2n)^L2^{m_0L}$ choices of the $a_i$, of $L$ numbers $r_k$ and of the sets $I_k$. By \eqref{eq:beta} the union of the corresponding sets $B_k$ is contained in $A$ with probability at most $n^{-2L}$. The product is at most $2^{(m_0+1)L}n^{m_0-L}\le n^{-\alpha-1}$ for $n\ge n_0(\delta_1)$.
+\end{proof}
+
+\subsection{Vector-valued polynomials}\label{ss:vector}
+Let $M\in\N$, and let $\cN$ be a finite set of vectors $v\in\C^M$ with $\frac12<|v|^2\le1$ such that every $v\in\C^M$ with $\frac12<|v|^2\le1$ has distance at most $\frac1{4M}$ from $\cN$. Let $\cV_M(A)$ be the set of all $f=\sum_{a\in A}f_ae_a$, where every $f_a\in\C^M$ is $0$ or of the form $f_a=2^{-l/2}v$ with $v\in\cN$ and an integer $l$ with $0\le l\le4\log_2n+1$, such that
+\begin{equation}\label{eq:VM}
+\sum_{a\in A}|f_a|^2\le2,\qquad\sum_{a\in A}|\ip{f_a}w|^2\le\frac4M|w|^2\quad(w\in\C^M).
+\end{equation}
+With $w=f_b$ the second condition gives
+\begin{equation}\label{eq:rho}
+|f_b|^2\le\frac4M\qquad\text{and}\qquad\sum_{a\in A}|\ip{f_a}{f_b}|^2\le\frac4M|f_b|^2\qquad(b\in A).
+\end{equation}
+
+\begin{lemma}\label{lem:discrete}
+Let $\varphi$ be real, $|\varphi|\le1$, $M\ge8/\delta$ and $n\ge2M$. If the matrix $(\hat\varphi(b-a))_{b,a\in A}$ has at least $M$ eigenvalues $\ge\delta$, then $\int_\T\varphi|f|^2\,d\mu\ge\frac\delta2$ for some $f\in\cV_M(A)$.
+\end{lemma}
+
+\begin{proof}
+There are orthonormal $u_1,\dots,u_M\in L^2_A$ with $\int\varphi|u_i|^2\,d\mu\ge\delta$, whose coefficients form eigenvectors. Let $g_a=M^{-1/2}(\hat u_1(a),\dots,\hat u_M(a))$ and $g=\sum_ag_ae_a$. Then $\int\varphi|g|^2\,d\mu\ge\delta$, $\sum_a|g_a|^2=1$ and $\sum_a|\ip{g_a}w|^2=\frac1M|w|^2$. If $|g_a|^2\le n^{-4}$, let $f_a=0$. Otherwise let $0\le l\le4\log_2n$ be the integer with $2^{-l-1}<|g_a|^2\le2^{-l}$, choose $v\in\cN$ with $|2^{l/2}g_a-v|\le\frac1{4M}$, and let $f_a=2^{-l/2}v$. Then $|f_a-g_a|\le\frac{|g_a|}{2M}$. So $\sum_a|f_a-g_a|^2\le\frac1{4M^2}+n^{-3}\le\frac1{M^2}$. This gives \eqref{eq:VM}, since $1+\frac1M\le2^{1/2}$ and $M^{-1/2}+M^{-1}\le2M^{-1/2}$. Finally $\bigl|\int\varphi(|g|^2-|f|^2)\,d\mu\bigr|\le\|f-g\|_2(\|f\|_2+\|g\|_2)\le\frac3M\le\frac\delta2$.
+\end{proof}
+
+\emph{Levels.} Let $f\in\cV_M(A)$. For $S\subset A$ we write $f_S=\sum_{a\in S}f_ae_a$ and $p(S)=\sum_{a\in S}|f_a|^2=\|f_S\|_2^2$. For $l\in\Z$ let
+\[
+A_l=\{a\in A\colon2^{-l-1}<|f_a|^2\le2^{-l}\},\qquad A_{<l}=\bigcup_{j<l}A_j,\qquad f_{<l}=f_{A_{<l}},\qquad p_l=p(A_l),
+\]
+and similarly $A_{\le l}$, $f_{\le l}$. In contrast to Section~\ref{s:dim} the level is now a logarithm. We have
+\begin{equation}\label{eq:levelfacts}
+\sum_lp_l\le2,\qquad\#A_{\le l}\le2^{l+1}w_l\ \text{ with }\ w_l=\sum_{j\le l}2^{j-l}p_j,\qquad\sum_lw_l\le4,
+\end{equation}
+and $A_l=\emptyset$ unless $2^{-l}<\frac8M$ and $l\le4\log_2n+1$, by \eqref{eq:rho}.
+
+The next lemma controls all the functions $f_{<l}$ at once. This is the argument of Christ and Kiselev \cite{CK}.
+
+\begin{lemma}\label{lem:maximal}
+Let $q>2$, and let $\|h\|_q\le B\|h\|_2$ for all $h\in L^2_A$. Then $\int_\T\sup_l|f_{<l}|^2\,d\mu\le C_*$ for all $f\in\cV_M(A)$, where $C_*$ depends only on $q$ and $B$.
+\end{lemma}
+
+\begin{proof}
+Let $a_1,\dots,a_N$ be the frequencies with $f_a\ne0$, ordered such that the elements of $A_l$ come before those of $A_{l+1}$. Let $m_i=|f_{a_i}|^2$, let $J_1,J_2,\dots$ be consecutive intervals $[t_{i-1},t_i)$ of length $m_i$ with $t_0=0$, and $m=t_N\le2$. For an interval $I\subset[0,m)$ let $F_I=\sum_i\frac{|I\cap J_i|}{m_i}f_{a_i}e_{a_i}$. By the triangle inequality in $L^{q/2}$ the condition on $A$ implies $\bigl\|\,|h|\,\bigr\|_q\le B\|h\|_2$ also for vector-valued $h$. So $\bigl\|\,|F_I|\,\bigr\|_q^2\le B^2\sum_i|I\cap J_i|^2/m_i\le B^2|I|$. The map $I\mapsto F_I$ is additive, and every $f_{<l}$ is equal to $F_{[0,t)}$ for some $t$. For $\nu\ge0$ let $\cD_\nu$ be the partition of $[0,m)$ into $2^\nu$ intervals of the same length. Up to a null set $[0,t)$ is a disjoint union of intervals with at most one from each $\cD_\nu$. So $|F_{[0,t)}|\le\sum_\nu\bigl(\sum_{I\in\cD_\nu}|F_I|^q\bigr)^{1/q}$ for all $t$, and the norm in $L^q$ of the right side is at most $\sum_\nu\bigl(2^\nu B^q(2^{1-\nu})^{q/2}\bigr)^{1/q}=2^{1/2}B\sum_\nu2^{-\nu(1/2-1/q)}<\infty$.
+\end{proof}
+
+\subsection{A maximum over all functions with small coefficients}\label{ss:maximum}
+The set $\cS_\eps$ is convex, it contains $0$, and it is compact in the weak-$*$ topology of $L^\infty(\T)$. For real $g\in L^1(\T)$ and $\omega\in L^1(\T)$ with $\omega\ge1$ let
+\[
+J(\varphi;g,\omega)=\int_\T\varphi g\,d\mu-\frac12\int_\T\varphi^2\omega\,d\mu,\qquad\Phi(g,\omega)=\max_{\varphi\in\cS_\eps}J(\varphi;g,\omega)\ge0 .
+\]
+The maximum exists, because $\varphi\mapsto\int\varphi g\,d\mu$ is weak-$*$ continuous and $\varphi\mapsto\int\varphi^2\omega\,d\mu$ is weak-$*$ lower semicontinuous on $\cS_\eps$. Since $J$ is strictly concave in $\varphi$, there is exactly one maximizer. We denote it by $\varphi[g,\omega]$. It is important that it is determined by $g$, $\omega$ and $\eps$. For real $h$ let
+\[
+s_\omega(h)=\sup_{|y|\le2}\bigl(yh-\tfrac12y^2\omega\bigr)\ge0 .
+\]
+
+\begin{lemma}\label{lem:potential}
+Let $g,g',h\in L^1(\T)$ be real and $\omega,\omega'\in L^1(\T)$ with $\omega,\omega'\ge1$.
+\begin{enumerate}
+\item[(a)] If $\omega'\ge\omega$ and $\varphi=\varphi[g,\omega]$, then $\displaystyle\Phi(g+h,\omega')\le\Phi(g,\omega)+\int_\T\varphi h\,d\mu+\int_\T s_\omega(h)\,d\mu$.
+\item[(b)] Let $y=\varphi[g',\omega']-\varphi[g,\omega]$. Then $\displaystyle\int_\T y^2\omega\,d\mu\le\int_\T|y|\bigl(|g'-g|+|\omega'-\omega|\bigr)\,d\mu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\varphi=\varphi[g,\omega]$ and $\varphi_1\in\cS_\eps$. The function $t\mapsto J(\varphi+t(\varphi_1-\varphi);g,\omega)$ has its maximum on $[0,1]$ at $t=0$. So its derivative at $0$ is not positive, that is,
+\begin{equation}\label{eq:firstorder}
+\int_\T(\varphi_1-\varphi)(g-\varphi\omega)\,d\mu\le0,\quad\text{and hence}\quad J(\varphi_1;g,\omega)\le\Phi(g,\omega)-\frac12\int_\T(\varphi_1-\varphi)^2\omega\,d\mu .
+\end{equation}
+(a) Let $\varphi'=\varphi[g+h,\omega']$ and $y=\varphi'-\varphi$, so that $|y|\le2$. By $\omega'\ge\omega$ and \eqref{eq:firstorder}, $\Phi(g+h,\omega')\le J(\varphi';g,\omega)+\int\varphi'h\,d\mu\le\Phi(g,\omega)-\frac12\int y^2\omega\,d\mu+\int\varphi h\,d\mu+\int yh\,d\mu$. (b) We use the first inequality in \eqref{eq:firstorder} for $(g,\omega)$ with $\varphi_1=\varphi':=\varphi[g',\omega']$, and for $(g',\omega')$ with $\varphi$ in place of $\varphi_1$, and add: $\int y(g-\varphi\omega)\,d\mu-\int y(g'-\varphi'\omega')\,d\mu\le0$. Since $\varphi'\omega'-\varphi\omega=y\omega+\varphi'(\omega'-\omega)$ and $|\varphi'|\le1$, this gives (b).
+\end{proof}
+
+\subsection{The increments}\label{ss:increments}
+We fix $p$, $q\in(2,3]$, $B$ and $\delta$. In the rest of this section $C$ denotes constants that depend only on $p$, $\alpha$, $q$ and $B$ and that can change. The parameters
+\[
+K\in\N,\qquad i_0\in\N,\qquad\kappa\in(0,\tfrac12],\qquad\delta_1\in(0,1],\qquad\eps\in(0,1],\qquad M\in\N
+\]
+will be chosen in this order in Section~\ref{ss:endall}. By $o(1)$ we denote quantities that tend to $0$ as $n\to\infty$ if these parameters are fixed, uniformly in everything else. Let $A\subset[n]$ satisfy $\|h\|_q\le B\|h\|_2$ for all $h\in L^2_A$, and let $f\in\cV_M(A)$. For $l\in\Z$ let
+\[
+\omega_l=1+\max_{j\le l}|f_{<j}|^2,\qquad\varphi_l=\varphi\bigl[|f_{<l}|^2,\omega_l\bigr],\qquad X_l=\varphi_{l+1}f_{\le l}-\varphi_lf_{<l} .
+\]
+We have $\omega_l\ge1+|f_{<l}|^2$ and $\omega_l\le\omega_{l+1}$. For large $l$ we have $f_{<l}=f$ and $\omega_l=\omega_\infty:=1+\max_j|f_{<j}|^2$, and Lemma~\ref{lem:maximal} gives $\int\omega_\infty\,d\mu\le1+C_*$. Since $f_{<j}=0$ for small $j$,
+\begin{equation}\label{eq:Xsum}
+\varphi_lf_{<l}=\sum_{j<l}X_j .
+\end{equation}
+
+\begin{lemma}\label{lem:X}
+\begin{enumerate}
+\item[(a)] $\|X_l\|_2^2\le100\,p_l$.
+\item[(b)] Let $l_1=l-i_0$, $p_l^\sharp=\sum_{j=l_1}^lp_j$, $A_{<l}\subset S\subset A_{\le l}$ and $\varphi_S=\varphi\bigl[|f_S|^2,\omega_l\bigr]$. Then $\|\varphi_Sf_S-\varphi_{l_1}f_{<l_1}\|_2^2\le50(i_0+1)p_l^\sharp$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) Let $u=|f_{<l_1}|$ and $y=\varphi_S-\varphi_{l_1}$, and let $v^2$ be the sum of $|f_{S\setminus A_{<l_1}}|^2$ and of the $i_0$ functions $|f_{A_{<j}\setminus A_{<l_1}}|^2$ with $l_1<j\le l$. Then $\bigl||f_S|^2-u^2\bigr|\le2uv+v^2$. Since $\omega_{l_1}\ge1+u^2$ and $\omega_l$ is the maximum of $\omega_{l_1}$ and of the functions $1+|f_{<j}|^2$ with $l_1<j\le l$, also $0\le\omega_l-\omega_{l_1}\le2uv+v^2$. So Lemma~\ref{lem:potential}(b) and $|y|\le2$ give
+\[
+\int_\T y^2\omega_{l_1}\,d\mu\le\int_\T|y|(4uv+2v^2)\,d\mu\le\int_\T\bigl(\tfrac12y^2u^2+8v^2\bigr)d\mu+4\int_\T v^2\,d\mu\le\frac12\int_\T y^2\omega_{l_1}\,d\mu+12\int_\T v^2\,d\mu,
+\]
+and therefore $\int y^2u^2\,d\mu\le24\int v^2\,d\mu$. Now $\varphi_Sf_S-\varphi_{l_1}f_{<l_1}=\varphi_Sf_{S\setminus A_{<l_1}}+yf_{<l_1}$. The square of its norm is at most $2p(S\setminus A_{<l_1})+48\int v^2\,d\mu$, and $\int v^2\,d\mu\le(i_0+1)p_l^\sharp$. (a) is the same computation with $l+1$, $l$ and $A_{\le l}$ in place of $l$, $l_1$ and $S$; then $\int v^2\,d\mu=2p_l$, and we get $2p_l+96p_l$.
+\end{proof}
+
+\emph{The basic inequality.} The union bound below does not allow us to use the order of the elements inside of a level. Therefore we divide each level at random into $K$ parts. We give every $a\in A$ a random label in $\{1,\dots,K\}$; all labels are independent and uniformly distributed, and $\E_\zeta$ is the expectation with respect to the labels. For $l\in\Z$ and $1\le k\le K$ let $D_{l,k}$ be the set of the $a\in A_l$ with label $k$, and
+\begin{gather*}
+S_{l,k}=A_{<l}\cup D_{l,1}\cup\dots\cup D_{l,k-1},\qquad R_{l,k}=A_l\setminus S_{l,k},\qquad r_k=K-k+1,\\
+\varphi_{l,k}=\varphi\bigl[|f_{S_{l,k}}|^2,\omega_l\bigr],\qquad h_{l,k}=|f_{S_{l,k}\cup D_{l,k}}|^2-|f_{S_{l,k}}|^2 .
+\end{gather*}
+Lemma~\ref{lem:potential}(a) with $\omega'=\omega=\omega_l$ estimates $\Phi(|f_{S_{l,k}\cup D_{l,k}}|^2,\omega_l)$, and $\Phi(|f_{\le l}|^2,\omega_{l+1})\le\Phi(|f_{\le l}|^2,\omega_l)$. We start with $\Phi(0,1)=0$, add these inequalities for all $k$ and $l$, and take the expectation. This gives
+\begin{equation}\label{eq:basic}
+\Phi(|f|^2,\omega_\infty)\le\E_\zeta\sum_{l,k}\int_\T\varphi_{l,k}h_{l,k}\,d\mu+\E_\zeta\sum_{l,k}\int_\T s_{\omega_l}(h_{l,k})\,d\mu .
+\end{equation}
+
+\subsection{Terms of second order}\label{ss:secondorder}
+\begin{lemma}\label{lem:second}
+With $\gamma=\frac{q-2}4$ we have $\displaystyle\E_\zeta\sum_{l,k}\int_\T s_{\omega_l}(h_{l,k})\,d\mu\le C(K^{-\gamma}+M^{-1})$.
+\end{lemma}
+
+\begin{proof}
+We fix $l$ and $k$ and write $S,R,D,h,r$ for $S_{l,k},R_{l,k},D_{l,k},h_{l,k},r_k$, and $S^\circ=S\setminus A_{<l}$. Let $\E_k$ be the conditional expectation if $D_{l,1},\dots,D_{l,k-1}$ are given. Then every $b\in R$ belongs to $D$ with probability $\frac1r$, independently of the others. Let $\xi_b=\one[b\in D]-\frac1r$, so $\E_k\xi_b=0$ and $\E_k\xi_b^2\le\frac1r$. Moreover $\E_\zeta p(R)=\frac rKp_l$. We write $\varrho(b,b')=\ip{f_b}{f_{b'}}$. From $h=2\re\ip{f_S}{f_D}+|f_D|^2$ we get $h=h_1+\dots+h_6$ with
+\begin{gather*}
+h_1=\tfrac2r\re\ip{f_{<l}}{f_R},\qquad h_2=\tfrac2r\re\ip{f_{S^\circ}}{f_R},\qquad h_3=2\re\sum_{b\in R}\xi_b\ip{f_S}{f_be_b},\qquad h_4=p(D),\\
+h_5=\sum_{b\ne b'\in R}\xi_b\xi_{b'}\varrho(b,b')e_{b-b'}+\tfrac2r\re\sum_{b\in R}\xi_b\ip{f_be_b}{f_{R\setminus\{b\}}},\qquad h_6=\tfrac1{r^2}\bigl(|f_R|^2-p(R)\bigr).
+\end{gather*}
+By the definition of $s_\omega$ we have $s_\omega(\sum_{i\le6}h_i)\le\sum_{i\le6}\sup_{|y|\le2}(yh_i-\frac1{12}y^2\omega)\le\sum_{i\le6}\min\{3h_i^2/\omega,2|h_i|\}$. We estimate the six terms, with $\omega=\omega_l\ge1+|f_{<l}|^2$.
+
+\emph{$h_1$:} $\int3h_1^2/\omega_l\,d\mu\le\frac{12}{r^2}\int|f_R|^2\,d\mu=\frac{12}{r^2}p(R)$, and the expectation of this is $\frac{12p_l}{rK}$.
+
+\emph{$h_3$ and $h_5$:} Different characters are orthogonal. By \eqref{eq:rho},
+\[
+\E_k\int_\T h_3^2\,d\mu\le\frac4r\sum_{b\in R}\sum_{a\in S}|\varrho(a,b)|^2\le\frac{16}{rM}p(R),\qquad\E_k\int_\T h_5^2\,d\mu\le\Bigl(\frac4{r^2}+\frac8{r^3}\Bigr)\sum_{b,b'\in R}|\varrho(b,b')|^2\le\frac{48}{rM}p(R).
+\]
+So the expectation of $\int3(h_3^2+h_5^2)\,d\mu$ is at most $\frac{192p_l}{KM}$.
+
+\emph{$h_4$:} The number $p(D)$ has the mean value $\frac{p_l}K$ and a variance of at most $\frac1K\sum_{b\in A_l}|f_b|^4\le\frac{4p_l}{KM}$. So $3\,\E_\zeta p(D)^2\le\frac{6p_l}{K^2}+\frac{12p_l}{KM}$.
+
+\emph{$h_2$ and $h_6$:} Since $1<\frac q2<2$, we have $\min\{3y^2,2|y|\}\le3|y|^{q/2}$. The condition on $A$ gives
+\[
+\int_\T|h_2|^{q/2}\,d\mu\le\Bigl(\frac2r\Bigr)^{q/2}\bigl\|\,|f_{S^\circ}|\,\bigr\|_q^{q/2}\bigl\|\,|f_R|\,\bigr\|_q^{q/2}\le C\,r^{-q/2}\,p_l^{q/4}\,p(R)^{q/4},
+\]
+and $\E_\zeta p(R)^{q/4}\le(\frac rKp_l)^{q/4}$ by Jensen's inequality. So $\E_\zeta\int|h_2|^{q/2}\,d\mu\le C\,p_l^{q/2}K^{-q/4}r^{-q/4}$. In the same way $\int|h_6|^{q/2}\,d\mu\le C\,r^{-q}p(R)^{q/2}\le C\,r^{-q}p_l^{q/2-1}p(R)$, and the expectation of this is at most $C\,p_l^{q/2}r^{1-q}/K$.
+
+Now we sum over $k$, that is, over $r=1,\dots,K$. Since $q\le3$, we have $\sum_{r\le K}r^{-q/4}\le4K^{1-q/4}$, and $\sum_rr^{1-q}$ is bounded. As $p_l\le2$, the sum for the level $l$ is at most
+\[
+C\,p_l\Bigl(\frac{1+\log K}K+\frac1M+K^{1-q/2}\Bigr)\le C\,p_l\bigl(K^{-\gamma}+M^{-1}\bigr),
+\]
+and $\sum_lp_l\le2$.
+\end{proof}
+
+\subsection{Terms of first order}\label{ss:firstorder}
+We keep the notation of the last proof. The function $\varphi_{l,k}$ is determined by $D_{l,1},\dots,D_{l,k-1}$, and
+\[
+\E_kh_{l,k}=\frac2r\re\ip{f_S}{f_R}+\Bigl(\frac1r-\frac1{r^2}\Bigr)p(R)+\frac1{r^2}|f_R|^2 .
+\]
+Since $|\hat\varphi_{l,k}(0)|\le\eps$, $|\varphi_{l,k}|\le1$ and $\int\varphi\ip{f_S}{f_R}\,d\mu=\sum_{b\in R}\ip{(\varphi f_S)^\wedge(b)}{f_b}$, we get
+\[
+\E_k\int_\T\varphi_{l,k}h_{l,k}\,d\mu\le\frac2r\sum_{b\in R}|f_b|\,|(\varphi_{l,k}f_S)^\wedge(b)|+\Bigl(\frac\eps r+\frac1{r^2}\Bigr)p(R).
+\]
+The expectations of the last terms have a sum over $k$ and $l$ of at most $2\eps+2\frac{1+\log K}K$. For the other terms we use \eqref{eq:Xsum} with $l_1=l-i_0$ in place of $l$ and write
+\begin{equation}\label{eq:Y}
+\varphi_{l,k}f_{S_{l,k}}=\sum_{j<l-i_0}X_j+Y_{l,k},\qquad Y_{l,k}=\varphi_{l,k}f_{S_{l,k}}-\varphi_{l_1}f_{<l_1}.
+\end{equation}
+Let $\Lambda_K=2(1+\log K)\ge\sum_k2/r_k$. We exchange the sums over $l$ and $j$ and obtain
+\begin{equation}\label{eq:firstsum}
+\begin{gathered}
+\E_\zeta\sum_{l,k}\int_\T\varphi_{l,k}h_{l,k}\,d\mu\le2\eps+2\,\frac{1+\log K}K+\Lambda_K\Bigl(\sum_j\mathrm{Far}_j+\sum_l\mathrm{Near}_l\Bigr),\\
+\mathrm{Far}_j=\sum_{b\in A,\ b\notin A_{\le j+i_0}}|f_b|\,|\hat X_j(b)|,\qquad\mathrm{Near}_l=\max\sum_{b\in R_{l,k}}|f_b|\,|\hat Y_{l,k}(b)|,
+\end{gathered}
+\end{equation}
+where the maximum is taken over $k$ and over all values of the labels.
+
+\emph{The event.} Let $\cN^*_n$ be the set of all vectors $2^{-l/2}v$ with $v\in\cN$ and $0\le l\le4\log_2n+1$, together with $0$. For $n\ge n_0(M)$ we have $4\,\#\cN_n^*\le n$. We apply Lemma~\ref{lem:predict} to two kinds of codes. For the first kind the set of labels is $\cN^*_n$, and $\iota$ is an integer $j$ with $0\le j\le4\log_2n+1$. If $f\in\cV_M(A')$ for some $A'\subset[n]$ and $A'_{\le j}\ne\emptyset$, then the code $(A'_{\le j},(f_a)_{a\in A'_{\le j}},j)$ determines the function $X_j$, because $f_{<i}$ for $i\le j+1$, $\omega_j$, $\omega_{j+1}$, $\varphi_j$ and $\varphi_{j+1}$ depend only on the $f_a$ of level at most $j$. We put $Z_c=X_j$; then $\|Z_c\|_2\le15$ by Lemma~\ref{lem:X}(a). For all other codes let $Z_c=0$. The codes of the second kind are defined in Section~\ref{ss:near}; they satisfy $\|Z_c\|_2\le3/\kappa$. Let $\Omega_n$ be the event that \eqref{eq:predict} holds for the codes of both kinds and that the conclusion of Lemma~\ref{lem:rowsall} holds for $\delta_1$. For fixed parameters and $n\ge n_0$ we have $\P(\Omega_n)\ge1-3n^{-\alpha-1}\ge1-n^{-\alpha}$. From now on we assume that $\Omega_n$ occurs and that $\eps\le\eps_1(\delta_1)$.
+
+\begin{lemma}[far levels]\label{lem:farlevels}
+$\sum_j\mathrm{Far}_j\le C\,2^{-i_0/2}+o(1)$.
+\end{lemma}
+
+\begin{proof}
+Let $x_j=\|X_j\|_2\le10\,p_j^{1/2}$. Only the $j$ with $A_j\ne\emptyset$ matter; there are at most $4\log_2n+2$ of them. Let $t_j=n^{-\beta/8}2^{-j/2}$. Then $t_j\ge n^{-3}$. Let $V_j$ be the set of the $b\in A\setminus A_{\le j+i_0}$ with $|\hat X_j(b)|\ge t_j$. Since $V_j$ is disjoint from $A_{\le j}$, \eqref{eq:predict} and \eqref{eq:levelfacts} give
+\[
+\#V_j\le C_9\,\#A_{\le j}+12\,n^{-\beta/2}\,\frac{x_j^2}{t_j^2}\le C\,2^j\bigl(w_j+n^{-\beta/4}x_j^2\bigr).
+\]
+For $b\notin A_{\le j+i_0}$ we have $|f_b|^2\le2^{-j-i_0}$. By the Cauchy--Schwarz inequality and Bessel's inequality
+\[
+\sum_{b\in V_j}|f_b|\,|\hat X_j(b)|\le2^{-(j+i_0)/2}(\#V_j)^{1/2}x_j\le C\,2^{-i_0/2}\bigl(w_j^{1/2}x_j+n^{-\beta/8}x_j^2\bigr).
+\]
+Since $\sum_jw_j\le4$ and $\sum_jx_j^2\le200$, the sum over $j$ is at most $C2^{-i_0/2}$.
+
+It remains to consider the $b\in A\setminus A_{\le j+i_0}$ with $|\hat X_j(b)|<t_j$. For an integer $\nu\ge0$ with $2^{-\nu-1}t_j\ge n^{-3}$ the elements $b\in A\setminus A_{\le j}$ with $2^{-\nu-1}t_j\le|\hat X_j(b)|<2^{-\nu}t_j$ contribute to $\sum_b|\hat X_j(b)|^2$ at most
+\[
+4^{-\nu}t_j^2\Bigl(C_9\,\#A_{\le j}+12\,n^{-\beta/2}\,\frac{4^{\nu+1}x_j^2}{t_j^2}\Bigr)\le C\bigl(4^{-\nu}n^{-\beta/4}w_j+n^{-\beta/2}x_j^2\bigr).
+\]
+There are at most $3\log_2n+1$ such $\nu$, and the elements with $|\hat X_j(b)|<2n^{-3}$ contribute at most $4n^{-5}$. So the sum of $|\hat X_j(b)|^2$ over the $b$ that we consider is at most $C\,n^{-\beta/4}$ for $n\ge n_0$, and since $\sum_b|f_b|^2\le2$, the sum of $|f_b||\hat X_j(b)|$ over these $b$ is at most $C\,n^{-\beta/8}$. The sum over $j$ is $o(1)$.
+\end{proof}
+
+\subsection{Near levels}\label{ss:near}
+We fix $l$ with $A_l\ne\emptyset$, values of the labels, and $k$, and we write $S=S_{l,k}$, $R=R_{l,k}$, $\varphi=\varphi_{l,k}$, $Y=Y_{l,k}$, $l_1=l-i_0$ and $N=S\setminus A_{<l_1}$. By Lemma~\ref{lem:X}(b), $\|Y\|_2^2\le50(i_0+1)p_l^\sharp$. The function $Y$ is determined by the set $S$, which is too large. We replace $N$ by small random parts. We need two independent parts, one for the maximizer $\varphi$ and one for the factor $f_S$.
+
+Let $\zeta'_a$, $\zeta''_a$ $(a\in N)$ be independent selectors with mean $\kappa$, $S'=\{a\colon\zeta'_a=1\}$, $S''=\{a\colon\zeta''_a=1\}$, and let $\E'$ be the expectation with respect to them. For $T\subset N$ let
+\[
+g_T=\bigl|f_{<l_1}+\kappa^{-1}f_{S'\cap T}\bigr|^2-(\kappa^{-2}-\kappa^{-1})\,p(S'\cap T).
+\]
+The second term corrects the mean value of the diagonal terms.
+
+\begin{lemma}\label{lem:gT}
+$\displaystyle\E'\int_\T\bigl(g_T-|f_{<l_1}+f_T|^2\bigr)^2d\mu\le\frac{84}{\kappa^2M}\,p(T)$.
+\end{lemma}
+
+\begin{proof}
+Let $\xi_a=\zeta'_a/\kappa-1$, so that $\E'\xi_a=0$ and $\E'\xi_a^2\le\frac1\kappa$, and let $G=f_{<l_1}+f_T$. Then $f_{<l_1}+\kappa^{-1}f_{S'\cap T}=G+\sum_{a\in T}\xi_af_ae_a$. In the square of its modulus $|f_a|^2$ has the factor $(1+\xi_a)^2=\zeta'_a/\kappa^2$, and after the subtraction the factor $\zeta'_a/\kappa=1+\xi_a$ remains. So
+\[
+g_T-|G|^2=2\re\sum_{a\in T}\xi_a\ip{f_ae_a}{G-f_ae_a}+\sum_{a\ne a'\in T}\xi_a\xi_{a'}\ip{f_a}{f_{a'}}e_{a-a'}+\sum_{a\in T}\xi_a|f_a|^2 .
+\]
+By \eqref{eq:rho} the expectations of the integrals of the squares of the three sums are at most $\frac4\kappa\cdot\frac4Mp(T)$, $\frac2{\kappa^2}\cdot\frac4Mp(T)$ and $\frac1\kappa\cdot\frac4Mp(T)$. Three times their sum is at most $\frac{84}{\kappa^2M}p(T)$.
+\end{proof}
+
+For $l_1<j\le l$ let $N_j=A_{<j}\setminus A_{<l_1}\subset N$, so that $f_{<l_1}+f_{N_j}=f_{<j}$; also $f_{<l_1}+f_N=f_S$. We put
+\begin{gather*}
+\omega'=1+\max\Bigl\{\max_{j\le l_1}|f_{<j}|^2,\ \max_{l_1<j\le l}g_{N_j}\Bigr\}\ge1,\qquad\varphi'=\varphi[g_N,\omega']\in\cS_\eps,\\
+Y'=\varphi'f_S-\varphi_{l_1}f_{<l_1},\qquad Y''=\varphi'\bigl(f_{<l_1}+\kappa^{-1}f_{S''}\bigr)-\varphi_{l_1}f_{<l_1}.
+\end{gather*}
+The function $Y''$ is determined by the set $S_c=A_{<l_1}\cup S'\cup S''$, the vectors $f_a$ $(a\in S_c)$, the information which elements of $S_c$ belong to $S'$ and to $S''$, and the integer $l$. Indeed, $A_{<l_1}$ consists of the elements of $S_c$ of level less than $l_1$, the elements of $S'\cup S''$ have level at least $l_1$, and $S'\cap N_j$ consists of the elements of $S'$ of level less than $j$. This is a code of the second kind, with labels in $\cN_n^*\times\{0,1\}^2$, and we put $Z_c=Y''$ for it; for all codes that do not arise in this way let $Z_c=0$. We have $\|Y''\|_2\le2^{1/2}(\kappa^{-1}+1)\le3/\kappa$.
+
+\begin{lemma}\label{lem:twoparts}
+Let $q^*=\frac q{q-2}$ and suppose that $\tau:=\frac{84(i_0+1)^2}{\kappa^2M}\le1$. There are $S',S''\subset N$ with
+\begin{enumerate}
+\item[(i)] $\#S'+\#S''\le8\kappa\,\#N$;
+\item[(ii)] $\|Y'-Y\|_2^2\le C\,\tau^{1/q^*}p_l^\sharp$;
+\item[(iii)] $\sum_{b\in A}|(Y''-Y')^\wedge(b)|^2\le\frac4\kappa\bigl(\delta_1p_l^\sharp+m_0\,2^{i_0-l}\bigr)$, where $m_0=m_0(\delta_1)$ is the number from Lemma~\ref{lem:rowsall}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We show that the expectation of each left side is at most one quarter of the right side. Then each inequality fails with probability at most $\frac14$, by Markov's inequality. For (i) this is clear.
+
+(ii) Let $y=\varphi'-\varphi$ and $e=\bigl|g_N-|f_S|^2\bigr|+|\omega'-\omega_l|$. Since $\omega_l=1+\max\{\max_{j\le l_1}|f_{<j}|^2,\max_{l_1<j\le l}|f_{<j}|^2\}$, the function $e$ is at most the sum of the $i_0+1$ functions $\bigl|g_T-|f_{<l_1}+f_T|^2\bigr|$ with $T\in\{N,N_{l_1+1},\dots,N_l\}$. By the Cauchy--Schwarz inequality and Lemma~\ref{lem:gT}, $\E'\int e^2\,d\mu\le\tau p_l^\sharp$. Lemma~\ref{lem:potential}(b) for $(|f_S|^2,\omega_l)$ and $(g_N,\omega')$ gives $\int y^2\omega_l\,d\mu\le\int|y|e\,d\mu\le(\int y^2\omega_l\,d\mu)^{1/2}(\int e^2\,d\mu)^{1/2}$, that is, $\int y^2\omega_l\,d\mu\le\int e^2\,d\mu$. Now $Y'-Y=yf_S$ and $|f_S|^2\le2|f_{<l}|^2+2|f_{S\setminus A_{<l}}|^2$, where $|f_{<l}|^2\le\omega_l$. We use $|y|\le2$ and H\"older's inequality with the exponents $q^*$ and $\frac q2$ for the second part and get
+\[
+\|Y'-Y\|_2^2\le2\int_\T y^2\omega_l\,d\mu+2\Bigl(\int_\T|y|^{2q^*}d\mu\Bigr)^{1/q^*}\bigl\|\,|f_{S\setminus A_{<l}}|\,\bigr\|_q^2\le2\int_\T e^2\,d\mu+C\Bigl(\int_\T e^2\,d\mu\Bigr)^{1/q^*}p_l^\sharp .
+\]
+Since $\frac1{q^*}\le1$, $\tau\le1$ and $p_l^\sharp\le2$, the expectation is at most $C\tau^{1/q^*}p_l^\sharp$ by Jensen's inequality.
+
+(iii) We have $(Y''-Y')^\wedge(b)=\sum_{a\in N}(\zeta''_a/\kappa-1)f_a\hat\varphi'(b-a)$. The function $\varphi'$ depends only on $S'$, which is independent of $S''$. So for given $S'$ the conditional expectation of the left side of (iii) is at most
+\[
+\frac1\kappa\sum_{a\in N}|f_a|^2\sum_{b\in A}|\hat\varphi'(b-a)|^2 .
+\]
+The inner sum is at most $\|\varphi'\|_2^2\le1$. By Lemma~\ref{lem:rowsall} with $\pi_r=|\hat\varphi'(r)|^2\le\eps^2\le\eps_1^2$ it is less than $\delta_1$ for all but fewer than $m_0$ elements $a\in[n]$. For $a\in N$ we have $|f_a|^2\le2^{-l_1}=2^{i_0-l}$. This gives the bound $\kappa^{-1}(\delta_1p_l^\sharp+m_02^{i_0-l})$.
+\end{proof}
+
+\begin{lemma}[near levels]\label{lem:nearlevels}
+If $\tau\le1$, then
+\[
+\sum_l\mathrm{Near}_l\le C(i_0+1)^{3/2}\bigl(2^{-i_0/2}+\kappa^{1/2}\bigr)+C(i_0+1)\Bigl(\tau^{1/(2q^*)}+\Bigl(\frac{\delta_1}\kappa\Bigr)^{1/2}\Bigr)+\Bigl(\frac{128\,m_0\,2^{i_0}}{\kappa M}\Bigr)^{1/2}+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+We take $S'$ and $S''$ from Lemma~\ref{lem:twoparts}. By \eqref{eq:levelfacts}, $\#A_{<l_1}\le2^{l_1}w_{l_1-1}$, and $\#N\le\sum_{j=l_1}^l2^{j+1}p_j\le2^{l+1}p_l^\sharp$. So
+\begin{equation}\label{eq:Sc}
+\#S_c\le2^l\bigl(2^{-i_0}w_{l_1-1}+16\,\kappa\,p_l^\sharp\bigr).
+\end{equation}
+Let $t=n^{-\beta/8}2^{-l/2}\ge n^{-3}$ and $V=\{b\in R\colon|\hat Y''(b)|\ge t\}$. Since $R$ is disjoint from $S\supset S_c$, \eqref{eq:predict} gives (if $S_c=\emptyset$, then $Y''=0$ and $V=\emptyset$)
+\[
+\#V\le C_9\,\#S_c+12\,n^{-\beta/2}\,\frac9{\kappa^2t^2}\le C\,2^l\bigl(2^{-i_0}w_{l_1-1}+\kappa\,p_l^\sharp+\kappa^{-2}n^{-\beta/4}\bigr).
+\]
+For $b\in R\subset A_l$ we have $|f_b|^2\le2^{-l}$. We estimate $\sum_{b\in R}|f_b||\hat Y(b)|$. For $b\in V$ we use $\hat Y(b)$ itself, and for the other $b$ we use $\hat Y=\hat Y''+(Y-Y'')^\wedge$:
+\begin{align*}
+\sum_{b\in V}|f_b||\hat Y(b)|&\le2^{-l/2}(\#V)^{1/2}\|Y\|_2\le C\bigl(2^{-i_0}w_{l_1-1}+\kappa p_l^\sharp+\kappa^{-2}n^{-\beta/4}\bigr)^{1/2}\bigl((i_0+1)p_l^\sharp\bigr)^{1/2},\\
+\sum_{b\in R\setminus V}|f_b||\hat Y''(b)|&\le\#A_l\,2^{-l/2}\,t\le2p_l\,n^{-\beta/8},\\
+\sum_{b\in R}|f_b||(Y-Y'')^\wedge(b)|&\le p_l^{1/2}\Bigl(\|Y-Y'\|_2+\Bigl(\sum_{b\in A}|(Y'-Y'')^\wedge(b)|^2\Bigr)^{1/2}\Bigr)\\
+&\le\Bigl(C\tau^{1/(2q^*)}+2\Bigl(\frac{\delta_1}\kappa\Bigr)^{1/2}\Bigr)p_l^\sharp+\Bigl(\frac{4m_02^{i_0}}\kappa\Bigr)^{1/2}(p_l2^{-l})^{1/2}.
+\end{align*}
+
+In the last estimate we have used $p_l\le p_l^\sharp$ and Lemma~\ref{lem:twoparts}. The bounds do not depend on $k$ and on the labels, so they are bounds for $\mathrm{Near}_l$. Now we sum over the at most $4\log_2n+2$ numbers $l$ with $A_l\ne\emptyset$. We have $\sum_lp_l^\sharp\le2(i_0+1)$, $\sum_lw_l\le4$, and $\sum2^{-l}\le\frac{16}M$ if $l$ runs through the numbers with $A_l\ne\emptyset$, since then $2^{-l}<\frac8M$. By the Cauchy--Schwarz inequality the first sums contribute at most $C\bigl(2^{-i_0}+\kappa(i_0+1)\bigr)^{1/2}(i_0+1)+o(1)$, the second ones $o(1)$, and the last ones the remaining terms of the assertion.
+\end{proof}
+
+\subsection{End of the proof of Theorem \ref{thm:all}}\label{ss:endall}
+By \eqref{eq:basic}, \eqref{eq:firstsum} and Lemmas~\ref{lem:second}, \ref{lem:farlevels} and~\ref{lem:nearlevels} we have on the event $\Omega_n$, for every $f\in\cV_M(A)$,
+\begin{equation}\label{eq:final}
+\begin{aligned}
+\Phi(|f|^2,\omega_\infty)\le{}&C\bigl(K^{-\gamma}+M^{-1}\bigr)+2\eps+2\,\frac{1+\log K}K+C(1+\log K)(i_0+1)^{3/2}\bigl(2^{-i_0/2}+\kappa^{1/2}\bigr)\\
+&+C(1+\log K)\Bigl\{(i_0+1)\Bigl(\tau^{1/(2q^*)}+\Bigl(\frac{\delta_1}\kappa\Bigr)^{1/2}\Bigr)+\Bigl(\frac{m_02^{i_0}}{\kappa M}\Bigr)^{1/2}\Bigr\}+o(1),
+\end{aligned}
+\end{equation}
+where $\tau=84(i_0+1)^2\kappa^{-2}M^{-1}$ and $m_0=m_0(\delta_1)$. The constants $C$ do not depend on the parameters.
+
+On the other hand, suppose that for some $\varphi\in\cS_\eps$ the matrix $(\hat\varphi(b-a))_{b,a\in A}$ has at least $M$ eigenvalues $\ge\delta$, and that $M\ge8/\delta$ and $n\ge2M$. Let $f$ be the polynomial from Lemma~\ref{lem:discrete}, and let $t=\frac\delta{2(1+C_*)}\in(0,1]$. Then $t\varphi\in\cS_\eps$, and
+\[
+\Phi(|f|^2,\omega_\infty)\ge J(t\varphi;|f|^2,\omega_\infty)\ge\frac{t\delta}2-\frac{t^2}2(1+C_*)=\frac{\delta^2}{8(1+C_*)}=:5\delta_0 .
+\]
+We choose the parameters one after the other: first $K$ such that $CK^{-\gamma}+2\frac{1+\log K}K<\delta_0$; then $i_0$ such that the term with $2^{-i_0/2}$ is less than $\frac{\delta_0}3$; then $\kappa$, and then $\delta_1$, such that the terms with $\kappa^{1/2}$ and with $(\delta_1/\kappa)^{1/2}$ are less than $\frac{\delta_0}3$; then $\eps\le\eps_1(\delta_1)$ with $2\eps<\delta_0$; and finally $M\ge8/\delta$ so large that $\tau\le1$ and that all terms with $M$ together are less than $\delta_0$. Then the right side of \eqref{eq:final} is less than $4\delta_0+o(1)$. So for $n\ge n_0$ the matrix cannot have $M$ eigenvalues $\ge\delta$ if $\Omega_n$ occurs and $\|h\|_q\le B\|h\|_2$ on $L^2_A$. Since $\P(\Omega_n)\ge1-n^{-\alpha}$, this proves Theorem~\ref{thm:all}.\qed
+
+\section{Remarks}\label{s:remarks}
+
+\subsection{Proof of Proposition \ref{prop:decay}}\label{ss:decay}
+Let $\ell\ge2$ and $\ell\beta<2$. We first recall why $A_n$ contains an arithmetic progression with $\ell$ terms with probability tending to $1$. Let $\cP$ be the set of all progressions $\{a+id\colon0\le i<\ell\}\subset[n]$ with $d\in\N$; then $c_\ell n^2\le\#\cP\le n^2$ for large $n$, with some $c_\ell>0$. Let $N=\lfloor n^p\rfloor$. For fixed $k$ the probability $\pi_k$ that a given set of $k$ elements of $[n]$ is contained in $A_n$ is asymptotically equal to $(N/n)^k$, and $\pi_{2\ell}\le\pi_\ell^2$. Let $X$ be the number of all $P\in\cP$ with $P\subset A_n$. Then $\E X=\#\cP\,\pi_\ell$ is at least a positive constant times $n^{2-\ell\beta}$, and it tends to infinity. In the variance of $X$ the pairs of disjoint progressions contribute at most $0$. For a given $P\in\cP$ there are at most $\ell^2n$ progressions $P'$ that have exactly one element in common with $P$, and at most $\ell^4$ that have more than one element in common with $P$. So $\Var X\le\#\cP\,(\ell^2n\,\pi_{2\ell-1}+\ell^4\pi_\ell)$ and
+\[
+\P(X=0)\le\frac{\Var X}{(\E X)^2}\le\frac{\ell^2n\,\pi_{2\ell-1}}{\#\cP\,\pi_\ell^2}+\frac{\ell^4}{\E X}\le\frac{C_\ell}N+\frac{\ell^4}{\E X}\longrightarrow0 .
+\]
+
+Now let $\{a+id\colon0\le i<\ell\}\subset A_n$ and $f=e_a(1-e_d)^{\ell-1}\in L^2_{A_n}$. For $m\in(0,1]$ let $E=\{x\in\T\colon dx\in[-\frac m2,\frac m2]+\Z\}$. The map $x\mapsto dx$ preserves $\mu$. So $\mu(E)=m$ and
+\[
+\int_E|f|^2\,d\mu=\int_{-m/2}^{m/2}|1-e^{2\pi iy}|^{2\ell-2}\,dy\le\int_{-m/2}^{m/2}(2\pi|y|)^{2\ell-2}\,dy=\frac{\pi^{2\ell-2}}{2\ell-1}\,m^{2\ell-1},
+\]
+while $\int_\T|f|^2\,d\mu=\sum_j\binom{\ell-1}j^2=\binom{2\ell-2}{\ell-1}$. This proves the first statement. If \eqref{eq:main} holds with a function $F$ and with probability at least $0.99$ for infinitely many $n$, then for one of these $n$ there is a realization of $A_n$ for which both \eqref{eq:main} and the statement that we have just proved are true. So $F(m)\le\gamma m^{2\ell-1}$.\qed
+
+The same argument shows that the number $C$ in Theorem~\ref{thm:main} must depend on $\alpha$. For fixed $\ell$ with $\ell\beta>2$ the set $A_n$ contains a progression with $\ell$ terms with a probability that is at least a positive constant times $n^{2-\ell\beta}$. So if \eqref{eq:main} holds with probability at least $1-n^{-\alpha}$ for all large $n$, then $F(m)\le\gamma_\ell m^{2\ell-1}$ for all $\ell<(2+\alpha)/\beta$, where $\gamma_\ell$ depends only on $\ell$.
+
+\subsection{Other random sets}\label{ss:other}
+(1) The exact number of elements of $A_n$ is not important. If $A_n$ is uniformly distributed among the subsets of $[n]$ with $N$ elements and $N\le Cn^p$, then \eqref{eq:model} holds for large $n$ with any $p'\in(p,1)$ in place of $p$, because $\P(S\subset A_n)\le(N/n)^{\#S}\le n^{-(1-p')\#S}$. So one can apply Theorem~\ref{thm:main} with $p'$. In particular it does not matter how the number $n^p$ in the question is rounded.
+
+(2) The set $[n]$ can be replaced by any set $\Lambda_n$ of $n$ integers. If $A_n$ is a random subset of $\Lambda_n$ with $\P(S\subset A_n)\le n^{-(1-p)\#S}$ for all $S\subset\Lambda_n$, then Theorem~\ref{thm:main} is true, with one number $C$ for all choices of the sets $\Lambda_n$. In the proofs we have used only that $\#[n]=n$, with two exceptions. In the proof of Lemma~\ref{lem:components} we have counted the sets $Q\cap[-n,n]$. In general one has to count the subsets of $\Lambda_n-\Lambda_n$ with at most $N$ elements; there are at most $(n^2+1)^N$ of them, and one takes $k_0=\lceil(2N+\alpha+2)/(\beta v-1)\rceil$. And Lemma~\ref{lem:remez} is special for $[n]$. It has to be replaced by Nazarov's form of Tur\'an's lemma \cite[Theorem~1.4]{N93}, which gives a bound of the same form for polynomials with at most $n$ terms and arbitrary frequencies.
+
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{JLOV}
+
+\bibitem[BMS]{BMS}
+J.~Balogh, R.~Morris and W.~Samotij, \emph{Independent sets in hypergraphs}, J. Amer. Math. Soc. \textbf{28} (2015), no.~3, 669--709.
+
+\bibitem[Bo]{Bo}
+J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math. \textbf{162} (1989), no.~3--4, 227--245.
+
+\bibitem[BIK]{BIK}
+W.~Burstein, A.~Iosevich and B.~Krause, \emph{Bourgain's $\Lambda(p)$ selection theorem: a greedy proof with polynomial failure bounds}, preprint, arXiv:2609.12566 (2026).
+
+\bibitem[CK]{CK}
+M.~Christ and A.~Kiselev, \emph{Maximal functions associated to filtrations}, J. Funct. Anal. \textbf{179} (2001), no.~2, 409--425.
+
+\bibitem[Fo]{Fo}
+J.~J.~F.~Fournier, \emph{Uniformizable $\Lambda(2)$ sets and uniform integrability}, Colloq. Math. \textbf{51} (1987), no.~1, 119--129.
+
+\bibitem[Ha]{Ha}
+K.~E.~Hare, \emph{Strict-2-associatedness for thin sets}, Colloq. Math. \textbf{56} (1988), no.~2, 367--381.
+
+\bibitem[IJM]{IJM}
+A.~Iosevich, P.~Jaming and A.~Mayeli, \emph{Uncertainty principle, annihilating pairs and Fourier restriction}, Acta Math. Hungar. \textbf{178} (2026), no.~1, 220--238; arXiv:2502.13786.
+
+\bibitem[IM]{IM}
+A.~Iosevich and A.~Mayeli, \emph{Uncertainty principles, restriction, Bourgain's $\Lambda_q$ theorem, and signal recovery}, Appl. Comput. Harmon. Anal. \textbf{76} (2025), Paper No.~101734.
+
+\bibitem[JLOV]{JLOV}
+H.~Jung, B.~Langowski, A.~Ortiz and T.~Vu, \emph{Expository article: ``Bounded orthogonal systems and the $\Lambda(p)$-set problem'' by Jean Bourgain}, Expo. Math. \textbf{43} (2025), no.~5, Paper No.~125691; arXiv:2504.18533.
+
+\bibitem[KW]{KW}
+D.~J.~Kleitman and K.~J.~Winston, \emph{On the number of graphs without $4$-cycles}, Discrete Math. \textbf{41} (1982), no.~2, 167--172.
+
+\bibitem[Mi]{Mi}
+I.~M.~Miheev, \emph{On lacunary series}, Mat. Sb. (N.S.) \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl., Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502.
+
+\bibitem[Na0]{Na0}
+F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of Wisconsin--Madison (undated), Problem~5; archived copy of 28 August 2008: \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+
+\bibitem[Na1]{N92}
+F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198.
+
+\bibitem[Na2]{N93}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[PP]{PP}
+J.~Park and H.~T.~Pham, \emph{On a conjecture of Talagrand on selector processes and a consequence on positive empirical processes}, Ann. of Math. (2) \textbf{199} (2024), no.~3, 1293--1321; arXiv:2204.10309.
+
+\bibitem[Pi]{Pi}
+G.~Pisier, \emph{Remarques sur un r\'esultat non publi\'e de B.~Maurey}, S\'eminaire d'Analyse fonctionnelle (dit ``Maurey--Schwartz'') (1980--1981), Expos\'e no.~5, 12~pp.
+
+\bibitem[RS]{RS}
+Curated by Paata Ivanisvili, \emph{On Nazarov's question about polynomials with random sparse spectrum}, companion preprint, version~2.1, 2026.
+
+\bibitem[Si]{Si}
+Curated by Paata Ivanisvili, \emph{A uniform Zygmund theorem for Sidon sets}, companion preprint, 2026.
+
+\bibitem[ST]{ST}
+D.~Saxton and A.~Thomason, \emph{Hypergraph containers}, Invent. Math. \textbf{201} (2015), no.~3, 925--992.
+
+\bibitem[Ta1]{Ta}
+M.~Talagrand, \emph{Sections of smooth convex bodies via majorizing measures}, Acta Math. \textbf{175} (1995), no.~2, 273--300.
+
+\bibitem[Ta2]{Ta2}
+M.~Talagrand, \emph{Selector processes on classes of sets}, Probab. Theory Related Fields \textbf{135} (2006), no.~4, 471--486.
+
+\bibitem[Zy]{Zy}
+A.~Zygmund, \emph{On a theorem of Hadamard}, Ann. Soc. Polon. Math. \textbf{21} (1948), 52--69.
+
+\end{thebibliography}
+
+\end{document}

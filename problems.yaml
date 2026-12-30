@@ -3881,7 +3881,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the sharp dilation inequality of Bobkov and Nazarov follows from the density of A (at least 1 − δ) on the initial pieces of the segments [x,T(x)] of one transference plan T from the normalized restriction of μ to C onto μ, in dimension one from the increasing map and in every dimension n ≥ 2 from Monge''s map for the cost |x−y| (all κ-concave probability measures μ, κ ≤ 1, and all Borel sets C; no smoothness, no first moment). So the literal question has a positive answer in every dimension. For n ≥ 2, however, the proof is a localization argument along the transport rays of this map, the method with which the source contrasts transference plans: the rays are the needles of Klartag, who stated the inequality on manifolds with these needles in 2017 (following a suggestion of Bobkov), and Tsuji derived it from them in 2021. New as far as we can tell is the statement about one map; it comes from our theorem in dimension one. For the Knothe map and the Brenier map the same information does not suffice: there are counterexamples with the uniform measure on a cube for every n ≥ 2, every δ in (0,1) and every κ ≤ 1/n. Which segments suffice: a closed family of segments that start in C gives the sharp bound if and only if μ outside C is a superposition of measures on these segments (needles, which may cross) and of a rest, with a total cost of at most 1 minus the bound; in some strictly convex extremal cases every sufficient family contains, up to closure, the parts outside C of the needles of localization; without strict convexity they need not be forced (29 December 2026; dualities of this type are well known, see Kellerer 1984 and Aharoni, Holzman, Krivelevich and Meshulam 2002; the statements for the dilation inequality are new as far as we can tell). This is about the information that suffices and not about proofs: every proof of the inequality shows that such superpositions exist, and a proof that never mentions needles is not excluded. Open: for n ≥ 2 a proof by a transference plan that does not use a decomposition into needles, or a theorem that excludes such a proof. The paper (version 5, 49 pages) contains all these results; paper final (two independent paper audits).'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, as printed. The source writes that it is not known whether one may reach sharp dilation-type inequalities “by virtue of suitable transference plans, even in dimension one”. One can: the sharp inequality of Bobkov and Nazarov follows from the density of A (at least 1 − δ) on the initial pieces of the segments [x,T(x)] of one transference plan T from the normalized restriction of μ to C onto μ (take C ⊂ A_δ). In dimension one, the case that the source names, T is the increasing map; localization is not used, and this is new as far as we can tell. In every dimension n ≥ 2 T is Monge''s map for the cost |x−y| (all κ-concave probability measures μ, κ ≤ 1, and all Borel sets C; no smoothness, no first moment). For n ≥ 2 the proof is also a localization argument: the transport rays of Monge''s map are the needles of Klartag, and the reduction to dimension one along these needles was known (Klartag 2017, who stated the inequality on manifolds, following a suggestion of Bobkov; Tsuji 2021). For the Knothe map and the Brenier map the same information does not suffice: there are counterexamples with the uniform measure on a cube for every n ≥ 2, every δ in (0,1) and every κ ≤ 1/n. Not asked in print, and open: a proof for n ≥ 2 that does not split μ into measures on segments. Which segments suffice: a closed family of segments that start in C gives the sharp bound if and only if μ outside C is a superposition of measures on these segments (needles, which may cross) and of a rest, with a total cost of at most 1 minus the bound; in some strictly convex extremal cases every sufficient family contains, up to closure, the parts outside C of the needles of localization; without strict convexity they need not be forced (29 December 2026; dualities of this type are well known, see Kellerer 1984 and Aharoni, Holzman, Krivelevich and Meshulam 2002; the statements for the dilation inequality are new as far as we can tell). This is about the information that suffices and not about proofs: every proof of the inequality shows that such superpositions exist. The label rests on the reading of the printed sentence (three new readers, 3 of 3, 29 December 2026); three readers had voted “partial” on 22 December 2026, because the source uses localization “instead” of transference plans. The paper (version 5, 49 pages) contains all these results; paper final (two independent paper audits).'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: S. G. Bobkov, Electron. J. Probab. 12 (2007), 1072–1100; weaker dilation inequalities for κ-concave measures by the Knothe map
@@ -3901,9 +3901,9 @@ problems:
   papers:
   - dilation-transport
   target: dilation-needles-forced
-  progress: partial
-  result: partial
-  short_title: 'Sharp dilation inequality for κ-concave measures from one transport map: the increasing map for n = 1, Monge''s map (by needles) for n ≥ 2; the Knothe and Brenier maps carry too little information; a duality describes which segments suffice'
+  progress: full
+  result: solved
+  short_title: 'Sharp dilation inequality for κ-concave measures from one transport map: yes, by the increasing map for n = 1 and by Monge''s map for n ≥ 2 (along its transport rays, so this proof is also a localization); the Knothe and Brenier maps carry too little information; a duality describes which segments suffice'
   keywords:
   - dilation inequalities
   - κ-concave measures
@@ -3919,8 +3919,8 @@ problems:
   - counterexamples
   - needles
   - linear programming duality
-  recorded: '2026-12-22 03:44 PT'
-  recorded_commit: '19b09452'
+  recorded: '2026-12-29 19:09 PT'
+  recorded_commit: ''
 - id: N106
   slug: symmetric-mahler-conjecture
   title: symmetric Mahler conjecture
@@ -8846,7 +8846,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: with probability → 1 the inequality of the question holds for all sets E of positive measure and all polynomials with at most B log n terms, for every p < 1 and every B (fourth pass, 29 December 2026, see below); open for polynomials with more terms. Further results: the question reduces to unions of at most n−1 arcs; arithmetic progressions in A_n force any admissible F to satisfy F(m) ≲ m^{2ℓ−1} (ℓ = ⌈2/(1−p)⌉ − 1 ≥ 4); with probability → 1 a uniform bound holds for every dilate of a union of up to ~n^{1−p−ε} arcs, with sharp exponents for arcs and periodized arcs; at fixed confidence, large sets and every fixed set (via Bourgain–Talagrand), and (Theorem 1.10 of the paper random-sparse-zygmund, checked by both paper audits) every dilate of a union of up to ~n^{2(1−p)−ε} arcs. Second pass: every fixed set chosen independently of the spectrum is controlled with high probability uniformly and at a polynomial rate without Bourgain (sharp exponent: the arc), and so are polynomial-size deterministic families; at every confidence level below one, all bounded-rank Bohr-type sets with up to ~n^((1−p−ε)/K) arcs per coordinate, which settles the open test family of rank-2 boxes in that paper (new as far as we can tell). Third pass, for polynomials with few terms (at most s_n terms, s_n → ∞ slowly): the question is equivalent, except for one value of p, to a deterministic small-ball estimate (D_β), β near 1 − p, for polynomials on tori: Laurent polynomials Q on tori of all dimensions, with exponent sets M satisfying rank Y ≥ β|Y| for every Y ⊂ M, are uniformly small only on small sets, that is, sup Haar{|Q| ≤ η‖Q‖₂} → 0 as η → 0 (for β > 1/2 this follows from Nazarov''s theorem of 1993). Fourth pass: (D_β) is true for every β > 0, because by Horn''s theorem M is a union of ⌈1/β⌉ linearly independent sets, which have Sidon constant 1, and by the uniform Zygmund theorem for Sidon sets (see N132). So for few terms the answer is yes for every p < 1. Moreover, with probability 1 − O(1/n) every subset X of A_n with at most B log n elements contains a quasi-independent set with at least α(p,B)|X| elements; by a theorem of Pisier the Sidon constants of these X are bounded, and the same theorem gives the inequality for all polynomials with at most B log n terms. The function F is not explicit. New as far as we can tell; the proof for B log n terms was found in the hostile audit and checked by one more reader, and it is in the paper sidon-spectra-uniform (paper audits finished, fixes being merged). Open: the question itself, for general (adaptive) sets and polynomials with more than B log n terms; the order log n is the limit of this method, because a subset of {1,…,n} with bounded Sidon constant has O(log n) elements. Paper random-sparse-zygmund final (version 2 with the second pass)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, for every p < 1. There is a function F > 0, which depends only on p, such that ∫_E|P|² ≥ F(μ(E))·∫|P|² for all trigonometric polynomials P with spectrum in A_n and all measurable sets E of positive measure, with probability tending to 1 as n → ∞, and (with another F) with probability at least 0.99 for every n; μ is the normalized measure on the circle. The set E may depend on A_n and on P, and there is no restriction on the number of terms of P. (For p < 1/2 the answer was known: Nazarov 1993.) The paper gives a quantitative form (paper audit pending): for every α ≥ 1 and every n, with probability at least 1 − n^(−α), one can take F(x) = exp(−exp(exp(C·x^(−C)))) with C = C(p, α); for sets of a fixed measure m and n ≥ exp(exp(C·m^(−C))) one can take the constant exp(−exp(C·m^(−C))). Only P(S ⊂ A_n) ≤ n^(−(1−p)|S|) is used. Method: (1) a union bound in which a set of frequencies is replaced by a small random part of it (fingerprints and containers): for weights φ that are fixed in advance, n^s at a time, ∫φ|f|² ≥ c·∫|f|² for all f with spectrum in A_n whose energy is spread over at least C·s frequencies; (2) a bound for the dimension of linear spaces of polynomials with spectrum in A_n that are almost zero on a set of measure ≥ m: for many orthonormal polynomials the set where they are small is determined by a small random part of the frequencies; (3) small shifts. The step from (2) to the inequality is deterministic and works for every finite set of frequencies with such a dimension bound. A second, independent proof of the dimension bound, which treats all functions with small Fourier coefficients at once, passed a hostile audit (no blind reconstruction). New as far as we can tell. Necessary: F(x) ≤ γ·x^(2ℓ−1) with ℓ = ⌈2/(1 − p)⌉ − 1, because A_n contains arithmetic progressions of length ℓ. The earlier partial results stay on the sheet; they give explicit constants, sharp exponents or rates for arcs and their dilates, for sets that do not depend on A_n, and for Bohr-type sets. Open: the true order of F (for a fixed measure m, is a power of m sufficient?). Paper: complete proof, draft, paper audit pending'
   openness_file: catalog/openness/W001_unsolved_page.md
   status_refs:
   - label: W. Burstein, A. Iosevich, B. Krause, arXiv preprint (2026) — Bourgain’s Λ(q) theorem for random sets with failure probability n^(−B); covers sets E of nearly full measure
@@ -8855,25 +8855,28 @@ problems:
   - label: G. Pisier, Bull. Amer. Math. Soc. 8 (1983), 87–89 — a set is a Sidon set if and only if every finite subset contains a quasi-independent set of proportional size; used for the polynomials with at most B log n terms
     url: https://doi.org/10.1090/S0273-0979-1983-15092-9
   papers:
+  - random-spectra-zygmund
   - random-sparse-zygmund
   - sidon-spectra-uniform
-  target: random-sparse-zygmund
-  progress: partial
-  result: partial
-  short_title: 'Zygmund-type inequality for random sparse spectra: true for all sets E and all polynomials with at most B log n terms, and for all polynomials for many classes of sets E; open in general'
+  target: random-spectra-compactness
+  progress: full
+  result: solved
+  short_title: 'Polynomials with random sparse spectrum (n^p frequencies up to n): the integral of |P|² over any set of positive measure controls the whole integral, uniformly in n, for every p < 1'
   keywords:
   - random sparse sets
   - uncertainty principle
   - Zygmund theorem
   - Turán lemma
-  - arithmetic progressions
   - Λ(p) sets
   - random Fourier spectra
+  - dimension bounds
+  - union bounds with random sampling
+  - container method
+  - arithmetic progressions
   - small-ball estimates
   - Laurent polynomials on tori
-  - unions of linearly independent sets
-  recorded: '2026-12-06 23:07 PT'
-  recorded_commit: 'a7c12aa6'
+  recorded: '2026-12-29 19:09 PT'
+  recorded_commit: ''
 - id: N234
   slug: tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h
   title: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure

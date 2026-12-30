@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+N233, route A (constructor A). Ready for audit: Tuesday 29 December 2026, 16:56 PT
+
+Claims: For every p in (0,1) there are a function F:(0,1]->(0,infinity) and numbers eta_n->0 such that for every n, with probability at least 1-eta_n, int_E|P|^2 >= F(mu(E)) int_T|P|^2 for all trigonometric polynomials P with spectrum in the random set A_n (floor(n^p) elements of {1,...,n}) and all measurable E of positive measure, where E may depend on A_n and P (Theorem 1: the answer to Nazarov's problem 5 is YES for all p<1; F is not explicit). Theorem 2: for every delta there are epsilon, M such that, with probability tending to 1 on the event that A_n is a Lambda(q) set with constant C (q=min{3,1+1/p}), for all real phi with |phi|<=1 and all |phi^(r)|<=epsilon the matrix (phi^(b-a))_{a,b in A_n} has fewer than M eigenvalues >= delta. Theorem 3: with the same probability, for all Z with mu(Z)>=m, int_Z|g|^2 >= c(m)||g||^2 on a subspace of L^2_{A_n} of codimension at most D(m). Complete proofs in constructor_A.md; cited: Turan's lemma in Nazarov's form. No audit yet.
+
+md5 constructor_A.md       1fc4070de930daa402249d265071c1e5
+md5 blind_statements_A.md  bd58de7115b3920c0889bdec2cf1353d
