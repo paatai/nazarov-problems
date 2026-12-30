@@ -4,7 +4,9 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-**30 December 2026, 08:17 PT: dated note.** Section 1.4 says now that the analogue of the conjecture in Gauss space is proved for every p ≥ 2, with the rate d/(p − 1). On the cube the conjecture stays open for p > 2, and the results of this paper on the cube are the best ones that are known. Source: sheet N213, item (xii); `targets/heat-smoothing-7W/AUDIT.md`. No theorem and no proof was changed; version number and status stay. `main.tex` md5 4ea99954f07768786f6fb0be453ac6cf (before: dd43052d5a4bfa0e3f787450911c5e57), `main.pdf` 8 pages.
+**30 December 2026, 10:15 PT: the dated note is sharper now.** Section 1.4 gives the exact rate 2d/p in Gauss space (best possible constant for all d together) and names the paper `heat-smoothing-gauss-space`, Section 1, as the source, in place of the sheet. No theorem and no proof was changed; version number and status stay. `main.tex` md5 62b15aacb79cabd339de3a428ca1b742.
+
+**30 December 2026, 08:17 PT: dated note.** Section 1.4 says now that the analogue of the conjecture in Gauss space is proved for every p ≥ 2, with the rate d/(p − 1). On the cube the conjecture stays open for p > 2, and the results of this paper on the cube are the best ones that are known. Source: sheet N213, item (xii); `targets/heat-smoothing-7W/AUDIT.md`. No theorem and no proof was changed; version number and status stay. `main.tex` md5 then 4ea99954f07768786f6fb0be453ac6cf (before: dd43052d5a4bfa0e3f787450911c5e57), `main.pdf` 8 pages.
 
 Version 1.1, 30 December 2026, 01:49 PT. Title: "Heat smoothing on the Hamming cube for exponents between two and four". 8 pages, 11 references, `amsart`. The paper itself has no date line.
 Problem N213 (heat smoothing conjecture of Mendel and Naor, exponents p > 2), partial. **The conjecture stays open for every p > 2.** For 2 ≤ p ≤ 4 the paper proves the rate c·d/log(ed) with an absolute constant (before: c_p·d/(log d)², Cortooms), also with values in a Hilbert space and in Gauss space.

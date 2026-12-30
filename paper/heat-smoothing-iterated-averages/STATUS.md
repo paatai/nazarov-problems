@@ -4,7 +4,9 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-**30 December 2026, 08:17 PT: dated note.** Sections 1.1 and 1.4 say now that the Gaussian form of the conjecture is proved for every p ≥ 2, with the rate d/(p − 1). So the rate c_p·d/log(ed) of this paper is superseded, and the logarithm there is not necessary; the convexity theorem for iterated averages is not concerned. Source: sheet N213, item (xii); `targets/heat-smoothing-7W/AUDIT.md`. No theorem and no proof was changed; version number and status stay. `main.tex` md5 efd2ca2ebec7a67f7d0ab11dd72f7906 (before: 6f5dd710e5aaaac2e2762e1bb3bf6395), `main.pdf` 11 pages.
+**30 December 2026, 10:15 PT: the dated note is sharper now.** Section 1.4 gives the exact rate 2d/p in Gauss space (best possible constant for all d together) and names the paper `heat-smoothing-gauss-space`, Section 1, as the source, in place of the sheet. No theorem and no proof was changed; version number and status stay. `main.tex` md5 7df97f9e8f49c295976fe8885bbff059.
+
+**30 December 2026, 08:17 PT: dated note.** Sections 1.1 and 1.4 say now that the Gaussian form of the conjecture is proved for every p ≥ 2, with the rate d/(p − 1). So the rate c_p·d/log(ed) of this paper is superseded, and the logarithm there is not necessary; the convexity theorem for iterated averages is not concerned. Source: sheet N213, item (xii); `targets/heat-smoothing-7W/AUDIT.md`. No theorem and no proof was changed; version number and status stay. `main.tex` md5 then efd2ca2ebec7a67f7d0ab11dd72f7906 (before: 6f5dd710e5aaaac2e2762e1bb3bf6395), `main.pdf` 11 pages.
 
 "Iterated averages and heat smoothing in Gauss space". Version 1.1, 30 December 2026, 06:29 PT. Problem N213 (stays PARTIAL). Target `targets/heat-smoothing-7Q`.
 

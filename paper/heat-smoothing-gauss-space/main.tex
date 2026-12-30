@@ -1,0 +1,641 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The heat smoothing conjecture in Gauss space for exponents at least two},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\M}{\mathbf{E}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\db}{\bar\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Dom}{Dom}
+
+\begin{document}
+\title{The heat smoothing conjecture in Gauss space for exponents at least two}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 47D07, 32W05; Secondary 42C10, 41A17, 60J60}
+\keywords{heat smoothing conjecture, tail spaces, Ornstein--Uhlenbeck semigroup, Hermite polynomials, $\bar\partial$-estimates, log-convexity, Jackson inequality}
+\begin{abstract}
+Let $f$ be a polynomial on $\R^n$ whose Hermite expansion has no terms of degree less than $d$, and let $N$ be the number operator of the standard Gaussian measure. We prove that $\|e^{-tN}f\|_p\le e^{-2dt/p}\|f\|_p$ for all $p\ge2$ and $t\ge0$, in every dimension, also for functions with values in a Hilbert space. The constant $2/p$ is best possible for all $d$ together, already for functions of one variable. So the Gaussian form of the heat smoothing conjecture of Mendel and Naor is true for $p\ge2$. For $1<p<2$ it is false, by a theorem of Heilman and Ivanisvili. For functions on a torus or on $\R^n$ whose frequencies satisfy $|\xi|^2\ge d$ we prove $\|e^{t\Delta}f\|_p\le e^{-dt/(p-1)}\|f\|_p$ for $p\ge2$, and here $1/(p-1)$ is the best constant for all dimensions and all $d$ together. The proof is by duality. We consider a norm of $f$ that is dual to a weighted $L^{p'}$ norm on a space of holomorphic functions, where the weight is a Gaussian density that depends on a parameter, and we show that its logarithm is a convex function of the parameter. This follows from a $\bar\partial$-estimate, applied to a variation of an extremal function. On the Hamming cube, where the conjecture was stated, the question remains open for $p>2$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question and the main result}
+Let $\gamma$ be the standard Gaussian measure on $\R^n$, $\|\cdot\|_p$ the norm of $L^p(\gamma)$, and $H_\alpha$, $\alpha\in\{0,1,2,\dots\}^n$, the Hermite polynomials with leading term $x^\alpha$. Let $N=-\Delta+x\cdot\nabla$ be the number operator, so $NH_\alpha=|\alpha|H_\alpha$ with $|\alpha|=\sum_j\alpha_j$. For $d\ge1$ let $\cT_d$ be the space of all finite sums of Hermite polynomials $H_\alpha$ with $|\alpha|\ge d$ and with coefficients in a complex Hilbert space $\cH$, for instance $\cH=\C$. We call its elements \emph{$d$-tails}. Real Hilbert spaces are included, by complexification. The constants in the theorems do not depend on $n$ or on $\cH$. In the proofs in Sections~\ref{sec:notation}--\ref{sec:conv} the dimension $n$ is fixed, and auxiliary constants may depend on it.
+
+Mendel and Naor \cite[Remark~5.5]{MN14} asked, for scalar functions on the Hamming cube $\{-1,1\}^n$ with the corresponding semigroup and for $p\ge2$, whether there is $c_p>0$ with
+\begin{equation}\label{eq:HS}
+\|e^{-tN}f\|_p\le e^{-c_pdt}\|f\|_p\qquad\text{for all $t\ge0$, all $d\ge1$ and all $d$-tails $f$.}
+\end{equation}
+This is the \emph{heat smoothing conjecture}; in \cite[Conjecture~1.1]{HMO17} it is stated for all $1<p<\infty$; see also Ivanisvili and Nazarov \cite[Section~1.3]{IN22}. By the central limit theorem a positive answer on the cube implies \eqref{eq:HS} in Gauss space, see \cite[Section~1.1]{EI23}. The converse is not known. In Gauss space the question is also Problem~2.3 of the list \cite{AIM}, and Problem~2.4 there is its weaker form $\|Nf\|_p\ge c_pd\|f\|_p$. (The list has the powers $x^k$ in place of the Hermite polynomials; this is corrected in the remarks there.) We prove \eqref{eq:HS} in Gauss space for every $p\ge2$, with the best possible constant.
+
+\begin{theorem}\label{thm:gauss}
+Let $p\ge2$, $n,d\ge1$ and $f\in\cT_d$.
+\begin{enumerate}
+\item[(a)] $\|e^{-tN}f\|_p\le e^{-2dt/p}\,\|f\|_p$ for all $t\ge0$.
+\item[(b)] $\displaystyle\re\int|f|^{p-2}\ip{Nf}f\,d\gamma\ \ge\ \frac{2d}p\int|f|^p\,d\gamma$, and therefore $\|Nf\|_p\ge\dfrac{2d}p\,\|f\|_p$.
+\item[(c)] The constant $\frac2p$ cannot be improved, even for real functions of one variable: if $\lambda$ is a number with $\|e^{-tN}f\|_p\le e^{-\lambda dt}\|f\|_p$ for all $t\ge0$, all $d\ge1$ and all real $d$-tails $f$ on $\R$, then $\lambda\le\frac2p$.
+\end{enumerate}
+\end{theorem}
+
+Part (c) is due to Cortooms: it is contained in the proof of \cite[Theorem~5]{Cort26}, which is stated for the cube, in a more precise form with an error term for each $d$. We give a short proof in Section~\ref{sec:sharp}. Since (b) for all $d$-tails implies (a), the constant in the first inequality of (b) is best possible in the same sense. Part (a) holds for all $f\in L^p(\gamma;\cH)$ whose Hermite components of degree less than $d$ vanish, because $d$-tails are dense in this space.
+
+For $1<p<2$ inequality \eqref{eq:HS} and its weaker form are false in Gauss space and on the cube, for every $c_p>0$; this was proved by Heilman and Ivanisvili \cite{HI26}. So for $1<p<\infty$ each of the two inequalities holds in Gauss space with some $c_p>0$ if and only if $p\ge2$. This answers Problems~2.3 and~2.4 of \cite{AIM}.
+
+\subsection{Flat space}
+Let $\T=\R/2\pi\Z$, with the normalized Lebesgue measure on $\T^n$ and the Lebesgue measure on $\R^n$, and let $|m|$, $|\xi|$ be Euclidean norms.
+
+\begin{theorem}\label{thm:flat}
+Let $p\ge2$, $n\ge1$ and let $d>0$ be real.
+\begin{enumerate}
+\item[(a)] If $f\in L^p(\T^n;\cH)$ and $\hat f(m)=0$ for all $m\in\Z^n$ with $|m|^2<d$, then $\|e^{t\Delta}f\|_p\le e^{-dt/(p-1)}\|f\|_p$ for all $t\ge0$.
+\item[(b)] The same is true for all $f\in L^p(\R^n;\cH)$ whose Fourier transform vanishes in the ball $|\xi|^2<d$.
+\item[(c)] The constant $\frac1{p-1}$ is best possible for all $n$ and $d$ together: if $\lambda$ is a number such that \textup{(b)} holds for all $n\ge1$ and all real $d>0$, with $\lambda d$ in place of $\frac d{p-1}$, then $\lambda\le\frac1{p-1}$. The same is true for \textup{(a)}.
+\end{enumerate}
+\end{theorem}
+
+For $p>2$ we have $\frac1{p-1}<\frac2p$, so in flat space the constant is smaller than in Gauss space. The central limit theorem leads from $\T^n$ to Gauss space (see Remark~\ref{rem:transfer}). In this way Theorem~\ref{thm:flat} gives \eqref{eq:HS} with $c_p=\frac1{p-1}$, but not with the best constant.
+
+\subsection{What was known}
+For $p=2$ inequality \eqref{eq:HS} is trivial, with $c_2=1$. \emph{Gauss space, $p>2$.} For $d=1$ the inequality is contained in more general results of Cattiaux, Guillin and Roberto \cite[Theorem~1.4]{CGR10} and of Heilman, Mossel and Oleszkiewicz \cite[Proposition~5.5]{HMO17}. For $n=1$ Eskenazis and Ivanisvili \cite[Corollary~2]{EI23} proved $\|Nf\|_p\ge c_pd\|f\|_p$ for all $1<p<\infty$, and for analytic polynomials on $\C^n$ they proved it in all dimensions, with constant $1$ \cite[Theorem~3]{EI23}. For general $f$ and $n$, Meyer's theorem \cite{Mey84} gives \eqref{eq:HS} with $\min\{t,t^2\}$ in place of $t$, see \cite[Lemma~5.4]{MN14}. For $2<p<4+2\sqrt2$ complex hypercontractivity gives more, namely $\min\{t,t^{1/\beta_p}\}$ in place of $t$ with $\beta_p=\frac2\pi\arcsin\frac{2\sqrt{p-1}}p>\frac12$, see Eskenazis and Ivanisvili \cite[Theorem~11]{EI20} and Ivanisvili and Nazarov \cite[Corollary~1.1]{IN22}. Cortooms \cite[Theorem~1]{Cort26} proved the rate $c_pd/(\log(ed))^2$ on the cube, hence also in Gauss space, and the companion papers \cite{HSG,IA} have the rate $c_pd/\log(ed)$ in Gauss space, the first one for $2<p\le4$ and also on the cube, the second one for all $p>2$. Theorem~\ref{thm:gauss} is stronger than the bounds of \cite{HSG,IA} in Gauss space.
+
+\emph{Flat space.} Bounds as in Theorem~\ref{thm:flat}(b), with a constant that may depend on $n$, are due to Planchon \cite{Pla00} for $p>2$ and, for frequencies in an annulus, to Danchin \cite[Lemma~A.5]{Dan01} for $1<p<2$; see Li \cite{Li13} for further results and references. For functions with mean zero on $\T^n$, that is for $d=1$, a bound with a constant that depends only on $p$ is contained in \cite[Proposition~5.5]{HMO17}. For functions with frequencies in one dyadic annulus Li states such a bound with a constant that depends only on $p$ \cite[(1.5)]{Li13}. The argument given there interpolates between $L^2$ and $L^1$ or $L^\infty$ on the space of functions with a spectral gap. On a proper subspace such an interpolation is not available in general; Li and Sire \cite[Remark~4.2]{LS23} discuss this difficulty and prove such bounds on the torus with constants that depend on the dimension. For the functions in Theorem~\ref{thm:flat}(b) the interpolation would give the rate $\frac{2d}p$, and for $p>2$ this is false by part (c).
+
+\subsection{The dual form, and consequences}
+Let $\cP_{<d}$ be the space of all polynomials on $\R^n$ of degree less than $d$ with coefficients in $\cH$, and let $\dist_q$ be the distance in $L^q(\gamma;\cH)$. By duality Theorem~\ref{thm:gauss} is also a statement on the exponents $q\le2$, although \eqref{eq:HS} is false for $q<2$.
+
+\begin{corollary}\label{cor:dual}
+Let $1<q\le2$, $q'=\frac q{q-1}$, $n,d\ge1$ and $g\in L^q(\gamma;\cH)$. Then
+\[
+\dist_q\bigl(e^{-tN}g,\cP_{<d}\bigr)\le e^{-2dt/q'}\dist_q\bigl(g,\cP_{<d}\bigr)\qquad(t\ge0).
+\]
+The constant $\frac2{q'}=\frac{2(q-1)}q$ is best possible for all $d$ together, already for $n=1$. If $g$ is a polynomial, then
+\[
+\dist_q(g,\cP_{<d})\le\frac{q'}{2d}\,\dist_q(Ng,\cP_{<d})\le\frac{q'}{2d}\,\|Ng\|_q .
+\]
+\end{corollary}
+
+As $q\to1$ the rate $\frac{2d}{q'}$ tends to $0$. In the same way Theorem~\ref{thm:flat}(b) gives in $L^q(\R^n)$, $1<q\le2$, the rate $\frac d{q'-1}=(q-1)d$ for the distance to the functions with spectrum in the ball $|\xi|^2\le d$.
+
+We mention three consequences; the first two are direct, and the third one uses known theorems. (i) \emph{The gradient.} For $p\ge2$ and $f\in\cT_d$ integration by parts gives $\re\int|f|^{p-2}\ip{Nf}fd\gamma\le(p-1)\int|f|^{p-2}|\nabla f|^2d\gamma$. So by Theorem~\ref{thm:gauss}(b) and H\"older's inequality
+\begin{equation}\label{eq:grad}
+\|\nabla f\|_p\ \ge\ \Bigl(\frac{2d}{p(p-1)}\Bigr)^{1/2}\|f\|_p .
+\end{equation}
+(ii) \emph{Second order Jackson inequality.} This is the last line of Corollary~\ref{cor:dual}. That an inequality of this kind is equivalent to a lower bound for $\|Nf\|_{q'}$ is noted in \cite[Section~1]{HI26}. (iii) \emph{First order Jackson inequality.} Eskenazis and Ivanisvili \cite[Theorem~1]{EI23} proved that the best constants in \eqref{eq:grad} and in
+\begin{equation}\label{eq:jackson}
+\inf_{\deg h\le d}\|g-h\|_q\ \le\ \frac C{\sqrt d}\,\|\nabla g\|_q\qquad\text{for all $n,d\ge1$ and all polynomials $g\colon\R^n\to\C$}
+\end{equation}
+are equivalent for $q=p'$, up to factors that depend only on $p$. So by \eqref{eq:grad} inequality \eqref{eq:jackson} holds for $1<q\le2$ with a constant $C=C_q$ that does not depend on the dimension. For $n=1$ this is a theorem of Freud, for all $1<q<\infty$, see \cite[Section~2.2]{EI23}.
+For $2<q<\infty$ no such constant exists, see \cite[Theorem~1]{HI26a}. This also follows from \cite{HI26}: for the exponent $q'<2$ and every $\eps>0$ there are $d$ and $d$-tails with $\|Nf\|_{q'}\le\eps d\|f\|_{q'}$ \cite[Theorem~1.2]{HI26}, and $\|\nabla f\|_{q'}\le C_q\|N^{1/2}f\|_{q'}\le C_q'\|f\|_{q'}^{1/2}\|Nf\|_{q'}^{1/2}$ by Meyer's inequality \cite{Mey84} and the moment inequality $\|N^{1/2}f\|\le C\|f\|^{1/2}\|Nf\|^{1/2}$ for generators of contraction semigroups.
+
+\subsection{The method}
+Let $1<r<2$. For $\tau>0$ let $w_\tau$ be the density on $\C^n\ni\zeta=y+i\eta$ of the Gaussian measure for which all coordinates $y_j$, $\eta_j$ are independent with mean $0$ and
+\begin{equation}\label{eq:AB}
+\M y_j^2=A=\tfrac12(e^{2\tau}+1),\qquad \M\eta_j^2=B=\tfrac12(e^{2\tau}-1).
+\end{equation}
+For an entire function $K$ on $\C^n$ and a polynomial $f\colon\R^n\to\C$ let
+\begin{equation}\label{eq:dualnorm}
+\cN_\tau(K)=\Bigl(\int_{\C^n}|K|^rw_\tau\Bigr)^{1/r},\qquad
+\cN^*_\tau(f)=\sup\Bigl\{\Bigl|\int_{\R^n}fK\,d\gamma\Bigr|:\ K\text{ entire},\ \cN_\tau(K)\le1\Bigr\}.
+\end{equation}
+
+\begin{theorem}\label{thm:conv}
+Let $1<r<2$ and let $f\not\equiv0$ be a polynomial on $\R^n$. Then $\tau\mapsto\log\cN_\tau^*(f)$ is a convex function on $(0,\infty)$.
+\end{theorem}
+
+This gives Theorem~\ref{thm:gauss}(a) as follows. Let $\cH=\C$, $p>2$, $r=p'$. For $\tau\to0$ the measure $w_\tau$ tends to $\gamma$ on $\R^n$, and $\cN_\tau^*(f)\le\|f\|_p$ for all $\tau$. If $f$ is a $d$-tail, then $\cN_\tau^*(f)\le C_fe^{-d\tau}$, because in $L^2(w_\tau)$ the functions $H_\alpha(\zeta)$ are orthogonal with norms $(\alpha!)^{1/2}e^{|\alpha|\tau}$; this is a theorem of van Eijndhoven and Meyers \cite{EM90}. A convex function on $(0,\infty)$ that is at most $\log\|f\|_p$ and at most $\log C_f-d\tau$ is at most $\log\|f\|_p-d\tau$. So the unknown constant $C_f$ disappears, and
+\begin{equation}\label{eq:sandwich}
+\|e^{-\frac p2\tau N}f\|_p\ \le\ \cN^*_\tau(f)\ \le\ e^{-d\tau}\|f\|_p\qquad(\tau>0).
+\end{equation}
+The first inequality is a form of complex hypercontractivity. With $t=\frac p2\tau$ we get the theorem.
+
+To prove Theorem~\ref{thm:conv} we take a function $K$ that is extremal in \eqref{eq:dualnorm} at some $\tau_0$, and move it to $K+zH$, $z\in\C$, while $\tau=\tau_0+\re z$. If $H$ is holomorphic and the second variation of the norm is not positive, then $\log\cN_\tau^*(f)$ satisfies the mean value inequality of a subharmonic function of $z$. The function $H$ is found with a $\db$-estimate for the weight $|K|^{r-2}w_\tau$. This weight is admissible because $r<2$. The usual form of the estimate is not sufficient. It loses a term that comes from the normalizing factor of $w_\tau$. We keep one more term in the Bochner formula, and with the test function $K$ itself this term gives back exactly what was lost.
+
+The same proof works on $\T^n$, where $\gamma$ is replaced by the Lebesgue measure and $w_\tau$ by the Gaussian density with variance $\tau$ in the variable $\eta$ alone. The only essential difference is the rate of decay in the second step, $e^{-\frac r2d\tau}$ in place of $e^{-d\tau}$, and this gives the constant $\frac2p\cdot\frac r2=\frac1{p-1}$.
+
+\emph{Sources of the method.} That $L^2$-norms on spaces of holomorphic functions depend on parameters in a plurisubharmonic way, and that this follows from H\"ormander's $\db$-estimates \cite{Hor65}, is due to Berndtsson \cite{Ber09}. The step from $L^2$ to $L^r$ with $r<2$ by means of the weight $|K|^{r-2}$ is due to Berndtsson and P\u aun \cite{BP08}. The method of \cite{Ber09,BP08} gives the convexity of $\log\cN^*_\tau(f)-\frac n{2r}\log(AB)$, where the additional term comes from the normalizing factor of $w_\tau$. This term tends to $+\infty$ for $\tau\to0$, and it would destroy the argument above. That it is not needed is the new point here, as far as we can tell. For Gaussian measures on $\C^n$ that are invariant under rotations, log-convexity in the logarithm of the variance follows from dilations and the three lines theorem, see Janson, Peetre and Rochberg \cite[Section~9]{JPR87}. The first inequality in \eqref{eq:sandwich} is a case of complex hypercontractivity, which goes back to Weissler \cite{Wei79}. It is contained in a theorem of Janson on linear maps between complexified Gaussian Hilbert spaces \cite[Theorem~2]{Jan97}, see also Lieb \cite{Lie90}: for the map $x_j\mapsto e^{-\frac p2\tau}\zeta_j$ the condition of Janson is $A+(p-1)B\le e^{p\tau}$, and this is Bernoulli's inequality $1+\frac p2(e^{2\tau}-1)\le e^{p\tau}$. We give a direct proof, which includes the torus. It is a computation along the heat flow, like Hu's version of Janson's proof \cite[Section~7.1]{Hu16}. The measure $w_\tau$ is the law of $X\cosh s+iY\sinh s$, where $X$, $Y$ are independent with law $\gamma$ and $e^{2\tau}=\cosh 2s$. Complex Gaussian vectors of this kind were used recently for the opposite question, in the proofs of the Bernstein--Markov inequalities for polynomials of degree at most $d$ and $p\ge2$, see \cite{Iva26} and Chen, Chewi, Lu and Zhang \cite[Section~4]{CCLZ26}. The use of the central limit theorem in Remark~\ref{rem:transfer} is as in \cite{EI23,HI26}.
+
+\subsection{What remains open}\label{ss:open}
+The conjecture itself, inequality \eqref{eq:HS} on the cube $\{-1,1\}^n$, is open for every $p>2$. The best rates known to us are $c\,d/\log(ed)$ for $2<p\le4$ \cite{HSG} and $c_p\,d/(\log(ed))^2$ for $p>4$ \cite{Cort26}. The best possible constant on the cube is at most $\frac2p$ \cite[Theorem~5]{Cort26}. If \eqref{eq:HS} holds on the cube with $c_p=\frac2p$, then Theorem~\ref{thm:gauss}(a) follows from it by the central limit theorem. We do not know whether it holds with this or with any other constant.
+
+Our method does not apply to the cube, for the following reason. A function on the cube extends to a polynomial $K$ on $\C^n$ that is affine in each variable. One can define norms like $\cN_\tau$ on the space of these polynomials, but this space is too small for the $\db$-equation. The function $H$ in the variation $K+zH$ is constructed as a solution of a $\db$-problem, and it is holomorphic, but in general it is not affine in each variable. We do not know a substitute for the $\db$-estimate in this space.
+
+It is also open which constant is best in Theorem~\ref{thm:gauss} for a fixed $d$, and in Theorem~\ref{thm:flat} for a fixed dimension. (In Gauss space the constant $\frac2p$ is best possible for all $d$ together in every fixed dimension, by Theorem~\ref{thm:gauss}(a), (c).) For $d=1$ better constants than $\frac2p$ are known: \cite[Theorems~1.2 and~1.6]{HMO17} give $\frac{2(p-1)}{p^2-2p+2}$ in place of $\frac{2d}p$ in Theorem~\ref{thm:gauss}(a), (b).
+
+\section{Two cases, one notation}\label{sec:notation}
+In Sections~\ref{sec:notation}, \ref{sec:ends}, \ref{ss:scalar}, \ref{sec:second} and~\ref{sec:conv} all functions are scalar, $1<r<2$ and $p=\frac r{r-1}$. So $p>2$ and $pr=p+r$. We treat Gauss space (case G) and the torus (case T) together.
+
+\emph{Case G.} $X=\C^n$, $M=\R^n$, $\mu=\gamma$, $\omega=1$. A \emph{polynomial} is a polynomial on $\C^n$ or its restriction to $\R^n$.
+
+\emph{Case T.} $X=\C^n/2\pi\Z^n$, $M=\T^n$, $\mu$ is the normalized Lebesgue measure, $\omega=0$. A \emph{polynomial} is a finite sum of functions $e^{im\cdot\zeta}$, $m\in\Z^n$, or its restriction to $\T^n$.
+
+Points of $X$ are $\zeta=y+i\eta$ with $y\in M$, $\eta\in\R^n$. All integrals over $X$ are with respect to $dy\,d\eta$, with $dy$ normalized in case T. We write $\partial_j=\frac12(\partial_{y_j}-i\partial_{\eta_j})$, $\db_j=\frac12(\partial_{y_j}+i\partial_{\eta_j})$, $|\partial K|^2=\sum_j|\partial_jK|^2$, and $\cO(\Omega)$ for the space of holomorphic functions on an open set $\Omega\subset X$. For $\tau>0$ let
+\[
+w_\tau(\zeta)=\frac{e^{-|y|^2/2A-|\eta|^2/2B}}{(2\pi)^n(AB)^{n/2}}\ \text{ in case G},\qquad
+w_\tau(\zeta)=\frac{e^{-|\eta|^2/2B}}{(2\pi B)^{n/2}}\ \text{ in case T},
+\]
+where $A$, $B$ are as in \eqref{eq:AB} in case G, and $B=\tau$ in case T; there we put $\frac1A=0$. This is a probability density on $X$. Put $\Lambda=A+B=e^{2\tau}$ in case G and $\Lambda=1$ in case T. In both cases $B$ has the derivative $\Lambda$ with respect to $\tau$, and in case G also $A$. Hence
+\begin{equation}\label{eq:heat}
+\partial_\tau w_\tau=\tfrac12\Lambda(\Delta_y+\Delta_\eta)w_\tau=2\Lambda\sum_j\partial_j\db_jw_\tau .
+\end{equation}
+
+Let $N=-\Delta+\omega\,x\cdot\nabla$ on $M$. So $N$ is the number operator in case G, and $N=-\Delta$ in case T. On polynomials, as functions on $X$, it acts by $N=-\sum_j(\partial_j^2-\omega\zeta_j\partial_j)$. For $K\in\cO(X)$ and a polynomial $f$ let $\cN_\tau(K)=(\int_X|K|^rw_\tau)^{1/r}$, $\ell(K)=\int_MfK\,d\mu$, and let $\cN_\tau^*(f)$ be the supremum of $|\ell(K)|$ over all $K\in\cO(X)$ with $\cN_\tau(K)\le1$. In case G this is \eqref{eq:dualnorm}. The integral $\ell(K)$ is absolutely convergent, by the following remark.
+
+\emph{Growth.} The function $|K|^r$ is subharmonic. So its value at $\zeta$ is at most its mean over the ball of radius $1$ around $\zeta$, and
+\begin{equation}\label{eq:growth}
+|K(\zeta)|^r\le C_n\,\cN_\tau(K)^r\sup_{|\xi-\zeta|\le1}w_\tau(\xi)^{-1}\qquad(K\in\cO(X)).
+\end{equation}
+In case G this gives $|K(x)|\le C\cN_\tau(K)\exp\frac{(|x|+1)^2}{2rA}$ for $x\in\R^n$, and $rA>1$. Moreover $|K|w_\tau$ is at most a constant times $\cN_\tau(K)\sup_{|\xi-\zeta|\le1}w_\tau(\xi)^{-1/r}w_\tau(\zeta)$. Since $r>1$, this decays like a Gaussian function.
+
+In Sections~\ref{sec:second} and \ref{sec:conv} we prove the following theorem. In case G it is Theorem~\ref{thm:conv}.
+
+\begin{theorem}\label{thm:both}
+In both cases, for every polynomial $f\not\equiv0$ the function $\tau\mapsto\log\cN_\tau^*(f)$ is convex on $(0,\infty)$.
+\end{theorem}
+
+\emph{The exponent of the weight.} Let $\varphi=\varphi_\tau=-\log w_\tau$. Dots are derivatives with respect to $\tau$. We have $\partial_j\db_k|y|^2=\partial_j\db_k|\eta|^2=\frac12\delta_{jk}$, hence
+\begin{equation}\label{eq:c}
+\partial_j\db_k\varphi=c\,\delta_{jk},\qquad c=\frac14\Bigl(\frac1A+\frac1B\Bigr)>0 .
+\end{equation}
+Let $v_j=\db_j(-\frac12\dot\varphi)$. Since $\db_j|y|^2=y_j$, $\db_j|\eta|^2=i\eta_j$ and $(\frac1A)^{\textstyle\cdot}=-\frac\Lambda{A^2}$, $(\frac1B)^{\textstyle\cdot}=-\frac\Lambda{B^2}$,
+\begin{equation}\label{eq:v}
+v_j=\frac\Lambda4\Bigl(\frac{y_j}{A^2}+\frac{i\eta_j}{B^2}\Bigr),\qquad
+\db_kv_j=\kappa\,\delta_{jk},\qquad \kappa=\frac\Lambda8\Bigl(\frac1{A^2}-\frac1{B^2}\Bigr),
+\end{equation}
+where in case T the terms with $\frac1A$ are $0$. The numbers $c$ and $\kappa$ depend only on $\tau$.
+
+\begin{lemma}\label{lem:identity}
+$\displaystyle\frac1c\sum_{j=1}^n|v_j|^2-\frac{n\kappa^2}{2c^2}=\frac14\,\ddot\varphi .$
+\end{lemma}
+\begin{proof}
+\emph{Case G.} Here $c=\frac\Lambda{4AB}$, and $A-B=1$ gives $\kappa=-\frac{\Lambda(A+B)(A-B)}{8A^2B^2}=-\frac{\Lambda^2}{8A^2B^2}$. So the left side is
+\[
+\frac\Lambda4\Bigl(\frac{B|y|^2}{A^3}+\frac{A|\eta|^2}{B^3}\Bigr)-\frac{n\Lambda^2}{8A^2B^2}.
+\]
+On the other hand $\varphi=\frac{|y|^2}{2A}+\frac{|\eta|^2}{2B}+\frac n2\log(AB)+\mathrm{const}$ and $\dot\Lambda=2\Lambda$. Hence $(\frac1A)^{\textstyle\cdot\cdot}=\frac{2\Lambda^2}{A^3}-\frac{2\Lambda}{A^2}=\frac{2\Lambda B}{A^3}$ and $(\frac1B)^{\textstyle\cdot\cdot}=\frac{2\Lambda A}{B^3}$. Moreover $(\log A)^{\textstyle\cdot\cdot}=\frac{2\Lambda}A-\frac{\Lambda^2}{A^2}=\frac{\Lambda(A-B)}{A^2}=\frac\Lambda{A^2}$ and $(\log B)^{\textstyle\cdot\cdot}=-\frac\Lambda{B^2}$, with the sum $\Lambda\,\frac{B^2-A^2}{A^2B^2}=-\frac{\Lambda^2}{A^2B^2}$. So $\frac14\ddot\varphi$ is equal to the left side.
+
+\emph{Case T.} Here $c=\frac1{4\tau}$, $v_j=\frac{i\eta_j}{4\tau^2}$, $\kappa=-\frac1{8\tau^2}$ and $\varphi=\frac{|\eta|^2}{2\tau}+\frac n2\log(2\pi\tau)$. Both sides are equal to $\frac{|\eta|^2}{4\tau^3}-\frac n{8\tau^2}$.
+\end{proof}
+
+The first term on the left side is what H\"ormander's estimate gives, and the second one is the gain from the additional term in the Bochner formula.
+
+\section{The two ends of the parameter}\label{sec:ends}
+\begin{lemma}\label{lem:upper}
+$\cN_\tau^*(f)\le\|f\|_{L^p(\mu)}$ for every $\tau>0$ and every polynomial $f$.
+\end{lemma}
+\begin{proof}
+Let $x$ be a random point of $M$ with law $\mu$, and let $W=U+iV$ be independent of $x$, where $U$ and $V$ are independent Gaussian vectors in $\R^n$ with covariance $B\cdot\mathrm{Id}$. Then $x+W$ has the density $w_\tau$; in case G this holds because $A=1+B$. Let $K\in\cO(X)$. Since $|K|^r$ is subharmonic and the law of $W$ is invariant under rotations of $\R^{2n}$, we have $\M|K(x+W)|^r\ge\M|K(x)|^r$. So $\|K\|_{L^r(\mu)}\le\cN_\tau(K)$, and the claim follows from H\"older's inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:decay}
+Let $f$ be a polynomial. In case G let $f$ have only Hermite components of degrees at least $d$, and put $\theta=1$. In case T let $\hat f(m)=0$ for all $|m|^2<d$, and put $\theta=\frac r2$. Then there is a number $C_f$ such that $\cN_\tau^*(f)\le C_fe^{-\theta d\tau}$ for all $\tau>0$.
+\end{lemma}
+\begin{proof}
+Let $K\in\cO(X)$, $\cN_\tau(K)<\infty$.
+
+\emph{Case G.} We have $\bar\zeta_jw_\tau=-(A\partial_{y_j}-iB\partial_{\eta_j})w_\tau$. For holomorphic $F$ and $G$ one has $(A\partial_{y_j}-iB\partial_{\eta_j})F=(A+B)\partial_jF$ and $(A\partial_{y_j}-iB\partial_{\eta_j})\overline G=(A-B)\overline{\partial_jG}$. Since $A-B=1$, integration by parts gives for every polynomial $G$
+\[
+\int_XK\,\overline{(\zeta_jG-\partial_jG)}\,w_\tau=\Lambda\int_X\partial_jK\ \overline G\,w_\tau .
+\]
+There are no boundary terms by \eqref{eq:growth}, and by Cauchy's formula $\partial_jK$ satisfies similar bounds. Now $H_{\alpha+e_j}=\zeta_jH_\alpha-\partial_jH_\alpha$. So $|\alpha|$ steps give
+\begin{equation}\label{eq:coeff}
+\int_XK\,\overline{H_\alpha}\,w_\tau=\Lambda^{|\alpha|}\int_X\partial^\alpha K\,w_\tau=\Lambda^{|\alpha|}\int_{\R^n}\partial^\alpha K\,d\gamma=e^{2|\alpha|\tau}\int_{\R^n}KH_\alpha\,d\gamma .
+\end{equation}
+The second equality is the mean value property, with $x+W$ as in the last proof, and the third one is integration by parts on $\R^n$. The variances $A$ and $B$ are at most $\Lambda=e^{2\tau}$, and $\Lambda\ge1$. So $\|H_\alpha\|_{L^p(w_\tau)}\le C_\alpha e^{|\alpha|\tau}$, where $C_\alpha$ may also depend on $n$ and $p$. By \eqref{eq:coeff} and H\"older's inequality $|\int KH_\alpha d\gamma|\le C_\alpha e^{-|\alpha|\tau}\cN_\tau(K)$. Sum over the terms of $f$.
+
+\emph{Case T.} Let $K=\sum_ma_me^{im\cdot\zeta}$ be the Laurent series of $K$. For every $\eta$ we have $a_me^{-m\cdot\eta}=\int_{\T^n}K(y+i\eta)e^{-im\cdot y}dy$, so $|a_m|^re^{-rm\cdot\eta}\le\int_{\T^n}|K(y+i\eta)|^rdy$. Integration against the Gaussian density in $\eta$ gives $|a_m|^re^{r^2|m|^2\tau/2}\le\cN_\tau(K)^r$. Hence $|\ell(K)|=|\sum_m\hat f(-m)a_m|\le\sum_m|\hat f(-m)|e^{-\frac r2|m|^2\tau}\cN_\tau(K)$.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+For every polynomial $G$ and $\tau>0$ we have $\cN_\tau(e^{-\frac p2\tau N}G)\le\|G\|_{L^r(\mu)}$. Therefore
+\[
+\cN^*_\tau(f)\ge\|e^{-\frac p2\tau N}f\|_{L^p(\mu)}\qquad\text{for every polynomial $f$ and $\tau>0$.}
+\]
+\end{lemma}
+\begin{proof}
+Let $\eps>0$, $K=K_\tau=e^{-\frac p2\tau N}G$, $Q=|K|^2+\eps$ and $J(\tau)=\int_XQ^{r/2}w_\tau$. For fixed $\tau$ these functions have at most polynomial growth in case G and at most exponential growth in $\eta$ in case T. So $J$ is differentiable, and we may integrate by parts without boundary terms. For holomorphic $K$
+\begin{equation}\label{eq:levi}
+\partial_j\db_kQ^{r/2}=\tfrac r2\,Q^{r/2-2}\bigl(\tfrac r2|K|^2+\eps\bigr)\,\partial_jK\,\overline{\partial_kK}.
+\end{equation}
+By \eqref{eq:heat} and \eqref{eq:levi},
+\[
+\int_XQ^{r/2}\partial_\tau w_\tau=r\Lambda\int_XQ^{r/2-2}\bigl(\tfrac r2|K|^2+\eps\bigr)|\partial K|^2w_\tau .
+\]
+Let $D_j=A\partial_{y_j}+iB\partial_{\eta_j}$ in case G and $D_j=\partial_{y_j}$ in case T. Then $D_jw_\tau=-\omega\zeta_jw_\tau$, and $D_jF=\partial_jF$, $D_j\overline F=\Lambda\overline{\partial_jF}$ for holomorphic $F$. As $\partial_\tau K=\frac p2\sum_j(\partial_j^2K-\omega\zeta_j\partial_jK)$ and $\partial_j^2K=D_j\partial_jK$,
+\[
+\int_X\tfrac r2Q^{r/2-1}\,2\re(\overline K\partial_\tau K)\,w_\tau=-\frac{pr}2\sum_j\re\int_X\partial_jK\cdot D_j\bigl(Q^{r/2-1}\overline K\bigr)w_\tau .
+\]
+Here $D_jQ=\overline K\partial_jK+\Lambda K\overline{\partial_jK}$, and therefore
+\[
+\begin{aligned}
+\re\,\partial_jK\cdot D_j\bigl(Q^{r/2-1}\overline K\bigr)
+&=Q^{r/2-2}\Bigl\{\Lambda Q|\partial_jK|^2-\bigl(1-\tfrac r2\bigr)\Bigl(\re\bigl(\overline K\partial_jK\bigr)^2+\Lambda|K|^2|\partial_jK|^2\Bigr)\Bigr\}\\
+&\ge Q^{r/2-2}|\partial_jK|^2\Bigl\{\Lambda\bigl(\tfrac r2|K|^2+\eps\bigr)-\bigl(1-\tfrac r2\bigr)|K|^2\Bigr\}.
+\end{aligned}
+\]
+Adding up we get
+\[
+J'(\tau)\le r\int_XQ^{r/2-2}|\partial K|^2\Bigl\{\bigl(1-\tfrac p2\bigr)\Lambda\bigl(\tfrac r2|K|^2+\eps\bigr)+\tfrac p2\bigl(1-\tfrac r2\bigr)|K|^2\Bigr\}w_\tau .
+\]
+Since $pr=p+r$, the coefficient of $|K|^2$ in the braces is $-\frac{p-r}4(\Lambda-1)\le0$, and the coefficient of $\eps$ is $(1-\frac p2)\Lambda<0$. So $J$ is non-increasing, and $J(\tau)\le\lim_{s\to0}J(s)=\int_M(|G|^2+\eps)^{r/2}d\mu$. Let $\eps\to0$.
+
+For the second claim let $G$ be a polynomial with $\|G\|_{L^r(\mu)}\le1$. Then $\ell(e^{-\frac p2\tau N}G)=\int_M(e^{-\frac p2\tau N}f)\,G\,d\mu$, so $\cN_\tau^*(f)$ is at least the modulus of this number. Polynomials are dense in $L^r(\mu)$; take the supremum over $G$.
+\end{proof}
+
+\section{Proof of the upper bounds}\label{sec:bounds}
+In this section we deduce Theorem~\ref{thm:gauss}(a), (b), Theorem~\ref{thm:flat}(a), (b) and Corollary~\ref{cor:dual} from Theorem~\ref{thm:both}.
+
+\subsection{Scalar polynomials, \texorpdfstring{$p>2$}{p > 2}}\label{ss:scalar}
+Let $f\not\equiv0$ be as in Lemma~\ref{lem:decay}, let $F(\tau)=\log\cN^*_\tau(f)$ and $h(\tau)=F(\tau)+\theta d\tau$. By Theorem~\ref{thm:both} the function $h$ is convex on $(0,\infty)$, and $h\le\log C_f$ by Lemma~\ref{lem:decay}. A convex function on $(0,\infty)$ that is bounded above is non-increasing. So $h(\tau)\le\liminf_{s\to0}h(s)\le\log\|f\|_{L^p(\mu)}$ by Lemma~\ref{lem:upper}. Together with Lemma~\ref{lem:lower},
+\[
+\|e^{-\frac p2\tau N}f\|_{L^p(\mu)}\le\cN_\tau^*(f)\le e^{-\theta d\tau}\|f\|_{L^p(\mu)}\qquad(\tau>0).
+\]
+With $t=\frac p2\tau$ this is $\|e^{-tN}f\|_p\le e^{-2\theta dt/p}\|f\|_p$. In case G we have $\frac{2\theta}p=\frac2p$, and in case T $\frac{2\theta}p=\frac rp=\frac1{p-1}$.
+
+\subsection{Other functions}\label{ss:other}
+For $p=2$ both theorems follow from orthogonality. Let $p>2$.
+
+\emph{Values in $\cH$.} Let $f=\sum_{j=1}^kf_je_j$ with orthonormal $e_j\in\cH$ and scalar polynomials $f_j$ that satisfy the condition on the degrees or frequencies. Let $g_1,\dots,g_k$ be independent standard complex Gaussian variables. The scalar bound holds for $\sum_jg_jf_j$, for every value of the $g_j$. Take the $p$-th powers and the expectation. For fixed $x$ the variable $\sum_jg_jf_j(x)$ is complex Gaussian with variance $|f(x)|^2$, so $\M|\sum_jg_jf_j(x)|^p=c_p|f(x)|^p$ with $c_p=\M|g_1|^p$. The same holds for $e^{-tN}f$. The factor $c_p$ cancels.
+
+\emph{All functions in $L^p$.} Let $f\in L^p(\gamma;\cH)$ have no Hermite components of degree less than $d$. There are polynomials $q_k\to f$ in $L^p(\gamma;\cH)$. The projection to the components of degree less than $d$ is bounded on $L^p(\gamma;\cH)$, because it is given by finitely many scalar products with Hermite polynomials. We subtract from $q_k$ its image and obtain $d$-tails that converge to $f$. On $\T^n$ we use Fej\'er means.
+
+\emph{The space $\R^n$.} First let $f$ be a Schwartz function with values in a space of finite dimension, whose Fourier transform has compact support in $\{|\xi|^2\ge d_1\}$, $d_1>0$. For $L>0$ let $f_L(y)=\sum_{k\in\Z^n}f(L(y+2\pi k))$. This is a trigonometric polynomial. Up to a constant factor its Fourier coefficients are $L^{-n}\hat f(m/L)$, so its frequencies satisfy $|m|^2\ge L^2d_1$. Moreover $e^{tL^{-2}\Delta}f_L=(e^{t\Delta}f)_L$, and $(2\pi L)^n\int_{\T^n}|g_L|^p\to\int_{\R^n}|g|^p$ as $L\to\infty$ for every Schwartz function $g$. So the result on $\T^n$ gives $\|e^{t\Delta}f\|_p\le e^{-d_1t/(p-1)}\|f\|_p$.
+
+Now let $f\in L^p(\R^n;\cH)$ be any function whose Fourier transform vanishes for $|\xi|^2<d$. The projections of $f$ to subspaces of $\cH$ of finite dimension converge to $f$ in $L^p$, so we may assume that $\cH$ has finite dimension. Let $\chi,\rho$ be Schwartz functions with $\chi(0)=1$, $\int\rho=1$, whose Fourier transforms have compact support, the one of $\chi$ in the unit ball. For $0<\eps<\sqrt d$ let $f_\eps$ be the convolution of $\chi(\eps\,\cdot)f$ with $\eps^{-n}\rho(\cdot/\eps)$. This is a Schwartz function, its Fourier transform has compact support in $|\xi|\ge\sqrt d-\eps$, and $f_\eps\to f$ in $L^p$ for $\eps\to0$. Apply the first part to $f_\eps$ with $d_1=(\sqrt d-\eps)^2$.
+
+This proves Theorem~\ref{thm:gauss}(a) and Theorem~\ref{thm:flat}(a), (b), once Theorem~\ref{thm:both} is proved.
+
+\subsection{The quadratic form}
+Let $f\in\cT_d$, $f\not\equiv0$. The function $t\mapsto\|e^{-tN}f\|_p^p$ is differentiable, with derivative $-p\re\int|f|^{p-2}\ip{Nf}fd\gamma$ at $t=0$. By (a) it is at most $e^{-2dt}\|f\|_p^p$, with equality at $t=0$. So the derivative at $t=0$ is at most $-2d\|f\|_p^p$. This is the first claim in Theorem~\ref{thm:gauss}(b), and the second one follows from H\"older's inequality.
+
+\subsection{Duality}
+We prove Corollary~\ref{cor:dual}. Let $p=q'$. The functions $f\in L^p(\gamma;\cH)$ with $\int\ip gf\,d\gamma=0$ for all $g\in\cP_{<d}$ are those whose Hermite components of degree less than $d$ vanish. Hence
+\begin{equation}\label{eq:dist}
+\dist_q(g,\cP_{<d})=\sup\Bigl\{\Bigl|\int\ip gf\,d\gamma\Bigr|:\ \|f\|_p\le1,\ \text{$f$ has no Hermite components of degree less than $d$}\Bigr\}.
+\end{equation}
+For such $f$ the function $e^{-tN}f$ has the same property, $\int\ip{e^{-tN}g}fd\gamma=\int\ip g{e^{-tN}f}d\gamma$, and $\|e^{-tN}f\|_p\le e^{-2dt/p}$ by Theorem~\ref{thm:gauss}(a). This gives the first claim. If it were true for $n=1$ and all $d$ with a larger constant $\lambda$ in place of $\frac2{q'}$, then in the same way Theorem~\ref{thm:gauss}(a) would hold for $n=1$ and all $d$ with $\lambda$ in place of $\frac2p$, against Theorem~\ref{thm:gauss}(c). If $g$ is a polynomial, then $g-\int g\,d\gamma=\int_0^\infty e^{-tN}Ng\,dt$, and constants are in $\cP_{<d}$. So
+\[
+\dist_q(g,\cP_{<d})\le\int_0^\infty\dist_q(e^{-tN}Ng,\cP_{<d})\,dt\le\frac{q'}{2d}\,\dist_q(Ng,\cP_{<d}).
+\]
+The statement on $\R^n$ after the corollary is proved in the same way.
+
+\section{Second variation and a \texorpdfstring{$\db$}{d-bar}-estimate}\label{sec:second}
+\subsection{Bounded domains}
+To have extremal functions with good properties we first work on
+\[
+\Omega_R=\{|\zeta|<R\}\ \text{ in case G},\qquad\Omega_R=\{|\eta|<R\}\ \text{ in case T}\qquad(2\le R<\infty).
+\]
+These are relatively compact domains in $X$ with smooth boundary. They are strictly pseudoconvex, because $|\zeta|^2$ and $|\eta|^2$ are strictly plurisubharmonic. Let
+\[
+\cN_{\tau,R}(K)=\Bigl(\int_{\Omega_R}|K|^rw_\tau\Bigr)^{1/r}\quad(K\in\cO(\Omega_R)).
+\]
+In this section $\tau_0>0$ is fixed, $w=w_{\tau_0}$, $\varphi$, $\dot\varphi$, $\ddot\varphi$, $c$, $\kappa$, $v_j$ are taken at $\tau_0$, and $K_0\in\cO(\Omega_R)$ satisfies $\cN_{\tau_0,R}(K_0)=1$. The zero set of $K_0$ has measure $0$.
+
+\begin{lemma}\label{lem:variation}
+Let $H\in\cO(\Omega_R)$ and $\int_{\Omega_R}|H|^2|K_0|^{r-2}w<\infty$. For small $z\in\C$ let $\Phi(z)=\int_{\Omega_R}|K_0+zH|^rw_{\tau_0+\re z}$. Then $\Phi(z)<\infty$, and for $\rho\to0$
+\[
+\frac1{2\pi}\int_0^{2\pi}\Phi(\rho e^{i\vartheta})\,d\vartheta=1+\rho^2\Bigl\{\int_{\Omega_R}\bigl|\tfrac r2H-\tfrac12\dot\varphi K_0\bigr|^2|K_0|^{r-2}w-\frac14\int_{\Omega_R}\ddot\varphi\,|K_0|^rw\Bigr\}+o(\rho^2).
+\]
+\end{lemma}
+\begin{proof}
+By H\"older's inequality $\int_{\Omega_R}|H|^rw\le(\int_{\Omega_R}|H|^2|K_0|^{r-2}w)^{r/2}<\infty$, so $\Phi(z)<\infty$. Let $q=H/K_0$. On $\Omega_R$ all derivatives of $\varphi_\tau$ are bounded, so for real $s\to0$
+\begin{equation}\label{eq:taylor}
+\frac{w_{\tau_0+s}}w=1-s\dot\varphi+\tfrac12s^2(\dot\varphi^2-\ddot\varphi)+O(s^3)\qquad\text{uniformly on }\Omega_R .
+\end{equation}
+For $u\in\C$ we have $\bigl||1+u|^r-1-r\re u\bigr|\le C|u|^2$, by Taylor's formula for $|u|\le\frac12$ and trivially for $|u|\ge\frac12$, and the mean of $|1+\rho e^{i\vartheta}q|^r$ over $\vartheta$ is $1+\frac{r^2}4\rho^2|q|^2+O(\rho^4)$ for fixed $q$. The mean of $\cos\vartheta\,\re(e^{i\vartheta}q)$ is $\frac12\re q$, and the mean of $\cos^2\vartheta$ is $\frac12$. So at every point with $K_0\ne0$ the mean over $\vartheta$ of $|1+zq|^rw_{\tau_0+\re z}/w$, with $z=\rho e^{i\vartheta}$, is
+\[
+1+\rho^2\Bigl\{\frac{r^2}4|q|^2-\frac r2\dot\varphi\re q+\frac14(\dot\varphi^2-\ddot\varphi)\Bigr\}+o(\rho^2)
+=1+\rho^2\Bigl\{\bigl|\tfrac r2q-\tfrac12\dot\varphi\bigr|^2-\tfrac14\ddot\varphi\Bigr\}+o(\rho^2).
+\]
+The difference of this mean and $1$ is at most $C\rho^2(1+|q|^2)$, with $C$ independent of the point, because all terms of first order in $z$ have mean $0$. The function $(1+|q|^2)|K_0|^rw$ is integrable. So we may integrate against $|K_0|^rw$, by dominated convergence.
+\end{proof}
+
+\subsection{The key lemma}
+\begin{lemma}\label{lem:key}
+For every compact set $I\subset(0,\infty)$ there is a number $C$, which does not depend on $R$, with the following property. If $\tau_0\in I$, $R\ge2$ and $K_0$ is as above, then there is $H\in\cO(\Omega_R)$ with
+\begin{equation}\label{eq:key}
+\int_{\Omega_R}\bigl|\tfrac r2H-\tfrac12\dot\varphi K_0\bigr|^2|K_0|^{r-2}w\ \le\ \frac14\int_{\Omega_R}\ddot\varphi\,|K_0|^rw+C\,m_0,\qquad m_0=\int_{\Omega_R\setminus\Omega_{R-1}}|K_0|^rw .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $R-\frac12<R'<R$, $\Omega=\Omega_{R'}$ and $0<\eps<1$. We use the weight $e^{-\psi}$ with
+\[
+\psi=\varphi+\bigl(1-\tfrac r2\bigr)\log(|K_0|^2+\eps),\qquad e^{-\psi}=(|K_0|^2+\eps)^{\frac r2-1}w\le|K_0|^{r-2}w .
+\]
+The function $\psi$ is smooth on $\overline\Omega$. Since $r<2$ and
+\begin{equation}\label{eq:psi}
+\partial_j\db_k\psi=c\,\delta_{jk}+\bigl(1-\tfrac r2\bigr)\frac{\eps\,\partial_jK_0\,\overline{\partial_kK_0}}{(|K_0|^2+\eps)^2},
+\end{equation}
+the matrix $(\partial_j\db_k\psi)$ is at least $c\cdot\mathrm{Id}$. Scalar products $\ip\cdot\cdot$ and norms $\|\cdot\|$ are those of $L^2(\Omega,e^{-\psi})$, also for $(0,1)$-forms $\beta=\sum_j\beta_jd\bar\zeta_j$, with $|\beta|^2=\sum_j|\beta_j|^2$ and $|\db\beta|^2=\sum_{j<k}|\db_j\beta_k-\db_k\beta_j|^2$. Let $\db^*$ be the adjoint of the maximal closed operator $\db$ from functions to $(0,1)$-forms.
+
+Let $u$ be the component of $-\frac12\dot\varphi K_0$ that is orthogonal to the holomorphic functions in $L^2(\Omega,e^{-\psi})$. Then $\db u=\alpha$ with $\alpha_j=v_jK_0$, see \eqref{eq:v}.
+
+\emph{Step 1: duality.} We claim that
+\begin{equation}\label{eq:duality}
+\|u\|^2\le\sup_\beta\bigl\{2\re\ip\alpha\beta-\|\db\beta\|^2-\|\db^*\beta\|^2\bigr\},
+\end{equation}
+where $\beta$ runs through the forms in $\Dom\db^*$ with coefficients in $C^2(\overline\Omega)$. Since $u$ is orthogonal to the kernel of $\db$, it is a limit of functions $\db^*\beta^{(k)}$. The component of $\beta^{(k)}$ orthogonal to the closed forms is in the kernel of $\db^*$, because $\db$ of a function is a closed form; we remove it and have $\db\beta^{(k)}=0$. Now $2\re\ip\alpha{\beta^{(k)}}-\|\db^*\beta^{(k)}\|^2=2\re\ip u{\db^*\beta^{(k)}}-\|\db^*\beta^{(k)}\|^2\to\|u\|^2$. Finally, forms in $\Dom\db\cap\Dom\db^*$ can be approximated in the graph norm by forms in $\Dom\db^*$ with coefficients in $C^2(\overline\Omega)$; this is H\"ormander's density lemma \cite{Hor65}, see \cite[Lemma~4.3.2]{CS01}. Its proof is local, so it applies in case T, too.
+
+\emph{Step 2: the Bochner formula with the gradient term.} The metric of $X$ is flat, and the Levi form of the boundary of $\Omega$ is positive. Hence for all $\beta$ in \eqref{eq:duality}
+\begin{equation}\label{eq:mkh}
+\|\db\beta\|^2+\|\db^*\beta\|^2\ \ge\ \sum_{j,k}\|\db_k\beta_j\|^2+\sum_{j,k}\int_\Omega(\partial_j\db_k\psi)\beta_j\overline{\beta_k}\,e^{-\psi}\ \ge\ \sum_j\|\db_j\beta_j\|^2+c\sum_j\|\beta_j\|^2 .
+\end{equation}
+This is the formula of Morrey, Kohn and H\"ormander, see \cite[Proposition~4.3.1]{CS01}; the difference of the first two expressions is an integral of the Levi form over the boundary. (For $n=1$ the forms $\beta$ vanish on the boundary, and the formula is an integration by parts.) The usual estimate drops all derivatives of $\beta$. We keep those with $k=j$, and by \eqref{eq:duality}
+\begin{equation}\label{eq:split}
+\|u\|^2\le\sum_{j=1}^n\sup_b\bigl\{2\re\ip{\alpha_j}b-\|\db_jb\|^2-c\|b\|^2\bigr\},
+\end{equation}
+where $b$ runs through $C^2(\overline\Omega)$.
+
+\emph{Step 3: one test function.} Let $\chi$ be a smooth function on $X$ with $0\le\chi\le1$, $\chi=1$ on $\Omega_{R-1}$, $\chi=0$ outside $\Omega_{R-1/2}$ and $|\nabla\chi|\le3$. Let $h=\chi K_0$. It has compact support in $\Omega$. Let $T_j^*h=-\partial_jh+(\partial_j\psi)h$, so $\ip{\db_jb}h=\ip b{T_j^*h}$ for $b\in C^2(\overline\Omega)$. We claim that for all these $b$
+\begin{equation}\label{eq:onetest}
+2\re\ip{\alpha_j}b-\|\db_jb\|^2-c\|b\|^2\ \le\ \frac1c\|\alpha_j\|^2-\frac{\kappa^2\ip{K_0}h^2}{c\,(c\|h\|^2+\|T_j^*h\|^2)} .
+\end{equation}
+Write $b=\frac1c\alpha_j+b'$. By \eqref{eq:v}, $\db_j\alpha_j=\kappa K_0$. So the left side is equal to
+\[
+\frac1c\|\alpha_j\|^2-\Bigl(c\|b'\|^2+\bigl\|\tfrac\kappa cK_0+\db_jb'\bigr\|^2\Bigr).
+\]
+Moreover $\frac\kappa c\ip{K_0}h=\ip{\frac\kappa cK_0+\db_jb'}h-\ip{b'}{T_j^*h}$, and by the Cauchy--Schwarz inequality
+\[
+\frac{\kappa^2}{c^2}\ip{K_0}h^2\le\Bigl(\bigl\|\tfrac\kappa cK_0+\db_jb'\bigr\|^2+c\|b'\|^2\Bigr)\Bigl(\|h\|^2+\tfrac1c\|T_j^*h\|^2\Bigr).
+\]
+This proves \eqref{eq:onetest}.
+
+\emph{Step 4: the norm of $T_j^*h$, and the zeros of $K_0$.} For functions with compact support in $\Omega$ the commutator of $\db_j$ and $T_j^*$ is multiplication by $\partial_j\db_j\psi$. Hence, by \eqref{eq:psi},
+\begin{equation}\label{eq:Tstar}
+\|T_j^*h\|^2=\|\db_jh\|^2+\int_\Omega(\partial_j\db_j\psi)|h|^2e^{-\psi}=\|(\db_j\chi)K_0\|^2+c\|h\|^2+\delta_j(\eps),
+\end{equation}
+\[
+\delta_j(\eps)=\bigl(1-\tfrac r2\bigr)\int_\Omega\chi^2\,\frac{\eps\,|\partial_jK_0|^2|K_0|^2}{(|K_0|^2+\eps)^{3-\frac r2}}\,w .
+\]
+We show that $\delta_j(\eps)\to0$ for $\eps\to0$. The integrand tends to $0$ at every point with $K_0\ne0$, and it is at most $|\partial_jK_0|^2|K_0|^{r-2}w$. This function is integrable on the support of $\chi$. To see this let $\chi_1\ge0$ be a smooth function with compact support in $\Omega_R$ and $\chi_1=1$ on the support of $\chi$. By \eqref{eq:levi}, which holds for every holomorphic $K$,
+\[
+\frac{r^2}4\int\chi_1(|K_0|^2+\eps)^{\frac r2-1}|\partial_jK_0|^2\le\int\chi_1\,\partial_j\db_j(|K_0|^2+\eps)^{r/2}=\int(\partial_j\db_j\chi_1)(|K_0|^2+\eps)^{r/2},
+\]
+the right side is bounded for $\eps\le1$, and we can apply Fatou's lemma. So the weight $|K_0|^{r-2}$, which is singular at the zeros of $K_0$, causes no loss.
+
+\emph{Step 5: the bound for $u$.} Let $a=\int\chi|K_0|^rw$, so $1-m_0\le a\le1$. For $\eps\to0$ we have $\ip{K_0}h\to a$ and $\limsup\|h\|^2\le a$. Moreover $|\db_j\chi|\le3$ and $\db_j\chi=0$ on $\Omega_{R-1}$, so $\|(\db_j\chi)K_0\|^2\le9m_0$. By \eqref{eq:Tstar} the last term in \eqref{eq:onetest} is, up to $o(1)$ for $\eps\to0$, at least
+\[
+\frac{\kappa^2a^2}{c\,(2ca+9m_0)}\ \ge\ \frac{\kappa^2}{c}\Bigl(\frac a{2c}-\frac{9m_0}{4c^2}\Bigr)\ \ge\ \frac{\kappa^2}{2c^2}-C_1m_0 .
+\]
+Here $C_1$ depends only on $I$. Since $\|\alpha_j\|^2\le\int_{\Omega_R}|v_j|^2|K_0|^rw$, we get from \eqref{eq:split}, \eqref{eq:onetest}, Lemma~\ref{lem:identity} and $\int_{\Omega_R}|K_0|^rw=1$
+\begin{equation}\label{eq:ubound}
+\|u\|^2\le\int_{\Omega_R}\Bigl(\frac1c\sum_j|v_j|^2-\frac{n\kappa^2}{2c^2}\Bigr)|K_0|^rw+nC_1m_0+o(1)=\frac14\int_{\Omega_R}\ddot\varphi\,|K_0|^rw+nC_1m_0+o(1).
+\end{equation}
+
+\emph{Step 6: limits.} Choose $R'_k\uparrow R$ and then $\eps_k\downarrow0$ so that the error $o(1)$ in \eqref{eq:ubound} tends to $0$ for the corresponding functions $u_k$ on $\Omega_{R'_k}$. On compact subsets of $\Omega_R$ the weights $(|K_0|^2+\eps_k)^{\frac r2-1}w$ are bounded from below by positive constants. So a subsequence of $(u_k)$ converges weakly in $L^2_{\mathrm{loc}}(\Omega_R)$ to a function $u_0$, and $\db u_0=\db(-\frac12\dot\varphi K_0)$. Let $S\subset\Omega_R$ be compact and $\eps>0$. For $\eps_k\le\eps$ we have $(|K_0|^2+\eps)^{\frac r2-1}\le(|K_0|^2+\eps_k)^{\frac r2-1}$. Weak lower semicontinuity gives
+\[
+\int_S|u_0|^2(|K_0|^2+\eps)^{\frac r2-1}w\le\liminf_{k\to\infty}\int_{\Omega_{R'_k}}|u_k|^2(|K_0|^2+\eps_k)^{\frac r2-1}w\le\frac14\int_{\Omega_R}\ddot\varphi\,|K_0|^rw+nC_1m_0 .
+\]
+Let $\eps\to0$ and then $S\uparrow\Omega_R$. We obtain $\int_{\Omega_R}|u_0|^2|K_0|^{r-2}w\le\frac14\int_{\Omega_R}\ddot\varphi\,|K_0|^rw+nC_1m_0$. The function $u_0+\frac12\dot\varphi K_0$ is holomorphic in the sense of distributions, hence equal almost everywhere to a function in $\cO(\Omega_R)$, which we call $\frac r2H$. Then $\frac r2H-\frac12\dot\varphi K_0=u_0$, and \eqref{eq:key} is proved.
+\end{proof}
+
+\begin{remark}\label{rem:usual}
+If one drops all terms $\|\db_j\beta_j\|^2$ in \eqref{eq:mkh}, one gets \eqref{eq:key} with the additional term $\frac{n\kappa^2}{2c^2}$ on the right side. In case T this is $\frac n{8\tau^2}$. The gain in Step~3 is exact, because the function $K_0$, formally, is an eigenfunction of $\db_jT_j^*$ on the whole space: for $\eps=0$ the singular terms cancel in $T_j^*K_0=-\frac r2\partial_jK_0+(\partial_j\varphi)K_0$, and $\db_jT_j^*K_0=cK_0$.
+\end{remark}
+
+\section{Convexity}\label{sec:conv}
+In this section we prove Theorem~\ref{thm:both}. Let $f\not\equiv0$ be a polynomial and $I\subset(0,\infty)$ a compact interval.
+
+\subsection{Extremal functions on \texorpdfstring{$\Omega_R$}{bounded domains}}
+In case T let $\ell_R=\ell$. In case G let $\ell_R(K)=\int_{|x|\le R/2}fK\,d\gamma$. Put
+\[
+\cN^*_{\tau,R}(f)=\sup\{|\ell_R(K)|:\ K\in\cO(\Omega_R),\ \cN_{\tau,R}(K)\le1\}.
+\]
+As in \eqref{eq:growth}, for $K\in\cO(\Omega_R)$, $\tau\in I$ and real $x$ with $|x|\le\frac R2$ in case G
+\begin{equation}\label{eq:major}
+|K(x)|\le C\,\cN_{\tau,R}(K)\,e^{(|x|+1)^2/2rA}.
+\end{equation}
+Here $C$ does not depend on $R$. Since $rA\ge r>1$, the functions $|fK|e^{-|x|^2/2}$ with $\cN_{\tau,R}(K)\le1$ have a common integrable majorant for all $R\ge2$ and $\tau\in I$. The functions $K$ with $\cN_{\tau,R}(K)\le1$ are bounded uniformly on compact subsets of $\Omega_R$. So by Montel's theorem and Fatou's lemma the supremum is attained. It is positive for all $R\ge2$ and $\tau\in I$: the function $K(\zeta)=\overline{f(\bar\zeta)}$ is holomorphic and equal to $\overline f$ on $M$, so $\ell_R(K)>0$.
+
+For $\tau\in I$ let $m_R(\tau)=\int_{\Omega_R\setminus\Omega_{R-1}}|K|^rw_\tau$, where $K$ is an extremal function with $\cN_{\tau,R}(K)=1$. (Since $r>1$, it is unique up to a constant factor of modulus $1$.)
+
+\begin{lemma}\label{lem:limit}
+Let $\tau_j\to\tau$ in $I$ and $R_j\to\infty$. Then
+\begin{equation}\label{eq:limit}
+\cN^*_{\tau_j,R_j}(f)\to\cN^*_\tau(f)>0 .
+\end{equation}
+Moreover $\sup_{\tau\in I}m_R(\tau)\to0$ for $R\to\infty$.
+\end{lemma}
+\begin{proof}
+For $K(\zeta)=\overline{f(\bar\zeta)}$ we have $\ell(K)=\int_M|f|^2d\mu>0$, so $\cN_\tau^*(f)>0$. First we show
+\begin{equation}\label{eq:liminf}
+\liminf_{j\to\infty}\cN^*_{\tau_j,R_j}(f)\ge\cN^*_\tau(f).
+\end{equation}
+Let $K\in\cO(X)$ with $\cN_\tau(K)\le1$. In case G let $K_s(\zeta)=K(s\zeta)$ for $0<s<1$. Then $\cN_\tau(K_s)^r=s^{-2n}\int|K(\zeta)|^rw_\tau(\zeta/s)\le s^{-2n}$. By \eqref{eq:growth} $|K_s|^r$ is at most $C\exp\bigl(\frac{(s|y|+1)^2}{2A}+\frac{(s|\eta|+1)^2}{2B}\bigr)$, with $A,B$ taken at $\tau$. So for $\tau'$ close to $\tau$ the functions $|K_s|^rw_{\tau'}$ have a common integrable majorant, and $\cN_{\tau_j}(K_s)\to\cN_\tau(K_s)$. Hence
+\[
+\liminf_{j\to\infty}\cN^*_{\tau_j,R_j}(f)\ge\lim_{j\to\infty}\frac{|\ell_{R_j}(K_s)|}{\cN_{\tau_j}(K_s)}=\frac{|\ell(K_s)|}{\cN_\tau(K_s)}\ge s^{2n/r}|\ell(K_s)| .
+\]
+For $s\to1$ the right side tends to $|\ell(K)|$. This proves \eqref{eq:liminf} in case G. In case T let $K_s$, $s=1,2,\dots$, be the Fej\'er means of $K$ in the variable $y$. They are polynomials, $\cN_\tau(K_s)\le\cN_\tau(K)\le1$ by Minkowski's inequality, $\cN_{\tau_j}(K_s)\to\cN_\tau(K_s)$ for $j\to\infty$, and $\ell(K_s)\to\ell(K)$ for $s\to\infty$.
+
+Now let $K_j$ be extremal for $\cN^*_{\tau_j,R_j}(f)$, $\cN_{\tau_j,R_j}(K_j)=1$, and suppose that $m_{R_j}(\tau_j)\ge\delta$ for all $j$, where $\delta\ge0$. A subsequence converges uniformly on compact sets to a function $K\in\cO(X)$. For fixed $S$ we have $\int_{\Omega_S}|K_j|^rw_{\tau_j}\le1-\delta$ as soon as $R_j-1\ge S$. So $\cN_\tau(K)^r\le1-\delta$. We have $\ell_{R_j}(K_j)\to\ell(K)$ along the subsequence; in case G this follows from the common majorant given by \eqref{eq:major}. With \eqref{eq:liminf},
+\[
+\cN_\tau^*(f)\le\lim|\ell_{R_j}(K_j)|=|\ell(K)|\le\cN_\tau(K)\,\cN_\tau^*(f)\le(1-\delta)^{1/r}\cN_\tau^*(f).
+\]
+So $\delta=0$, which proves the second claim, and with $\delta=0$ we see that $\cN^*_{\tau_j,R_j}(f)=|\ell_{R_j}(K_j)|\to\cN_\tau^*(f)$ along a subsequence of any given subsequence. This is \eqref{eq:limit}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:both}}
+Let $R\ge2$ and $F_R(\tau)=\log\cN_{\tau,R}^*(f)$. On $\Omega_R$ we have $w_{\tau'}/w_\tau=1+O_R(|\tau-\tau'|)$, uniformly for $\tau,\tau'\in I$. So $F_R$ is continuous on $I$. By Lemma~\ref{lem:limit} $F_R(\tau)\to F(\tau)=\log\cN_\tau^*(f)$ for every $\tau\in I$, and $m_R^*=\sup_{\tau\in I}m_R(\tau)\to0$.
+
+Let $\tau_0$ be an interior point of $I$, let $K_0$ be extremal at $\tau_0$ with $\cN_{\tau_0,R}(K_0)=1$, and let $H$ be the function from Lemma~\ref{lem:key}. Then $\int_{\Omega_R}|H|^2|K_0|^{r-2}w<\infty$, because $\dot\varphi$ is bounded on $\Omega_R$. For small $z\in\C$ we have $\ell_R(K_0+zH)=\ell_R(K_0)+z\ell_R(H)\ne0$, and by the definition of the dual norm
+\[
+F_R(\tau_0+\re z)\ \ge\ \log|\ell_R(K_0+zH)|-\frac1r\log\Phi(z)
+\]
+with $\Phi$ as in Lemma~\ref{lem:variation}. The first term on the right side is a harmonic function of $z$, and its value at $z=0$ is $F_R(\tau_0)$. We take the mean over $|z|=\rho$. By Jensen's inequality, Lemma~\ref{lem:variation} and Lemma~\ref{lem:key}
+\[
+\frac1{2\pi}\int_0^{2\pi}\log\Phi(\rho e^{i\vartheta})d\vartheta\le\log\Bigl(\frac1{2\pi}\int_0^{2\pi}\Phi(\rho e^{i\vartheta})d\vartheta\Bigr)\le C\,m_R^*\,\rho^2+o(\rho^2),
+\]
+where $C$ is the constant of Lemma~\ref{lem:key}. Therefore
+\begin{equation}\label{eq:mean}
+\frac1{2\pi}\int_0^{2\pi}F_R(\tau_0+\rho\cos\vartheta)\,d\vartheta\ \ge\ F_R(\tau_0)-\frac Cr\,m_R^*\,\rho^2-o(\rho^2)\qquad(\rho\to0).
+\end{equation}
+
+Let $b_R=\frac{2C}rm_R^*+\frac1R$ and $G_R(\tau)=F_R(\tau)+b_R\tau^2$. The mean of $(\tau_0+\rho\cos\vartheta)^2$ is $\tau_0^2+\frac12\rho^2$. So by \eqref{eq:mean}
+\begin{equation}\label{eq:strict}
+\frac1{2\pi}\int_0^{2\pi}G_R(\tau_0+\rho\cos\vartheta)\,d\vartheta\ \ge\ G_R(\tau_0)+\frac{\rho^2}{2R}-o(\rho^2)
+\end{equation}
+at every interior point $\tau_0$ of $I$. A continuous function with this property is convex on $I$. Otherwise there would be an interval $[a,b]\subset I$ and an affine function $g_0$ such that $G_R-g_0$ is $0$ at $a$ and $b$ and has a positive maximum at some $\tau_0\in(a,b)$. The mean of $g_0(\tau_0+\rho\cos\vartheta)$ is $g_0(\tau_0)$, so for small $\rho$ the mean of $G_R(\tau_0+\rho\cos\vartheta)$ would be at most $G_R(\tau_0)$, against \eqref{eq:strict}.
+
+Since $b_R\to0$, the function $F$ is the pointwise limit of the convex functions $G_R$ on $I$. So $F$ is convex on $I$, and $I$ was arbitrary. \qed
+
+\section{The constants are best possible}\label{sec:sharp}
+For $p=2$ the claims are trivial, because $e^{-tN}H_d=e^{-dt}H_d$, and similarly in flat space. So let $p>2$. In Gauss space we use explicit functions without low degrees, on which the semigroup acts exactly. In flat space we use duality, as in \eqref{eq:dist}, and we show that a Gaussian function is far from the functions of low frequency in $L^q$, $q=p'\in(1,2)$.
+
+\subsection{Gauss space, \texorpdfstring{$n=1$}{n = 1}}
+We use explicit functions. For $0<a<r=p'$ let $g_a(x)=(2\pi a)^{-1/2}e^{-x^2/2a}$ and
+\begin{equation}\label{eq:fad}
+f_{a,d}(x)=\frac{g_a^{(d)}(x)}{g_1(x)}=(-1)^da^{-(d+1)/2}H_d\Bigl(\frac x{\sqrt a}\Bigr)e^{(1-\frac1a)\frac{x^2}2}.
+\end{equation}
+Since $a<r$, this function is in $L^p(\gamma)$. Integration by parts gives $\int f_{a,d}H_k\,d\gamma=(-1)^d\int g_aH_k^{(d)}dx=0$ for $k<d$. So $f_{a,d}$ has no Hermite components of degree less than $d$. If $X$ and $U$ are independent normal variables with variances $a$ and $1$, then $e^{-t}X+\sqrt{1-e^{-2t}}\,U$ has the variance $a_t=1-(1-a)e^{-2t}$. As $(e^{-tN}\psi)'=e^{-t}e^{-tN}\psi'$ and $e^{-tN}$ is symmetric, integration against test functions $\psi$ gives
+\begin{equation}\label{eq:exact}
+e^{-tN}f_{a,d}=e^{-dt}f_{a_t,d}\qquad(t\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:fad}
+\textup{(i)} $\|f_{a,d}\|_p\ge\bigl(\frac d{e(r-a)}\bigr)^{d/2}$ for $0<a<r$. \textup{(ii)} $\limsup_{d\to\infty}\bigl(\frac ed\bigr)^{1/2}\|f_{a,d}\|_p^{1/d}\le(r-a)^{-1/2}$ for $\frac r2<a<r$.
+\end{lemma}
+\begin{proof}
+(i) For $s>0$ we have $\int f_{a,d}(x)e^{sx}d\gamma=\int g_a^{(d)}(x)e^{sx}dx=(-s)^de^{as^2/2}$, and $e^{sx}$ has the norm $e^{rs^2/2}$ in $L^r(\gamma)$. So $\|f_{a,d}\|_p\ge s^de^{-(r-a)s^2/2}$. Take $s^2=\frac d{r-a}$.
+
+(ii) Let $\kappa=1-\frac ar\in(0,\frac12)$ and $x=\sqrt a\,u$. Then $\|f_{a,d}\|_p^p=C_{a,p}\,a^{-pd/2}\int|H_d(u)|^pe^{-p\kappa u^2/2}du$. Let $0<\kappa'<\kappa$. By Cauchy's formula for $e^{su-s^2/2}=\sum_dH_d(u)s^d/d!$ on the circle $|s|=\rho$, with $c=\re s/\rho$,
+\[
+|H_d(u)|e^{-\kappa'u^2/2}\le\frac{d!}{\rho^d}\max_{|c|\le1}\exp\Bigl(\rho uc-\frac{\kappa'u^2}2-\rho^2c^2+\frac{\rho^2}2\Bigr)\le\frac{d!}{\rho^d}\exp\Bigl(\rho^2\,\frac{1-\kappa'}{2\kappa'}\Bigr).
+\]
+Here we took the maximum over $u$, and then over $c$, where $\frac1{2\kappa'}>1$ was used. With $\rho^2=\frac{d\kappa'}{1-\kappa'}$ the right side is $d!\bigl(\frac{e(1-\kappa')}{d\kappa'}\bigr)^{d/2}$. The factor $e^{-p(\kappa-\kappa')u^2/2}$ is integrable. Since $(d!)^{1/d}\sim\frac de$, the $\limsup$ is at most $\bigl(\frac{1-\kappa'}{a\kappa'}\bigr)^{1/2}$. For $\kappa'\to\kappa$ this tends to $(r-a)^{-1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:gauss}(c)}]
+Let $\lambda$ be as in the theorem. By density, see Section~\ref{ss:other}, the bound holds for all real $f\in L^p(\gamma)$ without Hermite components of degree less than $d$. Let $\frac r2<a<1$. By \eqref{eq:exact}, $e^{-dt}\|f_{a_t,d}\|_p\le e^{-\lambda dt}\|f_{a,d}\|_p$ for all $d$. Take $d$-th roots and let $d\to\infty$. Lemma~\ref{lem:fad} gives $e^{-t}(r-a_t)^{-1/2}\le e^{-\lambda t}(r-a)^{-1/2}$, that is, $(r-a)e^{2(\lambda-1)t}\le r-1+(1-a)e^{-2t}$. Let $a\to\frac r2$. Both sides are then equal at $t=0$, so their derivatives at $t=0$ satisfy $r(\lambda-1)\le-(2-r)$. Hence $\lambda\le\frac{2(r-1)}r=\frac2p$.
+\end{proof}
+So the functions \eqref{eq:fad} with $a$ slightly larger than $\frac r2$ and large $d$ are almost extremal for small $t$.
+
+\subsection{Flat space}
+\begin{lemma}\label{lem:inside}
+Let $0<\delta<1$. There are numbers $\eps_n$, $\eps_n\to0$ for $n\to\infty$, such that for all radial functions $G\in L^q(\R^n)$ with spectrum in the ball $|\xi|\le1$
+\[
+\int_{|x|<(1-\delta)(n-1)/q}|G|^q\,dx\ \le\ \eps_n\int_{\R^n}|G|^q\,dx .
+\]
+\end{lemma}
+\begin{proof}
+Let $n\ge5$ and $\nu=\frac{n-1}q$, so $\nu\ge2$. The function $G$ is bounded and extends to an entire function with $|G(x+iy)|\le\|G\|_\infty e^{|y|}$. So $G(x)=g(|x|)$ with an even entire function $g$ of one variable and $|g(z)|\le\|G\|_\infty e^{|\im z|}$. We may assume $\int_0^\infty|g(x)|^qx^{n-1}dx=1$.
+
+\emph{Step 1: $|g(x)|^qx^{n-1}\le C$ for $x\ge\nu$,} with $C$ independent of $n$. In the upper half plane let $F(z)=g(z)z^\nu e^{iz}$. We have $\int_\R|F(x)|^qdx=2$ and $\log|F(z)|\le\nu\log|z|+O(1)$ for $|z|\to\infty$. So by the Phragm\'en--Lindel\"of principle for $\log|F|$ and by Jensen's inequality $|F|^q$ is at most the Poisson integral of its boundary values. So $\int_\R|g(x+iy)|^q|x+iy|^{n-1}dx\le2e^{qy}$ for $y>0$, and the same holds for $y<0$ with $|y|$ in the exponent, because $g$ is even. Since $|g|^q$ is subharmonic, its mean over the disc of radius $1$ around $x\ge2$ gives $|g(x)|^q\le C(x-1)^{-(n-1)}$. For $x\ge\nu\ge\frac{n-1}2$ we have $(1-\frac1x)^{-(n-1)}\le e^{2(n-1)/x}\le e^4$.
+
+\emph{Step 2: a harmonic majorant.} Let $E=\{x\in\R:|x|\ge\nu\}$ and
+\[
+V(z)=\re\Bigl\{\sqrt{\nu^2-z^2}-\nu\log\bigl(\nu+\sqrt{\nu^2-z^2}\bigr)\Bigr\}\qquad(z\in\C\setminus E),
+\]
+where the root has positive real part. $V$ is harmonic in $\C\setminus E$ and continuous on $\C$. On $E$ the root is imaginary and $|\nu+\sqrt{\nu^2-x^2}|=|x|$, so $V(x)=-\nu\log|x|$. For $|z|\to\infty$ we have $V(z)=|\im z|-\nu\log|z|+O(1)$. Hence $U=\log|g|-V$ is subharmonic in $\C\setminus E$. By Step~1 it is at most a constant $C$ on $E$, and it is at most $\nu\log|z|+O(1)$ at infinity. The Phragm\'en--Lindel\"of principle in the upper and in the lower half plane shows that $U$ is bounded above. So $U\le C$ in $\C\setminus E$ by the maximum principle.
+
+For $0<x<\nu$ the function $W(x)=V(x)+\nu\log x$ satisfies $W(\nu)=0$ and $W'(x)=\frac{\sqrt{\nu^2-x^2}}x$. Therefore
+\[
+|g(x)|^qx^{n-1}\le C\,e^{qW(x)}=C\exp\Bigl(-(n-1)\int_{x/\nu}^1\frac{\sqrt{1-s^2}}s\,ds\Bigr)\qquad(0<x<\nu).
+\]
+For $x\le(1-\delta)\nu$ this is at most $Ce^{-c_\delta n}$. Integrate over $0<x<(1-\delta)\nu$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:flat}(c)}]
+If (a) holds for all $n$ and $d$ with $\lambda d$ in place of $\frac d{p-1}$, then so does (b), by the argument in Section~\ref{sec:bounds}. So let $\lambda$ be as in the theorem for (b). Let $\cP^q$ be the space of all $G\in L^q(\R^n)$ with spectrum in the ball $|\xi|\le1$. By duality, as in \eqref{eq:dist}, and with $d=1$,
+\begin{equation}\label{eq:lamflat}
+\dist_q(e^{t\Delta}g,\cP^q)\le e^{-\lambda t}\|g\|_q\qquad(g\in L^q(\R^n),\ t\ge0,\ n\ge1).
+\end{equation}
+Let $G_s(x)=e^{-|x|^2/4s}$. Then $e^{t\Delta}G_s=(\frac s{s+t})^{n/2}G_{s+t}$ and $\|G_s\|_q^q=(4\pi s/q)^{n/2}$. Since $1-\frac1q=\frac1p$,
+\begin{equation}\label{eq:gauss-decay}
+\|e^{t\Delta}G_s\|_q=\Bigl(\frac s{s+t}\Bigr)^{n/2p}\|G_s\|_q .
+\end{equation}
+
+Let $0<\delta<1$, and let $s'=s'(n)$ be the number with $\frac{2s'n}q=(1-\delta)^4\frac{(n-1)^2}{q^2}$. So $\frac{s'}n\to\frac{(1-\delta)^4}{2q}$ for $n\to\infty$. The measure $|G_{s'}|^qdx$, divided by its mass, is the normal distribution on $\R^n$ with variance $\frac{2s'}q$ in each coordinate. By the law of large numbers $|x|$ is close to $(1-\delta)^2\frac{n-1}q$ with probability tending to $1$. Therefore $\|G_{s'}\|_{L^q(S)}=(1-o(1))\|G_{s'}\|_q$, where $S=\{|x|<(1-\delta)\frac{n-1}q\}$. The distance of the radial function $G_{s'}$ to $\cP^q$ is the same as its distance to the radial functions in $\cP^q$, because the mean over all rotations maps $\cP^q$ to its radial elements and does not increase distances. Let $P\in\cP^q$ be radial. By Lemma~\ref{lem:inside} $\|P\|_{L^q(S)}\le o(1)\|P\|_q\le o(1)\bigl(\|G_{s'}-P\|_q+\|G_{s'}\|_q\bigr)$, and therefore
+\[
+\|G_{s'}-P\|_q\ge\|G_{s'}\|_{L^q(S)}-\|P\|_{L^q(S)}\ge(1-o(1))\|G_{s'}\|_q-o(1)\|G_{s'}-P\|_q .
+\]
+So $\dist_q(G_{s'},\cP^q)\ge\frac12\|G_{s'}\|_q$ for large $n$.
+
+Fix $t>0$ and put $s=s'-t$, for large $n$. Then \eqref{eq:lamflat} and \eqref{eq:gauss-decay} give $\frac12(\frac s{s'})^{n/2p}\le e^{-\lambda t}$, that is,
+\[
+\lambda t\le\frac n{2p}\log\frac{s'}{s'-t}+\log2\ \longrightarrow\ \frac{q\,t}{p\,(1-\delta)^4}+\log2\qquad(n\to\infty).
+\]
+Divide by $t$, let $t\to\infty$ and then $\delta\to0$. We get $\lambda\le\frac qp=\frac1{p-1}$.
+\end{proof}
+
+\section{Two remarks}\label{sec:remarks}
+\begin{remark}\label{rem:transfer}
+\emph{From the torus to Gauss space.} Let $f=\sum_\alpha c_\alpha\prod_jH_{\alpha_j}(x_j)$ be a $d$-tail on $\R^n$. On $\T^{nM}$ with coordinates $\theta_{jl}$, $1\le j\le n$, $1\le l\le M$, let $\xi_{jl}=\sqrt2\cos\theta_{jl}$. Replace $H_k(x_j)$ by $M^{-k/2}k!\sum_{l_1<\dots<l_k}\xi_{jl_1}\cdots\xi_{jl_k}$. This gives a trigonometric polynomial $f_M$. All its frequencies satisfy $|m|^2=|\alpha|\ge d$ for some $\alpha$ with $c_\alpha\ne0$, and $e^{t\Delta}$ acts on $f_M$ as $e^{-tN}$ acts on $f$. By the central limit theorem, Newton's identities and uniform bounds for all moments, $\|f_M\|_p\to\|f\|_p$ for $M\to\infty$, see \cite{EI23,HI26}. So Theorem~\ref{thm:flat}(a) implies \eqref{eq:HS} in Gauss space with $c_p=\frac1{p-1}$. The best constant can also be obtained from the torus, if one applies the central limit theorem to the convexity theorem and not to the final inequality. If $\theta$ is uniformly distributed on $\T$ and $\eta$ is an independent normal variable with variance $\tau$, then the real and the imaginary part of $\sqrt2\cos(\theta+i\eta)$ are uncorrelated, with the variances $A$ and $B$ from \eqref{eq:AB}. One can show that the dual norms $\cN_\tau^*(f_M)$ on $\T^{nM}$ converge to the dual norm $\cN^*_\tau(f)$ in Gauss space for every $\tau>0$. The main step is that weak limits of the extremal functions, as functions of the normalized sums, are again entire functions. So Theorem~\ref{thm:conv} follows from its analogue on the torus. We do not need this and omit the details. In the limit the dual norm decays faster: a single wave $e^{im\cdot\zeta}$ has the norm $e^{\frac r2|m|^2\tau}$, while $\cN_\tau(H_\alpha)$ grows like $e^{|\alpha|\tau}$.
+
+In the other direction, the second transfer in \cite{HI26} leads from a torus to Gauss space, by functions of the form $F(\rho x)$ with a trigonometric polynomial $F$ and $\rho\to\infty$. For $p>2$ it turns the condition $|m|^2\ge d$ into the Gaussian level $b\rho^2d$, where $b$ can be chosen arbitrarily close to $\frac r2$. In this way Theorem~\ref{thm:gauss}(a) gives again Theorem~\ref{thm:flat}(a), with the constant $\frac2p\cdot\frac r2=\frac1{p-1}$. So the two best constants fit together. We omit the details here, too.
+\end{remark}
+
+\begin{remark}\label{rem:below2}
+\emph{Exponents below $2$.} Let $1<p<2$, so $r=p'>2$. Lemmas~\ref{lem:upper} and~\ref{lem:decay} hold without change, and Lemma~\ref{lem:lower} holds with $e^{-\frac r2\tau N}$ in place of $e^{-\frac p2\tau N}$, by the same computation. But in Lemma~\ref{lem:key} the function $(1-\frac r2)\log(|K_0|^2+\eps)$ is no longer plurisubharmonic, and this cannot be repaired. Indeed, if Theorem~\ref{thm:conv} were true in all dimensions for some $r>2$, then we would get \eqref{eq:HS} in Gauss space for $p=r'$ with $c_p=\frac2r$, as in Section~\ref{ss:scalar}, and this is false by \cite{HI26}. So for every $r>2$ Theorem~\ref{thm:conv} is false in some dimension. For $1<p<2$ what remains true is the dual statement in Corollary~\ref{cor:dual}. For $p=r=2$ the formulas hold with equality, and $\cN_\tau^*(f)=\|e^{-\tau N}f\|_2$ in both cases.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{CCLZ26}
+
+\bibitem[AIM]{AIM} AimPL: \emph{Analysis on the hypercube with applications to quantum computing}, problem list of a workshop of the American Institute of Mathematics, Section~2, available at \url{http://aimpl.org/hypercubequantum}, read on 30~December 2026.
+
+\bibitem[Ber09]{Ber09} B.~Berndtsson, \emph{Curvature of vector bundles associated to holomorphic fibrations}, Ann.\ of Math.\ (2) \textbf{169} (2009), no.~2, 531--560.
+
+\bibitem[BP08]{BP08} B.~Berndtsson, M.~P\u aun, \emph{Bergman kernels and the pseudoeffectivity of relative canonical bundles}, Duke Math.\ J.\ \textbf{145} (2008), no.~2, 341--378; arXiv:math/0703344.
+
+\bibitem[CCLZ26]{CCLZ26} F.~Chen, S.~Chewi, J.~Lu, M.~S.~Zhang, \emph{Sharp Gaussian divergence and Bernstein--Markov inequalities}, preprint, 26~September 2026, arXiv:2609.32851.
+
+\bibitem[CGR10]{CGR10} P.~Cattiaux, A.~Guillin, C.~Roberto, \emph{Poincar\'e inequality and the $L^p$ convergence of semi-groups}, Electron.\ Commun.\ Probab.\ \textbf{15} (2010), 270--280; arXiv:1003.0784 (numbers of the arXiv version).
+
+\bibitem[CS01]{CS01} S.-C.~Chen, M.-C.~Shaw, \emph{Partial differential equations in several complex variables}, AMS/IP Studies in Advanced Mathematics \textbf{19}, Amer.\ Math.\ Soc., Providence, RI; International Press, Boston, MA, 2001.
+
+\bibitem[Cort26]{Cort26} B.~Cortooms, \emph{Almost linear heat smoothing on the Hamming cube for exponents at least two}, unrefereed preprint, version~2, 17~December 2026, \url{https://hexagonmath.org/2612.03357v2}.
+
+\bibitem[Dan01]{Dan01} R.~Danchin, \emph{Local theory in critical spaces for compressible viscous and heat-conductive gases}, Comm.\ Partial Differential Equations \textbf{26} (2001), no.~7--8, 1183--1233.
+
+\bibitem[EI20]{EI20} A.~Eskenazis, P.~Ivanisvili, \emph{Polynomial inequalities on the Hamming cube}, Probab.\ Theory Related Fields \textbf{178} (2020), no.~1--2, 235--287; arXiv:1902.02406 (numbers of the arXiv version).
+
+\bibitem[EI23]{EI23} A.~Eskenazis, P.~Ivanisvili, \emph{Sharp growth of the Ornstein--Uhlenbeck operator on Gaussian tail spaces}, Israel J.\ Math.\ \textbf{253} (2023), no.~1, 469--485; arXiv:2011.01359 (numbers of the arXiv version).
+
+\bibitem[EM90]{EM90} S.~J.~L.~van Eijndhoven, J.~L.~H.~Meyers, \emph{New orthogonality relations for the Hermite polynomials and related Hilbert spaces}, J.\ Math.\ Anal.\ Appl.\ \textbf{146} (1990), no.~1, 89--98.
+
+\bibitem[HI26]{HI26} S.~Heilman, P.~Ivanisvili, \emph{A counterexample to Mendel--Naor heat smoothing for $1<p<2$}, unrefereed preprint, 22~December 2026, arXiv:2612.36345.
+
+\bibitem[HI26a]{HI26a} S.~Heilman, P.~Ivanisvili (curators), \emph{Markov--Bernstein inequalities and heat smoothing below $L^2$}, online note, 18~November 2026, \url{https://paatai.github.io/ai-proofs/markov-bernstein-heat-smoothing-below-L2/markov-bernstein-heat-smoothing-below-L2.pdf}.
+
+\bibitem[HMO17]{HMO17} S.~Heilman, E.~Mossel, K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{369} (2017), no.~7, 4843--4863; arXiv:1406.7855 (numbers of the arXiv version).
+
+\bibitem[H\"or65]{Hor65} L.~H\"ormander, \emph{$L^2$ estimates and existence theorems for the $\bar\partial$ operator}, Acta Math.\ \textbf{113} (1965), 89--152.
+
+\bibitem[HSG]{HSG} Curated by Paata Ivanisvili, \emph{Heat smoothing on the Hamming cube for exponents between two and four}, companion preprint, version~1.1, 2026.
+
+\bibitem[IA]{IA} Curated by Paata Ivanisvili, \emph{Iterated averages and heat smoothing in Gauss space}, companion preprint, version~1.1, 2026.
+
+\bibitem[Hu16]{Hu16} Y.~Hu, \emph{Analysis on Gaussian spaces}, World Scientific, Hackensack, NJ, 2016.
+
+\bibitem[IN22]{IN22} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022}, no.~9, 6991--7020; arXiv:1907.11359.
+
+\bibitem[Iva26]{Iva26} P.~Ivanisvili (curator), \emph{A covariance proof of Gaussian Markov--Bernstein inequalities for $p\ge2$}, online note, 18~September 2026, \url{https://paatai.github.io/sharp-markov-bernstein-gauss.pdf}.
+
+\bibitem[Jan97]{Jan97} S.~Janson, \emph{On complex hypercontractivity}, J.\ Funct.\ Anal.\ \textbf{151} (1997), no.~1, 270--280.
+
+\bibitem[JPR87]{JPR87} S.~Janson, J.~Peetre, R.~Rochberg, \emph{Hankel forms and the Fock space}, Rev.\ Mat.\ Iberoam.\ \textbf{3} (1987), no.~1, 61--138.
+
+\bibitem[Li13]{Li13} D.~Li, \emph{On a frequency localized Bernstein inequality and some generalized Poincar\'e-type inequalities}, Math.\ Res.\ Lett.\ \textbf{20} (2013), no.~5, 933--945; arXiv:1212.0183 (numbers of the arXiv version).
+
+\bibitem[Lie90]{Lie90} E.~H.~Lieb, \emph{Gaussian kernels have only Gaussian maximizers}, Invent.\ Math.\ \textbf{102} (1990), no.~1, 179--208.
+
+\bibitem[LS23]{LS23} D.~Li, Y.~Sire, \emph{Remarks on the Bernstein inequality for higher order operators and related results}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{376} (2023), no.~2, 945--967; arXiv:2109.07952 (numbers of the arXiv version).
+
+\bibitem[Mey84]{Mey84} P.-A.~Meyer, \emph{Transformations de Riesz pour les lois gaussiennes}, in: S\'eminaire de Probabilit\'es XVIII, Lecture Notes in Math.\ \textbf{1059}, Springer, Berlin, 1984, 179--193.
+
+\bibitem[MN14]{MN14} M.~Mendel, A.~Naor, \emph{Nonlinear spectral calculus and super-expanders}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{119} (2014), 1--95; arXiv:1207.4705 (numbers of the arXiv version).
+
+\bibitem[Pla00]{Pla00} F.~Planchon, \emph{Sur une in\'egalit\'e de type Poincar\'e}, C.~R.\ Acad.\ Sci.\ Paris S\'er.~I Math.\ \textbf{330} (2000), no.~1, 21--23.
+
+\bibitem[Wei79]{Wei79} F.~B.~Weissler, \emph{Two-point inequalities, the Hermite semigroup, and the Gauss--Weierstrass semigroup}, J.\ Funct.\ Anal.\ \textbf{32} (1979), no.~1, 102--121.
+
+\end{thebibliography}
+
+\end{document}

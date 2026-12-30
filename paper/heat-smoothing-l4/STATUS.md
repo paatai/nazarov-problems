@@ -4,7 +4,9 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-**30 December 2026, 08:17 PT: dated note.** Sections 1.2 and 1.8 say now that the Gaussian form of the conjecture is proved for every p ≥ 2, with the rate d/(p − 1). Source: sheet N213, item (xii); `targets/heat-smoothing-7W/AUDIT.md`. No theorem and no proof was changed; version number and status stay. `main.tex` md5 3bb9168414a3247a4f15a3c23f22d68b (before: 76885ff435783afbba318a2ec54e7061), `main.pdf` 12 pages.
+**30 December 2026, 10:15 PT: the dated note is sharper now.** Section 1.8 gives the exact rate 2d/p in Gauss space (best possible constant for all d together) and names the paper `heat-smoothing-gauss-space`, Section 1, as the source, in place of the sheet. No theorem and no proof was changed; version number and status stay. `main.tex` md5 5d09d848c7ff756d1adf9cb2a83f9036.
+
+**30 December 2026, 08:17 PT: dated note.** Sections 1.2 and 1.8 say now that the Gaussian form of the conjecture is proved for every p ≥ 2, with the rate d/(p − 1). Source: sheet N213, item (xii); `targets/heat-smoothing-7W/AUDIT.md`. No theorem and no proof was changed; version number and status stay. `main.tex` md5 then 3bb9168414a3247a4f15a3c23f22d68b (before: 76885ff435783afbba318a2ec54e7061), `main.pdf` 12 pages.
 
 (Merged 22 December 2026, 12:22 PT; draft 1: 11:21 PT.)
 
