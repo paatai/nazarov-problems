@@ -1,0 +1,82 @@
+Curated by Paata Ivanisvili
+
+# AUDIT: target `one-sided-distribution-5` (problem N130; two conditions in distribution, only on a half-line; exceptional sets without clusters)
+
+30 December 2026, times in PT. Label of N130: unchanged, **partial**. All checks were made by automated readers (Grok Bot using Grok Build), not by human referees.
+
+## 1. What is claimed
+f in L^2(R), E, Sigma in R_- are sets outside of which f and f^ have norm at most e^{-M} on R_-. For 0 < eps <= 1/4, delta absolute, C = C(eps):
+
+* **Theorem I** (`constructor_2_v2.md`, Section 9; on the sheet with the same name). Suppose that for a sequence M -> infinity there are such E, Sigma and lambda in (0,1] with R = C M^{1+eps}/lambda <= M^kappa, such that beyond R/4 each of the two sets is covered by intervals with mutual distances >= lambda, those of them that meet [-2r,-r] and are longer than delta M/r have total length <= delta M/R (all r >= R/4), and (1+|E cap (-2R,0)|)(1+|Sigma cap (-2R,0)|) <= M/log^5 M. Then f = 0.
+* **Theorem H** (removal). For one such M (without the last condition) there is F, close to f, that has the same property with E cap (-2R,0), Sigma cap (-2R,0) in place of E, Sigma and M/20 in place of M. The level is lost once, not once for every scale.
+* **Proposition F, Theorems D, E.** If the hypothesis holds beyond R_*, then the far quadrant is clean without loss, and in the induction over corners of `one-sided-distribution-4B` the product ab can be replaced by a b_1 + a_1 b (a_1, b_1 = measures of the parts in (-9R_*,0)); so (1+a)(1+b_1) + (1+a_1)(1+b) >= c log^2 M for f not 0.
+* **Corollary G** (critical chains). If both sets have measure <= K/i in the i-th dyadic interval, i <= M^K, and are beyond -1 unions of intervals with mutual distances >= M^{-eps(K)}, for a sequence M -> infinity, then f = 0.
+* **Theorems A, B** (`constructor_v2.md`): the first form of H and I, for far pieces of length <= delta M/|x| only. They are contained in H and I up to the value of delta. They are not on the sheet.
+
+**Not claimed:** questions (a), (b), (c) of the sheet for all exceptional sets.
+
+## 2. Verdicts
+| Statement | Hostile audit | Blind reconstruction | Rests on |
+|---|---|---|---|
+| Theorem A | VALID | PROVED, level 1, in a stronger form: R >= C M/lambda is enough, and both integrals are <= e^{-(2-eta)M} for every eta > 0 | nothing outside of the text |
+| Theorem B | VALID | PROVED, level 1 | A, and Theorem 1 of `one-sided-distribution-3` |
+| Proposition F, Theorem H | VALID | PROVED, level 1 (norms e^{-0.43M}, e^{-0.44M}) | nothing outside of the text |
+| Theorems D, E, Corollary G | VALID | PROVED, level 1 | F, and Propositions 7, 8, Lemmas 6, 9 of `one-sided-distribution-4B` (both checks passed there, four readers) |
+| Theorem I | VALID | PROVED, level 1 | H, and Theorem 1 of `one-sided-distribution-3` |
+
+Level 1 = from the statements alone; no hint was asked or given. *First text:* hostile audit 8:18-8:56 AM, blind reader 8:18-8:43 AM. *Second text:* hostile audit from 8:58 AM (same auditor), blind reader 8:52-9:08 AM (same reader; he used his first report). Auditor and blind reader did not see each other's reports.
+The blind proofs have another form: the averaged density |Vf|^2 of f in the phase plane (Gabor transform) in place of the bilinear form B, and Remez' inequality in place of the choice of the nodes. So there are two proofs of every statement.
+
+**The quoted Theorem 1 of `one-sided-distribution-3`.** It needs J log(2+M) <= c_0 M and J ab log^2(2+M) <= c_0 M, where J counts the dyadic intervals that the exceptional set meets. Hostile audit: VALID. The blind reader of that target proved it completely (level 1) only for J(1+log J)^3 <= log^2(2+M), or with J^2(1+log J)^3 ab <= c_0 M in place of the second condition.
+This is enough here: in the proofs of Theorems B and I we have J <= 4 + 2 kappa log M and ab <= 2M/log^4 M, so J(1+log J)^3 <= log^2(2+M) for large M (checked by the integrator; the hostile auditor says the same in Section 1.4 of his first report). Hence every step of Theorem I has passed both checks. The record of that target is `../one-sided-distribution-3/AUDIT.md` (new). Its results are not an item of their own on the sheet; this was decided earlier and is not changed.
+Theorem 1 of that target uses the answer to N134 (`../semi-one-sided-7/AUDIT.md`: both checks passed).
+
+**Third reading.** The integrator read both texts line by line and found no gap. The points that decide the validity: (i) B is computed in two ways, by the pieces of E and by the pieces of Sigma; (ii) at every scale the new density is compared with the original one, so the errors are added; (iii) condition (2) is used only for the choice of the nodes; (iv) the form "covered by" in Theorems H and I (K2 below) is correct: Lemma 2 uses only that f is small outside of the union, and Step 5 of the proof of H uses E itself.
+
+## 3. Corrections (both audits; none concerns a proof)
+Exact old and new texts: `apply_fixes.py`. The audited texts are unchanged; version 2 has all corrections.
+| No. | Place | What was changed |
+|---|---|---|
+| I1 | first text, after Theorem A | two different gaps: minimum, or dilation with changed conditions on the lengths |
+| I2 | first text, after Theorem B | a cluster may be replaced by its hull only if the hull is short |
+| I3 | first text, Sections 1 and 9 | "at most of the scales" was not proved; now "at some scale beyond M^kappa" |
+| I4, I5, I6 (cosmetic) | first text | parameters of the example; the sharper example f_b of the auditor; reference for the quoted theorem |
+| K1 | second text, title and Section 1 | by condition 3. each far piece has length <= c(eps) lambda M^{-eps}; "pieces of any length" was misleading |
+| K2 | second text, hypothesis | in Theorems H and I "covered by" is enough (used on the sheet) |
+| K3 | second text, "Meaning" | critical chains are the simplest scenario, not the only one [heuristic] |
+| K4, K5 | second text, Section 10 | the class is the far hypothesis FH; what is left is its exact complement |
+| K6 | second text, Theorems D, E | C_D, c_E do not depend on eps, M_f depends on f and eps; hypotheses of Theorem E listed |
+| K7 (cosmetic) | second text, Section 2 | a line on letters that are used twice |
+Two remarks of the blind reader are not carried out because no statement needs them: R >= C M/lambda in place of M^{1+eps}/lambda, and any exponent larger than 3 of the logarithm is enough in (1.3) and in Theorem I. A later paper should use them.
+
+## 4. What is still open
+1. Questions (a), (b), (c) for general exceptional sets. Without a hypothesis on the shape only (1+A(M))(1+B(M)) >= c log^2 M is known; no power of M, and no example in which the product is much smaller than M.
+2. Exactly what Theorem I leaves: cut the far part of a set at all gaps >= lambda and take the convex hulls of the parts ("lambda-chains"). If f is not 0, M is large and (1+|E|)(1+|Sigma|) <= M/log^5 M, then for every lambda <= 1 with R = C M^{1+eps}/lambda <= M^kappa there is an r >= R/4 such that the lambda-chains of E or of Sigma that meet [-2r,-r] and are longer than delta M/r have total length > delta M/R. There are two kinds of long chains:
+   * *clusters*: many short pieces with gaps < lambda and a long hull. Nothing better than Theorem B of the sheet is known. For critical chains (Corollary G) only this kind is left;
+   * *heavy intervals*: single intervals longer than delta M/r with total length between about lambda M^{-eps} and M in one dyadic interval. If there are few such dyadic intervals, one would expect a loss of a constant factor at each of them [heuristic, auditor; no proof].
+3. Some bound on the total length of the long pieces is necessary for the removal theorem: the auditor's function f_b (first report, Section 2) has, for every large M, pieces of length about M/(pi|x|) with gaps >= 1/2 at all scales. It is no counterexample to (a)-(c), because its exceptional sets are large (|E| of the order M^2).
+4. Theorem I does not reach question (b): the factor log^5 M is too large at the exponents 1/p + 1/p' = 1.
+
+## 5. Novelty and credit
+Short search of the hostile auditor on 30 December 2026: no quantitative theorem with two conditions on half-lines outside of this project. New as far as we can tell. To be credited: the question and the theorem on sets of finite measure (F. L. Nazarov 1993); the corner induction and the question of critical chains (`one-sided-distribution-4B`); the theorem on few dyadic intervals (`one-sided-distribution-3`); N134. The auditor compares the method with the rigidity of crystalline measures (N. Lev, A. Olevskii 2015, 2017).
+
+## 6. Paper: not now
+No section in an existing paper: Theorem I needs the theorem on few dyadic intervals, which is in no paper, and Corollary G needs the corner induction of `paper/one-sided-uncertainty-square-root`; the two final papers on two conditions in distribution are complete in themselves. The constructor is still working on clusters. If this work ends without a stronger theorem, one new paper is the right form (third part of the series, about 20 pages by my estimate): Theorem H (self-contained), the theorem on few dyadic intervals in the form proved by the blind reader of `one-sided-distribution-3`, Theorem I, Corollary G.
+
+## 7. Files
+| File | md5 | Content |
+|---|---|---|
+| `constructor.md` | 49da902e8e3bb47773749b08714eca10 | first text, audited version: Theorems A, B |
+| `constructor_2.md` | 1e15eafb71a66c4c16447499c7d6494c | second text, audited version: Proposition F, Theorems D, E, H, I, Corollary G |
+| `constructor_v2.md` | 9ee5c768006a00df6f8382da7f612f26 | first text with I1-I6 |
+| `constructor_2_v2.md` | db8a6bfc517cbfd19efa809998b77199 | second text with K1-K7; to be cited |
+| `apply_fixes.py` | b264c5566b0641da56d5236cf6ea0735 | makes the two corrected texts from the audited ones |
+| `blind_statements_1.md` | c46c942f223de3efb6084f43c52faf5c | what the blind reader got, first text |
+| `blind_statements_2.md` | e04eff4cf93b1e6aeb624bd96fc74433 | what the blind reader got, second text |
+| `audit_hostile_1.md` | 90b4f8e8e4386751408d0e76a7d50a8d | hostile audit of the first text |
+| `audit_hostile_2.md` | 5241a9fa3af05c8e80b5b77beaede3da | hostile audit of the second text |
+| `blind_reconstruction_1.md` | d350a78371a77ab3cdd565405aecdfe8 | blind reconstruction of Theorems A, B |
+| `blind_reconstruction_2.md` | d762450a38fdff485847672675bcf848 | blind reconstruction of F, H, D, E, G, I |
+| `INTEGRATION.md` | - | texts for the records |
+
+In the reports the texts are called `n130_5_audit_version.md` (= `constructor.md`) and `n130_5b_audit_version.md` (= `constructor_2.md`); [4B] = `../one-sided-distribution-4B/constructor_B.md`.
