@@ -1,0 +1,849 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Martingale methods for the coefficient problem in Banach spaces},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincor}[theorem]{Corollary}
+\newtheorem{mainprop}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\fA}{\mathfrak{A}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\sa}{\mathrm{sa}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\spa}{span}
+
+\begin{document}
+
+\title[Martingale methods for the coefficient problem]{Martingale methods for the coefficient problem\\ in Banach spaces}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.0, 30 December 2026}
+
+\subjclass[2020]{Primary 46B20, 42C15; Secondary 46B09, 46B42, 46L05, 60G44, 60H10}
+\keywords{coefficient problem, large spaces, dual condition, UMD spaces, martingales, cotype 2, Banach lattices, $C^*$-algebras}
+
+\begin{abstract}
+Let $\{x_j\}$ be a finite or countable family of functionals on a Banach space $X$ with $\sum_j|x_j(f)|^2\le\|f\|^2$ for all $f\in X$. The coefficient problem asks for $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$, where $a_j\ge0$ and $\sum_ja_j^2\le1$. A conjecture that Nazarov recalled in 1997, and believed to be false, says that it can be solved with a bound for $\|F\|$ if and only if the following dual condition holds: $\sup_{\|f\|\le1}\sum_jb_j|x_j(f)|\ge c(\sum_jb_j^2)^{1/2}$ for some $c>0$ and all $b_j\ge0$. We prove the conjecture if the closed span of the $x_j$ in $X^*$ is a UMD space, with a bound of order $\beta^2c^{-4}$, where $\beta$ is the UMD constant. More generally it is enough that some norm between the norm of $X^*$ and a geometric mean of this norm and the Euclidean norm of the coefficients has one of two martingale properties. This gives the conjecture for the spaces $C(T;Y)$ with a UMD space $Y$, and for real scalars also for the self-adjoint part of every $C^*$-algebra and for the Banach lattices whose dual has cotype~$2$. For an arbitrary Banach space and $m$ functionals we find a solution with $\|F\|\le Cc^{-6}\ln(em)$, where $C$ is absolute. In the proofs we study a random walk on the vectors of signs, and a diffusion that moves only those coordinates at which the inequality still fails. For infinite families there is a solution outside a set of indices on which $\sum a_j^2$ is small. The conjecture remains open for general Banach spaces.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The coefficient problem}
+Let $\K$ be $\R$ or $\C$, let $X$ be a Banach space over $\K$, and let $\{x_j\}_{j\in J}$ be a finite or countable family in the dual space $X^*$ that satisfies the Bessel inequality
+\begin{equation}\label{eq:B}
+\sum_{j\in J}|x_j(f)|^2\le\|f\|^2\qquad(f\in X).
+\end{equation}
+In the main example $X$ is a space of functions in $L^2$ of a probability space with $\|f\|_{L^2}\le\|f\|$, and $x_j(f)=(f,\psi_j)$ for an orthonormal family $\{\psi_j\}$ in this $L^2$, or for a \emph{Bessel family}, that is, $\|\sum_jy_j\psi_j\|_{L^2}\le(\sum_j|y_j|^2)^{1/2}$ for all finitely supported $(y_j)$. We say that the coefficient problem is \emph{solvable with the bound $L$} (for $X$ and $\{x_j\}$) if for all $a_j\ge0$ with $\sum_ja_j^2\le1$ and all $z_j\in\K$ there is $F\in X$ with
+\begin{equation}\label{eq:CP}
+|z_j+x_j(F)|\ge a_j\ \text{ for all }j\in J\qquad\text{and}\qquad\|F\|\le L .
+\end{equation}
+For $z_j=0$ this says that \eqref{eq:B} is the only restriction on the size of the coefficients $x_j(F)$. Nazarov \cite{Na} calls $X$ \emph{large} if for all $a_j>0$ with $\sum_ja_j^2=1$ there is $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$. De~Leeuw, Katznelson and Kahane \cite{dLKK} proved this for continuous functions on the circle and the characters, and Nazarov \cite{Na} proved it, by a method based on Bang's solution of the plank problem, for $L^p$, $2\le p\le\infty$, for spaces of continuous functions and for all Bessel families with $\inf_j\|x_j\|>0$ (real functions).
+
+If $X$ is large, then for some $c\in(0,1]$ the \emph{dual condition}
+\begin{equation}\label{eq:D}
+\sup_{\|f\|\le1}\sum_{j\in J}b_j|x_j(f)|\ge c\,\Bigl(\sum_{j\in J}b_j^2\Bigr)^{1/2}\qquad\text{for all finitely supported }b_j\ge0
+\end{equation}
+holds; see \cite[p.~272]{Na}. According to a conjecture recalled in \cite[p.~273]{Na}, conversely, the dual condition implies that $X$ is large. Nazarov writes that ``a lot of people now (me among them) believe that it is false''. A second question \cite[p.~282]{Na} is whether $X$ is large if all finite subfamilies of $\{x_j\}$ can be solved with one bound. A space with this property satisfies \eqref{eq:D}, so that a counterexample to the second question would also be one to the conjecture. Both questions are open for general Banach spaces. By \cite{RED} the conjecture is equivalent to a statement on convex bodies in $\R^m$ with constants that do not depend on $m$, and this statement would also give a positive answer to the second question.
+
+In this paper we prove the conjecture for several classes of spaces, and for all Banach spaces with a loss of one logarithm.
+
+\subsection{Results}\label{ssec:results}
+Throughout, $Z$ is the closed linear span of the $x_j$ in $X^*$, and $C$ is an absolute constant, which may change from line to line. By $\eps_k$ we denote independent random signs, which are also independent of all other random variables in the formula.
+
+The \emph{UMD constant} $\beta(E)$ of a Banach space $E$ is the least $\beta$ with $\E\|\sum_k\pm d_k\|^2\le\beta^2\,\E\|\sum_kd_k\|^2$ for all finite $E$-valued martingale difference sequences $(d_k)$ in $L^2$ and all choices of signs; $E$ is a \emph{UMD space} if $\beta(E)<\infty$.
+
+\begin{theorem}\label{thm:umd}
+Let \eqref{eq:B} and the dual condition \eqref{eq:D} hold, and let $Z$ be a UMD space. Then the coefficient problem is solvable with the bound $C\beta(Z)^2c^{-4}$.
+\end{theorem}
+
+So the conjecture and the second question have positive answers for all UMD spaces $X$, for example for the spaces $L^p$, $1<p<\infty$, for the Sobolev, Besov and Triebel--Lizorkin spaces with parameters in $(1,\infty)$, for the Schatten classes and the non-commutative $L^p$ spaces, $1<p<\infty$, and for closed subspaces and quotients of these. Already for $L^p$ with $1<p<2$ this seems to be new; see Section~\ref{ssec:earlier}.
+
+For an arbitrary Banach space we lose a logarithm.
+
+\begin{theorem}\label{thm:log}
+Let \eqref{eq:B} and \eqref{eq:D} hold, let $a_j\ge0$, $\sum_ja_j^2\le1$, $z_j\in\K$ and $0<\rho\le1$. There is $F\in X$ with
+\begin{equation}\label{eq:mass}
+\sum\bigl\{a_j^2:\ |z_j+x_j(F)|<a_j\bigr\}\le\rho\qquad\text{and}\qquad\|F\|\le C\,c^{-6}\ln\frac e\rho .
+\end{equation}
+\end{theorem}
+
+For a Banach space $E$ let $\kappa(E)$ be its (Gaussian) constant of $K$-convexity, that is, the least $\kappa$ with $\E\|\sum_{j\le m}g_j\,\E[g'_jf(g')]\|^2\le\kappa^2\,\E\|f(g)\|^2$ for all $m$ and all bounded Borel functions $f\colon\R^m\to E$, where $g$ and $g'$ are independent standard Gaussian vectors in $\R^m$.
+
+\begin{theorem}\label{thm:kconv}
+If $\kappa=\kappa(Z)<\infty$, then \eqref{eq:mass} holds with $\|F\|\le C\,c^{-4}\kappa\,(\ln\frac e\rho)^{1/2}$.
+\end{theorem}
+
+\emph{Finite dimension.} Let $B^m$ be the closed Euclidean unit ball of $\K^m$. For a compact absolutely convex set $V\subset B^m$ let
+\begin{equation}\label{eq:dL}
+d(V)=\inf_b\max_{v\in V}\sum_{j=1}^mb_j|v_j|,\qquad L(V)=\sup_a\min\bigl\{\lambda\ge0:\ |v_j|\ge a_j\ (1\le j\le m)\ \text{for some }v\in\lambda V\bigr\},
+\end{equation}
+where $a$ and $b$ run through the vectors with positive coordinates and Euclidean norm $1$. If $V$ is the set of the vectors $(x_j(f))_{j\le m}$, $\|f\|\le1$, then $d(V)\ge c$ is the dual condition, and $L(V)$ is the best bound in the coefficient problem with $z_j=0$. The conjecture is equivalent to the statement that $L(V)$ has a bound that depends only on $d(V)$ \cite{RED}. By the \emph{norm of $V$} we mean the norm on $\spa V$ with the unit ball $V$.
+
+\begin{maincor}\label{cor:fd}
+For every $m$ and every compact absolutely convex set $V\subset B^m$ with $d(V)>0$
+\[
+L(V)\le C\,d(V)^{-6}\ln(em),\qquad L(V)\le C\,d(V)^{-4}\kappa\,(\ln(em))^{1/2},\qquad L(V)\le C\,d(V)^{-4}\beta^2,
+\]
+where $\kappa$ and $\beta$ are the constant of $K$-convexity and the \textup{UMD} constant of the norm of $V$.
+\end{maincor}
+
+Theorem~\ref{thm:umd} is the case $\theta=0$ of a more general criterion. For a seminorm $N$ on $\R^m$ let $\beta_+(N)$ be the least constant with
+\begin{equation}\label{eq:betaplus}
+\E N\Bigl(\sum_k\eps_kd_k\Bigr)^2\le\beta_+(N)^2\,\E N\Bigl(\sum_kd_k\Bigr)^2
+\end{equation}
+for all finite martingale difference sequences $(d_k)$ in $L^2$ with values in $\R^m$, and let $\gamma(N)\ge0$ be the largest constant with
+\begin{equation}\label{eq:gamma}
+\gamma(N)\sum_k\E N(d_k)^2\le\E N\Bigl(\sum_kd_k\Bigr)^2
+\end{equation}
+for these sequences. Let $|y|$ be the Euclidean norm.
+
+\begin{theorem}\label{thm:crit}
+Let $x_1,\dots,x_m\in X^*$ satisfy \eqref{eq:B}, let $0\le\theta<1$, $A\ge1$, and let $N$ be a seminorm on $\R^m$ with
+\begin{equation}\label{eq:between}
+\Bigl\|\sum_jy_jx_j\Bigr\|\le N(y)\le A\,\Bigl\|\sum_jy_jx_j\Bigr\|^{1-\theta}|y|^\theta\qquad\text{for all }y\in\R^m .
+\end{equation}
+\begin{enumerate}
+\item[(a)] If \eqref{eq:D} holds, the coefficient problem is solvable with the bound $(CA^2\beta_+(N)^2c^{-4})^{1/(1-\theta)}$.
+\item[(b)] If $\|x_j\|\ge c$ for all $j$ and $\gamma(N)>0$, it is solvable with the bound $(CA^2\gamma(N)^{-1}c^{-2})^{1/(1-\theta)}$.
+\end{enumerate}
+\end{theorem}
+
+The Euclidean norm has both martingale properties with the constant $1$. So the point is that $N$ may be compared with it only up to a power $\theta<1$. In (b) only the lower bound for the norms $\|x_j\|$ is used. This bound follows from \eqref{eq:D}, so that in this case the two conditions and largeness are equivalent.
+
+\emph{Infinite families.} There are two ways to pass from finite to infinite families. The first one needs only that $Z$ is reflexive.
+
+\begin{mainprop}\label{prop:refl}
+Let $x_j\in X^*$ $(j\in J)$, let $Z$ be reflexive, $a_j\ge0$, $z_j\in\K$ and $L<\infty$. If for every finite $I\subset J$ some $F\in X$ with $\|F\|\le L$ has $|z_j+x_j(F)|\ge a_j$ for $j\in I$, then for every $L'>L$ some $F\in X$ with $\|F\|\le L'$ has $|z_j+x_j(F)|\ge a_j$ for all $j\in J$.
+\end{mainprop}
+
+So the second question of Nazarov has a positive answer whenever $Z$ is reflexive. The second way applies to spaces that can be approximated by finite-dimensional ones.
+
+\begin{theorem}\label{thm:inf}
+Let $x_1,x_2,\ldots\in X^*$ satisfy \eqref{eq:B}, $0<b\le1$, $A\ge1$ and $0\le\theta<1$. Suppose that for every $k$ there are a finite-dimensional normed space $V_k$ and a linear operator $T_k\colon V_k\to X$ with $\|T_k\|\le1$ and $\|T_k^*x\|\ge b\|x\|$ for all $x\in\spa\{x_1,\dots,x_k\}$, and for every $M$ a seminorm $N_{k,M}$ on $\R^M$ with
+\begin{equation}\label{eq:F1}
+\Bigl\|\sum_{j\le M}y_jT_k^*x_j\Bigr\|\le N_{k,M}(y)\le A\,\Bigl\|\sum_{j\le M}y_jT_k^*x_j\Bigr\|^{1-\theta}|y|^\theta\qquad\text{for all }y\in\R^M .
+\end{equation}
+\begin{enumerate}
+\item[(a)] If \eqref{eq:D} holds and $\beta_+(N_{k,M})\le\beta_+$ for all $k$, $M$, the coefficient problem is solvable for the whole family with the bound $(CA^2\beta_+^2b^{-2}c^{-4})^{1/(1-\theta)}$.
+\item[(b)] If $\|x_j\|\ge c$ for all $j$ and $\gamma(N_{k,M})\ge\gamma>0$ for all $k$, $M$, it is solvable for the whole family with the bound $(CA^2\gamma^{-1}b^{-2}c^{-2})^{1/(1-\theta)}$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Applications of the criterion.} In the following results $\theta=\frac12$.
+
+\begin{theorem}\label{thm:ct}
+Let \eqref{eq:B} and \eqref{eq:D} hold.
+\begin{enumerate}
+\item[(a)] Let $E$ be a \textup{UMD} space, let $J$ be finite, and let $R\colon Z\to L^1(\nu;E)$ be linear with $D^{-1}\|x\|\le\|Rx\|\le D\|x\|$. Then the coefficient problem is solvable with the bound $C(E)D^8c^{-8}$.
+\item[(b)] Let $X=C(T;Y)$ with a compact Hausdorff space $T$ and a \textup{UMD} space $Y$. Then the coefficient problem is solvable with the bound $C(Y)c^{-8}$, for all finite and countable families.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:latt}
+Let $\K=\R$, let \eqref{eq:B} hold, and let $\|x_j\|\ge c>0$ for all $j$.
+\begin{enumerate}
+\item[(a)] Let $J$ be finite, let $Y$ be a Banach lattice of cotype~$2$ and $R\colon Z\to Y$ linear with $D^{-1}\|x\|\le\|Rx\|\le D\|x\|$. Then the coefficient problem is solvable with the bound $C(Y,D)c^{-4}$.
+\item[(b)] Let $X$ be a Banach lattice such that $X^*$ has cotype~$2$. Then the coefficient problem is solvable with the bound $C(X)c^{-4}$, for all finite and countable families.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:proj}
+Let $\mu$ be a probability measure and $P$ an orthogonal projection in $L^2(\mu)$ (over $\K$) whose transpose $P'$, defined by $\int(Pf)g\,d\mu=\int f(P'g)\,d\mu$, satisfies $\mu(|P'g|>t)\le D\|g\|_{L^1}/t$ for all $g\in L^2(\mu)$ and $t>0$, with $D\ge1$. Let $X=\{f\in L^\infty(\mu):Pf=f\}$ and $x_j(f)=\int f\psi_j\,d\mu$ for a Bessel family $\{\psi_j\}$ in $L^2(\mu)$, and let $\|x_j\|\ge c>0$ for all $j$. Then the coefficient problem is solvable with the bound $C\,D^2c^{-4}$.
+\end{theorem}
+
+An example is $X=H^\infty$ on the circle, with the Riesz projection $P$ and complex scalars. Then Theorem~\ref{thm:proj} gives another proof of a result of \cite{HI}. The last class does not follow from the criterion; here we use Bang's method.
+
+For a $C^*$-algebra $\fA$ let $\fA_\sa$ be the real Banach space of its self-adjoint elements. Its dual $\fA^*_\sa$ is the space of the self-adjoint functionals.
+
+\begin{theorem}\label{thm:cstar}
+Let $\K=\R$, let \eqref{eq:B} hold, let $\|x_j\|\ge c>0$ for all $j$, and let $R\colon Z\to\fA_\sa^*$ be linear with $D^{-1}\|x\|\le\|Rx\|\le D\|x\|$, $D\ge1$, for some $C^*$-algebra $\fA$. Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is $F\in X$ with
+\[
+|x_j(F)|\ge a_j\quad\text{for all }j\in J\qquad\text{and}\qquad\|F\|\le C\,D^{15}c^{-6} .
+\]
+\end{theorem}
+
+Examples are $X=\fA_\sa$ for every $C^*$-algebra $\fA$, for instance the self-adjoint compact operators on $\ell^2$, and all real spaces $X$ for which $X^*$ is isomorphic to a real subspace of the predual of a von Neumann algebra $\fM$. (With $\varphi_x((b_{kl}))=\frac12(x(b_{12})+\overline{x(b_{21}^*)})$ the map $x\mapsto\varphi_x$ is a real-linear isometry of $\fM_*$ into the self-adjoint part of the predual of $M_2(\fM)$.) So in Theorems~\ref{thm:latt}(b), \ref{thm:proj} and~\ref{thm:cstar} the condition $\inf_j\|x_j\|>0$, the dual condition, largeness and the solvability of all finite subfamilies with one bound are equivalent.
+
+\subsection{Earlier results}\label{ssec:earlier}
+\emph{Classes of spaces.} Nazarov's theorem \cite{Na} for $L^p$, $2\le p\le\infty$, and for continuous functions was extended in \cite[Theorem~5, Corollary~6]{CP}: the conjecture and the second question have positive answers if $Z$ is isomorphic to a $2$-uniformly PL-convex space ($\K=\C$), or to a $2$-uniformly convex space or a subspace of an $L^1$-space ($\K=\R$). This contains, for complex scalars, all $C^*$-algebras and all spaces whose dual is isomorphic to a Banach lattice of cotype~$2$; so Theorems~\ref{thm:latt} and~\ref{thm:cstar} are of interest for real scalars. A UMD space need not have an equivalent norm of this kind. For example the space $L^{p'}$ with $p'>2$ is not of cotype~$2$; so Theorem~\ref{thm:umd} for $X=L^p$, $1<p<2$, is not contained in these results. If $\fA$ is a von Neumann algebra with a finite trace $\tau$ and if the Bessel inequality holds in $L^2(\tau)$, then Theorem~\ref{thm:cstar} is due to Lust-Piquard \cite[Theorem~5]{LP}; her proof treats self-adjoint elements and signs $\pm1$ first. New in Theorem~\ref{thm:cstar} is that no trace is needed and that only the upper $2$-estimate in the dual norm is used. For $X=H^\infty$ see \cite{HI}.
+
+\emph{All Banach spaces.} In \cite[Theorems~1 and~2, Corollary~3]{CPB} it was proved that $L(V)\le C(c,\gamma)(\ln(em))^{\gamma/2}$ for $d(V)\ge c$ and every $\gamma>2+4\log_2\frac1c$, and that \eqref{eq:mass} holds with $\|F\|\le9c^{-3}\rho^{-1/2}$ and with $\|F\|\le C(c,\gamma)(\ln\frac e\rho)^{\gamma/2}$. For a fixed $c$ and $m\to\infty$ or $\rho\to0$ Theorem~\ref{thm:log} is better, since the exponent of the logarithm is $1$. For a fixed $\rho$ and $c\to0$ the bound $9c^{-3}\rho^{-1/2}$ is better. If $c=1-\eps$ with a small $\eps$, then the bounds $L(V)\le(1+C\eps^{1/8})(\ln(em))^{C\sqrt\eps}$ of \cite[Theorem~8]{CPB} and $L(V)\le C(\ln(em))^{C\eps}$ of \cite[Theorem~8]{RED} are better. Another result of \cite{CPB} is that for infinite families the whole problem is solvable if $\sum_ja_j^2(\ln\frac e{a_j})^\gamma<\infty$; Theorem~\ref{thm:log} gives no such statement. In a special case the first power of the logarithm was known: for equal weights $a_j=m^{-1/2}$ and $m$ unit vectors with biorthogonal functionals of norm $1$ in a space of cotype~$2$ see W.~B.~Johnson's answer in \cite{MO}.
+
+\emph{Random signs.} By duality \eqref{eq:D} says that $\max_\pm\|\sum_j\pm b_jx_j\|\ge c|b|$ for all $b$. We need the same lower bound for the mean over all signs. This is Lemma~\ref{lem:signs}; the Bessel inequality is essential for it. If such a hypothesis is made for all finite families of a Banach space, the passage from the best signs to random signs belongs to the subject of the Orlicz property and cotype~$2$; see Talagrand \cite{TalQ,TalO} and Junge \cite{Jun}. For $q>2$ Talagrand proves that both properties are equivalent, and for $q=2$ that they are not.
+
+\emph{Tools.} The random walk in Section~\ref{sec:walk} was used in \cite[Proposition~11]{CPB} for another purpose. The one-sided constants $\beta_+$ were introduced by Garling, see \cite[Section~4.2]{HNVW}. The other tools are named at the places where they are used.
+
+\subsection{The idea of the proofs}\label{ssec:idea}
+\emph{Theorems \ref{thm:umd} and \ref{thm:crit}.} Suppose that the coefficient problem has no solution with $\|F\|\le\Lambda$. By separation there are for every vector $\tau$ of signs numbers $b^\tau_j\ge0$ with $\sum_ja_jb^\tau_j=1$ such that $\|\sum_j\tau_jb^\tau_jx_j\|$ is at most of order $1/\Lambda$. Let the $j$-th sign change at the rate $b^\tau_j/a_j$. Then the vector $S=(\tau_ja_j)_j$ performs a random walk whose drift $-2(\tau_jb^\tau_j)_j$ has a norm of order $1/\Lambda$. Up to a time of order $\Lambda$ both the walk and the sum of the drifts are bounded in the norm of $X^*$, and so is the martingale part $W$. But the quadratic variation of $W$ is of order $\Lambda$. If $Z$ is a UMD space, we may multiply the increments of $W$ by random signs, and by the lower bound for random signs the norm becomes at least of order $c^2\Lambda^{1/2}$. This bounds $\Lambda$. In general we have only the trivial estimate $\Lambda^{1/2}$ for the randomized sum, by \eqref{eq:B}, and this is of the same order as the lower bound. So every gain is enough, and this is why the criterion allows a power $\theta<1$ of the Euclidean norm.
+
+\emph{Theorem \ref{thm:log}.} By the lower bound for random signs and by duality there is for all $b_j>0$ a function $f$ of independent Gaussian variables $g_1,\dots,g_m$ with values in a ball of $X$ of radius $C|b|/c^2$ and with $\E g_jx_j(f)\ge b_j$ for all $j$. We reveal the variables $g_j$ gradually, by independent Brownian motions, and follow the conditional expectation $F$ of $f$; it stays in the ball. The $j$-th Brownian motion runs only as long as the $j$-th inequality fails, and it is stopped for good if a budget of time is used up. The coefficient $x_j(F)$ is a martingale. By its own noise it leaves the critical interval $|z_j+x_j(F)|<2a_j$ in a time that is not too long, but the noise of the other coordinates may bring it back. We estimate the total time in the critical interval with a Lyapunov function. The weights $b_j$, which also determine the influence of the coordinates on each other, are found with Brouwer's fixed point theorem. The logarithm comes from large deviations: each index has to be successful with probability $1-\rho$.
+
+\subsection{What remains open}
+The conjecture and the second question are open for general Banach spaces. By Theorem~\ref{thm:crit} a counterexample needs bodies $V_n$ with $d(V_n)\ge c$ such that for all $A$ and $\theta<1$ the constants in the two martingale inequalities tend to infinity for all seminorms $N_n$ with $h_n\le N_n\le A\,h_n^{1-\theta}|\cdot|^\theta$, where $h_n(y)=\max_{v\in V_n}\sum_jy_jv_j$. We do not know whether $\ln(em)$ in Corollary~\ref{cor:fd} can be replaced by a constant. A natural next case is that of the spaces for which $Z$ has cotype~$2$. Then \eqref{eq:D} follows from $\inf_j\|x_j\|>0$, but we do not know in general whether $X$ is large.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Conventions}\label{ssec:conv}
+We write $|y|$ for the Euclidean norm of a finite vector or a sequence. By duality \eqref{eq:B} is equivalent to
+\begin{equation}\label{eq:upper}
+\Bigl\|\sum_jy_jx_j\Bigr\|\le|y|\qquad\text{for all finitely supported }(y_j),
+\end{equation}
+and \eqref{eq:D} says that for all finitely supported $b_j\ge0$ the largest of the norms $\|\sum_j\zeta_jb_jx_j\|$, $|\zeta_j|=1$, is at least $c|b|$. In particular $\|x_j\|\ge c$. If \eqref{eq:D} is known only for $b_j>0$ with $\sum_jb_j^2=1$, then it holds for all finitely supported $b_j\ge0$, since by \eqref{eq:B} the left side of \eqref{eq:D} is continuous in $b$ with respect to $|\cdot|$.
+
+In the coefficient problem indices with $a_j=0$ may be dropped, and the other $a_j$ may be enlarged. So we may assume that $a_j>0$ for all $j$ and $\sum_ja_j^2=1$.
+
+\emph{Finite families.} Let $x_1,\dots,x_m\in X^*$, let $E$ be their span with the norm of $X^*$, and $X_0=E^*$. The map that takes $f\in X$ to the functional $x\mapsto x(f)$ on $E$ maps the open unit ball of $X$ onto the open unit ball of $X_0$. So $x_1,\dots,x_m$ as functionals on $X_0$ satisfy \eqref{eq:B} and \eqref{eq:D} with the same constant, and a solution $F_0\in X_0$ of the coefficient problem gives a solution $F\in X$ with $\|F\|\le2\|F_0\|$. Therefore we may assume for finite families that $X$ has finite dimension and that the $x_j$ span $X^*$. If the coefficient problem has in a space of finite dimension solutions with $\|F\|\le L'$ for every $L'>L$, then by compactness it also has one with $\|F\|\le L$.
+
+\subsection{Complex scalars}\label{ssec:complex}
+Let $\K=\C$. We regard $X$ as a real space and put $u_j=\re x_j$. Then \eqref{eq:B} holds for the $u_j$. For $\|f\|\le1$ the mean of $\sum_jb_j|u_j(e^{i\vartheta}f)|$ over $\vartheta$ is $\frac2\pi\sum_jb_j|x_j(f)|$. So \eqref{eq:D} holds for the $u_j$ with $\frac{2c}\pi$ in place of $c$. The map $x\mapsto\re x$ is a real-linear isometry of $X^*$ onto the dual of the real space $X$; so $\|\sum_jy_ju_j\|=\|\sum_jy_jx_j\|$ for real $y_j$, and the closed real span of the $u_j$ is isometric to a real subspace of $Z$. Its constants $\beta$, $\beta_+$ and $\kappa$ are at most those of $Z$, and it is reflexive if $Z$ is. Finally $|z_j+x_j(F)|\ge|\re z_j+u_j(F)|$. Therefore, if one of Theorems~\ref{thm:umd}--\ref{thm:kconv}, \ref{thm:crit}, \ref{thm:inf}, \ref{thm:ct} or~\ref{thm:proj} holds for real scalars, it also holds for complex scalars, with another absolute constant. (The seminorms in Theorems~\ref{thm:crit} and~\ref{thm:inf} are used for real $y$ only.) \emph{From now on all scalars are real}, unless the contrary is said.
+
+\subsection{Random signs}\label{ssec:signs}
+
+\begin{lemma}\label{lem:signs}
+Let \eqref{eq:B} and \eqref{eq:D} hold. For all finitely supported $(y_j)$
+\[
+\E\Bigl\|\sum_j\eps_jy_jx_j\Bigr\|\ge\frac{c^2}{32}\,|y|\qquad\text{and}\qquad\E\Bigl\|\sum_jg_jy_jx_j\Bigr\|\ge\frac{c^2}{41}\,|y| ,
+\]
+where the $g_j$ are independent standard normal variables.
+\end{lemma}
+
+\begin{proof}
+The second inequality follows from the first one: since $\E|g_j|=(2/\pi)^{1/2}$, Jensen's inequality gives $\E\|\sum_jg_jy_jx_j\|=\E\|\sum_j\eps_j|g_j|y_jx_j\|\ge(2/\pi)^{1/2}\,\E\|\sum_j\eps_jy_jx_j\|$.
+
+For the first one we may assume that $y_j\ge0$ and $|y|=1$. Let $r$ be the left side and $\delta=\frac{c^2}8$. If $y_j>\sqrt\delta$ for some $j$, then, by Jensen's inequality in the other signs, $r\ge y_j\|x_j\|\ge\sqrt\delta\,c>\frac{c^2}{32}$. Let now $y_j^2\le\delta$ for all $j$. Let $\eta_j$ be independent with $\P(\eta_j=1)=\delta=1-\P(\eta_j=0)$, and $s=\sum_j\eta_jy_j^2$. Then $\E s=\delta$ and $\E s^2\le\delta^2+\delta\sum_jy_j^4\le2\delta^2$. By H\"older's inequality $\E s\le(\E s^{1/2})^{2/3}(\E s^2)^{1/3}$, so $\E s^{1/2}\ge(\frac\delta2)^{1/2}$. We use \eqref{eq:D} for $b_j=\eta_jy_j$ and get
+\[
+c\Bigl(\frac\delta2\Bigr)^{1/2}\le\E\sup_{\|f\|\le1}\sum_j\eta_jy_j|x_j(f)|\le\delta\sup_{\|f\|\le1}\sum_jy_j|x_j(f)|+\E\sup_{\|f\|\le1}\Bigl|\sum_j(\eta_j-\delta)y_j|x_j(f)|\Bigr| .
+\]
+The first term on the right is at most $\delta$ by \eqref{eq:B}. In the second term we symmetrize and use the contraction principle of Ledoux and Talagrand \cite[Theorem~4.12]{LT} for the function $t\mapsto|t|$. So this term is at most
+\[
+2\,\E\sup_{\|f\|\le1}\Bigl|\sum_j\eps_j\eta_jy_j|x_j(f)|\Bigr|\le4\,\E\Bigl\|\sum_j\eps_j\eta_jy_jx_j\Bigr\|\le4\,\E\Bigl\|\sum_j\eps_jy_jx_j\Bigr\|=4r .
+\]
+Since $c(\frac\delta2)^{1/2}=\frac{c^2}4$, we get $4r\ge\frac{c^2}4-\frac{c^2}8$, that is, $r\ge\frac{c^2}{32}$.
+\end{proof}
+
+\section{A random walk on signs}\label{sec:walk}
+The constants $\beta_+(N)$ and $\gamma(N)$ of a seminorm $N$ were defined in \eqref{eq:betaplus} and \eqref{eq:gamma}. In the same way we define $\beta_+(E)$ for a Banach space $E$; clearly $\beta_+(E)\le\beta(E)$. These constants do not get worse for subspaces, or if $N$ is composed with a linear map. Martingale difference sequences of length one show that $\beta_+(N)\ge1$ and $\gamma(N)\le1$ if $N\ne0$. By $e_1,\dots,e_M$ we denote the unit vectors of $\R^M$.
+
+\begin{lemma}\label{lem:walk}
+Let $V$ be a reflexive Banach space, $u_1,\dots,u_M\in V^*$, $a_j,A_j>0$, $z_j\in\R$, $\Lambda\ge1$, and $\|\sum_j\eta_jA_ju_j\|\le2^{1/2}$ whenever $|\eta_j|\le1$. Suppose that no $v\in V$ with $\|v\|\le\Lambda$ has $|z_j+u_j(v)|\ge a_j$ for all $j\le M$. Then there are a random vector $W\in\R^M$ and random integers $n_j\ge0$ $(j\le M)$ with
+\begin{align}
+&\Bigl\|\sum_jW_ju_j\Bigr\|\le11;\label{eq:W1}\\
+&\E W_j^2=4A_j^2\,\E n_j\ \text{ for every }j,\qquad\frac34\Lambda\le\E\sum_ja_jA_jn_j\le\Lambda;\label{eq:W2}
+\end{align}
+and for every seminorm $N$ on $\R^M$
+\begin{equation}\label{eq:W3}
+\E N\bigl((A_j\xi_j)_j\bigr)^2\le\frac14\beta_+(N)^2\,\E N(W)^2,\qquad\gamma(N)\,\E\sum_jn_jA_j^2N(e_j)^2\le\frac14\E N(W)^2 .
+\end{equation}
+Here, given $(n_j)$, the $\xi_j$ are independent, and $\xi_j$ is a sum of $n_j$ independent random signs.
+\end{lemma}
+
+\begin{proof}
+\emph{The numbers $b^\tau_j$.} Let $\tau\in\{-1,1\}^M$. The compact convex set $\{(u_j(v))_j:\|v\|\le\Lambda\}$ and the closed convex set $\{w:\tau_j(z_j+w_j)\ge a_j\text{ for all }j\}$ are disjoint. So there is $y\in\R^M$ with
+\[
+\sup_{\|v\|\le\Lambda}\sum_jy_ju_j(v)<\inf\Bigl\{\sum_jy_jw_j:\ \tau_jw_j\ge a_j-\tau_jz_j\text{ for all }j\Bigr\} .
+\]
+The infimum is finite, so $y_j=\tau_jb_j$ with $b_j\ge0$, and it equals $\sum_jb_j(a_j-\tau_jz_j)$. Since $y\ne0$, we may assume that $\sum_ja_jb_j=1$. So for every $\tau$ there are $b^\tau_j\ge0$ with
+\begin{equation}\label{eq:sep}
+\sum_ja_jb^\tau_j=1,\qquad\Lambda\Bigl\|\sum_j\tau_jb^\tau_ju_j\Bigr\|<q(\tau):=1-\sum_j\tau_jb^\tau_jz_j .
+\end{equation}
+
+\emph{The walk.} Let $\tau(t)$, $t\ge0$, be the Markov chain on $\{-1,1\}^M$ in which the $j$-th sign changes at the rate $b^\tau_j/A_j$, with $\tau_j(0)=1$ if $z_j\ge0$ and $\tau_j(0)=-1$ if $z_j<0$. Let $n_j(t)$ be the number of changes of the $j$-th sign up to the time $t$, and
+\[
+S(t)=(\tau_j(t)A_j)_j,\qquad D(t)=2\int_0^t(\tau_jb^\tau_j)_j\,ds,\qquad W(t)=S(t)-S(0)+D(t).
+\]
+A change of the $j$-th sign adds $-2\tau_jA_je_j$ to $S$; so $W$ is a martingale. Its paths have finite variation, hence $W_j^2-4A_j^2n_j$ is a martingale, too. The compensator of $\sum_ja_jA_jn_j$ is $\int_0^t\sum_ja_jb^\tau_j\,ds=t$. Let $r(t)=\int_0^tq(\tau(s))\,ds$; this is increasing by \eqref{eq:sep}. The sum $\sum_j\tau_j(t)A_jz_j$ is largest at $t=0$. So
+\[
+\E\int_0^t2\sum_j\tau_jb^\tau_jz_j\,ds=\E\sum_j\bigl(\tau_j(0)-\tau_j(t)\bigr)A_jz_j\ge0,\qquad\text{and therefore}\qquad\E r(t)\le t .
+\]
+Let $\sigma$ be the minimum of $\Lambda$ and the first time with $r=4\Lambda$. Then $\P(\sigma<\Lambda)\le\E r(\Lambda)/(4\Lambda)\le\frac14$, so $\frac34\Lambda\le\E\sigma\le\Lambda$. Let $W=W(\sigma)$ and $n_j=n_j(\sigma)$. By optional stopping we get \eqref{eq:W2}, since $\E\sum_ja_jA_jn_j=\E\sigma$. For $t\le\sigma$ we have $\|\sum_jD_j(t)u_j\|\le2r(t)/\Lambda\le8$ by \eqref{eq:sep}, and $\|\sum_jS_j(t)u_j\|\le2^{1/2}$. This gives \eqref{eq:W1}.
+
+\emph{Randomization.} Let $0=t_0<\dots<t_l=\Lambda$ and $d_i=W(t_i\wedge\sigma)-W(t_{i-1}\wedge\sigma)$. Then $\E N(\sum_i\eps_id_i)^2\le\beta_+(N)^2\,\E N(W)^2$. Let the mesh of the partition tend to $0$. Almost every path has finitely many jump times $s_1<s_2<\cdots$ in $[0,\sigma]$, which finally lie in different intervals, and $D$ is Lipschitz continuous, so that $\sum_i\eps_i(D(t_i\wedge\sigma)-D(t_{i-1}\wedge\sigma))\to0$ in mean square with respect to the signs. By Fatou's lemma
+\[
+\E N\Bigl(\sum_i\eps_i\,\Delta S(s_i)\Bigr)^2\le\beta_+(N)^2\,\E N(W)^2,\qquad\Delta S(s)=S(s)-S(s-) .
+\]
+If the $j$-th sign changes at $s_i$, then $\Delta S(s_i)=\pm2A_je_j$. So, given the walk, $\sum_i\eps_i\Delta S(s_i)$ has the law of $2(A_j\xi_j)_j$. This is the first part of \eqref{eq:W3}. In the same way $\sum_iN(d_i)^2\to\sum_iN(\Delta S(s_i))^2=4\sum_jn_jA_j^2N(e_j)^2$, and this gives the second part.
+\end{proof}
+
+\section{The criterion, UMD spaces and reflexive spans}\label{sec:crit}
+
+\begin{proof}[Proof of Theorem \ref{thm:crit}]
+By Section~\ref{ssec:conv} we may assume that $X$ has finite dimension, $a_j>0$ and $\sum_ja_j^2=1$. Let $\Lambda\ge1$, and suppose that the coefficient problem for these $a_j$, $z_j$ has no solution with $\|F\|\le\Lambda$. We find a bound for $\Lambda$. By \eqref{eq:upper} $\|\sum_j\eta_ja_jx_j\|\le1$ for $|\eta_j|\le1$. So Lemma~\ref{lem:walk} applies with $V=X$, $u_j=x_j$, $A_j=a_j$, $M=m$. Let $Q=\sum_ja_j^2n_j$. By \eqref{eq:W2} $\frac34\Lambda\le\E Q\le\Lambda$ and $\E|W|^2=4\E Q\le4\Lambda$. By \eqref{eq:between}, \eqref{eq:W1} and Jensen's inequality
+\begin{equation}\label{eq:E2}
+\E N(W)^2\le A^2\,\E\Bigl\|\sum_jW_jx_j\Bigr\|^{2(1-\theta)}|W|^{2\theta}\le121A^2\,(\E|W|^2)^\theta\le121A^2(4\Lambda)^\theta .
+\end{equation}
+
+(a) Fix $(n_j)$. Since $\E\xi_j^2=n_j$ and $\E\xi_j^4\le3n_j^2$, H\"older's inequality gives $\E|\xi_j|\ge(\E\xi_j^2)^{3/2}(\E\xi_j^4)^{-1/2}\ge(n_j/3)^{1/2}$. The $\xi_j$ are independent and symmetric. So by \eqref{eq:between}, Jensen's inequality and Lemma~\ref{lem:signs}, with $c_0=\frac{c^2}{32}$,
+\begin{equation}\label{eq:E3}
+\E_\xi N\bigl((a_j\xi_j)_j\bigr)^2\ge\Bigl(\E_\xi\Bigl\|\sum_ja_j\xi_jx_j\Bigr\|\Bigr)^2\ge\Bigl(\E\Bigl\|\sum_j\eps_ja_j(\E|\xi_j|)x_j\Bigr\|\Bigr)^2\ge c_0^2\sum_ja_j^2(\E|\xi_j|)^2\ge\frac{c_0^2}3Q .
+\end{equation}
+With \eqref{eq:W3} and \eqref{eq:E2} we get $\frac14c_0^2\Lambda\le\frac14\beta_+(N)^2\cdot121A^2(4\Lambda)^\theta$, that is, $\Lambda^{1-\theta}\le484A^2\beta_+(N)^2c_0^{-2}$.
+
+(b) We have $N(e_j)\ge\|x_j\|\ge c$. So by \eqref{eq:W3} and \eqref{eq:E2} $\frac34\gamma(N)c^2\Lambda\le\frac14\cdot121A^2(4\Lambda)^\theta$, that is, $\Lambda^{1-\theta}\le162A^2\gamma(N)^{-1}c^{-2}$.
+
+In both cases the right side is at least $1$. So there is a solution with $\|F\|\le\Lambda$ for all $\Lambda$ beyond the stated bound, and by compactness also for the bound itself.
+\end{proof}
+
+The trivial estimate of the randomized sum, by \eqref{eq:upper} alone, is of the order $\Lambda^{1/2}$, and \eqref{eq:E3} is a lower bound of the same order. So every gain in the upper bound decides the matter, and \eqref{eq:between} gives the gain $\Lambda^{\theta/2}$ in place of $\Lambda^{1/2}$.
+
+\begin{proof}[Proof of Proposition \ref{prop:refl}]
+Here $\K$ may be $\R$ or $\C$. Let $R\colon X\to Z^*$, $(RF)(x)=x(F)$. For $x\in Z=Z^{**}$ we have $\sup\{|(RF)(x)|:\|F\|\le1\}=\|x\|$. So by the Hahn--Banach theorem in $Z^*$, whose dual is $Z$, the closure of the image of the unit ball of $X$ is the unit ball of $Z^*$. Since $X$ is complete, $R$ maps the open unit ball of $X$ onto the open unit ball of $Z^*$ (this is the usual step in the proof of the open mapping theorem). If $J$ is finite, there is nothing to prove; let $J=\N$, and let $F_n$ be the element that the hypothesis gives for $I=\{1,\dots,n\}$. The sequence $(RF_n)$ has a weak$^*$ cluster point $\psi\in Z^*$, $\|\psi\|\le L$, and $|z_j+\psi(x_j)|\ge a_j$ for all $j$, because $|z_j+(RF_n)(x_j)|\ge a_j$ for $n\ge j$. Take $F\in X$ with $RF=\psi$ and $\|F\|\le L'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:umd}]
+For a finite family we use Theorem~\ref{thm:crit}(a) with $N(y)=\|\sum_jy_jx_j\|$, $\theta=0$, $A=1$. Then $\beta_+(N)\le\beta(Z)$. Let $J=\N$. For every finite $I\subset J$ there is a solution for the indices in $I$ with the bound $C\beta(Z)^2c^{-4}$. UMD spaces are superreflexive (Maurey \cite{Mau}, Aldous \cite{Ald}; see \cite[Theorem~4.3.3]{HNVW}). So $Z$ is reflexive, and Proposition~\ref{prop:refl} gives a solution for all $j$.
+\end{proof}
+
+\begin{proof}[Proof of the last inequality in Corollary \ref{cor:fd}]
+Let $V\subset B^m$ with $c=d(V)>0$, and let $X=\spa V$ with the unit ball $V$ and the coordinates as functionals $x_j$. Then \eqref{eq:B} and \eqref{eq:D} hold, $Z=X^*$, and $\beta(X^*)=\beta(X)$.
+\end{proof}
+
+\section{Infinite families: proof of Theorem \ref{thm:inf}}\label{sec:inf}
+We may assume that all $a_j>0$: replace $a_j$ by $2^{-1/2}\max(a_j,2^{-j})$ and $z_j$ by $2^{-1/2}z_j$. Fix $\Lambda\ge1$.
+
+\emph{The auxiliary space.} For fixed $k$ we have $\sum_j\|T_k^*x_j\|^2<\infty$. Indeed, let $v_1,\dots,v_d$ be a basis of $V_k$ and $\|v^*\|\le C_k\sum_l|v^*(v_l)|$ for $v^*\in V_k^*$. Then $\sum_j\|T_k^*x_j\|^2\le C_k^2d\sum_l\sum_j|x_j(T_kv_l)|^2<\infty$ by \eqref{eq:B}. So we can choose, one after another, integers $0=k_0<k_1<k_2<\cdots$ such that with $T^{(n)}=T_{k_n}$
+\begin{equation}\label{eq:F2}
+\sum_{j>k_i}a_j^2\le8^{-i}\quad(i\ge1),\qquad\sum_{j>k_i}\|T^{(n)*}x_j\|^2\le\frac{4^{-i}}\Lambda\quad(1\le n<i).
+\end{equation}
+Let $D_j=2^{-i}$ for $k_i<j\le k_{i+1}$, $i\ge0$. Then
+\begin{equation}\label{eq:F3}
+\sum_{n\ge1:\,k_n\ge j}2^{-n}=D_j,\qquad\sum_{n\ge1:\,k_{n+1}\ge j}2^{-n}\le2D_j,\qquad\sum_{j>k_{n+1}}D_j^{-1}\|T^{(n)*}x_j\|^2\le\sum_{i>n}2^i\,\frac{4^{-i}}\Lambda\le\frac1\Lambda .
+\end{equation}
+Let $V$ be the $\ell^2$-sum of the spaces $V_{k_n}$, $n\ge1$; it is reflexive. The formula $T(v_n)_n=\sum_n2^{-n/2}T^{(n)}v_n$ defines an operator $T\colon V\to X$ with $\|T\|\le1$. Let $u_j=T^*x_j=(2^{-n/2}T^{(n)*}x_j)_n\in V^*$. By \eqref{eq:B} $\sum_j|u_j(v)|^2\le\|v\|^2$, so $\|\sum_jy_ju_j\|\le|y|$. Let $A_j=a_j/D_j$. By \eqref{eq:F2} $\sum_jA_j^2\le1+\sum_{i\ge1}4^i8^{-i}=2$. So the $u_j$ and $A_j$ satisfy the hypothesis of Lemma~\ref{lem:walk} for every $M$.
+
+\emph{Claim: if $\Lambda$ is greater than the bound in the theorem, then for every $M$ some $v\in V$ with $\|v\|\le\Lambda$ has $|z_j+u_j(v)|\ge a_j$ for $j\le M$.} The claim implies the theorem. A weak limit $v$ of these elements for $M\to\infty$ has $\|v\|\le\Lambda$ and $|z_j+u_j(v)|\ge a_j$ for all $j$. Then $F=Tv\in X$ is a solution, because $x_j(Tv)=u_j(v)$.
+
+\emph{Proof of the claim.} Suppose that for some $M$ there is no such $v$, and let $W$, $n_j$, $\xi_j$ be as in Lemma~\ref{lem:walk}. We may enlarge $M$; so let $M$ be one of the numbers $k_i$. Let $Q=\sum_ja_jA_jn_j=\sum_jD_jA_j^2n_j$. By \eqref{eq:W2}
+\[
+\frac34\Lambda\le\E Q\le\Lambda,\qquad\E\sum_jD_jW_j^2=4\,\E Q\le4\Lambda .
+\]
+For $n\ge1$ let $M_n=\min(k_{n+1},M)$, let $N_n(y)=N_{k_n,M_n}((y_j)_{j\le M_n})$, a seminorm on $\R^M$, and $w_n=\sum_{j\le M_n}W_jT^{(n)*}x_j\in V_{k_n}^*$.
+
+\emph{Upper bound.} By \eqref{eq:F1} and H\"older's inequality for the sum over $n$ with the weights $2^{-n}$ and for the expectation
+\[
+\sum_n2^{-n}\,\E N_n(W)^2\le A^2\Bigl(\sum_n2^{-n}\,\E\|w_n\|^2\Bigr)^{1-\theta}\Bigl(\sum_n2^{-n}\,\E\sum_{j\le M_n}W_j^2\Bigr)^\theta ,
+\]
+and by \eqref{eq:F3} $\sum_n2^{-n}\,\E\sum_{j\le M_n}W_j^2\le2\,\E\sum_jD_jW_j^2\le8\Lambda$. Moreover $w_n=\sum_{j\le M}W_jT^{(n)*}x_j-\sum_{k_{n+1}<j\le M}W_jT^{(n)*}x_j$. For the first sums \eqref{eq:W1} gives $\sum_n2^{-n}\|\sum_{j\le M}W_jT^{(n)*}x_j\|^2=\|\sum_jW_ju_j\|^2\le121$. By the Cauchy--Schwarz inequality and \eqref{eq:F3} the mean square of the norm of the second sum is at most
+\[
+\E\sum_jD_jW_j^2\cdot\sum_{j>k_{n+1}}D_j^{-1}\|T^{(n)*}x_j\|^2\le4 .
+\]
+So $\sum_n2^{-n}\,\E\|w_n\|^2\le2\cdot121+2\cdot4=250$, and
+\begin{equation}\label{eq:F4}
+\sum_n2^{-n}\,\E N_n(W)^2\le250\,A^2(8\Lambda)^\theta .
+\end{equation}
+
+\emph{Lower bound in case (a).} Fix $(n_j)$ and let $m_n=\min(k_n,M)$. By \eqref{eq:F1}, by Jensen's inequality (we omit the independent symmetric terms with $j>m_n$), by the lower bound for $T_{k_n}^*$, and by Lemma~\ref{lem:signs} as in \eqref{eq:E3}
+\[
+\E_\xi N_n\bigl((A_j\xi_j)_j\bigr)^2\ge\Bigl(\E_\xi\Bigl\|\sum_{j\le m_n}A_j\xi_jT^{(n)*}x_j\Bigr\|\Bigr)^2\ge b^2\Bigl(\E_\xi\Bigl\|\sum_{j\le m_n}A_j\xi_jx_j\Bigr\|\Bigr)^2\ge\frac{b^2c_0^2}3\sum_{j\le m_n}A_j^2n_j ,
+\]
+$c_0=\frac{c^2}{32}$. Hence by \eqref{eq:F3} $\sum_n2^{-n}\,\E N_n((A_j\xi_j)_j)^2\ge\frac13b^2c_0^2\,\E\sum_jD_jA_j^2n_j=\frac13b^2c_0^2\,\E Q\ge\frac14b^2c_0^2\Lambda$. By \eqref{eq:W3} and \eqref{eq:F4} this is at most $\frac14\beta_+^2\cdot250A^2(8\Lambda)^\theta$. So $\Lambda^{1-\theta}\le2000A^2\beta_+^2b^{-2}c_0^{-2}$.
+
+\emph{Lower bound in case (b).} For $j\le m_n$ we have $N_n(e_j)\ge\|T^{(n)*}x_j\|\ge b\|x_j\|\ge bc$. So by \eqref{eq:F3}, \eqref{eq:W3} and \eqref{eq:F4}
+\[
+\frac34\gamma b^2c^2\Lambda\le\gamma b^2c^2\,\E Q\le\sum_n2^{-n}\gamma\,\E\sum_jn_jA_j^2N_n(e_j)^2\le\frac14\cdot250A^2(8\Lambda)^\theta ,
+\]
+and $\Lambda^{1-\theta}\le700A^2\gamma^{-1}b^{-2}c^{-2}$. This proves the claim and the theorem.\qed
+
+\begin{remark}\label{rem:finite}
+(a) \emph{Finite families.} The theorem holds with the same bounds for a finite family $x_1,\dots,x_m$, if there are $V_m$, $T_m$ and one seminorm $N=N_{m,m}$ as above. Drop the indices with $a_j=0$ and enlarge the other $a_j$, so that $\sum_ja_j^2=1$. Let $u_j=T_m^*x_j$ and $A_j=a_j$. By \eqref{eq:B} $\|\sum_jy_ju_j\|\le|y|$, so Lemma~\ref{lem:walk} applies with $V=V_m$. If no $v\in V_m$ with $\|v\|\le\Lambda$ solves the problem, then \eqref{eq:F1}, \eqref{eq:W1} and \eqref{eq:W2} give $\E N(W)^2\le121A^2(4\Lambda)^\theta$, and as in the proof of Theorem~\ref{thm:crit} the left side of the first or second inequality in \eqref{eq:W3} is at least $\frac14b^2c_0^2\Lambda$ in case (a) and $\frac34\gamma b^2c^2\Lambda$ in case (b). This bounds $\Lambda$, and $F=T_mv$ is a solution.
+
+(b) The space $V$ depends on the sequence $(a_j)$ and on $\Lambda$. The finite dimension of the $V_k$ is used in \eqref{eq:F2}. In the $n$-th component the indices $j>k_{n+1}$ are almost invisible, and those with $j\le k_n$ are seen with the full lower bound. So the Euclidean norm in \eqref{eq:F1} and the lower bound are counted with the same weights $D_j$, up to a factor $2$. An $\ell^2$-sum of operators was used in the same way in \cite[Theorem~6]{CPB}.
+\end{remark}
+
+\section{Subspaces of \texorpdfstring{$L^1(\nu;E)$}{L1(nu;E)}, and \texorpdfstring{$C(T;Y)$}{C(T;Y)}: proof of Theorem \ref{thm:ct}}\label{sec:ct}
+The following lemma goes back to Nikishin, Maurey and Pisier; see \cite[Section~1]{Pi86}. We give a proof for the convenience of the reader.
+
+\begin{lemma}\label{lem:density}
+Let $E$ be a Banach space, $f_1,\dots,f_m\in L^1(\nu;E)$, $u(y)=\sum_jy_jf_j$, and let $\|u(y)\|_{L^1}\le D|y|$ for $y\in\R^m$. There is $\phi\ge0$ with $\int\phi\,d\nu\le1$ and
+\begin{equation}\label{eq:L1}
+\int_S\|u(y)\|_E\,d\nu\le2^{1/2}D|y|\Bigl(\int_S\phi\,d\nu\Bigr)^{1/2}\qquad\text{for all measurable }S\text{ and all }y\in\R^m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $q$ be the least constant with $\int\max_i\|u(y_i)\|_E\,d\nu\le q(\sum_i|y_i|^2)^{1/2}$ for all finite families $(y_i)$ in $\R^m$. Then $q\le D$: for vectors $w_i\in E$ we have $\max_i\|w_i\|\le\E\|\sum_i\eps_iw_i\|$, so the left side is at most $\E\|u(\sum_i\eps_iy_i)\|_{L^1}\le D\,\E|\sum_i\eps_iy_i|\le D(\sum_i|y_i|^2)^{1/2}$. We may assume $q>0$. For $\delta>0$ take a family with $\sum_i|y_i|^2=1$ for which $\psi_\delta=\max_i\|u(y_i)\|_E$ has an integral of at least $q-\delta$. For $t>0$, a measurable $S$ and $y\in\R^m$
+\[
+q(1+t^2|y|^2)^{1/2}\ge\int\max(\psi_\delta,t\|u(y)\|_E)\,d\nu\ge\int\psi_\delta\,d\nu-\int_S\psi_\delta\,d\nu+t\int_S\|u(y)\|_E\,d\nu ,
+\]
+and therefore $t\int_S\|u(y)\|_E\,d\nu\le\int_S\psi_\delta\,d\nu+\delta+\frac12qt^2|y|^2$. Since $0\le\psi_\delta\le(\sum_j\|f_j\|_E^2)^{1/2}\in L^1(\nu)$, some sequence $\psi_{\delta_k}$ with $\delta_k\to0$ converges weakly in $L^1(\nu)$ to a function $\psi$. Then $\int\psi\,d\nu\le q$ and $t\int_S\|u(y)\|_E\,d\nu\le\int_S\psi\,d\nu+\frac12qt^2|y|^2$ for all $t>0$. The best $t$ gives $\int_S\|u(y)\|_E\,d\nu\le(2q\int_S\psi\,d\nu)^{1/2}|y|$. Take $\phi=\psi/q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:ct}(a)]
+Let $J=\{1,\dots,m\}$, $f_j=Rx_j$ and $u(y)=\sum_jy_jf_j$. By \eqref{eq:upper} $\|u(y)\|_{L^1}\le D|y|$. Let $\phi$ be as in Lemma~\ref{lem:density}, $\lambda=\phi\nu$, a measure of total mass at most $1$, and $h_y=\|u(y)\|_E/\phi$. By \eqref{eq:L1} for $S=\{\phi=0\}$ we have $u(y)=0$ almost everywhere on this set. Let $s=\|u(y)\|_{L^1}=\int h_y\,d\lambda$ and $q=2D^2|y|^2$. By \eqref{eq:L1} for $S=\{h_y>t\}$ we get $\lambda(h_y>t)\le\min(\frac st,\frac q{t^2})$. So
+\begin{equation}\label{eq:interp}
+\int h_y^{4/3}\,d\lambda=\frac43\int_0^\infty t^{1/3}\lambda(h_y>t)\,dt\le6s^{2/3}q^{1/3},\qquad\|h_y\|_{L^{4/3}(\lambda)}\le5(Ds|y|)^{1/2} .
+\end{equation}
+(Split the integral at $t=q/s$.) Let $N(y)=D\|u(y)/\phi\|_{L^{4/3}(\lambda;E)}=D\|h_y\|_{L^{4/3}(\lambda)}$. Then
+\[
+\Bigl\|\sum_jy_jx_j\Bigr\|\le Ds\le N(y)\le5D^2\Bigl\|\sum_jy_jx_j\Bigr\|^{1/2}|y|^{1/2} ,
+\]
+which is \eqref{eq:between} with $\theta=\frac12$ and $A=5D^2$. The space $L^{4/3}(\lambda;E)$ is a UMD space with a constant that depends only on $E$ \cite[Proposition~4.2.15 and Theorem~4.2.7]{HNVW}. So $\beta_+(N)\le C(E)$, and Theorem~\ref{thm:crit}(a) gives the bound $C(E)D^8c^{-8}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:ct}(b)]
+We verify the hypotheses of Theorem~\ref{thm:inf}(a) with $b=\frac12$ and $\theta=\frac12$. Let $k$ be given, let $e_1,\dots,e_r$ be a finite $\frac18$-net of the unit sphere of $\spa\{x_1,\dots,x_k\}$, and choose $h_i\in X$ with $\|h_i\|\le1$ and $e_i(h_i)\ge\frac78$. Take a finite partition of unity $(\varphi_l)$ on $T$ and points $t_l\in T$ such that $\|h_i(t)-h_i(t_l)\|\le\frac18$ for all $i$, if $\varphi_l(t)\ne0$. Let $Y_0=\spa\{h_i(t_l)\}\subset Y$, let $V_k$ be the $\ell^\infty$-sum of copies of $Y_0$, one for each $l$, and $T_k(y_l)_l=\sum_l\varphi_ly_l$. Then $\|T_k\|\le1$ and $\|h_i-T_k(h_i(t_l))_l\|\le\frac18$. Let $\|x\|=1$ and choose $i$ with $\|x-e_i\|\le\frac18$. Then
+\[
+\|T_k^*x\|\ge x\bigl(T_k(h_i(t_l))_l\bigr)\ge x(h_i)-\frac18\ge e_i(h_i)-\frac14\ge\frac12 .
+\]
+The space $V_k^*$ is the $\ell^1$-sum of copies of $Y_0^*$, that is, $L^1(\nu;Y_0^*)$ with a counting measure $\nu$, and $\|\sum_{j\le M}y_jT_k^*x_j\|\le|y|$ by \eqref{eq:B}. So, as in the proof of (a) with $D=1$ and $E=Y_0^*$, there are seminorms $N_{k,M}$ with \eqref{eq:F1}, $A=5$ and $\theta=\frac12$. Since $\beta(Y_0^*)=\beta(Y_0)\le\beta(Y)$, the numbers $\beta_+(N_{k,M})$ are bounded by a constant that depends only on $\beta(Y)$. Theorem~\ref{thm:inf}(a), for finite families Remark~\ref{rem:finite}(a), gives the assertion.
+\end{proof}
+
+\section{Banach lattices: proof of Theorem \ref{thm:latt}}\label{sec:latt}
+We use the criterion with the norm of a Calder\'on product of the given lattice with a space $L^2(\lambda)$. For the convenience of the reader we give direct proofs of its properties.
+
+\begin{lemma}\label{lem:subgrad}
+If $N$ is a seminorm on $\R^m$ with $\frac12(N(x+y)^2+N(x-y)^2)\ge N(x)^2+\kappa N(y)^2$ for all $x,y$, then $\gamma(N)\ge\frac\kappa2$.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma=N^2$, and let $l$ be a subgradient of the convex function $\Gamma$ at $x$. For the points $x+d$ and $x$ the inequality gives $\Gamma(x+d)\ge2\Gamma(x+\frac12d)-\Gamma(x)+\frac12\kappa\Gamma(d)\ge\Gamma(x)+l(d)+\frac12\kappa\Gamma(d)$. So $\E\Gamma(x+d)\ge\Gamma(x)+\frac12\kappa\,\E\Gamma(d)$ if $\E d=0$. Use this conditionally for each term of a martingale difference sequence.
+\end{proof}
+
+\begin{lemma}\label{lem:calderon}
+Let $\Omega$ be a compact space and $\|\cdot\|_Y$ a seminorm on $C(\Omega)$ with $\|z\|_Y\le\|z'\|_Y$ if $|z|\le|z'|$, and $\sum_i\|z_i\|_Y^2\le\|(\sum_iz_i^2)^{1/2}\|_Y^2$ for all finite families. Let $h_1,\dots,h_m\in C(\Omega)$ with $\sum_j|h_j|>0$ everywhere, $h(y)=\sum_jy_jh_j$, and
+\[
+\Bigl\|\Bigl(\sum_ih(y_i)^2\Bigr)^{1/2}\Bigr\|_Y^2\le H^2\sum_i|y_i|^2\qquad\text{for all finite families }(y_i)\text{ in }\R^m .
+\]
+Let $0<\theta<1$ and $\frac1p=1-\frac\theta2$. There is a seminorm $N$ on $C(\Omega)$ with $\|z\|_Y\le N(z)$ for all $z$, with $N(h(y))\le\|h(y)\|_Y^{1-\theta}(H|y|)^\theta$ for $y\in\R^m$, and
+\begin{equation}\label{eq:twoconv}
+\frac12\bigl(N(z+w)^2+N(z-w)^2\bigr)\ge N(z)^2+(p-1)N(w)^2\qquad\text{for all }z,w\in C(\Omega) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All measures are positive Radon measures on $\Omega$, unless the contrary is said. For $k\in C_+(\Omega)=\{k\in C(\Omega):k\ge0\}$ let $\Phi(k)=\|k^{1/2}\|_Y^2$. This functional is monotone, positively homogeneous and superadditive, hence concave. Let $\mathcal L$ be the set of all measures $\lambda'$ with $\Phi(k)\le\int k\,d\lambda'$ for all $k\in C_+(\Omega)$.
+
+\emph{Step 1. If $\mathcal K\subset C_+(\Omega)$ is convex and contains a strictly positive function, and $\Phi\le H^2$ on $\mathcal K$, there is $\lambda\in\mathcal L$ with $\int k\,d\lambda\le H^2$ for $k\in\mathcal K$.} The convex sets $\mathcal Q=\{(k,s):k\in C_+(\Omega),\ s<\Phi(k)\}$ and $\mathcal K\times[H^2,\infty)$ in $C(\Omega)\times\R$ are disjoint, and $\mathcal Q$ has interior points (near $k=1$, since $\Phi(k)\ge(\min k)\Phi(1)$). So there are a signed measure $\lambda$ and numbers $\mu$, $\alpha$, $(\lambda,\mu)\ne0$, with $\int k\,d\lambda-\mu s\ge\alpha\ge\int k'\,d\lambda-\mu s'$ for $(k,s)\in\mathcal Q$, $k'\in\mathcal K$, $s'\ge H^2$. Letting $s\to-\infty$ we get $\mu\ge0$. Since $\mathcal Q$ is a cone, $\int k\,d\lambda\ge\mu\Phi(k)$ for $k\in C_+(\Omega)$, and $\alpha\le0$. So $\lambda\ge0$ and $\int k'\,d\lambda\le\mu H^2$ on $\mathcal K$. If $\mu=0$, then $\lambda=0$, because $\mathcal K$ contains a strictly positive function; so $\mu>0$, and we may take $\mu=1$.
+
+We fix $\lambda$ for $\mathcal K=\{\sum_ih(y_i)^2:\sum_i|y_i|^2\le1\}$. This set is convex, and it contains $\frac1m\sum_jh_j^2$. So $\int h(y)^2\,d\lambda\le H^2|y|^2$. With $\mathcal K=\{k+\delta\}$, $\delta\to0$, Step~1 also gives $\Phi(k)=\inf_{\lambda'\in\mathcal L}\int k\,d\lambda'$ for all $k\in C_+(\Omega)$.
+
+\emph{Step 2.} Let $\mathcal M$ be the set of all measures $\omega$ with $\int|z|\,d\omega\le\|z\|_Y$ for all $z$. By the Hahn--Banach theorem $\|z\|_Y=\max_{\omega\in\mathcal M}\int|z|\,d\omega$ (replace a norming functional by its absolute value). So $\lambda'\in\mathcal L$ if and only if $(\int|z|\,d\omega)^2\le\int z^2\,d\lambda'$ for all $z$ and all $\omega\in\mathcal M$, that is, $\omega\ll\lambda'$ and $\int(\frac{d\omega}{d\lambda'})^2d\lambda'\le1$ for all $\omega\in\mathcal M$. For $\lambda_i=l_i\mathbf m$ with a common measure $\mathbf m$ this says that $\int g^2l_i^{-1}\,d\mathbf m\le1$ for all $\omega=g\,\mathbf m\in\mathcal M$ ($g=0$ almost everywhere on $\{l_i=0\}$). Hence, if $\lambda_1,\lambda_2\in\mathcal L$, then
+\begin{equation}\label{eq:Y1}
+\lambda_1^{1-\theta}\lambda_2^\theta:=l_1^{1-\theta}l_2^\theta\,\mathbf m\in\mathcal L,\qquad(s_1l_1^{-1}+s_2l_2^{-1})^{-1}\mathbf m\in\mathcal L\quad\text{for }s_1,s_2>0,\ s_1+s_2=1 ,
+\end{equation}
+the first by H\"older's inequality.
+
+\emph{Step 3.} Write $\lambda=l\,\mathbf m$, and let $N(z)^2=\inf_{\lambda'\in\mathcal L}\int z^2\,d(\lambda'^{1-\theta}\lambda^\theta)$.
+
+(i) By H\"older's inequality $\int z^2\,d(\lambda'^{1-\theta}\lambda^\theta)\le(\int z^2\,d\lambda')^{1-\theta}(\int z^2\,d\lambda)^\theta$. So $N(z)^2\le\|z\|_Y^{2(1-\theta)}(\int z^2\,d\lambda)^\theta$, and $N(h(y))\le\|h(y)\|_Y^{1-\theta}(H|y|)^\theta$. By \eqref{eq:Y1} $N(z)^2\ge\Phi(z^2)=\|z\|_Y^2$.
+
+(ii) The function $k\mapsto N(k^{1/2})^2$ is an infimum of linear functionals, hence superadditive: $N((z^2+w^2)^{1/2})^2\ge N(z)^2+N(w)^2$.
+
+(iii) \emph{We have $N((|z|^p+|w|^p)^{1/p})^p\le N(z)^p+N(w)^p$.} Let $k_1=|z|^p$, $k_2=|w|^p$, $n_1>N(z)^p$, $n_2>N(w)^p$. Since $\frac2p=2-\theta$, there are $\lambda_i=l_i\mathbf m\in\mathcal L$ with $\int k_i^{2-\theta}l_i^{1-\theta}l^\theta\,d\mathbf m\le n_i^{2-\theta}$. Let $s_i=n_i/(n_1+n_2)$ and $l_3=(s_1l_1^{-1}+s_2l_2^{-1})^{-1}$. By H\"older's inequality with the exponents $2-\theta$ and $\frac{2-\theta}{1-\theta}$
+\[
+(k_1+k_2)^{2-\theta}\le\Bigl(\sum_ik_i^{2-\theta}(s_il_i^{-1})^{-(1-\theta)}\Bigr)\Bigl(\sum_is_il_i^{-1}\Bigr)^{1-\theta} ,
+\]
+that is, $(k_1+k_2)^{2-\theta}l_3^{1-\theta}\le\sum_is_i^{-(1-\theta)}k_i^{2-\theta}l_i^{1-\theta}$. By \eqref{eq:Y1}
+\[
+N\bigl((k_1+k_2)^{1/p}\bigr)^2\le\int(k_1+k_2)^{2-\theta}l_3^{1-\theta}l^\theta\,d\mathbf m\le\sum_is_i^{-(1-\theta)}n_i^{2-\theta}=(n_1+n_2)^{2-\theta} ,
+\]
+and $2-\theta=\frac2p$. This proves (iii).
+
+(iv) \emph{$N$ is a seminorm.} For $0<s<1$ we have $|z+w|\le(s^{1-p}|z|^p+(1-s)^{1-p}|w|^p)^{1/p}$. By (iii) $N(z+w)^p\le s^{1-p}N(z)^p+(1-s)^{1-p}N(w)^p$. With $n>N(z)$, $n'>N(w)$ and $s=n/(n+n')$ this gives $N(z+w)\le n+n'$.
+
+(v) For real numbers $s,t$ we have the two-point inequality $\bigl(\frac12(|s+t|^p+|s-t|^p)\bigr)^{2/p}\ge s^2+(p-1)t^2$; see \cite[Proposition~3]{BCL}. So by (iii) and (ii)
+\begin{align*}
+\frac12\bigl(N(z+w)^2+N(z-w)^2\bigr)&\ge\Bigl(\frac12\bigl(N(z+w)^p+N(z-w)^p\bigr)\Bigr)^{2/p}\ge N\Bigl(\bigl(\tfrac12(|z+w|^p+|z-w|^p)\bigr)^{1/p}\Bigr)^2\\
+&\ge N\bigl((z^2+(p-1)w^2)^{1/2}\bigr)^2\ge N(z)^2+(p-1)N(w)^2 .\qedhere
+\end{align*}
+\end{proof}
+
+Lemma~\ref{lem:calderon} replaces the factorization theorem of Krivine and Maurey for operators from $\ell^2$ into $2$-concave lattices, see \cite[Section~1.d]{LT79}. For the convexity of such products compare Pisier \cite{Pi79}.
+
+\begin{proof}[Proof of Theorem \ref{thm:latt}(a)]
+A Banach lattice of cotype~$2$ is $2$-concave \cite[Theorem~1.f.16]{LT79}, and it has an equivalent lattice norm whose constant of $2$-concavity is $1$ \cite[Proposition~1.d.8]{LT79}; this changes $D$ by a factor that depends only on $Y$. Let $J=\{1,\dots,m\}$, $f_j=Rx_j$, $u(y)=\sum_jy_jf_j$ and $e=\sum_j|f_j|$. The ideal $\{f\in Y:|f|\le te\text{ for some }t\}$ with the gauge norm is a Banach lattice with the strong unit $e$. By Kakutani's theorem \cite[Theorem~1.b.6]{LT79} it is $C(\Omega)$ for a compact space $\Omega$, with $e$ corresponding to $1$ and $f_j$ to $h_j$, $\sum_j|h_j|=1$. The norm of $Y$ restricted to $C(\Omega)$ satisfies the first two conditions of Lemma~\ref{lem:calderon}. The last one holds with $H^2=\frac\pi2D^2$: since $\E|\sum_ig_is_i|=(2/\pi)^{1/2}(\sum_is_i^2)^{1/2}$ for real $s_i$,
+\[
+\Bigl\|\Bigl(\sum_iu(y_i)^2\Bigr)^{1/2}\Bigr\|_Y=\Bigl(\frac\pi2\Bigr)^{1/2}\Bigl\|\E\Bigl|\sum_ig_iu(y_i)\Bigr|\Bigr\|_Y\le\Bigl(\frac\pi2\Bigr)^{1/2}\E\Bigl\|u\Bigl(\sum_ig_iy_i\Bigr)\Bigr\|_Y\le\Bigl(\frac\pi2\Bigr)^{1/2}D\Bigl(\sum_i|y_i|^2\Bigr)^{1/2} .
+\]
+Let $N$ be the seminorm of Lemma~\ref{lem:calderon} for $\theta=\frac12$, $p=\frac43$, and $N_1(y)=D\,N(h(y))$. Then
+\[
+\Bigl\|\sum_jy_jx_j\Bigr\|\le D\|u(y)\|_Y\le N_1(y)\le D\,\|u(y)\|_Y^{1/2}(H|y|)^{1/2}\le2D^2\Bigl\|\sum_jy_jx_j\Bigr\|^{1/2}|y|^{1/2} ,
+\]
+and $\gamma(N_1)\ge\frac16$ by \eqref{eq:twoconv} and Lemma~\ref{lem:subgrad}. Theorem~\ref{thm:crit}(b) gives the bound $(CD^4c^{-2})^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:latt}(b)]
+The dual $X^*$ is $2$-concave \cite[Theorem~1.f.16]{LT79}, so $X$ is $2$-convex with some constant $M$ \cite[Proposition~1.d.4]{LT79}. We verify the hypotheses of Theorem~\ref{thm:inf}(b) with $b=\frac12$, $\theta=\frac12$. Let $k$ be given, let $e_1,\dots,e_r$ be a $\frac18$-net of the unit sphere of $\spa\{x_1,\dots,x_k\}$, and $h_i\in X$ with $\|h_i\|\le1$, $e_i(h_i)\ge\frac78$. Let $e=\sum_i|h_i|$, and identify the ideal generated by $e$ with $C(\Omega)$ as above. Let $\delta>0$ with $\delta\|e\|\le\frac1{16}$, and take a finite partition of unity $(\varphi_l)$ on $\Omega$ and points $t_l$ with $|h_i(t)-h_i(t_l)|\le\delta$ if $\varphi_l(t)\ne0$. Let $V_k$ be $\R^d$, where $d$ is the number of the $\varphi_l$, with the norm $\|(s_l)\|=\|(\sum_ls_l^2\varphi_l)^{1/2}\|_X$, and $T_k(s)=\sum_ls_l\varphi_l\in C(\Omega)\subset X$. By the Cauchy--Schwarz inequality $|T_ks|\le(\sum_ls_l^2\varphi_l)^{1/2}$, so $\|T_k\|\le1$. For $s^i=(h_i(t_l))_l$ we have $\|s^i\|\le\|\,|h_i|+\delta e\|\le\frac{17}{16}$ and $\|h_i-T_ks^i\|\le\frac1{16}$. If $\|x\|=1$ and $\|x-e_i\|\le\frac18$, then
+\[
+x(T_ks^i)\ge x(h_i)-\frac1{16}\ge e_i(h_i)-\frac18-\frac1{16}\ge\frac{11}{16},\qquad\text{so}\qquad\|T_k^*x\|\ge\frac{11}{17}\ge\frac12 .
+\]
+With the order of the coordinates $V_k$ is a Banach lattice, and it is $2$-convex with the constant $M$, because for $s^a\in\R^d$
+\[
+\Bigl\|\Bigl(\sum_a|s^a|^2\Bigr)^{1/2}\Bigr\|_{V_k}=\Bigl\|\Bigl(\sum_a\Bigl[\Bigl(\sum_l(s^a_l)^2\varphi_l\Bigr)^{1/2}\Bigr]^2\Bigr)^{1/2}\Bigr\|_X\le M\Bigl(\sum_a\|s^a\|_{V_k}^2\Bigr)^{1/2} .
+\]
+So $V_k^*$ is $2$-concave with the constant $M$. By \eqref{eq:B} $\|\sum_jy_jT_k^*x_j\|\le|y|$. As in the proof of (a), with the renorming of \cite[Proposition~1.d.8]{LT79}, whose constants depend only on $M$, we get seminorms with \eqref{eq:F1}, $\theta=\frac12$, $A\le C(M)$ and $\gamma\ge\frac16$. Theorem~\ref{thm:inf}(b), for finite families Remark~\ref{rem:finite}(a), gives the assertion.
+\end{proof}
+
+\section{Projections of weak type \texorpdfstring{$(1,1)$}{(1,1)}: proof of Theorem \ref{thm:proj}}\label{sec:proj}
+Let first the family be finite and the scalars real; for complex scalars see Section~\ref{ssec:complex}, where the seminorm $N$ below is used for real coefficients and the functionals $\re x_j$. Let $\mathcal S=\{k\in L^2(\mu):P'k=0\}$. Then $X=\{f\in L^\infty(\mu):\int fk\,d\mu=0\text{ for all }k\in\mathcal S\}$. So $X$ is the dual of $L^1(\mu)/\overline{\mathcal S}$, where the closure is taken in $L^1(\mu)$, and for $g\in L^2(\mu)$ the functional $x_g\colon f\mapsto\int fg\,d\mu$ on $X$ has the norm $\inf_{k\in\mathcal S}\|g-k\|_{L^1}$. For $g\in L^2(\mu)$ we have
+\begin{equation}\label{eq:P1}
+\|x_g\|\le\|P'g\|_{L^1},\qquad\|P'g\|_{L^2}\le\|g\|_{L^2},\qquad\mu(|P'g|>t)\le\frac{2D\|x_g\|}t\quad(t>0).
+\end{equation}
+The first inequality holds because $\int fg\,d\mu=\int f\,P'g\,d\mu$ for $f\in X$. For the last one choose $k\in\mathcal S$ with $\|g-k\|_{L^1}\le2\|x_g\|$ and use $P'g=P'(g-k)$; if $x_g=0$, then $g\in\overline{\mathcal S}$, and the hypothesis gives $P'g=0$. Let
+\[
+N(y)=\Bigl\|P'\Bigl(\sum_jy_j\psi_j\Bigr)\Bigr\|_{L^{4/3}(\mu)} .
+\]
+As in \eqref{eq:interp}, with $s=2D\|\sum_jy_jx_j\|$ and $q=|y|^2$, \eqref{eq:P1} gives
+\[
+\Bigl\|\sum_jy_jx_j\Bigr\|\le N(y)\le(6s^{2/3}q^{1/3})^{3/4}\le6D^{1/2}\Bigl\|\sum_jy_jx_j\Bigr\|^{1/2}|y|^{1/2} .
+\]
+The space $L^{4/3}(\mu)$, real or complex, satisfies $\frac12(\|z+w\|^2+\|z-w\|^2)\ge\|z\|^2+\frac13\|w\|^2$ \cite{BCL}; this follows from the two-point inequality in the same way as \eqref{eq:twoconv}. So $\gamma(N)\ge\frac16$ by Lemma~\ref{lem:subgrad}. Theorem~\ref{thm:crit}(b) with $\theta=\frac12$ and $A=6D^{1/2}$ gives the bound $C\,D^2c^{-4}$. For an infinite family take solutions $F_m$ for the first $m$ indices. Since $X$ is weak$^*$ closed in $L^\infty(\mu)$ and $\psi_j\in L^1(\mu)$, a weak$^*$ cluster point of $(F_m)$ is a solution for all $j$.\qed
+
+\section{Duals of \texorpdfstring{$C^*$}{C*}-algebras: proof of Theorem \ref{thm:cstar}}\label{sec:cstar}
+Let $\fM=\fA^{**}$, a von Neumann algebra with the predual $\fA^*$, and $y_j=Rx_j\in\fA^*_\sa$. Let $f(t)=1-(1-t^2)^{1/2}$ on $[-1,1]$ and $d\mu(\lambda)=\pi^{-1}(1-\lambda^2)^{1/2}\,d\lambda$ on $(-1,1)$. Then for $|t|\le1$
+\begin{equation}\label{eq:G0}
+\begin{aligned}
+&g(t):=\int\frac{d\mu(\lambda)}{1-\lambda t}=\frac{f(t)}{t^2}\in\Bigl[\frac12,1\Bigr],\qquad f(t)=\int\lambda^{-2}\Bigl(\frac1{1-\lambda t}-1-\lambda t\Bigr)d\mu(\lambda),\\
+&\int\frac{d\mu(\lambda)}{(1-\lambda t)^2}=(tg(t))'=g(t)(1-t^2)^{-1/2}\le1+|f'(t)| .
+\end{aligned}
+\end{equation}
+
+\emph{A state.} The map $\fA_\sa\to\ell^2$, $b\mapsto(y_j(b))_j$, has norm at most $D$ by \eqref{eq:B}, and its complex-linear extension to $\fA$ has norm at most $2^{1/2}D$. By Haagerup's non-commutative little Grothendieck inequality \cite[Theorem~3.2]{Haa} (a bounded linear map $T$ from a $C^*$-algebra to a Hilbert space satisfies $\|T(b)\|^2\le\|T\|^2(\omega_1(b^*b)+\omega_2(bb^*))$ with two states $\omega_1$, $\omega_2$) and by Kaplansky's density theorem there is a normal state $\psi$ on $\fM$ with
+\begin{equation}\label{eq:G1}
+\Bigl|\sum_js_jy_j(b)\Bigr|\le H\,|s|\,\psi(b^2)^{1/2}\qquad\text{for all }b\in\fM_\sa\text{ and }s\in\ell^2,\qquad H=2D .
+\end{equation}
+
+\emph{The functional.} For $y\in\fA^*_\sa$ let
+\[
+U(y)=\sup\{y(a)-\psi(f(a)):\ a\in\fM_\sa,\ \|a\|\le1\} .
+\]
+This function is convex, and it has the Lipschitz constant $1$.
+
+\begin{proposition}\label{prop:gain}
+Let $\kappa=\frac{c^2}{256D^6}$ and $\kappa_0=\frac{c^2\kappa^2}{256D^2}$. If $y=\sum_is_iy_i$ with $|s|\le1$ and $0<\tau\le1$, then
+\[
+\frac12\bigl(U(y+\tau y_j)+U(y-\tau y_j)\bigr)\ge U(y)+\kappa_0\tau^2\qquad\text{for all }j .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the supremum is attained.} By \eqref{eq:G0} $f$ is operator convex on $[-1,1]$, since $b\mapsto b^{-1}$ is operator convex on positive operators. So $a\mapsto\psi(f(a))$ is convex. It is $\sigma$-strongly continuous on the unit ball of $\fM_\sa$, hence $\sigma$-weakly lower semicontinuous. So the supremum is attained at some $a$. We fix it.
+
+\emph{Step 2: $\psi(f'(a)^2)\le H^2$; in particular $\psi(1_{\{|a|=1\}})=0$.} Let $k(t)=\max(-n,\min(n,f'(t)))$. For small $s>0$ we have $|t-sk(t)|\le|t|$ on $[-1,1]$, so $a-sk(a)$ is admissible. The maximality of $a$ and \eqref{eq:G1} give $\psi\bigl(s^{-1}(f(a)-f(a-sk(a)))\bigr)\le y(k(a))\le H\psi(k(a)^2)^{1/2}$. Since $f$ is convex, the left side increases for $s\downarrow0$ to $\psi((f'k)(a))\ge\psi(k(a)^2)$. So $\psi(k(a)^2)\le H^2$; let $n\to\infty$.
+
+\emph{Step 3: the direction.} Let $e=1_{[-1+\kappa,1-\kappa]}(a)$ and $e'=1-e$. For $|t|>1-\kappa$ we have $f'(t)^2\ge\frac{(1-\kappa)^2}{2\kappa}\ge\frac1{4\kappa}$, so $\psi(e')\le4\kappa H^2$ by Step~2. Choose $d_0\in\fM_\sa$ with $\|d_0\|\le1$ and $y_j(d_0)=\|y_j\|\ge\frac cD$, and let $d=d_0-e'd_0e'=d_0e+ed_0e'$. Since $(e'd_0e')^2\le e'$, \eqref{eq:G1} gives $|y_j(e'd_0e')|\le H\psi(e')^{1/2}\le2H^2\kappa^{1/2}=\frac c{2D}$. So $y_j(d)\ge\frac c{2D}$.
+
+\emph{Step 4: after a small change of scale $a\pm td$ stays in the unit ball.} Let $0<t\le\frac\kappa4$ and $r=(1+\frac{8t^2}\kappa)^{-1}\ge\frac12$. Then $\|r(a\pm td)\|\le1$. Indeed, with respect to $e$, $e'$ the operator $r^{-1}-(a+td)$ has the diagonal blocks $P=r^{-1}-a_1-td_{11}\ge\kappa-t\ge\frac34\kappa$ and $Q=r^{-1}-a_2\ge\frac{8t^2}\kappa$ and the blocks $-td_{12}$, $-td_{21}$ outside of the diagonal, where $\|d_{kl}\|\le1$ and $d_{22}=0$. Since $t^2d_{21}P^{-1}d_{12}\le\frac{4t^2}{3\kappa}\le Q$, it is nonnegative (Schur complement). The other three cases, with $-d$ or $-a$, are the same.
+
+\emph{Step 5: the second difference.} Let $b=ra$ and $v=rtd$, so that $\|b\pm v\|\le1$. For $|\lambda|<1$ let
+\[
+G_\lambda=(1-\lambda b)^{-1},\qquad R_\lambda=\frac12\bigl((1-\lambda(b+v))^{-1}+(1-\lambda(b-v))^{-1}\bigr)\ge0 .
+\]
+The resolvent identity, used twice, gives $(1-\lambda(b+v))^{-1}=G_\lambda+\lambda G_\lambda vG_\lambda+\lambda^2G_\lambda v(1-\lambda(b+v))^{-1}vG_\lambda$. With \eqref{eq:G0} we get
+\begin{equation}\label{eq:G2}
+\frac12\bigl(f(b+v)+f(b-v)\bigr)-f(b)=\int G_\lambda vR_\lambda vG_\lambda\,d\mu(\lambda) .
+\end{equation}
+Let $\psi(x)=\langle x\xi,\xi\rangle$ in the GNS representation. The value of $\psi$ at \eqref{eq:G2} is $r^2t^2\int\langle R_\lambda\zeta_\lambda,\zeta_\lambda\rangle\,d\mu$ with $\zeta_\lambda=dG_\lambda\xi=\zeta'_\lambda+\zeta''_\lambda$, $\zeta'_\lambda=d_0eG_\lambda\xi$ and $\zeta''_\lambda=ed_0e'G_\lambda\xi$, and $\langle R_\lambda\zeta_\lambda,\zeta_\lambda\rangle\le2\langle R_\lambda\zeta'_\lambda,\zeta'_\lambda\rangle+2\langle R_\lambda\zeta''_\lambda,\zeta''_\lambda\rangle$.
+
+(i) We have $\zeta'_\lambda=\sum_{n\ge0}\lambda^n\zeta_n$ with $\zeta_n=d_0(ra)^ne\xi$ and $\|\zeta_n\|\le(1-\kappa)^n$, and $\int R_\lambda\,d\mu=\frac12(g(b+v)+g(b-v))\le1$ by \eqref{eq:G0}. By Minkowski's inequality
+\[
+\Bigl(\int\langle R_\lambda\zeta'_\lambda,\zeta'_\lambda\rangle\,d\mu\Bigr)^{1/2}\le\sum_n\Bigl(\int\langle R_\lambda\zeta_n,\zeta_n\rangle\,d\mu\Bigr)^{1/2}\le\sum_n(1-\kappa)^n=\frac1\kappa .
+\]
+
+(ii) The vector $\zeta''_\lambda$ lies in the range of $e$, and $eR_\lambda e\le\frac2\kappa e$. Indeed, the $e$-corner of $(1-\lambda(b\pm v))^{-1}$ is $(P_\lambda-\lambda^2v_{12}Q_\lambda^{-1}v_{21})^{-1}$ with $P_\lambda=1-\lambda b_1\mp\lambda v_{11}\ge\kappa-t\ge\frac34\kappa$ and $Q_\lambda=1-\lambda b_2\ge1-r\ge\frac{4t^2}\kappa$, so that $\lambda^2v_{12}Q_\lambda^{-1}v_{21}\le\frac\kappa4$. Hence by \eqref{eq:G0} and Step~2
+\[
+\int\langle R_\lambda\zeta''_\lambda,\zeta''_\lambda\rangle\,d\mu\le\frac2\kappa\int\|G_\lambda\xi\|^2\,d\mu\le\frac2\kappa\bigl(1+\psi(|f'(ra)|)\bigr)\le\frac2\kappa\bigl(1+\psi(|f'(a)|)\bigr)\le\frac{2(1+H)}\kappa .
+\]
+Since $\kappa\le\frac1{256D^6}$ and $H=2D$, (i) and (ii) give
+\begin{equation}\label{eq:G3}
+\frac12\psi\bigl(f(r(a+td))+f(r(a-td))\bigr)\le\psi(f(ra))+t^2\Bigl(\frac2{\kappa^2}+\frac{4(1+H)}\kappa\Bigr)\le\psi(f(a))+\frac{3t^2}{\kappa^2} .
+\end{equation}
+
+\emph{Step 6: the gain.} We use the points $r(a\pm td)$ in the definition of $U(y\pm\tau y_j)$. Since $|y(a)|\le\|y\|\le D$ and $1-r\le\frac{8t^2}\kappa$,
+\begin{align*}
+\frac12\bigl(U(y+\tau y_j)+U(y-\tau y_j)\bigr)&\ge r\,y(a)+r\tau t\,y_j(d)-\psi(f(a))-\frac{3t^2}{\kappa^2}\\
+&\ge U(y)+\frac{\tau tc}{4D}-\Bigl(\frac{8D}\kappa+\frac3{\kappa^2}\Bigr)t^2\ge U(y)+\frac{\tau tc}{4D}-\frac{4t^2}{\kappa^2} .
+\end{align*}
+With $t=\frac{\tau c\kappa^2}{32D}\le\frac\kappa4$ the last two terms add up to $\frac{\tau^2c^2\kappa^2}{256D^2}=\kappa_0\tau^2$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem \ref{thm:cstar}]
+We use the following criterion \cite[Proposition~5.2]{CP}, which is a general form of an argument of Nazarov \cite[Part~3]{Na}; here for real scalars. \emph{Suppose that there are $\Lambda,\kappa_0>0$ such that for all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is a convex function $G\colon Z\to\R$ which has the Lipschitz constant $\Lambda$ on the ball of radius $2$ and satisfies
+\[
+\frac12\bigl(G(z+a_jx_j)+G(z-a_jx_j)\bigr)\ge G(z)+\kappa_0a_j^2\qquad\text{for all }j\text{ and all }z=\sum_{i\ne j}\pm a_ix_i .
+\]
+Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is $F\in X$ with $\|F\|\le3\Lambda/\kappa_0$ and $|x_j(F)|\ge a_j$ for all $j\in J$.} By Proposition~\ref{prop:gain} the function $G(z)=U(Rz)$ has this property, with $\Lambda=D$ and for all sequences $(a_j)$ at once. So $\|F\|\le3D/\kappa_0=C\,D^{15}c^{-6}$.
+\end{proof}
+
+\section{All Banach spaces: proofs of Theorems \ref{thm:log} and \ref{thm:kconv}}\label{sec:log}
+In Sections~\ref{ssec:gauss}--\ref{ssec:logproof} the family is finite, $J=\{1,\dots,m\}$, $X$ has finite dimension, the $x_j$ span $X^*$, $a_j>0$ and $\sum_ja_j^2=1$; see Section~\ref{ssec:conv}. Let $c_1=\frac{c^2}{41}$. By $g$ and $g'$ we denote independent standard Gaussian vectors in $\R^m$, and by $\gamma_m$ their law.
+
+\subsection{Functions of Gaussian variables with values in a ball}\label{ssec:gauss}
+
+\begin{lemma}\label{lem:gauss}
+\begin{enumerate}
+\item[(a)] For every $b\in(0,\infty)^m$ there is a Borel function $v\colon\R^m\to X$ with $\|v\|\le1$ and $\E g_jx_j(v(g))\ge c_1b_j/|b|$ for all $j$.
+\item[(b)] For every compact set $\mathcal B\subset(0,\infty)^m$ there are Borel functions $f_b\colon\R^m\to X$ $(b\in\mathcal B)$ such that $b\mapsto f_b$ is continuous from $\mathcal B$ to $L^2(\gamma_m;X)$ and
+\begin{equation}\label{eq:fb}
+\|f_b\|\le\Lambda_b:=\frac{4|b|}{c_1}\ \text{ everywhere},\qquad\E g_jx_j(f_b(g))\ge b_j\ \text{ for all }j.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The set of all Borel functions $v$ with $\|v\|\le1$ (modulo null sets) is convex, and it is compact in the weak$^*$ topology of $L^\infty(\gamma_m;X)=L^1(\gamma_m;X^*)^*$. So $\mathcal D=\{(\E g_jx_j(v(g)))_j\}$ is a compact convex set in $\R^m$. Suppose that no element of $\mathcal D$ is coordinatewise at least $p:=c_1b/|b|$. Then $\mathcal D$ and $p+[0,\infty)^m$ can be strictly separated: there is $y$ with $\max_{d\in\mathcal D}\langle y,d\rangle<\inf\{\langle y,q\rangle:q\in p+[0,\infty)^m\}$. So $y_j\ge0$ for all $j$, $y\ne0$, and $\max_{\mathcal D}\langle y,d\rangle<\langle y,p\rangle\le c_1|y|$. But
+\[
+\max_{d\in\mathcal D}\langle y,d\rangle=\sup_v\E\Bigl\langle\sum_jg_jy_jx_j,v(g)\Bigr\rangle=\E\Bigl\|\sum_jg_jy_jx_j\Bigr\|\ge c_1|y|
+\]
+by Lemma~\ref{lem:signs}, a contradiction.
+
+(b) For $b^0\in\mathcal B$ let $v_{b^0}$ be as in (a), and let $O(b^0)$ be the open neighbourhood of all $b$ with $b_j<2b^0_j$ for all $j$ and $|b^0|<2|b|$. For $b\in O(b^0)$ we have $c_1b^0_j/|b^0|\ge c_1b_j/(4|b|)$. Finitely many sets $O(b^k)$ cover $\mathcal B$. Let $(\varphi_k)$ be a continuous partition of unity on $\mathcal B$ with $\varphi_k=0$ outside of $O(b^k)$, and $f_b=\Lambda_b\sum_k\varphi_k(b)v_{b^k}$.
+\end{proof}
+
+\subsection{Occupation times}\label{ssec:occ}
+All processes are adapted to a filtration $(\mathcal F_t)$ that satisfies the usual conditions, and $B_1,\dots,B_m$ are independent Brownian motions with respect to it. Let $\one=(1,\dots,1)$. For an $m\times m$ matrix $P$ let $P^{\mathsf T}$ be its transpose.
+
+\begin{lemma}\label{lem:occ}
+Let $M\ge1$, and let $P$ be an $m\times m$ matrix with entries $P_{ij}\ge0$ for which the series $S:=M\sum_{l\ge0}2^lP^l\one$ converges. Let
+\[
+u_i(t)=u_i(0)+\sum_j\int_0^t\tau_{ij}\chi_j^{1/2}\,dB_j\qquad(i\le m),
+\]
+where $\tau_{ij}$ and $\chi_j$ are bounded and progressively measurable, $0\le\chi_j\le1$, and
+\begin{equation}\label{eq:occ1}
+\chi_i(t)=0\ \text{ if }|u_i(t)|\ge2;\qquad\tau_{ii}(t)^2\ge\frac14\ \text{ if }\chi_i(t)>0 .
+\end{equation}
+Fix $k$, let $\lambda=\sum_{l\ge0}(P^{\mathsf T})^le_k$, so that $\lambda_j-(P^{\mathsf T}\lambda)_j=\delta_{jk}$, and let
+\[
+G_j^2=\frac1M\sum_i\lambda_i\tau_{ij}^2,\qquad\Xi=\sum_j\chi_j\bigl(G_j^2-(P^{\mathsf T}\lambda)_j\bigr)_+ .
+\]
+Then for every stopping time $\sigma$
+\begin{equation}\label{eq:occ2}
+\E\Bigl[\int_\sigma^\infty\chi_k\,dt\Bigm|\mathcal F_\sigma\Bigr]\le80\,S_k+\E\Bigl[\int_\sigma^\infty\Xi\,dt\Bigm|\mathcal F_\sigma\Bigr] .
+\end{equation}
+If $\zeta=\E\int_0^\infty\Xi\,dt$, then for $n=1,2,\dots$
+\begin{equation}\label{eq:occ3}
+\P\Bigl(\int_0^t\chi_k\,ds\ge162\,n\,S_k\text{ for some }t<\infty\Bigr)\le2^{-n}+\frac\zeta{S_k} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\phi\colon\R\to[0,\infty)$ be the even $C^1$ function with $\phi'(0)=0$, $\phi''=-1$ on $(0,2)$, $\phi''=\frac1{4M}$ on $(2,2+8M)$ and $\phi=0$ on $[2+8M,\infty)$. (So $\phi'(2)=-2$, $\phi'(2+8M)=0$ and $\phi(2)=8M$.) It is decreasing on $[0,\infty)$, and $\phi\le\phi(0)=8M+2\le10M$. Since $\phi'$ is Lipschitz continuous, It\^o's formula holds for $\phi(u_i)$ with the second derivative that is defined almost everywhere \cite[Ch.~VI, Theorem~1.5 and Corollary~1.6]{RY}. The drift of $\phi(u_i)$ is $\frac12\phi''(u_i)\sum_j\tau_{ij}^2\chi_j$. If $|u_i|<2$, this is at most $-\frac12\tau_{ii}^2\chi_i\le-\frac18\chi_i$ by \eqref{eq:occ1}. If $|u_i|\ge2$, then $\chi_i=0$, and it is at most $\frac1{8M}\sum_j\tau_{ij}^2\chi_j$. So in both cases it is at most $-\frac18\chi_i+\frac1{8M}\sum_j\tau_{ij}^2\chi_j$. Hence the drift of $\Phi=\sum_i\lambda_i\phi(u_i)$ is at most
+\[
+-\frac18\sum_j\chi_j(\lambda_j-G_j^2)\le-\frac18\sum_j\chi_j\bigl(\lambda_j-(P^{\mathsf T}\lambda)_j\bigr)+\frac\Xi8=-\frac{\chi_k}8+\frac\Xi8 .
+\]
+The stochastic integrals in $\Phi$ have bounded integrands, so they are martingales. Moreover $0\le\Phi\le10M\sum_i\lambda_i=10M\sum_l(P^l\one)_k\le10S_k$. We take conditional expectations between $\sigma\wedge t$ and $t$, let $t\to\infty$, and get \eqref{eq:occ2}.
+
+For \eqref{eq:occ3} we may assume that $\zeta<S_k$. Let $Y_t$ be a right-continuous version of the martingale $\E[\int_0^\infty\Xi\,ds\mid\mathcal F_t]$, and $\sigma'=\inf\{t:Y_t\ge S_k\}$. By Doob's inequality $\P(\sigma'<\infty)\le\zeta/S_k$. Let $\sigma_r=\inf\{t:\int_0^t\chi_k\,ds\ge162\,r\,S_k\}$ for $r=0,\dots,n$. On the event $\{\sigma_r<\infty,\ \sigma_r<\sigma'\}$ the right side of \eqref{eq:occ2} for $\sigma=\sigma_r$ is at most $81S_k$. So by Markov's inequality $\P(\sigma_{r+1}<\infty\mid\mathcal F_{\sigma_r})\le\frac12$ there. Hence for $r\ge1$
+\[
+\P(\sigma_{r+1}<\infty,\ \sigma_r<\sigma')\le\frac12\P(\sigma_r<\infty,\ \sigma_r<\sigma')\le\frac12\P(\sigma_r<\infty,\ \sigma_{r-1}<\sigma') ,
+\]
+and $\P(\sigma_1<\infty,\ \sigma_0<\sigma')\le\frac12$. So $\P(\sigma_n<\infty,\ \sigma_{n-1}<\sigma')\le2^{-n}$, and \eqref{eq:occ3} follows.
+\end{proof}
+
+The function $\phi$ says how far a coordinate has to be moved away from the critical interval before it is safe. The process $u_i$ is a martingale, so its own noise lowers the mean of $\phi$ only while $|u_i|<2$. The long flat part of $\phi$ makes it insensitive, by the factor $\frac1{8M}$, to the noise of the other coordinates.
+
+\subsection{The weights: a fixed point}\label{ssec:fix}
+
+\begin{lemma}\label{lem:fix}
+Let $a\in(0,\infty)^m$, $|a|=1$, $H_0\ge1$, $H_2\ge1$, $H_1=4H_0^2$, $M=8H_1$, $r^2=15H_2H_1$ and $\mathcal B=\{b\in\R^m:b_j\ge a_j\text{ for all }j,\ |b|\le r\}$. Let $H_{ij}\colon\mathcal B\to[0,\infty)$ $(i,j\le m)$ be continuous with $\sum_{i,j}H_{ij}(b)^2\le H_0^2|b|^2$. Then there is $b\in\mathcal B$ with
+\begin{enumerate}
+\item[(i)] $\sum_iH_{ij}(b)^2\le H_1b_j^2$ for all $j$;
+\item[(ii)] for $w_{ij}=H_{ij}(b)^2\,\dfrac{a_j^2}{a_i^2b_j^2}$ and $P=\frac1M(w_{ij})$ the series $S=M\sum_{l\ge0}2^lP^l\one$ converges, and $H_2a_j^2S_j\le b_j^2$ for all $j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $b\in\mathcal B$ let $h_j^2=\sum_iH_{ij}(b)^2$, $w'_{ij}=H_{ij}(b)^2\min\bigl(1,\frac{H_1b_j^2}{h_j^2}\bigr)\frac{a_j^2}{a_i^2b_j^2}$ (and $w'_{ij}=0$ if $h_j=0$) and $P'=\frac1M(w'_{ij})$. The $w'_{ij}$ are continuous in $b$, and $\sum_ia_i^2w'_{ij}\le H_1a_j^2$. So for $x\in[0,\infty)^m$ and $|x|_a:=\sum_ka_k^2x_k$ we have $|P'x|_a\le\frac{H_1}M|x|_a=\frac18|x|_a$. Hence $S'=M\sum_l2^lP'^l\one$ converges uniformly on $\mathcal B$, $S'$ is continuous in $b$, and $\sum_ka_k^2S'_k\le M\sum_l4^{-l}=\frac{32}3H_1$. Let
+\[
+\Theta(b)_j=\Bigl(\frac{h_j^2}{H_1}+H_2a_j^2S'_j\Bigr)^{1/2} .
+\]
+Since $S'_j\ge M\ge1$, we have $\Theta(b)_j\ge a_j$; and $|\Theta(b)|^2\le\frac{H_0^2|b|^2}{H_1}+\frac{32}3H_2H_1\le\frac{r^2}4+\frac{32}3H_2H_1\le r^2$. So $\Theta$ maps the compact convex set $\mathcal B$ continuously into itself, and by Brouwer's theorem $b=\Theta(b)$ for some $b\in\mathcal B$. Then $h_j^2\le H_1b_j^2$, which is (i). So $w'=w$ and $S'=S$, and (ii) holds.
+\end{proof}
+
+We note that $2PS=S-M\one\le S$ coordinatewise, so that
+\begin{equation}\label{eq:PS}
+(P^lS)_k\le2^{-l}S_k\qquad(l\ge0).
+\end{equation}
+
+\subsection{Proof of Theorem \ref{thm:log}}\label{ssec:logproof}
+\emph{Parameters.} Let $0<\rho\le1$ and
+\[
+\begin{gathered}
+n=\Bigl\lceil\log_2\frac8\rho\Bigr\rceil\le4\ln\frac e\rho,\qquad p=12\ln\frac e\rho,\qquad H_0=\frac{4\cdot2^{1/2}e}{c_1},\qquad H_1=4H_0^2,\\
+\eps=\frac1{8H_1p},\qquad H_2=\frac{162\,n}\eps,\qquad M=8H_1 .
+\end{gathered}
+\]
+Then $652\,ne^{-p}\le\frac\rho8$, because $e^p\ge e^{10}(\frac e\rho)^2\ge652\cdot8\cdot4\cdot\frac1\rho\ln\frac e\rho$.
+
+\emph{The function $F$.} Let $\mathcal B$ be the set of Lemma~\ref{lem:fix} for these $H_0$, $H_2$, and let $f_b$ $(b\in\mathcal B)$ be as in Lemma~\ref{lem:gauss}(b). For $s\in[0,1)^m$ and $w\in\R^m$ let
+\[
+F_b(s,w)=\E f_b\bigl(w+(1-s)^{1/2}g\bigr),\qquad D_{ij}=\partial_{w_j}x_i(F_b),
+\]
+where $w+(1-s)^{1/2}g$ is the vector with the coordinates $w_j+(1-s_j)^{1/2}g_j$. This is the conditional expectation of $f_b(\beta_1(1),\dots,\beta_m(1))$ for independent Brownian motions $\beta_j$, if $\beta_j$ is known on $[0,s_j]$ and $\beta_j(s_j)=w_j$. We have $\|F_b\|\le\Lambda_b$. On $[0,\frac12]^m\times\R^m$ the function $F_b$ is smooth with bounded derivatives of all orders, and
+\begin{equation}\label{eq:heat}
+\partial_{s_j}F_b+\frac12\partial_{w_j}^2F_b=0,\qquad\partial_{w_j}F_b(s,w)=(1-s_j)^{-1/2}\,\E g_jf_b\bigl(w+(1-s)^{1/2}g\bigr) .
+\end{equation}
+In particular $D_{jj}(0,0)=\E g_jx_j(f_b(g))\ge b_j$. Let $\frac12\one=(\frac12,\dots,\frac12)$. By Bessel's inequality for the orthonormal system $(g_j)$ in $L^2(\gamma_m)$ and by \eqref{eq:B}
+\[
+\sum_{i,j}D_{ij}(\tfrac12\one,w)^2\le2\sum_i\E\bigl|x_i\bigl(f_b(w+2^{-1/2}g)\bigr)\bigr|^2\le2\Lambda_b^2=\frac{32|b|^2}{c_1^2} .
+\]
+Let $H_{ij}(b)=e\,\bigl(\E D_{ij}(\frac12\one,2^{-1/2}g)^2\bigr)^{1/2}$. Then $\sum_{i,j}H_{ij}(b)^2\le H_0^2|b|^2$, and $H_{ij}$ is continuous in $b$, because $b\mapsto f_b\in L^2(\gamma_m;X)$ is continuous and the map that takes $f$ to the corresponding function $D_{ij}(\frac12\one,2^{-1/2}\,\cdot\,)$ is linear and bounded from $L^2(\gamma_m;X)$ to $L^2(\gamma_m)$. Let $b$ be as in Lemma~\ref{lem:fix}, with $w_{ij}$, $P$, $S$. We omit the index $b$ of $f$, $F$, $\Lambda$, and put
+\begin{equation}\label{eq:budget}
+\theta_j=\frac{a_j}{b_j}\le1,\qquad N_j=162\,n\,S_j;\qquad\text{by Lemma~\ref{lem:fix}(ii)}\quad\theta_j^2N_j\le\frac{162\,n}{H_2}=\eps\le\frac1{16} .
+\end{equation}
+
+\emph{The process.} Let $q(y)=\min(1,(2-|y|)_+)$. We consider $s(t)\in[0,\eps]^m$ and $w(t)\in\R^m$ with $s(0)=w(0)=0$ and
+\begin{equation}\label{eq:sde}
+ds_j=\theta_j^2\chi_j\,dt,\qquad dw_j=\theta_j\chi_j^{1/2}\,dB_j,\qquad\chi_j=q(u_j)^2\,1_{\{t<T_j\}},\qquad u_j=\frac{z_j+x_j(F(s,w))}{a_j} ,
+\end{equation}
+where $T_j\le\infty$ is the first time at which $s_j=\theta_j^2N_j$ or $D_{jj}(s,w)=\frac12b_j$. So the coordinate $w_j$ moves only while the $j$-th inequality fails, and it is stopped for good (``$j$ is lost'') when its budget is used up or its own coefficient has become too small. Between the times $T_j$ this is a stochastic differential equation with bounded Lipschitz coefficients, and $s_j\le\theta_j^2N_j\le\eps$. So there is a strong solution, constructed in at most $m+1$ steps. We write $F(t)=F(s(t),w(t))$ and $D_{ij}(t)=D_{ij}(s(t),w(t))$.
+
+By \eqref{eq:heat} and It\^o's formula, for $G=F$ and for $G=\partial_{w_j}F$ the process $G(s(t),w(t))$ is a bounded martingale with $dG=\sum_j\partial_{w_j}G\,\theta_j\chi_j^{1/2}\,dB_j$. Hence $\|F(t)\|\le\Lambda$ and
+\[
+du_i=\sum_j\tau_{ij}\chi_j^{1/2}\,dB_j,\qquad\tau_{ij}(t)=\frac{\theta_jD_{ij}(t)}{a_i} .
+\]
+If $\chi_i(t)>0$, then $t<T_i$, so $D_{ii}(t)>\frac12b_i$ and $\tau_{ii}(t)^2=D_{ii}(t)^2/b_i^2\ge\frac14$. So \eqref{eq:occ1} holds.
+
+\emph{Hypercontractive bounds.} Let $G$ be $F$, or a derivative $\partial_{w_j}F$, followed by a linear map to a Euclidean space, and let $\Delta^2=\E|G(\frac12\one,2^{-1/2}g)|^2$. Then
+\begin{equation}\label{eq:hyper}
+\E\sup_t|G(s(t),w(t))|^p\le4\Delta^p,\qquad\E\sup_t|G(s(t),w(t))-G(0,0)|^p\le4(4H_1)^{-p/2}\Delta^p .
+\end{equation}
+For the proof fix $t$ and let $\bar w=w(t)+(\eps-s(t))^{1/2}g'$, where $g'$ is independent of the $B_j$. Since $s_j\le\eps$, the martingale $\exp(i\langle\xi,w(t)\rangle+\frac12\sum_j\xi_j^2s_j(t))$ is bounded. So $\E e^{i\langle\xi,\bar w\rangle}=\E\exp(i\langle\xi,w(t)\rangle-\frac12\sum_j\xi_j^2(\eps-s_j(t)))=e^{-\eps|\xi|^2/2}$: the vector $\bar w$ has the law of $\eps^{1/2}g$. Moreover $G(s,w)=\E G(\eps\one,w+(\eps-s)^{1/2}g')$, so that $G(s(t),w(t))$ is the conditional expectation of $G(\eps\one,\bar w)$ given $\mathcal F_t$, and $\E|G(s(t),w(t))|^p\le\E|G(\eps\one,\eps^{1/2}g)|^p$. By Doob's inequality, and since $(\frac p{p-1})^p\le4$ for $p\ge2$, the left side of the first inequality in \eqref{eq:hyper} is at most $4\,\E|G(\eps\one,\eps^{1/2}g)|^p$. Let $h(y)=G(\frac12\one,2^{-1/2}y)$, and let $\mathcal T_rh(y)=\E h(ry+(1-r^2)^{1/2}g')$ be the Ornstein--Uhlenbeck operators. Then $G(\eps\one,\eps^{1/2}y)=\mathcal T_rh(y)$ with $r^2=2\eps=r_1^2r_2^2$, $r_1^2=\frac1p$, $r_2^2=\frac1{4H_1}$, and $\mathcal T_r=\mathcal T_{r_1}\mathcal T_{r_2}$. By Nelson's theorem \cite{Nel} $\mathcal T_{r_1}$ is a contraction from $L^2(\gamma_m)$ to $L^p(\gamma_m)$, since $(p-1)r_1^2\le1$; this is true also for vector-valued functions, since $|\mathcal T_rh|\le\mathcal T_r|h|$. So $\E|\mathcal T_rh(g)|^p\le(\E|\mathcal T_{r_2}h(g)|^2)^{p/2}\le\Delta^p$. This is the first bound. For the second one we replace $h$ by $h-\E h(g)$, where $\E h(g)=G(0,0)$. Then $\E|\mathcal T_{r_2}(h-\E h(g))(g)|^2\le r_2^2\,\E|h(g)|^2=\Delta^2/(4H_1)$.
+
+\emph{The coefficients $D_{jj}$.} For $G=D_{jj}$ we have $\Delta=H_{jj}(b)/e\le H_1^{1/2}b_j/e$ by Lemma~\ref{lem:fix}(i). So by \eqref{eq:hyper} and Chebyshev's inequality
+\begin{equation}\label{eq:Djj}
+\P\bigl(D_{jj}(t)=\tfrac12b_j\text{ for some }t\bigr)\le\P\bigl(\sup_t|D_{jj}(t)-D_{jj}(0)|\ge\tfrac12b_j\bigr)\le\Bigl(\frac2{b_j}\Bigr)^p4(4H_1)^{-p/2}\Bigl(\frac{H_1^{1/2}b_j}e\Bigr)^p=4e^{-p} .
+\end{equation}
+
+\emph{The budgets.} Fix $k$. Let $\lambda$, $G_j$, $\Xi$, $\zeta$ be as in Lemma~\ref{lem:occ} and $\pi_j=(P^{\mathsf T}\lambda)_j$. The number $G_j(t)$ is the Euclidean norm of the vector $\bigl(\theta_j(\lambda_i/M)^{1/2}a_i^{-1}D_{ij}(t)\bigr)_{i\le m}$, and for this vector-valued function
+\[
+\Delta^2=\frac{\theta_j^2}M\sum_i\frac{\lambda_i}{a_i^2}\,\frac{H_{ij}(b)^2}{e^2}=\frac1{e^2M}\sum_i\lambda_iw_{ij}=e^{-2}\pi_j .
+\]
+If $\pi_j>0$, then by \eqref{eq:hyper} $\E\sup_t(G_j^2-\pi_j)_+\le\pi_j^{1-p/2}\,\E\sup_tG_j^p\le4\pi_j^{1-p/2}(e^{-2}\pi_j)^{p/2}=4e^{-p}\pi_j$; if $\pi_j=0$, then $G_j=0$. Since $\int_0^\infty\chi_j\,dt\le N_j$, we get by \eqref{eq:PS}
+\[
+\zeta\le\sum_jN_j\cdot4e^{-p}\pi_j=648\,ne^{-p}\sum_jS_j\pi_j=648\,ne^{-p}\sum_{l\ge1}(P^lS)_k\le648\,ne^{-p}S_k .
+\]
+So \eqref{eq:occ3} gives $\P(\int_0^t\chi_k\,ds=N_k\text{ for some }t<\infty)\le2^{-n}+648\,ne^{-p}$. With \eqref{eq:Djj} we get for every $k$
+\begin{equation}\label{eq:lost}
+\P(k\text{ is lost})=\P(T_k<\infty)\le2^{-n}+652\,ne^{-p}\le\frac\rho8+\frac\rho8=\frac\rho4 .
+\end{equation}
+
+\emph{Conclusion.} The bounded martingale $F(t)$ converges almost surely; let $F_\infty$ be its limit, $\|F_\infty\|\le\Lambda$. If $T_j=\infty$, then $\chi_j(t)=q(u_j(t))^2$ converges and $\int_0^\infty\chi_j\,dt<\infty$. So the limit of $u_j(t)$ is a zero of $q$, that is, $|z_j+x_j(F_\infty)|\ge2a_j$. By \eqref{eq:lost} the expectation of $\sum\{a_j^2:T_j<\infty\}$ is at most $\frac\rho4$. So for some point of the probability space the vector $F=F_\infty$ satisfies
+\begin{equation}\label{eq:final}
+\|F\|\le\Lambda,\qquad\sum\bigl\{a_j^2:\ |z_j+x_j(F)|<2a_j\bigr\}\le\rho .
+\end{equation}
+Finally $\Lambda=\frac{4|b|}{c_1}\le\frac4{c_1}(15H_2H_1)^{1/2}=\frac4{c_1}(15\cdot1296\,np)^{1/2}H_1\le C\,c_1^{-3}\ln\frac e\rho$, since $H_1=128e^2c_1^{-2}$ and $np\le48(\ln\frac e\rho)^2$. This proves the theorem for finite families with $\sum_ja_j^2=1$.
+
+\emph{General families.} Let $\sum_{j\in J}a_j^2\le1$. Take a finite set $I\subset J$ with $\sum_{j\in J\setminus I}a_j^2\le\frac\rho2$, omit the indices with $a_j=0$, and apply \eqref{eq:final} with $\frac\rho2$ to the family $\{x_j\}_{j\in I}$ and the numbers $a_j/A$, $z_j/A$, $A=(\sum_{j\in I}a_j^2)^{1/2}\le1$. (If $A=0$, there is nothing to prove.) If $F$ is a solution for these numbers, then $AF$ is one for $a_j$, $z_j$. By Section~\ref{ssec:conv} it comes from an element of $X$ of at most twice the norm.\qed
+
+\subsection{Proof of the first inequality in Corollary \ref{cor:fd}}\label{ssec:fd}
+Let $V\subset B^m$ with $c=d(V)>0$, and let $a$ be a unit vector with positive coordinates. We use \eqref{eq:final} for $X=\spa V$ with the unit ball $V$, the coordinates as functionals, $z_j=0$, $\rho=\frac1{4m}$ and the numbers $a'_j=\max(a_j,m^{-1/2})/A'$, where $A'\le2^{1/2}$ is the Euclidean norm of the vector with the coordinates $\max(a_j,m^{-1/2})$. Since $a_j'^2\ge\frac1{2m}>\rho$, there is no exceptional index, and $|x_j(F)|\ge2a'_j\ge a_j$ for all $j$. So $L(V)\le C\,c^{-6}\ln(em)$. For complex $V$ see Section~\ref{ssec:complex}.\qed
+
+\subsection{Linear corrections: proof of Theorem \ref{thm:kconv}}\label{ssec:kconv}
+\emph{The process.} Let the family be finite, as before. Let now $H_0=\frac4{c_1}$, $H_2=1$, $H_1=4H_0^2=\frac{64}{c_1^2}$, $M=8H_1$, let $\mathcal B$ be the set of Lemma~\ref{lem:fix}, $f_b$ as in Lemma~\ref{lem:gauss}(b), and
+\[
+f_j=f_j(b)=\E g_jf_b(g)\in X,\qquad H_{ij}(b)=|x_i(f_j)| .
+\]
+By Bessel's inequality in $L^2(\gamma_m)$ and by \eqref{eq:B} $\sum_{i,j}H_{ij}^2\le\E\sum_i|x_i(f_b(g))|^2\le\Lambda_b^2=H_0^2|b|^2$, and $H_{ij}$ is continuous in $b$. Let $b$ be as in Lemma~\ref{lem:fix}. Then
+\begin{equation}\label{eq:lin}
+x_j(f_j)\ge b_j,\qquad\theta_j:=\frac{a_j}{x_j(f_j)}\le\frac{a_j}{b_j}\le S_j^{-1/2},\qquad\Lambda_b\le\frac4{c_1}(15H_1)^{1/2}\le C\,c^{-4} .
+\end{equation}
+Let $q$ be as in \eqref{eq:sde}, and let $Q(t)=(Q_1,\dots,Q_m)$ be the solution of
+\[
+dQ_j=\theta_j\chi_j^{1/2}\,dB_j,\quad Q_j(0)=0,\qquad\chi_j=q(u_j)^2\,1_{\{t<T_j\}},\qquad u_i=\frac1{a_i}\Bigl(z_i+\sum_jx_i(f_j)\,Q_j\Bigr),
+\]
+where $T_j$ is the first time with $\int_0^t\chi_j\,ds=162\,n\,S_j$, $n=\lceil\log_2\frac4\rho\rceil$. Lemma~\ref{lem:occ} applies with $\tau_{ij}=a_i^{-1}x_i(f_j)\theta_j$: we have $\tau_{ii}=1$ and $\tau_{ij}^2\le w_{ij}$, so $G_j^2\le(P^{\mathsf T}\lambda)_j$, and $\Xi=0$ in that lemma. By \eqref{eq:occ3} and \eqref{eq:lin}
+\begin{equation}\label{eq:lin2}
+\P(T_k<\infty)\le2^{-n}\le\frac\rho4,\qquad\langle Q_k\rangle_\infty=\theta_k^2\int_0^\infty\chi_k\,dt\le162\,n=:d .
+\end{equation}
+So the martingales $Q_k$ are bounded in $L^2$ and converge almost surely. Let $F_\infty=\sum_jQ_j(\infty)f_j$. As in Section~\ref{ssec:logproof} we have $|z_j+x_j(F_\infty)|\ge2a_j$ almost surely for all $j$ with $T_j=\infty$, and $\P(\sum\{a_j^2:T_j<\infty\}>\rho)\le\frac14$ by \eqref{eq:lin2}.
+
+\emph{The norm.} Let $g'$ be independent of the $B_j$. As in the proof of \eqref{eq:hyper} the variables $Y_j=Q_j(\infty)+(d-\langle Q_j\rangle_\infty)^{1/2}g'_j$ are independent and normal with variance $d$, and $F_\infty$ is the conditional expectation of $\sum_jY_jf_j$ given the $B_j$. By the definition of the constant $\kappa(X)$ of $K$-convexity
+\[
+\E\|F_\infty\|^2\le d\,\E\Bigl\|\sum_jg_jf_j\Bigr\|^2\le d\,\kappa(X)^2\,\E\|f_b(g)\|^2\le d\,\kappa(X)^2\Lambda_b^2 .
+\]
+So $\P(\|F_\infty\|>2d^{1/2}\kappa(X)\Lambda_b)\le\frac14$, and with probability at least $\frac12$ both estimates hold: $\|F_\infty\|\le C\,c^{-4}\kappa(X)(\ln\frac e\rho)^{1/2}$ and $|z_j+x_j(F_\infty)|\ge2a_j$ for all $j$ outside a set of indices on which $\sum a_j^2\le\rho$. Here $X=E^*$ with $E=\spa\{x_j\}\subset Z$, and $\kappa(X)=\kappa(E)\le\kappa(Z)$, because the projection $f\mapsto\sum_jg_j\,\E g_jf$ is self-adjoint. The passage to general families, and to the second inequality in Corollary~\ref{cor:fd}, is the same as in Sections~\ref{ssec:logproof} and~\ref{ssec:fd}.\qed
+
+\section*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ald}
+D.~J.~Aldous, \emph{Unconditional bases and martingales in $L_p(F)$}, Math. Proc. Cambridge Philos. Soc. \textbf{85} (1979), no.~1, 117--123.
+
+\bibitem{BCL}
+K.~Ball, E.~A.~Carlen, E.~H.~Lieb, \emph{Sharp uniform convexity and smoothness inequalities for trace norms}, Invent. Math. \textbf{115} (1994), no.~3, 463--482.
+
+\bibitem{CP}
+Curated by Paata Ivanisvili, \emph{Large spaces and the coefficient problem for uniformly convergent Fourier series}, companion preprint, 2026.
+
+\bibitem{CPB}
+Curated by Paata Ivanisvili, \emph{The coefficient problem in general Banach spaces}, companion preprint, version~2.1, 2026.
+
+\bibitem{HI}
+Curated by Paata Ivanisvili, \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, companion preprint, 2026.
+
+\bibitem{RED}
+Curated by Paata Ivanisvili, \emph{The duality conjecture for the coefficient problem is a finite-dimensional question}, companion preprint, 2026.
+
+\bibitem{dLKK}
+K.~de~Leeuw, Y.~Katznelson, J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{285} (1977), no.~16, A1001--A1003.
+
+\bibitem{Haa}
+U.~Haagerup, \emph{Solution of the similarity problem for cyclic representations of $C^*$-algebras}, Ann. of Math. (2) \textbf{118} (1983), no.~2, 215--240.
+
+\bibitem{HNVW}
+T.~Hyt\"onen, J.~van~Neerven, M.~Veraar, L.~Weis, \emph{Analysis in Banach spaces. Vol.~I. Martingales and Littlewood--Paley theory}, Springer, Cham, 2016.
+
+\bibitem{MO}
+W.~B.~Johnson, answer to the question \emph{A bound on linear functionals over cotype~2 spaces} by B.~Rodgers, MathOverflow (2010), \url{https://mathoverflow.net/questions/22587}.
+
+\bibitem{Jun}
+M.~Junge, \emph{Cotype and summing properties in Banach spaces}, preprint, 1993, arXiv:math/9312206.
+
+\bibitem{LT}
+M.~Ledoux, M.~Talagrand, \emph{Probability in Banach spaces. Isoperimetry and processes}, Springer, Berlin, 1991.
+
+\bibitem{LT79}
+J.~Lindenstrauss, L.~Tzafriri, \emph{Classical Banach spaces. II. Function spaces}, Springer, Berlin, 1979.
+
+\bibitem{LP}
+F.~Lust-Piquard, \emph{On the coefficient problem: a version of the Kahane--Katznelson--de Leeuw theorem for spaces of matrices}, J. Funct. Anal. \textbf{149} (1997), no.~2, 352--376.
+
+\bibitem{Mau}
+B.~Maurey, \emph{Syst\`eme de Haar}, S\'eminaire Maurey--Schwartz 1974--1975, Exp.~I et II, \'Ecole Polytechnique, Paris, 1975.
+
+\bibitem{Na}
+F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl., St. Petersburg Math. J. \textbf{9} (1998), no.~2, 407--419. Page numbers refer to the Russian original, parts to its sections; the English quotations are from the author's text, archived at \url{https://web.archive.org/web/20230322023104/https://users.math.msu.edu/users/fedja/Published/coe.tex}.
+
+\bibitem{Nel}
+E.~Nelson, \emph{The free Markoff field}, J. Funct. Anal. \textbf{12} (1973), no.~2, 211--227.
+
+\bibitem{Pi79}
+G.~Pisier, \emph{Some applications of the complex interpolation method to Banach lattices}, J. Analyse Math. \textbf{35} (1979), 264--281.
+
+\bibitem{Pi86}
+G.~Pisier, \emph{Factorization of operators through $L_{p\infty}$ or $L_{p1}$ and non-commutative generalizations}, Math. Ann. \textbf{276} (1986), no.~1, 105--136.
+
+\bibitem{RY}
+D.~Revuz, M.~Yor, \emph{Continuous martingales and Brownian motion}, 3rd ed., Springer, Berlin, 1999.
+
+\bibitem{TalO}
+M.~Talagrand, \emph{Cotype of operators from $C(K)$}, Invent. Math. \textbf{107} (1992), 1--40.
+
+\bibitem{TalQ}
+M.~Talagrand, \emph{Cotype and $(q,1)$-summing norm in a Banach space}, Invent. Math. \textbf{110} (1992), 545--556.
+
+\end{thebibliography}
+
+\end{document}

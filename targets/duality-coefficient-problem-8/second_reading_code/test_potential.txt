@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+F1: largest absolute excess 1.97758476261356e-15 , largest relative excess for h^2/eps > 1e-8: 1.2263635105130308e-07  F2: largest absolute excess -3.244418622649903e-13
+one step: violations 0  largest (left - right)/E -2.880704771733836

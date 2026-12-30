@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+delta=0.50  c=0.454 | max E N^2 = 1.0993 (claim <= 1.3750) | min E A/c = 0.8906 (claim >= 0.8750) | min over b of best A/(cN) = 0.9360 (claim >= 0.50)
+delta=0.20  c=0.393 | max E N^2 = 1.0441 (claim <= 1.1500) | min E A/c = 0.9701 (claim >= 0.9500) | min over b of best A/(cN) = 0.9936 (claim >= 0.80)
+delta=0.05  c=0.447 | max E N^2 = 1.0105 (claim <= 1.0375) | min E A/c = 1.0050 (claim >= 0.9875) | min over b of best A/(cN) = 1.0106 (claim >= 0.95)

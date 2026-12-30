@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+kind: max (E D(w')-D(w))/(sY) [claim <= -0.5], max E Y_p/Y [claim <= 2], max E R/bound [claim <= 1]
+badU     -1.048   1.035   0.512
+less     -0.959   1.034   0.519
+more     -1.005   1.034   0.528
+nearT    -1.026   1.034   0.496
+one      -0.959   1.029   0.498
+outer    -0.943   1.034   0.522
+rand     -0.982   1.031   0.513
