@@ -55,3 +55,7 @@ Sheet N121, version 3: Theorem I, Table 2 (row c(∂K), o), and the list of open
 ## Credits
 
 Yu. G. Dutkevich 1976, P. R. Scott 1989, H. G. Eggleston 1969 (centroid and circumcentre in the plane); Minkowski and Radon (the analogue of d/(d+1) for the centroid); Jung; R. Schneider's book (support measures). The auditor found no earlier result on b and o for d ≥ 3 (short search, 30 December 2026).
+
+## Recorded
+
+30 December 2026, 04:58 PT. Published in commit 9614eba4a (04:54 PT). Entered: `problems.yaml` (N121; its target stays `centres-all-dimensions`), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**; no count changed.

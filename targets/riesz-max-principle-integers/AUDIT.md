@@ -63,3 +63,11 @@ Known: 0 < s < 1 (Eiderman, Nazarov), s = 1 (`targets/riesz-reflectionless-addit
 - Non-integer s with 4/3+η_d ≤ s ≤ d−1−η(d) that are not close from above to an integer satisfying the condition.
 
 For d ≤ 11 all integer orders 1 ≤ s ≤ d−1 are settled. The problem stays partial.
+
+## Addition: hostile audit of Theorem T without (H)
+
+The audit of Part A that is called "requested" above is done (30 December 2026, 04:42 to 04:55 PT): `audit_hostile_T.md`, with the program in `code_audit_T/`. **Verdict: Theorem T is true as stated for every real 1 < s ≤ d−2; the proof is VALID WITH FIXES.** The three fixes are short, and their complete text is in Section 3 of the report: dim L = m in Lemma A (A7); times t_j at bounded distance from the set S (A8, A9); the range of the sums in (A9). A second result of the audit: in Parts B to E the condition (H) is needed only for Lemma B1, that is, for the positivity of the quadratic form at a = 0.
+
+## Recorded
+
+30 December 2026, 05:10 PT. Published in commit 6c9f31e88 (05:06 PT). Entered: `problems.yaml` (N047, N052), `catalog/openness/B_riesz.md` (P118-Q1, P092-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N047 and N052 stay **partial**, literature status unchanged; no count changed.

@@ -41,3 +41,7 @@ Nothing on bodies with equality: the suprema are not attained; they are approach
 ## Credits
 
 S. Durocher and D. Kirkpatrick 2006 (𝓔₂ and the optimal bodies in the plane), S. Durocher 2006 (lower bound 𝓔₃, conjecture in dimension three), P. Steinhagen 1922, P. McMullen 1984 (the same pair relative to the mean width). The auditor found no earlier result on s and i relative to R or the diameter (six searches on 30 December 2026).
+
+## Recorded
+
+30 December 2026, 04:58 PT. Published in commit 9614eba4a (04:54 PT). Entered: `problems.yaml` (N121; its target stays `centres-all-dimensions`), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**; no count changed.

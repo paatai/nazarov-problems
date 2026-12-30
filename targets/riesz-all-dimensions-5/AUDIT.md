@@ -125,3 +125,5 @@ Both proofs of Theorem 5 use two published theorems: Edelen, Naber and Valtorta 
 ## Recorded
 
 30 December 2026, 04:46 PT. Published in commit 3f5d1a7df (04:36 PT). Entered: `problems.yaml` (N041, N045, N050; one sentence for N052), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1, P092-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The sentence for the sheet N052 (`INTEGRATION.md`, part (d)) is left for version 3 of that sheet. N041, N045, N050 and N052 stay **partial**; no count changed.
+
+30 December 2026, 05:10 PT. Part 3 was published in commit 45fe10a68 (05:06 PT). Entered in the same files: the final form for N041, N045 and N050 (without the condition (L)), and two sentences for N052 in `problems.yaml`. Version 3 of the sheet N052 (commit 6c9f31e88) does not have the text of part (d) of `INTEGRATION.md` yet. N041, N045, N050 and N052 stay **partial**; no count changed.
