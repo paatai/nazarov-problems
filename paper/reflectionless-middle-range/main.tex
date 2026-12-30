@@ -1,0 +1,701 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={No reflectionless measures in the middle range},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vr}{\varrho}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\pair}[1]{\langle R(#1\mu),1\rangle_\mu}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\dva}{div_{\mathit{a}}}
+
+\begin{document}
+
+\title[No reflectionless measures in the middle range]{No reflectionless measures in the middle range:\\ Riesz transforms of dimension $1<s\le\frac75$ in $\R^3$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 28A75; Secondary 31B15, 35J70, 65G30}
+\keywords{Reflectionless measure, Riesz transform, maximum principle, three-point kernel, degenerate elliptic extension, null Lagrangian, interval arithmetic}
+
+\begin{abstract}
+A measure $\mu$ on $\R^d$ with $\mu(B(x,r))\le r^s$ for all balls is reflectionless for the $s$-Riesz transform if, in a weak and renormalized sense, the $s$-Riesz transform of $\mu$ is constant on the support of $\mu$. Jaye and Nazarov asked whether for non-integer $s$ only the zero measure has this property. We prove that this is so for $d=3$ and all $1<s\le\frac75$, and also for $s$ slightly larger than $\frac75$. Before, this was known for $1<s\le\frac43$ and for $s$ very close to $\frac43$ or to $2$. By an argument of Eiderman and Nazarov the $s$-Riesz transform in $\R^3$ satisfies a maximum principle for these $s$. The proof uses a kernel with three points and a fixed origin. If the origin is a typical point of the measure, the integral of the kernel over all triples of points of the measure converges absolutely, and it is zero because the measure is reflectionless. On the other hand the kernel is positive as a quadratic form in two of the points, for each fixed third point. The positivity is a local question in a half-space of dimension four, and it follows from the fact that an explicit symmetric $4\times4$ matrix, a function of two real variables and of $s$, is positive definite. This last fact is verified by a computer with interval arithmetic. All other steps are proved by hand.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}
+Let $d\ge2$, $0<s<d$ and $K_s(v)=v|v|^{-s-1}$ for $v\in\R^d\setminus\{0\}$. Let $\mu$ be a nonnegative measure on $\R^d$ with
+\begin{equation}\label{e:nice}
+\mu(B(x,r))\le r^s\qquad\text{for all }x\in\R^d\text{ and }r>0 .
+\end{equation}
+The measure $\mu$ is \emph{reflectionless} for the $s$-Riesz transform if $K_s*\mu$, suitably renormalized at infinity, is constant on $\supp\mu$ in a weak sense; the precise definition is given in Section~\ref{ss:refl}. The theory of these measures is due to Jaye and Nazarov \cite{JN18,JN19}, who showed that several problems on the boundedness of Riesz transforms and on rectifiability can be reduced to questions about them. They asked \cite[Question~1.2]{JN19}:
+\begin{quote}
+suppose that $\mu$ is a reflectionless measure for the $s$-Riesz transform satisfying [\eqref{e:nice}]. (a). If $s\not\in\Z$, then is $\mu$ necessarily the zero measure?
+\end{quote}
+A related question concerns the size of the Riesz transform off the support. For a measure $\mu$ with bounded density and compact support let $R^s\mu(x)=\int K_s(y-x)\dd\mu(y)$. Eiderman and Nazarov \cite[Conjecture~1.1]{EN18} consider the conjecture that
+\begin{equation}\label{e:mp}
+\sup_{x\in\R^d}|R^s\mu(x)|\le C\sup_{x\in\supp\mu}|R^s\mu(x)|
+\end{equation}
+for all $\mu\ge0$ with a continuous density of compact support, where $C$ depends only on $d$ and $s$.
+
+\subsection{Results}
+\begin{theorem}\label{t:main}
+There is $\eps_1>0$ such that the following is true for $1<s<\frac75+\eps_1$. If $\mu$ is a measure on $\R^3$ with $\mu(B(x,r))\le r^s$ for all $x\in\R^3$ and $r>0$, and if $\mu$ is reflectionless for the $s$-Riesz transform, then $\mu=0$.
+\end{theorem}
+
+\begin{theorem}\label{t:mp}
+Let $1<s<\frac75+\eps_1$. There is a constant $C$ that depends only on $s$ such that \eqref{e:mp} holds for every measure $\mu=\rho\dd x$ on $\R^3$ with a continuous function $\rho\ge0$ of compact support.
+\end{theorem}
+
+For $1<s\le\frac43$ both theorems are contained in \cite{CI}. For $\frac43<s\le\frac75$ they are new, except for $s$ very close to $\frac43$. Neither a lower bound for $\mu(B(x,r))$ nor the boundedness of the Riesz transform on $L^2(\mu)$ is assumed. The number $\eps_1$ comes from a compactness argument and is not explicit (see also the end of Section~\ref{ss:verif}), and we get no value of $C$. The proof of Theorem~\ref{t:main} is computer-assisted; see Section~\ref{ss:computer}. Theorem~\ref{t:mp} follows from Theorem~\ref{t:main} by the argument of Eiderman and Nazarov for $0<s<1$.
+
+\subsection{What was known}\label{ss:known}
+The answer to the question of Jaye and Nazarov is yes for $s\in(d-1,d)$ \cite[Proposition~3.3]{JN19} and for $s\in(0,1)$ \cite{PT15}. (In \cite{PT15} the $s$-Riesz transform is assumed to be bounded on $L^2(\mu)$. For the measures considered here this follows from \cite[Lemma~7.1]{JN18} and the $T(1)$ theorem for non-homogeneous spaces \cite{NTV03}.) If one assumes in addition that $\mu(B(x,r))\ge cr^s$ for $x\in\supp\mu$, it is yes for all non-integer $s$, by a theorem of Vihtil\"a \cite{Vih96}; more generally it is yes if all balls of the same radius with centres in $\supp\mu$ have comparable masses \cite{CB}. For $1<s<d-1$ and general $\mu$ the answer is known to be yes for $1<s\le\frac43$ and for $s$ slightly larger than $\frac43$ \cite{CI}, for $s$ slightly larger than an integer $n\ge2$ under a condition on $(n,d)$ \cite{NI}, and for $s$ slightly smaller than $d-1$ \cite{BC}. In the last three cases no explicit interval is known. So for $d=3$ and $1<s<2$ one knew $1<s\le\frac43$, and $s$ very close to $\frac43$ and to $2$.
+
+The maximum principle \eqref{e:mp} is known for $0<s<1$ \cite{EN18}, for $d-1\le s<d$ \cite{EN18,ENV14}, for the non-integer $s$ just mentioned, for $s=1$ \cite{MP}, and for integers $n\ge2$ under the condition on $(n,d)$ \cite{MI}.
+
+\subsection{The idea of the proof}\label{ss:idea}
+For $0<s\le1$ the symmetrization of $K_s(x-y)\cdot K_s(x-z)$ over the three points is positive (Melnikov \cite{Mel95}; Mateu, Prat and Verdera \cite{MPV05}). For $s>1$ this is false. In \cite{CI} we used two Riesz kernels of the orders $s$ and $s'>s$. They give a function $b_*(x;y,z)$, homogeneous of degree $-(s+s')$, whose integral over $\mu\times\mu\times\mu$ is formally $0$, and which is positive as a quadratic form in $(y,z)$ for each fixed $x$. The integral can be controlled at small scales if $s+s'<4$, and at large scales if $s+s'>3s$. Both are possible only for $s<\frac43$.
+
+Here we choose a point of $\supp\mu$ as the origin. The new kernel $b(x;y,z)$ is obtained from $b_*$ by a weight $|y|^{-\ell}|z|^{-\ell}$ and by changes of lower order. It has the degree $-A$, $A=s+s'+2\ell$, and it is not invariant under translations. If the origin is a typical point of $\mu$, then its integral over $\mu\times\mu\times\mu$ converges absolutely for $3s<A<2+2s$ and $s+s'<4$ (Section~\ref{s:red}; see also Remark~\ref{r:origin}). This is possible for all $s<2$. The integral is $0$, because $b$ is a sum of terms $Y(y,z)\cdot[K_s(y-x)-K_s(z-x)]$, whose integral over $x$ vanishes since $\mu$ is reflectionless, and of terms that change their sign if two points are exchanged. So $\mu=0$ if $b$ is positive in $(y,z)$, in a strict sense.
+
+To prove the positivity we choose $s'>2$. Then the potential of order $s'$ of the measure $|y|^{-\ell}\mu$ is the boundary value of a solution $U$ of a degenerate elliptic equation in the half-space $\R^3\times(0,\infty)$ \cite{CS07}, and the quadratic form becomes a \emph{local} functional of $U$. For $\ell=0$ it is even the integral of one exact square, see \eqref{e:square1}. For $\ell>0$ there are additional terms, and the kernel contains a free function $H$. To the integrand one can add divergences of vector fields that are quadratic in $U$ (null Lagrangians). So it is sufficient to find $H$ and three vector fields such that the integrand is a positive quadratic form at every point (Theorem~\ref{t:crit}). This means that a symmetric $4\times4$ matrix $M(p;s)$ is positive definite for all $p$. By symmetry it depends on two real variables and on $s$.
+
+\subsection{The computer-assisted step}\label{ss:computer}
+The functions in the matrix are explicit finite sums; they were found by numerical semidefinite optimization, and their coefficients are rational numbers. That $M(p;s)$ is positive definite for all $p$ and all $s$ in the interval, including the limits at the singular points and at infinity, is verified by a computer with interval arithmetic (Section~\ref{s:cert}). This is the only step that is not done by hand. The method to add null Lagrangians and to look for a pointwise matrix inequality by semidefinite optimization is known for other integral inequalities, see \cite{CBFG23}. Identities of Pohozaev type for the extension, which are used in Section~\ref{s:local}, are in the work of Ros-Oton and Serra \cite{ROS14}. As far as we know, the kernel with an origin and the exact square \eqref{e:square1} are new.
+
+\subsection{What remains open}\label{ss:open}
+For $d=3$ the question of Jaye and Nazarov and the maximum principle are open for the $s\in(\frac75,2)$ that are not close to $\frac75$ or to $2$. The number $\frac75$ is not a natural limit of the method, and we did not try to find the largest interval. The conditions $2<s'<4-s$ and $3s<A<2+2s$ can be satisfied for all $s<2$. But numerical experiments indicate that the kernels with one weight and one free function $H$, which we use here, are not positive any more if $s$ is larger than about $1.5$. For $d\ge4$ both problems are open for the non-integer $s\in(\frac43,d-1)$ that are not close to $\frac43$, to $d-1$, or, from above, to an integer as in \cite{NI}. For $d\ge4$ and $1<s<2$ the reduction in Section~\ref{s:red} works in the same way. But the local form in Section~\ref{s:local} needs $d-1<s'<d+1$, and together with $s'<4-s$ this forces $d=3$.
+
+\subsection{Organization}
+Section~\ref{s:prelim} contains the definition of reflectionless measures, two known facts, and a short proof that the Riesz transform of $\mu$ is constant on $\mu$. In Section~\ref{s:red} we prove the reduction to a kernel with three points and an origin. The kernel is defined in Section~\ref{s:kernel}. Section~\ref{s:local} contains the local form of the quadratic form and the pointwise criterion. In Section~\ref{s:cert} we describe the explicit functions and the verification of the matrix inequality. Theorems~\ref{t:main} and~\ref{t:mp} are proved in Section~\ref{s:proofs}. The letter $C$ denotes positive constants that may change from line to line; they do not depend on the points and measures in question, unless this is said.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Reflectionless measures}\label{ss:refl}
+From now on $1<s<2$ and $K(v)=v|v|^{-s-1}$ for $v\in\R^3\setminus\{0\}$. A \emph{measure} is a nonnegative Borel measure on $\R^3$ that is finite on bounded sets, and $B(x,r)$ is an open ball. We call $\mu$ \emph{nice} if $\mu(B(x,r))\le\Lambda r^s$ for all $x\in\R^3$, $r>0$ and some $\Lambda<\infty$, and $1$-\emph{nice} if this holds with $\Lambda=1$. Let $\mu$ be nice, and let $f$ be a real Lipschitz function with compact support and $\int f\dd\mu=0$. Choose a Lipschitz function $g$ with compact support and $g=1$ in a neighbourhood of $\supp f$, and put
+\begin{equation}\label{e:pairing}
+\begin{aligned}
+\pair f={}&\frac12\iint K(x-y)\bigl[f(y)g(x)-f(x)g(y)\bigr]\dd\mu(x)\dd\mu(y)\\
+&+\int\bigl(1-g(x)\bigr)\int K(x-y)f(y)\dd\mu(y)\dd\mu(x).
+\end{aligned}
+\end{equation}
+The first integral converges absolutely because $\int_{|x-y|<1}|x-y|^{1-s}\dd\mu(y)\le C$, the second one because the inner integral is $O(|x|^{-s-1})$ as $|x|\to\infty$; and $\pair f$ does not depend on $g$ \cite[Section~3]{JN18}. The measure $\mu$ is \emph{reflectionless} for the $s$-Riesz transform if $\pair f=0$ for all these $f$. This property does not change if $\mu$ is multiplied by a positive constant, translated or dilated. So we may assume that a nice reflectionless measure is $1$-nice. Nice measures have no atoms.
+
+\subsection{Two known facts}
+The following proposition is taken from \cite{CI}.
+
+\begin{proposition}\label{p:CI}
+Let $\mu$ be a $1$-nice reflectionless measure on $\R^3$, $1<s<2$.
+\begin{enumerate}
+\item[(a)] For $\mu$-almost every $x$ and every $t<2$ we have $\mu(B(x,r))=o(r^t)$ as $r\to0$.
+\item[(b)] Let $s<\sigma<2$. There is $C=C(s,\sigma)$ such that for all $p\in\R^3$ and $R>0$
+\begin{equation}\label{e:square}
+\int_{B(p,R)}\int_0^{8R}\bigl(r^{-\sigma}\mu(B(y,r))\bigr)^2\frac{\dd r}r\dd\mu(y)\le CR^{-2(\sigma-s)}\mu(B(p,18R)).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) is \cite[Theorem~5]{CI}. For (b) we may assume that $p=0$. In \cite[Proposition~7.3]{CI} the measure $\nu=\chi_{9R}\mu$ is considered, where $\chi_{9R}$ is a cut-off function with $\chi_{9R}=1$ on $B(0,9R)$ and $\chi_{9R}=0$ off $B(0,18R)$. It is proved that
+\[
+\iint_0^\infty\bigl(r^{-\sigma}\nu(B(y,r))\bigr)^2\frac{\dd r}r\dd\nu(y)\le CR^{-2(\sigma-s)}\mu(B(0,18R)).
+\]
+If $|y|<R$ and $r\le8R$, then $B(y,r)\subset B(0,9R)$ and $\nu(B(y,r))=\mu(B(y,r))$.
+\end{proof}
+
+\begin{lemma}\label{l:energy}
+Let $\mu$ be as in Proposition~\ref{p:CI}, $s<\sigma<2$ and $0\le e_0<\sigma$. Then for all $p\in\R^3$ and $R>0$
+\begin{equation}\label{e:energy}
+\iint_{B(p,R)\times B(p,R)}|y-z|^{-e_0}\dd\mu(y)\dd\mu(z)\le CR^{s-e_0}\mu(B(p,18R)),
+\end{equation}
+where $C$ depends on $s$, $\sigma$ and $e_0$. In particular $\int_{|x-z|<1}|x-z|^{-s}\dd\mu(z)<\infty$ for $\mu$-almost every $x$.
+\end{lemma}
+
+\begin{proof}
+For $e_0=0$ this is clear, because $\mu(B(p,R))\le R^s$. Let $e_0>0$ and $y\in B(p,R)$. We write $|v|^{-e_0}=e_0\int_{|v|}^\infty r^{-e_0}\frac{\dd r}r$. For $r>2R$ the set $B(p,R)\cap B(y,r)=B(p,R)$ is contained in $B(y,2R)$. Hence
+\begin{align*}
+\int_{B(p,R)}|y-z|^{-e_0}\dd\mu(z)&\le C\int_0^{4R}r^{-e_0}\mu(B(y,r))\frac{\dd r}r\\
+&\le C\Bigl(\int_0^{4R}r^{2(\sigma-e_0)}\frac{\dd r}r\Bigr)^{1/2}\Bigl(\int_0^{4R}\bigl(r^{-\sigma}\mu(B(y,r))\bigr)^2\frac{\dd r}r\Bigr)^{1/2} .
+\end{align*}
+The first factor is $CR^{\sigma-e_0}$. We integrate over $y\in B(p,R)$, use the Cauchy--Schwarz inequality once more, and apply \eqref{e:square}. The last statement follows with $e_0=s$.
+\end{proof}
+
+\subsection{The Riesz transform is constant on the measure}
+\begin{lemma}\label{l:const}
+Let $\mu$ be a $1$-nice reflectionless measure on $\R^3$, $1<s<2$. For $(\mu\times\mu)$-almost all $(y,y')$
+\begin{equation}\label{e:const}
+\int\bigl[K(y-x)-K(y'-x)\bigr]\dd\mu(x)=0,
+\end{equation}
+and the integral converges absolutely.
+\end{lemma}
+
+\begin{proof}
+Let $x_0$ be a point with $\int_{|x_0-z|<1}|x_0-z|^{-s}\dd\mu(z)<\infty$, and let $V(y)=\int[K(y-x)-K(x_0-x)]\dd\mu(x)$. Since $|K(y-x)-K(x_0-x)|\le C|y-x_0||x|^{-s-1}$ for large $|x|$ and $\mu(B(0,r))\le r^s$, Lemma~\ref{l:energy} shows that
+\begin{equation}\label{e:absV}
+\int_{B(0,n)}\int\bigl|K(y-x)-K(x_0-x)\bigr|\dd\mu(x)\dd\mu(y)<\infty\qquad\text{for every }n .
+\end{equation}
+Let $f$ and $g$ be as in \eqref{e:pairing}. By \eqref{e:energy} with $e_0=s$ the first integral in \eqref{e:pairing} can be separated, and since $K$ is odd it is equal to $\int f(y)\int K(x-y)g(x)\dd\mu(x)\dd\mu(y)$. In the second integral we replace $K(x-y)$ by $K(x-y)-K(x-x_0)$, which is possible because $\int f\dd\mu=0$. By \eqref{e:absV} and Fubini's theorem
+\[
+\pair f=\int f(y)\int\bigl[K(x-y)-K(x-x_0)\bigr]\dd\mu(x)\dd\mu(y)+\int f\dd\mu\int K(x-x_0)g(x)\dd\mu(x)=-\int fV\dd\mu .
+\]
+So $\int fV\dd\mu=0$ for all Lipschitz functions $f$ with compact support and $\int f\dd\mu=0$. Hence $V$ is constant $\mu$-almost everywhere, and $V(y)-V(y')$ is the integral in \eqref{e:const}.
+\end{proof}
+
+\section{A reduction: kernels with three points and an origin}\label{s:red}
+
+\subsection{Certificates}
+Let $s<\sigma<2$ and $3s<A<2+2s$, and put $b_0=A-2\sigma$. Let $\eta>0$, $0\le e_0<\sigma$, $\theta>s$ and $0\le\tau<A-2s$. For distinct points $x_1,x_2,x_3\in\R^3\setminus\{0\}$, numbered so that $|x_1|\le|x_2|\le|x_3|=:R$, let $r_1\le r_2\le r_3$ be the distances between them, and let
+\begin{equation}\label{e:maj}
+\fM(x_1,x_2,x_3)=
+\begin{cases}
+R^{-b_0}(r_1r_2)^{-\sigma}(r_1/r_2)^\eta&\text{if }|x_2|\ge\frac R8,\ |x_1|\ge\frac R{16},\\[2pt]
+R^{-A}(R/|x_1|)^\tau\,(R/|x_2-x_3|)^{e_0}&\text{if }|x_2|\ge\frac R8,\ |x_1|<\frac R{16},\\[2pt]
+R^{-\theta}|x_2|^{\theta-A}\,q&\text{if }|x_2|<\frac R8,
+\end{cases}
+\end{equation}
+where $q=(|x_2|/|x_1-x_2|)^{e_0}$ if $|x_1|\ge\frac18|x_2|$, and $q=(|x_2|/|x_1|)^\tau$ if $|x_1|<\frac18|x_2|$. This is a symmetric function of the three points, homogeneous of degree $-A$. We call the three cases (I), (II) and (III).
+
+\begin{definition}
+A \emph{certificate} for $s$ is a real Borel function $b(x;y,z)$, defined for distinct $x,y,z\in\R^3\setminus\{0\}$ and continuous in $(y,z)$, of the form
+\begin{equation}\label{e:form}
+\begin{gathered}
+b(x;y,z)=\tfrac12\bigl[G(x;y,z)+G(x;z,y)\bigr],\qquad G=G'+G'',\\
+G'(x;y,z)=Y(y,z)\cdot\bigl[K(y-x)-K(z-x)\bigr],\qquad G''(x;y,z)=\Phi(x,y;z)=-\Phi(y,x;z)
+\end{gathered}
+\end{equation}
+with Borel functions $Y$ (with values in $\R^3$) and $\Phi$, such that
+\begin{enumerate}
+\item[(M)] $|G'|+|G''|\le C\,\fM$ with some $C<\infty$ and with numbers $\sigma$, $A$, $\eta$, $e_0$, $\theta$, $\tau$ as above;
+\item[(P)] there is a continuous function $h(x,y)>0$, defined for $x\ne y$, $x,y\ne0$, with
+\begin{equation}\label{e:P}
+\iint b(x;y,z)\,\rho(y)\rho(z)\dd y\dd z\ge\Bigl(\int h(x,y)\rho(y)\dd y\Bigr)^2
+\end{equation}
+for every $x\ne0$ and every nonnegative $\rho\in C_c(\R^3\setminus\{0,x\})$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\label{t:red}
+Let $1<s<2$. If there is a certificate for $s$, then the only nice reflectionless measure on $\R^3$ for the $s$-Riesz transform is $0$.
+\end{theorem}
+
+The rest of this section is the proof. Let $\mu\ne0$ be a $1$-nice reflectionless measure. By Proposition~\ref{p:CI}(a) we may assume, after a translation, that $\mu(B(0,r))=o(r^t)$ as $r\to0$ for every $t<2$. Let $m(r)=\mu(B(0,r))$. So
+\begin{equation}\label{e:m}
+m(r)\le r^s\quad(r>0),\qquad m(r)\le C_tr^t\quad(0<r\le1,\ t<2).
+\end{equation}
+For $0\le\tau<2$ let $S_\tau(R)=\int_{|x|<R}|x|^{-\tau}\dd\mu(x)$. Summation over dyadic shells gives
+\begin{equation}\label{e:S}
+S_\tau(R)\le C_tR^{t-\tau}\quad(R\le1,\ \tau<t<2),\qquad S_\tau(R)\le C_\eps R^{\max(s-\tau,0)+\eps}\quad(R\ge1,\ \eps>0).
+\end{equation}
+Moreover, since $s<A-2s<2$, \eqref{e:m} shows that
+\begin{equation}\label{e:Z}
+\sum_{R=2^i,\ i\in\Z}R^{-(A-2s)}\,m(36R)<\infty .
+\end{equation}
+
+\subsection{The majorant is integrable}
+\begin{lemma}\label{l:int}
+$\iiint\fM\dd\mu\dd\mu\dd\mu<\infty$.
+\end{lemma}
+
+\begin{proof}
+We sum over the dyadic numbers $\hat R$ with $\hat R\le R<2\hat R$, and we write $R$ for $\hat R$; this changes the bounds only by constants. All three points lie in $B(0,2R)$.
+
+\emph{Case} (I). The two shortest sides have a common vertex $y$. Let $u,v$ be the other two points, $|y-u|=r_1\le|y-v|=r_2\le4R$. For fixed $y$ we sum over $2^i\le r_1<2^{i+1}$ and $2^j\le r_2<2^{j+1}$, $i\le j$, and put $a_i=2^{-i\sigma}\mu(B(y,2^{i+1}))$. The integral over $u$ and $v$ is at most
+\[
+C\sum_{i\le j,\ 2^j\le4R}2^{-\eta(j-i)}a_ia_j\le C\sum_{2^j\le4R}a_j^2\le C\int_0^{16R}\bigl(r^{-\sigma}\mu(B(y,r))\bigr)^2\frac{\dd r}r .
+\]
+We integrate over $y\in B(0,2R)$ and use \eqref{e:square} with $2R$ in place of $R$. So the contribution of $R$ is at most $CR^{-b_0-2(\sigma-s)}m(36R)=CR^{-(A-2s)}m(36R)$, and the sum over $R$ is finite by \eqref{e:Z}.
+
+\emph{Case} (II). By \eqref{e:energy} the contribution of $R$ is at most
+\[
+CR^{-A+\tau+e_0}S_\tau(2R)\,R^{s-e_0}m(36R)=CR^{-A+\tau+s}S_\tau(2R)\,m(36R) .
+\]
+For small $R$ this is at most $C_tR^{-A+s+2t}$ with $t<2$ as close to $2$ as we like, and $-A+s+4>2-s>0$. For large $R$ it is at most $C_\eps R^{\max(3s,\,2s+\tau)-A+\eps}$, and the exponent is negative for small $\eps$, because $3s<A$ and $\tau<A-2s$.
+
+\emph{Case} (III). Let $|x_2|$ be of the dyadic size $r$. As $\theta>s$, the integral of $|x_3|^{-\theta}$ over $|x_3|>8|x_2|$ is at most $Cr^{s-\theta}$. There remains $r^{s-A}\iint q\dd\mu\dd\mu$ over $|x_1|\le|x_2|$. The part with $|x_1|\ge\frac18|x_2|$ is at most $Cr^{s-A}\,r^{s}m(36r)$ by \eqref{e:energy}, as in case (I). The part with $|x_1|<\frac18|x_2|$ is at most $Cr^{s-A+\tau}S_\tau(2r)m(2r)$, as in case (II).
+\end{proof}
+
+\subsection{The integral of the kernel is zero}
+\begin{lemma}\label{l:zero}
+$\iiint b(x;y,z)\dd\mu(x)\dd\mu(y)\dd\mu(z)=0$, and the integral converges absolutely.
+\end{lemma}
+
+\begin{proof}
+The triples in which one of the points is $0$ or two of the points coincide form a null set, because $\mu$ has no atoms. By (M) and Lemma~\ref{l:int} the functions $G'(x;y,z)$ and $G''(x;y,z)$ and those with $y$ and $z$ exchanged are integrable with respect to $\mu\times\mu\times\mu$. (If $G'$ and $G''$ need different numbers in \eqref{e:maj}, we apply Lemma~\ref{l:int} twice.) If the names of $x$ and $y$ are exchanged, $\iiint\Phi(x,y;z)$ changes its sign; so it is $0$. For $G'$ we integrate first with respect to $x$. By Lemma~\ref{l:const}, for almost all $(y,z)$ the integral of $K(y-x)-K(z-x)$ converges absolutely and is $0$. So $\iiint G'=0$ by Fubini's theorem.
+\end{proof}
+
+\subsection{Positivity for the measure}
+\begin{lemma}\label{l:pos}
+Let $x\ne0$ be a point with $\iint|b(x;y,z)|\dd\mu(y)\dd\mu(z)<\infty$. Then
+\[
+\iint b(x;y,z)\dd\mu(y)\dd\mu(z)\ge\Bigl(\int h(x,y)\dd\mu(y)\Bigr)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\psi\in C_c(\R^3\setminus\{0,x\})$, $0\le\psi\le1$, let $4\delta_0>0$ be the distance of $\supp\psi$ from $\{0,x\}$, and let $\cK$ be the closed $\delta_0$-neighbourhood of $\supp\psi$. We put $e'=\max(e_0,\sigma-\eta,0)<\sigma$ and claim that
+\begin{equation}\label{e:diag}
+|b(x;y,z)|\le C_{\cK,x}\,|y-z|^{-e'}\qquad(y,z\in\cK,\ y\ne z).
+\end{equation}
+Indeed, the moduli of $x,y,z$ lie between two positive constants, and $|x-y|,|x-z|\ge\delta_0$. So in \eqref{e:maj} only $|y-z|$ can be small. In case (I) this gives the factor $r_1^{\eta-\sigma}$, and in the cases (II) and (III) the factor $|y-z|^{-e_0}$.
+
+Let $\varpi_\eps$, $0<\eps<\delta_0$, be a standard mollifier with support in $B(0,\eps)$, and let $\rho_\eps=(\psi\mu)*\varpi_\eps$. By (P), with $k(y,z)=b(x;y,z)-h(x,y)h(x,z)$,
+\begin{equation}\label{e:kk}
+\iint k(y,z)\rho_\eps(y)\rho_\eps(z)\dd y\dd z\ge0 .
+\end{equation}
+For $\delta>0$ let $\omega_\delta(v)$ be a continuous function with values in $[0,1]$ that is $0$ for $|v|\le\delta$ and $1$ for $|v|\ge2\delta$. The function $k(y,z)\omega_\delta(y-z)$ is continuous, and $\rho_\eps\dd y\to\psi\mu$ weakly. So $\iint k\,\omega_\delta(y-z)\rho_\eps\rho_\eps\dd y\dd z\to\iint k\,\omega_\delta(y-z)\psi(y)\psi(z)\dd\mu\dd\mu$ as $\eps\to0$. For the rest we use \eqref{e:diag}. The mean value of $|\cdot|^{-e'}1_{|\cdot|\le2\delta}$ over the shifts by $B(0,2\eps)$ is at most $C|\cdot|^{-e'}1_{|\cdot|\le2\delta+2\eps}$, because $e'<3$. Hence
+\[
+\iint|k|\,(1-\omega_\delta(y-z))\,\rho_\eps(y)\rho_\eps(z)\dd y\dd z\le C\iint_{|y-z|\le2\delta+2\eps}|y-z|^{-e'}\psi(y)\psi(z)\dd\mu(y)\dd\mu(z).
+\]
+By \eqref{e:energy} the function $|y-z|^{-e'}$ is integrable on bounded sets, and the diagonal is a null set; so the right side is small if $\delta$ and $\eps$ are small. The same is true for $\iint|k|(1-\omega_\delta)\psi\psi\dd\mu\dd\mu$. We let $\eps\to0$ and then $\delta\to0$ in \eqref{e:kk} and obtain $\iint k(y,z)\psi(y)\psi(z)\dd\mu(y)\dd\mu(z)\ge0$, that is,
+\[
+\iint b(x;y,z)\psi(y)\psi(z)\dd\mu(y)\dd\mu(z)\ge\Bigl(\int h(x,y)\psi(y)\dd\mu(y)\Bigr)^2 .
+\]
+Finally let $\psi$ increase to $1$ on $\R^3\setminus\{0,x\}$. On the left side we use dominated convergence, on the right side monotone convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:red}]
+By Lemma~\ref{l:zero} and Fubini's theorem the hypothesis of Lemma~\ref{l:pos} is satisfied for $\mu$-almost every $x$, and
+\[
+0=\int\Bigl(\iint b(x;y,z)\dd\mu(y)\dd\mu(z)\Bigr)\dd\mu(x)\ge\int\Bigl(\int h(x,y)\dd\mu(y)\Bigr)^2\dd\mu(x).
+\]
+Since $h>0$, $\mu\ne0$ and $\mu(\{0,x\})=0$, the inner integral on the right side is positive for every $x\ne0$. This is a contradiction.
+\end{proof}
+
+\begin{remark}\label{r:origin}
+The inequality $A>3s$ is needed at large scales, where one knows only that $\mu(B(0,R))\le R^s$. The three points can be close to each other compared with their distance $R$ from the origin; there the kernel has the size $R^{-b_0}r^{-2\sigma}$, where $r$ is the size of the triangle, and $2\sigma<4$ is needed, because at small scales $\mu$ can be two-dimensional. For a kernel that is invariant under translations $b_0=0$. Then $3s<A=2\sigma<4$, that is, $s<\frac43$; up to the end point $s=\frac43$ this is the range in which the method of \cite{CI} gives $\mu=0$. The factor $R^{-b_0}$, $b_0>0$, increases the degree. It is harmless near the origin if the origin is a typical point and $A<2+2s$, and $3s<2+2s$ for all $s<2$.
+\end{remark}
+
+\section{The kernel}\label{s:kernel}
+
+\subsection{Definition}
+Besides $1<s<2$ we fix numbers $s'$ and $\ell$ with
+\begin{equation}\label{e:par}
+2<s'<4-s,\qquad \ell>0,\qquad 3s<A:=s+s'+2\ell<2+2s .
+\end{equation}
+Let $\kappa=s'-s$ and $n_0=1-\frac\kappa2$. Since $0<\kappa<4-2s<2$, we have $0<n_0<1$. Let
+\[
+\phi(v)=\frac{|v|^{1-s'}}{s'-1},\qquad\text{so that}\qquad-\nabla\phi(v)=v|v|^{-s'-1},
+\]
+and let $e_1=(1,0,0)$. Let $H>0$ be a smooth function on $\R^3\setminus\{0,e_1\}$ that depends only on $|y-e_1|$ and $|y|$, and let
+\begin{equation}\label{e:h}
+h_1(y)=n_0|y-e_1|^{-s-1}+H(y),\qquad h_0(y)=|y|^{\ell-s-1}\,h_1\bigl(y/|y|^2\bigr).
+\end{equation}
+Since $\bigl|\frac y{|y|^2}-e_1\bigr|=\frac{|y-e_1|}{|y|}$, we have
+\begin{equation}\label{e:H0}
+h_0(y)=n_0|y|^\ell|y-e_1|^{-s-1}+H_0(y),\qquad H_0(y)=|y|^{\ell-s-1}H\bigl(y/|y|^2\bigr).
+\end{equation}
+We assume that there are numbers $j_0,m\ge0$ such that, with $j_{\mathrm d}=s+1-\ell-m\ge0$,
+\begin{equation}\label{e:Hgrowth}
+\begin{aligned}
+&H(y)=O(|y|^{-j_0})\ (y\to0),\qquad H(y)=O(|y|^{-m})\ (y\to\infty),\\
+&H(y)=O(|y-e_1|^{-s-1}),\quad H(y)-H_0(y)=O(|y-e_1|^{-s})\quad(y\to e_1),
+\end{aligned}
+\end{equation}
+\begin{equation}\label{e:jcond}
+j_0<1,\qquad j_{\mathrm d}<s',\qquad\max(j_0,j_{\mathrm d})<\ell+s'-s,\qquad\ell+s'>s+1 .
+\end{equation}
+So $h_1=O(|y|^{-j_0})$ and $h_0=O(|y|^{-j_{\mathrm d}})$ as $y\to0$.
+
+We write $h_1$ as a function $h_1[|y-e_1|,|y|]$ of two variables, and put for $x,y\ne0$, $x\ne y$
+\begin{equation}\label{e:alpha}
+\alpha(x,y)=|x|^{-s-1}|y|^{-\ell}\,h_1\Bigl[\frac{|x-y|}{|x|},\frac{|y|}{|x|}\Bigr].
+\end{equation}
+This function is invariant under rotations and homogeneous of degree $-s-1-\ell$, and
+\begin{equation}\label{e:alpha1}
+\alpha(e_1,y)=|y|^{-\ell}h_1(y),\qquad\alpha(y,e_1)=|y|^{-\ell}h_0(y).
+\end{equation}
+The kernel is $b(x;y,z)=\frac12[G(x;y,z)+G(x;z,y)]$ with $G=G'+G''$ and
+\begin{equation}\label{e:kernel}
+\begin{aligned}
+G'(x;y,z)&=Y(y,z)\cdot\bigl[K(y-x)-K(z-x)\bigr],\qquad Y(y,z)=\tfrac12|y|^{-\ell}|z|^{-\ell}(y-z)|y-z|^{-s'-1},\\
+G''(x;y,z)&=\Phi(x,y;z)=|z|^{-\ell}\bigl[\alpha(x,y)\phi(y-z)-\alpha(y,x)\phi(x-z)\bigr].
+\end{aligned}
+\end{equation}
+Obviously $\Phi(y,x;z)=-\Phi(x,y;z)$. So $b$ has the form \eqref{e:form}. It is invariant under rotations about $0$ and homogeneous of degree $-A$.
+
+\subsection{The bounds}
+\begin{lemma}\label{l:M}
+Suppose \eqref{e:par}, \eqref{e:Hgrowth} and \eqref{e:jcond}. Then the kernel \eqref{e:kernel} satisfies condition \textup{(M)} with
+\begin{gather*}
+\sigma=\tfrac12(s+s'),\qquad \eta=\min\bigl(\tfrac\kappa2,n_0\bigr),\qquad e_0=\max(s,s'-1),\qquad\tau=\ell+\max(j_0,j_{\mathrm d}),\\
+\theta=\min\bigl(s+1-j_0,\ s+s'-j_{\mathrm d},\ \ell+s'-1\bigr).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+By \eqref{e:par} and \eqref{e:jcond} we have $s<\sigma<2$, $\eta>0$, $e_0<\sigma$, $\theta>s$, $0\le\tau<A-2s=2\ell+s'-s$ and $b_0=A-2\sigma=2\ell$. All functions are homogeneous of degree $-A$, so let $R=1$. We need three bounds for $\alpha$. If $\frac1{16}\le|x|,|y|\le16$, then
+\begin{equation}\label{e:a1}
+|\alpha(x,y)|\le C|x-y|^{-s-1},\qquad|\alpha(x,y)-\alpha(y,x)|\le C|x-y|^{-s},
+\end{equation}
+and if $\frac18\le|x|\le1$ and $|y|\le\frac12|x|$, then
+\begin{equation}\label{e:a2}
+|\alpha(x,y)|\le C|y|^{-\ell-j_0},\qquad|\alpha(y,x)|\le C|y|^{-\ell-j_{\mathrm d}} .
+\end{equation}
+By homogeneity it is enough to take $x=e_1$ (with other constants), and then this follows from \eqref{e:alpha1} and \eqref{e:Hgrowth}; note that $h_1-h_0=n_0(1-|y|^\ell)|y-e_1|^{-s-1}+H-H_0=O(|y-e_1|^{-s})$ at $e_1$. We also use
+\begin{equation}\label{e:Kdiff}
+|K(y-x)-K(z-x)|\le C\min\bigl\{|y-z|\min(|y-x|,|z-x|)^{-s-1},\ |y-x|^{-s}+|z-x|^{-s}\bigr\}
+\end{equation}
+and the formula
+\begin{equation}\label{e:Phi2}
+\Phi(x,y;z)=|z|^{-\ell}\bigl\{\alpha(x,y)[\phi(y-z)-\phi(x-z)]+[\alpha(x,y)-\alpha(y,x)]\phi(x-z)\bigr\}.
+\end{equation}
+Let $\{x_1,x_2,x_3\}=\{x,y,z\}$ with $|x_1|\le|x_2|\le|x_3|=1$.
+
+\emph{Case} (I): $|x_2|\ge\frac18$, $|x_1|\ge\frac1{16}$. Here $r_2\le r_3\le2r_2$ and $r_2\le2$. We have $r_1^{-s}r_2^{-s'}=(r_1r_2)^{-\sigma}(r_1/r_2)^{\kappa/2}\le\fM$ and $r_1^{1-s'}r_2^{-s-1}=(r_1r_2)^{-\sigma}(r_1/r_2)^{n_0}\le\fM$. If $r_1=|y-z|$, then $|G'|\le Cr_1^{-s'}r_1r_2^{-s-1}$ by \eqref{e:Kdiff}, and $|\Phi|\le Cr_2^{-s-1}(r_1^{1-s'}+r_2^{1-s'})\le Cr_1^{1-s'}r_2^{-s-1}$. If $r_1$ is another side, then $|G'|\le Cr_2^{-s'}r_1^{-s}$. If $r_1=|x-z|$, then $|\Phi|\le Cr_2^{-s-1}(r_2^{1-s'}+r_1^{1-s'})$ as before. If $r_1=|x-y|$, then by \eqref{e:Phi2} $|\Phi|\le C(r_1^{-s-1}r_1r_2^{-s'}+r_1^{-s}r_2^{1-s'})\le Cr_1^{-s}r_2^{-s'}$.
+
+\emph{Case} (II): $|x_2|\ge\frac18$, $\delta:=|x_1|<\frac1{16}$. Here $\fM=\delta^{-\tau}\lambda^{-e_0}$ with $\lambda=|x_2-x_3|\le2$, and the distances of $x_1$ from $x_2,x_3$ are at least $\frac1{16}$. If $x_1=z$, then $|G'|\le C\delta^{-\ell}\lambda^{-s}$, and by \eqref{e:Phi2} $|\Phi|\le C\delta^{-\ell}(\lambda^{-s-1}\lambda+\lambda^{-s})$. If $x_1=y$, then $|G'|\le C\delta^{-\ell}(1+\lambda^{-s})$ and $|\Phi|\le C(\delta^{-\ell-j_0}+\delta^{-\ell-j_{\mathrm d}}\lambda^{1-s'})$ by \eqref{e:a2}. If $x_1=x$, then $|G'|\le C\lambda^{-s'}\lambda$ by \eqref{e:Kdiff}, and for $\Phi(x,y;z)=-\Phi(y,x;z)$ we have the bound of the case $x_1=y$. Since $s,s'-1\le e_0$ and $\ell\le\tau$, all these are at most $C\fM$.
+
+\emph{Case} (III): $\delta:=|x_2|<\frac18$. Here $\fM=\delta^{\theta-A}q$. Let $v,w$ be the two small points. If $0\le a,a'\le\tau$ and $0\le a''\le e_0$, then
+\begin{equation}\label{e:aaa}
+|v|^{-a}|w|^{-a'}|v-w|^{-a''}\le C\delta^{-a-a'-a''}q ;
+\end{equation}
+for if $|x_1|\ge\frac\delta8$, only $|v-w|$ can be much smaller than $\delta$, and otherwise $|v-w|\ge\frac{7\delta}8$ and only $|x_1|$ can be. If $x_3=x$, then
+\begin{gather*}
+|G'|\le C|y|^{-\ell}|z|^{-\ell}|y-z|^{1-s'}\le C\delta^{-2\ell+1-s'}q,\\
+|\Phi|\le C|z|^{-\ell}\bigl(|y|^{-\ell-j_0}|y-z|^{1-s'}+|y|^{-\ell-j_{\mathrm d}}\bigr)\le C\bigl(\delta^{-2\ell-j_0+1-s'}+\delta^{-2\ell-j_{\mathrm d}}\bigr)q .
+\end{gather*}
+If $x_3=y$, then $|G'|\le C|z|^{-\ell}(1+|z-x|^{-s})\le C\delta^{-\ell-s}q$, and $\Phi(x,y;z)=-\Phi(y,x;z)$ is estimated as in the case $x_3=x$. If $x_3=z$, then $|G'|\le C\delta^{-\ell-s}q$ in the same way, and $|\phi(y-z)-\phi(x-z)|\le C|x-y|$. As $\alpha$ is homogeneous of degree $-s-1-\ell$, \eqref{e:Phi2} and \eqref{e:a1} give $|\Phi|\le C\delta^{-\ell-s-1}(\delta/|x-y|)^s$ if $|x_1|\ge\frac\delta8$, and \eqref{e:a2} gives $|\Phi|\le C\delta^{-\ell-s-1}(\delta/|x_1|)^\tau$ otherwise. So $|\Phi|\le C\delta^{-\ell-s-1}q$. Since $\delta<1$, it remains to see that $\theta-A$ is not larger than any of the exponents $-2\ell-j_0+1-s'$, $-2\ell-j_{\mathrm d}$ and $-\ell-s-1$. As $A=s+s'+2\ell$, this is the definition of $\theta$.
+\end{proof}
+
+\subsection{The quadratic form}
+For $\rho\in C_c(\R^3\setminus\{0,e_1\})$ let $\dd m(y)=|y|^{-\ell}\rho(y)\dd y$, let $u=\phi*m$, and
+\begin{equation}\label{e:Q}
+Q[m]=\int\bigl\{-K(y-e_1)\cdot\nabla u(y)+h_1(y)u(y)-h_0(y)u(e_1)\bigr\}\dd m(y).
+\end{equation}
+
+\begin{lemma}\label{l:P}
+Suppose \eqref{e:par}, \eqref{e:Hgrowth}, \eqref{e:jcond}, and that there is $\gamma_0>0$ with
+\begin{equation}\label{e:Qpos}
+Q[m]\ge\gamma_0\,u(e_1)^2\qquad\text{for all nonnegative }\rho\in C_c(\R^3\setminus\{0,e_1\}).
+\end{equation}
+Then the kernel \eqref{e:kernel} is a certificate for $s$. So the only nice reflectionless measure on $\R^3$ for the $s$-Riesz transform is $0$.
+\end{lemma}
+
+\begin{proof}
+Condition (M) is Lemma~\ref{l:M}. For (P) let first $x=e_1$. All integrals converge absolutely because $s'<3$, $s<3$ and $\rho$ vanishes near $0$ and near $e_1$. As $Y(z,y)=-Y(y,z)$ and $\nabla u(y)=-\int(y-z)|y-z|^{-s'-1}\dd m(z)$, we get
+\[
+\iint G'(e_1;y,z)\rho(y)\rho(z)\dd y\dd z=2\iint Y(y,z)\cdot K(y-e_1)\rho(y)\rho(z)\dd y\dd z=-\int K(y-e_1)\cdot\nabla u(y)\dd m(y),
+\]
+and \eqref{e:alpha1} gives $\iint G''(e_1;y,z)\rho(y)\rho(z)\dd y\dd z=\int[h_1u-h_0u(e_1)]\dd m$. So $\iint b(e_1;y,z)\rho(y)\rho(z)\dd y\dd z=Q[m]$. Now let $x=R\,Oe_1$ with $R>0$ and a rotation $O$, let $\rho\ge0$, $\rho\in C_c(\R^3\setminus\{0,x\})$, and $\rho_R(y)=\rho(R\,Oy)$. By homogeneity and invariance under rotations
+\begin{align*}
+\iint b(x;y,z)\rho(y)\rho(z)\dd y\dd z&=R^{6-A}\iint b(e_1;y,z)\rho_R(y)\rho_R(z)\dd y\dd z\\
+&\ge\gamma_0R^{6-A}\Bigl(\int\phi(e_1-y)|y|^{-\ell}\rho_R(y)\dd y\Bigr)^2=\gamma_0R^{s'-s-2}\Bigl(\int\phi(x-y)|y|^{-\ell}\rho(y)\dd y\Bigr)^2 .
+\end{align*}
+So (P) holds with $h(x,y)=\gamma_0^{1/2}|x|^{(s'-s-2)/2}\phi(x-y)|y|^{-\ell}>0$. The last statement is Theorem~\ref{t:red}.
+\end{proof}
+
+\section{A local form of the quadratic form}\label{s:local}
+
+\subsection{The extension}\label{ss:ext}
+Since $2<s'<4-s<3$, the number $a:=s'-3$ lies in $(-1,0)$. Points of $\Omega=\R^3\times(0,\infty)$ are written as $p=(y,t)$, and $\dd p=\dd y\dd t$. Let $\bx=(e_1,0)$, $P=p-\bx$, $\vr=|P|$, $\partial_\vr=\frac P\vr\cdot\nabla$, and for a vector field $X=(X_y,X_t)$ on $\Omega$ let
+\[
+\dva X=t^{-a}\dv(t^aX)=\dv X+a\,\frac{X_t}t .
+\]
+We put $N=s'+1=4+a$. For functions $f$
+\begin{equation}\label{e:div}
+\dva(fP)=Nf+P\cdot\nabla f,\qquad\dva(fp)=Nf+p\cdot\nabla f .
+\end{equation}
+For $\rho\in C_c(\R^3\setminus\{0,e_1\})$ and $m$, $u$ as above let
+\begin{equation}\label{e:U}
+U(y,t)=\frac1{s'-1}\int\bigl(|y-z|^2+t^2\bigr)^{\frac{1-s'}2}\dd m(z),\qquad c=U(\bx)=u(e_1).
+\end{equation}
+This is the extension of Caffarelli and Silvestre \cite{CS07} of the function $u$.
+
+\begin{lemma}\label{l:ext}
+$U$ is smooth in $\Omega$ and $\dva\nabla U=0$ there. The functions $U$ and $\nabla_yU$ are bounded and extend continuously to $t=0$, with $U=u$. With $\gamma=\int_{\R^3}(1+|\zeta|^2)^{-\frac{s'+1}2}\dd\zeta\in(0,\infty)$ we have
+\begin{equation}\label{e:trace}
+-t^a\,\partial_tU(y,t)\to\gamma\,|y|^{-\ell}\rho(y)\qquad(t\to0)
+\end{equation}
+uniformly in $y$; in particular $|\partial_tU|\le Ct^{-a}$. Near $\bx$ and near $0$ the function $U$ is smooth up to $t=0$. As $|p|\to\infty$, $U=O(|p|^{1-s'})$ and $\nabla U=O(|p|^{-s'})$.
+\end{lemma}
+
+\begin{proof}
+For $z\in\R^3$ and $\zeta=p-(z,0)$ one has $\dva\nabla|\zeta|^{1-s'}=(1-s')(1-s'+N-2)|\zeta|^{-s'-1}=0$. Since $s'<3$, the kernel and its gradient in $y$ are locally integrable, uniformly in $t$. Substituting $z=y+t\zeta$ we get $-t^a\partial_tU(y,t)=\int(1+|\zeta|^2)^{-(s'+1)/2}|z|^{-\ell}\rho(z)\dd\zeta$, which gives \eqref{e:trace}; $\gamma<\infty$ because $s'>2$. The other statements hold because $\rho$ has compact support in $\R^3\setminus\{0,e_1\}$; near $\bx$ and $0$ the function $U$ is a smooth function of $y$ and $t^2$.
+\end{proof}
+
+We extend the functions $h_1$, $h_0$, $H$, $H_0$ of Section~\ref{s:kernel} to $\Omega$: a function of $|y-e_1|$ and $|y|$ becomes the same function of $\vr$ and $|p|$. The formulas \eqref{e:h} and \eqref{e:H0} remain true with $\vr$, $|p|$ in place of $|y-e_1|$, $|y|$.
+
+\subsection{The identity}\label{ss:id}
+Let $\chi(p)=(1+\vr^2)^{-1/2}$ and $W=U-c\chi$. So $W=O(\vr)$ at $\bx$, $W$ is bounded, and $W=O(|p|^{-1})$ at infinity. Let $F_a,F_b,F_c$ be finite sums of vector fields $fP$ and $fp$, where $f$ is a function of $\vr$ and $|p|$ that is smooth for $\vr,|p|>0$. We assume that
+\begin{equation}\label{e:flux}
+\begin{aligned}
+\vr^2|F_a|+\vr|F_b|+|F_c|&=o(\vr^{-s'})&&(p\to\bx),\\
+|F_a|+|F_b|+|F_c|&=o(|p|^{-s'})&&(p\to0),\\
+|p|^{-2}|F_a|+|p|^{-1}|F_b|+|F_c|&=o(|p|^{-s'})&&(|p|\to\infty).
+\end{aligned}
+\end{equation}
+At every point $p\in\Omega$ let
+\begin{equation}\label{e:q}
+\begin{aligned}
+\fq={}&(s+1)\vr^{-s-1}\Bigl(\partial_\vr U-n_0\frac{U-c}\vr\Bigr)^2+H|\nabla U|^2+U\,\nabla H\cdot\nabla U-c\,\nabla\bigl(h_0-n_0\vr^{-s-1}\bigr)\cdot\nabla U\\
+&+2W\,F_a\cdot\nabla W+(\dva F_a)W^2+2c\,F_b\cdot\nabla W+2c\,(\dva F_b)W+c^2\,\dva F_c .
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{p:id}
+Suppose \eqref{e:par}, \eqref{e:Hgrowth}, \eqref{e:jcond} and \eqref{e:flux}. Let $\lambda$ be a real function on $\Omega$ with $\int_\Omega t^a|\lambda|\dd p<\infty$ and $\fq\ge\lambda c^2$ in $\Omega$, for example $\lambda=0$. Then
+\[
+\gamma\,Q[m]=\int_\Omega t^a\,\fq\dd p\ge c^2\int_\Omega t^a\lambda\dd p .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} We show that $\dva Z=\fq$ in $\Omega$, where
+\begin{equation}\label{e:Zfield}
+\begin{aligned}
+Z={}&\bigl(-\vr^{-s}\partial_\vr U+h_1U-h_0c\bigr)\nabla U+\tfrac12\vr^{-s-1}|\nabla U|^2P-\tfrac12(s+1)n_0\vr^{-s-3}(U-c)^2P\\
+&+W^2F_a+2cW\,F_b+c^2F_c .
+\end{aligned}
+\end{equation}
+The second line of \eqref{e:q} is the divergence $\dva$ of the second line of \eqref{e:Zfield}. By \eqref{e:div} $\dva(\vr^{-s-1}P)=(N-s-1)\vr^{-s-1}=\kappa\vr^{-s-1}$. Since $\vr^{-s}\partial_\vr U=\vr^{-s-1}P\cdot\nabla U$, we have
+\[
+\nabla U\cdot\nabla\bigl(\vr^{-s}\partial_\vr U\bigr)=\vr^{-s-1}\bigl(|\nabla U|^2+\tfrac12P\cdot\nabla|\nabla U|^2\bigr)-(s+1)\vr^{-s-1}(\partial_\vr U)^2 .
+\]
+With $\dva\nabla U=0$ it follows that
+\begin{multline*}
+\dva\bigl\{(-\vr^{-s}\partial_\vr U+h_1U-h_0c)\nabla U+\tfrac12\vr^{-s-1}|\nabla U|^2P\bigr\}\\
+=(s+1)\vr^{-s-1}(\partial_\vr U)^2-n_0\vr^{-s-1}|\nabla U|^2+\nabla U\cdot\nabla(h_1U-h_0c),
+\end{multline*}
+because $1-\frac\kappa2=n_0$. We insert $h_1=n_0\vr^{-s-1}+H$. The terms with $|\nabla U|^2\vr^{-s-1}$ cancel, and the right side is
+\[
+(s+1)\vr^{-s-1}\Bigl[(\partial_\vr U)^2-n_0\frac{U-c}\vr\,\partial_\vr U\Bigr]+H|\nabla U|^2+U\nabla H\cdot\nabla U-c\nabla\bigl(h_0-n_0\vr^{-s-1}\bigr)\cdot\nabla U .
+\]
+Finally, $N-s-3=-2n_0$, so $\dva(\vr^{-s-3}(U-c)^2P)=2\vr^{-s-2}(U-c)\partial_\vr U-2n_0\vr^{-s-3}(U-c)^2$. If $\frac12(s+1)n_0$ times this is subtracted, the bracket becomes the square in \eqref{e:q}.
+
+\emph{Step 2.} Let $\eps>0$ be small, so that $\supp\rho$ is contained in $\{|y-e_1|>2\eps,\ 2\eps<|y|<\frac1{2\eps}\}$. For $0<\delta<\eps$ we integrate $\dv(t^aZ)=t^a\fq$ over $\{t>\delta,\ \vr>\eps,\ \eps<|p|<\frac1\eps\}$. First let $\delta\to0$. On $t=\delta$ the $t$-components of $P$, $F_a$, $F_b$ and $F_c$ are $t$ times bounded functions, and by Lemma~\ref{l:ext} $t^{a+1}|\nabla U|^2=O(t^{1+a}+t^{1-a})\to0$. So only the first term of $Z$ contributes, and by \eqref{e:trace} the flux through $t=\delta$ tends to
+\[
+\gamma\int\bigl\{-|y-e_1|^{-s-1}(y-e_1)\cdot\nabla u+h_1u-h_0c\bigr\}\dd m=\gamma\,Q[m].
+\]
+
+\emph{Step 3.} It remains to show that the fluxes of $t^aZ$ through the half-spheres $\vr=\eps$, $|p|=\eps$ and $|p|=\frac1\eps$ tend to $0$ as $\eps\to0$. Then the integrals of $t^a\fq$ over the domains of Step~2 tend to $\gamma\,Q[m]$, and the proposition follows by monotone convergence for $\fq-\lambda c^2\ge0$. The integral of $t^a$ over a half-sphere of radius $r$ is $Cr^{3+a}=Cr^{s'}$. By \eqref{e:flux} and the bounds for $W$ the second line of \eqref{e:Zfield} is $o(r^{-s'})$ at the three places. The first line is treated as follows.
+
+At $\bx$ the functions $U-c$ and $1-|p|^\ell$ are $O(\vr)$, and $\nabla U$ is bounded. Hence $h_1U-h_0c=n_0\vr^{-s-1}(U-|p|^\ell c)+H(U-c)+c(H-H_0)=O(\vr^{-s})$ by \eqref{e:Hgrowth}, and the first line is $O(\vr^{-s})$. At $0$ it is $O(1+|p|^{-j_0}+|p|^{-j_{\mathrm d}})$, and $j_0,j_{\mathrm d}<s'$. At infinity $U=O(|p|^{1-s'})$, $\nabla U=O(|p|^{-s'})$, $h_1$ is bounded and $h_0=O(|p|^{\ell-s-1+j_0})\to0$, because $j_0<1$ and $2\ell<2+s-s'<s$. So the terms with $\nabla U$ are $o(|p|^{-s'})$, and the last term is $O(|p|^{-s-2})=o(|p|^{-s'})$ because $\kappa<2$.
+\end{proof}
+
+\begin{remark}[an exact square]\label{r:square}
+Let $\ell=0$, $H=0$ and $F_a=F_b=F_c=0$. Then $h_1=h_0=n_0\vr^{-s-1}$, and the proof shows for $1<s<2<s'<4-s$ that
+\begin{equation}\label{e:square1}
+\gamma\,Q[m]=(s+1)\int_\Omega t^{s'-3}\vr^{-s-1}\Bigl(\partial_\vr U-n_0\,\frac{U-U(\bx)}\vr\Bigr)^2\dd p\ \ge0 .
+\end{equation}
+Without the weight $|y|^{-\ell}$ the quadratic form is the one of \cite{CI} for the kernels of the orders $s$ and $s'$, whose positivity was proved there with the Mellin transform and spherical harmonics. For $s'>2$, \eqref{e:square1} is a more direct reason. The square vanishes if $U-U(\bx)$ is homogeneous of degree $n_0$ about $\bx$.
+\end{remark}
+
+\subsection{A matrix inequality}\label{ss:matrix}
+We write $U=W+c\chi$ in \eqref{e:q}. Then
+\begin{equation}\label{e:DW}
+\partial_\vr U-n_0\frac{U-c}\vr=D+c\,\beta,\qquad D=\partial_\vr W-n_0\frac W\vr,\qquad \beta=\partial_\vr\chi+n_0\frac{1-\chi}\vr ,
+\end{equation}
+and
+\begin{equation}\label{e:q2}
+\begin{aligned}
+\fq={}&(s+1)\vr^{-s-1}(D+c\beta)^2+H|\nabla W+c\nabla\chi|^2+(W+c\chi)\nabla H\cdot(\nabla W+c\nabla\chi)\\
+&-c\,\nabla\bigl(h_0-n_0\vr^{-s-1}\bigr)\cdot(\nabla W+c\nabla\chi)\\
+&+2WF_a\cdot\nabla W+(\dva F_a)W^2+2cF_b\cdot\nabla W+2c(\dva F_b)W+c^2\dva F_c .
+\end{aligned}
+\end{equation}
+At every point this is a quadratic form in $(\nabla W,W,c)\in\R^4\times\R\times\R$. All vectors in the coefficients lie in the plane spanned by $\bx$ and $p$. Let $W_1,W_2$ be the components of $\nabla W$ with respect to an orthonormal basis of this plane, and let $\nabla_\perp W$ be the part of $\nabla W$ that is orthogonal to it. (If $p$ is on the line $\R\bx$, we take any plane that contains this line.) Then
+\begin{equation}\label{e:Mdef}
+\fq=M(p)[(W_1,W_2,W,c)]+H\,|\nabla_\perp W|^2
+\end{equation}
+with a symmetric $4\times4$ matrix $M(p)$, which depends only on the two numbers $p\cdot\bx$ and $|p-(p\cdot\bx)\bx|$, and depends linearly on $(H,F_a,F_b,F_c)$ apart from the terms with $\vr^{-s-1}$.
+
+\begin{theorem}[a pointwise criterion]\label{t:crit}
+Let $1<s<2$, and suppose that there are numbers $s',\ell$ with \eqref{e:par}, a function $H$ with \eqref{e:Hgrowth} and \eqref{e:jcond}, and vector fields $F_a,F_b,F_c$ with \eqref{e:flux}, such that $H>0$ and $M(p)$ is positive definite for all $p\in\overline\Omega\setminus\{0,\bx\}$. Then the only nice reflectionless measure on $\R^3$ for the $s$-Riesz transform is $0$.
+\end{theorem}
+
+\begin{proof}
+The number $\lambda(p)=1/(M(p)^{-1})_{44}>0$ is the minimum of $M(p)[(w_1,w_2,w,1)]$ over $w_1,w_2,w\in\R$, and it is a continuous function of $p$. So $\fq\ge\lambda(p)c^2\ge0$. We apply Proposition~\ref{p:id} to the function that is $\lambda(p)$ for $2\le|p|\le3$ and $0$ elsewhere, and get
+\[
+Q[m]\ge\gamma_0\,u(e_1)^2,\qquad\gamma_0=\frac1\gamma\int_{\{2\le|p|\le3,\ t>0\}}t^a\lambda(p)\dd p>0,
+\]
+for all $\rho\in C_c(\R^3\setminus\{0,e_1\})$. The number $\gamma_0$ does not depend on $\rho$. Now Lemma~\ref{l:P} applies.
+\end{proof}
+
+\section{The matrix inequality}\label{s:cert}
+
+\subsection{The functions}\label{ss:functions}
+Let $I=[1.333,\,1.4]$; this interval contains $[\frac43,\frac75]$. For all $s\in I$ we take
+\begin{equation}\label{e:numbers}
+s'=2.59,\qquad\ell=0.11,\qquad m=1.54,\qquad j_0=s-0.86,\qquad j_{\mathrm d}=s+1-\ell-m=s-0.65 .
+\end{equation}
+Then $\kappa=2.59-s$, $n_0=\frac{s-0.59}2$ and $A=s+2.81$. The conditions \eqref{e:par} and \eqref{e:jcond} hold; the inequality $3s<A$ means $s<1.405$, and $s'<4-s$ means $s<1.41$. Let
+\[
+g=\frac{1+|p|^2}2,\qquad w=\frac{\vr\,|p|}g .
+\]
+The function $H$ and the vector fields are finite sums
+\begin{equation}\label{e:ansatz}
+\begin{aligned}
+H&=w^{\frac75-s}\sum_iC_i(s)\,\vr^{-i}|p|^{i-m},\qquad i\in\{1,\ 1.2,\ 1.4,\ 1.6\},\\
+F_a,F_b,F_c&=w^{\frac75-s}\sum c(s)\,\vr^{\lambda}|p|^{\lambda'}g^{\lambda''}(|p|^2-1)^k\,X,\qquad X\in\{P,p\},\ k\in\{0,1,2\} .
+\end{aligned}
+\end{equation}
+The exponents $\lambda,\lambda',\lambda''$ are rational numbers, and the coefficients $C_i(s)$ and $c(s)$ are affine functions of $s$ with rational coefficients. The sums for $F_a$, $F_b$ and $F_c$ have $98$, $122$ and $85$ terms. All terms are listed in the data file \texttt{cert\_S\_1333\_1400.txt} in the folder \texttt{code} of this paper; its format is explained in the file \texttt{README.md} there. The functions depend on $s$ in this way because $w(p/|p|^2)=w(p)/|p|$. By \eqref{e:H0} this gives
+\begin{equation}\label{e:H0data}
+H_0=w^{\frac75-s}\sum_iC_i(s)\,\vr^{-i}|p|^{\ell+m-\frac{12}5} .
+\end{equation}
+So $w^{s-\frac75}M(p;s)$ is a polynomial in $s$, apart from the terms that contain $\vr^{-s-1}$.
+
+The conditions \eqref{e:Hgrowth} and \eqref{e:flux} are inequalities between exponents: at $\bx$ we have $w=O(\vr)$, $P=O(\vr)$ and $|p|^2-1=O(\vr)$, at $0$ we have $w=O(|p|)$ and $p=O(|p|)$, and at infinity $w$ is bounded and $g=O(|p|^2)$. For each term one compares affine functions of $s$, so it is sufficient to look at the end points of $I$. This is done with exact rational arithmetic by the program \texttt{check\_matrix.py} in the same folder. For $H$ it can be seen at once: $H=O(\vr^{-s-0.2})$ at $\bx$, $H=O(|p|^{-j_0})$ at $0$, $H=O(|p|^{-m})$ at infinity, and $H-H_0=O(\vr^{0.8-s})$ at $\bx$, because the powers of $|p|$ in \eqref{e:ansatz} and \eqref{e:H0data} agree on $|p|=1$ and $\ell+m-\frac{12}5=-0.75$.
+
+One linear condition on the coefficients is satisfied exactly, for all $s$. The sum of the coefficients of the terms $\vr^{-12/5}|p|^{\lambda'}g^{\lambda''}p$ in the sum for $F_b$ is $\frac12n_0\ell$. This is necessary. Near $\bx$ the largest part of $h_0-n_0\vr^{-s-1}$ is $n_0(|p|^\ell-1)\vr^{-s-1}$, whose gradient has the size $\vr^{-s-1}$, and in the direction orthogonal to $P$ this must be compensated by $2F_b$.
+
+\subsection{The result}
+\begin{proposition}[computer-assisted]\label{p:cert}
+Let $s\in I$, and let $H,F_a,F_b,F_c$ be the functions \eqref{e:ansatz} with the coefficients in the data file. Then \eqref{e:par}, \eqref{e:Hgrowth}, \eqref{e:jcond} and \eqref{e:flux} hold, $H>0$, and $M(p;s)$ is positive definite for all $p\in\overline\Omega\setminus\{0,\bx\}$.
+\end{proposition}
+
+By Theorem~\ref{t:crit} the only nice reflectionless measure on $\R^3$ for the $s$-Riesz transform, $s\in I$, is $0$.
+
+\subsection{Scaling}\label{ss:scaling}
+Let $p\cdot\bx=p_1$ and $|p-p_1\bx|=p_2\ge0$. So we have to consider the closed half-plane $\{(p_1,p_2):p_2\ge0\}$ without the points $(0,0)$ and $(1,0)$, which correspond to $0$ and $\bx$. The entries of $M$ are unbounded near these two points, and they tend to $0$ at infinity. We use polar coordinates there. Let $z=\vr$ near $\bx$, $z=|p|$ near $0$ and $z=1/|p|$ near infinity, let $\omega\in[0,\pi]$ be the polar angle, and use the radial and the tangential component of $\nabla W$; near $\bx$ we replace the radial component $\partial_\vr W$ by $D=\partial_\vr W-n_0W/\vr$. The $i$-th row and the $i$-th column of the matrix are multiplied by $z^{-\beta_i/2}$, where
+\begin{center}
+\begin{tabular}{lcccc}
+ & radial & tangential & $W$ & $c$\\
+near $\bx$ & $-s-1$ & $-s-0.2$ & $-s-2.6$ & $-s-1.4$\\
+near $0$ & $-j_0$ & $-j_0$ & $-j_0-2$ & $-2j_{\mathrm d}-2+j_0$\\
+near infinity & $m$ & $m$ & $m+2$ & $s'+1.2$
+\end{tabular}
+\end{center}
+are the numbers $\beta_i$. The new matrix is denoted by $\widehat M$; it is positive definite if and only if $M$ is. In the rest of the half-plane we put $\widehat M=M$. Every entry of $\widehat M$ is a finite sum of terms $z^{\beta}\times$(a real-analytic function of $(z,\omega)$) with $\beta\ge0$. (For some terms near $\bx$ one has to use the exact condition at the end of Section~\ref{ss:functions}, and that $(|p|^\ell-1)/\vr$ is a real-analytic function of $(z,\omega)$ there.) So $\widehat M$ extends continuously to $z=0$, and one can check that it is positive definite in the closed regions.
+
+\subsection{The verification}\label{ss:verif}
+Proposition~\ref{p:cert} is proved by the program \texttt{verify\_S.cpp} in the folder \texttt{code}. It works as follows.
+
+\emph{Arithmetic.} Real numbers are enclosed in intervals whose end points are double precision numbers. The operations $+,-,\times,/$ are rounded outwards. The values of $\exp$, $\log$, $\sqrt{\ }$, $\sin$ and $\cos$ are computed by the standard library and enlarged by $2^{-50}$ (relatively; for $\sin$ and $\cos$ absolutely). All exponents and coefficients are rational numbers, and they are enclosed as well.
+
+\emph{Cells.} The half-plane is covered by the regions $\vr\le1/\mathrm e$, $|p|\le1/\mathrm e$, $|p|\ge\mathrm e$, and by the part of the rectangle $[-2.75,2.75]\times[0,2.75]$ that is not contained in one of them. In the first three regions the coordinates are $\log z$ and $\omega$, in the last one $p_1$ and $p_2$. Each region is divided into rectangular cells. The last cells of the first three regions are $0\le z\le\mathrm e^{-80}$; there only $\omega$ is a variable, and $z$ is an interval. So the limits $z=0$ are included.
+
+\emph{Polynomials.} The matrix $\widehat M$ is multiplied by the positive factor $w^{s-\frac75}$. On a cell, and for all $s$ in the interval, each entry is written as a polynomial in the two coordinates and in $s$ with interval coefficients, plus a number that bounds the remainder. With respect to $s$ this is Taylor's formula of order $2$, with respect to the coordinates it has the order $8$, and the remainder is in Lagrange's form: the Taylor coefficients of the next order are evaluated on the whole cell. If the remainder is too large, the cell is divided.
+
+\emph{Positivity.} Let $L(\cdot)$ be the affine part of the matrix of polynomials on a box, and let $\beta$ be a bound for the row sums of the absolute values of all other terms and remainders. If $L-\beta I$ is positive definite at the eight corners of the box, then it is positive definite on the box, because the positive definite matrices form a convex cone; and then $\widehat M$ is positive definite on the box. At the corners this is checked with the Cholesky decomposition in interval arithmetic. If the test fails, the box is divided. The inequality $H>0$ is checked in the same way.
+
+\emph{Result.} The interval $I$ is treated as a whole, and divided further only where this is necessary. The numbers of cells and boxes are given in the following table. A cell that is divided is counted as well.
+\begin{center}
+\begin{tabular}{lrrrr}
+region & cells at the start & cells evaluated & boxes tested & failures\\
+$\vr\le1/\mathrm e$ & $8242$ & $16982$ & $34597$ & $0$\\
+$|p|\le1/\mathrm e$ & $8242$ & $29898$ & $549313$ & $0$\\
+$|p|\ge\mathrm e$ & $8242$ & $25294$ & $372241$ & $0$\\
+the rest & $768$ & $140618$ & $17436964$ & $0$
+\end{tabular}
+\end{center}
+The running time is less than one hour on one processor. The program also checks that all exponents $\beta$ in the entries of $\widehat M$ are identically zero or positive for all $s\in I$, which contains the conditions \eqref{e:Hgrowth} and \eqref{e:flux}, and it checks the linear condition at the end of Section~\ref{ss:functions} in exact arithmetic. This proves Proposition~\ref{p:cert}, provided that the arithmetic of the processor follows the standard for floating point numbers and that the errors of the library functions are smaller than the allowance above. The smallest eigenvalues of $\widehat M$ near $\bx$, near $0$ and near infinity are of the size $10^{-4}$ (numerically, not rigorously), whereas the widths of the intervals are below $10^{-7}$ at single points.
+
+\emph{A second verification.} Because everything depends on this computation, Proposition~\ref{p:cert} was verified again with another program (folder \texttt{code/second\_program}). It was written independently, from the statement of the proposition and the data file only, and it differs from the first one in all parts. The entries of $\widehat M$ are expanded in exact rational arithmetic into monomials. The elementary functions are computed by own routines with explicit remainders. The half-plane is covered by the disc $\vr\le\frac12$ with polar coordinates about $\bx$, and by polar coordinates about $0$ in the regions $|p|\le1$ and $|p|\ge1$. The Taylor expansions have the total order $7$ in the two coordinates and $s$. The matrix is transformed by an approximate inverse of its Cholesky factor at the centre of a box, and then Gershgorin's criterion is tested on the whole box. The half-plane and the interval are covered by $68666$ boxes and $116$ strips at the limits $z=0$, again without a failure; the running time is a few minutes.
+A third program (folder \texttt{code/third\_program}) was written by another reader from the formulas \eqref{e:q2} and \eqref{e:ansatz}. It uses polynomials of degree $8$ in the plane and $3$ in $s$ with one number for all errors, rounding to nearest with explicit error terms in place of directed rounding, and another partition of the half-plane. It needs $4682625$ boxes, and there is no failure either. With the same functions the conditions \eqref{e:par}, \eqref{e:Hgrowth}, \eqref{e:jcond} and \eqref{e:flux} hold also for $\frac75<s\le1.401$, and the third program verifies the inequality for these $s$, too. So $\eps_1=0.001$ is possible in Theorems~\ref{t:main} and~\ref{t:mp}; we do not use this, since only one program was applied. At $s=1.402$ the matrix is not positive definite near infinity (numerically), so larger $s$ need other functions.
+\section{Proofs of the theorems}\label{s:proofs}
+
+Let $\mathcal S$ be the set of all $s\in(1,2)$ for which $0$ is the only nice reflectionless measure on $\R^3$ for the $s$-Riesz transform.
+
+\begin{lemma}\label{l:open}
+$\mathcal S$ is open.
+\end{lemma}
+
+\begin{proof}
+Let $s_n\to s\in(1,2)$, and suppose that for every $n$ there is a nice reflectionless measure $\mu_n\ne0$ for $s_n$. We multiply $\mu_n$ by a constant such that $\sup_{x,r}r^{-s_n}\mu_n(B(x,r))=1$, and choose a ball $B(x_n,r_n)$ with $\mu_n(B(x_n,r_n))\ge\frac12r_n^{s_n}$. The measures $\nu_n(E)=r_n^{-s_n}\mu_n(x_n+r_nE)$ are $1$-nice and reflectionless for $s_n$, and $\nu_n(B(0,1))\ge\frac12$. A subsequence converges weakly to a measure $\nu$, and $\nu(\overline{B(0,1)})\ge\frac12$. By \cite[Lemma~2.2]{CI} $\nu$ is nice and reflectionless for $s$. So $s\notin\mathcal S$. Hence the complement of $\mathcal S$ is closed in $(1,2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+By \cite[Theorem~1]{CI} $(1,\frac43]\subset\mathcal S$. By Proposition~\ref{p:cert} and Theorem~\ref{t:crit} $[\frac43,\frac75]\subset\mathcal S$. So $(1,\frac75]\subset\mathcal S$, and by Lemma~\ref{l:open} there is $\eps_1>0$ with $(1,\frac75+\eps_1)\subset\mathcal S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:mp}]
+This is the argument of Eiderman and Nazarov \cite[proof of Theorem~2.3]{EN18}; see also \cite[Section~9]{CI}. We use the following facts from \cite[Theorem~E]{MP}. Let $\mu=\rho\dd x$ be as in the theorem and $\Theta=\sup_{x,r}r^{-s}\mu(B(x,r))$. Then
+\[
+\sup_{\R^3}|R^s\mu|\le\sup_{\supp\mu}|R^s\mu|+C_1\Theta,\qquad\Theta\le C_2\sup_{\R^3}|R^s\mu| ,
+\]
+with constants that depend only on $s\in(1,2)$. Suppose that \eqref{e:mp} is false for some $s\in\mathcal S$ and every $C$. Then there are measures $\mu_n$ of this kind with $\sup_{\R^3}|R^s\mu_n|=1$ and $\sup_{\supp\mu_n}|R^s\mu_n|\le\frac1n$. So $\Theta_n\le C_2$, and $\Theta_n\ge\frac1{2C_1}$ for $n\ge2$. Choose balls with $\mu_n(B(x_n,r_n))\ge\frac1{4C_1}r_n^s$ and let $\nu_n(E)=r_n^{-s}\mu_n(x_n+r_nE)$. Then
+\[
+\nu_n(B(x,r))\le C_2r^s\ \text{ for all balls},\qquad\nu_n(B(0,1))\ge\frac1{4C_1},\qquad|R^s\nu_n|\le\frac1n\ \text{ on }\supp\nu_n .
+\]
+A subsequence converges weakly to a nice measure $\nu\ne0$. Let $f$ be a Lipschitz function with support in $B(0,T)$, Lipschitz constant at most $1$, and $\int f\dd\nu_n=0$. Since $\nu_n$ has a bounded density with compact support, the integrals in \eqref{e:pairing} can be separated, and $|\langle R(f\nu_n),1\rangle_{\nu_n}|=|\int fR^s\nu_n\dd\nu_n|\le\frac1n\,C_2T^{s+1}\to0$ as $n\to\infty$, because $|f|\le T$. So $\nu$ is reflectionless by \cite[Lemma~2.2]{CI}. This is a contradiction to $s\in\mathcal S$.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{CS07}
+L.~Caffarelli and L.~Silvestre, \emph{An extension problem related to the fractional Laplacian}, Comm. Partial Differential Equations \textbf{32} (2007), no.~8, 1245--1260.
+
+\bibitem{CBFG23}
+A.~Chernyavsky, J.~J.~Bramburger, G.~Fantuzzi and D.~Goluskin, \emph{Convex relaxations of integral variational problems: pointwise dual relaxation and sum-of-squares optimization}, SIAM J. Optim. \textbf{33} (2023), no.~2, 481--512; arXiv:2110.03079.
+
+\bibitem{EN18}
+V.~Eiderman and F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl. \textbf{261}, Birkh\"auser, Cham, 2018, 257--266; arXiv:1701.04500.
+
+\bibitem{ENV14}
+V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J. Anal. Math. \textbf{122} (2014), 1--23; arXiv:1109.2260.
+
+\bibitem{BC}
+Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension slightly larger than one}, companion paper, 2026 (\path{paper/reflectionless-below-codimension-one/main.pdf} in the same repository).
+
+\bibitem{NI}
+Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of dimension slightly larger than an integer}, companion paper, 2026 (\path{paper/reflectionless-near-integers/main.pdf} in the same repository).
+
+\bibitem{CI}
+Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for $1<s\le\frac43$, and growth}, companion paper, 2026 (\path{paper/reflectionless-cubic-identity/main.pdf} in the same repository).
+
+\bibitem{MI}
+Curated by Paata Ivanisvili, \emph{The maximum principle for Riesz transforms of integer order}, companion paper, 2026 (\path{paper/riesz-max-principle-integers/main.pdf} in the same repository).
+
+\bibitem{MP}
+Curated by Paata Ivanisvili, \emph{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds}, companion paper, 2026 (\path{paper/riesz-max-principle/main.pdf} in the same repository).
+
+\bibitem{CB}
+Curated by Paata Ivanisvili, \emph{The Riesz transform of a measure whose balls have comparable masses}, companion paper, 2026 (\path{paper/riesz-comparable-balls/main.pdf} in the same repository).
+
+\bibitem{JN18}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556. (Section and lemma numbers refer to the arXiv version.)
+
+\bibitem{JN19}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+
+\bibitem{MPV05}
+J.~Mateu, L.~Prat and J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J. Reine Angew. Math. \textbf{578} (2005), 201--223.
+
+\bibitem{Mel95}
+M.~S.~Melnikov, \emph{Analytic capacity: discrete approach and curvature of measure}, Sb. Math. \textbf{186} (1995), no.~6, 827--846.
+
+\bibitem{NTV03}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239.
+
+\bibitem{PT15}
+L.~Prat and X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann. Acad. Sci. Fenn. Math. \textbf{40} (2015), 957--968; arXiv:1502.01483.
+
+\bibitem{ROS14}
+X.~Ros-Oton and J.~Serra, \emph{The Pohozaev identity for the fractional Laplacian}, Arch. Ration. Mech. Anal. \textbf{213} (2014), no.~2, 587--628; arXiv:1207.5986.
+
+\bibitem{Vih96}
+M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\mathbf R^n$}, Proc. Amer. Math. Soc. \textbf{124} (1996), no.~12, 3797--3804.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili. ./indep_verify_S cert_S_1333_1400.txt r, r = 0, 1, 2, 3 (complete run of the integrator, one processor, 30 December 2026)
+s in [1.333000000,1.400000000] region 0: cells 2067, with splits 3291, boxes 131762, failures 0
+VERIFIED for all s in [1.333000000,1.400000000]: failures 0
+real	0m7.421s
+s in [1.333000000,1.400000000] region 1: cells 2067, with splits 6375, boxes 734128, failures 0
+VERIFIED for all s in [1.333000000,1.400000000]: failures 0
+real	0m15.733s
+s in [1.333000000,1.400000000] region 2: cells 2067, with splits 124633, boxes 632359, failures 0
+VERIFIED for all s in [1.333000000,1.400000000]: failures 0
+real	2m51.003s
+s in [1.333000000,1.400000000] region 3: cells 452, with splits 13688, boxes 3184376, failures 0
+VERIFIED for all s in [1.333000000,1.400000000]: failures 0
+real	0m34.989s
+
+./indep_verify_S cert_S_1333_1400.txt r 1.4 1.401, r = 0, 1, 2, 3 (complete run of the integrator; see the end of Section 6.4 of the paper)
+s in [1.400000000,1.401000000] region 0: cells 2067, with splits 3439, boxes 11546, failures 0
+VERIFIED for all s in [1.400000000,1.401000000]: failures 0
+s in [1.400000000,1.401000000] region 1: cells 2067, with splits 3351, boxes 64644, failures 0
+VERIFIED for all s in [1.400000000,1.401000000]: failures 0
+s in [1.400000000,1.401000000] region 2: cells 2067, with splits 111157, boxes 98229, failures 0
+VERIFIED for all s in [1.400000000,1.401000000]: failures 0
+s in [1.400000000,1.401000000] region 3: cells 452, with splits 12524, boxes 261662, failures 0
+VERIFIED for all s in [1.400000000,1.401000000]: failures 0

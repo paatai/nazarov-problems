@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+SUMMARY chart I: initial boxes 768, verified boxes (t,angle,s) 31380, skipped (r<1/2) 0, failed 0, evaluations 10728, tests 59688; smallest half sizes t 0.00713 angle 0.00614 z 0.0157; smallest margin 2.91e-05; time 11.0 s
+SUMMARY chart I limit strip (small variable <= exp(-80)): verified 32, failed 0; smallest half sizes angle 0.197 z 0.25; smallest margin 0.243
+SUMMARY chart 0: initial boxes 784, verified boxes (t,angle,s) 24588, skipped (r<1/2) 189, failed 0, evaluations 10189, tests 46624; smallest half sizes t 0.00391 angle 0.00307 z 0.0157; smallest margin 0.000107; time 4.9 s
+SUMMARY chart 0 limit strip (small variable <= exp(-80)): verified 52, failed 0; smallest half sizes angle 0.197 z 0.0313; smallest margin 0.0395
+SUMMARY chart inf: initial boxes 1344, verified boxes (t,angle,s) 42944, skipped (r<1/2) 216, failed 0, evaluations 14280, tests 81119; smallest half sizes t 0.00391 angle 0.00307 z 0.0157; smallest margin 6.18e-05; time 7.1 s
+SUMMARY chart inf limit strip (small variable <= exp(-150)): verified 32, failed 0; smallest half sizes angle 0.197 z 0.25; smallest margin 0.921

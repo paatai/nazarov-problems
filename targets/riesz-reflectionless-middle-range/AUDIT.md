@@ -1,6 +1,8 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `riesz-reflectionless-middle-range` (problems N052(a), N047; d = 3; Part I: text R10, 30 December 2026, PT)
+# AUDIT — target `riesz-reflectionless-middle-range` (problems N052(a), N047; d = 3; Part I: text R10, Part II: text R11; 30 December 2026, PT)
+
+Part I is unchanged except for the title and this line. **Its lists of the settled and of the open s are replaced by those in Part II.**
 
 **Subject.** Question 1.2(a) of Jaye and Nazarov (J. Eur. Math. Soc. 2019): let s be not an integer, and let μ ≥ 0 be a measure on ℝ^d with μ(B(x,r)) ≤ r^s for all balls that is reflectionless for the s-Riesz transform. Is μ = 0? Known in this project for d = 3 before this target: yes for 1 < s < 4/3 + η₃ and for 2 − η(3) < s < 2; both numbers are positive and not explicit.
 
@@ -96,3 +98,86 @@ N052 and N047: `partial`, unchanged. Part II of this record (all s with 1 < s �
 ## Recorded (Part I)
 
 30 December 2026, 11:50 PT. Published in commit 0cd3f8770 (11:47 PT). Entered: `problems.yaml` (N052, N047; the targets of both entries are unchanged), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N052 and N047 stay **partial**; no count changed.
+
+---
+
+# Part II: text R11, all 1 < s ≤ 7/5 in ℝ³ (30 December 2026, PT)
+
+## Verdict (30 December 2026): VERIFIED (hostile audit and blind reconstruction passed); computer-assisted. N047 and N052 stay PARTIAL.
+
+> **Theorem 3 (R11).** There is ε₀ > 0 such that for every s with 1 < s < 7/5 + ε₀ the only reflectionless measure μ ≥ 0 on ℝ³ with μ(B(x,r)) ≤ r^s for all x and r is μ = 0.
+> **Corollary.** For these s the maximum principle of Eiderman and Nazarov holds in ℝ³.
+
+**Which part comes from where.** 1 < s ≤ 4/3: Theorem 1 of `paper/reflectionless-cubic-identity` (direct proof there). 1.333 ≤ s ≤ 7/5: the new certificate. 7/5 < s < 7/5 + ε₀: openness in s; ε₀ is not explicit. The first two ranges overlap, so no number η is needed to join them.
+
+**What is settled for d = 3 now:** 1 < s < 7/5 + ε₀ and 2 − η(3) < s < 2. **What is open for d = 3:** 7/5 + ε₀ ≤ s ≤ 2 − η(3). Nothing new for d ≥ 4.
+
+**The computer-assisted part.** The matrix M(p;s) depends on two real variables and on s. It is an explicit function; the exponents and coefficients of the 309 terms are affine functions of s. It is verified with interval arithmetic that M(p;s) is positive definite and that H(p;s) > 0 for all p and for *all* s in [1.333, 1.4]; s is an interval variable, no sample values are used. Everything else is proved by hand and unchanged against Part I: the kernel, Theorem R and Theorem 2 are applied for each s separately.
+
+## Claims and verdicts
+
+| Part | Statement | Hostile audit | Blind reconstruction |
+|---|---|---|---|
+| `constructor_R_NR2.md`, Section 2 | the functions satisfy all conditions of Theorem 2 and of Theorem R for every s in [1.333, 1.4] | VALID: used for each s separately; exact test at both ends of the interval; values at 200 random points (p,s) computed independently | PROVED (C1), exact fractions |
+| Section 3 | H > 0 and M(p;s) positive definite for all p and all these s, limits at x, 0, ∞ included | VALID (Fix 1 cosmetic): program read line by line, complete run repeated, own program with the variable s | PROVED (C1), own rigorous program, limits included |
+| Section 4 | the ranges fit together; openness at 7/5 | VALID: 4/3 lies inside [1.333, 1.4]; compactness at 7/5 | PROVED (C2); at 7/5 by another argument: the scaled matrices converge uniformly for s ↓ 7/5 |
+| Corollary | maximum principle | VALID, as in Part I (Theorem E of `riesz-max-principle` was used as proved) | not given to the reader |
+
+## Verifications of the matrix inequality for all s in [1.333, 1.4]
+
+| Program | Method | Cells or boxes | Failures |
+|---|---|---|---|
+| `code_R_certificate/verify_S.cpp` (constructor) | intervals with directed rounding; Taylor's formula of order 2 in s with an interval for the second derivative, Taylor polynomials of order 8 in the plane; interval Cholesky at the eight corners of boxes in (plane, s) | 25,494 cells, 212,792 after divisions, 18,393,115 boxes | 0 |
+| `code_blind_R11/cert11.cpp` (blind reader; own expansion `gen11.py`) | exact expansion into monomials with coefficients that are polynomials in s; own elementary functions; order 7 in (two coordinates, s); Gershgorin after a congruence | 68,666 boxes and 116 limit strips | 0 |
+| `code_audit_R11/indep_verify_S.cpp` (auditor; written from the formulas (4.3) and (2.1) only) | polynomials of degree 8 in the plane and 3 in s with one number for all errors; rounding to nearest with explicit error terms, no rounding modes; own partition | 6,653 cells, 147,987 after divisions, 4,682,625 boxes | 0 |
+
+In all programs s is an interval variable. The integrator ran the first program (17 minutes on one processor) and the second one (2.5 minutes) again: the same numbers, 0 failures. He also ran the final version of the third program (4 minutes): the same numbers, 0 failures. The integrator also evaluated the matrix directly from the formula of the paper with 60 digits at random points (p,s) (`paper/reflectionless-middle-range/code/check_matrix.py`; evidence only): positive, smallest eigenvalue of the scaled matrix about 1·10⁻⁴ near the three special points; in the middle region, where the matrix is not scaled, about 1·10⁻⁶. The verification of the constructor needs very small boxes there (41 halvings at most). This is a matter of cost, not of validity.
+
+## Fixes
+
+| Fix | Content | Where |
+|---|---|---|
+| audit 1 (cosmetic) | in `verify_S.cpp` the square of the half-length of the s-interval is rounded once and then used as if it were exact (relative error 2⁻⁵² in the term of second order in s; no influence on the result) | carried out in the program that belongs to the paper, `paper/reflectionless-middle-range/code/verify_S.cpp`; complete run of the corrected program: 0 failures, the same numbers of cells and boxes (finished 13:37 PT, md5 68fe6ce17cac053748a4f063e3c7d4da). The audited program in this folder is unchanged |
+| audit 2 (addition) | the second rigorous program is to be mentioned, and how far the same functions can be used beyond 7/5: see the by-product below | here, and in the paper, Section 6.4 |
+| blind reader | no correction | |
+
+**By-product of the hostile audit (Step 9 of the report; not used in the statements).** The functions are defined also for s > 7/5. The auditor's program verifies the matrix inequality also for all s in [1.4, 1.401], and the conditions on the exponents hold there. So ε₀ = 0.001 is possible in Theorem 3. The integrator ran the program for this interval as well (0 failures) and checked the conditions exactly. The other two programs were not applied to this interval. At s = 1.402 the matrix is not positive definite near infinity (smallest eigenvalue about −5·10⁻⁴; auditor and integrator, numerically).
+
+The corrections of Part I are repeated in Section 5 of `constructor_R_NR2.md`; they do not change anything here.
+
+## The paper
+
+New draft `paper/reflectionless-middle-range` (13 pages; two paper audits pending). It contains complete proofs of Theorem 3 and of the Corollary, except for facts quoted from the final papers `reflectionless-cubic-identity` (the range s ≤ 4/3, small scales, the square function bound, limits) and `riesz-max-principle` (Theorem E). Which proof was taken:
+
+- *Constancy of the Riesz transform on μ:* the direct proof of the hostile auditor of Part I (Section 4 of his report), because it is shorter.
+- *Bounds of the kernel, exact square, identity:* in the form of the blind reconstruction of Part I (one vector field, one step), because it is shorter and needs no separate treatment of the terms.
+- *Changed by the integrator, and read by nobody else so far:* the conditions (4.5) for the kernel and the flux conditions (5.5). They are weaker and shorter than (H2) and (4.1) of `constructor_R_NR1.md`, which imply them. The identity was tested numerically for the functions of the certificate (`check_identity.py`, relative error 10⁻⁴⁰).
+
+## Files of Part II
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_R_NR2.md` | 475e1e41d96b94d1915e69f069546a30 | main text of R11 (audited version, unchanged) |
+| `MAIN_READY_R11.txt` | ad3c3308d0231161414d85210d5dcc99 | delivery note of the constructor |
+| `ERRATA_R11.md` | c6900b965c23a63d83e5d0a33dfe7477 | two remarks of the constructor after the checks, 13:46 PT; see below |
+| `blind_statements_R11.md` | 2df0bbf458267a287083c3a88cd6e266 | statements (C1), (C2) as given to the blind reader |
+| `audit_hostile_R11.md` | beb8789344aa3ad28448b620b19e38e6 | hostile audit; programs `code_audit_R11/` |
+| `blind_reconstruction_R11.md` | b15097bb63324c7caa7f21a379e74924 | blind reconstruction; programs `code_blind_R11/` |
+| `code_R_certificate/cert_S_1333_1400.txt` | ed21dca5ab694abe6e090a1bb18dadc4 | **the data for all s in [1.333, 1.4]**: 309 terms, affine in s |
+| `code_R_certificate/verify_S.cpp` | d959c0cbc6ea4d46d84a07c46da202ef | program of the constructor (audited version); logs `log_S_1333_1400_0.txt` to `log_S_1333_1400_3.txt` |
+| `code_audit_R11/indep_verify_S.cpp` | d3839628af55bddcc551e6c85d8fa183 | program of the auditor (final version) |
+| `code_blind_R11/cert11.cpp` | 3ffbdbb3d045727f9d183bb748737822 | program of the blind reader (with `ival.h`, `gen11.py`, `growth11.py`) |
+
+The complete list of the boxes of the blind reader (313 KB) is not copied; `code_blind_R11/run_deg7_summary.log` has the totals. The texts of Part I (kernel, Theorem R, Theorem 2) are used without change.
+
+`ERRATA_R11.md` changes nothing in the proof. (1) The working file `reduction_R9_S3.md` was extended after the text R11 (new Sections 8.3 and 8.4). R11 uses its Sections 1 to 5 only, and Sections 1 to 7 are identical with the version in this folder (compared by the integrator). (2) It mentions another proof for 1.333 ≤ s ≤ 1.4, with an integrated criterion in place of the matrix inequality. That proof rests on the text R13, which is not audited; it is not copied and not used here.
+
+## Times (PT, 30 December 2026)
+
+Text R11 ready: 11:53. Hostile audit: 11:59 to 13:23. Blind reconstruction: 12:00 to 12:23. Integration: from 12:15.
+
+**Independence.** The hostile auditor and the blind reader of (B1) to (B4) of Part I checked Part II as well; both extended their own programs of Part I. The integrator is a third reader. All checks were made by automated readers.
+
+## Status
+
+N052 and N047: `partial`, unchanged. For d = 3 the open range is now 7/5 + ε₀ ≤ s ≤ 2 − η(3). Two further texts of the constructor have no hostile audit and no blind reconstruction yet, and they are not a part of this record: R12 (up to s = 1.45, with another kind of certificate; delivered at 13:11 PT) and R13 (up to s = 1.471; delivered at 13:35 PT).

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili. python3 check_matrix.py cert_S_1333_1400.txt 60 1
+conditions (4.1), (4.4), (4.5), (5.5): hold for all s in [1.333, 1.4]
+pole      smallest eigenvalue 4.029e-04 at (-2.017640072274275, 1.2701085041290718, 1.335345); smallest H (scaled) 8.229e-02
+origin    smallest eigenvalue 1.196e-04 at (-1.1315778821193296, 2.533654782397688, 1.340035); smallest H (scaled) 3.327e-03
+infinity  smallest eigenvalue 1.374e-04 at (-1.3993842217351875, 2.352341209682695, 1.3998325); smallest H (scaled) 3.615e-02
+middle    smallest eigenvalue 1.269e-06 at (-2.5365508001832717, 2.6454188804728247, 1.369716); smallest H (scaled) 5.408e-03

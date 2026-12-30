@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+MAIN READY R11, constructor R, 30 December 2026, 11:53 PT. Frozen from now on; corrections only in ERRATA_R11.md.
+
+Result (computer-assisted): d = 3, for every s with 1 < s < 7/5+eps_0 (some eps_0 > 0) the only reflectionless mu >= 0 with mu(B(x,r)) <= r^s is 0. Corollary: the maximum principle for these s.
+1 < s <= 4/3: [CI, Theorem thm:zero]. 1.333 <= s <= 1.4: one certificate, coefficients linear in s (new). s slightly above 7/5: openness.
+
+md5:
+475e1e41d96b94d1915e69f069546a30  constructor_R_NR2.md
+2df0bbf458267a287083c3a88cd6e266  blind_statements_R11.md
+ed21dca5ab694abe6e090a1bb18dadc4  code_R_certificate/cert_S_1333_1400.txt
+d959c0cbc6ea4d46d84a07c46da202ef  code_R_certificate/verify_S.cpp
+16249f91b0d6edb86be07a42bd798a89  code_R_certificate/verify_S_tests.cpp
+79457f5a8dfe56b521122541f99a0401  code_R_certificate/check_arb_S.py
+f92344fab2581644120324667c7377a3  constructor_R_NR1.md
+ee81b0580a2a7d4672a58bd9ccddc25f  ERRATA_R10.md
+f75dbed50cf69e3332f2f9aa481ca057  reduction_R9_S3.md
+
+What has to be checked
+1. constructor_R_NR2.md: Section 2 (functions, conditions of Theorem 2 of NR1 and of Theorem R for all s in [1.333,1.4]), Section 3, Section 4. Sections 2 to 5 of constructor_R_NR1.md are used without change (audited; corrections in ERRATA_R10.md and in Section 5 of NR2).
+2. The computation: statement (C1) of blind_statements_R11.md, with an own program. Data: code_R_certificate/cert_S_1333_1400.txt.
+Our program: g++ -O2 -march=native -frounding-math -ffp-contract=off -std=c++17 -o verify_S verify_S.cpp ; ./verify_S cert_S_1333_1400.txt all 8 0.125 0.0625 80 0 1 1
+Running time: 47 minutes on one processor that was shared with other jobs (x 3, zero 5, infinity 5, middle 34 minutes). Single regions: 0, 1, 2, 3 in place of "all". Every region: "failures 0".

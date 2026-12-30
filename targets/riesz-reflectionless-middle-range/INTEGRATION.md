@@ -1,6 +1,10 @@
 Curated by Paata Ivanisvili
 
-# INTEGRATION — `riesz-reflectionless-middle-range`, stage 1 (text R10), 30 December 2026
+# INTEGRATION — `riesz-reflectionless-middle-range`, 30 December 2026
+
+Stage 1 (text R10) below is unchanged. Stage 2 (text R11, all 1 < s ≤ 7/5) follows at the end and replaces the lists of the settled and of the open s.
+
+# Stage 1 (text R10)
 
 ## (a) Problems and labels
 
@@ -30,3 +34,33 @@ Both texts and all three reports were read completely. The logic of Theorem R, t
 
 1. No paper yet. Stage 2: text R11 (all 1 < s ≤ 7/5 in ℝ³) in place of the neighbourhood of 7/5, then a paper with complete proofs, two paper audits, and dated notes in the older papers that list the open s.
 2. The log of the group (`LOG_common.md`) and its search programs stay in the shared folder for the time being.
+
+---
+
+# Stage 2 (text R11), 30 December 2026
+
+## (a) Problems and labels
+
+| Problem | Label | What changes on the sheet |
+|---|---|---|
+| N052 | partial, unchanged | Theorem VI is now stated for 4/3 < s < 7/5 + ε₀; with Theorem I the answer to (a) is yes for d = 3 and all 1 < s ≤ 7/5. Outline of the proof, list of the open s, audit records, papers |
+| N047 | partial, unchanged | the fifth Theorem is now stated for 1 < s < 7/5 + ε₀; with the case s = 1 the maximum principle holds in ℝ³ for all 1 ≤ s ≤ 7/5. List of the open s, papers |
+| N055 | solved, unchanged | one sentence in the list of the s without nonzero reflectionless measures |
+
+**Settled for d = 3 now:** 1 < s < 7/5 + ε₀; 2 − η(3) < s < 2. **Open for d = 3:** 7/5 + ε₀ ≤ s ≤ 2 − η(3). The numbers ε₀, η(3) > 0 are not explicit. For d ≥ 4 nothing changes.
+
+The texts for `problems.yaml` are in the package: `yaml/yaml_fields_2.json`, program `yaml/apply_fields.py` with `--file yaml_fields_2.json`. The other records are in `records/` (files with the ending `_2`). In the final paper `reflectionless-cubic-identity` the third dated note in Section 1.6 is extended from the s near 7/5 to all 1 < s < 7/5 + ε₀; new `main.tex`, `main.pdf`, STATUS.md and REVISIONS.md, no theorem changed. Four other final papers whose text lists the open s get a dated note in their STATUS.md only.
+
+## (b) The paper
+
+`paper/reflectionless-middle-range`, draft 1, two paper audits pending. What differs from the audited texts is listed in its STATUS.md and in `AUDIT.md`, Part II. The auditors should begin with the conditions (4.5) and (5.5), which were formulated by the integrator, and with the two proofs that use them (Lemma 4.9, Proposition 5.7).
+
+## (c) What the integrator checked as a third reader
+
+The text and both reports were read completely. All three rigorous programs were run again completely, with the same numbers and 0 failures. The program of the constructor was corrected in one place (Fix 1 of the audit) for the paper and run once more. The identity behind Proposition 5.7 was tested with 80 digits, and the matrix was computed directly from the formula of the paper at random points (p,s).
+
+## (d) Open points
+
+1. Two paper audits.
+2. Texts R12 (up to s = 1.45; delivered at 13:11 PT) and R13 (up to s = 1.471; 13:35 PT) have no hostile audit and no blind reconstruction yet. They use the same kernel and the same reduction, with other numbers, and another kind of certificate (one integral over a half-plane is positive, in place of a matrix that is positive at every point). If they pass, they can be new sections of the paper. Sections 2 to 5 of the paper would stay as they are: the numbers of both texts satisfy (4.1), (4.4) and (4.5), and Proposition 5.7 has the form that R12 needs. R13 adds further terms to the identity; they would be treated in the new section. (Compared by the integrator; the proofs in R12 and R13 were not checked.)
+3. By-product of the hostile audit: ε₀ = 0.001 is possible (one program); see `AUDIT.md`, Part II. It is mentioned in the paper, Section 6.4, and not on the sheets.

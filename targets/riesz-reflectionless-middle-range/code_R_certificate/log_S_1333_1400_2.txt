@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili. ./verify_S cert_S_1333_1400.txt 2 8 0.125 0.0625 80 0 1 1
+layer 0 s in [1.333000,1.400001] region infinity  cells 8242 evaluations 25294 boxes 372241 failures 0
+verified part of layer 0 of 1: s in [1.332999999,1.400000002], cells 8242, failures 0
+VERIFIED : cells 8242 (evaluations 25294), boxes 372241, depth 7, failures 0

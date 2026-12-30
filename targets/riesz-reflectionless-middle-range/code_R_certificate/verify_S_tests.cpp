@@ -1,0 +1,20 @@
+// Curated by Paata Ivanisvili
+// Tests of verify_S.cpp (not part of the proof); the file includes verify_S.cpp unchanged.
+//   ./verify_S_tests CERT evali              reads lines "region u v s", prints the intervals of the 10 entries of the scaled matrix and of the scaled H
+//   ./verify_S_tests CERT jets N SEED Q hs   random boxes: values at random points of the box (computed directly) must lie in polynomial +- remainder
+//   ./verify_S_tests CERT time               time per evaluation
+#define main verify_main
+#include "verify_S.cpp"
+#undef main
+#include <random>
+#include <chrono>
+int main(int argc,char**argv){ fesetround(FE_UPWARD); initjets(); if(argc<3||!load(argv[1])){printf("cannot use the certificate\n");return 2;} string mode=argv[2]; static J b[10],bh;
+  if(mode=="evali"){ int r;double u,v,s; while(scanf("%d %lf %lf %lf",&r,&u,&v,&s)==4){ Cell C={(Reg)r,u,0,v,0,false,0,s,0}; if(!build(C,false,false,0,0,b,bh))return 3; for(int e=0;e<10;e++)printf("%.17g %.17g ",lo(b[e].c[0]),hi(b[e].c[0])); printf("%.17g %.17g\n",lo(bh.c[0]),hi(bh.c[0])); } return 0; }
+  if(mode=="time"){ for(int r=0;r<4;r++){ Cell C={(Reg)r,r==3?1.5:-3.0,.03,1.,.03,false,0,(SA+SB)/2,.002}; for(int w=0;w<4;w++){ auto t=chrono::steady_clock::now(); for(int i=0;i<20;i++) if(!build(C,w%2==1,w<2,w==0?Q3:w==1?Q3+1:w==2?8:9,w<2?2:1,b,bh))return 3; printf("region %d evaluation %d: %.2f ms\n",r,w,chrono::duration<double>(chrono::steady_clock::now()-t).count()*50); } } return 0; }
+  int N=atoi(argv[3]); mt19937_64 g(atoi(argv[4])); int q=atoi(argv[5]); double HS=atof(argv[6]); auto rnd=[&](double a,double b){return a+(b-a)*((g()>>12)/4503599627370496.0);}; auto dy2=[](double x){return ldexp(floor(ldexp(x,20)),-20);}; long tests=0,bad=0; double maxrem=0,maxgap=0;
+  for(int r=0;r<4;r++)for(int n=0;n<N;n++){ Cell C; C.r=(Reg)r;C.end=false;C.T=0;C.hs=HS;C.s0=dy2(rnd(SA+HS,SB-HS)); if(r<3){C.hu=ldexp(1.0,-3-(int)(g()%4));C.hv=ldexp(1.0,-4-(int)(g()%4));C.u0=dy2(n%2?rnd(-40,-1.2):rnd(-5,-1.2));C.v0=dy2(rnd(0.1,3.1));} else { C.hu=C.hv=ldexp(1.0,-5-(int)(g()%4)); do{C.u0=dy2(rnd(-2.7,2.7));C.v0=dy2(rnd(0.05,2.7));}while(hypot(C.u0-1,C.v0)<0.4||hypot(C.u0,C.v0)<0.4); }
+    int q3=min(q,Q3); static I p0[11][66],p1[11][66],p2[11][66]; double rem[11]; auto pw=[](double a,int k){double w=1;while(k--)w*=a;return w;}; if(!build(C,true,true,q3+1,2,b,bh))return 3; for(int e=0;e<11;e++){const J&x=e<10?b[e]:bh; double s=0; for(int j=0;j<=q3+1;j++)s+=C.hs*C.hs*mag(x.c[2*NB+idx(q3+1-j,j)])*pw(C.hu,q3+1-j)*pw(C.hv,j); rem[e]=s;} if(!build(C,true,false,q+1,1,b,bh))return 3; for(int e=0;e<11;e++){const J&x=e<10?b[e]:bh; double s=rem[e]; for(int j=0;j<=q+1;j++)s+=(mag(x.c[idx(q+1-j,j)])+C.hs*mag(x.c[NB+idx(q+1-j,j)]))*pw(C.hu,q+1-j)*pw(C.hv,j); rem[e]=s; maxrem=mx(maxrem,s);}
+    if(!build(C,false,true,q3,2,b,bh))return 3; for(int e=0;e<11;e++){const J&x=e<10?b[e]:bh;for(int i=0;i<NB;i++)p2[e][i]=x.c[2*NB+i];} int n2=NB; if(!build(C,false,false,q,1,b,bh))return 3; int n1=NB; for(int e=0;e<11;e++){const J&x=e<10?b[e]:bh;for(int i=0;i<NB;i++){p0[e][i]=x.c[i];p1[e][i]=x.c[NB+i];}} vector<int> ex=TT->ex,ey=TT->ey;
+    for(int t=0;t<8;t++){ auto pk=[&](double h,bool sgn){return t<6?(sgn?h:-h):ldexp(floor(ldexp(rnd(-h,h),40)),-40);}; double x=pk(C.hu,g()&1),y=pk(C.hv,g()&1),s=pk(C.hs,g()&1); Cell D=C; D.u0=C.u0+x;D.v0=C.v0+y;D.s0=C.s0+s;s=D.s0-C.s0;D.hu=D.hv=D.hs=0; if(!build(D,false,false,0,0,b,bh))return 3;
+      for(int e=0;e<11;e++){ I v=pt(0); auto mono=[&](int i){I m=pt(1);for(int k=0;k<ex[i];k++)m=m*pt(x);for(int k=0;k<ey[i];k++)m=m*pt(y);return m;}; for(int i=0;i<n1;i++)v=v+mono(i)*(p0[e][i]+pt(s)*p1[e][i]); for(int i=0;i<n2;i++)v=v+mono(i)*(pt(s)*pt(s))*p2[e][i]; I w=(e<10?b[e]:bh).c[0]; double gap=mx(lo(w)-hi(v),lo(v)-hi(w)); tests++; if(gap>rem[e]){bad++; if(bad<10)printf("VIOLATION region %d u %.5f v %.5f s %.5f entry %d gap %.3g rem %.3g\n",r,C.u0,C.v0,C.s0,e,gap,rem[e]);} if(gap>0&&rem[e]>0)maxgap=mx(maxgap,gap/rem[e]); } } }
+  printf("jets: order %d, hs %g, boxes %d, tests %ld, violations %ld, largest remainder bound %.3g, largest ratio (error/bound) %.3g\n",q,HS,4*N,tests,bad,maxrem,maxgap); return bad?1:0; }

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili. python3 check_identity.py cert_S_1333_1400.txt
+s = 1.37571  q = 0.01040900063  relative difference 1.05e-40  div_a grad U = -6.94e-43
+s = 1.37772  q = 0.00115056873  relative difference 1.1e-40  div_a grad U = -4.79e-42
+s = 1.37752  q = 0.000603829905  relative difference 4.05e-42  div_a grad U = -1.76e-42
+s = 1.35910  q = 0.01278536719  relative difference 7.94e-40  div_a grad U = 5.08e-41
+s = 1.35216  q = 0.003547135373  relative difference 1.12e-40  div_a grad U = -7.09e-42
+s = 1.33792  q = 0.004512538089  relative difference 8.26e-41  div_a grad U = 2.78e-42
+s = 1.39276  q = 0.001009966332  relative difference 6.4e-41  div_a grad U = -3.69e-42
+s = 1.34439  q = 0.004723336945  relative difference 4.94e-41  div_a grad U = -8.07e-42

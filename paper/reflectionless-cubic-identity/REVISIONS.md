@@ -44,3 +44,16 @@ The notes of 29 December and the first two notes of 30 December 2026 in Section 
 | 0 < s < 1, "for measures with bounded Riesz transform" | the restriction is not needed; now said (optional proposal of audit 1, see above) | `paper/reflectionless-near-integers`, Section 1.3 |
 
 `main.tex`: md5 1a0f88aef84fedc259a6aaa9bf21fc13 (before: 499b9d378eb55eb518f6b464f4182a64). Three runs of pdflatex: 25 pages, no warnings.
+
+**30 December 2026, 14:05 PT: third note extended.** The result for d = 3 now covers all 1 < s < 7/5 + ε₀ (text R11; hostile audit VALID, blind reconstruction PROVED at level 1; `targets/riesz-reflectionless-middle-range/AUDIT.md`, Part II).
+
+| Place in Section 1.6 | Before | Now |
+|---|---|---|
+| heading of the note | "Third note added on 30 December 2026." | "Third note added on 30 December 2026, extended on the same day." |
+| Question 1.2(a) and maximum principle, d = 3 | abs(s − 7/5) < ε₀ | all 1 < s < 7/5 + ε₀; ε₀ > 0 is not explicit, as before |
+| where the proof is | "This is not yet in a paper", with the path of the audit records | reference [21], `paper/reflectionless-middle-range`, Theorems 1.3 and 1.4 (draft of 30 December 2026, two paper audits pending) |
+| list of the open s | no separate statement for d = 3 | added: for d = 3 these are the s with 7/5 + ε₀ ≤ s < 2 that are not slightly smaller than 2 |
+
+The new paper uses Theorems 1 and 5, Proposition 7.3 and Lemma 2.2 of this paper; this paper uses nothing from it. The references [1] to [20] keep their numbers; Prat–Tolsa, Tolsa and Vihtilä are now [22], [23] and [24]. The numbers of theorems, lemmas, sections and equations are unchanged.
+
+`main.tex`: md5 0048a95ea418300841d9b03c01c4a32c (before: 1a0f88aef84fedc259a6aaa9bf21fc13). Three runs of pdflatex: 25 pages, no warnings.
