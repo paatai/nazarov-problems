@@ -49,7 +49,7 @@ Checked by the hostile audit only: Proposition 7 (growth of solutions), Corollar
 
 1. Decay of the components (Lemma 2.7) and the formula for P_K − A_K (Lemma 6.7): from the blind reconstruction, because they are shorter and give cleaner error terms.
 2. The bound for the inverse of Δ + n on even functions (Lemma 6.4) uses Lemma 2.7 in place of the heat kernel.
-3. New and seen by one author only: Proposition 6.15, Remark 6.17, part (c) of Lemma 2.7. The paper auditors should begin there.
+3. New and seen by one author only: Proposition 6.15, Remark 6.17, part (c) of Lemma 2.7. The paper auditors should begin there. **Note of 29 December 2026, 21:47 PT:** both paper auditors have checked these three statements: VALID. The paper is final (commit e7e36a16d).
 
 **Independence.** The integrator is the reader who made the hostile audit. The integration is therefore not a third independent reading.
 

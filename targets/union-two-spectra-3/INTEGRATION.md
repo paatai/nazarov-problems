@@ -39,15 +39,15 @@ Contents: (a) fields for `problems.yaml`; (b) line for `catalog/openness/E1_unce
 | File | State |
 |---|---|
 | `problems/N132-quantitative-zygmund-theorem-for-a-union-of-two/problem.tex`, `problem.pdf` | new version of the sheet (15 pages) |
-| `paper/zygmund-union-few-scales/main.tex`, `main.pdf`, `STATUS.md`, `code/` | new paper, draft 1 (14 pages) |
+| `paper/zygmund-union-few-scales/main.tex`, `main.pdf`, `STATUS.md`, `code/` | new paper, draft 1 (14 pages); since 21:08 PT version 1.1 (15 pages), final |
 | `targets/union-two-spectra-3/AUDIT.md`, `INTEGRATION.md` | new |
 
 To be copied by the coordinator from the shared folder to `targets/union-two-spectra-3/`: `n132_audit_hostile_A.md` as `audit_hostile_A.md`, `n132_blind_reconstruction.md` as `blind_reconstruction_A.md`, `n132_audit_code/` as `code_audit_A/`. The other files of the target are in the repository.
 
 ## (d) What was not done
-1. No paper audit. Proposition 8.3, Remark 8.2 and the stronger form of Proposition 8.4 have been read by the writer only.
+1. No paper audit. Proposition 8.3, Remark 8.2 and the stronger form of Proposition 8.4 have been read by the writer only. **Note of 29 December 2026, 21:46 PT:** two paper audits have been made since; both auditors checked these statements, and the last sentence of Remark 8.2 was corrected.
 2. The integrator is hostile auditor A, so there is no independent third reader so far (see AUDIT.md, "Independence").
-3. J. J. F. Fournier's Theorem 6 (1973) was read only in a scan with a gap in the statement; a paper auditor should look at the printed article.
+3. J. J. F. Fournier's Theorem 6 (1973) was read only in a scan with a gap in the statement; a paper auditor should look at the printed article. **Note of 29 December 2026, 21:46 PT:** neither paper auditor could see the printed page; both found the same gap in the scan (after "K depending"). The description in the paper agrees with Remark 6 of the article.
 4. Not used: Lemma A (false hypothesis), Proposition D (no application), the explicit bound for separated spectra (no work on constants).
 5. No change in the older papers `zygmund-union`, `zygmund-union-large-sets`, `sidon-spectra-uniform`: their sentences "open for μ(E) ≤ 1/2" are still correct. A dated pointer to the new paper in their sections "What remains open" is possible, but they are final, so this is left to the coordinator.
 

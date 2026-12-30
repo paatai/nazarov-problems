@@ -50,14 +50,14 @@ The question itself stays **open for general pairs and μ(E) ≤ 1/2**; the stat
 6. **Not in the paper:** Lemma A; Proposition D (proved, not used); the explicit bound for separated spectra in 2.3 of the audit (no work on constants).
 
 ## Statements that have not passed two checks
-Proposition 8.3 (indicator functions), Remark 8.2 and the stronger form of Proposition 8.4 were written by the auditor or the integrator. They are marked in `paper/zygmund-union-few-scales/STATUS.md` for the paper audit. The sheet uses only the remark that the pairs in (xix) can be chosen separated, which can be read off from the construction.
+Proposition 8.3 (indicator functions), Remark 8.2 and the stronger form of Proposition 8.4 were written by the auditor or the integrator. They are marked in `paper/zygmund-union-few-scales/STATUS.md` for the paper audit. **Note of 29 December 2026, 21:46 PT:** both paper auditors have checked them since. The last sentence of Remark 8.2 was false as printed in the draft (an assumption on the mean value and the norm was missing); it is corrected in version 1.1. The rest is valid. The sheet uses only the remark that the pairs in (xix) can be chosen separated, which can be read off from the construction.
 
 ## Independence
-The integrator is the hostile auditor A. The integration brief asks for a third reader who took no part in the checks. So the paper has at this moment two independent readers (audit A, blind reconstruction), not three. Two independent paper audits are needed before it is called final. All checks were made by automated readers.
+The integrator is the hostile auditor A. The integration brief asks for a third reader who took no part in the checks. So the paper has at this moment two independent readers (audit A, blind reconstruction), not three. Two independent paper audits are needed before it is called final. **Note of 29 December 2026, 21:46 PT:** both have been made (ACCEPT WITH FIXES, all fixes applied); the paper is final. All checks were made by automated readers.
 
 ## Known and new
 Known: the count of bad directions by Hilbert–Schmidt norms and the expansion step (Nazarov 1993); Jensen's inequality for semibounded spectra, theorem on two constants, Fejér kernel; the parabola as a B_2-set (Erdős, Turán). Closest older result: J. J. F. Fournier, J. Math. Anal. Appl. 42 (1973), 255–270, Theorem 6 (Hadamard gaps, the first frequencies are excluded in dependence on E; read in a scan with gaps). K. E. Hare, Colloq. Math. 56 (1988): the constants depend on the set E itself.
 New as far as we can tell: Theorems 1 and 2, also for Λ_1 ⊂ ℕ, Λ_2 ⊂ −ℕ; Propositions 3–5; Propositions B and C.
 
 ## Where it is published
-Sheet N132, items (xvi)–(xix) and "What remains open"; `paper/zygmund-union-few-scales` (draft, 14 pages, paper audit pending).
+Sheet N132, items (xvi)–(xix) and "What remains open"; `paper/zygmund-union-few-scales` (version 1.1, 15 pages, final, two independent paper audits, commit f7dabc9fd; at the time of this record a draft of 14 pages).

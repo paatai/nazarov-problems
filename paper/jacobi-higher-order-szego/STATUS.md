@@ -4,6 +4,10 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied), version 1.1: a dated note added on 22 December 2026, 12:44 PT
 
+**Version 1.2 (21:44 PT, 29 December 2026): an exact condition for every weight is known; the paper stays FINAL.** Notes at the end of Section 1.6 and at the beginning of Section 10: for every weight A ≥ 0 an exact condition is known now, and all weights for which the quadratic condition and one ℓ^r condition suffice are listed, in `paper/szego-all-weights` (draft, paper audits pending; problem N149, `targets/szego-all-weights/AUDIT.md`: hostile audit and two blind reconstructions passed); for many weights the condition is not explicit. New references [III] and [IV]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `5cffdf1fd0f510ed57b3d7b3253a3c56`, `main.pdf` md5 `680f2fb0242a9cf9ebafeefe6dd054aa`, 24 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `5ad688826e5865fda66e0f1215e7e064`, `main.pdf` md5 `3a31bde3d6722fc857a0c41b6ee82f12`.
+
 **Version 1.1.** Sections 1.6 and 10 call open what is settled in part since, in `paper/jacobi-higher-order-szego-2`. A dated note in each of the two sections says so; one reference and the version line on the first page were added. No theorem, proof or number changed. The new sentences were not read by the paper auditors. Exact change: `note_v1.1.diff`, `REVISIONS.md`. The rest of this file describes version 1.
 
 08:21 PT, 22 December 2026.
@@ -14,6 +18,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied), version
 
 | File | md5 |
 |---|---|
+| `main.tex`, version 1.2 | 5cffdf1fd0f510ed57b3d7b3253a3c56 |
+| `main.pdf` (24 pages), version 1.2 | 680f2fb0242a9cf9ebafeefe6dd054aa |
 | `main.tex` (1173 lines), version 1.1 | 5ad688826e5865fda66e0f1215e7e064 |
 | `main.pdf` (24 pages), version 1.1 | 3a31bde3d6722fc857a0c41b6ee82f12 |
 | `main.tex` (1165 lines), version 1 | 46313e319d855798f3564dbb7a6d77b7 |

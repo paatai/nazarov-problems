@@ -4,6 +4,10 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Version 2.1 (21:44 PT, 29 December 2026): an exact condition for every weight is known; the paper stays FINAL.** A note at the end of Section 1.7: exact conditions for all weights of this paper and for all Jacobi matrices of the class are known now, less explicit than Theorems 1 and 2 here, in `paper/szego-all-weights` (draft, paper audits pending; problem N149, `targets/szego-all-weights/AUDIT.md`: hostile audit and two blind reconstructions passed). New references [III] and [IV]; the paper has now 27 pages. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `9f34a2e945e881d64f91abd3e53991a2`, `main.pdf` md5 `13d7a892fb2b31ec46f795cbfa7edcd2`, 27 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `6154e1c9de505107c4d39512005e54c4`, `main.pdf` md5 `db3612bdde85b55e5aed7240ec6b2450`.
+
 **Version 2**, 22 December 2026, 13:54 PT. **Title.** A Jacobi counterpart of Simon's higher-order Szegő conjecture, II: zeros of higher multiplicity. 26 pages, 22 references, `amsart`. New in version 2: Section 8 (Theorems 5, 6, Proposition 8.1, Corollary 8.2). Version 1 (12:35 PT, subtitle "zeros of multiplicity at most four", 21 pages) is kept as `main_v1.tex`, `main_v1.pdf`. All changes: `REVISIONS.md`.
 
 **Paper audits.** All four: ACCEPT WITH FIXES, 0 fatal, 0 major; every statement correct, every proof complete.
@@ -19,8 +23,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` | 6154e1c9de505107c4d39512005e54c4 |
-| `main.pdf` (changes with every build) | db3612bdde85b55e5aed7240ec6b2450 |
+| `main.tex` | 9f34a2e945e881d64f91abd3e53991a2 (version 2: 6154e1c9de505107c4d39512005e54c4) |
+| `main.pdf` (changes with every build) | 13d7a892fb2b31ec46f795cbfa7edcd2 (version 2: db3612bdde85b55e5aed7240ec6b2450) |
 | `main_v1.tex`, `main_v1.pdf` | 4f87533b2cee0a04e7f8fdab91e70766, 36dc9904a52c93023481d59100510d29 |
 
 **Why a second paper.** The first paper (`paper/jacobi-higher-order-szego/`, now version 1.1, `main.tex` md5 5ad688826e5865fda66e0f1215e7e064) does not contain these results, and they need about 20 pages of proofs. The second paper is self-contained; from the first one it uses only statements for comparison (Theorems 1–6, Proposition 7.2), never in a proof.

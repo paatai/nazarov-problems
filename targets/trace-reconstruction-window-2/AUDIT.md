@@ -51,14 +51,14 @@ Fatal: none. No proof step had to be changed.
 
 ## The paper and the audited texts
 
-Paper: `paper/trace-reconstruction-upper-bound/main.tex` (new; draft). It follows the blind reconstruction, whose proofs are complete without [UB2]. Changes against it:
+Paper: `paper/trace-reconstruction-upper-bound/main.tex` (version 1.0, final: two independent paper audits by new readers, both ACCEPT WITH FIXES, all fixes applied). It follows the blind reconstruction, whose proofs are complete without [UB2]. Changes against it:
 
 - **Constants of Lemma A.** 0.71, 250 and 0.46 in place of 0.715, 2600 and 0.4615. The reserve in the matching step was 0.00004 and is now 0.0003; the minimum of the quadratic polynomial is 1.0062 in place of 1.0123 (needed: 1.002). So C₁ = 754 in place of 7804. The numbers 5.79, 5.8, 5.84 are unchanged. These numbers were checked by the integrator only: exact rational arithmetic (`code/constants.py` of the paper) and a test on real words (`code/phase_test_on_words.py`, no violation).
 - The functions g and h (called q in the reports) may take the value ∞; the cap at 50 is not used. (Both reports note that it is not needed.)
 - Theorem 1.2 says "at most C X² places" in place of 4^{⌈log₂Y⌉+H}. This is the same statement up to the constant.
 - New text without a separate check: introduction, idea of the proof, remarks and open questions (Section 8).
 
-**The integrator is the hostile auditor** (instruction of the coordinator). The rule that the integrator is a third reader does not apply here. The paper needs two paper audits by readers who did not take part.
+**The integrator is the hostile auditor** (instruction of the coordinator). The rule that the integrator is a third reader does not apply here. The paper was audited by two readers who did not take part.
 
 ## Credits
 

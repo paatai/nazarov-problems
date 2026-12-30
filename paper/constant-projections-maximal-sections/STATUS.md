@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-**Note of 29 December 2026, 21:09 PT: real-analytic functions; the paper stays FINAL.** Section 1.4: the variance V_φ is not constant for a non-linear odd function φ that extends holomorphically to a certain fixed, large complex neighbourhood of the sphere: `paper/constant-maximal-sections-analytic`, Theorem 1.3 (draft, paper audit pending; problem N110, `targets/constant-maximal-sections-2/AUDIT.md`: hostile audit and blind reconstruction passed). New reference [RAP]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+**Note of 29 December 2026, 21:09 PT: real-analytic functions; the paper stays FINAL.** Section 1.4: the variance V_φ is not constant for a non-linear odd function φ that extends holomorphically to a certain fixed, large complex neighbourhood of the sphere: `paper/constant-maximal-sections-analytic`, Theorem 1.3 (final, passed two independent paper audits; problem N110, `targets/constant-maximal-sections-2/AUDIT.md`: hostile audit and blind reconstruction passed). New reference [RAP]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
 `main.tex` md5 `de664bd58d0b59672e94aeb11767f50e`, `main.pdf` md5 `e43844afe04386cadf3762ece70e51c5`, 25 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
 The text before: `main.tex` md5 `05aadfbe857f7efafde6d1d26fa32cfe`, `main.pdf` md5 `6929861a3f318102bf89e8775473e8a0`.
 

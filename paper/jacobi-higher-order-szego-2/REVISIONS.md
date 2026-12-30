@@ -66,3 +66,20 @@ Du, Corollary 4.26, Theorems 5.4, 5.9 and condition (5.40): with P(0) = 0 it say
 ### Not in this version
 
 Theorem 15 of the sheet N149 (a priori ℓ⁶, all multiplicities). The record of the target plans it as a new section of this paper; it was not part of the order for this merge.
+
+## Version 2.1 (21:44 PT, 29 December 2026): an exact condition for every weight is known; the paper stays FINAL
+
+1. `main.tex`, line 240 (end of Section 1.7; inserted)
+```
+\emph{Note added in version~2.1 (29 December 2026).} For these weights an exact condition for all $J\in\cJ$ is now known \cite[Theorem~1.2]{IV}, and on the circle there is one for every weight \cite[Theorem~1.7]{IV}. They are less explicit than Theorems~\ref{thm:circle} and~\ref{thm:line}. Explicit conditions are not known in general; for zeros of multiplicity $4$ at $2$ or $-2$ only, and for zeros exactly at $\pm2$ with equal multiplicities, see \cite[Theorem~1.6]{IV} and \cite[Theorem~1.2]{III}.
+```
+2. `main.tex`, line 1182 (references, new entries [III] and [IV]; inserted)
+```
+\bibitem{III}
+Curated by Paata Ivanisvili, \emph{Simon's higher-order Szeg\H{o} conjecture for one critical point of any order, and its Jacobi counterpart at the ends of the spectrum}, companion paper, 2026 (\path{paper/simon-one-critical-point/main.pdf} in the same repository).
+
+\bibitem{IV}
+Curated by Paata Ivanisvili, \emph{An exact higher-order Szeg\H{o} condition for every polynomial weight}, companion paper, 2026 (\path{paper/szego-all-weights/main.pdf} in the same repository).
+```
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `9f34a2e945e881d64f91abd3e53991a2`, `main.pdf` md5 `13d7a892fb2b31ec46f795cbfa7edcd2`, 27 pages. The text before: `main.tex` md5 `6154e1c9de505107c4d39512005e54c4`, `main.pdf` md5 `db3612bdde85b55e5aed7240ec6b2450`.

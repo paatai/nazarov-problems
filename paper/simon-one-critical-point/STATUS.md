@@ -4,12 +4,16 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**Version 1.1 (21:44 PT, 29 December 2026): an exact condition for every weight is known; the paper stays FINAL.** A note at the end of Section 1.6: the case A = (2 − y)⁴ of question (2) is settled, and an exact, in general not explicit, condition is known for every weight on the line and on the circle, in `paper/szego-all-weights` (draft, paper audits pending; problem N149, `targets/szego-all-weights/AUDIT.md`: hostile audit and two blind reconstructions passed). Question (3) is not concerned. A pointer to the note after Proposition 11.2; new reference [IV]. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `cc54c157f0b1e55b2be677b0d1e1c846`, `main.pdf` md5 `c738f4f18691b9e235366797b36a92a0`, 30 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `3fa2ad1cc8bad5cd1e640fe75a91a37f`, `main.pdf` md5 `507b8bbd4037af863713f535b9e7005b`.
+
 **Version 1, final**, 29 December 2026, 05:53 PM PT. "Simon's higher-order Szegő conjecture for one critical point of any order, and its Jacobi counterpart at the ends of the spectrum". 30 pages, 27 references, `amsart`. Target: `targets/simon-one-critical-point/` (record of the checks: `AUDIT.md` there).
 
 | File | md5 |
 |---|---|
-| `main.tex` | 3fa2ad1cc8bad5cd1e640fe75a91a37f |
-| `main.pdf` (contains a time stamp, changes with every build) | 507b8bbd4037af863713f535b9e7005b |
+| `main.tex` | cc54c157f0b1e55b2be677b0d1e1c846 (version 1: 3fa2ad1cc8bad5cd1e640fe75a91a37f) |
+| `main.pdf` (contains a time stamp, changes with every build) | c738f4f18691b9e235366797b36a92a0 (version 1: 507b8bbd4037af863713f535b9e7005b) |
 | draft that both auditors read (29 pages, 23 references) | 17a60f4e9055729e758b1bad5843afb2 |
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.

@@ -44,7 +44,7 @@
 
 \title[A Jacobi counterpart of Simon's conjecture]{A Jacobi counterpart of Simon's\\ higher-order Szeg\H{o} conjecture}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 22 December 2026}
+\date{Version 1.2, 29 December 2026}
 
 \subjclass[2020]{Primary 47B36, 42C05; Secondary 39A70, 81Q10}
 \keywords{Jacobi matrix, sum rule, higher-order Szeg\H{o} theorem, Killip--Simon theorem, Verblunsky coefficients, critical point, normal form}
@@ -213,6 +213,8 @@ For $A=x^4$ the functional is a cubic trace polynomial of the matrix $J^2-2$, an
 The main open problem is to characterize $\Lambda_A(J)<\infty$ for all $J\in\cJ$ when $A$ has a zero of multiplicity at least $4$ in $[-2,2]$ and is not one of the weights of Theorem~\ref{thm:x4}. This is open even for one zero of multiplicity $4$ at a point $x_0\ne0$. More comments are in Section~\ref{s:open}.
 
 \emph{Note added in version~1.1 (22 December 2026).} For $A(\pm2)\ne0$ the problem has been solved in part since: an exact condition is known for all $J\in\cJ$ if all zeros of $A$ in $(-2,2)$ have multiplicity at most $4$ \cite[Theorem~2]{II}, and for all $J$ with $\ddj\in\ell^6$ if these zeros have arbitrary multiplicities \cite[Section~1.7]{II}.
+
+\emph{Note added in version~1.2 (29 December 2026).} An exact condition for $\Lambda_A(J)<\infty$ is now known for every $A$ and all $J\in\cJ$: the pairs $(q_n,p_{n+1})$ satisfy a certain recursion up to an error in $\ell^2$, and if $A(2)A(-2)=0$, one more series converges \cite[Theorem~1.2]{IV}. The linear part of the recursion is \eqref{eq:r2}. For many weights this condition is not explicit. All $A$ for which ``\eqref{eq:r2} and $\ddj\in\ell^r$'' is an exact condition are listed in \cite[Theorem~1.5]{IV}.
 
 \section{Preliminaries}\label{s:prelim}
 
@@ -1080,6 +1082,8 @@ The periodic factor is not identically $0$, and the last term is summable. So th
 
 \emph{Note added in version~1.1 (22 December 2026).} Items~1 and~2 have been answered in part since, see the note in Section~\ref{ss:open}; in particular, if $A$ has only one zero in $[-2,2]$, which is in $(-2,2)$ and has multiplicity $4$, then the condition is known for all $J\in\cJ$, in terms of $p_n$ and $q_n$ \cite[Corollary~1.1]{II}.
 
+\emph{Note added in version~1.2 (29 December 2026).} For items~1, 3 and~4 see also the note in Section~\ref{ss:open}. The question at the end of item~3 has the answer yes for $N=1$ \cite[Theorem~1.2]{III} and no for $N\ge2$ \cite[Theorem~1.5]{IV}. In item~4 the condition for one zero at $2$ or $-2$ of multiplicity $4$ is \eqref{eq:r2} and $\ddj\in\ell^6$ \cite[Theorem~1.6]{IV}.
+
 1. \emph{General coefficients.} The problem in Section~\ref{ss:open} remains open: to characterize $\Lambda_A(J)<\infty$ for all $J\in\cJ$ if $A$ has a zero of multiplicity at least $4$ in $[-2,2]$ and is not as in Theorem~\ref{thm:x4}. If such a zero is in $(-2,2)$, then the condition cannot consist of \eqref{eq:r2} and an $\ell^r$ condition, apart from the exceptional case in item 3. For coefficients of bounded variation modulo a period the condition is given by Theorem~\ref{thm:gaps}.
 
 2. \emph{Spectrum $[-2,2]$.} It is natural to ask whether \eqref{eq:C} characterizes $\Lambda_A(J(\alpha))<\infty$ for all real $\alpha\to0$ and all $A$ as in Theorem~\ref{thm:cubic}. This is not known even if $A$ has only one zero $x_0\ne0$ in $[-2,2]$ and $x_0$ has multiplicity $4$; then \eqref{eq:C} and \eqref{eq:lj} are the same condition. We also do not know a formulation in terms of $p_n$ and $q_n$, or a version for matrices with eigenvalues outside $[-2,2]$. For zeros of multiplicity larger than $6$ we do not have a precise conjecture. One difficulty is that the terms $q_h^2|s_h|^{2m_h}$ in \eqref{eq:qh}, which come from the shifts of the gaps at the critical energies, can no longer be estimated as in the proof of Proposition~\ref{prop:fourier}.
@@ -1092,6 +1096,12 @@ The periodic factor is not identically $0$, and the last term is summable. So th
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{99}
+
+\bibitem{III}
+Curated by Paata Ivanisvili, \emph{Simon's higher-order Szeg\H{o} conjecture for one critical point of any order, and its Jacobi counterpart at the ends of the spectrum}, companion paper, 2026 (\path{paper/simon-one-critical-point/main.pdf} in the same repository).
+
+\bibitem{IV}
+Curated by Paata Ivanisvili, \emph{An exact higher-order Szeg\H{o} condition for every polynomial weight}, companion paper, 2026 (\path{paper/szego-all-weights/main.pdf} in the same repository).
 
 \bibitem{BSZ}
 J.~Breuer, B.~Simon and O.~Zeitouni, \emph{Large deviations and the Lukic conjecture}, Duke Math. J. \textbf{167} (2018), no.~15, 2857--2902; arXiv:1703.00653.

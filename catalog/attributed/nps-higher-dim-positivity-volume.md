@@ -1,6 +1,6 @@
 # Optimal positivity volume of harmonic functions in higher dimensions (Nazarov–Polterovich–Sodin)
 
-**Status: SOLVED (preprint) for harmonic functions** (updated 2026-12-22; see sheets N084 and N227): Zhehui Wang, arXiv:2609.11444v2, 22 September 2026, unrefereed; the complete proof was read by two readers of this project. For eigenfunctions the question is open for metrics that are smooth but not real-analytic. The sections below describe the state before this check.
+**Status: SOLVED (preprint) for harmonic functions** (updated 2026-12-22; see sheets N084 and N227): Zhehui Wang, arXiv:2609.11444v2, 22 September 2026, unrefereed; the complete proof was read by two readers of this project. For eigenfunctions see sheet N084: the logarithmic bound holds for real-analytic metrics and is false for smooth metrics in every dimension n ≥ 3 (this project, 2026-12-29); the best exponent for smooth metrics is open. The sections below describe the state before this check.
 
 ## Origin
 F. Nazarov, L. Polterovich, M. Sodin, *Sign and area in nodal geometry of Laplace eigenfunctions*, Amer. J. Math. 127 (2005). arXiv:math/0402412.
