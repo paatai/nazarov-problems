@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+N054, target cauchy-transform-zero-9, Theorem B1, VERSION 3: FROZEN, Wed Dec 30 12:59:25 PM PST 2026.
+constructor_B1_v3.md      md5 3f4e40f1c47a3901c3da8845dc575f60   (replaces version 2, md5 ba4a142f7adde5d9cc76bd6db2ceefd3; same numbering; list of changes at the top)
+errata_S3.md              md5 65246fcc9e91d3ea133242974b49f118   (the second part of (S3): where it is used, exact form)
+Changes: the texts T1, T2, C1 to C5 of the auditor (n054_B1_audit_hostile.md, Part 2); the second part of (S3) for orbit pieces (checked by the auditor in his 2.6 on an earlier state of version 3, md5 cf6540f3...).
+All three parts of (S) are used: (S1), (S2) in 1.3; (S2), (S3) in 1.1 (Lemma 0). Without (S3) the theorem is false.
+Checks: version 1 hostile audit (valid with fixes); version 2 read by the same auditor (proof complete and correct; K1, C1 to C5 to be fixed, done here). The final text of version 3 has been read only by me.

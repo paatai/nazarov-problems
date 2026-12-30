@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N054, target cauchy-transform-zero-9, Theorem B2, VERSION 2: FROZEN, Wed Dec 30 12:59:25 PM PST 2026.
+constructor_B2_v2.md      md5 b1ee45843e6141bf758cd3cc88bae54a   (replaces constructor_B2.md, md5 b1cb3115fb81cbd70a5406cdacf1de0d, and errata_B2.md; same numbering; list of changes at the top)
+No statement of Theorem B2 has changed. Changes: all texts of its auditor (issues 1 to 7); numbers l_m (T6); Section 5, items 3 and 4 adapted to constructor_2.md (ends, balance).
+Checks: version 1 had one hostile audit (VALID, three texts to be fixed) and one blind reconstruction (all claims proved). New and read only by me: Section 5, items 3 and 4.
+Depends on constructor_B1_v3.md and on Lemma 1, 1.3, (1.6) of constructor_1.md; Section 5, items 3 and 4, also on constructor_2.md.

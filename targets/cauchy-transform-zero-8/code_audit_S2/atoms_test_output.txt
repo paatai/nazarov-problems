@@ -1,0 +1,10 @@
+int_Omega |F|^2 dA = 35.48565
+phi, th=0.30: starts 9.54492 (E 2.11781, circles 7.42711), ends 9.54618, 2 pi Re nu^Om(C) = -1.3e-03 | int L dv = 35.48121, ratio 0.99987, max L 5.63, unfinished 0
+psi, th=0.30: starts 5.72853 (E 0.02782, circles 5.70071), ends 5.72742, 2 pi Re nu^Om(C) = 1.1e-03 | int L dv = 35.52756, ratio 1.00118, max L 14.49, unfinished 0
+phi, th=1.00: starts 9.28782 (E 4.30555, circles 4.98227), ends 9.28950, 2 pi Re nu^Om(C) = -1.7e-03 | int L dv = 35.48571, ratio 1.00000, max L 7.86, unfinished 0
+psi, th=1.00: starts 6.22444 (E 0.00000, circles 6.22444), ends 6.22440, 2 pi Re nu^Om(C) = 3.5e-05 | int L dv = 35.47649, ratio 0.99974, max L 29.53, unfinished 0
+shear for starts on circles: (Z(s0,v0+b)-Z(s0,v0))F/b, expected lam+i, lam = Re(F tau)/Im(F tau)
+  th=0.3 circle 1:  -0.1922 +1.0000 i, lam =  -0.1922, times 0.050 0.050
+  th=0.3 circle 3:   1.0016 +1.0000 i, lam =   1.0016, times 0.050 0.050
+  th=1.0 circle 1:  -1.2343 +1.0000 i, lam =  -1.2343, times 0.050 0.050
+  th=1.0 circle 3:   0.0864 +1.0000 i, lam =   0.0864, times 0.050 0.050

@@ -1,0 +1,31 @@
+Curated by Paata Ivanisvili
+Output of balance_tests.py (30 December 2026)
+== (1) three ends 0, 1, oo with masses t, 1, t^2, t = exp(2 pi i/3)
+   a_1, a_2, a_3 = [0.5-0.8660254j 0.5-0.8660254j 0.5-0.8660254j]   expected -t = (0.5-0.866025403784j)
+   after a -> oo: equilibrium sums ['2.2e-16', '2.8e-16', '3.5e-16']  total mass 0.0e+00
+== (2) one end: F = 1/((z-x1) sqrt(z^2-1)), x1 = .5+.3i
+   nu(C) = 3.6e-13
+   a_1 = x1+m1/c1 = (1.4705882353-0.8823529412j)  expected 1/x1 = (1.4705882353-0.8823529412j)
+   L(a_1) = oo: L(x1) - midpoint of L(+-1): 0.0e+00;  C(nu')(L(x1)) = 1.6e-12
+== (3) F = t/(z-t^2)+1/(z+t)+t^2/z (solution with three atoms, all a_j = oo); sign changed in G_l = {rho_l<|z|<rho_l(1+al_l), |arg z|<al_l}, rho_l = 16^-l, al_l = 8^-l
+   l=1: C_r(nu_l)(0) for r<rho_l: 1.0e-16, inside the shell: 1.200e+00 (2|m|al/(pi rho) = 1.273e+00), r>R: 0.0e+00;  mean over (.9 rho,1.8 rho): 1.7e-01;  mass of nu_l about 2.4e-01
+   l=2: C_r(nu_l)(0) for r<rho_l: 4.5e-16, inside the shell: 2.527e+00 (2|m|al/(pi rho) = 2.546e+00), r>R: 0.0e+00;  mean over (.9 rho,1.8 rho): 4.4e-02;  mass of nu_l about 3.0e-02
+   l=3: C_r(nu_l)(0) for r<rho_l: 6.3e-16, inside the shell: 5.088e+00 (2|m|al/(pi rho) = 5.093e+00), r>R: 0.0e+00;  mean over (.9 rho,1.8 rho): 1.1e-02;  mass of nu_l about 3.7e-03
+   l=4: C_r(nu_l)(0) for r<rho_l: 1.7e-15, inside the shell: 1.018e+01 (2|m|al/(pi rho) = 1.019e+01), r>R: 0.0e+00;  mean over (.9 rho,1.8 rho): 2.8e-03;  mass of nu_l about 4.7e-04
+   l=5: C_r(nu_l)(0) for r<rho_l: 1.1e-15, inside the shell: 2.037e+01 (2|m|al/(pi rho) = 2.037e+01), r>R: 0.0e+00;  mean over (.9 rho,1.8 rho): 6.9e-04;  mass of nu_l about 5.8e-05
+== (4) odd F = 1/(z+1)+1/(z-1)-1/(2z), flips in G_l and -G_l; L(w) = w/(1-w/2), kap = L''(0)/2L'(0) = 1/2
+   l=2: centred disc, both flips: 0.0e+00;   disc |L(w)|<=R_l: 1.256e+00
+   l=3: centred disc, both flips: 0.0e+00;   disc |L(w)|<=R_l: 2.542e+00
+   l=4: centred disc, both flips: 0.0e+00;   disc |L(w)|<=R_l: 5.092e+00
+   l=5: centred disc, both flips: 0.0e+00;   disc |L(w)|<=R_l: 1.019e+01
+== (5) formulas of 4.4 (local at 0 and oo), F = (1/z) sqrt((z^2-1)/(z^2-4)) with cuts [-2,-1], [1,2]; eta, p as in the text
+   a_1(Z_1) = (-15.87846154-3.31230769j), formula (-15.87846154-3.31230769j), error 2.8e-14;  a_2(Z_1) = 4.5e-15 (text: 0);  h(0) = (-0.024138+0.210345j)
+   a_1(Z_1) = (-32.33333333-57.71333333j), formula (-32.33333333-57.71333333j), error 1.1e-12;  a_2(Z_1) = 0.0e+00 (text: 0);  h(0) = (-0.066815+0.023385j)
+== (6) loops of Definition 5 near an isolated end with mass m = |m|e^{i b} at oo: |z| on the psi-piece changes by the factor exp(pi sin 2b)
+   b =  1 degrees: factor 1.116
+   b = 10 degrees: factor 2.928
+   b = 45 degrees: factor 23.141
+
+real	0m0.454s
+user	0m1.175s
+sys	0m0.060s

@@ -1,0 +1,99 @@
+Curated by Paata Ivanisvili
+Outputs of the programs (30 December 2026)
+== folded
+== square (side 2.6220575543)
+  images of the vertices agree up to 2.0e-07;  tips: [-0.-0.j  1.+1.j  2.+0.j  1.-1.j]
+  F^2 against the rational function 1/(4z prod((E-e_k)z+1)): max rel. error 1.3e-15
+  Cauchy transform of nu at 6 interior points against F = dw/dz: max rel. error 1.8e-15
+  half-turn symmetry Z(m_j+a) = Z(m_j-a): 4.6e-16
+  nu(arc_j) = (i/2pi)s_j, sum = 0.0e+00;  total variation = perimeter/(2 pi) = 1.66925;  area 6.87519
+  arc 0: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   7.8e-04 7.2e-05 7.2e-06 7.2e-07  |  6.9e-02 6.2e-03 6.2e-04 6.2e-05  |  1.6e-01 1.5e-02 1.5e-03 1.5e-04
+  arc 1: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   7.8e-04 7.2e-05 7.2e-06 7.2e-07  |  6.9e-02 6.2e-03 6.2e-04 6.2e-05  |  1.6e-01 1.5e-02 1.5e-03 1.5e-04
+  arc 2: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   7.8e-04 7.2e-05 7.2e-06 7.2e-07  |  6.9e-02 6.2e-03 6.2e-04 6.2e-05  |  1.6e-01 1.5e-02 1.5e-03 1.5e-04
+  arc 3: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   7.8e-04 7.2e-05 7.2e-06 7.2e-07  |  6.9e-02 6.2e-03 6.2e-04 6.2e-05  |  1.6e-01 1.5e-02 1.5e-03 1.5e-04
+== scalene triangle 0, 3, 0.7+1.9i
+  images of the vertices agree up to 1.9e-14;  tips: [ 1.43244-0.79767j  0.44725-1.31883j -0.4478 +0.3315j ]
+  F^2 against the rational function 1/(4z prod((E-e_k)z+1)): max rel. error 1.4e-15
+  Cauchy transform of nu at 6 interior points against F = dw/dz: max rel. error 1.4e-08
+  half-turn symmetry Z(m_j+a) = Z(m_j-a): 6.7e-16
+  nu(arc_j) = (i/2pi)s_j, sum = 2.8e-17;  total variation = perimeter/(2 pi) = 1.27453;  area 2.85000
+  arc 0: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   1.7e-01 1.6e-02 1.6e-03 1.6e-04  |  1.8e-01 1.7e-02 1.7e-03 1.7e-04  |  1.4e-01 1.4e-02 1.4e-03 1.4e-04
+  arc 1: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   1.7e-01 1.6e-02 1.6e-03 1.6e-04  |  1.4e-01 1.3e-02 1.3e-03 1.3e-04  |  1.4e-01 1.3e-02 1.3e-03 1.3e-04
+  arc 2: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   1.7e-01 1.6e-02 1.6e-03 1.6e-04  |  1.1e-01 1.0e-02 1.0e-03 1.0e-04  |  1.4e-01 1.3e-02 1.3e-03 1.3e-04
+== equilateral triangle, side 1
+  images of the vertices agree up to 1.7e-14;  tips: [ 0.16954-0.j      -0.08477-0.14683j -0.08477+0.14683j]
+  F^2 against the rational function 1/(4z prod((E-e_k)z+1)): max rel. error 2.2e-15
+  Cauchy transform of nu at 6 interior points against F = dw/dz: max rel. error 8.9e-13
+  half-turn symmetry Z(m_j+a) = Z(m_j-a): 1.0e-16
+  nu(arc_j) = (i/2pi)s_j, sum = 0.0e+00;  total variation = perimeter/(2 pi) = 0.47746;  area 0.43301
+  arc 0: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   1.7e-01 1.6e-02 1.6e-03 1.6e-04  |  1.5e-01 1.4e-02 1.4e-03 1.4e-04  |  1.2e-01 1.1e-02 1.1e-03 1.1e-04
+  arc 1: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   1.7e-01 1.6e-02 1.6e-03 1.6e-04  |  1.5e-01 1.4e-02 1.4e-03 1.4e-04  |  1.2e-01 1.1e-02 1.1e-03 1.1e-04
+  arc 2: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   1.7e-01 1.6e-02 1.6e-03 1.6e-04  |  1.5e-01 1.4e-02 1.4e-03 1.4e-04  |  1.2e-01 1.1e-02 1.1e-03 1.1e-04
+== irregular quadrilateral 0, 3, 3.4+1.7i, 0.5+2.2i
+  images of the vertices agree up to 9.3e-08;  tips: [-0.     +0.j       0.85273+0.11868j  1.49171-0.03102j  0.61669-0.48088j]
+  F^2 against the rational function 1/(4z prod((E-e_k)z+1)): max rel. error 7.7e-16
+  Cauchy transform of nu at 6 interior points against F = dw/dz: max rel. error 7.2e-15
+  half-turn symmetry Z(m_j+a) = Z(m_j-a): 4.4e-16
+  nu(arc_j) = (i/2pi)s_j, sum = 0.0e+00;  total variation = perimeter/(2 pi) = 1.58285;  area 5.86500
+  arc 0: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   2.7e-02 2.7e-03 2.7e-04 2.7e-05  |  8.5e-02 8.9e-03 8.9e-04 8.9e-05  |  1.4e-01 1.3e-02 1.3e-03 1.3e-04
+  arc 1: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   3.1e-02 3.1e-03 3.1e-04 3.1e-05  |  1.4e-01 1.4e-02 1.4e-03 1.4e-04  |  1.7e-01 1.6e-02 1.6e-03 1.6e-04
+  arc 2: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   2.9e-02 3.0e-03 3.0e-04 3.0e-05  |  9.5e-02 9.7e-03 9.7e-04 9.7e-05  |  1.4e-01 1.3e-02 1.3e-03 1.3e-04
+  arc 3: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   8.6e-03 8.6e-04 8.6e-05 8.6e-06  |  9.3e-02 8.6e-03 8.6e-04 8.6e-05  |  1.6e-01 1.5e-02 1.5e-03 1.5e-04
+== nonconvex quadrilateral 0, 3, 1+0.8i, 0.4+2.5i
+  images of the vertices agree up to 1.6e-06;  tips: [-0.     -0.j       0.03082+0.16132j -3.92469+2.42277j -4.23016+2.57288j]
+  F^2 against the rational function 1/(4z prod((E-e_k)z+1)): max rel. error 3.4e-15
+  Cauchy transform of nu at 6 interior points against F = dw/dz: max rel. error 2.8e-08
+  half-turn symmetry Z(m_j+a) = Z(m_j-a): 8.9e-16
+  nu(arc_j) = (i/2pi)s_j, sum = 3.9e-17;  total variation = perimeter/(2 pi) = 1.51016;  area 2.29000
+  arc 0: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   5.5e-02 5.5e-03 5.5e-04 5.5e-05  |  1.6e-01 1.6e-02 1.6e-03 1.6e-04  |  1.7e-01 1.6e-02 1.6e-03 1.6e-04
+  arc 1: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   5.7e-02 5.6e-03 5.6e-04 5.6e-05  |  2.7e-01 2.5e-02 2.5e-03 2.5e-04  |  1.8e-01 1.8e-02 1.7e-03 1.7e-04
+  arc 2: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   5.0e-02 5.0e-03 5.0e-04 5.0e-05  |  2.5e-01 2.3e-02 2.3e-03 2.3e-04  |  1.8e-01 1.7e-02 1.7e-03 1.7e-04
+  arc 3: |C_r nu(x)|/|F(x)| for r/d(x) = .5, .05, .005, .0005 at t = .07 | .23 | .41:   6.1e-02 6.1e-03 6.1e-04 6.1e-05  |  1.5e-01 1.5e-02 1.5e-03 1.5e-04  |  1.7e-01 1.6e-02 1.6e-03 1.6e-04
+
+real	0m4.607s
+user	0m4.908s
+sys	0m0.040s
+== more
+== (1) square cut along v2v0; total mass 0.0e+00; nu(diagonal) = (i/pi)(v0-v2) = (i/2pi)*2d
+   triangle (0, 1, 2) : |C nu' - (+1)F|/|F| = ['2.4e-09', '2.4e-09']
+   triangle (0, 2, 3) : |C nu' - (-1)F|/|F| = ['3.6e-09', '2.0e-09']
+   piece 0  |C_r nu'(x)|/|F(x)|, r/d = .5,.05,.005,.0005: ['8.8e-02', '8.7e-03', '8.7e-04', '8.7e-05']
+   piece 2  |C_r nu'(x)|/|F(x)|, r/d = .5,.05,.005,.0005: ['1.8e-01', '1.7e-02', '1.7e-03', '1.7e-04']
+   piece 4 (diagonal) |C_r nu'(x)|/|F(x)|, r/d = .5,.05,.005,.0005: ['1.6e-01', '1.6e-02', '1.6e-03', '1.6e-04']
+== (1) irregular quadrilateral cut along v2v0; total mass 0.0e+00; nu(diagonal) = (i/pi)(v0-v2) = (i/2pi)*2d
+   triangle (0, 1, 2) : |C nu' - (+1)F|/|F| = ['7.3e-09', '2.3e-09']
+   triangle (0, 2, 3) : |C nu' - (-1)F|/|F| = ['3.4e-09', '2.8e-09']
+   piece 0  |C_r nu'(x)|/|F(x)|, r/d = .5,.05,.005,.0005: ['1.3e-01', '1.3e-02', '1.3e-03', '1.3e-04']
+   piece 2  |C_r nu'(x)|/|F(x)|, r/d = .5,.05,.005,.0005: ['2.9e-02', '2.8e-03', '2.8e-04', '2.8e-05']
+   piece 4 (diagonal) |C_r nu'(x)|/|F(x)|, r/d = .5,.05,.005,.0005: ['3.0e-01', '2.8e-02', '2.8e-03', '2.8e-04']
+== (2) regular m-gons: nu = om^{-k}(1/pi)(t^{m-4}/(1-t^m))^{1/2}dt on [0,om^k]
+   m=3 z=0.413+0.282i: |(C nu)^2/F^2-1| = 2.3e-16   m=3 z=-1.133+1.268i: |(C nu)^2/F^2-1| = 7.8e-16   m=3 z=0.400+0.693i: |(C nu)^2/F^2-1| = 3.1e-16
+   m=4 z=0.450+0.217i: |(C nu)^2/F^2-1| = 2.2e-16   m=4 z=-1.133+1.268i: |(C nu)^2/F^2-1| = 8.8e-16   m=4 z=0.566+0.566i: |(C nu)^2/F^2-1| = 3.3e-16
+   m=5 z=0.468+0.176i: |(C nu)^2/F^2-1| = 7.8e-16   m=5 z=-1.133+1.268i: |(C nu)^2/F^2-1| = 5.7e-16   m=5 z=0.647+0.470i: |(C nu)^2/F^2-1| = 5.0e-16
+   m=7 z=0.484+0.127i: |(C nu)^2/F^2-1| = 1.2e-15   m=7 z=-1.133+1.268i: |(C nu)^2/F^2-1| = 1.1e-15   m=7 z=0.721+0.347i: |(C nu)^2/F^2-1| = 9.6e-17
+== (3) genus of the double cover of the sphere branched at the odd points of F^2: (number of odd points)/2 - 1
+   triangle star, F^2 = 1/(z^4-z): odd points 0, 1, om, om^2 -> genus 1 ; three disjoint arcs, F^2 = P^2/prod_6, deg P <= 1: 6 odd points -> genus 2 ; pentagon star, z/(z^5-1): 6 odd points -> genus 2
+
+real	0m1.995s
+user	0m1.646s
+sys	0m0.016s
+== real
+nu real: max |Im((i/pi)F^+)| on the cuts: 1.4324651699856613e-12
+masses: [-0.09845  -0.034932  0.031921  0.101462]  sum 3.7e-16
+  U on [-5,-4]: 0.380244, variation 4.3e-10
+  U on [-2.5,-1.5]: 0.187376, variation 1.5e-10
+  U on [1,2]: -0.151487, variation 1.3e-09
+  U on [4,5]: -0.383517, variation 4.3e-10
+lines of phi from the positive charges (upper side; the lower side is the mirror image): start -> end, length L, H_+ - H_-
+   x=1.050 -> -1.543 (interval 1, sign -)  L=0.33886  level difference 0.33886
+   x=1.300 -> -1.754 (interval 1, sign -)  L=0.33886  level difference 0.33886
+   x=1.600 -> -1.988 (interval 1, sign -)  L=0.33886  level difference 0.33886
+   x=1.950 -> -2.192 (interval 1, sign -)  L=0.33886  level difference 0.33886
+   x=4.050 -> -4.035 (interval 0, sign -)  L=0.76376  level difference 0.76376
+   x=4.300 -> -4.279 (interval 0, sign -)  L=0.76376  level difference 0.76376
+   x=4.600 -> -4.586 (interval 0, sign -)  L=0.76376  level difference 0.76376
+   x=4.950 -> -4.948 (interval 0, sign -)  L=0.76376  level difference 0.76376
+
+real	0m0.909s
+user	0m2.141s
+sys	0m0.321s

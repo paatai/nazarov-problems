@@ -1,0 +1,16 @@
+th=0.35 side=above s0=0.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -0.3651  +0.9999 i   expected  -0.3650 + 1 i
+th=0.35 side=above s0=1.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -0.3650  +1.0000 i   expected  -0.3650 + 1 i
+th=0.35 side=above s0=0.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -0.3650  +1.0000 i   expected  -0.3650 + 1 i
+th=0.35 side=above s0=1.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -0.3650  +0.9999 i   expected  -0.3650 + 1 i
+th=0.35 side=below s0=0.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -0.3651  +1.0000 i   expected  -0.3650 + 1 i
+th=0.35 side=below s0=1.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -0.3651  +1.0000 i   expected  -0.3650 + 1 i
+th=0.35 side=below s0=0.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -0.3650  +1.0000 i   expected  -0.3650 + 1 i
+th=0.35 side=below s0=1.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -0.3651  +1.0000 i   expected  -0.3650 + 1 i
+th=1.10 side=above s0=0.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -1.9653  +0.9990 i   expected  -1.9648 + 1 i
+th=1.10 side=above s0=1.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -1.9647  +0.9998 i   expected  -1.9648 + 1 i
+th=1.10 side=above s0=0.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -1.9649  +0.9999 i   expected  -1.9648 + 1 i
+th=1.10 side=above s0=1.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -1.9645  +0.9996 i   expected  -1.9648 + 1 i
+th=1.10 side=below s0=0.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -1.9650  +1.0002 i   expected  -1.9648 + 1 i
+th=1.10 side=below s0=1.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -1.9652  +0.9997 i   expected  -1.9648 + 1 i
+th=1.10 side=below s0=0.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -1.9650  +1.0001 i   expected  -1.9648 + 1 i
+th=1.10 side=below s0=1.5  (Z(s0,v0+b)-Z(s0,v0))F/b =  -1.9650  +1.0000 i   expected  -1.9648 + 1 i
