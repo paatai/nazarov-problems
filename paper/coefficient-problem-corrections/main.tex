@@ -30,13 +30,13 @@
 
 \title[Successive corrections in the coefficient problem]{The method of successive corrections\\ in the coefficient problem}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.0, 30 December 2026}
+\date{Version 1.1, 30 December 2026}
 
 \subjclass[2020]{Primary 46B20, 91A05; Secondary 42C15, 46B07, 52A21, 52C17}
 \keywords{coefficient problem, large spaces, dual condition, plank problem, balancing game, combinatorial dimension}
 
 \begin{abstract}
-Let $V$ be a compact convex symmetric subset of the Euclidean unit ball of $\R^m$. Let $d(V)$ be the largest $c$ such that for every unit vector $b$ with entries $b_j\ge0$ some $v\in V$ has $\sum_jb_j|v_j|\ge c$, and let $L(V)$ be the least $\lambda$ such that for every unit vector $a$ with $a_j\ge0$ some $v\in\lambda V$ has $|v_j|\ge a_j$ for all $j$. A conjecture of Nazarov on the coefficient problem in Banach spaces, which he expects to be false, is equivalent to the question whether $L(V)$ is bounded by a function of $d(V)$ alone. We do not answer this question. We study the method of successive corrections: a vector is changed step by step, the size of each change is prescribed up to a relative error $\eta$, and one chooses its sign. We describe the method by a game and show that its cost is between $c(\eta)(\ln m)^{\eta^2/24}$ and $C(\ln(em))^{15\eta^2}$. The upper bound gives $L(V)\le C(\ln(em))^{30\eps}$ if $d(V)\ge1-\eps$, and a version for all real and complex Banach spaces and infinite systems. By the lower bound the method alone cannot give a bound that does not depend on $m$. We also show three facts that do not use the game. If $d(V)\ge c$, then all coordinates can be reached with $\log^*(m)+1$ vectors in place of one. If $d(V)$ is close to $1$, then most sign vectors on every set of coordinates are close to a fixed multiple of $V$. The number $d$ is supermultiplicative under a composition of bodies; so a composition under which also $L$ is multiplicative would give a positive answer to the question.
+Let $V$ be a compact convex symmetric subset of the Euclidean unit ball of $\R^m$. Let $d(V)$ be the largest $c$ such that for every unit vector $b$ with entries $b_j\ge0$ some $v\in V$ has $\sum_jb_j|v_j|\ge c$, and let $L(V)$ be the least $\lambda$ such that for every unit vector $a$ with $a_j\ge0$ some $v\in\lambda V$ has $|v_j|\ge a_j$ for all $j$. An old conjecture on the coefficient problem in Banach spaces, which Nazarov recalled in 1997 and believed to be false, is equivalent to the question whether $L(V)$ is bounded by a function of $d(V)$ alone. We do not answer this question. We study the method of successive corrections: a vector is changed step by step, the size of each change is prescribed up to a relative error $\eta$, and one chooses its sign. We describe the method by a game and show that for small $\eta$ its cost is between $c(\eta)(\ln m)^{\eta^2/24}$ and $C(\ln(em))^{15\eta^2}$. The upper bound gives $L(V)\le C(\ln(em))^{30\eps}$ if $d(V)\ge1-\eps$ with a small $\eps$, and a version for all real and complex Banach spaces and infinite systems. By the lower bound the method alone cannot give a bound that does not depend on $m$. We also show three facts that do not use the game. If $d(V)\ge c$, then all coordinates can be reached with $\log^*(m)+1$ vectors of a fixed multiple of $V$ in place of one. If $d(V)$ is close to $1$, then most sign vectors on every set of coordinates are close to a fixed multiple of $V$. The number $d$ is supermultiplicative under a composition of bodies; so a composition under which also $L$ is multiplicative would give a positive answer to the question.
 \end{abstract}
 
 \maketitle
@@ -56,9 +56,9 @@ Nazarov states the conjecture that \eqref{eq:dual} implies that $X$ is large, an
 
 The conjecture is equivalent to a question on convex bodies. Let $V\subset\R^m$ be a compact convex symmetric subset of the Euclidean unit ball. We write $|\cdot|$ for the Euclidean norm and put
 \[
-d(V)=\min_b\max_{v\in V}\sum_jb_j|v_j|,\qquad L(V)=\max_a\min\{\lambda\ge0:\ \text{some }v\in\lambda V\text{ has }|v_j|\ge a_j\text{ for all }j\},
+d(V)=\min_b\max_{v\in V}\sum_jb_j|v_j|,\qquad L(V)=\sup_a\min\{\lambda\ge0:\ \text{some }v\in\lambda V\text{ has }|v_j|\ge a_j\text{ for all }j\},
 \]
-where $a$ and $b$ run through the unit vectors with nonnegative entries. By \cite[Theorem~2]{RED} the conjecture is true for all real Banach spaces if and only if
+where $a$ and $b$ run through the unit vectors with nonnegative entries, and $\min\emptyset=\infty$. By \cite[Theorem~2]{RED} the conjecture is true for all real Banach spaces if and only if
 \begin{equation}\label{eq:Q}
 \text{there is a function }\phi\text{ with }L(V)\le\phi(d(V))\text{ for all }m\text{ and all }V\text{ with }d(V)>0 .\tag{Q}
 \end{equation}
@@ -78,12 +78,12 @@ Let $J=\{1,\dots,m\}$ and $\xi=0$ at the start.
 
 \textup{(a)} Let $0<\eta\le2^{-25}$ and $\mu\{j\}\ge\frac1{2m}$ for all $j$. The solver can win with a total cost of at most $80(\ln(em))^{15\eta^2}$ against every opponent.
 
-\textup{(b)} Let $0<\eta\le\frac12$, $\mu\{j\}=\frac1m$ and $\K=\R$. There is $c(\eta)>0$, which does not depend on $m$, such that for every strategy of the solver there is an opponent against whom the solver does not win with a total cost below $c(\eta)(\ln m)^{\eta^2/24}$.
+\textup{(b)} Let $0<\eta\le\frac12$ and $\mu\{j\}=\frac1m$. There are $c(\eta)>0$, which does not depend on $m$, and for every $m$ an opponent against whom no strategy of the solver wins with a total cost below $c(\eta)(\ln m)^{\eta^2/24}$.
 \end{theorem}
 \begin{maincor}\label{c:bodies}
 If $V\subset\R^m$ is as above and $d(V)\ge1-\eps$, $0<\eps\le2^{-51}$, then $L(V)\le120\,(\ln(em))^{30\eps}$.
 \end{maincor}
-So the exponent $C\eps$ in \cite[Theorem~8]{RED} has the right order for the method, and no refinement of the method that uses only \eqref{eq:answer} can remove the dependence on $m$. This is a statement about the method and not about $L(V)$. The opponent in the game sees the state $\xi$, but a body $V$ gives for each $b$ always the same vectors, whatever the current vector is. We do not know a body that behaves like the opponent in the proof of (b). In \cite[Proposition~9]{RED} a lower bound for a smaller class of procedures was shown, in which a coordinate is either left alone or overwritten.
+So the exponent $C\eps$ in \cite[Theorem~8]{RED} has the right order for the method, and no choice of the functions $\beta$ and of the signs in the game can remove the dependence on $m$. This answers a question that was left open in \cite[Section~1.4]{RED}. It is a statement about the method and not about $L(V)$. The opponent in the game sees the state $\xi$, but a body $V$ gives for each $b$ always the same vectors, whatever the current vector is. We do not know a body that behaves like the opponent in the proof of (b). A body also allows two things that are not moves of the game: one may add a multiple $su$ with $|s|<1$, because $V$ is convex, and one may ask for several answers before one chooses their signs. Theorem~\ref{t:game}(b) does not say whether this helps. In \cite[Proposition~9]{RED} the lower bound $c(\eta)(\ln m)^{\eta/3}$ was shown for a smaller class of procedures, in which a coordinate is either left alone or overwritten; so for small $\eta$ these procedures are worse than the strategy in (a).
 
 \subsection{All Banach spaces}\label{ss:banach}
 The strategy in Theorem~\ref{t:game}(a) also works for complex scalars and in infinite dimension.
@@ -97,7 +97,7 @@ There are absolute constants $\eps_0,C>0$ with the following property. Let $X$ b
 |z_j+x_j(F)|\ge a_j\quad\text{for all }j\in J,\qquad\|F\|\le20 .
 \]
 \end{theorem}
-For a general constant $c$ in \eqref{eq:dual} the statement (b) is known with the exponent $\gamma>2+4\log_2\frac1c$ in place of $66\eps$, and with a bound that depends on $c$ and $\gamma$ \cite[Theorem~1]{CPB}; for $c=1-\eps$ it was known with the exponent $C\sqrt\eps$ \cite[Theorem~8]{CPB}.
+The proof also shows: if only $0<a_j\le1$ and $\sum_ja_j^2\le1$, then for arbitrary $z_j\in\K$ some $F\in X$ with $\|F\|\le20$ has $|z_j+x_j(F)|\ge a_j(\ln\frac e{a_j})^{-33\eps}$ for all $j$; see \eqref{eq:step1}. For a general constant $c$ in \eqref{eq:dual} the statement (b) is known with the exponent $\gamma>2+4\log_2\frac1c$ in place of $66\eps$, and with a bound that depends on $c$ and $\gamma$ \cite[Theorem~1]{CPB}; for $c=1-\eps$ it was known with the exponent $C\sqrt\eps$ \cite[Theorem~8]{CPB}.
 
 Part (b) also says something about Nazarov's second question, whether it is enough to check largeness on finite subsystems. Suppose that for every finite set $I\subset J$ and all $a_j\ge0$ with $\sum_{j\in I}a_j^2\le1$ some $F$ with $\|F\|\le C_0$ has $|x_j(F)|\ge a_j$ for $j\in I$. Then \eqref{eq:dual} holds with $c=1/C_0$. So for $C_0\le1/(1-\eps)$ the conclusion of (b) holds for the whole system.
 
@@ -109,7 +109,7 @@ For all $c,\delta\in(0,1]$ there is a number $C(c,\delta)$ such that for all $m$
 \max_{1\le i\le k}|v^i_j|\ge a_j\qquad\text{for all }j\le m .
 \]
 \end{theorem}
-For $k=1$ this would be \eqref{eq:Q}. So to reach every coordinate is cheap. The difficulty is to add the vectors without destroying what has been reached.
+For $k=1$ this would be \eqref{eq:Q}. So to reach every coordinate is cheap. The difficulty is to add the vectors without destroying what has been reached. The proof gives the same for $m$ functionals $x_1,\dots,x_m$ on a real or complex Banach space $X$ with \eqref{eq:bessel} and \eqref{eq:dual}: there are $F^1,\dots,F^k\in X$ with $\|F^1\|\le C(c,\delta)$, $\|F^i\|\le\delta2^{-i}$ $(2\le i\le k)$ and $\max_i|x_j(F^i)|\ge a_j$ for all $j$.
 
 \begin{mainprop}\label{p:signs}
 For every $\tau\in(0,1)$ there are $\eps(\tau)>0$ and $C(\tau)<\infty$ such that for all $m$, all $V$ with $d(V)\ge1-\eps(\tau)$ and all nonempty $I\subset\{1,\dots,m\}$
@@ -124,18 +124,18 @@ For compact convex symmetric sets $V_i\subset\R^{m_i}$ $(i=1,2)$ in the unit bal
 \begin{mainprop}\label{p:compose}
 \textup{(a)} $V_1\circ V_2$ lies in the unit ball of $\R^{m_1m_2}$, and $d(V_1\circ V_2)\ge d(V_1)d(V_2)$.
 
-\textup{(b)} Let $V_0$ be a body, $q,\kappa,\alpha\in(0,1]$ and $A\ge1$. Suppose that for every $n\ge1$ there is a body $V^{(n)}$ in the unit ball of $\R^{m_n}$ with
+\textup{(b)} Let $V_0$ be a body, $q,\kappa,\alpha\in(0,1]$ and $A\ge1$. Suppose that for infinitely many $n$ there is a body $V^{(n)}$ in the unit ball of $\R^{m_n}$ with
 \[
 \ln(em_n)\le A^n,\qquad d(V^{(n)})\ge q^n,\qquad L(V^{(n)})\ge\bigl(\kappa L(V_0)^\alpha\bigr)^n .
 \]
 Then $L(V_0)\le(Aq^{-6}/\kappa)^{1/\alpha}$.
 \end{mainprop}
-So \eqref{eq:Q} would follow if for every $V_0$ such bodies exist with $q,\kappa,\alpha,A$ that depend only on $d(V_0)$. The composition in (a) is multiplicative for $d$ in this sense, but for $L$ we only know $L(V_1\circ V_2)\ge L(V_2)$, because the signs of $u$ are lost in the rows of the matrix.
+So \eqref{eq:Q} would follow if for every $V_0$ such bodies exist with $q,\kappa,\alpha,A$ that depend only on $d(V_0)$. If $m_n=m_0^n$, as for repeated compositions of a body in $\R^{m_0}$ with itself, then $\ln(em_n)\le A^n$ holds for every $A>1$ and all large $n$. So a composition of this kind under which $d$ and $L$ are at least multiplicative would give $L(V_0)\le d(V_0)^{-6}$ for all $V_0$. The composition in (a) is multiplicative for $d$ in this sense, but for $L$ we only know $L(V_1\circ V_2)\ge L(V_2)$, because the signs of $u$ are lost in the rows of the matrix.
 
 \subsection{What the results say about \texorpdfstring{\eqref{eq:Q}}{(Q)}, and credits}\label{ss:credits}
-None of the results decides \eqref{eq:Q} or one of the questions of Nazarov. They show where the difficulty lies. For $d(V)\ge1-\eps$ the best known bounds for $L(V)$ come from successive corrections, and by Theorem~\ref{t:game} this method gives the power $(\ln m)^{\theta}$ with $\theta$ of the exact order $\eps$, but not a bound independent of $m$. To prove \eqref{eq:Q} one has to use more of $V$, for example the convexity for several vectors that belong to the same $b$, or the fact that the answers of $V$ do not depend on the current vector. A counterexample has to give the answers of the opponent in Theorem~\ref{t:game}(b), or answers that are as harmful, without knowing the current vector. By Theorem~\ref{t:logstar} only the addition of the corrections is a problem.
+None of the results decides \eqref{eq:Q} or one of the questions of Nazarov. They show where the difficulty lies. For $d(V)\ge1-\eps$ the best known bounds for $L(V)$ come from successive corrections, and by Theorem~\ref{t:game} this method gives the power $(\ln m)^{\theta}$ with $\theta$ of the exact order $\eps$, but not a bound independent of $m$. To prove \eqref{eq:Q} one has to leave the game and to use more of $V$, for example the convexity (multiples of an answer, or combinations of several answers to the same $b$), or the fact that the answers of $V$ do not depend on the current vector, so that the signs can be chosen after several answers. If \eqref{eq:Q} fails for bodies with $d(V)$ close to $1$, then the answers of these bodies make the cost of every strategy unbounded, as those of the opponent in Theorem~\ref{t:game}(b) do, although a body does not know the current vector. By Theorem~\ref{t:logstar} only the addition of the corrections is a problem.
 
-Games in which one player names a vector and the other one chooses its sign were studied by Spencer \cite{Sp}; there the sums have to stay small. We found no game with an approximate answer as in \eqref{eq:answer} in the literature. The potential functions in Section~\ref{sec:upper} continue those of \cite{RED,CPB}, which go back to Bang's proof of the plank theorem \cite{Bang}. Theorem~\ref{t:logstar} is a short consequence of a bound in \cite{MM}. Proposition~\ref{p:signs} is an application of the theorem of Mendelson and Vershynin \cite{MV} on entropy and combinatorial dimension; the theorems of Elton \cite{El} and Talagrand \cite{Ta} are of the same type. The argument for Proposition~\ref{p:compose}(b) is the usual one with tensor powers. As far as we know, Theorems~\ref{t:game}, \ref{t:banach} and~\ref{t:logstar} and Propositions~\ref{p:signs} and~\ref{p:compose} are new. Corollary~\ref{c:bodies} differs from \cite[Theorem~8]{RED} only in the numerical value of the exponent.
+Games in which one player names a vector and the other one chooses its sign were studied by Spencer \cite{Sp} and B\'ar\'any \cite{Bar}; there the sums have to stay small. We found no game with an approximate answer as in \eqref{eq:answer} in the literature. The potential functions in Section~\ref{sec:upper} continue those of \cite{RED,CPB}, which go back to Bang's proof of the plank theorem \cite{Bang}. Theorem~\ref{t:logstar} is a short consequence of a bound in \cite{MM}. Proposition~\ref{p:signs} is an application of the theorem of Mendelson and Vershynin \cite{MV} on entropy and combinatorial dimension; the theorems of Elton \cite{El} and Talagrand \cite{Ta} are of the same type. The argument for Proposition~\ref{p:compose}(b) is the usual one with tensor powers. As far as we know, Theorems~\ref{t:game}, \ref{t:banach} and~\ref{t:logstar} and Propositions~\ref{p:signs} and~\ref{p:compose} are new. Corollary~\ref{c:bodies} differs from \cite[Theorem~8]{RED} only in the numerical value of the exponent.
 
 \section{The upper bound for the game}\label{sec:upper}
 In this section $\mu$ is a measure on a finite or countable set $J$, $\mu(J)\le1$, and the values of $\xi$ and $u$ are real or complex numbers. By a \emph{move} we mean a move of the game with the given $\eta$; its \emph{cost} is $\|\beta\|$. The bounds hold for every opponent.
@@ -197,7 +197,7 @@ Let $a$ be a unit vector with $a_j\ge0$, $\bar a_j=((a_j^2+\frac1m)/2)^{1/2}$ an
 \end{proof}
 
 \section{The lower bound for the game}\label{sec:lower}
-We prove Theorem~\ref{t:game}(b). Now $J=\{1,\dots,m\}$, all scalars are real, and $\|x\|^2=\frac1m\sum_jx_j^2$. The \emph{mass} of a set of indices is its cardinality divided by $m$. We write $x$ for the state, $b=\|\beta\|$ for the cost of a move, and $w_j=|u_j|$. The idea: the opponent keeps small masses of indices below levels $t_0<t_1<\dots<t_K$. The mass below $t_k$ is about the square of the mass below $t_{k+1}$. When the solver lifts indices from below $t_k$, the opponent moves a small part of the indices that are a little above $t_k$ down. This costs him only a part of the error that he is allowed to make.
+We prove Theorem~\ref{t:game}(b). Now $J=\{1,\dots,m\}$, the opponent answers with real functions, so that all scalars are real also if $\K=\C$, and $\|x\|^2=\frac1m\sum_jx_j^2$. The \emph{mass} of a set of indices is its cardinality divided by $m$. We write $x$ for the state, $b=\|\beta\|$ for the cost of a move, and $w_j=|u_j|$. The idea: the opponent keeps small masses of indices below levels $t_0<t_1<\dots<t_K$. The mass below $t_k$ is about the square of the mass below $t_{k+1}$. When the solver lifts indices from below $t_k$, the opponent moves a small part of the indices that are a little above $t_k$ down. This costs him only a part of the error that he is allowed to make.
 
 \subsection{Parameters}\label{ss:param}
 Let $\lambda=\eta^2/30\le\frac1{120}$ and $c_4=\eta^4/9000$. For an integer $K\ge1$ let
@@ -248,7 +248,7 @@ Suppose that $n_k(x)\ge\rho_k$ for all $k\le K$. The opponent puts $w_j=\beta_j$
 \[
 |x_j|<t_{k+1},\qquad\beta_j^2\le4b^2/\rho_{k+1},\qquad j\notin H_0\cup\dots\cup H_{k-1};
 \]
-on $H_k$ let $w_j=|x_j|$. Such indices exist: $\{|x_j|<t_{k+1}\}$ has mass at least $n_{k+1}(x)\ge\rho_{k+1}$, less than $\frac14\rho_{k+1}$ is lost by the second condition and at most $6\sum_{i<k}\rho_i\le\frac14\rho_{k+1}$ by the third, and $\frac12\rho_{k+1}\ge6\rho_k$. \emph{Effect:} one of the numbers $x_j\pm w_j$ is $0$, so $g_k(x_j,w_j)\ge\frac12$ on $H_k$ and
+on $H_k$ let $w_j=|x_j|$. (As $\rho_km\ge\rho_0m\ge m^{2/3}\ge1$, we have $\lceil5\rho_km\rceil\le6\rho_km$.) Such indices exist: $\{|x_j|<t_{k+1}\}$ has mass at least $n_{k+1}(x)\ge\rho_{k+1}$, less than $\frac14\rho_{k+1}$ is lost by the second condition and at most $6\sum_{i<k}\rho_i\le\frac14\rho_{k+1}$ by the third, and $\frac12\rho_{k+1}\ge6\rho_k$. \emph{Effect:} one of the numbers $x_j\pm w_j$ is $0$, so $g_k(x_j,w_j)\ge\frac12$ on $H_k$ and
 \begin{equation}\label{eq:lowgain}
 N_k\ge\tfrac52\rho_k\qquad(k<k_0).
 \end{equation}
@@ -355,6 +355,8 @@ Hence $|w_j+x_j(F)|\ge\frac12A_jT_i=A_j(1-\sigma)^i$. As $(\frac32)^i\le6\ln\fra
 because $\ln\frac e{A_j}\le\ln\frac e{a_j}$. So $2F$ has the required properties.
 \end{proof}
 
+\emph{The exponents.} If one chooses $f$ in \eqref{eq:answerX} with $\sum_jb_j|x_j(f)|\ge(1-1.1\,\eps)|b|^2$, one can take $\eta^2=2.2\,\eps$ and $\sigma=6.6\,\eps$. As $1.1\cdot6.6/\ln\frac32<18$, the same proof then gives $18\eps$ and $36\eps$ in place of $33\eps$ and $66\eps$.
+
 \section{\texorpdfstring{$\log^*(m)+1$}{log*(m)+1} vectors are enough}\label{sec:logstar}
 We prove Theorem~\ref{t:logstar} from the following bound \cite[Theorem~2]{MM}, which holds for all Banach spaces: there is an absolute constant $C_0\ge1$ such that for $V$ with $d(V)\ge c$, $a_j\ge0$, $\sum_ja_j^2\le1$ and $0<\rho\le1$ some $v\in C_0c^{-6}\ln\frac e\rho\,V$ has $\sum\{a_j^2:|v_j|<a_j\}\le\rho$. If $\sum_ja_j^2\le W$ and $0<\rho\le W$, we apply this to $a/\sqrt W$ and $\rho/W$ and obtain
 \begin{equation}\label{eq:scaled}
@@ -410,7 +412,7 @@ The number $\kappa_1$ depends only on $\tau$. For $\Lambda=C(\tau):=\max(1,4/\ka
 \begin{proof}[Proof of Proposition~\ref{p:compose}]
 (a) For $u\in V_1$ and $w^j\in V_2$ we have $\sum_{j,k}u_j^2(w^j_k)^2\le\sum_ju_j^2\le1$, and the unit ball is convex. Let $b=(b_{jk})$ be a unit vector with nonnegative entries, and $\beta_j=(\sum_kb_{jk}^2)^{1/2}$. There are $w^j\in V_2$ with $\sum_kb_{jk}|w^j_k|\ge d(V_2)\beta_j$ and $u\in V_1$ with $\sum_j\beta_j|u_j|\ge d(V_1)$. So $\sum_{j,k}b_{jk}|u_jw^j_k|\ge d(V_1)d(V_2)$.
 
-(b) By \cite[Corollary~4]{MM} $L(V^{(n)})\le C\,d(V^{(n)})^{-6}\ln(em_n)\le C(Aq^{-6})^n$. So $(\kappa L(V_0)^\alpha)^n\le C(Aq^{-6})^n$ for all $n$. Take $n$-th roots and let $n\to\infty$.
+(b) By \cite[Corollary~4]{MM} $L(V^{(n)})\le C\,d(V^{(n)})^{-6}\ln(em_n)\le C(Aq^{-6})^n$. So $(\kappa L(V_0)^\alpha)^n\le C(Aq^{-6})^n$ for infinitely many $n$. Take $n$-th roots and let $n\to\infty$ along these $n$.
 \end{proof}
 
 \subsection*{Acknowledgments}
@@ -420,6 +422,9 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem{Bang}
 T.~Bang, \emph{A solution of the ``plank problem''}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993.
+
+\bibitem{Bar}
+I.~B\'ar\'any, \emph{On a class of balancing games}, J. Combin. Theory Ser. A \textbf{26} (1979), no.~2, 115--126.
 
 \bibitem{CPB}
 Curated by Paata Ivanisvili, \emph{The coefficient problem in general Banach spaces}, companion preprint, version~2.1, 2026.
