@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**29 December 2026, 18:40 PT: notes on a later paper.** Dated notes in Sections 1.1 and 1.5: the second of the two questions of Section 1.1 (exceptional sets on the whole line for f, on the half-line for the Fourier transform) has a positive answer (`paper/semi-one-sided-sharp`, Theorem C; problem N134). The first question is open, and so is the critical constant in both cases. New reference [SHARP]; the date line names the notes. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `46754a0dfe9858689d2f6aba79cbe632`, `main.pdf` md5 `94953265313c692e82819daec86076a8`, 12 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `9bb102498eae6b6243084a1da123f452`, `main.pdf` md5 `b302ca2644ad8f6155cb9a83877f9e4f`.
+
 - **Title:** *Sharp constants in one-sided uncertainty principles*. **Pages:** 11, 13 references. **Final version:** 22 December 2026, 05:58 PT.
 - **Problem:** N130, question (a) of the sheet with one of the two conditions in distribution. The results for exceptional sets on the whole line and for intervals concern N134. Both questions stay open with two conditions in distribution, and the paper says so.
 - **Paper audits** (both read draft 1, `main.tex` md5 12df677e896e23afa67562e8f088fed3): `AUDIT_paper_1.md` cba4384ed5fa7c3a94bc0b8ddcd17767 (ACCEPT WITH FIXES, 0 fatal, 0 major, 6 minor); `AUDIT_paper_2.md` 23116753aa88e11facbd551db028282b (ACCEPT WITH FIXES, 0 fatal, 0 major, 5 minor).
@@ -19,8 +21,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 ## Files
 | File | md5 |
 |---|---|
-| `main.tex` | 9bb102498eae6b6243084a1da123f452 |
-| `main.pdf` | b302ca2644ad8f6155cb9a83877f9e4f (changes with every build) |
+| `main.tex` | 46754a0dfe9858689d2f6aba79cbe632 (before the notes of 29 December 2026: 9bb102498eae6b6243084a1da123f452) |
+| `main.pdf` | 94953265313c692e82819daec86076a8 (changes with every build) |
 | `code_audit2/second_check_constants.py`, `.txt` | 58e27ad39231c242ec6615c3699b40cd, b315733ce2f2c7c8b921079fe0e6e12d |
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. The PDF was read once completely, and the pages were looked at. The scripts in `code/`, `code_audit1/` and `code_audit2/` are evidence only; the paper does not mention them.

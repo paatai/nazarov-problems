@@ -578,3 +578,44 @@ Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets, 
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `921bae86ee26ea1e8b81941691963b28`, `main.pdf` md5 `893f2b073d03479c2d50cabf6881aaae`, 31 pages.
+
+## Version 2.1, revision 3 (18:47 PT, 29 December 2026): Problem Q is answered in a later paper; the paper stays FINAL
+
+1. `main.tex`, line 51 (version line; changed)
+   - Old:
+```
+\date{Version 2.1, revision 2, 22 December 2026}
+```
+   - New:
+```
+\date{Version 2.1, revision 3, 29 December 2026}
+```
+2. `main.tex`, line 57 (abstract; changed)
+   - Old:
+```
+The question remains open.
+```
+   - New:
+```
+The question has been answered in the meantime; see the note at the end of Section~1.5.
+```
+3. `main.tex`, line 57 (abstract, last sentence; changed)
+   - Old:
+```
+What remains open includes frequency sets without separation of scales, such as quadratic or Cantor-type sets.
+```
+   - New:
+```
+Our results do not cover frequency sets without separation of scales, such as quadratic or Cantor-type sets.
+```
+4. `main.tex`, line 202 (end of Section 1.5; inserted)
+```
+\emph{Note added on 29 December 2026.} Problem~Q has a positive answer for all pairs $(P,E)$, with $B(x)=C(\log\log\frac1x)^2/\log\frac1x$ for $x\le\frac1{10}$ and with $\eps_n=0$; see \cite[Theorem~1.1]{Iv3}. The better rates that the present paper proves for special classes are not contained in that result.
+```
+5. `main.tex`, line 1246 (bibliography; inserted)
+```
+\bibitem[Iv3]{Iv3}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `127110277dee031efd16d22e8e802e3c`, `main.pdf` md5 `98fa5c05a0fa94023bc22999e4f46e6a`, 31 pages.

@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 4.2 (18:40 PT, 29 December 2026): Problem Q is answered in a later paper; the paper stays FINAL
+
+Dated notes in Sections 1.2 and 13: Problem Q has an affirmative answer (`paper/semi-one-sided-sharp`, Theorem C; problem N134), and the inequality of Statement (L*) is proved there for all sets F whose measure is close to 1 (Corollary B). New reference [SHARP]. The number 4.2 is used in the records only; the paper has no version line. The sentences "is open" (abstract) and "remains open" (Section 13) describe the state of 22 December 2026.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `bbd33358215966c5f5e20b7c1ec81c56`, `main.pdf` md5 `eca9c17f25c6282fc69c01f2852760af`, 32 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `60223a18ead7930fb73902ba67ede120`, `main.pdf` md5 `bee043945e21fc240a2ab73454a451b2`. The record of that text follows.
+
 ## Version 4.1 (19:35 PT, 22 December 2026): the best constants are known; the paper stays FINAL
 
 Dated notes in Sections 1.2, 4 and 13: the best constants in Theorem A and in Theorem F for q = 1 are both equal to π², and π² itself is admissible (`paper/distributional-uncertainty-tail`, Corollary 4(ii), (iii)). New reference [SOU]. The number 4.1 is used in the records only; the paper has no version line.

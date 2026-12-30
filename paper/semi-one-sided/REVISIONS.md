@@ -2,6 +2,24 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/semi-one-sided
 
+## Version 4.2 (18:40 PT, 29 December 2026): Problem Q is answered in a later paper; the paper stays FINAL
+
+1. `main.tex`, line 107 (Section 1.2, after Problem Q; inserted)
+```
+(Note added on 29 December 2026: Problem~Q has an affirmative answer \cite[Theorem~C]{SHARP}, and the inequality of Statement~(L$^*$) is proved there for all sets $F$ whose measure is close to $1$ \cite[Corollary~B]{SHARP}.)
+```
+2. `main.tex`, line 1225 (Section 13, first sentence; inserted)
+```
+(Note added on 29 December 2026: Problem~Q has an affirmative answer \cite[Theorem~C]{SHARP}, and the inequality of Statement~(L$^*$) is proved there for all sets $F$ whose measure is close to $1$ \cite[Corollary~B]{SHARP}.)
+```
+3. `main.tex`, line 1323 (bibliography; inserted)
+```
+\bibitem[SHARP]{SHARP}
+Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous}, companion paper, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `bbd33358215966c5f5e20b7c1ec81c56`, `main.pdf` md5 `eca9c17f25c6282fc69c01f2852760af`, 32 pages.
+
 ## Version 4.1 (19:35 PT, 22 December 2026): the best constants are known; the paper stays FINAL
 
 1. `main.tex`, line 132

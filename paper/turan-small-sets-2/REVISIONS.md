@@ -2,6 +2,38 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/turan-small-sets-2
 
+## Revision 3 (29 December 2026, 18:40 PT): Problem Q is answered in a later paper; the paper stays FINAL
+
+1. `main.tex`, line 35 (version line; changed)
+   - Old:
+```
+\date{Version 1, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1, revision 3, 29 December 2026}
+```
+2. `main.tex`, line 41 (abstract; changed)
+   - Old:
+```
+The question remains open.
+```
+   - New:
+```
+The question has been answered in the meantime; see the note at the end of Section~1.3.
+```
+3. `main.tex`, line 185 (end of Section 1.3; inserted)
+```
+\emph{Note added on 29 December 2026.} Problem~Q has a positive answer for all pairs $(P,E)$, with $B(x)=C(\log\log\frac1x)^2/\log\frac1x$ for $x\le\frac1{10}$ and with $\eps_n=0$; see \cite[Theorem~1.1]{Iv3}. The better rates that the present paper proves for special classes are not contained in that result.
+```
+4. `main.tex`, line 622 (bibliography; inserted)
+```
+\bibitem[Iv3]{Iv3}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}, companion preprint, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `557b22d492f917967854bd39876e1ffa`, `main.pdf` md5 `4cb560cdaae3effdd60822272be8f3a0`, 14 pages.
+
 ## Revision 2 (22 December 2026, 07:06 PT): after paper audit 3; the paper is FINAL
 
 `main.tex` 2f79c08f07ef2a0a4c5e8bd7b881a095, 14 pages. Paper audit 3 (`AUDIT_paper_3_additions.md`) derived the three additions of revision 1 again (Section 4.4; Corollary 1.6 with ψ; Remark 5.2): all correct, no statement and no constant changed. Two small changes of the text:

@@ -5,7 +5,30 @@ Curated by Paata Ivanisvili
 | Version | `main.tex` | Remark |
 |---|---|---|
 | draft 1 (10 pages) | 12df677e896e23afa67562e8f088fed3 | read completely by both paper auditors (0 fatal, 0 major) |
-| **final** (11 pages) | 9bb102498eae6b6243084a1da123f452 | this version (22 December 2026) |
+| **final** (11 pages) | 9bb102498eae6b6243084a1da123f452 | version of 22 December 2026 |
+| final, with notes of 29 December 2026 (12 pages) | 46754a0dfe9858689d2f6aba79cbe632 | this version; only the notes listed next are new |
+
+## Notes of 29 December 2026, 18:40 PT: a later paper answers the second question
+
+1. `main.tex`, line 35 (date line; inserted)
+```
+; notes added on 29 December 2026
+```
+2. `main.tex`, line 78 (Section 1.1, after the two questions; inserted)
+```
+(Note added on 29 December 2026: the second question has a positive answer \cite[Theorem~C]{SHARP}; the first one is open, and so is the critical constant in both cases.)
+```
+3. `main.tex`, line 150 (section "What stays open"; inserted)
+```
+(Note added on 29 December 2026: for $A_f(a)+\beta_f(b)$ there are \cite[Theorem~C]{SHARP}.)
+```
+4. `main.tex`, line 527 (bibliography; inserted)
+```
+\bibitem[SHARP]{SHARP}
+Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous}, companion paper, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `46754a0dfe9858689d2f6aba79cbe632`, `main.pdf` md5 `94953265313c692e82819daec86076a8`, 12 pages.
 
 ## Changes against draft 1
 

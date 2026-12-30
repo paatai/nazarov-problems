@@ -37,7 +37,7 @@
 
 \title[An extremal problem for functions without zeros]{An extremal problem for functions without zeros\\ and Nazarov's semi-one-sided uniqueness theorem}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 22 December 2026}
+\date{Version 1.2, 29 December 2026}
 
 \subjclass[2020]{Primary 30H10, 42A38; Secondary 30C50, 33C45, 42A55, 60G25}
 \keywords{Uncertainty principle, one-sided decay, Hardy space, bounded functions without zeros, singular inner functions, Krzy\.z conjecture, prediction with missing observations, Gram determinants, Laguerre polynomials}
@@ -61,7 +61,7 @@ implies $f\equiv0$.
 
 The constant 97 in the exponent can be replaced by $1+\eps$, but this is of no value because even the logarithmic factor might have been superfluous.
 \end{quote}
-So the question is whether the theorem holds with $e^{Cab}$ in place of $e^{97ab\log ab}$, for some absolute constant $C$. We call this \emph{Nazarov's question}. It is open; every such constant is at least $\pi^2$ \cite[Corollary~4(iv)]{S}. The paper \cite{P} contains partial answers, and it reduces the question to a statement about the Hardy space $H^2$ of the unit disc $\D$. We quote this reduction. Let $\T$ be the unit circle and $m$ the normalized Lebesgue measure on $\T$. We write $|F|=m(F)$ for $F\subset\T$, $\|\cdot\|$ and $\ip\cdot\cdot$ for the norm and the inner product of $L^2(\T,m)$, and $\hat f(k)$ for the Fourier coefficients of a function on $\T$ or the Taylor coefficients of an analytic function in $\D$.
+So the question is whether the theorem holds with $e^{Cab}$ in place of $e^{97ab\log ab}$, for some absolute constant $C$. We call this \emph{Nazarov's question}. It is open; every such constant is at least $\pi^2$ \cite[Corollary~4(iv)]{S}. (Note added on 29 December 2026: the answer is yes \cite[Theorem~C]{SHARP}, and \eqref{eq:main} holds for all measures $\mu$ with $A=B=C_A$ and $c_0=e^{C_A}$, where $C_A$ is absolute \cite[Corollary~D]{SHARP}; Conjecture~\ref{conj} remains open.) The paper \cite{P} contains partial answers, and it reduces the question to a statement about the Hardy space $H^2$ of the unit disc $\D$. We quote this reduction. Let $\T$ be the unit circle and $m$ the normalized Lebesgue measure on $\T$. We write $|F|=m(F)$ for $F\subset\T$, $\|\cdot\|$ and $\ip\cdot\cdot$ for the norm and the inner product of $L^2(\T,m)$, and $\hat f(k)$ for the Fourier coefficients of a function on $\T$ or the Taylor coefficients of an analytic function in $\D$.
 
 \begin{quoted}[{\cite[Proposition~8.1(c)]{P}}]\label{thm:A}
 Let $\frac12\le\nu<1$, $C_1\ge1$ and $\vartheta>0$. Suppose that $|\hat h(N)|\le C_1^n\rho^\vartheta$ whenever $n\ge1$ and $N\ge0$ are integers, $h\in H^2$, $\|h\|\le1$, at most $n$ of the coefficients $\hat h(k)$, $0\le k<N$, are different from $0$, $F\subset\T$ is measurable with $|F|\ge\nu$, $0<\rho\le1$ and $\int_F|h|^2\,dm\le\rho^2$. Then Nazarov's question has a positive answer, for every constant $C>\frac{4\log C_1}{(1-\nu)\vartheta}$.
@@ -633,6 +633,9 @@ W.~Rogosinski, \emph{On the coefficients of subordinate functions}, Proc. London
 
 \bibitem[S]{S}
 Curated by Paata Ivanisvili, \emph{Sharp constants in one-sided uncertainty principles}, companion paper, 2026 (\path{paper/distributional-uncertainty-tail/main.pdf} in the same repository).
+
+\bibitem[SHARP]{SHARP}
+Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous}, companion paper, 2026.
 
 \bibitem[St1]{St}
 D.~L.~Stupin, \emph{The sharp estimates of all initial Taylor coefficients in the Krzy\.z's problem}, in: Application of functional analysis in approximation theory, Tver, 2010, 52--60, \href{https://arxiv.org/abs/1104.3984}{arXiv:1104.3984}.

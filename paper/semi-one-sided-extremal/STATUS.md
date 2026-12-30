@@ -4,6 +4,13 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## Version 1.2 (18:40 PT, 29 December 2026): the question of Nazarov is answered in a later paper; the paper stays FINAL
+
+One dated note in Section 1.1: the answer to Nazarov's question is yes (`paper/semi-one-sided-sharp`, Theorem C; problem N134), and the inequality (1.2) holds for all measures with absolute constants (Corollary D there). Conjecture 1 stays open. New reference [SHARP]. The words "this is open" in the abstract describe the state of 22 December 2026.
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `0474791c0641d48d39053b7c0b2b54c4`, `main.pdf` md5 `6a47e95cd65c0e11885d9211b54dfd4f`, 14 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes.
+The text before: `main.tex` md5 `496247710b3171df65d0d2bcb4c2a644`, `main.pdf` md5 `d115c678ab8481fdf1d29d4e753e3b9e`. The record of that text follows.
+
 ## Version 1.1 (20:58 PT, 22 December 2026): the conjecture holds for all point masses; the paper stays FINAL
 
 Two sentences after Theorem 5 state what was proved after the paper was written: the condition of the theorem is satisfied for all finite sets K, so Conjecture 1 holds for all point masses, and for equal masses at the points ζ with ζ^d = w (sheet N134, items (12) and (13); `targets/laguerre-gaps`, both checks positive for both parts). The proofs are not in this paper. New reference [N134]. The question of Nazarov stays open.

@@ -2,6 +2,29 @@ Curated by Paata Ivanisvili
 
 # REVISIONS — paper/semi-one-sided-extremal
 
+## Version 1.2 (18:40 PT, 29 December 2026): the question of Nazarov is answered in a later paper; the paper stays FINAL
+
+1. `main.tex`, line 40 (version line; changed)
+   - Old:
+```
+\date{Version 1.1, 22 December 2026}
+```
+   - New:
+```
+\date{Version 1.2, 29 December 2026}
+```
+2. `main.tex`, line 64 (Section 1.1; inserted)
+```
+ (Note added on 29 December 2026: the answer is yes \cite[Theorem~C]{SHARP}, and \eqref{eq:main} holds for all measures $\mu$ with $A=B=C_A$ and $c_0=e^{C_A}$, where $C_A$ is absolute \cite[Corollary~D]{SHARP}; Conjecture~\ref{conj} remains open.)
+```
+3. `main.tex`, line 637 (bibliography; inserted)
+```
+\bibitem[SHARP]{SHARP}
+Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous}, companion paper, 2026.
+```
+
+No theorem, proof or number of a statement changed. `main.tex` md5 `0474791c0641d48d39053b7c0b2b54c4`, `main.pdf` md5 `6a47e95cd65c0e11885d9211b54dfd4f`, 14 pages.
+
 ## Version 1.1 (20:58 PT, 22 December 2026): the conjecture holds for all point masses
 
 1. First page, version line.

@@ -32,7 +32,7 @@
 
 \title{Sharp constants in one-sided uncertainty principles}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{22 December 2026}
+\date{22 December 2026; notes added on 29 December 2026}
 
 \subjclass[2020]{Primary 42A38; Secondary 30H10, 31A15, 60G50}
 \keywords{Uncertainty principle, Fourier transform, one-sided decay, decay in distribution, Hardy space, harmonic measure, random walk, Baire category}
@@ -75,7 +75,7 @@ Is there a constant $C$ such that, for every $f\in L^2(\R)$,
 Is there a constant $C$ with this property for $A_f(a)+\beta_f(b)$?
 \end{question}
 
-Both questions are open, and we do not answer them. We find the critical constants if only one of the two conditions is in distribution, and the other one is a condition on a tail, or on the complement of an interval. Let
+Both questions are open, and we do not answer them. (Note added on 29 December 2026: the second question has a positive answer \cite[Theorem~C]{SHARP}; the first one is open, and so is the critical constant in both cases.) We find the critical constants if only one of the two conditions is in distribution, and the other one is a condition on a tail, or on the complement of an interval. Let
 \[
 \tau_f(a)=\int_{-\infty}^{-a}|f|^2\,dx,\qquad\sigma_f(b)=\tau_{\hat f}(b)=\int_{-\infty}^{-b}|\hat f|^2\,d\xi,\qquad T_f(a)=\int_{|x|>a/2}|f|^2\,dx,
 \]
@@ -147,7 +147,7 @@ For Theorem~\ref{thm:sharp} let $H$ be a bounded analytic function in the upper 
 For Theorem~\ref{thm:interval} let $\varphi$ be the Fourier transform of $f\one_I$, $|I|\le a$. This is an entire function of exponential type $\pi a$. It is of size $e^{-M}$ on $\Rm\setminus\Sigma$, where $|\Sigma|\le b$. We estimate $\log|\varphi|$ along a random walk on the real line that is stopped when it leaves $\Sigma$. The densities of the steps decrease with the distance. Therefore the bound does not become smaller if we move the parts of $\Sigma$ together, and $\Sigma=(-b,0)$ is the extremal case, in which the bound can be computed. For $M=\frac12\pi^2ab$ it is about $-\frac{2\pi}3ab^{-1/2}\re(-\xi)^{3/2}$. If $ab^{-1/2}\to\infty$, it follows that $\hat f=0$ on $\Rm$. If $ab^{-1/2}$ stays bounded, then the functions $\varphi$ converge to an entire function whose growth is known, and we use the hypothesis for the first pairs $(a,b)$ once more.
 
 \subsection{What stays open}
-We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$. If there are, it is possible that the critical constants are $4\pi^2$ and $\pi^2$ again. The first method above needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane, and the second one needs the analytic extension of $\hat f$. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$.
+We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$. (Note added on 29 December 2026: for $A_f(a)+\beta_f(b)$ there are \cite[Theorem~C]{SHARP}.) If there are, it is possible that the critical constants are $4\pi^2$ and $\pi^2$ again. The first method above needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane, and the second one needs the analytic extension of $\hat f$. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$.
 
 \section{The basic estimates}
 
@@ -523,6 +523,9 @@ A.~R.~Pruss, \emph{Radial rearrangement, harmonic measures and extensions of Beu
 
 \bibitem[Ru]{Ru}
 W.~Rudin, \emph{Real and Complex Analysis}, 3rd edition, McGraw-Hill, New York, 1987.
+
+\bibitem[SHARP]{SHARP}
+Curated by Paata Ivanisvili, \emph{The logarithm in Nazarov's semi-one-sided uniqueness theorem is superfluous}, companion paper, 2026.
 
 \bibitem[SOS]{SOS}
 Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem}, companion preprint, 2026.

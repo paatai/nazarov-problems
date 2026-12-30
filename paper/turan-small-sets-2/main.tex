@@ -32,13 +32,13 @@
 
 \title[Tur\'an's lemma with small exceptional sets, II]{Tur\'an's lemma with small exceptional sets, II:\\ exceptional sets with small neighbourhoods}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1, 22 December 2026}
+\date{Version 1, revision 3, 29 December 2026}
 
 \subjclass[2020]{Primary 42A05; Secondary 41A17, 26D05}
 \keywords{Tur\'an's lemma, exponential sums, Remez inequality, exceptional sets of small measure, Nazarov's problem}
 
 \begin{abstract}
-F.~Nazarov asked whether there is a function $B$ with $B(x)\to0$ as $x\to0$ such that $\sup_I|P|\le e^{B(|E|)n+o(n)}\sup_{I\setminus E}|P|$ for every exponential sum $P$ with $n$ real frequencies and every measurable subset $E$ of $I=[0,1]$. We prove this, without any condition on the frequencies, for exceptional sets that are sparse at one scale: for some $\delta$ much larger than $|E|$, the $\delta$-neighbourhood of $E$ still has small measure. In particular the inequality holds for unions of at most $m$ intervals as long as $m|E|\to0$, with a rate that depends only on $m|E|$. For arbitrary measurable sets $E$ we prove it under the condition $\Lambda|E|^2\le\psi(|E|)\,n+\varphi(n)$, where $\Lambda$ is the difference between the largest and the smallest frequency of $P$, and $\psi$ and $\varphi$ are any fixed functions with $\psi(x)\to0$ as $x\to0$ and $\varphi(n)=o(n)$. We also show that the question is equivalent to its two-sided version at the centre of an interval, and that the exceptional sets of a family of counterexamples must have at least a constant times $|E|^{-1}$ dense spots that are spread over $I$. The question remains open. The main tool is a Tur\'an-type inequality for exponential sums on a lattice with holes, which we use with a random dilation of the lattice.
+F.~Nazarov asked whether there is a function $B$ with $B(x)\to0$ as $x\to0$ such that $\sup_I|P|\le e^{B(|E|)n+o(n)}\sup_{I\setminus E}|P|$ for every exponential sum $P$ with $n$ real frequencies and every measurable subset $E$ of $I=[0,1]$. We prove this, without any condition on the frequencies, for exceptional sets that are sparse at one scale: for some $\delta$ much larger than $|E|$, the $\delta$-neighbourhood of $E$ still has small measure. In particular the inequality holds for unions of at most $m$ intervals as long as $m|E|\to0$, with a rate that depends only on $m|E|$. For arbitrary measurable sets $E$ we prove it under the condition $\Lambda|E|^2\le\psi(|E|)\,n+\varphi(n)$, where $\Lambda$ is the difference between the largest and the smallest frequency of $P$, and $\psi$ and $\varphi$ are any fixed functions with $\psi(x)\to0$ as $x\to0$ and $\varphi(n)=o(n)$. We also show that the question is equivalent to its two-sided version at the centre of an interval, and that the exceptional sets of a family of counterexamples must have at least a constant times $|E|^{-1}$ dense spots that are spread over $I$. The question has been answered in the meantime; see the note at the end of Section~1.3. The main tool is a Tur\'an-type inequality for exponential sums on a lattice with holes, which we use with a random dilation of the lattice.
 \end{abstract}
 
 \maketitle
@@ -181,6 +181,8 @@ The set $S$ consists of the points near which $E$ has density larger than $\eta$
 For quadratic and Cantor-type frequency sets, which are named in \cite[Section~1.5]{Iv1} as open cases, $\Lambda(P)/n$ tends to infinity with $n$. For them Theorem~\ref{thm:spread} covers only the sets with $|E|=o((n/\Lambda(P))^{1/2})$, for example with $|E|=o(n^{-1/2})$ for the frequencies $k(k+1)/2$, $0\le k<n$. For small fixed $|E|$ the question remains open for these frequency sets.
 
 As far as we know, Theorems~\ref{thm:nbhd}, \ref{thm:spread} and~\ref{thm:constraints} and Corollaries~\ref{cor:oneparam}--\ref{cor:spread} are new, and so are Proposition~\ref{prop:few} and Corollary~\ref{cor:halfrate}, whose proofs use only \eqref{eq:TN}, the theorem of Hal\'asz, \eqref{eq:intervals} and an elementary covering argument. Proposition~\ref{prop:central} is an elementary consequence of the theorem of Hal\'asz. The lattice inequality (Proposition~\ref{prop:lattice}) is from \cite{Iv2}, where it is also combined with a random dilation, for sets in the middle of $I$; we include the proof of the inequality.
+
+\emph{Note added on 29 December 2026.} Problem~Q has a positive answer for all pairs $(P,E)$, with $B(x)=C(\log\log\frac1x)^2/\log\frac1x$ for $x\le\frac1{10}$ and with $\eps_n=0$; see \cite[Theorem~1.1]{Iv3}. The better rates that the present paper proves for special classes are not contained in that result.
 
 \subsection{The ideas of the proofs}\label{sec:ideas}
 \emph{The ends.} By Hal\'asz's theorem, the maximum of $|P|$ over $I$ exceeds its maximum over $[r,1-r]$ by at most the factor $30n^2e^{6\sqrt{2r}\,n}$. So we may look at a point $s\in[r,1-r]$, which is the centre of a window $[s-w,s+w]\subset I$ of radius $w\le r$.
@@ -616,6 +618,9 @@ Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with small exceptional sets: 
 
 \bibitem[Iv2]{Iv2}
 Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with exponent $B(|E|)\,n$, $B(0+)=0$, when $E$ has small measure}, problem sheet N234 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[Iv3]{Iv3}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}, companion preprint, 2026.
 
 \bibitem[LR]{LR}
 L.~Lorch and D.~Russell, \emph{On some contributions of Hal\'asz to the Tur\'an power-sum theory, II}, in: Constructive Theory of Functions (Varna, 1987), Sofia, 1988, 297--304.

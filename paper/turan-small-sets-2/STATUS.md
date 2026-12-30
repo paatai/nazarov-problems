@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (version 1, revision 2; 07:06 PT, 22 December 2026). The fixes of paper audits 1 and 2 are merged. The three additions made after them were derived again by paper audit 3: all correct (Section 3).
 
+**Revision 3 (18:40 PT, 29 December 2026): Problem Q is answered in a later paper.** Note: the question (Problem Q) has been answered: yes, for all pairs (P, E), with B(x) = C(log log(1/x))²/log(1/x) and ε_n = 0 (`paper/small-exceptional-sets`, Theorem 1.1; problem N234). The abstract says so, and a dated note is at the end of Section 1.3. New reference [Iv3]. The sentences on what remains open in this paper describe the state of 22 December 2026. The rates of this paper for its special classes are better and are not superseded. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `557b22d492f917967854bd39876e1ffa`, `main.pdf` md5 `4cb560cdaae3effdd60822272be8f3a0`, 14 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `2f79c08f07ef2a0a4c5e8bd7b881a095`, `main.pdf` md5 `bd67b95122c686401d181862cb4f9d94`.
+
 - **Title:** *Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods*. 14 pages, `amsart`, 11 references.
 - **Problem:** N234 (Nazarov's page of unsolved problems, problem 6). The question stays **open**; the paper says so in the abstract and in Section 7.
 - **Target:** `targets/turan-small-sets-3`. Hostile audit A and blind reconstruction A: all statements valid; no correction of a statement and no change of a proof demanded.
@@ -11,8 +13,8 @@ Status: FINAL (version 1, revision 2; 07:06 PT, 22 December 2026). The fixes of 
 
 | File | md5 |
 |---|---|
-| `main.tex` | 2f79c08f07ef2a0a4c5e8bd7b881a095 |
-| `main.pdf` | bd67b95122c686401d181862cb4f9d94 |
+| `main.tex` | 557b22d492f917967854bd39876e1ffa (before revision 3: 2f79c08f07ef2a0a4c5e8bd7b881a095) |
+| `main.pdf` | 4cb560cdaae3effdd60822272be8f3a0 |
 | `diff_after_audits.diff` (all changes since the version that audit 1 read) | 0befeda4c103bd2c48b4f2d729328287 |
 
 | Source | md5 |
