@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 07:07 PT: note on a later paper.** Dated note in Section 1.1: for n = d − 1 the question of Tolsa has a positive answer without a lower mass bound; Theorem 3 is a step of the proof there (`paper/reflectionless-codimension-one-growth`, version 1.0, draft of 30 December 2026). One reference added; no theorem and no proof changed. `main.tex` md5 8afdd3d8dd97cb975d194266fb279572 (before: 5c0006421223ce76757730aef855971f), `main.pdf` 11 pages.
+
 "Reflectionless measures for Riesz transforms of codimension slightly larger than one". **Version 1.1**, built 30 December 2026, 02:43 PT (audited draft: version 1, 30 December 2026, 02:12 PT). This file: 30 December 2026, 02:43 PT. Problems N052, part (a), and N047; both stay partial.
 
 | | |

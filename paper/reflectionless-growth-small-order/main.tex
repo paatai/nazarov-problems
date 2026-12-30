@@ -58,7 +58,7 @@ and \emph{nice} if it is $\Lambda$-nice for some $\Lambda<\infty$. Let $\mu$ be 
 &+\int\bigl(1-\psi(x)\bigr)\int K(x-y)f(y)\,d\mu(y)\,d\mu(x).
 \end{aligned}
 \end{equation}
-Both integrals converge absolutely, and the vector $\langle f\rangle_\mu$ does not depend on $\psi$ \cite[Section~3.3]{JN18}, \cite[Section~2.3]{JN19}. The measure $\mu$ is \emph{reflectionless} if $\langle f\rangle_\mu=0$ for all such $f$. Formally $\langle f\rangle_\mu=-\int f\,(K*\mu)\,d\mu$; so $K*\mu$, suitably renormalized at infinity, is constant on $\supp\mu$ in a weak sense. This notion is due to Jaye and Nazarov \cite{JN18,JN19}. For integers $s$ the multiples of the Hausdorff measure $\cH^s$ on $s$-planes are nice and reflectionless. No other nice reflectionless measure $\mu\ne0$ is known for $s>1$. Whether there are any is an open question for many $s$ \cite[Question~1.2]{JN19}, for all integers $2\le s\le d-1$ in particular \cite[Question~4.10]{Tol26}. One way to restrict such measures is to study their growth at infinity. Jaye and Nazarov asked:
+Both integrals converge absolutely, and the vector $\langle f\rangle_\mu$ does not depend on $\psi$ \cite[Section~3.3]{JN18}, \cite[Section~2.3]{JN19}. The measure $\mu$ is \emph{reflectionless} if $\langle f\rangle_\mu=0$ for all such $f$. Formally $\langle f\rangle_\mu=-\int f\,(K*\mu)\,d\mu$; so $K*\mu$, suitably renormalized at infinity, is constant on $\supp\mu$ in a weak sense. This notion is due to Jaye and Nazarov \cite{JN18,JN19}. For integers $s$ the multiples of the Hausdorff measure $\cH^s$ on $s$-planes are nice and reflectionless. No other nice reflectionless measure $\mu\ne0$ is known for $s>1$. Whether there are any is an open question for many $s$ \cite[Question~1.2]{JN19}, for all integers $2\le s\le d-1$ in particular \cite[Question~4.10]{Tol26}. (\emph{Note added on 30 December 2026.} For $s=d-1$ there are none \cite[Theorem~1]{CO}.) One way to restrict such measures is to study their growth at infinity. Jaye and Nazarov asked:
 \begin{quote}
 Suppose that $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform with $s\in(1,d-1)$. If $\mu\ne0$, does there exist $\eps>0$ such that $\mu(B(0,R))\ge R^{\frac s2+\eps}$ for all sufficiently large $R>0$? We would be especially interested if one could answer this question with $\eps=\frac s2$. \cite[Question~10.4]{JN19}
 \end{quote}
@@ -628,7 +628,7 @@ for small $\vt,\vt'>0$. We let first $\vt'\to0$ and then $\vt\to0$. As $F_\vt\to
 \item[(1)] Is there an $\eps>0$ with $\mu(B(0,R))\ge R^{1+\eps}$ for all large $R$ if $\mu\ne0$ is a nice reflectionless measure for the $2$-Riesz transform in $\R^d$, $d\ge4$? This is \cite[Question~10.4]{JN19} for $s=2$. By Theorem~\ref{thm:large} the exponents smaller than $\frac45$ are admissible. For $s=3$, $d\ge5$, the same question is open for $\frac32+\eps$.
 (\emph{Note added on 30 December 2026.} For $s=2$ the answer is yes, with some $\eps=\eps(d)>0$. For $s=3$ we have $\lim_{R\to\infty}R^{-4/3}\mu(B(0,R))=\infty$; see \cite{AR}.)
 \item[(2)] For given $s$ and $d$, what is the largest number $g_*$ such that $\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for all nice reflectionless measures $\mu\ne0$ and all $g<g_*$? For $s=2$ we have $\frac43\le g_*\le2$; the upper bound comes from the planes.
-\item[(3)] Is every nice reflectionless measure $\mu\ne0$ of integer order $s$, $2\le s\le d-1$, a multiple of $\cH^s$ on an $s$-plane? This is \cite[Question~4.10]{Tol26}; there it is also assumed that the Riesz transform is bounded on $L^2(\mu)$. A positive answer would give $g_*=s$. For Ahlfors--David regular measures and $s=d-1$ the answer is yes \cite[Theorem~1]{FL}.
+\item[(3)] Is every nice reflectionless measure $\mu\ne0$ of integer order $s$, $2\le s\le d-1$, a multiple of $\cH^s$ on an $s$-plane? This is \cite[Question~4.10]{Tol26}; there it is also assumed that the Riesz transform is bounded on $L^2(\mu)$. A positive answer would give $g_*=s$. For Ahlfors--David regular measures and $s=d-1$ the answer is yes \cite[Theorem~1]{FL}. (\emph{Note added on 30 December 2026.} For $s=d-1$ the answer is yes for all nice reflectionless measures \cite[Theorem~1]{CO}, so $g_*=s$ in this case.)
 \end{itemize}
 
 \subsection*{Acknowledgments}
@@ -650,6 +650,9 @@ Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms 
 
 \bibitem{FL}
 Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}, companion paper, 2026.
+
+\bibitem{CO}
+Curated by Paata Ivanisvili, \emph{Reflectionless measures of codimension one without a lower mass bound}, manuscript, December 2026 (\path{paper/reflectionless-codimension-one-growth/main.pdf} in the same repository).
 
 \bibitem{SF}
 Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of square functions}, companion paper, 2026.

@@ -245,3 +245,5 @@ The first sentences on Theorems 15 and 17 are the sharper form of Fix 5 of the a
 30 December 2026, 06:15 PT. The paper `riesz-comparable-balls` (draft) and the present form of this file were published in commit f9727f728 (05:55 PT). Entered: `papers` of N041, N045, N050 and N052 in `problems.yaml`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`.
 
 30 December 2026, 06:41 PT. Part 4 was published in commit 4d5353cdb (06:34 PT). Entered: `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. `problems.yaml` does not change.
+
+30 December 2026, 07:06 PT. Parts 5 and 6 were published in commit 38b2fbab4 (06:58 PT). Entered: `problems.yaml` (one sentence each for N041, N045, N050 and N052), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1, P092-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the paragraph on half-spaces on the sheet N052. N041, N045, N050 and N052 stay **partial**; no count changed.

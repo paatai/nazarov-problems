@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**30 December 2026, 07:07 PT: note on a later paper.** Dated note in Section 1.7: for n = d − 1 the question of Tolsa has a positive answer without a lower mass bound (`paper/reflectionless-codimension-one-growth`, version 1.0, draft of 30 December 2026). One reference added; no theorem and no proof changed. `main.tex` md5 cb9e27a2ab0aed3bb60154bb7195e9fa (before: 543aca92d8183357627d76eb866551e1), `main.pdf` 22 pages.
+
 **30 December 2026, 05:47 PT: note on later papers.** Dated note in Section 1.5: the maximum principle for the s-dimensional Riesz transform is proved for s = 1 (`paper/riesz-max-principle`, final) and for many integers s ≥ 2 (`paper/riesz-max-principle-integers`, draft of 30 December 2026). Two references added; no theorem and no proof changed. `main.tex` md5 543aca92d8183357627d76eb866551e1 (before: e11aa522f815d3ee2e01cee239c16bd4), `main.pdf` 22 pages.
 
 ## Version 1.1 (20:49 PT, 22 December 2026): a note on later partial results; the paper stays FINAL

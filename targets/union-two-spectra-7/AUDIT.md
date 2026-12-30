@@ -67,3 +67,5 @@ Not in this folder: unfinished work of the two constructors on two B_2-sets (Sec
 ## Recorded
 
 30 December 2026, 06:41 PT. Published in commit 3a39aa522 (06:34 PT), with the draft paper `zygmund-union-lambda-q`. Entered: `problems.yaml` (N132; its target is this folder now), `catalog/openness/E1_uncertainty.md` (P005-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the dated notes of `INTEGRATION.md`, part (d). N132 stays **partial**, literature status STILL OPEN; no count changed.
+
+30 December 2026, 07:06 PT. The paper `zygmund-union-lambda-q` is final (version 1.1, 10 pages, commit 659eeebbb, 06:59 PT). Both paper auditors derived again all statements that the section "Statements that have not passed two independent proofs" names. Entered: `problems.yaml` (N132), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`.

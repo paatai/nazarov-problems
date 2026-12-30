@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 07:07 PT: note on a later paper.** Dated note in Section 1.1: there is no nice reflectionless measure except 0 for s slightly smaller than d − 1 and for s slightly larger than many integers (`paper/reflectionless-below-codimension-one` and `paper/reflectionless-near-integers`, both final), and for s = d − 1 every one is a multiple of the Hausdorff measure on a hyperplane (`paper/reflectionless-codimension-one-growth`, version 1.0, draft of 30 December 2026). Three references added; no theorem and no proof changed. `main.tex` md5 0762338ae2357282338cfe63bd26d7b5 (before: 74ebac04b2ed469010cdfd62cf7f5efa), `main.pdf` 30 pages.
+
 **30 December 2026, 04:49 PT: note on a later paper.** Dated note in Section 10: Question 10.4 of Jaye and Nazarov is answered for many orders, for example for all s ≠ 3 if d ≤ 11 (`paper/reflectionless-growth-all-radii`, version 2.0, final). One reference added; no theorem and no proof changed. `main.tex` md5 74ebac04b2ed469010cdfd62cf7f5efa (before: 2cda61ae5a592345b68024710a7d49ee), `main.pdf` 30 pages.
 
 **29 December 2026, 23:38 PT: notes on a later paper.** Dated notes: for 1 < s <= 3, s = 2 included, growth along a sequence of radii with the exponent 2s/3, and for all large radii with every exponent below 2s/(s+3) (new paper `paper/reflectionless-growth-small-order`, then a draft, final since 30 December 2026). One reference added; no theorem and no proof changed. `main.tex` md5 2cda61ae5a592345b68024710a7d49ee (before: 54ad2fd7d0a925ba7f224498d2a5a6c7).
