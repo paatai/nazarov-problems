@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/constant-maximal-sections-2 (problem N110). Third proof complete: 29 December 2026, 20:44 PT. PARTIAL: the question of the source is not decided.
+
+constructor_A3.md continues constructor_A2.md (needs its Lemmas 2, 3 and Section 5). Claims:
+Theorem 9: for every radius of analyticity rho > 0, Lemma V holds for odd functions holomorphic on Q_rho that are invariant under a rotation of order n >= n_0(rho,d) in a plane.
+Theorem 10: for every rho > 0 there are n_0, eps > 0 such that a convex body K in R^d with such a symmetry, h_K = 1+f, |f| <= eps on Q_rho, M_K and P_K constant, is a ball.
+Corollary 11 (d=3): the same for every body with at least N_0(rho) symmetries.
+New compared with constructor_A2.md: rho is arbitrarily small.
+
+Not claimed: small rho without symmetry, smooth bodies, bodies far from the ball.
+
+md5 constructor_A3.md: a09c1a7cd0bf846654cacefb6615484b
+md5 blind_statements_A3.md: ff2c65c2a7c2121bf43b3fcaca1cd265

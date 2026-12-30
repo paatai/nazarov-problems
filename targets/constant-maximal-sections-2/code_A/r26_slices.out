@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+ok   moment ratios
+tau0^2 <= th * int z^12 / int z^11, th = 191131/5776120 0.033089859628955075
+ok   telescoping products (n = 1..12)
+ok   limits
+ok   every factor > 1, so the products are smaller than their limits
+ok   int z^9 eta^2 <= 8/105 int z^10
+Z10, Z9, W9 = 0.039535936180050225 0.0030122618041943027 0.0019003886719222314
+ok   coefficients of G2, G3
+ok   no other terms
+rests 2036.0164770000888 4511.335191000266 15062.410800102058
+ok   |G2| <= 6.6 S
+ok   |second derivative of psi_2| <= 11.5 S
+ok   |G3| <= 47 S
+T0 <= 2.607681  T1 <= 15.4060826  total <= 13.581844330160672
+ok   total < 13.6 < 14

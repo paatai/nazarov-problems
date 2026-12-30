@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/constant-maximal-sections-2 (problem N110). Fourth proof complete: 29 December 2026, 21:19 PT. PARTIAL: the question of the source is not decided.
+
+constructor_A4.md. Theorems 14 and 15 are self-contained (Lemma 7 of constructor_A2.md is used for the second-order expansion); Theorem 16 uses Theorem 10 of constructor_A3.md. Claims:
+Theorem 14: in every dimension d >= 3 there are smooth convex bodies, not balls, arbitrarily close to a ball, with P_K = c_2 everywhere and |M_K - c_1| <= eta (c_2 - c_1) everywhere, eta arbitrarily small (also in C^alpha, alpha < (d-2)/2).
+Theorem 15: a convex body with constant M_K, P_K and a rotational symmetry of order N in a plane has c_2 - c_1 <= C_d c_2 / N^2 (no smoothness, no closeness to a ball).
+Theorem 16: for real-analytic bodies with |h_K| <= A on Q_rho and a rotational symmetry of order N >= N_1(rho,A,d): M_K, P_K constant implies a ball. Closeness to a ball is not assumed.
+
+Not claimed: small rho without symmetry, smooth bodies, bodies far from the ball without symmetry.
+
+md5 constructor_A4.md: 83907b55e319df23c18fc583b6ba56be
+md5 blind_statements_A4.md: 6ebd483c8d6fc553570c71a28bbfdf83
