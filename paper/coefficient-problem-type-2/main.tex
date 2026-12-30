@@ -34,14 +34,14 @@
 
 \title[Spaces whose dual has type 2]{The coefficient problem for Banach spaces\\ whose dual has type 2}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.0, 30 December 2026}
+\date{Version 1.1, 30 December 2026}
 
 \subjclass[2020]{Primary 46B20; Secondary 42C15, 46B07, 46B09, 52A21}
 \keywords{coefficient problem, large spaces, dual condition, type 2, ellipsoids, choice of signs, plank problem}
 
 \begin{abstract}
-Let $x_1,x_2,\dots$ be functionals on a Banach space $X$ with $\sum_j|x_j(f)|^2\le\|f\|^2$ for all $f\in X$. The coefficient problem asks for $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$ and $\|F\|\le L$, where $a_j\ge0$ are arbitrary numbers with $\sum_ja_j^2\le1$ and $L$ does not depend on them. A necessary condition is that $\sup_{\|f\|\le1}\sum_jb_j|x_j(f)|\ge c\,(\sum_jb_j^2)^{1/2}$ for all $b_j\ge0$, with some $c>0$. It is an open question, recalled by Nazarov in 1997, whether this dual condition is sufficient. We prove that it is sufficient if the closed linear span of the $x_j$ in $X^*$ has type~$2$, in particular if $X^*$ has type~$2$. The bound $L$ is linear in the type~$2$ constant; infinite systems are included, and the solution belongs to $X$. The proof has two steps. Type~$2$ and duality give a quadratic form on the span that is dominated by the square of the norm and is bounded from below on the $x_j$; then Bang's choice of signs applies. In finite dimension this means that a convex body whose dual norm has type~$2$ contains an ellipsoid for which the dual condition still holds. We show by an example that not all bodies with the dual condition contain such ellipsoids.
-We also prove, without a hypothesis on the type, that maps from $\{-1,1\}^m$ into a convex set $K$ whose $j$th coordinate changes by $2a_j$ under a change of the $j$th sign give a point $v\in K$ with $|v_j|\ge\gamma a_j$ for all $j$, if the influence of each sign on the other coordinates is bounded in $\ell^1$; here $\gamma>0$ depends only on this bound.
+Let $x_1,x_2,\dots$ be functionals on a Banach space $X$ with $\sum_j|x_j(f)|^2\le\|f\|^2$ for all $f\in X$. The coefficient problem asks for $F\in X$ with $|x_j(F)|\ge a_j$ for all $j$ and $\|F\|\le L$, where $a_j\ge0$ are arbitrary numbers with $\sum_ja_j^2\le1$ and $L$ does not depend on them. A necessary condition is that $\sup_{\|f\|\le1}\sum_jb_j|x_j(f)|\ge c\,(\sum_jb_j^2)^{1/2}$ for all $b_j\ge0$, with some $c>0$. It is an open question, recalled by Nazarov in 1997, whether this dual condition is sufficient. We prove that it is sufficient if the closed linear span of the $x_j$ in $X^*$ has type~$2$, in particular if $X^*$ has type~$2$. The bound $L$ is linear in the type~$2$ constant; infinite systems are included, and the solution belongs to $X$. The proof has two steps. Type~$2$ and duality give a quadratic form on the span that is dominated by the square of the norm and is bounded from below on the $x_j$; then Bang's choice of signs applies. In finite dimension this means that a convex body whose dual norm has type~$2$ contains an ellipsoid for which the dual condition still holds. We show by an example that without the hypothesis on the type this is not true with constants that do not depend on the dimension.
+We also prove, without a hypothesis on the type, that maps from $\{-1,1\}^m$ into a convex set $K$ whose $j$th coordinate changes by $2a_j$ under a change of the $j$th sign give a point $v\in K$ with $|v_j|\ge\gamma a_j$ for all $j$, if the influences of each sign on the other coordinates, divided by the numbers $a_i$, have a bounded sum; here $\gamma>0$ depends only on this bound.
 \end{abstract}
 
 \maketitle
@@ -105,7 +105,7 @@ Let $K\subset B^m$ be compact, convex and symmetric with $d(K)>0$, and let $\tau
 \end{enumerate}
 \end{theorem}
 
-By (a) alone we would get (b) with $36\,\tau(h_K)^2$ in place of $72\,\tau(h_K)$.
+By (a) alone we would get (b) with $36\,\tau(h_K)^2$ in place of $72\,\tau(h_K)$, which is better only for $\tau(h_K)<2$.
 
 \begin{maincor}\label{c:examples}
 Let $K\subset B^m$ be compact, convex and symmetric with $d(K)\ge c>0$.
@@ -115,13 +115,13 @@ Let $K\subset B^m$ be compact, convex and symmetric with $d(K)\ge c>0$.
 \end{enumerate}
 \end{maincor}
 
-The next result shows that (a) of Theorem~\ref{t:ell} is not true for all bodies with the dual condition, not even for bodies for which $L(K)$ is bounded.
+The next result shows that the type~$2$ constant cannot be omitted in (a) of Theorem~\ref{t:ell}: the condition $d(K)\ge c$ alone does not give an ellipsoid $\cE\subset K$ with $d(\cE)\ge c'$, where $c'>0$ depends only on $c$. This is so even for bodies for which $L(K)$ is bounded.
 
 \begin{mainprop}\label{p:trig}
 For every $m=2N$ there is a compact convex symmetric body $K\subset B^m$ with $d(K)\ge0.6$ and $L(K)\le C$, where $C$ is an absolute constant, such that $d(\cE)\le4m^{-1/2}$ for every ellipsoid $\cE\subset K$.
 \end{mainprop}
 
-Here $K$ is the set of the coefficients of the bounded functions with respect to the first $m$ trigonometric functions, and $L(K)\le C$ is a theorem of Nazarov. By Theorem~\ref{t:ell} the type~$2$ constant of $h_K$ is at least of the order $m^{1/2}$. So the method of this paper covers a class of spaces that is different from the spaces in \cite{Na}.
+Here $K$ is the set of the coefficients of the functions $f$ with $\|f\|_\infty\le1$ with respect to the first $m$ trigonometric functions, and $L(K)\le C$ is a theorem of Nazarov. By Theorem~\ref{t:ell} the type~$2$ constant of $h_K$ is at least of the order $m^{1/2}$. So the method of this paper covers a class of spaces that is different from the spaces in \cite{Na}.
 
 \smallskip
 \noindent\textbf{A result for all bodies.} The dual condition and duality give maps $f$ from $\{-1,1\}^m$ into a multiple of $K$ for which the mean of $s_jf(s)_j$ over all $s\in\{-1,1\}^m$ is at least $a_j$ for every $j$ (Remark~\ref{r:maps}). One would like to have one vector with $|v_j|\ge a_j$ instead. The next theorem gives this, up to a constant, for maps with a stronger property: a change of the sign $s_j$ changes the $j$th coordinate exactly by $2a_j$, and it does not influence the other coordinates too much. No hypothesis on the type is needed, and $K$ need not be symmetric.
@@ -131,19 +131,19 @@ For $s\in\{-1,1\}^m$ let $s^j$ be the vector $s$ with the $j$th sign changed.
 \begin{theorem}\label{t:infl}
 Let $K\subset\R^m$ be convex, $a_j>0$, $\lambda>0$, and let $F\colon\{-1,1\}^m\to\lambda K$ be a map with $F(s)_j=a_js_j+h_j(s)$, where $h_j(s)$ does not depend on $s_j$ $(1\le j\le m)$.
 \begin{enumerate}
-\item[(a)] If $\sum_{j\ne i}\max_s\frac{|F(s)_i-F(s^j)_i|}{2a_i}\le r$ for all $i$, then some $v\in\lambda K$ has $|v_i|\ge e^{-r}a_i$ for all $i$.
+\item[(a)] If $\sum_{j\ne i}\max_s\frac{|F(s)_i-F(s^j)_i|}{2a_i}\le r$ for all $i$, then some $v\in\lambda K$ has $|v_i|\ge\frac1{1+r}\,a_i$ for all $i$.
 \item[(b)] If $\sum_i\frac{|F(s)_i-F(s^j)_i|}{a_i}\le\Gamma$ for all $s$ and $j$, then some $v\in\lambda K$ has $|v_i|\ge\frac2\Gamma\,a_i$ for all $i$.
 \end{enumerate}
 \end{theorem}
 
-In (b) the term with $i=j$ is $2$; so $\Gamma\ge2$, and the constant is best possible for $\Gamma=2$. For linear maps $F$ one may compare the theorem with Bang's lemma and with a theorem of K.~Ball on matrices, in which the cube is replaced by a Euclidean ball (Remark~\ref{r:ball}).
+In (b) the term with $i=j$ is $2$; so $\Gamma\ge2$, and the constant is best possible for $\Gamma=2$. For linear maps $F$ one may compare the theorem with Bang's lemma and with a theorem of K.~Ball on matrices, in which the cube is replaced by a Euclidean ball (Remark~\ref{r:ball}). For matrices $A$ and the cube see also S.~M.~Rump's work on the sign-real spectral radius, where vectors $x\ne0$ with $|(Ax)_i|\ge\gamma|x_i|$ for all $i$ are constructed \cite[Lemma~2.1]{Ru}, and \cite[Theorem~1.4]{Zh}, where Ball's plank theorem is applied to the cube. Another statement for all bodies, on the functionals that separate a multiple $\Lambda K$ of $K$ from the solutions, is in Section~\ref{ssec:balance}; it is elementary.
 
 \subsection{What was known}\label{ssec:known}
-\emph{Classes of spaces.} Positive answers without a loss were known in the following cases. Nazarov \cite{Na} proved the conjecture for real scalars and $X=L^p$, $2\le p\le\infty$, or $X=C(T)$. It is true if $Z$ is isomorphic to a $2$-uniformly PL-convex space ($\K=\C$), or to a $2$-uniformly convex space or a subspace of an $L^1$-space ($\K=\R$) \cite[Theorem~5]{CPU}, if $Z$ is a UMD space \cite[Theorem~1]{MM}, and for some classes of lattices, of $C^*$-algebras and of spaces of vector-valued functions \cite{MM}. For all spaces it is true up to a logarithm: $L(K)\le C\,d(K)^{-6}\ln(em)$ \cite[Corollary~4]{MM}. If $Z$ is reflexive, the passage from finite to infinite systems costs nothing \cite[Proposition~6]{MM}.
+\emph{Classes of spaces.} Positive answers without a loss were known, among others, in the following cases. Nazarov \cite{Na} proved the conjecture for real scalars and $X=L^p$, $2\le p\le\infty$, or $X=C(T)$. It is true if $Z$ is isomorphic to a $2$-uniformly PL-convex space ($\K=\C$), or to a $2$-uniformly convex space or a subspace of an $L^1$-space ($\K=\R$) \cite[Theorem~5]{CPU}, if $Z$ is a UMD space \cite[Theorem~1]{MM}, and for some classes of lattices, of $C^*$-algebras and of spaces of vector-valued functions \cite{MM}. For Bessel systems in $L^2$ it is also true for the space of uniformly convergent Fourier series and for other spaces in which the bounded functions can be approximated in $L^2$ at a controlled cost \cite[Corollary~4]{CPU}, and for $H^\infty$ and the disc algebra \cite{HI}. For all spaces it is true up to a logarithm: $L(K)\le C\,d(K)^{-6}\ln(em)$ \cite[Corollary~4]{MM}. If $Z$ is reflexive, the passage from finite to infinite systems costs nothing \cite[Proposition~6]{MM}.
 
-For the spaces $C(T)$ and $L^q$, $q>2$, the dual has cotype~$2$ and not type~$2$; by a theorem of Kwapie\'n \cite{Kw} a space that has type~$2$ and cotype~$2$ is isomorphic to a Hilbert space. So Theorem~\ref{t:main} treats the opposite side. For the norms $h_K$ in Corollary~\ref{c:examples}(a) the UMD constant gives a bound of the order $p^2$; here the order is $p^{1/2}$. The bounds of \cite[Corollary~4]{MM} for bodies as in Corollary~\ref{c:examples}(b) contain in addition a power of $\ln(em)$.
+For the spaces $C(T)$ and $L^q$, $q>2$, the dual has cotype~$2$ and not type~$2$; by a theorem of Kwapie\'n \cite{Kw} a space that has type~$2$ and cotype~$2$ is isomorphic to a Hilbert space. So Theorem~\ref{t:main} treats the opposite side. For the norms $h_K$ in Corollary~\ref{c:examples}(a) the UMD constant gives a bound of the order $p^2$; here the order is $p^{1/2}$. For bodies as in Corollary~\ref{c:examples}(b) the bound by the constant of $K$-convexity in \cite[Corollary~4]{MM} has the order $c^{-4}(\ln2N)^{1/2}(\ln(em))^{1/2}$; so it contains in addition a power of $\ln(em)$. The bound $C\,c^{-6}\ln(em)$ for all bodies does not contain $N$; for fixed $c$ it is better than Corollary~\ref{c:examples}(b) if $\ln2N$ is large compared with $(\ln(em))^2$.
 
-\emph{Nonreflexive spaces.} There are nonreflexive spaces of type~$2$ \cite{Ja}. If $Z_0$ is such a space, then $X=Z_0^*$ is not reflexive, and $X^*=Z_0^{**}$ has type~$2$ with the same constant, by the principle of local reflexivity. Such spaces are not in the classes above: UMD spaces and $2$-uniformly convex spaces are reflexive, and a nonreflexive space of type~$2$ does not embed into a space of cotype~$2$ by the theorem of Kwapie\'n. (A $2$-uniformly PL-convex space has cotype~$2$, as one sees by iterating the definition.) It does not embed into $L^1(\nu;E)$ with a UMD space $E$ either, by the following remark, because a space of type~$2$ does not contain $\ell^1$.
+\emph{Nonreflexive spaces.} There are nonreflexive spaces of type~$2$ \cite{Ja}. If $Z_0$ is such a space, then $X=Z_0^*$ is not reflexive, and $X^*=Z_0^{**}$ has type~$2$ with the same constant, by the principle of local reflexivity. If the span $Z$ of a system in $X^*$ is not reflexive, then $Z$ is not in the classes of \cite[Theorem~5]{CPU} and \cite{MM} that are named above: UMD spaces and $2$-uniformly convex spaces are reflexive, and a nonreflexive space of type~$2$ does not embed into a space of cotype~$2$ by the theorem of Kwapie\'n. This excludes the subspaces of $L^1$, the $2$-uniformly PL-convex spaces, which have cotype~$2$, as one sees by iterating the definition, and the lattices and $C^*$-algebras of \cite{MM}, for which $Z$ embeds into a space of cotype~$2$. A nonreflexive space of type~$2$ does not embed into $L^1(\nu;E)$ with a UMD space $E$ either, by the following remark, because a space of type~$2$ does not contain $\ell^1$.
 
 \begin{remark}\label{r:L1E}
 Let $E$ be a reflexive Banach space and $Z_0$ a closed subspace of $L^1(\nu;E)$ that is not reflexive. Then $Z_0$ contains a subspace isomorphic to $\ell^1$. Indeed, there is a bounded sequence $(f_n)$ in $Z_0$ without a weakly convergent subsequence. We may assume that $\nu$ is a probability measure (the $f_n$ vanish outside of a set on which $\nu$ is $\sigma$-finite, and we may change the density). By Dunford's theorem \cite[Theorem~IV.2.1]{DU} no subsequence of $(f_n)$ is uniformly integrable. So, after passing to a subsequence, there are $\delta>0$ and disjoint measurable sets $A_n$ with $\int_{A_n}\|f_n\|\,d\nu\ge\delta$, and by a lemma of Rosenthal \cite{Ro} we may also assume that $\int_{\bigcup_{k\ne n}A_k}\|f_n\|\,d\nu\le\delta/2$ for all $n$. Then
@@ -152,7 +152,7 @@ Let $E$ be a reflexive Banach space and $Z_0$ a closed subspace of $L^1(\nu;E)$ 
 \]
 \end{remark}
 
-\emph{Related results.} For equal weights $a_j=m^{-1/2}$ and functionals $x_1,\dots,x_m$ of norm $1$ with biorthogonal elements of norm $1$ in $X$, W.~B.~Johnson \cite{MO} gives a bound by the type~$2$ constant of $X$ itself, the space in which the solution is sought. Theorem~\ref{t:main} has the hypothesis on the dual side. Schechtman, Tomczak-Jaegermann and Vershynin \cite[Theorem~7]{STV} consider operators from $\ell^2_m$ into a space of type~$p$ with a lower estimate for the Gaussian mean of the norm (for equal weights), as in Lemma~\ref{l:gauss} below, and find a lower estimate by the norm of weak $\ell_p$ on a set of coordinates of proportional size. Lemma~\ref{l:gauss} is \cite[Lemma~2.1]{MM} with another constant. The tools, Gaussian averages, a minimax argument for quadratic forms and Bang's choice of signs, are standard; bounds for $2$-summing norms by Gaussian averages in spaces of type~$2$ are classical. As far as we know, Theorems~\ref{t:main}, \ref{t:ell} and \ref{t:infl} are new; only a short search was made.
+\emph{Related results.} For equal weights $a_j=m^{-1/2}$ and functionals $x_1,\dots,x_m$ of norm $1$ with biorthogonal elements of norm $1$ in $X$, W.~B.~Johnson \cite{MO} gives a bound by the type~$2$ constant of $X$ itself, the space in which the solution is sought. Theorem~\ref{t:main} has the hypothesis on the dual side. Under this hypothesis known theorems solve the problem for a set of indices of proportional size. Let $\K=\R$ and $J=\{1,\dots,m\}$. By Lemma~\ref{l:gauss} below, for equal weights, the operator $T\colon\ell^2_m\to Z$, $Te_j=6c^{-2}x_j$, satisfies $\E\|\sum_jg_jTe_j\|\ge m^{1/2}$. So there is a set $\sigma\subset J$ of at least $c_1m$ indices with $\|\sum_{j\in\sigma}y_jx_j\|\ge c_1|y|$ for all $y\in\R^\sigma$, where $c_1>0$ depends only on $c$ and $\tau(Z)$. This follows from a remark of Schechtman, Tomczak-Jaegermann and Vershynin on spaces whose dual has cotype~$2$ \cite[remark after Theorem~7]{STV}, because the dual of a space of type~$2$ has cotype~$2$, and also from a theorem of Rudelson and Vershynin on operators into spaces of type~$2$ \cite[Theorem~1.5]{RV}. (For spaces of type~$p$ there is a lower estimate by the norm of weak $\ell_p$ \cite[Theorem~7]{STV}.) Hence for $|a|\le1$ there is even $F\in X$ with $x_j(F)=a_j$ for all $j\in\sigma$ and $\|F\|\le2/c_1$. Lemma~\ref{l:gauss} is \cite[Lemma~2.1]{MM} with another constant. The tools, Gaussian averages, a minimax argument for quadratic forms and Bang's choice of signs, are standard. The last statement of Proposition~\ref{p:form}, which together with Lemma~\ref{l:gauss} gives Theorem~\ref{t:ell}(a), is a combination of known facts. Let $u\colon\ell^2_m\to Z$ be linear. By the definition of the $2$-summing norm, $\pi_2(u^*)^2$ is the supremum of $\sum_j\beta(ue_j,ue_j)$ over all positive forms $\beta$ of finite rank on $Z$ with $\beta(w,w)\le\|w\|^2$, and $\E\|\sum_jg_jue_j\|\le\tau(Z)\,\pi_2(u^*)$; see \cite[Theorem~12.2(i)]{TJ}, where second moments are used. One takes $ue_j=q_j^{1/2}x_j$ and applies the minimax theorem. We give a complete proof, because we also need the second condition in \eqref{eq:form}. As far as we know, Theorems~\ref{t:main} and~\ref{t:infl} and the use of Theorem~\ref{t:ell}(a) for the coefficient problem are new; only a short search was made.
 
 \subsection{The idea of the proof}\label{ssec:idea}
 Let $\K=\R$ and let $J$ be finite. By \eqref{eq:D} the norm of $\sum_j\pm b_jx_j$ is at least $c|b|$ for the best choice of signs. A known argument shows that this remains true, with $c^2/6$ in place of $c$, for the mean of the norm of $\sum_jb_jg_jx_j$. On the other hand, type~$2$ bounds the mean of the norm of a Gaussian vector $\sum_lg_lu_l$ by $\tau(Z)(\sum_l\|u_l\|^2)^{1/2}$. By duality the two estimates give one quadratic form $\beta(u,u)\le\|u\|^2$ on $Z$ with $\beta(x_j,x_j)\ge\kappa$ for all $j$. Now one chooses signs $s_j$ for which $\beta(w,w)$, $w=\sum_js_jr_jx_j$, is as large as possible, with $r_j=a_j/\beta(x_j,x_j)$. This is Bang's argument; it shows that $|\beta(x_i,w)|\ge a_i$ for all $i$. The functional $\beta(\,\cdot\,,w)$ on $Z$ is the solution. The estimate of its norm is linear in $\tau(Z)$, because we can choose $\beta$ such that in addition $\beta(\sum_jy_jx_j,\sum_jy_jx_j)\le\tau(Z)^{-2}|y|^2$. For infinite $J$ the functional $\beta(\,\cdot\,,w)$ does not come from $X$ in general. We cut $J$ into blocks and replace the part of $w$ in each block by an element of $X$ with the right values on a long initial part of the system. The errors far away change the maximization only a little.
@@ -186,7 +186,7 @@ The first term on the right is at most $p$ by \eqref{eq:B}. In the second one $(
 \[
 \sup_f(A+|t|)+\sup_f(A-|t|)\le\sup_f(A+t)+\sup_f(A-t),
 \]
-because $|t(f)|-|t(f')|\le|t(f)-t(f')|$, and the right side is symmetric in the two points. If we use this for one index after another, we see that we may omit the moduli in the second term. (This is the contraction principle \cite[Theorem~4.12]{LT}.) Then we may omit the factors $\eta_j$, by Jensen's inequality for the signs with $\eta_j=0$. So the second term is at most $M$.
+because $|t(f)|-|t(f')|\le|t(f)-t(f')|$, and the right side is symmetric in the two points. If we use this for one index after another, we see that we may omit the moduli in the second term. (This is the main step in the proof of the contraction principle \cite[Theorem~4.12]{LT}.) Then we may omit the factors $\eta_j$, by Jensen's inequality for the signs with $\eta_j=0$. So the second term is at most $M$.
 
 Let $S=\sum_j\xi_jb_j^2$. Then $\E S=p$ and $\E S^2\le p^2+p\sum_jb_j^4\le p^2+p\,\bar b^2$. By H\"older's inequality $\E S\le(\E S^{1/2})^{2/3}(\E S^2)^{1/3}$, so $\E S^{1/2}\ge p\,(p+\bar b^2)^{-1/2}$. Altogether
 \[
@@ -312,7 +312,7 @@ So $F_s$ solves the first $n=m_{k_0}$ inequalities, and by \eqref{eq:fsigma} and
 \emph{The limit.} Let $F^{(k_0)}=\sum_{k\le k_0}f_{\sigma(k_0,k)}$, $\sigma(k_0,k)\in\{-1,1\}^{I_k}$, be the element that we have found for $k_0=1,2,\dots$ For fixed $k$ there are only finitely many possible values of $\sigma(k_0,k)$. So there is a sequence of numbers $k_0\to\infty$ along which $\sigma(k_0,k)$ is finally constant for every $k$, say equal to $\sigma(k)$. By \eqref{eq:fsigma} and \eqref{eq:sumblocks} the norms $\|f_\sigma\|$, $\sigma\in\{-1,1\}^{I_k}$, are bounded by the terms of a convergent series. So $F=\sum_kf_{\sigma(k)}$ converges in $X$, and $F^{(k_0)}\to F$ in the norm of $X$ along this sequence. Therefore $\|F\|\le L$ and $|z_i+x_i(F)|\ge a_i$ for all $i\in\N$.
 \end{proof}
 
-For $z_j=0$ and $\rho=1$ the proposition, with the bound $12/\kappa$, is also a consequence of the criterion \cite[Proposition~5.2]{CPU}, applied to the convex function $u\mapsto\beta(u,u)$ on $Z$. The idea to use sums whose tails are uniformly small in norm for the passage to infinite systems is in Ball's proof of the plank theorem for infinitely many planks \cite[Section~3]{Ball}.
+For $z_j=0$ and $\rho=1$ the proposition, with the bound $12/\kappa$, is also a consequence of the criterion \cite[Proposition~5.2]{CPU}, applied to the convex function $u\mapsto\beta(u,u)$ on $Z$. The idea to use sums whose tails are uniformly small in norm for the passage to infinite systems is in Ball's proof of the plank theorem for infinitely many planks \cite[Section~3]{Ball}. For $X=C(T)$ Nazarov \cite[Part~3]{Na} overcomes the same difficulty in another way, by a weighted sum of functionals.
 
 \section{Proof of Theorem \ref{t:main} and Corollary \ref{c:equiv}}\label{sec:proof}
 
@@ -389,39 +389,63 @@ In the situation of Theorem~\ref{t:ell} let $\beta$ be the form in Section~\ref{
 We prove the statement before Theorem~\ref{t:infl}. Let $d(K)=c>0$, $a_j>0$ and $|a|=1$. For independent random signs $s_j$ we have $\E\,h_K((s_jb_j)_j)\ge\frac{c^2}6|b|$ for all $b\ge0$; this is contained in the proof of Lemma~\ref{l:gauss}, where both lower bounds were derived for random signs first. Let $\Lambda=6c^{-2}$. The set of all maps $f\colon\{-1,1\}^m\to\Lambda K$ is convex and compact, and for $b\ge0$ with $\sum_ja_jb_j=1$ the maximum of $\sum_jb_j\,\E\,s_jf(s)_j$ over these maps is $\Lambda\,\E\,h_K((s_jb_j)_j)\ge|b|\ge1$. By the minimax theorem there is one map $f$ with $\sum_jb_j\,\E\,s_jf(s)_j\ge1$ for all these $b$. For $b=e_j/a_j$ this is $\E\,s_jf(s)_j\ge a_j$.
 \end{remark}
 
-\section{Maps with bounded influences}\label{sec:infl}
+\section{Two results for all bodies}\label{sec:infl}
 
+\subsection{Maps with bounded influences}
 \begin{proof}[Proof of Theorem~\ref{t:infl}]
 If we divide the $i$th coordinate by $a_i$, then $K$ is replaced by another convex set, and we may assume that $a_i=1$ for all $i$. Let $I_{ij}=\frac12\max_s|F(s)_i-F(s^j)_i|$. For $t\in[-1,1]^m$ let $V(t)=\E F(S)$, where $S_1,\dots,S_m$ are independent random signs with $\E S_j=t_j$. Then $V(t)\in\lambda K$, because $K$ is convex. The map $V$ is affine in each variable, and $V_i(t)=t_i+H_i(t)$, where $H_i(t)=\E h_i(S)$ does not depend on $t_i$. The derivative $D_{ij}=\partial V_i/\partial t_j$ is the mean of $\frac12(F(S)_i|_{S_j=1}-F(S)_i|_{S_j=-1})$. So
 \begin{equation}\label{eq:Dij}
 D_{ii}=1,\qquad|D_{ij}(t)|\le I_{ij}\qquad(t\in[-1,1]^m).
 \end{equation}
 
-(a) \emph{An order of the indices.} We build a list of the indices from its end to its beginning. Suppose that the last places are occupied by the elements of a set $A$, and that numbers $x_i$ are defined for $i\in A$. For $l\notin A$ let $\Lambda_l(A)=1+\sum_{i\in A}I_{li}x_i$. The next index, which is placed before all elements of $A$, is an $l$ with the smallest value of $\Lambda_l(A)$, and we put $x_l=\Lambda_l(A)$. If $l'$ is another index outside of $A$, then
-\[
-\Lambda_{l'}(A\cup\{l\})=\Lambda_{l'}(A)+I_{l'l}\Lambda_l(A)\le\Lambda_{l'}(A)(1+I_{l'l}) .
-\]
-By induction $x_l\le\prod_{i\ne l}(1+I_{li})\le e^r$ for all $l$. So we have
-\begin{equation}\label{eq:order}
-x_l=1+\sum_{i\text{ after }l}I_{li}x_i,\qquad1\le x_l\le e^r .
+We show: \emph{if there are numbers $p_i>0$ and $R>0$ with
+\begin{equation}\label{eq:weights}
+\sum_ip_i|D_{ij}(t)|\le R\,p_j\qquad(1\le j\le m,\ t\in[-1,1]^m),
 \end{equation}
-
-\emph{The choice of $t$.} Let $t=0$ at first. We go through the list from its beginning to its end. When it is the turn of $l$, we replace $t_l=0$ by $\pm e^{-r}x_l$, with the sign of the number $H_l(t)$ at this moment (with any sign if it is $0$). Then $|V_l(t)|=|t_l+H_l(t)|\ge e^{-r}x_l$ at this moment. The later steps do not change $t_l$, and by \eqref{eq:Dij} they change $H_l(t)$ by at most $\sum_{i\text{ after }l}I_{li}e^{-r}x_i$. So by \eqref{eq:order} at the end $|V_l(t)|\ge e^{-r}$ for all $l$, and $v=V(t)$ has the required property.
-
-(b) By hypothesis $\sum_i|D_{ij}(t)|\le\Gamma/2$ for all $j$ and $t$. Let $0<\eps<2/\Gamma$ and $\Gamma/2<\alpha<1/\eps$. The function
+then for some $t\in[-1,1]^m$ we have $|V_i(t)|\ge1/R$ for all $i$.} Let $0<\eps<1/R$ and $R<\alpha<1/\eps$. The function
 \[
 u(x)=\frac{x^2}{2\eps}\ \text{ for }|x|\le\eps,\qquad u(x)=|x|-\frac\eps2\ \text{ for }|x|\ge\eps,
 \]
 is convex and continuously differentiable, and $|u'|\le1$. Let $t$ be a maximum point of
 \[
-\Theta(t)=\sum_iu(V_i(t))-\frac\alpha2\sum_jt_j^2
+\Theta(t)=\sum_ip_i\,u(V_i(t))-\frac\alpha2\sum_jp_jt_j^2
 \]
 on $[-1,1]^m$. Suppose that $|V_j(t)|<\eps$ for some $j$. If $|t_j|=1$, then $t_j\,\partial\Theta/\partial t_j\ge0$ at the maximum point, that is,
 \[
-\alpha\le t_j\sum_iu'(V_i(t))D_{ij}(t)\le\sum_i|D_{ij}(t)|\le\frac\Gamma2,
+\alpha p_j\le t_j\sum_ip_i\,u'(V_i(t))D_{ij}(t)\le\sum_ip_i|D_{ij}(t)|\le R\,p_j,
 \]
-a contradiction. If $|t_j|<1$, we consider $\Theta$ as a function of $t_j$ alone. The $V_i$ are affine functions of $t_j$; so $u(V_i)$ is convex, and near the maximum point $u(V_j)=V_j^2/(2\eps)$ has the second derivative $1/\eps>\alpha$. So $\Theta$ is strictly convex near an interior maximum point, a contradiction. Hence $|V_i(t)|\ge\eps$ for all $i$. We let $\eps$ tend to $2/\Gamma$ and use that the cube is compact and $V$ is continuous.
+a contradiction. If $|t_j|<1$, we consider $\Theta$ as a function of $t_j$ alone. The $V_i$ are affine functions of $t_j$; so $u(V_i)$ is convex, and near the maximum point $p_j\,u(V_j)=p_jV_j^2/(2\eps)$ has the second derivative $p_j/\eps>\alpha p_j$. So $\Theta$ is strictly convex near an interior maximum point, a contradiction. Hence $|V_i(t)|\ge\eps$ for all $i$. We let $\eps$ tend to $1/R$ and use that the cube is compact and $V$ is continuous.
+
+(a) Let $R>1+r$. The sums of the rows of the matrix $I=(I_{ij})$ are at most $1+r$. So the entries of $I^k$ are at most $(1+r)^k$, and the series $p_j=\sum_{k\ge0}R^{-k}\sum_i(I^k)_{ij}$ converge. We have $p_j\ge1$ and $\sum_ip_iI_{ij}=R(p_j-1)\le Rp_j$. By \eqref{eq:Dij} this gives \eqref{eq:weights}, and we find $v=V(t)$ with $|v_i|\ge1/R$ for all $i$. We let $R$ tend to $1+r$ and use the compactness of the cube again.
+
+(b) By hypothesis $\sum_i|D_{ij}(t)|\le\Gamma/2$ for all $j$ and $t$. This is \eqref{eq:weights} with $p_i=1$ and $R=\Gamma/2$.
 \end{proof}
+
+\subsection{Balancing separating functionals}\label{ssec:balance}
+Let $K\subset B^m$ be compact, convex and symmetric, and suppose that no $v\in\Lambda K$ has $|v_j|\ge a_j$ for all $j$. Then separation gives one functional for every vector of signs, see below. The following elementary statement says that these functionals can be balanced.
+
+\begin{proposition}\label{p:balance}
+Let $\lambda_j(\sigma)>0$ for $\sigma\in\{-1,1\}^m$ and $1\le j\le m$. There are numbers $t(\sigma)\in[0,1]$, with $t(\sigma)=1$ for at least one $\sigma$, such that for every $j$
+\[
+\max_{\sigma:\,\sigma_j=1}t(\sigma)\lambda_j(\sigma)=\max_{\sigma:\,\sigma_j=-1}t(\sigma)\lambda_j(\sigma)=:g_j>0 .
+\]
+\end{proposition}
+
+Let $w^\sigma=(\sigma_j\lambda_j(\sigma))_j$; this is one vector in every open orthant. The proposition says that the vectors $t(\sigma)w^\sigma$ lie in the box $\prod_j[-g_j,g_j]$, and that each of the $2m$ facets of the box contains at least one of them.
+
+\begin{proof}
+Let $p\ge1$. The convex hull of the vectors $(\sigma_j\lambda_j(\sigma)^p)_j$ contains $0$. Otherwise some $\xi\in\R^m$ would satisfy $\sum_j\xi_j\sigma_j\lambda_j(\sigma)^p>0$ for all $\sigma$; but this is false if $\sigma_j\xi_j\le0$ for all $j$. So there are $T_p(\sigma)\ge0$ with $\max_\sigma T_p(\sigma)=1$ and $\sum_\sigma T_p(\sigma)\sigma_j\lambda_j(\sigma)^p=0$ for all $j$. With $t_p(\sigma)=T_p(\sigma)^{1/p}$ this is
+\[
+\sum_{\sigma:\,\sigma_j=1}\bigl(t_p(\sigma)\lambda_j(\sigma)\bigr)^p=\sum_{\sigma:\,\sigma_j=-1}\bigl(t_p(\sigma)\lambda_j(\sigma)\bigr)^p\qquad(1\le j\le m).
+\]
+Each of the two sums is at least the $p$th power of its largest base and at most $2^{m-1}$ times this power. Hence the two largest bases differ at most by the factor $2^{(m-1)/p}$. We let $p$ tend to infinity along a sequence for which all $t_p(\sigma)$ converge, and call the limits $t(\sigma)$. Then the two maxima are equal. Since $\max_\sigma t_p(\sigma)=1$ for all $p$, we have $t(\sigma)=1$ for some $\sigma$, and so $g_j>0$.
+\end{proof}
+
+For the coefficient problem this means the following. Let $K$ be as above, $a_j>0$, $|a|=1$, and suppose that no $v\in\Lambda K$ has $|v_j|\ge a_j$ for all $j$. For every $\sigma$ the sets $\Lambda K$ and $\{v:\sigma_jv_j\ge a_j\text{ for all }j\}$ are disjoint. So there are $\lambda_j(\sigma)\ge0$ with $\sum_ja_j\lambda_j(\sigma)=1$ and $h_K(w^\sigma)<1/\Lambda$, and after a small change all $\lambda_j(\sigma)$ are positive. With $t$ and $g$ from the proposition we still have $h_K(t(\sigma)w^\sigma)<1/\Lambda$. Moreover $\sum_ja_jg_j\ge1$, because $t(\sigma)=1$ for some $\sigma$; hence $|g|\ge1$. If for every $s\in\{-1,1\}^m$ the vector $(s_jg_j)_j$ were a combination of the vectors $t(\sigma)w^\sigma$ with nonnegative coefficients whose sum is at most $C$, then we would get
+\[
+d(K)\le d(K)\,|g|\le\max_{v\in K}\sum_jg_j|v_j|=\max_sh_K\bigl((s_jg_j)_j\bigr)\le\frac C\Lambda,\qquad\text{that is,}\quad\Lambda\le\frac C{d(K)} .
+\]
+So question (1) of Section~\ref{sec:open} would have a positive answer if this were always possible with a number $C$ that depends only on $d(K)$. (It is not always possible with an absolute constant $C$, because $L(K)\,d(K)$ is not bounded, not even for ellipsoids \cite[Part~2]{Na}.) The proposition gives much less: for every $s$ and every \emph{single} $j$ one of the vectors $t(\sigma)w^\sigma$ has the $j$th coordinate $s_jg_j$, and the moduli of its other coordinates are at most $g_i$.
 
 \section{Open questions}\label{sec:open}
 
@@ -429,7 +453,7 @@ a contradiction. If $|t_j|<1$, we consider $\Theta$ as a function of $t_j$ alone
 
 (2) Let $1<p<2$. Is there a bound for the coefficient problem that depends only on $c$ and on the type~$p$ constant of $Z$? A space of type $p>1$ is $K$-convex by a theorem of Pisier \cite{Pi}, and for $K$-convex spaces and $m$ functionals the bound $C\,c^{-4}\kappa\,(\ln(em))^{1/2}$ is known, where $\kappa$ is the constant of $K$-convexity \cite[Corollary~4]{MM}. We do not know whether the logarithm is necessary.
 
-(3) Are the hypotheses on the influences in Theorem~\ref{t:infl} necessary? That is, is there an absolute constant $w>0$ such that for all $m$ and all maps $F\colon\{-1,1\}^m\to\R^m$ with $F(s)_j=s_j+h_j(s)$, where $h_j(s)$ does not depend on $s_j$, the convex hull of the values of $F$ contains a vector $v$ with $|v_j|\ge w$ for all $j$?
+(3) Can the hypotheses on the influences in Theorem~\ref{t:infl} be omitted? That is, is there an absolute constant $w>0$ such that for all $m$ and all maps $F\colon\{-1,1\}^m\to\R^m$ with $F(s)_j=s_j+h_j(s)$, where $h_j(s)$ does not depend on $s_j$, the convex hull of the values of $F$ contains a vector $v$ with $|v_j|\ge w$ for all $j$?
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -450,6 +474,9 @@ Curated by Paata Ivanisvili, \emph{The duality conjecture for the coefficient pr
 
 \bibitem{MM}
 Curated by Paata Ivanisvili, \emph{Martingale methods for the coefficient problem in Banach spaces}, companion preprint, version~1.1, 2026.
+
+\bibitem{HI}
+Curated by Paata Ivanisvili, \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, companion preprint, version~2.1, 2026.
 
 \bibitem{dLKK}
 K.~de~Leeuw, Y.~Katznelson, J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{285} (1977), no.~16, A1001--A1003.
@@ -478,11 +505,23 @@ G.~Pisier, \emph{Holomorphic semi-groups and the geometry of Banach spaces}, Ann
 \bibitem{Ro}
 H.~P.~Rosenthal, \emph{On relatively disjoint families of measures, with some applications to Banach space theory}, Studia Math. \textbf{37} (1970), 13--36.
 
+\bibitem{RV}
+M.~Rudelson, R.~Vershynin, \emph{Combinatorics of random processes and sections of convex bodies}, Ann. of Math. (2) \textbf{164} (2006), no.~2, 603--648.
+
+\bibitem{Ru}
+S.~M.~Rump, \emph{Almost sharp bounds for the componentwise distance to the nearest singular matrix}, Linear and Multilinear Algebra \textbf{42} (1997), no.~2, 93--107.
+
 \bibitem{STV}
 G.~Schechtman, N.~Tomczak-Jaegermann, R.~Vershynin, \emph{Maximal $\ell_p^n$-structures in spaces with extremal parameters}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{1807}, Springer, Berlin, 2003, 223--240.
 
 \bibitem{Sz}
 S.~J.~Szarek, \emph{On the best constants in the Khinchin inequality}, Studia Math. \textbf{58} (1976), 197--208.
+
+\bibitem{TJ}
+N.~Tomczak-Jaegermann, \emph{Banach--Mazur distances and finite-dimensional operator ideals}, Pitman Monographs and Surveys in Pure and Applied Mathematics \textbf{38}, Longman Scientific \& Technical, Harlow, 1989.
+
+\bibitem{Zh}
+T.~Zhang, \emph{Plank theorems, Gaussian probabilistic estimates and Rump's 100 Euro conjecture}, preprint, arXiv:2603.07423, 2026.
 
 \end{thebibliography}
 

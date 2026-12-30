@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+== tests.py (run of 30 December 2026, 11:47 PT, 5 minutes)
+Lemma 2.1 (random signs): smallest M/(d^2|b|) = 1.060; claimed >= 0.2089
+Theorem 6: min |v_i| e^r = 1.0000 (>= 1), min |v_i|/eps at the maximum of Theta = 1.0103 (>= 1), largest Gamma 14.0
+Prop. 5, N=1: 2 sum(1-k/(N+1))^2 = 0.5000 >= N/2 = 0.5
+Prop. 5, N=2: 2 sum(1-k/(N+1))^2 = 1.1111 >= N/2 = 1.0
+Prop. 5, N=5: 2 sum(1-k/(N+1))^2 = 3.0556 >= N/2 = 2.5
+Prop. 5, N=50: 2 sum(1-k/(N+1))^2 = 33.0065 >= N/2 = 25.0
+
+== apply_corrections.py: c1 = issues 1-10, c2 = with the optional items; three runs of pdflatex each
+c1: errors 0; undefined/overfull: 0; Output written on main.pdf (11 pages, 408445 bytes).
+c2: errors 0; undefined/overfull: 0; Output written on main.pdf (11 pages, 409158 bytes).

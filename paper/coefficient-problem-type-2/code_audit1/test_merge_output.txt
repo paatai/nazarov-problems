@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Theorem 6(a): min |V_i|/eps at the maximum point = 1.0102 (>= 1), min (R p_j - sum_i p_i I_ij)/p_j = 0.020 (>= 0), largest r = 10.7
+Proposition 7.1: 400 systems, m <= 7: smallest max t = 1.000000000000 (= 1), largest relative difference of the two maxima 3.3e-16
