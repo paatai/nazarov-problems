@@ -1,0 +1,75 @@
+Curated by Paata Ivanisvili
+Output of the programs of paper auditor 1 (floating point, no error bounds; evidence only, no proof depends on it).
+
+== identity_uniform.py
+3 E Lambda=0.11389  I_d=0.11387  sum I_n=0.11387
+4 E Lambda=0.33433  I_d=0.22031  sum I_n=0.33418
+5 E Lambda=0.64360  I_d=0.31079  sum I_n=0.64497
+
+== identity_zonal_d3.py
+volume L 1715.0498667609797  check int f h_PL /3 = 1715.04986676098
+Z est 10288.533204336778  6|L|= 10290.299200565878
+Delta=0.04625  I=0.15710  rhs=0.04274  diff=0.00350 +- 0.00341
+
+== identity_d4.py
+Z estimate 1262900.92, 4!|L| = 1264567.65
+Delta=0.02966  I(N)=0.23165  E I(N_X4)=0.11580  E Lambda=0.31842
+Delta - right side = 0.00062 +- 0.00164
+
+== second_variation.py
+3 2 S(K)-S(B): num 3.497447e-10 formula 0.000000e+00 | S(PiK)-S(B): num 1.967251e-10 formula 0.000000e+00
+3 4 S(K)-S(B): num 4.762223e-04 formula 4.760000e-04 | S(PiK)-S(B): num 2.678443e-04 formula 2.677500e-04
+3 6 S(K)-S(B): num 2.813185e-03 formula 2.808000e-03 | S(PiK)-S(B): num 1.098325e-03 formula 1.096875e-03
+4 2 S(K)-S(B): num 6.401303e-10 formula 0.000000e+00 | S(PiK)-S(B): num 2.304308e-10 formula 0.000000e+00
+4 4 S(K)-S(B): num 6.405210e-04 formula 6.400000e-04 | S(PiK)-S(B): num 2.307092e-04 formula 2.304000e-04
+4 6 S(K)-S(B): num 3.533398e-03 formula 3.520000e-03 | S(PiK)-S(B): num 6.515550e-04 formula 6.465306e-04
+5 2 S(K)-S(B): num 1.045874e-09 formula 0.000000e+00 | S(PiK)-S(B): num 2.614380e-10 formula 0.000000e+00
+5 4 S(K)-S(B): num 8.293319e-04 formula 8.280000e-04 | S(PiK)-S(B): num 2.077981e-04 formula 2.070000e-04
+5 6 S(K)-S(B): num 4.355490e-03 formula 4.312000e-03 | S(PiK)-S(B): num 4.333837e-04 formula 4.210937e-04
+7 2 S(K)-S(B): num 2.228300e-09 formula 0.000000e+00 | S(PiK)-S(B): num 3.132842e-10 formula 0.000000e+00
+7 4 S(K)-S(B): num 1.283016e-03 formula 1.276000e-03 | S(PiK)-S(B): num 1.823006e-04 formula 1.794375e-04
+7 6 S(K)-S(B): num 6.485374e-03 formula 6.136000e-03 | S(PiK)-S(B): num 2.576597e-04 formula 2.157188e-04
+Prop 10.1(c), d=3
+2 R num 1.301625e-12  formula 0.000000e+00
+4 R num 7.868955e-07  formula 7.868924e-07
+6 R num 1.181858e-06  formula 1.181854e-06
+8 R num 1.383549e-06  formula 1.383545e-06
+
+== bumps.py
+quadrature: min t = 6.216e-04; by number of points n: {3: 0.0006216, 4: 0.1406, 5: 0.2835, 6: 0.4308}
+Monte Carlo: min t = -0.0022 (standard error 0.0035); the quadrature gives 0.001152 for this case, n = 3
+
+== general_bodies_of_revolution.py
+3 samples 400 violations 0 max ratio 0.8458
+4 samples 400 violations 0 max ratio 0.7691
+5 samples 400 violations 0 max ratio 0.7617
+6 samples 400 violations 0 max ratio 0.7713
+
+== check_false_inequality.py
+expected by the remark: S(K)-S(Pi K) = -2(m-q) log(1/eps) + O(1), so the slope per unit of log(1/eps) is 2(q-m)
+eps 1e-03  q 0.21359  m 0.22082  S(K) -0.13656  S(PiK) -0.30884  S(K)-S(PiK) +0.17229  slope    -     2(q-m) -0.01445
+eps 1e-04  q 0.21349  m 0.22076  S(K) 0.84504  S(PiK) 0.70595  S(K)-S(PiK) +0.13908  slope -0.01442  2(q-m) -0.01454
+eps 1e-05  q 0.21348  m 0.22075  S(K) 1.82793  S(PiK) 1.72231  S(K)-S(PiK) +0.10562  slope -0.01453  2(q-m) -0.01455
+eps 1e-06  q 0.21347  m 0.22075  S(K) 2.81099  S(PiK) 2.73886  S(K)-S(PiK) +0.07213  slope -0.01454  2(q-m) -0.01455
+eps 1e-07  q 0.21347  m 0.22075  S(K) 3.79407  S(PiK) 3.75544  S(K)-S(PiK) +0.03864  slope -0.01455  2(q-m) -0.01455
+eps 1e-08  q 0.21347  m 0.22075  S(K) 4.77716  S(PiK) 4.77202  S(K)-S(PiK) +0.00514  slope -0.01455  2(q-m) -0.01455
+eps 1e-09  q 0.21347  m 0.22075  S(K) 5.76025  S(PiK) 5.78860  S(K)-S(PiK) -0.02835  slope -0.01455  2(q-m) -0.01455
+eps 1e-10  q 0.21347  m 0.22075  S(K) 6.74334  S(PiK) 6.80519  S(K)-S(PiK) -0.06185  slope -0.01455  2(q-m) -0.01455
+eps 1e-11  q 0.21347  m 0.22075  S(K) 7.72643  S(PiK) 7.82177  S(K)-S(PiK) -0.09534  slope -0.01455  2(q-m) -0.01455
+
+== check_disagreements.py
+square caps: limit of I(N) = 0.000000;  round caps: 0.144730, log(pi)-1 = 0.144730
+  marginal of a_1/eps against the semicircle law: max deviation 0.0120; correlation of squares 0.0033; share outside the unit disc 0.095
+smallest 3x3 minor of the four vectors: 0.328 (general position)
+ratio h_{Pi^2K}/(8|K|h_K): max-1 = 4.4e-16, share of directions with ratio 1: 0.233, min 0.9116
+
+== gap_near_cube_d3.py (10 minutes, 8 threads)
+square caps eps=0.2          A=0.15086 Delta=0.49083 +-0.00316  E Lambda=0.07465  I=0.56548  Delta/A=3.253  I/(A log 1/A)=1.982
+square caps eps=0.1          A=0.07600 Delta=0.37425 +-0.00343  E Lambda=0.04571  I=0.41995  Delta/A=4.924  I/(A log 1/A)=2.144
+square caps eps=0.05         A=0.03820 Delta=0.24091 +-0.00320  E Lambda=0.02610  I=0.26700  Delta/A=6.306  I/(A log 1/A)=2.141
+square caps eps=0.02         A=0.01530 Delta=0.13290 +-0.00271  E Lambda=0.01083  I=0.14374  Delta/A=8.688  I/(A log 1/A)=2.248
+square caps eps=0.01         A=0.00768 Delta=0.05765 +-0.00232  E Lambda=0.00603  I=0.06368  Delta/A=7.511  I/(A log 1/A)=1.704
+flat caps eps=0.2 eta=0.004  A=0.06671 Delta=0.27685 +-0.00311  E Lambda=0.00856  I=0.28542  Delta/A=4.150  I/(A log 1/A)=1.580
+flat caps eps=0.1 eta=0.001  A=0.03358 Delta=0.18222 +-0.00288  E Lambda=0.00287  I=0.18510  Delta/A=5.426  I/(A log 1/A)=1.624
+flat caps eps=0.05 eta=0.00025 A=0.01665 Delta=0.09316 +-0.00246  E Lambda=0.00095  I=0.09411  Delta/A=5.594  I/(A log 1/A)=1.380
+flat caps eps=0.02 eta=4e-05 A=0.00658 Delta=0.06691 +-0.00197  E Lambda=0.00013  I=0.06704  Delta/A=10.171  I/(A log 1/A)=2.028

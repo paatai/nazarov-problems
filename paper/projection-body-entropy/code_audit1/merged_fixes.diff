@@ -1,0 +1,241 @@
+Curated by Paata Ivanisvili
+--- a/main.tex
++++ b/main.tex
+@@ -56,7 +56,7 @@
+ \keywords{Projection body, fixed point, cube, prism, random simplex, differential entropy, mutual information, cone-volume measure, affine surface area}
+ 
+ \begin{abstract}
+-Let $\Pi K$ be the projection body of a convex body $K\subset\R^d$, $d\ge3$. The description of all solutions of the equation $\Pi^2K=cK$ is an open problem. Ellipsoids are solutions, and so are the cube and, in $\R^3$, all prisms over centrally symmetric planar bodies. We show that a solution whose surface area measure has a positive continuous density cannot be close to a cube, and that for $d=3$ it cannot be close to a prism; here ``close'' refers to the Banach--Mazur distance. The proof is based on an exact identity for a random simplex whose vertices lie on the sphere and are chosen with a weight proportional to their determinant: the entropy of a facet minus the entropy of a vertex is a sum of conditional mutual informations plus a geometric term. For a solution $K$ this difference changes its sign if $K$ is replaced by $\Pi K$. Near a cube the informations dominate, so the difference is positive for both bodies, which is a contradiction. Together with an unrefereed theorem of Abas, by which every solution is a linear image of a product or has an analytic boundary with positive curvature, our result implies that the strictly convex solutions in $\R^3$ form a compact set modulo linear maps. With a second preprint of Abas the solutions in $\R^d$ that are not linear images of products of segments, planar bodies and balls, if there are any, form a compact set modulo linear maps. We also show that every solution with a positive continuous density is an ellipsoid if the operator $\Pi$ does not increase an affine invariant of Paouris and Werner, the relative entropy of the cone measures of $K$ and its polar body, and decreases it unless $K$ is an ellipsoid. We compute the second variation of this invariant at the ball. For $d=3$ we give an equivalent form of the inequality for solutions, and necessary conditions for solutions. The inequality is open, and so is the question whether every solution with positive curvature is an ellipsoid.
++Let $\Pi K$ be the projection body of a convex body $K\subset\R^d$, $d\ge3$. The description of all solutions of the equation $\Pi^2K=cK$ is an open problem. Ellipsoids are solutions, and so are the cube and, in $\R^3$, all prisms over centrally symmetric planar bodies. We show that a solution whose surface area measure has a positive continuous density cannot be close to a cube, and that for $d=3$ it cannot be close to a prism; here ``close'' refers to the Banach--Mazur distance. The proof is based on an exact identity for a random simplex whose vertices lie on the sphere and are chosen with a weight proportional to their determinant: the entropy of a facet minus the entropy of a vertex is a sum of conditional mutual informations plus a geometric term. For a solution $K$ this difference changes its sign if $K$ is replaced by $\Pi K$. Near a cube the informations dominate, so the difference is positive for both bodies, which is a contradiction. Together with an unrefereed theorem of Abas, by which every solution is a linear image of a product or has an analytic boundary with positive curvature, our result implies that the strictly convex solutions in $\R^3$ form a compact set modulo linear maps. With a second preprint of Abas and, for $d\ge4$, a theorem on direct sums from our records, so do the solutions in $\R^d$, if any, that are not linear images of products of segments, planar bodies and balls. Let $S(K)$ be the relative entropy of the cone measures of $K$ and its polar $K^\circ$ minus $\log(|K||K^\circ|)$, essentially an invariant of Paouris and Werner. If $S(\Pi K)\le S(K)$ for all solutions with a positive continuous density, with equality only for ellipsoids, then all are ellipsoids. Both statements are open; for general $K$ the inequality is false. For $d=3$ we give an equivalent form and necessary conditions for solutions. We compute the second variation of $S$ at the ball.
+ \end{abstract}
+ 
+ \maketitle
+@@ -112,7 +112,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-For $d=3$ and discrete measures an identity of the type (a), without the last two terms, is \cite[(5.3)]{Iv1}. The next theorem says that $\Delta(N)$ is positive if $N$ is close to the surface area measure of a cube and if it is centred in a suitable sense. Some condition of this kind is necessary; see Remark~\ref{rem:centring}. Let $e_1,\dots,e_d$ be the standard basis of $\R^d$, and let $\rho(x)=\min_i\min\{|x-e_i|,|x+e_i|\}$ be the distance of $x\in\bS^{d-1}$ to the axes. Fix a number $r_*\in(0,\frac14)$, and let the \emph{cap} $Q_i$ be the set of all points
++For $d=3$ and discrete measures an identity of the type (a), without the last two terms, is \cite[(5.3)]{Iv1}. The next theorem says that $\Delta(N)$ is positive if $N$ is close to the surface area measure of a box with edges parallel to the axes and if it is centred in a suitable sense. Some condition of this kind is necessary; see Remark~\ref{rem:centring}. Let $e_1,\dots,e_d$ be the standard basis of $\R^d$, and let $\rho(x)=\min_i\min\{|x-e_i|,|x+e_i|\}$ be the distance of $x\in\bS^{d-1}$ to the axes. Fix a number $r_*\in(0,\frac14)$, and let the \emph{cap} $Q_i$ be the set of all points
+ \begin{equation}\label{eq:cap}
+ x=\pm\frac{e_i+\xi}{|e_i+\xi|},\qquad\xi\perp e_i,\quad|\xi_k|\le r_*\ \text{ for all }k\ne i;\qquad\text{we write }\xi=\xi(x).
+ \end{equation}
+@@ -128,7 +128,7 @@
+ The next result depends on two recent preprints of Abas, which are not refereed. We quote the statements that we use.
+ \begin{itemize}
+ \item[(Ab1)] \cite[Theorem~1]{Aba26a} \emph{Let $d\ge3$, and let $K\subset\R^d$ be a solution. Then $K$ is a linear image of a product of two solutions of lower dimension, or $h_K$ is real-analytic on $\bS^{d-1}$ and $\partial K$ is a real-analytic hypersurface with positive Gauss curvature.}
+-\item[(Ab2)] \cite[Corollary~2]{Aba26b} \emph{Let $d\ge3$. Every solution $K\subset\R^d$ that is sufficiently close to an ellipsoid in the Banach--Mazur distance is an ellipsoid.}
++\item[(Ab2)] \cite[Corollary~2 and the sentence after it]{Aba26b} \emph{Let $d\ge3$. Every solution $K\subset\R^d$ that is sufficiently close to an ellipsoid in the Banach--Mazur distance is an ellipsoid.}
+ \end{itemize}
+ In the second case of (Ab1) the body $K$ belongs to $\cK_+^d$. Two automated readers of this project have read the proof of (Ab1) and found no gap, but this does not replace a referee; the proof of (Ab2) was not checked by us. Let $\cL_d$ be the set of all linear images in $\R^d$ of products of segments $[-a,a]$, planar convex bodies $C=-C$, and balls of dimension at least $3$ with centre at the origin. All bodies in $\cL_d$ are solutions, and no other solution is known. The origin-symmetric convex bodies modulo linear maps form a compact space, and ``compact modulo linear maps'' refers to this space.
+ 
+@@ -136,11 +136,11 @@
+ \begin{enumerate}
+ \item[(a)] Assume \textup{(Ab1)}. Let $d\ge3$. Every solution in $\R^d$ that is sufficiently close to the cube $[-1,1]^d$ is a linear image of a product of segments and planar bodies. Every solution in $\R^3$ whose distance to some prism is less than $1+\eps_3$, with $\eps_3$ from Theorem~\ref{thm:main}, is a prism.
+ \item[(b)] Assume \textup{(Ab1)}. In $\R^3$ the set of all strictly convex solutions is compact modulo linear maps, and the supremum of $|\Pi K|/|K|^2$ over this set is less than $8$.
+-\item[(c)] Let $d\ge3$. Assume \textup{(Ab1)} and, if $d\ge4$, also \textup{(Ab2)}. The set of all solutions in $\R^d$ that do not belong to $\cL_d$ is compact modulo linear maps \textup{(}it may be empty\textup{)}.
++\item[(c)] Let $d\ge3$. Assume \textup{(Ab1)} and, if $d\ge4$, also \textup{(Ab2)} and the theorem \textup{(DS)} of Section~\ref{sec:compact}. The set of all solutions in $\R^d$ that do not belong to $\cL_d$ is compact modulo linear maps \textup{(}it may be empty\textup{)}.
+ \end{enumerate}
+ \end{corollary}
+ 
+-For $d\ge4$ the proof of (c) also uses a theorem on solutions close to direct sums from \cite{N108}; we state it in Section~\ref{sec:compact}. For $d=3$ and prisms, $|\Pi K|/|K|^2=8$. So, if (Ab1) is correct, the solutions in $\R^3$ that are neither ellipsoids nor prisms, if there are any, stay away from all ellipsoids and from all prisms, and one of them has the largest value of $|\Pi K|/|K|^2$ among them.
++The theorem (DS) on solutions close to direct sums is a result of this project, recorded in \cite{N108}. We list it as a hypothesis because its proof is not contained in a paper. For $d=3$ the proof of (c) uses \cite[Theorem~7]{Iv1} in place of (Ab2). For $d=3$ and prisms, $|\Pi K|/|K|^2=8$. So, if (Ab1) is correct, the solutions in $\R^3$ that are neither ellipsoids nor prisms, if there are any, stay away from all ellipsoids and from all prisms, and one of them has the largest value of $|\Pi K|/|K|^2$ among them.
+ 
+ The last result concerns the global question. For a convex body $K=-K\subset\R^d$ let
+ \begin{equation}\label{eq:conevolume}
+@@ -150,7 +150,7 @@
+ \begin{equation}\label{eq:S}
+ S(K)=\int\log\bigl(f_Kh_K^{\,d+1}\bigr)\,d\Vb_K-2\log|K| .
+ \end{equation}
+-Up to the normalisation this is an invariant of Paouris and Werner \cite{PW12}, a relative entropy of the cone measures of $K$ and of its polar body; see Section~\ref{ss:Sfunctional}. It is known that $S(AK)=S(K)$ for $A\in\GL(d)$, and that $S(K)\ge S(B)$ for the unit ball $B$, with equality only for ellipsoids.
++Up to the normalisation this is an invariant of Paouris and Werner \cite{PW12}. It is the relative entropy of the cone measures of $K$ and of its polar body $K^\circ$, minus $\log(|K|\,|K^\circ|)$; see \eqref{eq:SD}. It is known that $S(AK)=S(K)$ for $A\in\GL(d)$, and that $S(K)\ge S(B)$ for the unit ball $B$, with equality only for ellipsoids.
+ 
+ \begin{theorem}\label{thm:reduction}
+ Let $d\ge3$.
+@@ -166,10 +166,10 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-The proof of (a) is one line: $S(K)\ge S(\Pi K)\ge S(\Pi^2K)=S(cK)=S(K)$. By (c) the inequality $S(\Pi K)\le S(K)$ holds to second order at the ball, with a loss in all directions that are not tangent to the set of ellipsoids. \emph{We do not know whether it holds in general}, neither for all $K\in\cK_+^d$ nor for all solutions. For $d=3$ we give an equivalent form for solutions in terms of two random triangles, and some necessary conditions for solutions; see Section~\ref{sec:functional}.
++The proof of (a) is one line: $S(K)\ge S(\Pi K)\ge S(\Pi^2K)=S(cK)=S(K)$. By (c) the inequality $S(\Pi K)\le S(K)$ holds to second order at the ball, with a loss in all directions that are not tangent to the set of ellipsoids. For general $K\in\cK_+^d$ it is false, also close to the ball; see Remark~\ref{rem:false}. \emph{We do not know whether it holds for all solutions.} For $d=3$ we give an equivalent form for solutions in terms of two random triangles, and some necessary conditions for solutions; see Section~\ref{sec:functional}.
+ 
+ \subsection{\texorpdfstring{Idea of the proof of Theorem~\ref{thm:main}}{Idea of the proof of Theorem 1.1}}\label{ss:idea}
+-Let $K\in\cK_+^d$ be a solution, and take $N=S_K$. Cauchy's formula shows that the random vertex $X_1$ has the law $\Vb_K$ and that the random facet $a_1$ has the law $\Vb_{\Pi K}$. If we start with $\Pi K$ in place of $K$, then these two laws are exchanged, since $\Pi^2K=cK$. This is Theorem~\ref{thm:identity}(b): the number $\Delta$, which says how much more the facets are spread out than the vertices, changes its sign if $K$ is replaced by $\Pi K$. So it is enough to show that near a cube the facets are always more spread out than the vertices. By \eqref{eq:identity}, $\Delta(N)$ is a gain, the sum of the informations, minus the loss $\EE\log|\det(X_1,\dots,X_d)|-\EE\log|\det(a_1,\dots,a_d)|$. Both are small if $N$ is close to the axes, and we compare them with the mean distance $\cA$ of $N$ from the axes.
++Let $K\in\cK_+^d$ be a solution, and take $N=S_K$. Cauchy's formula shows that the random vertex $X_1$ has the law $\Vb_K$ and that the random facet $a_1$ has the law $\Vb_{\Pi K}$. If we start with $\Pi K$ in place of $K$, then these two laws are exchanged, since $\Pi^2K=cK$. This is Theorem~\ref{thm:identity}(b): the number $\Delta$, which says how much more the facets are spread out than the vertices, changes its sign if $K$ is replaced by $\Pi K$. So it is enough to show that near a cube the facets are always more spread out than the vertices. By \eqref{eq:identity}, $\Delta(N)$ is a gain, the sum of the informations, minus the loss $\EE\log|\det(X_1,\dots,X_d)|-\EE\log|\det(a_1,\dots,a_d)|$. The loss is small if $N$ is close to the axes. We compare the gain and the loss with the mean distance $\cA$ of $N$ from the axes.
+ 
+ \emph{The loss.} If all vertices of a simplex but one lie on different axes and the last vertex lies in a coordinate plane $\lspan(e_i,e_k)$, then its loss is zero. Therefore the total loss is $o(\cA)$, unless a fixed part of $\cA$ is caused by deviations that are not parallel to the coordinate planes. But if this happens, then the gain is much larger than $\cA$. The reason is that there is an event of probability at least $c\cA$ in which the line $X_1\vee X_2$ \emph{and} the facet $a_1$ are both in an unusual position, while each of the two has an unusual position only with probability $O(\cA)$. So the information is at least $c\cA\log(1/\cA)$.
+ 
+@@ -181,22 +181,22 @@
+ \centering
+ \begin{tikzpicture}[x=1.15cm,y=1.1cm]
+ \draw[gray,dashed] (-2.4,0)--(8.6,0) node[right,black]{$t=0$};
+-\draw[thick] (-1.14,-1.35)--(-0.88,1.75) node[above]{$b$};
+-\draw[thick] (1.63,-1.35)--(1.4,1.75) node[above]{$a$};
++\draw[thick] (-0.88,-1.35)--(-1.14,1.75) node[above]{$b$};
++\draw[thick] (1.4,-1.35)--(1.63,1.75) node[above]{$a$};
+ \draw[thick] (7.55,-1.35)--(7.72,1.75) node[above]{$\ell$};
+-\coordinate (X) at (-1.076,-0.55);
+-\coordinate (Xp) at (-0.985,0.55);
++\coordinate (X) at (-0.947,-0.55);
++\coordinate (Xp) at (-1.039,0.55);
+ \coordinate (R) at (7.63,0.12);
+ \draw (X)--(R);
+ \draw (Xp)--(R);
+ \fill (X) circle (2pt) node[left=2pt]{$X$};
+ \fill (Xp) circle (2pt) node[left=2pt]{$X'$};
+ \fill (R) circle (2pt) node[right=3pt]{$R$};
+-\fill (1.557,-0.348) circle (1.6pt);
+-\fill (1.498,0.426) circle (1.6pt);
++\fill (1.473,-0.361) circle (1.6pt);
++\fill (1.531,0.423) circle (1.6pt);
+ \draw[<->] (1.95,-0.33)--(1.95,0.40) node[midway,right,fill=white,inner sep=1.5pt,xshift=2pt]{shift};
+-\node[below] at (-1.15,-1.35) {\small to $Z$};
+-\node[below] at (1.64,-1.35) {\small to $Z$};
++\node[below] at (-0.88,-1.35) {\small to $Z$};
++\node[below] at (1.4,-1.35) {\small to $Z$};
+ \end{tikzpicture}
+ \caption{Two observers $X,X'$ on $b$ and a point $R$ of $\ell$ near $e_2$ (not to scale).}\label{fig:observers}
+ \end{figure}
+@@ -206,11 +206,11 @@
+ 
+ \emph{Petty's conjecture and Schneider's observation.} Petty conjectured that for $d\ge3$ the affine invariant $|\Pi K|\,|K|^{1-d}$ is minimal exactly for ellipsoids. Schneider \cite{Sch87}, \cite[pp.~570--571]{Sch14} proved that it does not increase if $K$ is replaced by $\Pi K$, and that it stays the same if and only if $\Pi^2K$ is homothetic to $K$. So every minimiser is a solution, up to a translation. Proofs of Petty's conjecture are given in preprints that are not refereed: for $d=3$ in \cite{CFLXX26}, for bodies of revolution in \cite{MS26}, and for $d\ge4$ in a preprint of September 2026 (DOI 10.83295/4kne-g5h3). These results determine the minimisers. They do not describe the other solutions, for example the cube.
+ 
+-\emph{Lutwak's problems.} Lutwak asked in \cite[Problem~12.7]{Lut93} which convex bodies are homothetic to their second projection body (we quote the problems of this survey from \cite{Iva17,Iva18}); see also \cite{Gar06}. Problem~12.9 there contains two conjectures on a related operator; the first one is that a convex body $K$ must be an ellipsoid if it is a dilate of the centroid body of the polar body of $\Pi K$. For results on them see \cite{Iva17}. Our results concern only the first problem.
++\emph{Lutwak's problems.} Lutwak asked in \cite[Problem~12.7]{Lut93} which convex bodies are homothetic to their second projection body (we quote the problems of this survey from \cite{Iva17,Iva18}); see also \cite[Problem~4.4]{Gar06}. Problem~12.9 of \cite{Lut93} contains two conjectures on a related operator; the first one is that a convex body $K$ must be an ellipsoid if it is a dilate of the centroid body of the polar body of $\Pi K$. For results on them see \cite{Iva17}. Our results concern only the first problem. Bourgain and Lindenstrauss had asked in 1988 for the fixed points of $\Pi$ modulo linear maps, and W.~Weil posed the question for the equation \eqref{eq:P2} in a problem list, too; see \cite[Section~1]{Iv1} for the references.
+ 
+-\emph{Solutions near ellipsoids.} Saroglou and Zvavitch \cite[Theorem~1.1]{SZ17} proved for all $d\ge3$ that the iterates $\Pi^mK$ converge to the ball in the Banach--Mazur distance if $S_K$ is absolutely continuous and if the density of the surface area measure of some linear image of $K$ is uniformly close to $1$. So a solution with this property is an ellipsoid. Ivaki \cite{Iva18} proved this for solutions with a linear image whose support function is close to $1$ in $C^2$. Without an assumption of regularity the solutions near ellipsoids are ellipsoids by \cite[Theorem~7]{Iv1} for $d=3$ and by \cite{Aba26b} for all $d\ge3$. In Section~\ref{ss:local} we give a short proof of a local result for $d=3$. Saroglou and Zvavitch also write that it is plausible that $\Pi^mK$ tends to the ball for all $K$ with an absolutely continuous surface area measure if $d\ge3$ \cite[Section~1]{SZ17}. This would imply that every solution in $\cK_+^d$ is an ellipsoid. Theorem~\ref{thm:main} confirms a part of this prediction: there are no solutions in $\cK_+^d$ near the cube.
++\emph{Solutions near ellipsoids.} Saroglou and Zvavitch \cite[Theorem~1.1]{SZ17} proved for all $d\ge3$ that the iterates $\Pi^mK$ converge to the ball in the Banach--Mazur distance if $S_K$ is absolutely continuous and if the density of the surface area measure of some linear image of $K$ is uniformly close to $1$. So a solution with this property is an ellipsoid. Ivaki \cite{Iva18} proved this for solutions with a linear image whose support function is close to $1$ in $C^2$. Without an assumption of regularity the solutions near ellipsoids are ellipsoids by \cite[Theorem~7]{Iv1} for $d=3$ and by the unrefereed preprint \cite{Aba26b} for all $d\ge3$. In Section~\ref{ss:local} we give a short proof of a local result for $d=3$. Saroglou and Zvavitch also write that it is plausible that $\Pi^mK$ tends to the ball for all $K$ with an absolutely continuous surface area measure if $d\ge3$ \cite[Section~1]{SZ17}. This would imply that every solution in $\cK_+^d$ is an ellipsoid. Theorem~\ref{thm:main} confirms a part of this prediction: there are no solutions in $\cK_+^d$ near the cube.
+ 
+-\emph{Reductions.} Before the theorem (Ab1) of Abas it was known for $d=3$ that every solution that is not a prism is strictly convex and smooth \cite[Theorem~1]{Iv1}, and for every $d$ there was a reduction to smooth solutions whose surface area measure has full support, in an unrefereed text of V\'azquez \cite{Vaz26}. Abas also determines all solutions with the symmetry $\mathrm O(k)\times\mathrm O(d-k)$ \cite[Theorem~5]{Aba26a}; for bodies of revolution see also \cite[Theorem~3]{Iv2}. The question whether all solutions in the second case of (Ab1) are ellipsoids is stated there as open \cite[Section~11]{Aba26a}.
++\emph{Reductions.} Before the theorem (Ab1) of Abas it was known for $d=3$ that every solution that is not a prism is strictly convex and smooth \cite[Theorem~1]{Iv1}, and for every $d$ there was a reduction to smooth solutions whose generating measure has full support, in an unrefereed text of V\'azquez \cite{Vaz26}. Abas also determines all solutions with the symmetry $\mathrm O(k)\times\mathrm O(d-k)$ \cite[Theorem~5]{Aba26a}; for bodies of revolution see also \cite[Theorem~3]{Iv2}. The question whether all solutions in the second case of (Ab1) are ellipsoids is stated there as open \cite[Section~11]{Aba26a}.
+ 
+ \emph{Solutions near prisms and near the cube.} If the base $C$ of a prism $L\subset\R^3$ is not a parallelogram, then every solution sufficiently close to $L$ is a prism. This was proved in \cite{N108} without an assumption of regularity, together with an analogue in $\R^d$ for direct sums of solutions, at most one of which has a segment as a direct summand; see Section~\ref{sec:compact}. The cube of dimension $d\ge3$ is excluded there, and it was named there as an open case. We have not found a statement on solutions near the cube in the literature; there is none in \cite{Aba26a}. So the new cases of Theorem~\ref{thm:main} are the cubes, which for $d=3$ means the parallelepipeds, and for $d=3$ the uniformity with respect to the prism. Our proof for the other prisms is different from the one in \cite{N108}, but it needs a density.
+ 
+@@ -240,7 +240,7 @@
+ For a Euclidean space $E$ let $\bS(E)$ be its unit sphere and $dx$ the surface measure of $\bS(E)$; if $\dim E=1$, this is the counting measure on two points. We write $|x_1\wedge\dots\wedge x_m|$ for the $m$-dimensional volume of the parallelepiped spanned by $x_1,\dots,x_m$. Let $n=\dim E$.
+ \begin{enumerate}
+ \item[(J)] If $A\colon E\to E'$ is a linear bijection onto a Euclidean space, then the map $x\mapsto Ax/|Ax|$ from $\bS(E)$ onto $\bS(E')$ has the Jacobian $|\det A|\,|Ax|^{-n}$.
+-\item[(F)] On the set of the flags $\{(x,a)\in\bS(E)^2:x\cdot a=0\}$ the measures $dx\,d\sigma_x(a)$ and $da\,d\sigma_a(x)$ are equal, where $\sigma_x$ is the surface measure of $\bS(x^\perp)$. Indeed, both are invariant under rotations and have the same mass.
++\item[(F)] On the set of the flags $\{(x,a)\in\bS(E)^2:x\cdot a=0\}$ the measures $dx\,d\sigma_x(a)$ and $da\,d\sigma_a(x)$ are equal, where $\sigma_x$ is the surface measure of $\bS(x^\perp)$. Indeed, both have the same mass and are invariant under the orthogonal maps, which act transitively on this set.
+ \item[(BP)] For every Borel function $G\ge0$ on $\bS(E)^{n-1}$
+ \[
+ \int G\,dx_2\cdots dx_n=\frac12\int_{\bS(E)}da\int_{\bS(a^\perp)^{n-1}}G(x_2,\dots,x_n)\,|x_2\wedge\dots\wedge x_n|\,dx_2\cdots dx_n .
+@@ -300,7 +300,7 @@
+ (c) We have $|\det(x_1,\dots,x_{n-m},t_1,\dots,t_m)|=|t_1\wedge\dots\wedge t_m|\,|\det(P_Tx_1,\dots,P_Tx_{n-m})|$, where the last determinant is that of $E_T$. This is $|t_1\wedge\dots\wedge t_m|\prod_i|P_Tx_i|$ times the determinant of the normalised vectors. For $i\le n-m$ the vector $a_i$ is orthogonal to $T$ and to $X_j$, hence to $P_TX_j$, for all $j\le n-m$, $j\ne i$.
+ \end{proof}
+ 
+-By (a) the densities of $X_1$ and $a_1$, and all conditional densities that occur below, are bounded for $N_T$ in place of $N$ by constants that do not depend on $T$, and the logarithms of $|x\cdot a|$, $|x\wedge y|$ and $|\det|$ are integrable with uniform bounds. So all entropies below are finite, and all expectations with respect to $T$ exist.
++Let $n\ge3$. By (a) and \eqref{eq:law} the densities of $X_1$, of $a_1$, of $X_2$ for given $a_1$, of $a_1$ for given $X_2$, and of $P_{X_1}X_2/|P_{X_1}X_2|$ for given $X_1$ lie between two positive constants, and these constants can be chosen independently of $T$ if $N$ is replaced by $N_T$. The logarithms of $|x\cdot a|$, $|x\wedge y|$ and $|\det|$ are integrable with uniform bounds. The density of $P_{X_1}X_2/|P_{X_1}X_2|$ for given $(X_1,a_1)$ is not bounded, but by (J) its entropy is expressed by these quantities; see the proof of Lemma~\ref{lem:step}. So all entropies below are finite, and all expectations with respect to $T$ exist.
+ 
+ \section{The entropy identity}\label{sec:identity}
+ 
+@@ -351,7 +351,7 @@
+ \end{equation}
+ 
+ \begin{remark}\label{rem:centring}
+-Condition \eqref{eq:centred} cannot be omitted in Theorem~\ref{thm:gap}. Let $d=3$, let $h>0$ be small, and let $b_1,b_2,b_3$ be unit vectors close to $e_1,e_2,e_3$ with $b_i\cdot b_k=-h$ for $i\ne k$. By \eqref{eq:Lambda} and Gram determinants, $\Lambda(b_1,b_2,b_3)=\frac12\bigl(3\log(1-h^2)-\log(1-3h^2-2h^3)\bigr)=h^3+O(h^4)$, which is positive. If $N\in\cM(\R^3)$ is close to the uniform measure on small caps around the points $\pm b_i$, then $\cI(N)$ is small, and $\Delta(N)$ is close to $-\Lambda(b_1,b_2,b_3)<0$ by \eqref{eq:gainloss}. ($\cI$ does not change if the points $X_i$ are replaced by $AX_i/|AX_i|$, $A\in\GL(3)$; so it is enough to consider the axes $e_i$ and the caps $|\xi_k|\le\eps$, for which $\Delta(N)$ and $\EE\,\Lambda$ tend to $0$ as $\eps\to0$.) This remark is not used below.
++Condition \eqref{eq:centred} cannot be omitted in Theorem~\ref{thm:gap}. Let $d=3$, let $h>0$ be small, and let $b_1,b_2,b_3$ be unit vectors close to $e_1,e_2,e_3$ with $b_i\cdot b_k=-h$ for $i\ne k$. By \eqref{eq:Lambda} and Gram determinants, $\Lambda(b_1,b_2,b_3)=\frac12\bigl(3\log(1-h^2)-\log(1-3h^2-2h^3)\bigr)=h^3+O(h^4)$, which is positive. Let $A$ be the linear map with $Ae_i=b_i$, and let $N\in\cM(\R^3)$ be close to the image, under $x\mapsto Ax/|Ax|$, of the uniform measure on the caps $\{|\xi_k|\le\eps,\ k\ne i\}$ around $\pm e_i$, $i=1,2,3$. If $\eps$ is small, then $\cI(N)$ is small, and $\Delta(N)$ is close to $-\Lambda(b_1,b_2,b_3)<0$ by \eqref{eq:gainloss}. Indeed, $\cI$ does not change if the points $X_i$ are replaced by $AX_i/|AX_i|$. So for $\cI(N)$ it is enough to consider the caps around the axes $e_i$ themselves, and there $\Delta$ and $\EE\,\Lambda$ tend to $0$ as $\eps\to0$, because in the limit the two coordinates of $\xi(a_1)/\eps$ are independent and uniform on $[-1,1]$, like those of $X_1$. (For round caps this is not true, and $\cI(N)$ does not tend to $0$.) This remark is not used below.
+ \end{remark}
+ 
+ \section{Two observers}\label{sec:observers}
+@@ -632,9 +632,9 @@
+ \end{proof}
+ 
+ \section{Measures close to a cube: the gain}\label{sec:gain}
+-In this section we prove Theorem~\ref{thm:gap}. Suppose that it is false. Then $\Delta(N_j)\le0$ for infinitely many $j$. We restrict ourselves to these $j$; so \eqref{eq:small} holds. We will pass to further subsequences without mentioning it each time. For $h>0$ we have $N_j\{\rho\ge h\}\le\cA_j/h$. So for a subsequence the measures $\cA_j^{-1}N_j$ converge vaguely on $\bS^{d-1}\setminus\{\pm e_1,\dots,\pm e_d\}$ to a measure $N_\star$. By \eqref{eq:small}, $N_\star$ is concentrated on $\cC$. For every compact subset $Y$ of this open set and every continuous function $\ph\ge0$ on $Y$
++In this section we prove Theorem~\ref{thm:gap}. Suppose that it is false. Then $\Delta(N_j)\le0$ for infinitely many $j$. We restrict ourselves to these $j$; so \eqref{eq:small} holds. We will pass to further subsequences without mentioning it each time. For $h>0$ we have $N_j\{\rho\ge h\}\le\cA_j/h$. So for a subsequence the measures $\cA_j^{-1}N_j$ converge vaguely on $\bS^{d-1}\setminus\{\pm e_1,\dots,\pm e_d\}$ to a measure $\bar N$. By \eqref{eq:small}, $\bar N$ is concentrated on $\cC$. For every compact subset $Y$ of this open set and every continuous function $\ph\ge0$ on $Y$
+ \begin{equation}\label{eq:usc}
+-\limsup_{j\to\infty}\cA_j^{-1}\int_Y\ph\,dN_j\le\int_Y\ph\,dN_\star .
++\limsup_{j\to\infty}\cA_j^{-1}\int_Y\ph\,dN_j\le\int_Y\ph\,d\bar N .
+ \end{equation}
+ 
+ \subsection{Spread along a coordinate plane}
+@@ -700,10 +700,10 @@
+ \begin{equation}\label{eq:rhoprime}
+ \int\rho'\,dN_j'\le C\cA_j,\qquad N_j'\to\sum_{i\le3}w_i(\delta_{e_i}+\delta_{-e_i})\ \text{ weakly}.
+ \end{equation}
+-Indeed, for $x\in B_i^{r_0}$ with $i\le3$ we have $\rho'(x')\le C(\rho(x)+\cA_j)$. For $x\in B_l^{r_0}$ with $l\ge4$ we choose the sign of $x$ such that $x$ and $x_l$ are near the same vector $\pm e_l$; then $|q_jx|=|q_j(x-x_l)|\le\rho(x)+u_j$. For $x\in F^{r_0}$ we have $\rho'(x')\le2\le2\rho(x)/r_0$. This gives the first statement, and the second one follows in the same way. For a subsequence the measures $\cA_j^{-1}N_j'$ converge vaguely on $\bS^2\setminus\{\pm e_1,\pm e_2,\pm e_3\}$ to a measure $N_*$, and $\int\rho'\,dN_*<\infty$. Put $G_{ik}=\bS^2\cap\lspan(e_i,e_k)$.
++Indeed, for $x\in B_i^{r_0}$ with $i\le3$ we have $\rho'(x')\le C(\rho(x)+\cA_j)$. For $x\in B_l^{r_0}$ with $l\ge4$ we choose the sign of $x$ such that $x$ and $x_l$ are near the same vector $\pm e_l$; then $|q_jx|=|q_j(x-x_l)|\le\rho(x)+u_j$. For $x\in F^{r_0}$ we have $\rho'(x')\le2\le2\rho(x)/r_0$. This gives the first statement, and the second one follows in the same way. For a subsequence the measures $\cA_j^{-1}N_j'$ converge vaguely on $\bS^2\setminus\{\pm e_1,\pm e_2,\pm e_3\}$ to a measure $\bar N'$, and $\int\rho'\,d\bar N'<\infty$. Put $G_{ik}=\bS^2\cap\lspan(e_i,e_k)$.
+ 
+ \begin{lemma}\label{lem:circles}
+-$N_*$ is concentrated on $G_{12}\cup G_{13}\cup G_{23}$.
++$\bar N'$ is concentrated on $G_{12}\cup G_{13}\cup G_{23}$.
+ \end{lemma}
+ 
+ \begin{proof}
+@@ -717,7 +717,7 @@
+ \end{proof}
+ 
+ \subsection{\texorpdfstring{End of the proof of Theorem~\ref{thm:gap}}{End of the proof of Theorem 1.3}}
+-We prove \eqref{eq:claimT} with Proposition~\ref{prop:observers}, applied to the measures $N_j'$. Choose $m\in(1,2)$ such that $N_*$ does not charge the four points $z\in G_{12}$ with $|z_2|=m|z_1|$, and let $\gamma=\frac1{40}$. We write $\PP_j'=\PP_{N_j'}$. First we fix a small $\theta>0$ and consider the sets $U_\theta$, $V_\theta$, $W_\theta$ of Section~\ref{sec:observers}. Constants $C$ and $c$ do not depend on $\theta$.
++We prove \eqref{eq:claimT} with Proposition~\ref{prop:observers}, applied to the measures $N_j'$. Choose $m\in(1,2)$ such that $\bar N'$ does not charge the four points $z\in G_{12}$ with $|z_2|=m|z_1|$, and let $\gamma=\frac1{40}$. We write $\PP_j'=\PP_{N_j'}$. First we fix a small $\theta>0$ and consider the sets $U_\theta$, $V_\theta$, $W_\theta$ of Section~\ref{sec:observers}. Constants $C$ and $c$ do not depend on $\theta$.
+ 
+ \begin{lemma}\label{lem:tau}
+ There is $c>0$ such that $\PP_j'(X_1\in U_\theta,X_2\in U_\theta,X_3\in W_\theta)\ge c\,\cA_j$ for every small $\theta>0$ and all $j\ge j(\theta)$.
+@@ -754,9 +754,9 @@
+ \[
+ \PP_j'(\cX_\theta)\le C\int_{Y_\theta}(|y_2|+C\kappa')\,dN_j'(y)+C_{\kappa'}\cA_j^2 .
+ \]
+-We divide by $\cA_j$, let $j\to\infty$ and then $\kappa'\to0$. As $Y_\theta$ is a compact subset of $\bS^2\setminus\{\pm e_1,\pm e_2,\pm e_3\}$, the analogue of \eqref{eq:usc} for $N_j'$ gives $\limsup_j\cA_j^{-1}\PP_j'(\cX_\theta)\le C\int_{Y_\theta}|y_2|\,dN_*(y)$.
++We divide by $\cA_j$, let $j\to\infty$ and then $\kappa'\to0$. As $Y_\theta$ is a compact subset of $\bS^2\setminus\{\pm e_1,\pm e_2,\pm e_3\}$, the analogue of \eqref{eq:usc} for $N_j'$ gives $\limsup_j\cA_j^{-1}\PP_j'(\cX_\theta)\le C\int_{Y_\theta}|y_2|\,d\bar N'(y)$.
+ 
+-By Lemma~\ref{lem:circles} it is enough to consider this integral on the three circles. On $G_{13}$ we have $y_2=0$. Let $y\in Y_\theta\cap G_{12}$. Then $y_3=0$, so $|y_2|\le(m+4\theta^2)|y_1|$, and $|y_2|\ge m|y_1|$ because $y$ is not in the interior of $U_\theta$. As $\theta\to0$, the set of these $y$ shrinks to the four points of $G_{12}$ with $|y_2|=m|y_1|$, which have the $N_*$-measure zero by the choice of $m$. Let $y\in Y_\theta\cap G_{23}$. Then $y_1=0$ and $|y_2|\le4\theta|y_3|$. So $y$ is close to $\pm e_3$, and $|y_2|\le\rho'(y)\le8\theta$. The integral of $|y_2|$ over these $y$ is at most $\int_{\{0<\rho'\le8\theta\}}\rho'\,dN_*$, which tends to $0$ as $\theta\to0$, because $\int\rho'\,dN_*<\infty$.
++By Lemma~\ref{lem:circles} it is enough to consider this integral on the three circles. On $G_{13}$ we have $y_2=0$. Let $y\in Y_\theta\cap G_{12}$. Then $y_3=0$, so $|y_2|\le(m+4\theta^2)|y_1|$, and $|y_2|\ge m|y_1|$ because $y$ is not in the interior of $U_\theta$. As $\theta\to0$, the set of these $y$ shrinks to the four points of $G_{12}$ with $|y_2|=m|y_1|$, which have the $\bar N'$-measure zero by the choice of $m$. Let $y\in Y_\theta\cap G_{23}$. Then $y_1=0$ and $|y_2|\le4\theta|y_3|$. So $y$ is close to $\pm e_3$, and $|y_2|\le\rho'(y)\le8\theta$. The integral of $|y_2|$ over these $y$ is at most $\int_{\{0<\rho'\le8\theta\}}\rho'\,d\bar N'$, which tends to $0$ as $\theta\to0$, because $\int\rho'\,d\bar N'<\infty$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of \eqref{eq:claimT}]
+@@ -823,7 +823,7 @@
+ \emph{Prisms.} Suppose that there are solutions $K_j\in\cK_+^3$ and prisms $L_j$ whose distances tend to $1$. By a linear map we may assume that $L_j=C_j\times[-1,1]$, where the unit disc is the ellipse of largest area in $C_j=-C_j$, so that $C_j$ is contained in the disc of radius $\sqrt2$. For a subsequence $C_j\to C$. So after linear maps $K_j\to C\times[-1,1]$. If $C$ is a parallelogram, then $C\times[-1,1]$ is a linear image of $[-1,1]^3$, and this is impossible by the first part. If $C$ is not a parallelogram, it is impossible by Proposition~\ref{prop:prism}. \qed
+ 
+ \section{Compactness of the set of unknown solutions}\label{sec:compact}
+-In this section we prove Corollary~\ref{cor:compact}. The statements (Ab1) and (Ab2) of Section~\ref{ss:results} are used as hypotheses. The space of all convex bodies $K=-K\subset\R^d$ modulo linear maps is compact, by John's theorem. Limits of solutions are solutions: if $K_j\to K$ and $\Pi^2K_j=c_jK_j$, then $c_j=|\Pi K_j|/|K_j|$ (the proof in Lemma~\ref{lem:laws}(c) holds for all solutions), so $c_j$ converges, and $\Pi^2K=cK$ by the continuity of $\Pi$.
++In this section we prove Corollary~\ref{cor:compact}. The statements (Ab1) and (Ab2) of Section~\ref{ss:results} are used as hypotheses, and for $d\ge4$ also the statement (DS) below. The space of all convex bodies $K=-K\subset\R^d$ modulo linear maps is compact, by John's theorem. Limits of solutions are solutions: if $K_j\to K$ and $\Pi^2K_j=c_jK_j$, then $c_j=|\Pi K_j|/|K_j|$ (the proof in Lemma~\ref{lem:laws}(c) holds for all solutions), so $c_j$ converges, and $\Pi^2K=cK$ by the continuity of $\Pi$.
+ 
+ For $d\ge4$ we also use the following theorem from the problem sheet \cite{N108}. Its proof does not assume any regularity. It is not contained in a paper; the sheet gives the main steps, and the complete proof, which is in the records of the project, has been checked twice by automated readers, line by line and by an independent reconstruction. We say that a solution $M\subset\R^n$ \emph{has a segment summand} if it is a segment, or a linear image of $M'\times[-1,1]$ with $M'\subset\R^{n-1}$.
+ \begin{itemize}
+@@ -837,7 +837,7 @@
+ \end{proof}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:compact}\textup{(b)}]
+-A prism is not strictly convex, and a body in the second case of (Ab1) is strictly convex. So by (Ab1) the strictly convex solutions in $\R^3$ are exactly the solutions in $\cK_+^3$, and all other solutions are prisms. Let $K_j$ be strictly convex solutions that converge, after linear maps, to $K$. Then $K$ is a solution, and by Theorem~\ref{thm:main} it is not a prism. So it is strictly convex, and the set is compact. The function $K\mapsto|\Pi K|/|K|^2$ is continuous and invariant under linear maps. Every solution is a zonoid, since it is a dilate of a projection body. Saroglou \cite[Theorem~1.2]{Sar15} proved that $\Pi^2K\subset8|K|K$ for every zonoid $K=-K\subset\R^3$, and that $h_{\Pi^2K}(u)=8|K|h_K(u)$ can hold for some $u$ only if $K$ is a prism. For a solution $\Pi^2K=\frac{|\Pi K|}{|K|}K$; so $|\Pi K|/|K|^2<8$ if $K$ is not a prism. Hence the maximum over the compact set is less than $8$.
++A prism is not strictly convex, and a body in the second case of (Ab1) is strictly convex. So by (Ab1) the strictly convex solutions in $\R^3$ are exactly the solutions in $\cK_+^3$, and all other solutions are prisms. Let $K_j$ be strictly convex solutions that converge, after linear maps, to $K$. Then $K$ is a solution, and by Theorem~\ref{thm:main} it is not a prism. So it is strictly convex, and the set is compact. The function $K\mapsto|\Pi K|/|K|^2$ is continuous and invariant under linear maps. Every solution is a zonoid, since it is a dilate of a projection body. Saroglou \cite[Theorem~1.2]{Sar15} proved that $\Pi^2K\subset8|K|K$ for every zonoid $K=-K\subset\R^3$, and that the two bodies are equal only if $K$ is a prism. For a solution $\Pi^2K=\frac{|\Pi K|}{|K|}K$; so $|\Pi K|/|K|^2<8$ if $K$ is not a prism. Hence the maximum over the compact set is less than $8$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:compact}\textup{(c)}]
+@@ -1049,7 +1049,7 @@
+ \end{proof}
+ 
+ \subsection{A limiting case: separated bumps}\label{ss:bumps}
+-Near the ball the inequality $S(\Pi K)\le S(K)$ is governed by the spectrum of the operator $\mathsf R$. At the opposite end, for densities that consist of narrow bumps, it has a different nature. We describe this for $d=3$ and for the quantity
++At the ball the second variation of $S(K)-S(\Pi K)$ is governed by the spectrum of the operator $\mathsf R$. For densities with narrow bumps the inequality $S(\Pi K)\le S(K)$ is false in general; see Remark~\ref{rem:false}. The functional $R$ agrees with $S(K)-S(\Pi K)$ for solutions, but not in general. We describe for $d=3$ how the following larger quantity behaves for narrow bumps:
+ \begin{equation}\label{eq:Rprime}
+ R'(f)=R(f)+D(m\,\|\,\Vb_{\Pi L})\ge R(f),
+ \end{equation}
+@@ -1085,10 +1085,27 @@
+ Since $\pi$ is symmetric and vanishes on the diagonal, $2p(j)\le1$ for all $j$, and so $\sigma\le\frac12$. The function $\sigma^2(1-\sigma)$ increases on $[0,\frac12]$; so it is at most $\frac18$, and $t\ge0$.
+ \end{proof}
+ 
++\subsection{The inequality for general convex bodies}\label{ss:general}
++\begin{remark}\label{rem:false}
++For general $K\in\cK_+^d$, $d\ge3$, the inequality $S(\Pi K)\le S(K)$ is false: \emph{if $K_0\in\cK_+^d$ is not a solution, then there are bodies $K\in\cK_+^d$ arbitrarily close to $K_0$ with $S(\Pi K)>S(K)$.} Here $K_0$ can be arbitrarily close to the ball, because among the bodies whose surface area measure has a density close to a constant only the ellipsoids are solutions \cite[Theorem~1.1]{SZ17}.
++
++\emph{Proof.} By the symmetry used in the proof of Lemma~\ref{lem:laws}(c) the functions $h_{K_0}/|K_0|$ and $h_{\Pi^2K_0}/|\Pi K_0|$ have the same integral $d$ with respect to $S_{K_0}$, and they are different. So there is $x_1\in\bS^{d-1}$ with $h_{\Pi^2K_0}(x_1)/|\Pi K_0|>h_{K_0}(x_1)/|K_0|$. For small $w>0$ let $K_w$ be the body with $S_{K_w}=S_{K_0}+w(\delta_{x_1}+\delta_{-x_1})$; it exists by Minkowski's theorem. It is close to $K_0$, so the last inequality holds for $K_w$ in place of $K_0$, too. We fix $w$ and put
++\[
++q=\Vb_{K_w}(\{x_1,-x_1\})=\frac{2w\,h_{K_w}(x_1)}{d\,|K_w|},\qquad m=\frac{2w\,h_{\Pi^2K_w}(x_1)}{d\,|\Pi K_w|},\qquad\text{so }q<m .
++\]
++For small $\eps>0$ let $K^\eps\in\cK_+^d$ be the body with $f_{K^\eps}=f_{K_0}+w\,b_\eps$, where $b_\eps\ge0$ is continuous and even, vanishes at all points at distance more than $\eps$ from $\{x_1,-x_1\}$, has the integral $1$ near $x_1$ and near $-x_1$, and satisfies $b_\eps\le C\eps^{1-d}$. Then $K^\eps\to K_w$ as $\eps\to0$. The constants $C$ and $c>0$ do not depend on $\eps$.
++
++\emph{Upper bound for $S(K^\eps)$.} We have $\log f_{K^\eps}\le(d-1)\log\frac1\eps+C$ within $\eps$ of $\pm x_1$ and $\log f_{K^\eps}\le C$ elsewhere, and the $\Vb_{K^\eps}$-measure of the points within $\eps$ of $\pm x_1$ tends to $q$. So $S(K^\eps)\le((d-1)q+o(1))\log\frac1\eps+C$.
++
++\emph{Lower bound for $S(\Pi K^\eps)$.} Let $N=S_{K^\eps}$. By Lemma~\ref{lem:laws}(b) the probability that $X_1$ is within $\eps$ of $\pm x_1$ tends to $m$, and the probability that two vertices are there tends to $0$, because then $|\det(X_1,\dots,X_d)|\le2\eps$. So with probability $(d-1)m+o(1)$ one of the points $X_2,\dots,X_d$ is there, and then $|a_1\cdot x_1|\le\eps$. The set of all $a\in\bS^{d-1}$ with $|a\cdot x_1|\le\eps$ has a surface measure at most $C\eps$. The law of $a_1$ is $\Vb_{\Pi K^\eps}$; its density is $f_{\Pi K^\eps}$ times a factor between $c$ and $C$, and $f_{\Pi K^\eps}\ge c$ by Lemma~\ref{lem:laws}(a). So Jensen's inequality on this set gives $S(\Pi K^\eps)\ge((d-1)m-o(1))\log\frac1\eps-C$.
++
++Hence $S(K^\eps)-S(\Pi K^\eps)\to-\infty$ as $\eps\to0$. If $K_0$ is a solution, then the two functions at the beginning are equal and there is no such point $x_1$; so the argument says nothing on the inequality for solutions.\qed
++\end{remark}
++
+ \section{What stays open}\label{sec:open}
+ \begin{enumerate}
+ \item[(1)] The main question is still open: is every solution in $\cK_+^d$, $d\ge3$, an ellipsoid? If (Ab1) is correct, a positive answer for all $d$ would describe all solutions, and with them all fixed points of $\Pi$ modulo linear maps, as asked in \cite{FNRZ11}: they would be the bodies in $\cL_d$. Theorem~\ref{thm:main} says nothing on solutions that are far from the cube and, for $d=3$, from the prisms.
+-\item[(2)] Does $S(\Pi K)\le S(K)$ hold for all solutions $K\in\cK_+^d$, with equality only for ellipsoids? By Theorem~\ref{thm:reduction}(a) this is equivalent to a positive answer to~(1). Does it hold for all $K\in\cK_+^d$? In a numerical experiment with about $1500$ bodies of revolution for $3\le d\le8$ no violation was found. The computation used floating-point arithmetic without error bounds; it is no proof, and nothing in this paper depends on it.
++\item[(2)] Does $S(\Pi K)\le S(K)$ hold for all solutions $K\in\cK_+^d$, with equality only for ellipsoids? By Theorem~\ref{thm:reduction}(a) this is equivalent to a positive answer to~(1). For general $K\in\cK_+^d$ it does not hold; see Remark~\ref{rem:false}. So a proof has to use the equation. (In a numerical experiment with about $1500$ zonoids of revolution with positive generating densities, $3\le d\le8$, no violation was found; it contained no densities with very narrow bumps. It used floating-point arithmetic without error bounds, and nothing in this paper depends on it.)
+ \item[(3)] For $d=3$: is $R(f)\ge0$ for all continuous, positive and even functions $f$ on $\bS^2$, with equality only for $f(x)=c|Ax|^{-4}$?
+ \item[(4)] The proof of Theorem~\ref{thm:main} needs the density. If (Ab1) is correct, this assumption excludes only products. It would be good to have a direct proof, without (Ab1) and without any assumption of regularity, that all solutions near the cube are products.
+ \end{enumerate}

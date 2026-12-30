@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Base of all texts: commit 17c220ff8 (sheet `problem.tex` md5 89763f50994241dbaca0138601cc31bb). All credits of that commit are kept.
 
+*Corrected after the paper audits (19:24 PT, 29 December 2026):* the LaTeX blocks 1 and 3 have the text of the final sheet (S(ΠK) ≤ S(K) is open for solutions and false for general K; definition of μ_l; zonoids of revolution). Open point 2 is settled: both paper auditors derived Proposition 4.3 and Lemma 7.4 again. The md5 sums in (c) are those of the audited drafts.
+
 ## (a) Fields in `problems.yaml`, block N108
 
 `progress`, `result`, `literature_status` and `target` stay as they are (partial, partial, STILL OPEN). Add `projection-body-entropy` to `papers`. Add the keywords `cube`, `random simplex`, `mutual information`, `cone-volume measure`, `compactness`.
@@ -81,9 +83,9 @@ origin-symmetric planar bodies and balls, if there are any, form a compact set m
 
 \smallskip
 \noindent\emph{Main steps.} Let $f>0$ be a continuous even function on $S^{d-1}$. Choose random points $X_1,\dots,X_d\in S^{d-1}$ with a joint density proportional to $|\det(X_1,\dots,X_d)|\prod_if(X_i)$, and let $a_i$ be the unit normal of the span of all $X_j$ with $j\ne i$. So the $X_i$ are the vertices and the $a_i$ the facets of a random
-simplex. Let $h$ be the differential entropy with respect to the surface measure. Then
+simplex. Let $\mathrm{Ent}$ be the differential entropy with respect to the surface measure. Then
 \begin{equation}\label{eq:simplex}
-h(a_1)-h(X_1)=\sum_{m=0}^{d-3}\E\,I_m+\E\log|\det(a_1,\dots,a_d)|-\E\log|\det(X_1,\dots,X_d)|,
+\mathrm{Ent}(a_1)-\mathrm{Ent}(X_1)=\sum_{m=0}^{d-3}\E\,I_m+\E\log|\det(a_1,\dots,a_d)|-\E\log|\det(X_1,\dots,X_d)|,
 \end{equation}
 where $I_0=I(X_1\vee X_2;\,a_1\,|\,X_1)\ge0$ is a conditional mutual information and $I_m$ is the same quantity after the projection along $X_{d-m+1},\dots,X_d$. (For $d=3$ and discrete laws this is \eqref{eq:entropy}, without the last two terms.) Let $f$ be the density of $S_K$ for a solution $K$. By Cauchy's formula
 $X_1$ and $a_1$ have the laws $\bar V_K$ and $\bar V_{\Pi K}$, the normalised cone-volume measures; for $S_{\Pi K}$ in place of $S_K$ these two laws are exchanged. So the left side of \eqref{eq:simplex} changes its sign if $K$ is replaced by $\Pi K$. We show that near a cube the right side is positive for both bodies, a contradiction.
@@ -100,9 +102,9 @@ $a$ differ, with high probability, by much more than those of $X$ and $X'$. As $
 S(K)=\int\log\bigl(f_Kh_K^{\,d+1}\bigr)\,d\bar V_K-2\log|K| .
 \]
 Up to the normalisation this is an invariant of Paouris and Werner \cite{PW12}; it is the relative entropy of the cone measures of $K$ and of its polar body $K^\circ$, minus $\log(|K||K^\circ|)$. It is invariant under $GL(d)$ and minimal exactly for ellipsoids. \emph{If $S(\Pi K)\le S(K)$ for all solutions $K$ with such a density, with
-equality only for ellipsoids, then all these solutions are ellipsoids}, because $S(K)\ge S(\Pi K)\ge S(\Pi^2K)=S(cK)=S(K)$. If moreover \cite{Aba26a} is correct, the solutions in every dimension are then exactly the linear images of products of segments, origin-symmetric planar bodies and balls. \emph{The inequality is open}, for solutions and for general $K$. At the
-ball it holds to second order: if $h_{K_t}=1+t\psi$ with an even smooth function $\psi=\sum_{l\ge2}\psi_l$ (spherical harmonics), then $S(K_t)-S(\Pi K_t)=\frac{t^2}2\sum_{l\ge4}(\lambda_l-d)(\lambda_l-2d)(1-\mu_l^2)\|\psi_l\|^2+O(t^3)$ with $\lambda_l=l(l+d-2)>2d$ and $|\mu_l|<1$. In a numerical test with about $1500$ bodies of
-revolution, $3\le d\le8$, no violation was found (floating-point arithmetic, no error bounds; evidence only). For $d=3$ and solutions the inequality says that $4\,I(X_1\vee X_2;X_2\vee X_3\,|\,X_1)\ge D(P_1\|P_2)$, where $P_1$ is the law of the random triangle above for $f_K$, $P_2$ is the law of the random triangle whose \emph{sides} are chosen in the same way with $f_{\Pi K}$,
+equality only for ellipsoids, then all these solutions are ellipsoids}, because $S(K)\ge S(\Pi K)\ge S(\Pi^2K)=S(cK)=S(K)$. If moreover \cite{Aba26a} is correct and the inequality holds in this sense for every $d\ge3$, the solutions in every dimension are exactly the linear images of products of segments, origin-symmetric planar bodies and balls. \emph{For solutions the inequality is open. For general $K$ it is false}, in every dimension $d\ge3$ and arbitrarily close to every $K_0$ with such a density that is not a solution: the functions $h_{K_0}/|K_0|$ and $h_{\Pi^2K_0}/|\Pi K_0|$ have the same integral with respect to $S_{K_0}$, so the second one is larger at some point $x_1$; if one adds to the density of $S_{K_0}$ two bumps of a small fixed mass at $\pm x_1$ and lets their width $\varepsilon$ tend to $0$, then $S(K)-S(\Pi K)$ tends to $-\infty$ like $-c\log\frac1\varepsilon$, $c>0$. At the
+ball the inequality holds to second order: if $h_{K_t}=1+t\psi$ with an even smooth function $\psi=\sum_{l\ge2}\psi_l$ (spherical harmonics), then $S(K_t)-S(\Pi K_t)=\frac{t^2}2\sum_{l\ge4}(\lambda_l-d)(\lambda_l-2d)(1-\mu_l^2)\|\psi_l\|^2+O(t^3)$ with $\lambda_l=l(l+d-2)>2d$, the $L^2$ norm for the uniform probability measure, and $\mu_l=(d-1)r_l$, where $r_l$ is the eigenvalue on the harmonics of degree $l$ of the operator that takes means over great subspheres; here $|\mu_l|<1$. (A numerical test with about $1500$ zonoids of
+revolution, $3\le d\le8$, had shown no violation; it contained no densities with very narrow bumps.) For $d=3$ and solutions the inequality says that $4\,I(X_1\vee X_2;X_2\vee X_3\,|\,X_1)\ge D(P_1\|P_2)$, where $P_1$ is the law of the random triangle above for $f_K$, $P_2$ is the law of the random triangle whose \emph{sides} are chosen in the same way with $f_{\Pi K}$,
 and $D$ is the relative entropy. Every solution $K\subset\R^3$ with such a density satisfies, for every ellipsoid $E$ with centre $0$ and $\Pi^2E=c_EE$,
 \[
 \int\log\frac{f_K}{f_E}\,d\bar V_E\ \le\ \frac23\log\frac c{c_E}\ \le\ 2\int\log\frac{h_K}{h_E}\,d\bar V_E ,
@@ -126,15 +128,15 @@ If \cite{Aba26a,Aba26b} are correct, the solutions that remain unknown form a co
 
 ```latex
 No real-analytic solution with positive
-curvature is close to a cube of dimension at least $3$ (twelfth pass). So, if \cite{Aba26a,Aba26b} are correct, the unknown solutions, if there are any, form a compact set modulo linear maps, away from all products of segments, planar bodies and balls. Apart from the special cases just named, nothing is known about solutions far from these bodies. It would be enough to prove the inequality $S(\Pi K)\le S(K)$ of the twelfth pass, with
-equality only for ellipsoids.
+curvature is close to a cube of dimension at least $3$ (twelfth pass). So, if \cite{Aba26a,Aba26b} are correct, the unknown solutions, if there are any, form a compact set modulo linear maps, away from all products of segments, planar bodies and balls. Apart from the special cases just named, nothing is known about solutions far from these bodies. It would be enough to prove the inequality $S(\Pi K)\le S(K)$ of the twelfth pass for all solutions, with
+equality only for ellipsoids; for general $K$ it is false.
 ```
 
 **4. Small additions:** after the theorem in dimension three and at the end of the tenth pass (reference to the twelfth pass); credits (Paouris–Werner; the expectation of Saroglou and Zvavitch); audit record and paper in the lists; `\bibitem[PW12]{PW12}`.
 
 ## (d) Open points, and what I could not do
 
-1. The programs `code_A/` and `audit_code_A/` of the constructor and of the auditor are not in the shared folder. I did not repeat their tests. The paper and the sheet mention only my own test (1499 bodies of revolution).
+1. The programs `code_A/` and `audit_code_A/` of the constructor and of the auditor are not in the shared folder. I did not repeat their tests. The paper and the sheet mention only my own test (1499 zonoids of revolution).
 2. The variant of the two-observer proposition in the paper (Proposition 4.3 with the weaker (A3), Lemma 7.4) has been read only by me. It should be the first point of the paper audit; see `STATUS.md`.
 3. *Proposal: a second blind reconstruction of D1(b)* of `targets/projection-fixed-points-petty` (solutions in ℝ³ close to a parallelepiped are prisms, without regularity; hostile audit VALID on 22 December, blind reconstruction incomplete). If it passes, Corollary B(a), (b) and (c) for d = 3 no longer need the preprint of Abas: the solutions in ℝ³ that are neither ellipsoids nor prisms would form a compact set unconditionally.
 4. *Companion paper.* `paper/projection-body-fixed-points-3d` (version 1.2), Section 1.5, says that every solution close to a prism whose base is not a parallelogram is a prism. A note could be added there: "(Note added on 29 December 2026: solutions with a continuous positive density are not close to any prism, and for d ≥ 3 not close to a cube; see the paper on the entropy of random simplices.)" I did not change this paper.

@@ -12,7 +12,7 @@ A *solution* is a convex body K with Π²K = cK, c > 0. 𝒦_+ is the class of s
 |---|---|---|
 | `constructor_A.md` (audited version) | 9135b1ba8c18a678fe2944ab786b908e | 14:53 |
 | `blind_statements_A.md` | 0ccd112c50c4e99477f2beda305c6ab9 | – |
-| `audit_hostile_A.md` | d6ceeb5c4c1852e785d5311e533c846d | started 15:19 |
+| `audit_hostile_A.md` | 2719f6199c62b9d3c01ed66deeaef294 | 15:19–17:16 |
 | `blind_reconstruction_A.md` | 67a06eb7d6a60683d8bf6424c56dddf8 | 15:20–16:05 |
 
 `constructor_A2.md` (second constructor, inequality S(ΠK) ≤ S(K)) is not checked, and nothing from it is used.
@@ -25,7 +25,7 @@ A *solution* is a convex body K with Π²K = cK, c > 0. 𝒦_+ is the class of s
 | Theorem C(i): entropy identity; change of sign for solutions | VALID | PROVED | Theorem 1.2 |
 | Theorem C(ii): entropy gap near the cube | VALID | PROVED | Theorem 1.3 |
 | Corollary B (a), (b), (c): compactness | VALID as conditional statements | PROVED from the quoted inputs | Corollary 1.4 |
-| Claim 1: reduction to S(ΠK) ≤ S(K); the inequality itself is not claimed | VALID | PROVED | Theorem 1.5(a), (b) |
+| Claim 1: reduction to S(ΠK) ≤ S(K); the inequality itself is not claimed. It is open for solutions and false for general K (paper audit 2, issue 1) | VALID | PROVED | Theorem 1.5(a), (b); Remark 10.5 |
 | Claim 2: second variation at the ball | VALID | PROVED | Theorem 1.5(c) |
 | Claim 3 (a), (b), (c): two random triangles, d = 3 | VALID | PROVED | Proposition 10.1 |
 | Claim 4 (a), (b), (c): necessary conditions, d = 3 | VALID | PROVED | Proposition 10.2 |
@@ -57,7 +57,7 @@ The two proofs of Theorem C(ii) are different. The constructor bounds the loss b
 1. *Text on the sheet (issue 1):* the claim "it holds in the limit of finitely many separated atoms" is not made. Paper, Section 10.6, and sheet: Claim 5 concerns R′ = R + D(m‖V̄_ΠL) ≥ R and only a formal leading term.
 2. *Finite entropies (issue 2):* Lemma 2.2(a) and the paragraph after it.
 3. *Null sets on the equator (issue 3):* Section 5, sets G_j and M_j.
-4. *Cosmetic (issues 4–7):* the places 4 and 5 do not occur any more; the L² norm is named in Proposition 10.1(c); (Ab2) is quoted with the Banach–Mazur distance.
+4. *Cosmetic (issues 4–8):* the places 4 and 5 do not occur any more; the L² norm is named in Proposition 10.1(c); (Ab2) is quoted with the Banach–Mazur distance; the term of issue 8 is contained in the O(ε) of the proof of Lemma 4.1(d).
 
 ## Corrections and credits
 
@@ -70,10 +70,18 @@ The two proofs of Theorem C(ii) are different. The constructor bounds the loss b
 
 ## Third reading
 
-The integrator recomputed every step that is in the paper, among them the constant ½ in the Blaschke–Petkantschin formula, the one-step formula, (3.2), Lemma 4.1, all of Proposition 4.3, the cases of Lemma 6.2, the second-order terms in Claims 2 and 3(c), and the formal computation behind Claim 5. No error was found. Own test: 1499 bodies of revolution, 3 ≤ d ≤ 8, no violation of S(ΠK) ≤ S(K); the second variation agrees with the formula. No proof depends on numerics. All checks were made by automated readers.
+The integrator recomputed every step that is in the paper, among them the constant ½ in the Blaschke–Petkantschin formula, the one-step formula, (3.2), Lemma 4.1, all of Proposition 4.3, the cases of Lemma 6.2, the second-order terms in Claims 2 and 3(c), and the formal computation behind Claim 5. No error was found. Own test: 1499 zonoids of revolution, 3 ≤ d ≤ 8, no violation of S(ΠK) ≤ S(K); they have no very narrow bumps, and for general K the inequality is false (see the addendum); the second variation agrees with the formula. No proof depends on numerics. All checks were made by automated readers.
 
 ## Status word
 
 Unchanged: **partial**. Open: is every solution with positive curvature an ellipsoid?
 
 Written 17:45 PT, 29 December 2026.
+
+## Addendum after the two paper audits (19:24 PT, 29 December 2026)
+
+The paper is final (version 1.0, 27 pages; both paper audits ACCEPT WITH FIXES, all fixes applied; `paper/projection-body-entropy/STATUS.md`). No claim of the table changes. New facts:
+
+1. **The inequality S(ΠK) ≤ S(K) is false for general K** (paper audit 2, issue 1): in every dimension d ≥ 3 and arbitrarily close to every K₀ ∈ 𝒦_+^d that is not a solution there are bodies with S(ΠK) > S(K). Proof: Remark 10.5 of the paper; checked again by paper auditor 1, also with an independent program. So the hypothesis (H_d) of `constructor_A.md` for all K is false. Claim 1 keeps its content for solutions only, and there the inequality is open and equivalent to the main question.
+2. The variant of the two-observer proposition that only the integrator had read (Proposition 4.3, Lemma 7.4) was derived again by both paper auditors: correct.
+3. The md5 sum of `audit_hostile_A.md` in the table is that of the final file. The first version of this record gave d6ceeb5c4c1852e785d5311e533c846d; a file with this sum is not in the repository. The verdicts in the final file are those of the table. Its issue 8 (cosmetic) was not listed here before; the paper satisfies it.
