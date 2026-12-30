@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+N130, target one-sided-distribution-3. PARTIAL: doubly one-sided uniqueness theorem with both conditions in distribution, if the exceptional set of ONE of f, f^ occupies at most J dyadic scales or has at most 2^J pieces, J*ab*log^2 M <= c M (Theorem 1); question (c) under this condition with J = M^kappa, kappa < 1-1/p-1/q (Theorem 2); question (a) up to log^3(ab) for functions with a stretched-exponential left tail (Corollary 3). Uses Corollary B of targets/semi-one-sided-7 (N134). Questions (a)-(c) in general stay open.
+Tue Dec 29 06:57:51 PM PST 2026
+71fa77f3ce79f9cbbd6a5868704b7949  constructor_A.md
+88b35ace181c4e79800ab0a9dc8f76f6  blind_statements_A.md

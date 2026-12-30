@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/constant-maximal-sections-2 (problem N110). Second main proof complete: 29 December 2026, 19:05 PT. PARTIAL: the question of the source is not decided.
+
+constructor_A2.md extends constructor_A.md (d=3) to every dimension d>=3 and replaces "constant on the sphere" by "constant on a non-empty open set". It is self-contained, so one audit of constructor_A2.md covers Theorems A, B, C of constructor_A.md as well (Propositions 7, 10 and Corollary 8 of constructor_A.md are not repeated there).
+
+Claims: Theorem 1 (Lemma V in dimension d for odd functions holomorphic on Q_{rho_d}); Theorem 2 (a convex body with h_K = 1+f, |f| <= eps_d on Q_{rho_d}, with constant M_K and P_K is a ball); Theorem 3 (for every rho, Lemma V on Q_rho implies the same with eps(rho,d)); Corollary 4 (Hausdorff neighbourhood of the ball inside a class with a fixed bound on Q_rho, rho > rho_d).
+
+Not claimed: smooth bodies, small radius of analyticity, bodies far from the ball.
+
+md5 constructor_A2.md: ef82d5b1f1b9dacd9549f57eb3e56340
+md5 blind_statements_A2.md: 00320b99eb31a296b19c3f20637de985

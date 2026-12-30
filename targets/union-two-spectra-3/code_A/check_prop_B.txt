@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+p = 7  largest multiplicity (blocks at independent translates): 1  V_l, U_l disjoint: True
+ injective: True  labels: 97  <= 8p^2 = 392  max D = 0.07715  sum D^2 = 0.15146  bound 0.02296
+ half-cell formula, max error on 200 random k: 3.751568061060098e-17
+ min over all blocks of the cross entries of (1+Re W)/2 times p: 0.00847462006650047  (1/pi^3/4 = 0.008062883608299874 )
+p = 11  largest multiplicity (blocks at independent translates): 1  V_l, U_l disjoint: True
+ injective: True  labels: 323  <= 8p^2 = 968  max D = 0.04767  sum D^2 = 0.12845  bound 0.02583
+ half-cell formula, max error on 200 random k: 2.34560606430759e-17
+ min over all blocks of the cross entries of (1+Re W)/2 times p: 0.00851508215804668  (1/pi^3/4 = 0.008062883608299874 )
+p = 13  largest multiplicity (blocks at independent translates): 1  V_l, U_l disjoint: True
+ injective: True  labels: 544  <= 8p^2 = 1352  max D = 0.04003  sum D^2 = 0.11427  bound 0.02663
+ half-cell formula, max error on 200 random k: 1.3706256816531623e-17
+ min over all blocks of the cross entries of (1+Re W)/2 times p: 0.008485779737511393  (1/pi^3/4 = 0.008062883608299874 )
+p = 31  largest multiplicity (blocks at independent translates): 1  V_l, U_l disjoint: True
+ injective: True  labels: 4392  <= 8p^2 = 7688  max D = 0.0164  sum D^2 = 0.09452  bound 0.02927

@@ -1,0 +1,31 @@
+Curated by Paata Ivanisvili
+zone 0 (T=0.732051): smallest slope on the right arc 13.5959
+  level 1: min slope/T^3 = 35.8512, max half distance/T = 0.2779, single crossing margin - (disjoint), M-concavity quotient 33298091.5
+  level 2: min slope/T^3 = 22.3272, max half distance/T = 0.1554, single crossing margin - (disjoint), M-concavity quotient 7756367.5
+  level 3: min slope/T^3 = 17.4144, max half distance/T = 0.0834, single crossing margin - (disjoint), M-concavity quotient 4284190.6
+  level 4: min slope/T^3 = 15.3901, max half distance/T = 0.0434, single crossing margin - (disjoint), M-concavity quotient 3259979.3
+  level 5: min slope/T^3 = 14.4779, max half distance/T = 0.0222, single crossing margin - (disjoint), M-concavity quotient 2858507.3
+zone 1 (T=0.324544): smallest slope on the right arc 0.6284
+  level 1: min slope/T^3 = 1.1433, max half distance/T = 0.3429, single crossing margin - (disjoint), M-concavity quotient 16698.6
+  level 2: min slope/T^3 = 1.0979, max half distance/T = 0.1857, single crossing margin - (disjoint), M-concavity quotient 6343.4
+  level 3: min slope/T^3 = 0.8559, max half distance/T = 0.0972, single crossing margin - (disjoint), M-concavity quotient 4003.2
+  level 4: min slope/T^3 = 0.7343, max half distance/T = 0.0498, single crossing margin 0.06086, M-concavity quotient 3028.1
+  level 5: min slope/T^3 = 0.6861, max half distance/T = 0.0253, single crossing margin 0.02022, M-concavity quotient 2793.0
+zone 2 (T=0.098661): smallest slope on the right arc 0.3091
+  level 1: min slope/T^3 = 0.3507, max half distance/T = 0.3785, single crossing margin - (disjoint), M-concavity quotient 1923.4
+  level 2: min slope/T^3 = 0.5193, max half distance/T = 0.1949, single crossing margin - (disjoint), M-concavity quotient 1084.4
+  level 3: min slope/T^3 = 0.4115, max half distance/T = 0.0990, single crossing margin 0.06912, M-concavity quotient 798.6
+  level 4: min slope/T^3 = 0.3610, max half distance/T = 0.0499, single crossing margin 0.01954, M-concavity quotient 612.6
+  level 5: min slope/T^3 = 0.3407, max half distance/T = 0.0251, single crossing margin 0.00744, M-concavity quotient 561.3
+zone 3 (T=0.022583): smallest slope on the right arc 0.2682
+  level 1: min slope/T^3 = 0.2484, max half distance/T = 0.3904, single crossing margin - (disjoint), M-concavity quotient 958.4
+  level 2: min slope/T^3 = 0.3897, max half distance/T = 0.1963, single crossing margin - (disjoint), M-concavity quotient 719.9
+  level 3: min slope/T^3 = 0.3514, max half distance/T = 0.0985, single crossing margin 0.04881, M-concavity quotient 564.4
+  level 4: min slope/T^3 = 0.3084, max half distance/T = 0.0494, single crossing margin 0.01482, M-concavity quotient 443.7
+  level 5: min slope/T^3 = 0.2883, max half distance/T = 0.0247, single crossing margin 0.00585, M-concavity quotient 389.2
+limit T -> 0: smallest slope on the right arc 0.2713
+  level 1: min slope/T^3 = 0.2588, max half distance/T = 0.3941, single crossing margin - (disjoint), M-concavity quotient 870.4
+  level 2: min slope/T^3 = 0.4081, max half distance/T = 0.1968, single crossing margin - (disjoint), M-concavity quotient 680.3
+  level 3: min slope/T^3 = 0.3568, max half distance/T = 0.0984, single crossing margin 0.04645, M-concavity quotient 539.9
+  level 4: min slope/T^3 = 0.3098, max half distance/T = 0.0492, single crossing margin 0.01441, M-concavity quotient 427.4
+  level 5: min slope/T^3 = 0.2907, max half distance/T = 0.0246, single crossing margin 0.00577, M-concavity quotient 371.5

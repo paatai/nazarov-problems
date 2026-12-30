@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+x=1.05  B=0.4637180129740506  (certified enclosure of the earlier paper [.4637180124,.4637183666]) True
+x=1.10  B=0.4292885161309188  (certified enclosure of the earlier paper [.4292885149,.4292888666]) True
+x=1.15  B=0.3966960071968591  (certified enclosure of the earlier paper [.3966960065,.3966963540]) True
+x=1.20  B=0.3658957030410330  (certified enclosure of the earlier paper [.3658957028,.3658960455]) True
+x=1.25  B=0.3368512585574238  (certified enclosure of the earlier paper [.3368512583,.3368515941]) True
+x=1.30  B=0.3095623246783911  (certified enclosure of the earlier paper [.3095623245,.3095626522]) True
+x=1.35  B=0.2839838096748696  (certified enclosure of the earlier paper [.2839838093,.2839841279]) True
+x=1.40  B=0.2600733232063037  (certified enclosure of the earlier paper [.2600733223,.2600736307]) True
+x=1.45  B=0.2369426201723731  (certified enclosure of the earlier paper [.2369426199,.2369429303]) True
+x=1.50  B=0.2153063105988441  (certified enclosure of the earlier paper [.2153063104,.2153066087]) True
+x=1.55  B=0.1952296515897069  (certified enclosure of the earlier paper [.1952296515,.1952299371]) True
+x=1.60  B=0.1766489705473601  (certified enclosure of the earlier paper [.1766489704,.1766492430]) True
+x=1.65  B=0.1594862265129443  (certified enclosure of the earlier paper [.1594862264,.1594864859]) True
+x=1.70  B=0.1436703849394842  (certified enclosure of the earlier paper [.1436703849,.1436706307]) True
+all values inside the earlier certified enclosures: True

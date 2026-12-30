@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+(output of check_witness.py)
+centre 0.0000: threshold T' = 5.6056 (Lemma 5.3 uses 5.79)
+centre 1.0000: threshold T' = 5.6056 (Lemma 5.3 uses 5.79)
+centre 2.0023: threshold T' = 5.7307 (Lemma 5.3 uses 5.79)
+random search: smallest cost of a configuration built to have no witness at T'=5.79: 1.0127 (> 1.002 needed)

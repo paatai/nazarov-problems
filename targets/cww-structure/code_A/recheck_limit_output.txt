@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+z_inf 0.7994813265 ratio 0.20051867 Lambda 0.40986401 V* 0.08197280
+it 4 K(1)= 158.04315294360674  lam(1)= 0.40986401251491983 V(1)= 0.08197280250296929 dV/dtheta= 0.40986401251491983
+min curvature on window +-0.001:  156.86780281460793
+k0 = min kappa on J_{i+1}: 0.2705 at z=0.6620
+theta,lam: J^- 0.3379 0.1000  rho 0.2940 0.0827 V 0.00447  J^L+ 0.2100 0.0123
+(Z5) Lambda' = 0.12736   (log: 0.12962)
+(Z6) W = 0.00166
+(Z4) min Xi = 0.004776 at z=0.7060   (log: 0.001812)
+(Z7) 0.0123 + 0.06326 < 0.0827
+(Z8) margin 0.003845 at z=0.6620 (log: 0.0001466)
+(Z9) margin 0.001350 at z=0.6050 (log: 0.0003740)
+(Z8b) R<0 beyond the window: True True
+(Z10) min of the lower bound of E on the critical set: 0.015396 at theta_a=0.8443 z=0.5000, points 15418
+(Z11) violations 0, weakest point value 0.00575 at theta_a=1.0030 theta_b=0.2016
+(Z12) sup g=0.42187 margin 0.000527  (log: 0.4393, 0.000310)
+      k0 > 2.6 hm^2: 0.2705 > 0.0058

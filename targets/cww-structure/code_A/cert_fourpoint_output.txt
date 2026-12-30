@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+-P(1,sqrt3) = [0.020358711 +/- 4.00e-11]  R(1,sqrt3) = [0.032879445 +/- 3.07e-10]  bound for R(y3,N') = [0.0055051063 +/- 4.58e-11]  sum < 0.026: True
+(B') certified: True  smallest quotient (must be > 1): [1.07385 +/- 3.76e-6]  time 4.1
+(FI) certified: True  boxes 1814  accepted 829  smallest lower bound [9.5943e-5 +/- 9.28e-11]  depth 11  time 23.4

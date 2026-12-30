@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+p 509 blocks 100 mean |V'| 65.55 mean |U'| 62.45 p/8 63.625
+R within blocks (V, U): 1 1
+cross multiplicities (V, U): 1 1
+V'xU' -> K' injective in every block: True
+number of labels 144281 (p^2 = 259081 )
+max D_k 0.0017998819085225772  sum D_k^2 0.01167731562631086  sum D_k 31.953429284166162
+
+real	0m28.551s
+user	0m13.414s
+sys	0m1.184s
+p 1009 blocks 200 mean |V'| 127.405 mean |U'| 125.595 p/8 126.125
+R within blocks (V, U): 1 1
+cross multiplicities (V, U): 1 1
+V'xU' -> K' injective in every block: True
+number of labels 697470 (p^2 = 1018081 )
+max D_k 0.0007908761920831731  sum D_k^2 0.01045983447802315  sum D_k 63.2052306979804
+
+real	17m41.932s
+user	1m17.632s
+sys	0m1.766s

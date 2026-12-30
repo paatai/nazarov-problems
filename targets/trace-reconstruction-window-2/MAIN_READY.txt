@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+N203, constructor A, window 2. READY FOR AUDIT AND BLIND RECONSTRUCTION. Files frozen at 18:47 PT, Tuesday 29 December 2026
+(change since 18:43 PT: Section 0 added, a heuristic discussion of the source question and of the likely truth; no change in claims or proofs).
+Claims (one paragraph): For the deletion channel with deletion probability q, p = 1-q and X = 1 + log n/(1 + log(1/q)), there is an
+absolute constant C with log T(n,q,1/3) <= C p^{-1} (log n) X^{1.55} for all n >= 2 and 0 <= q < 1 (Theorem M). So for fixed q and delta,
+exp(C_q (log n)^{2.55}) traces suffice (before: exp(C_q (log n)^3)). More precisely, every pair x != y is separated by the expectation of a
+product of at most O((log n)^2) trace letters at fixed ranks with a gap > exp(-C p^{-1} (log n) X^{1.55}) (Proposition S). The proof
+changes two places of the manuscript UB2 (DOI 10.83295/wutv-gb4e): (a) one multiscale step for two words costs 5.84E instead of
+7.98E (Prop. 5.1, Lemmas 5.2-5.4: phase chain normalised by the sizes of the Fourier values; quadratic minimisation over a Cauchy
+measure), (b) the passage to traces costs no factor n per letter (Lemma 6.1). Not covered: UB2's polynomial-time decoder, lower
+bounds, exponents below 2 (floor of the method). Numerical facts: code_A/constants.py (interval arithmetic).
+md5:
+9cf725e8faa42a6d26a7a58ca86f586c  constructor_A.md
+38ceef0a5abf46eb6c0d7b61cc2fe345  blind_statements_A.md
+17a50f40c357b7281e819b333dbe88f7  code_A/constants.py

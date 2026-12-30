@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/constant-maximal-sections-2 (problem N110). First main proof complete: 29 December 2026, 18:44 PT. PARTIAL: the question of the source is not decided.
+
+Claims (constructor_A.md): local rigidity in an infinite-dimensional class.
+Theorem A. There is an absolute rho_0 such that Lemma V holds for every odd phi that is holomorphic on the complex neighbourhood Q_{rho_0} = {z in C^3 : z.z = 1, |Im z| < sinh rho_0} of S^2 (no bound assumed; contains polynomials and entire functions).
+Theorem B. There are absolute rho_0, eps_0 > 0 such that a convex body K in R^3 with constant maximal sections and constant projections is a ball if h_K = 1 + f with f holomorphic and |f| <= eps_0 on Q_{rho_0}.
+Theorem C. For every rho > 0: if Lemma V holds for the functions holomorphic on Q_rho, then the statement of Theorem B holds with rho in place of rho_0 and some eps(rho).
+Also: a priori estimate for analytic solutions of V_phi = const (Prop. 7); smooth almost periodic solutions of the flat high-frequency model (Prop. 10), so small-scale arguments cannot prove Lemma V for smooth functions.
+
+Not claimed: Lemma V for smooth functions or for a small radius of analyticity; the question for bodies that are only smooth or far from the ball.
+
+md5 constructor_A.md: 75437e1d10c08623625aa26ba4c185ac
+md5 blind_statements_A.md: 8cea4af484400d610b347dd66914ee75
+Work goes on in log_A.md and, if a further theorem is found, in constructor_A2.md; constructor_A.md is not changed any more.

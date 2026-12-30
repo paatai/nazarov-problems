@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+MAIN READY (PARTIAL), 19:12 PT, 29 December 2026. Target union-two-spectra-3, problem N132 (union of two Zygmund spectra).
+The question for general pairs and mu(E) <= 1/2 stays OPEN. M(k) = #{(a,b) in L1 x L2 : a-b = k}. Claims of constructor_A.md, all [proved], re-read once as a hostile referee:
+1. Theorem 1. For ALL E of positive measure C(E, L1 u L2) <= G_{R,D}(mu(E)) if R(L1), R(L2) <= R and the k < 0 with M(k) > R lie in at most D dyadic intervals; no condition on k > 0.
+   Contains: L1 in N, L2 in -N (D = 0); all pairs whose differences of multiplicity > R satisfy delta L <= |k| <= L; J consecutive blocks; pairs without long increasing chains of essential pairs.
+   General form for J sets with condition (*). Key: Lemma J (Jensen's formula, two-constants theorem at height 1/W, smooth means; induction over the scales).
+2. Theorem 2. If min(M(k), M(-k)) <= R for all k >= 1 (e.g. no a+a' = b+b'), the uniform bound holds for mu(E) > 1/3. Proposition 3: mu(E) <= 1/3 + (8/9) Re int g^2 + small for all disjoint pairs.
+3. Propositions 4, 5. Structure of bad families: just below 1/2 they are nearly orthogonal to their translates; a fixed amount of energy of g sits at arbitrarily small scales.
+4. Lemma A, Proposition B. (ARITH) => N132, but (ARITH) is false, and so is compactness for flat bounded multipliers (grids in Z built from F_p^3).
+5. Proposition C (rigidity of exact grids without torsion), Proposition D (one-sided multipliers act compactly), Lemma E (exact form of what is missing).
+Numerics (code_A) are evidence only. Files frozen from now on.
+constructor_A.md                           md5 bb04d89b0716c67e99ab6e51ac805822
+blind_statements_A.md                      md5 fb841a0b6d3aabe6e3aaf0de13077716
+blind_hints_A.md                           md5 ab08694fc35637d47e32272d40779c1a
+code_A/check_prop_B.py                     md5 904f3c976661ccf91d4640bd955259cf
+code_A/check_prop_B.txt                    md5 7aa13e462e2e1697cb8ba5e1862d7837
+code_A/arith_counterexample.py             md5 3341b908787fdf4212d89a961ea0b27d
+code_A/arith_counterexample.txt            md5 521d60826a6dd713507ab1f46770cfe3
+code_A/working_log_2026-12-29.md           md5 d27f9fe9d2a7b51ccb9295f522d7fc8a
+Blind files: blind_statements_A.md (level 1), blind_hints_A.md (level 2).

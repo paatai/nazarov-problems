@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+psi = double integral of the density: max error 9.8e-20
+four-point decomposition, case I: 1.99e-19, case II: 1.99e-19
+min ratios (A') 5.391 (B') 6.36 (FI) 4.13; min of nested minus other pairings: 3.001e-10, 2.84e-10
+curvature of L on I_{3/2}: formula 0.1811753474, polynomial 0.1811753474
