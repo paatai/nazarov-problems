@@ -1,31 +1,38 @@
 Curated by Paata Ivanisvili
 
-**Status: DRAFT, paper audit pending** (version 18, 29 December 2026, 16:03 PT; version 17 was FINAL, its record follows below).
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 18, 29 December 2026, 17:44 PT).
 
 | | |
 |---|---|
-| Version | 18: new Theorem CF and new Section 25, measures with a continuous field (problem N060) |
-| Pages | 160 (version 17: 154). New pages: 18 to 19 (Theorem CF), 154 to 159 (Section 25) |
-| `main.tex` | md5 72c813efac3df81a655f9b9836b45ca6 |
-| `main.pdf` | md5 42d952ec3f15b37bad73937cc2fd2765 |
-| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md` (a926d7b889a00a9a312260ff7bddbf7b), `audit_hostile_BC.md` (a0788939b3ee42bf7ff7804a84029cf6), `blind_reconstruction_BC.md` (b1f6173301ac9c9ddf108ca370b605bc); verdicts in `AUDIT.md` there |
-| Changes | `REVISIONS.md`, section "Version 18" |
+| Version | 18: Theorem CF and Section 25, measures with a continuous field (problem N060) |
+| Pages | 160 (version 17: 154) |
+| `main.tex` | md5 5fa897e33351e774f4bc8e81bd02703f (audited draft: 72c813efac3df81a655f9b9836b45ca6) |
+| `main.pdf` | md5 5c6579c02effad936c35271e67222ed1 |
+| Audit 1 | `AUDIT_paper_1_v18.md`, md5 864ca9edc95317d8c55255876872007f: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 2 cosmetic, 1 optional); program in `code_audit1_v18/` |
+| Audit 2 | `AUDIT_paper_2_v18.md`, md5 d2b3d65054acdf84a52733644d4b8bee: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 3 cosmetic, 1 optional); program in `code_audit2_v18/` |
+| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md`, `audit_hostile_BC.md`, `blind_reconstruction_BC.md`; verdicts in `AUDIT.md` there |
+| Changes | `REVISIONS.md`, sections "Version 18" and "Version 18, final" |
+
+**Fixes of the two paper audits.** (In the reports the program folders are called `riesz_code_audit1/` and `riesz_code_audit2/`.)
+
+| Item | Place | What was done |
+|---|---|---|
+| Audit 1 M1 = audit 2 no. 1 (minor) | Section 25, first paragraph | the proofs use Remark 2.9(c) from Sections 2–23; text of audit 2 |
+| Audit 1 M2 = audit 2 no. 2 (minor, credit) | before Lemma 25.5 | the lemma also follows from the Martin representation of [BKK, Theorems 2 and 3]; text of audit 2 with "every function … is a multiple", which is also right if the point at infinity is not accessible |
+| Audit 2 no. 3 (cosmetic) | Remark 25.13(a) | Theorem I is quoted, and the form of F is derived in the right order |
+| Audit 1 C1 = audit 2 no. 4 (cosmetic) | (P2) | place in [BKK] for the weak convergence |
+| Audit 2 no. 5 (cosmetic) | (P1) | how [BKK, (19)] is applied |
+| Audit 1 C2 (cosmetic) | abstract | "the same lower bound" replaced by the formula |
+| Audit 2 no. 6 (optional) | new Remark 25.14; one sentence in Section 1.13 | applied: a continuous field implies that the measure is diffuse, so Theorem CF is about all reflectionless measures ≠ 0 with a continuous field. The proof is complete in audit 2; auditor 1 checked it in the merge, and his report has an independent argument for a stronger local bound |
+| Audit 1 C3 (optional) | – | not applied: the example of the ball with an external linear field for Remark 25.13(c). Both auditors have it only with a numerical check of a classical formula, not with a proof |
+
+No number of a theorem, lemma or equation changed (Remark 25.14 is the last numbered item of Section 25). Merged by paper auditor 1; every changed place was read again in the compiled PDF.
 
 **What is new.** Theorem CF. Let d−1 < s < d, and let μ ≠ 0 be a *locally finite* measure with ∫_{|x|≥1}|x|^{−s−1}dμ < ∞ whose renormalized field is continuous and constant on supp μ. (i) If the field is bounded, then μ = c·m_d. (ii) Under the growth condition (G) for the α-stable process, α = d+1−s, μ = c·m_d or μ is the image of c·(x_d)_+^{(s−d+1)/2}dx under a rigid motion. (iii) The same, with a rotation, if μ is homogeneous; (G) is not needed. By Proposition 25.3 every reflectionless measure with a continuous field satisfies the hypotheses.
 
 **Correction built in.** The blind statement had "nice" (μ(B(x,r)) ≤ Λr^s for all balls), which makes the theorem empty by Jaye and Nazarov (II, Proposition 3.3). The paper says "locally finite" and explains the difference after the theorem.
 
 **Which proof.** That of the blind reader (Sections C.1 to C.6 of the reconstruction). It is self-contained up to four facts quoted from Bogdan, Kulczycki and Kwaśnicki (2008): the Poisson kernel and the composition rule for harmonic measures, Harnack's inequality (Lemma 3) and the uniform boundary Harnack principle (Theorem 1 in the form (44)); their Lemma 8, which the constructor used, is not needed. The step on the line does not use the results of the paper on the line, so the audit's fix C-2 is built in. The audit's fixes C-1, C-3 and C-5 are built in; the second proof for bounded fields without continuity (C-4) is not used and nothing is claimed about discontinuous fields.
-
-**Points that a paper auditor should attack.**
-1. Proposition 25.3 (marked ‡): the formula ⟨R(fμ),1⟩ = −∫fF dμ by mollification. Written by the integrator; the audit has the argument only for product measures.
-2. Lemma 25.4: weak convergence of harmonic measures for the exhaustion of Ω_r by compactly contained open sets; irregular boundary points.
-3. Lemma 25.5: the use of the boundary Harnack principle for D = Ω ∩ B_r, also in dimension one with 1 < α < 2; the constant must not depend on r.
-4. Lemma 25.6: (c) the shape of the support; (e) homogeneity excludes δ₀ and δ₀′.
-5. Proof of (ii): monotone limits; Harnack's inequality for disconnected Ω_r.
-6. Proof of (iii): Step 1 (homogeneity of the renormalized field), (2a) no flux through Ω, (2b) finite energy of V^±, Lemma 25.11 (spectral gap λ₁ = d+1−α), the sign argument with w⁺ − qw⁻.
-7. Credits: Caffarelli, Ros-Oton and Serra, Theorem 4.1, and Caffarelli, Salsa and Silvestre, Section 5, were opened by the integrator (arXiv versions); the article of Bañuelos and Bogdan could not be opened (data from Crossref).
-8. The abstract was shortened (list in `REVISIONS.md`).
 
 ---
 

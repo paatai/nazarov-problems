@@ -94,3 +94,15 @@ Changed:
 
 No old theorem, proof or constant changed. Title and acknowledgment unchanged.
 Before: `main.tex` md5 2b5f02bc96f4b23c9fe9e4fd338a6836 (154 pages). After: `main.tex` md5 72c813efac3df81a655f9b9836b45ca6, 160 pages. Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+
+## Version 18, final (29 December 2026, 17:44 PT): fixes of the two paper audits
+
+Before: `main.tex` md5 72c813efac3df81a655f9b9836b45ca6 (160 pages). After: `main.tex` md5 5fa897e33351e774f4bc8e81bd02703f, 160 pages.
+1. Section 25, first paragraph. Old: "and it does not use the results of Sections 2–23." New: "From Sections 2–23 the proofs use only the elementary Remark 2.9(c)."
+2. Before Lemma 25.5: two sentences on the Martin representation of [BKK, Theorems 2 and 3].
+3. (P1): "by [BKK, (19)], applied with $D$ in place of $U$ and $B_r$ in place of $D$". (P2): "[BKK, Section 2, after (19)]; recall that $D$ is bounded".
+4. Remark 25.13(a): the third sentence replaced by four sentences (continuity of the field, Theorem I, sign of $F\cdot e_d$, mean value property).
+5. New Remark 25.14 (a continuous field implies diffuseness), and one sentence on it in Section 1.13.
+6. Abstract: "the same lower bound holds" → "the lower bound $\nu([0,R])\ge cR^{1+\beta/2}$ holds, too".
+
+No number changed. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull boxes.
