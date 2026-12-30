@@ -2,7 +2,18 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/sphere-skeletons
 
-Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+Status: FINAL (version 3: both paper audits ACCEPT WITH FIXES, all fixes applied; version 3.1 adds one short proposition, checked by a second reader: VALID WITH FIXES, all fixes applied; see the next section)
+
+## Version 3.1 (15:07 PT, corrected at 16:26 PT, 29 December 2026): the bound 2N − 4 for the number of local maxima is attained for every N ≥ 6; correction of the numerical section, credits
+
+**What was wrong.** No theorem was wrong. But the abstract, Theorem 1.7(d), the sentence after the table in Section 12 and Question 13.3 gave the impression that M = 2N − 4 occurs only for N = 3, 4, 6, 12. The numerical search had missed the maximum for N = 7 (it has 7, the true value is 10) and for N = 8–11 and 13–20.
+**New.** Proposition 7.1 (Section 7.3): for every N ≥ 6 the two poles and a regular (N − 2)-gon on the equator form a Morse–Smale configuration with 2N − 4 maxima and 3N − 6 saddles; the skeleton is the prism. New parts: Theorem 1.9(e); Theorem 1.7(d) for all N ≥ 6; a third row in the table of Section 12. Question 13.3 is restricted to N = 5 and to the list of the maps with 2N − 4 vertices. The numbers of all statements and equations are unchanged; the old Sections 7.3 and 7.4 are now 7.4 and 7.5.
+**Credits.** Aulbach, Markham and Murao (New J. Phys. 12 (2010)) for N = 7; Aulbach's thesis (2011) for large N, and Conjecture 23 there, which is contained in Remark 5.6(a); Rhie (2003) for the model of the computation; Lodge–Luo–Mukherjee (2022), Geyer–Hlushchanka (version 5, 2026) and McKay (2022) on critically fixed anti-rational maps. Seven new references.
+**Checks of Proposition 7.1.** Two derivations by two readers of this project: `catalog/recheck/sweep_2026_12_29_older/notes_E.md`, block N069 (searcher), and the printed proof, written independently in other coordinates; numerical count of the critical points for N = 5,…,21 (agrees). **Second reader:** `SECOND_CHECK_bipyramid.md` md5 7ec44138dce3e68c5946aeaff6cb3f99, **VALID WITH FIXES**: first a blind proof (a third derivation) with an own numerical test for N = 5,…,12 (critical points, types, both graphs), then a line-by-line reading of Section 7.3, of all changed places of version 3.1 and of the quoted sources. He read `main.tex` md5 `0f62df062cdb96a5a53674f10e64c752`. All his fixes were applied at 16:26 PT: one outdated sentence at the end of Section 1.1 ("attained for N = 3, 4, 6, 12"), one incomplete reference in Section 12, credits to [AMM10] in Section 1.7 (its Theorem 1 has the bound 2N − 4 for N ≥ 4 and states with nonnegative coefficients; it also has 2N − 4 points for N = 4, 6, 12), and the wording of the duality in Section 7.3. Added by the writer: the exception in the sentence on Conjecture 23 of [Aul11] now reads "up to a rotation" (example: the points i, i, −i, −i give nonnegative coefficients and a whole circle of maxima). The two paper auditors of version 3 have not read version 3.1. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `7c454e16aa73dfbcb569450f8868e51b`, `main.pdf` md5 `ecbc0fdb570066c674e11ac87d5f25d5`, 46 pages (version 3: 44). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `4bad7168942ba66543cf07d4c0db91fb`, `main.pdf` md5 `330954c8895811f335b26f266b57c1c5`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Version 3
 
 Version 3, 22 December 2026, 04:11 PT.
 
@@ -44,7 +55,7 @@ Version 3, 22 December 2026, 04:11 PT.
 - Loop saddles for N = 12 (`targets/skeleton-sphere-pendant/second_check_S.md`, Section 5): one proof, one complete check (`SECOND_CHECK_optional.md`, part B). Not on the sheet and not in the paper: the final version says that the case 4 ≤ N ≤ 12 is not treated.
 
 ## 4. Open questions in the paper
-Section 13: genericity for N ≥ 4; which maps occur for N ≥ 4; for which N loop saddles occur; Morse–Smale configurations with 2N − 4 maxima; the local structure for many points.
+Section 13: genericity for N ≥ 4; which maps occur for N ≥ 4; for which N loop saddles occur; Morse–Smale configurations with 2N − 4 = 6 maxima for N = 5, and the maps with 2N − 4 vertices (version 3.1); the local structure for many points.
 
 ## 5. Sources (md5)
 `targets/skeleton-sphere-pendant/`: `constructor_A.md` 410dbf4a87a0da2ea6be6452e6940672, `audit_hostile_A.md` b82557e5005749d4048f43a6cc60f7d5, `blind_reconstruction_A.md` 24b093d9a27ba4d870fab521ddaa92b8, `second_check_S.md` e82cc7e1873eecfeafaa59fa0b945822.

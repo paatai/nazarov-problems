@@ -45,13 +45,13 @@
 
 \title[Skeletons of gravitational allocation on the sphere]{Skeletons of gravitational allocation for random points on the sphere}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 3, 22 December 2026}
+\date{Version 3.1, 29 December 2026}
 
 \subjclass[2020]{Primary 60D05; Secondary 30C15, 30C20, 31A15, 37C10, 05C10}
 \keywords{Gravitational allocation, gradient flow, random points on the sphere, plane graphs, separatrices, Neumann problem, narrow escape}
 
 \begin{abstract}
-Let $a_1,\dots,a_N$ be distinct points of the unit sphere $S^2$ and $U(x)=\sum_i\log|x-a_i|$. The basins of the points $a_i$ under the gradient flow of $U$ form the gravitational allocation of Holden, Peres and Zhai. The skeleton of the flow is the graph on the sphere whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins. Nazarov, Sodin and Volberg asked for a description of all skeletons that occur with positive probability when the points are independent and uniformly distributed. We answer the question for $N\le3$. For three points exactly two skeletons occur: the figure-eight, if $U$ has one local maximum, and the theta graph, if it has two. The reason is that, for almost every configuration of three points, the two gradient curves that descend from a saddle end at the two points nearest to the saddle. For every $N\ge2$, almost surely at least two edges end at every local maximum, so there is no vertex of degree one. This follows from a theorem on the Neumann problem: on a simply connected domain of the sphere of area at most $2\pi$, the solution of $\Delta V=-1$ with zero normal derivative and one point sink on the boundary has no critical point. The bound $2\pi$ for the area is best possible. With positive probability there are local maxima at which exactly two edges end, for every $N\ge4$, and saddles whose two descending curves end at the same point, for every $N\ge13$; when there are no saddle connections, such saddles correspond to the isthmuses of the skeleton. We also show that the skeleton is connected and that its faces are the basins, which are discs of area $4\pi/N$; that for $N\ge3$ there are at most $2N-4$ local maxima and at most $5N-10$ critical points, with equality for the vertices of the regular tetrahedron, octahedron and icosahedron; and that several infinite families of skeletons occur. A complete list for $N\ge4$ is not known.
+Let $a_1,\dots,a_N$ be distinct points of the unit sphere $S^2$ and $U(x)=\sum_i\log|x-a_i|$. The basins of the points $a_i$ under the gradient flow of $U$ form the gravitational allocation of Holden, Peres and Zhai. The skeleton of the flow is the graph on the sphere whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins. Nazarov, Sodin and Volberg asked for a description of all skeletons that occur with positive probability when the points are independent and uniformly distributed. We answer the question for $N\le3$. For three points exactly two skeletons occur: the figure-eight, if $U$ has one local maximum, and the theta graph, if it has two. The reason is that, for almost every configuration of three points, the two gradient curves that descend from a saddle end at the two points nearest to the saddle. For every $N\ge2$, almost surely at least two edges end at every local maximum, so there is no vertex of degree one. This follows from a theorem on the Neumann problem: on a simply connected domain of the sphere of area at most $2\pi$, the solution of $\Delta V=-1$ with zero normal derivative and one point sink on the boundary has no critical point. The bound $2\pi$ for the area is best possible. With positive probability there are local maxima at which exactly two edges end, for every $N\ge4$, and saddles whose two descending curves end at the same point, for every $N\ge13$; when there are no saddle connections, such saddles correspond to the isthmuses of the skeleton. We also show that the skeleton is connected and that its faces are the basins, which are discs of area $4\pi/N$; that for $N\ge3$ there are at most $2N-4$ local maxima and at most $5N-10$ critical points, and that these bounds are attained for $N=3$, $N=4$ and every $N\ge6$, for $N\ge6$ by the two poles and a regular $(N-2)$-gon on the equator; and that several infinite families of skeletons occur. A complete list for $N\ge4$ is not known.
 \end{abstract}
 
 \maketitle
@@ -74,7 +74,7 @@ V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)\,.
 \textsc{Question 12.6.} \emph{Describe all possible skeletons of the gradient flow on $\Chat$ of the potential $V$ that are realized with positive probability.}
 \end{quote}
 
-Holden, Peres and Zhai note that their estimate of the expected number of local maxima ``addresses a question of Nazarov, Sodin, and Volberg [NSV07, Question 12.6], who, in the context of gravitational allocation to the zero set of a Gaussian analytic function, ask about properties of the graph whose vertices are maxima for the potential $U$ and whose edges formed by allocation cell boundaries''~\cite[Section~1.1]{HPZ21}. This paper is about Question~12.6. We answer it for $N\le3$, and for larger $N$ we prove necessary conditions and realisation results. For three points exactly two skeletons occur, the figure-eight and the theta graph (Theorems~\ref{thm:small} and~\ref{thm:three}). For every $N\ge2$ the skeleton has no vertex of degree one (Theorem~\ref{thm:degree}); this rests on a theorem on the Neumann problem with a point sink on the boundary of a simply connected domain of the sphere (Theorem~\ref{thm:sink}). Local maxima of degree two occur with positive probability for every $N\ge4$, and loop saddles, which correspond to isthmuses when there are no saddle connections, for every $N\ge13$ (Theorem~\ref{thm:small-degree}). We also prove a structure theorem for the skeleton, a linear bound for the number of its vertices and edges, which is attained for $N=3,4,6,12$, and we realise several infinite families of skeletons. A complete description for $N\ge4$ remains open.
+Holden, Peres and Zhai note that their estimate of the expected number of local maxima ``addresses a question of Nazarov, Sodin, and Volberg [NSV07, Question 12.6], who, in the context of gravitational allocation to the zero set of a Gaussian analytic function, ask about properties of the graph whose vertices are maxima for the potential $U$ and whose edges formed by allocation cell boundaries''~\cite[Section~1.1]{HPZ21}. This paper is about Question~12.6. We answer it for $N\le3$, and for larger $N$ we prove necessary conditions and realisation results. For three points exactly two skeletons occur, the figure-eight and the theta graph (Theorems~\ref{thm:small} and~\ref{thm:three}). For every $N\ge2$ the skeleton has no vertex of degree one (Theorem~\ref{thm:degree}); this rests on a theorem on the Neumann problem with a point sink on the boundary of a simply connected domain of the sphere (Theorem~\ref{thm:sink}). Local maxima of degree two occur with positive probability for every $N\ge4$, and loop saddles, which correspond to isthmuses when there are no saddle connections, for every $N\ge13$ (Theorem~\ref{thm:small-degree}). We also prove a structure theorem for the skeleton, a linear bound for the number of its vertices and edges, which is attained for $N=3$, $N=4$ and every $N\ge6$, and we realise several infinite families of skeletons. A complete description for $N\ge4$ remains open.
 
 \subsection{Setting}\label{sec:setting}
 Let $S^2\subset\R^3$ be the unit sphere with its round metric, area measure $\Area$, gradient $\nabla_S$ and Laplacian $\Delta_S$. We identify $S^2$ with $\Chat$ by the stereographic projection $x\mapsto(x_1+ix_2)/(1-x_3)$, which maps the north pole $e_3$ to $\infty$. Rotations of $S^2$ act on $\Chat$ by M\"obius maps, and the chordal distance satisfies
@@ -158,7 +158,7 @@ Let $N\ge2$ and let $A$ be a configuration.
 \[
 M\le2N-4,\qquad S\le3N-6,\qquad M+S\le5N-10 .
 \]
-\item[(d)] All three bounds in (c) are attained: for $N=3$ by every configuration $\{t,-t,\infty\}$ with $0<t<\sqrt{2/3}$, and for $N=4,6,12$ by the vertices of the regular tetrahedron, octahedron and icosahedron.
+\item[(d)] All three bounds in (c) are attained for $N=3$, $N=4$ and every $N\ge6$: for $N=3$ by every configuration $\{t,-t,\infty\}$ with $0<t<\sqrt{2/3}$, for $N=4,6,12$ by the vertices of the regular tetrahedron, octahedron and icosahedron, and for every $N\ge6$ by $0$, $\infty$ and the $(N-2)$-th roots of unity.
 \end{enumerate}
 \end{theorem}
 
@@ -232,6 +232,7 @@ The following types belong to $\cT_N$.
 \item[(b)] For $N=4,6,12$, the $1$-skeleton of the regular tetrahedron, cube and dodecahedron, respectively, realised by the vertices of the regular tetrahedron, octahedron and icosahedron. Here $G_A$ is the $1$-skeleton of the tetrahedron, octahedron and icosahedron.
 \item[(c)] For $N\ge3$, the bouquet of $N-1$ petals: one vertex with $N-1$ loops whose two ends are adjacent at the vertex, so that each loop bounds a disc disjoint from the other loops. Here $G_A$ is a star with $N-1$ edges.
 \item[(d)] For $N\ge3$, the nested bouquet: one vertex with $N-1$ loops $C_1,\dots,C_{N-1}$ such that the two ends of $C_k$ are separated at the vertex exactly by the ends of $C_1,\dots,C_{k-1}$. Here $G_A$ is a path with $N$ vertices.
+\item[(e)] For $N\ge6$, the $1$-skeleton of the prism over a regular $(N-2)$-gon, realised by $0$, $\infty$ and the $(N-2)$-th roots of unity. Here $G_A$ is the $1$-skeleton of the bipyramid over a regular $(N-2)$-gon.
 \end{enumerate}
 \end{theorem}
 
@@ -307,11 +308,13 @@ where $n(C)$ and $r(C)$ are the numbers of vertices and of faces inside $C$, and
 
 Proposition~\ref{prop:generic} is a special case of~\cite[Theorem~1.4]{Sun15}. Proposition~\ref{prop:realise} is the standard consequence of Peixoto's structural stability theorem~\cite{Pei62}. The fixed-point formulation of Theorem~\ref{thm:crit}(a) and the criterion~(b) are elementary; an equivalent local criterion for maxima, in terms of the coefficients of the Majorana polynomial, appears in the study of the Husimi function of spin states~\cite[Theorem~2]{CGS18}. For a rational function $r$ of degree $n\ge2$, Khavinson and Neumann~\cite{KhN06} proved that $r(z)-\bar z$ has at most $5n-5$ zeros, by applying Fatou's theorem to the anti-holomorphic map $z\mapsto\overline{r(z)}$. They also proved that at most $2n-2$ of these zeros satisfy $|r'|\le1$~\cite[Proposition~1]{KhN06}, and their proof gives at most $3n-3$ zeros with $|r'|>1$ when no zero has $|r'|=1$ and $r(\infty)\ne\infty$. Luce, S\`ete and Liesen~\cite[Theorem~1.1]{LSL15} pointed out a gap in one step of the original proof (the change of variables $w=1/z$ used there can create zeros with $|r'|=1$), gave a new proof that avoids it, and stated the bound of at most $3n-3$ zeros with $|r'|>1$ for every $r$. Applied with $r=R$ and $n=N-1$, these results imply Theorem~\ref{thm:crit}(c) (and, for every configuration, the bounds in Remark~\ref{rem:general}(a)); we include a self-contained proof in the nondegenerate case. For $N=3$ and $N=4$ the bound $M+S\le5N-10$ also follows from the bound $(N-1)^2+1$ for the number of critical points, which is immediate from Theorem~\ref{thm:crit}(a) and appears in Kidambi's thesis on vortex motion on the sphere~\cite[Proposition~4.1]{Kid99} (the critical points of $U_A$ are the stagnation points of $N$ point vortices of equal strength at the points of $A$; see also~\cite{KiN00}); Proposition~4.3 of~\cite{Kid99} describes the possible numbers of nondegenerate stagnation points for three vortices. The Platonic configurations are equilibria of identical point vortices, and their stagnation points, which are the critical points of $U_A$, may be known in the point-vortex literature, which we have not searched exhaustively. Part~(a) of Theorem~\ref{thm:structure} is a direct consequence of the Poincar\'e--Hopf theorem, and parts~(a) and~(b) of Theorem~\ref{thm:small} are elementary.
 
+The same potential has been studied in quantum information. A permutation-symmetric state of $N$ qubits is described by $N$ points of $S^2$. Its overlap with the product states is, up to a constant factor and the antipodal map, $e^{U_A}$, and the global maxima of $U_A$ are called the closest product points of the state. Aulbach, Markham and Murao~\cite[Section~VI.D, Figure~7]{AMM10} found ten of them, that is, $2N-4$, for $N=7$ and the two poles with a regular pentagon on the equator; they also found $2N-4$ of them for the regular tetrahedron, octahedron and icosahedron (Sections~VI.A, VI.C and~VI.I there). For the two poles and a regular $(N-2)$-gon with large $N$ the number $2N-4$ follows from Table~4.1 and Lemma~20(a) of Aulbach's thesis~\cite{Aul11}; it is not stated there. Theorem~\ref{thm:crit}(d) for $N=4$ and $N\ge6$ is therefore known in part. Our computation in Section~\ref{sec:bipyramid} is similar to that for Rhie's gravitational lenses with the maximal number of images~\cite{Rhi03}. For $N\ge4$, a symmetric state with nonnegative coefficients in the basis of the Dicke states has at most $2N-4$ closest product points, unless it is a Dicke state up to a rotation, that is, unless all its points lie in two antipodal points~\cite[Theorem~1]{AMM10}. Aulbach conjectured~\cite[Conjecture~23]{Aul11} that every symmetric state of $N$ qubits which is not a Dicke state up to a rotation has at most $2N-4$ closest product points; for $N$ different points this is contained in Remark~\ref{rem:general}(a).
+
 The function $V$ of Theorem~\ref{thm:sink} is a multiple of the Neumann Green's function of $D$ with pole on the boundary. Up to an increasing affine change it is the leading non-constant term of the mean first passage time of Brownian motion in $D$ to a small absorbing window at the sink, the narrow escape problem; for simply connected domains on the sphere this term can be computed by a stereographic projection and a conformal map onto the disc~\cite{SSH06}. We have not found a statement on its critical points. A result of the same kind is known for Brownian motion in a simply connected planar domain of finite area that is killed at the boundary and conditioned to end at a given boundary point: its expected lifetime is strictly monotone in the starting point along every hyperbolic geodesic that ends at this point~\cite[Theorem~2.1]{GMV93}; there, too, the proof is an inequality for Taylor coefficients. A related but different problem is the hot spots conjecture. For simply connected Lipschitz domains of the sphere whose closure lies in an open hemisphere and whose first positive Neumann eigenvalue is larger than $2$, the eigenfunctions of this eigenvalue have no interior critical point, according to the unrefereed preprint~\cite{DJYZ26}. This does not imply Theorem~\ref{thm:sink}.
 
 For Section~\ref{sec:pos}: the map $h_A$ is Laguerre's centre of mass, which is classical in the theory of the polar derivative~\cite[Section~13]{Mar66}, \cite[Theorem~1.1.6]{Pra04}. The gradient formula of Proposition~\ref{prop:gradient} is known in substance: it follows from B\^ocher's description of force fields on the sphere~\cite[Theorems~I and~II]{Boc04} together with Laguerre's centre of mass, although we have not found it stated. The conjugacy of Lemma~\ref{lem:conj} is a direct consequence of the M\"obius covariance of the centre of mass. That the number of critical points for $N=3$ is three or five in the nondegenerate case follows from Kidambi's count of the stagnation points of three vortices~\cite[Proposition~4.3]{Kid99}, since $U_A$ has a local maximum. Kidambi and Newton~\cite{KiN00} classified streamline topologies for the motion of three vortices; these concern level curves of a stream function, which is a different question from the structure of the skeleton.
 
-As far as we can tell, the following results are new: Theorem~\ref{thm:crit}(c) for this potential when $N\ge5$, Theorem~\ref{thm:structure}(e), Theorem~\ref{thm:small}(c), Theorem~\ref{thm:families} apart from the examples of Tyurin mentioned above, Theorems~\ref{thm:three}, \ref{thm:degree}, \ref{thm:sink}(b),(d) and~\ref{thm:small-degree}, Proposition~\ref{prop:ineq} and Theorem~\ref{thm:A}.
+As far as we can tell, the following results are new: Theorem~\ref{thm:crit}(c) for this potential when $N\ge5$, Theorem~\ref{thm:structure}(e), Theorem~\ref{thm:small}(c), Theorem~\ref{thm:families}(b)--(e) (for (b) and (e) see the remarks above on the number of maxima), Theorems~\ref{thm:three}, \ref{thm:degree}, \ref{thm:sink}(b),(d) and~\ref{thm:small-degree}, Proposition~\ref{prop:ineq} and Theorem~\ref{thm:A}.
 
 \subsection{Open problems and numerical evidence}
 For $N\ge4$ we do not know whether almost every configuration is Morse--Smale; this would follow from the statement that no saddle connection persists on an open set of configurations (Conjecture~\ref{conj:P} and Corollary~\ref{cor:conditional}). We also do not know which maps occur for $N\ge4$. These and other questions are discussed in Section~\ref{sec:open}. In random samples with $3\le N\le8$ we never observed a loop saddle, two saddles joined to the same two points of $A$, or a local maximum of degree two (Section~\ref{sec:numerics}); by Theorem~\ref{thm:small-degree} the last two phenomena exist for every $N\ge4$, and loop saddles exist for $N\ge13$, where we did not take random samples. These computations are evidence only and are not used in any proof.
@@ -749,6 +752,31 @@ For example, for the tetrahedron with vertices $(\pm1,\pm1,\pm1)/\sqrt3$ with an
 This gives $(2N-4)+(3N-6)=5N-10$ nondegenerate critical points, so by Lemma~\ref{lem:total} there are no other critical points; in particular $M=2N-4$, $S=3N-6$ and $M+S=5N-10$, which proves Theorem~\ref{thm:crit}(d) for $N=4,6,12$.
 
 Let $x_0$ be the midpoint of the edge from $a_i$ to $a_j$. The open edge arc from $a_i$ to $a_j$ lies on a mirror circle and contains no critical point other than $x_0$, so by Lemma~\ref{lem:arc}(i) the descending separatrices of $x_0$ are the two half-edges, ending at $a_i$ and $a_j$. Hence there is no saddle connection and $A$ is Morse--Smale, and $G_A$ is the $1$-skeleton of the polyhedron (projected to $S^2$). The perpendicular bisector circle of the edge is a mirror circle containing the centres $c,c'$ of the two faces adjacent to the edge, and the open arcs from $x_0$ to $c$ and to $c'$ lie inside these faces and contain no critical point. By Lemma~\ref{lem:arc}(ii) they are the ascending separatrices of $x_0$. Hence $K_A$ is the radial projection of the $1$-skeleton of the dual polyhedron: the tetrahedron, the cube and the dodecahedron, respectively. This proves Theorem~\ref{thm:families}(b).
+
+\subsection{Two poles and a regular polygon on the equator}\label{sec:bipyramid}
+\begin{proposition}\label{prop:bipyramid}
+Let $N\ge6$, $n=N-2$ and $A=\{0,\infty\}\cup\{\omega_n^k:0\le k<n\}$. Then $A$ is Morse--Smale, $M=2N-4$ and $S=3N-6$. The zero graph $G_A$ is the $1$-skeleton of the bipyramid over a regular $n$-gon, and $K_A$ is the $1$-skeleton of the prism over it.
+\end{proposition}
+
+\begin{proof}
+Put $z=e^{s+i\phi}$ with $s\in\R$. Then $p=z(z^n-1)$, $|z^n-1|^2=2e^{ns}(\cosh ns-\cos n\phi)$ and $1+|z|^2=2e^s\cosh s$, so by Lemma~\ref{lem:formulas}(a), with a constant $c$,
+\[
+2U_A=\log(\cosh ns-\cos n\phi)-(n+2)\log\cosh s+c .
+\]
+The critical points and their types can be determined in the coordinates $s,\phi$. We have $2\partial_\phi U_A=n\sin n\phi/(\cosh ns-\cos n\phi)$. So $\cos n\phi=\pm1$ at every critical point, and there $\partial_s\partial_\phi U_A=0$.
+
+\emph{Case $\cos n\phi=-1$.} Here $\partial_\phi^2U_A<0$, and $2\partial_sU_A=g(s)$ with
+\[
+g(s)=n\tanh\tfrac{ns}2-(n+2)\tanh s=\bigl(n\,q(s)-(n+2)\bigr)\tanh s,\qquad q(s)=\frac{\tanh(ns/2)}{\tanh s}.
+\]
+On $(0,\infty)$ the function $q$ decreases strictly from $\frac n2$ to $1$, because its logarithmic derivative is $\frac n{\sinh ns}-\frac2{\sinh2s}<0$. For $n\ge4$ we have $n^2-2n-4>0$, that is, $\frac n2>\frac{n+2}n$. So $g$ has exactly one zero $s_*$ in $(0,\infty)$; moreover $g'(s_*)=n\,q'(s_*)\tanh s_*<0$ and $g'(0)=\frac{n^2}2-(n+2)>0$. Since $g$ is odd, there are $2n$ nondegenerate local maxima, with $s=\pm s_*$, and $n$ nondegenerate saddles, with $s=0$.
+
+\emph{Case $\cos n\phi=1$.} Here $s\ne0$, $\partial_\phi^2U_A>0$, and on $(0,\infty)$ the function $2\partial_sU_A=n\coth\frac{ns}2-(n+2)\tanh s$ decreases from $+\infty$ to $-2$, with a negative derivative. So it has exactly one zero $s_1>0$, and since $U_A$ is even in $s$, there are $2n$ nondegenerate saddles, with $s=\pm s_1$.
+
+Hence $M=2n=2N-4$ and $S=3n=3N-6$. The unit circle is the mirror circle of $z\mapsto1/\bar z$, and the circle through $0$, $\omega_n^k$ and $\infty$ is that of $z\mapsto\omega_n^{2k}\bar z$; these reflections preserve $A$. The saddles with $s=0$ lie on the $n$ open arcs of the unit circle between neighbouring roots of unity, one on each arc, and the saddles with $s=\pm s_1$ lie on the $2n$ open arcs $\{\rho\omega_n^k:0<\rho<1\}$ and $\{\rho\omega_n^k:1<\rho<\infty\}$, one on each arc. These arcs contain no point of $A$ and no other critical point. So by Lemma~\ref{lem:arc}(i) the descending separatrices of every saddle end at the end points of its arc. Hence there is no saddle connection, $A$ is Morse--Smale, and $G_A$ consists of these $3n$ arcs. This is the $1$-skeleton of the bipyramid with the apices $0$ and $\infty$. By Theorem~\ref{thm:structure}(b) $K_A$ is connected and $G_A$ is its geometric dual; so $K_A$ is the geometric dual of $G_A$, the $1$-skeleton of the prism.
+\end{proof}
+
+For $N=6$ this is the octahedron. The proposition proves Theorem~\ref{thm:families}(e) and, since $M+S=5N-10$, Theorem~\ref{thm:crit}(d) for $N\ge6$. For $N=5$ the same computation gives only $M=3$, because then $g<0$ on $(0,\infty)$ and $g'(0)<0$.
 
 \subsection{Petals}
 Let $N\ge3$, $m=N-1$, $r>0$ and $A=\{\infty\}\cup\{r\omega_m^k:0\le k<m\}$, and assume
@@ -1559,10 +1587,11 @@ $N$ & samples & rejected & $M$ histogram (uniform samples) & types seen & non-si
 \[
 \begin{array}{c|ccccccccccccccccc}
 N&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20\\\hline
-M&4&5&8&7&10&11&12&11&20&15&16&16&20&19&22&20&26
-\end{array}
+M&4&5&8&7&10&11&12&11&20&15&16&16&20&19&22&20&26\\
+2N-4&4&6&8&10&12&14&16&18&20&22&24&26&28&30&32&34&36
+\end{array}.
 \]
-so that $M=2N-4$ was attained only for the Platonic values $N=4,6,12$.
+So this search found $M=2N-4$ only for $N=4,6,12$. It missed better configurations: by Theorem~\ref{thm:crit}(c) and Proposition~\ref{prop:bipyramid} the largest possible value of $M$ is $2N-4$ for every $N\ge6$, for example $10$, and not $7$, for $N=7$ (for $N=7$ this is due to Aulbach, Markham and Murao~\cite{AMM10}). For $7\le N\le20$, $N\ne12$, the values of $M$ in the table are therefore only lower bounds, and none of them is the maximum.
 
 \section{Open problems}\label{sec:open}
 
@@ -1584,8 +1613,10 @@ For which $N$ do loop saddles occur?
 For Morse--Smale configurations with $N\le3$ they do not occur, and by Theorem~\ref{thm:small-degree}(b) they occur for every $N\ge13$. The case $4\le N\le12$ is not treated here.
 
 \begin{question}\label{q:max}
-For which $N\ge5$ is there a Morse--Smale configuration with $M=2N-4$, that is, one for which the vertices of $K_A$ have average degree $3$? Equality holds for $N=3,4,6,12$ (Theorem~\ref{thm:crit}(d)), and the numerical search of Section~\ref{sec:numerics} found it for no other $N\le20$.
+Is there a Morse--Smale configuration of five points with $M=6$? Which maps with $2N-4$ vertices, that is, with vertices of average degree $3$, belong to $\cT_N$?
 \end{question}
+
+The bound $M\le2N-4$ is attained for $N=3$, $N=4$ and every $N\ge6$ (Theorem~\ref{thm:crit}(d)). For $N=5$ the numerical search of Section~\ref{sec:numerics} found at most five local maxima, and five is also the largest number in~\cite[Section~VI.B]{AMM10}. On the second question there is a result on a related problem. By Theorem~\ref{thm:crit}(a),(b) the critical points of $U_A$ are the fixed points of the anti-holomorphic map $f$ of degree $N-1$, and the nondegenerate local maxima are the attracting ones. Those anti-holomorphic rational maps of degree $N-1$ all of whose critical points are fixed are classified by the $2$-connected simple plane graphs with $N$ vertices, by Lodge, Luo and Mukherjee~\cite[Theorem~1.1]{LLM22} and by Geyer and Hlushchanka~\cite[Theorem~A]{GH26}. An anti-holomorphic rational map with the maximal number of attracting fixed points is quasiconformally conjugate, near its Julia set, to a map of this kind (McKay~\cite[Corollary~32]{McK22}). This suggests, but does not prove, that the maps in $\cT_N$ with $2N-4$ vertices are duals of simple triangulations of the sphere.
 
 \subsection*{Many points}
 By~\cite[Theorem~4]{HPZ21} the expected number of maxima is of order $N/\log N$. When $A$ is Morse--Smale, the average degree of the vertices of $K_A$ is $2S/M=2(N+M-2)/M$. So, by Markov's inequality, this quantity tends to infinity in probability as $N\to\infty$. It would be interesting to describe the typical local structure of the skeleton, for instance the distribution of the degree of a typical vertex, as $N\to\infty$.
@@ -1594,6 +1625,12 @@ By~\cite[Theorem~4]{HPZ21} the expected number of maxima is of order $N/\log N$.
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{PdM82}
+
+\bibitem[AMM10]{AMM10}
+M. Aulbach, D. Markham and M. Murao, \emph{The maximally entangled symmetric state in terms of the geometric measure}, New J. Phys. \textbf{12} (2010), 073025; arXiv:1003.5643 (section numbers as in the arXiv version).
+
+\bibitem[Aul11]{Aul11}
+M. Aulbach, \emph{Classification of entanglement in symmetric states}, Ph.D. thesis, University of Leeds, 2011; preprint, arXiv:1110.5200.
 
 \bibitem[Boc04]{Boc04}
 M. B\^ocher, \emph{A problem in statics and its relation to certain algebraic invariants}, Proc. Amer. Acad. Arts Sci. \textbf{40} (1904), no.~11, 469--484.
@@ -1609,6 +1646,9 @@ R. Diestel, \emph{Graph theory}, 5th ed., Grad. Texts in Math., vol.~173, Spring
 
 \bibitem[DJYZ26]{DJYZ26}
 H. Deng, X. Jiang, X. Yang and J. Zou, \emph{Strict hot spots of second Neumann eigenfunctions on simply connected Lipschitz domains in two-dimensional space forms}, unrefereed preprint, 2026, arXiv:2611.38451.
+
+\bibitem[GH26]{GH26}
+L. Geyer and M. Hlushchanka, \emph{Classification of critically fixed anti-Thurston maps}, preprint, arXiv:2006.10788v5, 2026.
 
 \bibitem[GMV93]{GMV93}
 P.~S. Griffin, T.~R. McConnell and G. Verchota, \emph{Conditioned Brownian motion in simply connected planar domains}, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{29} (1993), no.~2, 229--249.
@@ -1640,6 +1680,9 @@ R. Kidambi, \emph{Integrable point vortex motion on a sphere}, Ph.D. dissertatio
 \bibitem[KiN00]{KiN00}
 R. Kidambi and P.~K. Newton, \emph{Streamline topologies for integrable vortex motion on a sphere}, Phys. D \textbf{140} (2000), no.~1--2, 95--125.
 
+\bibitem[LLM22]{LLM22}
+R. Lodge, Y. Luo and S. Mukherjee, \emph{Circle packings, kissing reflection groups and critically fixed anti-rational maps}, Forum Math. Sigma \textbf{10} (2022), Paper No.~e3.
+
 \bibitem[LSL15]{LSL15}
 R. Luce, O. S\`ete and J. Liesen, \emph{A note on the maximum number of zeros of $r(z)-\bar z$}, Comput. Methods Funct. Theory \textbf{15} (2015), no.~3, 439--448.
 
@@ -1648,6 +1691,9 @@ M. Marden, \emph{Geometry of polynomials}, 2nd ed., Math. Surveys, no.~3, Amer. 
 
 \bibitem[Mar87]{Mar87}
 A. Marin, \emph{Les arbres de Shub--Smale}, Publ. D\'ep. Math. (Lyon) (1987), no.~4B, 1--7.
+
+\bibitem[McK22]{McK22}
+C.~M. McKay, \emph{Critically fixed anti-rational maps, Tischler graphs, and their applications}, Ph.D. thesis, Montana State University, Bozeman, 2022.
 
 \bibitem[Mil06]{Mil06}
 J. Milnor, \emph{Dynamics in one complex variable}, 3rd ed., Ann. of Math. Stud., vol.~160, Princeton University Press, Princeton, NJ, 2006.
@@ -1669,6 +1715,9 @@ Ch. Pommerenke, \emph{Boundary behaviour of conformal maps}, Grundlehren Math. W
 
 \bibitem[Pra04]{Pra04}
 V.~V. Prasolov, \emph{Polynomials}, Algorithms Comput. Math., vol.~11, Springer, Berlin, 2004.
+
+\bibitem[Rhi03]{Rhi03}
+S.~H. Rhie, \emph{$n$-point gravitational lenses with $5(n-1)$ images}, preprint, arXiv:astro-ph/0305166, 2003.
 
 \bibitem[SSH06]{SSH06}
 A. Singer, Z. Schuss and D. Holcman, \emph{Narrow escape, Part III: Non-smooth domains and Riemann surfaces}, J. Stat. Phys. \textbf{122} (2006), no.~3, 491--509.

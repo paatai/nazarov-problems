@@ -152,3 +152,286 @@ Reports: `AUDIT_paper_1_v3.md` (findings 1–3), `AUDIT_paper_2_v3.md` (m1–m11
 | – | references | new: [GMV93], [JJT88], [Mar87], [STW88] |
 
 Not used: audit 2, optional diff 1 (area slightly less than 3π; contained in Theorem 1.12(d)).
+
+## Version 3.1 (15:07 PT, 29 December 2026): the bound 2N − 4 for the number of local maxima is attained for every N ≥ 6; correction of the numerical section, credits
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 9 (N069). Changes 2, 3, 8 and 9 correct the impression that the bound 2N − 4 is attained only for N = 3, 4, 6, 12.
+
+1. version line (line 48 of the text before)
+   Old:
+```tex
+\date{Version 3, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 3.1, 29 December 2026}
+```
+
+2. abstract (line 54 of the text before)
+   Old:
+```tex
+and at most $5N-10$ critical points, with equality for the vertices of the regular tetrahedron, octahedron and icosahedron;
+```
+   New:
+```tex
+and at most $5N-10$ critical points, and that these bounds are attained for $N=3$, $N=4$ and every $N\ge6$, for $N\ge6$ by the two poles and a regular $(N-2)$-gon on the equator;
+```
+
+3. Theorem 1.7(d) (line 161 of the text before)
+   Old:
+```tex
+\item[(d)] All three bounds in (c) are attained: for $N=3$ by every configuration $\{t,-t,\infty\}$ with $0<t<\sqrt{2/3}$, and for $N=4,6,12$ by the vertices of the regular tetrahedron, octahedron and icosahedron.
+```
+   New:
+```tex
+\item[(d)] All three bounds in (c) are attained for $N=3$, $N=4$ and every $N\ge6$: for $N=3$ by every configuration $\{t,-t,\infty\}$ with $0<t<\sqrt{2/3}$, for $N=4,6,12$ by the vertices of the regular tetrahedron, octahedron and icosahedron, and for every $N\ge6$ by $0$, $\infty$ and the $(N-2)$-th roots of unity.
+```
+
+4. Theorem 1.9, new part (e) (line 234 of the text before)
+   Old:
+```tex
+Here $G_A$ is a path with $N$ vertices.
+\end{enumerate}
+```
+   New:
+```tex
+Here $G_A$ is a path with $N$ vertices.
+\item[(e)] For $N\ge6$, the $1$-skeleton of the prism over a regular $(N-2)$-gon, realised by $0$, $\infty$ and the $(N-2)$-th roots of unity. Here $G_A$ is the $1$-skeleton of the bipyramid over a regular $(N-2)$-gon.
+\end{enumerate}
+```
+
+5. Section 1.7, new paragraph on earlier results (line 308 of the text before)
+   Inserted before
+```tex
+The function $V$ of Theorem~\ref{thm:sink} is a multiple of the Neumann Green's function
+```
+   the text
+```tex
+The same potential has been studied in quantum information. A permutation-symmetric state of $N$ qubits is described by $N$ points of $S^2$. Its overlap with the product states is, up to a constant factor and the antipodal map, $e^{U_A}$, and the global maxima of $U_A$ are called the closest product points of the state. Aulbach, Markham and Murao~\cite[Section~VI.D, Figure~7]{AMM10} found ten of them, that is, $2N-4$, for $N=7$ and the two poles with a regular pentagon on the equator. For the two poles and a regular $(N-2)$-gon with large $N$ the number $2N-4$ follows from Table~4.1 and Lemma~20(a) of Aulbach's thesis~\cite{Aul11}; it is not stated there. Theorem~\ref{thm:crit}(d) for $N\ge6$ is therefore known in part. Our computation in Section~\ref{sec:bipyramid} is similar to that for Rhie's gravitational lenses with the maximal number of images~\cite{Rhi03}. Aulbach conjectured~\cite[Conjecture~23]{Aul11} that every symmetric state of $N$ qubits which is not a Dicke state has at most $2N-4$ closest product points; for $N$ different points this is contained in Remark~\ref{rem:general}(a).
+```
+
+6. Section 1.7, list of new results (line 314 of the text before)
+   Old:
+```tex
+Theorem~\ref{thm:families} apart from the examples of Tyurin mentioned above,
+```
+   New:
+```tex
+Theorem~\ref{thm:families}(b)--(e) (for (e) see the remarks above on the number of maxima),
+```
+
+7. Section 7, new subsection with Proposition 7.1 (line 751 of the text before)
+   Old:
+```tex
+This proves Theorem~\ref{thm:families}(b).
+
+\subsection{Petals}
+```
+   New:
+```tex
+This proves Theorem~\ref{thm:families}(b).
+
+\subsection{Two poles and a regular polygon on the equator}\label{sec:bipyramid}
+\begin{proposition}\label{prop:bipyramid}
+Let $N\ge6$, $n=N-2$ and $A=\{0,\infty\}\cup\{\omega_n^k:0\le k<n\}$. Then $A$ is Morse--Smale, $M=2N-4$ and $S=3N-6$. The zero graph $G_A$ is the $1$-skeleton of the bipyramid over a regular $n$-gon, and $K_A$ is the $1$-skeleton of the prism over it.
+\end{proposition}
+
+\begin{proof}
+Put $z=e^{s+i\phi}$ with $s\in\R$. Then $p=z(z^n-1)$, $|z^n-1|^2=2e^{ns}(\cosh ns-\cos n\phi)$ and $1+|z|^2=2e^s\cosh s$, so by Lemma~\ref{lem:formulas}(a), with a constant $c$,
+\[
+2U_A=\log(\cosh ns-\cos n\phi)-(n+2)\log\cosh s+c .
+\]
+The critical points and their types can be determined in the coordinates $s,\phi$. We have $2\partial_\phi U_A=n\sin n\phi/(\cosh ns-\cos n\phi)$. So $\cos n\phi=\pm1$ at every critical point, and there $\partial_s\partial_\phi U_A=0$.
+
+\emph{Case $\cos n\phi=-1$.} Here $\partial_\phi^2U_A<0$, and $2\partial_sU_A=g(s)$ with
+\[
+g(s)=n\tanh\tfrac{ns}2-(n+2)\tanh s=\bigl(n\,q(s)-(n+2)\bigr)\tanh s,\qquad q(s)=\frac{\tanh(ns/2)}{\tanh s}.
+\]
+On $(0,\infty)$ the function $q$ decreases strictly from $\frac n2$ to $1$, because its logarithmic derivative is $\frac n{\sinh ns}-\frac2{\sinh2s}<0$. For $n\ge4$ we have $n^2-2n-4>0$, that is, $\frac n2>\frac{n+2}n$. So $g$ has exactly one zero $s_*$ in $(0,\infty)$; moreover $g'(s_*)=n\,q'(s_*)\tanh s_*<0$ and $g'(0)=\frac{n^2}2-(n+2)>0$. Since $g$ is odd, there are $2n$ nondegenerate local maxima, with $s=\pm s_*$, and $n$ nondegenerate saddles, with $s=0$.
+
+\emph{Case $\cos n\phi=1$.} Here $s\ne0$, $\partial_\phi^2U_A>0$, and on $(0,\infty)$ the function $2\partial_sU_A=n\coth\frac{ns}2-(n+2)\tanh s$ decreases from $+\infty$ to $-2$, with a negative derivative. So it has exactly one zero $s_1>0$, and since $U_A$ is even in $s$, there are $2n$ nondegenerate saddles, with $s=\pm s_1$.
+
+Hence $M=2n=2N-4$ and $S=3n=3N-6$. The unit circle is the mirror circle of $z\mapsto1/\bar z$, and the circle through $0$, $\omega_n^k$ and $\infty$ is that of $z\mapsto\omega_n^{2k}\bar z$; these reflections preserve $A$. The saddles with $s=0$ lie on the $n$ open arcs of the unit circle between neighbouring roots of unity, one on each arc, and the saddles with $s=\pm s_1$ lie on the $2n$ open arcs $\{\rho\omega_n^k:0<\rho<1\}$ and $\{\rho\omega_n^k:1<\rho<\infty\}$, one on each arc. These arcs contain no point of $A$ and no other critical point. So by Lemma~\ref{lem:arc}(i) the descending separatrices of every saddle end at the end points of its arc. Hence there is no saddle connection, $A$ is Morse--Smale, and $G_A$ consists of these $3n$ arcs. This is the $1$-skeleton of the bipyramid with the apices $0$ and $\infty$. By Theorem~\ref{thm:structure}(b) $K_A$ is its geometric dual, the $1$-skeleton of the prism.
+\end{proof}
+
+For $N=6$ this is the octahedron. The proposition proves Theorem~\ref{thm:families}(e) and, since $M+S=5N-10$, Theorem~\ref{thm:crit}(d) for $N\ge6$. For $N=5$ the same computation gives only $M=3$, because then $g<0$ on $(0,\infty)$ and $g'(0)<0$.
+
+\subsection{Petals}
+```
+
+8. Section 12, table of the search for many maxima (line 1562 of the text before)
+   Old:
+```tex
+M&4&5&8&7&10&11&12&11&20&15&16&16&20&19&22&20&26
+\end{array}
+\]
+so that $M=2N-4$ was attained only for the Platonic values $N=4,6,12$.
+```
+   New:
+```tex
+M&4&5&8&7&10&11&12&11&20&15&16&16&20&19&22&20&26\\
+2N-4&4&6&8&10&12&14&16&18&20&22&24&26&28&30&32&34&36
+\end{array}.
+\]
+So this search found $M=2N-4$ only for $N=4,6,12$. It missed better configurations: by Proposition~\ref{prop:bipyramid} the largest possible value of $M$ is $2N-4$ for every $N\ge6$, for example $10$, and not $7$, for $N=7$ (for $N=7$ this is due to Aulbach, Markham and Murao~\cite{AMM10}). For $7\le N\le20$, $N\ne12$, the values of $M$ in the table are therefore only lower bounds, and none of them is the maximum.
+```
+
+9. Question 13.3 and the text after it (line 1587 of the text before)
+   Old:
+```tex
+For which $N\ge5$ is there a Morse--Smale configuration with $M=2N-4$, that is, one for which the vertices of $K_A$ have average degree $3$? Equality holds for $N=3,4,6,12$ (Theorem~\ref{thm:crit}(d)), and the numerical search of Section~\ref{sec:numerics} found it for no other $N\le20$.
+\end{question}
+```
+   New:
+```tex
+Is there a Morse--Smale configuration of five points with $M=6$? Which maps with $2N-4$ vertices, that is, with vertices of average degree $3$, belong to $\cT_N$?
+\end{question}
+
+The bound $M\le2N-4$ is attained for $N=3$, $N=4$ and every $N\ge6$ (Theorem~\ref{thm:crit}(d)). For $N=5$ the numerical search of Section~\ref{sec:numerics} found at most five local maxima, and five is also the largest number in~\cite[Section~VI.B]{AMM10}. On the second question there is a result on a related problem. By Theorem~\ref{thm:crit}(a),(b) the critical points of $U_A$ are the fixed points of the anti-holomorphic map $f$ of degree $N-1$, and the nondegenerate local maxima are the attracting ones. Those anti-holomorphic rational maps of degree $N-1$ all of whose critical points are fixed are classified by the $2$-connected simple plane graphs with $N$ vertices, by Lodge, Luo and Mukherjee~\cite[Theorem~1.1]{LLM22} and by Geyer and Hlushchanka~\cite[Theorem~A]{GH26}. An anti-holomorphic rational map with the maximal number of attracting fixed points is quasiconformally conjugate, near its Julia set, to a map of this kind (McKay~\cite[Corollary~32]{McK22}). This suggests, but does not prove, that the maps in $\cT_N$ with $2N-4$ vertices are duals of simple triangulations of the sphere.
+```
+
+10. new references (line 1598 of the text before)
+   Inserted before
+```tex
+\bibitem[Boc04]{Boc04}
+```
+   the text
+```tex
+\bibitem[AMM10]{AMM10}
+M. Aulbach, D. Markham and M. Murao, \emph{The maximally entangled symmetric state in terms of the geometric measure}, New J. Phys. \textbf{12} (2010), 073025; arXiv:1003.5643.
+
+\bibitem[Aul11]{Aul11}
+M. Aulbach, \emph{Classification of entanglement in symmetric states}, Ph.D. thesis, University of Leeds, 2011; preprint, arXiv:1110.5200.
+```
+
+11. new reference (line 1613 of the text before)
+   Inserted before
+```tex
+\bibitem[GMV93]{GMV93}
+```
+   the text
+```tex
+\bibitem[GH26]{GH26}
+L. Geyer and M. Hlushchanka, \emph{Classification of critically fixed anti-Thurston maps}, preprint, arXiv:2006.10788v5, 2026.
+```
+
+12. new reference (line 1643 of the text before)
+   Inserted before
+```tex
+\bibitem[LSL15]{LSL15}
+```
+   the text
+```tex
+\bibitem[LLM22]{LLM22}
+R. Lodge, Y. Luo and S. Mukherjee, \emph{Circle packings, kissing reflection groups and critically fixed anti-rational maps}, Forum Math. Sigma \textbf{10} (2022), Paper No.~e3.
+```
+
+13. new reference (line 1652 of the text before)
+   Inserted before
+```tex
+\bibitem[Mil06]{Mil06}
+```
+   the text
+```tex
+\bibitem[McK22]{McK22}
+C.~M. McKay, \emph{Critically fixed anti-rational maps, Tischler graphs, and their applications}, Ph.D. thesis, Montana State University, Bozeman, 2022.
+```
+
+14. new reference (line 1673 of the text before)
+   Inserted before
+```tex
+\bibitem[SSH06]{SSH06}
+```
+   the text
+```tex
+\bibitem[Rhi03]{Rhi03}
+S.~H. Rhie, \emph{$n$-point gravitational lenses with $5(n-1)$ images}, preprint, arXiv:astro-ph/0305166, 2003.
+```
+
+md5 before: `main.tex` 4bad7168942ba66543cf07d4c0db91fb; after: `main.tex` 0f62df062cdb96a5a53674f10e64c752, `main.pdf` 0d7d72639139fe3c2aa406c3a9abe8e2, 46 pages. Every old string occurred exactly once.
+
+## Version 3.1, corrections after the second reading (16:26 PT, 29 December 2026)
+
+Reason: `SECOND_CHECK_bipyramid.md`. Changes 1 to 7 are the fixes of the second reader; in change 4 the second half (the exception "up to a rotation" in the sentence on Conjecture 23) and the words "that is, unless all its points lie in two antipodal points" were added by the writer, and change 8 as well. No statement and no number changed.
+
+1. Section 1.1, last paragraph: an outdated sentence (found by the second reader) (line 77 of the text before)
+   Old:
+```tex
+which is attained for $N=3,4,6,12$
+```
+   New:
+```tex
+which is attained for $N=3$, $N=4$ and every $N\ge6$
+```
+
+2. Section 1.7: credit (line 311 of the text before)
+   Old:
+```tex
+with a regular pentagon on the equator.
+```
+   New:
+```tex
+with a regular pentagon on the equator; they also found $2N-4$ of them for the regular tetrahedron, octahedron and icosahedron (Sections~VI.A, VI.C and~VI.I there).
+```
+
+3. Section 1.7: credit (line 311 of the text before)
+   Old:
+```tex
+Theorem~\ref{thm:crit}(d) for $N\ge6$ is therefore
+```
+   New:
+```tex
+Theorem~\ref{thm:crit}(d) for $N=4$ and $N\ge6$ is therefore
+```
+
+4. Section 1.7: credit, and the exact form of the exception in the conjecture (line 311 of the text before)
+   Old:
+```tex
+Aulbach conjectured~\cite[Conjecture~23]{Aul11} that every symmetric state of $N$ qubits which is not a Dicke state has at most
+```
+   New:
+```tex
+For $N\ge4$, a symmetric state with nonnegative coefficients in the basis of the Dicke states has at most $2N-4$ closest product points, unless it is a Dicke state up to a rotation, that is, unless all its points lie in two antipodal points~\cite[Theorem~1]{AMM10}. Aulbach conjectured~\cite[Conjecture~23]{Aul11} that every symmetric state of $N$ qubits which is not a Dicke state up to a rotation has at most
+```
+
+5. Section 1.7, list of new results: credit (line 317 of the text before)
+   Old:
+```tex
+(for (e) see the remarks
+```
+   New:
+```tex
+(for (b) and (e) see the remarks
+```
+
+6. Section 7.3, end of the proof of Proposition 7.1: Theorem 1.4(b) states the duality in the other direction (line 776 of the text before)
+   Old:
+```tex
+$K_A$ is its geometric dual, the
+```
+   New:
+```tex
+$K_A$ is connected and $G_A$ is its geometric dual; so $K_A$ is the geometric dual of $G_A$, the
+```
+
+7. Section 12, after the table: incomplete reference (line 1594 of the text before)
+   Old:
+```tex
+by Proposition~\ref{prop:bipyramid} the largest
+```
+   New:
+```tex
+by Theorem~\ref{thm:crit}(c) and Proposition~\ref{prop:bipyramid} the largest
+```
+
+8. reference [AMM10] (line 1630 of the text before)
+   Old:
+```tex
+New J. Phys. \textbf{12} (2010), 073025; arXiv:1003.5643.
+```
+   New:
+```tex
+New J. Phys. \textbf{12} (2010), 073025; arXiv:1003.5643 (section numbers as in the arXiv version).
+```
+
+md5 before: `main.tex` 0f62df062cdb96a5a53674f10e64c752, `main.pdf` 0d7d72639139fe3c2aa406c3a9abe8e2; after: `main.tex` 7c454e16aa73dfbcb569450f8868e51b, `main.pdf` ecbc0fdb570066c674e11ac87d5f25d5, 46 pages. Every old string occurred exactly once.

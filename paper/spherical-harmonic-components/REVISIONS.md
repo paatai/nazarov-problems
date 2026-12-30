@@ -537,3 +537,133 @@ Curated by Paata Ivanisvili, \emph{The number of nodal components of spherical h
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` d2df6f73cc79087aed50fab3dda0ff73, `main.pdf` 20915ec9c83c2a06400e52171f261e3a. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. 23 pages.
+
+## Version 1.3 (15:33 PT, 29 December 2026): Leydold's conjecture for nonsingular harmonics fails already in degree 10; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 10 (N089).
+
+1. version line (line 42 of the text before)
+   Old:
+```tex
+\date{Version 1.2, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 1.3, 29 December 2026}
+```
+
+2. abstract (line 47 of the text before)
+   Inserted after
+```tex
+This disproves a conjecture stated in Leydold's 1993 thesis.
+```
+   the text
+```tex
+ (Added in version~1.3: the conjecture fails already in degree $10$, by a harmonic that occurs in the physics of virus capsids.)
+```
+
+3. Section 1, corollary on Leydold's conjecture (line 129 of the text before)
+   Old:
+```tex
+is false for all $n\in28\N$ with $n\ge2128$.
+\end{corollary}
+```
+   New:
+```tex
+is false for all $n\in28\N$ with $n\ge2128$. (It is false for $n=10$ as well, see the note below.)
+\end{corollary}
+```
+
+4. Section 1, new note after the corollary (line 132 of the text before)
+   Old:
+```tex
+far below $\frac12n(n+2)$.
+
+The construction perturbs a separable harmonic,
+```
+   New:
+```tex
+far below $\frac12n(n+2)$.
+
+\emph{Note added in version~1.3 (29 December 2026): a counterexample of degree ten.} When this paper was written we did not know that a counterexample of small degree to the conjecture in \cite[Remark, p.~66]{Ley93} is implicit in the physics literature. In a study of virus capsids Dharmavaram, Xie, Klug, Rudnick and Bruinsma \cite[paragraph on the Cowpea Chlorotic Mottle Virus, Fig.~18(c)]{DXKRB17} state that the icosahedral harmonic of degree $10$ has thirty-two maxima, one for each of the $12$ pentamers and $20$ hexamers of the capsid. They do not speak of nodal domains, but these maxima are positive and lie in different nodal domains. Here is a short proof. Let $\gamma=\frac{1+\sqrt5}2$, and let $\sum$ be the sum over the three cyclic permutations of $(x,y,z)$. The harmonic polynomial
+\begin{align*}
+f={}&\sum\Bigl[-x^{10}+\bigl(\tfrac{45}2+\tfrac{99\sqrt5}{10}\bigr)x^8y^2+\bigl(\tfrac{45}2-\tfrac{99\sqrt5}{10}\bigr)x^8z^2-\bigl(21+\tfrac{231\sqrt5}5\bigr)x^6y^4+\bigl(\tfrac{231\sqrt5}5-21\bigr)x^6z^4\Bigr]\\
+&-504\,x^2y^2z^2(x^4+y^4+z^4)+630\,x^2y^2z^2(x^2y^2+y^2z^2+z^2x^2)
+\end{align*}
+is invariant under the symmetries of the icosahedron with the vertices $(0,\pm1,\pm\gamma)$, $(\pm1,\pm\gamma,0)$, $(\pm\gamma,0,\pm1)$. On the unit sphere it is $\frac{128}{125}$ at the $12$ vertices, $\frac{128}{81}$ at the $20$ face centres and $-1$ at the $30$ edge midpoints. Let $t_0=\frac1{2\gamma^2}$. The direction of $(t_0,\gamma t_0,1)$ lies between the vertex $(0,1,\gamma)$ and the face centre in the direction of $(\frac1\gamma,0,\gamma)$. On the arc from the edge midpoint $(0,0,1)$ to it, that is, at the points $(t,\gamma t,1)$ with $s=t^2\le t_0^2<0.0365$, we have
+\[
+f=-1+c_1s-c_2s^2+c_3s^3-c_4s^4+c_5s^5\le-1+\frac{c_1^2}{4c_2}+c_3s^3<-0.22,
+\]
+where $c_1=\frac{63}2+\frac{63\sqrt5}{10}$, $c_2=504+168\sqrt5$, $c_3=2016+\frac{4032\sqrt5}5$, $c_4=2016+864\sqrt5$ and $c_5=320+\frac{704\sqrt5}5$. The images of this arc under the symmetries cut the sphere into $32$ closed discs, one around each vertex and one around each face centre. On their boundaries $f<0$, and at their centres $f>0$. So Corollary~\ref{cor:nonsing} with $K=32$ gives a nonsingular harmonic of degree $10=2k$ with at least $33$ nodal domains, more than $k^2+k+1=31$.
+
+The construction perturbs a separable harmonic,
+```
+
+5. Section 1, what is new (line 158 of the text before)
+   Old:
+```tex
+the disproof of Leydold's 1993 conjecture for nonsingular harmonics;
+```
+   New:
+```tex
+the disproof of Leydold's 1993 conjecture for nonsingular harmonics in the degrees $n\in28\N$, $n\ge2128$ (for degree $10$ see the note above);
+```
+
+6. new reference (line 933 of the text before)
+   Inserted before
+```tex
+\bibitem[Don14]{Don14}
+```
+   the text
+```tex
+\bibitem[DXKRB17]{DXKRB17}
+S.~Dharmavaram, F.~Xie, W.~Klug, J.~Rudnick and R.~Bruinsma, \emph{Orientational phase transitions and the assembly of viral capsids}, Phys. Rev. E \textbf{95} (2017), 062402. DOI 10.1103/PhysRevE.95.062402; arXiv:1701.04452.
+```
+
+md5 before: `main.tex` d2df6f73cc79087aed50fab3dda0ff73; after: `main.tex` b3aeb7a8058e6042c48e6450d82d2afb, `main.pdf` fd6ea63d84db719fdd7f1dfc924971a0, 23 pages. Every old string occurred exactly once.
+
+## Version 1.3, corrections after the second reading (16:54 PT, 29 December 2026)
+
+Reason: `SECOND_CHECK_degree10.md`. In change 2 the sentences "The number of zeros on a side depends only on its kind" and "The sum of the three numbers is even and at most 5" were written by the writer in place of a shorter wording; the rest is the text of the second reader. No statement and no number changed.
+
+1. Section 1, note on degree ten: closer to the source (fix 4) (line 134 of the text before)
+   Old:
+```tex
+state that the icosahedral harmonic of degree $10$ has thirty-two maxima, one
+```
+   New:
+```tex
+use the icosahedral harmonic of degree $10$ for a density with thirty-two maxima, one
+```
+
+2. Section 1, end of the note: the harmonic f itself is nonsingular (fix 2) (line 143 of the text before)
+   Inserted after
+```tex
+more than $k^2+k+1=31$.
+```
+   the text
+```tex
+ In fact $f$ itself is nonsingular and has exactly $33$ nodal domains. The planes of symmetry cut the sphere into $120$ triangles whose corners are a vertex, a face centre and an edge midpoint. The great circle in such a plane contains four sides of each of the three kinds and at most $20$ zeros of $f$, counted with multiplicity. The number of zeros on a side depends only on its kind. It is odd on a side that ends at an edge midpoint, and it is even and at least $2$ on a side from a vertex to a face centre, since $f(t_0,\gamma t_0,1)<0$. The sum of the three numbers is even and at most $5$, so they are $1$, $1$ and $2$, and all these zeros are simple. A singular zero inside a triangle would have $120$ images and, by Euler's formula, give more than $120$ nodal domains; so would a nodal component inside a triangle. This contradicts Courant's bound $D(f)\le101$. So $f$ is nonsingular, and in each triangle $Z(f)$ consists of two arcs, separated by the arc above; hence $N(f)=32$.
+```
+
+3. Section 1, after the note: the reference was no longer clear (fix 3) (line 145 of the text before)
+   Old:
+```tex
+The construction perturbs
+```
+   New:
+```tex
+The construction in Theorem~\ref{thm:main} perturbs
+```
+
+4. Section 9: the scripts do not contain the note (fix 1) (line 882 of the text before)
+   Old:
+```tex
+All numerical constants in this paper are reproduced
+```
+   New:
+```tex
+This section does not concern the note on degree ten in \S\ref{sec:intro}, whose constants are exact and whose one numerical inequality is checked by hand. All other numerical constants in this paper are reproduced
+```
+
+md5 before: `main.tex` b3aeb7a8058e6042c48e6450d82d2afb, `main.pdf` fd6ea63d84db719fdd7f1dfc924971a0; after: `main.tex` 5bf435de509c812c0872396dc3fb724a, `main.pdf` 38ad80da9974d631d4415db8175a21f8, 24 pages. Every old string occurred exactly once.

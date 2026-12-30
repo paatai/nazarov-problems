@@ -41,7 +41,7 @@ Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238~\cite{HPZ2
 with exactly one vertex. For $N=3$ exactly two skeletons are realized with positive probability: the figure-eight, when $V$ has one local maximum, and the theta graph (two vertices joined by three
 edges), when $V$ has two. For every $N\ge2$ the skeletons with one vertex are exactly the duals of the plane trees with $N$ vertices. For every $N\ge4$ some skeleton has a vertex of degree exactly
 two, for every $N\ge13$ some skeleton has an isthmus, and for all large $N$ every finite plane multigraph is a part of some skeleton; each of these is realized with positive probability. Restrictions:
-almost surely every vertex has degree at least two, and there are at most $2N-4$ vertices ($N\ge3$). Open: the list of all skeletons for $N\ge4$ --- see the section \emph{Our progress} below.
+almost surely every vertex has degree at least two, and there are at most $2N-4$ vertices ($N\ge3$); this number is attained for $N=3$, $N=4$ and every $N\ge6$ (for $N=7$ in print since 2010, see Section~\ref{sec:prev}). Open: the list of all skeletons for $N\ge4$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -107,6 +107,17 @@ configurations of positive measure.
   \cite[\S4, Example]{Tyu23}. For generic configurations this is true exactly when $V$ has two local maxima (see the section \emph{Our progress}): if, for example, the three zeros are close to one point, then $V$ has one
   maximum and two saddles, and the skeleton is the figure-eight. For a generic polynomial of degree $N$ he expects ``essentially the same picture'' as for $z_0^N+z_1^N$ \cite[\S3]{Tyu15}; but for every $N\ge3$ skeletons with only one vertex
   occur with positive probability (see (1) in the section \emph{Our progress}). These papers do not discuss which other graphs occur.
+\item \emph{The largest number of vertices, and quantum information.} A skeleton has at most $2N-4$ vertices ($N\ge3$, see the section \emph{Our progress}). The function $V$ occurs also in quantum information: a permutation-symmetric state of $N$ qubits is given by $N$ points of the sphere, and its overlap
+  with the product states $\sigma^{\otimes N}$ is, up to a constant factor and the antipodal map, $e^V$. So the global maxima of $V$ are the ``closest product points'' of the state. M.~Aulbach, D.~Markham and M.~Murao \cite[Section~VI.D, Figure~7]{AMM10} (2010) found that for $N=7$, the two poles and a regular pentagon on the equator,
+  there are ten of them, that is, $2N-4$; they also found $2N-4$ of them for the regular tetrahedron, octahedron and icosahedron, and they proved the bound $2N-4$ for $N\ge4$ and all states with nonnegative coefficients in the basis of the Dicke states \cite[Theorem~1]{AMM10}, up to rotations of Dicke states (all points in two antipodal points). By Table~4.1 and Lemma~20(a) in Aulbach's thesis \cite{Aul11} (2011) the poles and a regular $(N-2)$-gon on the equator have $2(N-2)$ of them for all large $N$; the thesis does not state this conclusion. In fact \emph{for every $N\ge6$ this configuration is Morse--Smale and $V$ has $2N-4$ local maxima}, so skeletons with $2N-4$ vertices
+  (here the prism over the $(N-2)$-gon) occur with positive probability. This is an elementary computation; the model is the gravitational lens of $n+1$ point masses with the maximal number $5n$ of images, found by S.~H.~Rhie \cite{Rhi03} (2003). Put $n=N-2\ge4$ and $z=e^{s+i\varphi}$, with the points at $0$, $\infty$ and the $n$-th roots of unity. Up to a constant $2V=\log|z^n-1|^2+2s-(n+2)\log(1+e^{2s})$, and
+  $V_\varphi=0$ only if $\sin n\varphi=0$. On $z^n=-|z|^n$ we have $V_{\varphi\varphi}<0$ and $V_s=\frac n2\tanh\frac{ns}2-\frac{n+2}2\tanh s$. For $n\ge4$ this odd function has exactly one zero $s_*>0$, and its derivative is positive at $0$ and negative at $s_*$. This gives $2n$ maxima ($s=\pm s_*$) and $n$ saddles ($s=0$). On $z^n=|z|^n$ we have $V_{\varphi\varphi}>0$, and
+  $V_s$ decreases from $+\infty$ to $-1$ for $0<s<\infty$, so with the symmetry $s\mapsto-s$ there are $2n$ more saddles. The descending separatrices run on the equator and on meridians and end at points of the configuration. For $N=5$ the bound is $6$; the largest number found in \cite[Section~VI.B]{AMM10} and in our numerical search is five, and it is not known whether six occur.
+  Aulbach conjectured \cite[Conjecture~23]{Aul11} that every symmetric state of $N$ qubits that is not a Dicke state up to a rotation has at most $2N-4$ closest product points. For $N$ different points this is contained in the bound just mentioned, which follows from a theorem on rational functions \cite[Theorem~1.1]{LSL15}.
+\item \emph{A near miss: critically fixed anti-rational maps.} The critical points of $V$ are the fixed points of the anti-rational map $f=\overline{R}$ of degree $N-1$ in the paragraph \emph{Critical points} below, and the maxima are the attracting ones. Anti-rational maps of degree $d$ all of whose critical points are fixed are classified, up to M\"obius conjugation,
+  by the $2$-connected simple plane graphs with $d+1$ vertices: R.~Lodge, Y.~Luo and S.~Mukherjee \cite[Theorem~1.1]{LLM22}, and independently L.~Geyer (now with M.~Hlushchanka) \cite[Theorem~A]{GH26}. By C.~McKay \cite[Corollary~32]{McK22} an anti-rational map of degree $d$ with the maximal number $2d-2$ of attracting fixed points is
+  quasiconformally conjugate, near its Julia set, to a map of this kind. This suggests that the skeletons with $2N-4$ vertices are duals of simple triangulations of the sphere with $N$ vertices. It is not proved: the graphs in these theorems consist of rays of the iteration of $f$, the skeleton of gradient lines of $V$, and we know no proof that they agree. Which
+  graphs occur for points of equal weight is not answered there either, and the theorems say nothing on skeletons with fewer than $2N-4$ vertices.
 \item \emph{Three points: critical points and level lines.} The stream function of three vortices of equal strength on the sphere is a multiple of $V$. By Kidambi's count of the stagnation points
   \cite[Proposition~4.3]{Kid99}, $V$ has for $N=3$ either three or five critical points if all of them are nondegenerate, that is, one maximum and two saddles or two maxima and three saddles.
   Kidambi and Newton \cite{KN00} classify the patterns of the level lines (the streamlines) for three vortices. We found no discussion of the gradient flow, its separatrices or the skeleton in this
@@ -301,7 +312,7 @@ exactly when both descending separatrices of its saddle end at the same point $a
 \textbf{Critical points.} In a chart where no $a_i$ is at $\infty$, with $p(z)=\prod(z-a_i)$, the critical points of $V$ are the fixed points of the
 anti-holomorphic map $z\mapsto\overline{R(z)}$, $R=p'/(Np-zp')$, and a nondegenerate critical point is a maximum exactly when it is attracting
 ($|R'|<1$). By an argument of Khavinson--Neumann type, $M\le2N-4$, $S\le3N-6$, and there are at most $5N-10$ critical points ($N\ge3$); these bounds are
-attained for $N=3$ and for the vertices of the regular tetrahedron, octahedron and icosahedron. (For $N=3,4$ the total count also follows from a
+attained for $N=3$, for the vertices of the regular tetrahedron, octahedron and icosahedron, and for every $N\ge6$ by the two poles and a regular $(N-2)$-gon on the equator (Section~\ref{sec:prev}). (For $N=3,4$ the total count also follows from a
 bound of Kidambi and Newton \cite{KN00}.)
 
 \textbf{Small $N$.} For $N=1$ the skeleton is a single vertex and for $N=2$ it is determined exactly. For $N=3$ both types of the result on three points occur with positive probability: in the chart, all configurations
@@ -316,7 +327,7 @@ all five critical points are nondegenerate. New as far as we can tell. The other
 dumbbell does not occur, one maximum implies the figure-eight) are contained in the result on three points above.
 
 \noindent\emph{Still open} for $N\ge4$: the list $\mathcal T_N$ of all skeletons of Morse--Smale configurations, and whether almost every configuration is Morse--Smale (it would suffice that saddle connections do not persist on open
-sets); if this is so, $\mathcal T_N$ is the answer to the question. Also open: the smallest $N$ for which an isthmus or a saddle as in (5) occurs (none for $N\le3$), and for which $N$ the bound $2N-4$ for the number of vertices is attained. For
+sets); if this is so, $\mathcal T_N$ is the answer to the question. Also open: the smallest $N$ for which an isthmus or a saddle as in (5) occurs (none for $N\le3$), whether the bound $2N-4$ for the number of vertices is attained for $N=5$, and which skeletons have $2N-4$ vertices. For
 $N=4$, if mirror images are not distinguished, $115$ maps satisfy the known restrictions; a numerical search, which proves nothing, found $12$ of them, six of these with a simple zero graph.
 \end{quote}
 
@@ -329,16 +340,20 @@ All checks of this project mentioned on this sheet were made by automated reader
 \texttt{paper/sphere-skeletons/SECOND\_CHECK\_sharp\_area.md} (the constant $2\pi$ in the third pass),\\
 \texttt{targets/sphere-skeletons/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{Skeletons of gravitational allocation for random points on the sphere}
-(\texttt{paper/sphere-skeletons/main.pdf}, version~3, 44~pp.; paper final, passed two independent paper audits). It contains the results of the first four passes and, of the fifth, the following: for every $N\ge4$ a local maximum of
-degree two and for every $N\ge13$ a saddle as in (5) occur on open sets of configurations, and for $N=4$ there is a Morse--Smale configuration with a vertex of degree two. The other results of the fifth pass are not in the paper.
+(\texttt{paper/sphere-skeletons/main.pdf}, version~3.1, 46~pp.; paper final; version~3 passed two independent paper audits, Proposition~7.1 was added later). It contains the results of the first four passes and, of the fifth, the following: for every $N\ge4$ a local maximum of
+degree two and for every $N\ge13$ a saddle as in (5) occur on open sets of configurations, and for $N=4$ there is a Morse--Smale configuration with a vertex of degree two. The other results of the fifth pass are not in the paper. Proposition~7.1 of version~3.1
+shows that the bound $2N-4$ is attained for every $N\ge6$ (see Section~\ref{sec:prev}; three derivations in this project, one of them blind, by a second reader who also checked the printed proof line by line: \texttt{paper/\allowbreak sphere-skeletons/\allowbreak SECOND\_CHECK\_bipyramid.md}). The numerical search in version~3 had missed these configurations for $N=7,\dots,20$, $N\ne12$.
 
 \begin{thebibliography}{99}
 \bibitem{ACa22} N.~A'Campo, \emph{Flow box decomposition for gradients of univariate polynomials, billiards on the Riemann sphere, tree-like configurations of vanishing cycles for $A_n$ curve
 singularities and geometric cluster monodromy}, EMS Surv.\ Math.\ Sci.\ \textbf{9} (2022), no.~2, 389--414; DOI 10.4171/emss/62.
+\bibitem{AMM10} M.~Aulbach, D.~Markham and M.~Murao, \emph{The maximally entangled symmetric state in terms of the geometric measure}, New J.\ Phys.\ \textbf{12} (2010), 073025; DOI 10.1088/1367-2630/12/7/073025; arXiv:1003.5643 (section numbers as in the arXiv version).
+\bibitem{Aul11} M.~Aulbach, \emph{Classification of entanglement in symmetric states}, Ph.D.\ thesis, University of Leeds, 2011; arXiv:1110.5200.
 \bibitem{DJYZ26} H.~Deng, X.~Jiang, X.~Yang and J.~Zou, \emph{Strict hot spots of second Neumann eigenfunctions on simply connected Lipschitz domains in
 two-dimensional space forms}, preprint, 2026, arXiv:2611.38451.
 \bibitem{Fie25} B.~Fiedler, \emph{Real-time blow-up and connection graphs of rational vector fields on the Riemann sphere}, Japan J.\ Indust.\ Appl.\ Math.\ \textbf{42} (2025), no.~4, 1499--1561;
 DOI 10.1007/s13160-025-00749-8; arXiv:2504.20503.
+\bibitem{GH26} L.~Geyer and M.~Hlushchanka, \emph{Classification of critically fixed anti-Thurston maps}, arXiv:2006.10788, version~5 (28~October 2026); version~1 (18~June 2020) by L.~Geyer, \emph{Classification of critically fixed anti-rational maps}.
 \bibitem{GMV93} P.~S.~Griffin, T.~R.~McConnell and G.~Verchota, \emph{Conditioned Brownian motion in simply connected planar domains}, Ann.\ Inst.\ H.~Poincar\'e Probab.\ Statist.\ \textbf{29} (1993), no.~2, 229--249;
 \url{https://www.numdam.org/item/AIHPB_1993__29_2_229_0/}.
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
@@ -349,9 +364,13 @@ J.\ Combin.\ Theory Ser.~B \textbf{51} (1991), no.~2, 256--270; DOI 10.1016/0095
 \bibitem{Kid99} R.~Kidambi, \emph{Integrable point vortex motion on a sphere}, Ph.D.\ dissertation, University of Southern California, 1999.
 \bibitem{KN00} R.~Kidambi and P.~K.~Newton, \emph{Streamline topologies for integrable vortex motion on a sphere}, Phys.~D \textbf{140} (2000), no.~1--2, 95--125;
 DOI 10.1016/S0167-2789(99)00233-X.
+\bibitem{LLM22} R.~Lodge, Y.~Luo and S.~Mukherjee, \emph{Circle packings, kissing reflection groups and critically fixed anti-rational maps}, Forum Math.\ Sigma \textbf{10} (2022), e3; DOI 10.1017/fms.2021.81; arXiv:2007.03558.
+\bibitem{LSL15} R.~Luce, O.~S\`ete and J.~Liesen, \emph{A note on the maximum number of zeros of $r(z)-\bar z$}, Comput.\ Methods Funct.\ Theory \textbf{15} (2015), 439--448; DOI 10.1007/s40315-015-0110-6; arXiv:1410.0134.
 \bibitem{Mar87} A.~Marin, \emph{Les arbres de Shub--Smale}, Publ.\ D\'ep.\ Math.\ (Lyon) (1987), no.~4B, 1--7; \url{https://www.numdam.org/item/PDML_1987___4B_1_0/}.
+\bibitem{McK22} C.~M.~McKay, \emph{Critically fixed anti-rational maps, Tischler graphs, and their applications}, Ph.D.\ thesis, Montana State University, Bozeman, 2022; \url{https://scholarworks.montana.edu/handle/1/16936}.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{Rhi03} S.~H.~Rhie, \emph{$n$-point gravitational lenses with $5(n-1)$ images}, preprint, 2003, arXiv:astro-ph/0305166.
 \bibitem{STW88} M.~Shub, D.~Tischler and R.~F.~Williams, \emph{The Newtonian graph of a complex polynomial}, SIAM J.\ Math.\ Anal.\ \textbf{19} (1988), no.~1, 246--256; DOI 10.1137/0519018.
 \bibitem{SSH06} A.~Singer, Z.~Schuss and D.~Holcman, \emph{Narrow escape, Part III: Non-smooth domains and Riemann surfaces}, J.\ Stat.\ Phys.\ \textbf{122} (2006),
 no.~3, 491--509; DOI 10.1007/s10955-005-8028-4; arXiv:math-ph/0412051.
