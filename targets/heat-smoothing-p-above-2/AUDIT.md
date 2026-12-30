@@ -6,6 +6,8 @@ Curated by Paata Ivanisvili
 
 ## Verdict (22 December 2026, 04:17 PT): VERIFIED (valid with fixes, all applied). The conjecture is not settled; N213 stays **partial**, literature status PARTIALLY SOLVED
 
+**Note of 30 December 2026.** Inequality (ED), and (ED_s) for every s ∈ (0,1), is false: see Theorem N1 in `targets/heat-smoothing-7N/AUDIT.md`. Where this record calls it open, it gives the state of 22 December 2026. The statements that are proved here are not affected.
+
 N is the operator Δ of the sheet, 2 < p < ∞, H = sgn(f)|f|^{p/2}, 𝔇_s(R) = Σ_{j<n} dist(R, R^s𝒫_j)² for R ≥ 0, and f is a tail function of level d.
 
 - **Theorem E.** E HNH + 𝔇_{2/p}(|H|) ≥ d·E H². So the conjecture for p follows from one inequality for nonnegative functions, (ED): 𝔇_{2/p}(R) ≤ C·E RNR. (ED) is open.
