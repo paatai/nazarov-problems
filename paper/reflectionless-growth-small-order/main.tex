@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
@@ -34,7 +35,7 @@
 
 \begin{abstract}
 Let $1<s\le3$, let $d>s$, and let $\mu\ne0$ be a measure on $\R^d$ with $\mu(B(x,r))\le\Lambda r^s$ for all balls that is reflectionless for the $s$-Riesz transform in the sense of Jaye and Nazarov: the convolution of $\mu$ with $x|x|^{-s-1}$ is, in a weak and renormalized sense, constant on the support of $\mu$. We prove that $R^{-2s/3}\mu(B(0,R))$ is unbounded as $R\to\infty$. For $s=2$ this gives radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{4/3}$, in every dimension. Jaye and Nazarov asked whether $\mu(B(0,R))\ge R^{s/2+\eps}$ for all large $R$; for a sequence of radii the case $s=2$ was the last open one. For all large radii we prove that $R^{-g}\mu(B(0,R))\to\infty$ for every $g<\frac{2s}{s+3}$, that is, for every $g<\frac45$ if $s=2$.
-The main tool is an inequality for finite measures $\nu$ with compact support and $\nu(B(x,r))\le\Lambda r^s$. If the $s$-Riesz transform of $\nu$ is on $\nu$, in the weak sense, a bounded function $V$, then the changes of the density of $\nu$ from scale to scale are square integrable, with the bound $C\int|V|^2d\nu$, where $C$ depends only on $s$ and $d$. There is no further term, even if $\nu$ has a positive $s$-dimensional density. For the proof the equation for $\nu$ is tested with a Riesz transform of slightly smaller order.
+The main tool is an inequality for finite measures $\nu$ with compact support and $\nu(B(x,r))\le\Lambda r^s$. If the $s$-Riesz transform of $\nu$ is on $\nu$, in the weak sense, a bounded function $V$, then the changes of the density of $\nu$ from scale to scale are square integrable, with the bound $C\int|V|^2d\nu$, where $C$ depends only on $s$, $d$ and the function that defines the density at a given scale. There is no further term, even if $\nu$ has a positive $s$-dimensional density. For the proof the equation for $\nu$ is tested with a Riesz transform of slightly smaller order.
 \end{abstract}
 
 \maketitle
@@ -57,7 +58,7 @@ and \emph{nice} if it is $\Lambda$-nice for some $\Lambda<\infty$. Let $\mu$ be 
 &+\int\bigl(1-\psi(x)\bigr)\int K(x-y)f(y)\,d\mu(y)\,d\mu(x).
 \end{aligned}
 \end{equation}
-Both integrals converge absolutely, and the vector $\langle f\rangle_\mu$ does not depend on $\psi$ \cite[Section~2.3]{JN19}. The measure $\mu$ is \emph{reflectionless} if $\langle f\rangle_\mu=0$ for all such $f$. Formally $\langle f\rangle_\mu=-\int f\,(K*\mu)\,d\mu$; so $K*\mu$, suitably renormalized at infinity, is constant on $\supp\mu$ in a weak sense. This notion is due to Jaye and Nazarov \cite{JN18,JN19}. For integers $s$ the multiples of the Hausdorff measure $\cH^s$ on $s$-planes are nice and reflectionless. No other nice reflectionless measure $\mu\ne0$ is known for $s>1$. Whether there are any is an open question for many $s$ \cite[Question~1.2]{JN19}, for all integers $2\le s\le d-1$ in particular \cite[Question~4.10]{Tol26}. One way to restrict such measures is to study their growth at infinity. Jaye and Nazarov asked:
+Both integrals converge absolutely, and the vector $\langle f\rangle_\mu$ does not depend on $\psi$ \cite[Section~3.3]{JN18}, \cite[Section~2.3]{JN19}. The measure $\mu$ is \emph{reflectionless} if $\langle f\rangle_\mu=0$ for all such $f$. Formally $\langle f\rangle_\mu=-\int f\,(K*\mu)\,d\mu$; so $K*\mu$, suitably renormalized at infinity, is constant on $\supp\mu$ in a weak sense. This notion is due to Jaye and Nazarov \cite{JN18,JN19}. For integers $s$ the multiples of the Hausdorff measure $\cH^s$ on $s$-planes are nice and reflectionless. No other nice reflectionless measure $\mu\ne0$ is known for $s>1$. Whether there are any is an open question for many $s$ \cite[Question~1.2]{JN19}, for all integers $2\le s\le d-1$ in particular \cite[Question~4.10]{Tol26}. One way to restrict such measures is to study their growth at infinity. Jaye and Nazarov asked:
 \begin{quote}
 Suppose that $\mu$ is a $\Lambda$-nice reflectionless measure for the $s$-Riesz transform with $s\in(1,d-1)$. If $\mu\ne0$, does there exist $\eps>0$ such that $\mu(B(0,R))\ge R^{\frac s2+\eps}$ for all sufficiently large $R>0$? We would be especially interested if one could answer this question with $\eps=\frac s2$. \cite[Question~10.4]{JN19}
 \end{quote}
@@ -105,13 +106,13 @@ The constant $C$ does not depend on $\Lambda$ or on $\sup|V|$, and the right sid
 \subsection{Relation to earlier work}\label{ss:earlier}
 Jaye and Nazarov proved that a nonzero reflectionless measure has infinite energy $\iint|x-y|^{1-s}d\mu\,d\mu$ \cite[Proposition~10.2]{JN19}. Further results on the growth at infinity we found only in companion papers of this one.
 
-\emph{Sequences of radii.} For non-integer $s\in(1,3)$ with $s<d-1$ a larger exponent is known: the upper limit in Theorem~\ref{thm:sequence} is infinite with $\frac23\lceil s\rceil$ in place of $\frac{2s}3$ \cite[Theorem~3(b)]{RM}. For $s=3$ all exponents smaller than $2$ are known \cite[Theorem~1.2]{RAD}, for $d\ge5$ also by \cite[Theorem~3(i)]{Gr}. For $s=2$ the method of \cite{Gr,RAD} gives only the exponents smaller than $1=\frac s2$. So in the range $1<s<d-1$ of the question, Theorem~\ref{thm:sequence} is new for $s=2$ and, at the end point $g=2$, for $s=3$. For all $s>2$ there are exponents larger than $\frac s2$ in \cite[Theorem~1.2]{RAD}. Together these results give the following: for every $s\in(1,d-1)$, integer or not, there are $\eps>0$, depending only on $s$, and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\eps}$. For $d-1<s<d$ there is no nice reflectionless measure $\mu\ne0$ \cite[Proposition~3.3]{JN19}. Our theorems contain the case $s=d-1$, which is not part of the question.
+\emph{Sequences of radii.} For non-integer $s\in(1,3)$ with $s<d-1$ a larger exponent is known: the upper limit in Theorem~\ref{thm:sequence} is infinite with $\frac23\lceil s\rceil$ in place of $\frac{2s}3$ \cite[Theorem~3(b)]{RM}. For $s=3$ all exponents smaller than $2$ are known \cite[Theorem~1.2]{RAD}, for $d\ge5$ also by \cite[Theorem~3(i)]{Gr}. For $s=2$ the method of \cite{Gr,RAD} gives only the exponents smaller than $1=\frac s2$. So in the range $1<s<d-1$ of the question, Theorem~\ref{thm:sequence} is new for $s=2$ and, at the end point $g=2$, for $s=3$. For all $s>2$ there are exponents larger than $\frac s2$ in \cite[Theorem~1.2]{RAD}. Together these results give the following: for every $s\in(1,d-1)$, integer or not, there are $\eps>0$, depending only on $s$, and radii $R_j\to\infty$ with $\mu(B(0,R_j))\ge R_j^{s/2+\eps}$. There is no nice reflectionless measure $\mu\ne0$ for $d-1<s<d$ \cite[Proposition~3.3]{JN19} and, if $d\ge3$, for $1<s<\frac43+\eta_d$ with some $\eta_d>0$ \cite[Theorem~1]{RM}; for these $s$ Theorems~\ref{thm:sequence} and~\ref{thm:large} are empty. Our theorems contain the case $s=d-1$, which is not part of the question.
 
-\emph{All large radii.} The answer to the question is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.81$ and for $2<s<\frac{1+\sqrt{17}}2\approx2.56$, if $s<d-1$ \cite[Corollary~4(a)]{RM}. More generally, let $s\in(1,3)$, $s<d-1$, be not an integer, and let $k=\lceil s\rceil$. Then the limit in Theorem~\ref{thm:large} is infinite for all $g<\frac{2k}{3s+3-2k}$ \cite[Theorem~3(a)]{RM}. These exponents are larger than ours, and for $k=s$ the formula gives $\frac{2s}{s+3}$. So in the range $1<s<d-1$ Theorem~\ref{thm:large} is new for $s=2$ and $s=3$. For these $s$ it was known that $\mu(B(0,R))\ge cR^b$ for all large $R$ if $b<\frac15$ and if $b<b_*$, $b_*\approx0.0105$, respectively \cite[Theorem~1]{Gr}.
+\emph{All large radii.} The answer to the question is yes for $1<s<\frac{1+\sqrt{97}}6\approx1.81$, for $2<s<\frac{1+\sqrt{17}}2\approx2.56$ and, if $d\le11$, for $3<s<\frac{5+\sqrt{217}}6\approx3.29$, always with $s<d-1$ \cite[Corollary~4(a)]{RM}. More generally, let $s\in(1,3)$, $s<d-1$, be not an integer, and let $k=\lceil s\rceil$. Then the limit in Theorem~\ref{thm:large} is infinite for all $g<\frac{2k}{3s+3-2k}$ \cite[Theorem~3(a)]{RM}. These exponents are larger than ours, and for $k=s$ the formula gives $\frac{2s}{s+3}$. So in the range $1<s<d-1$ Theorem~\ref{thm:large} is new for $s=2$ and $s=3$. For these $s$ it was known that $\mu(B(0,R))\ge cR^b$ for all large $R$ if $b<\frac15$ and if $b<b_*$, $b_*\approx0.0105$, respectively \cite[Theorem~1]{Gr}.
 
-\emph{The inequality.} Suppose that $\nu$ has a bounded density. Then \eqref{eq:square} follows from an identity in \cite[Theorem~1.1]{SF}, which for $s\le3$ writes $\int|K*\nu|^2d\nu$ as an integral of squares. For nice $\nu$ the following is known: \eqref{eq:square} holds with truncated Riesz transforms in place of $V$ and with the additional term $C\Lambda^2\nu(\R^d)$ on the right side, if in addition $\int_0^\infty\ph(t)\,t^{s-1}\log t\,dt=0$ \cite[Proposition~5.3]{SF}. If $s$ is not an integer, the additional term can be omitted \cite[Proposition~6.5]{SF}. For integers $s$ the absence of this term is new, as far as we know. For $s=1$, $d=2$ there is an exact result of Tolsa and Verdera \cite[Theorem~2]{TV}: if $\nu$ is a finite measure in the plane for which the integral $c^2(\nu)$ of the squared Menger curvature is finite and $\sup_{r>0}r^{-1}\nu(B(\cdot,r))$ belongs to $L^2(\nu)$, then the square integral of the principal values of the Cauchy transform of $\nu$ is $\frac16c^2(\nu)+\frac{\pi^2}3\int\theta^2d\nu$, where $\theta$ is the density of $\nu$. So the density enters there, too, but with a favourable sign.
+\emph{The inequality.} Suppose that $\nu$ has a bounded density. Then \eqref{eq:square} follows from an identity in \cite[Theorem~1.1]{SF}, which for $s\le3$ writes $\int|K*\nu|^2d\nu$ as an integral of squares (the positivity is \cite[Corollary~1.3]{SF}). For nice $\nu$ the following is known: \eqref{eq:square} holds with truncated Riesz transforms in place of $V$ and with the additional term $C\Lambda^2\nu(\R^d)$ on the right side, if in addition $\int_0^\infty\ph(t)\,t^{s-1}\log t\,dt=0$ \cite[Proposition~5.3]{SF}. If $s$ is not an integer, the additional term can be omitted \cite[Proposition~6.5]{SF}. For integers $s$ the absence of this term is new, as far as we know. For $s=1$, $d=2$ there is an exact result of Tolsa and Verdera \cite[Theorem~2]{TV}: if $\nu$ is a finite measure in the plane for which the integral $c^2(\nu)$ of the squared Menger curvature is finite and $\sup_{r>0}r^{-1}\nu(B(\cdot,r))$ belongs to $L^2(\nu)$, then the square integral of the principal values of the Cauchy transform of $\nu$ is $\frac16c^2(\nu)+\frac{\pi^2}3\int\theta^2d\nu$, where $\theta(x)=\lim_{r\to0}(2r)^{-1}\nu(B(x,r))$ is the density of $\nu$ with respect to length. So the density enters there, too, but with a favourable sign. For finite measures $\nu$ in the plane with $\nu(B(x,r))\le\Lambda r$ Tolsa \cite[Theorems~1.3 and~19.1]{Tol17} proved an inequality of the type of \eqref{eq:square} for $s=1$, with $c^2(\nu)+\nu(\R^2)$ on the right side and a constant that depends on $\Lambda$; it is one half of his characterization of the measures for which the Cauchy transform is bounded on $L^2(\nu)$ by the changes of their density.
 
-\emph{The method.} Quadratic forms in two Riesz transforms of nearby orders that are diagonal in spherical harmonics and in the logarithm of the distance, square functions, and an iteration in $R$ are used in \cite{RM}, after \cite{SF}. There the second order is larger than $s$, the measure is mollified, and a gain comes from the distance of $s$ to the next integer; there is none if $s$ is an integer. Here the second order is smaller than $s$ and tends to $s$.
+\emph{The method.} Quadratic forms in two Riesz transforms of nearby orders that are diagonal in spherical harmonics and in the logarithm of the distance, square functions, and an iteration in $R$ are used in \cite{RM}, after \cite{SF}. There the second order is larger than $s$, the measure is mollified, and a gain comes from the distance of $s$ to the next integer; there is none if $s$ is an integer. Here the second order is smaller than $s$ and tends to $s$. The estimate for the oscillation of $V$ in Lemma~\ref{lem:modulus} is a simple version of \cite[Lemma~5.1]{RM}.
 
 \emph{Growth as a hypothesis.} Chen, Liu and Liu \cite{CLL} prove that certain reflectionless measures of integer order $s$ are flat if $\mu(B(x_0,r))\ge a_0r^s$ for all large $r$. This growth is what the question asks for with $\eps=\frac s2$.
 
@@ -572,7 +573,7 @@ Only \eqref{eq:modulus} has to be shown. The functions $\chi H$ and $q\chi$ have
 and $\int_{2u<|x-y|\le11R}|x-y|^{-s}d\mu(y)\le C(1+\log^+\frac Ru)$, because $\mu$ is nice.
 \end{proof}
 
-\subsection{The function $V$ as a test function}\label{ss:test}
+\subsection{The function \texorpdfstring{$V$}{V} as a test function}\label{ss:test}
 Let $\Delta=\int|V|^2d\nu$; this is finite, because $V$ is bounded. We multiply $V$ by a smooth function that is $1$ on $B(0,2R)$ and $0$ off $B(0,3R)$, with gradient at most $\frac2R$. The product satisfies \eqref{eq:modulus} for all $x,x'\in\R^d$, and so do its mollifications, which are Lipschitz maps and converge uniformly. The function $|x-y|^{1-s}(1+\log^+\frac R{|x-y|})$ is integrable with respect to $\nu\otimes\nu$. So we may insert $f=V$ in \eqref{eq:weak}, and
 \begin{equation}\label{eq:Delta}
 \Delta=\frac12\iint K(x-y)\cdot\bigl(V(x)-V(y)\bigr)d\nu(x)\,d\nu(y)\le\frac CR\iint|x-y|^{1-s}\Bigl(1+\log^+\frac R{|x-y|}\Bigr)d\nu(x)\,d\nu(y).
@@ -611,7 +612,7 @@ A=\pi-\Bigl[\frac1{|p|}+\Psi(p+1)-\Psi(p+a)+\Psi(q+a)-\Psi(q)\Bigr]y+O(y^3),
 and for $\vt\to0$ the bracket tends to the difference of the two sides of \eqref{eq:strict}, because $\Psi(\frac12)+2=\Psi(\frac32)$. This gives (i) and, with \eqref{eq:lower}, also (ii).
 
 For $s>3$ the exponent $\frac{2s}3$ of Theorem~\ref{thm:sequence} is not new, since larger exponents are known in every dimension \cite[Theorem~1.2]{RAD}.
-The exponent $\frac{2s}{s+3}$ of Theorem~\ref{thm:large} is new for the integers $s\ge4$ with \eqref{eq:strict} and $s\le d-2$. For example, for $s=4$ and $6\le d\le11$ all $g<\frac87$ are admissible for all large radii, while \cite[Theorem~1]{Gr} gives only exponents smaller than $0.004$.
+The exponent $\frac{2s}{s+3}$ of Theorem~\ref{thm:large} is new for the integers $s\ge4$ with \eqref{eq:strict} and $s\le d-2$. For example, for $s=4$ and $6\le d\le15$ (for $d\ge12$ see \cite[Corollary~1.3(c), (d)]{SF}) all $g<\frac87$ are admissible for all large radii, while \cite[Theorem~1]{Gr} gives only exponents smaller than $0.004$.
 \end{remark}
 
 \begin{remark}[equal orders]\label{rem:equal}
@@ -626,7 +627,7 @@ for small $\vt,\vt'>0$. We let first $\vt'\to0$ and then $\vt\to0$. As $F_\vt\to
 \begin{itemize}
 \item[(1)] Is there an $\eps>0$ with $\mu(B(0,R))\ge R^{1+\eps}$ for all large $R$ if $\mu\ne0$ is a nice reflectionless measure for the $2$-Riesz transform in $\R^d$, $d\ge4$? This is \cite[Question~10.4]{JN19} for $s=2$. By Theorem~\ref{thm:large} the exponents smaller than $\frac45$ are admissible. For $s=3$, $d\ge5$, the same question is open for $\frac32+\eps$.
 \item[(2)] For given $s$ and $d$, what is the largest number $g_*$ such that $\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for all nice reflectionless measures $\mu\ne0$ and all $g<g_*$? For $s=2$ we have $\frac43\le g_*\le2$; the upper bound comes from the planes.
-\item[(3)] Is every nice reflectionless measure $\mu\ne0$ of integer order $s$, $2\le s\le d-1$, a multiple of $\cH^s$ on an $s$-plane? This is \cite[Question~4.10]{Tol26}. A positive answer would give $g_*=s$.
+\item[(3)] Is every nice reflectionless measure $\mu\ne0$ of integer order $s$, $2\le s\le d-1$, a multiple of $\cH^s$ on an $s$-plane? This is \cite[Question~4.10]{Tol26}; there it is also assumed that the Riesz transform is bounded on $L^2(\mu)$. A positive answer would give $g_*=s$. For Ahlfors--David regular measures and $s=d-1$ the answer is yes \cite[Theorem~1]{FL}.
 \end{itemize}
 
 \subsection*{Acknowledgments}
@@ -646,6 +647,9 @@ Curated by Paata Ivanisvili, \emph{Power growth of reflectionless measures for R
 \bibitem{RAD}
 Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}, companion paper, version~1.1, 2026.
 
+\bibitem{FL}
+Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}, companion paper, 2026.
+
 \bibitem{SF}
 Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of square functions}, companion paper, 2026.
 
@@ -657,6 +661,9 @@ B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund op
 
 \bibitem{Ste70}
 E.~M.~Stein, \emph{Singular integrals and differentiability properties of functions}, Princeton Mathematical Series, No.~30, Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem{Tol17}
+X.~Tolsa, \emph{Rectifiable measures, square functions involving densities, and the Cauchy transform}, Mem. Amer. Math. Soc. \textbf{245} (2017), no.~1158; arXiv:1408.6979.
 
 \bibitem{Tol26}
 X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proceedings of the International Congress of Mathematicians 2026, Vol.~2, SIAM, 2026, pp.~313--340; arXiv:2607.16457.

@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -209,7 +210,7 @@ To prove this, one tests the equation with the field $K_\kappa*\nu$, $K_\kappa(x
 F(R)\le C_\eta R^{3g-2s}+C\eta^2\Bigl(1+\log\frac1\eta\Bigr)F(4R)\qquad(R\ge1,\ 0<\eta\le1).
 \]
 Since $F(R)\le CR^g$, iteration with a small fixed $\eta$ shows that $F(R)$ is bounded; for $g<\frac{2s}3$ it even tends to $0$.
-\item[4.] \emph{The end.} So $\iint_0^\infty|U_r|^2\frac{dr}r\,d\mu<\infty$. If $\limsup R^{-g}M(R)$ were positive, then, as in the proof of the first Theorem for $g=\frac{2k}3$, the density would drop between two scales at many points far from $0$, and the integral would be infinite. Hence $M(R)=o(R^g)$, and step~3 gives $F(R)\to0$. So $U_r(x)=0$ for $\mu$-almost every $x$ and all $r$. This means that $D_r(x)$ does not depend on $r$. It tends to $0$ as $r\to\infty$, so it is $0$, and $\mu=0$, a contradiction.
+\item[4.] \emph{The end.} So $\iint_0^\infty|U_r|^2\frac{dr}r\,d\mu<\infty$. Since $D_r(x)\le\int_r^\infty|U_t(x)|\frac{dt}t$, one gets for every $T\ge2$ the bound $(R^{-g}M(R))^3\le C(T^{-2s}+T^{-2s/3})+o(1)$ as $R\to\infty$, where $C$ may depend on $\mu$; the term $o(1)$ is $C\log T$ times the part of the integral with $r\ge R/T$. Hence $M(R)=o(R^g)$, and step~3 gives $F(R)\to0$. So $U_r(x)=0$ for $\mu$-almost every $x$ and all $r$. This means that $D_r(x)$ does not depend on $r$. It tends to $0$ as $r\to\infty$, so it is $0$, and $\mu=0$, a contradiction.
 \end{itemize}
 
 \noindent\emph{Novelty and credit.} The theorem is new for $s=2$, and for $s=3$ at the end point, as far as we can tell. The method is that of the first Theorem: quadratic forms for two Riesz transforms, square functions, and iteration in $R$; the two facts on reflectionless measures in steps~1 and~2 are due to Jaye and Nazarov. For $\kappa=0$ the positivity in step~2 for $s\le3$ in every dimension is known from the work on problem N041. New is that the equation is tested with a field of slightly smaller order; this removes the error of the mollification, and the limit $\kappa\to0$ needs only weak convergence. A second proof, found independently, compares fields of the orders $s-a$ and $s-b$ with $a,b\to0^+$.
@@ -367,7 +368,7 @@ reflectionless measures for Riesz transforms} (13~pp., first pass).\\
 Paper on the two theorems on all dimensions: Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}
 (\texttt{paper/\allowbreak reflectionless-all-dimensions/\allowbreak main.pdf}; paper final, passed two independent paper audits).\\
 Paper on the two theorems for $1<s\le3$: Curated by Paata Ivanisvili, \emph{Growth of reflectionless measures for Riesz transforms of order at most three}
-(\texttt{paper/\allowbreak reflectionless-growth-small-order/\allowbreak main.pdf}, 13~pp.; draft with complete proofs, paper audit pending).\par}
+(\texttt{paper/\allowbreak reflectionless-growth-small-order/\allowbreak main.pdf}, 13~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.

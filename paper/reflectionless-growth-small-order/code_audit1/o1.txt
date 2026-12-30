@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+d=3 s=2.0 theta=0.02: Q_0 direct 1.63536956, multiplier side 1.63536955
+d=3 s=2.0 theta=0.10: Q_0 direct 1.58526435, multiplier side 1.58526435
+d=3 s=1.3 theta=0.05: Q_0 direct 2.28986939, multiplier side 2.28986939
+d=3 s=2.8 theta=0.05: Q_0 direct 1.35963798, multiplier side 1.35963797

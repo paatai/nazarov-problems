@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+s=4.0 d=6: (6.1) gap 1.2941; max (A-pi)/min(y,1) = -1.089; min A = 1.64e-9; slope at l=0: 1.2941
+s=4.0 d=8: (6.1) gap 0.57979; max (A-pi)/min(y,1) = -0.5754; min A = 2.72e-9; slope at l=0: 0.57979
+s=4.0 d=11: (6.1) gap 0.21667; max (A-pi)/min(y,1) = -0.2124; min A = 4.32e-9; slope at l=0: 0.21667
+s=4.0 d=15: (6.1) gap 0.018254; max (A-pi)/min(y,1) = -0.01408; min A = 6.39e-9; slope at l=0: 0.018254
+s=5.0 d=12: (6.1) gap 0.023088; max (A-pi)/min(y,1) = -0.01878; min A = 5.16e-9; slope at l=0: 0.023088
+s=5.5 d=11: (6.1) gap 0.10481; max (A-pi)/min(y,1) = -0.1004; min A = 4.56e-9; slope at l=0: 0.10481
+s=7.3 d=11: (6.1) gap 0.26988; max (A-pi)/min(y,1) = -0.2653; min A = 4.21e-9; slope at l=0: 0.26988
+s=20.0 d=22: (6.1) gap 0.76019; max (A-pi)/min(y,1) = -0.5982; min A = 6.56e-9; slope at l=0: 0.76019
+s=6.0 d=12: (6.1) gap -0.016167; max (A-pi)/min(y,1) = 0.02055; min A = 5.27e-9; slope at l=0: -0.016167
+s=4.0 d=16: (6.1) gap -0.012321; max (A-pi)/min(y,1) = 0.01649; min A = 6.9e-9; slope at l=0: -0.012321

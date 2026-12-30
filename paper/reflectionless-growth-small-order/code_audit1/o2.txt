@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Lemma 3.7: 10350 cases, 0 violations
+s=2.0 d=3: min m_0/min(xi^2,xi^-d) for theta=t0,t0/100,t0/1e4: ['3.738', '3.77', '3.77']
+s=2.0 d=4: min m_0/min(xi^2,xi^-d) for theta=t0,t0/100,t0/1e4: ['4.763', '4.807', '4.808']
+s=3.0 d=4: min m_0/min(xi^2,xi^-d) for theta=t0,t0/100,t0/1e4: ['3.908', '3.947', '3.948']
+s=3.0 d=5: min m_0/min(xi^2,xi^-d) for theta=t0,t0/100,t0/1e4: ['3.964', '4.014', '4.015']
+s=1.01 d=2: min m_0/min(xi^2,xi^-d) for theta=t0,t0/100,t0/1e4: ['3.129', '3.132', '3.132']

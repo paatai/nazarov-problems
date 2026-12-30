@@ -2,60 +2,73 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/reflectionless-growth-small-order
 
-Status: DRAFT, paper audit pending
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"Growth of reflectionless measures for Riesz transforms of order at most three". Version 1 (draft), 29 December 2026, 23:19 PT, 13 pages, `amsart`, 10 references. Problem N055 (stays partial). No proof uses a computation.
+"Growth of reflectionless measures for Riesz transforms of order at most three". Version 1.1, 30 December 2026, 00:00 PT (audited draft: version 1, 29 December 2026, 23:19 PT). Problem N055 (stays partial). No proof uses a computation.
 
-| file | md5 |
+| | |
 |---|---|
-| `main.tex` | 9a40f4aea3ed7ae21f7f92042b357eea |
-| `main.pdf` | 8db362b36cfe60f72fffed67d2826a13 (changes with every build) |
+| Pages | 13 (audited draft: 13), 12 references (10), `amsart` |
+| `main.tex` | md5 `b70fa3347d46207be5a1b5e95bbe88c1` (audited draft: `9a40f4aea3ed7ae21f7f92042b357eea`) |
+| `main.pdf` | md5 `ab69e8ff15397ccc4b17fbc953814f94` (changes with every build) |
+| `AUDIT_paper_1.md` | md5 `4160bb998bea766968ea4118a923aa1a`; programs and outputs in `code_audit1/` (called `n055_AUDIT_paper_1_code/` in the report) |
+| `AUDIT_paper_2.md` | md5 `bcab45a7315447e439d758a021913539`; it came without programs; its own tests are described in its Section 6 |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no undefined references, no overfull boxes.
+Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs: no errors, no warnings, no undefined references, no overfull boxes.
 
 ## Results
 
 1. **Theorem 1.1** (1 < s ≤ 3, d > s): limsup R^{−2s/3}μ(B(0,R)) = ∞ for every nonzero nice reflectionless μ. New in the range 1 < s < d−1 for s = 2, and for s = 3 at the end point.
 2. **Theorem 1.2** (1 < s ≤ 3, d > s): R^{−g}μ(B(0,R)) → ∞ for every g < 2s/(s+3); for s = 2 every g < 4/5, for s = 3 every g < 1. New for s = 2 and s = 3. Question 10.4 of Jaye and Nazarov stays open for these s, since 2s/(s+3) < s/2.
 3. **Theorem 1.3**: the inequality ∬|U_r|²(dr/r)dν ≤ C∫|V|²dν without a term that contains the density.
+4. **Remark 6.1**: the three theorems hold for all pairs (s,d) with the strict inequality (6.1), for example for s ≥ d−3 and for d ≤ 11. Both audits derived it again. The sheet N055 does not use it.
 
-The numbers are those of the proposal (Theorem 2 = "Addition B").
+## Fixes of the two paper audits (merge of 30 December 2026)
 
-## Sources and checks
+Both audits found all statements and proofs VALID: no fatal and no major issue. No statement, no proof and no number of a theorem, lemma or equation was changed. The overlapping issues agree; where both reports give a text, the clearer one was taken.
+
+| issue | class | place | what was done |
+|---|---|---|---|
+| A1.1 = A2.2 | minor | 1.3, sequences of radii | the non-existence for 1 < s < 4/3+η_d, d ≥ 3 is stated; for these s Theorems 1.1 and 1.2 are empty (text of audit 2) |
+| A1.2 | minor | 1.3, all large radii | third range 3 < s < (5+√217)/6, d ≤ 11, of the companion paper added |
+| A1.3 = A2.1 | minor | 1.3, the inequality | θ is defined as the density with respect to length (factor 2 in the formula of Tolsa and Verdera) |
+| A1.4 | minor, credit | 1.3, the inequality; references | Tolsa's memoir, Theorems 1.3 and 19.1, cited as the closest earlier result (new [10]); in the merge the word "finite" was added and ℝ^d was corrected to ℝ² |
+| A1.5 | cosmetic | 1.1 | independence of ψ: Part I, Section 3.3, cited, too |
+| A1.6 | cosmetic, credit | 1.3, the method | Lemma 5.2 is a simple version of [2, Lemma 5.1] |
+| A1.7 | cosmetic | heading 5.3 | PDF string warning removed |
+| A1.8 | cosmetic | line 1 | "Curated by Paata Ivanisvili" as a comment |
+| A1.9 = A2 optional 1 | cosmetic | Remark 6.1 | the example s = 4 holds for d ≤ 15, not only d ≤ 11; for strictness parts (c) and (d) of [6, Corollary 1.3] are cited |
+| A2.3 | cosmetic | abstract | C depends also on the function that defines the density at a given scale |
+| A2.4 | cosmetic | 1.3, the inequality | reference for the positivity added |
+| A2.5 | cosmetic | open problem (3) | Tolsa's question assumes a bounded Riesz transform, too |
+| A2.6 | cosmetic | sheet N055, step 4 | the outline now follows Lemma 4.2 of the paper |
+
+Optional items:
+
+| item | decision |
+|---|---|
+| A1 O1 = A2 optional 2: Ahlfors–David regular case of open problem (3) | done, one sentence; new reference [5] (`paper/flat-reflectionless-measures`, Theorem 1) |
+| A1 O2: continuous cut-off in Section 3.2 | not done; only one report asks for it, and the proof is correct as it stands |
+| A1 O3: range of s and d in open problem (2) | not done; only one report asks for it |
+
+## Sources and earlier checks
 
 | source | md5 | used in |
 |---|---|---|
 | `targets/riesz-s2-sequence/blind_reconstruction_S2.md` | fa1e6eb9be38c51a6f76c3971f185c69 | Sections 2 to 5 |
-| `targets/riesz-s2-sequence/constructor_S2.md` | 5ae62542b3a670281adf2bc61db33be4 | idea of Lemma 4.2 (end point), Remark 6.2 |
-| hostile audit of the constructor's text | 22124ee17dbe71e9844bf7eb03d5967d | VALID; fix F1 (credit) is in Section 1.3; F2 in Theorem 1.1 |
-| second reader of Addition B, `n055_additionB_second_reader.md` | f466526cf98a4e695accee6a1f935964 | VALID; he also read the proof of the inequality; his remarks 1 to 3 are carried out in Lemma 5.1, Section 5.3 and Section 1.3 |
+| `targets/riesz-s2-sequence/constructor_S2.md` | 5ae62542b3a670281adf2bc61db33be4 | idea of Lemma 4.2, Remark 6.2 |
+| hostile audit of the constructor's text | 22124ee17dbe71e9844bf7eb03d5967d | VALID; its fixes are in Section 1.3 and Theorem 1.1 |
+| second reader of Theorem 1.2, `n055_additionB_second_reader.md` | f466526cf98a4e695accee6a1f935964 | VALID; remarks carried out in Lemma 5.1, Sections 5.3 and 1.3 |
 
-## Differences from the checked texts
+Three passages were new in the paper and had no earlier check: the short proof of Lemma 4.2, Remark 6.1, and the form of the argument in Section 3.2. Both paper auditors derived them again: VALID. Remark 6.2 quotes a second proof without giving it, and it is not used; both auditors call it plausible.
 
-- Notation: the small parameter is ϑ = −κ/2 = −β > 0; the multipliers are written with p, q and a = (s+1)/2.
-- Lemma 4.2 (μ(B(0,R)) = o(R^{2s/3}) at the end point) has a new short proof. It is a simpler form of Section 3(b) of the constructor's text: the integral over the scales is split at R/T and TR, without a weight. **Nobody has checked this form yet.**
-- Section 3.2: uniform convergence on [1/N, N] instead of Fatou's lemma. Section 4: the function ω(R) instead of the constant C₁, so that the end point and the smaller exponents are one case.
-- **Remark 6.1 (orders larger than three) is new and unchecked.** It says that all three theorems hold for every pair (s,d) with the strict digamma inequality (6.1), for example for s ≥ d−3 and for d ≤ 11. For integers 4 ≤ s ≤ d−2 this would give the exponents g < 2s/(s+3) for all large radii. The sheet N055 does not use it.
-- Remark 6.2 quotes the second proof (constructor, Step 4) without its proof.
+## Tests (no proof depends on them)
 
-## Points for a paper auditor
+- `code/check_formula_3_7.py`: Lemma 3.6 against quadrature, 12 cases, d = 3 to 6, l = 0 to 3; largest relative error 3·10⁻¹³.
+- `code/check_multipliers.py`: 0 < A < π, (3.14) and (3.16) for 1 < s ≤ 3 (14432 cases), and 0 < A < π for 20 pairs with s > 3 (Remark 6.1); no violation.
+- `code_audit1/`: `a1.py` (output `o1.txt`) Lemma 3.6 for radial densities in ℝ³; `a2.py`, `a2f.py` (`o2.txt`) Lemma 3.7 in 10350 cases and the lower bound for m_0; `a3.py` (`o3.txt`) Remark 6.1 for eight pairs that satisfy (6.1) and for two pairs that do not.
+- Merge: the difference of the two sides of (6.1) for s = 4 is 0.018 for d = 15 and −0.012 for d = 16.
 
-1. Lemma 3.1: the constant does not depend on ν; choice of the ball B_j; the pairs far from x.
-2. Lemma 3.2: only weak convergence is available and only weak convergence is used.
-3. The third term in (3.4) and the factor 1−ϑ in Lemma 3.4.
-4. Lemma 3.6: integrability of L_l for l = 1 (here ϑ > 0 is needed) and the continuation of (3.12) for l = 0, 1.
-5. Lemma 3.7 for l = 0, where the argument comes close to π: (3.15), (3.16), uniformity in ϑ.
-6. Lemma 4.1 (no smallness of the density at small scales is assumed) and Lemma 4.2.
-7. Lemma 5.1: renormalization at infinity, sign of the term with H, the vector q.
-8. Section 5.3: V as a test function; the term with Δ^{1/2}; the choice of η.
-9. Remark 6.1: uniformity for l → ∞, y → 0, y → ∞.
-10. Section 1.3: the comparison with the companion papers and with Tolsa and Verdera.
+## Literature
 
-## Tests (folder `code/`; no proof depends on them)
-
-- `check_formula_3_7.py`: Lemma 3.6 against quadrature, 12 cases, d = 3 to 6, l = 0 to 3; largest relative error 3·10⁻¹³.
-- `check_multipliers.py`: 0 < A < π, (3.14) and (3.16) for 1 < s ≤ 3 (14432 cases, d up to 2000, l up to 1000), and 0 < A < π for 20 pairs with s > 3 (Remark 6.1); no violation.
-
-## Literature checked on 29 December 2026
-
-Opened: arXiv:1507.08329v1 (Section 2.3, Lemma 10.1, Propositions 3.3 and 10.2, Question 10.4), arXiv:1409.8556v1 (Lemma 7.1), arXiv:2609.32179 (its (1.3)), Tolsa and Verdera (Theorem 2). One new web search for growth theorems of order 2: nothing found. Not exhaustive.
+Opened during the writing or in the audits: arXiv:1507.08329v1, arXiv:1409.8556v1, arXiv:2607.16457 (Section 4 with Question 4.10), arXiv:2609.32179, arXiv:1408.6979 (Theorems 1.3 and 19.1), Tolsa and Verdera (Theorem 2), and the companion papers. Not opened: Stein's book; the Fourier formula was checked through Lemma 3.6. The web search of 29 December 2026 for growth theorems of order 2 found nothing; it was not exhaustive.
