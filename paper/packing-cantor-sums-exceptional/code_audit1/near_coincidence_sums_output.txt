@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+a=0.1 b=0.14286 lam=1 alpha=1.1833 s=0.6572 p=0.36 s_p=0.9687 (must be < 1) g=1.7778 rho=0.5
+m=1 m'=2  S=8.0000  part with t>=rho*m: 7.0000  sum of 2^-t g^t: 21.4335
+m=2 m'=3  S=9.3438  part with t>=rho*m: 8.3438  sum of 2^-t g^t: 34.3703
+m=3 m'=4  S=6.7500  part with t>=rho*m: 4.9375  sum of 2^-t g^t: 40.2904
+m=4 m'=5  S=3.5977  part with t>=rho*m: 3.0977  sum of 2^-t g^t: 34.9775
+m=5 m'=6  S=2.3594  part with t>=rho*m: 2.1094  sum of 2^-t g^t: 34.9587
+m=6 m'=8  S=2.2461  part with t>=rho*m: 2.2461  sum of 2^-t g^t: 79.5087
+m=7 m'=9  S=1.7791  part with t>=rho*m: 1.6541  sum of 2^-t g^t: 69.7347
+m=8 m'=10  S=0.9146  part with t>=rho*m: 0.9146  sum of 2^-t g^t: 60.9401

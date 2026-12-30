@@ -42,13 +42,13 @@
 
 \title[Packing measure of sums of Cantor sets]{Packing measure of sums of Cantor sets:\\ exceptional sets of dimension zero}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.0, 29 December 2026}
+\date{Version 1.0, 30 December 2026}
 
 \subjclass[2020]{Primary 28A78; Secondary 28A80, 11J86, 11K60}
 \keywords{Central Cantor sets, arithmetic sums, packing measure, exceptional sets, $L^q$ dimension, linear forms in logarithms}
 
 \begin{abstract}
-For $0<a<\frac12$ let $C_a$ be the central Cantor set of ratio $a$ and $d_a=\log2/\log(1/a)$ its dimension. Nazarov, Peres and Shmerkin asked whether $C_a+C_b$ has positive packing measure of dimension $s=d_a+d_b$ when $\log b/\log a$ is irrational; the question is meaningful for $s<1$. We show that for $a,b<\frac13$ the set of all $\lam>0$ for which the packing measure of $C_a+\lam C_b$ in dimension $s$ vanishes has Hausdorff dimension $0$. A theorem of Peres, Simon and Solomyak gives the upper bound $s$ for this dimension. For $\lam=1$ we show that for every $a<\frac13$ the set of all $b$ with $d_a+d_b<1$ for which the packing measure of $C_a+C_b$ vanishes has Hausdorff dimension $0$. The proofs apply Shmerkin's theorem on $L^q$ dimensions to self-similar measures with changed digit probabilities. For a given pair we prove a criterion in terms of near-coincidences of the pieces of $C_a\times C_b$ under the projection, and we show for algebraic $a$ and $b$ that near-coincidences with boundedly many nonzero digit differences are rare. The question remains open for every explicitly given pair with $s<1$.
+For $0<a<\frac12$ let $C_a$ be the central Cantor set of ratio $a$ and $d_a=\log2/\log(1/a)$ its dimension. Nazarov, Peres and Shmerkin asked whether $C_a+C_b$ has positive packing measure of dimension $s=d_a+d_b$ when $\log b/\log a$ is irrational; the question is meaningful for $s<1$. We show that for $a,b<\frac13$ with $s<1$ and $\log b/\log a$ irrational the set of all $\lam>0$ for which the packing measure of $C_a+\lam C_b$ in dimension $s$ vanishes has Hausdorff dimension $0$. A theorem of Peres, Simon and Solomyak gives the upper bound $s$ for this dimension. For $\lam=1$ we show that for every $a<\frac13$ the set of all $b$ with $d_a+d_b<1$ for which the packing measure of $C_a+C_b$ vanishes has Hausdorff dimension $0$. The proofs apply Shmerkin's theorem on $L^q$ dimensions to self-similar measures with changed digit probabilities. For a given pair we prove a criterion in terms of near-coincidences of the pieces of $C_a\times C_b$ under the projection, and we show for algebraic $a$ and $b$ that near-coincidences with boundedly many nonzero digit differences are rare. The question remains open for every pair with $s<1$ that is given by a formula.
 \end{abstract}
 
 \maketitle
@@ -85,7 +85,7 @@ For every $a\in(0,\frac13)$,
 \]
 \end{theorem}
 
-The exceptional set in Theorem~\ref{t:b} contains the countable dense set of all $b$ for which $\log b/\log a$ is rational \cite[Proposition~3.2]{I1}. No other element of it is known.
+The exceptional set in Theorem~\ref{t:b} contains all $b$ with $d_a+d_b<1$ for which $\log b/\log a$ is rational \cite[Proposition~3.2]{I1}; they form a countable dense subset of $\{b:d_a+d_b<1\}$. No other element of it is known.
 
 A finite measure $\pi$ on $\R$ with $\pi(B(x,r))\le Cr^\beta$ for all $x$ and $r>0$ and some $\beta>0$ vanishes on all sets of dimension $0$. So Theorem~\ref{t:b} gives the following.
 
@@ -93,7 +93,7 @@ A finite measure $\pi$ on $\R$ with $\pi(B(x,r))\le Cr^\beta$ for all $x$ and $r
 Let $0<a<\frac13$, let $\beta>0$, and let $\pi$ be a finite Borel measure on $\{b\in(0,\frac12):d_a+d_b<1\}$ with $\pi(B(x,r))\le Cr^\beta$ for all $x\in\R$ and $r>0$. Then $\cP^{d_a+d_b}(C_a+C_b)>0$ for $\pi$-almost every $b$.
 \end{corollary}
 
-For example, for $K\ge2$ let $E_K$ be the set of the irrational numbers in $(0,1)$ whose partial quotients are at most $K$, and let $\delta_K>0$ be its dimension. The set $E_K$ is the limit set of a finite conformal iterated function system with the open set condition, and so $0<\cH^{\delta_K}(E_K)<\infty$ \cite{MU}. For $\cH^{\delta_K}$-almost every $\alpha\in E_K$ with $\alpha<1/d_a-1$ the pair $(a,b)$ with $b=a^{1/\alpha}$, for which $\log a/\log b=\alpha$ is badly approximable and $d_a+d_b<1$, has positive packing measure. For Ahlfors regular measures of dimension $\beta>\sup(d_a+d_b)$ this was shown in \cite[item~(7)]{N191} for all $a<\frac12$, by transversality.
+For example, for $K\ge2$ let $E_K$ be the set of the irrational numbers in $(0,1)$ whose partial quotients are at most $K$, and let $\delta_K>0$ be its dimension. The set $E_K$ is the limit set of a finite conformal iterated function system with the open set condition, and so $0<\cH^{\delta_K}(E_K)<\infty$ \cite{MU}. Let $0<a<\frac13$. The map $\alpha\mapsto a^{1/\alpha}$ is bi-Lipschitz on $[\frac1{K+1},1]\supset E_K$, and sets of dimension $0$ are null sets of $\cH^{\delta_K}$. So by Theorem~\ref{t:b}, for $\cH^{\delta_K}$-almost every $\alpha\in E_K$ with $\alpha<1/d_a-1$ the pair $(a,b)$ with $b=a^{1/\alpha}$, for which $\log a/\log b=\alpha$ is badly approximable and $d_a+d_b<1$, has positive packing measure. For Ahlfors regular measures of dimension $\beta>\sup(d_a+d_b)$ this was shown in \cite[item~(7)]{N191} for all $a<\frac12$, by transversality.
 
 \subsection{A given pair}\label{ss:given}
 Let $\alpha=\log a/\log b$, so that $a=b^\alpha$. For sequences $(\delta_i)_{i\ge1}$ and $(\delta'_i)_{i\ge1}$ in $\{-1,0,1\}$ put
@@ -150,7 +150,7 @@ The comparison of two near-coincidences in the proof of Theorem~\ref{t:sparse} i
 \subsection{Idea of the proofs}
 Let $\omega$ be a random point of $C_a\times C_b$ with independent fair digits. The expected number of the pieces of size $a^n$ whose image comes within $a^n$ of the image of $\omega$ is at most a constant plus a constant times $\sum_{j<n}S_\lam(j,n-j)$. If this stays bounded for infinitely many $n$, then the lower density of the natural measure is finite on a set of positive measure, and the packing measure is positive. This is the argument of \cite{PSS}. The averages of $S_\lam(j,m)$ over $\lam$ with respect to a measure of dimension $\sigma$ are at most $Ca^{(\sigma-s)m}$, which gives the bound $s$ for the dimension of the exceptional set.
 
-The new point is to treat configurations with many and with few nonzero digits separately. For a fixed $\lam$, the sum over the configurations with $t(c)\ge\rho m$ is exponentially small in $m$, for every $\rho>0$ (Proposition~\ref{p:many}). To see this, one compares the probabilities $\frac14,\frac12,\frac14$ of the digit differences $-1,0,1$ with the probabilities $\frac{1-p}2,p,\frac{1-p}2$, where $p<\frac12$ is close to $\frac12$. By Shmerkin's theorem the image measures for the new probabilities have the largest possible Frostman exponent, up to $\eps$; so the sum of the $2^{-t(c)}(\frac{1-p}p)^{t(c)}$ is at most $Ca^{-\eps m}$, and the factor $(\frac{1-p}p)^{t(c)}$ is exponentially large if $t(c)\ge\rho m$. The remaining configurations have a total weight $e^{h(\rho)m}$ with $h(\rho)\to0$, and so every measure of positive dimension on the parameters is sufficient for them.
+The new point is to treat configurations with many and with few nonzero digits separately. For a fixed $\lam$, the sum over the configurations with $t(c)\ge\rho m$ is exponentially small in $m$, for every $\rho>0$ (Proposition~\ref{p:many}). To see this, one compares the probabilities $\frac14,\frac12,\frac14$ of the digit differences $-1,0,1$ with the probabilities $\frac{1-p}2,p,\frac{1-p}2$, where $p<\frac12$ is close to $\frac12$. By Shmerkin's theorem the image measures for the new probabilities have the largest possible Frostman exponent, up to $\eps$; so the sum of the $2^{-t(c)}(\frac{1-p}p)^{t(c)}$ is at most $Ca^{-\eps m}$, and the factor $(\frac{1-p}p)^{t(c)}$ is exponentially large if $t(c)\ge\rho m$. The remaining configurations have a total weight of at most $2^{(2+\alpha)h(\rho)m}$, where $h$ is the binary entropy and $h(\rho)\to0$ as $\rho\to0$, and so every measure of positive dimension on the parameters is sufficient for them.
 
 For Theorem~\ref{t:b} there is one more difficulty: for the parameter $b$ and a given $j$ about $j$ values of $k$ occur, and for depths $m\le A\log n$ the average over $b$ does not compensate this. For these depths we fix $b$ and average over $n$ instead. Outside a set of dimension $0$ the number $\log a/\log b$ is not a Liouville number, and the number of near-coincidences can be estimated by the discrepancy of the rotation by $\log a/\log b$.
 
@@ -198,7 +198,7 @@ Let $\nu$ be a finite Borel measure on $\R$, let $T<\infty$, and let $Z\subset\R
 \end{lemma}
 
 \begin{proof}
-Let $E\subset Z$ and $\delta>0$. The balls $B(z,r)$ with $z\in E$, $r\le\delta$ and $\nu(B(z,r))\le Tr^s$ satisfy the hypothesis of Vitali's covering theorem for Radon measures \cite[Theorem~2.8]{Ma}. So there are disjoint balls $B_i$ of radii $r_i$ in this family that cover $\nu$-almost all of $E$, and $\sum_i(2r_i)^s\ge2^sT^{-1}\sum_i\nu(B_i)\ge2^sT^{-1}\nu(E)$, where $\nu(E)$ is the outer measure. Hence $\cP^s_0(E)\ge2^sT^{-1}\nu(E)$. If $Z=\bigcup_iE_i$, then $\sum_i\cP^s_0(E_i)\ge2^sT^{-1}\sum_i\nu(E_i)\ge2^sT^{-1}\nu(Z)$.
+Let $E\subset Z$ and $\delta>0$. The balls $B(z,r)$ with $z\in E$, $r\le\delta$ and $\nu(B(z,r))\le Tr^s$ satisfy the hypothesis of Vitali's covering theorem for Radon measures \cite[Theorem~2.8]{Ma}. So there are disjoint balls $B_i$ of radii $r_i$ in this family that cover $\nu$-almost all of $E$, and $\sum_i(2r_i)^s\ge2^sT^{-1}\sum_i\nu(B_i)\ge2^sT^{-1}\nu(E)$, where $\nu(E)$ is the outer measure. Hence $\cP^s_0(E)\ge2^sT^{-1}\nu(E)$. If $Z\subset\bigcup_iE_i$, then $\sum_i\cP^s_0(E_i)\ge\sum_i\cP^s_0(E_i\cap Z)\ge2^sT^{-1}\sum_i\nu(E_i\cap Z)\ge2^sT^{-1}\nu(Z)$.
 \end{proof}
 
 We also use Frostman's lemma \cite[Theorem~8.8]{Ma}: if $E\subset\R$ is a Borel set with $\dimH E>\sigma>0$, then there is a Borel probability measure $\varrho$ with compact support in $E$ and $\varrho(B(x,r))\le Cr^\sigma$ for all $x\in\R$ and $r>0$.
@@ -267,7 +267,7 @@ Let $\Delta$ be the law of one digit under $\PP_p$, and for $0<\gamma<1$ let $\e
 \[
 \varrho(y,r)=\sup_{x\in\R}\,(\eta_{\gamma_1}*S_y\eta_{\gamma_2})(B(x,r)) .
 \]
-If $a<b$ we divide $X+z'X'$ by $z'$. So it suffices to show that $\varrho(y,r)\le Cr^{s_p-\eps}$ for $0<r\le1$ and all $y$ in a given compact subset of $(0,\infty)$.
+If $a<b$ we divide $X+z'X'$ by $z'$; the radius then changes by a factor from a compact subset of $(0,\infty)$. So it suffices to show that $\varrho(y,r)\le Cr^{s_p-\eps}$ for $0<r\le1$ and all $y$ in a given compact subset of $(0,\infty)$.
 
 First let $y\in Y:=[\gamma_2/\gamma_1,1/\gamma_1)$. By \cite[Lemma~7.1]{Sh} the measures $\eta_{\gamma_1}*S_y\eta_{\gamma_2}$, $y\in Y$, are generated by a model over the rotation of a circle of length $\log(1/\gamma_2)$ by $\log(1/\gamma_1)$. In the proof of \cite[Theorem~7.2]{Sh} it is shown that this model satisfies the hypotheses of \cite[Theorem~1.11]{Sh} if $\log\gamma_2/\log\gamma_1\notin\Q$ and if there is $R$ such that for infinitely many $n$ all polynomials $P\ne0$ of degree at most $n$ with coefficients in $\supp\Delta-\supp\Delta=\{-2,\dots,2\}$ satisfy $|P(\gamma_1)|,|P(\gamma_2)|\ge\gamma_1^{Rn}$. This is condition $(\mathrm S)$. By \cite[Theorem~1.11]{Sh}, for every $q\in(1,\infty)$,
 \begin{equation}\label{e:Lq}
@@ -374,7 +374,7 @@ The sum over $m\le A\log N$ is at most $CN+C(A\log N)N^{1-\eta/2}\le CN$.
 Now let $\lam=1$, and let $b$ vary in a compact interval $I=[b_1,b_2]\subset(0,\frac12)$, while $a$ is fixed. The numbers $\alpha=\alpha(b)$, $s=s(b)$, $m'=\lceil m\alpha(b)\rceil$, $\lam_{jk}=b^k/a^j$, the interval $W$ and the function $V$ depend on $b$. We write $S_{[b]}(j,m)$ for $S_1(j,m)$ formed with $b$, and we split it as in \eqref{e:fewmany}. Let $\alpha_I=\max_I\alpha$.
 
 \begin{lemma}\label{l:trans}
-Let $\varrho$ be a probability measure on $I$ with $\varrho(B(x,r))\le C_\varrho r^\beta$ for all $x$ and $r>0$, where $0<\beta<1$. There are $j_0$ and $C$ such that for all $j\ge j_0$, $m\ge1$ and $\rho\in(0,\frac12]$
+Let $\varrho$ be a probability measure on $I$ with $\varrho(B(x,r))\le C_\varrho r^\beta$ for all $x$ and $r>0$, where $0<\beta<1$. There are $j_0$, which depends only on $a$ and $I$ and not on $\varrho$, and $C$ such that for all $j\ge j_0$, $m\ge1$ and $\rho\in(0,\frac12]$
 \[
 \int S^\few_{[b]}(j,m)\,d\varrho(b)\le C\,j\,m\,a^{\beta m}\,2^{(2+\alpha_I)h(\rho)m} .
 \]
@@ -391,7 +391,7 @@ Hence $\varrho(B)\le Ca^{\beta m}$. There are at most $Cj$ possible $k$ and at m
 \end{proof}
 
 \subsection{Proof of Theorem \ref{t:b}}
-Let $0<a<\frac13$. The set $\{b\in(0,\frac12):d_a+d_b<1\}$ is an open interval, and so a countable union of compact intervals. Let $I$ be one of them, and let $j_0$ be large. For $b\in I$ and $n,N\ge1$ let
+Let $0<a<\frac13$. The set $\{b\in(0,\frac12):d_a+d_b<1\}$ is an open interval, and so a countable union of compact intervals. Let $I$ be one of them, and let $j_0$ be the number of Lemma~\ref{l:trans} for $I$; it does not depend on the measure that is chosen below. For $b\in I$ and $n,N\ge1$ let
 \[
 T_n(b)=\sum_{j_0\le j<n}S_{[b]}(j,n-j),\qquad A_N(b)=\frac1N\sum_{N<n\le2N}T_n(b),\qquad E=\{b\in I:\ \lim_{N\to\infty}A_N(b)=\infty\}.
 \]
@@ -401,7 +401,7 @@ Suppose that $\dimH E>\beta>0$ with $\beta<1$. Let $\varrho$ be a probability me
 \[
 \nz{q\alpha(b)}\ge\tau^{-1}q^{-\tau}\qquad\text{for all integers }q\ge1 .
 \]
-These are Borel sets, and we claim that $\varrho(\bigcup_\tau G_\tau)=1$. By Lemma~\ref{l:sep}(ii), $(\mathrm S)$ holds outside a set of dimension $0$. If $\alpha=\alpha(b)$ is irrational and if for every $\tau\in\N$ there is $q_\tau$ with $\nz{q_\tau\alpha}<\tau^{-1}q_\tau^{-\tau}$, then $q_\tau\to\infty$, and so $\nz{q\alpha}<q^{-\kappa}$ holds for infinitely many $q$, for every $\kappa>1$. In a bounded interval the set of these $\alpha$ is covered, for every $q_0$, by at most $Cq$ intervals of length $2q^{-1-\kappa}$ for each $q\ge q_0$. So its dimension is at most $2/(1+\kappa)$, for every $\kappa$, and it is $0$. The function $b\mapsto\alpha(b)=\log a/\log b$ is smooth on $I$ and its derivative does not vanish. So the exceptional $b$, together with the countably many $b$ with $\alpha(b)\in\Q$, form a set of dimension $0$. This proves the claim.
+These are Borel sets, because \eqref{e:sep} is a closed condition on $b$ for given $R$ and $n$, and $\alpha(b)$ is continuous. We claim that $\varrho(\bigcup_\tau G_\tau)=1$. By Lemma~\ref{l:sep}(ii), $(\mathrm S)$ holds outside a set of dimension $0$. If $\alpha=\alpha(b)$ is irrational and if for every $\tau\in\N$ there is $q_\tau$ with $\nz{q_\tau\alpha}<\tau^{-1}q_\tau^{-\tau}$, then $q_\tau\to\infty$, and so $\nz{q\alpha}<q^{-\kappa}$ holds for infinitely many $q$, for every $\kappa>1$. In a bounded interval the set of these $\alpha$ is covered, for every $q_0$, by at most $Cq$ intervals of length $2q^{-1-\kappa}$ for each $q\ge q_0$. So its dimension is at most $2/(1+\kappa)$, for every $\kappa$, and it is $0$. The function $b\mapsto\alpha(b)=\log a/\log b$ is smooth on $I$ and its derivative does not vanish. So the exceptional $b$, together with the countably many $b$ with $\alpha(b)\in\Q$, form a set of dimension $0$. This proves the claim.
 
 Fix $\tau$, and let $\eta=\frac1{1+\tau}$ and $A=4/(\beta\log\frac1a)$. Let $\rho\in(0,\frac12]$ be so small that
 \[
@@ -467,7 +467,7 @@ d\le E_M\qquad\text{or}\qquad n-j_2<\bigl(C_M\log(2d)\bigr)^{4M+1}.
 \end{lemma}
 
 \begin{proof}
-Let $m=n-j_2\ge1$. For $i=1,2$ let $c_i$ be an $M$-sparse configuration of depth $m$ that is near-coincident at $(j_i,k_i)$; for $i=1$ we use the remark on truncation. Let $(U_i,V_i)$ be a point of $[c_i]$ with $|U_i-\lam_{j_ik_i}V_i|\le(2+\lam_0)a^m$. We give the digit $\delta_l$ the position $l$ and the digit $\delta'_l$ the position $l/\alpha$. Then a digit at the position $u$ belongs to the power $a^u$, because $b^l=a^{l/\alpha}$. Let $\mathcal S\subset(0,\infty)$ be the set of the positions of all nonzero entries of $c_1$ and $c_2$. It has at most $4M$ elements.
+Let $m=n-j_2\ge1$. For $i=1,2$ let $c_i$ be an $M$-sparse configuration of depth $m$ that is near-coincident at $(j_i,k_i)$; for $i=1$ we use the remark on truncation. Let $(U_i,V_i)$ be the values of $(U,V)$ at a point of $[c_i]$ with $|U_i-\lam_{j_ik_i}V_i|\le(2+\lam_0)a^m$. We give the digit $\delta_l$ the position $l$ and the digit $\delta'_l$ the position $l/\alpha$. Then a digit at the position $u$ belongs to the power $a^u$, because $b^l=a^{l/\alpha}$. Let $\mathcal S\subset(0,\infty)$ be the set of the positions of all nonzero entries of $c_1$ and $c_2$. It has at most $4M$ elements.
 
 Let $Y=C_M\log(2d)$, where $C_M\ge3$ will be chosen later; so $Y\ge2$. Suppose that $m\ge Y^{4M+1}$. The $4M+1$ intervals $(Y^r,Y^{r+1}]$, $0\le r\le4M$, are disjoint. So one of them contains no point of $\mathcal S$. Let $\ell=Y^r\ge1$ for this $r$. Then $\ell Y\le m$, and every point of $\mathcal S$ is at most $\ell$ or larger than $\ell Y$. All digits at positions at most $m$ are entries of the configurations, as $\lceil m\alpha\rceil/\alpha\ge m$. Let $U_i^0$ and $V_i^0$ be the numbers that one obtains from $U_i$ and $V_i$ if all digits at positions larger than $\ell$ are replaced by $0$. Then
 $|U_i-U_i^0|\le a^{\ell Y}$ and $|V_i-V_i^0|\le a^{\ell Y}$, because the first digit that is changed and not $0$ has a position larger than $\ell Y$. Since $a^m\le a^{\ell Y}$, $U_i^0\ge1-2a$ and $V_i^0\ge1-2b$, we get $|\lam_{j_ik_i}V_i^0/U_i^0-1|\le Ca^{\ell Y}$ for $i=1,2$. Let

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+a=0.250 b=0.200 lam=1.00 n=4 k(n)=4 c1=2 c2=4 max M_n=10, max mean N_jk/bound = 0.462
+a=0.250 b=0.200 lam=1.00 n=6 k(n)=6 c1=2 c2=4 max M_n=12, max mean N_jk/bound = 0.521
+a=0.200 b=0.250 lam=1.00 n=4 k(n)=5 c1=2 c2=5 max M_n=10, max mean N_jk/bound = 0.559
+a=0.200 b=0.250 lam=1.00 n=6 k(n)=7 c1=2 c2=5 max M_n=9, max mean N_jk/bound = 0.590
+a=0.300 b=0.050 lam=1.00 n=4 k(n)=2 c1=3 c2=3 max M_n=4, max mean N_jk/bound = 0.449
+a=0.300 b=0.050 lam=1.00 n=6 k(n)=3 c1=3 c2=3 max M_n=6, max mean N_jk/bound = 0.466
+a=0.050 b=0.300 lam=0.60 n=4 k(n)=10 c1=1 c2=6 max M_n=8, max mean N_jk/bound = 0.674
+a=0.320 b=0.030 lam=2.50 n=4 k(n)=2 c1=4 c2=3 max M_n=4, max mean N_jk/bound = 0.000
+a=0.320 b=0.030 lam=2.50 n=6 k(n)=2 c1=4 c2=3 max M_n=4, max mean N_jk/bound = 0.000
+a=0.125 b=0.310 lam=1.00 n=4 k(n)=8 c1=2 c2=7 max M_n=15, max mean N_jk/bound = 0.699

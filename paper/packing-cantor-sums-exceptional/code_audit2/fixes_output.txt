@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+1a line 377
+1b line 394
+2 line 96
+3 line 88
+4 line 153
+5 line 201
+6 line 404
+7 replacements
