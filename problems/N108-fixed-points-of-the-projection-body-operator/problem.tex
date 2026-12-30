@@ -41,7 +41,7 @@ DOI 10.1016/j.aim.2010.07.018, \S1, p.~2631 \cite{FNRZ11}.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: in $\R^3$ every solution of $\Pi^2K=cK$ that is not strictly convex is a linear image of a
 prism $C\times[-1,1]$ ($C=-C$ a planar convex body), and all other solutions are strictly convex and smooth (a part of this, and a reduction for every $d$, is in an earlier text of A.~V\'azquez, see Section~\ref{sec:prev}). This covers all fixed points $\Pi K=TK$, since then $\Pi^2K=|\det T|\,K$. In every dimension $d\ge3$ the
 solutions of revolution are exactly the ellipsoids and the circular cylinders. Every convex body in $\R^3$ close to an ellipsoid has iterates $\Pi^mK$ that converge to
-the ball, and is an ellipsoid if $\Pi^2K=cK$. Every solution in $\R^3$ close to a prism whose base $C$ is not a parallelogram is a prism. More generally, for $d\ge3$ every solution close to a direct sum of solutions, at most one of which is a segment or has a segment as a direct summand, is up to a linear map a direct sum of solutions of the same dimensions. No regularity is assumed. For every $d\ge3$ no solution whose surface area measure has a continuous positive density is close to a cube, and in $\R^3$ no such solution is close to a prism (twelfth pass). Open, after the later preprint \cite{Aba26a}, is one question for all $d\ge3$: is every real-analytic solution with positive curvature an ellipsoid? If \cite{Aba26a,Aba26b} are correct, the solutions that remain unknown form a compact set modulo linear maps.
+the ball, and is an ellipsoid if $\Pi^2K=cK$. Every solution in $\R^3$ close to a prism whose base $C$ is not a parallelogram is a prism. More generally, for $d\ge3$ every solution close to a direct sum of solutions, at most one of which is a segment or has a segment as a direct summand, is up to a linear map a direct sum of solutions of the same dimensions. No regularity is assumed. For every $d\ge3$ no solution whose surface area measure has a continuous positive density is close to a cube, and in $\R^3$ no such solution is close to a prism (twelfth pass). For every $d\ge3$ a solution with such a density is an ellipsoid if its sections parallel to one hyperplane are homothetic to each other (thirteenth pass). Open, after the later preprint \cite{Aba26a}, is one question for all $d\ge3$: is every real-analytic solution with positive curvature an ellipsoid? If \cite{Aba26a,Aba26b} are correct, the solutions that remain unknown form a compact set modulo linear maps.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -350,6 +350,71 @@ and $D$ is the relative entropy. Every solution $K\subset\R^3$ with such a densi
 \]
 with strict inequalities unless $K$ is a dilate of $E$; the second inequality is a case of the comparison of two solutions above.
 
+\subsection*{Solutions with homothetic parallel sections; what would be enough (thirteenth pass)}
+Let $\mathcal K_+^d$ be the class of all convex bodies $K=-K\subset\R^d$ whose surface area measure $S_K$ has a continuous positive density $f_K$. A \emph{solution} is a body $K$ with $\Pi^2K=cK$, $c>0$.
+\begin{theorem*}
+Let $d\ge3$, and let $K\in\mathcal K_+^d$ be a solution.
+\begin{itemize}
+\item[\textup{(a)}] If the sections of $K$ parallel to one hyperplane are homothetic to each other, then $K$ is an ellipsoid.
+\item[\textup{(b)}] Let $K'\in\mathcal K_+^d$ be a second solution and $H$ a hyperplane through $0$ such that $K'\cap(H+x)$ is a translate of $K\cap(H+x)$ for every $x$. Then $K'$ is the image of $K$ under a linear shear that fixes $H$ pointwise.
+\item[\textup{(c)}] If all sections of $K$ parallel to a hyperplane $H$ through $0$ are centrally symmetric, then their centres lie on a line, and $K$ is invariant under the linear map that is $-1$ on $H$ and fixes this line. If $d=3$ and this holds for infinitely many planes $H$, then $K$ is an ellipsoid.
+\end{itemize}
+\end{theorem*}
+\noindent The theorem uses no preprint. In (a) \emph{one} direction is enough because of the equation. The known characterizations of ellipsoids among all convex bodies assume that the sections are homothetic in every direction (Kubota \cite{Kub15}; by Aitchison \cite{Ait70} the sections near the supporting hyperplanes are enough), or that they are homothetic ellipsoids in two directions (Alonso and Mart\'in \cite{AM04}); the cube has homothetic sections in three directions.
+
+\smallskip
+\noindent\emph{Consequences, conditional on \cite[Theorem~1]{Aba26a}} (then the solutions in $\mathcal K_+^d$ are real-analytic). (1) In the theorem it is enough to know the sections in a slab: the hypotheses are needed only for the sections at the heights $s$ in one open interval. (2) There is an absolute number $n_0$ such that every strictly convex solution in $\R^3$ that is not an ellipsoid has at most $n_0$ linear symmetries.
+
+\smallskip
+\noindent\emph{Main steps.} Let $a$ be a linear form with kernel $H$ and $h=\max_Ka$. Fix $e$ with $a(e)=1$, and let $K_s\subset H$ be the section $K\cap\{a=s\}$ translated by $-se$. The outer normals of $K$ are $X=(-\partial_sh_{K_s}(\omega),\omega)$, where $\omega$ is a unit vector in the dual of $H$ and the first coordinate belongs to $a$; and $S_K$ is the image of the measure $dm=dS_{K_s}(\omega)\,ds$ under $X$, in the sense that $\int\varphi\,dS_K=\int\varphi(X)\,dm$ for all even functions $\varphi$ that are homogeneous of degree one. Let $K_t$ have the sections $K_s+t\tau(s)$, $\tau(s)\in H$, $0\le t\le1$. The measure $m$ does not change, and all normals $X_t$ move linearly in the fixed direction $a$. So in
+\[
+|\Pi K_t|=\frac1{d!}\int|\det(X^1_t,\dots,X^d_t)|\,dm^d
+\]
+each determinant is an affine function of $t$, and $|\Pi K_t|$ is convex, while $|K_t|$ is constant. This is the classical convexity of the volume along shadow systems \cite{RS58,She64}; for bodies of revolution it is used in the same way in \cite[Section~9]{Aba26a}. At a solution the first variation of $|\Pi K|$ is a multiple of that of $|K|$; so it is $0$ here.
+
+\emph{(b)} Now $K_0=K$ and $K_1=K'$ are solutions. So the convex function $|\Pi K_t|$ has derivative $0$ at both ends, it is constant, and no determinant changes its sign strictly in $(0,1)$. Fix $t$ in this interval. The normals $X_t$ take every direction except $\pm a$ exactly once, since for fixed $\omega$ their first coordinates increase continuously from $-\infty$ to $\infty$. If $X^d_t$ is a linear combination of $X^1_t,\dots,X^{d-1}_t$, the determinant is $0$ at $t$; so its derivative is $0$ as well. This says that the speed $v=-\tau'(s)\cdot\omega$, as a function of $X_t$, is linear on every hyperplane that does not contain $a$. As $d\ge3$, $v$ is linear, and it follows that $\tau'$ is constant.
+\emph{(c)} Apply (b) to $K$ and its image under the map that is $-1$ on $H$ and fixes $e$. For $d=3$ and infinitely many planes the group of linear symmetries of $K$ is compact and infinite; so $K$ is, up to a linear map, a body of revolution (as in \cite[Corollary~9.6]{Aba26a}), and (ix) below applies.
+\emph{(a)} The sections are $\tau(s)+\varrho(s)C$ with $C=K_0=-C$. By (c) the centres lie on a line, and after a shear $K_s=\varrho(s)C$. The boundary of $K$ is of class $C^2$ with positive curvature. So the normalised sections near the highest point tend to Dupin's indicatrix, $C$ is an ellipsoid, and $K$ is up to a linear map a body of revolution.
+
+For bodies of revolution there is also a short proof of (ix) in the class $\mathcal K_+^d$: as functions of the slope of the meridian in a mass coordinate, $|\Pi K|$ is convex and $|K|^{d-1}$ is concave, both homogeneous of degree one. So the ellipsoids are the only critical points of $|\Pi K|\,|K|^{1-d}$ among these bodies. (Another proof of results in \cite{MS26,Aba26a}.) Consequence (2) follows by compactness: by consequence (b) of the twelfth pass, solutions with more and more symmetries would, modulo linear maps and along a subsequence, converge to a strictly convex solution with all rotations about an axis, that is, to an ellipsoid; but ellipsoids are isolated among the solutions (ninth pass).
+
+\smallskip
+\noindent\emph{Dimension three: a sharp inequality.} For $L=-L\subset\R^3$ let $P(L)=|\Pi L|\,|L|^{-2}$ and
+\[
+\mathfrak s(L)=\min_E\frac{V(L,L,E)}{|L|^{2/3}|E|^{1/3}},\qquad\mathfrak w(L)=\min_E\frac{V(L,E,E)}{|L|^{1/3}|E|^{2/3}},
+\]
+where $V$ is the mixed volume and $E$ runs through the ellipsoids with centre $0$. These are the least isoperimetric ratio and the least mean width ratio among the linear images of $L$. Let $B$ be the unit ball. Then $\mathfrak w(\Pi L)^3=\mathfrak s(L)^3P(B)/P(L)$. Consider the hypothesis
+\begin{equation}\label{eq:W}\tag{W}
+\mathfrak w(\Pi L)\le\mathfrak w(L)\quad\text{for all zonotopes }L\subset\R^3,\qquad\text{equivalently}\quad\frac{P(L)}{P(B)}\ge\Bigl(\frac{\mathfrak s(L)}{\mathfrak w(L)}\Bigr)^3 .
+\end{equation}
+\emph{It is not proved.} There is equality for prisms and, in the limit, for ellipsoids. Two readers tested about $39\,000$ random zonotopes and found no violation.
+\begin{quote}
+\textbf{Theorem R} (conditional on \eqref{eq:W}; no statement on equality is needed). \emph{Let $K\in\mathcal K_+^3$ be a solution, and let $E_1$, $E_2$ be the ellipsoids with centre $0$ and volume $|B|$ that minimize $V(K,E,E)$ and $V(K,K,E)$. Then}
+\begin{equation}\label{eq:R}
+f_K=2\alpha\,s(K,E_2)-\beta\,f_{E_1},\qquad\alpha=\frac{|K|}{V(K,K,E_2)},\quad\beta=\frac{|K|}{V(K,E_1,E_1)},
+\end{equation}
+\emph{where $s(K,E_2)$ is the density of the mixed area measure of $K$ and $E_2$. If $E_1=E_2$, then $K$ is an ellipsoid.}
+\end{quote}
+So \eqref{eq:W} would leave only the solutions with $E_1\ne E_2$. If \eqref{eq:W} is true and equality for bodies in $\mathcal K_+^3$ holds only for ellipsoids, then every solution in $\mathcal K_+^3$ is an ellipsoid, and by \cite[Theorem~1]{Aba26a}, if it is correct, the solutions in $\R^3$ are exactly the ellipsoids and the prisms.
+
+\noindent\emph{Outline.} By approximation \eqref{eq:W} holds for all zonoids. Since $\Pi^2K=cK$, there is equality for $K$ and for $\Pi K$. So $K$ minimizes $\log\mathfrak w(L)-\log\mathfrak w(\Pi L)\ge0$ among all zonoids, and it may be perturbed in every direction within the zonoids, because $f_{\Pi K}>0$. As $P$ is stationary at $K$ and $E_1$, $E_2$ are unique, the first variation is \eqref{eq:R}. If $E_1=E_2$, we may assume that this is $B$. Then \eqref{eq:R} says $(R_1-\alpha)(R_2-\alpha)=\alpha^2-\beta$ for the principal radii of curvature $R_1\le R_2$ of $K$, and $\alpha^2\le\beta$ by the inequality $V(K,K,B)^2\ge|K|\,V(K,B,B)$. If $\alpha^2<\beta$, then $R_1<R_2$ everywhere, and $S^2$ would carry a continuous field of tangent lines, which is impossible. If $\alpha^2=\beta$, there is equality in the inequality, and $K$ is a ball. (The last part needs no hypothesis on $\Pi$: a body $K=-K$ of class $C^2$ with positive curvature that satisfies \eqref{eq:R} with $E_1=E_2=B$ is a ball.)
+
+\smallskip
+\noindent\emph{Transfer of criticality.} Let $F$ be a functional on convex bodies $L=-L\subset\R^3$ that is invariant under $GL(3)$, and let $K\in\mathcal K_+^3$ be a solution. Suppose that $F(\Pi L)\ge F(L)$ for all $L$ near $K$ and near $\Pi K$, and that $F$ is differentiable at $K$ and $\Pi K$ with respect to the $C^2$ norm of the support functions, with $DF(K)[g]=V(K,g,\alpha)$ for an even function $\alpha$ of class $C^2$. \emph{If the second variation of $|\Pi K|\,|K|^{-2}$ at $K$ vanishes only in the directions of linear maps, then $K$ is a critical point of $F$.} (Outline: $F(K)\le F(\Pi K)\le F(\Pi^2K)=F(K)$; so $F(\Pi L)-F(L)$ has minima at $K$ and at $\Pi K$. The two equations say that $\alpha$ is in the kernel of the second variation. If $\alpha$ belongs to a linear map, then $V(K,\alpha,\alpha)=0=V(K,K,\alpha)$ by the invariance, and $\alpha=0$ by the case of equality in the inequality of Minkowski and Alexandrov--Fenchel.) An example is the volume product $F(L)=|L|\,|L^\circ|$. Here a critical point has a constant $f_Kh_K^4$ and is an ellipsoid (Petty \cite{Pet85}). So: \emph{if the volume product does not decrease under $\Pi$, then every solution in $\mathcal K_+^3$ whose second variation is nondegenerate in this sense is an ellipsoid.} This monotonicity is not proved; $1512$ random zonotopes gave no counterexample (one reader).
+
+\smallskip
+\noindent\emph{Affinely equivalent sections.} If the sections of a solution $K\in\mathcal K_+^d$ parallel to one hyperplane are affinely equivalent to each other, then they are ellipsoids (the argument with Dupin's indicatrix), and their centres lie on a line, by (c). Is $K$ then an ellipsoid? In $\R^3$ the volume of $\Pi K$ seems to be convex along pointwise geodesics in the space of ellipses of given area (no exception in about $300$ random tests of one reader; not proved). If this convexity is strict, except for a common linear map of all sections, the answer is yes: one can use the argument for (b) for $K$ and its images under the linear maps of $H$ with determinant one.
+
+\smallskip
+\noindent\emph{Two reformulations and a comparison with ellipsoids.} Let $\bar V_K$ be the normalised cone-volume measure of $K=-K\subset\R^3$. (1) $K$ is a solution if and only if it is homothetic to the Minkowski mean of its own sections $K\cap\{x\cdot n=s\,h_K(n)\}$, where the unit vector $n$ has the law $\bar V_K$ and $s$ is uniformly distributed on $[-1,1]$; the mean is then $\frac{|\Pi K|}{12|K|^2}K$. (2) $K$ is a solution if and only if $\int A(x,n)\,d\bar V_K(n)$ does not depend on $x\in S^2$, where $A(x,n)$ is the area of the image of $K$ under $y\mapsto\bigl(\frac{x\cdot y}{h_K(x)},\frac{n\cdot y}{h_K(n)}\bigr)$. For a solution $K$ the measure $\bar V_K$ maximizes $\iint A\,dm\,dm$ among all probability measures $m$ on $S^2$. (3) Let $K$ be a solution, $E$ an ellipsoid with centre $0$ and $|E|=|K|$, and $\varrho^3=P(K)/P(B)$. Then
+\[
+V(K,E,E)\ge\varrho\,|K|,\qquad V(K,K,E)\ge\varrho^2|K| ,
+\]
+and for $K\in\mathcal K_+^3$ equality in one of them holds only if $K=E$. (By Petty's inequality in $\R^3$, a preprint, $\varrho\ge1$.)
+
+\smallskip
+\noindent\emph{Checks.} The theorem, Theorem~R, the transfer of criticality and the last paragraph have passed a hostile audit, whose corrections are built in here, and a blind reconstruction. The consequences (1) and (2), the short proof for bodies of revolution and the statement on affinely equivalent sections have passed the hostile audit only. The remarks on equality in (3) and at the end of the outline of Theorem~R are from the blind reconstruction and were read by one further reader. The numerical tests are not part of any proof. The complete proofs are in \texttt{targets/\allowbreak projection-fixed-points-3/\allowbreak constructor\_A2.md} (with the corrections in \texttt{audit\_hostile\_A2.md}) and in \texttt{blind\_reconstruction\_A2.md} in the same folder.
+
 \subsection*{Earlier results}
 \begin{itemize}
 \item[(i)] \emph{$\Pi K=TK$ implies $\Pi^2K=|\det T|\,K$.} Let $V_1(K,L)=\frac1d\int h_L\,dS_K$. By Fubini's theorem $V_1(K,\Pi L)=V_1(L,\Pi K)$. With $L=\Pi K$ and Minkowski's inequality, $|\Pi K|=V_1(K,\Pi^2K)\ge|K|^{(d-1)/d}|\Pi^2K|^{1/d}$ (this is
@@ -381,26 +446,26 @@ the unit ball in $\R^m$. So $R'=2\kappa_{d-2}\delta^{d-2}Z$, which is the volume
 cylinder.
 \end{itemize}
 \noindent\emph{Still open.} One question, the same in every dimension $d\ge3$: \emph{is every solution of $\Pi^2K=cK$ in $\R^d$ whose support function and boundary are real-analytic, with positive Gauss curvature, an ellipsoid?} If the preprint \cite{Aba26a} is correct, nothing else is left: by its Corollary~2 a positive answer
-for all $d\ge3$ means that the solutions are exactly the linear images of the products of centered segments, origin-symmetric planar bodies and balls. The answer is yes in the following cases: for bodies of revolution (item (ix)) and for all bodies with the symmetry $O(k)\times O(d-k)$ \cite[Theorem~5]{Aba26a}; if $h_K$ or $h_{\Pi K}$ has
+for all $d\ge3$ means that the solutions are exactly the linear images of the products of centered segments, origin-symmetric planar bodies and balls. The answer is yes in the following cases: for bodies of revolution (item (ix)) and for all bodies with the symmetry $O(k)\times O(d-k)$ \cite[Theorem~5]{Aba26a}; if the sections parallel to one hyperplane are homothetic to each other (thirteenth pass); if $h_K$ or $h_{\Pi K}$ has
 finite angular degree about some axis \cite[Theorem~7]{Aba26a}; and for all bodies that are close to an ellipsoid in the Banach--Mazur distance (for $d=3$ see above, for every $d\ge3$ \cite[Corollary~2]{Aba26b}). In $\R^3$ a real-analytic solution that is not an ellipsoid would satisfy $\frac{3\pi^2}4|K|<c<8|K|$ (Section~\ref{sec:prev}), and it cannot
 be close to a prism; for (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. By the result on direct sums, with all segments put together in one cube, the solutions close to a direct sum are known if those close to its summands are known. No real-analytic solution with positive
 curvature is close to a cube of dimension at least $3$ (twelfth pass). So, if \cite{Aba26a,Aba26b} are correct, the unknown solutions, if there are any, form a compact set modulo linear maps, away from all products of segments, planar bodies and balls. Apart from the special cases just named, nothing is known about solutions far from these bodies. It would be enough to prove the inequality $S(\Pi K)\le S(K)$ of the twelfth pass for all solutions, with
-equality only for ellipsoids; for general $K$ it is false.
+equality only for ellipsoids; for general $K$ it is false. For $d=3$ the thirteenth pass names two inequalities for all bodies, for which no counterexample is known: the hypothesis \eqref{eq:W}, which would leave only the solutions with $E_1\ne E_2$, and the monotonicity of the volume product under $\Pi$, which would settle all nondegenerate solutions. Both are open.
 
 \noindent\emph{Credits.} For polytopes the theorem is due to Weil \cite{Wei71}. The scheme of proof for bodies close to an ellipsoid is that of \cite{FNRZ11,SZ17}; new as far as we can tell are the theorem without regularity assumptions and the
-estimate of $G$. New as far as we can tell are also the results on solutions close to a prism and close to a direct sum, and the remainder in \eqref{eq:hlawka}; the statement on stationarity and the argument on local attraction are elementary. New as far as we can tell are the theorem on solutions close to a cube, the identity \eqref{eq:simplex} and the use of $S$ for the operator $\Pi$ (twelfth pass; searches of 29~December 2026); the invariant $S$ itself is due to Paouris and Werner \cite{PW12}. That $\Pi^mK$ should tend to the ball for all $K$ with an absolutely continuous surface area measure, $d\ge3$, is called plausible in \cite[\S1]{SZ17}; this would imply that all solutions with a density are ellipsoids. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
+estimate of $G$. New as far as we can tell are also the results on solutions close to a prism and close to a direct sum, and the remainder in \eqref{eq:hlawka}; the statement on stationarity and the argument on local attraction are elementary. New as far as we can tell are the theorem on solutions close to a cube, the identity \eqref{eq:simplex} and the use of $S$ for the operator $\Pi$ (twelfth pass; searches of 29~December 2026); the invariant $S$ itself is due to Paouris and Werner \cite{PW12}. New as far as we can tell are also the theorem on homothetic parallel sections, Theorem~R, the transfer of criticality and the reformulations of the equation (thirteenth pass; searches of 29~December 2026). The convexity of the volume along shadow systems is a theorem of Rogers and Shephard \cite{RS58,She64}; its use for solutions of $\Pi^2K=cK$ is due to Abas \cite[Section~9]{Aba26a}, for bodies of revolution and, in a variant, for all bodies with the symmetry $O(k)\times O(d-k)$; the step from infinitely many symmetries to a body of revolution is his Corollary~9.6. That $\Pi^mK$ should tend to the ball for all $K$ with an absolutely continuous surface area measure, $d\ge3$, is called plausible in \cite[\S1]{SZ17}; this would imply that all solutions with a density are ellipsoids. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
 Weil's theorem is known in substance (Weil also counts facets). In the theorem for general bodies, the statements that a solution that is not a prism is smooth and that the two measures have full support are contained in the earlier text \cite{Vaz26} (18~December 2026), which we did not know; the strict convexity, that is, that the two measures vanish on great circles, was new as far as we can tell. The later preprints of O.~Abas \cite{Aba26a,Aba26b} (27~December 2026) contain the theorem in dimension three in a stronger form, item (ix), and the result on bodies close to an ellipsoid. The entropy inequality, the normal form and the items (iii), (iv), (v), (ix) are new as far as we can tell; the entropy inequality and the normal form are elementary. In (v) the curvature
 tensor of a zonoid and the principal radii of bodies of revolution are known in substance (Weil 1976; Mielke-Sulz 2026).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Audit records: \texttt{targets/projection-fixed-points-3/AUDIT.md} (twelfth pass);\\
+Audit records: \texttt{targets/projection-fixed-points-3/AUDIT.md} (twelfth and thirteenth pass);\\
 \texttt{targets/projection-fixed-points-petty/AUDIT.md} (tenth and eleventh pass);\\
 \texttt{targets/projection-body-fixed-points-3d/AUDIT.md} (eighth and ninth pass, dimension three);\\
 \texttt{targets/projection-body-fixed-points/AUDIT.md} (first to sixth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (seventh pass, item (ix)).\\
-Papers (they do not contain the tenth and the eleventh pass): Curated by Paata Ivanisvili, \emph{Entropy of random simplices and fixed points of the projection body operator near a cube}
+Papers (they do not contain the tenth, the eleventh and the thirteenth pass): Curated by Paata Ivanisvili, \emph{Entropy of random simplices and fixed points of the projection body operator near a cube}
 (\texttt{paper/\allowbreak projection-body-entropy/\allowbreak main.pdf}, version~1.0, 27~pp.; paper final, passed two independent paper audits; it contains the twelfth pass with complete proofs);\\
 \emph{Fixed points of the projection body operator in dimension three that are not strictly convex}
 (\texttt{paper/\allowbreak projection-body-fixed-points-3d/\allowbreak main.pdf}, version~1.2, 17~pp.; final, two independent paper audits; it contains the eighth and the ninth pass; its Section~9, the ninth pass, was added after the paper audits and has the two checks named in the audit record);\\
@@ -413,6 +478,8 @@ the later results);\\
 \begin{thebibliography}{FNRZ10}
 \bibitem[Aba26a]{Aba26a} O.~Abas, \emph{Fixed points of the second projection body operator are analytic or split}, preprint, 27~December 2026, 42~pp., DOI 10.5281/zenodo.25693580 (unrefereed; automated assistance with the exposition and the bibliography disclosed by the author).
 \bibitem[Aba26b]{Aba26b} O.~Abas, \emph{Iterated projection bodies near ellipsoids: sharp convergence rate without regularity assumptions}, preprint, 27~December 2026, DOI 10.5281/zenodo.25693637 (unrefereed).
+\bibitem[Ait70]{Ait70} P.~W.~Aitchison, \emph{A characterisation of the ellipsoid}, J. Austral. Math. Soc. \textbf{11} (1970), no.~4, 385--394, DOI 10.1017/S1446788700007849.
+\bibitem[AM04]{AM04} J.~Alonso, P.~Mart\'in, \emph{Some characterizations of ellipsoids by sections}, Discrete Comput. Geom. \textbf{31} (2004), no.~4, 643--654, DOI 10.1007/s00454-004-0803-5.
 \bibitem[AIM]{AIM} American Institute of Mathematics, problem list \emph{Fourier analytic methods in convex geometry},
 \url{http://aimpl.org/fourierconvex/1/}.
 \bibitem[BL88]{BL88} J.~Bourgain, J.~Lindenstrauss, \emph{Projection bodies}, in: Geometric Aspects of Functional Analysis (1986/87), Lecture Notes in Math. \textbf{1317}, Springer, Berlin, 1988, 250--270.
@@ -434,6 +501,7 @@ J. Funct. Anal. \textbf{272} (2017), no.~12, 5144--5161, DOI 10.1016/j.jfa.2017.
 inequality}, Mathematika \textbf{64} (2018), 1--19, DOI 10.1112/S0025579317000444.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
 Math. Soc., Providence, RI, 2005.
+\bibitem[Kub15]{Kub15} T.~Kubota, \emph{On the theory of closed convex surface}, Proc. London Math. Soc. (2) \textbf{14} (1915), 230--239, DOI 10.1112/plms/s2\_14.1.230.
 \bibitem[McM87]{McM87} P.~McMullen, \emph{Volumes of complementary projections of convex polytopes}, Monatsh. Math. \textbf{104} (1987),
 265--272, DOI 10.1007/BF01294650.
 \bibitem[MS26]{MS26} F.~Mielke-Sulz, \emph{The Petty conjecture for convex bodies of revolution}, arXiv:2609.13517
@@ -442,9 +510,12 @@ Math. Soc., Providence, RI, 2005.
 operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
 \bibitem[OMS21]{OMS21} O.~Ortega-Moreno, F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math.
 \textbf{392} (2021), 108017, DOI 10.1016/j.aim.2021.108017; arXiv:2104.11552.
+\bibitem[Pet85]{Pet85} C.~M.~Petty, \emph{Affine isoperimetric problems}, in: Discrete Geometry and Convexity, Ann. New York Acad. Sci. \textbf{440} (1985), 113--127, DOI 10.1111/j.1749-6632.1985.tb14545.x.
 \bibitem[PW12]{PW12} G.~Paouris, E.~M.~Werner, \emph{Relative entropy of cone measures and $L_p$ centroid bodies}, Proc. Lond. Math. Soc. (3) \textbf{104} (2012), no.~2, 253--286, DOI 10.1112/plms/pdr030; arXiv:0909.4361.
+\bibitem[RS58]{RS58} C.~A.~Rogers, G.~C.~Shephard, \emph{Some extremal problems for convex bodies}, Mathematika \textbf{5} (1958), no.~2, 93--102, DOI 10.1112/S0025579300001418.
 \bibitem[Sar15]{Sar15} C.~Saroglou, \emph{On the shape of a convex body with respect to its second projection body}, Adv. in Appl. Math.
 \textbf{67} (2015), 55--74, DOI 10.1016/j.aam.2015.03.004; arXiv:1409.4347.
+\bibitem[She64]{She64} G.~C.~Shephard, \emph{Shadow systems of convex sets}, Israel J. Math. \textbf{2} (1964), no.~4, 229--236, DOI 10.1007/BF02759738.
 \bibitem[SZ17]{SZ17} C.~Saroglou, A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's
 conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), 613--630, DOI 10.1016/j.jfa.2016.08.015;
 arXiv:1511.03381.
