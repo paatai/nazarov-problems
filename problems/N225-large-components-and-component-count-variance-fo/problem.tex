@@ -39,7 +39,7 @@ asymptotics are open where the leading terms vanish, above all for the random pl
 precise question. In detail, on Question~2:
 \emph{(A) Random plane wave} (covariance $J_0(|x-y|)$; $\nu(\ell)$ is the mean number, per unit area, of components of $\{F=\ell\}$, or of $\{F\ge\ell\}$): at every level
 $\ell\ne0$ with $\nu'(\ell)\ne0$ the number of these components in the disc of radius $R$ has the variance $(1+o(1))\,\frac83\,\ell^2\nu'(\ell)^2R^3$ and is
-asymptotically normal; at all other levels the variance is $o(R^3)$. At the nodal level $\ell=0$, the case of the question, it lies between $c\,R$ and $C\,R^{5/2}$ for
+asymptotically normal; at all other levels the variance is $o(R^3)$. At the nodal level $\ell=0$, the case of the question, it lies between $c\,R^{1+\kappa}$, with a very small $\kappa>0$ that is not explicit, and $C\,R^{5/2}$ for
 large $R$ (before: $R^\eta$ with a small unquantified $\eta>0$, and $R^{7/2}$), and its order remains open. (Later unrefereed texts of others show that $\nu$ is also differentiable at $0$, and that the levels close to $0$ are not exceptional; see Section~\ref{sec:prev}.)
 \emph{(B) Every field whose spectral measure has an absolutely continuous part} (stationary Gaussian on $\R^d$, $d\ge2$, with $C^3$ paths): at every level the variance of both
 counts in a cube or ball of size $R$ is at least $c\,R^d$. So for integrable covariances the limiting variance of Beliaev, McAuley and Muirhead is always positive; this
@@ -135,8 +135,8 @@ $R^{-3/2}(N(R,\ell_i)-\E N(R,\ell_i))$ converge jointly in law to multiples of o
 asymptotics of the variance and a central limit theorem. By \cite[Proposition~2.20]{BMM20} this includes all $\ell\in(-\infty,0)\cup(0,0.87]\cup[1,\infty)$ for the
 components of $\{F\ge\ell\}$, and all $|\ell|\ge1$ for those of $\{F=\ell\}$. By \cite[Theorem~1.2]{Wan26} (unrefereed) no level $\ell$ with $0<|\ell|<d$, for some $d>0$, is exceptional for the
 components of $\{F=\ell\}$. At the exceptional levels Theorem~A gives only the upper bound $o(R^3)$, and we do not
-know whether there are finitely many of them. Question~2 is about the nodal level $\ell=0$. There the order of the variance remains open; it is at least $c\,R$
-for large $R$ and at most $C\,R^{5/2}$, by (11) and (16) below.
+know whether there are finitely many of them. Question~2 is about the nodal level $\ell=0$. There the order of the variance remains open; it is at least $c\,R^{1+\kappa}$
+with some $\kappa>0$ for large $R$ and at most $C\,R^{5/2}$, by (11) and (16) below.
 
 \smallskip\noindent\emph{Relation to earlier questions.} Theorem~A proves \cite[Conjecture~2.22]{BMM22} for the random plane wave, with the exceptional levels just defined, up
 to two points: we do not show that these levels are finitely many, and the constant depends on the shape of the domain, not only on its area. It answers
@@ -810,17 +810,19 @@ explicit in every dimension \cite{CS18,AD22,KMI26}; we did not use this to impro
 Let $F$, $D(R)$ and $N(R)$ be as in (1)--(2). Let $j=2.404\ldots$ be the first positive zero of $J_0$, and for $\rho>0$ let $N_\rho(R)$ be the number of
 components of $Z(F)$ of diameter at most $\rho$ that are contained in $D(R)$.
 \begin{itemize}
-\item[(11)] \emph{All components.} There are $c>0$ and $R_0$ such that $\operatorname{Var}N(R)\ge c\,R$ for all $R\ge R_0$.
+\item[(11)] \emph{All components.} There are $\kappa>0$, $c>0$ and $R_0$ such that $\operatorname{Var}N(R)\ge c\,R^{1+\kappa}$ for all $R\ge R_0$. The number $\kappa$ is not explicit and very small. (The bound $c\,R$ was proved first, by a different method.)
 \item[(12)] \emph{Small components.} For every $\rho>2j$ there are $c>0$ and $R_0$ such that $\operatorname{Var}N_\rho(R)\ge cR^2$ for all $R\ge R_0$.
 (For $\rho<2j$ there are no components of diameter at most $\rho$.)
 \end{itemize}
-With (16) below, the variance of $N(R)$ lies between $c\,R$ and $C\,R^{5/2}$ for large $R$. By (12) the small components alone have a variance of at least the
+With (16) below, the variance of $N(R)$ lies between $c\,R^{1+\kappa}$ and $C\,R^{5/2}$ for large $R$. By (12) the small components alone have a variance of at least the
 volume order; nothing follows for $N(R)$, since the constants in (12) depend on $\rho$ and the number of the other components is not controlled.
 \end{quote}
 
 \noindent\emph{Proof in brief of (11)--(12).} The proofs are parallel to those for random spherical harmonics; more details are on the sheet of problem N096.
 \begin{itemize}
-\item \emph{(11).} In law, $F=\alpha F_1+\delta F_2$ with independent copies $F_1,F_2$ of $F$, $\alpha^2+\delta^2=1$ and $\delta=c_1/R$. Condition on
+\item \emph{(11), exponent $1+\kappa$.} Let $\pi_4(r)$ be the probability that a saddle of $F$ with the value $0$ has four arms to the distance $r$, that is, that no two of the four sectors of $\{F\ne0\}$ at the saddle are joined within this distance. Then $\pi_4(r)\le Cr^{-a}$ for some $a>0$. The proof and the deduction of
+the bound for the variance are outlined on the sheet of problem N096 (Theorems~5 and~6). For the plane there is an additional error from the nodal lines that touch the circle $|x|=R$; it is of smaller order. That $\pi_4(r)\to0$, without a rate, is a theorem of B.~Chen \cite{Che26}, whose method is used.
+\item \emph{(11), order $R$.} In law, $F=\alpha F_1+\delta F_2$ with independent copies $F_1,F_2$ of $F$, $\alpha^2+\delta^2=1$ and $\delta=c_1/R$. Condition on
 $F_1$. By a local construction and the Kac--Rice formula there are on average at least $c\,\delta R^2$ saddles $p$ of $F_1$ with
 $\frac\delta2\le\alpha|F_1(p)|\le\delta$ and $|p|<R-20$ at which the sign of the critical value of $F$ near $p$, which is $\alpha F_1(p)+\delta F_2(p)$ up to
 a negligible error, decides whether a small loop is cut off. These signs enter $N(R)$ additively. Compare $F_2$ with a second Gaussian function, a linear
@@ -958,7 +960,7 @@ $R^{-1/2}$ at a bounded cost for the law of the field in a disc; a square of sid
 \noindent\emph{What remains.}
 \begin{itemize}
 \item For the random plane wave, the order of the variance at the exceptional levels of Theorem~A, above all at the nodal level, which is the case of Question~2. At the
-nodal level we only know that $\operatorname{Var}N(R;F)$ is at least $c\,R$ (11) and at most $C\,R^{5/2}$ (16); the prediction of Bogomolny and Schmit is the order $R^2$ (see \cite[Question~2.26]{BMM22}).
+nodal level we only know that $\operatorname{Var}N(R;F)$ is at least $c\,R^{1+\kappa}$ with a very small $\kappa>0$ (11) and at most $C\,R^{5/2}$ (16); the prediction of Bogomolny and Schmit is the order $R^2$ (see \cite[Question~2.26]{BMM22}).
 By (14), a non-zero second variation of $\nu(a)$ at $a=1$ would give the lower bound $cR^2$. For the exceptional levels $\ell\ne0$ we have no lower bound. Is the set of exceptional levels finite? (They do not accumulate at $0$, by \cite[Proposition~2.20]{BMM20} for $\{F\ge\ell\}$ and by \cite{Wan26} for $\{F=\ell\}$.)
 \item In (17): the removal of the logarithm; a lower bound $e^{-C\varepsilon^pR}$ with a definite $p$ for the upper tail; bounds for all $R\ge1$. (A bound
 $C\exp(-c\,\varepsilon^pR)$ for all $R\ge1$ and $\varepsilon\in(0,1)$ gives $\operatorname{Var}N(R)\le C'R^{4-2/p}$; for $p<\frac43$ this would improve (16).)
@@ -979,9 +981,10 @@ All checks of this project mentioned on this sheet were made by automated reader
 {\raggedright\noindent Audit records: Theorem~A: \texttt{targets/level-count-clt/AUDIT.md}; Theorem~B: \texttt{targets/nodal-variance-lower/AUDIT.md}, part~F; items (1)--(2): \texttt{targets/plane-wave-variance/AUDIT.md}; items (3)--(4):
 \texttt{targets/whitenoise-variance-lower/AUDIT.md}; items (5)--(7): \texttt{targets/plane-wave-level/AUDIT.md}; item (8):
 \texttt{targets/whitenoise-longrange/AUDIT.md}; item (9): \texttt{targets/longrange-variance-order/AUDIT.md}; item (10):
-\texttt{targets/highlevel-variance-order/AUDIT.md}; items (11)--(15): \texttt{targets/nodal-variance-lower/AUDIT.md}; item (16):
+\texttt{targets/highlevel-variance-order/AUDIT.md}; items (11)--(15): \texttt{targets/nodal-variance-lower/AUDIT.md}, for the exponent $1+\kappa$ in (11) \texttt{targets/nodal-variance-power/AUDIT.md}; item (16):
 \texttt{targets/nodal-variance-cubic/AUDIT.md}; items (17)--(18): \texttt{targets/plane-wave-concentration-exponent/AUDIT.md}; item (19): \texttt{targets/nodal-variance-general/AUDIT.md}, part N094; Theorem~C: \texttt{targets/nodal-variance-general/AUDIT.md}, part N225; Theorems~D and~E: the same file, part N225 (Theorems~D, E) (hostile audits and blind reconstructions, December 2026).\\
 Paper on Theorem~B and items (11), (13) and (14): Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields} (\texttt{paper/nodal-count-variance-lower/main.pdf}, 21~pp.; paper final, passed two independent paper audits). It proves Theorem~B for fields with $C^2$ paths, and (11) also for squares. For $d=1$ it refers to a theorem of E.~V.~Slud (Ann.\ Probab.\ \textbf{22} (1994), 1355--1380, Theorem~3.1), which contains the positivity of $\sigma^2$.\\
+Paper on the exponent $1+\kappa$ in (11): Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics} (\texttt{paper/nodal-four-arms/main.pdf}, 25~pp.; draft, paper audits pending).\\
 Paper on Theorem~A and item~(16): Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics} (\texttt{paper/nodal-count-variance-upper/main.pdf}, 20~pp.; paper final, passed two independent paper audits). It proves Theorem~A without percolation theory and with an error term: the variance is $\frac{\ell^2\nu'(\ell)^2}{2\pi}R^3\iint_{\Omega\times\Omega}\frac{dx\,dy}{|x-y|}+O(R^{5/2}(\log R)^2)$. It also names two preprints of June 2026 in which the same scaling limit is found for local functionals of the random plane wave at levels $\ell\ne0$: L.~Gass, G.~Peccati, M.~Stecconi, arXiv:2606.07842 (area, length, critical points), and D.~Beliaev, A.~Hegde, arXiv:2606.15630 (area).\\
 Paper on Theorems~C, D and~E and item~(19): Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of stationary Gaussian fields} (\texttt{paper/nodal-variance-stationary/main.pdf}, 25~pp.; paper final, passed two independent paper audits). Two remarks there are not on this sheet. An integrable covariance does not imply that $B(R)$ is bounded; so Theorem~C and \cite[Theorem~3]{BMM25} do not contain each other. The sum of an isotropic monochromatic wave and an independent field whose spectral measure is uniform on a ball about $0$ (of any radius except one) has, for a set of positive measure of the ratio of the intensities, a nodal variance of the exact order $R^{d+1}$, although its spectral measure is bounded below by a multiple of Lebesgue measure near $0$; so \cite[Conjecture~2.21]{BMM22} is not true for level sets as it is stated, and a condition on the whole spectral measure is needed.\par}
 

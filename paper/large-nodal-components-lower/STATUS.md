@@ -12,8 +12,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` | 29a3f76e4dca09c7f153162045bb2346 |
-| `main.pdf` (15 pages) | aa18a83ca417a85d85af96d16415af78 |
+| `main.tex` | 842b79e0049a7667cb505644540b30a8 |
+| `main.pdf` (15 pages) | 56d650a689a03b3ea06946d015e4516e |
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no warnings, no undefined references, no overfull or underfull boxes. The paper relies on no computation, so there is no `code/`.
 

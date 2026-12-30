@@ -7,7 +7,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 ## Version 1.2 (15:27 PT, 29 December 2026): the mean densities at and near the level 0 (others); the paper stays FINAL
 
 A dated note after Theorem 1.4: by an unrefereed text of B. Chen (26 December 2026; proof read once by a reader of this project, no gap seen) the density ν is continuously differentiable also at the level 0; by an unrefereed preprint of Zh. Wang (29 December 2026, DOI 10.5281/zenodo.25744948; statement read) the exceptional levels of the level sets do not accumulate at 0. Two new references. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
-`main.tex` md5 `ecae10fdefa2fb267811014e9741e137`, `main.pdf` md5 `009938c55170e8fa7da546b980748fa0`, 20 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+`main.tex` md5 `bea4e0096069863aac1c7d301177cc87`, `main.pdf` md5 `5b46a5bc185fd323ace1720bca75bf5a`, 20 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
 The text before: `main.tex` md5 `431c47690e964bc9f092a31d2717fddf`, `main.pdf` md5 `ae001d3b53522fb97c35a1924e62868a`; the md5 sums and page numbers further below belong to it or to older versions.
 
 ## Record of the text before

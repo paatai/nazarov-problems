@@ -90,3 +90,7 @@ and from $\{|\ell|\ge1\}$ if $\star=\LS$.
 ```
 
 md5 before: `main.tex` 431c47690e964bc9f092a31d2717fddf; after: `main.tex` ecae10fdefa2fb267811014e9741e137, `main.pdf` 009938c55170e8fa7da546b980748fa0, 20 pages. Every old string occurred exactly once.
+
+## 30 December 2026
+
+Dated note in "Lower bounds": exponent 1+kappa in `paper/nodal-four-arms`; new reference NFA. No theorem, proof or number of a statement changed. md5 before: `main.tex` ecae10fdefa2fb267811014e9741e137; after: `main.tex` bea4e0096069863aac1c7d301177cc87, `main.pdf` 5b46a5bc185fd323ace1720bca75bf5a.

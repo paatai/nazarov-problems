@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+four_arm_simulation.py: probability that no two sectors at the zero saddle are joined in B(0,R) (plane wave, Palm law)
+runs: 40 1500 seed (seeds 1,2,3; 4500 samples), 80 500 seed (seeds 11,12,13; 1500 samples)
+R=  5.0  1.000 +- 0.000   (second run 1.000 +- 0.000)
+R=  7.0  0.666 +- 0.007   (second run 0.657 +- 0.012)
+R= 10.0  0.540 +- 0.007   (second run 0.537 +- 0.013)
+R= 14.0  0.405 +- 0.007   (second run 0.413 +- 0.013)
+R= 20.0  0.296 +- 0.007   (second run 0.299 +- 0.012)
+R= 28.0  0.216 +- 0.006   (second run 0.204 +- 0.010)
+R= 39.5  0.139 +- 0.005   (second run 0.135 +- 0.009)
+R= 56.0                     second run 0.087 +- 0.007
+R= 79.5                     second run 0.052 +- 0.006
+
+check_linear_algebra.py:
+(1) derivative of Z_{p,tau}: relative difference to finite differences 1.1e-08
+(2) (F1): max violation 0.0e+00; (F2): max of 2R|<P_y,h_p>| = 0.260 (<=1); (F3): max ratio 1.41; 5.3(c): max of sum|S_c|^2/[tau^-2 sum(1+m_y)1{|s_y|<=3tau}G_y] = 0.18
+(3) Lemma 3.1: colouring identity violated 0 times; max of log E e^{tX}-[(k+1)log2+l t^2/2] = 0.000 (<=0)
+
+check_lemma_1_3prime.py:
+n=3 (dimension 7): smallest singular value, random triples 1.4e-07; three points at 60 degrees 1.7e-16, orthogonal 2.5e-16, 0-90-45 degrees 9.4e-17, all multiples of 10 degrees on a great circle 0.0e+00
+n=4 (dimension 9): smallest singular value, random triples 3.1e-06; three points at 60 degrees 2.2e-01, orthogonal 1.7e-01, 0-90-45 degrees 1.2e-01, all multiples of 10 degrees on a great circle 5.2e-04
+n=5 (dimension 11): smallest singular value, random triples 2.0e-05; three points at 60 degrees 1.8e-01, orthogonal 1.4e-01, 0-90-45 degrees 1.2e-01, all multiples of 10 degrees on a great circle 7.1e-04
+n=6 (dimension 13): smallest singular value, random triples 1.0e-05; three points at 60 degrees 2.8e-01, orthogonal 2.8e-01, 0-90-45 degrees 1.6e-01, all multiples of 10 degrees on a great circle 1.0e-03
+n=7 (dimension 15): smallest singular value, random triples 1.5e-05; three points at 60 degrees 2.6e-01, orthogonal 2.6e-01, 0-90-45 degrees 1.8e-01, all multiples of 10 degrees on a great circle 1.4e-03
+n=8 (dimension 17): smallest singular value, random triples 2.7e-05; three points at 60 degrees 2.9e-01, orthogonal 3.6e-01, 0-90-45 degrees 2.0e-01, all multiples of 10 degrees on a great circle 1.8e-03

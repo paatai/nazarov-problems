@@ -57,3 +57,7 @@ Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `e8d924bd7191f164062c62b275a4846b`, `main.pdf` md5 `b14433121b1c5faa2e8657da365a8b2d`, 21 pages.
+
+## 30 December 2026
+
+Dated note after "which is not local": exponent 1+kappa in `paper/nodal-four-arms`; new reference NFA. No theorem, proof or number of a statement changed. md5 before: `main.tex` e8d924bd7191f164062c62b275a4846b; after: `main.tex` e5295a49cf98308dc1beb06e61615e31, `main.pdf` 8950c6f5dd635a7136e5300805949513.

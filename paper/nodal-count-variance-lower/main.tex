@@ -197,7 +197,7 @@ Theorems~\ref{t:aniso} and~\ref{t:cond} have a different proof (Section~\ref{s:w
 Section~\ref{s:path} describes how the count changes along a path of functions, and Section~\ref{s:main} contains the main inequality. Theorem~\ref{t:ns} is proved in Section~\ref{s:ns}, Theorems~\ref{t:sph}, \ref{t:rpw} and~\ref{t:reg} in Sections~\ref{s:loop} and~\ref{s:reg}, and Theorems~\ref{t:aniso} and~\ref{t:cond} in Section~\ref{s:wave}.
 
 \subsection{Open questions}\label{ss:open}
-(1) The order of $\Var N(f_n)$ and of $\Var N(R;F)$ for the random plane wave; for the latter see also \cite[Question~2.26]{BMM22}. The number $4\pi L^2/Q_L$ is the quotient $(\tr\mathcal K)^2/\|\mathcal K\|_{\HS}^2$ for the covariance operator $\mathcal K$ of $f_L$; it is at most the dimension of the space of functions in which $f_L$ lives, and it is equal to this dimension, $2n+1$, for spherical harmonics. So our method cannot give more than the order $n$ here. To go further one has to understand the mean effect of the changes at the other critical points, which is not local.
+(1) The order of $\Var N(f_n)$ and of $\Var N(R;F)$ for the random plane wave; for the latter see also \cite[Question~2.26]{BMM22}. The number $4\pi L^2/Q_L$ is the quotient $(\tr\mathcal K)^2/\|\mathcal K\|_{\HS}^2$ for the covariance operator $\mathcal K$ of $f_L$; it is at most the dimension of the space of functions in which $f_L$ lives, and it is equal to this dimension, $2n+1$, for spherical harmonics. So our method cannot give more than the order $n$ here. To go further one has to understand the mean effect of the changes at the other critical points, which is not local. (\emph{Note added on 30 December 2026.} By a different method \cite{NFA} gives $\Var N(f_n)\ge cn^{1+\kappa}$ and $\Var N(R;F)\ge cR^{1+\kappa}$ with some $\kappa>0$ that is not explicit.)
 
 (2) Is the hypothesis of Theorem~\ref{t:cond} true, for instance for $b(\cos\theta,\sin\theta)=\cos2\theta$? In numerical experiments (200 samples, squares of side $302$; the program is in the ancillary folder \texttt{code}) we found $4\pi(\nu(1+\eps b)-\nu(1))\approx-0.0071$ for $\eps=0.5$ and $-0.0237$ for $\eps=0.9$, with statistical errors of about $0.0003$. Both values are close to $-0.029\,\eps^2$. This is evidence, not a proof.
 
@@ -894,6 +894,8 @@ Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level
 
 \bibitem{NVS}
 Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of stationary Gaussian fields}, companion paper, 2026.
+
+\bibitem{NFA} Curated by Paata Ivanisvili, \emph{Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics}, companion paper, 2026.
 
 \bibitem{Kra06}
 M.~F.~Kratz, \emph{Level crossings and other level functionals of stationary Gaussian processes}, Probab. Surv. \textbf{3} (2006), 230--288; arXiv:math/0612577.

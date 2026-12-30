@@ -51,3 +51,7 @@ Proposition 8 is not used in the paper, and the paper says so; both audits: it c
 
 - Sheet N091: paragraph on the paper; crossing estimates at the level 0 (item "Other ensembles" and one sentence of the summary); three entries of the bibliography.
 - Sheet N093: paragraph on the paper.
+
+## 30 December 2026
+
+Dated note on lower bounds without a hypothesis for alpha close to 1, `paper/nodal-four-arms-projective`; new reference FPP. No theorem, proof or number of a statement changed. md5 before: `main.tex` 29a3f76e4dca09c7f153162045bb2346; after: `main.tex` 842b79e0049a7667cb505644540b30a8, `main.pdf` 56d650a689a03b3ea06946d015e4516e.
