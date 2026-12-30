@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+45 pairs, |T||T'| = 10: max over y of log|F(y)| - pi T beta_i = -0.47; max over x and over all admissible pairs of log|F(x)| - pi T(kappa u(x)+beta) = 0.85 (both must be O(log T) = 2.3)
+pairs with (H') for both sets: 45; max of log 1/delta - (value of two intervals, about) = -12.44; smallest d(T)-h(T) seen: 0.052

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Step 4: min of 2.54(-log(1-d)) - 2d - 3d^2 on a grid: 5.399982700008471e-07 ; (1/2-1/pi)(1-exp(-1/2.54)) = 0.0591299825358624
+4000 random sets, up to 8 components, lengths and gaps from e^-9 to e^2: smallest (|P|/2-K)/Xi = 0.3331 (claim >= .059); Step 1: min slack 8.51e-04 |P|; Step 2: min slack -7.45e-09 |P|; Lemma 15: min of (Xi - gamma(log(1/eta)-1))/gamma = 0.635
+after a local search (3000 steps): 0.3286 with 4 components: [(0.36, 0.0001), (0.32, 8.7e-05), (0.19, 1.6e-05), (0.14, 0.49)]

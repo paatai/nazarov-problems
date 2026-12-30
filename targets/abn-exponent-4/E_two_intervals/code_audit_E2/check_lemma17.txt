@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+Lemma 17: 2500 random sets (up to 6+4 pieces): max of [max_x(LHS) - (|B|+q)/2 + .05(Xi_R+Xi_L)]/(q^2+tq+sigma f) = -0.948 (must stay bounded); Lemma 16(ii): max quotient 0.117 (claim <= 1)
+Lemma 18: 1788 cases, min of d/(.29 q/log(32q/G)) = 9.000 (claim >= 1)

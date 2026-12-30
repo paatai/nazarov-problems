@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+(S2): max over x, 40 random pairs (T=10) of log|F(x)| - pi T (u_B(x)+E l) = 0.635;  (S1): max of log|F(x)| - pi T(|J| u_S(x)+b) = 1.120   (both must stay O(log T); log T = 2.30, one interval alone gives about -0.911)

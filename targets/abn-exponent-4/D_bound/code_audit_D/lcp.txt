@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+interval S, h1 = M = .5, g = X = .1, h = .004, .002, .001: [(0.644, 1.0), (0.644, 1.0), (0.644, 1.0)] ; exact values 0.6440 and 1
+interval S, h1 = .9, M = .1: (0.6382, 0.7845) ; h1 = .8, M = .2, X = .3, g = .1, tau = .1: (0.5924, 0.7653)
+random sets S (1 to 5 teeth), random h1, M, X, g, tau: largest |Z|/bound (4.10) = (np.float64(0.9276135383291679), 5, 0.31, 0.019, 1.678, 0.84, 0.016) ; largest max w/bound (5.1) = (np.float64(0.9966421501853031), 1, 0.72, 0.695, 1.472, 1.472, 0.375)
+local search over S with 6 teeth: largest quotients (np.float64(0.8328996443456811), 1.0, 0.3, 0.2, 0.2, 0.0) (np.float64(0.7992015177976588), 1.0, 0.05, 0.1, 0.1, 0.0)

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+t=2 reality D_t(x): 0.022 0.017 0.011 0.013 0.013 0.021 0.013 0.014 0.020 0.013 0.017 0.018 0.021
+      reflection c=.75, sup log p_{2c-x}/p_x /(2 pi t), 2c-x=1.06,1.2,1.32: 0.001 0.001 -0.004   other direction: 0.039 0.049 0.047   exponents at x=.5: 0.084 0.069 0.026
+t=4 reality D_t(x): 0.020 0.013 0.003 0.024 0.024 0.038 0.009 0.012 0.012 0.024 0.013 0.020 0.013
+      reflection c=.75, sup log p_{2c-x}/p_x /(2 pi t), 2c-x=1.06,1.2,1.32: -0.011 -0.017 -0.021   other direction: 0.077 0.078 0.068   exponents at x=.5: 0.115 0.099 0.062
+t=6 reality D_t(x): 0.020 0.019 0.005 0.012 0.017 0.031 0.007 0.005 0.010 0.018 0.019 0.026 0.004
+      reflection c=.75, sup log p_{2c-x}/p_x /(2 pi t), 2c-x=1.06,1.2,1.32: -0.019 -0.027 -0.033   other direction: 0.095 0.087 0.078   exponents at x=.5: 0.129 0.113 0.076
+t=8 reality D_t(x): 0.015 0.015 0.003 0.011 0.020 0.040 0.003 0.009 0.005 0.018 0.015 0.016 0.003
+      reflection c=.75, sup log p_{2c-x}/p_x /(2 pi t), 2c-x=1.06,1.2,1.32: -0.019 -0.033 -0.041   other direction: 0.104 0.089 0.085   exponents at x=.5: 0.132 0.123 0.082

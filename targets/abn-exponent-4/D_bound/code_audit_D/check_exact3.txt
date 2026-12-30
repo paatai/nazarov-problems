@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+300 pairs (P = 3, 4 clusters, S with 1 to 4 components), t = 12. Largest excess over pi t*bound (must be O(log t) = 2.5):
+  parts F_i: (a) -1.19, (b) with the best tau_* -1.15, Corollary 2 -1.46; A_eta on K_i, i >= 2: -0.54; (c) admissible pair (h1-M, beta): -0.36; (d): -0.59
+  largest quotients value/bound: parts 0.691, A_eta 0.615, slope between t = 7 and 12: 1.048
+
+slope_case.py:
+1 cases with slope quotient > .9
+cluster 1, hull lengths [0.412, 0.0272, 0.0456], |K_i| = 0.0272, S = [(0.0, 0.5), (0.654, 1.154)], bound 0.02307: log|F_i|-pi t*bound at t = 7, 12, 20, 32, 48: [-1.21, -1.193, -1.335, -1.608, -2.073]; slopes [0.02417, 0.01741, 0.01581, 0.01383], minus the part of t^(1/2): [0.00701, 0.00725, 0.00958, 0.00979]

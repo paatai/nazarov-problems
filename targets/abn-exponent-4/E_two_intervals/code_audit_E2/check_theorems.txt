@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Theorem 12: 150 pairs, Sigma with 2 to 8 components, hull = (1+kappa)|Sigma|, kappa in [.007,.18]; S with 1 to 6 components: max of log 1/delta(S,Sigma) - log 1/delta(intervals) = -2.0006 at (6.0, 0.0193, np.int64(2), np.int64(1), [(0, 1.0)])
+Theorem 15: 150 pairs, N = 2..5, S with 1..4 components: max of log(1/delta)/(pi t 2A-bound) = 0.806 for (15.1), 0.812 for (15.2); max of slope/(15.2) between T=7 and 12 = 0.940; worst case (np.float64(0.767), [0.919, 0.081], [np.int64(0), np.int64(1)], [0.776], [(0, 0.3233025896751005), (0.3445244106496281, 1.0212218209745276)])
+Theorem 17: 80 clusters of pairs (P = 2, 3), distances >= mean hull/(P-1): max of log(1/delta)/(pi t (1+s/g) max|K_i|) = 0.380; max of log 1/delta - log 1/delta(intervals) = -9.000

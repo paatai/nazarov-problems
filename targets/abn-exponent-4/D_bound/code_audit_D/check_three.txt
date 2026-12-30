@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+check_three.py 84:
+K1 in the middle: bounds (a) [0.3532, 0.3197], (b) 0.2561 at tau_* = 0.000, Cor. 2 0.2561; 187 sets S: largest slope/bound = 0.564 (component 2), largest excess log|F_i|-pi t*bound at t = 13: -5.5; S = [(0.0, 0.886), (1.282, 1.345), (1.865, 1.916)]
+K2, K3 close together, far from K1: bounds (a) [0.3041, 0.3041], (b) 0.2191 at tau_* = 0.000, Cor. 2 0.2529; 225 sets S: largest slope/bound = 0.557 (component 2), largest excess log|F_i|-pi t*bound at t = 13: -4.8; S = [(0.0, 0.664), (1.013, 1.31), (1.429, 1.469)]
+equal lengths 1/3, gaps .08: bounds (a) [0.3394, 0.3394], (b) 0.2468 at tau_* = 0.000, Cor. 2 0.2468; 180 sets S: largest slope/bound = 0.822 (component 2), largest excess log|F_i|-pi t*bound at t = 13: -2.7; S = [(0.0, 0.031), (0.275, 0.301), (1.26, 2.042), (2.206, 2.368)]
+
+three_large_t.py:
+component 2: bound 0.2468; slopes between t = [7.0, 13.0, 20.0, 28.0, 38.0]: [0.2062, 0.1619, 0.1674, 0.1514]; log|F_i|-pi t*bound: [-2.83, -3.59, -5.46, -7.46, -10.45]
+component 3: bound 0.2468; slopes between t = [7.0, 13.0, 20.0, 28.0, 38.0]: [0.1722, 0.1494, 0.1589, 0.144]; log|F_i|-pi t*bound: [-3.03, -4.44, -6.58, -8.79, -12.02]

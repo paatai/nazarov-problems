@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+h1=0.8 h2=0.2 g=0.05: B+ = 0.2704; 237 sets S: largest slope of log|F_2|/(pi t) between t=7 and 13 = 0.1490 (quotient 0.551), value/(pi t) at 13 = 0.1259, excess log|F_2|-pi t B+ = -5.9; S = [(0.0, 1.0)]
+h1=0.65 h2=0.35 g=0.1: B+ = 0.3209; 242 sets S: largest slope of log|F_2|/(pi t) between t=7 and 13 = 0.2015 (quotient 0.628), value/(pi t) at 13 = 0.1792, excess log|F_2|-pi t B+ = -5.8; S = [(0.0, 1.0)]
+h1=0.5 h2=0.5 g=0.1: B+ = 0.3872; 224 sets S: largest slope of log|F_2|/(pi t) between t=7 and 13 = 0.2613 (quotient 0.675), value/(pi t) at 13 = 0.2318, excess log|F_2|-pi t B+ = -6.3; S = [(0.0, 0.01), (0.293, 0.349), (1.423, 2.358)]
+h1=0.9 h2=0.1 g=0.1: B+ = 0.1255; 369 sets S: largest slope of log|F_2|/(pi t) between t=7 and 13 = 0.0812 (quotient 0.647), value/(pi t) at 13 = 0.0537, excess log|F_2|-pi t B+ = -2.9; S = [(0.0, 0.569), (0.796, 1.027), (1.188, 1.387)]

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+exit probability from 1/2 within D: quadrature 0.666667, formula 0.666667; B = 0.70000 (value at 1/2: 0.70000)
+Sigma = interval: (1/(pi t)) log max p_x(e) at t = 6, 12, 18, 24: 0.6482 0.6712 0.6775 0.6833
+Sigma = [0,.9]u[.95,1.05]: (1/(pi t)) log max p_x(e) at t = 6, 12, 18, 24: 0.5999 0.6258 0.6326 0.6359
+Sigma = [0,.55]u[.8,1.25]: (1/(pi t)) log max p_x(e) at t = 6, 12, 18, 24: 0.4300 0.4516 0.4577 0.4599

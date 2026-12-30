@@ -1,0 +1,27 @@
+Curated by Paata Ivanisvili
+
+# N131, file O2 (S4 = reflection with a weight, S5 = Theorem W): blind reconstruction, levels 1 and 2
+
+STATUS: FINAL, 12:34 PM PT, 30 December 2026. Read: `blind_inputs/n131_O2_blind_statements.md` (md5 6c3d8e190ac1b1a531189f0458706975) and `blind_inputs/n131_R_blind_statements.md`; for level 2 also `blind_inputs/n131_O2_blind_level2.md` and `blind_inputs/n131_R_blind_level2.md`; nothing else. Notation and Lemmas 3.1 to 3.3 are those of my report `n131_R_blind_reconstruction.md` (called [R]).
+
+## 0. Verdicts
+| Statement | Verdict | Level |
+|---|---|---|
+| S4 | **PROVED** (Theorem 5.10 of [R], written with the weight); at level 1 not proved | 2 |
+| S5 | **PROVED** with all consequences (Section 1 from S4 at level 1; S4 at level 2) | 2 |
+
+## 1. S5 follows from S4
+**1.1. Admissible centres.** [a,b] is a component of S, l = b−a, m = (a+b)/2, c_R = m+e_R/2, c_L = m−e_L/2, S ⊂ [a−e_L,b+e_R]. *From the right* the assumptions of S4 hold for c ∈ [c_R,b+g_R/2] (for c ∈ [c_R,b], if e_R = 0) and for c ≥ b+e_R: if c ≤ b, S∩(c,∞) is reflected into [2c−b−e_R,c] ⊂ [a,b]; if b < c ≤ b+g_R/2, S∩(c,∞) ⊂ [b+g_R,b+e_R] is reflected into [2c−b−e_R,2c−b−g_R] ⊂ [a,b]. *The weight:* c ≥ m, x < c, x ∉ S. If x < a, then dist(2c−x,[a,b]) ≥ 2c−x−b ≥ a−x = dist(x,[a,b]); if b < x < c, 2c−x > x. L is nonincreasing, so ℓ(2c−x) ≤ ℓ(x). From the left: mirror image, c ∈ [a−g_L/2,c_L] and c ≤ a−e_L.
+**1.2. Reflections.** (i) *sup_{x∈S}p_x(e) ≤ e^{o(t)}max_{[c_L,c_R]}p_x(e).* x ∈ S, x > c_R: c = (x+c_R)/2 ≤ (b+e_R+m+e_R/2)/2 ≤ b+g_R/2, because 3e_R ≤ l+2g_R (and c ≤ b, if e_R = 0). (ii) *vol(q_x) ≤ e^{o(t)}vol(q_{x_0}) for x ∈ ℝ∖S, x_0 ∈ [c_L,c_R].* Let x > b. If x > b+e_R, first go to b+e_R with c = (x+b+e_R)/2. Now b ≤ x ≤ b+e_R and c = (x+x_0)/2: 2c ≤ b+e_R+c_R ≤ 2b+g_R as in (i), and 2c ≥ b+c_L = b+m−e_L/2 ≥ a+b+e_R = 2c_R, because e_R+½e_L ≤ ½l. x < a: mirror image. (These are exactly the four assumptions of S5.)
+**1.3. The weighted main step.** ‖F‖_s ≤ 1 implies ∫_{ℝ∖S_s}|F|² ≤ e^{Ct}, so ‖F‖_2 ≤ e^{Ct} (Nazarov) and [R], Lemma 3.1 holds. For x ∈ ℝ∖S_{2s} we have ℓ_s ≤ ℓ_{2s}(x) on (x−s,x+s), so the proof of [R], Lemma 3.2 gives p_x(e) ≤ exp(πtℓ_{2s}(x)+o(t)). As in [R], 3.4, for x_0 ∈ [c_L,c_R]
+p_{x_0}(e) ≤ exp(πt[|Σ|u_{S_{2s}}(x_0)+E_{x_0}ℓ_{2s}(X_τ)]+o(t)) (exit from S_{2s}).
+s_0 → 0: u_{S_{2s}} → u_S uniformly; ℓ_{2s} → ℓ outside the finitely many jumps, and harmonic measure at x_0 of small neighbourhoods of the jumps is uniformly small for x_0 in the compact set [c_L,c_R] ⊂ (a,b). With (i): sup_S|F| ≤ exp(πt(max_{[a,b]}[|Σ|u_S+E_xℓ(X_τ)]+o(1))) if ∫_{ℝ∖S}|F|²e^{−2πtℓ} ≤ 1 (then ‖F‖_s ≤ 1). (o(1) is uniform: otherwise take a sequence t_n, F_n that violates the bound by ε and apply S4 to it.) For ℓ = 0: A(S,Σ) ≤ |Σ|m(S).
+**1.4. The corollary for T = T_0∪K.** Let |T'| = 1, F ∈ PW_{tT'}, ∫_{ℝ∖T}|F|² = 1, ε > 0. *Uniform bounds on K_i:* sup_{K_i}|F| ≤ exp(πt(β_i+2ε)) for t ≥ t_ε. By assumption limsup(1/2πt)log g_t(y) ≤ β_i for every y ∈ K_i, g_t(y) = sup_F|F(y)|²; by Egorov's theorem g_t ≤ e^{2πt(β_i+ε)} for t ≥ t_0 outside a set of measure δ' in K_i. Near K_i, outside T, |F| ≤ e^{o(t)} up to small intervals at the end points. log|F| is subharmonic and ≤ Ct; so for y ∈ K_i and a disc of a fixed radius ϱ around y a Brownian motion from y leaves the disc before it hits the good set (where |F| ≤ exp(πt(β_i+ε))) with a probability ≤ C(δ'/ϱ)^{1/2}, and log|F(y)| ≤ πt(β_i+ε)+Ct(δ'/ϱ)^{1/2} ≤ πt(β_i+2ε) for small δ' (as in [R], Lemma 3.2; the small intervals at the end points belong to the exceptional set). Let D_max be the largest distance of a point of K from [a,b], L_ε = L+3ε on [0,D_max], 0 beyond, ℓ_ε = L_ε(dist(·,[a,b])). Then ∫_{ℝ∖T_0}|F|²e^{−2πtℓ_ε} ≤ 1+Σ_i|K_i|e^{−2πtε} ≤ C. By 1.3 for S = T_0, Σ = T':
+sup_{T_0}|F| ≤ exp(πt(max_{[a,b]}[u_{T_0}(x)+E_xℓ_ε(X_τ)]+o(1))), exit from T_0.
+Stop first at the exit X_1 from [a,b]. If X_1 ∈ T_0, then L(dist(X_1,[a,b])) = max β_i ≥ all values of L; so E_xℓ_ε(X_τ) (exit from T_0) ≤ 3ε+E_xL(dist(X_τ,[a,b])) (exit from [a,b]). Hence sup_{T_0}|F|² ≤ exp(2πt(½+3ε+o(1))), on K_i the same holds since β_i ≤ ½, and A(T,T') ≤ ½. ∎
+
+## 2. LEVEL 2: S4 (input `blind_inputs/n131_O2_blind_level2.md`, md5 402053537956b5d386e068a6ad3055a6, and `blind_inputs/n131_R_blind_level2.md`)
+**S4 is Theorem 5.10 of [R].** Section 5 of [R] is written with the weight ℓ from the beginning: the weight enters only (a) in the constraint |F(x)| ≤ exp(πtℓ_{s'}(x)+…) of the gluing lemma ([R], Lemma 5.2, Corollary 5.3), (b) in the bound p_x(e) ≤ exp(πtℓ_{s_*}(x)+o(t)) ([R], (5.4)), (c) in the reality proof, where |V'·e| ≤ e^{−2πt(M−o(1))}|V'|_{w_0}exp(πtℓ_{s_*}(w_0)+o(t)) is still far below the constraint ([R], (5.7)), (d) in step (0) of the reflection: ℓ_{σ'}(2c−x) ≤ ℓ_{σ'}(x) for x < c, x ∉ S_{σ'}. A distinction between the contact set {p_x(e) ≈ e^{πtℓ(x)}} and its complement (as in the level 2 hint) is not needed. s(t) = s_* ∈ (s_0,2s_0) is constant. ∎ **S4: PROVED (level 2).**
+**S5.** In 1.2, 1.3 take s = s_* and replace S_{2s}, ℓ_{2s} by S_{s_*}, ℓ_{s_*}: p_x(e) ≤ exp(πtℓ_{s_*}(x)+o(t)) holds uniformly on ℝ∖S_{s_*} by [R], (5.4), and near the finitely many points of Z_0 by [R], Lemma 5.9. The reflections in 1.2 are used for bounded centres; for large |x| see [R], 5.8(ii). As s_* < 2s_0 and s_0 → 0 at the end, 1.3 and 1.4 follow as written. ∎ **S5: PROVED (level 2)**, with all its consequences.
+
+End: 12:34 PM PT, 30 December 2026.

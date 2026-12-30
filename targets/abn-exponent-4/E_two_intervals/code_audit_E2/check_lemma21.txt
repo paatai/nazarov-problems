@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+middle: (1+w^2)(1-w^2)^(-7/2) = 1.4310350358541881 -> divided by pi: 0.45551259938776345 ; .08/(.08+.95) = 0.07766990291262135 ; windows (.998r,r] between .07 and .08: 66.6989083384334
+far: l=0.95: omega(r)/a(r/1.06) + int omega' /a = 0.78481, half of it 0.39241 (claim <= .41)
+far: l=1.0: omega(r)/a(r/1.06) + int omega' /a = 0.77991, half of it 0.38995 (claim <= .41)
+far: l=1.05: omega(r)/a(r/1.06) + int omega' /a = 0.77527, half of it 0.38764 (claim <= .41)
+far: l=1.1: omega(r)/a(r/1.06) + int omega' /a = 0.77088, half of it 0.38544 (claim <= .41)
+upper sum of the text: [0.3479, 0.0411, 0.0454, 0.0532, 0.0552, 0.061, 0.0611, 0.0611, 0.0514, 0.0278] 0.8053114618233578
+the same start with a gap smaller by q=1e-4 changes the value by 0.00020686456011620447
+Lemma 20 (p=1): max of (K(P)-1/pi)*sqrt(r1) = 0.000 (must be bounded; the proof gives C = (1/2-1/pi)*sqrt(2e) = 0.424)
+(17.1): 3000 random sets, pieces at distances e^-12 to e^3: min of [ (|B|+q)/2 - max_x(u_B+E u~) ]/(.05(Xi_R+Xi_L)) = 5.082 (>= 1 would mean (14.1) without error terms at every distance); if 95% of the mass is far: gain at least 0.254 q (claim .02 q)

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+r=0.066: 2a(r) max_P u / p for p = 1e-4, 1e-3, 1e-2: [np.float64(0.99959), np.float64(0.99643), np.float64(0.967)]
+r=0.2: 2a(r) max_P u / p for p = 1e-4, 1e-3, 1e-2: [np.float64(0.99984), np.float64(0.99891), np.float64(0.98982)]
+r=1.0: 2a(r) max_P u / p for p = 1e-4, 1e-3, 1e-2: [np.float64(0.99994), np.float64(0.99982), np.float64(0.99871)]
+r=5.0: 2a(r) max_P u / p for p = 1e-4, 1e-3, 1e-2: [np.float64(0.99995), np.float64(0.99994), np.float64(0.99987)]
+r=50.0: 2a(r) max_P u / p for p = 1e-4, 1e-3, 1e-2: [np.float64(0.99995), np.float64(0.99995), np.float64(0.99995)]
+min of h(x)/min(x,1): 1.0000000000000013
+r=0.1: min over p of (1/2-max_C u)/p: 0.431 (needed: > 0 uniformly; the text uses 1/4 for large r)
+r=1.0: min over p of (1/2-max_C u)/p: 0.4927 (needed: > 0 uniformly; the text uses 1/4 for large r)
+r=10.0: min over p of (1/2-max_C u)/p: 0.4999 (needed: > 0 uniformly; the text uses 1/4 for large r)
+r=100.0: min over p of (1/2-max_C u)/p: 0.5 (needed: > 0 uniformly; the text uses 1/4 for large r)

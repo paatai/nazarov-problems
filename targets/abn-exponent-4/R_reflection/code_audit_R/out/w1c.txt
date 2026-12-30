@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+{"S": "ok1: eR=.5 gR=.25", "T0": 14.0, "evaluations": 108, "of them E>0": 0, "best E(T0)": -0.516, "Sigma": [[0.0, 0.019], [0.029, 1.01]], "E along T": [[14.0, -0.516], [21.0, -0.713], [28.0, -1.055], [42.0, -1.987]], "slope of E/(2 pi t) at the end": -0.0132}
+{"S": "ok2: eR=eL=1/3 g=.05", "T0": 14.0, "evaluations": 108, "of them E>0": 0, "best E(T0)": -0.306, "Sigma": [[0.0, 0.981], [0.991, 1.01]], "E along T": [[14.0, -0.306], [21.0, -0.457], [28.0, -0.946], [42.0, -2.022]], "slope of E/(2 pi t) at the end": -0.0192}
+{"S": "ok5: eR=.4 eL=.2 gR=.1", "T0": 14.0, "evaluations": 108, "of them E>0": 0, "best E(T0)": -0.52, "Sigma": [[0.0, 0.981], [0.991, 1.01]], "E along T": [[14.0, -0.52], [21.0, -0.847], [28.0, -0.974], [42.0, -1.508]], "slope of E/(2 pi t) at the end": -0.0088}

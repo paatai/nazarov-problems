@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+Output of the certificates of text E (ball arithmetic, python-flint 0.9.0), run again by the integrator on 30 December 2026, 14:15 PT
+== code/cert3p.py
+Phi < .9 verified on 138 boxes; largest upper bound 0.8983; XZ <= 0.0854
+== code/cert_const.py
+(1) chi<=.2, hence c_del>=.8 verified on 56 intervals
+(2) chi<=2.08p for p<=.0625 verified on 20 intervals
+(3) shift by 1/50 verified on 204 intervals
+(4): (1-2.6d)(1-19.53125d^2) = 1-2.6d-19.53125d^2+50.78d^3 >= 1-2.6d-20d^2: clear; value at d=1/21: 0.8308
+== code/cert_I.py
+Case I verified on 1082 boxes {'N': 184, 'B': 346, 'T2': 261} smallest ratio in (beta) 1.0002
+Theorem 2 covers q>=1/4 for k>=1/20: 0.9235870378073752 <= 1
+== code/cert_II.py
+IIa verified on 802 boxes; smallest ratio 1.0121
+IIb verified on 1000 boxes; smallest ratio 1.4288
+== code/cert_III.py
+Case III verified on 358 boxes {'N': 190, 'B': 149} smallest ratio in (beta) 1.0003
+== code/cert22.py
+verified on 454 boxes; largest upper bound of E 0.4997, of q h 0.4205
+true maximum about 0.4518
+== code_audit_E1/check63.py
+(6.3) verified on [0,1/2] x [0,2]: 65 boxes processed; largest upper bounds 0.4990 and 0.4165; time 0.0 s
+floating point maximum of E: 0.45231 at v=0.0000, q/k=2.000; max q h: 0.40379

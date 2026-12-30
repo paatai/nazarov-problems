@@ -1,0 +1,27 @@
+Curated by Paata Ivanisvili
+limitproblem.py:
+large gap: max b2 = 0.1006, max b1 = 0.4012, |U|/|S| = 1.008
+s2=0.2 g=0.05: max |U|/|S| = 6.540 (comb n=6, rho=4.5), bound R = 11.000, old bound 11.00;  max b2 = 0.2457 (n=6, rho=1.6), B_2 = 0.4391, quotient 0.560
+s2=0.2 g=0.15: max |U|/|S| = 3.411 (comb n=10, rho=3.4), bound R = 4.333, old bound 4.33;  max b2 = 0.1745 (n=10, rho=1.6), B_2 = 0.2690, quotient 0.649
+s2=0.1 g=0.1: max |U|/|S| = 3.645 (comb n=10, rho=3.4), bound R = 6.000, old bound 6.00;  max b2 = 0.1092 (n=10, rho=2.0), B_2 = 0.1702, quotient 0.642
+s2=0.05 g=0.1: max |U|/|S| = 3.428 (comb n=10, rho=3.4), bound R = 4.053, old bound 6.00;  max b2 = 0.0548 (n=6, rho=2.0), B_2 = 0.0766, quotient 0.716
+s2=0.02 g=0.05: max |U|/|S| = 4.429 (comb n=6, rho=4.5), bound R = 5.220, old bound 11.00;  max b2 = 0.0307 (n=10, rho=3.4), B_2 = 0.0418, quotient 0.734
+s2=0.35 g=0.1: max |U|/|S| = 4.746 (comb n=6, rho=4.5), bound R = 6.000, old bound 6.00;  max b2 = 0.3062 (n=10, rho=1.3), B_2 = 0.4603, quotient 0.665
+s2=0.5 g=0.1: max |U|/|S| = 4.762 (comb n=6, rho=4.5), bound R = 6.000, old bound 6.00;  max b2 = 0.3872 (n=1, rho=1.0), B_2 = 0.5535, quotient 0.700
+s2=0.03 g=0.02: max |U|/|S| = 7.256 (comb n=3, rho=4.5), bound R = 11.592, old bound 26.00;  max b2 = 0.0654 (n=3, rho=3.4), B_2 = 0.1011, quotient 0.647
+largest residual of b = max(0, min f): 4.440892098500626e-16
+
+press.py:
+s2=0.005 g=0.05: R = 4.289 (R(h) = 3.639); |U|/|S| (n, rho/R): [(np.float64(4.282), 28, 1.03), (np.float64(4.137), 28, 0.97), (np.float64(4.085), 14, 0.97), (np.float64(3.966), 14, 1.03), (np.float64(3.905), 28, 0.9)] residual 1.0842021724855044e-18
+s2=0.005 g=0.2: R = 2.155 (R(h) = 2.019); |U|/|S| (n, rho/R): [(np.float64(2.077), 28, 0.97), (np.float64(2.059), 14, 0.97), (np.float64(2.017), 14, 1.03), (np.float64(1.948), 28, 0.9), (np.float64(1.938), 28, 1.03)] residual 6.776263578034403e-19
+s2=0.02 g=0.1: R = 3.377 (R(h) = 2.636); |U|/|S| (n, rho/R): [(np.float64(3.3), 28, 1.03), (np.float64(3.28), 28, 0.97), (np.float64(3.22), 14, 0.97), (np.float64(3.19), 14, 1.03), (np.float64(3.086), 28, 0.9)] residual 1.1275702593849246e-17
+local search s2=0.05 g=0.1: max |U|/(R|S|) = 0.809, max b2/B_2 = 0.600   (3 s)
+local search s2=0.2 g=0.1: max |U|/(R|S|) = 0.756, max b2/B_2 = 0.413   (9 s)
+local search s2=0.02 g=0.05: max |U|/(R|S|) = 0.826, max b2/B_2 = 0.659   (15 s)
+
+press2.py:
+n=14, 8 cells per tooth: |U|/(R|S|) for rho/R = .97, 1, 1.03, 1.06, 1.1: [0.9596, 0.9825, 0.9243, 0.8535, 0.8077]   (0 s, residual 1e-18)
+n=14, 16 cells per tooth: |U|/(R|S|) for rho/R = .97, 1, 1.03, 1.06, 1.1: [0.9534, 0.9034, 0.841, 0.8045, 0.7848]   (2 s, residual 1e-18)
+n=14, 32 cells per tooth: |U|/(R|S|) for rho/R = .97, 1, 1.03, 1.06, 1.1: [0.9367, 0.8514, 0.8139, 0.791, 0.7713]   (13 s, residual 2e-18)
+n=28, 8 cells per tooth: |U|/(R|S|) for rho/R = .97, 1, 1.03, 1.06, 1.1: [0.969, 0.994, 0.9961, 0.8889, 0.8452]   (15 s, residual 4e-19)
+n=28, 16 cells per tooth: |U|/(R|S|) for rho/R = .97, 1, 1.03, 1.06, 1.1: [0.9633, 0.9737, 0.8701, 0.8306, 0.8046]   (27 s, residual 7e-19)

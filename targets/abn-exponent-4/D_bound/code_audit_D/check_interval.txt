@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+6000 random Sigma (2 to 5 clusters): smallest bound/true value for (a), (b), (c), (d), Cor. 2 (B+), Cor. 2 (A): [1.0258, 1.0077, 1.0008, 1.0279, 1.0077, 1.0008]
+after a local search (gaps between 3e-4 and 20; the quotient tends to 1 for gaps -> infinity): [1.0056, 1.0001, 1.0001, 1.0056, 1.0001, 1.0001]
+two intervals, |Sigma| = 1, grid h2 = .01..5, g = e^-9..e^4: smallest B+/max_K2 u = 1.0001, smallest (B+ + (h1-h2)/2)/max u = 1.00007
+short cluster, sigma -> 0: (E/g)/R(2g/h1), R(h) = pi/(2 arccos(1/(1+h))) = sharp constant of Lemma 24: between 1.00000 and 1.27324 (4/pi = 1.27324)

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+{"S": "ok1: eR=.5 gR=.25", "T0": 8.0, "evaluations": 180, "of them E>0": 0, "best E(T0)": -0.365, "Sigma": [[0.0, 0.019], [0.385, 1.366]], "E along T": [[8.0, -0.365], [12.0, -0.487], [16.0, -0.744], [24.0, -1.249]], "slope of E/(2 pi t) at the end": -0.0126}
+{"S": "ok5: eR=.4 eL=.2 gR=.1", "T0": 8.0, "evaluations": 180, "of them E>0": 0, "best E(T0)": -0.279, "Sigma": [[0.0, 0.019], [0.064, 1.045]], "E along T": [[8.0, -0.279], [12.0, -0.57], [16.0, -0.541], [24.0, -0.914]], "slope of E/(2 pi t) at the end": -0.0108}
+{"S": "bad1: eR=1.5 (equal gap .5, length 1)", "T0": 8.0, "evaluations": 180, "of them E>0": 0, "best E(T0)": -0.349, "Sigma": [[0.0, 0.019], [0.042, 1.022]], "E along T": [[8.0, -0.349], [12.0, -0.049], [16.0, -0.565], [24.0, -0.53]], "slope of E/(2 pi t) at the end": 0.0014}
+{"S": "bad3: eR=2 gR=1", "T0": 8.0, "evaluations": 180, "of them E>0": 0, "best E(T0)": -0.236, "Sigma": [[0.0, 0.019], [0.055, 1.036]], "E along T": [[8.0, -0.236], [12.0, -0.601], [16.0, -0.058], [24.0, -1.131]], "slope of E/(2 pi t) at the end": -0.0427}
