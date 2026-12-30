@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 14:17 PT: one word; the paper stays FINAL.** In the dated note at the end of Section 12 the word `(draft)` is deleted: the cited paper `nodal-four-arms-projective-2` is final now (version 1.1, two paper audits). No theorem, proof or number changed. `main.tex` md5 `8d052ef8f1dccd0cfdba7c6dd6c6d127` (before: `4817b5d2fcf054ddf4a1338d8f8ee39c`), `main.pdf` md5 `9a223d78da2ecd6500244b88bad7289d` (changes with every build), 26 pages as before.
+
 **30 December 2026, 11:33 PT: dated note in the section on open problems.** In Theorem 1.3 the four-arm probability can be replaced by its square, so the exponent 1/2 in place of 1 is enough in Problem 1 (`paper/nodal-four-arms-projective-2`, draft at that time, final since 13:19 PT; `targets/nodal-large-components-2/AUDIT.md`). No theorem and no proof changed. `main.pdf` has now 26 pages. `main.tex` md5 4817b5d2fcf054ddf4a1338d8f8ee39c (before: d18d0cb17d70f9e807df2ee7260e882c).
 
 "Zero saddles with four arms and the variance of the number of nodal components of random spherical harmonics". Version 1.1, 30 December 2026, 01:39 PT (audited draft: version 1.0, 30 December 2026, 00:17 PT). Problems N096 (Theorems 5 and 6 of the sheet), N225 (item (11)); Theorem 1.1 is also used for N091, item (8). All three stay partial. The proofs use no computation.

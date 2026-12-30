@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 14:17 PT: one word; the paper stays FINAL.** In the dated note at the end of Section 9 the word `(drafts)` is deleted: the cited papers `nodal-four-arms-projective-2` and `nodal-lines-topology-transport` are final now (version 1.1 each, two paper audits each). No theorem, proof or number changed. `main.tex` md5 `15d6d5f522feeffaa0a42582b40d7bde` (before: `8e22a31fed34bba7baa5a6354cc94004`), `main.pdf` md5 `d5906a2401d37289a9d9c445cd050ab8` (changes with every build), 21 pages as before.
+
 **30 December 2026, 11:33 PT: dated note in the section on open problems.** Problem 5 of the list is answered (the mean number of sign changes tends to infinity), and there are partial answers to Problems 1, 2 and 4 (`paper/nodal-four-arms-projective-2`, `paper/nodal-lines-topology-transport`, drafts at that time, final since 13:19 PT and 12:13 PT; `targets/nodal-large-components-2/AUDIT.md`). No theorem and no proof changed. `main.pdf` has now 21 pages. `main.tex` md5 8e22a31fed34bba7baa5a6354cc94004 (before: 491857f45b38a25accd7d2dd264a5592).
 
 "Four arms on the projective plane and large nodal components of random spherical harmonics". Version 2.1, 30 December 2026, 02:16 PT (audited draft: version 2.0, 30 December 2026, 01:14 PT). Problem N091 (Nazarov and Sodin 2010, Question 6.2), items (7) to (10) of the sheet; it stays partial. The proofs use no computation.
