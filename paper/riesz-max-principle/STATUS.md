@@ -1,29 +1,35 @@
 Curated by Paata Ivanisvili
 
-**Status: DRAFT, paper audit pending** (version 2, 29 December 2026, 15:05 PT; the versions before were FINAL, their records follow below).
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 2, 29 December 2026, 17:38 PT).
 
 | | |
 |---|---|
-| Version | 2: new Theorem F and new Section 9, the maximum principle for s = 1 in every dimension (problem N047) |
-| Pages | 22 (version 1.1: 17) |
-| `main.tex` | md5 cec4b378bf8aadfec83c9de70b6df3ba |
-| `main.pdf` | md5 24f5d4f4c26351f6b95c15d2a344e3b4 |
-| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md` (a926d7b889a00a9a312260ff7bddbf7b), `audit_hostile_AD.md` (5c8a2034024fef560a3a2fc1261e2d48), `blind_reconstruction_AD.md` (eccb53e39c33c8e76d9447ef18129733); verdicts in `AUDIT.md` there |
-| Changes | `REVISIONS.md`, section "Version 2" |
+| Version | 2: Theorem F and Section 9, the maximum principle for s = 1 in every dimension (problem N047) |
+| Pages | 23 (draft of version 2: 22; version 1.1: 17) |
+| `main.tex` | md5 210ae0e9669208a2d16ff09c5f2f2d6f (audited draft: cec4b378bf8aadfec83c9de70b6df3ba) |
+| `main.pdf` | md5 0af53ee3651ff1c9d75fb2f2f20484a4 |
+| Audit 1 | `AUDIT_paper_1_v2.md`, md5 b2840aa9a712464657fa63ac052025aa: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 4 cosmetic or optional); programs in `code_audit1_v2/` |
+| Audit 2 | `AUDIT_paper_2_v2.md`, md5 462e30a54d10693083bdc4173f8626bd: ACCEPT WITH FIXES (0 fatal, 0 major, 1 minor, 1 cosmetic, 1 optional); programs in `code_audit2_v2/` |
+| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md`, `audit_hostile_AD.md`, `blind_reconstruction_AD.md`; verdicts in `AUDIT.md` there |
+| Changes | `REVISIONS.md`, sections "Version 2" and "Version 2, final" |
+
+**Fixes of the two paper audits.** (In the reports the program folders are called `riesz_code_audit1/` and `riesz_code_audit2/`.)
+
+| Item | Place | What was done |
+|---|---|---|
+| Audit 1 M1 = audit 2 no. 1 (minor) | Section 9, "Idea of the proof", item (1) | the reason for "at most one half" is corrected; text of audit 2 |
+| Audit 1 M2 (minor), audit 2 no. 2 (cosmetic) | paragraph after Lemma 9.4 | the formula of [MPV11] is given, and (9.7) with an error term is credited to [MPV11, Section 3]; the words "for the coordinate directions" and "with φ = 1" were added in the merge |
+| Audit 1 C1 (cosmetic) | Theorem F | ν ≠ 0 |
+| Audit 1 C2 (cosmetic) | Remark 9.23, first sentence | new text |
+| Audit 1 C3 (cosmetic) | Section 1.4 | the step used is Lemma 9.19 |
+| Audit 2 no. 3 (optional) | Theorem F, last sentence; end of its proof | applied: the density bound also holds for the measures with growth exponent β > 1. The proof is complete in audit 2, and auditor 1 checked it during the merge |
+| Audit 1 C4 (optional) | – | not applied: a sentence on the announcement of a talk; not needed |
+
+No number of a theorem, lemma or equation changed. Merged by paper auditor 1; every changed place was read again in the compiled PDF.
 
 **What is new.** Theorem F: θ_μ ≤ C(d) sup_{supp μ}|R¹μ| for all μ = ρ dm_d with ρ ≥ 0 continuous and compactly supported; so C*(d,1) < ∞ for every d ≥ 2, and the same constant serves for all measures with ν(B(x,r)) ≤ Λr^β, β > 1 (round m-spheres, m-planes, m ≥ 2). For d = 2 it is classical. The constant is not explicit. Problem 1 is solved for s = 1, Problem 3 (stability of lines) is answered (Corollary 9.22). Open: 4/3+η_d ≤ s < d−1.
 
 **Which proof.** That of the blind reader (Sections 1 to 5 of the reconstruction). It is shorter than the constructor's: a line is excluded by the virial identity (9.10) instead of a principal value computation, no blow-up on the line is needed, and the bound for the curvature is linear in the density at infinity. The integrator re-derived every step while writing.
-
-**Points that a paper auditor should attack.**
-1. Lemma 9.4, second identity (every direction e, not only coordinate vectors), and the factor ½ in (9.7).
-2. Lemma 9.15: uniform convergence of R(φμ_j) on supp μ_j, in particular the far field (mass may escape to infinity; only the constant vector τ feels it).
-3. Lemma 9.19: the line need not pass through 0; the component of g orthogonal to the line.
-4. Lemma 9.20: the bookkeeping of the terms with |t|² (they add up to −|t|²a) and the three ranges of |y|; the order of the limits j → ∞, then N → ∞.
-5. Proof of Theorem 9.1: both cases for θ_∞; scaling of c²; lower semicontinuity of c² on triples with coinciding points.
-6. Proof of Theorem F, last part: Lemmas 2.2, 2.3 and 7.3 for measures with growth exponent β > 1.
-7. Remarks 9.23 and 9.24 (elementary computations; not used in the proofs).
-8. The changed sentences in the abstract and in Sections 1.2, 1.4, 7 and 8: is the open range stated correctly everywhere?
 
 ---
 

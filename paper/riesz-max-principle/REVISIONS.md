@@ -63,3 +63,14 @@ Changed (sentences that said that s = 1 is open, or that named what is missing f
 
 No old theorem, proof or constant changed. The title is unchanged, because other documents cite it. Acknowledgment sentence unchanged.
 Before: `main.tex` md5 7d603df298ad6d7356640daa99275472 (17 pages). After: `main.tex` md5 cec4b378bf8aadfec83c9de70b6df3ba, 22 pages. Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, three runs, no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+
+## Version 2, final (29 December 2026, 17:38 PT): fixes of the two paper audits
+
+Before: `main.tex` md5 cec4b378bf8aadfec83c9de70b6df3ba (22 pages). After: `main.tex` md5 210ae0e9669208a2d16ff09c5f2f2d6f, 23 pages.
+1. Section 9, "Idea of the proof", item (1). Old: "because the symmetrization of each component of the kernel $K$ is nonnegative \cite[Lemma~1]{MPV11}." New: "because the symmetrization of one component of the kernel $K$ is nonnegative and at most the sum of the symmetrizations of the components in the directions orthogonal to it \cite[Lemma~1 and its proof]{MPV11}; see Lemma~\ref{lem:symm}."
+2. Paragraph after Lemma 9.4. Inserted after "was known to S.~Semmes.": the formula of [MPV11] for the i-th component, and the sentences "From this control they derive … this is what we need."
+3. Theorem F: "$\nu$" → "$\nu\ne0$"; new last sentence "All these measures also satisfy $\theta_\nu\le C\sup_{\supp\nu}|R^1\nu|$."; the proof of this sentence at the end of the proof of Theorem F.
+4. Remark 9.23, first sentence. Old: "For $s\ne1$ Lemma 9.4 has no analogue." New: "For $s\ne1$ the symmetrization does not vanish for collinear points, and (9.7) is not available."
+5. Section 1.4. Old: "It is now proved (Corollary 9.22), and it is one of the two steps in the proof of Theorem F." New: "It is now proved (Corollary 9.22); in the form of Lemma 9.19 it is one of the two steps in the proof of Theorem F."
+
+No number changed. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull boxes.

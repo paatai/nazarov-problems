@@ -12,7 +12,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` (1229 lines) | 107fe127537c5083588be3ae9446a34d |
+| `main.tex` (1229 lines) | 30c2b95655c408fa0efd00ea05384e45 (since 29 December 2026: one sentence in Section 1.6 says that the maximum principle for s = 1 is now proved in [MP, Theorem F]; before: 107fe127537c5083588be3ae9446a34d) |
 | `main.pdf` (25 pages) | cd907697d80a686aefc5099acfe9bdaa |
 | `AUDIT_paper_1.md` (0 fatal, 0 major, 9 minor) | 65c58a407701ec7986907f71e1193df4 |
 | `AUDIT_paper_2.md` (0 fatal, 0 major, 4 minor) | cda9d8ceeaa8536ceadb8e4aecf08490 |
