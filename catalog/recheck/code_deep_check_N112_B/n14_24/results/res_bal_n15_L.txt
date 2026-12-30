@@ -1,0 +1,14 @@
+# Curated by Paata Ivanisvili
+0 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+1 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+2 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+3 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+4 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+5 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+6 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+7 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+8 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+9 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+10 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+11 n=15 L_VERIFIED boxes=0 slack=1.000e+300
+certificates: 12, L verified: 12

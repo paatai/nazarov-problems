@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+n=81: 26+0 windows, no gap, last end 13.554 >= a_n=13.55263
+  intervals [0,0.0001] closed(A) p/a<=0.25178 score 0.373264 slices 0.000000 ok 10s
+  intervals [0.0001,0.002] closed(A) p/a<=0.40170 score 0.595517 slices 0.000000 ok 15s
+  intervals [0.002,0.02] closed(A) p/a<=0.57836 score 0.857411 slices 0.000000 ok 1s
+  intervals [0.02,0.15] closed(A) p/a<=0.48654 score 0.721284 slices 0.000000 ok 2s
+  intervals [0.15,0.5] closed(A) p/a<=0.43829 score 0.649689 slices 0.000000 ok 1s
+  intervals [0.5,1.1] closed(A) p/a<=0.43457 score 0.643977 slices 0.000000 ok 1s
+  intervals [1.1,2] closed(A) p/a<=0.45319 score 0.671209 slices 0.000000 ok 3s
+  intervals [2,3.035] closed(A) p/a<=0.48914 score 0.723784 slices 0.000000 ok 1s
+  intervals [3.035,4.225] closed(A) p/a<=0.55445 score 0.811551 slices 0.000000 ok 1s
+  intervals [4.225,5.425] closed(A) p/a<=0.66443 score 0.946476 slices 0.000000 ok 1s
+  intervals [5.425,6.015] closed(A) p/a<=0.67283 score 0.948813 slices 0.000000 ok 1s
+  intervals [6.015,6.605] closed(A) p/a<=0.70970 score 0.986816 slices 0.972275 ok 1s
+  intervals [6.605,7.195] closed(A) p/a<=0.63424 score 0.883791 slices 0.998054 ok 1s
+  intervals [7.195,7.785] closed(A) p/a<=0.68795 score 0.941667 slices 0.986194 ok 1s
+  intervals [7.785,8.375] closed(A) p/a<=0.70810 score 0.959374 slices 0.986447 ok 2s
+  intervals [8.375,8.965] closed(A) p/a<=0.74611 score 1.000000 slices 0.996140 ok 1s
+  intervals [8.965,9.555] closed(A) p/a<=0.75255 score 1.000000 slices 0.998676 ok 1s
+  intervals [9.555,10.14] closed(A) p/a<=0.75849 score 1.000000 slices 0.994942 ok 1s
+  intervals [10.14,10.44] closed(A) p/a<=0.76379 score 1.000000 slices 0.993118 ok 1s
+  intervals [10.44,10.64] closed(A) p/a<=0.76805 score 1.000000 slices 0.962273 ok 0s
+  intervals [10.64,10.92] closed(A) p/a<=0.77076 score 1.000000 slices 0.958008 ok 1s
+  intervals [10.92,11.3] closed(A) p/a<=0.77439 score 1.000000 slices 0.952747 ok 1s
+  intervals [11.3,11.81] closed(A) p/a<=0.77902 score 1.000000 slices 0.949004 ok 1s
+  intervals [11.81,12.5] closed(A) p/a<=0.78478 score 1.000000 slices 0.949625 ok 1s
+  intervals [12.5,13.03] closed(A) p/a<=0.79182 score 1.000000 slices 0.928624 ok 1s
+  intervals [13.03,13.554] closed(A) p/a<=0.79940 score 1.000000 slices 0.929119 ok 1s
+n=81 second program: ALL WINDOWS VERIFIED

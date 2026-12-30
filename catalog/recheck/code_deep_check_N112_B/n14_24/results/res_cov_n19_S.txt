@@ -1,0 +1,20 @@
+# Curated by Paata Ivanisvili
+# checked file: certs/cov_n19.txt, sha256 841f67ea8ad145c328c3a1233850d5484f068f9c3028cc12baf71c24fb5fee18; one line for every certificate, each checked by its own run of the program
+0 sl4 n=19 S_VERIFIED tail from 60
+1 sl4 n=19 S_VERIFIED tail from 60
+2 sl4 n=19 S_VERIFIED tail from 60
+3 sl4 n=19 S_VERIFIED tail from 60
+4 sl4 n=19 S_VERIFIED tail from 60
+5 sl4 n=19 S_VERIFIED tail from 60
+6 sl4 n=19 S_VERIFIED tail from 40
+7 sl4 n=19 S_VERIFIED tail from 60
+8 sl4 n=19 S_VERIFIED tail from 80
+9 sl4 n=19 S_VERIFIED tail from 60
+10 sl4 n=19 S_VERIFIED tail from 40
+11 sl4 n=19 S_VERIFIED tail from 60
+12 sl4 n=19 S_VERIFIED tail from 60
+13 sl4 n=19 S_VERIFIED tail from 40
+14 sl4 n=19 S_VERIFIED tail from 40
+15 sl4 n=19 S_VERIFIED tail from 40
+16 sl4 n=19 S_VERIFIED tail from 40
+certificates: 17, S verified: 17

@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+65 {'sdp': 70, 'empty': 3} xi in [0.1000,0.4600] (18653) b1 in [0.625,1.484] (1469) forbidden fields: [] OK
+66 {'sdp': 70, 'empty': 1} xi in [0.1000,0.4600] (18860) b1 in [0.611,1.567] (1546) forbidden fields: [] OK
+67 {'sdp': 62} xi in [0.1000,0.4500] (15527) b1 in [0.619,1.481] (1162) forbidden fields: [] OK
+68 {'sdp': 62} xi in [0.1000,0.4500] (16562) b1 in [0.628,1.480] (1302) forbidden fields: [] OK
+69 {'sdp': 61} xi in [0.1000,0.4500] (16158) b1 in [0.635,1.479] (1331) forbidden fields: [] OK
+70 {'sdp': 56} xi in [0.1000,0.4400] (14639) b1 in [0.639,1.477] (1170) forbidden fields: [] OK
+71 {'sdp': 53} xi in [0.0900,0.4400] (13846) b1 in [0.649,1.368] (1121) forbidden fields: [] OK
+72 {'sdp': 19} xi in [0.0900,0.4400] (4346) b1 in [0.665,1.290] (349) forbidden fields: [] OK
+73 {'sdp': 20} xi in [0.0900,0.4300] (4616) b1 in [0.691,1.288] (354) forbidden fields: [] OK
+74 {'sdp': 20} xi in [0.0900,0.4300] (4750) b1 in [0.691,1.288] (360) forbidden fields: [] OK
+75 {'sdp': 19} xi in [0.0900,0.4300] (4625) b1 in [0.691,1.287] (477) forbidden fields: [] OK
+76 {'sdp': 3} xi in [0.0900,0.4200] (631) b1 in [0.698,1.172] (57) forbidden fields: [] OK
+records 519 fields {'n': 519, 'box': 519, 'i0': 515, 'kn': 515, 'a': 515, 'q': 515, 'kap': 515, 'xf': 515, 'xm': 515, 'BE': 515, 'p': 515, 'ks': 515, 'zl': 515, 'vm': 515, 'iota': 519, 'ce': 515, 'pe': 515, 'ul': 515, 'vV': 515, 'vG': 515, 'vY': 515, 'vD': 515, 'cap': 515, 'V1': 515, 'V1ap': 515, 't2': 515, 'tr': 515, 'pb': 515, 'lat': 515, 'wu': 515, 'sg': 515, 'type': 519, 'cell': 519, 'curated': 12} ; dimensions with a violation: 0

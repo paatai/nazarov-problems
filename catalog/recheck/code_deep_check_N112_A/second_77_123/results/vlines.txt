@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+V<=2.248888 Delta+0.01164 n: True 846
+V<=1.4593433 Delta+0.049138 n: True 1663
+V<=1.1307598 Delta+0.074723 n: True 1073
+V<=0.6137284 Delta+0.12409 n: True 1032

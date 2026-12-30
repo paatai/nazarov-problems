@@ -1,0 +1,80 @@
+Curated by Paata Ivanisvili
+  n=73 proved: V <= 2.895 Delta (line0), lemmas L1, L2, L3, L5, L6, L7
+  n=73 a in [0,0.0001] closed: p/a<=0.35322 score 0.523642, largest score of an excluded slice 0.000000
+  n=73 a in [0.0001,0.002] closed: p/a<=0.57476 score 0.852080, largest score of an excluded slice 0.000000
+  n=73 a in [0.002,0.02] closed: p/a<=0.67454 score 1.000000, largest score of an excluded slice 0.000000
+  n=73 a in [0.02,0.15] closed: p/a<=0.65122 score 0.965405, largest score of an excluded slice 0.000000
+  n=73 a in [0.15,0.5] closed: p/a<=0.60459 score 0.896128, largest score of an excluded slice 0.000000
+  n=73 a in [0.5,1.1] closed: p/a<=0.59531 score 0.881974, largest score of an excluded slice 0.000000
+  n=73 a in [1.1,1.35] closed: p/a<=0.57619 score 0.853033, largest score of an excluded slice 0.000000
+  n=73 a in [1.35,1.638] closed: p/a<=0.57571 score 0.852060, largest score of an excluded slice 0.000000
+  n=73 a in [1.638,1.969] closed: p/a<=0.57924 score 0.856973, largest score of an excluded slice 0.000000
+  n=73 a in [1.969,2.349] closed: p/a<=0.58076 score 0.858878, largest score of an excluded slice 0.000000
+  n=73 a in [2.349,2.786] closed: p/a<=0.60477 score 0.889116, largest score of an excluded slice 0.000000
+  n=73 a in [2.786,3.289] closed: p/a<=0.62861 score 0.911960, largest score of an excluded slice 0.000000
+  n=73 a in [3.289,3.867] closed: p/a<=0.67439 score 0.966333, largest score of an excluded slice 0.000000
+  n=73 a in [3.867,4.532] closed: p/a<=0.67022 score 0.953741, largest score of an excluded slice 0.000000
+  n=73 a in [4.532,4.915] closed: p/a<=0.70569 score 0.996136, largest score of an excluded slice 0.000000
+  n=73 a in [4.915,5.443] closed: p/a<=0.63880 score 0.902309, largest score of an excluded slice 0.000000
+  n=73 a in [5.443,5.843] closed: p/a<=0.62742 score 0.883644, largest score of an excluded slice 0.000000
+  n=73 a in [5.843,6.243] closed: p/a<=0.65458 score 0.910773, largest score of an excluded slice 0.000000
+  n=73 a in [6.243,6.643] closed: p/a<=0.69496 score 0.953923, largest score of an excluded slice 0.000000
+  n=73 a in [6.643,7.043] closed: p/a<=0.72979 score 0.990972, largest score of an excluded slice 0.000000
+  n=73 a in [7.043,7.3] closed: p/a<=0.72062 score 0.974456, largest score of an excluded slice 0.999111
+  n=73 a in [7.3,7.78] open: p/a<=1.00678, C in [0.972699,1.010202]
+  n=73 a in [7.78,8.26] open: p/a<=0.99431, C in [0.971598,1.008983]
+  n=73 a in [8.26,8.74] open: p/a<=0.98561, C in [0.970653,1.008182]
+  n=73 a in [8.74,9.22] open: p/a<=0.97902, C in [0.969705,1.007477]
+  n=73 a in [9.22,9.69] open: p/a<=0.97966, C in [0.968868,1.007721]
+  n=73 a in [9.69,10.17] open: p/a<=0.97564, C in [0.968316,1.007189]
+  n=73 a in [10.17,10.65] open: p/a<=0.97594, C in [0.967780,1.007252]
+  n=73 a in [10.65,11.13] open: p/a<=0.98275, C in [0.967240,1.008387]
+  n=73 a in [11.13,11.61] open: p/a<=0.99575, C in [0.966696,1.010736]
+  n=73 a in [11.61,12.089] open: p/a<=1.01252, C in [0.966423,1.013954]
+n=73 interior OK: 21 closed and 10 open windows cover (0,a_n], a_n=12.08838; open: [7.3,7.78] [7.78,8.26] [8.26,8.74] [8.74,9.22] [9.22,9.69] [9.69,10.17] [10.17,10.65] [10.65,11.13] [11.13,11.61] [11.61,12.089]; 39 CPU s
+  the four lines V <= alpha Delta + beta n are proved
+  n=73 cov1 record 6 sdp cell 1211/1250 5041/5000 17/2 969/100 0.927 2 a=0.5 cpu 2
+  n=73 cov1 record 3 sdp cell 1209/1250 2521/2500 969/100 1089/100 0.912 2 a=0.5 cpu 2
+  n=73 cov1 record 0 sdp cell 604/625 507/500 1089/100 12089/1000 0.897 2 a=0.5 cpu 2
+  n=73 cov1 record 9 sdp cell 4853/5000 10103/10000 73/10 17/2 0.942 2 a=0.5 cpu 1
+  n=73 cov1 record 7 sdp cell 1977/2000 5041/5000 17/2 969/100 0.89489 0.927 a=0.25002 cpu 4
+  n=73 cov1 record 5 sdp cell 1209/1250 4939/5000 969/100 1089/100 0 0.912 a=0.25 cpu 5
+  n=73 cov1 record 4 sdp cell 4939/5000 2521/2500 969/100 1089/100 0 0.912 a=0.24998 cpu 5
+  n=73 cov1 record 1 sdp cell 4951/5000 507/500 1089/100 12089/1000 0 0.897 a=0.24998 cpu 5
+  n=73 cov1 record 2 sdp cell 604/625 4951/5000 1089/100 12089/1000 0 0.897 a=0.25 cpu 5
+  n=73 cov1 record 8 sdp cell 1977/2000 5041/5000 17/2 969/100 0 0.89489 a=0.25 cpu 5
+  n=73 cov1 record 10 sdp cell 619/625 10103/10000 79/10 17/2 0.90877 0.942 a=0.25 cpu 5
+  n=73 cov1 record 12 sdp cell 619/625 10103/10000 73/10 17/2 0 0.90877 a=0.24999 cpu 4
+  n=73 cov1 record 13 sdp cell 20007/20000 10103/10000 73/10 79/10 0.90877 0.942 a=0.25 cpu 3
+  n=73 cov1 record 16 sdp cell 1961/2000 619/625 79/10 17/2 0 0.942 a=0.25 cpu 3
+  n=73 cov1 record 15 sdp cell 1211/1250 1977/2000 17/2 1819/200 0 0.927 a=0.25 cpu 4
+  n=73 cov1 record 14 sdp cell 619/625 20007/20000 73/10 79/10 0.90877 0.942 a=0.25 cpu 4
+  n=73 cov1 record 11 sdp cell 1211/1250 1977/2000 1819/200 969/100 0 0.927 a=0.25 cpu 6
+  n=73 cov1 record 18 sdp cell 1961/2000 619/625 73/10 79/10 0 0.942 a=0.25 cpu 3
+  n=73 cov1 record 17 sdp cell 4853/5000 1961/2000 79/10 17/2 0 0.942 a=0.25 cpu 4
+  n=73 cov1 record 19 sdp cell 4853/5000 1961/2000 73/10 79/10 0 0.942 a=0.25 cpu 4
+n=73 cov1 OK: 20 records {'sdp': 20} accepted, 129 cells cover the strip, smallest a 0.25, 76 CPU s
+  the four lines V <= alpha Delta + beta n are proved
+  n=73 cov2 record 3 sdp cell 1209/1250 2521/2500 969/100 1089/100 0.912 2 a=0.5 cpu 2
+  n=73 cov2 record 6 sdp cell 1211/1250 5041/5000 17/2 969/100 0.927 2 a=0.5 cpu 2
+  n=73 cov2 record 0 sdp cell 604/625 507/500 1089/100 12089/1000 0.897 2 a=0.5 cpu 2
+  n=73 cov2 record 7 sdp cell 1977/2000 5041/5000 17/2 969/100 0.89489 0.927 a=0.25002 cpu 2
+  n=73 cov2 record 2 sdp cell 604/625 4951/5000 1089/100 12089/1000 0 0.897 a=0.25 cpu 2
+  n=73 cov2 record 1 sdp cell 4951/5000 507/500 1089/100 12089/1000 0 0.897 a=0.24998 cpu 3
+  n=73 cov2 record 4 sdp cell 4939/5000 2521/2500 969/100 1089/100 0 0.912 a=0.24998 cpu 3
+  n=73 cov2 record 5 sdp cell 1209/1250 4939/5000 969/100 1089/100 0 0.912 a=0.25 cpu 3
+  n=73 cov2 record 9 sdp cell 4853/5000 10103/10000 73/10 17/2 0.942 2 a=0.5 cpu 1
+  n=73 cov2 record 8 sdp cell 1977/2000 5041/5000 17/2 969/100 0 0.89489 a=0.25 cpu 2
+  n=73 cov2 record 10 sdp cell 619/625 10103/10000 79/10 17/2 0.90877 0.942 a=0.25 cpu 2
+  n=73 cov2 record 12 sdp cell 619/625 10103/10000 73/10 17/2 0 0.90877 a=0.24999 cpu 2
+  n=73 cov2 record 13 sdp cell 20007/20000 10103/10000 73/10 79/10 0.90877 0.942 a=0.25 cpu 2
+  n=73 cov2 record 15 sdp cell 1211/1250 1977/2000 17/2 1819/200 0 0.927 a=0.25 cpu 2
+  n=73 cov2 record 14 sdp cell 619/625 20007/20000 73/10 79/10 0.90877 0.942 a=0.25 cpu 2
+  n=73 cov2 record 11 sdp cell 1211/1250 1977/2000 1819/200 969/100 0 0.927 a=0.25 cpu 2
+  n=73 cov2 record 16 sdp cell 1961/2000 619/625 79/10 17/2 0 0.942 a=0.25 cpu 2
+  n=73 cov2 record 17 sdp cell 4853/5000 1961/2000 79/10 17/2 0 0.942 a=0.25 cpu 2
+  n=73 cov2 record 19 sdp cell 4853/5000 1961/2000 73/10 79/10 0 0.942 a=0.25 cpu 1
+  n=73 cov2 record 18 sdp cell 1961/2000 619/625 73/10 79/10 0 0.942 a=0.25 cpu 2
+n=73 cov2 OK: 20 records {'sdp': 20} accepted, 129 cells cover the strip, smallest a 0.25, 39 CPU s
+THEOREM n=73: COMPLETE
+THEOREM n=73: COMPLETE

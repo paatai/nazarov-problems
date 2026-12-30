@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+(1) max over s: l*p**2*(-H*g + g*l + 1)/(H + g*l**2 + l) | printed bound: p**2*(-H*g + 1)/(H/l + g*l + 1) | example H=l=g=p=1: max 1/3  printed 0
+(2) kappa inequality ok (282 boxes)
+    n   K_e printed   K_e corrected   K_e with the repaired variance bound   lambda_min>=   eta<=
+   90   2.7852        2.8259          2.7793                                 0.640          1.9141
+   98   2.8711        2.9093          2.8640                                 0.657          1.9186
+  107   2.9623        2.9981          2.9543                                 0.673          1.9232
+  115   3.0392        3.0731          3.0305                                 0.686          1.9269
+  116   3.0485        3.0822          3.0398                                 0.687          1.9274
+  124   3.1215        3.1535          3.1123                                 0.699          1.9307
+  140   3.2585        3.2878          3.2486                                 0.718          1.9365
+  164   3.4456        3.4717          3.4352                                 0.741          1.9437
+repair verified for every n=90..164 (uniformly in r and h_*)

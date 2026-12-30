@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+windows with printed score 1.000000: 40 ; final bound equal to u_* with Phi_Q(u_*)<1 proved in balls: 40 ; 1-Phi_Q(u_*) between 6.13e-13 and 7.5e-11

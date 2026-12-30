@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+t>=80: True
+V<=2.895 Delta PROVED, 299346 cells

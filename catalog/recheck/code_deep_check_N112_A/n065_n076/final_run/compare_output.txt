@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+65 191 lines in run 1; second reader: identical; run 2: identical
+66 185 lines in run 1; second reader: identical; run 2: identical
+67 167 lines in run 1; second reader: identical; run 2: identical
+68 163 lines in run 1; second reader: identical; run 2: identical
+69 161 lines in run 1; second reader: identical; run 2: identical
+70 150 lines in run 1; second reader: identical; run 2: identical
+71 144 lines in run 1; second reader: identical; run 2: identical
+72 86 lines in run 1; second reader: identical; run 2: identical
+73 79 lines in run 1; second reader: identical; run 2: identical
+74 79 lines in run 1; second reader: identical; run 2: identical
+75 78 lines in run 1; second reader: identical; run 2: identical
+76 59 lines in run 1; second reader: identical; run 2: identical

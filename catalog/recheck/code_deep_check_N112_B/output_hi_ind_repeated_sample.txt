@@ -1,0 +1,32 @@
+Curated by Paata Ivanisvili
+# hi_ind.py, final program, 29 December 2026: sample of the dimensions in output_hi_ind_136_247.txt
+n=136 proved=True cells=209 worst=0.9999985826520543 time=97s
+n=137 proved=True cells=123 worst=0.998918109692814 time=168s
+n=138 proved=True cells=97 worst=0.9986970766197605 time=101s
+n=139 proved=True cells=81 worst=0.9996189229315652 time=115s
+n=140 proved=True cells=70 worst=0.9998008215933352 time=59s
+n=141 proved=True cells=68 worst=0.9977556561621548 time=42s
+n=142 proved=True cells=62 worst=0.9977536370584326 time=57s
+n=143 proved=True cells=57 worst=0.9996934979063448 time=23s
+n=144 proved=True cells=53 worst=0.9960112599492981 time=41s
+n=145 proved=True cells=52 worst=0.995866353286151 time=66s
+n=146 proved=True cells=51 worst=0.9907380928146106 time=43s
+n=147 proved=True cells=51 worst=0.9778441907293032 time=45s
+n=148 proved=True cells=50 worst=0.9926191315877099 time=41s
+n=149 proved=True cells=50 worst=0.9782904582477024 time=35s
+n=150 proved=True cells=50 worst=0.9644537192252135 time=36s
+n=151 proved=True cells=50 worst=0.950949491207299 time=30s
+n=152 proved=True cells=50 worst=0.9376372255938265 time=21s
+n=181 proved=True cells=50 worst=0.6626120242211228 time=9s
+n=182 proved=True cells=50 worst=0.6560446834822219 time=40s
+n=183 proved=True cells=50 worst=0.6495957786617876 time=73s
+n=184 proved=True cells=50 worst=0.6430951668834428 time=69s
+n=185 proved=True cells=50 worst=0.6366741165109913 time=86s
+n=186 proved=True cells=50 worst=0.6303629953480263 time=30s
+n=187 proved=True cells=50 worst=0.6240903662651202 time=95s
+n=197 proved=True cells=50 worst=0.5668179702170609 time=40s
+n=207 proved=True cells=50 worst=0.518943771940826 time=42s
+n=217 proved=True cells=50 worst=0.4761326286311186 time=27s
+n=227 proved=True cells=50 worst=0.4392920924169927 time=39s
+n=237 proved=True cells=50 worst=0.4049930770568854 time=38s
+n=247 proved=True cells=50 worst=0.3696868025698851 time=81s

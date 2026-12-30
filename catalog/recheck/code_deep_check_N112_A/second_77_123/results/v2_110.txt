@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+n=110: 7+0 windows, no gap, last end 18.895 >= a_n=18.89414
+  intervals [0,0.2] closed(A) p/a<=0.65142 score 0.965736 slices 0.000000 ok 8s
+  intervals [0.2,1.5] closed(A) p/a<=0.60434 score 0.895781 slices 0.000000 ok 13s
+  intervals [1.5,4.5] closed(A) p/a<=0.61140 score 0.905226 slices 0.000000 ok 1s
+  intervals [4.5,8] closed(A) p/a<=0.60108 score 0.870802 slices 0.000000 ok 1s
+  intervals [8,12] closed(A) p/a<=0.62086 score 0.875465 slices 0.000000 ok 1s
+  intervals [12,16] closed(A) p/a<=0.55712 score 0.763001 slices 0.000000 ok 0s
+  intervals [16,18.895] closed(A) p/a<=0.51850 score 0.696239 slices 0.000000 ok 0s
+n=110 second program: ALL WINDOWS VERIFIED

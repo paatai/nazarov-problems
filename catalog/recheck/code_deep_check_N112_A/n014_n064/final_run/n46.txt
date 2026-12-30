@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+n = 46, start 2026-12-30 03:34:05 PT
+archive md5: e47e9026f352b2609d994657fed9d5dc  certs_46.tgz
+files md5: f2fc0d78dc3ac348291f49478bb19f02  n46_certs.jsonl.xz 260f1ae6a0c37a47ea0a82126408d1e2  n46_state.json 
+programs md5: OK (checkers_final)
+--- checker 1
+n 46 leaves 264 root ok True cover True 88
+n 46 {'empty': 89, 'sdp': 174, 'ball': 1} radial pieces 13111 min a 0.00518 ball boxes: V0<=0.000139, local ratio 0.255 cpu 239 s, 8 processes, 30 ranges, elapsed 34 s
+THEOREM n=46: OK
+exit code 0
+--- checker 2
+n=46 OK2  records {'empty': 89, 'sdp': 174, 'ball': 1}  cover cells 1639  pieces 13389  min a 0.00518  ball V0 0.000678 ratio 0.254  uses {'28.223 n': 174, 'B>=1-.35e': 75, 'B>=29/30 (lemma)': 316, 'Var|X|^2 <= 5.568 n': 175, 'entropy cut': 10, 'larger upper end of <D_k>': 5, 'r,R weakened by 1e-7': 0, 't2: B>=29/30 (lemma)': 1412}  cpu 132 s  elapsed 18 s
+exit code 0
+end 03:34:56 PT

@@ -1,0 +1,162 @@
+Curated by Paata Ivanisvili
+  n=69 proved: V <= 2.895 Delta (line0), lemmas L1, L2, L3, L5, L6, L7
+  n=69 a in [0,0.0001] closed: p/a<=0.41039 score 0.608402, largest score of an excluded slice 0.000000
+  n=69 a in [0.0001,0.002] closed: p/a<=0.65371 score 0.969110, largest score of an excluded slice 0.000000
+  n=69 a in [0.002,0.02] closed: p/a<=0.55034 score 0.815875, largest score of an excluded slice 0.000000
+  n=69 a in [0.02,0.0525] closed: p/a<=0.67144 score 0.995373, largest score of an excluded slice 0.000000
+  n=69 a in [0.0525,0.15] closed: p/a<=0.67357 score 0.998476, largest score of an excluded slice 0.000000
+  n=69 a in [0.15,0.5] closed: p/a<=0.64548 score 0.956703, largest score of an excluded slice 0.000000
+  n=69 a in [0.5,1.1] closed: p/a<=0.62322 score 0.923266, largest score of an excluded slice 0.000000
+  n=69 a in [1.1,1.35] closed: p/a<=0.64878 score 0.960255, largest score of an excluded slice 0.000000
+  n=69 a in [1.35,1.638] closed: p/a<=0.67536 score 0.999158, largest score of an excluded slice 0.000000
+  n=69 a in [1.638,1.969] closed: p/a<=0.66446 score 0.982643, largest score of an excluded slice 0.000000
+  n=69 a in [1.969,2.349] closed: p/a<=0.66752 score 0.982841, largest score of an excluded slice 0.000000
+  n=69 a in [2.349,2.786] closed: p/a<=0.62543 score 0.913971, largest score of an excluded slice 0.000000
+  n=69 a in [2.786,3.289] closed: p/a<=0.66177 score 0.954361, largest score of an excluded slice 0.000000
+  n=69 a in [3.289,3.578] closed: p/a<=0.67893 score 0.970015, largest score of an excluded slice 0.000000
+  n=69 a in [3.578,3.777] closed: p/a<=0.69457 score 0.987805, largest score of an excluded slice 0.000000
+  n=69 a in [3.777,3.914] closed: p/a<=0.70359 score 0.997949, largest score of an excluded slice 0.000000
+  n=69 a in [3.914,4.41] open: p/a<=1.14555, C in [0.981097,1.017670]
+  n=69 a in [4.41,4.91] open: p/a<=1.15524, C in [0.979189,1.019666]
+  n=69 a in [4.91,5.4] open: p/a<=1.15705, C in [0.977676,1.021118]
+  n=69 a in [5.4,5.9] open: p/a<=1.15438, C in [0.976353,1.022468]
+  n=69 a in [5.9,6.4] open: p/a<=1.15064, C in [0.975054,1.023672]
+  n=69 a in [6.4,6.89] open: p/a<=1.14602, C in [0.973788,1.024716]
+  n=69 a in [6.89,7.39] open: p/a<=1.13396, C in [0.972470,1.024723]
+  n=69 a in [7.39,7.88] open: p/a<=1.11702, C in [0.971304,1.023851]
+  n=69 a in [7.88,8.38] open: p/a<=1.10758, C in [0.970247,1.023790]
+  n=69 a in [8.38,8.88] open: p/a<=1.09887, C in [0.969201,1.023700]
+  n=69 a in [8.88,9.37] open: p/a<=1.09663, C in [0.968422,1.024360]
+  n=69 a in [9.37,9.87] open: p/a<=1.10671, C in [0.967812,1.026901]
+  n=69 a in [9.87,10.37] open: p/a<=1.10862, C in [0.967219,1.028273]
+  n=69 a in [10.37,10.86] open: p/a<=1.11512, C in [0.966650,1.030464]
+  n=69 a in [10.86,11.359] open: p/a<=1.13418, C in [0.966157,1.035035]
+n=69 interior OK: 16 closed and 15 open windows cover (0,a_n], a_n=11.35831; open: [3.914,4.41] [4.41,4.91] [4.91,5.4] [5.4,5.9] [5.9,6.4] [6.4,6.89] [6.89,7.39] [7.39,7.88] [7.88,8.38] [8.38,8.88] [8.88,9.37] [9.37,9.87] [9.87,10.37] [10.37,10.86] [10.86,11.359]; 31 CPU s
+  the four lines V <= alpha Delta + beta n are proved
+  n=69 cov1 record 0 sdp cell 2423/2500 10239/10000 191/25 222/25 0.932 2 a=0.5 cpu 2
+  n=69 cov1 record 1 sdp cell 1209/1250 10283/10000 222/25 253/25 0.915 2 a=0.5 cpu 2
+  n=69 cov1 record 3 sdp cell 9713/10000 1281/1250 32/5 191/25 0.948 2 a=0.5 cpu 2
+  n=69 cov1 record 2 sdp cell 9661/10000 10351/10000 253/25 11359/1000 0.899 2 a=0.5 cpu 2
+  n=69 cov1 record 8 sdp cell 39/40 10237/10000 103/20 32/5 0.966 2 a=0.5 cpu 1
+  n=69 cov1 record 7 sdp cell 4989/5000 10283/10000 222/25 253/25 0 0.915 a=0.25 cpu 4
+  n=69 cov1 record 6 sdp cell 10121/10000 10351/10000 253/25 11359/1000 0 0.899 a=0.25 cpu 5
+  n=69 cov1 record 4 sdp cell 9661/10000 9891/10000 253/25 11359/1000 0 0.899 a=0.25 cpu 5
+  n=69 cov1 record 5 sdp cell 9891/10000 10121/10000 253/25 11359/1000 0 0.899 a=0.25 cpu 5
+  n=69 cov1 record 11 sdp cell 9713/10000 499/500 32/5 191/25 0 0.91995 a=0.25 cpu 4
+  n=69 cov1 record 9 sdp cell 1209/1250 393/400 222/25 253/25 0 0.915 a=0.25 cpu 5
+  n=69 cov1 record 10 sdp cell 393/400 4989/5000 222/25 253/25 0 0.915 a=0.25 cpu 5
+  n=69 cov1 record 12 sdp cell 4997/5000 10237/10000 103/20 32/5 0 0.9256 a=0.25 cpu 4
+  n=69 cov1 record 15 sdp cell 5057/5000 1281/1250 32/5 191/25 0.90858 0.948 a=0.169 cpu 3
+  n=69 cov1 record 13 sdp cell 4041/4000 10239/10000 191/25 222/25 0.89275 0.932 a=0.25 cpu 3
+  n=69 cov1 record 16 sdp cell 9713/10000 499/500 351/50 191/25 0.91995 0.948 a=0.25 cpu 3
+  n=69 cov1 record 14 sdp cell 9829/10000 4983/5000 191/25 222/25 0.90425 0.932 a=0.25 cpu 3
+  n=69 cov1 record 17 sdp cell 9829/10000 4983/5000 191/25 222/25 0 0.90425 a=0.25 cpu 3
+  n=69 cov1 record 19 sdp cell 4983/5000 4041/4000 191/25 222/25 0.89275 0.932 a=0.25 cpu 3
+  n=69 cov1 record 18 sdp cell 39/40 4997/5000 231/40 32/5 0.93609 0.966 a=0.24999 cpu 3
+  n=69 cov1 record 20 sdp cell 20231/20000 10237/10000 231/40 32/5 0.9256 0.966 a=0.25 cpu 3
+  n=69 cov1 record 21 sdp cell 19693/20000 499/500 32/5 351/50 0.91995 0.948 a=0.24999 cpu 3
+  n=69 cov1 record 22 sdp cell 9713/10000 19693/20000 32/5 351/50 0.91995 0.948 a=0.25 cpu 3
+  n=69 cov1 record 25 sdp cell 4997/5000 20231/20000 103/20 231/40 0.9256 0.94316 a=0.25 cpu 3
+  n=69 cov1 record 27 sdp cell 39/40 617/625 103/20 231/40 0 0.93609 a=0.25001 cpu 3
+  n=69 cov1 record 23 sdp cell 499/500 5057/5000 351/50 191/25 0.90858 0.948 a=0.25 cpu 5
+  n=69 cov1 record 24 sdp cell 20231/20000 10237/10000 103/20 231/40 0.9256 0.966 a=0.24973 cpu 5
+  n=69 cov1 record 30 sdp cell 499/500 5057/5000 32/5 351/50 0.90858 0.948 a=0.25 cpu 3
+  n=69 cov1 record 26 sdp cell 39/40 4997/5000 231/40 32/5 0 0.93609 a=0.25 cpu 5
+  n=69 cov1 record 34 sdp cell 611/625 2553/2500 1957/500 103/20 0.983 2 a=0.5 cpu 2
+  n=69 cov1 record 28 sdp cell 4997/5000 20231/20000 231/40 32/5 0.9256 0.966 a=0.25 cpu 5
+  n=69 cov1 record 29 sdp cell 617/625 4997/5000 103/20 231/40 0 0.93609 a=0.25 cpu 5
+  n=69 cov1 record 33 sdp cell 499/500 1281/1250 32/5 191/25 0 0.90858 a=0.25 cpu 3
+  n=69 cov1 record 31 sdp cell 39/40 617/625 103/20 231/40 0.93609 0.966 a=0.21793 cpu 5
+  n=69 cov1 record 32 sdp cell 4983/5000 10239/10000 191/25 222/25 0 0.89275 a=0.25 cpu 5
+  n=69 cov1 record 36 sdp cell 617/625 4997/5000 103/20 231/40 0.93609 0.94832 a=0.25 cpu 5
+  n=69 cov1 record 35 sdp cell 4997/5000 20231/20000 103/20 231/40 0.94316 0.966 a=0.25 cpu 5
+  n=69 cov1 record 37 sdp cell 2423/2500 9829/10000 413/50 222/25 0 0.932 a=0.25 cpu 5
+  n=69 cov1 record 38 sdp cell 2423/2500 9829/10000 191/25 413/50 0 0.932 a=0.25 cpu 5
+  n=69 cov1 record 39 sdp cell 611/625 4997/5000 1133/250 103/20 0.95312 0.983 a=0.25 cpu 5
+  n=69 cov1 record 41 sdp cell 1977/2000 4997/5000 1133/250 103/20 0.9408 0.95312 a=0.25 cpu 3
+  n=69 cov1 record 40 sdp cell 617/625 4997/5000 103/20 231/40 0.94832 0.966 a=0.25 cpu 5
+  n=69 cov1 record 42 sdp cell 1977/2000 4997/5000 1957/500 1133/250 0 0.95312 a=0.25 cpu 5
+  n=69 cov1 record 44 sdp cell 10103/10000 2553/2500 1957/500 1133/250 0 0.94351 a=0.25 cpu 4
+  n=69 cov1 record 46 sdp cell 4997/5000 10103/10000 1133/250 103/20 0 0.93106 a=0.25 cpu 3
+  n=69 cov1 record 48 sdp cell 4997/5000 10103/10000 1957/500 1133/250 0 0.94351 a=0.25 cpu 4
+  n=69 cov1 record 43 sdp cell 611/625 1977/2000 1133/250 103/20 0 0.95312 a=0.25 cpu 6
+  n=69 cov1 record 45 sdp cell 1977/2000 4997/5000 1957/500 1133/250 0.95312 0.983 a=0.25 cpu 6
+  n=69 cov1 record 50 sdp cell 4997/5000 10103/10000 1133/250 103/20 0.93106 0.94351 a=0.25 cpu 4
+  n=69 cov1 record 47 sdp cell 611/625 1977/2000 1957/500 1133/250 0.95312 0.983 a=0.25 cpu 5
+  n=69 cov1 record 51 sdp cell 10103/10000 2553/2500 1133/250 103/20 0.92623 0.94351 a=0.25 cpu 3
+  n=69 cov1 record 52 sdp cell 10103/10000 2553/2500 1133/250 103/20 0.94351 0.983 a=0.25 cpu 3
+  n=69 cov1 record 49 sdp cell 10103/10000 2553/2500 1133/250 103/20 0 0.92623 a=0.25 cpu 5
+  n=69 cov1 record 53 sdp cell 1977/2000 4997/5000 1133/250 103/20 0 0.9408 a=0.25 cpu 3
+  n=69 cov1 record 55 sdp cell 10103/10000 2553/2500 1957/500 1133/250 0.94351 0.96087 a=0.25 cpu 3
+  n=69 cov1 record 54 sdp cell 611/625 1977/2000 1957/500 1133/250 0 0.95312 a=0.25 cpu 4
+  n=69 cov1 record 59 sdp cell 4997/5000 10103/10000 1133/250 103/20 0.94351 0.95643 a=0.25 cpu 3
+  n=69 cov1 record 56 sdp cell 10103/10000 2553/2500 1957/500 1133/250 0.96087 0.983 a=0.25 cpu 4
+  n=69 cov1 record 57 sdp cell 4997/5000 10103/10000 1957/500 1133/250 0.96079 0.983 a=0.25 cpu 4
+  n=69 cov1 record 58 sdp cell 4997/5000 10103/10000 1133/250 103/20 0.95643 0.983 a=0.25 cpu 5
+  n=69 cov1 record 60 sdp cell 4997/5000 10103/10000 1957/500 1133/250 0.94351 0.96079 a=0.25 cpu 5
+n=69 cov1 OK: 61 records {'sdp': 61} accepted, 446 cells cover the strip, smallest a 0.169, 239 CPU s
+  the four lines V <= alpha Delta + beta n are proved
+  n=69 cov2 record 3 sdp cell 9713/10000 1281/1250 32/5 191/25 0.948 2 a=0.5 cpu 1
+  n=69 cov2 record 1 sdp cell 1209/1250 10283/10000 222/25 253/25 0.915 2 a=0.5 cpu 1
+  n=69 cov2 record 0 sdp cell 2423/2500 10239/10000 191/25 222/25 0.932 2 a=0.5 cpu 1
+  n=69 cov2 record 2 sdp cell 9661/10000 10351/10000 253/25 11359/1000 0.899 2 a=0.5 cpu 1
+  n=69 cov2 record 4 sdp cell 9661/10000 9891/10000 253/25 11359/1000 0 0.899 a=0.25 cpu 2
+  n=69 cov2 record 8 sdp cell 39/40 10237/10000 103/20 32/5 0.966 2 a=0.5 cpu 1
+  n=69 cov2 record 5 sdp cell 9891/10000 10121/10000 253/25 11359/1000 0 0.899 a=0.25 cpu 2
+  n=69 cov2 record 6 sdp cell 10121/10000 10351/10000 253/25 11359/1000 0 0.899 a=0.25 cpu 2
+  n=69 cov2 record 7 sdp cell 4989/5000 10283/10000 222/25 253/25 0 0.915 a=0.25 cpu 2
+  n=69 cov2 record 9 sdp cell 1209/1250 393/400 222/25 253/25 0 0.915 a=0.25 cpu 1
+  n=69 cov2 record 10 sdp cell 393/400 4989/5000 222/25 253/25 0 0.915 a=0.25 cpu 1
+  n=69 cov2 record 11 sdp cell 9713/10000 499/500 32/5 191/25 0 0.91995 a=0.25 cpu 2
+  n=69 cov2 record 12 sdp cell 4997/5000 10237/10000 103/20 32/5 0 0.9256 a=0.25 cpu 1
+  n=69 cov2 record 14 sdp cell 9829/10000 4983/5000 191/25 222/25 0.90425 0.932 a=0.25 cpu 1
+  n=69 cov2 record 15 sdp cell 5057/5000 1281/1250 32/5 191/25 0.90858 0.948 a=0.169 cpu 1
+  n=69 cov2 record 16 sdp cell 9713/10000 499/500 351/50 191/25 0.91995 0.948 a=0.25 cpu 1
+  n=69 cov2 record 13 sdp cell 4041/4000 10239/10000 191/25 222/25 0.89275 0.932 a=0.25 cpu 2
+  n=69 cov2 record 17 sdp cell 9829/10000 4983/5000 191/25 222/25 0 0.90425 a=0.25 cpu 1
+  n=69 cov2 record 18 sdp cell 39/40 4997/5000 231/40 32/5 0.93609 0.966 a=0.24999 cpu 1
+  n=69 cov2 record 20 sdp cell 20231/20000 10237/10000 231/40 32/5 0.9256 0.966 a=0.25 cpu 1
+  n=69 cov2 record 21 sdp cell 19693/20000 499/500 32/5 351/50 0.91995 0.948 a=0.24999 cpu 1
+  n=69 cov2 record 19 sdp cell 4983/5000 4041/4000 191/25 222/25 0.89275 0.932 a=0.25 cpu 1
+  n=69 cov2 record 22 sdp cell 9713/10000 19693/20000 32/5 351/50 0.91995 0.948 a=0.25 cpu 1
+  n=69 cov2 record 24 sdp cell 20231/20000 10237/10000 103/20 231/40 0.9256 0.966 a=0.24973 cpu 1
+  n=69 cov2 record 25 sdp cell 4997/5000 20231/20000 103/20 231/40 0.9256 0.94316 a=0.25 cpu 1
+  n=69 cov2 record 23 sdp cell 499/500 5057/5000 351/50 191/25 0.90858 0.948 a=0.25 cpu 2
+  n=69 cov2 record 27 sdp cell 39/40 617/625 103/20 231/40 0 0.93609 a=0.25001 cpu 1
+  n=69 cov2 record 26 sdp cell 39/40 4997/5000 231/40 32/5 0 0.93609 a=0.25 cpu 1
+  n=69 cov2 record 30 sdp cell 499/500 5057/5000 32/5 351/50 0.90858 0.948 a=0.25 cpu 1
+  n=69 cov2 record 29 sdp cell 617/625 4997/5000 103/20 231/40 0 0.93609 a=0.25 cpu 2
+  n=69 cov2 record 28 sdp cell 4997/5000 20231/20000 231/40 32/5 0.9256 0.966 a=0.25 cpu 2
+  n=69 cov2 record 33 sdp cell 499/500 1281/1250 32/5 191/25 0 0.90858 a=0.25 cpu 1
+  n=69 cov2 record 34 sdp cell 611/625 2553/2500 1957/500 103/20 0.983 2 a=0.5 cpu 1
+  n=69 cov2 record 32 sdp cell 4983/5000 10239/10000 191/25 222/25 0 0.89275 a=0.25 cpu 2
+  n=69 cov2 record 31 sdp cell 39/40 617/625 103/20 231/40 0.93609 0.966 a=0.21793 cpu 2
+  n=69 cov2 record 36 sdp cell 617/625 4997/5000 103/20 231/40 0.93609 0.94832 a=0.25 cpu 2
+  n=69 cov2 record 35 sdp cell 4997/5000 20231/20000 103/20 231/40 0.94316 0.966 a=0.25 cpu 2
+  n=69 cov2 record 40 sdp cell 617/625 4997/5000 103/20 231/40 0.94832 0.966 a=0.25 cpu 1
+  n=69 cov2 record 38 sdp cell 2423/2500 9829/10000 191/25 413/50 0 0.932 a=0.25 cpu 2
+  n=69 cov2 record 39 sdp cell 611/625 4997/5000 1133/250 103/20 0.95312 0.983 a=0.25 cpu 2
+  n=69 cov2 record 37 sdp cell 2423/2500 9829/10000 413/50 222/25 0 0.932 a=0.25 cpu 2
+  n=69 cov2 record 42 sdp cell 1977/2000 4997/5000 1957/500 1133/250 0 0.95312 a=0.25 cpu 1
+  n=69 cov2 record 41 sdp cell 1977/2000 4997/5000 1133/250 103/20 0.9408 0.95312 a=0.25 cpu 2
+  n=69 cov2 record 45 sdp cell 1977/2000 4997/5000 1957/500 1133/250 0.95312 0.983 a=0.25 cpu 1
+  n=69 cov2 record 43 sdp cell 611/625 1977/2000 1133/250 103/20 0 0.95312 a=0.25 cpu 2
+  n=69 cov2 record 44 sdp cell 10103/10000 2553/2500 1957/500 1133/250 0 0.94351 a=0.25 cpu 2
+  n=69 cov2 record 46 sdp cell 4997/5000 10103/10000 1133/250 103/20 0 0.93106 a=0.25 cpu 1
+  n=69 cov2 record 47 sdp cell 611/625 1977/2000 1957/500 1133/250 0.95312 0.983 a=0.25 cpu 2
+  n=69 cov2 record 50 sdp cell 4997/5000 10103/10000 1133/250 103/20 0.93106 0.94351 a=0.25 cpu 1
+  n=69 cov2 record 49 sdp cell 10103/10000 2553/2500 1133/250 103/20 0 0.92623 a=0.25 cpu 2
+  n=69 cov2 record 48 sdp cell 4997/5000 10103/10000 1957/500 1133/250 0 0.94351 a=0.25 cpu 2
+  n=69 cov2 record 52 sdp cell 10103/10000 2553/2500 1133/250 103/20 0.94351 0.983 a=0.25 cpu 1
+  n=69 cov2 record 51 sdp cell 10103/10000 2553/2500 1133/250 103/20 0.92623 0.94351 a=0.25 cpu 1
+  n=69 cov2 record 53 sdp cell 1977/2000 4997/5000 1133/250 103/20 0 0.9408 a=0.25 cpu 1
+  n=69 cov2 record 55 sdp cell 10103/10000 2553/2500 1957/500 1133/250 0.94351 0.96087 a=0.25 cpu 1
+  n=69 cov2 record 54 sdp cell 611/625 1977/2000 1957/500 1133/250 0 0.95312 a=0.25 cpu 2
+  n=69 cov2 record 58 sdp cell 4997/5000 10103/10000 1133/250 103/20 0.95643 0.983 a=0.25 cpu 1
+  n=69 cov2 record 56 sdp cell 10103/10000 2553/2500 1957/500 1133/250 0.96087 0.983 a=0.25 cpu 1
+  n=69 cov2 record 57 sdp cell 4997/5000 10103/10000 1957/500 1133/250 0.96079 0.983 a=0.25 cpu 1
+  n=69 cov2 record 59 sdp cell 4997/5000 10103/10000 1133/250 103/20 0.94351 0.95643 a=0.25 cpu 1
+  n=69 cov2 record 60 sdp cell 4997/5000 10103/10000 1957/500 1133/250 0.94351 0.96079 a=0.25 cpu 2
+n=69 cov2 OK: 61 records {'sdp': 61} accepted, 446 cells cover the strip, smallest a 0.169, 87 CPU s
+THEOREM n=69: COMPLETE
+THEOREM n=69: COMPLETE

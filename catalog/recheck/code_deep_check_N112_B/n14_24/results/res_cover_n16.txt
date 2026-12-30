@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+Wed Dec 30 04:10:20 UTC 2026
+axial test: b>=[0.68720988 +/- 1.91e-9] (needed 0.687000), 5051 intervals
+balanced position, 1<=c<=1.080000: 15 usable certificates: ALL COVERED
+covariance position, c>=1.080000: 89 usable certificates, 487 pieces covered by certificates, 202 empty pieces: ALL COVERED
+RESULT n=16: PROVED

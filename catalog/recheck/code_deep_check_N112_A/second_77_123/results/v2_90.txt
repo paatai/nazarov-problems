@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+n=90: 14+0 windows, no gap, last end 15.206 >= a_n=15.20540
+  intervals [0,0.02] closed(A) p/a<=0.56376 score 0.835777 slices 0.000000 ok 17s
+  intervals [0.02,0.2] closed(A) p/a<=0.61618 score 0.913474 slices 0.000000 ok 18s
+  intervals [0.2,0.8] closed(A) p/a<=0.63446 score 0.940380 slices 0.000000 ok 1s
+  intervals [0.8,2] closed(A) p/a<=0.34791 score 0.515532 slices 0.000000 ok 4s
+  intervals [2,3.5] closed(A) p/a<=0.37602 score 0.556721 slices 0.000000 ok 2s
+  intervals [3.5,5] closed(A) p/a<=0.44173 score 0.653122 slices 0.979926 ok 1s
+  intervals [5,6.5] closed(A) p/a<=0.53514 score 0.767615 slices 0.994588 ok 2s
+  intervals [6.5,8] closed(A) p/a<=0.62003 score 0.874545 slices 0.916513 ok 2s
+  intervals [8,9.5] closed(A) p/a<=0.64376 score 0.887127 slices 0.983579 ok 2s
+  intervals [9.5,10.25] closed(A) p/a<=0.73023 score 0.978791 slices 0.000000 ok 1s
+  intervals [10.25,11] closed(A) p/a<=0.72404 score 0.963207 slices 0.000000 ok 1s
+  intervals [11,12.5] closed(A) p/a<=0.76149 score 0.999822 slices 0.000000 ok 1s
+  intervals [12.5,14] closed(A) p/a<=0.75150 score 0.970478 slices 0.000000 ok 1s
+  intervals [14,15.206] closed(A) p/a<=0.74126 score 0.943533 slices 0.000000 ok 1s
+n=90 second program: ALL WINDOWS VERIFIED

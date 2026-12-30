@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+5a13a89017bbb554e93e33b68f133c74  certs_65.tgz
+98b3988088be266149ac3a1043af3ce6  certs_66.tgz
+e2461d8fdebc00e436f8e53412814edf  certs_67.tgz
+cbdc2306e3ea365319e116b54e5a3c57  certs_68.tgz
+1a2ede5ff49de2c33bfffc80f4516dba  certs_69.tgz
+b8173699537d5ad4fb1fdcc6a24f710c  certs_70.tgz
+94dbb705dd730f9482c8f45e328ac71d  certs_71.tgz
+4155515959d9780b3eeecbaa16d6a1b8  certs_72.tgz
+23fcbc0f2e8e56637fdea664e6cb71a1  certs_73.tgz
+64f6050de4f8d77e45ff643dc749ed4d  certs_74.tgz
+9e74e31f021d7cc2cb85d227aa616e69  certs_75.tgz
+31f299e05c1930742be7ada93dd9c7af  certs_76.tgz

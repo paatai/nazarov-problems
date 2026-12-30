@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+leaves {'plain': 49, 'ball': 1, 'axial': 134, 'empty': 10}
+cells: covered by a certificate 2023, empty 423, holes 0
+certificates used: 184 of 184
+COVER COMPLETE

@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+n=65: 73 records, Lemma 4 True, strip covered; 73 of 73 records are necessary
+n=66: 71 records, Lemma 4 True, strip covered; 71 of 71 records are necessary
+n=67: 62 records, Lemma 4 True, strip covered; 62 of 62 records are necessary
+n=68: 62 records, Lemma 4 True, strip covered; 62 of 62 records are necessary
+n=69: 61 records, Lemma 4 True, strip covered; 61 of 61 records are necessary
+n=70: 56 records, Lemma 4 True, strip covered; 56 of 56 records are necessary
+n=71: 53 records, Lemma 4 True, strip covered; 53 of 53 records are necessary
+n=72: 19 records, Lemma 4 True, strip covered; 19 of 19 records are necessary
+n=73: 20 records, Lemma 4 True, strip covered; 20 of 20 records are necessary
+n=74: 20 records, Lemma 4 True, strip covered; 20 of 20 records are necessary
+n=75: 19 records, Lemma 4 True, strip covered; 19 of 19 records are necessary
+n=76: 3 records, Lemma 4 True, strip covered; 3 of 3 records are necessary

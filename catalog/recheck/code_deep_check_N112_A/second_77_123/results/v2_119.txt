@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+n=119: 5+0 windows, no gap, last end 20.561 >= a_n=20.55965
+  intervals [0,0.5] closed(A) p/a<=0.57871 score 0.857937 slices 0.000000 ok 13s
+  intervals [0.5,3] closed(A) p/a<=0.55481 score 0.822201 slices 0.000000 ok 10s
+  intervals [3,8] closed(A) p/a<=0.56834 score 0.840692 slices 0.000000 ok 1s
+  intervals [8,13] closed(A) p/a<=0.55607 score 0.789648 slices 0.000000 ok 1s
+  intervals [13,20.561] closed(A) p/a<=0.52842 score 0.727523 slices 0.000000 ok 1s
+n=119 second program: ALL WINDOWS VERIFIED

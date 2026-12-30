@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+cov_n20.txt: 21 certificates; largest Psi/weight at 252000 random admissible points: -4.672e-03  (must be < 0)
+   smooth bump          rho in [1.000,1.047] A=1.0000 s=1.0000 tests 42 smallest E Psi/E|Psi| = 7.025e-02  (must be >= 0)
+   double cone          rho in [0.981,2.630] A=1.0031 s=1.0037 tests 0 smallest E Psi/E|Psi| = -  (must be >= 0)
+   cylinder             rho in [0.373,1.047] A=1.0074 s=1.0081 tests 0 smallest E Psi/E|Psi| = -  (must be >= 0)
+   l4 revolution        rho in [0.571,1.015] A=1.0015 s=1.0016 tests 0 smallest E Psi/E|Psi| = -  (must be >= 0)
+   l1.5 revolution      rho in [0.992,1.445] A=1.0004 s=1.0005 tests 40 smallest E Psi/E|Psi| = 1.906e-03  (must be >= 0)
+   ball with caps cut   rho in [0.608,1.003] A=1.0001 s=1.0001 tests 0 smallest E Psi/E|Psi| = -  (must be >= 0)
+   P4 type              rho in [0.999,1.167] A=1.0000 s=1.0000 tests 42 smallest E Psi/E|Psi| = 1.488e-03  (must be >= 0)

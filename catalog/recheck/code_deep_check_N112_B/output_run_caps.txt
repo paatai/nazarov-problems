@@ -1,0 +1,154 @@
+Curated by Paata Ivanisvili
+# run_caps.py, final program (29 December 2026, after 21:05 PT); every dimension complete, 0<=a<=a_n, 0<=H_f/a<=1
+n=114 proved=True cells=11 (scalar 5, joint 6) worst=0.967438 time=572s 
+n=113 proved=True cells=11 (scalar 5, joint 6) worst=0.980166 time=668s 
+n=112 proved=True cells=11 (scalar 5, joint 6) worst=0.993146 time=672s 
+n=111 proved=True cells=11 (scalar 5, joint 6) worst=0.990469 time=238s 
+n=110 proved=True cells=11 (scalar 5, joint 6) worst=0.998090 time=383s 
+n=109 proved=True cells=11 (scalar 5, joint 6) worst=0.998573 time=978s 
+n=108 proved=True cells=14 (scalar 5, joint 9) worst=0.991067 time=1161s 
+n=107 proved=True cells=14 (scalar 5, joint 9) worst=0.987637 time=973s 
+n=106 proved=True cells=14 (scalar 5, joint 9) worst=0.997581 time=1021s 
+n=105 proved=True cells=14 (scalar 5, joint 9) worst=0.992454 time=1110s 
+
+cells for n=114
+a in [0.000,1.500] h in [0.00,1.00] True 0.36001 scalar 1 t=59s
+a in [1.500,2.500] h in [0.00,1.00] True 0.81869 scalar 1 t=75s
+a in [2.500,3.250] h in [0.00,1.00] True 0.81445 scalar 1 t=100s
+a in [3.250,4.250] h in [0.00,1.00] True 0.88709 scalar 1 t=201s
+a in [4.250,5.250] h in [0.00,1.00] True 0.84397 scalar 2 t=332s
+a in [5.250,6.500] h in [0.00,1.00] True 0.85669 joint 0 eps 27 t=379s
+a in [6.500,8.000] h in [0.00,1.00] True 0.92500 joint 0 eps 27 t=412s
+a in [8.000,10.000] h in [0.00,1.00] True 0.96744 joint 0 eps 33 t=439s
+a in [10.000,12.500] h in [0.00,1.00] True 0.92356 joint 0 eps 33 t=483s
+a in [12.500,15.000] h in [0.00,1.00] True 0.87609 joint 0 eps 33 t=532s
+a in [15.000,19.634] h in [0.00,1.00] True 0.92610 joint 0 eps 33 t=572s
+
+cells for n=113
+a in [0.000,1.500] h in [0.00,1.00] True 0.38301 scalar 1 t=162s
+a in [1.500,2.500] h in [0.00,1.00] True 0.82984 scalar 1 t=227s
+a in [2.500,3.250] h in [0.00,1.00] True 0.82697 scalar 1 t=281s
+a in [3.250,4.250] h in [0.00,1.00] True 0.91391 scalar 1 t=368s
+a in [4.250,5.250] h in [0.00,1.00] True 0.86116 scalar 2 t=444s
+a in [5.250,6.500] h in [0.00,1.00] True 0.87427 joint 0 eps 27 t=518s
+a in [6.500,8.000] h in [0.00,1.00] True 0.95354 joint 0 eps 27 t=557s
+a in [8.000,10.000] h in [0.00,1.00] True 0.98017 joint 0 eps 33 t=595s
+a in [10.000,12.500] h in [0.00,1.00] True 0.93715 joint 0 eps 33 t=609s
+a in [12.500,15.000] h in [0.00,1.00] True 0.89055 joint 0 eps 33 t=662s
+a in [15.000,19.449] h in [0.00,1.00] True 0.93606 joint 0 eps 33 t=668s
+
+cells for n=112
+a in [0.000,1.500] h in [0.00,1.00] True 0.41505 scalar 1 t=102s
+a in [1.500,2.500] h in [0.00,1.00] True 0.84125 scalar 1 t=145s
+a in [2.500,3.250] h in [0.00,1.00] True 0.84029 scalar 1 t=198s
+a in [3.250,4.250] h in [0.00,1.00] True 0.94489 scalar 1 t=310s
+a in [4.250,5.250] h in [0.00,1.00] True 0.87911 scalar 2 t=468s
+a in [5.250,6.500] h in [0.00,1.00] True 0.89173 joint 0 eps 27 t=509s
+a in [6.500,8.000] h in [0.00,1.00] True 0.97377 joint 0 eps 27 t=543s
+a in [8.000,10.000] h in [0.00,1.00] True 0.99315 joint 0 eps 33 t=599s
+a in [10.000,12.500] h in [0.00,1.00] True 0.95118 joint 0 eps 33 t=619s
+a in [12.500,15.000] h in [0.00,1.00] True 0.90513 joint 0 eps 33 t=651s
+a in [15.000,19.264] h in [0.00,1.00] True 0.94615 joint 0 eps 33 t=672s
+
+cells for n=111
+a in [0.000,1.500] h in [0.00,1.00] True 0.44162 scalar 1 t=43s
+a in [1.500,2.500] h in [0.00,1.00] True 0.85363 scalar 1 t=48s
+a in [2.500,3.250] h in [0.00,1.00] True 0.85506 scalar 1 t=53s
+a in [3.250,4.250] h in [0.00,1.00] True 0.98237 scalar 1 t=82s
+a in [4.250,5.250] h in [0.00,1.00] True 0.89945 scalar 2 t=124s
+a in [5.250,6.500] h in [0.00,1.00] True 0.90947 joint 0 eps 27 t=145s
+a in [6.500,8.000] h in [0.00,1.00] True 0.99047 joint 0 eps 27 t=180s
+a in [8.000,10.000] h in [0.00,1.00] True 0.98232 joint 0 eps 27 t=196s
+a in [10.000,12.500] h in [0.00,1.00] True 0.96675 joint 0 eps 33 t=212s
+a in [12.500,15.000] h in [0.00,1.00] True 0.92108 joint 0 eps 33 t=227s
+a in [15.000,19.079] h in [0.00,1.00] True 0.95729 joint 0 eps 33 t=238s
+
+cells for n=110
+a in [0.000,1.500] h in [0.00,1.00] True 0.47581 scalar 1 t=63s
+a in [1.500,2.500] h in [0.00,1.00] True 0.86580 scalar 1 t=72s
+a in [2.500,3.250] h in [0.00,1.00] True 0.86930 scalar 1 t=103s
+a in [3.250,4.250] h in [0.00,1.00] True 0.85754 scalar 2 t=181s
+a in [4.250,5.250] h in [0.00,1.00] True 0.92152 scalar 2 t=251s
+a in [5.250,6.500] h in [0.00,1.00] True 0.92647 joint 0 eps 27 t=290s
+a in [6.500,8.000] h in [0.00,1.00] True 0.98925 joint 0 eps 22 t=325s
+a in [8.000,10.000] h in [0.00,1.00] True 0.99809 joint 0 eps 27 t=349s
+a in [10.000,12.500] h in [0.00,1.00] True 0.98227 joint 0 eps 33 t=373s
+a in [12.500,15.000] h in [0.00,1.00] True 0.93692 joint 0 eps 33 t=378s
+a in [15.000,18.894] h in [0.00,1.00] True 0.96792 joint 0 eps 33 t=383s
+
+cells for n=109
+a in [0.000,1.500] h in [0.00,1.00] True 0.51209 scalar 1 t=42s
+a in [1.500,2.500] h in [0.00,1.00] True 0.87822 scalar 1 t=55s
+a in [2.500,3.250] h in [0.00,1.00] True 0.88459 scalar 1 t=86s
+a in [3.250,4.250] h in [0.00,1.00] True 0.87256 scalar 2 t=161s
+a in [4.250,5.250] h in [0.00,1.00] True 0.94672 scalar 2 t=267s
+a in [5.250,6.500] h in [0.00,1.00] True 0.94469 joint 0 eps 27 t=297s
+a in [6.500,8.000] h in [0.00,1.00] True 0.77990 joint 1 eps 22 t=508s
+a in [8.000,10.000] h in [0.00,1.00] True 0.87827 joint 1 eps 27 t=800s
+a in [10.000,12.500] h in [0.00,1.00] True 0.99857 joint 0 eps 33 t=885s
+a in [12.500,15.000] h in [0.00,1.00] True 0.95346 joint 0 eps 33 t=942s
+a in [15.000,18.709] h in [0.00,1.00] True 0.97893 joint 0 eps 33 t=978s
+
+cells for n=108
+a in [0.000,1.500] h in [0.00,1.00] True 0.55552 scalar 1 t=121s
+a in [1.500,2.500] h in [0.00,1.00] True 0.89157 scalar 1 t=148s
+a in [2.500,3.250] h in [0.00,1.00] True 0.90132 scalar 1 t=171s
+a in [3.250,4.250] h in [0.00,1.00] True 0.88937 scalar 2 t=330s
+a in [4.250,5.250] h in [0.00,1.00] True 0.97533 scalar 2 t=451s
+a in [5.250,6.500] h in [0.00,1.00] True 0.96403 joint 0 eps 27 t=553s
+a in [6.500,8.000] h in [0.00,1.00] True 0.80122 joint 1 eps 22 t=770s
+a in [8.000,9.250] h in [0.00,1.00] True 0.99107 joint 0 eps 27 t=868s
+a in [9.250,10.500] h in [0.00,1.00] True 0.97234 joint 0 eps 33 t=885s
+a in [10.500,11.750] h in [0.00,1.00] True 0.94320 joint 0 eps 33 t=967s
+a in [11.750,13.000] h in [0.00,1.00] True 0.92283 joint 0 eps 33 t=1027s
+a in [13.000,14.500] h in [0.00,1.00] True 0.91755 joint 0 eps 33 t=1067s
+a in [14.500,16.000] h in [0.00,1.00] True 0.90372 joint 0 eps 33 t=1108s
+a in [16.000,18.525] h in [0.00,1.00] True 0.93948 joint 0 eps 33 t=1161s
+
+cells for n=107
+a in [0.000,1.500] h in [0.00,1.00] True 0.59058 scalar 1 t=163s
+a in [1.500,2.500] h in [0.00,1.00] True 0.90526 scalar 1 t=175s
+a in [2.500,3.250] h in [0.00,1.00] True 0.91860 scalar 1 t=183s
+a in [3.250,4.250] h in [0.00,1.00] True 0.90516 scalar 2 t=294s
+a in [4.250,5.250] h in [0.00,1.00] True 0.92098 scalar 3 t=477s
+a in [5.250,6.500] h in [0.00,1.00] True 0.98399 joint 0 eps 27 t=536s
+a in [6.500,8.000] h in [0.00,1.00] True 0.82343 joint 1 eps 22 t=720s
+a in [8.000,9.250] h in [0.00,1.00] True 0.80993 joint 1 eps 27 t=835s
+a in [9.250,10.500] h in [0.00,1.00] True 0.98764 joint 0 eps 33 t=861s
+a in [10.500,11.750] h in [0.00,1.00] True 0.95916 joint 0 eps 33 t=872s
+a in [11.750,13.000] h in [0.00,1.00] True 0.93856 joint 0 eps 33 t=890s
+a in [13.000,14.500] h in [0.00,1.00] True 0.93459 joint 0 eps 33 t=899s
+a in [14.500,16.000] h in [0.00,1.00] True 0.92215 joint 0 eps 33 t=942s
+a in [16.000,18.340] h in [0.00,1.00] True 0.95086 joint 0 eps 33 t=973s
+
+cells for n=106
+a in [0.000,1.500] h in [0.00,1.00] True 0.68681 scalar 1 t=48s
+a in [1.500,2.500] h in [0.00,1.00] True 0.92599 scalar 1 t=99s
+a in [2.500,3.250] h in [0.00,1.00] True 0.94925 scalar 1 t=177s
+a in [3.250,4.250] h in [0.00,1.00] True 0.92697 scalar 2 t=267s
+a in [4.250,5.250] h in [0.00,1.00] True 0.95980 scalar 3 t=432s
+a in [5.250,6.500] h in [0.00,1.00] True 0.99091 joint 0 eps 22 t=548s
+a in [6.500,8.000] h in [0.00,1.00] True 0.85744 joint 1 eps 22 t=689s
+a in [8.000,9.250] h in [0.00,1.00] True 0.84262 joint 1 eps 27 t=830s
+a in [9.250,10.500] h in [0.00,1.00] True 0.99758 joint 0 eps 27 t=882s
+a in [10.500,11.750] h in [0.00,1.00] True 0.98501 joint 0 eps 33 t=929s
+a in [11.750,13.000] h in [0.00,1.00] True 0.96373 joint 0 eps 33 t=984s
+a in [13.000,14.500] h in [0.00,1.00] True 0.96096 joint 0 eps 33 t=1011s
+a in [14.500,16.000] h in [0.00,1.00] True 0.94978 joint 0 eps 33 t=1014s
+a in [16.000,18.155] h in [0.00,1.00] True 0.97128 joint 0 eps 33 t=1021s
+
+cells for n=105
+a in [0.000,1.500] h in [0.00,1.00] True 0.75429 scalar 1 t=55s
+a in [1.500,2.500] h in [0.00,1.00] True 0.94111 scalar 1 t=63s
+a in [2.500,3.250] h in [0.00,1.00] True 0.97362 scalar 1 t=79s
+a in [3.250,4.250] h in [0.00,1.00] True 0.94403 scalar 2 t=104s
+a in [4.250,5.250] h in [0.00,1.00] True 0.94963 scalar 4 t=380s
+a in [5.250,6.500] h in [0.00,1.00] True 0.78667 joint 1 eps 22 t=587s
+a in [6.500,8.000] h in [0.00,1.00] True 0.88251 joint 1 eps 22 t=705s
+a in [8.000,9.250] h in [0.00,1.00] True 0.86626 joint 1 eps 27 t=819s
+a in [9.250,10.500] h in [0.00,1.00] True 0.87399 joint 1 eps 27 t=959s
+a in [10.500,11.750] h in [0.00,1.00] True 0.99245 joint 0 eps 27 t=1003s
+a in [11.750,13.000] h in [0.00,1.00] True 0.98120 joint 0 eps 33 t=1039s
+a in [13.000,14.500] h in [0.00,1.00] True 0.98002 joint 0 eps 33 t=1069s
+a in [14.500,16.000] h in [0.00,1.00] True 0.96954 joint 0 eps 33 t=1087s
+a in [16.000,17.970] h in [0.00,1.00] True 0.98372 joint 0 eps 33 t=1110s

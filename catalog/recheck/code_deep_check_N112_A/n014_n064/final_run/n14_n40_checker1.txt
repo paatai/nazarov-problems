@@ -1,0 +1,87 @@
+Curated by Paata Ivanisvili
+n = 14 to 40, checker 1, start 2026-12-30 03:47:02 PT
+archive md5: e2af95e1c5acbe604b35ac3cdf394b76  n112_A.tgz
+programs md5: OK (checkers_final)
+n 14 leaves 147 root ok True cover True 15
+n 14 {'empty': 72, 'sdp': 74, 'ball': 1} radial pieces 1056 min a 0.0035 ball boxes: V0<=0.000207, local ratio 0.621 cpu 8 s, 8 processes, 30 ranges, elapsed 1 s
+THEOREM n=14: OK
+n 15 leaves 116 root ok True cover True 20
+n 15 {'empty': 46, 'sdp': 69, 'ball': 1} radial pieces 998 min a 0.000265 ball boxes: V0<=0.000212, local ratio 0.642 cpu 8 s, 8 processes, 29 ranges, elapsed 1 s
+THEOREM n=15: OK
+n 16 leaves 174 root ok True cover True 17
+n 16 {'empty': 74, 'sdp': 99, 'ball': 1} radial pieces 1406 min a 0.00013 ball boxes: V0<=0.000589, local ratio 0.999 cpu 8 s, 8 processes, 29 ranges, elapsed 1 s
+THEOREM n=16: OK
+n 17 leaves 178 root ok True cover True 32
+n 17 {'empty': 63, 'sdp': 114, 'ball': 1} radial pieces 1646 min a 0.000155 ball boxes: V0<=0.000403, local ratio 0.908 cpu 8 s, 8 processes, 30 ranges, elapsed 2 s
+THEOREM n=17: OK
+n 18 leaves 263 root ok True cover True 29
+n 18 {'empty': 64, 'sdp': 198, 'ball': 1} radial pieces 566 min a 0.000154 ball boxes: V0<=0.00057, local ratio 0.744 cpu 3 s, 8 processes, 30 ranges, elapsed 1 s
+THEOREM n=18: OK
+n 19 leaves 379 root ok True cover True 51
+n 19 {'empty': 272, 'sdp': 106, 'ball': 1} radial pieces 1656 min a 0.000104 ball boxes: V0<=0.000798, local ratio 0.936 cpu 8 s, 8 processes, 32 ranges, elapsed 2 s
+THEOREM n=19: OK
+n 20 leaves 303 root ok True cover True 31
+n 20 {'empty': 250, 'sdp': 52, 'ball': 1} radial pieces 976 min a 0.000256 ball boxes: V0<=0.00112, local ratio 0.938 cpu 6 s, 8 processes, 31 ranges, elapsed 1 s
+THEOREM n=20: OK
+n 21 leaves 315 root ok True cover True 29
+n 21 {'empty': 254, 'sdp': 60, 'ball': 1} radial pieces 1145 min a 0.000837 ball boxes: V0<=0.000209, local ratio 0.937 cpu 7 s, 8 processes, 32 ranges, elapsed 1 s
+THEOREM n=21: OK
+n 22 leaves 353 root ok True cover True 34
+n 22 {'empty': 261, 'sdp': 91, 'ball': 1} radial pieces 1659 min a 0.000279 ball boxes: V0<=0.000294, local ratio 0.651 cpu 8 s, 8 processes, 30 ranges, elapsed 2 s
+THEOREM n=22: OK
+n 23 leaves 601 root ok True cover True 81
+n 23 {'empty': 270, 'sdp': 330, 'ball': 1} radial pieces 5499 min a 0.000262 ball boxes: V0<=0.000412, local ratio 0.818 cpu 29 s, 8 processes, 32 ranges, elapsed 4 s
+THEOREM n=23: OK
+n 24 leaves 295 root ok True cover True 31
+n 24 {'empty': 197, 'sdp': 97, 'ball': 1} radial pieces 2445 min a 0.00439 ball boxes: V0<=0.000577, local ratio 0.671 cpu 16 s, 8 processes, 30 ranges, elapsed 2 s
+THEOREM n=24: OK
+n 25 leaves 256 root ok True cover True 29
+n 25 {'empty': 135, 'sdp': 120, 'ball': 1} radial pieces 2920 min a 0.00037 ball boxes: V0<=0.000826, local ratio 0.905 cpu 19 s, 8 processes, 32 ranges, elapsed 3 s
+THEOREM n=25: OK
+n 26 leaves 263 root ok True cover True 35
+n 26 {'empty': 151, 'sdp': 111, 'ball': 1} radial pieces 2636 min a 0.00034 ball boxes: V0<=0.00016, local ratio 0.678 cpu 21 s, 8 processes, 30 ranges, elapsed 3 s
+THEOREM n=26: OK
+n 27 leaves 258 root ok True cover True 19
+n 27 {'empty': 145, 'sdp': 112, 'ball': 1} radial pieces 3215 min a 0.025 ball boxes: V0<=0.000139, local ratio 0.198 cpu 21 s, 8 processes, 29 ranges, elapsed 3 s
+THEOREM n=27: OK
+n 28 leaves 273 root ok True cover True 19
+n 28 {'empty': 155, 'sdp': 117, 'ball': 1} radial pieces 3671 min a 0.025 ball boxes: V0<=0.000139, local ratio 0.198 cpu 20 s, 8 processes, 31 ranges, elapsed 3 s
+THEOREM n=28: OK
+n 29 leaves 295 root ok True cover True 26
+n 29 {'empty': 155, 'sdp': 139, 'ball': 1} radial pieces 4949 min a 0.025 ball boxes: V0<=0.000139, local ratio 0.197 cpu 26 s, 8 processes, 30 ranges, elapsed 3 s
+THEOREM n=29: OK
+n 30 leaves 346 root ok True cover True 30
+n 30 {'empty': 160, 'sdp': 185, 'ball': 1} radial pieces 8127 min a 0.025 ball boxes: V0<=0.000139, local ratio 0.197 cpu 30 s, 8 processes, 32 ranges, elapsed 4 s
+THEOREM n=30: OK
+n 31 leaves 491 root ok True cover True 34
+n 31 {'empty': 183, 'sdp': 307, 'ball': 1} radial pieces 13995 min a 0.025 ball boxes: V0<=0.000139, local ratio 0.198 cpu 46 s, 8 processes, 31 ranges, elapsed 7 s
+THEOREM n=31: OK
+n 32 leaves 578 root ok True cover True 36
+n 32 {'empty': 196, 'sdp': 381, 'ball': 1} radial pieces 18025 min a 0.0144 ball boxes: V0<=0.000139, local ratio 0.199 cpu 68 s, 8 processes, 31 ranges, elapsed 10 s
+THEOREM n=32: OK
+n 33 leaves 534 root ok True cover True 44
+n 33 {'empty': 202, 'sdp': 331, 'ball': 1} radial pieces 17643 min a 0.0151 ball boxes: V0<=0.000139, local ratio 0.200 cpu 77 s, 8 processes, 32 ranges, elapsed 12 s
+THEOREM n=33: OK
+n 34 leaves 585 root ok True cover True 49
+n 34 {'empty': 211, 'sdp': 373, 'ball': 1} radial pieces 21089 min a 0.0225 ball boxes: V0<=0.000139, local ratio 0.202 cpu 99 s, 8 processes, 31 ranges, elapsed 16 s
+THEOREM n=34: OK
+n 35 leaves 749 root ok True cover True 69
+n 35 {'empty': 214, 'sdp': 534, 'ball': 1} radial pieces 28299 min a 0.0061 ball boxes: V0<=0.000139, local ratio 0.203 cpu 156 s, 8 processes, 32 ranges, elapsed 22 s
+THEOREM n=35: OK
+n 36 leaves 294 root ok True cover True 29
+n 36 {'empty': 31, 'sdp': 262, 'ball': 1} radial pieces 15127 min a 0.0181 ball boxes: V0<=0.000139, local ratio 0.206 cpu 99 s, 8 processes, 30 ranges, elapsed 14 s
+THEOREM n=36: OK
+n 37 leaves 312 root ok True cover True 35
+n 37 {'empty': 19, 'sdp': 292, 'ball': 1} radial pieces 10817 min a 0.0135 ball boxes: V0<=0.000139, local ratio 0.225 cpu 99 s, 8 processes, 32 ranges, elapsed 12 s
+THEOREM n=37: OK
+n 38 leaves 408 root ok True cover True 32
+n 38 {'empty': 21, 'sdp': 386, 'ball': 1} radial pieces 21169 min a 0.00531 ball boxes: V0<=0.000139, local ratio 0.229 cpu 175 s, 8 processes, 32 ranges, elapsed 25 s
+THEOREM n=38: OK
+n 39 leaves 329 root ok True cover True 31
+n 39 {'empty': 23, 'sdp': 305, 'ball': 1} radial pieces 15831 min a 0.025 ball boxes: V0<=0.000139, local ratio 0.233 cpu 147 s, 8 processes, 30 ranges, elapsed 20 s
+THEOREM n=39: OK
+n 40 leaves 317 root ok True cover True 38
+n 40 {'empty': 23, 'sdp': 293, 'ball': 1} radial pieces 15514 min a 0.0177 ball boxes: V0<=0.000139, local ratio 0.237 cpu 157 s, 8 processes, 32 ranges, elapsed 22 s
+THEOREM n=40: OK
+exit code 0
+end 03:50:19 PT

@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+# run_joint.py, n=115..135 (cells proved by the scalar chain / by the joint comparison; worst score, must be <1)
+n=135 proved=True cells={'scalar': 24, 'joint': 16} worst=0.9997789779992765 time=69s
+n=134 proved=True cells={'scalar': 21, 'joint': 19} worst=0.995163429962432 time=90s
+n=133 proved=True cells={'scalar': 16, 'joint': 24} worst=0.9936953162459098 time=155s
+n=132 proved=True cells={'scalar': 15, 'joint': 25} worst=0.9911826249641884 time=130s
+n=131 proved=True cells={'scalar': 13, 'joint': 27} worst=0.9914622952757677 time=114s
+n=130 proved=True cells={'scalar': 12, 'joint': 28} worst=0.9597947669008872 time=125s
+n=129 proved=True cells={'scalar': 12, 'joint': 28} worst=0.974462629475286 time=96s
+n=128 proved=True cells={'scalar': 12, 'joint': 28} worst=0.9897390687237031 time=83s
+n=127 proved=True cells={'scalar': 11, 'joint': 29} worst=0.9561748948420645 time=53s
+n=126 proved=True cells={'scalar': 11, 'joint': 29} worst=0.9660236825086104 time=82s
+n=125 proved=True cells={'scalar': 11, 'joint': 29} worst=0.9819936396861859 time=79s
+n=124 proved=True cells={'scalar': 11, 'joint': 29} worst=0.9984768596987744 time=81s
+n=123 proved=True cells={'scalar': 9, 'joint': 31} worst=0.9958720159988262 time=95s
+n=122 proved=True cells={'scalar': 8, 'joint': 32} worst=0.9970277565437713 time=111s
+n=121 proved=True cells={'scalar': 7, 'joint': 34} worst=0.9969562303368884 time=169s
+n=120 proved=True cells={'scalar': 6, 'joint': 38} worst=0.9993046501340781 time=217s
+n=119 proved=True cells={'scalar': 6, 'joint': 40} worst=0.9995639094361354 time=204s
+n=118 proved=True cells={'scalar': 6, 'joint': 48} worst=0.999406772173298 time=192s
+n=117 proved=True cells={'scalar': 6, 'joint': 54} worst=0.9999055352238793 time=375s
+n=116 proved=True cells={'scalar': 5, 'joint': 78} worst=0.9999256856643529 time=574s
+n=115 proved=True cells={'scalar': 5, 'joint': 106} worst=0.9998767377714719 time=750s
+
+# close_115_117.py: four narrow cells repeated with the cutoff A<1.16 in D_W (see METHOD_large_n.md)
+n=115 a/n in [0,0.01077] H_f/a in [.95,1]: score 0.9850 PROVED
+n=116 a/n in [0,0.01078] H_f/a in [.95,1]: score 0.9652 PROVED
+n=117 a/n in [0,0.01079] H_f/a in [.95,1]: score 0.9460 PROVED
+n=115 a/n in [0,0.01077] H_f/a in [0.90,0.95]: score 0.9375 PROVED

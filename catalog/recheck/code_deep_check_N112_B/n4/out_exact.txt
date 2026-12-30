@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+literal format of the text required
+leaves: {'axial verified': 134, 'ball verified': 1, 'empty verified': 10, 'plain verified': 49} time 351 s
+ALL VERIFIED

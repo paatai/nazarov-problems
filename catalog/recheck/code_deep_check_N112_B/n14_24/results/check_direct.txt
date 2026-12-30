@@ -1,0 +1,60 @@
+# Curated by Paata Ivanisvili
+certs_cov_n14.txt: 60 certificates; largest Psi/(1+f)^2 at 1080000 random admissible points: -5.273e-04
+   smooth bump            rho in [1.000,1.048] A=1.0000 s=1.0000  |z-series| 1.6e-15  tests 120  smallest E Psi/E|Psi| = 4.265e-04
+   double cone            rho in [0.974,2.483] A=1.0042 s=1.0054  |z-series| 2.6e-02  tests 0  smallest E Psi/E|Psi| = -
+   cylinder               rho in [0.438,1.068] A=1.0096 s=1.0111  |z-series| 6.9e-03  tests 0  smallest E Psi/E|Psi| = -
+   l4 revolution          rho in [0.620,1.022] A=1.0020 s=1.0024  |z-series| 7.3e-10  tests 0  smallest E Psi/E|Psi| = -
+   l1.5 revolution        rho in [0.990,1.384] A=1.0006 s=1.0007  |z-series| 1.9e-03  tests 120  smallest E Psi/E|Psi| = 4.581e-03
+   ball with caps cut     rho in [0.621,1.011] A=1.0004 s=1.0004  |z-series| 2.5e-04  tests 0  smallest E Psi/E|Psi| = -
+   1+.12 P4 type          rho in [0.997,1.154] A=1.0000 s=1.0001  |z-series| 1.6e-15  tests 120  smallest E Psi/E|Psi| = 5.081e-03
+   1+.02 cos 6t           rho in [0.906,1.011] A=1.0005 s=1.0006  |z-series| 1.1e-15  tests 74  smallest E Psi/E|Psi| = 4.773e-03
+certs_bal_n14.txt: 9 certificates; largest Psi/(1+f)^2 at 161991 random admissible points: -2.654e-03
+   smooth bump            rho in [1.000,1.048] A=1.0000 s=1.0000  |z-series| 1.6e-15  tests 18  smallest E Psi/E|Psi| = 8.493e-04
+   double cone            rho in [0.975,2.534] A=1.0042 s=1.0055  |z-series| 2.5e-02  tests 0  smallest E Psi/E|Psi| = -
+   cylinder               rho in [0.451,1.072] A=1.0095 s=1.0111  |z-series| 4.3e-03  tests 2  smallest E Psi/E|Psi| = 4.249e-03
+   l4 revolution          rho in [0.624,1.022] A=1.0020 s=1.0024  |z-series| 6.7e-10  tests 16  smallest E Psi/E|Psi| = 8.511e-04
+   l1.5 revolution        rho in [0.990,1.388] A=1.0006 s=1.0007  |z-series| 1.9e-03  tests 18  smallest E Psi/E|Psi| = 9.774e-04
+   ball with caps cut     rho in [0.623,1.012] A=1.0004 s=1.0004  |z-series| 1.8e-04  tests 16  smallest E Psi/E|Psi| = 1.503e-03
+   1+.12 P4 type          rho in [0.997,1.155] A=1.0000 s=1.0001  |z-series| 2.2e-15  tests 18  smallest E Psi/E|Psi| = 4.586e-04
+   1+.02 cos 6t           rho in [0.907,1.011] A=1.0005 s=1.0006  |z-series| 1.3e-15  tests 18  smallest E Psi/E|Psi| = 4.885e-04
+certs_cov_n16.txt: 89 certificates; largest Psi/(1+f)^2 at 1602000 random admissible points: -1.179e-03
+   smooth bump            rho in [1.000,1.048] A=1.0000 s=1.0000  |z-series| 3.3e-15  tests 178  smallest E Psi/E|Psi| = 3.305e-03
+   double cone            rho in [0.976,2.592] A=1.0037 s=1.0047  |z-series| 2.6e-02  tests 0  smallest E Psi/E|Psi| = -
+   cylinder               rho in [0.413,1.063] A=1.0088 s=1.0099  |z-series| 1.2e-02  tests 0  smallest E Psi/E|Psi| = -
+   l4 revolution          rho in [0.601,1.019] A=1.0018 s=1.0021  |z-series| 5.0e-10  tests 0  smallest E Psi/E|Psi| = -
+   l1.5 revolution        rho in [0.991,1.411] A=1.0005 s=1.0006  |z-series| 2.0e-03  tests 178  smallest E Psi/E|Psi| = 5.875e-03
+   ball with caps cut     rho in [0.614,1.007] A=1.0002 s=1.0002  |z-series| 1.5e-04  tests 0  smallest E Psi/E|Psi| = -
+   1+.12 P4 type          rho in [0.998,1.160] A=1.0000 s=1.0000  |z-series| 2.0e-15  tests 178  smallest E Psi/E|Psi| = 1.609e-03
+   1+.02 cos 6t           rho in [0.893,1.010] A=1.0005 s=1.0005  |z-series| 3.1e-15  tests 106  smallest E Psi/E|Psi| = 4.810e-03
+certs_bal_n16.txt: 15 certificates; largest Psi/(1+f)^2 at 269981 random admissible points: -1.397e-03
+   smooth bump            rho in [1.000,1.048] A=1.0000 s=1.0000  |z-series| 2.9e-15  tests 30  smallest E Psi/E|Psi| = 4.617e-03
+   double cone            rho in [0.977,2.642] A=1.0037 s=1.0048  |z-series| 2.5e-02  tests 0  smallest E Psi/E|Psi| = -
+   cylinder               rho in [0.423,1.065] A=1.0088 s=1.0100  |z-series| 1.2e-02  tests 0  smallest E Psi/E|Psi| = -
+   l4 revolution          rho in [0.604,1.020] A=1.0018 s=1.0021  |z-series| 7.8e-10  tests 24  smallest E Psi/E|Psi| = 9.374e-04
+   l1.5 revolution        rho in [0.991,1.414] A=1.0005 s=1.0006  |z-series| 2.0e-03  tests 30  smallest E Psi/E|Psi| = 1.360e-03
+   ball with caps cut     rho in [0.616,1.008] A=1.0002 s=1.0002  |z-series| 1.3e-04  tests 28  smallest E Psi/E|Psi| = 1.612e-03
+   1+.12 P4 type          rho in [0.998,1.161] A=1.0000 s=1.0000  |z-series| 4.2e-15  tests 30  smallest E Psi/E|Psi| = 7.021e-04
+   1+.02 cos 6t           rho in [0.895,1.010] A=1.0005 s=1.0005  |z-series| 8.9e-16  tests 30  smallest E Psi/E|Psi| = 5.900e-04
+# Curated by Paata Ivanisvili
+certs_cov_n17.txt: 15 certificates; largest Psi/(1+f)^2 at 270000 random admissible points: -1.695e-03
+   smooth bump            rho in [1.000,1.048] A=1.0000 s=1.0000  |z-series| 1.3e-15  tests 30  smallest E Psi/E|Psi| = 9.260e-02
+   double cone            rho in [0.978,2.641] A=1.0036 s=1.0044  |z-series| 2.6e-02  tests 0  smallest E Psi/E|Psi| = -
+   cylinder               rho in [0.402,1.058] A=1.0083 s=1.0093  |z-series| 8.3e-03  tests 0  smallest E Psi/E|Psi| = -
+   l4 revolution          rho in [0.592,1.018] A=1.0017 s=1.0019  |z-series| 3.9e-10  tests 0  smallest E Psi/E|Psi| = -
+   l1.5 revolution        rho in [0.991,1.423] A=1.0005 s=1.0006  |z-series| 2.0e-03  tests 30  smallest E Psi/E|Psi| = 1.447e-02
+   ball with caps cut     rho in [0.612,1.006] A=1.0002 s=1.0002  |z-series| 1.3e-04  tests 0  smallest E Psi/E|Psi| = -
+   1+.12 P4 type          rho in [0.998,1.163] A=1.0000 s=1.0000  |z-series| 2.0e-15  tests 30  smallest E Psi/E|Psi| = 6.518e-03
+   1+.02 cos 6t           rho in [0.888,1.009] A=1.0004 s=1.0005  |z-series| 1.8e-15  tests 16  smallest E Psi/E|Psi| = 1.320e-02
+certs_cov_n18.txt: 11 certificates; largest Psi/(1+f)^2 at 198000 random admissible points: -6.636e-03
+   smooth bump            rho in [1.000,1.048] A=1.0000 s=1.0000  |z-series| 1.8e-15  tests 22  smallest E Psi/E|Psi| = 2.773e-01
+   double cone            rho in [0.979,2.686] A=1.0034 s=1.0042  |z-series| 2.5e-02  tests 0  smallest E Psi/E|Psi| = -
+   cylinder               rho in [0.391,1.055] A=1.0080 s=1.0089  |z-series| 4.9e-03  tests 0  smallest E Psi/E|Psi| = -
+   l4 revolution          rho in [0.584,1.017] A=1.0016 s=1.0018  |z-series| 1.9e-09  tests 0  smallest E Psi/E|Psi| = -
+   l1.5 revolution        rho in [0.992,1.434] A=1.0005 s=1.0006  |z-series| 2.0e-03  tests 22  smallest E Psi/E|Psi| = 1.230e-02
+   ball with caps cut     rho in [0.610,1.005] A=1.0001 s=1.0001  |z-series| 1.3e-04  tests 0  smallest E Psi/E|Psi| = -
+   1+.12 P4 type          rho in [0.998,1.165] A=1.0000 s=1.0000  |z-series| 2.0e-15  tests 22  smallest E Psi/E|Psi| = 8.578e-03
+   1+.02 cos 6t           rho in [0.882,1.009] A=1.0004 s=1.0005  |z-series| 1.0e-15  tests 12  smallest E Psi/E|Psi| = 1.134e-02
+
+real	0m12.205s
+user	0m6.874s
+sys	0m0.082s

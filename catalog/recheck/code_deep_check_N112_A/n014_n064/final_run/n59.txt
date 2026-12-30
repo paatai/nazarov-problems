@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+n = 59, start 2026-12-30 03:43:59 PT
+archive md5: 0a8cd4d82d549d655eb9edc69bcf3ace  certs_59.tgz
+files md5: c3d170c7b2026134e7d059329597ed69  n59_certs.jsonl.xz b78007aff9c345145a2e352146c2affc  n59_state.json 
+programs md5: OK (checkers_final)
+--- checker 1
+n 59 leaves 319 root ok True cover True 99
+n 59 {'empty': 83, 'sdp': 235, 'ball': 1} radial pieces 18395 min a 0.13 ball boxes: V0<=0.000139, local ratio 0.395 cpu 437 s, 8 processes, 32 ranges, elapsed 61 s
+THEOREM n=59: OK
+exit code 0
+--- checker 2
+n=59 OK2  records {'empty': 83, 'sdp': 235, 'ball': 1}  cover cells 2015  pieces 19305  min a 0.13  ball V0 0.000949 ratio 0.395  uses {'28.223 n': 235, 'B>=1-.35e': 85, 'B>=29/30 (lemma)': 437, 'Var|X|^2 <= 5.568 n': 236, 'entropy cut': 12, 'larger upper end of <D_k>': 5, 'r,R weakened by 1e-7': 0, 't2: B>=1-.35e': 100, 't2: B>=29/30 (lemma)': 2612}  cpu 214 s  elapsed 28 s
+exit code 0
+end 03:45:29 PT

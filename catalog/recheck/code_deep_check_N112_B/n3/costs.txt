@@ -1,0 +1,2 @@
+# Curated by Paata Ivanisvili
+# k0 k1 s0 s1 expected work (thousand evaluations); only used for the order of the runs

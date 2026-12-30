@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+n = 41, start 2026-12-30 03:30:07 PT
+archive md5: 281a2a63ece7c6e7f77bcb486747de65  certs_41.tgz
+files md5: 0dab16f643e83e6a508d031d0d4a7621  n41_certs.jsonl.xz cae59246e35ff61cf0c36229a0d82b9b  n41_state.json 
+programs md5: OK (checkers_final)
+--- checker 1
+n 41 leaves 331 root ok True cover True 29
+n 41 {'empty': 20, 'sdp': 310, 'ball': 1} radial pieces 18977 min a 0.025 ball boxes: V0<=0.000139, local ratio 0.240 cpu 181 s, 8 processes, 31 ranges, elapsed 26 s
+THEOREM n=41: OK
+exit code 0
+--- checker 2
+n=41 OK2  records {'empty': 20, 'sdp': 310, 'ball': 1}  cover cells 705  pieces 19146  min a 0.025  ball V0 0.000618 ratio 0.240  uses {'28.223 n': 308, 'B>=1-.35e': 39, 'B>=29/30 (lemma)': 647, 'Var|X|^2 <= 5.568 n': 310, 'entropy cut': 13, 'r,R weakened by 1e-7': 0}  cpu 84 s  elapsed 11 s
+exit code 0
+end 03:30:44 PT

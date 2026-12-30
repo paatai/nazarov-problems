@@ -1,0 +1,33 @@
+Curated by Paata Ivanisvili
+n=70: 15+15 windows, no gap, last end 11.542 >= a_n=11.54068
+  intervals [0,0.0001] closed(A) p/a<=0.39436 score 0.584636 slices 0.000000 ok 7s
+  intervals [0.0001,0.002] closed(A) p/a<=0.63151 score 0.936219 slices 0.000000 ok 7s
+  intervals [0.002,0.02] closed(A) p/a<=0.52915 score 0.784457 slices 0.000000 ok 9s
+  intervals [0.02,0.15] closed(A) p/a<=0.67456 score 1.000000 slices 0.000000 ok 10s
+  intervals [0.15,0.5] closed(A) p/a<=0.66203 score 0.981248 slices 0.000000 ok 10s
+  intervals [0.5,1.1] closed(A) p/a<=0.65298 score 0.967337 slices 0.000000 ok 10s
+  intervals [1.1,1.35] closed(A) p/a<=0.64341 score 0.952358 slices 0.000000 ok 9s
+  intervals [1.35,1.638] closed(A) p/a<=0.63059 score 0.933076 slices 0.000000 ok 9s
+  intervals [1.638,1.969] closed(A) p/a<=0.63250 score 0.935527 slices 0.000000 ok 3s
+  intervals [1.969,2.349] closed(A) p/a<=0.63858 score 0.944060 slices 0.000000 ok 2s
+  intervals [2.349,2.786] closed(A) p/a<=0.66039 score 0.962635 slices 0.000000 ok 1s
+  intervals [2.786,3.289] closed(A) p/a<=0.63290 score 0.915656 slices 0.000000 ok 2s
+  intervals [3.289,3.867] closed(A) p/a<=0.69263 score 0.989357 slices 0.000000 ok 2s
+  intervals [3.867,4.034] closed(A) p/a<=0.68920 score 0.977989 slices 0.000000 ok 2s
+  intervals [4.034,4.171] closed(A) p/a<=0.70293 score 0.995094 slices 0.000000 ok 2s
+  open [4.171,4.66] open    p/a<=1.11874 C in [0.980416,1.016279] ok 1s
+  open [4.66,5.15] open    p/a<=1.12521 C in [0.978576,1.017742] ok 1s
+  open [5.15,5.65] open    p/a<=1.12620 C in [0.977241,1.019107] ok 1s
+  open [5.65,6.14] open    p/a<=1.12312 C in [0.976001,1.019990] ok 1s
+  open [6.14,6.63] open    p/a<=1.12002 C in [0.974744,1.021080] ok 1s
+  open [6.63,7.12] open    p/a<=1.11163 C in [0.973483,1.021368] ok 1s
+  open [7.12,7.61] open    p/a<=1.09431 C in [0.972221,1.020375] ok 1s
+  open [7.61,8.1] open    p/a<=1.08193 C in [0.971122,1.019742] ok 1s
+  open [8.1,8.59] open    p/a<=1.07174 C in [0.970114,1.019363] ok 1s
+  open [8.59,9.09] open    p/a<=1.06713 C in [0.969070,1.019567] ok 1s
+  open [9.09,9.58] open    p/a<=1.06618 C in [0.968379,1.020183] ok 1s
+  open [9.58,10.07] open    p/a<=1.07152 C in [0.967810,1.021723] ok 1s
+  open [10.07,10.56] open    p/a<=1.07254 C in [0.967236,1.022633] ok 1s
+  open [10.56,11.05] open    p/a<=1.08194 C in [0.966656,1.024995] ok 1s
+  open [11.05,11.542] open    p/a<=1.10237 C in [0.966235,1.029536] ok 1s
+n=70 second program: ALL WINDOWS VERIFIED

@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+v4 0 original                                      accepted  
+v4 1 box enlarged so that it contains the ball     rejected a,b 
+v4 2 box enlarged in k                             rejected a,b 
+v4 3 T0: first entry with the wrong sign           rejected spectral matrix j=2 
+v4 4 T1: first entry with the wrong sign           rejected spectral matrix j=2 
+v4 5 area multiplier a1 times -1                   rejected pointwise c-group 0 x in [0.878596,0.903563] omega 0.500001 cell x[0.903562164,0.903562176 
+v4 6 mX0 larger by 20 percent (still valid)        accepted  
+v4 7 a too large (max h bound violated)            rejected a,b 
+v4 8 one Bernstein coefficient negative            rejected sign G 
+v4 9 constant k0 larger by 100                     rejected pointwise c-group 0 x in [0.678863,0.703830] omega 0.000000 cell x[0.678863000,0.678863001 
+v4 10 linear term mX0 times -1                      rejected pointwise c-group 0 x in [0.678863,0.703830] omega 0.000000 cell x[0.678863000,0.678863001 
+Curated by Paata Ivanisvili
+w4 0 original                                      accepted  
+w4 1 box enlarged so that it contains the ball     rejected b 
+w4 2 box enlarged in k                             rejected b 
+w4 3 T0: first entry with the wrong sign           rejected spectral matrix 2 
+w4 4 T1: first entry with the wrong sign           rejected spectral matrix 2 
+w4 5 area multiplier a1 times -1                   rejected pointwise x 0.945173 d 0.194260 R 1.07833 S 0.70328 val -1.71e-05 ex 9.7e-09 ed 1.2e-08 eR 
+w4 6 mX0 larger by 20 percent (still valid)        accepted  
+w4 7 a too large (max h bound violated)            rejected a (h bound) 
+w4 8 one Bernstein coefficient negative            rejected sign of G 
+w4 9 constant k0 larger by 100                     rejected pointwise x 0.808589 d 0.120152 R 1.07833 S 0.67888 val -7.86e-06 ex 8.7e-09 ed 1.5e-08 eR 
+w4 10 linear term mX0 times -1                      rejected pointwise x 0.678863 d 0.000000 R 1.07833 S 0.67886 val 2.08e+03 ex 6.2e-05 ed 3.1e-05 eR  

@@ -1,0 +1,59 @@
+Curated by Paata Ivanisvili
+n = 14 to 40, checker 2 (one process per dimension, 8 at the same time), start 2026-12-30 03:50:19 PT
+archive md5: e2af95e1c5acbe604b35ac3cdf394b76  n112_A.tgz
+programs md5: OK (checkers_final)
+n=14 OK2  records {'empty': 72, 'sdp': 74, 'ball': 1, 'pre': 0, 'pieces': 1056}  cover cells 309  min a 0.0035  ball V0 0.000207 ratio 0.620  uses {'r,R weakened by 1e-7': 0}  cpu 5 s
+exit code 0
+n=15 OK2  records {'empty': 46, 'sdp': 69, 'ball': 1, 'pre': 0, 'pieces': 998}  cover cells 421  min a 0.000265  ball V0 0.000212 ratio 0.641  uses {'r,R weakened by 1e-7': 0}  cpu 5 s
+exit code 0
+n=16 OK2  records {'empty': 74, 'sdp': 99, 'ball': 1, 'pre': 0, 'pieces': 1406}  cover cells 401  min a 0.00013  ball V0 0.000589 ratio 0.999  uses {'r,R weakened by 1e-7': 0}  cpu 6 s
+exit code 0
+n=17 OK2  records {'empty': 63, 'sdp': 114, 'ball': 1, 'pre': 0, 'pieces': 1646}  cover cells 487  min a 0.000155  ball V0 0.000403 ratio 0.907  uses {'r,R weakened by 1e-7': 0}  cpu 7 s
+exit code 0
+n=18 OK2  records {'empty': 64, 'sdp': 198, 'ball': 1, 'pre': 0, 'pieces': 2804}  cover cells 805  min a 0.000119  ball V0 0.00057 ratio 0.744  uses {'r,R weakened by 1e-7': 0}  cpu 11 s
+exit code 0
+n=19 OK2  records {'empty': 272, 'sdp': 106, 'ball': 1, 'pre': 0, 'pieces': 1656}  cover cells 1883  min a 0.000104  ball V0 0.000798 ratio 0.936  uses {'entropy cut': 83, 'r,R weakened by 1e-7': 0}  cpu 11 s
+exit code 0
+n=20 OK2  records {'empty': 250, 'sdp': 52, 'ball': 1, 'pre': 0, 'pieces': 976}  cover cells 881  min a 0.000256  ball V0 0.00112 ratio 0.937  uses {'B>=1-.35e': 10, 'B>=29/30 (lemma)': 24, 'entropy cut': 179, 'r,R weakened by 1e-7': 0}  cpu 6 s
+exit code 0
+n=21 OK2  records {'empty': 254, 'sdp': 60, 'ball': 1, 'pre': 0, 'pieces': 1145}  cover cells 883  min a 0.000837  ball V0 0.000209 ratio 0.937  uses {'B>=1-.35e': 20, 'B>=29/30 (lemma)': 26, 'entropy cut': 181, 'r,R weakened by 1e-7': 0}  cpu 6 s
+exit code 0
+n=22 OK2  records {'empty': 261, 'sdp': 91, 'ball': 1, 'pre': 0, 'pieces': 1659}  cover cells 979  min a 0.000279  ball V0 0.000294 ratio 0.650  uses {'B>=1-.35e': 20, 'B>=29/30 (lemma)': 30, 'entropy cut': 184, 'r,R weakened by 1e-7': 0}  cpu 8 s
+exit code 0
+n=23 OK2  records {'empty': 270, 'sdp': 330, 'ball': 1, 'pre': 3, 'pieces': 5499}  cover cells 2307  min a 0.000262  ball V0 0.000412 ratio 0.817  uses {'B>=1-.35e': 38, 'B>=29/30 (lemma)': 76, 'entropy cut': 188, 'r,R weakened by 1e-7': 4}  cpu 23 s
+exit code 0
+n=24 OK2  records {'empty': 197, 'sdp': 97, 'ball': 1, 'pre': 8, 'pieces': 2446}  cover cells 753  min a 0.00439  ball V0 0.000577 ratio 0.670  uses {'B>=1-.35e': 53, 'B>=29/30 (lemma)': 140, 'entropy cut': 102, 'r,R weakened by 1e-7': 1}  cpu 9 s
+exit code 0
+n=25 OK2  records {'empty': 135, 'sdp': 120, 'ball': 1, 'pre': 8, 'pieces': 2860}  cover cells 611  min a 0.00037  ball V0 0.000826 ratio 0.905  uses {'B>=1-.35e': 43, 'B>=29/30 (lemma)': 192, 'C>=1.4: gradient bound, cells': 48, 'entropy cut': 83, 'r,R weakened by 1e-7': 10}  cpu 10 s
+exit code 0
+n=26 OK2  records {'empty': 151, 'sdp': 111, 'ball': 1, 'pre': 5, 'pieces': 2642}  cover cells 721  min a 0.00034  ball V0 0.00016 ratio 0.678  uses {'B>=1-.35e': 37, 'B>=29/30 (lemma)': 178, 'C>=1.4: gradient bound, cells': 42, 'entropy cut': 111, 'r,R weakened by 1e-7': 6}  cpu 11 s
+exit code 0
+n=27 OK2  records {'empty': 145, 'sdp': 112, 'ball': 1, 'pre': 19, 'pieces': 3190}  cover cells 457  min a 0.025  ball V0 0.000447 ratio 0.198  uses {'B>=1-.35e': 47, 'B>=29/30 (lemma)': 247, 'C>=1.39: gradient bound, cells': 108, 'entropy cut': 87, 'r,R weakened by 1e-7': 2}  cpu 9 s
+exit code 0
+n=28 OK2  records {'empty': 155, 'sdp': 117, 'ball': 1, 'pre': 36, 'pieces': 3692}  cover cells 471  min a 0.025  ball V0 0.000456 ratio 0.197  uses {'B>=1-.35e': 51, 'B>=29/30 (lemma)': 287, 'C>=1.39: gradient bound, cells': 74, 'entropy cut': 88, 'r,R weakened by 1e-7': 0}  cpu 9 s
+exit code 0
+n=29 OK2  records {'empty': 155, 'sdp': 139, 'ball': 1, 'pre': 27, 'pieces': 4790}  cover cells 667  min a 0.025  ball V0 0.000466 ratio 0.197  uses {'B>=1-.35e': 35, 'B>=29/30 (lemma)': 203, 'C>=1.39: gradient bound, cells': 54, 'entropy cut': 110, 'r,R weakened by 1e-7': 0}  cpu 10 s
+exit code 0
+n=30 OK2  records {'empty': 160, 'sdp': 185, 'ball': 1, 'pre': 50, 'pieces': 7480}  cover cells 727  min a 0.025  ball V0 0.000476 ratio 0.197  uses {'28.223 n': 11, 'B>=1-.35e': 32, 'B>=29/30 (lemma)': 200, 'C>=1.39: gradient bound, cells': 50, 'entropy cut': 117, 'r,R weakened by 1e-7': 0}  cpu 12 s
+exit code 0
+n=31 OK2  records {'empty': 183, 'sdp': 307, 'ball': 1, 'pre': 79, 'pieces': 13044}  cover cells 803  min a 0.025  ball V0 0.000487 ratio 0.198  uses {'28.223 n': 151, 'B>=1-.35e': 7, 'B>=29/30 (lemma)': 197, 'C>=1.39: gradient bound, cells': 42, 'entropy cut': 137, 'r,R weakened by 1e-7': 0}  cpu 16 s
+exit code 0
+n=32 OK2  records {'empty': 196, 'sdp': 381, 'ball': 1, 'pre': 110, 'pieces': 16866}  cover cells 921  min a 0.0144  ball V0 0.000498 ratio 0.198  uses {'28.223 n': 231, 'B>=1-.35e': 7, 'B>=29/30 (lemma)': 185, 'C>=1.39: gradient bound, cells': 36, 'Var|X|^2 <= 5.568 n': 58, 'entropy cut': 153, 'r,R weakened by 1e-7': 0}  cpu 23 s
+exit code 0
+n=33 OK2  records {'empty': 202, 'sdp': 331, 'ball': 1, 'pre': 115, 'pieces': 16754}  cover cells 1031  min a 0.0151  ball V0 0.00051 ratio 0.200  uses {'28.223 n': 364, 'B>=1-.35e': 2, 'C>=1.39: gradient bound, cells': 34, 'Var|X|^2 <= 5.568 n': 114, 'entropy cut': 159, 'larger upper end of <D_k>': 2, 'r,R weakened by 1e-7': 0}  cpu 32 s
+exit code 0
+n=34 OK2  records {'empty': 211, 'sdp': 373, 'ball': 1, 'pre': 162, 'pieces': 20053}  cover cells 1039  min a 0.0225  ball V0 0.000521 ratio 0.201  uses {'28.223 n': 427, 'B>=1-.35e': 2, 'C>=1.39: gradient bound, cells': 34, 'Var|X|^2 <= 5.568 n': 199, 'entropy cut': 167, 'larger upper end of <D_k>': 2, 'r,R weakened by 1e-7': 0}  cpu 36 s
+exit code 0
+n=35 OK2  records {'empty': 214, 'sdp': 534, 'ball': 1, 'pre': 182, 'pieces': 27350}  cover cells 1825  min a 0.0061  ball V0 0.000533 ratio 0.203  uses {'28.223 n': 624, 'B>=1-.35e': 59, 'B>=29/30 (lemma)': 346, 'C>=1.39: gradient bound, cells': 30, 'Var|X|^2 <= 5.568 n': 413, 'entropy cut': 171, 'larger upper end of <D_k>': 4, 'r,R weakened by 1e-7': 1}  cpu 60 s
+exit code 0
+n=36 OK2  records {'empty': 31, 'sdp': 262, 'ball': 1, 'pre': 85, 'pieces': 13574}  cover cells 645  min a 0.0181  ball V0 0.000547 ratio 0.206  uses {'28.223 n': 312, 'B>=1-.35e': 32, 'B>=29/30 (lemma)': 163, 'C>=1.39: gradient bound, cells': 28, 'Var|X|^2 <= 5.568 n': 248, 'entropy cut': 11, 'r,R weakened by 1e-7': 0}  cpu 29 s
+exit code 0
+n=37 OK2  records {'empty': 19, 'sdp': 292, 'ball': 1, 'pre': 0, 'pieces': 11258}  cover cells 801  min a 0.0135  ball V0 0.00056 ratio 0.225  uses {'28.223 n': 292, 'B>=1-.35e': 29, 'B>=29/30 (lemma)': 621, 'C>=1.39: gradient bound, cells': 24, 'Var|X|^2 <= 5.568 n': 292, 'entropy cut': 11, 'r,R weakened by 1e-7': 0}  cpu 36 s
+exit code 0
+n=38 OK2  records {'empty': 21, 'sdp': 386, 'ball': 1, 'pre': 0, 'pieces': 21447}  cover cells 695  min a 0.00531  ball V0 0.000574 ratio 0.229  uses {'28.223 n': 374, 'B>=1-.35e': 39, 'B>=29/30 (lemma)': 801, 'C>=1.39: gradient bound, cells': 20, 'Var|X|^2 <= 5.568 n': 386, 'entropy cut': 11, 'r,R weakened by 1e-7': 0}  cpu 53 s
+exit code 0
+n=39 OK2  records {'empty': 23, 'sdp': 305, 'ball': 1, 'pre': 0, 'pieces': 16105}  cover cells 625  min a 0.025  ball V0 0.00059 ratio 0.233  uses {'28.223 n': 302, 'B>=1-.35e': 33, 'B>=29/30 (lemma)': 647, 'C>=1.39: gradient bound, cells': 16, 'Var|X|^2 <= 5.568 n': 305, 'entropy cut': 13, 'r,R weakened by 1e-7': 0}  cpu 50 s
+exit code 0
+n=40 OK2  records {'empty': 23, 'sdp': 293, 'ball': 1, 'pre': 0, 'pieces': 15716}  cover cells 735  min a 0.0177  ball V0 0.000604 ratio 0.237  uses {'28.223 n': 290, 'B>=1-.35e': 69, 'B>=29/30 (lemma)': 578, 'C>=1.39: gradient bound, cells': 16, 'Var|X|^2 <= 5.568 n': 293, 'entropy cut': 12, 'larger upper end of <D_k>': 2, 'r,R weakened by 1e-7': 0}  cpu 56 s
+exit code 0
+end 03:51:33 PT

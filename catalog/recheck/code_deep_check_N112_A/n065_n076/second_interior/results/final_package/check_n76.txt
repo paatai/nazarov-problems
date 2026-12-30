@@ -1,0 +1,60 @@
+Curated by Paata Ivanisvili
+  n=76 proved: V <= 2.895 Delta (line0), lemmas L1, L2, L3, L5, L6, L7
+  n=76 a in [0,0.0001] closed: p/a<=0.31982 score 0.474132, largest score of an excluded slice 0.000000
+  n=76 a in [0.0001,0.002] closed: p/a<=0.52779 score 0.782441, largest score of an excluded slice 0.000000
+  n=76 a in [0.002,0.02] closed: p/a<=0.67454 score 1.000000, largest score of an excluded slice 0.000000
+  n=76 a in [0.02,0.15] closed: p/a<=0.59376 score 0.880225, largest score of an excluded slice 0.000000
+  n=76 a in [0.15,0.5] closed: p/a<=0.54132 score 0.802366, largest score of an excluded slice 0.000000
+  n=76 a in [0.5,1.1] closed: p/a<=0.54982 score 0.814632, largest score of an excluded slice 0.000000
+  n=76 a in [1.1,1.35] closed: p/a<=0.52242 score 0.773564, largest score of an excluded slice 0.000000
+  n=76 a in [1.35,1.638] closed: p/a<=0.52185 score 0.772514, largest score of an excluded slice 0.000000
+  n=76 a in [1.638,1.969] closed: p/a<=0.53320 score 0.789046, largest score of an excluded slice 0.000000
+  n=76 a in [1.969,2.349] closed: p/a<=0.53552 score 0.792187, largest score of an excluded slice 0.000000
+  n=76 a in [2.349,2.786] closed: p/a<=0.54723 score 0.809124, largest score of an excluded slice 0.000000
+  n=76 a in [2.786,3.289] closed: p/a<=0.56131 score 0.822098, largest score of an excluded slice 0.000000
+  n=76 a in [3.289,3.867] closed: p/a<=0.59020 score 0.853214, largest score of an excluded slice 0.000000
+  n=76 a in [3.867,4.532] closed: p/a<=0.64598 score 0.922297, largest score of an excluded slice 0.000000
+  n=76 a in [4.532,5.297] closed: p/a<=0.67651 score 0.957826, largest score of an excluded slice 0.000000
+  n=76 a in [5.297,5.697] closed: p/a<=0.71303 score 0.998214, largest score of an excluded slice 0.000000
+  n=76 a in [5.697,6.097] closed: p/a<=0.60258 score 0.849674, largest score of an excluded slice 0.000000
+  n=76 a in [6.097,6.497] closed: p/a<=0.62979 score 0.879960, largest score of an excluded slice 0.000000
+  n=76 a in [6.497,6.897] closed: p/a<=0.66084 score 0.911903, largest score of an excluded slice 0.000000
+  n=76 a in [6.897,7.297] closed: p/a<=0.69181 score 0.944431, largest score of an excluded slice 0.000000
+  n=76 a in [7.297,7.697] closed: p/a<=0.73610 score 0.993940, largest score of an excluded slice 0.000000
+  n=76 a in [7.697,8.097] closed: p/a<=0.74472 score 1.000000, largest score of an excluded slice 0.998764
+  n=76 a in [8.097,8.497] closed: p/a<=0.74883 score 1.000000, largest score of an excluded slice 0.997614
+  n=76 a in [8.497,8.897] closed: p/a<=0.74281 score 0.987376, largest score of an excluded slice 0.991620
+  n=76 a in [8.897,9.4] closed: p/a<=0.75781 score 1.000000, largest score of an excluded slice 0.986462
+  n=76 a in [9.4,9.65] closed: p/a<=0.76268 score 1.000000, largest score of an excluded slice 0.989045
+  n=76 a in [9.65,9.9] closed: p/a<=0.76588 score 1.000000, largest score of an excluded slice 0.995895
+  n=76 a in [9.9,10.15] closed: p/a<=0.76958 score 1.000000, largest score of an excluded slice 0.992756
+  n=76 a in [10.15,10.4] closed: p/a<=0.77309 score 1.000000, largest score of an excluded slice 0.988689
+  n=76 a in [10.4,10.46] closed: p/a<=0.77643 score 1.000000, largest score of an excluded slice 0.999921
+  n=76 a in [10.46,10.52] closed: p/a<=0.77721 score 1.000000, largest score of an excluded slice 0.999902
+  n=76 a in [10.52,10.58] closed: p/a<=0.77798 score 1.000000, largest score of an excluded slice 0.999120
+  n=76 a in [10.58,10.64] closed: p/a<=0.77874 score 1.000000, largest score of an excluded slice 0.998069
+  n=76 a in [10.64,10.7] closed: p/a<=0.77950 score 1.000000, largest score of an excluded slice 0.997862
+  n=76 a in [10.7,10.76] closed: p/a<=0.78024 score 1.000000, largest score of an excluded slice 0.998561
+  n=76 a in [10.76,10.82] closed: p/a<=0.78098 score 1.000000, largest score of an excluded slice 0.995345
+  n=76 a in [10.82,10.88] closed: p/a<=0.78171 score 1.000000, largest score of an excluded slice 0.994970
+  n=76 a in [10.88,10.94] closed: p/a<=0.78243 score 1.000000, largest score of an excluded slice 0.993209
+  n=76 a in [10.94,11] closed: p/a<=0.78314 score 1.000000, largest score of an excluded slice 0.995825
+  n=76 a in [11,11.06] closed: p/a<=0.78384 score 1.000000, largest score of an excluded slice 0.998973
+  n=76 a in [11.06,11.12] closed: p/a<=0.78932 score 0.000000, largest score of an excluded slice 0.996434
+  n=76 a in [11.12,11.2] closed: p/a<=0.78523 score 1.000000, largest score of an excluded slice 0.996817
+  n=76 a in [11.2,11.68] open: p/a<=0.97466, C in [0.967207,1.008083]
+  n=76 a in [11.68,12.16] open: p/a<=0.98376, C in [0.966685,1.009854]
+  n=76 a in [12.16,12.638] open: p/a<=0.99266, C in [0.966521,1.011781]
+n=76 interior OK: 42 closed and 3 open windows cover (0,a_n], a_n=12.63687; open: [11.2,11.68] [11.68,12.16] [12.16,12.638]; 51 CPU s
+  the four lines V <= alpha Delta + beta n are proved
+  n=76 cov1 record 0 sdp cell 1933/2000 5059/5000 56/5 6319/500 0.898 2 a=0.5 cpu 2
+  n=76 cov1 record 2 sdp cell 1933/2000 2473/2500 56/5 6319/500 0 0.898 a=0.24999 cpu 5
+  n=76 cov1 record 1 sdp cell 2473/2500 5059/5000 56/5 6319/500 0 0.898 a=0.24992 cpu 5
+n=76 cov1 OK: 3 records {'sdp': 3} accepted, 6 cells cover the strip, smallest a 0.25, 13 CPU s
+  the four lines V <= alpha Delta + beta n are proved
+  n=76 cov2 record 0 sdp cell 1933/2000 5059/5000 56/5 6319/500 0.898 2 a=0.5 cpu 2
+  n=76 cov2 record 2 sdp cell 1933/2000 2473/2500 56/5 6319/500 0 0.898 a=0.24999 cpu 3
+  n=76 cov2 record 1 sdp cell 2473/2500 5059/5000 56/5 6319/500 0 0.898 a=0.24992 cpu 3
+n=76 cov2 OK: 3 records {'sdp': 3} accepted, 6 cells cover the strip, smallest a 0.25, 7 CPU s
+THEOREM n=76: COMPLETE
+THEOREM n=76: COMPLETE

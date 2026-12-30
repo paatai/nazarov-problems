@@ -1,0 +1,51 @@
+Curated by Paata Ivanisvili
+2026-12-30 03:34 PT
+== python3 line0_second.py
+t>=80: True
+V<=2.895 Delta PROVED, 299346 cells
+== python3 vlines_second.py
+V<=2.248888 Delta+0.01164 n: True 846
+V<=1.4593433 Delta+0.049138 n: True 1663
+V<=1.1307598 Delta+0.074723 n: True 1073
+V<=0.6137284 Delta+0.12409 n: True 1032
+== python3 scalars_second.py
+(a)-(d) True True True True
+(e) True
+(e) True
+(f) True
+n=65 True 
+n=66 True 
+n=67 True 
+n=68 True 
+n=69 True 
+n=70 True 
+n=71 True 
+n=72 True 
+n=73 True 
+n=74 True 
+n=75 True 
+n=76 True 
+== python3 transport_second.py
+(T3) True True True
+(T4) [True, True, True, True, True, True, True, True, True] x<=1e-5: True x>=200: True  (1/2)log(2 pi e)-B1-D1 = [1.2296385332046727417803297364056176398613974736 +/- 4.18e-47] True
+(e1) [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]
+(e2) True True
+(e3) True
+== python3 cbound_second.py 65 76
+n=65: C<1.350 PROVED, largest right side 0.967647
+n=66: C<1.320 PROVED, largest right side 0.998532
+n=67: C<1.320 PROVED, largest right side 0.996945
+n=68: C<1.320 PROVED, largest right side 0.995389
+n=69: C<1.320 PROVED, largest right side 0.993860
+n=70: C<1.320 PROVED, largest right side 0.992360
+n=71: C<1.320 PROVED, largest right side 0.990888
+n=72: C<1.320 PROVED, largest right side 0.989442
+n=73: C<1.320 PROVED, largest right side 0.988022
+n=74: C<1.320 PROVED, largest right side 0.986627
+n=75: C<1.320 PROVED, largest right side 0.985256
+n=76: C<1.320 PROVED, largest right side 0.983908
+== python3 test_alg2.py 3 11
+second algebra n=3: 237 comparisons, bad 0
+gram blocks: 442 comparisons, bad 0
+== L1
+L1 True

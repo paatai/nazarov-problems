@@ -1,0 +1,38 @@
+Curated by Paata Ivanisvili
+# ./v4fast, source v4.cpp md5 e43d6041...
+cert E1 empty ok | cert E1 empty ok  verified 1 of 1
+cert E2 empty ok | cert E2 empty ok  verified 1 of 1
+cert E3 empty ok | cert E3 empty ok  verified 1 of 1
+cert E4 empty ok | cert E4 empty ok  verified 1 of 1
+cert E5 empty ok | cert E5 empty ok  verified 1 of 1
+cert E6 empty ok | cert E6 empty ok  verified 1 of 1
+cert J1 joint ok | cells 1428 subintervals 13532 worst -2.255e-02 cert J1 joint ok
+cert J2 joint ok | cells 1892 subintervals 15320 worst -4.174e-04 cert J2 joint ok
+cert J3 joint ok | cells 2506 subintervals 32104 worst -5.488e-03 cert J3 joint ok
+cert J4 joint ok | cells 1918 subintervals 13698 worst -7.221e-03 cert J4 joint ok
+cert J5 joint ok | cells 11446 subintervals 349226 worst -1.144e-05 cert J5 joint ok
+cert J6 joint ok | cells 1070 subintervals 8252 worst -1.961e-04 cert J6 joint ok
+cert J7 joint ok | cells 1812 subintervals 16834 worst -1.392e-02 cert J7 joint ok
+cert J8 joint ok | cells 1900 subintervals 13730 worst -6.973e-03 cert J8 joint ok
+cert J9 joint ok | cells 6276 subintervals 100786 worst -4.587e-04 cert J9 joint ok
+cert J10 joint ok | cells 1578 subintervals 12438 worst -2.009e-04 cert J10 joint ok
+cert J11 joint ok | cells 1728 subintervals 16600 worst -6.688e-04 cert J11 joint ok
+cert J12 joint ok | cells 4532 subintervals 88802 worst -6.734e-04 cert J12 joint ok
+cert J13 joint ok | cells 6766 subintervals 153324 worst -1.060e-05 cert J13 joint ok
+cert J14 joint ok | cells 15256 subintervals 515870 worst -1.199e-06 cert J14 joint ok
+cert J15 joint ok | cells 10688 subintervals 160184 worst -3.768e-06 cert J15 joint ok
+cert S1 sect ok | cells 11170 subintervals 299778 worst -1.880e-04 cert S1 sect ok
+cert J16 joint ok | cells 9290 subintervals 212810 worst -1.150e-05 cert J16 joint ok
+cert J17 joint ok | cells 33672 subintervals 1021160 worst -1.107e-05 cert J17 joint ok
+cert S2 sect ok | cells 13140 subintervals 395824 worst -1.269e-04 cert S2 sect ok
+cert S3 sect ok | cells 18900 subintervals 694318 worst -4.411e-06 cert S3 sect ok
+cert J18 joint ok | cells 11958 subintervals 329038 worst -1.994e-05 cert J18 joint ok
+cert J19 joint ok | cells 24110 subintervals 928138 worst -1.771e-05 cert J19 joint ok
+cert S4 sect ok | cells 12796 subintervals 387978 worst -3.812e-06 cert S4 sect ok
+cert J20 joint ok | cells 24830 subintervals 647452 worst -6.479e-08 cert J20 joint ok
+cert S5 sect ok | cells 22360 subintervals 650018 worst -3.452e-06 cert S5 sect ok
+cert S6 sect ok | cells 35680 subintervals 1357878 worst -5.327e-06 cert S6 sect ok
+cert S7 sect ok | cells 64294 subintervals 1424890 worst -1.316e-07 cert S7 sect ok (run by hand, same binary)
+cert S8 sect ok | cells 38862 subintervals 891744 worst -1.162e-06 cert S8 sect ok (run by hand, same binary)
+cert J21 joint ok | cells 6934 subintervals 162000 worst -8.429e-06 cert J21 joint ok
+verified 35 of 35

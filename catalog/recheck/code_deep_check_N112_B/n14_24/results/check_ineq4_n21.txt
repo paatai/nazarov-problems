@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+n=21 N1: smallest slack (must be >= 0 up to rounding and finite differences) over 7 tests: -8.523e-05
+n=21 N2: smallest slack (must be >= 0 up to rounding and finite differences) over 7 tests: 3.517e-07
+n=21 N3: smallest slack (must be >= 0 up to rounding and finite differences) over 280 tests: 1.326e-01
+n=21 N4: smallest slack (must be >= 0 up to rounding and finite differences) over 28 tests: 1.269e-08
+n=21 N5: largest relative error of the identity over 7 tests: 2.728e-15

@@ -1,0 +1,13 @@
+# Curated by Paata Ivanisvili
+# checked file: certs/bal_n20.txt, sha256 b7d0d7f0de6cf54868654fc44d0bb8d957a9387eab11af5f19631f2b28fc1fca; one line for every certificate, each checked by its own run of the program
+0 bal n=20 S_VERIFIED tail from 40
+1 bal n=20 S_VERIFIED tail from 40
+2 bal n=20 S_VERIFIED tail from 40
+3 bal n=20 S_VERIFIED tail from 40
+4 bal n=20 S_VERIFIED tail from 40
+5 bal n=20 S_VERIFIED tail from 40
+6 bal n=20 S_VERIFIED tail from 40
+7 bal n=20 S_VERIFIED tail from 40
+8 bal n=20 S_VERIFIED tail from 40
+9 near n=20 S_VERIFIED tail from 40
+certificates: 10, S verified: 10

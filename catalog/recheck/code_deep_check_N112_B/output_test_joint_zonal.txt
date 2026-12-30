@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+# test_joint_zonal.py (end-to-end test of the matrix inequalities of joint.py and joint2.py on bodies of revolution)
+n=104 power 4                a=0.0317 H/a=0.971 T4=-0.786 e_4..e_12=[20.0, 320.0, 3300.0, 5500.0, 1500000.0] | D_ijk: rel. error 6.5e-11 | 172 inequalities hold (48 with support variables skipped), least eigenvalue -4.8e-22, sum F=0.9715<=H/a
+n=104 power 12 (~cylinder)   a=0.1078 H/a=0.976 T4=-1.118 e_4..e_12=[12.0, 290.0, 4800.0, 24000.0, 2500000.0] | D_ijk: rel. error 4.8e-11 | 179 inequalities hold (48 with support variables skipped), least eigenvalue -1.9e-25, sum F=0.9763<=H/a
+n=104 smooth double cone     a=0.0427 H/a=0.939 T4=1.877 e_4..e_12=[83.0, 1900.0, 490000.0, 110000000.0, 46000000000.0] | D_ijk: rel. error 3.3e-15 | 176 inequalities hold (48 with support variables skipped), least eigenvalue -4.3e-20, sum F=0.9390<=H/a
+n=104 smoother double cone   a=0.0089 H/a=0.946 T4=0.756 e_4..e_12=[64.0, 410.0, 57000.0, 5100000.0, 1000000000.0] | D_ijk: rel. error 8.2e-15 | 168 inequalities hold (48 with support variables skipped), least eigenvalue -1.0e-22, sum F=0.9460<=H/a
+n=120 power 4                a=0.0317 H/a=0.975 T4=-0.790 e_4..e_12=[20.0, 340.0, 3700.0, 8300.0, 1600000.0] | D_ijk: rel. error 2.5e-11 | 178 inequalities hold (48 with support variables skipped), least eigenvalue -1.0e-25, sum F=0.9753<=H/a
+n=120 power 12 (~cylinder)   a=0.1078 H/a=0.980 T4=-1.121 e_4..e_12=[12.0, 300.0, 5300.0, 33000.0, 2300000.0] | D_ijk: rel. error 2.1e-11 | 185 inequalities hold (48 with support variables skipped), least eigenvalue -1.3e-23, sum F=0.9795<=H/a
+n=120 smooth double cone     a=0.0427 H/a=0.947 T4=1.920 e_4..e_12=[86.0, 2200.0, 630000.0, 170000000.0, 84000000000.0] | D_ijk: rel. error 5.6e-15 | 182 inequalities hold (48 with support variables skipped), least eigenvalue -3.9e-20, sum F=0.9465<=H/a
+n=120 smoother double cone   a=0.0090 H/a=0.953 T4=0.772 e_4..e_12=[66.0, 470.0, 69000.0, 7200000.0, 1700000000.0] | D_ijk: rel. error 3.1e-14 | 174 inequalities hold (48 with support variables skipped), least eigenvalue -1.1e-22, sum F=0.9528<=H/a
+all tests passed

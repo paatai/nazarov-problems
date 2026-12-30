@@ -1,0 +1,41 @@
+# Curated by Paata Ivanisvili
+# checked file: certs/cov_n22.txt, sha256 82634b7458e7d4c4ad2620027aa205e04d8cdda26496cd614610d5a31793007f; one line for every certificate, each checked by its own run of the program on exactly this text
+0 sl4 n=22 S_VERIFIED tail from 40
+1 sl4 n=22 S_VERIFIED tail from 60
+2 sl4 n=22 S_VERIFIED tail from 60
+3 sl4 n=22 S_VERIFIED tail from 60
+4 sl4 n=22 S_VERIFIED tail from 60
+5 sl4 n=22 S_VERIFIED tail from 60
+6 sl4 n=22 S_VERIFIED tail from 60
+7 sl4 n=22 S_VERIFIED tail from 60
+8 sl4 n=22 S_VERIFIED tail from 40
+9 sl4 n=22 S_VERIFIED tail from 40
+10 sl4 n=22 S_VERIFIED tail from 40
+11 sl4 n=22 S_VERIFIED tail from 40
+12 sl4 n=22 S_VERIFIED tail from 60
+13 sl4 n=22 S_VERIFIED tail from 60
+14 sl4 n=22 S_VERIFIED tail from 60
+15 sl4 n=22 S_VERIFIED tail from 60
+16 sl4 n=22 S_VERIFIED tail from 60
+17 sl4 n=22 S_VERIFIED tail from 60
+18 sl4 n=22 S_VERIFIED tail from 40
+19 sl4 n=22 S_VERIFIED tail from 40
+20 sl4 n=22 S_VERIFIED tail from 60
+21 sl4 n=22 S_VERIFIED tail from 60
+22 sl4 n=22 S_VERIFIED tail from 60
+23 sl4 n=22 S_VERIFIED tail from 60
+24 sl4 n=22 S_VERIFIED tail from 60
+25 sl4 n=22 S_VERIFIED tail from 60
+26 sl4 n=22 S_VERIFIED tail from 60
+27 sl4 n=22 S_VERIFIED tail from 60
+28 sl4 n=22 S_VERIFIED tail from 40
+29 sl4 n=22 S_VERIFIED tail from 60
+30 sl4 n=22 S_VERIFIED tail from 60
+31 sl4 n=22 S_VERIFIED tail from 60
+32 sl4 n=22 S_VERIFIED tail from 60
+33 sl4 n=22 S_VERIFIED tail from 60
+34 sl4 n=22 S_VERIFIED tail from 60
+35 sl4 n=22 S_VERIFIED tail from 40
+36 sl4 n=22 S_VERIFIED tail from 60
+37 sl4 n=22 S_VERIFIED tail from 60
+certificates: 38, S verified: 38

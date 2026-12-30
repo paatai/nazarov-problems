@@ -1,0 +1,88 @@
+Curated by Paata Ivanisvili
+Wed Dec 30 11:45:42 AM UTC 2026
+8f4a572f94b032299aa8039787d1ef3b  check.py
+872be16ad983d1998cf72cadddcca203  interior/code/algebra.py
+5e8402c1b9831ad8b9b49f9f33bbc3c7  interior/code/caps.py
+4af70b55bd04f33727fc2102dad9a24d  interior/code/cbound.py
+d595dea16a24e465eb26da8677ad7484  interior/code/entry.py
+0916a13181345803920746c7c6ddf9aa  interior/code/even.py
+baa49cc95bcdae4239af107cf07b580b  interior/code/kernels.py
+3ea4b36393b41112e93ba1b4eb7768bb  interior/code/lemmas.py
+9fb401fb3c4b66d32808b86df31a1194  interior/code/line0.py
+41172fe25943ca63794cb3c293bd1fab  interior/code/model.py
+9315382d6c60ca16b715ec8cdf2eed93  interior/code/prove.py
+c2d541c03b69eecf42ec2433903d8b77  interior/code/rowcheck.py
+58ef2bbfdcff9e3d48ccffa5dc0b70cc  interior/code/slices.py
+5b9095a57bea59d13f96060fd3d1cc35  interior/code/tail.py
+81cdfd8b3cbcb2cba3419465e4034fd0  interior/code/vlemma.py
+0a66f4b2a1e756806bfc6491d8a4b931  interior/data/kernels.json
+de3df8f0cc96d867c77ad92e1e0aa19f  interior/data/vlines.json
+c002ea50d8a0ab80195947f23ebfa14c  cov1/check_cover.py
+66e075355fb1394a2095039e0d311034  cov1/check_parallel.py
+947c5635619db0bfc1fa95c63b2eb2bc  cov1/local.py
+c864fe4e4fd9579703adbfefa29efff8  cov1/rig.py
+87cdafd2435867f06a7a01aba073002a  cov1/verify_cov.py
+2dc75d2620f1443ec6a51ed51c84cd4d  cov1/vlemma.py
+b49fabb790d69ead9010af65f3a18b56  cov2/fourth2.py
+f8b937937027e0afec5263ea2adf972d  cov2/verify2_cov.py
+4bdba94b136872a2f101eca2d2a7fa72  cov2/vlines2.py
+n=76 interior OK: 42 closed and 3 open windows cover (0,a_n], a_n=12.63687; open: [11.2,11.68] [11.68,12.16] [12.16,12.638]; 56 CPU s
+n=76 cov1 OK: 3 records {'sdp': 3} accepted, 6 cells cover the strip, smallest a 0.25, 14 CPU s
+n=76 cov2 OK: 3 records {'sdp': 3} accepted, 6 cells cover the strip, smallest a 0.25, 10 CPU s
+THEOREM n=76: COMPLETE
+THEOREM n=76: COMPLETE
+n=75 interior OK: 22 closed and 10 open windows cover (0,a_n], a_n=12.45396; open: [7.5,8] [8,8.49] [8.49,8.99] [8.99,9.48] [9.48,9.98] [9.98,10.47] [10.47,10.97] [10.97,11.46] [11.46,11.96] [11.96,12.455]; 37 CPU s
+n=75 cov1 OK: 19 records {'sdp': 19} accepted, 127 cells cover the strip, smallest a 0.184, 85 CPU s
+n=75 cov2 OK: 19 records {'sdp': 19} accepted, 127 cells cover the strip, smallest a 0.184, 49 CPU s
+THEOREM n=75: COMPLETE
+THEOREM n=75: COMPLETE
+n=74 interior OK: 21 closed and 10 open windows cover (0,a_n], a_n=12.27113; open: [7.4,7.89] [7.89,8.37] [8.37,8.86] [8.86,9.35] [9.35,9.84] [9.84,10.32] [10.32,10.81] [10.81,11.3] [11.3,11.78] [11.78,12.272]; 35 CPU s
+n=74 cov1 OK: 20 records {'sdp': 20} accepted, 128 cells cover the strip, smallest a 0.25, 83 CPU s
+n=74 cov2 OK: 20 records {'sdp': 20} accepted, 128 cells cover the strip, smallest a 0.25, 46 CPU s
+THEOREM n=74: COMPLETE
+THEOREM n=74: COMPLETE
+n=73 interior OK: 21 closed and 10 open windows cover (0,a_n], a_n=12.08838; open: [7.3,7.78] [7.78,8.26] [8.26,8.74] [8.74,9.22] [9.22,9.69] [9.69,10.17] [10.17,10.65] [10.65,11.13] [11.13,11.61] [11.61,12.089]; 35 CPU s
+n=73 cov1 OK: 20 records {'sdp': 20} accepted, 129 cells cover the strip, smallest a 0.25, 73 CPU s
+n=73 cov2 OK: 20 records {'sdp': 20} accepted, 129 cells cover the strip, smallest a 0.25, 45 CPU s
+THEOREM n=73: COMPLETE
+THEOREM n=73: COMPLETE
+n=72 interior OK: 31 closed and 9 open windows cover (0,a_n], a_n=11.90572; open: [7.2,7.72] [7.72,8.25] [8.25,8.77] [8.77,9.29] [9.29,9.82] [9.82,10.34] [10.34,10.86] [10.86,11.38] [11.38,11.907]; 58 CPU s
+n=72 cov1 OK: 19 records {'sdp': 19} accepted, 112 cells cover the strip, smallest a 0.25, 74 CPU s
+n=72 cov2 OK: 19 records {'sdp': 19} accepted, 112 cells cover the strip, smallest a 0.25, 36 CPU s
+THEOREM n=72: COMPLETE
+THEOREM n=72: COMPLETE
+n=71 interior OK: 15 closed and 15 open windows cover (0,a_n], a_n=11.72316; open: [4.429,4.92] [4.92,5.4] [5.4,5.89] [5.89,6.37] [6.37,6.86] [6.86,7.35] [7.35,7.83] [7.83,8.32] [8.32,8.81] [8.81,9.29] [9.29,9.78] [9.78,10.27] [10.27,10.75] [10.75,11.24] [11.24,11.724]; 29 CPU s
+n=71 cov1 OK: 53 records {'sdp': 53} accepted, 316 cells cover the strip, smallest a 0.0861, 204 CPU s
+n=71 cov2 OK: 53 records {'sdp': 53} accepted, 316 cells cover the strip, smallest a 0.0861, 84 CPU s
+THEOREM n=71: COMPLETE
+THEOREM n=71: COMPLETE
+n=70 interior OK: 15 closed and 15 open windows cover (0,a_n], a_n=11.54068; open: [4.171,4.66] [4.66,5.15] [5.15,5.65] [5.65,6.14] [6.14,6.63] [6.63,7.12] [7.12,7.61] [7.61,8.1] [8.1,8.59] [8.59,9.09] [9.09,9.58] [9.58,10.07] [10.07,10.56] [10.56,11.05] [11.05,11.542]; 29 CPU s
+n=70 cov1 OK: 56 records {'sdp': 56} accepted, 330 cells cover the strip, smallest a 0.0883, 214 CPU s
+n=70 cov2 OK: 56 records {'sdp': 56} accepted, 330 cells cover the strip, smallest a 0.0883, 88 CPU s
+THEOREM n=70: COMPLETE
+THEOREM n=70: COMPLETE
+n=69 interior OK: 16 closed and 15 open windows cover (0,a_n], a_n=11.35831; open: [3.914,4.41] [4.41,4.91] [4.91,5.4] [5.4,5.9] [5.9,6.4] [6.4,6.89] [6.89,7.39] [7.39,7.88] [7.88,8.38] [8.38,8.88] [8.88,9.37] [9.37,9.87] [9.87,10.37] [10.37,10.86] [10.86,11.359]; 30 CPU s
+n=69 cov1 OK: 61 records {'sdp': 61} accepted, 446 cells cover the strip, smallest a 0.169, 228 CPU s
+n=69 cov2 OK: 61 records {'sdp': 61} accepted, 446 cells cover the strip, smallest a 0.169, 97 CPU s
+THEOREM n=69: COMPLETE
+THEOREM n=69: COMPLETE
+n=68 interior OK: 16 closed and 15 open windows cover (0,a_n], a_n=11.17603; open: [3.553,4.06] [4.06,4.57] [4.57,5.08] [5.08,5.59] [5.59,6.09] [6.09,6.6] [6.6,7.11] [7.11,7.62] [7.62,8.13] [8.13,8.64] [8.64,9.14] [9.14,9.65] [9.65,10.16] [10.16,10.67] [10.67,11.177]; 30 CPU s
+n=68 cov1 OK: 62 records {'sdp': 62} accepted, 512 cells cover the strip, smallest a 0.0189, 226 CPU s
+n=68 cov2 OK: 62 records {'sdp': 62} accepted, 512 cells cover the strip, smallest a 0.0189, 109 CPU s
+THEOREM n=68: COMPLETE
+THEOREM n=68: COMPLETE
+n=67 interior OK: 19 closed and 16 open windows cover (0,a_n], a_n=10.99385; open: [3.212,3.7] [3.7,4.18] [4.18,4.67] [4.67,5.16] [5.16,5.64] [5.64,6.13] [6.13,6.62] [6.62,7.1] [7.1,7.59] [7.59,8.08] [8.08,8.56] [8.56,9.05] [9.05,9.54] [9.54,10.02] [10.02,10.51] [10.51,10.995]; 34 CPU s
+n=67 cov1 OK: 62 records {'sdp': 62} accepted, 485 cells cover the strip, smallest a 0.0121, 204 CPU s
+n=67 cov2 OK: 62 records {'sdp': 62} accepted, 485 cells cover the strip, smallest a 0.0121, 88 CPU s
+THEOREM n=67: COMPLETE
+THEOREM n=67: COMPLETE
+n=66 interior OK: 18 closed and 17 open windows cover (0,a_n], a_n=10.81177; open: [0.05046,0.15] [2.926,3.42] [3.42,3.91] [3.91,4.4] [4.4,4.9] [4.9,5.39] [5.39,5.88] [5.88,6.38] [6.38,6.87] [6.87,7.36] [7.36,7.86] [7.86,8.35] [8.35,8.84] [8.84,9.33] [9.33,9.83] [9.83,10.32] [10.32,10.813]; 33 CPU s
+n=66 cov1 OK: 71 records {'sdp': 70, 'empty': 1} accepted, 572 cells cover the strip, smallest a 0.0357, 254 CPU s
+n=66 cov2 OK: 71 records {'sdp': 70, 'empty': 1} accepted, 572 cells cover the strip, smallest a 0.0357, 113 CPU s
+THEOREM n=66: COMPLETE
+THEOREM n=66: COMPLETE
+n=65 interior OK: 18 closed and 19 open windows cover (0,a_n], a_n=10.62981; open: [0.05046,0.15] [0.15,0.5] [2.177,2.67] [2.67,3.17] [3.17,3.67] [3.67,4.17] [4.17,4.66] [4.66,5.16] [5.16,5.66] [5.66,6.16] [6.16,6.65] [6.65,7.15] [7.15,7.65] [7.65,8.14] [8.14,8.64] [8.64,9.14] [9.14,9.64] [9.64,10.13] [10.13,10.631]; 34 CPU s
+n=65 cov1 OK: 73 records {'empty': 3, 'sdp': 70} accepted, 758 cells cover the strip, smallest a 0.0823, 252 CPU s
+n=65 cov2 OK: 73 records {'empty': 3, 'sdp': 70} accepted, 758 cells cover the strip, smallest a 0.0823, 114 CPU s
+THEOREM n=65: COMPLETE
+THEOREM n=65: COMPLETE

@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+# checked file: certs/bal_n23.txt, sha256 0f18364de41e548450bb6d8cda0a648e53630b76bb0fb441a77aa67327bb7ad4; one line for every certificate, each checked by its own run of the program on exactly this text
+0 n=23 L_VERIFIED boxes=0 slack=1.000e+300
+1 n=23 L_VERIFIED boxes=0 slack=1.000e+300
+2 n=23 L_VERIFIED boxes=0 slack=1.000e+300
+3 n=23 L_VERIFIED boxes=0 slack=1.000e+300
+4 n=23 L_VERIFIED boxes=0 slack=1.000e+300
+5 n=23 L_VERIFIED boxes=0 slack=1.000e+300
+certificates: 6, L verified: 6

@@ -1,0 +1,17 @@
+# Curated by Paata Ivanisvili
+0 near n=18 S_VERIFIED tail from 40
+1 bal n=18 S_VERIFIED tail from 40
+2 bal n=18 S_VERIFIED tail from 40
+3 bal n=18 S_VERIFIED tail from 40
+4 bal n=18 S_VERIFIED tail from 40
+5 bal n=18 S_VERIFIED tail from 40
+6 bal n=18 S_VERIFIED tail from 40
+7 bal n=18 S_VERIFIED tail from 40
+8 bal n=18 S_VERIFIED tail from 40
+9 bal n=18 S_VERIFIED tail from 40
+10 bal n=18 S_VERIFIED tail from 40
+11 bal n=18 S_VERIFIED tail from 40
+12 bal n=18 S_VERIFIED tail from 40
+13 bal n=18 S_VERIFIED tail from 40
+14 bal n=18 S_VERIFIED tail from 40
+certificates: 15, S verified: 15

@@ -1,0 +1,24 @@
+# Curated by Paata Ivanisvili
+# checked file: certs/cov_n20.txt, sha256 54163ab8545441995082df8d794fc4796b6a2cab3cbb612c53a99d916f9bc58a; one line for every certificate, each checked by its own run of the program
+0 n=20 L_VERIFIED boxes=9209 slack=1.504e-04
+1 n=20 L_VERIFIED boxes=9381 slack=1.909e-04
+2 n=20 L_VERIFIED boxes=9409 slack=1.536e-04
+3 n=20 L_VERIFIED boxes=8289 slack=2.224e-04
+4 n=20 L_VERIFIED boxes=8263 slack=7.477e-05
+5 n=20 L_VERIFIED boxes=8279 slack=4.691e-04
+6 n=20 L_VERIFIED boxes=8287 slack=5.137e-04
+7 n=20 L_VERIFIED boxes=8289 slack=2.553e-04
+8 n=20 L_VERIFIED boxes=8857 slack=3.150e-05
+9 n=20 L_VERIFIED boxes=8807 slack=1.358e-04
+10 n=20 L_VERIFIED boxes=8813 slack=7.951e-05
+11 n=20 L_VERIFIED boxes=8841 slack=1.858e-04
+12 n=20 L_VERIFIED boxes=8847 slack=3.883e-04
+13 n=20 L_VERIFIED boxes=5749 slack=8.013e-05
+14 n=20 L_VERIFIED boxes=5761 slack=1.904e-05
+15 n=20 L_VERIFIED boxes=5741 slack=2.815e-04
+16 n=20 L_VERIFIED boxes=5741 slack=3.462e-04
+17 n=20 L_VERIFIED boxes=5739 slack=4.085e-04
+18 n=20 L_VERIFIED boxes=4853 slack=7.974e-05
+19 n=20 L_VERIFIED boxes=4853 slack=1.598e-04
+20 n=20 L_VERIFIED boxes=9603 slack=4.715e-07
+certificates: 21, L verified: 21

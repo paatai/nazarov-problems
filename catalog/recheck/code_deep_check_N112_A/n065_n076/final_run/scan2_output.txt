@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+first knot in [0.5924,0.7373]; intervals of iota in the wrong order: 0
+field zl {'list of length 0': 515}
+field ce {'5.568': 515}
+field pe 515 different values, e.g. ['997.881983127', '428.562756996', '0.00104095933776']
+field ul {'1': 515}
+field vm {'1': 515}
+field V1ap {'1': 515}
+extra functions xf: {('D', 3): 515, ('D', 5): 515, ('s', 's'): 2790}
+keys of xm: ['e1', 'eD', 'eG', 'eX', 'eY', 'ed', 'ee', 'ek', 'et', 'x0', 'x1', 'x2', 'x3', 'x4', 'x5', 'x6']
+keys of p: ['BDD', 'BfD', 'Bff', 'Bfg', 'Bg', 'BgD', 'Bgg', 'DD', 'DX', 'DY', 'Dd', 'Dg', 'Dt', 'G', 'H', 'J', 'N', 'P', 'P0', 'Qd', 'Qt', 'U0', 'Ud', 'Ut', 'W1', 'W2', 'W3', 'W4', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'bD', 'bb', 'be', 'bg', 'eta', 'ga', 'h1', 'k', 'k0', 'l', 'la', 'p11', 'p12', 'p22', 'psi', 'tau', 'tauD', 'taug', 'y1']
+t2: y*/x_k in [1.0112,1.1310]

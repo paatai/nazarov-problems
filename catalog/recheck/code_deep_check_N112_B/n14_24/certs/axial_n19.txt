@@ -1,0 +1,3 @@
+# Curated by Paata Ivanisvili
+# lower bound of b=c/max rho in the balanced position: sum d_i k_xi_i(y)-A0+B0 y>=0 on [0,1)
+{"xi": [0.6, 0.84, 0.92, 0.94], "d": [0.88055656, -0.19067694, 0.07712983, -0.0265301], "A0": 1.04849246, "B0": 6.99703696}

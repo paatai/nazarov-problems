@@ -1,0 +1,1316 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The fifth Busemann-Petty problem in dimensions 14 to 64},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom\emergencystretch=2em\allowdisplaybreaks
+\newcommand{\R}{\mathbb{R}}\newcommand{\E}{\mathbb{E}}\newcommand{\sph}{S^{n-1}}\newcommand{\eps}{\varepsilon}\newcommand{\one}{\mathbf 1}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}\newcommand{\bigla}{\bigl\langle}\newcommand{\bigra}{\bigr\rangle}\newcommand{\tran}{^{\mathsf T}}
+\newcommand{\rr}{\varrho}\newcommand{\io}{\iota}\newcommand{\ka}{\kappa}\newcommand{\Fu}{\mathcal F}\newcommand{\Mx}{\mathcal M_\xi}\newcommand{\Kk}{\mathcal K_k}
+\newcommand{\Cm}{C_-}\newcommand{\Cp}{C_+}\newcommand{\sm}{s_-}\newcommand{\sP}{s_+}\newcommand{\im}{\iota_-}\newcommand{\ip}{\iota_+}
+\newcommand{\B}{\mathcal B}\newcommand{\Q}{\mathcal Q}\newcommand{\Sl}{\mathcal S}\newcommand{\cc}{\mathbf c}\newcommand{\HS}{_{\mathrm{HS}}}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cum}{\operatorname{cum}_4}\newcommand{\Id}{\mathrm{Id}}\newcommand{\Ent}{\operatorname{Ent}}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Var}{Var}\DeclareMathOperator{\Cov}{Cov}\DeclareMathOperator{\dist}{dist}\DeclareMathOperator{\GL}{GL}\DeclareMathOperator{\Hess}{Hess}
+\newcommand{\file}[1]{\texttt{#1}}
+% The set of dimensions of the theorem and the state of the finite part are fixed in the next two macros only.
+\newcommand{\range}{14\le n\le 64}
+\newcommand{\state}{\textbf{Version of 30 December 2026.} The proofs in this text were generated using Grok Bot using Grok Build. The finite part of the proof is finished for all $n$ with $14\le n\le64$; both programs accept the data for each $n$. A second reader of this project derived the whole text again. The text has not been refereed.}
+\begin{document}
+\title[The fifth Busemann--Petty problem]{The fifth Busemann--Petty problem\\ in dimensions 14 to 64}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 52A20; Secondary 44A12, 49Q22, 52A40, 90C22, 65G30}
+\keywords{Busemann--Petty problems, characterization of ellipsoids, central sections, spherical Radon transform, log-concave measures, optimal transport, semidefinite programming, computer-assisted proof}
+\begin{abstract}
+In 1956 Busemann and Petty asked whether an origin-symmetric convex body $K\subset\R^n$, $n\ge3$, must be an ellipsoid if $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, where $h_K$ is the support function. We give a computer-assisted proof that the answer is yes for $\range$. A linear map brings $K$ into the position in which its covariance matrix is a multiple of the identity. Then $K$ has three numerical parameters, and they lie in an explicit compact set. This set is covered by finitely many boxes. For every box a linear combination of proved inequalities, with rational coefficients, shows that no solution other than a ball has its parameters there. The inequalities come from convexity, harmonic analysis on the sphere, moment estimates for log-concave measures and Gaussian optimal transport. Two independent programs check the finite part in exact arithmetic. The proof uses a recent theorem of Letwin on quadratic forms of log-concave vectors; a proof of it is included.
+\end{abstract}
+\maketitle
+\begin{center}\fbox{\parbox{.92\textwidth}{\state}}\end{center}
+\section{Introduction}\label{s:intro}
+\subsection{The problem and the result}
+In the fifth of their ten problems on central sections, Busemann and Petty \cite{BP56} asked whether the ellipsoids are characterized by the property that the largest cone with base $K\cap u^\perp$ and apex in $K$ has the same volume for all $u$. For a convex body $K\subset\R^n$ with support function $h_K(u)=\max_{x\in K}\la x,u\ra$ this property is
+\begin{equation}\label{P5}\tag{P5}
+h_K(u)\,|K\cap u^\perp|=\text{const}\qquad(u\in\sph).
+\end{equation}
+\begin{theorem}[computer-assisted]\label{thm:main}
+Let $\range$, and let $K\subset\R^n$ be a convex body with $0$ in its interior that satisfies \eqref{P5}. Then $K$ is an ellipsoid with centre $0$.
+\end{theorem}
+No smoothness and no closeness to an ellipsoid is assumed. The section volume is an even function of $u$, so \eqref{P5} makes $h_K$ even, that is, $K=-K$. In the plane there are other solutions \cite{Day47}. For every $n\ge3$ a solution close to an ellipsoid is an ellipsoid \cite{ANRY21}.
+
+\subsection{How the proof works}\label{ss:how}
+The analytic part (Sections \ref{s:red}--\ref{s:ball}) holds in all these dimensions at once. It turns the theorem, for each single $n$, into a finite list of inequalities between rational numbers. The finite part (Section \ref{s:cover}) is checked by computer.
+
+\emph{Position.} Property \eqref{P5} is invariant under linear maps. So we may assume that the covariance matrix of the uniform distribution on $K$ is a multiple of the identity, and that the constant in \eqref{P5} has a convenient value. If $K$ is an ellipsoid, it is now a ball. We call such a $K$ a \emph{solution} and have to show that its radial function $\rr$ is constant.
+
+\emph{Three parameters.} To every solution belong three numbers: $C$ (it measures the volume), $s$ (the size of the covariance) and $\io$ (a mean of $\rr^{n-1}$). For a ball $C=s=\io=1$. Simple inequalities show that $(C,s,\io)$ lies in a compact set that depends only on $n$.
+
+\emph{Certificates.} Cover this set by boxes. Every solution satisfies many inequalities of the form
+\[
+\la A_i\ra\ge0,\qquad i=1,\dots,k,
+\]
+where $\la\cdot\ra$ is the mean over the sphere and $A_i$ is a function built from $K$; for instance, that a support function is at least the radial function, or that a spherical harmonic has nonnegative norm. Suppose that for some box there are numbers $w_i\ge0$ and $a>0$ such that $\sum_iw_iA_i\le-a$ for every body with parameters in the box. Then
+\[
+0\le\sum_iw_i\la A_i\ra\le-a<0,
+\]
+so there is no solution in this box. The list of the $w_i$ is the certificate. It is found by semidefinite programming in floating point arithmetic. Then it is rounded to rational numbers, and the inequality is proved for the rounded numbers in exact arithmetic. How the numbers were found plays no role for the proof.
+
+\emph{The ball.} One small box contains the parameters $(1,1,1)$ of the ball and cannot be excluded. There a certificate shows that $K$ is close to a ball in the mean, and a contraction argument (Section \ref{s:ball}) shows that $K$ is a ball.
+
+\subsection{Sources}\label{ss:sources}
+A preprint of S.~Shao \cite{Sh} from December 2026 claims Theorem \ref{thm:main} for all $n\ge3$. Its finite part rests on data that are not public. The present proof does not use these data. It uses several ideas of \cite{Sh}, and it proves again everything that it takes from there: the comparison of marginals (Lemmas \ref{l:marg} and \ref{l:maj}), the first transport inequality, the inequality for parallel bodies, the a priori bounds of Section \ref{ss:apriori}, the exclusion of large $C$, the contraction argument, and the entropy bound (Proposition \ref{p:ent}), which goes back to a method of Kipp and Milman \cite{KM}. New here are the scheme with one position and three parameters, all certificates, the constant $B$ of Proposition \ref{p:B}, the second transport inequality \eqref{T2}, the constants in Proposition \ref{p:stein} and Corollary \ref{c:mom}, and the test with additional radial functions (Section \ref{s:test}).
+
+\subsection{What is used from outside}\label{ss:outside}
+\begin{itemize}
+\item \emph{All $n$:} the Brunn--Minkowski inequality; the Blaschke--Santal\'o inequality; the Funk--Hecke formula and the completeness of spherical harmonics \cite{Gr}; Letwin's inequality \cite[Theorem 1.2]{Le}: $\Var\la MX,X\ra\le8\tr M^2$ for every isotropic log-concave random vector $X$ and every symmetric matrix $M$.
+\item \emph{$n\ge18$:} the Brenier map, its regularity, and Caffarelli's contraction theorem \cite{Br,CaR,Ca,CF}.
+\item \emph{Single inequalities, used in some boxes for $n\ge20$:} L\'evy's isoperimetric inequality on the sphere and Pr\'ekopa's theorem.
+\end{itemize}
+Letwin's theorem enters in every dimension. His preprint of 2026 has not been refereed; therefore Appendix \ref{a:letwin} contains a complete proof of the theorem from published results. All other theorems in this list are published.
+
+\subsection{How to read and how to check}\label{ss:read}
+Sections \ref{s:red}--\ref{s:tools} prove the inequalities. Section \ref{s:test} defines the certificate of a box and proves what it implies. Section \ref{s:ball} treats the ball, Section \ref{s:cover} the cover and the computations. A reader who wants to check the proof has to read Sections \ref{s:red}--\ref{s:cover} and to run two programs (Section \ref{ss:run}); the names in the data files are explained in Appendix \ref{a:names}. The two programs were written independently from the text. They share no code, but both use the library python-flint for rational numbers and ball arithmetic.
+
+\subsection{Notation}\label{ss:not}
+Throughout $n\ge14$ and $m=n-1$. We write $\la F\ra$ for the mean of $F$ with respect to the rotation invariant probability measure $\sigma$ on $\sph$, and $|F|^2=\la F^2\ra$. $\nabla$ and $\Delta$ are the gradient and the Laplacian of the sphere. $\ka_j$ is the volume of the unit ball of $\R^j$, and $(z)_+=\max(z,0)$. For symmetric matrices $A\ge0$ means positive semidefinite, and $|A|^2=\tr A\tran A$. For $0\le\xi<1$ let $(\Mx w)(u)$ be the mean of $w$ over the points $u'\in\sph$ with $u'\cdot u=\xi$; $\Fu=\mathcal M_0$ is the \emph{Funk transform}. $\Pi_j$ is the orthogonal projection onto the spherical harmonics of degree $j$, and $F_j=\Pi_jF$. All functions below are even, so only even $j$ occur; $\sum_j$ always means the sum over $j=2,4,6,\dots$
+\section{Position and parameters}\label{s:red}
+\subsection{The position}
+Let $K$ satisfy \eqref{P5}; recall $K=-K$. Let $\rr$ be its radial function and $h$ its support function. In polar coordinates $|K\cap u^\perp|=\ka_m\Fu(\rr^m)(u)$. So \eqref{P5} says that $h\,\Fu(\rr^m)$ is constant. For $T\in\GL(n)$, $u\in\sph$ and $v=T\tran u/|T\tran u|$ we have $h_{TK}(u)=|T\tran u|\,h_K(v)$ and $|TK\cap u^\perp|=|\det T|\,|K\cap v^\perp|/|T\tran u|$. Hence \eqref{P5} holds for $TK$ as well, and the constant is multiplied by $|\det T|$. We choose $T$ such that
+\begin{equation}\label{N}
+(n+2)\Cov(\mathrm{Unif}\,K)=s^2\,\Id\ \text{ for some }s>0,\qquad\qquad h\,\Fu(\rr^m)=1 .
+\end{equation}
+Then $K$ is a ball if and only if the original body is an ellipsoid. A convex body $K=-K$ with \eqref{N} is called a \emph{solution}. We have to show that $\rr$ is constant for every solution. The following functions on $\sph$ are used throughout:
+\begin{gather*}
+x=1/\rr,\qquad y=1/h=\Fu f,\qquad f=\rr^m,\qquad q=\rr^n,\qquad g=\rr^{n+2},\qquad t=\Delta y,\qquad Y=\Pi_2f .
+\end{gather*}
+$x$ is the support function and $y$ the radial function of the polar body $K^\circ$. The parameters are $s$ and
+\[
+\io=\la f\ra=\la y\ra,\qquad C=1/\la q\ra .
+\]
+($\Fu$ preserves means.) Let $\nu$ be the probability measure $C\rr^n\sigma$. Then $|K|=\ka_n\la q\ra=\ka_n/C$, a uniformly distributed point of $K$ has a direction with law $\nu$, and the matrix in \eqref{N} is $n\la g\,uu\tran\ra/\la q\ra$. Therefore
+\begin{equation}\label{g2}
+\Pi_2g=0,\qquad \la g\ra=s^2/C,\qquad \E_\nu\rr^2=s^2 .
+\end{equation}
+
+\subsection{Three simple inequalities}
+\begin{align}
+\io&\ge\frac1{Cs}, &&\text{since }(\E\rr)^3\le\E\rr^3\text{ for the probability }f\sigma/\io,\ \E\rr=\tfrac1{C\io},\ \E\rr^3=\tfrac{s^2}{C\io};\label{io1}\\
+\io&\le C^{-m/n}, &&\text{since }\la f\ra^{n/m}\le\la f^{n/m}\ra=1/C;\label{io2}\\
+\io&\le C^{1/n}, &&\text{since }\io^n\le\la y^n\ra=|K^\circ|/\ka_n\le\ka_n/|K|=C\text{ (Blaschke--Santal\'o)}.\label{io3}
+\end{align}
+In particular $\io\le1$. If $\rr$ is not constant, then
+\begin{equation}\label{nonconst}
+\min\rr^m<\io<\max\rr^m\qquad\text{and}\qquad \max\rr>s .
+\end{equation}
+Moreover $\min h=\min\rr$ and $\max h=\max\rr$, because $K=-K$ is convex.
+
+\subsection{The radii}
+Put $a_0=\ka_n/(2\ka_m)$ and $Y_0=a_0/C$. For $1/n\le Y_0\le1$ let $k\in[0,1]$ be the solution of $\int_0^1(1-kv)^m\dd v=Y_0$, let $b=(nY_0-1)/m$, and define $\lambda_\pm(C)>0$ by
+\begin{gather*}
+\lambda_-(C)^2=\frac{Y_0}{(n+2)I},\quad I=\int_0^1v^2(1-kv)^m\dd v,\qquad\qquad \lambda_+(C)^2=\frac{Y_0}{(n+2)J},\\
+J=\frac{b^3}3+(1-b)\Bigl(\frac{b^2}n+\frac{2b(1-b)}{n(n+1)}+\frac{2(1-b)^2}{n(n+1)(n+2)}\Bigr).
+\end{gather*}
+\begin{lemma}\label{l:marg}
+For every solution $1/n\le Y_0\le1$, and
+\[
+s\,\lambda_-(C)\le\rr,h\le s\,\lambda_+(C).
+\]
+The functions $\lambda_\pm$ are nondecreasing in $C$. If $Y_0=1/n$, there is no solution.
+\end{lemma}
+\begin{proof}
+Let $Z$ be uniformly distributed in $K$ and let $e$ be a unit vector. The density of $Z\cdot e$ at $0$ is $|K\cap e^\perp|/|K|=\ka_my(e)C/\ka_n=1/(2Y_0h(e))$. Let $\varphi(v)$, $0\le v\le1$, be the density at $v\,h(e)$ divided by the density at $0$. By the Brunn--Minkowski inequality and symmetry $\varphi^{1/m}$ is concave and nonincreasing, and $\varphi(0)=1$. The total mass and the second moment $\E(Z\cdot e)^2=s^2/(n+2)$ give
+\begin{equation}\label{phi}
+\int_0^1\varphi=Y_0,\qquad\int_0^1v^2\varphi=\frac{Y_0\,s^2}{(n+2)h(e)^2}.
+\end{equation}
+Since $1-v\le\varphi^{1/m}\le1$, we have $1/n\le Y_0\le1$. If $Y_0=1/n$, then $\varphi=(1-v)^m$ for all $e$. By \eqref{phi} $h$ is constant and $K$ is a ball; but the marginals of a ball are not of this form.
+
+\emph{Lower bound.} The function $\varphi^{1/m}-(1-kv)$ is concave and vanishes at $v=0$, and $\varphi$ and $(1-kv)^m$ have the same integral. So $\varphi-(1-kv)^m$ is first $\ge0$ and then $\le0$, and therefore $\int v^2\varphi\le I$. Insert \eqref{phi}: $h(e)\ge s\lambda_-(C)$.
+
+\emph{Upper bound.} The function $p(v)=\min(1,\frac{1-v}{1-b})^m$ has the integral $b+(1-b)/n=Y_0$. On $[0,b]$ we have $\varphi\le1=p$. On $[b,1]$ the function $\varphi^{1/m}-p^{1/m}$ is concave, $\le0$ at $b$ and $\ge0$ at $1$. So $\varphi-p$ is first $\le0$ and then $\ge0$, and $\int v^2\varphi\ge\int v^2p=J$. Hence $h(e)\le s\lambda_+(C)$.
+
+The bounds for $\rr$ follow from $\min\rr=\min h$ and $\max\rr=\max h$.
+
+\emph{Monotonicity.} In both families the quotient of the profile with the larger integral and the one with the smaller integral is nondecreasing in $v$. So the normalized second moments $I/Y_0$ and $J/Y_0$ increase with $Y_0=a_0/C$, and $\lambda_\pm(C)^2=\frac1{n+2}\cdot\frac{Y_0}I$, resp.\ $\frac1{n+2}\cdot\frac{Y_0}J$, do not decrease in $C$.
+\end{proof}
+For $C\le a_0$ we put $\lambda_-(C)=(3/(n+2))^{1/2}$, the value at $Y_0=1$; no solution has $C<a_0$.
+
+\subsection{The entropy bound} The next inequality bounds $s$ from above. It is proved in Section \ref{ss:entropy} and used only for $n\ge18$: for every solution
+\begin{equation}\label{ent}
+n\log s+\log C\le\mathfrak a_n:=\frac n2\log(\pi(n+2))-\log\Gamma\Bigl(1+\frac n2\Bigr)-1.2296\,n .
+\end{equation}
+\section{Differential inequalities}\label{s:diff}
+Let $K$ be a solution, and let $0<r\le\min\rr=\min h$ and $R\ge\max\rr=\max h$. The functions $x,h,y,f$ are Lipschitz. The Funk transform multiplies harmonics of degree $j$ by numbers $r_j$ with $\sup_jj^2|r_j|<\infty$ (Section \ref{s:harm}). So $y=\Fu f$ is in the Sobolev space $H^2(\sph)$, and $t=\Delta y\in L^2$.
+\begin{lemma}\label{l:point}
+Almost everywhere
+\begin{align}
+&x\ge y,\qquad\nabla x\cdot\nabla y\ge y(x-y);\label{d1}\\
+&|\nabla x|^2\le r^{-2}-x^2,\qquad|\nabla y|^2\le R^2y^4-y^2;\label{d2}\\
+&t\le(n-3+2R^2x^2)\,y.\label{d4}
+\end{align}
+For every Lipschitz function $p\ge0$
+\begin{equation}\label{d3}
+\la m\,x\,p\ra-\la\nabla p\cdot\nabla x\ra\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$x\ge y$ means $h\ge\rr$. If $x$ and $h$ are differentiable at $u$, then $P=xu+\nabla x$ is a point of $K^\circ$ and $P'=hu+\nabla h$ is a point of $K$. So $1\ge P\cdot P'=xh+\nabla x\cdot\nabla h$. Insert $h=1/y$ and $\nabla h=-\nabla y/y^2$ to get \eqref{d1}. Moreover $|P|\le1/r$ and $|P'|\le R$, which is \eqref{d2}. The function $x$ is the restriction of a convex function that is homogeneous of degree one; hence $\Delta x+mx$ is a nonnegative measure, which is \eqref{d3}. In the same way $\Delta h+mh\ge0$. Since $\Delta h=-t/y^2+2|\nabla y|^2/y^3$, \eqref{d2} gives $t\le my+2|\nabla y|^2/y\le(m-2+2R^2y^2)y$, and $y\le x$.
+\end{proof}
+By \eqref{d1} and integration by parts, for every $a>0$
+\begin{equation}\label{d6}
+\la\rr^a\,t\ra=a\la x^{-a-1}\,\nabla x\cdot\nabla y\ra\ge0 .
+\end{equation}
+
+\subsection*{The differential part of a certificate}
+Let $x_0<x_1<\dots<x_N$ be numbers with $x_0\le1/R$ and $x_N\ge1/r$, so that the values of $x=1/\rr$ lie in $[x_0,x_N]$. Let $\psi,\chi,N$ be continuous functions on $[x_0,x_N]$ that are affine on every segment $[x_i,x_{i+1}]$, with $\chi,N\ge0$. Let $\eta,\theta\ge0$ be constant on every segment, and let $\beta\ge0$ and $i_0$ be constants. Put $d=y-i_0$ and
+\begin{equation}\label{B}
+\B=\eta\,y(x-y)+\psi(x)\,t+N(x)\,d\,t-\theta\,(r^{-2}-x^2)-m\,x\,\bigl(\chi(x)+\beta(x-y)\bigr).
+\end{equation}
+\begin{lemma}\label{l:diff}
+Suppose that on every segment, with the constants $A=\beta+\chi'+\theta$ and $c=\eta+\beta-\psi'$,
+\begin{equation}\label{G}
+A\ge0\quad\text{and}\quad4A\,N(x)\ge(c-N'd)^2\qquad\text{whenever }\ x_i\le x\le x_{i+1},\ \ 1/R\le i_0+d\le x .
+\end{equation}
+Then $\la\B\ra\le0$ for every solution with $r\le\rr\le R$.
+\end{lemma}
+\begin{proof}
+Write $a=\nabla x$ and $p=\nabla y$. We have $\la\eta y(x-y)\ra\le\la\eta\,a\cdot p\ra$ by \eqref{d1}. Integration by parts gives $\la\psi t\ra=-\la\psi'a\cdot p\ra$ and $\la Ndt\ra=-\la N'd\,a\cdot p+N|p|^2\ra$. By \eqref{d2} $-\la\theta(r^{-2}-x^2)\ra\le-\la\theta|a|^2\ra$. By \eqref{d3} with the test function $\chi(x)+\beta(x-y)\ge0$ the last term has mean at most $-\la(\chi'+\beta)|a|^2\ra+\beta\la a\cdot p\ra$. The sum is
+\[
+\la\B\ra\le-\bigla A|a|^2-(c-N'd)\,a\cdot p+N|p|^2\bigra\le0 .
+\]
+On a level set $\{x=x_i\}$ we have $a=0$ almost everywhere, hence $y(x-y)\le0$ there by \eqref{d1}. So it does not matter which one-sided values of $\eta,\theta,\psi',\chi',N'$ are used at $x_i$.
+\end{proof}
+The function $(x,d)\mapsto4AN(x)-(c-N'd)^2$ is concave, and the set in \eqref{G} lies in the convex hull of the four points $(x,d)$ with $x\in\{x_i,x_{i+1}\}$ and $d\in\{1/R-i_0,\ x-i_0\}$. So \eqref{G} has to be checked only at these four points. For $n\le18$ the certificates have a constant $N$.
+
+By Lemma \ref{l:point} the following function is nonnegative almost everywhere, for all functions $\alpha_1,\alpha_2,\alpha_3\ge0$ of $x$:
+\begin{equation}\label{S1}
+\alpha_1\,(x-y)+\alpha_2\,(y-1/R)(x-y)+\alpha_3\,\bigl((n-3+2R^2x^2)y-t\bigr).
+\end{equation}
+\section{Harmonic analysis}\label{s:harm}
+Let $P_j$ be the zonal polynomial of degree $j$ in dimension $n$ with $P_j(1)=1$:
+\[
+P_0=1,\qquad P_1(z)=z,\qquad (j+n-2)P_{j+1}(z)=(2j+n-2)\,z\,P_j(z)-j\,P_{j-1}(z).
+\]
+By the Funk--Hecke formula $\Mx$ multiplies harmonics of degree $j$ by $P_j(\xi)$. In particular $\Fu$ multiplies them by $r_j=P_j(0)$, where $r_0=1$ and $r_{j+2}=-\frac{j+1}{j+n-1}\,r_j$. So for even $j\ge2$
+\begin{equation}\label{rt}
+y_j=r_jf_j,\qquad (\Delta y)_j=\tau_jf_j,\qquad\tau_j:=-j(j+n-2)\,r_j;\qquad r_2=-\tfrac1m,\quad\tau_2=\tfrac{2n}m,\quad r_4=\tfrac3{(n-1)(n+1)} .
+\end{equation}
+\begin{lemma}\label{l:mult}
+For even $j\ge2$ the numbers $|r_j|$ and $|\tau_j|$ decrease. If $0\le\xi<1$ and $j\ge J$, $J$ even, then $|P_j(\xi)|\le\E\bigl(\xi^2+(1-\xi^2)U^2\bigr)^{J/2}$, where $U$ is a coordinate of a uniformly distributed point of $S^{n-2}$, and $\E U^{2i}=\prod_{l<i}\frac{1+2l}{n-1+2l}$.
+\end{lemma}
+\begin{proof}
+The first claim is clear. For the second, $|\tau_{j+2}/\tau_j|=\frac{(j+1)(j+2)(j+n)}{j(j+n-2)(j+n-1)}$, and the denominator minus the numerator is $(n-6)\,j(j+n)-2n>0$. For the third, apply $\Mx$ at $e_1$ to the harmonic polynomial $(u_1+iu_2)^j$: $P_j(\xi)=\E\bigl(\xi+i(1-\xi^2)^{1/2}U\bigr)^j$. The modulus of the bracket is $(\xi^2+(1-\xi^2)U^2)^{1/2}\le1$.
+\end{proof}
+
+\subsection*{Means of products} Fix a constant $i_0$, and let $D,E_1,\dots,E_M$ be further bounded functions of $x$. We use the constant function $\zeta=\io-i_0$ and
+\[
+X=f-i_0,\qquad d=y-i_0,\qquad V=(f,g,D,E_1,\dots,E_M)\tran,\qquad \Phi=(1,X,g,D,d,t,Y,\zeta,E_1,\dots,E_M)\tran .
+\]
+For even $j\ge2$ let $G_j\ge0$ be the Gram matrix of the components $V_j=\Pi_jV$ in $L^2(\sigma)$. By \eqref{rt} the component of degree $j$ of $\Phi$ is $\mathbf T_jV_j$ with the matrix $\mathbf T_j$ whose rows are
+\begin{equation}\label{Tj}
+0,\quad e_f,\quad e_g,\quad e_D,\quad r_je_f,\quad\tau_je_f,\quad\one_{j=2}\,e_f,\quad0,\quad e_{E_1},\dots,e_{E_M}
+\end{equation}
+($e_f,e_g,\dots$ are the unit row vectors). The means of the entries of $\Phi$ are
+\begin{equation}\label{mu}
+\mu=(1,\ \zeta,\ \la g\ra,\ \la D\ra,\ \zeta,\ 0,\ 0,\ \zeta,\ \la E_1\ra,\dots,\la E_M\ra)\tran .
+\end{equation}
+By Parseval's identity, for every real symmetric matrix $\cc$,
+\begin{equation}\label{prod}
+\la\Phi\tran\cc\,\Phi\ra=\mu\tran\cc\,\mu+\sum_j\tr\bigl(\mathbf T_j\tran\cc\,\mathbf T_j\,G_j\bigr).
+\end{equation}
+For $j=2$ the row and the column of $g$ in $G_2$ vanish by \eqref{g2}. Two more consequences of \eqref{rt} are
+\begin{equation}\label{yio}
+\la(y-\io)^2\ra=\sum_jr_j^2|f_j|^2,\qquad\la|\nabla y|^2\ra=-\la yt\ra=\sum_j(-\tau_jr_j)|f_j|^2 .
+\end{equation}
+\section{Inequalities with positive kernels}\label{s:kern}
+From now on a \emph{box} is fixed: numbers $\Cm\le C\le\Cp$ and $\sm\le s\le\sP$, and bounds $\im\le\io\le\ip$. All inequalities below hold for every solution with parameters in the box. We put
+\[
+D_k=\rr^{n+2k}/\sP^{2k-2}\quad(k\ge2),\qquad D=D_2=\rr^{n+4}/\sP^2 .
+\]
+\subsection{Products along latitudes}\label{ss:lat}
+$\Mx$ preserves nonnegative functions. So for all functions $W_1,W_2\ge0$ and $0<\xi<1$
+\begin{equation}\label{lat}
+0\le\la W_1\,\Mx W_2\ra=\la W_1\ra\la W_2\ra+\sum_jP_j(\xi)\,\la W_{1,j}\,W_{2,j}\ra .
+\end{equation}
+It is used for the following nonnegative functions, all of them linear combinations of $1$ and entries of $V$:
+\begin{gather}\label{Wlist}
+f,\quad g,\quad D,\quad E_a,\quad g-r^3f,\quad f-R^{-3}g,\quad D-r^2\sP^{-2}g,\quad g-\sP^2R^{-2}D,\\
+\nonumber f-E_a\ \ (\text{if }E_a\le f),\qquad g-\tfrac{n+2}m\,b^3f+\tfrac3m\,b^{n+2}\quad(b>0).
+\end{gather}
+The last function is nonnegative because $g=f^{(n+2)/m}$ is a convex function of $f$; compare with its tangent at $f=b^m$.
+
+\subsection{Fourth moments}\label{ss:fourth}
+Put $\ell_n=(n+1)/(n+3)$.
+\begin{proposition}\label{p:letwin}
+For all real $\alpha,\beta$
+\[
+\la\rr^{n+4}(\alpha+\beta Y)^2\ra\le\frac{s^4}C\,\ell_n\Bigl[\alpha^2\,\frac{n+8}{n+2}+4\beta^2|Y|^2\Bigr].
+\]
+\end{proposition}
+\begin{proof}
+$Y(u)=u\tran Bu$ with a symmetric matrix $B$, $\tr B=0$, and $|Y|^2=2\tr B^2/(n(n+2))$. The probability density proportional to $\exp(-\|z\|_K)$ is log-concave. In polar coordinates it is the law of $T\rr(\theta)\theta$ with independent $T\sim\Gamma(n,1)$ and $\theta\sim\nu$. By \eqref{g2} its covariance matrix is $\frac1n\E T^2\,s^2\,\Id=(n+1)s^2\,\Id$. So
+\begin{equation}\label{X1}
+X'=\frac{T\rr(\theta)\,\theta}{(n+1)^{1/2}s}
+\end{equation}
+is isotropic, even and log-concave. For $M=\alpha\Id+\beta B$ Letwin's theorem gives $\E\la MX',X'\ra^2\le8\tr M^2+(\tr M)^2=\alpha^2n(n+8)+4\beta^2n(n+2)|Y|^2$. With $\E T^4=n(n+1)(n+2)(n+3)$ the left side is $\frac{n(n+2)(n+3)}{(n+1)s^4}\,C\,\la\rr^{n+4}(\alpha+\beta Y)^2\ra$.
+\end{proof}
+Adding two such inequalities we get, for every positive semidefinite matrix $\binom{p_{11}\ p_{12}}{p_{12}\ p_{22}}$,
+\begin{equation}\label{let2}
+\la\rr^{n+4}(p_{11}+2p_{12}Y+p_{22}Y^2)\ra\le\frac{s^4}C\,\ell_n\Bigl[p_{11}\frac{n+8}{n+2}+4p_{22}|Y|^2\Bigr].
+\end{equation}
+For $\alpha=1$, $\beta=0$ the constant $8$ may be replaced by any number $c$ with $\Var|X'|^2\le c\,n$; by Corollary \ref{c:mom} $c=5.36$ is allowed, because $X'$ is even. The certificates use $c=8$ or $c=5.568$. Together with Jensen's inequality,
+\begin{equation}\label{let1}
+\frac{s^4}C\le\la\rr^{n+4}\ra\le\ell_n\,\frac{n+c}{n+2}\,\frac{s^4}C ,\qquad\quad \frac{s^4}C\le(\sm^2+\sP^2)\la g\ra-\sm^2\sP^2\la q\ra .
+\end{equation}
+The last inequality is $(s^2-\sm^2)(\sP^2-s^2)\ge0$ multiplied by $1/C$, see \eqref{g2}.
+
+\subsection{The kernels $\mathcal K_k$}\label{ss:Kk}
+For $k\ge2$ let $\Kk$ be the integral operator on $\sph$ with the kernel $(u\cdot w)^{2k}/c_k$, where $c_k=\la(u\cdot w)^{2k}\ra=(\frac12)_k/(\frac n2)_k$ and $(a)_k=a(a+1)\cdots(a+k-1)$. Its rows have integral one. On harmonics of degree $2i$ it acts as multiplication by
+\begin{equation}\label{lamk}
+\lambda_{k,2i}=\prod_{p<i}\frac{2k-2p}{n+2k+2p}\ \ (i\le k),\qquad\lambda_{k,2i}=0\ \ (i>k)
+\end{equation}
+(Funk--Hecke, Rodrigues' formula and $2i$ integrations by parts). Let $Z$ be uniform in $K$. In polar coordinates $\E(Z\cdot e)^{2k}=\frac n{n+2k}\,C\,\la(e\cdot w)^{2k}\rr^{n+2k}(w)\ra_w$. Hence
+\begin{equation}\label{KD}
+(\Kk D_k)(e)=\frac{s^{2k}}{C\,\sP^{2k-2}}\,\Psi_{2k}(e),\qquad \Psi_{2k}(e):=\frac{(\frac n2+1)_k}{(\frac12)_k}\,\frac{\E(Z\cdot e)^{2k}}{s^{2k}} .
+\end{equation}
+So $\Kk D_k$ is a moment of a marginal of $K$, and such moments are controlled by the width $h(e)$, because the marginals have concave $m$-th roots.
+\begin{lemma}\label{l:maj}
+There is an explicit nondecreasing function $F_k$ of $x$, which depends on $n,k,\Cp,\sP$, such that $\Psi_{2k}(e)\le F_k(x(e))$ for all unit vectors $e$. Hence
+\begin{equation}\label{Uk}
+\Kk D_k\le U_k:=\frac{\sP^2}{\Cm}\,F_k(x).
+\end{equation}
+\end{lemma}
+The proof is in Section \ref{ss:maj}. The lemma is used as follows.
+\begin{lemma}\label{l:kern}
+\emph{(a)} For every symmetric matrix $\mathbf B\ge0$
+\begin{equation}\label{Ka}
+\Bigl\la\frac{U_k}{D_k}\,V\tran\mathbf B\,V\Bigr\ra\ge\la V\ra\tran\mathbf B\,\la V\ra+\sum_j\lambda_{k,j}\tr(\mathbf B\,G_j).
+\end{equation}
+\emph{(b)} For every function $W\ge0$\quad
+$\displaystyle\la W\,U_2\ra\ge\la W\,\mathcal K_2D\ra=\la W\ra\la D\ra+\sum_j\lambda_{2,j}\la W_j,D_j\ra .$
+\end{lemma}
+\begin{proof}
+(b) is clear. For (a) it suffices to treat $V\tran\mathbf BV=W^2$ with one real function $W$. Let $L\ge0$ be the symmetric kernel of $\Kk$. Then
+\[
+\begin{aligned}\la W\,\Kk W\ra&=\iint L(e,w)W(e)W(w)\le\frac12\iint L(e,w)\Bigl[W(e)^2\frac{D_k(w)}{D_k(e)}+W(w)^2\frac{D_k(e)}{D_k(w)}\Bigr]\\&=\Bigl\la W^2\,\frac{\Kk D_k}{D_k}\Bigr\ra\le\Bigl\la W^2\,\frac{U_k}{D_k}\Bigr\ra .\end{aligned}
+\]
+The left side equals $\la W\ra^2+\sum_j\lambda_{k,j}|W_j|^2$.
+\end{proof}
+
+\subsection{Proof of Lemma \ref{l:maj}}\label{ss:maj}
+Fix $e$ and put $W=h(e)/s$. The random variable $|Z\cdot e|/s$ has a density $\theta$ on $[0,W]$ such that $\theta^{1/m}$ is concave and nonincreasing. By the proof of Lemma \ref{l:marg} $\theta(0)=1/(WY_0)$ with $Y_0=a_0/C$, and the second moment is $1/(n+2)$. Put $y_0=a_0/\Cp\le Y_0$.
+
+\emph{The model densities.} For $0\le\eps\le1$ and $j\ge0$ let
+\[
+I_j(\eps)=\int_0^1v^j\bigl(1-(1-\eps)v\bigr)^m\dd v=\sum_{i=0}^{n-1}\binom{i+j}j\frac{\eps^i}{n\binom{n+j}j} .
+\]
+$I_0$ increases from $1/n$ to $1$. Let $I_0(\eps_*)=y_0$. For $0\le\eps\le\eps_*$ put $a=(y_0-I_0(\eps))/(1-I_0(\eps))\ge0$ and define $p_\eps$ on $[0,1]$ by: $p_\eps=1$ on $[0,a]$, and $p_\eps^{1/m}$ is affine on $[a,1]$ with the values $1$ at $a$ and $\eps$ at $1$. Then $\int p_\eps=a+(1-a)I_0(\eps)=y_0$, and the moments are
+\[
+J_j(\eps)=\int_0^1v^jp_\eps(v)\dd v=\frac{a^{j+1}}{j+1}+\sum_{l=0}^j\binom jl a^{j-l}(1-a)^{l+1}I_l(\eps).
+\]
+$J_j$ increases with $\eps$ for $j\ge1$: if $\eps'<\eps''$, then $a'>a''$, and $p_{\eps'}^{1/m}-p_{\eps''}^{1/m}$ is $0$ on $[0,a'']$, positive on $(a'',a']$, and affine on $[a',1]$ with a negative value at $1$. So $p_{\eps'}-p_{\eps''}$ is first $\ge0$ and then $\le0$, and its integral is zero.
+
+Put $W(\eps)=\bigl(y_0/((n+2)J_2(\eps))\bigr)^{1/2}$. This function decreases from $W(0)=\lambda_+(\Cp)$ to $W(\eps_*)=\lambda_-(\Cp)$. The function $\theta_\eps(\tau)=p_\eps(\tau/W(\eps))/(W(\eps)y_0)$ is a probability density on $[0,W(\eps)]$ with second moment $1/(n+2)$ and $2k$-th moment $W(\eps)^{2k}J_{2k}(\eps)/y_0$.
+
+\emph{Comparison.} We have $W\le\lambda_+(C)\le W(0)$. Let $\eps$ be the parameter with $W(\eps)=\max(W,W(\eps_*))$. We claim that $\theta_\eps-\theta$ has the signs $+,-,+$ on three consecutive intervals (some may be empty).
+
+If $W\ge W(\eps_*)$, both densities live on $[0,W]$. On the plateau $\theta_\eps=1/(Wy_0)\ge1/(WY_0)\ge\theta$. On the rest $\theta^{1/m}-\theta_\eps^{1/m}$ is concave and $\le0$ at the left end, so it has the signs $-,+,-$. If $W<W(\eps_*)$, then $\eps=\eps_*$ and $a=0$. On $[0,W]$ the function $\theta_\eps^{1/m}-\theta^{1/m}$ is convex, so it has the signs $+,-,+$; and $\theta=0<\theta_\eps$ to the right of $W$.
+
+Suppose $\theta\ne\theta_\eps$. The integrals and the second moments agree, so there are exactly two changes of sign, at $\tau_1<\tau_2$. Let $\ell(z)$ be the secant of $z\mapsto z^k$ at $z=\tau_1^2,\tau_2^2$. By convexity $\tau^{2k}-\ell(\tau^2)$ has the signs $+,-,+$ on the same three intervals. Hence
+\[
+0\le\int\bigl(\tau^{2k}-\ell(\tau^2)\bigr)(\theta_\eps-\theta)\dd\tau=\int\tau^{2k}(\theta_\eps-\theta)\dd\tau .
+\]
+This bounds $\E(Z\cdot e)^{2k}/s^{2k}$ by $W(\eps)^{2k}J_{2k}(\eps)/y_0$. Finally $W(\eps)\ge W=h(e)/s\ge\rr(e)/s\ge1/(\sP x(e))$. So the lemma holds with
+\begin{equation}\label{Fk}
+F_k(x)=\sup\Bigl\{\frac{(\frac n2+1)_k}{(\frac12)_k}\cdot\frac{W(\eps)^{2k}J_{2k}(\eps)}{y_0}:\ 0\le\eps\le\eps_*,\ W(\eps)\ge\frac1{\sP x}\Bigr\},
+\end{equation}
+which is nondecreasing in $x$, because the set grows with $x$.\qed
+
+\begin{remark}[numerical bounds for $F_k$]\label{r:Fk}
+Divide $[0,\eps_*]$ into cells $[\eps_i,\eps_{i+1}]$; the last node is a rational number that is at least $\eps_*$. On a cell $W(\eps)\le W(\eps_i)$ and $J_{2k}(\eps)\le J_{2k}(\eps_{i+1})$, which bounds the expression in \eqref{Fk} by a number $M_i$. For given $x$ the maximum of the $M_i$ over all cells with $W(\eps_i)\ge1/(\sP x)$ is an upper bound of $F_k(x)$. On a segment $[x_i,x_{i+1}]$ of the radial variable the programs use one of two upper bounds: the value at the right end, or an affine function. The affine function $c_0+c_1x$, $c_1\ge0$, is obtained as follows. Let $z_0<\dots<z_{12}$ be equidistant points of the segment, $z_0=x_i$, $z_{12}=x_{i+1}$, and let $M(z_l)\ge F_k(z_l)$ be the bounds above. If $c_0+c_1z_l\ge M(z_{l+1})$ for $0\le l<12$, then for $z_l\le x\le z_{l+1}$ we have $F_k(x)\le F_k(z_{l+1})\le c_0+c_1z_l\le c_0+c_1x$.
+\end{remark}
+
+\subsection{Long rays are rare}\label{ss:cap}
+Let $\mathcal C(b)$ be the measure of a spherical cap of angular radius $b$ ($\mathcal C(b)=1$ for $b\ge\pi$). Let $r_1>1/\im$, $\cos d_0=1/(r_1\im)$ and
+\[
+e(d)=\Bigl(\im-\frac1{r_1\cos d}\Bigr)_+^2\ (0\le d\le d_0),\qquad \mathcal E(b)=\int_0^{d_0}(-e'(d))\,\mathcal C(b+d)\dd d .
+\]
+\begin{lemma}\label{l:cap}
+Let $b_1$ be such that $\sigma(\rr\ge r_1)\le\mathcal C(b_1)$, and put $\gamma=\mathcal E(b_1)/\mathcal C(b_1)$. Then
+\begin{equation}\label{cap}
+\la(y-i_0)^2\ra\ge\la(y-\io)^2\ra\ge\gamma\,\sigma(\rr\ge r_1)\qquad\text{for every }i_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $A=\{\rr\ge r_1\}$; we may assume $\sigma(A)>0$. Suppose $\dist(v,A)\le d<\pi/2$. Then there is $u\in A$ with $u\cdot v\ge\cos d$. So $h(v)\ge\rr(u)\,u\cdot v\ge r_1\cos d$, and $\io-y(v)\ge\im-1/(r_1\cos d)$. Therefore $(y-\io)^2\ge e(\dist(\cdot,A))$ where $\dist(\cdot,A)\le d_0$. Fubini's theorem gives
+\[
+\la(y-\io)^2\ra\ge\int_0^{d_0}(-e'(d))\,\sigma(\dist(\cdot,A)\le d)\dd d .
+\]
+Let $\sigma(A)=\mathcal C(b)$. By L\'evy's inequality $\sigma(\dist(\cdot,A)\le d)\ge\mathcal C(b+d)$, so the right side is at least $\mathcal E(b)$. The function $\mathcal C(b)=c\int_0^b\sin^{n-2}$ is log-concave (Pr\'ekopa). Hence $\mathcal C(b+d)/\mathcal C(b)$ and $\mathcal E(b)/\mathcal C(b)$ do not increase in $b$, and $b\le b_1$.
+\end{proof}
+The certificates contain numbers $b_1$ with $0<b_1\le3$. The assumption on $b_1$ is verified in one of two ways. Either $\mathcal C(b_1)\ge\ip r_1^{-m}$; this suffices by Markov's inequality, because $\la\rr^m\ra=\io$. Or a bound $\la(y-\io)^2\ra\le V_1$ is already proved, and $\mathcal E(b_1)\ge V_1$; this suffices because $\mathcal E$ is increasing and the proof gives $\mathcal E(b)\le V_1$.
+
+In a certificate $r_1=1/x_k$ for a node $x_k$, and \eqref{cap} is used in the form $\la(y-i_0)^2-\gamma\,\one_{x\le x_k}\ra\ge0$.
+\section{Further inequalities for solutions}\label{s:tools}
+\subsection{A priori bounds}\label{ss:apriori}
+For numbers $A\ge1$, $S\ge1$ put $P=(n+4)/5$ and
+\begin{gather*}
+M=\frac{6(n+1)AS^4}{n(n+2)(n+3)},\qquad\delta_2=\frac{8(n+4)AS^4}{n(n+2)^2}\min_{(\xi,\lambda)}\bigl[\lambda(A-1)+(1-\xi)^2\bigr],\\
+\gamma_n=\frac{B(\frac12,\frac{n-1}2)}{B(\frac12,\frac{n-2}2)},\qquad
+\ell(q)=\frac{(n-\frac92)(q^3+2q^2)+(n-4)(2q+1)}{(1+q)^2},\\
+H_P=\Bigl(\frac1{B(\frac12,\frac{n-1}2)}\int_{-1}^1z^4(1-z^2)^{\frac{n-3-3P}2}\,\ell\bigl((1-z^2)^{\frac12}\bigr)^P\dd z\Bigr)^{1/P},\\
+\mathcal G(A,S)=\gamma_n\Bigl\{-1+\bigl(n-\tfrac92\bigr)\bigl(\tfrac1n+\delta_2\bigr)+M^{1-1/P}H_P\Bigr\},\qquad\mathcal V(A,S)=\frac{n(n+2)}{2m^2}\,\delta_2+\frac{\mathcal G(A,S)}{4(n+2)} .
+\end{gather*}
+The minimum is taken over the pairs with $\xi\in\{.6,.7,.8,.9,1\}$ and a number $\lambda$ (depending on $\xi$ and $n$) such that for all $\rr>0$
+\begin{equation}\label{pair}
+\rr^{n-6}(1-\xi\rr^3)^2\le\rr^m\bigl(\lambda(\rr-1)+(1-\xi)^2\bigr)+\frac{\lambda+5(1-\xi)^2+6\xi(1-\xi)}m\,(1-\rr^m).
+\end{equation}
+This is a polynomial inequality with a double zero at $\rr=1$; it is checked exactly.
+\begin{lemma}\label{l:apr}
+For a solution put $\rr_o=\io^{-1/m}\rr$, $f_o=f/\io$, $z=y/\io=\Fu f_o$, $A=\io^{-n/m}/C=\la\rr_o^n\ra$ and $S=\io^{-1/m}s$. Then $1\le A\le S$ and
+\[
+\la|\nabla z|^2\ra\le\mathcal G(A,S),\qquad\la(z-1)^2\ra\le\mathcal V(A,S),\qquad|\Pi_2f_o|^2\le\tfrac12n(n+2)\,\delta_2(A,S).
+\]
+The three bounds are nondecreasing in $A$ and $S$. Hence, with $S_+=\sP\im^{-1/m}$ and $A_+=\min(\im^{-n/m}/\Cm,S_+)$,
+\begin{equation}\label{apr}
+\la(y-\io)^2\ra\le V_1:=\ip^2\mathcal V(A_+,S_+),\quad\la|\nabla y|^2\ra\le G_1:=\ip^2\mathcal G(A_+,S_+),\quad|Y|^2\le Y_1:=\tfrac12\ip^2n(n+2)\,\delta_2(A_+,S_+).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$A\ge1$ is Jensen's inequality for $\la\rr_o^m\ra=1$, and $A\le S$ is \eqref{io1}. As in \eqref{g2}, $\Pi_2(\rr_o^{n+2})=0$, and the uniform distribution on $\io^{-1/m}K$ has the covariance $\frac{S^2}{n+2}\Id$.
+
+\emph{Gradient.} If $v$ is uniform in $u^\perp$ and $w$ is uniform in $v^\perp$, then $u\cdot w$ is distributed like one coordinate on $S^{n-2}$. So $\Fu^2$ has the kernel $\gamma_n(1-z^2)^{-1/2}$, $z=u\cdot w$. Apply $-\Delta$ in one variable:
+\[
+\la|\nabla\Fu f_o|^2\ra=-\la f_o\,\Delta\Fu^2f_o\ra=\iint f_o(u)f_o(w)\,\gamma_n\,\frac{(n-3)z^2-1}{(1-z^2)^{3/2}} .
+\]
+With $q=(1-z^2)^{1/2}$ the fraction equals $-1+(n-\frac92)z^2+z^4q^{-3}\ell(q)$; to see this, multiply by $q^3$ and use $z^4\ell(q)=(1-q)^2\bigl[(n-\frac92)(q^3+2q^2)+(n-4)(2q+1)\bigr]$.
+
+Put $\Sigma=\la f_o\,uu\tran\ra=\frac1n\Id+\Sigma_0$ with $\tr\Sigma_0=0$. Then $\iint f_o(u)f_o(w)(u\cdot w)^2=\tr\Sigma^2=\frac1n+|\Sigma_0|^2$. For the remainder write $f_o=(\rr_o^{n+4})^{1-1/P}$; note $1-\frac1P=\frac m{n+4}$. H\"older's inequality in $w$ gives
+\[
+\int f_o(w)\,z^4q^{-3}\ell(q)\dd\sigma(w)\le\la\rr_o^{n+4}(w)(u\cdot w)^4\ra_w^{1-1/P}\,H_P .
+\]
+It remains to show
+\begin{equation}\label{M4}
+\la\rr_o^{n+4}(w)(u\cdot w)^4\ra_w\le M\qquad\text{and}\qquad|\Sigma_0|^2\le\delta_2 .
+\end{equation}
+
+\emph{Fourth moment.} Let $Z$ be uniform in $\io^{-1/m}K$ and $u$ a unit vector. Then $\E(Z\cdot u)^4=\frac n{n+4}\frac1A\la\rr_o^{n+4}(u\cdot w)^4\ra_w$. So the first claim in \eqref{M4} is $\E(Z\cdot u)^4\le6(n+1)S^4/((n+2)(n+3)(n+4))$. Equality holds for the density $c(v)=c_0(1-v/a)_+^m$ of $|Z\cdot u|$ with second moment $S^2/(n+2)$, that is, $a^2=\frac12(n+1)S^2$. In general the density $\theta$ of $|Z\cdot u|$ on its support $[0,W]$ has a concave $m$-th root. So $\theta(v)/(1-v/W)^m$ is nondecreasing, the second moment of $\theta$ is at least that of the normalized density $c_1(1-v/W)^m$, and therefore $W\le a$. On $[0,W]$ the function $\theta^{1/m}-c^{1/m}$ is concave, and beyond $W$ it is negative. So $\theta-c$ has at most the signs $-,+,-$. Integrals and second moments agree, and $v^4$ minus its secant in $v^2$ at the crossing points has the signs $+,-,+$. Hence $\int v^4(\theta-c)\le0$.
+
+\emph{Second moments.} We may assume $\Sigma_0\ne0$. Let $B=\Sigma_0/|\Sigma_0|$. Since $\Pi_2(\rr_o^{n+2})=0$, for every real $\xi$
+\[
+|\Sigma_0|=\la f_o\,u\tran Bu\ra=\la\rr_o^m(1-\xi\rr_o^3)\,u\tran Bu\ra\le\la\rr_o^{n+4}(u\tran Bu)^2\ra^{1/2}\,\la\rr_o^{n-6}(1-\xi\rr_o^3)^2\ra^{1/2} .
+\]
+By Proposition \ref{p:letwin} with $\alpha=0$, applied to $\io^{-1/m}K$, the first mean is at most $AS^4\ell_n\frac8{n(n+2)}\le\frac{8(n+4)AS^4}{n(n+2)^2}$. By \eqref{pair} the second mean is at most $\lambda(A-1)+(1-\xi)^2$, because $\la1-\rr_o^m\ra=0$. This proves \eqref{M4} and the bound for $|\nabla z|^2$.
+
+\emph{Conclusion.} We have $\Pi_2f_o(u)=\frac{n(n+2)}2u\tran\Sigma_0u$, hence $|\Pi_2f_o|^2=\frac{n(n+2)}2|\Sigma_0|^2$. Finally
+\[
+\la(z-1)^2\ra=\sum_jr_j^2|f_{o,j}|^2\le\frac{|\Pi_2f_o|^2}{m^2}+\frac{\la|\nabla z|^2\ra}{4(n+2)},
+\]
+because $r_2=-1/m$ and the eigenvalues $j(j+n-2)$ of $-\Delta$ with $j\ge4$ are at least $4(n+2)$. The bounds \eqref{apr} follow from $y-\io=\io(z-1)$, $Y=\io\,\Pi_2f_o$, $\io\le\ip$, $S\le S_+$ and $A\le A_+$.
+\end{proof}
+The integral in $H_P$ is bounded from above by a Riemann sum; $\ell$ is increasing, since $\ell'$ has the sign of $(n-\frac92)(q^2+3q+4)-2(n-4)>0$.
+
+\subsection{Parallel bodies}\label{ss:par}
+This inequality occurs only in certificates for $20\le n\le32$.
+\begin{proposition}\label{p:par}
+Let $y_0>0$ with $P_0:=\log C-n\log y_0\ge0$, and let $\eps>0$, $0<\alpha<1$, $0\le P\le P_0$. Put $z=y/y_0$, $w=x/y_0$, $b_*=\min(1,\frac1{Ry_0})^4$ and $\Lambda=\log\frac{1+\eps}\eps-\frac1{1+\eps}$. Then
+\begin{multline}\label{par}
+0\le\Bigl\la\Lambda\,\frac{t^2}{y_0^2}+\bigl((n-2)\Lambda-1\bigr)(z-1)\frac t{y_0}+\Bigl(4n+\frac{16}{b_*}+\frac P\alpha\Bigr)(z-1)^2\\+\Bigl(\frac n{1+\eps}-2P\Bigr)(z-1)+\frac{n\eps}{1+\eps}(w-1)-P(1-\alpha)\Bigr\ra .
+\end{multline}
+\end{proposition}
+\begin{proof}
+The body $K'=y_0K$ has the support function $1/z$, the gauge $w$ on the sphere, and $|K'|=\ka_ny_0^n/C=\ka_ne^{-P_0}$. First let $K$ be smooth with positive curvature. Put $Q=\frac1z+\eps$. The boundary point of $K'+\eps B_2^n$ with outer normal $u$ is $p(u)=Qu+\nabla Q$, and its $K'$-gauge is at most $1+\eps w(u)$. The map $u\mapsto p/|p|$ of $\sph$ has the Jacobian $Q\det(\Hess Q+Q\Id)/|p|^n$. Since $\rr_{K'}(p/|p|)\ge|p|/(1+\eps w)$,
+\[
+e^{-P_0}=\la\rr_{K'}^n\ra\ge\Bigl\la\frac{Q^n\det(\Id+Q^{-1}\Hess Q)}{(1+\eps w)^n}\Bigr\ra .
+\]
+Let $d_1,\dots,d_m$ be the eigenvalues of $\Hess z$. From $\Hess\frac1z\ge-z^{-2}\Hess z$ and $\Hess\frac1z+\frac1z\Id\ge0$ we get $\Id+Q^{-1}\Hess Q\ge\Id-\frac{\Hess z}{z(1+\eps z)}$ and $\ge\frac{\eps z}{1+\eps z}\Id$. By the min-max principle
+\begin{equation}\label{qK}
+e^{-P_0}\ge\la q_K\ra,\qquad q_K=\Bigl(\frac{1+\eps z}{z(1+\eps w)}\Bigr)^n\prod_i(1-\xi_i),\qquad\xi_i=\frac{\min(d_i/z,1)}{1+\eps z}.
+\end{equation}
+Let $\varpi=\min(1,z^4)$ and $b=\la\varpi\ra\ge b_*$. Jensen's inequality for the probability density $\varpi/b$ gives $-P_0\ge b^{-1}\la\varpi\log q_K\ra-\la\frac\varpi b\log\frac\varpi b\ra$. The last mean is at most $\log\la(\varpi/b)^2\ra\le\Var(\varpi)/b^2\le16\la(z-1)^2\ra/b^2$. So
+\begin{equation}\label{bP}
+b\,P_0\le\la-\varpi\log q_K\ra+\tfrac{16}{b_*}\la(z-1)^2\ra .
+\end{equation}
+Write $-\log(1-\xi_i)=\xi_i+j(\xi_i)$ with $j(\xi)=-\log(1-\xi)-\xi$. We estimate three parts of $-\varpi\log q_K$.
+
+(i) The functions $z\mapsto\log\frac z{1+\eps z}$ and $w\mapsto\log(1+\eps w)$ are concave. Their tangents at $1$ give $\log\frac{z(1+\eps w)}{1+\eps z}\le\frac{(z-1)+\eps(w-1)}{1+\eps}$. Since $1-\varpi\le4(1-z)_+$ and $w\ge z$, both $\varpi(z-1)\le(z-1)+4(z-1)^2$ and $\varpi(w-1)\le(w-1)+4(z-1)^2$. So this part is at most $\frac n{1+\eps}\bigl((z-1)+\eps(w-1)\bigr)+4n(z-1)^2$.
+
+(ii) $\varpi\sum_i\xi_i\le c(z)\Delta z$ with $c(z)=\frac{\varpi}{z(1+\eps z)}$. For $z<1$ the function $c=z^3/(1+\eps z)$ increases, and for $z>1$ we have $c'=-\frac{1+2\eps z}{z^2(1+\eps z)^2}\ge-1$. Hence $\la c(z)\Delta z\ra=-\la c'(z)|\nabla z|^2\ra\le\la|\nabla z|^2\ra=-\la(z-1)\Delta z\ra$.
+
+(iii) $j(\xi)/\xi^2=\int_0^1\frac{v}{1-v\xi}\dd v$ increases for $\xi<1$. Put $\xi_z=\frac1{1+\eps z}$. Since $\xi_i\le\xi_z$, we have $j(\xi_i)\le(\xi_i/\xi_z)^2j(\xi_z)\le(d_i/z)^2j(\xi_z)$. Moreover $\varpi z^{-2}j(\xi_z)\le j(\xi_1)=\Lambda$: for $z\ge1$ because $\xi_z$ decreases, and for $z<1$ because $z^2j(\xi_z)$ increases; its derivative with respect to $\log z$ is $z^2(2j(\xi_z)-\xi_z^2)\ge0$. So $\varpi\sum_ij(\xi_i)\le\Lambda|\Hess z|^2$. By Bochner's formula on $\sph$
+\[
+\la|\Hess z|^2\ra=\la(\Delta z)^2\ra-(n-2)\la|\nabla z|^2\ra=\la(\Delta z)^2+(n-2)(z-1)\Delta z\ra .
+\]
+
+Insert (i)--(iii) into \eqref{bP}; here $\Delta z=t/y_0$. The result is
+\[
+b\,P_0\le\Bigl\la\Lambda\frac{t^2}{y_0^2}+\bigl((n-2)\Lambda-1\bigr)(z-1)\frac t{y_0}+\Bigl(4n+\frac{16}{b_*}\Bigr)(z-1)^2+\frac n{1+\eps}(z-1)+\frac{n\eps}{1+\eps}(w-1)\Bigr\ra .
+\]
+Finally $4(1-z)_+\le\alpha+\frac{(1-z)^2}\alpha+2(1-z)$ for all $z$ by the inequality between the arithmetic and the geometric mean. So $b\ge1-4\la(1-z)_+\ra\ge1-\alpha-\frac1\alpha\la(z-1)^2\ra+2\la z-1\ra$. Multiply by $P$ and use $bP\le bP_0$. This is \eqref{par}.
+
+For general $K$ the function $h=1/y$ is Lipschitz and in $H^2$. Averages of $h$ over small rotations, plus small constants, are smooth support functions with positive curvature. They converge to $h$ uniformly and in $H^2$ with uniformly bounded gradients. So the corresponding $z$ converge in $H^2$ and the $w$ uniformly, and all terms in \eqref{par} are continuous under this convergence.
+\end{proof}
+In a box one takes for $P$ a rational lower bound of $\log\Cm-n\log y_0$, which has to be $\ge0$, or $y_0\le\Cm^{1/n}$ and $P=0$. The numbers $\Lambda$ and the coefficient of $(z-1)^2$ may be rounded up, because $\la|\Hess z|^2\ra\ge0$.
+\section{Log-concave measures and Gaussian transport}\label{s:trans}
+In this section $Z$ is a standard Gaussian vector in $\R^n$, $\Gamma$ its law, and $\mathfrak h(\mu)$ is the differential entropy of a law $\mu$. For an even log-concave probability density $e^{-U}$ let $T=\nabla\phi$, $\phi$ convex, be the Brenier map with $T(Z)\sim\mu=e^{-U}\dd z$. By uniqueness $T$ is odd. We put $\tau=DT=\Hess\phi\ge0$. Scalar functions are applied to symmetric matrices by the spectral calculus.
+
+We call $\mu$ \emph{good} if $U$ is smooth and $\alpha\Id\le\Hess U\le\beta\Id$ with constants $0<\alpha\le\beta$. Then $T$ is smooth, and by Caffarelli's theorem, applied to $T$ and $T^{-1}$,
+\begin{equation}\label{caf}
+\beta^{-1/2}\Id\le\tau\le\alpha^{-1/2}\Id .
+\end{equation}
+\subsection{A weighted inequality} It goes back to Kipp and Milman \cite{KM}.
+\begin{lemma}\label{l:w}
+Let $\mu$ be good, let $w\ge0$ be continuous and nondecreasing on $[0,\infty)$, and put
+\[
+H(x)=\int_1^x\frac{w(v)}v\dd v,\qquad F(x)=\int_0^xw^2,\qquad G(x)=\frac{F(x)}x .
+\]
+Then $\E|D(H(\tau))|^2\le\E\tr G(\tau)$, and therefore
+\begin{equation}\label{w1}
+2\,\E\bigl|H(\tau)-\E H(\tau)\bigr|^2\le\E\tr G(\tau).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Monge--Amp\`ere equation is $\log\det\tau=U(T)-\frac12|x|^2+\text{const}$. Let $\phi_{ijk}=\partial_i\tau_{jk}$ be the third derivatives of $\phi$, and let $\mathcal Lv=\tr(\tau^{-1}\Hess v)-\nabla U(T)\cdot\nabla v$. Two derivatives of the equation give
+\begin{equation}\label{MA2}
+\Id+\mathcal L\tau=\tau\,(\Hess U)(T)\,\tau+Q',\qquad Q'_{ij}=\tr(\tau^{-1}\partial_i\tau\,\tau^{-1}\partial_j\tau),
+\end{equation}
+where $\mathcal L$ acts on the entries. By the first derivative of the equation $\mathcal Lv=e^{|x|^2/2}\operatorname{div}(e^{-|x|^2/2}\tau^{-1}\nabla v)$, hence $\E u\,\mathcal Lv=-\E\nabla u\cdot\tau^{-1}\nabla v$. Multiply \eqref{MA2} by $G(\tau)\ge0$, take the trace and the mean, drop the term with $\Hess U\ge0$ and integrate by parts. In a frame in which $\tau=\operatorname{diag}(\tau_i)$ we have $\partial_kG(\tau)_{ij}=G[\tau_i,\tau_j]\,\phi_{kij}$ with the divided difference $G[a,b]=\frac{G(a)-G(b)}{a-b}$. So
+\[
+\E\tr G(\tau)\ge\E\sum_{i,j,k}\phi_{ijk}^2\Bigl(\frac{G(\tau_i)}{\tau_j\tau_k}+\frac{G[\tau_i,\tau_j]}{\tau_k}\Bigr).
+\]
+Since $\phi_{ijk}$ is symmetric, the bracket may be replaced by one third of its cyclic sum. Let $a,b,c$ stand for $\tau_i,\tau_j,\tau_k$. From $xG(x)=F(x)$ we get $F(a)+F(b)+2ab\,G[a,b]=(a+b)F[a,b]$. Hence
+\[
+abc\cdot(\text{cyclic sum})=\sum_{\mathrm{cyc}}\bigl(F(a)+ab\,G[a,b]\bigr)=\sum_{\mathrm{cyc}}\frac{a+b}2F[a,b]\ge\sum_{\mathrm{cyc}}c\,F[a,b].
+\]
+The inequality holds because $F$ is convex: if $a\ge b\ge c$, then $F[a,b]\ge F[a,c]\ge F[b,c]$, and the last sum pairs these numbers with $c\le b\le a$, that is, in the opposite order. By the Cauchy--Schwarz inequality $H[a,b]^2\le F[a,b]\cdot\frac1{ab}$. So the cyclic sum is at least $\sum_{\mathrm{cyc}}H[a,b]^2$, and
+\[
+\E\tr G(\tau)\ge\E\sum_{i,j,k}\phi_{ijk}^2\,H[\tau_i,\tau_j]^2=\E|D(H(\tau))|^2 .
+\]
+$H(\tau)$ is even, so its centred entries have Hermite degrees at least $2$, and $\E|D(H(\tau))|^2\ge2\E|H(\tau)-\E H(\tau)|^2$. The integrations by parts are justified by cut-off functions, since $\tau$ and $\tau^{-1}$ are bounded and $D\tau$ is in $L^2$ by the same computation.
+\end{proof}
+
+\begin{remark}[approximation]\label{r:appr}
+The statements below are proved for good laws and hold for all even log-concave laws by approximation. Let $\mu=e^{-U}\dd z$. Take the Moreau envelope of $U$ with parameter $1/k$ (its second derivatives lie between $0$ and $k$), convolve it with an even smooth mollifier of width $1/k$ and add $|z|^2/k$. The normalized densities are good, and their entropies and all moments converge to those of $\mu$ by dominated convergence. A linear map brings the covariance matrices to the prescribed one; good laws stay good.
+\end{remark}
+
+\subsection{The entropy bound}\label{ss:entropy}
+\begin{proposition}\label{p:ent}
+$\mathfrak h(\mu)-\frac12\log\det\Cov(\mu)\ge1.2296\,n$ for every even log-concave law $\mu$ on $\R^n$.
+\end{proposition}
+Applied to the uniform distribution on a solution, where $\mathfrak h=\log|K|=\log\ka_n-\log C$ and $\Cov=\frac{s^2}{n+2}\Id$, this is \eqref{ent}.
+\begin{proof}
+The left side is invariant under linear maps; let $\mu$ be good. Let $w$ be the function that is affine between the points
+\begin{center}\small
+\begin{tabular}{@{}l@{\ }*{10}{l@{\ \ }}@{}}
+$x$&0&.08&.25&.5&.8&1&1.5&2&3&4\\
+$w$&.254248&.365123&.476913&.600668&.729678&.811045&1.009007&1.199330&1.745&2.205
+\end{tabular}
+\end{center}
+and continues the last segment beyond $4$. All slopes are positive, and all segments, prolonged to $x=0$, have positive values there. So $w$ increases and $w(x)/x$ decreases. Hence $H$ in Lemma \ref{l:w} is increasing and concave, and $H(1)=0$.
+
+\emph{Step 1: position.} For $A>0$ let $T_A$ be the Brenier map with $T_A(Z)\sim A_\#\mu$, the law of $A\cdot$ under $\mu$, and $\tau_A=DT_A$. We claim that $\E H(\tau_A)=0$ for some $A$. Let $\delta\Id\le A\le R\Id$. By \eqref{caf} the spectrum of $\tau_A$ lies in $[\delta\beta^{-1/2},R\alpha^{-1/2}]$. The matrix $J(A)=\E H(\tau_A)$ depends continuously on $A$: the maps $T_A$ converge locally uniformly, $\E\log\det\tau_A=\mathfrak h(A_\#\mu)-\mathfrak h(\Gamma)$ is continuous, and the strict convexity of $-\log\det$ turns the weak convergence of $\tau_A$ into strong convergence. If $Ae=\delta e$, $|e|=1$, then $e\cdot\E\tau_Ae=\E(T_A\cdot e)(Z\cdot e)\le\delta(e\cdot\Cov(\mu)e)^{1/2}$, and since $H$ is concave, $e\cdot J(A)e\le H(e\cdot\E\tau_Ae)<0$ for small $\delta$. If $Ae=Re$, the Gaussian Poincar\'e inequality gives $R^2e\cdot\Cov(\mu)e\le\E|\tau_Ae|^2\le R\alpha^{-1/2}\,e\cdot\E\tau_Ae$. So $e\cdot\E\tau_Ae\ge R\alpha^{1/2}e\cdot\Cov(\mu)e$. As $H(x)\ge c_1x-c_2$ with $c_1>0$, we get $e\cdot J(A)e>0$ for large $R$. By Brouwer's theorem the map $A\mapsto$ projection of $A-J(A)$ to the convex set $\{\delta\Id\le A\le R\Id\}$ has a fixed point. The two signs show that no eigenvalue of the fixed point is $\delta$ or $R$; so it is an interior point and $J(A)=0$. We replace $\mu$ by $A_\#\mu$ and have $\E H(\tau)=0$. (Of $H$ this step uses only that it is continuous and concave, negative for $x<1$, and $H(x)\ge c_1x-c_2$ with $c_1>0$.)
+
+\emph{Step 2: covariance.} Let $M=\E\tau$. In an eigenbasis $e_i$ of $M$ put $a_i=e_i\cdot Me_i$ and $v_i=\E|(\tau-M)e_i|^2$. By Step 1 and concavity $0=e_i\cdot\E H(\tau)e_i\le H(a_i)$, so $a_i\ge1$. The field $T(Z)-MZ$ is odd and orthogonal to all linear functions of $Z$. So its Hermite degrees are at least $3$, and the variance of its $i$-th component is at most $v_i/3$. By Hadamard's inequality
+\[
+\log\det\Cov(\mu)\le\sum_i\log(a_i^2+v_i/3).
+\]
+
+\emph{Step 3: two scalar inequalities.} With $c_1=.1389$, $c_2=.5848$, $c_3=.00783$, $c_4=.18147$, $c_5=.012247$
+\begin{align*}
+\tfrac12\log(a^2+v/3)&\le c_1(v+a^2-1)+c_2(a-1)+c_3 &&(a\ge1,\ v\ge0),\\
+c_1(x^2-1)+c_2(x-1)-\log x&\le c_4+H(x)^2-\tfrac12G(x)+c_5H(x) &&(x>0).
+\end{align*}
+They are proved in ball arithmetic by the program \file{part2\_entropy.py}. Sum the first one over $i$; note that $\sum_i(v_i+a_i^2)=\E\tr\tau^2$ and $\sum_ia_i=\E\tr\tau$. Then apply the second one to $\tau$:
+\[
+\tfrac12\log\det\Cov(\mu)-\E\log\det\tau\le n(c_3+c_4)+\E\tr\bigl(H^2-\tfrac12G\bigr)(\tau)+c_5\,\E\tr H(\tau)\le.1893\,n
+\]
+by \eqref{w1} and $\E H(\tau)=0$.
+
+\emph{Step 4: conclusion.} Since $\mathfrak h(\mu)=\mathfrak h(\Gamma)+\E\log\det\tau$ and $\mathfrak h(\Gamma)=\frac n2\log(2\pi e)$, we get $\mathfrak h(\mu)-\frac12\log\det\Cov(\mu)\ge\bigl(\frac12\log(2\pi e)-.1893\bigr)n$, and $\frac12\log(2\pi e)-.1893>1.2296$.
+\end{proof}
+
+\subsection{The constant $B$}\label{ss:B}
+For an even log-concave law $\mu$ with $\Cov(\mu)=\Id$ let
+\[
+B(\mu)=\sup\ \tfrac1n\,\E X\cdot Z,\qquad e(\mu)=\tfrac1n\bigl(\mathfrak h(\Gamma)-\mathfrak h(\mu)\bigr)\ge0,
+\]
+where the supremum is taken over all couplings of $X\sim\mu$ and $Z\sim\Gamma$. Consider the numbers $(\alpha_i,\beta_i)$
+\begin{equation}\label{lines}
+(3.2,\,0),\ (2.248888,\,.01164),\ (1.4593433,\,.049138),\ (1.1307598,\,.074723),\ (.6137284,\,.12409),\ (0,\,\tfrac15)
+\end{equation}
+and put $g_*(\delta)=\min_i(\alpha_i\delta+\beta_i)$ and $\psi_*(\delta)=\delta+\frac12\log\bigl(1+\frac13g_*(\delta)\bigr)$.
+\begin{proposition}\label{p:B}
+\emph{(a)} If $\delta\ge0$ and $\psi_*(\delta)\le e(\mu)$, then $B(\mu)\ge\exp(\delta-e(\mu))$.
+
+\emph{(b)} $B(\mu)\ge1-.35\,e(\mu)$ and $B(\mu)\ge(15/16)^{1/2}>.968$.
+\end{proposition}
+\begin{proof}
+\emph{Approximation.} $B$ is attained by the Brenier map and depends continuously on $\mu$ with respect to the quadratic transport distance, and $e$ is continuous under the approximation of Remark \ref{r:appr}. The function $\psi_*$ is continuous and strictly increasing, and $\psi_*(0)=0$. If $\delta>0$ and $\psi_*(\delta)\le e(\mu)$, then for $0\le\delta'<\delta$ the condition $\psi_*(\delta')\le e$ holds also for the approximating laws; so (a) for good laws gives $B(\mu)\ge\exp(\delta'-e(\mu))$, and $\delta'\to\delta$ is allowed. For $\delta=0$ the condition is always satisfied. The two bounds in (b) pass to the limit. So we may assume that $\mu$ is good. 
+
+\emph{Position.} Step 1 of the previous proof with $w(x)=x$, $H(x)=x-1$ gives a matrix $A>0$ such that the Brenier map $T$ with $T(Z)\sim A_\#\mu$ satisfies $\E\tau=\Id$. Put
+\[
+\mathsf V=\E|\tau-\Id|^2,\qquad\delta=-\tfrac1n\E\log\det\tau=\tfrac1n\E\tr(\tau-\Id-\log\tau)\ge0,\qquad S=\Cov(T(Z))=A^2 .
+\]
+
+\emph{Claim: $\mathsf V\le n\,g_*(\delta)$.} The last pair in \eqref{lines} is \eqref{w1} with $w(x)=x$: $2\mathsf V\le\frac13\E\tr\tau^2=\frac13(n+\mathsf V)$. For the other pairs let $w,H,F$ be as in Lemma \ref{l:w}, $k\in\R$, $0\le c<1$, $t=x-1$, and
+\[
+Q_{w,k,c}(x)=2H(x)^2-\frac{2(H(x)-kt)^2}{1+ct}-\frac{F(x)}x .
+\]
+Then $\E\tr Q_{w,k,c}(\tau)\le0$. Indeed, let $J=H(\tau)-k(\tau-\Id)$ and $W=\Id+c(\tau-\Id)>0$. We have $\E H(\tau)=\E J$ and $\E W=\Id$. For $|A'|=1$ the Cauchy--Schwarz inequality gives $\E\tr A'^{\mathsf T}J\le(\E\tr A'^{\mathsf T}WA')^{1/2}(\E\tr JW^{-1}J)^{1/2}$, and the first factor is $1$. So $|\E H(\tau)|^2\le\E\tr J^2W^{-1}$; insert this in \eqref{w1}. For each of the first five pairs there are numbers $\gamma\in\R$, $b_l\ge0$ and weights $(w_l,k_l,c_l)$ such that
+\begin{equation}\label{scal}
+\alpha_i(t-\log x)+\beta_i+\gamma t+\sum_lb_l\,Q_{w_l,k_l,c_l}(x)\ge t^2\qquad\text{for all }x>0 .
+\end{equation}
+Apply \eqref{scal} to $\tau$ and take the trace and the mean: $\mathsf V\le\alpha_i\,n\delta+\beta_in$. For the first pair one weight is enough: $w(x)=(x-1)_+$, $k=.277$, $c=.95$, $b=2.8$, $\gamma=0$. Here $H(x)=x-1-\log x$ and $F(x)=\frac13(x-1)^3$ for $x\ge1$, and both vanish for $x\le1$. For the other four pairs the weights are piecewise linear; they are listed in Appendix \ref{a:lines} (file \file{vlines.json}). The scalar inequalities \eqref{scal} are proved in ball arithmetic by \file{scalar\_B.py} (first pair) and, independently of each other, by \file{vlemma.py} and \file{vlines2.py} (the other four).
+
+\emph{The covariance.} $T$ is odd, and its linear part is $(\E\tau)Z=Z$. So $T(Z)-Z$ has only Hermite degrees at least $3$. Hence $S=\Id+\E(T(Z)-Z)(T(Z)-Z)\tran$ and $\tr S-n\le\frac13\mathsf V\le\frac n3g_*(\delta)$.
+
+\emph{The coupling.} $X=S^{-1/2}T(Z)=A^{-1}T(Z)$ has the law $\mu$, and $\E X\cdot Z=\tr(S^{-1/2}\E\tau)=\tr S^{-1/2}\ge n(\det S)^{-1/(2n)}$ by the inequality between the arithmetic and the geometric mean. The entropies satisfy $\mathfrak h(A_\#\mu)=\mathfrak h(\mu)+\frac12\log\det S=\mathfrak h(\Gamma)-n\delta$. Therefore
+\begin{equation}\label{eB}
+e(\mu)=\delta+\tfrac1{2n}\log\det S\le\delta+\tfrac12\log\bigl(\tfrac1n\tr S\bigr)\le\psi_*(\delta),\qquad B(\mu)\ge\exp\bigl(\delta-e(\mu)\bigr).
+\end{equation}
+
+(a) Let $\psi_*(\delta_0)\le e(\mu)$. Since $\psi_*$ increases, \eqref{eB} gives $\delta\ge\delta_0$ and $B(\mu)\ge\exp(\delta_0-e(\mu))$.
+
+(b) $g_*(\delta)\le3.2\,\delta$ gives $\psi_*(\delta)\le(1+\frac{3.2}6)\delta$. So (a) may be used with $\delta_0=e(\mu)/(1+\frac{3.2}6)$, and $B(\mu)\ge\exp(-.3479\,e(\mu))\ge1-.35\,e(\mu)$. Since $g_*\le\frac15$, \eqref{eB} gives $e(\mu)-\delta\le\frac12\log\frac{16}{15}$, which is the second bound.
+\end{proof}
+
+\subsection{Two transport inequalities for solutions}\label{ss:T}
+Let $K$ be a solution, and let $R_1,R_2$ have the $\chi$-distribution with $n$ degrees of freedom. Let $\theta\sim\nu$ be independent of $R_1$. The vector $sX'=R_1\rr(\theta)\theta$ has the density $\frac C{(2\pi)^{n/2}}\exp(-\frac12\|z\|_K^2)$, which is even and log-concave. By \eqref{g2} $\Cov(X')=\Id$. Since $\E\|sX'\|_K^2=n$, the entropy is $\mathfrak h(X')=\mathfrak h(\Gamma)-\log C-n\log s$. So for the law of $X'$
+\[
+e=\log(sC^{1/n}).
+\]
+Let $B$ be the constant $B(\mu)$ of this law, and take an optimal coupling with $Z=R_2\omega$, where $\omega\sim\sigma$ is independent of $R_2$.
+\begin{lemma}\label{l:beta}
+Let $E=\log\sm+\frac1n\log\Cp$. In the box $sB\ge\sm(1-.35\,E)$, and $sB\ge\Cp^{-1/n}e^{\delta_0}$ for every $\delta_0\ge0$ with $\psi_*(\delta_0)\le E$.
+\end{lemma}
+\begin{proof}
+The function $s(1-.35\log(sC^{1/n}))$ decreases in $C$ and increases in $s$ as long as $\log(sC^{1/n})<1.8$, which holds in all boxes that are used. For the second bound put $\zeta_1=\frac1n\log(\Cp/C)\ge0$. If $\delta_0\ge\zeta_1$, then, since $\psi_*(\delta)-\delta$ is nondecreasing,
+\[
+\psi_*(\delta_0-\zeta_1)\le\psi_*(\delta_0)-\zeta_1\le E-\zeta_1=\log\sm+\tfrac1n\log C\le e .
+\]
+Proposition \ref{p:B}(a) gives $sB\ge s\,e^{\delta_0-\zeta_1-e}=C^{-1/n}e^{\delta_0-\zeta_1}=\Cp^{-1/n}e^{\delta_0}$. If $\delta_0<\zeta_1$, use (a) with $\delta=0$, where $\psi_*(0)=0\le e$: $sB\ge s\,e^{-e}=C^{-1/n}=\Cp^{-1/n}e^{\zeta_1}>\Cp^{-1/n}e^{\delta_0}$.
+\end{proof}
+Let $\beta_0$ denote the larger one of the two bounds, rounded down. Both inequalities below start from
+\begin{equation}\label{T0}
+sX'\cdot Z=R_1R_2\,\rr(\theta)\,\theta\cdot\omega\le R_1R_2\min\bigl(\rr(\theta),h(\omega)\bigr).
+\end{equation}
+\begin{proposition}\label{p:T1}
+Let $y_0>0$, $k=\max(3,\,2Ry_0+R^2y_0^2)$ and $\mathsf D(z)=1-2(z-1)+k(z-1)^2$. Let $\mathsf L(w)=0$ for $w\le1$ and $\mathsf L(w)=1-\bigl(w^2(1-2a+ka^2)\bigr)^{-1}$ with $a=\min(w-1,\frac1k)$ for $w>1$. Then
+\begin{equation}\label{T1}
+\la\mathsf D(y/y_0)\ra+1-C\,\la\rr^n\,\mathsf L(x/y_0)\ra-2sB\,y_0\ge0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $w=x(\theta)/y_0$ and $z=y(\omega)/y_0$. The minimum in \eqref{T0} is $y_0^{-1}\min(\frac1w,\frac1z)$. We claim that $\min(w^{-2},z^{-2})\le(1-\mathsf L(w))\,\mathsf D(z)$ for $w>0$ and $z\ge z_0:=1/(Ry_0)$; note that $h\le R$. First, $z^{-2}=1-2(z-1)+(\frac2z+\frac1{z^2})(z-1)^2\le\mathsf D(z)$ because $k\ge\frac2{z_0}+\frac1{z_0^2}$. This is the claim for $w\le1$. Second, $z^2\mathsf D(z)=1+(z-1)^2(kz^2-2z-1)$ increases for $z\ge1$ because $k\ge3$. Third, the minimum of $\mathsf D$ on $\{z\le w\}$, $w>1$, is $\mathsf D(1+a)=:\mathsf D_a=1-2a+ka^2>0$. Let $w>1$. If $z\le w$, then $(1-\mathsf L(w))\mathsf D(z)=\mathsf D(z)/(w^2\mathsf D_a)\ge w^{-2}$. If $z>w$, then $z^2\mathsf D(z)\ge w^2\mathsf D(w)\ge w^2\mathsf D_a$, so $(1-\mathsf L(w))\mathsf D(z)\ge z^{-2}$.
+
+By the claim $sX'\cdot Z\le\frac1{2y_0}\bigl(R_1^2(1-\mathsf L(x(\theta)/y_0))+R_2^2\,\mathsf D(y(\omega)/y_0)\bigr)$. Take means and use $\E R_i^2=n$ and the independence.
+\end{proof}
+The function $\mathsf L$ is nondecreasing: $1/(1-\mathsf L(w))$ equals $w^2\mathsf D(w)$ for $1\le w\le1+\frac1k$ and $w^2(1-\frac1k)$ beyond. So in a box, for $x$ in the segment $[x_i,x_{i+1}]$, one may replace $\mathsf L(x/y_0)$ by $\mathsf L(x_i/y_0)\ge0$, $C$ by $\Cm$ and $sB$ by $\beta_0$:
+\begin{equation}\label{T1b}
+\Bigl\la\mathsf D(y/y_0)+1-\Cm\,\rr^n\,\mathsf L(x_i/y_0)-2\beta_0\,y_0\Bigr\ra\ge0 .
+\end{equation}
+\begin{proposition}\label{p:T2}
+Let $t_0>0$ and $y_*>1/t_0$, and let $k_2\ge0$ be a number such that
+\begin{equation}\label{k2}
+\frac1{(t_0y)^2}\le1+k_2(y-y_*)^2\qquad\text{for }\ \frac1R\le y\le\frac1{t_0}.
+\end{equation}
+Then in the box
+\begin{equation}\label{T2}
+\Bigl\la\rr^n\Bigl(\min\bigl(\tfrac{\rr^2}{t_0^2},1\bigr)+1-\tfrac{2\beta_0}{t_0}\Bigr)+\tfrac{k_2}{\Cm}\,(y-y_*)^2\Bigr\ra\ge0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We have $\min(\rr,h)\le t_0\min(\frac\rr{t_0},1)\max(1,\frac h{t_0})$: if $\rr\le t_0$, the right side is at least $\rr$, and if $\rr>t_0$, it is $\max(t_0,h)$. Insert this in \eqref{T0} and use the Cauchy--Schwarz inequality, the independence, and $\E R_i^2=n$:
+\[
+sB\le t_0\Bigl(\E_\nu\min\bigl(\tfrac{\rr^2}{t_0^2},1\bigr)\Bigr)^{1/2}\Bigl\la\max\bigl(1,\tfrac{h^2}{t_0^2}\bigr)\Bigr\ra^{1/2}\le\frac{t_0}2\Bigl(\E_\nu\min\bigl(\tfrac{\rr^2}{t_0^2},1\bigr)+\Bigl\la\max\bigl(1,\tfrac{h^2}{t_0^2}\bigr)\Bigr\ra\Bigr).
+\]
+Since $h=1/y\le R$, \eqref{k2} gives $\max(1,h^2/t_0^2)\le1+k_2(y-y_*)^2$. Multiply by $2/t_0$ and write $\E_\nu(\cdot)=C\la\rr^n\,\cdot\,\ra$:
+\[
+0\le C\,\Bigl\la\rr^n\min\bigl(\tfrac{\rr^2}{t_0^2},1\bigr)\Bigr\ra+1+k_2\la(y-y_*)^2\ra-\frac{2sB}{t_0}.
+\]
+Divide by $C$, and use $1/C=\la\rr^n\ra$, $sB\ge\beta_0$ and $1/C\le1/\Cm$.
+\end{proof}
+In a certificate $t_0=1/x_k$ for a node $x_k$, $1\le k\le N-1$. Then $\min(\rr^2/t_0^2,1)$ is $1$ for $x\le x_k$ and $x_k^2/x^2$ for $x\ge x_k$. The program 1 computes $k_2$ as an upper Riemann bound of $\bigl((t_0y)^{-2}-1\bigr)/(y-y_*)^2$. The program 2 does the same with a finer subdivision.
+
+\begin{remark}
+Proposition \ref{p:B} gives a limit for the parameters. In the normalization $\la\rr^m\ra=1$ put $A=\io^{-n/m}/C$ and $S=\io^{-1/m}s$ as in Lemma \ref{l:apr}. If the variance of $y$ tends to $0$, \eqref{T1} becomes $S/A\le C/B$, and $S\ge A$ gives $C\ge B$. So in the zone in which the certificates are hard to find only $C\ge.968$ remains, up to a term of the size of the variance.
+\end{remark}
+
+\subsection{A Stein kernel}\label{ss:stein}
+\begin{proposition}\label{p:stein}
+Let $Y$ be an even log-concave random vector in $\R^n$ with $\Cov(Y)=\Id$ and a good law. There is a bounded random matrix $\mathsf K$, defined on the same probability space, such that $\E\mathsf K=\Id$,
+\begin{equation}\label{stein}
+\E Y_i\,\varphi(Y)=\E\sum_j\mathsf K_{ij}\,\partial_j\varphi(Y)
+\end{equation}
+for all $i$ and all smooth $\varphi$ of polynomial growth, and $\E|\mathsf K-\Id|^2\le.34\,n$.
+\end{proposition}
+\begin{proof}
+\emph{The kernel.} Let $T$ be the Brenier map with $T(Z)=Y$ and $\tau=DT$. Let $\mathsf P_r$, $0\le r\le1$, be the Gaussian averaging operator with correlation $r$; it multiplies Hermite polynomials of degree $d$ by $r^d$. Let $N$ be the number operator (multiplication by $d$), and
+\[
+\eta=\int_0^1\mathsf P_r\tau\dd r=(N+1)^{-1}\tau\ge0,\qquad\text{so that}\qquad N\eta=\tau-\eta .
+\]
+For smooth $u,v$ we have $\Cov(u(Z),v(Z))=\E\int_0^1\nabla u\cdot\mathsf P_r\nabla v\dd r$; check this for each Hermite degree. With $v=T_i$ and $u=\varphi(T)$ this is \eqref{stein} for $\mathsf K=\eta\tau$. The choice $\varphi(y)=y_j$ gives $\E\eta\tau=\Cov(Y)=\Id$. Let $E_0=\E\tau=\E\eta$. The components of different Hermite degrees are orthogonal, so $\Id=\E\eta\tau=E_0^2+\sum_{d\ge2}\frac1{d+1}\E\tau_d^2\ge E_0^2$, and
+\begin{equation}\label{E0}
+0\le E_0\le\Id .
+\end{equation}
+
+\emph{A measure in the plane.} For random symmetric matrices $\tau,\eta$ with eigenvectors $e_i,e_j'$ and eigenvalues $\tau_i,\eta_j$ let $\varkappa$ be the probability measure on $[0,\infty)^2$ that gives $(\tau_i,\eta_j)$ the weight $\frac1n|e_i\cdot e_j'|^2$, averaged over $Z$. Then $\frac1n\E\tr a(\tau)b(\eta)=\int a(x)b(y)\dd\varkappa$ for all functions $a,b$. By the above
+\begin{equation}\label{vark}
+\int1=1,\quad\int xy=1,\quad\int(x-y)=0,\quad\int(1-x)\ge0,\quad\tfrac1n\E|\mathsf K|^2=\tfrac1n\E\tr\eta^2\tau^2=\int x^2y^2\dd\varkappa .
+\end{equation}
+
+\emph{Energies.} Let $p_1,p_2\ge0$ or $p_1,p_2\le0$, and
+\[
+H(x)=p_1x+\tfrac12p_2x^2,\quad G(x)=\tfrac13p_1^2x^2+\tfrac12p_1p_2x^3+\tfrac15p_2^2x^4,\quad\Psi(y)=v_0y+\tfrac12v_1y^2,\quad\Phi_1(y)=\int_0^y\Psi'^2 .
+\]
+By Lemma \ref{l:w} with $w(x)=|p_1|x+|p_2|x^2$ (an additive constant in $H$ does not matter) $\E|D(H(\tau))|^2\le\E\tr G(\tau)$. Since $\E\tr(DF)\cdot(DF')=\E\tr F\,NF'$, we also have
+\begin{gather*}
+\E\la D(H(\tau)),D\eta\ra=\E\tr H(\tau)(\tau-\eta),\qquad\E|D\eta|^2=\E\tr\eta(\tau-\eta),\\
+\E|D(\Psi(\eta))|^2\le\E\la D(\Phi_1(\eta)),D\eta\ra=\E\tr\Phi_1(\eta)(\tau-\eta),
+\end{gather*}
+because the divided differences satisfy $\Psi[a,b]^2\le\Phi_1[a,b]$ by the Cauchy--Schwarz inequality.
+
+If $F$ is an even function with values in the symmetric matrices, then $\E|DF|^2\ge2(\E|F|^2-|\E F|^2)$. We bound $|\E F|^2$ in two ways. If $\E X=\E F$, then $|\E F|^2\le\E|X|^2$. If $\E F=\E\tau W$, then
+\begin{equation}\label{EF2}
+|\E F|^2\le\E\tr W\tran\tau W .
+\end{equation}
+Indeed, for $|A|=1$ we have $\E\tr A\tran\tau W\le(\E\tr A\tran\tau A)^{1/2}(\E\tr W\tran\tau W)^{1/2}$, and $\E\tr A\tran\tau A=\tr A\tran E_0A\le1$ by \eqref{E0}.
+
+\emph{Three families of inequalities.} For all real $q,k_0,k_1,v_0,v_1$ and all $p_1,p_2$ with $p_1p_2\ge0$ the integrals of the following functions with respect to $\varkappa$ are $\ge0$:
+\begin{align*}
+\mathsf P_1&=G+2qH\,(x-y)+q^2y(x-y)-2(H+qy)^2+2\bigl(H+qy-k_0(xy-1)-k_1(x-y)\bigr)^2,\\
+\mathsf P_2&=\Phi_1(y)(x-y)-2\Psi(y)^2+2\bigl(\Psi(y)-k_0(xy-1)-k_1(x-y)\bigr)^2,\\
+\mathsf P_3&=G+2qH\,(x-y)+q^2y(x-y)-2(H+qy-k_0)^2+2x\bigl(p_1+\tfrac12p_2x+q-k_0y\bigr)^2 .
+\end{align*}
+Here $H=H(x)$ and $G=G(x)$. For $\mathsf P_1$ take $F=H(\tau)+q\eta$ and $X=F-k_0(\eta\tau-\Id)-k_1(\tau-\eta)$; then $\E X=\E F$. For $\mathsf P_2$ take $F=\Psi(\eta)$ and the same correction. For $\mathsf P_3$ take $F=H(\tau)+q\eta-k_0\Id$. Since $\E\eta=\E\tau$ and $\E\tau\eta=\Id$, here $\E F=\E\tau W$ with $W=p_1+q+\frac12p_2\tau-k_0\eta$, and \eqref{EF2} applies. In all three cases only traces of the form $\tr a(\tau)b(\eta)$ occur. For instance, with $A=H(\tau)+k_0-k_1\tau$ and $q'=q+k_1$ the matrix $X$ for $\mathsf P_1$ is $A+q'\eta-k_0\eta\tau$, and
+\[
+\tr X\tran X=\tr\bigl[A^2+2q'A\eta-2k_0\tau A\eta+q'^2\eta^2-2k_0q'\eta^2\tau+k_0^2\tau^2\eta^2\bigr].
+\]
+
+\emph{The certificate.} $\mathsf P_1,\mathsf P_2,\mathsf P_3$ are quadratic forms in $(p_1,p_2,q,k_0,k_1)$, $(v_0,v_1,k_0,k_1)$ and $(p_1,p_2,q,k_0)$. Let $\mathbf P_i(x,y)$ be their symmetric matrices. If $\mathbf Q\ge0$ and $\mathbf Q_{12}\ge0$, then $\int\tr(\mathbf Q\mathbf P_i)\dd\varkappa\ge0$ for $i=1,3$: we can write $\mathbf Q=\sum_l\vartheta_l\vartheta_l\tran$ with vectors whose first two entries have a product $\ge0$. For $i=2$ every $\mathbf Q\ge0$ is allowed. Appendix \ref{a:J} (file \file{cert\_J.json}) contains rational numbers $a,b$, $\delta\ge0$ and positive definite rational matrices $\mathbf Q_1,\dots,\mathbf Q_7$, where $\mathbf Q_1$ and $\mathbf Q_3$ have a nonnegative entry $(1,2)$, such that identically
+\begin{multline*}
+1.34-x^2y^2=a(xy-1)+b(x-y)+\delta(1-x)+\sum_{i=1}^3\tr(\mathbf Q_i\mathbf P_i)\\+\mathsf m_6\tran\mathbf Q_4\mathsf m_6+x\,\mathsf m_3\tran\mathbf Q_5\mathsf m_3+y\,\mathsf m_3\tran\mathbf Q_6\mathsf m_3+xy\,\mathsf m_3\tran\mathbf Q_7\mathsf m_3 ,
+\end{multline*}
+where $\mathsf m_6=(1,x,y,x^2,xy,y^2)$ and $\mathsf m_3=(1,x,y)$. The identity and the definiteness are checked exactly by two independent programs (\file{verify\_J.py}, \file{check\_J\_A.py}). Integrate with respect to $\varkappa$ and use \eqref{vark}: $\int x^2y^2\dd\varkappa\le1.34$. So $\E|\mathsf K-\Id|^2=\E|\mathsf K|^2-n\le.34\,n$.
+\end{proof}
+
+\subsection{The variance of $|Y|^2$ and the fourth cumulant}\label{ss:cum}
+For an isotropic vector $Y$ let $\cum(Y)=\E Y^{\otimes4}-(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})$.
+\begin{corollary}\label{c:mom}
+Let $Y$ be an even log-concave random vector in $\R^n$ with $\Cov(Y)=\Id$. Then
+\[
+\Var|Y|^2\le5.36\,n\qquad\text{and}\qquad|\cum(Y)|^2\le24.48\,n .
+\]
+\end{corollary}
+\begin{proof}
+By Remark \ref{r:appr} let the law $e^{-U}\dd z$ of $Y$ be good; let $\mathsf K$ be the kernel of Proposition \ref{p:stein}.
+
+\emph{Variance.} Let $\mathcal Lv=\Delta v-\nabla U\cdot\nabla v$, so that $\E u\,\mathcal Lv=-\E\nabla u\cdot\nabla v$ (derivatives in $\R^n$, means with respect to the law of $Y$). Since $\Hess U\ge\alpha\Id$, there is a function $u$ with mean $0$ and $-\mathcal Lu=|y|^2-n$. The identity $\nabla\mathcal Lu=\mathcal L\nabla u-(\Hess U)\nabla u$ and $\Hess U\ge0$ give Bochner's inequality $\E|\Hess u|^2\le\E(\mathcal Lu)^2=\Var|Y|^2$. Therefore, by \eqref{stein} with $\varphi=\partial_iu$,
+\begin{align*}
+\Var|Y|^2&=\E|Y|^2(-\mathcal Lu)=2\,\E\sum_iY_i\,\partial_iu(Y)=2\,\E\sum_{i,j}\mathsf K_{ij}\,\partial_i\partial_ju(Y)\\
+&\le2\,(\E|\mathsf K|^2)^{1/2}(\E|\Hess u|^2)^{1/2}\le2\,(\E|\mathsf K|^2)^{1/2}(\Var|Y|^2)^{1/2}.
+\end{align*}
+So $\Var|Y|^2\le4\,\E|\mathsf K|^2\le4\cdot1.34\,n$. (This is the $H^{-1}$ method of Barthe and Klartag \cite[Proposition 10]{BK}. All functions are approximated by smooth compactly supported ones in the graph norm of $\mathcal L$; this is possible because $\mathcal L$ is essentially self-adjoint.)
+
+\emph{Cumulant.} Use \eqref{stein} with $\varphi(y)=y_jy_ky_l$, $\E\mathsf K=\Id$ and $\Cov(Y)=\Id$:
+\[
+\cum(Y)_{ijkl}=L_{ijkl}+L_{ikjl}+L_{iljk},\qquad L_{ijkl}=\E(\mathsf K_{ij}-\delta_{ij})(Y_kY_l-\delta_{kl}).
+\]
+For fixed $i,j$ let $M$ run through the symmetric matrices with $|M|=1$. Then $\sum_{k,l}L_{ijkl}^2=\sup_M\bigl(\E(\mathsf K_{ij}-\delta_{ij})(Y\cdot MY-\tr M)\bigr)^2\le8\,\E(\mathsf K_{ij}-\delta_{ij})^2$ by Letwin's theorem. So $|\cum(Y)|^2\le9|L|^2\le72\,\E|\mathsf K-\Id|^2\le72\cdot.34\,n$.
+\end{proof}
+\begin{corollary}\label{c:D4}
+For every solution in the box, with $c_{\mathrm{cum}}=24.48$,
+\begin{equation}\label{D4}
+|\Pi_4D|^2\le Q_D:=c_{\mathrm{cum}}\,n\cdot\frac{n(n+2)(n+4)(n+6)}{24}\Bigl(\frac{(n+1)\,\sP^2}{n(n+2)(n+3)\,\Cm}\Bigr)^2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $X'$ be the vector \eqref{X1}. Then $\E X'^{\otimes4}=\frac{n(n+2)(n+3)C}{(n+1)s^4}\la\rr^{n+4}u^{\otimes4}\ra$. Let $\Pi$ be the orthogonal projection of the symmetric $4$-tensors onto the trace-free ones. It annihilates the products of Kronecker symbols, so $|\Pi\,\E X'^{\otimes4}|\le|\cum(X')|$. For $\mathsf T=\Pi\la D\,u^{\otimes4}\ra$ this means $|\mathsf T|\le(c_{\mathrm{cum}}n)^{1/2}\frac{(n+1)s^4}{n(n+2)(n+3)\,C\sP^2}$, and $\frac{s^4}{C\sP^2}\le\frac{\sP^2}{\Cm}$. The harmonics of degree $4$ are the functions $p_a(u)=\la a,u^{\otimes4}\ra$ with trace-free symmetric $a$, and $\la p_ap_b\ra=c_4\la a,b\ra$ with $c_4=\frac{24}{n(n+2)(n+4)(n+6)}$. If $\Pi_4D=p_b$, then $c_4\la a,b\ra=\la D\,p_a\ra=\la a,\mathsf T\ra$ for all $a$. So $b=\mathsf T/c_4$ and $|\Pi_4D|^2=c_4|b|^2=|\mathsf T|^2/c_4$.
+\end{proof}
+The certificates that exist so far use the larger numbers $5.568$ and $28.223$ instead of $5.36$ and $24.48$.
+\section{The certificate of a box}\label{s:test}
+\subsection{Constants of a box}\label{ss:const}
+A box is given by rational numbers $\Cm\le\Cp$ and $\sm\le\sP$ and by an interval $[i_1,i_2]$ for $\io$ ($i_1=0$, $i_2=2$ if none is given). All constants below are rational numbers, rounded to the safe side:
+\begin{gather}
+0<r\le\sm\lambda_-(\Cm),\qquad R\ge\sP\lambda_+(\Cp),\label{rR}\\
+\im\le\max\Bigl(i_1,\frac1{\Cp\sP}\Bigr),\qquad\ip\ge\min\bigl(i_2,\,1,\,\Cm^{-m/n},\,\Cp^{1/n}\bigr),\label{iopm}\\
+\frac{\sm^2}{\Cp}\le\la g\ra\le\frac{\sP^2}{\Cm},\qquad\frac{\sm^4}{\Cp\sP^2}\le\la D\ra\le\ell_n\frac{n+c}{n+2}\cdot\frac{\sP^2}{\Cm}.\label{gD}
+\end{gather}
+By Lemma \ref{l:marg}, \eqref{io1}--\eqref{io3}, \eqref{g2} and \eqref{let1} every solution in the box satisfies $r\le\rr,h\le R$, $\im\le\io\le\ip$ and \eqref{gD}. In \eqref{gD} $c$ is $8$ or the constant for the variance of $|X'|^2$ (Section \ref{ss:fourth}).
+\begin{definition}\label{d:empty}
+A box is \emph{empty} if one of the following holds: $\im>\ip$; $a_0/\Cm\le1/n$; $r^m\ge\ip$; $\lambda_+(\Cp)\le1$; $R^m\le\im$; or $n\ge18$ and $n\log\sm+\log\Cm>\mathfrak a_n$.
+\end{definition}
+An empty box contains no solution except balls. This follows from \eqref{io1}--\eqref{nonconst}, Lemma \ref{l:marg} and \eqref{ent}.
+
+\subsection{Additional radial functions}\label{ss:extra}
+Let $x_0<\dots<x_N$ be the nodes of the certificate, $x_0\le1/R$, $x_N\ge1/r$. The functions $E_1,\dots,E_M$ are of two types.
+\begin{itemize}
+\item \emph{Step:} $E=\vartheta(x)f$, where $\vartheta$ is $1$ for $x\le x_i$, $0$ for $x\ge x_j$ and affine between ($i<j$). Then $0\le E\le f$ and $0\le\la E\ra\le\io$.
+\item \emph{Power:} $E=D_k=\rr^{n+2k}/\sP^{2k-2}$ with $k\ge3$. Then
+\begin{equation}\label{Dkbounds}
+\frac{\sm^{2k}}{\Cp\sP^{2k-2}}\le\la D_k\ra\le\max_xU_k(x).
+\end{equation}
+\end{itemize}
+In \eqref{Dkbounds} the lower bound is Jensen's inequality: $\la D_k\ra=\frac{\E_\nu\rr^{2k}}{C\sP^{2k-2}}\ge\frac{s^{2k}}{C\sP^{2k-2}}$. The upper bound holds because $\la D_k\ra=\la\Kk D_k\ra$ and by \eqref{Uk}. The certificates for $n\le31$ have no such functions, those for $32\le n\le41$ have at most three ($D_3,D_5$ and one step), and those for larger $n$ have up to eight ($D_3,D_5$ and six steps). Between $f$ and its step functions the test can distinguish long, middle and short rays; this is the main reason why large boxes can be excluded.
+
+\subsection{The data}\label{ss:data}
+A certificate consists of rational numbers: the nodes $x_i$, the reference value $i_0$, numbers $a$ and $q_0\ge0$, and multipliers for the inequalities of Sections \ref{s:diff}--\ref{s:trans}. The vectors $V$, $\Phi$ and $\mu$ are those of Section \ref{s:harm}. The multipliers define two functions of the variables $x$ and $(d,t,Y,\zeta)$. All of $f,g,q,D,D_k,E_a$ are functions of $x$, and $y=i_0+d$.
+
+First, let $\zeta_1=\im-i_0$ and $\zeta_2=\ip-i_0$, so that $\zeta_1\le\zeta\le\zeta_2$ for the constant $\zeta=\io-i_0$, and let
+\begin{equation}\label{Sdef}
+\Sl=\alpha_1(x-y)+\alpha_2(y-\tfrac1R)(x-y)+\alpha_3\bigl((n-3+2R^2x^2)y-t\bigr)+\alpha_4(\zeta-\zeta_1)(\zeta_2-\zeta)
+\end{equation}
+with functions $\alpha_1,\dots,\alpha_4\ge0$ of $x$ that are affine on every segment (jumps at the nodes are allowed). By \eqref{S1} $\Sl\ge0$ for every solution. Second, let
+\begin{equation}\label{Qdef}
+\Q=\Phi\tran\cc\,\Phi+\Q_1+\dots+\Q_9 ,
+\end{equation}
+where $\cc$ is an arbitrary symmetric matrix and
+\begin{align*}
+\Q_1&=w_1(q-\tfrac1\Cp)+w_2(\tfrac1\Cm-q)+w_3(g-\sm^2q)+w_4(\sP^2q-g),\\
+\Q_2&=p_{11}\Bigl(\ell_n\tfrac{n+8}{n+2}\bigl((\sm^2+\sP^2)g-\sm^2\sP^2q\bigr)-\rr^{n+4}\Bigr)-2p_{12}\,\rr^{n+4}Y-p_{22}\,\rr^{n+4}Y^2,\\
+\Q_3&=p_e\Bigl(\ell_n\tfrac{n+c}{n+2}\bigl((\sm^2+\sP^2)g-\sm^2\sP^2q\bigr)-\rr^{n+4}\Bigr),\\
+\Q_4&=\sum_{k\ge2}\frac{U_k}{D_k}\,V\tran\mathbf B_kV,\qquad\qquad \Q_5=\sum_Ww_W\,W\,U_2,\\
+\Q_6&=\sum w\,\bigl[\mathsf D(y/y_0)+1-\Cm\rr^n\mathsf L(x_i/y_0)-2\beta_0y_0\bigr],\\
+\Q_7&=\sum w\,\Bigl[\rr^n\bigl(\min(x_k^2/x^2,1)+1-2\beta_0x_k\bigr)+\tfrac{k_2}\Cm(y-y_*)^2\Bigr],\\
+\Q_8&=\sum w\,[\text{the function in \eqref{par}}],\qquad\qquad \Q_9=\sum w\,\bigl[(y-i_0)^2-\gamma\,\one_{x\le x_k}\bigr].
+\end{align*}
+The numbers $w_i,p_e,w_W$ and all $w$ are $\ge0$, the matrices $\binom{p_{11}\ p_{12}}{p_{12}\ p_{22}}$ and $\mathbf B_k$ are positive semidefinite, and $W$ runs through functions in the list \eqref{Wlist} that do not contain $D$. The function $U_k(x)=\frac{\sP^2}\Cm F_k(x)$ is replaced on every segment by an upper bound as in Remark \ref{r:Fk}. The parameters $y_0$, $x_k$, $y_*$, \dots{} of each summand belong to the data. In $\Q_1$--$\Q_9$ every term has mean $\ge0$, or the negative part of its mean is known; this is made precise now.
+
+\subsection{The mean of $\Q$}\label{ss:mean}
+The remaining multipliers are numbers $\ge0$: $\kappa_f,\kappa_g,\kappa_D$ for the inequalities $\la ft\ra,\la gt\ra,\la Dt\ra\ge0$ of \eqref{d6}; $v_V,v_G,v_Y$ for \eqref{apr}; $v_D$ for \eqref{D4}; and $w_\lambda$ for finitely many triples $\lambda=(W_1,W_2,\xi)$ in \eqref{lat}. A function $W$ in the list \eqref{Wlist} is $W=c_W\cdot V+c_W^0$ with a row vector $c_W$ and a number $c_W^0$. For row vectors put $c\odot c'=\frac12(c\tran c'+c'^{\mathsf T}c)$. For even $j\ge2$ let
+\begin{align}\label{Sj}
+\mathbf S_j={}&\mathbf T_j\tran\cc\,\mathbf T_j+\sum_{k\ge2}\lambda_{k,j}\mathbf B_k+\lambda_{2,j}\sum_Ww_W\,c_W\odot e_D-\sum_\lambda w_\lambda P_j(\xi)\,c_{W_1}\odot c_{W_2}\\
+&-\tau_j\,(\kappa_fe_f+\kappa_ge_g+\kappa_De_D)\odot e_f+(v_Vr_j^2-v_G\tau_jr_j)\,e_f\odot e_f\nonumber\\
+&+\one_{j=2}\bigl(v_Y-4\ell_n\tfrac{\sP^4}\Cm p_{22}\bigr)e_f\odot e_f+\one_{j=4}\,v_D\,e_D\odot e_D .\nonumber
+\end{align}
+For $j=2$ the row and the column of $g$ are deleted. Let $\mu_V=\la V\ra=(\io,\la g\ra,\la D\ra,\la E_1\ra,\dots)\tran$ and
+\begin{align}\label{Om}
+\Omega={}&\mu\tran\cc\,\mu+\sum_{k\ge2}\mu_V\tran\mathbf B_k\mu_V+\la D\ra\sum_Ww_W\la W\ra-\sum_\lambda w_\lambda\la W_1\ra\la W_2\ra\\
+&-v_VV_1-v_GG_1-v_YY_1-v_DQ_D .\nonumber
+\end{align}
+Here $\la W\ra=c_W\cdot\mu_V+c_W^0$. So $\Omega$ is a quadratic polynomial in the means $\zeta,\la g\ra,\la D\ra,\la E_a\ra$.
+\begin{lemma}\label{l:mean}
+For every solution in the box\quad$\displaystyle\la\Q\ra\ge\Omega+\sum_j\tr(\mathbf S_jG_j).$
+\end{lemma}
+\begin{proof}
+The mean of $\Phi\tran\cc\Phi$ is given by \eqref{prod}. The means of $\Q_1$, $\Q_3$, $\Q_6$, $\Q_7$, $\Q_8$ and $\Q_9$ are $\ge0$: for $\Q_1$ because $\la q\ra=1/C$ and $\la g\ra=s^2\la q\ra$, for $\Q_3$ by \eqref{let1}, and for the others by \eqref{T1b}, \eqref{T2}, \eqref{par} and \eqref{cap}. By \eqref{let2} and \eqref{let1} $\la\Q_2\ra\ge-4p_{22}\ell_n\frac{s^4}C|Y|^2\ge-4p_{22}\ell_n\frac{\sP^4}\Cm|f_2|^2$. The means of $\Q_4$ and $\Q_5$ are bounded from below by Lemma \ref{l:kern}. Finally we subtract from $\la\Q\ra$ the following numbers, which are all $\ge0$:
+\begin{gather*}
+\kappa_f\la ft\ra+\kappa_g\la gt\ra+\kappa_D\la Dt\ra,\qquad w_\lambda\la W_1\Mx W_2\ra,\qquad v_D\bigl(Q_D-|\Pi_4D|^2\bigr),\\
+v_V\Bigl(V_1-\sum_jr_j^2|f_j|^2\Bigr),\qquad v_G\Bigl(G_1+\sum_j\tau_jr_j|f_j|^2\Bigr),\qquad v_Y\bigl(Y_1-|f_2|^2\bigr);
+\end{gather*}
+see \eqref{yio}. Here $\la ft\ra=\sum_j\tau_j|f_j|^2$, and similarly for $g$ and $D$, because $t$ has mean $0$. Collect the terms that belong to the constant harmonics and those of degree $j$.
+\end{proof}
+
+\subsection{The conditions and what they imply}\label{ss:cond}
+Let $\B$ be the function \eqref{B}. Fix one of the two weights $\omega_j=1$ or $\omega_j=r_j^2$. A certificate is \emph{valid} for the box if the following holds.
+\begin{itemize}
+\item[(C1)] All multipliers that are called $\ge0$ or positive semidefinite are so, and \eqref{G} holds on every segment.
+\item[(C2)] $\mathbf S_j-q_0\,\omega_j\,e_f\odot e_f\ge0$ for all even $j\ge2$.
+\item[(C3)] $\Omega\ge a$ for all values of $\io\in[\im,\ip]$, of $\la g\ra$ and $\la D\ra$ in the intervals \eqref{gD}, and of the $\la E_a\ra$ in the intervals of Section \ref{ss:extra}.
+\item[(C4)] $\B-\Q-\Sl\ge0$ for all $x\in[1/R,1/r]$ and all real $d,t,Y,\zeta$.
+\end{itemize}
+\begin{proposition}\label{p:main}
+If a certificate is valid for a box, then every solution in the box satisfies
+\[
+a+q_0\sum_j\omega_j|f_j|^2\le0 .
+\]
+In particular, if $a>0$, there is no solution in the box.
+\end{proposition}
+\begin{proof}
+Insert in (C4) the values of $x,d,t,Y,\zeta$ that belong to the solution, and take the mean over the sphere. By Lemma \ref{l:diff} $\la\B\ra\le0$, and $\Sl\ge0$ at almost every point. With Lemma \ref{l:mean}, (C3), (C2) and $G_j\ge0$,
+\[
+0\le\la\B\ra-\la\Q\ra-\la\Sl\ra\le-\la\Q\ra\le-\Omega-\sum_j\tr(\mathbf S_jG_j)\le-a-q_0\sum_j\omega_j|f_j|^2 .\qedhere
+\]
+\end{proof}
+For $\omega_j=1$ the sum is $\la f^2\ra-\io^2$; for $\omega_j=r_j^2$ it is $\la(y-\io)^2\ra$, see \eqref{yio}. A valid certificate with $a<0<q_0$ does not exclude the box, but it gives a bound of these quantities. Bounds $\la(y-\io)^2\ra\le-a/q_0$ that are proved in this way are used as $V_1$ in \eqref{apr} and in Lemma \ref{l:cap} in certificates for smaller boxes; this occurs for $23\le n\le36$.
+
+\subsection{How the conditions are verified}\label{ss:verify}
+All data are rational numbers. So (C1) is a finite list of exact comparisons and exact $LDL\tran$ decompositions.
+
+(C2) is tested exactly for all even $j\le J$, where $J\ge30$ depends on the certificate. For $j>J$ we have $\lambda_{k,j}\mathbf B_k\ge0$ and $v_Vr_j^2-v_G\tau_jr_j\ge0$, and these terms may be omitted. In the rest the numbers $r_j,\tau_j,P_j(\xi)$ are replaced by $0$; by Lemma \ref{l:mult} the error is at most what one gets from the bounds for their absolute values at $j=J+2$. The sum of the absolute errors is subtracted on the diagonal ($2|ab|\le a^2+b^2$), and one matrix has to be positive semidefinite.
+
+(C3) The data contain numbers $\ge0$ such that $\Omega-a$, minus the combination with these coefficients of products of two of the nonnegative affine functions $1$, $\io-\im$, $\ip-\io$, $\la g\ra-\frac{\sm^2}\Cp$, \dots, is a positive semidefinite quadratic form in $(1,\zeta,\la g\ra,\la D\ra,\la E_a\ra)$.
+
+(C4) For fixed $x$ the function $\B-\Q-\Sl$ is a quadratic form in $(1,d,t,Y,\zeta)$. Its coefficients on a segment $[x_i,x_{i+1}]$ are Laurent polynomials in $x$, because $f,g,q,D,D_k,E_a$ are powers of $x$ or affine functions times powers. Let $k_*$ be the largest number with $D_{k_*}$ among the entries of $V$. After the congruence with $\operatorname{diag}(x^{n+2k_*},1,1,x^{\lfloor(n+5)/2\rfloor},1)$ the $5\times5$ matrix of the form has polynomial entries of degree at most $\deg=2(n+2k_*)+3$. Substitute $x=\frac{x_i+x_{i+1}z}{1+z}$ with $z\ge0$ and multiply by $(1+z)^{\deg}$. This gives a matrix polynomial $\sum_l\mathbf M_lz^l$. If all $\mathbf M_l$ are positive definite, the form is positive on the whole segment. Positive definiteness of $\mathbf M_l$ is proved by an $LDL\tran$ decomposition with positive pivots in ball arithmetic. If this fails, the segment is bisected. (This is the method of program 1 in Section \ref{ss:run}. Program 2 replaces every power of $x$ on the segment by the Bernstein coefficients of a Taylor polynomial, enlarged by the remainder; the matrix is then a convex combination of finitely many matrices, and each of them is tested.) The number of pieces is between about $600$ and $26\,000$ for each $n$, see Table \ref{t:counts}.
+
+\begin{remark}
+The constant $\zeta$ is treated as a fifth variable in (C4), although it does not depend on the point of the sphere. Because of the term with $\alpha_4$ in \eqref{Sdef}, (C4) is in effect required only for $\im\le\io\le\ip$. This is stronger than a test in which $\io$ is replaced by its bounds.
+\end{remark}
+\begin{remark}
+Only the validity of the inequalities matters for the proof, not the way in which the multipliers were found. A certificate may use any subset of the inequalities; the other multipliers are zero. Table \ref{t:used} lists what is used in which dimension.
+\end{remark}
+\section{The box around the ball}\label{s:ball}
+A small box contains the parameters $C=s=\io=1$ of the ball. There a certificate bounds the deviation of $f$ from its mean, and a contraction argument shows that $K$ is a ball.
+\subsection{Normalization}\label{ss:norm}
+For a solution let $\rr_o=\io^{-1/m}\rr$, $h_o=\io^{-1/m}h$, $x_o=1/\rr_o$, $f_o=f/\io$ and $z=y/\io=\Fu f_o$. Then $\la f_o\ra=1$, and $h_oz=c_o$ with the constant $c_o=\io^{-n/m}\ge1$. Let $X_o=f_o-1$, $\mathsf v=\la X_o^2\ra$ and $t_o=\Delta z$. For $u>0$ put
+\[
+\mathsf d(u)=\frac1{u+u^2+\dots+u^m},\qquad\mathsf p(u)=\int_1^u(1-v^m)_+\frac{\dd v}{v^2} .
+\]
+\begin{proposition}\label{p:contract}
+Let $L<1<H$ with $L\le\rr_o,h_o\le H$, and suppose $|t_o|^2\le T^2\,\mathsf v$ and $|\Pi_2f_o|^2\le\delta\,\mathsf v$. Put $A=\mathsf d(H)$, $J=-\mathsf p(L)/(1-L^m)$, $\ell=(\mathsf d(L)-A)/J$ and $\gamma=|r_6|+(|r_2|-|r_6|)\delta$. If
+\begin{equation}\label{contr}
+\gamma+\frac{H^2JT^2}{4\ell}<A,
+\end{equation}
+then $K$ is a ball.
+\end{proposition}
+\begin{proof}
+Let $P=\mathsf p(\rr_o)\le0$; $P=0$ where $\rr_o\ge1$.
+
+(i) We have $1-x_o=\mathsf d(\rr_o)X_o$. If $\rr_o\ge1$, then $X_o(1-x_o)\ge AX_o^2$, because $\mathsf d$ decreases. Let $L\le v=\rr_o<1$. The number $\mathsf p(v)/(v^m-1)$ is the mean of the decreasing function $\frac{1-u^m}{mu^{m+1}}$ over $[v,1]$ with the weight $mu^{m-1}$; so it is at most its value $J$ at $v=L$. The number $(1-\frac1v-A(v^m-1))/\mathsf p(v)$ is the mean of $k(u)=\frac{1-mAu^{m+1}}{1-u^m}$ over $[v,1]$ with the weight $\frac{1-u^m}{u^2}$. The derivative $k'$ has the sign of $1-Au(m+1-u^m)$, which is positive, since $u(m+1-u^m)\le m$ for $u\le1$ and $A<\frac1m$. So this mean is at least its value at $v=L$, which is $\ell$. Since $X_oP\ge0$, we get everywhere
+\begin{equation}\label{c1}
+P^2\le J\,X_oP,\qquad X_o(1-x_o)\ge A\,X_o^2+\ell\,X_oP .
+\end{equation}
+
+(ii) $\la X_oz\ra=\sum_jr_j|X_{o,j}|^2\ge-\gamma\,\mathsf v$, because $r_2<0<r_4$ and $|r_j|\le|r_6|$ for $j\ge6$.
+
+(iii) Let $w=c_ox_o-z$. Then $w\ge0$, since $h_o\ge\rr_o$. By \eqref{d1} for the pair $(x_o,z/c_o)$ we have $\nabla x_o\cdot\nabla z\ge\frac z{c_o}w=\frac w{h_o}\ge\frac wH$. Moreover $\nabla P=-(1-f_o)_+\nabla x_o$. Since $\la X_o\ra=0$,
+\[
+c_o\la X_o(1-x_o)\ra+\la X_oz\ra=-\la X_ow\ra\le\la(1-f_o)_+w\ra\le H\la(1-f_o)_+\nabla x_o\cdot\nabla z\ra=-H\la\nabla P\cdot\nabla z\ra=H\la P\,t_o\ra .
+\]
+
+(iv) By (i), (ii), (iii) and $c_o\ge1$
+\[
+(A-\gamma)\,\mathsf v+\frac\ell J|P|^2\le H\la P\,t_o\ra\le\frac\ell J|P|^2+\frac{H^2J}{4\ell}|t_o|^2 .
+\]
+So $(A-\gamma-\frac{H^2JT^2}{4\ell})\,\mathsf v\le0$, and $\mathsf v=0$.
+\end{proof}
+\begin{lemma}\label{l:dT}
+If $\mathsf v\le V_0$, the assumptions of Proposition \ref{p:contract} on $\Pi_2f_o$ and $t_o$ hold with
+\[
+\delta=\frac{9m}{2(n+2)}\,V_0,\qquad T^2=\tau_4^2+\Bigl(\frac{2n}m\Bigr)^2\delta .
+\]
+\end{lemma}
+\begin{proof}
+Let $p=(n+2)/m\in(1,2)$. By \eqref{g2} $\Pi_2(f_o^p)=0$. The tangent at $1$ to the concave function $u^{p-1}$ gives $0\le f_o^p-1-pX_o\le(p-1)X_o^2$. The space of harmonics of degree $2$ has the dimension $\frac12m(n+2)$, so $|\Pi_2F|\le(\frac12m(n+2))^{1/2}\la|F|\ra$ for every $F$. Hence $p\,|\Pi_2f_o|\le(\frac12m(n+2))^{1/2}(p-1)\,\mathsf v$, and $1-\frac1p=\frac3{n+2}$ gives $|\Pi_2f_o|^2\le\frac{9m}{2(n+2)}\mathsf v^2$. By Lemma \ref{l:mult} $|t_o|^2=\sum_j\tau_j^2|X_{o,j}|^2\le\tau_4^2\,\mathsf v+\tau_2^2|\Pi_2f_o|^2$.
+\end{proof}
+
+\subsection{Bounds for the radii}\label{ss:radii}
+Let $\mathsf h=\la f_o\log f_o\ra\ge0$. For $k\ge1$ put
+\[
+M_k=\prod_{l<k}\frac{m+2l}{n+2l},\qquad\mathsf w_k=\frac{M_{2k}}{M_k^2}-1,
+\]
+and define $\eps_\pm=\eps_\pm(k)$ in one of two ways:
+\begin{align*}
+&\text{if }\mathsf v\le V_0:&&\eps_+=\eps_-=(V_0\,\mathsf w_k)^{1/2};\\
+&\text{if }\mathsf h\le H_0:&&\eps_-=(2\mathsf w_kH_0)^{1/2}+\tfrac13H_0,\quad\eps_+=(2\mathsf w_kH_0)^{1/2}+\tfrac13\bigl(\tfrac1{M_k}-1\bigr)H_0 .
+\end{align*}
+\begin{lemma}\label{l:radii}
+\emph{(a)} If $(1-\eps_-(k))\bigl(\frac{2k-1}{n+2k-2}\bigr)^{1/2}>b$, then $\max\rr_o<c_o/b$.
+
+\emph{(b)} Suppose $\max\rr_o<c_o/b$, $0<l$, $\eta:=\frac{2k+1}{n+2k}>b^2l^2$ and
+\[
+\Bigl(l\,\eta^{1/2}+\bigl((b^{-2}-l^2)(1-\eta)\bigr)^{1/2}\Bigr)\,(1+\eps_+(k))<1 .
+\]
+Then $\min\rr_o>c_o\,l$.
+\end{lemma}
+\begin{proof}
+Let $e$ be a unit vector, $\mathsf t=|u\cdot e|$ and $\Phi_k=\mathsf t^{2k}/\la\mathsf t^{2k}\ra$. Then $\Fu\Phi_k=(1-\mathsf t^2)^k/M_k$, where $M_k=\la(1-\mathsf t^2)^k\ra$. Since $\Fu$ is self-adjoint,
+\[
+\la\Phi_kz\ra-1=\la f_o(\Fu\Phi_k-1)\ra .
+\]
+We claim $1-\eps_-\le\la\Phi_kz\ra\le1+\eps_+$. In the first case this is the Cauchy--Schwarz inequality, because $\la(\Fu\Phi_k-1)^2\ra=\mathsf w_k$. In the second case let $G=\pm(\Fu\Phi_k-1)$. This function has mean $0$, variance $\mathsf w_k$ and the upper bound $\mathsf m=\frac1{M_k}-1$ for the sign $+$, resp.\ $\mathsf m=1$ for the sign $-$. For $0<\lambda<3/\mathsf m$ Gibbs' variational principle and Bernstein's inequality give $\la f_oG\ra\le\frac1\lambda\bigl(\mathsf h+\log\la e^{\lambda G}\ra\bigr)\le\frac{H_0}\lambda+\frac{\lambda\,\mathsf w_k}{2(1-\lambda\mathsf m/3)}$. The minimum over $\lambda$ is $(2\mathsf w_kH_0)^{1/2}+\frac13\mathsf mH_0$.
+
+(a) Let $R_o=\max\rr_o=\rr_o(e)$. Then $h_o(u)\ge R_o\mathsf t$ and $z=c_o/h_o\le\frac{c_o}{R_o\mathsf t}$. So $1-\eps_-\le\frac{c_o}{R_o}\cdot\frac{\la\mathsf t^{2k-1}\ra}{\la\mathsf t^{2k}\ra}\le\frac{c_o}{R_o}\Bigl(\frac{n+2k-2}{2k-1}\Bigr)^{1/2}$ by the Cauchy--Schwarz inequality and $\la\mathsf t^{2k}\ra=\frac{2k-1}{n+2k-2}\la\mathsf t^{2k-2}\ra$.
+
+(b) Suppose $\min\rr_o=h_o(e)\le c_ol$. The body $(\io^{-1/m}/c_o)K$ lies in the ball of radius $1/b$ and in the slab $\{p:|p\cdot e|\le l\}$. The support function of the intersection of these two sets is $g_s(\mathsf t^2)$, where $g_s(\eta)=1/b$ for $\eta\le b^2l^2$ and $g_s(\eta)=l\eta^{1/2}+((b^{-2}-l^2)(1-\eta))^{1/2}$ for larger $\eta$. The function $g_s$ is concave. So $z=c_o/h_o\ge1/g_s(\mathsf t^2)$. We use Jensen's inequality twice for the density $\Phi_k$, together with $\la\Phi_k\mathsf t^2\ra=\frac{2k+1}{n+2k}=\eta$. The result is $1+\eps_+\ge\la\Phi_kz\ra\ge1/g_s(\eta)$, which contradicts the assumption.
+\end{proof}
+
+\subsection{The criterion}\label{ss:crit}
+In a box $c_o=\io^{-n/m}\le c_+:=\im^{-n/m}$. If Lemma \ref{l:radii} holds with numbers $b$ and $l$, then, since $c_o\ge1$,
+\begin{equation}\label{LH}
+l\le\rr_o,h_o\le H:=c_+/b ,
+\end{equation}
+and the assumptions of Proposition \ref{p:contract} can be tested with $L=l$. So it remains to find small numbers $V_0$ or $H_0$. This is done as follows.
+
+\emph{Dimensions $n\le26$.} Proposition \ref{p:main} with $\omega_j=1$ and $a<0<q_0$ gives $\mathsf v=(\la f^2\ra-\io^2)/\io^2\le V_0:=-a/(q_0\im^2)$.
+
+\emph{Dimensions $n\ge27$.} Here the condition (C4) is replaced by
+\begin{equation}\label{gmode}
+\B-\Q-\Sl-q_0\,\mathsf g\ge0,\qquad\mathsf g(x)=(f-1)^2\ \text{ or, on segments with }x\le1,\ \ \mathsf g(x)=\tfrac12m^2\rr^n(1-x)^2 ,
+\end{equation}
+and (C2) by $\mathbf S_j\ge0$. The proof of Proposition \ref{p:main} then gives $a+q_0\la\mathsf g\ra\le0$. Now $\mathsf g\ge f\log f-f+1$. For the first form this follows from $\log f\le f-1$. For the second let $\rr=e^c$ with $c\ge0$ and $\zeta_0=mc$; then $f\log f-f+1=e^{\zeta_0}(\zeta_0-1+e^{-\zeta_0})\le\frac12\zeta_0^2e^{\zeta_0}$, and $\rr^n(1-x)^2=e^{(m-1)c}(e^c-1)^2\ge c^2e^{mc}$. With $f=\io f_o$ we get
+\[
+\io\,\mathsf h\le\io\,\mathsf h+(\io\log\io-\io+1)=\la f\log f-f+1\ra\le-\frac a{q_0},\qquad\text{so}\qquad\mathsf h\le H_0:=-\frac a{q_0\,\im}.
+\]
+By \eqref{LH} $f_o\le F:=H^m$. The function $(u-1)^2/(u\log u-u+1)$ increases in $u>0$. Hence
+\[
+\mathsf v\le V_0:=H_0\,\frac{(F-1)^2}{F\log F-F+1}.
+\]
+
+\emph{Better radii.} If the bound of a certificate is not small enough, one uses it in Lemma \ref{l:radii} to improve the radii. In the original normalization \eqref{LH} says $\rr=\io^{1/m}\rr_o<\io^{1/m}c_o/b\le\frac1{\im\,b}$ and $\rr>\io^{1/m}c_ol=l/\io\ge l$. A second certificate for the same box is then computed with these better values of $r$ and $R$.
+
+\emph{Start without a certificate.} In every box
+\begin{equation}\label{triv}
+\mathsf h\le m\log\frac{\im^{-n/m}}{\Cm} .
+\end{equation}
+Indeed, $\log f_o=m\log\rr_o$, and Jensen's inequality for the probability measure $f_o\sigma$ gives $\mathsf h=m\la f_o\log\rr_o\ra\le m\log\la f_o\rr_o\ra=m\log\la\rr_o^n\ra=m\log(\io^{-n/m}/C)$. For a very small box this is already a small number. It is used to improve the radii before the first certificate.
+\section{The cover and the computation}\label{s:cover}
+\subsection{The root rectangle}\label{ss:root}
+Let
+\begin{equation}\label{Cmax}
+C_{\max}(n)=1.40\ (n=25,26),\qquad1.39\ (27\le n\le40),\qquad1.35\ (41\le n\le64).
+\end{equation}
+For each $n$ the data contain rational numbers $C_{\mathrm{lo}}<1<C_{\mathrm{hi}}$ and $s_{\mathrm{lo}}<s_{\mathrm{hi}}$ with
+\[
+\lambda_+(C_{\mathrm{lo}})\le1,\qquad s_{\mathrm{hi}}\lambda_-(C_{\mathrm{lo}})\ge1,\qquad C_{\mathrm{hi}}^{-1/n}\ge s_{\mathrm{lo}},
+\]
+and either $\lambda_-(C_{\mathrm{hi}})\ge1$, or $n\ge25$ and $C_{\mathrm{hi}}\ge C_{\max}(n)$.
+\begin{lemma}\label{l:root}
+A solution with $(C,s)\notin[C_{\mathrm{lo}},C_{\mathrm{hi}}]\times[s_{\mathrm{lo}},s_{\mathrm{hi}}]$ is a ball.
+\end{lemma}
+\begin{proof}
+If $C<C_{\mathrm{lo}}$, then $\max\rr\le s\lambda_+(C_{\mathrm{lo}})\le s$, and $K$ is a ball by \eqref{nonconst}. If $C\ge C_{\mathrm{lo}}$ and $s>s_{\mathrm{hi}}$, then $\min\rr\ge s\lambda_-(C)>s_{\mathrm{hi}}\lambda_-(C_{\mathrm{lo}})\ge1\ge\io^{1/m}$, which is impossible. By \eqref{io1} and \eqref{io2} $s\ge C^{-1/n}$. So for $C\le C_{\mathrm{hi}}$ we have $s\ge s_{\mathrm{lo}}$. Finally let $C>C_{\mathrm{hi}}$. If $\lambda_-(C_{\mathrm{hi}})\ge1$, then $\min\rr^m\ge s^m\ge C^{-m/n}\ge\io$, so $\rr$ is constant. In the other case use the next lemma.
+\end{proof}
+\begin{lemma}\label{l:largeC}
+Let $25\le n\le64$. A solution with $C\ge C_{\max}(n)$ is a ball.
+\end{lemma}
+\begin{proof}
+Suppose that $\rr$ is not constant. We use the notation of Section \ref{ss:norm} and of Lemma \ref{l:apr}: $A=\la\rr_o^n\ra=c_o/C$ and $S=\io^{-1/m}s$. Then $1\le A\le S$, and by \eqref{ent}
+\[
+S^{n-1}\le S^n/A=s^nC\le e^{\mathfrak a_n},\qquad\text{so}\qquad S\le S_n:=e^{\mathfrak a_n/(n-1)} .
+\]
+Let $r_o=\min\rr_o$. Then $r_o<1$, since $\la\rr_o^m\ra=1$, and $r_o\ge S\lambda_-(C)\ge r_1:=S\lambda_-(C_{\max}(n))$. Put $V_z=\la(z-1)^2\ra$, $G_z=\la|\nabla z|^2\ra$ and $b=\la x_o\ra$. By Jensen's inequality $b\ge1$. The inequality \eqref{d1} for the pair $(x_o,z/c_o)$ is $\nabla x_o\cdot\nabla z\ge x_oz-z^2/c_o$. Since $\la x_oz\ra=b+\la(x_o-b)(z-1)\ra$ and $\la z^2\ra=1+V_z$,
+\[
+b\le\frac{1+V_z}{c_o}+\la\nabla x_o\cdot\nabla z-(x_o-b)(z-1)\ra\le\frac{1+V_z}{c_o}+\la|\nabla x_o|^2+(x_o-b)^2\ra^{1/2}(G_z+V_z)^{1/2} .
+\]
+By \eqref{d2} $\la|\nabla x_o|^2+(x_o-b)^2\ra\le r_o^{-2}-b^2\le r_1^{-2}-1$. With $c_o=CA\ge C_{\max}A$ and Lemma \ref{l:apr}
+\begin{equation}\label{largeC}
+1\le\frac{1+\mathcal V(A,S)}{C_{\max}A}+\Bigl(\bigl(S^{-2}\lambda_-(C_{\max})^{-2}-1\bigr)\bigl(\mathcal G(A,S)+\mathcal V(A,S)\bigr)\Bigr)^{1/2},\qquad1\le A\le S\le S_n .
+\end{equation}
+The program \file{part3\_largeC\_27\_89.py} proves in ball arithmetic that \eqref{largeC} is false on the whole triangle $1\le A\le S\le S_n$, for every $n$ with $25\le n\le64$. It covers the triangle by rectangles. On a rectangle the right side of \eqref{largeC} is evaluated with the unfavourable values of $A$ and $S$ in each factor, and the rectangle is bisected if this value is not less than $1$. Rectangles with $S\lambda_-(C_{\max})>1$ are impossible, because $r_o<1$.
+\end{proof}
+
+\subsection{What is checked}\label{ss:checked}
+For each $n$ the data are a list of \emph{leaves}. A leaf is a closed box $[\Cm,\Cp]\times[\sm,\sP]\times[i_1,i_2]$ of the parameters $(C,s,\io)$, with a type and, except for the type \emph{empty}, with one or more certificates. A program that reads the data has to verify the following.
+\begin{enumerate}
+\item The inequalities for the root rectangle in Section \ref{ss:root} hold.
+\item The leaves cover $[C_{\mathrm{lo}},C_{\mathrm{hi}}]\times[s_{\mathrm{lo}},s_{\mathrm{hi}}]\times[0,2]$. (Recall $0<\io\le1$.)
+\item Every leaf of the type \emph{empty} is empty in the sense of Definition \ref{d:empty}.
+\item Every leaf of the type \emph{sdp} is empty, or it has a valid certificate with $a>0$. If the certificate uses a bound $V_1$ of $\la(y-\io)^2\ra$ that is smaller than \eqref{apr}, this bound is proved by other valid certificates, whose boxes contain the box of the leaf and which are verified first.
+\item For every leaf of the type \emph{ball} there are certificates as in Section \ref{ss:crit}, and \eqref{contr} holds. Improved radii are used only if Lemma \ref{l:radii} justifies them by the previous bound.
+\end{enumerate}
+\begin{theorem}\label{thm:finite}
+If the statements (1)--(5) are true for the dimension $n$, then every convex body in $\R^n$ with $0$ in its interior and with \eqref{P5} is an ellipsoid with centre $0$.
+\end{theorem}
+\begin{proof}
+Let $K$ be a solution that is not a ball. By Lemma \ref{l:root} $(C,s)$ lies in the root rectangle, so $(C,s,\io)$ lies in some leaf. It is not \emph{empty}. If it is of the type \emph{sdp}, Proposition \ref{p:main} gives a contradiction. If it is of the type \emph{ball}, $K$ is a ball by Proposition \ref{p:contract} and Section \ref{ss:crit}. So every solution is a ball, and the claim follows from Section \ref{s:red}.
+\end{proof}
+Theorem \ref{thm:main} follows from Theorem \ref{thm:finite} and the results in Table \ref{t:counts}.
+
+\subsection{The programs}\label{ss:run}
+Two programs verify (1)--(5) for each $n$. They were written by different authors of this project. The second one was written from the text of the proof and the description of the data files, without use of the first one. Both use exact rational arithmetic and ball arithmetic of the library python-flint. Every inequality that is not decided by the balls counts as not verified. The programs refuse data outside the hypotheses of the statements above; for example they test $0<\xi<1$ in \eqref{lat}, $0<b_1\le3$ in \eqref{cap}, and $b>0$, $0<l<1$, $k\in\{1,2,\dots\}$ in Lemma \ref{l:radii}. A reader who did not write the programs compared both of them with the proof and tried to construct false certificates that they accept.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+program & command (folder of the data: \file{DATA}) & the last line must be\\\midrule
+1 & \file{BP5\_DATA=DATA python3 check\_parallel.py n 8} & \file{THEOREM n=..: OK}\\
+2 & \file{python3 verify2\_par.py DATA n 8} & \file{n=.. OK2 ...}\\\bottomrule
+\end{tabular}
+\end{center}
+The following auxiliary statements do not depend on the leaves. They are proved by separate programs:
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+statement & program\\\midrule
+two scalar inequalities in Proposition \ref{p:ent} & \file{part2\_entropy.py}\\
+\eqref{scal} for the first pair in \eqref{lines} & \file{scalar\_B.py}\\
+\eqref{scal} for the other four pairs & \file{vlemma.py} (called by 1); \file{vlines2.py} (by 2)\\
+the certificate in Proposition \ref{p:stein} & \file{verify\_J.py}; \file{check\_J\_A.py}\\
+Lemma \ref{l:largeC} & \file{part3\_largeC\_27\_89.py}\\\bottomrule
+\end{tabular}
+\end{center}
+A third, short program, \file{check\_text.py}, was written only from Sections \ref{s:red}--\ref{s:test} and Appendix \ref{a:names} of this text. It evaluates (C2), (C3), \eqref{G} and, at sample points, (C4) for single certificates in floating point arithmetic. It proves nothing, but it tests that the text describes the data correctly: all conditions were satisfied for a sample of 85 certificates with $14\le n\le58$.
+
+The certificates contain only the fields that are listed in Appendix \ref{a:names}; the program \file{scan\_fields.py} tests this for all $17\,227$ records. For the data with auxiliary certificates ($23\le n\le36$) the second program is called by \file{python3 verify2\_cov.py -d DATA n}. The programs and the data belong to this text. For $n\ge41$ the certificates are stored in a compact form with fewer digits; the program \file{compact.py} writes the files that are described in Appendix \ref{a:names}. The search programs that found the certificates are not needed for the proof.
+
+\subsection{Results}\label{ss:results}
+Table \ref{t:counts} contains, for each $n$, the number of leaves of the type \emph{sdp} (``cert.''), of empty leaves, of auxiliary certificates for bounds $V_1$, and of the pieces of the $x$-axis on which (C4) was verified by program 1. In addition there is one leaf of the type \emph{ball} for each $n$. The final versions of both programs accepted the data for every $n$ (complete run of 30 December 2026). For $n\ge41$ the numbers in the tables belong to the certificates before they were rounded for the compact form; the rounding does not change the boxes.
+\begin{table}[!htb]\small
+% written by make_tables.py
+\begin{tabular}{@{}rrrrr@{\quad}|@{\quad}rrrrr@{\quad}|@{\quad}rrrrr@{}}\toprule
+$n$&cert.&empty&aux.&pieces&$n$&cert.&empty&aux.&pieces&$n$&cert.&empty&aux.&pieces\\\midrule
+14&74&72&--&1\,056&31&307&183&79&13\,995&48&182&83&--&13\,840\\
+15&69&46&--&998&32&381&196&113&18\,025&49&183&82&--&13\,956\\
+16&99&74&--&1\,406&33&331&202&115&17\,643&50&185&82&--&14\,154\\
+17&114&63&--&1\,646&34&373&211&163&21\,089&51&187&82&--&14\,348\\
+18&198&64&--&566&35&534&214&187&28\,299&52&192&82&--&14\,742\\
+19&106&272&--&1\,656&36&262&31&85&15\,127&53&193&82&--&14\,916\\
+20&52&250&--&976&37&292&19&--&10\,817&54&194&82&--&15\,018\\
+21&60&254&--&1\,145&38&386&21&--&21\,169&55&195&82&--&15\,120\\
+22&91&261&--&1\,659&39&305&23&--&15\,831&56&198&82&--&15\,376\\
+23&330&270&3&5\,499&40&293&23&--&15\,514&57&221&89&--&17\,110\\
+24&97&197&8&2\,445&41&310&20&--&18\,977&58&232&84&--&18\,101\\
+25&120&135&8&2\,920&42&159&89&--&11\,865&59&235&83&--&18\,395\\
+26&111&151&5&2\,636&43&163&89&--&12\,159&60&237&83&--&18\,589\\
+27&112&145&19&3\,215&44&166&89&--&12\,435&61&239&83&--&18\,753\\
+28&117&155&36&3\,671&45&168&89&--&12\,632&62&242&83&--&19\,007\\
+29&139&155&28&4\,949&46&174&89&--&13\,111&63&246&83&--&19\,375\\
+30&185&160&51&8\,127&47&174&89&--&13\,149&64&251&84&--&19\,792\\
+\bottomrule\end{tabular}
+
+\caption{The certificates. In addition: one box around the ball for each $n$.}\label{t:counts}
+\end{table}
+\begin{table}[!htb]\small
+% written by make_tables.py
+\begin{tabular}{@{}ll@{}}\toprule
+inequality or device&occurs in the certificates for $n=$\\\midrule
+nonconstant weight $N(x)$ in \eqref{B}&19--64\\
+kernels $\mathcal K_k$ with $k\ge3$ for $(f,g,D)$&20--41\\
+affine majorants of $F_k$ (Remark \ref{r:Fk})&38--64\\
+intervals for $\io$&20--64\\
+first transport inequality \eqref{T1b}&20--64\\
+second transport inequality \eqref{T2}&42--64\\
+parallel bodies \eqref{par}&20--32\\
+long rays \eqref{cap}&20--64\\
+a priori bounds \eqref{apr}&20--64\\
+auxiliary certificates for $V_1$&23--36\\
+fourth cumulant \eqref{D4}&30--64\\
+variance of $|X'|^2$: $\Q_3$ with $c=5.568$&32--64\\
+$\zeta$ as fifth variable&30--64\\
+additional functions $E_a$&32--64\\
+entropy form \eqref{gmode} at the ball&27--64\\
+start without a certificate \eqref{triv}&42--64\\
+\bottomrule\end{tabular}
+
+\caption{Which inequalities occur with a nonzero multiplier. The inequalities of Section \ref{s:diff}, the identities \eqref{prod}, the products \eqref{lat}, Proposition \ref{p:letwin} and $\mathcal K_2$ are used for all $n$. The entropy bound \eqref{ent} is used from $n=18$ on, for empty boxes.}\label{t:used}
+\end{table}
+
+\subsection{The constants that are used}\label{ss:used}
+Table \ref{t:const} lists, for each $n$, the constants that enter the certificates. The columns are: the root rectangle; the largest number $N$ of segments and the largest number $p$ of functions $E_a$; the smallest sides of a box of the type \emph{sdp}; the range of the constant $\beta_0/\sm$, that is, of the lower bound of $B$, in the certificates that use a transport inequality; the numbers of certificates that use \eqref{T1b} and \eqref{T2}; the numbers of certificates that use $\Q_3$ with $c=5.568$ and the bound \eqref{D4} with $c_{\mathrm{cum}}=28.223$; a lower bound of the numbers $a$, which only have to be positive. The programs compute $\beta_0$ from Lemma \ref{l:beta} with the last five pairs in \eqref{lines} and with $1-.35E$. In boxes with $E<0$ the bound is larger than $1$. These numbers refer to the leaves of the type \emph{sdp}. A dash means that the inequality is not used there. All other constants are explicit functions of $n$ and of the box: $\lambda_\pm$ from Lemma \ref{l:marg}, $\ell_n$, $\lambda_{k,j}$, $F_k$, $\gamma$, $k$, $k_2$ and $Q_D$. The constants of Corollary \ref{c:mom} are $5.36$ and $24.48$; the programs use the larger numbers $5.568$ and $28.223$, which is allowed.
+\begin{table}[p]\footnotesize\centering
+% written by make_tables.py
+\begin{tabular}{@{}rllrrllrrrl@{}}\toprule
+$n$&$[C_{\mathrm{lo}},C_{\mathrm{hi}}]$&$[s_{\mathrm{lo}},s_{\mathrm{hi}}]$&$N$&$p$&$\Delta C,\Delta s$&$\beta_0/\sm$&\eqref{T1b}&\eqref{T2}&$\Q_3$, \eqref{D4}&$a$\\\midrule
+14&$[.77,1.66]$&$[.96,1.71]$&14&0&.0080, .0080&--&--&--&--, --&.0035\\
+15&$[.765,1.67]$&$[.96,1.74]$&20&0&.0080, .0080&--&--&--&--, --&.00026\\
+16&$[.765,1.68]$&$[.96,1.76]$&14&0&.0080, .0080&--&--&--&--, --&.00013\\
+17&$[.76,1.68]$&$[.96,1.79]$&20&0&.0080, .0080&--&--&--&--, --&.00015\\
+18&$[.76,1.69]$&$[.97,1.81]$&20&0&.0080, .0072&--&--&--&--, --&.00012\\
+19&$[.755,1.69]$&$[.97,1.83]$&17&0&.0018, .0009&--&--&--&--, --&.0001\\
+20&$[.755,1.70]$&$[.97,1.85]$&24&0&.0080, .0080&.975--1.004&17&--&--, --&.00026\\
+21&$[.755,1.70]$&$[.97,1.87]$&25&0&.0080, .0080&.975--1.005&23&--&--, --&.00084\\
+22&$[.755,1.71]$&$[.97,1.89]$&25&0&.0071, .0036&.976--1.005&25&--&--, --&.00028\\
+23&$[.75,1.71]$&$[.97,1.91]$&33&0&.0004, .0002&.971--1.007&50&--&--, --&.00026\\
+24&$[.75,1.71]$&$[.97,1.93]$&34&0&.0080, .0080&.970--1.010&85&--&--, --&.0044\\
+25&$[.75,1.40]$&$[.97,1.94]$&35&0&.0001, .0001&.970--1.010&96&--&--, --&.00037\\
+26&$[.75,1.40]$&$[.97,1.95]$&36&0&.0001, .0001&.969--1.010&92&--&--, --&.00034\\
+27&$[.75,1.39]$&$[.98,1.97]$&33&0&.0010, .0010&.969--1.006&112&--&--, --&.025\\
+28&$[.745,1.39]$&$[.98,1.99]$&32&0&.0010, .0010&.969--1.006&117&--&--, --&.025\\
+29&$[.745,1.39]$&$[.98,2.00]$&42&0&.0010, .0010&.969--1.010&95&--&--, --&.025\\
+30&$[.745,1.39]$&$[.98,2.01]$&42&0&.0010, .0010&.970--1.001&89&--&--, 9&.025\\
+31&$[.745,1.39]$&$[.98,2.02]$&42&0&.0010, .0010&.969--.999&87&--&--, 134&.025\\
+32&$[.745,1.39]$&$[.98,2.03]$&42&3&.0010, .0010&.969--.999&82&--&43, 212&.014\\
+33&$[.745,1.39]$&$[.99,2.04]$&42&3&.0010, .0006&--&--&--&83, 326&.015\\
+34&$[.745,1.39]$&$[.99,2.05]$&42&3&.0010, .0006&--&--&--&130, 360&.022\\
+35&$[.74,1.39]$&$[.99,2.07]$&43&3&.0001, .0002&.969--1.010&180&--&309, 533&.0061\\
+36&$[.74,1.39]$&$[.99,2.08]$&43&3&.0022, .0010&.969--1.003&87&--&203, 261&.018\\
+37&$[.74,1.39]$&$[.99,2.09]$&43&3&.0022, .0010&.969--1.003&291&--&292, 291&.014\\
+38&$[.74,1.39]$&$[.99,2.10]$&75&3&.0022, .0004&.969--1.004&386&--&386, 373&.0053\\
+39&$[.74,1.39]$&$[.99,2.11]$&75&3&.0005, .0010&.969--1.004&304&--&305, 302&.025\\
+40&$[.74,1.39]$&$[.99,2.11]$&75&3&.0009, .0010&.969--1.004&292&--&293, 289&.018\\
+41&$[.74,1.35]$&$[.99,2.12]$&75&3&.0005, .0010&.969--1.004&310&--&310, 307&.025\\
+42&$[.74,1.35]$&$[.99,2.13]$&81&8&.0001, .0001&.969--1.004&159&16&159, 158&.036\\
+43&$[.74,1.35]$&$[.99,2.14]$&82&8&.0001, .0001&.969--1.004&163&17&163, 162&.096\\
+44&$[.74,1.35]$&$[.99,2.14]$&82&8&.0001, .0001&.969--1.004&166&18&166, 165&.037\\
+45&$[.74,1.35]$&$[.99,2.15]$&82&8&.0001, .0001&.969--1.004&168&20&168, 167&.023\\
+46&$[.74,1.35]$&$[.99,2.16]$&82&8&.0001, .0001&.969--1.004&174&23&174, 173&.0052\\
+47&$[.735,1.35]$&$[.99,2.17]$&82&8&.0001, .0001&.969--1.004&174&22&174, 173&.02\\
+48&$[.735,1.35]$&$[.99,2.18]$&93&8&.0001, .0001&.969--1.004&182&27&182, 181&.03\\
+49&$[.735,1.35]$&$[.99,2.18]$&95&8&.0001, .0001&.969--1.004&183&30&183, 182&.18\\
+50&$[.735,1.35]$&$[.99,2.19]$&96&8&.0001, .0001&.969--1.004&185&31&185, 184&.18\\
+51&$[.735,1.35]$&$[.99,2.20]$&96&8&.0001, .0001&.969--1.004&187&30&187, 186&.15\\
+52&$[.735,1.35]$&$[.99,2.20]$&96&8&.0001, .0001&.969--1.004&192&32&192, 191&.14\\
+53&$[.735,1.35]$&$[.99,2.21]$&96&8&.0001, .0001&.969--1.004&193&33&193, 192&.043\\
+54&$[.735,1.35]$&$[.99,2.21]$&96&8&.0001, .0001&.969--1.004&194&34&194, 192&.16\\
+55&$[.735,1.35]$&$[.99,2.22]$&97&8&.0001, .0001&.969--1.004&195&36&195, 195&.28\\
+56&$[.735,1.35]$&$[.99,2.22]$&97&8&.0001, .0001&.969--1.004&198&38&198, 196&.15\\
+57&$[.735,1.35]$&$[.99,2.23]$&94&8&.0001, .0001&.968--1.004&221&45&221, 219&.055\\
+58&$[.735,1.35]$&$[.99,2.23]$&95&8&.0001, .0001&.968--1.004&232&45&232, 232&.16\\
+59&$[.735,1.35]$&$[.99,2.23]$&97&8&.0001, .0001&.968--1.004&235&46&235, 235&.13\\
+60&$[.735,1.35]$&$[.99,2.24]$&98&8&.0001, .0001&.968--1.004&237&49&237, 236&.077\\
+61&$[.735,1.35]$&$[.99,2.24]$&98&8&.0001, .0001&.968--1.004&239&54&239, 239&.27\\
+62&$[.735,1.35]$&$[.99,2.25]$&98&8&.0001, .0001&.968--1.004&242&55&242, 242&.12\\
+63&$[.735,1.35]$&$[.99,2.25]$&98&8&.0001, .0001&.968--1.004&246&61&246, 246&.071\\
+64&$[.735,1.35]$&$[.99,2.25]$&98&8&.0001, .0001&.968--1.004&251&65&251, 251&.0065\\
+\bottomrule\end{tabular}
+
+\caption{The constants that are used.}\label{t:const}
+\end{table}
+
+\subsection{The weakest points}\label{ss:weak}
+A reader who doubts the result should look first at the following points.
+\begin{enumerate}
+\item Letwin's theorem \cite{Le}, Appendix \ref{a:letwin}. It is used in Proposition \ref{p:letwin} for all $n$ and in Corollary \ref{c:mom}. If it were wrong, the whole proof would fall.
+\item The regularity theory of the Brenier map, which is used in Section \ref{s:trans} for $n\ge18$.
+\item The two programs of Section \ref{ss:run} and the library python-flint.
+\item The derivation of the matrices \eqref{Sj} and of $\Omega$. A wrong sign there would invalidate all certificates. For this reason program 2 compares, in a self-test, the three parts of every inequality (the pointwise function, the matrices $\mathbf S_j$ and the constant part) with direct numerical integration for explicit bodies.
+\end{enumerate}
+\clearpage
+\appendix
+\section{Names in the data files}\label{a:names}
+A leaf is one line of the file \file{n<n>\_certs.jsonl}, a list of names and values. All numbers are strings, decimal numbers or fractions, and are read as exact rational numbers. The file \file{n<n>\_state.json} contains the root rectangle as \file{root}, in the order $C_{\mathrm{lo}},C_{\mathrm{hi}},s_{\mathrm{lo}},s_{\mathrm{hi}}$.
+\begin{center}\small
+\begin{longtable}{@{}lp{.74\textwidth}@{}}\toprule
+name&meaning\\\midrule\endhead
+\file{type}, \file{box}, \file{iota}&type of the leaf; $\Cm,\Cp,\sm,\sP$; $i_1,i_2$\\
+\file{kn}, \file{i0}, \file{a}, \file{q}&nodes $x_0,\dots,x_N$; $i_0$; $a$; $q_0$\\
+\file{vm}, \file{gm}&$\omega_j=r_j^2$ is used; the form \eqref{gmode} is used (otherwise $\omega_j=1$)\\
+\file{p}&the multipliers that exist in every certificate, see the next table\\
+\file{kap}&entries of $\cc$ in the row of $\zeta$: \file{k1} $=2\cc_{1\zeta}$, \file{kk} $=\cc_{\zeta\zeta}$, \file{kX}, \file{kG}, \file{kD}, \file{kd}, \file{kt}, \file{kY} $=\cc_{\zeta X},\cc_{\zeta g},\cc_{\zeta D},\cc_{\zeta d},\cc_{\zeta t},\cc_{\zeta Y}$\\
+\file{ks}&$\alpha_4$: two values for each segment (left and right end)\\
+\file{xf}&the functions $E_1,E_2,\dots$: \file{["s",i,j]} is the step between the nodes $x_i$ and $x_j$, \file{["D",k]} is $D_k$\\
+\file{xm}&entries of $\cc$ in the rows of $E_1,E_2,\dots$: \file{ee} $=\cc_{EE}$, \file{e1} $=2\cc_{1E}$, \file{eX}, \file{eG}, \file{eD}, \file{ed}, \file{et}, \file{eY}, \file{ek} $=\cc_{EX},\cc_{Eg},\cc_{ED},\cc_{Ed},\cc_{Et},\cc_{EY},\cc_{E\zeta}$, \file{x0}, \file{x1}, \dots{} $=\cc_{E_aE_b}$, $b<a$\\
+\file{Bk}, \file{BE}&the matrices $\mathbf B_k$: for $V=(f,g,D)$ and $k\ge3$; for the full vector $V$\\
+\file{ul}&affine majorants of $F_k$ are used (Remark \ref{r:Fk})\\
+\file{lat}, \file{wu}&the terms $w_\lambda$, $(W_1,W_2,\xi)$ of \eqref{lat}; the terms $w_W$ of $\Q_5$. Names of functions: \file{f}, \file{g}, \file{D}; \file{gr}, \file{fR}, \file{Dr}, \file{gR} for $g-r^3f$, $f-R^{-3}g$, $D-r^2\sP^{-2}g$, $g-\sP^2R^{-2}D$; \file{T}$b$ for the last function in \eqref{Wlist}; \file{e0}, \file{e1}, \dots{} for $E_1,E_2,\dots$ and \file{r0}, \file{r1}, \dots{} for $f-E_1,f-E_2,\dots$\\
+\file{tr}, \file{t2}&$\Q_6$: $(y_0,w)$; $\Q_7$: $(k,y_*,w)$ with $t_0=1/x_k$\\
+\file{pb}, \file{cap}&$\Q_8$: $(\eps,y_0,\alpha,w)$, where \file{L} instead of $y_0$ means $\Cm^{1/n}$; $\Q_9$: $(k,b_1,w)$ with $r_1=1/x_k$\\
+\file{vV}, \file{vG}, \file{vY}, \file{vD}&$v_V,v_G,v_Y,v_D$\\
+\file{V1}, \file{V1ap}, \file{pre}&the bound $V_1$; it is the a priori bound; numbers of the auxiliary certificates that prove $V_1$\\
+\file{ce}, \file{pe}&the constant $c$ in \eqref{gD} and $\Q_3$ ($8$ if absent); $p_e$\\
+\file{sg}&(C3): two affine functions and their coefficient. \file{1} is the constant $1$; \file{k-}, \file{k+} are $\io-\im$, $\ip-\io$; \file{g-}, \file{g+} and \file{D-}, \file{D+} the same for the intervals \eqref{gD}; \file{a-}, \file{a+}, \file{b-}, \dots{} for $\la E_1\ra,\la E_2\ra,\dots$ (letters \file{abcdhijlmnopq})\\
+\file{passes}, \file{triv}&certificates of the leaf \emph{ball} in their order; the start \eqref{triv} is used\\
+\file{rR}, \file{ax}, \file{lx}&improved radii $r,R$; the numbers $b$, $l$ and the two exponents $k$ of Lemma \ref{l:radii} that justify them; the same for the final criterion (for $n\le26$ in the field \file{local})\\\bottomrule
+\end{longtable}
+\end{center}
+The names in the field \file{p} are the following.
+\begin{center}\small
+\begin{longtable}{@{}lp{.70\textwidth}@{}}\toprule
+name&meaning\\\midrule\endhead
+\file{k0}, \file{h1}, \file{k}, \file{l}, \file{bg}, \file{bD}&$\cc_{11}$, $2\cc_{1X}$, $2\cc_{1d}$, $2\cc_{1t}$, $2\cc_{1g}$, $2\cc_{1D}$\\
+\file{a1}, \file{a2}, \file{a3}, \file{a4}, \file{a5}, \file{a6}&$\cc_{XX}$, $2\cc_{Xd}$, $2\cc_{Xt}$, $-\cc_{dd}$, $2\cc_{dt}$, $-\cc_{tt}$\\
+\file{G}, \file{P0}, \file{J}, \file{P}, \file{Qd}, \file{Qt}, \file{DY}&$-\cc_{YY}$, $\cc_{1Y}$, $\cc_{gY}$, $\cc_{XY}$, $\cc_{dY}$, $\cc_{tY}$, $\cc_{DY}$\\
+\file{U0}, \file{Ud}, \file{Ut}, \file{Bg}&$\cc_{Xg}$, $\cc_{dg}$, $\cc_{tg}$, $\cc_{gg}$\\
+\file{DX}, \file{Dd}, \file{Dt}, \file{Dg}, \file{DD}&$\cc_{XD}$, $\cc_{dD}$, $\cc_{tD}$, $\cc_{gD}$, $\cc_{DD}$\\
+\file{Bff}, \file{Bfg}, \file{Bgg}, \file{BfD}, \file{BgD}, \file{BDD}&the entries of $\mathbf B_2$ for $V=(f,g,D)$ (in addition to \file{BE})\\
+\file{W1}, \dots, \file{W4}; \file{p11}, \file{p12}, \file{p22}&$w_1,\dots,w_4$; $p_{11},p_{12},p_{22}$\\
+\file{tau}, \file{taug}, \file{tauD}&$\kappa_f,\kappa_g,\kappa_D$\\
+\file{psi}, \file{y1}, \file{N}&$\psi$, $\chi$, $N$: values at the nodes (a single number \file{M} for a constant $N$)\\
+\file{eta}, \file{H}, \file{bb}&$\eta$, $\theta$: one value for each segment; $\beta$\\
+\file{la}, \file{ga}, \file{be}&$\alpha_1,\alpha_2,\alpha_3$: two values for each segment\\\bottomrule
+\end{longtable}
+\end{center}
+
+\section{Two small certificates}\label{a:small}
+\subsection{The weights for \eqref{scal}}\label{a:lines} For $a\ge0$ and $p\in\{\frac12,\frac34,1,2\}$ let $\mathcal I_{a,p}$ be the continuous function on $[0,\infty)$ that is $0$ on $[0,a]$, equal to $(x-a)^p$ at the points $x=a+\vartheta$ with
+\[
+\vartheta\in\{0, .01, .025, .05, .1, .2, .3, .5, .8, 1.2, 1.7, 2.3, 3, 4, 6, 9, 13, 20, 30, 50, 80\},
+\]
+affine between them, and that continues the last segment. The weights for the second to the fifth pair in \eqref{lines} are $w_l(x)=m_0x+\mathcal I_{a,p}(x)$ (in the file the slopes are rounded to six decimals; the proof is for the rounded slopes). The parameters are in the following table; each line of it is one term $b\,Q_{w,k,c}$ of \eqref{scal}.
+\begin{center}\footnotesize
+\begin{tabular}{@{}lllllll@{}}\toprule
+$(\alpha_i,\beta_i)$&$a$&$p$&$m_0$&$k$&$c$&$b$\\\midrule
+$(2.248888,.01164)$, $\gamma=.109081045$&$.7$&$1$&$0$&$.4$&$.8$&$.337206494$\\
+&$.8$&$.75$&$0$&$.3$&$.95$&$.316488913$\\
+&$.8$&$.75$&$0$&$.4$&$0$&$.693064846$\\
+&$1$&$.5$&$0$&$.2$&$.95$&$.0183851654$\\
+&$1.2$&$2$&$0$&$.1$&$.95$&$.000681675852$\\
+$(1.4593433,.049138)$, $\gamma=.227702198$&$.5$&$1$&$0$&$.55$&$0$&$.68702853$\\
+&$.5$&$.75$&$0$&$.55$&$.5$&$.256433551$\\
+&$.6$&$.75$&$0$&$.55$&$0$&$.0367906593$\\
+&$.7$&$.5$&$.3$&$.75$&$.5$&$.00432198798$\\
+&$.8$&$.5$&$.3$&$.75$&$0$&$.00459826456$\\
+&$1$&$2$&$0$&$.1$&$.95$&$.00157571424$\\
+$(1.1307598,.074723)$, $\gamma=.28161234$&$.4$&$1$&$0$&$.55$&$.5$&$.593204008$\\
+&$.4$&$.75$&$0$&$.55$&$.95$&$.201196894$\\
+&$.5$&$.75$&$0$&$.55$&$0$&$.0912210458$\\
+&$.6$&$.75$&$.3$&$.75$&$0$&$.0113565932$\\
+&$.7$&$.5$&$.3$&$.75$&$0$&$.0133670565$\\
+$(.6137284,.12409)$, $\gamma=.338261899$&$.2$&$1$&$0$&$.75$&$.5$&$.652003754$\\
+&$.4$&$.5$&$.3$&$1$&$0$&$.028969123$\\
+&$.6$&$.5$&$.3$&$.75$&$.5$&$.00497517054$\\
+&$.7$&$.5$&$1$&$1.3$&$.8$&$.00291315806$\\
+\bottomrule\end{tabular}
+\end{center}
+\subsection{The certificate of Proposition \ref{p:stein}}\label{a:J} $a=-1.9059385137$, $b=-3.7405000656$, $\delta=.0000279294$. The matrices are symmetric; the entries on and above the diagonal are given row by row, the rows are separated by semicolons.
+
+{\footnotesize\raggedright
+$\mathbf Q_1$: $.4550540896$, $.0470338086$, $-1.3878455073$, $.0402420273$, $-.0180149672$; $.0048952442$, $-.1434537228$, $.0041661981$, $-.0018646036$; $4.2332616285$, $-.1227380128$, $.0550783261$; $.0035926885$, $-.0015960374$; $.0008080771$.
+
+$\mathbf Q_2$: $.9840027817$, $-2.9410310064$, $-.6297404574$, $.2916121482$; $8.7933516023$, $1.882852308$, $-.8714275508$; $.4031887944$, $-.1865918572$; $.0864610754$.
+
+$\mathbf Q_3$: $.0112231031$, $.0795024812$, $.0638972252$, $.1194542403$; $.5677369509$, $.4567264457$, $.8529991495$; $.3675312317$, $.6862447182$; $1.281681275$.
+
+$\mathbf Q_4$: $1.1838331411$, $.66789640945$, $-3.3100316443$, $-.4476955663$, $.0915782905$, $1.862703614$; $.3768529711$, $-1.8675090925$, $-.252588328775$, $.0516643072$, $1.05093754695$; $9.2552660797$, $1.2518142948$, $-.2560449986$, $-5.2084038836$; $.16934203643$, $-.03463284045$, $-.7044636828$; $.0071207552$, $.43222175735/3$; $8.7933516023/3$.
+
+$\mathbf Q_5$: $.0001009569$, $.0000342391$, $-.0001101519$; $.0000430695$, $-.0000513113$; $.0001912227$.
+
+$\mathbf Q_6$: $3.8972498094$, $1.9733329311$, $-5.9939100103$; $.9992111615$, $-3.0349767697$; $9.2186318624$.
+
+$\mathbf Q_7$: $.1920713956$, $.1220535326$, $-.3239374422$; $.0775980771$, $-.2058781777$; $.546439577$.
+\par}
+
+\section{A proof of Letwin's theorem}\label{a:letwin}
+Proposition \ref{p:letwin} and Corollary \ref{c:mom} use the following theorem of Letwin \cite[Theorem 1.2]{Le}. His paper is recent and unrefereed. So we give a proof here. It is his proof with a shorter regularity part. It uses only published results: the existence of moment maps \cite{CEK}, their regularity \cite{Kl}, the variance inequality of Brascamp and Lieb \cite{BL}, and the solvability of the Neumann problem in an ellipsoid.
+\begin{theorem}[Letwin]\label{thm:letwin}
+Let $X$ be a log-concave random vector in $\R^n$ with $\E X=0$ and $\Cov(X)=\Id$, and let $M$ be a symmetric matrix. Then $\Var\la MX,X\ra\le8\,|M|^2$, where $|M|^2=\tr M^2$.
+\end{theorem}
+\begin{proof}
+\emph{Step 0: reductions.} Replace $X$ by $X+\sqrt\eps\,Z$ with an independent standard Gaussian vector $Z$, condition on a ball of radius $\eps^{-1/2}$, and normalize by an affine map. All moments up to order $4$ converge as $\eps\to0$. So we may assume that the law of $X$ has the density $e^{-V}$ on an open ellipsoid $E$ and that $V$ is smooth and convex on $\R^n$. By continuity we may assume that $M$ is invertible. Put $H=(M^2)^{1/2}>0$ and $S=MH^{-1}$. Then $S$ is symmetric and orthogonal, it commutes with $H$, $M=SH$, and $|H|=|M|$.
+
+\emph{Step 1: the moment map.} By \cite{CEK} and \cite[Theorem 1.1 and Section 1]{Kl} there is a smooth convex function $\varphi$ on $\R^n$ such that $\nabla\varphi$ is a diffeomorphism from $\R^n$ to $E$ that maps the probability measure $e^{-\varphi}\dd y$ to the law of $X$, and $\tau=\Hess\varphi$ is positive definite and bounded. Let $\mathcal Y$ have the density $e^{-\varphi}$; we put $X=\nabla\varphi(\mathcal Y)$, and in the following all functions are taken at $\mathcal Y$. The equation of the map is $\log\det\tau=-\varphi+V(\nabla\varphi)$. Let
+\[
+\mathcal Lu=\tr(\tau^{-1}\Hess u)-\nabla V(\nabla\varphi)\cdot\nabla u .
+\]
+We have $\sum_a\partial_a(\tau^{-1})_{ab}=-\sum_d(\tau^{-1})_{bd}\,\partial_d\log\det\tau$. With the equation of the map this gives
+\[
+\sum_a\partial_a\bigl((\tau^{-1})_{ab}\,e^{-\varphi}\bigr)=-e^{-\varphi}\,(\partial_bV)(\nabla\varphi),\qquad\text{and therefore}
+\]
+\begin{equation}\label{L1}
+\E v\,\mathcal Lu=-\E\la\tau^{-1}\nabla u,\nabla v\ra\qquad\text{if $u$ or $v$ has compact support}
+\end{equation}
+($v$ may be Lipschitz). Also $\E\,\partial_l\varphi\,G=\E\,\partial_lG$ for bounded $G$ with bounded gradient. In particular $\E\tau=\E X\otimes X=\Id$. Two derivatives of the equation give
+\begin{equation}\label{L2}
+\mathcal L\tau+\tau=P+Q,\qquad P=\tau\,(\Hess V)(\nabla\varphi)\,\tau\ge0,\qquad Q_{ij}=\tr(\tau^{-1}\partial_i\tau\,\tau^{-1}\partial_j\tau).
+\end{equation}
+
+\emph{Step 2: a bound for $\tau$.} Let $F=H^{1/2}\tau H^{1/2}$ and $g=|F|^2=\tr(H\tau H\tau)$, and let
+\[
+\mathcal D=\sum_{a,b}(\tau^{-1})_{ab}\tr(H\,\partial_a\tau\,H\,\partial_b\tau)\ge0 .
+\]
+By the product rule and \eqref{L2}
+\begin{equation}\label{L3}
+\mathcal Lg=2\tr(H\tau H\,\mathcal L\tau)+2\mathcal D=-2g+2\tr(H\tau HP)+2\tr(H\tau HQ)+2\mathcal D .
+\end{equation}
+Here $\tr(H\tau HP)\ge0$. Moreover $\tr(H\tau HQ)\ge\mathcal D$ at every point. Both sides do not change if one replaces $\varphi$ by $\varphi(A\,\cdot\,)$ and $H$ by $A^{-1}H(A^{-1})\tran$. So we may assume that $\tau=\Id$ and $H=\operatorname{diag}(b_i)$ at this point. With $C_{ijk}=\partial_{ijk}\varphi$ the difference is $\sum_{i,j,k}(b_i^2-b_ib_j)C_{ijk}^2=\frac12\sum_{i,j,k}(b_i-b_j)^2C_{ijk}^2\ge0$.
+
+We show that $\E\mathcal Lg=0$. The function $\mathcal Lg+2g$ is nonnegative by \eqref{L3}, and $g$ is bounded. Let $\psi=\varphi-\min\varphi+1$. Then $\mathcal L\psi=n-X\cdot\nabla V(X)$ is bounded, $|\mathcal L\psi|\le D_0$. Let $\eta$ be smooth and nonincreasing, $\eta=1$ on $(-\infty,1]$ and $\eta=0$ on $[2,\infty)$, and $\chi_R=\eta(\psi/R)$. Then $\mathcal L\chi_R=\frac1R\eta'(\frac\psi R)\,\mathcal L\psi+\frac1{R^2}\eta''(\frac\psi R)\la\tau^{-1}\nabla\psi,\nabla\psi\ra$. By \eqref{L1} with $u=\psi$ and $v=(3R-\psi)_+$ we have $\E\,\one_{\psi<3R}\la\tau^{-1}\nabla\psi,\nabla\psi\ra=\E(3R-\psi)_+\mathcal L\psi\le3RD_0$. Hence $\E|\mathcal L\chi_R|=O(1/R)$ and
+\[
+\E\chi_R(\mathcal Lg+2g)=2\,\E\chi_Rg+\E g\,\mathcal L\chi_R\to2\,\E g .
+\]
+By monotone convergence $\E(\mathcal Lg+2g)=2\,\E g$. So $\E\mathcal Lg=0$, and \eqref{L3} gives $\E g\ge2\,\E\mathcal D$. The inequality of Brascamp and Lieb for the measure $e^{-\varphi}\dd y$, applied to the entries of $F$, reads $\E|F-\E F|^2\le\E\mathcal D$, and $\E F=H$. Therefore $\E g-|H|^2\le\frac12\E g$, that is,
+\begin{equation}\label{L4}
+\E|F|^2\le2\,|H|^2 .
+\end{equation}
+
+\emph{Step 3: the variance.} The vector $W=H^{1/2}X$ has a density $e^{-V_W}$ on an ellipsoid $E_W$, with $V_W$ smooth and convex. By Step 1 for every smooth $\psi$ on the closed ellipsoid
+\begin{equation}\label{L5}
+\E W_k\,\psi(W)=\E\sum_jF_{kj}\,\partial_j\psi(W).
+\end{equation}
+Let $f(w)=\la Sw,w\ra-\tr M$. Then $f(W)=\la MX,X\ra-\tr M$ has mean $0$. Let $u$ be the solution of $\Delta u-\nabla V_W\cdot\nabla u=-f$ in $E_W$ with vanishing normal derivative on the boundary. Since $E_W$ and $V_W$ are convex, Bochner's formula (with the boundary term, which is $\ge0$) gives $\E|\Hess u(W)|^2\le\E f(W)^2$. By \eqref{L5}
+\[
+\E f(W)^2=\E\la\nabla f,\nabla u\ra(W)=2\,\E\la SW,\nabla u(W)\ra=2\,\E\tr\bigl(SF\,\Hess u(W)\bigr)\le2\,(\E|F|^2)^{1/2}(\E f(W)^2)^{1/2}.
+\]
+So $\Var\la MX,X\ra=\E f(W)^2\le4\,\E|F|^2\le8\,|M|^2$ by \eqref{L4}.
+\end{proof}
+\begin{thebibliography}{ANRY21}
+\bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), Paper No.~107920.
+\bibitem[BK20]{BK} F.~Barthe and B.~Klartag, \emph{Spectral gaps, symmetries and log-concave perturbations}, Bull. Hellenic Math. Soc. \textbf{64} (2020), 1--31, \href{https://arxiv.org/abs/1907.01823}{arXiv:1907.01823}.
+\bibitem[BL76]{BL} H.~J.~Brascamp and E.~H.~Lieb, \emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation}, J. Funct. Anal. \textbf{22} (1976), 366--389.
+\bibitem[BP56]{BP56} H.~Busemann and C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
+\bibitem[Bre91]{Br} Y.~Brenier, \emph{Polar factorization and monotone rearrangement of vector-valued functions}, Comm. Pure Appl. Math. \textbf{44} (1991), 375--417.
+\bibitem[Caf92]{CaR} L.~A.~Caffarelli, \emph{The regularity of mappings with a convex potential}, J. Amer. Math. Soc. \textbf{5} (1992), 99--104.
+\bibitem[Caf00]{Ca} L.~A.~Caffarelli, \emph{Monotonicity properties of optimal transportation and the FKG and related inequalities}, Comm. Math. Phys. \textbf{214} (2000), 547--563; erratum, \textbf{225} (2002), 449--450.
+\bibitem[CEK15]{CEK} D.~Cordero-Erausquin and B.~Klartag, \emph{Moment measures}, J. Funct. Anal. \textbf{268} (2015), 3834--3866.
+\bibitem[CF19]{CF} D.~Cordero-Erausquin and A.~Figalli, \emph{Regularity of monotone transport maps between unbounded domains}, Discrete Contin. Dyn. Syst. \textbf{39} (2019), 7101--7112.
+\bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337.
+\bibitem[Gro96]{Gr} H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math. Appl. \textbf{61}, Cambridge Univ. Press, Cambridge, 1996.
+\bibitem[Kla14]{Kl} B.~Klartag, \emph{Logarithmically-concave moment measures I}, Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2116}, Springer, 2014, 231--260.
+\bibitem[KM26]{KM} C.~Kipp and E.~Milman, \emph{A simple proof of the slicing theorem via Gaussian transport}, preprint, \href{https://arxiv.org/abs/2611.41211v1}{arXiv:2611.41211v1}, 2026.
+\bibitem[Let26]{Le} B.~Letwin, \emph{The KLS constant is $O(\log^{1/4}n)$}, preprint, \href{https://arxiv.org/abs/2607.24164v1}{arXiv:2607.24164v1}, 2026.
+\bibitem[Sha26]{Sh} S.~Shao, \emph{Central sections, polarity, and the fifth problem of Busemann and Petty}, preprint, \href{https://arxiv.org/abs/2612.41854v1}{arXiv:2612.41854v1}, 2026.
+\end{thebibliography}
+\end{document}

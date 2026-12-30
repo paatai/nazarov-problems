@@ -1,0 +1,37 @@
+Curated by Paata Ivanisvili
+# ./w4, source w4.cpp md5 be6d22e7...
+cert E1 empty ok | cert E1 empty ok  verified 1 of 1
+cert E2 empty ok | cert E2 empty ok  verified 1 of 1
+cert E3 empty ok | cert E3 empty ok  verified 1 of 1
+cert E4 empty ok | cert E4 empty ok  verified 1 of 1
+cert E5 empty ok | cert E5 empty ok  verified 1 of 1
+cert E6 empty ok | cert E6 empty ok  verified 1 of 1
+cert J1 joint ok | cells 2555 pieces 140772 pairs 141202 worst -1.42e-15 cert J1 joint ok
+cert J2 joint ok | cells 4020 pieces 70170 pairs 79076 worst -1.91e-04 cert J2 joint ok
+cert J3 joint ok | cells 3798 pieces 546828 pairs 444391 worst -2.62e-16 cert J3 joint ok
+cert J4 joint ok | cells 2969 pieces 36502 pairs 36446 worst -5.21e-04 cert J4 joint ok
+cert J5 joint ok | cells 18362 pieces 1771642 pairs 1931665 worst -5.97e-16 cert J5 joint ok
+cert J6 joint ok | cells 2219 pieces 26422 pairs 26673 worst -1.12e-03 cert J6 joint ok
+cert J7 joint ok | cells 3409 pieces 461766 pairs 326325 worst -1.46e-16 cert J7 joint ok
+cert J8 joint ok | cells 3117 pieces 34518 pairs 28301 worst -2.02e-03 cert J8 joint ok
+cert J9 joint ok | cells 8897 pieces 5929558 pairs 4615133 worst -5.43e-17 cert J9 joint ok
+cert J10 joint ok | cells 2811 pieces 336134 pairs 271754 worst -2.85e-03 cert J10 joint ok
+cert J11 joint ok | cells 1386 pieces 445248 pairs 338782 worst -4.40e-15 cert J11 joint ok
+cert J12 joint ok | cells 6919 pieces 1219434 pairs 1066759 worst -2.22e-16 cert J12 joint ok
+cert J13 joint ok | cells 13084 pieces 1875594 pairs 1411475 worst -2.74e-16 cert J13 joint ok
+cert J14 joint ok | cells 49832 pieces 14619206 pairs 11298133 worst -6.77e-17 cert J14 joint ok
+cert J15 joint ok | cells 6865 pieces 676768 pairs 564721 worst -1.61e-14 cert J15 joint ok
+cert S1 sect ok | cells 45889 pieces 2333658 pairs 3084485 worst -1.63e-18 cert S1 sect ok
+cert J16 joint ok | cells 20551 pieces 793734 pairs 1146392 worst -4.44e-16 cert J16 joint ok
+cert J17 joint ok | cells 102786 pieces 3445266 pairs 4824013 worst -2.13e-14 cert J17 joint ok
+cert S2 sect ok | cells 72908 pieces 3237412 pairs 4625338 worst -3.34e-17 cert S2 sect ok
+cert S3 sect ok | cells 102178 pieces 9094480 pairs 10465138 worst -3.58e-17 cert S3 sect ok
+cert J18 joint ok | cells 18857 pieces 3608162 pairs 3291992 worst -2.19e-17 cert J18 joint ok
+cert J19 joint ok | cells 70048 pieces 3576804 pairs 4953216 worst -6.23e-17 cert J19 joint ok
+cert S4 sect ok | cells 51668 pieces 1817814 pairs 2665941 worst -4.10e-14 cert S4 sect ok
+cert J20 joint ok | cells 13677 pieces 1939340 pairs 1976854 worst -2.89e-15 cert J20 joint ok
+cert S5 sect ok | cells 41193 pieces 2706580 pairs 3496819 worst -4.28e-17 cert S5 sect ok
+cert S7 sect ok | cells 46179 pieces 17528392 pairs 15185677 worst -2.06e-17 cert S7 sect ok
+cert S8 sect ok | cells 40204 pieces 9477934 pairs 8964431 worst -5.91e-18 cert S8 sect ok
+cert J21 joint ok | cells 13536 pieces 482944 pairs 742665 worst -3.06e-15 cert J21 joint ok
+verified 34 of 35

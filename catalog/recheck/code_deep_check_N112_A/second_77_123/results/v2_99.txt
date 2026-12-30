@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+n=99: 11+0 windows, no gap, last end 16.864 >= a_n=16.86294
+  intervals [0,0.02] closed(A) p/a<=0.47681 score 0.706878 slices 0.000000 ok 12s
+  intervals [0.02,0.25] closed(A) p/a<=0.51600 score 0.764955 slices 0.000000 ok 10s
+  intervals [0.25,1] closed(A) p/a<=0.54070 score 0.801410 slices 0.000000 ok 1s
+  intervals [1,2.5] closed(A) p/a<=0.57976 score 0.858703 slices 0.000000 ok 1s
+  intervals [2.5,4.5] closed(A) p/a<=0.63436 score 0.938099 slices 0.000000 ok 0s
+  intervals [4.5,6.5] closed(A) p/a<=0.63861 score 0.917098 slices 0.000000 ok 0s
+  intervals [6.5,8.5] closed(A) p/a<=0.66367 score 0.937005 slices 0.000000 ok 0s
+  intervals [8.5,10.5] closed(A) p/a<=0.67985 score 0.934923 slices 0.000000 ok 1s
+  intervals [10.5,12.5] closed(A) p/a<=0.65569 score 0.886634 slices 0.000000 ok 1s
+  intervals [12.5,14.5] closed(A) p/a<=0.63549 score 0.848074 slices 0.000000 ok 1s
+  intervals [14.5,16.864] closed(A) p/a<=0.64458 score 0.845077 slices 0.000000 ok 1s
+n=99 second program: ALL WINDOWS VERIFIED
