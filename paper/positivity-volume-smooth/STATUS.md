@@ -1,76 +1,67 @@
 Curated by Paata Ivanisvili
 
-Status: DRAFT, paper audit pending
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied). One addition is newer than the audits: Appendix A (three pages, Theorem A.1) was written at the merge and has to be read once by a fresh reader. No other section uses it.
 
 # STATUS: Power-law local asymmetry of Laplace eigenfunctions on smooth manifolds of dimension at least three (problem N084, part (b))
 
-Version 1, 29 December 2026, 19:04 PT. 31 pages, `amsart`, 26 references. Problem N084 (P034-Q4), Nazarov, Polterovich and Sodin, Amer. J. Math. 127 (2005), Section 7.4, the question on eigenfunctions in dimension n ≥ 3, for smooth metrics.
+Version 2, 29 December 2026, 20:21 PT. 35 pages, `amsart`, 27 references. Problem N084 (P034-Q4), Nazarov, Polterovich and Sodin, Amer. J. Math. 127 (2005), Section 7.4, eigenfunctions in dimension n ≥ 3, smooth metrics.
 
-`main.tex` md5 5d2ea16e4e096da46c2e8eec0a7229fc; `main.pdf` md5 bf2d658a4696e799a662926a08cca206 (changes with every build). Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
+`main.tex` md5 ad581c7565ade3fb949efa194c9976ae; `main.pdf` md5 bcc1c75d0ac4bf61c9849d834ac9507e (changes with every build). Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, warnings, undefined references, overfull or underfull boxes.
 
-**Why a new paper.** `paper/positivity-volume-analytic` treats real-analytic metrics and harmonic functions; `paper/local-asymmetry-sharp` and `paper/quasisymmetry-scale` treat surfaces. The lower bound (log λ)^{−n}λ^{−(n−2)/4} for all smooth metrics (sheet N084, Theorem 4; `targets/centres-revolution-positivity`, Part C) has no paper. It is mentioned in Section 1.3 as a result whose proof will be published separately, and it is not used.
+| Report | md5 | Verdict |
+|---|---|---|
+| `AUDIT_paper_1.md` | bbf6345ade051adda16e41b5f9436896 | ACCEPT WITH FIXES: 0 fatal, 0 major, 4 minor, 2 cosmetic |
+| `AUDIT_paper_2.md` | e104da4f5f51afb92887b38c95043d21 | ACCEPT WITH FIXES: 0 fatal, 0 major, 3 minor, 5 cosmetic |
+
+Both auditors derived all proofs of Sections 4 to 17 again. No proof, no constant and no number of a theorem, lemma or equation was changed by the merge.
 
 ## Contents
 
-* **Theorem 1.1.** n ≥ 3. There is c = c(n) > 0 such that every C^∞ neighbourhood of the round metric on S^n contains a smooth metric g with eigenfunctions f_j, eigenvalues λ_j → ∞, and metric balls D_j centred at zeros of f_j, with radii ϱ_j, ϱ_j√λ_j → 1/128, such that Vol({f_j>0}∩D_j) ≤ λ_j^{−c}Vol(D_j) for all j.
-* **Corollary 1.2.** α_2 = 0 (Nazarov, Polterovich, Sodin) and 0 < c(n) ≤ α_n ≤ (n−1)/2 for n ≥ 3 (upper bound: Mangoubi), where α_n is the best exponent for the class of all smooth metrics.
-* Section 2: the idea of the proof (two pages). Section 3: conventions and the order of the constants, stated once.
-* **Theorem 4.2** (Part 1, Sections 4 to 10): stratified profiles of every small fineness τ with constants that depend only on n, volume outside the islands ≤ C_Vτ^{c_V}. Remark 10.2: for n = 2 there are none with small volume.
-* **Proposition 11.1** (Part 2, Sections 11 to 16): one step of the construction. Section 17: persistence, one metric, proof of Theorem 1.1. Section 18: doubling exponents, open questions.
+* **Theorem 1.1.** n ≥ 3. There is c = c(n) > 0 such that every C^∞ neighbourhood of the round metric on S^n contains a smooth metric with eigenfunctions f_j, eigenvalues λ_j → ∞, and metric balls D_j centred at zeros of f_j, with radii ϱ_j, ϱ_j√λ_j → 1/128, such that Vol({f_j>0}∩D_j) ≤ λ_j^{−c}Vol(D_j) for all j.
+* **Corollary 1.2.** α_2 = 0 (Nazarov, Polterovich, Sodin) and 0 < c(n) ≤ α_n ≤ (n−1)/2 for n ≥ 3 (upper bound: Mangoubi).
+* **Theorem 4.2** (Part 1): stratified profiles. **Proposition 11.1** (Part 2): one step of the construction. Section 17: one metric. Section 18: doubling exponents, open questions.
+* **Theorem A.1** (Appendix A, new in version 2). For every closed connected smooth (M,g), n ≥ 3, the fraction is at least a(log λ)^{−n−1}λ^{−(n−2)/4}. Hence α_n ≤ (n−2)/4.
 
-## Sources (md5)
+## Appendix A: where it comes from, and what a reader should check
 
-| File in `targets/positivity-volume-smooth/` | md5 |
-|---|---|
-| `constructor_A.md` (Part I) | afb6911f71c2709fd44ecef46bcd4a01 |
-| `audit_hostile_A.md` (VALID; C1–C7 cosmetic) | 3a3ff4bf20ee1c3c8661d28b37159fb0 |
-| `blind_reconstruction_A.md` (PROVED, level 1) | 28df41da94fbc44a98e150e13814c3a1 |
-| `constructor_B.md` (Part II) | cf1981f7b5a32c3edbc061a4e970c775 |
-| `audit_hostile_B.md` (VALID; six cosmetic items) | 26e7801834a6bd50db2a1b3dc66e7b27 |
-| `blind_reconstruction_B.md` (PROVED, level 1) | dc5b13c1de353d3d6f640783d07b77e7 |
+The statement is Theorem 4 of the sheet N084. It passed a hostile audit and a blind reconstruction (`targets/centres-revolution-positivity`, Part C, claim C2; the blind proof has the power n of the logarithm). Those proofs need about six pages in the style of the paper. The appendix has the same plan and two shorter steps, which are **not** in the audited texts:
 
-The table "Which proof is used in the paper" (statement of the paper, source, remark) and the list of all cosmetic items with the places where they were carried out are in `targets/positivity-volume-smooth/AUDIT.md`.
+1. **Step 3.** The concentration of f on a sphere in a band of degrees of width N^{1/2} is derived from Rellich's identity (A.3) and from Dirichlet's principle, used twice. The audited proofs compare the Dirichlet-to-Neumann operator with the square root of the Laplacian.
+2. **Step 5.** The double counting uses pairs of centres z^± with a common midpoint and the Cauchy–Schwarz inequality; the audited proofs use the convex hull of all directions and its centroid. The price is one more power of log λ (n+1 instead of n). It plays no role for the exponent.
 
-## Readings before the paper audit
+To be checked first: (A.2), (A.3) with their error terms; the two inequalities from Dirichlet's principle; (A.8) and the order of the constants C_2, K; (A.9); the change of variables before (A.10); the choice of ω_1 and the slab in (A.11). Sanity tests: `code_audit2/appendix_A_frequency.py`, `appendix_A_pairs.py`, `appendix_A_double_counting.py` ((A.11) for sums of exponentials, n = 3, N up to 160: the constant stays between 8 and 11).
 
-The writer derived every step again. The first complete version (md5 d1038f0a89dabbaf8e63f72aca6f9946, 30 pages) was then read line by line by two automated readers who had seen nothing else on the problem: Part 1, and Part 2 with Sections 1, 2, 18. Result: no fatal error, no gap; 19 and 13 minor points or misprints, all carried out in the present version. Their reports are `reader_report_part1.md` and `reader_report_part2.md` (line numbers of the first version). **A paper auditor should not open them before the own audit is finished.**
+## Fixes of the two audits
 
-## Not in the audited texts word by word (please check first)
+| Fix | Content | Where |
+|---|---|---|
+| A1-1 | radii of balls are less than the injectivity radius (as in [23]); "for which f has a zero in ½D" (= A2-4) | Sections 1.1, 1.2 |
+| A1-2, A2-2 | Mangoubi's bound holds for balls centred at a zero; doubling exponent of the smaller ball | Section 18.1 (text of A1) |
+| A1-3, A2-3 | why a positive nodal domain has its maximum outside D_j, for large j | Section 1.3, "Single nodal domains" (text of A1, slightly shorter) |
+| A1-4, A2-3 | [6] improves the logarithmic factor of [7] | same place |
+| A1-5 | new reference [27] (Xu, Yau, Zhang); its abstract and introduction were read again | Section 1.3, "Nodal sets"; bibliography, last entry |
+| A1-6 | why the metrics of Theorem 3 are not real-analytic | sheet N084 |
+| A2-1 | credit: the starting function Re(x_1+ix_2)^N, the larger envelope in a tube and the crossing at r = t are in [2] | Section 1.4 (first item, and the sentence "New in the present paper"); sheet N084 |
+| A2-5 | "the metrics that we construct" | Section 1.2 |
+| A2-6 | the waves on an island are bounded only up to a power of the frequency | Section 2.2 |
+| A2-7 | Case A of Lemma 12.3: reason for points outside the chart | Section 12.4 |
+| A2-8 | derivatives of the profile are Euclidean | Section 11.1 |
+| A1, optional 2 and 4 | "points x of the chart"; the first island is the tube I_0 of Section 12 | Lemma 12.2; Section 1.3 |
 
-The paper merges two proofs, so several steps are combinations. All of them were derived again by the writer and read by one of the two readers.
+Not applied, because they are optional: new labels for (W1)–(W4) in Proposition 13.6, the unused bound for ρ_1 in Lemma 8.2 (A1, optional 1, 3); further references and remarks (A2, optional 1 to 5). A1, optional 5 concerns two other papers; see `CHANGES.md` of the merge.
 
-1. **Definition 4.1.** One small parameter τ (scale of the derivatives, radius of the balls at the saddles, factor in the inequality for 𝒮_φ). (P4) requires that all positive eigenvalues at a saddle exceed the modulus of the negative one by c₀A_k. This is stronger than condition (S4) of the target and is proved in (I4).
-2. **Lemma 6.1.** New exponents: σ = s^{1/16}, w = s^{3/4}, q_c ≈ s^{7/8}, q_r ≈ s^{23/8}; types s^{7/8} and s³; fraction s^{1/16}; potential with ℓ^{−ε/14}.
-3. **Lemma 7.1.** The potential is radial in all n variables (proposal in Section 8 of the blind reconstruction of Part I). Then (7.4), (7.5), the critical points and the level sets are simpler.
-4. **Lemma 9.1 and Section 10.1.** The potential only has to be nonincreasing, and the iteration ends by itself after about log₂(1/δ) steps, because the sides are halved. δ = τ^{1/5}, c_V = ε/70.
-5. **Section 10.3.** (P3) with a constant scale; also the balls that enter an island.
-6. **Section 12.1.** The function 𝔯 (r modified near one point of Σ at a fixed distance) replaces the interpolation at the scale 1/N of the constructor.
-7. **Lemma 12.3.** All powers of N for ε₁ = ½, τ = N^{−1/40}.
-8. **Lemmas 13.4, 13.5.** Waves at the saddles without a change of the profile near the saddles.
-9. **Sections 14.2, 14.3.** The function U with the factor N^Γ on the islands and bounded real random coefficients; the numbers Γ and B.
-10. **Remark 15.4.** For n = 2 the exact correction is possible as well (v = β^{−1/2}). So the statement in the hostile audit of Part II that it breaks down for n = 2 is not used; the obstruction for n = 2 is Remark 10.2.
-11. **Exponent.** The paper states c = c(n) = c_V/84. The exponent (1−ε₁)min(1,c_V)/50 of the target (for a general power r^{ε₁}) is not stated.
-12. Remark 1.3 (products), Section 18.1 (doubling exponents, upper bound only), the discussion of the literature in Section 1.3.
+The auditors differ in one point: A1 calls the list of borrowed ideas in Section 1.4 complete, A2 misses the starting point in it. The item was added; it is correct in any case.
 
-## What a paper auditor should attack first
+## Older records (shortened)
 
-1. Lemma 6.1, inequality (6.2): the four error exponents 2, 35/16, 31/16, 13/8 must exceed 3/2; the second and the third matrix vanish on (ξ,ξ).
-2. Lemma 7.1: (7.4) and (7.5), in particular at the saddle point (where 1+∂₁ψ = 0) and in the annulus R ≤ |y| ≤ 2R; Step 3, one plane for a whole cube without a modulus of continuity of D²φ_Q.
-3. Lemma 9.1: both cases with one ε; s₀ is chosen before ε.
-4. Lemma 10.1: the highest derivative gets a factor < 1, also at the saddle points (this is why ρ₀ ≤ c₁/8).
-5. Section 10.3, (P3): the lower bound of |∇φ| on the whole ball B(y,τ/2), also inside islands; the three kinds of cubes for 𝒮_φ ≥ τA.
-6. Section 12.1: 𝔯, the matrix 𝖳, and that η₀ depends only on n.
-7. Lemma 12.3: every centre is covered by one of the cases; margin cτ² in Case B; Kμ³ ≥ N^κ.
-8. Lemma 13.3: the phase Hessian is bounded independently of the margin μ; the prescribed values and gradients at the centre.
-9. Lemma 13.4: order of the choices J₂, J₃, κ₀; the third variable (n ≥ 3).
-10. Proposition 14.3: B depends only on n, not on J, D, κ; no point of the sphere is left out.
-11. Section 15: the identities (15.2), (15.5), det 𝖠 = σ₁^{n−2}, the count of derivatives.
-12. Lemma 16.1 (Harnack), and Section 16.3 (order of the choices).
+**Version 1** (29 December 2026, 19:04 PT, 31 pages, `main.tex` md5 5d2ea16e4e096da46c2e8eec0a7229fc) is the text that both paper auditors read. Before that a first complete version (md5 d1038f0a89dabbaf8e63f72aca6f9946) had been read by two automated readers: `reader_report_part1.md`, `reader_report_part2.md` (19 and 13 points, no gap). Auditor 2 compared their replacement texts with version 1 by a program: all are carried out; the only missing half-sentence (Section 18.1, doubling exponent of the smaller ball) is contained in fix A1-2.
 
-## References
+**Why a new paper.** `paper/positivity-volume-analytic` treats real-analytic metrics and harmonic functions; `paper/local-asymmetry-sharp` and `paper/quasisymmetry-scale` treat surfaces.
 
-Checked on 29 December 2026: Crossref records of all references with a DOI except [2], [3]; DataCite records of [2], [3] (titles, dates, abstracts); zbMATH record of [1]; arXiv texts opened at the quoted places: Nazarov–Polterovich–Sodin (Theorems 1.4, 1.5, Section 7.4), Mangoubi (Theorem 1.2, (5.1)), Charron–Mangoubi (Theorem 1.1), Charron (Theorem 1.1), Georgiev–Mukherjee (Section 4.3.3), Mukherjee (version 4, Section 3.1.2; version 5 of 27 November 2026 has no such section), Sogge–Zelditch (Proposition 2; there λ is the frequency), Muirhead–Wigman (Section 1.1, Theorem 1.3), Logunov (both abstracts and introductions); abstracts of Enciso–Peralta-Salas and Buhovsky–Logunov–Sodin. The theorem numbers of [11] (Gilbarg and Trudinger) are quoted from memory. Not opened: Sogge 1988 (quoted through Sogge–Zelditch), Donnelly–Fefferman 1988 (quoted through Nazarov–Polterovich–Sodin (1.3) and Mangoubi), Aronszajn 1957.
+**Sources** in `targets/positivity-volume-smooth/` (md5): `constructor_A.md` afb6911f71c2709fd44ecef46bcd4a01, `audit_hostile_A.md` 3a3ff4bf20ee1c3c8661d28b37159fb0, `blind_reconstruction_A.md` 28df41da94fbc44a98e150e13814c3a1 (Part I); `constructor_B.md` cf1981f7b5a32c3edbc061a4e970c775, `audit_hostile_B.md` 26e7801834a6bd50db2a1b3dc66e7b27, `blind_reconstruction_B.md` dc5b13c1de353d3d6f640783d07b77e7 (Part II). The table "Which proof is used in the paper" is in `AUDIT.md` of that folder. For Appendix A: `targets/centres-revolution-positivity/blind_reconstruction_A.md` (C1, C2), md5 26692b0cc9def2f04ecd77b3defe7fd9.
 
-The two manuscripts [2], [3] could not be opened from the writer's machine (the site asks for a browser check). The section and lemma numbers quoted from them are those of the two line-by-line checks of this project (`catalog/recheck/deep_check_N086_A.md`, `deep_check_N086_B3.md`). A paper auditor who has the files should compare them.
+**Steps of the merged proof that are not word by word in these sources** (Definition 4.1; Lemmas 6.1, 7.1, 9.1; Sections 10.1, 10.3, 12.1; Lemmas 12.3, 13.4, 13.5; Sections 14.2, 14.3; Remark 15.4; the exponent c_V/84; Remark 1.3; Sections 18.1, 1.3). Both paper auditors checked all twelve; all are correct (`AUDIT_paper_1.md`, Section 2; the table in `AUDIT_paper_2.md`).
 
-No computation is used in the proofs. Sanity tests of the writer (not kept): the inequality of Lemma 6.1 with 120 digits for s = 10^{−16} to 10^{−60} (minimum of the trace divided by s^{3/2} between 0.906 and 1), the inequality of Lemma 7.1 for n = 3, 4, 5 on random data (minimum 0.4975 for |y| ≤ R, 0.957 in the annulus; needed: 1/4), symbolic checks of the right inverse in Lemma 13.4 (n = 3, 4), of (15.2), (15.5) and of the Hessian in Lemma 12.1.
+**References.** Records of all entries with a DOI checked (Crossref, DataCite, zbMATH). Opened at the quoted places: [2], [3] (public copies, md5 54fcf6ed6f0c5c357c2441d58df56b73 and 34fb50258a68923ec1aeba6444940586; all quoted numbers are correct), [4]–[7], [9], [10], [15]–[23], [25]–[27], the companion papers [12]–[14], and the theorems of [11] (A1). Not opened: [1], [8], [24] (used through other sources). New quotation in Appendix A: [19, Theorem 5.2] for the doubling estimate of [8]; checked.
+
+No computation is used in the proofs. The programs in `code_audit2/` are sanity tests.

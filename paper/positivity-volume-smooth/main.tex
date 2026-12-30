@@ -61,13 +61,13 @@
 
 \title[Power-law local asymmetry of eigenfunctions]{Power-law local asymmetry of Laplace eigenfunctions\\ on smooth manifolds of dimension at least three}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1, 29 December 2026}
+\date{Version 2, 29 December 2026}
 
 \subjclass[2020]{Primary 58J50; Secondary 35B05, 35J15, 35P20, 58C40}
 \keywords{Laplace eigenfunctions, positivity set, local asymmetry, smooth metrics, nodal sets, complex waves, small-ball estimates}
 
 \begin{abstract}
-We show that for smooth Riemannian metrics in dimension at least three the sign of a Laplace eigenfunction can be extremely unbalanced in balls whose radius is comparable to the wavelength. Let $n\ge3$. Every neighbourhood of the round metric on the sphere $\Sn^n$, in the $C^\infty$ topology, contains a smooth metric with the following property. There are eigenfunctions $f_j$ with eigenvalues $\lambda_j\to\infty$ and metric balls $D_j$ centred at zeros of $f_j$, with radii comparable to $\lambda_j^{-1/2}$, such that the set $\{f_j>0\}$ fills at most the fraction $\lambda_j^{-c}$ of $D_j$. Here $c>0$ depends only on $n$. So the lower bound of order $(\log\lambda)^{1-n}$ for this fraction, which holds for real-analytic metrics, is false for smooth metrics. Together with a theorem of Mangoubi this shows that the best bound for the class of all smooth metrics lies between two negative powers of $\lambda$. In dimension two the situation is different: there the fraction is bounded from below by a power of $1/\log\lambda$. This is an answer, up to the value of the exponent, to a question of Nazarov, Polterovich and Sodin in the case of smooth metrics. The proof is based on envelopes that satisfy a strict inequality for the sum of two of their second derivatives. Such a function can have compact sublevel components, which we call islands. In dimension at least three the islands can fill a cube up to a set of very small volume. Random sums of complex waves below the envelope are combined with a negative function on the islands, and a small change of the metric turns the result into an exact eigenfunction with the same sign at every point. The use of envelopes, random sums and exact corrections of the metric comes from two recent manuscripts on Yau's conjecture on nodal sets.
+We show that for smooth Riemannian metrics in dimension at least three the sign of a Laplace eigenfunction can be extremely unbalanced in balls whose radius is comparable to the wavelength. Let $n\ge3$. Every neighbourhood of the round metric on the sphere $\Sn^n$, in the $C^\infty$ topology, contains a smooth metric with the following property. There are eigenfunctions $f_j$ with eigenvalues $\lambda_j\to\infty$ and metric balls $D_j$ centred at zeros of $f_j$, with radii comparable to $\lambda_j^{-1/2}$, such that the set $\{f_j>0\}$ fills at most the fraction $\lambda_j^{-c}$ of $D_j$. Here $c>0$ depends only on $n$. So the lower bound of order $(\log\lambda)^{1-n}$ for this fraction, which holds for real-analytic metrics, is false for smooth metrics. Together with a theorem of Mangoubi this shows that the best bound for the class of all smooth metrics lies between two negative powers of $\lambda$. In an appendix we improve his exponent $\frac{n-1}2$ to $\frac{n-2}4$, up to logarithms. In dimension two the situation is different: there the fraction is bounded from below by a power of $1/\log\lambda$. This is an answer, up to the value of the exponent, to a question of Nazarov, Polterovich and Sodin in the case of smooth metrics. The proof is based on envelopes that satisfy a strict inequality for the sum of two of their second derivatives. Such a function can have compact sublevel components, which we call islands. In dimension at least three the islands can fill a cube up to a set of very small volume. Random sums of complex waves below the envelope are combined with a negative function on the islands, and a small change of the metric turns the result into an exact eigenfunction with the same sign at every point. The use of envelopes, random sums and exact corrections of the metric comes from two recent manuscripts on Yau's conjecture on nodal sets.
 \end{abstract}
 
 \maketitle
@@ -75,7 +75,7 @@ We show that for smooth Riemannian metrics in dimension at least three the sign 
 \section{Introduction}\label{s:intro}
 
 \subsection{The question}\label{ss:question}
-Let $(M,g)$ be a closed connected Riemannian manifold of dimension $n$ with a smooth metric. We write $\Delta_g$ for the Laplace--Beltrami operator, $B_g(x,\varrho)$ for the open metric ball and $\Vol_g$ for the volume. An \emph{eigenfunction with eigenvalue} $\lambda$ is a real function $f\not\equiv0$ on $M$ with $\Delta_gf+\lambda f=0$. For a metric ball $D$ let $\frac12D$ be the concentric ball of half the radius. How small can the fraction
+Let $(M,g)$ be a closed connected Riemannian manifold of dimension $n$ with a smooth metric. We write $\Delta_g$ for the Laplace--Beltrami operator, $B_g(x,\varrho)$ for the open metric ball and $\Vol_g$ for the volume. An \emph{eigenfunction with eigenvalue} $\lambda$ is a real function $f\not\equiv0$ on $M$ with $\Delta_gf+\lambda f=0$. For a metric ball $D$ let $\frac12D$ be the concentric ball of half the radius. As in \cite{NPS}, the radius of a metric ball is always assumed to be less than the injectivity radius of the metric. How small can the fraction
 \begin{equation}\label{eq:fraction}
 \frac{\Vol_g(\{f>0\}\cap D)}{\Vol_g(D)}
 \end{equation}
@@ -101,13 +101,13 @@ Let $n\ge3$. There is a number $c=c(n)>0$ with the following property. Every nei
 
 The metric $g$ is one fixed smooth metric, and the $f_j$ are exact eigenfunctions of it. An eigenfunction takes both signs in every neighbourhood of a zero. So $\{f_j>0\}$ meets $\frac12D_j$, and the balls $D_j$ are admissible in the question above. The functions $-f_j$ give the same statement for the sets $\{f<0\}$. The number $c(n)$ that comes out of the proof is extremely small. We did not try to compute it, and we do not know the best exponent.
 
-For $n\ge2$ let $\alpha_n$ be the infimum of all $\alpha\ge0$ with the following property: for every closed connected smooth Riemannian manifold $(M,g)$ of dimension $n$ there is $a>0$ such that the fraction \eqref{eq:fraction} is at least $a\lambda^{-\alpha}$ for all eigenfunctions $f$ with eigenvalue $\lambda\ge1$ and all metric balls $D$ in which $f$ has a zero in $\frac12D$.
+For $n\ge2$ let $\alpha_n$ be the infimum of all $\alpha\ge0$ with the following property: for every closed connected smooth Riemannian manifold $(M,g)$ of dimension $n$ there is $a>0$ such that the fraction \eqref{eq:fraction} is at least $a\lambda^{-\alpha}$ for all eigenfunctions $f$ with eigenvalue $\lambda\ge1$ and all metric balls $D$ for which $f$ has a zero in $\frac12D$.
 
 \begin{corollary}\label{cor:alpha}
 $\alpha_2=0$, and $0<c(n)\le\alpha_n\le\frac{n-1}2$ for every $n\ge3$.
 \end{corollary}
 
-Here $\alpha_2=0$ is the theorem of Nazarov, Polterovich and Sodin, the upper bound for $\alpha_n$ is \eqref{eq:mangoubi}, and the lower bound is Theorem~\ref{thm:main}. In particular no bound of the form $a(\log\lambda)^{-C}$ or $a\lambda^{-o(1)}$ can hold for all smooth metrics if $n\ge3$. For an individual metric the fraction can be much larger, as the real-analytic case shows. The metrics of Theorem~\ref{thm:main} coincide with $g_*$ on a non-empty open set, and the eigenvalues $\lambda_j$ in the proof are simple. A real-analytic metric on $\Sn^n$ that coincides with $g_*$ on a non-empty open set has constant curvature. So it is isometric to $g_*$, and all its positive eigenvalues are multiple. Hence the metrics of Theorem~\ref{thm:main} are not real-analytic, and there is no conflict with \cite{Iv2}.
+Here $\alpha_2=0$ is the theorem of Nazarov, Polterovich and Sodin, the upper bound for $\alpha_n$ is \eqref{eq:mangoubi}, and the lower bound is Theorem~\ref{thm:main}. In particular no bound of the form $a(\log\lambda)^{-C}$ or $a\lambda^{-o(1)}$ can hold for all smooth metrics if $n\ge3$. In Appendix~\ref{s:lowerbound} we prove the better upper bound $\alpha_n\le\frac{n-2}4$. For an individual metric the fraction can be much larger, as the real-analytic case shows. The metrics that we construct in the proof of Theorem~\ref{thm:main} coincide with $g_*$ on $\{r\ge\frac13\}$, where $r$ is the distance from a fixed linear subspace of codimension two in $\R^{n+1}$, and their eigenvalues $\lambda_j$ are simple. A real-analytic metric on $\Sn^n$ that coincides with $g_*$ on a non-empty open set has constant curvature. So it is isometric to $g_*$, and all its positive eigenvalues are multiple. Hence these metrics are not real-analytic, and there is no conflict with \cite{Iv2}.
 
 \begin{remark}\label{rem:products}
 Let $g$, $f_j$, $D_j$ be as in Theorem~\ref{thm:main}, let $(M',g')$ be a closed connected manifold of dimension $m\ge1$, and let $\varrho_j$ be the radius and $x_j$ the centre of $D_j$. On the product $\Sn^n\times M'$ the functions $F_j(x,z)=f_j(x)$ are eigenfunctions with the same eigenvalues $\lambda_j$. The ball of radius $\varrho_j$ about $(x_j,z)$ is contained in $D_j\times B_{g'}(z,\varrho_j)$ and contains the product of the balls of radius $\varrho_j/2$. So the fraction for $F_j$ in this ball is at most $C\lambda_j^{-c}$, where $C$ does not depend on $j$ and $z$. Hence examples as in Theorem~\ref{thm:main} exist on all products $\Sn^n\times M'$, $n\ge3$.
@@ -116,15 +116,15 @@ Let $g$, $f_j$, $D_j$ be as in Theorem~\ref{thm:main}, let $(M',g')$ be a closed
 \subsection{Comparison with the literature}\label{ss:literature}
 \emph{Dimension two.} The bound of \cite[Theorem~1.4]{NPS} holds for all smooth metrics, and in the companion paper \cite{Iv1} it is improved to $a/\log\lambda$, which has the order of the examples of \cite[Theorem~1.5]{NPS}. So for surfaces there is no difference between smooth and real-analytic metrics in this question. Theorem~\ref{thm:main} shows that in every dimension $n\ge3$ there is one. Remark~\ref{rem:dimtwo} explains why our construction cannot work for $n=2$.
 
-\emph{Real-analytic metrics and harmonic functions.} For a real-analytic metric and a fixed ball $D$ the fraction \eqref{eq:fraction} is bounded from below by a positive constant for all $\lambda\ge\Lambda(D)$. This follows from the work of Donnelly and Fefferman \cite{DF}; see \cite[(1.3)]{NPS}. Uniform bounds for all balls are in \cite{Iv2}. For harmonic functions in the unit ball of $\R^n$, $n\ge3$, that vanish at the origin, Nazarov, Polterovich and Sodin asked for the best lower bound of the volume of the positivity set in terms of the doubling exponent $\beta$ \cite[\S7.4]{NPS}. The answer, $(\log\beta)^{1-n}$ up to constants, is due to Wang \cite{Wa}. It does not contradict Theorem~\ref{thm:main}, although in the balls $D_j$ the metric is very close to a flat one. In our examples, if the balls $\mathcal B_j$ in Section~\ref{s:proofmain} are chosen small enough, the function $|f_j|$ is smaller than $e^{-\lambda_j^{1/5}}\max_{D_j}|f_j|$ on a fixed proportion of $D_j$, namely on the first island. (Compare the envelope on $\partial I_0$ and at distance $c_3\tau$ from $I_0$; see Lemma~\ref{lem:nearislands}(a) and \eqref{eq:lower}.) At such places a change of the metric that is as small as a power of $\lambda_j^{-1}$ is not negligible.
+\emph{Real-analytic metrics and harmonic functions.} For a real-analytic metric and a fixed ball $D$ the fraction \eqref{eq:fraction} is bounded from below by a positive constant for all $\lambda\ge\Lambda(D)$. This follows from the work of Donnelly and Fefferman \cite{DF}; see \cite[(1.3)]{NPS}. Uniform bounds for all balls are in \cite{Iv2}. For harmonic functions in the unit ball of $\R^n$, $n\ge3$, that vanish at the origin, Nazarov, Polterovich and Sodin asked for the best lower bound of the volume of the positivity set in terms of the doubling exponent $\beta$ \cite[\S7.4]{NPS}. The answer, $(\log\beta)^{1-n}$ up to constants, is due to Wang \cite{Wa}. It does not contradict Theorem~\ref{thm:main}, although in the balls $D_j$ the metric is very close to a flat one. In our examples, if the balls $\mathcal B_j$ in Section~\ref{s:proofmain} are chosen small enough, the function $|f_j|$ is smaller than $e^{-\lambda_j^{1/5}}\max_{D_j}|f_j|$ on a fixed proportion of $D_j$, namely on the first island $I_0$, the tube in Section~\ref{s:envelope}. (Compare the envelope on $\partial I_0$ and at distance $c_3\tau$ from $I_0$; see Lemma~\ref{lem:nearislands}(a) and \eqref{eq:lower}.) At such places a change of the metric that is as small as a power of $\lambda_j^{-1}$ is not negligible.
 
-\emph{Lower bounds for smooth metrics.} The bound \eqref{eq:mangoubi} is the best one that we found in print. If the ball $D$ is replaced by the whole manifold, then a better power follows from the bounds of Sogge \cite{So} for the $L^p$ norms of spectral clusters. Indeed, Sogge and Zelditch \cite[Proposition~2]{SZ} deduced from them, by H\"older's inequality, that $\|f\|_1\ge a\lambda^{-(n-1)/8}\|f\|_2$. Since $f$ has mean value zero, the Cauchy--Schwarz inequality gives $\Vol_g\{f>0\}\ge a'\lambda^{-(n-1)/4}$. The same bounds, used on spheres, together with a double counting over the centres of the spheres, improve \eqref{eq:mangoubi} to $a(\log\lambda)^{-n}\lambda^{-(n-2)/4}$. The proof of this will be published separately. It is not used here. With it, the upper bound in Corollary~\ref{cor:alpha} becomes $\alpha_n\le\frac{n-2}4$.
+\emph{Lower bounds for smooth metrics.} The bound \eqref{eq:mangoubi} is the best one that we found in print. If the ball $D$ is replaced by the whole manifold, then a better power follows from the bounds of Sogge \cite{So} for the $L^p$ norms of spectral clusters. Indeed, Sogge and Zelditch \cite[Proposition~2]{SZ} deduced from them, by H\"older's inequality, that $\|f\|_1\ge a\lambda^{-(n-1)/8}\|f\|_2$. Since $f$ has mean value zero, the Cauchy--Schwarz inequality gives $\Vol_g\{f>0\}\ge a'\lambda^{-(n-1)/4}$. The same bounds, used on spheres, together with a double counting over the centres of the spheres, improve \eqref{eq:mangoubi} to $a(\log\lambda)^{-n-1}\lambda^{-(n-2)/4}$. This is Theorem~\ref{thm:lowerbound} in Appendix~\ref{s:lowerbound}. It is not used in the other sections. With it, the upper bound in Corollary~\ref{cor:alpha} becomes $\alpha_n\le\frac{n-2}4$.
 
 \emph{What was expected.} Georgiev and Mukherjee write in their discussion of \eqref{eq:mangoubi} that ``it is believed that the sets of positivity and negativity should have volumes which are comparable up to a factor of $1/\lambda^{\epsilon}$ for small $\epsilon>0$'' \cite[\S4.3.3]{GM}. A similar sentence about ``the belief in the community'' is in version~4 of \cite[\S3.1.2]{Mu}; the later version~5 does not contain this section. For smooth metrics and $n\ge3$ Theorem~\ref{thm:main} shows that this is false in balls of radius comparable to $\lambda^{-1/2}$, if $\epsilon<c(n)$. For balls of fixed radius the question remains open; see Section~\ref{s:open}. Logunov and Nazarov have announced work on the distribution of the sign of eigenfunctions. According to \cite[\S1.1]{MW} it extends the property of Donnelly and Fefferman (a fixed ball, large $\lambda$) to all smooth closed surfaces. We have not seen it. For random spherical harmonics Muirhead and Wigman \cite[Theorem~1.3]{MW} proved that, with probability close to one, the positive and the negative part have almost the same volume in every ball whose radius exceeds the wavelength by a certain power of the logarithm of the degree.
 
-\emph{Nodal sets.} By Logunov's theorem \cite{Lo2} the nodal set of $f_j$ in $D_j$ has $(n-1)$-dimensional measure at least $a\varrho_j^{n-1}$, however small $\{f_j>0\}\cap D_j$ is. Upper bounds of the nodal measure by a power of $\lambda$ hold for all smooth metrics; see Logunov \cite{Lo1} for $n\ge3$, Logunov and Malinnikova \cite{LM2} for surfaces, and their survey \cite{LM}. According to the manuscripts \cite{A1,A2}, which are not refereed, the upper bound of order $\sqrt\lambda$ that Yau conjectured is false for smooth metrics if $n\ge3$. The present paper is about another quantity, but it uses the method of \cite{A1,A2}; see Section~\ref{ss:credit}.
+\emph{Nodal sets.} By Logunov's theorem \cite{Lo2} the nodal set of $f_j$ in $D_j$ has $(n-1)$-dimensional measure at least $a\varrho_j^{n-1}$, however small $\{f_j>0\}\cap D_j$ is. Upper bounds of the nodal measure by a power of $\lambda$ hold for all smooth metrics; see Logunov \cite{Lo1} for $n\ge3$, Logunov and Malinnikova \cite{LM2} for surfaces, and their survey \cite{LM}. For large $n$ the order of the best power is determined in the unrefereed preprint \cite{XYZ}. According to the manuscripts \cite{A1,A2}, which are not refereed, the upper bound of order $\sqrt\lambda$ that Yau conjectured is false for smooth metrics if $n\ge3$. The present paper is about another quantity, but it uses the method of \cite{A1,A2}; see Section~\ref{ss:credit}.
 
-\emph{Single nodal domains.} Let $n\ge3$ and let the metric be smooth. Every nodal domain contains a ball of radius $a\lambda^{-1/2}(\log\lambda)^{-(n-2)/2}$ about each point at which $|f|$ attains its maximum in the domain \cite[Theorem~1.1]{CM}; see also \cite{Ch}. This is consistent with Theorem~\ref{thm:main}. No component of $\{f_j\ne0\}$ is contained in $D_j$, because the first Dirichlet eigenvalue of $D_j$ is larger than $\lambda_j$ by a big factor. So a positive nodal domain that meets $D_j$ is thin inside $D_j$ and has its maximum outside. For the volume of a component of $\{f\ne0\}\cap D$ that meets $\frac12D$ see \cite{Ma2,CLMM}.
+\emph{Single nodal domains.} Let $n\ge3$ and let the metric be smooth. Every nodal domain contains a ball of radius $a\lambda^{-1/2}(\log\lambda)^{-(n-2)/2}$ about each point at which $|f|$ attains its maximum in the domain \cite[Theorem~1.1]{CM}; the unrefereed preprint \cite[Theorem~1.1]{Ch} improves the logarithmic factor. This is consistent with Theorem~\ref{thm:main}. No component of $\{f_j\ne0\}$ is contained in $D_j$, because the first Dirichlet eigenvalue of $D_j$ is larger than $\lambda_j$ by a big factor. So a positive nodal domain that meets $D_j$ is not contained in $D_j$. For large $j$ the maximum of $f_j$ over this domain is attained only outside $D_j$, because otherwise the ball just mentioned would fill more than the fraction $\lambda_j^{-c}$ of $D_j$. For the volume of a component of $\{f\ne0\}\cap D$ that meets $\frac12D$ see \cite{Ma2,CLMM}.
 
 \emph{Metrics made for given eigenfunctions.} That a change of the metric can produce eigenfunctions with prescribed properties is well known. Enciso and Peralta-Salas \cite{EP} prescribed the nodal set of the first nontrivial eigenfunction. Buhovsky, Logunov and Sodin \cite{BLS} constructed one metric on the two-dimensional torus with infinitely many eigenfunctions that have infinitely many isolated critical points. In Theorem~\ref{thm:main} it is also essential that one metric serves for infinitely many eigenvalues, because the constant in a bound like \eqref{eq:mangoubi} may depend on the metric.
 
@@ -133,15 +133,16 @@ We searched the literature up to 29~December 2026 and found no earlier example o
 \subsection{Credit for the method}\label{ss:credit}
 Two manuscripts of September 2026, \emph{Smooth counterexamples to Yau's nodal upper bound in dimensions three and four} \cite{A1} and \emph{Power-law violations of Yau's nodal upper bound} \cite{A2}, construct smooth metrics with eigenfunctions of large nodal measure. They are not refereed. We take from them the following scheme:
 \begin{itemize}
+\item the \emph{starting point}: the eigenfunctions $\re(x_1+ix_2)^N$ of the round sphere. In a tube $\{r<t\}$ about the sphere $\{r=0\}$, where $r=|x_1+ix_2|$, their envelope $r^N$ is replaced by a larger one, the two envelopes cross at $r=t$, and the metric stays round outside a slightly larger tube;
 \item an \emph{envelope} $e^{\Phi}$ whose logarithm satisfies a strict inequality for the sum of two second derivatives, and corrugations of the envelope that preserve this inequality;
 \item complex waves below the envelope and a random sum of them, for which the value and the gradient have no common zero, in a quantitative sense;
 \item an exact correction: a conductivity and a density (a \emph{scalar correction}), a \emph{positive factor} that turns them into a conformal change of the metric, and a \emph{repair} in an annulus in which nothing else happens;
 \item a further small change of the metric that makes the eigenvalue \emph{simple}, and an \emph{iteration} with nested neighbourhoods, which gives one metric for infinitely many eigenvalues.
 \end{itemize}
-The envelopes in \cite{A1,A2} have a large gradient, and this makes the nodal set large. New in the present paper are the islands (Section~\ref{s:island}) and the iteration that fills a cube with islands up to a small volume (Sections~\ref{s:potential} and~\ref{s:iteration}); the envelope $r^{1/2}$ near a sphere of codimension two, which produces a large parameter at the scale of the wavelength (Section~\ref{s:envelope}); the negative function on the islands and the waves at the saddle points of the envelope (Sections~\ref{s:waves} and~\ref{s:approx}); the correction in all dimensions $n\ge3$ (Section~\ref{s:exact}; in \cite{A1} it is done for $n=3$ and $n=4$, in \cite{A2} for a manifold of dimension five with a circle factor); and the conclusion about signs. All steps are proved in full, and no statement of \cite{A1,A2} is used.
+The envelopes in \cite{A1,A2} have a large gradient, and this makes the nodal set large. New in the present paper are the islands (Section~\ref{s:island}) and the iteration that fills a cube with islands up to a small volume (Sections~\ref{s:potential} and~\ref{s:iteration}); the envelope $N(\log t-1+(r/t)^{1/2})$ in the tube, which produces a large parameter at the scale of the wavelength (Section~\ref{s:envelope}; in \cite[Proposition~2.6]{A1} the envelope in the tube is $N(\log t+r^2-t^2)$ before the corrugations); the negative function on the islands and the waves at the saddle points of the envelope (Sections~\ref{s:waves} and~\ref{s:approx}); the correction in all dimensions $n\ge3$ (Section~\ref{s:exact}; in \cite{A1} it is done for $n=3$ and $n=4$, in \cite{A2} for a manifold of dimension five with a circle factor); and the conclusion about signs. All steps are proved in full, and no statement of \cite{A1,A2} is used.
 
 \subsection{Plan of the paper}\label{ss:plan}
-Section~\ref{s:idea} explains the idea of the proof. Section~\ref{s:conv} contains the conventions and the order in which the constants are chosen. Part~1 (Sections~\ref{s:profiles} to~\ref{s:iteration}) constructs real functions, the \emph{stratified profiles}; it does not mention eigenfunctions. Part~2 (Sections~\ref{s:step} to~\ref{s:proofmain}) turns profiles into eigenfunctions. Section~\ref{s:open} contains remarks and open questions.
+Section~\ref{s:idea} explains the idea of the proof. Section~\ref{s:conv} contains the conventions and the order in which the constants are chosen. Part~1 (Sections~\ref{s:profiles} to~\ref{s:iteration}) constructs real functions, the \emph{stratified profiles}; it does not mention eigenfunctions. Part~2 (Sections~\ref{s:step} to~\ref{s:proofmain}) turns profiles into eigenfunctions. Section~\ref{s:open} contains remarks and open questions. Appendix~\ref{s:lowerbound} proves the lower bound for all smooth metrics that is mentioned in Section~\ref{ss:literature}; it is independent of the rest.
 
 \section{The idea of the proof}\label{s:idea}
 
@@ -157,7 +158,7 @@ In the plane there is only one direction $v$, and \eqref{eq:J0} says that $\varp
 \subsection{Islands}
 Let $\varphi$ be increasing in the direction $x_1$, say $\varphi\approx x_1$, with a small positive second derivative $s_1$ in the direction $x_3$. Add to $\varphi$ the radial potential $a s_1R^2\bigl((|x|/R)^{1/2}-1\bigr)$ in the ball $|x|\le R$, smoothed at the origin and cut off for $R\le|x|\le2R$. The eigenvalues of the Hessian of $|x|^{1/2}$ are a positive number in the directions tangential to the spheres and $-\frac12$ times this number in the radial direction. So the largest eigenvalue dominates the absolute value of the smallest one, and this implies \eqref{eq:J0} for every direction of the gradient. In the annulus $R\le|x|\le2R$ the potential has a Hessian of size $as_1$, and for small $a$ this is paid by the second derivative $s_1$ in the direction $x_3$. The new function has two critical points: a minimum at the origin, more or less, and a saddle point where the gradient of the potential is the negative of the gradient of $x_1$. The component of a sublevel set $\{\varphi\le\varphi_I\}$ around the minimum, with a level $\varphi_I$ a little lower than the value at the saddle point, is a compact set $I$, an \emph{island}. Just outside $I$ the envelope is higher than on $\partial I$.
 
-On an island we do not use waves. There is a positive solution $v_0$ of the full equation, and on the island we take the function $-Me^{H\varphi_I}v_0$, where $M$ is a big power of the frequency. It is negative. Outside the island we cut it off at a small distance from the boundary. There $e^{H\varphi}$ is already much larger than $Me^{H\varphi_I}$, so the error caused by the cut-off is negligible in comparison with the envelope. The waves whose supports reach into the island are not larger than $e^{H\varphi_I}$ there, so they do not change the sign. In this way the sum of all terms is negative on all islands.
+On an island we do not use waves. There is a positive solution $v_0$ of the full equation, and on the island we take the function $-Me^{H\varphi_I}v_0$, where $M$ is a big power of the frequency. It is negative. Outside the island we cut it off at a small distance from the boundary. There $e^{H\varphi}$ is already much larger than $Me^{H\varphi_I}$, so the error caused by the cut-off is negligible in comparison with the envelope. On the island the sum of the waves whose supports reach into it is at most $e^{H\varphi_I}$ times a power of the frequency that is much smaller than $M$, so it does not change the sign. In this way the sum of all terms is negative on all islands.
 
 \subsection{Filling the volume}
 One island fills a fixed fraction of a cube, if the Hessian of $\varphi$ in this cube has the special form above. In general it does not have this form, but we can prepare the function. In a cube in which $\varphi$ is almost linear, let $\xi$ be a direction $v$ that is good in \eqref{eq:J0}. Since $n\ge3$, there is a direction $e_2$ orthogonal to $\nabla\varphi$ and to $\xi$. We add a small periodic function of $x\cdot e_2$ whose second derivative is a large constant except near a sequence of parallel hyperplanes, the ridges, where it is very negative. Away from the ridges $e_2$ is a new and much better direction. At the ridges the old direction $\xi$ still works, because the slope of the periodic function is so small that the plane spanned by $\nu$ and $\xi$ is almost orthogonal to $e_2$. The price is that on the ridges, which fill a small part of the volume, the relation between the good second derivative and the size of the Hessian becomes worse.
@@ -652,7 +653,7 @@ $\Sigma$ is a sphere of dimension $n-2$; it is connected. Since $\re\xi^N$ is a 
 \end{equation}
 Moreover $|\nabla r|^2=1-r^2$, $|\nabla\vartheta|^2=r^{-2}$, $\nabla r\perp\nabla\vartheta$ and $\Delta_{g_*}r^2=4-2(n+1)r^2$.
 
-For $\eta_0>0$ let $\cD(\eta_0)$ be the set of all smooth metrics $g$ on $\Sn^n$ with $\|g-g_*\|_{C^2}<\eta_0$. The norms $C^k$ refer to a fixed finite atlas of $\Sn^n$. A small number $\eta_0=\eta_0(n)$ is fixed in Section~\ref{s:envelope}; it is the smallest of the numbers needed in Section~\ref{ss:coordinates} and in Lemmas~\ref{lem:tube} and~\ref{lem:positive}. In the whole of Part~2, $\nabla$, $\dv$ and norms of gradients belong to the metric under consideration.
+For $\eta_0>0$ let $\cD(\eta_0)$ be the set of all smooth metrics $g$ on $\Sn^n$ with $\|g-g_*\|_{C^2}<\eta_0$. The norms $C^k$ refer to a fixed finite atlas of $\Sn^n$. A small number $\eta_0=\eta_0(n)$ is fixed in Section~\ref{s:envelope}; it is the smallest of the numbers needed in Section~\ref{ss:coordinates} and in Lemmas~\ref{lem:tube} and~\ref{lem:positive}. In the whole of Part~2, $\nabla$, $\dv$ and norms of gradients belong to the metric under consideration; only the derivatives of the profile $\varphi$ are always taken in the Euclidean coordinates $y$.
 
 \subsection{One step}
 Let $c_V$ be the exponent of Theorem~\ref{thm:profiles}, and
@@ -759,7 +760,7 @@ Also $|\nabla f|=F_t'\cos s$. For $g\in\cD(\eta_0)$ and the function $\rr$ the f
 
 \subsection{Near the islands}
 \begin{lemma}\label{lem:nearislands}
-There is a constant $c_3\in(0,\frac18]$ such that the following holds for large $N$ and $i\ge0$, for points $x$ with $|y''|<\frac32$, $y=y(x)$.
+There is a constant $c_3\in(0,\frac18]$ such that the following holds for large $N$ and $i\ge0$, for points $x$ of the chart with $|y''|<\frac32$, $y=y(x)$.
 \begin{enumerate}
 \item[(a)] If $x\notin I_i$ and $d=\dist(y,I_i)\le c_3\tau$, then $x$ lies in no island, and $\Phi(x)\ge\Phi_i+\frac12H\tau^2d$. For $i=0$ even $\Phi(x)\ge\Phi_0+\frac12Hd$.
 \item[(b)] If $x\in I_i$ and $\dist(y,\partial I_i)\le c_3\tau$, then $\Phi(x)\le\Phi_i$.
@@ -820,7 +821,7 @@ Let $c_4>0$ be a small constant. The numbers $\bar K_j$ depend on $g$, $c_4$ and
 \end{equation}
 because at the centre of normal coordinates the covariant Hessian is the matrix of second derivatives.
 
-\emph{Case A: $z$ is not in the set $\{|y'|<\frac32,|y''|<\frac32\}$.} Put $\varrho=c_4\rr(z)$. For small $c_4$ the ball $B_g(z,2\varrho)$ does not meet $\{y\in Q_0\}$, because in the units of $y$ the distance from $y$ to $Q_0$ is at least $\frac13|y'|$ and the radius of the ball is at most $4c_4|y'|$. So $\Phi=NF_t(\rr)$ there. Since $z\notin\inter I_0$, we have $\rr(z)\ge s_\circ/(8N)$ and $\varrho\ge N^{-3/2}$. By Lemma~\ref{lem:tube} and $t,\rr\le\frac13$,
+\emph{Case A: $z$ is not in the set $\{|y'|<\frac32,|y''|<\frac32\}$.} Put $\varrho=c_4\rr(z)$. For small $c_4$ the ball $B_g(z,2\varrho)$ does not meet $\{y\in Q_0\}$. This is clear if $z$ is not in the set $\{|x|<\frac1{20}\}$, because $\{y\in Q_0\}$ is contained in $\{|x|\le C/N\}$ and $\varrho\le c_4$. Otherwise $\rr(z)=(s_\circ/N)|y'|$, the distance from $y$ to $Q_0$ is at least $\frac13|y'|$ in the units of $y$, and the radius of the ball is at most $4c_4|y'|$. So $\Phi=NF_t(\rr)$ there. Since $z\notin\inter I_0$, we have $\rr(z)\ge s_\circ/(8N)$ and $\varrho\ge N^{-3/2}$. By Lemma~\ref{lem:tube} and $t,\rr\le\frac13$,
 \[
 |\nabla\Phi(z)|\ge\tfrac12NF_t'(\rr)=\frac N{4\sqrt{t\rr}}\ge\tfrac34N,\qquad\text{so}\qquad b^2\ge\frac{9/16}{9/16+2}>\tfrac1{16},
 \]
@@ -1321,16 +1322,156 @@ The sequence $(g_j)$ is a Cauchy sequence for $\mathsf d$. Its limit $g$ lies in
 \section{Remarks and open questions}\label{s:open}
 
 \subsection{The doubling exponents}
-Let $\beta(D,f)=\log\bigl(\max_{\overline D}|f|/\max_{\frac12\overline D}|f|\bigr)$. For the functions $u$ of Section~\ref{s:sign} and the balls $D=B_{\hat g}(x_0,\varrho_N)$ we have $\beta(D,u)\le N^{1/2}$ for large $N$, which is much smaller than the general bound $C\sqrt\lambda$ of Donnelly and Fefferman \cite{DF}. Indeed, by (P3) and (P4) a profile $\varphi$ has no local maximum in $\Omega$, and at the boundaries of the islands it increases to the outside. So $\varphi\le1$ on $\Omega$ and $\varphi_i\le1$, and $|u|\le N^Ce^{\Phi_*+H}$ on $D$. On the other hand $|\nabla u(x_0)|\ge N^{-C}e^{\Phi_0}$ by \eqref{eq:lower}, and the interior gradient estimate gives $\max_{\frac12\overline D}|u|\ge N^{-C}e^{\Phi_0}$. As $\Phi_*+H-\Phi_0=(1-8^{-1/2})H$ and $H\le N^{1/2}$, the claim follows. If the neighbourhoods in Section~\ref{s:proofmain} are small enough, the functions $f_j$ of Theorem~\ref{thm:main} inherit the bound $\beta(D_j,f_j)\le2\lambda_j^{1/4}$. Mangoubi's bound \eqref{eq:mangoubi} follows from a bound in terms of the doubling exponent: for balls whose radius is at most a small multiple of $\lambda^{-1/2}$ the fraction \eqref{eq:fraction} is at least $a\max(\beta,3)^{1-n}$ \cite[(5.1)]{Ma}. (If $\frac1{128}$ is not a small enough multiple, one applies this to a smaller concentric ball; the fraction changes only by a constant factor.) So a loss of a power of $\lambda$ is already possible for functions whose doubling exponent is far below its maximal size.
+Let $\beta(D,f)=\log\bigl(\max_{\overline D}|f|/\max_{\frac12\overline D}|f|\bigr)$. For the functions $u$ of Section~\ref{s:sign} and the balls $D=B_{\hat g}(x_0,\varrho_N)$ we have $\beta(D,u)\le N^{1/2}$ for large $N$, which is much smaller than the general bound $C\sqrt\lambda$ of Donnelly and Fefferman \cite{DF}. Indeed, by (P3) and (P4) a profile $\varphi$ has no local maximum in $\Omega$, and at the boundaries of the islands it increases to the outside. So $\varphi\le1$ on $\Omega$ and $\varphi_i\le1$, and $|u|\le N^Ce^{\Phi_*+H}$ on $D$. On the other hand $|\nabla u(x_0)|\ge N^{-C}e^{\Phi_0}$ by \eqref{eq:lower}, and the interior gradient estimate gives $\max_{\frac12\overline D}|u|\ge N^{-C}e^{\Phi_0}$. As $\Phi_*+H-\Phi_0=(1-8^{-1/2})H$ and $H\le N^{1/2}$, the claim follows. If the neighbourhoods in Section~\ref{s:proofmain} are small enough, the functions $f_j$ of Theorem~\ref{thm:main} inherit the bound $\beta(D_j,f_j)\le2\lambda_j^{1/4}$. Mangoubi's bound \eqref{eq:mangoubi} follows from a bound in terms of the doubling exponent: if $D$ is centred at a zero of $f$ and its radius is at most a small multiple of $\lambda^{-1/2}$, then the fraction \eqref{eq:fraction} is at least $a\max(\beta(D,f),3)^{1-n}$ \cite[Theorem~4.7 and (5.1)]{Ma}. (If $\frac1{128}$ is not a small enough multiple, one applies this to a smaller concentric ball. The argument above gives the same bound for its doubling exponent, and the fraction changes only by a constant factor.) So a loss of a power of $\lambda$ is already possible for functions whose doubling exponent is far below its maximal size.
 
 \subsection{What remains open}
 \begin{enumerate}
-\item \emph{The exponent.} What is the value of $\alpha_n$ in Corollary~\ref{cor:alpha} for $n\ge3$? We know that $0<c(n)\le\alpha_n\le\frac{n-1}2$. By the result announced in Section~\ref{ss:literature}, whose proof is not contained in this paper, the upper bound can be replaced by $\frac{n-2}4$. The exponent $c(n)$ that our proof gives is so small because the volume fraction of one island in its cube is very small. Is $\alpha_n$ attained, up to logarithms, by one metric?
+\item \emph{The exponent.} What is the value of $\alpha_n$ in Corollary~\ref{cor:alpha} for $n\ge3$? We know that $0<c(n)\le\alpha_n\le\frac{n-1}2$. By Theorem~\ref{thm:lowerbound} the upper bound can be replaced by $\frac{n-2}4$. The exponent $c(n)$ that our proof gives is so small because the volume fraction of one island in its cube is very small. Is $\alpha_n$ attained, up to logarithms, by one metric?
 \item \emph{Dimension two.} For surfaces the order of the best bound for all smooth metrics is known, $1/\log\lambda$ \cite{NPS,Iv1}, and it is attained on the round sphere. We do not know for which other surfaces the logarithm is necessary, for example whether it is necessary for flat tori.
 \item \emph{Real-analytic metrics and classes in between.} For real-analytic metrics and $n\ge3$ the order $(\log\lambda)^{1-n}$ is optimal for the class \cite{Iv2}. The metrics of Theorem~\ref{thm:main} are sums of infinitely many corrections. The $j$-th one is bounded only by a power $N_j^{-P_j}$, where the exponent $P_j$ is fixed before $N_j$ and may grow with $j$, and it varies on scales that are powers of $1/N_j$. These metrics are not real-analytic, and the proof gives no control in Gevrey classes. We do not know what the best bound is for metrics of a Gevrey class or of a quasi-analytic class.
 \item \emph{The round sphere and other individual metrics.} The examples in \cite{Iv2} for the round metric on $\Sn^n$, $n\ge3$, live on very small balls. How small can the fraction \eqref{eq:fraction} be for the round metric on balls of radius comparable to $\lambda^{-1/2}$? For $n=2$ it can be as small as $C/\log\lambda$ on such balls \cite{Iv3}. What is the best bound for a generic smooth metric? Does every closed smooth manifold of dimension $n\ge3$ carry a metric as in Theorem~\ref{thm:main}? Our construction needs an explicit family of eigenfunctions with a logarithmic envelope near a submanifold of codimension two.
 \item \emph{Larger balls.} The balls in Theorem~\ref{thm:main} have radii comparable to the wavelength. Can the fraction be small on balls whose radius is large in comparison with $\lambda^{-1/2}$? In particular, is it bounded from below by a positive constant, for a smooth metric, a fixed ball $D$ and all large $\lambda$, as in the real-analytic case? For $n\ge3$ we do not know the answer.
 \end{enumerate}
+
+\appendix
+
+\section{A lower bound for all smooth metrics}\label{s:lowerbound}
+
+We prove the bound that is mentioned in Section~\ref{ss:literature}. The other sections do not use it, and the notation of this appendix is independent of them.
+
+\begin{theorem}\label{thm:lowerbound}
+Let $n\ge3$, and let $(M,g)$ be a closed connected smooth Riemannian manifold of dimension $n$. There is $a>0$ such that
+\[
+\Vol_g(\{f>0\}\cap D)\ \ge\ a\,(\log\lambda)^{-n-1}\,\lambda^{-(n-2)/4}\,\Vol_g(D)
+\]
+for every eigenfunction $f$ with eigenvalue $\lambda\ge3$ and every metric ball $D$ for which $\{f>0\}$ meets $\frac12D$. In particular $\alpha_n\le\frac{n-2}4$.
+\end{theorem}
+
+\emph{Idea.} On most spheres of radius comparable to $\lambda^{-1/2}$ the function $f$ is concentrated in a band of frequencies of width $N^{1/2}$ about a number $N\le C\sqrt\lambda$. Then the $L^p$ bounds of Sogge show that $\{f>0\}$ fills at least a fraction of order $N^{-(3n-4)/4}$ of the sphere. The better exponent comes from a comparison of the spheres of one radius about two centres $z^+,z^-$: if $x$ is a typical point of positivity for both, then $f$ is much smaller than $f(x)$ deep inside these spheres, and so the points of this kind on a sphere about the midpoint of $z^+$ and $z^-$ lie in a thin slab.
+
+\subsection*{Reduction to small balls}
+In this appendix $c,C>0$ depend only on $(M,g)$, unless we say something else, and they may change from line to line. We show that there is a small number $\eps_0\in(0,1)$, depending only on $(M,g)$, with
+\begin{equation}\label{eq:small}
+\Vol_g(\{f>0\}\cap B_g(y,R))\ge c\,(\log\lambda)^{-n-1}\lambda^{-(n-2)/4}R^n\qquad\text{if }f(y)\ge0\text{ and }0<R\le\eps_0\lambda^{-1/2}.
+\end{equation}
+This is enough. Let $D$ have the radius $\varrho$ and let $f(p)>0$, $p\in\frac12D$. There is $C_1\ge1$ such that every ball of radius $C_1\lambda^{-1/2}$ contains a zero of $f$. If $\varrho\le8C_1\lambda^{-1/2}$, we use \eqref{eq:small} for $y=p$ and $R=\min(\frac12\varrho,\eps_0\lambda^{-1/2})$. If $\varrho>8C_1\lambda^{-1/2}$, then $D$ contains at least $c(\varrho\sqrt\lambda)^n$ disjoint balls $B_g(y_i,\eps_0\lambda^{-1/2})$ with $f(y_i)=0$, and we add up \eqref{eq:small}. (For $\alpha_n$ one needs also $1\le\lambda<3$; replace $g$ by $\frac13g$.)
+
+Let $y$, $R$ be as in \eqref{eq:small}. In normal coordinates about $y$ put $F(X)=f(\exp_y(RX))$ and $h_{ij}(X)=g_{ij}(RX)$ for $|X|<4$. Then
+\[
+\Delta_hF+\kappa F=0,\qquad F(0)\ge0,\qquad\kappa=\lambda R^2\le\eps_0^2,\qquad h_{ij}=\delta_{ij}+O(R^2)\ \text{with all derivatives},\qquad R^2\le\kappa .
+\]
+From now on gradients, distances, measures, the balls $B_s(z)$ and the spheres $S_s(z)$ belong to the metric $h$.
+
+\subsection*{Step 1: growth} For $|z|\le1$ and $0<s\le2$ let $\rho=\dist(z,\cdot)$, let $F_\nu$ be the derivative of $F$ in the direction $\nabla\rho$, and put
+\begin{gather*}
+H=\int_{S_s(z)}F^2,\qquad I=\int_{S_s(z)}FF_\nu=\int_{B_s(z)}\bigl(|\nabla F|^2-\kappa F^2\bigr),\\
+\mathsf m=\frac{sI}H,\qquad T=\tfrac12\log H,\qquad\mathsf v=\frac1H\int_{S_s(z)}\Bigl(F_\nu-\frac IHF\Bigr)^2 .
+\end{gather*}
+These are functions of $z$ and $s$; a prime denotes $\partial_s$. We claim that $\mathsf m\ge-\frac14$, that $H$ increases with $s$, and that
+\begin{equation}\label{eq:freq}
+T'=\frac1s\Bigl(\mathsf m+\frac{n-1}2\Bigr)+O(\kappa s),\qquad\mathsf m'=2s\,\mathsf v+O(\kappa s)(1+\mathsf m).
+\end{equation}
+Let $Y=\rho\nabla\rho$. Since $h$ is close to the Euclidean metric, $\nabla Y=\Id+O(R^2\rho^2)$ and $\Delta\rho=\frac{n-1}\rho+O(R^2\rho)$. We integrate $\dv(F^2Y)=F^2\dv Y+2F\langle Y,\nabla F\rangle$ and get $\int_{B_s}F^2\le sH+s^2\int_{B_s}|\nabla F|^2$. So $I\ge-\kappa sH$ and $\mathsf m\ge-\kappa s^2\ge-\frac14$. The first formula follows from $H'=2I+\int_{S_s}F^2\Delta\rho$. Hence $T'>0$ and $\int_{B_s}F^2\le sH$. Next we integrate
+\[
+\dv\bigl(|\nabla F|^2Y-2\langle Y,\nabla F\rangle\nabla F\bigr)=|\nabla F|^2\dv Y-2\langle\nabla_{\nabla F}Y,\nabla F\rangle+\kappa\langle Y,\nabla(F^2)\rangle
+\]
+over $B_s(z)$. As $\int_{B_s}|\nabla F|^2=I+O(\kappa s)H$, the result is
+\begin{equation}\label{eq:rellich}
+\int_{S_s(z)}|\nabla F|^2=2\int_{S_s(z)}F_\nu^2+\frac{n-2}s\,I+O(\kappa)\bigl(H+s|I|\bigr).
+\end{equation}
+Since $I'=\int_{S_s}(|\nabla F|^2-\kappa F^2)$, the formula for $\mathsf m'=(sI/H)'$ follows from this and the formula for $H'$. By \eqref{eq:freq}, for $0<s'\le s\le2$,
+\begin{equation}\label{eq:mono}
+1+\mathsf m(z,s')\le C(1+\mathsf m(z,s)),\qquad\int_{s'}^s\sigma\,\mathsf v(z,\sigma)\,d\sigma\le C(1+\mathsf m(z,s)).
+\end{equation}
+Finally, solutions are locally bounded by their $L^2$ norms, and $\int_{B_s}F^2\le sH$. So for $0<\varrho<s\le2$
+\begin{equation}\label{eq:sup}
+\sup_{B_{s-\varrho}(z)}|F|\le C\varrho^{-n/2}e^{T(z,s)},\qquad e^{T(z,s)}\le C\sup_{B_s(z)}|F| .
+\end{equation}
+
+\subsection*{Step 2: choice of the scale} By the doubling estimate of Donnelly and Fefferman \cite{DF} (see \cite[Theorem~5.2]{Ma}), $\sup_{B_2(0)}|F|\le e^{C\sqrt\lambda}\sup_{B_{1/2}(0)}|F|$. By \eqref{eq:sup}, \eqref{eq:freq} and \eqref{eq:mono} it follows that $1+\mathsf m(0,1)\le N_*:=C\sqrt\lambda$. Let $b=2^{-6}$, $A=b^{-2n/(n-2)}$ and $m_i=1+\mathsf m(0,b^i)\ge\frac34$, let $C_2$ be a large constant, and let $i\ge0$ be the first index with $m_i\le C_2$ or $m_{i+1}\ge m_i/A$. It exists, because $m_i\ge\frac34$. We replace $F(X)$ by $F(b^iX)$ and $R$ by $b^iR$, and keep the notation. Let $N=m_i$. It is enough to show for the new function that
+\begin{equation}\label{eq:twocases}
+\begin{aligned}
+|\{F>0\}\cap B_1(0)|&\ge cN^{-(n-2)/2}(\log N)^{-n-1}&&\text{if }N=1+\mathsf m(0,1)>C_2\text{ and }1+\mathsf m(0,b)\ge N/A,\\
+|\{F>0\}\cap B_1(0)|&\ge c&&\text{if }1+\mathsf m(0,1)\le C_2 .
+\end{aligned}
+\end{equation}
+Indeed, $m_i\le A^{-i}N_*$ and $A^{(n-2)/2}=b^{-n}$. So in the first case $b^{in}N^{-(n-2)/2}\ge N_*^{-(n-2)/2}$. In the second case, if $i\ge1$, we have $C_2<m_{i-1}\le A^{1-i}N_*$, and hence $b^{in}\ge cN_*^{-(n-2)/2}$. This gives \eqref{eq:small}. Note that $N\le C\sqrt\lambda$, so $h_{ij}=\delta_{ij}+O(N^{-2})$ in the first case.
+
+\subsection*{Step 3: one sphere}
+\begin{lemma}\label{lem:onesphere}
+For every $K\ge1$ there is $c_K>0$, depending only on $(M,g)$ and $K$, with the following property. Let $|z|\le2^{-8}$, $\frac14\le s\le1$ and $N\ge1$, and suppose that $1+\mathsf m(z,s)\le KN$, $\mathsf v(z,s)\le KN$ and $R\le K/N$. Put $\beta=N^{-(3n-4)/4}$. Then the set
+\[
+E_{z,s}=\bigl\{x\in S_s(z):\ F(x)\ge c_K\beta^{1/2}e^{T(z,s)}\bigr\}\qquad\text{has measure}\qquad|E_{z,s}|\ge c_K\beta .
+\]
+\end{lemma}
+
+\begin{proof}
+Constants in this proof may also depend on $K$. We identify the tangent space at $z$ with $\R^n$ by an isometry and put $\varphi(\theta)=F(\exp_z(s\theta))$ for $\theta\in\Sn^{n-1}$. Let $\|\cdot\|_p$ be the norm of $L^p(\Sn^{n-1})$ and $\|\cdot\|=\|\cdot\|_2$, let $\varphi=\sum_k\varphi_k$ be the expansion in spherical harmonics $\varphi_k$ of degree $k$, and let $P=(-\Delta_{\Sn^{n-1}})^{1/2}$, so $P\varphi_k=\sqrt{k(k+n-2)}\,\varphi_k$. In the coordinates $X\mapsto\exp_z(sX)$ of the unit ball $\mathbb B$ the metric $s^{-2}h$ is $\delta_{ij}+O(R^2)$. So $H=s^{n-1}(1+O(R^2))\|\varphi\|^2$, and by \eqref{eq:rellich} and the definition of $\mathsf v$
+\[
+\frac{\|P\varphi\|^2}{\|\varphi\|^2}=\bigl(1+O(R^2)\bigr)\frac{s^2}H\int_{S_s(z)}\bigl(|\nabla F|^2-F_\nu^2\bigr)=\bigl(1+O(R^2)\bigr)\bigl(s^2\mathsf v+\mathsf m^2+O(1+|\mathsf m|)\bigr)=\mathsf m^2+O(N).
+\]
+Let $u$ be the harmonic function in $\mathbb B$, for the Euclidean metric, with $u=\varphi$ on the boundary. Then $\int_{\mathbb B}|\nabla u|^2=\sum_kk\|\varphi_k\|^2$ differs from $\langle P\varphi,\varphi\rangle$ by at most $\frac{n-2}2\|\varphi\|^2$. We use Dirichlet's principle twice, for $u$ and for $F$ (for small $\eps_0$ the number $\kappa$ is smaller than the first Dirichlet eigenvalue of $B_s(z)$):
+\[
+\int_{\mathbb B}|\nabla u|^2\le\bigl(1+O(R^2)\bigr)s^{2-n}\int_{B_s(z)}|\nabla F|^2=\bigl(1+O(R^2)\bigr)s^{2-n}\bigl(I+O(\kappa s)H\bigr),\qquad I\le\bigl(1+O(R^2)\bigr)s^{n-2}\int_{\mathbb B}|\nabla u|^2 .
+\]
+Hence $\langle P\varphi,\varphi\rangle=(\mathsf m+O(1))\|\varphi\|^2$. Together, $\|(P-\mathsf m)\varphi\|^2=O(N)\|\varphi\|^2$. As $k\le\sqrt{k(k+n-2)}\le k+\frac n2$, this gives
+\begin{equation}\label{eq:band}
+\sum_k\bigl(N+(k-\mathsf m)^2\bigr)\|\varphi_k\|^2\le CN\|\varphi\|^2 .
+\end{equation}
+Let $p=\frac{2n}{n-2}$ and $\sigma=\frac{n-2}{2n}$. By Sogge \cite{So}, $\|\varphi_k\|_p\le C(k+1)^\sigma\|\varphi_k\|$. With the Cauchy--Schwarz inequality and \eqref{eq:band} we get
+\[
+\|\varphi\|_p^2\le C\sum_k\frac{(k+1)^{2\sigma}}{N+(k-\mathsf m)^2}\;N\|\varphi\|^2\le CN^{2\sigma+\frac12}\|\varphi\|^2 ;
+\]
+here the terms with $k\le2KN$ contribute at most $CN^{2\sigma-\frac12}$ to the sum and the others at most $CN^{2\sigma-1}$, because $2\sigma<1$. H\"older's inequality gives $\|\varphi\|\le\|\varphi\|_1(\|\varphi\|_p/\|\varphi\|)^{n/2}\le CN^{(3n-4)/8}\|\varphi\|_1=C\beta^{-1/2}\|\varphi\|_1$.
+
+The number $F(0)\ge0$ is the integral of $F$ over $S_s(z)$ against the Poisson kernel of $\Delta_h+\kappa$ in $B_s(z)$ for the point $0$. For small $\eps_0$ this kernel is close to the Euclidean one, so it lies between two positive constants. Hence $\int\varphi^+\ge c\|\varphi\|_1$, and for a small $c'$ the integral of $\varphi$ over $E=\{\varphi\ge c'\|\varphi\|_1\}$ is at least $\frac c2\|\varphi\|_1$. By the Cauchy--Schwarz inequality $|E|\ge c\|\varphi\|_1^2/\|\varphi\|^2\ge c\beta$, and on $E$ we have $\varphi\ge c\beta^{1/2}\|\varphi\|\ge c\beta^{1/2}e^{T(z,s)}$. So the lemma holds with a small $c_K$.
+\end{proof}
+
+In the second case of \eqref{eq:twocases} we have $1+\mathsf m(0,s)\le C$ for $s\le1$, and by \eqref{eq:mono} $\mathsf v(0,s)\le C$ for all $s\in[\frac14,\frac12]$ outside a set of measure $\frac18$. We use the lemma with $z=0$ and $N=1$ and integrate over $s$. This proves the second line of \eqref{eq:twocases}. In the rest of the proof we are in the first case, and $C_2$ is as large as we like.
+
+\subsection*{Step 4: all centres near the origin} We claim that
+\begin{equation}\label{eq:centresgrowth}
+cN\le1+\mathsf m(z,s)\le CN\qquad\text{for }|z|\le2^{-8},\ \tfrac14\le s\le\tfrac58 .
+\end{equation}
+By \eqref{eq:sup}, $T(z,\frac34)\le T(0,1)+C$ and $T(z,\frac58)\ge T(0,\frac14)-C$. With \eqref{eq:freq} and \eqref{eq:mono} we get $1+\mathsf m(z,\frac58)\le C\bigl(T(z,\frac34)-T(z,\frac58)\bigr)+C\le C\bigl(T(0,1)-T(0,\frac14)\bigr)+C\le CN$. In the same way
+\[
+C\bigl(1+\mathsf m(z,\tfrac14)\bigr)\ge T(z,\tfrac14)-T(z,2^{-8})\ge T(0,2^{-4})-T(0,2^{-6})-C\ge c\bigl(1+\mathsf m(0,b)\bigr)-C\ge\tfrac cAN-C ,
+\]
+and the rest follows from \eqref{eq:mono}. By \eqref{eq:mono} and \eqref{eq:centresgrowth}, $\int_{3/8}^{1/2}\mathsf v(z,s)\,ds\le CN$ for $|z|\le2^{-8}$. So there are $K$, depending only on $(M,g)$, and a radius $r\in[\frac38,\frac12]$ such that the set $\mathcal Z=\{z:|z|\le2^{-8},\ \mathsf v(z,r)\le KN\}$ has measure at least $c$. For $z\in\mathcal Z$ let $E_z=E_{z,r}$ be the set of Lemma~\ref{lem:onesphere}. Then $|E_z|\ge c\beta$, and
+\begin{equation}\label{eq:decay}
+|F(x')|\le N^CF(x)\exp\bigl(-cN(r-\dist(x',z))\bigr)\qquad\text{if }z\in\mathcal Z,\ x\in E_z,\ r-\tfrac1{10}\le\dist(x',z)\le r .
+\end{equation}
+Indeed, let $d=\dist(x',z)$. By \eqref{eq:sup} with $\varrho=\frac1N$ we have $|F(x')|\le CN^{n/2}e^{T(z,d+1/N)}$, by \eqref{eq:freq} and \eqref{eq:centresgrowth} $T(z,d+\frac1N)\le T(z,r)-cN(r-d)+C$, and $e^{T(z,r)}\le C\beta^{-1/2}F(x)$.
+
+\subsection*{Step 5: double counting} Let $\mathcal X=\{F>0\}\cap B_1(0)$. For $x\in\mathcal X$ let $L_x=h(x)^{-1/2}$, which maps $\Sn^{n-1}$ onto the unit sphere of the tangent space at $x$, and let $\Theta_x$ be the set of all $\theta\in\Sn^{n-1}$ such that $z=\exp_x(-rL_x\theta)$ belongs to $\mathcal Z$ and $x\in E_z$. Since $h_{ij}=\delta_{ij}+O(N^{-2})$, we have $\exp_x(-rL_x\theta)=x-r\theta+O(N^{-2})$, and distances differ from Euclidean distances by $O(N^{-2})$. We have $E_z\subset\mathcal X$, and the gradients of $\dist(x,z)$ with respect to $x$ and to $z$ have length $1$. So the coarea formula gives
+\[
+c\beta\le\int_{\mathcal Z}|E_z|\,dz=\int_{\mathcal X}\bigl|\{z\in\mathcal Z:\dist(x,z)=r,\ x\in E_z\}\bigr|\,dx\le C\int_{\mathcal X}|\Theta_x|\,dx\le C|\mathcal X|^{1/2}J^{1/2},
+\]
+where $J=\int_{\mathcal X}|\Theta_x|^2dx$. We show that $J\le C(\log N)^{n+1}N^{-(n-1)}$. Then $|\mathcal X|\ge c\beta^2N^{n-1}(\log N)^{-n-1}=cN^{-(n-2)/2}(\log N)^{-n-1}$, and the proof is complete.
+
+$J$ is the measure of the set of all triples $(x,\theta,\theta')$ with $x\in\mathcal X$ and $\theta,\theta'\in\Theta_x$. We write $\theta=\sqrt{1-\eta^2}\,\omega+\eta e$ and $\theta'=\sqrt{1-\eta^2}\,\omega-\eta e$ with orthogonal unit vectors $\omega,e$ and $\eta=\frac12|\theta-\theta'|$. Then $d\theta\,d\theta'=2^{n-1}\eta^{n-2}(1-\eta^2)^{(n-3)/2}\,d\eta\,d\omega\,de$. For fixed $\theta,\theta'$ we substitute $x=w+r\sqrt{1-\eta^2}\,\omega$. The two centres that belong to a triple are $z^\pm=w\pm r\eta e+O(N^{-2})$, and $|z^\pm|\le2^{-8}$. So $|w|\le1$ and $\eta\le\frac1{50}$, and
+\begin{equation}\label{eq:J3}
+J\le C\int_{|w|\le1}\int_0^{1/50}\eta^{n-2}\int_{\Sn^{n-1}}\mu(\omega)\,d\omega\,d\eta\,dw .
+\end{equation}
+Here $\mu(\omega)=\mu_{w,\eta}(\omega)$ is the measure of the set $\mathcal H(\omega)$ of all $e\in\Sn^{n-1}\cap\omega^\perp$ for which $(x,\theta,\theta')$ is such a triple. We fix $w$ and $\eta>0$ and claim that with $\epsilon=C_3N^{-1}\log N$ and a suitable constant $C_3$
+\begin{equation}\label{eq:weak}
+\bigl|\{\omega\in\Sn^{n-1}:\mu(\omega)\ge t\}\bigr|\le\frac Ct\Bigl(\frac\epsilon\eta\Bigr)^{n-1}\qquad(t>0).
+\end{equation}
+It is enough to consider the set $\Omega$ of all such $\omega$ in a cap $U$ of diameter at most $\frac12$, if it is not empty. Put $x(\omega)=w+r\sqrt{1-\eta^2}\,\omega$. For $\omega\in\Omega$ the point $x(\omega)$ lies in some $E_z$ with $z\in\mathcal Z$, so $F(x(\omega))$ is bounded from below by a positive number that does not depend on $\omega$. Hence there is $\omega_1\in\Omega$ with $F(x(\omega_1))\le2F(x(\omega))$ for all $\omega\in\Omega$. Let $\omega\in\Omega$ and $e\in\mathcal H(\omega_1)$. Then $z^\pm\in\mathcal Z$ and $x(\omega_1)\in E_{z^\pm}$, and
+\[
+|x(\omega)-z^\pm|^2=r^2\bigl(1\mp2\eta\sqrt{1-\eta^2}\,\langle\omega,e\rangle\bigr)+O(N^{-2}).
+\]
+So for one of the two signs $r-\dist(x(\omega),z^\pm)\ge\frac r2\eta|\langle\omega,e\rangle|-CN^{-2}$. If the right side is positive, \eqref{eq:decay} gives, since $\eta\le\frac1{50}$,
+\[
+\tfrac12F(x(\omega_1))\le F(x(\omega))\le N^CF(x(\omega_1))\exp\bigl(-cN\eta|\langle\omega,e\rangle|\bigr).
+\]
+In all cases $\eta|\langle\omega,e\rangle|\le\epsilon$, for every $e\in\mathcal H(\omega_1)$. The set $\mathcal H(\omega_1)$ is symmetric. Let $\mathcal K$ be its closed convex hull in the hyperplane $\omega_1^\perp$ and $\mathcal K^\circ$ the polar body. $\mathcal K$ contains the cone over $\mathcal H(\omega_1)$ with vertex $0$, so $|\mathcal K|\ge t/(n-1)$, and $|\mathcal K^\circ|\le C/t$ by the inequality of Blaschke and Santal\'o. The orthogonal projection of $\Omega$ to $\omega_1^\perp$ is contained in $\frac\epsilon\eta\mathcal K^\circ$. Since $\langle\omega,\omega_1\rangle\ge\frac78$ on $U$, this proves \eqref{eq:weak}.
+
+As $\mu\le C$, \eqref{eq:weak} implies $\int\mu\,d\omega=\int_0^C|\{\mu\ge t\}|\,dt\le CN^{-n}+C(\epsilon/\eta)^{n-1}\log N$. We use this in \eqref{eq:J3} for $\eta\ge N^{-2}$, and $\int\mu\,d\omega\le C$ for $\eta\le N^{-2}$, and get
+\[
+J\le C\Bigl(N^{-2(n-1)}+N^{-n}+\epsilon^{n-1}\log N\int_{N^{-2}}^1\frac{d\eta}\eta\Bigr)\le C(\log N)^{n+1}N^{-(n-1)} .
+\]
+This completes the proof of Theorem~\ref{thm:lowerbound}.\qed
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -1414,6 +1555,9 @@ C.~D.~Sogge and S.~Zelditch, \emph{Lower bounds on the {H}ausdorff measure of no
 
 \bibitem{Wa}
 Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions}, unrefereed preprint, version~2, 22~September 2026, arXiv:2609.11444v2.
+
+\bibitem{XYZ}
+L.~Xu, S.-T.~Yau and C.~Zhang, \emph{Nodal sets of {L}aplace eigenfunctions: sharp exponents in polynomial upper bounds for the {H}ausdorff measure}, unrefereed preprint, 22~December 2026, arXiv:2612.37358v1.
 
 \end{thebibliography}
 

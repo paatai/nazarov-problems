@@ -39,14 +39,35 @@ bounds for the volumes of nodal and positivity sets of harmonic functions}, arXi
 \textbf{Literature status:} PARTIALLY SOLVED (preprint; the proof was checked independently twice by automated readers of this project). Part~(a), the question on harmonic
 functions, is solved by Z.~Wang \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2 of 22~September 2026; unrefereed; automated assistance disclosed by the author):
 $\Phi_n(\beta)$ has the exact order $(\log\beta)^{1-n}$ for every $n\ge3$. Part~(b), on eigenfunctions, is not treated there; see Section~\ref{sec:prev}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction). \emph{Part~(b), real-analytic metrics:} on every metric ball $D$ such that
-$\{f_\lambda>0\}$ meets $\frac12D$, the ratio is at least $a(M,g)(\log\lambda)^{1-n}$, and this order is optimal for the class of real-analytic manifolds (Theorem~1).
-\emph{Part~(b), smooth metrics:} in every dimension $n\ge3$ the optimal bound for the class of all smooth metrics lies between two negative powers of $\lambda$. There are smooth metrics on $\mathbb S^n$, arbitrarily close to the round
-one, with a sequence of eigenfunctions and balls for which the ratio is at most $\lambda^{-c}$, where $c=c(n)>0$ (Theorem~3), and for every smooth metric the ratio is at least
-$a(M,g)(\log\lambda)^{-n}\lambda^{-(n-2)/4}$ (Theorem~4; the best earlier power was $\lambda^{-(n-1)/2}$). The optimal exponent is open. \emph{Part~(a)} was solved first by Wang \cite{Wang}; we have later proofs (21~December 2026) that use no statement of
-\cite{Wang} --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction). Part~(b), eigenfunctions: for real-analytic metrics the optimal order is found (Theorem~1); for smooth metrics Theorem~1.4 of the source
+does not extend, not even with an arbitrarily small power of $\lambda$ in place of the logarithms (Theorem~3), and the optimal bound lies between two negative powers of $\lambda$ (Theorems~3 and~4), with the exponent open. Part~(a), harmonic functions,
+was solved first by Wang \cite{Wang}; we have a later proof (Theorem~2). Papers: \texttt{positivity-\allowbreak volume-\allowbreak analytic} (Theorems~1 and~2; final) and \texttt{positivity-\allowbreak volume-\allowbreak smooth} (Theorem~3; paper final, passed two independent paper audits). Theorem~4 passed a hostile audit and a blind
+reconstruction with two longer proofs; Appendix~A of the second paper has a short proof, which was written after the paper audits and is read separately.
+Section~\ref{sec:summary} says for each part what is asked, what is proved and what is not.
 
-\section{Statement}
+\section{What is asked, what is proved, what is not proved}\label{sec:summary}
+The printed passage (quoted in full in Section~\ref{sec:statement}) has two parts of different character. In the source part~(b) comes first; the letters are those of this sheet.
+
+\medskip\noindent\textbf{Part (a), harmonic functions: a precise question.}
+\begin{itemize}
+\item \emph{Asked:} ``Let $u$ be a non-zero harmonic function on $\mathbb B$ vanishing at the origin. What is the optimal bound for $\operatorname{Vol}(\{u>0\})$ in terms of its doubling exponent $\beta(\mathbb B,u)$?'' ($\mathbb B\subset\R^n$, $n\ge3$.)
+\item \emph{Proved:} the optimal bound is $(\log\beta)^{1-n}$ up to constant factors that depend only on $n$, for every $n\ge3$. This is a theorem of Wang \cite{Wang} (unrefereed preprint, its proof was checked twice in this project); Theorem~2 below is a later proof.
+\item \emph{Not proved:} the best constants. The order itself is settled.
+\end{itemize}
+
+\noindent\textbf{Part (b), eigenfunctions: a wish without a precise question.}
+\begin{itemize}
+\item \emph{Asked:} ``It would be interesting to extend Theorem~1.4 and to explore the local asymmetry of the sign distribution for eigenfunctions on higher-dimensional manifolds.'' (The next sentence of the source calls this ``this problem''.) Theorem~1.4 is the bound
+$\operatorname{Area}(\{f_\lambda>0\}\cap D)\ge\frac a{\log\lambda\sqrt{\log\log\lambda}}\operatorname{Area}(D)$ for \emph{every} compact surface with a \emph{smooth} metric and all discs $D$ whose half meets $\{f_\lambda>0\}$, with $a>0$ depending only on the metric.
+The precise form on this sheet (ours): find the best lower bound in terms of $\lambda$ for the ratio $\operatorname{Vol}(\{f_\lambda>0\}\cap D)/\operatorname{Vol}(D)$ in dimension $n\ge3$.
+\item \emph{Proved, real-analytic metrics:} the theorem extends. The ratio is at least $a(M,g)(\log\lambda)^{1-n}$ on all these balls, and this order is optimal for the class of real-analytic metrics (Theorem~1).
+\item \emph{Proved, smooth metrics (the generality of Theorem~1.4):} the theorem does \emph{not} extend. For every $n\ge3$ there are smooth metrics on $\mathbb S^n$, arbitrarily close to the round one, each with a sequence of eigenfunctions and balls for which the ratio is at most $\lambda^{-c}$, $c=c(n)>0$
+(Theorem~3). So for $n\ge3$ no bound $a(M,g)(\log\lambda)^{-C}$ holds for all smooth metrics, in particular not the bound $a(M,g)(\log\lambda)^{1-n}$ of Theorem~1, and no bound $a(M,g)\lambda^{-o(1)}$. On the other hand a power of $\lambda$ suffices for every smooth metric: the ratio is at least $a(M,g)(\log\lambda)^{-n-1}\lambda^{-(n-2)/4}$
+(Theorem~4; the best earlier power was $\lambda^{-(n-1)/2}$, Mangoubi \cite{Man08}).
+\item \emph{Not proved:} the optimal exponent for the class of all smooth metrics. With the number $\alpha_n$ defined after Theorem~3 it is known that $0<c(n)\le\alpha_n\le\frac{n-2}4$; the number $c(n)$ is extremely small and was not computed. Also open: what is true for an individual or a generic smooth metric, and on balls whose radius is large in comparison with $\lambda^{-1/2}$.
+\end{itemize}
+
+\section{Statement}\label{sec:statement}
 \subsection*{Verbatim statement}
 \begin{quote}
 It would be interesting to extend Theorem~1.4 and to explore the local asymmetry of the sign distribution for
@@ -212,8 +233,9 @@ $(M^n,g)$ the ratio in part~(b) is at least $a(M,g)\lambda^{-\alpha}$ for all $f
 \[
 0<c(n)\ \le\ \alpha_n\ \le\ \tfrac{n-2}4\qquad(n\ge3)
 \]
-by Theorem~3 and by Theorem~4 below. The value of $\alpha_n$ is open. The number $c(n)$ that comes out of the proof is extremely small and was not computed. The metrics of Theorem~3 are round on an open set, so
-they are not real-analytic, and there is no conflict with Theorem~1.
+by Theorem~3 and by Theorem~4 below. The value of $\alpha_n$ is open. The number $c(n)$ that comes out of the proof is extremely small and was not computed. The metrics that are constructed
+in the proof of Theorem~3 are round on an open set, and their eigenvalues $\lambda_j$ are simple. A real-analytic metric on $\mathbb S^n$ that is round on an open set is isometric to the round one, and all positive eigenvalues of the round metric are multiple. So the metrics of Theorem~3 are not
+real-analytic, and there is no conflict with Theorem~1.
 
 \emph{Proof in brief.} \emph{(1)~Envelopes.} Let $H$ be large. A complex wave $e^{HS}$ with $\nabla S\cdot\nabla S=0$ whose modulus touches $e^{H\varphi}$ from below at a given point exists, with a strict
 inequality near the point, if and only if
@@ -241,8 +263,8 @@ $Z=x_e+ix_{e'}$. Then $U$ solves the equation up to a relative error $N^{-D}$ wi
 an eigenfunction, with the same signs, of a metric that is as close to the given one as we like. A further small change makes the eigenvalue simple. Then the property persists for all nearby metrics, and nested neighbourhoods give one
 metric for infinitely many eigenvalues.
 
-\emph{Credit.} The method (envelopes with a strict inequality for second derivatives and corrugations that preserve it, random sums of complex waves, exact correction of the metric, a simple eigenvalue, nested neighbourhoods) is that
-of two unrefereed manuscripts on Yau's conjecture \cite{CE26,PL26}, which are described on the sheet of problem N086. New are the islands and the iteration that fills a domain with them, the envelope $r^{1/2}$ near the sphere $\{r=0\}$, the waves at
+\emph{Credit.} The method (the starting function $\operatorname{Re}(x_1+ix_2)^N$, whose envelope is replaced by a larger one inside a tube; envelopes with a strict inequality for second derivatives and corrugations that preserve it, random sums of complex waves, exact correction of the metric, a simple eigenvalue, nested neighbourhoods) is that
+of two unrefereed manuscripts on Yau's conjecture \cite{CE26,PL26}, which are described on the sheet of problem N086. New are the islands and the iteration that fills a domain with them, the choice of the envelope $\exp(\mathrm{const}\cdot r^{1/2})$ in the tube, the waves at
 the saddle points, the correction in all dimensions $n\ge3$, and the conclusion about signs. All steps are proved in full, and no statement of \cite{CE26,PL26} is used. Theorem~3 is new as far as we can tell (searches up to
 29~December 2026). It contradicts what was expected: Georgiev and Mukherjee write that ``it is believed that the sets of positivity and negativity should have volumes which are comparable up to a factor of $1/\lambda^\epsilon$ for small
 $\epsilon>0$'' \cite[\S4.3.3]{GM}; the same expectation is mentioned in \cite[\S3.1.2]{Muk}.
@@ -251,7 +273,7 @@ $\epsilon>0$'' \cite[\S4.3.3]{GM}; the same expectation is mentioned in \cite[\S
 $a=a(M,g)>0$ such that for every $\lambda\ge3$, every real $f_\lambda\not\equiv0$ with $\Delta_gf_\lambda+\lambda f_\lambda=0$ and every metric ball $D$ with
 $\{f_\lambda>0\}\cap\frac12D\ne\varnothing$,
 \[
-\operatorname{Vol}(\{f_\lambda>0\}\cap D)\ \ge\ \frac a{(\log\lambda)^n}\,\lambda^{-(n-2)/4}\,\operatorname{Vol}(D).
+\operatorname{Vol}(\{f_\lambda>0\}\cap D)\ \ge\ \frac a{(\log\lambda)^{n+1}}\,\lambda^{-(n-2)/4}\,\operatorname{Vol}(D).
 \]
 The best earlier power was $\lambda^{-(n-1)/2}$ \cite{Man08}. We do not expect that the exponent is optimal; by Theorem~3 it cannot be replaced by~$0$.
 
@@ -259,20 +281,20 @@ The best earlier power was $\lambda^{-(n-1)/2}$ \cite{Man08}. We do not expect t
 differs from the Euclidean one by $O(\lambda^{-1})$, with all derivatives, and the frequency is at most $C_g\sqrt\lambda$. After passing to a smaller concentric ball, at a harmless cost, the
 frequency about all centres near $y$ is comparable to one number $N\le C_g\sqrt\lambda$.
 
-(2)~\emph{One sphere.} The derivative of the frequency with respect to the radius is, up to lower order terms, twice the variance of the Dirichlet-to-Neumann operator in the state
-$\varphi=f_\lambda|_S$, and this operator differs from $(-\Delta_S)^{1/2}$ by a bounded one. So on most spheres $S$ the function $\varphi$ is concentrated in a band of frequencies of width $CN^{1/2}$.
-Sogge's bounds for spectral clusters \cite{Sog88} with $p=\frac{2n}{n-2}$, summed over the band, and H\"older's inequality give $\|\varphi\|_2\le CN^{(3n-4)/8}\|\varphi\|_1$. If $f_\lambda\ge0$ at a point
+(2)~\emph{One sphere.} The derivative of the frequency with respect to the radius controls the variance of the normal derivative of $f_\lambda$ on the spheres. With an identity of Rellich and Dirichlet's principle it follows that on most spheres $S$
+the function $\varphi=f_\lambda|_S$ is concentrated on spherical harmonics whose degree lies in an interval of length $CN^{1/2}$.
+Sogge's bounds for spectral clusters \cite{Sog88} with $p=\frac{2n}{n-2}$, summed over this band, and H\"older's inequality give $\|\varphi\|_2\le CN^{(3n-4)/8}\|\varphi\|_1$. If $f_\lambda\ge0$ at a point
 near the centre, the mean value property gives $\|\varphi^+\|_1\ge c\|\varphi\|_1$, and by the Cauchy--Schwarz inequality $\{f_\lambda>0\}$ fills at least the fraction $\beta=cN^{-(3n-4)/4}$ of $S$.
 This alone gives the exponent $\frac{3n-4}8$ in place of $\frac{n-2}4$.
 
-(3)~\emph{Many spheres.} Take all spheres of one radius $r$ with centres $z$ near $y$. Suppose that a point $x$ belongs to the good part of $\{f_\lambda>0\}$ on the spheres for a set of centres with
-directions $\Theta\subset\mathbb S^{n-1}$ as seen from $x$. As $f_\lambda$ grows from each of these centres at the rate $N$, it is exponentially small compared with $f_\lambda(x)$ on suitable spheres
-through $x$, except on the set of the points $x+Y$ with $\langle Y,\kappa-\theta\rangle\le C\frac{\log N}N$ for all $\theta\in\Theta$; here $\kappa$ is a point of the convex hull of $\Theta$. By the Blaschke--Santal\'o
-inequality this set has at most the measure $C(\frac{\log N}N)^{n-1}/|\Theta|$. Double counting of the pairs $(x,z)$ gives
-$|\{f_\lambda>0\}|\ge c\,\beta^2N^{n-1}(\log N)^{-n}=c'N^{-(n-2)/2}(\log N)^{-n}$.
+(3)~\emph{Pairs of spheres.} Take all spheres of one radius $r$ with centres near $y$, and let $J$ be the measure of the set of all triples $(x,z^+,z^-)$ for which $x$ belongs to the good part of $\{f_\lambda>0\}$ on the spheres about both centres $z^+$ and $z^-$. By the Cauchy--Schwarz
+inequality $|\{f_\lambda>0\}|\ge c\beta^2/J$. Fix the midpoint $w$ and the distance of the two centres. The points $x$ of such triples lie on one sphere about $w$. Let $x_1$ be one at which $f_\lambda$ is smallest. As $f_\lambda$ grows from each centre at the rate $N$, it is much smaller than
+$f_\lambda(x_1)$ deep inside the two spheres that belong to $x_1$. Hence all other points $x$ satisfy $|\langle x-w,z^+-z^-\rangle|\le C\frac{\log N}N$ for all pairs $z^\pm$ that belong to $x_1$. By the Blaschke--Santal\'o inequality the set of these points is small, and a summation gives
+$J\le C(\log N)^{n+1}N^{-(n-1)}$. So $|\{f_\lambda>0\}|\ge c\,\beta^2N^{n-1}(\log N)^{-n-1}=c'N^{-(n-2)/2}(\log N)^{-n-1}$.
 
 \emph{Credit.} Sogge and Zelditch \cite[Proposition~2]{SZ11} used the same $L^p$ bounds and H\"older's inequality for a lower bound of $\|f_\lambda\|_1/\|f_\lambda\|_2$; for $D=M$ this gives
-$\operatorname{Vol}\{f_\lambda>0\}\ge c\,\lambda^{-(n-1)/4}$. Theorem~4 is new as far as we can tell. A complete proof is in the folder named below, not yet in a paper.
+$\operatorname{Vol}\{f_\lambda>0\}\ge c\,\lambda^{-(n-1)/4}$. Theorem~4 is new as far as we can tell. The complete proof (three pages) is Appendix~A of the paper
+\texttt{positivity-\allowbreak volume-\allowbreak smooth}. A longer proof in the folder named below gives the power $n$ of the logarithm in place of $n+1$; this plays no role for the exponent.
 % ===== END: smooth metrics, Theorems 3 and 4 =====
 
 \noindent\emph{Still open:} (1)~the best exponent $\alpha_n$ for smooth metrics, $c(n)\le\alpha_n\le\frac{n-2}4$, for every $n\ge3$; (2)~what is true for a given or a generic smooth metric that is not real-analytic, for classes between real-analytic
@@ -287,8 +309,8 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 \noindent Audit records:\\
 \texttt{targets/positivity-volume-analytic/AUDIT.md} (Theorems~1 and~2),\\
-\texttt{targets/positivity-volume-smooth/AUDIT.md} (Theorem~3; the complete proof is in \texttt{paper/\allowbreak positivity-\allowbreak volume-\allowbreak smooth}),\\
-\texttt{targets/centres-revolution-positivity/AUDIT.md}, Part~C (Theorem~4, which was Theorem~3 in the previous version of this sheet).
+\texttt{targets/positivity-volume-smooth/AUDIT.md} (Theorem~3; the complete proof is in \texttt{paper/\allowbreak positivity-\allowbreak volume-\allowbreak smooth}, final, with two paper audits),\\
+\texttt{targets/centres-revolution-positivity/AUDIT.md}, Part~C (Theorem~4; short proof in Appendix~A of the same paper).
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},

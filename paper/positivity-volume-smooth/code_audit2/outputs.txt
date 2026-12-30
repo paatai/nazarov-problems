@@ -1,0 +1,67 @@
+Curated by Paata Ivanisvili
+
+Outputs of the programs in this folder (sanity tests of paper auditor 2 and merger; no proof depends on them).
+
+== exponents_and_hessians.py
+A sum*r/F1: 1/2 - 3*r**2/2
+A gamma: -gamma*r**2 + gamma - r**2
+B k1: 0  k2: 0
+B max const: 2.48161295760560
+C second-derivative amplitude 1/4  gamma term 35/16  cross 31/16  chi term 13/8  4zs 2
+C sigma*w 13/16 >=7/8? True  D^k p const exponent 15/16
+C R4: qr*Hess 49/16 >=3; lower 35/8 <=9/2
+C R3: s1 9/8  type G(7/8): need 9/8<=21/16 True
+D cells: 1/16  ridge: 247/112 <5/2
+
+== lemma_7_1_random.py
+C0 5.65903380898817
+3 min (lmax+lmin)/beta: inside 0.497498789890055  annulus 0.96237775999657  needed 0.25
+   t+/eps 15.905600463726104  a2/a1 0.4940942121076147  eps 6.352932322686796e-15
+4 min (lmax+lmin)/beta: inside 0.49751939164992903  annulus 0.9605618595572084  needed 0.25
+   t+/eps 15.905600463726104  a2/a1 0.4940942121076148  eps 4.764699242015094e-15
+5 min (lmax+lmin)/beta: inside 0.4975274581411152  annulus 0.9626582070502433  needed 0.25
+   t+/eps 15.905600463726103  a2/a1 0.49409421210761484  eps 3.811759393612076e-15
+
+== lemma_13_4_right_inverse.py
+3 deg a 1 terms 1 residual 0 deg R0a 3 <= 5
+3 deg a 2 terms 2 residual 0 deg R0a 6 <= 8
+3 deg a 3 terms 3 residual 0 deg R0a 9 <= 11
+4 deg a 2 terms 2 residual 0 deg R0a 6 <= 8
+4 deg a 3 terms 3 residual 0 deg R0a 9 <= 11
+grad f.grad f 0  Lap f 0
+
+== lemmas_13_1_to_13_3_waves.py
+compatibility 0  mu 8/25
+Q P = [0, 0, 0]
+K vanishes to order L: 0
+z1 residuals 0 0  value/grad at 0: 1 [8/45 - 29*I/34, 0, 0]  a_1(0)= 0
+z2 residuals 0 0  value/grad at 0: 0 [3*I/5, 1, 0]  a_1(0)= 0
+z3 residuals 0 0  value/grad at 0: 0 [0, 0, 1]  a_1(0)= 0
+
+== section_15_identities.py
+(15.2): 0
+(15.5): 0
+sigma_1: 0
+3 0
+4 0
+5 0
+6 0
+d/dr: 2*N**2*r**(2*N - 3)*(N - 1)
+net exponent: -1  Gamma-6-n(5n+10): 2
+
+== appendix_A_frequency.py
+s 0.3 M 0.5217  M'-2sV 4.183719282124798e-08  T'-(M+1)/s 1.306700569969621e-07
+s 0.7 M 3.0077  M'-2sV -1.3336509407935182e-07  T'-(M+1)/s -3.428186623466445e-08
+s 1.1 M 4.8561  M'-2sV 3.50836044660241e-08  T'-(M+1)/s -1.4768124501074453e-09
+
+== appendix_A_pairs.py
+3 total mass ratio 1.0  P(eta<0.4): MC 0.1600325  formula 0.16
+4 total mass ratio 0.9999999999999796  P(eta<0.4): MC 0.1040675  formula 0.1032754695784774
+5 total mass ratio 1.0000000000000002  P(eta<0.4): MC 0.068465  formula 0.06860800000000002
+6 total mass ratio 1.0000000000000004  P(eta<0.4): MC 0.0464825  formula 0.046395851579986595
+
+== appendix_A_double_counting.py   (about 4 minutes; (eta/eps)^2 up to 159)
+20 max |{mu>=t}| t (eta/eps)^2 = 10.8883   min |E_z|/beta = 38.755
+40 max |{mu>=t}| t (eta/eps)^2 = 8.422   min |E_z|/beta = 59.255
+80 max |{mu>=t}| t (eta/eps)^2 = 9.8007   min |E_z|/beta = 88.24
+160 max |{mu>=t}| t (eta/eps)^2 = 9.2423   min |E_z|/beta = 126.886
