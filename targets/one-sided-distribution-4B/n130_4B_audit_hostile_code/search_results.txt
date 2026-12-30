@@ -1,0 +1,36 @@
+Curated by Paata Ivanisvili
+Search for good sets E, Sigma (search.py): last lines. seed 0 = interval at 0, seed 1 = dyadic sets, seeds 2-5 = random cells.
+M = -(1/2) log( tail + e^{-2m}|g|^2/4 ), part of size 1/2 at the packet centred at (-0.5,-0.5), m = M + 0.35.
+RESULT n=150 a=0.6 b=0.6 seed 0: M=3.700, M/(2 pi^2 ab)=0.521, log^2 M=1.71, (1+a)(1+b)=2.56
+RESULT n=150 a=0.6 b=0.6 seed 1: M=1.566, M/(2 pi^2 ab)=0.220, log^2 M=0.20, (1+a)(1+b)=2.56
+RESULT n=150 a=0.6 b=0.6 seed 2: M=1.748, M/(2 pi^2 ab)=0.246, log^2 M=0.31, (1+a)(1+b)=2.56
+RESULT n=150 a=0.6 b=0.6 seed 3: M=2.268, M/(2 pi^2 ab)=0.319, log^2 M=0.67, (1+a)(1+b)=2.56
+RESULT n=150 a=0.6 b=0.6 seed 4: M=2.024, M/(2 pi^2 ab)=0.285, log^2 M=0.50, (1+a)(1+b)=2.56
+RESULT n=150 a=0.6 b=0.6 seed 5: M=2.141, M/(2 pi^2 ab)=0.301, log^2 M=0.58, (1+a)(1+b)=2.56
+RESULT n=150 a=0.8 b=0.8 seed 0: M=7.122, M/(2 pi^2 ab)=0.564, log^2 M=3.85, (1+a)(1+b)=3.24
+RESULT n=150 a=0.8 b=0.8 seed 1: M=3.458, M/(2 pi^2 ab)=0.274, log^2 M=1.54, (1+a)(1+b)=3.24
+RESULT n=150 a=0.8 b=0.8 seed 2: M=2.589, M/(2 pi^2 ab)=0.205, log^2 M=0.90, (1+a)(1+b)=3.24
+RESULT n=150 a=0.8 b=0.8 seed 3: M=3.247, M/(2 pi^2 ab)=0.257, log^2 M=1.39, (1+a)(1+b)=3.24
+RESULT n=150 a=0.8 b=0.8 seed 4: M=4.217, M/(2 pi^2 ab)=0.334, log^2 M=2.07, (1+a)(1+b)=3.24
+RESULT n=150 a=0.8 b=0.8 seed 5: M=2.862, M/(2 pi^2 ab)=0.227, log^2 M=1.11, (1+a)(1+b)=3.24
+RESULT n=150 a=1.0 b=1.0 seed 0: M=11.610, M/(2 pi^2 ab)=0.588, log^2 M=6.01, (1+a)(1+b)=4.00
+RESULT n=150 a=1.0 b=1.0 seed 1: M=11.472, M/(2 pi^2 ab)=0.581, log^2 M=5.95, (1+a)(1+b)=4.00
+RESULT n=150 a=1.0 b=1.0 seed 2: M=7.705, M/(2 pi^2 ab)=0.390, log^2 M=4.17, (1+a)(1+b)=4.00
+RESULT n=150 a=1.0 b=1.0 seed 3: M=11.464, M/(2 pi^2 ab)=0.581, log^2 M=5.95, (1+a)(1+b)=4.00
+RESULT n=150 a=1.0 b=1.0 seed 4: M=8.943, M/(2 pi^2 ab)=0.453, log^2 M=4.80, (1+a)(1+b)=4.00
+RESULT n=150 a=1.0 b=1.0 seed 5: M=7.787, M/(2 pi^2 ab)=0.394, log^2 M=4.21, (1+a)(1+b)=4.00
+RESULT n=150 a=1.2 b=1.2 seed 0: M=17.009, M/(2 pi^2 ab)=0.598, log^2 M=8.03, (1+a)(1+b)=4.84
+RESULT n=150 a=1.2 b=1.2 seed 1: M=11.768, M/(2 pi^2 ab)=0.414, log^2 M=6.08, (1+a)(1+b)=4.84
+RESULT n=150 a=1.2 b=1.2 seed 2: M=13.663, M/(2 pi^2 ab)=0.481, log^2 M=6.84, (1+a)(1+b)=4.84
+RESULT n=150 a=1.2 b=1.2 seed 3: M=15.813, M/(2 pi^2 ab)=0.556, log^2 M=7.62, (1+a)(1+b)=4.84
+RESULT n=150 a=1.2 b=1.2 seed 4: M=16.311, M/(2 pi^2 ab)=0.574, log^2 M=7.79, (1+a)(1+b)=4.84
+RESULT n=150 a=1.2 b=1.2 seed 5: M=15.238, M/(2 pi^2 ab)=0.536, log^2 M=7.42, (1+a)(1+b)=4.84
+RESULT n=200 a=2.4 b=0.6 seed 0: M=17.965, M/(2 pi^2 ab)=0.632, log^2 M=8.34, (1+a)(1+b)=5.44
+RESULT n=200 a=2.4 b=0.6 seed 1: M=10.924, M/(2 pi^2 ab)=0.384, log^2 M=5.72, (1+a)(1+b)=5.44
+RESULT n=200 a=2.4 b=0.6 seed 2: M=14.947, M/(2 pi^2 ab)=0.526, log^2 M=7.31, (1+a)(1+b)=5.44
+RESULT n=250 a=1.6 b=1.6 seed 0: M=32.049, M/(2 pi^2 ab)=0.634, log^2 M=12.02, (1+a)(1+b)=6.76
+RESULT n=250 a=1.6 b=1.6 seed 1: M=18.120, M/(2 pi^2 ab)=0.359, log^2 M=8.39, (1+a)(1+b)=6.76
+RESULT n=250 a=1.6 b=1.6 seed 2: M=18.815, M/(2 pi^2 ab)=0.372, log^2 M=8.61, (1+a)(1+b)=6.76
+RESULT n=250 a=1.6 b=1.6 seed 3: M=26.321, M/(2 pi^2 ab)=0.521, log^2 M=10.70, (1+a)(1+b)=6.76
+RESULT n=250 a=1.6 b=1.6 seed 4: M=26.646, M/(2 pi^2 ab)=0.527, log^2 M=10.78, (1+a)(1+b)=6.76
+RESULT n=250 a=1.6 b=1.6 seed 5: M=27.485, M/(2 pi^2 ab)=0.544, log^2 M=10.98, (1+a)(1+b)=6.76

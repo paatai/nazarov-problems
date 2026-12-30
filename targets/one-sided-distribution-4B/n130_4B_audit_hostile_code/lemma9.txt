@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+trials 3000  max N/(2a/alpha_0+1) = 0.8181818181818182  steps of type B in total 3226

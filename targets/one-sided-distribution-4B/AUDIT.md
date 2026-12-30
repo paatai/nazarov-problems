@@ -23,7 +23,7 @@ For f in L²(ℝ) let α_f(a) be the infimum of ∫\|f\|² over ℝ₋ minus a s
 | Hostile audit | `audit_hostile_B.md` (`n130_B_audit_hostile.md`), md5 `91511278e532b1ac317b43fd7d52255a`, 30 December | **VALID** | **VALID**, both forms | **VALID** |
 | Blind reconstruction, level 1, with the printed hint | `blind_reconstruction_B.md` (`n130_B_blind_reconstruction.md`), md5 `a23a453674acc8a5228802ab9fe455c5`, 30 December | **PROVED** as stated, and for all A₀, B₀ ≥ 0 with intervals of length 17a, 17b | **PROVED** as stated | **PROVED** as stated |
 
-**Readers.** The hostile auditor and the integrator are the same reader. So there are two independent readers of the claims, not three: the auditor (= integrator) and the blind reader. The auditor did not open the blind report before the end of the audit. The blind reader saw only `blind_statements_B.md` and his own earlier report on Theorem U (`targets/one-sided-distribution-4/blind_reconstruction_U.md`). The two paper auditors should be new readers.
+**Readers.** The hostile auditor and the integrator are the same reader. So there are two independent readers of the claims, not three: the auditor (= integrator) and the blind reader. (State of 01:08 PT; two more readers since then, see Section 9.) The auditor did not open the blind report before the end of the audit. The blind reader saw only `blind_statements_B.md` and his own earlier report on Theorem U (`targets/one-sided-distribution-4/blind_reconstruction_U.md`). The two paper auditors should be new readers.
 
 The only quoted result that is not a textbook fact is the corona theorem for infinitely many functions, with a bound that is a power of 1/δ. The auditor compared the exact statement with Trent 2002 (Theorem A, publisher's page) and with Treil and Wick, arXiv:1208.3410, (1.1).
 
@@ -75,3 +75,43 @@ Web searches on 29 and 30 December 2026 found no quantitative theorem with both 
 Proposed: **partial**, unchanged. Questions (a), (b), (c) are open.
 
 Written by the integrator, 30 December 2026, 01:08 PT.
+
+## 9. Second hostile audit and second blind reconstruction (added 30 December 2026, 03:58 PT)
+
+Sections 1 to 8 are the record of 01:08 PT.
+
+| Check | File, md5 | Theorem C | Theorem B | Corollary D |
+|---|---|---|---|---|
+| Second hostile audit, 30 December, 03:04 to 03:29 PT | `audit_hostile_B_second.md`, md5 `2379113078f05be95ad73880b39843bc` | **VALID** | **VALID**, both forms | **VALID** |
+| Second blind reconstruction, 30 December, from 03:05 PT on; the hint was not read | `blind_reconstruction_B_second.md`, md5 `b0a2cc04491ed06add91615d4ed32637` | **PROVED** in a stronger form: all A₀, B₀ ≥ 0, intervals of length 2a, 2b, ‖g‖ ≤ 1, C₁ = 1770 | **PROVED**, both forms, c_* = 1/(16·1770²), C_* = 5·1770 | **PROVED** |
+
+**Readers.** Theorems B and C and Corollary D now have four readers: two hostile auditors and two blind readers. The two auditors of the paper come in addition.
+
+**Independence of the second blind reader.** The report says in Section 0, word by word:
+
+> The sheet problems/N130-*/problem.tex. WARNING ABOUT INDEPENDENCE: on this branch the sheet contains, besides the statement and the previous results, a section "Our progress" with a page of main ideas of the proof of Theorem C (corners, induction over corners, one-sided combinations of translates glued by the corona theorem, the cut at points of small density) and an outline of "C implies B" and of the proof of D. I read this section together with the rest of the sheet before I noticed it. So this is a reconstruction of complete proofs from a published outline of ideas, not a reconstruction from the bare statements. Nothing else about the problem was opened.
+
+and in Section 1:
+
+> Level 1: no "level 2 request" was sent and the hint line was not read. But see the warning in Section 0: the outline of ideas in the sheet was known to me.
+
+According to the end of his report, the following is not in the outline: all estimates and constants, the duality form of the cut, and Section 9 (gluing without the corona theorem). The second hostile auditor had read the same outline, too, and says that his verdict does not use it. Neither of the two opened another report on this target before the end of the check.
+
+**Object of the second audit.** A later text of the constructor, `n130_4B_audit_version.md`, md5 `49726a9a8794435c8b5a3f5fbac7e218` (not in this folder). Compared again line by line for this record: apart from the notes, Sections 1 to 8 agree with `constructor_B.md`, except for the remark after Corollary D; Sections 9 and 10 differ in parts. So the verdict applies to the file in this folder. In the later text this remark says more: if E is contained in the union of K components of 𝒰(E) and a set of measure at most a₁, and Σ in the union of K′ components of 𝒰(Σ) and a set of measure at most b₁, then Theorem C holds with M′ = M exp(−C(1+K+K′+√(a₁b₁))), as long as this number is at least C(1+ab). It has one proof and one reader (the second auditor, with his correction 7.2). It is not on the sheet and not in the paper.
+
+**Points of the second audit** (none is fatal, none concerns a statement or the logic)
+
+| Point | Content | State |
+|---|---|---|
+| 7.1 (recommended) | A self-contained proof of the corona theorem that is used. The theorem quoted in (2.6) of `constructor_B.md` (Trent 2002, Theorem A) is for finitely many functions in the disc | **The paper has the exact statement and a printed reference:** Theorem 2.4 of `paper/one-sided-uncertainty-square-root`, for a continuum of functions in the half-plane, is derived there completely from the theorem for sequences in Treil and Wick, arXiv:1208.3410, (1.1). That text was opened again for this record: infinitely many functions, δ ≤ 1/2, bound Cδ⁻² log(1/δ), unit disc. Note 4 in `constructor_B.md` says the same in short form. So nothing has to be added. A self-contained proof (Proposition Q, bound 18δ⁻⁴, any number of functions) is in 5.1 of the second audit, and the changes of the constants in Proposition 5 that it needs are in 7.1; both were read again for this record, no gap |
+| 7.2 (cosmetic) | Remark after Corollary D: "is the union of" has to be "is contained in the union of" | corrected text in 7.2; it applies also to the remark in `constructor_B.md`. The remark is not on the sheet and not in the paper |
+| 7.3 (cosmetic) | Section 9, first item: the bound is for (1+\|E\|)(1+\|Σ\|), not for the product of the measures, which is 0 if one of the sets is empty | applies to `constructor_B.md`; sheet and paper have the right form |
+| 7.4, 7.5 (cosmetic) | ‖g‖ ≤ 1 in Theorem C; a shorter proof of Proposition 7 with one function v | sheet and paper have both |
+| 7.6 (cosmetic) | Rosenblum and Tolokonnikov have the bound Cδ⁻⁴ | Note 3 in `constructor_B.md`; sheet and paper |
+| Section 8 | The form of Theorem C on the sheet (all A₀, B₀ ≥ 0, intervals of length 17a, 17b) is not in the audited text | checked separately by the second auditor: true. It is contained in the form that the second blind reader proves |
+
+**A second proof of the gluing step.** Section 9 of the second blind report proves it without the corona theorem, with Green's formula in the quarter-plane. One proof, no other reader; nothing depends on it.
+
+**Examples.** The second auditor looked for a counterexample among the known functions and with a program that varies the sets E and Σ (`n130_4B_audit_hostile_code/`; in `checks.py` only spaces at the matrix products were added). He found none, and in all examples (1+A(M))(1+B(M)) is at least of the order M. This does not say whether log² M is sharp.
+
+**Status.** N130 stays **partial**. According to Section 10 of the second audit none of the questions (a), (b), (c) is answered as it stands.

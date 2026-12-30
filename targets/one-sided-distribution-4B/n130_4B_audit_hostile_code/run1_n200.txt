@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+empty                        n=200 |E||S|=0 m=  5 max hid=4.764e-03 at (-2, -2)  log(1/hid)=5.35 loss=-0.35 loss/m=-0.069  [1s]
+empty                        n=200 |E||S|=0 m= 10 max hid=3.210e-05 at (-2, -2)  log(1/hid)=10.35 loss=-0.35 loss/m=-0.035  [2s]
+empty                        n=200 |E||S|=0 m= 20 max hid=1.457e-09 at (-2, -2)  log(1/hid)=20.35 loss=-0.35 loss/m=-0.017  [3s]
+one interval each, 0.1       n=200 |E||S|=0.01 m=  5 max hid=5.631e-03 at (-3, -3)  log(1/hid)=5.18 loss=-0.18 loss/m=-0.036  [1s]
+one interval each, 0.1       n=200 |E||S|=0.01 m= 10 max hid=3.804e-05 at (-3, -3)  log(1/hid)=10.18 loss=-0.18 loss/m=-0.018  [2s]
+one interval each, 0.1       n=200 |E||S|=0.01 m= 20 max hid=1.733e-09 at (-3, -3)  log(1/hid)=20.17 loss=-0.17 loss/m=-0.009  [3s]
+four each, 0.05              n=200 |E||S|=0.04 m=  5 max hid=5.061e-03 at (-3, -3)  log(1/hid)=5.29 loss=-0.29 loss/m=-0.057  [2s]
+four each, 0.05              n=200 |E||S|=0.04 m= 10 max hid=3.411e-05 at (-3, -3)  log(1/hid)=10.29 loss=-0.29 loss/m=-0.029  [3s]
+four each, 0.05              n=200 |E||S|=0.04 m= 20 max hid=1.550e-09 at (-3, -3)  log(1/hid)=20.29 loss=-0.29 loss/m=-0.014  [4s]
