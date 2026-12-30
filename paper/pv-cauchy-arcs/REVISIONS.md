@@ -2,6 +2,271 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/pv-cauchy-arcs (problem N054)
 
+## Version 2.1, 30 December 2026 (merger of the two audits of version 2)
+
+From version 2 (`main.tex` md5 d8f6b8c25ccf9396526559e64fafe4b4, 28 pages) to version 2.1 (md5 894fbdec9652892838055e111d17f845, 28 pages). No number of a section, statement or equation changed. In the statements only the wording of Theorem 1.12(b) and the hypothesis of Lemma 8.1 changed.
+
+In this entry A1 is `AUDIT_paper_v2_1.md` and A2 is `AUDIT_paper_v2_2.md`; A1-V4 is item V4 of A1, A2-3 is issue 3 of A2. Lines are those of version 2; every old text occurs there exactly once.
+
+### 1. Theorem 1.12(b), line 234 (minor; A1-V1, A2-1)
+
+nu_T is one fixed measure for each T; a measure of the class is only an affine image of it. Both reports have the same text.
+
+Old:
+
+```latex
+\item[(b)] Every measure in $\mathcal A$ is $\nu_T$ for exactly one decorated plane tree $T$.
+```
+
+New:
+
+```latex
+\item[(b)] For every $\nu\in\mathcal A$ there is exactly one decorated plane tree $T$ such that $\nu$ is the image of $\nu_T$ under a map $z\mapsto az+b$, $a\ne0$.
+```
+
+### 2. Section 1.1, last sentence, line 59 (minor; A2-2, A1-V3)
+
+Too general. The text of A2 is taken: "carried" (A1) is defined only in Section 1.2.
+
+Old:
+
+```latex
+Here we give such a description for the positive solutions on finite unions of arcs.
+```
+
+New:
+
+```latex
+Here we give such a description for the positive solutions that fill finite unions of arcs, and for all positive solutions on finite unions of disjoint real-analytic arcs.
+```
+
+### 3. Definition 1.11, line 216 (cosmetic; A1-V6)
+
+Theorem 1.12 uses the beginning of a folded edge.
+
+Old:
+
+```latex
+where $t\in(0,l_e)$ is the distance from one end of $e$, such that
+```
+
+New:
+
+```latex
+where $t\in(0,l_e)$ is the distance from one end of $e$, the \emph{beginning} of $e$, such that
+```
+
+### 4. paragraph after Theorem 1.12, line 238 (optional, in both reports; A1-O4, A2-O2)
+
+Both reports make "can be chosen freely" exact, each in one point; both points are taken.
+
+Old:
+
+```latex
+a finite pattern, finitely many lengths and levels, and on every folded edge an upper semicontinuous function with prescribed upper limits at the ends that satisfies (H2).
+```
+
+New:
+
+```latex
+a finite pattern, finitely many lengths and levels (on a vertical edge the upper end has the higher level), and on every folded edge an upper semicontinuous function that is bounded from above, satisfies (H2), and has prescribed upper limits at the ends that are not tips.
+```
+
+### 5. Section 1.8, line 245 (addition; task of the merger)
+
+One sentence names the general text (sheet N054, Theorem 1; paper pv-cauchy-gluing).
+
+Old:
+
+```latex
+nor the solutions with infinitely many gaps on analytic arcs that meet. Measures with atoms are not treated here.
+```
+
+New:
+
+```latex
+nor the solutions with infinitely many gaps on analytic arcs that meet. For all positive solutions with compact support a description by combs with a gluing rule and a conformal embedding is given in \cite[Theorem~1]{N054}, and what such data cannot do is the subject of the companion preprint \cite{Gl}. Measures with atoms are not treated here.
+```
+
+### 6. Section 1.9, last sentence, line 260 (minor (credit); A1-V5)
+
+Two special cases of Theorem 1.12 are discussed in the same section; the sentence should not claim them as new. A2 has no remark on this place.
+
+Old:
+
+```latex
+or of Theorems~\ref{thm:unique}, \ref{thm:circles}, \ref{thm:rigid} and~\ref{thm:decorated}.
+```
+
+New:
+
+```latex
+or of Theorems~\ref{thm:unique}, \ref{thm:circles}, \ref{thm:rigid} and~\ref{thm:decorated}. (Two special cases of Theorem~\ref{thm:decorated} are discussed above: for one interval it is the description by combs, and for solutions that fill their arcs it is contained in Theorem~\ref{thm:trees}.)
+```
+
+### 7a. Lemma 8.1, hypotheses, line 732 (minor; A1-V2a)
+
+Without a condition on the values -infinity the first statement (v is continuous, mu has no atoms) is false: if h = -infinity on an interval, v jumps. A2 found the lemma valid; in the applications h > -infinity almost everywhere, so nothing else changes.
+
+Old:
+
+```latex
+Let $h:(-a,a)\to[-\infty,\infty)$ be upper semicontinuous, $h<c_0$, and
+\[
+```
+
+New:
+
+```latex
+Let $h:(-a,a)\to[-\infty,\infty)$ be upper semicontinuous, $h<c_0$, and $h>-\infty$ on a dense set. Let
+\[
+```
+
+### 7b. Lemma 8.1, first lines of the proof, line 744 (minor; A1-V2b)
+
+Goes with 7a; the old sentence is no proof at prime ends whose impression contains the point at infinity.
+
+Old:
+
+```latex
+The impression of a prime end of $N$ over $v_0$ lies on $\{v=v_0\}$. So $v$ is continuous on $(-1,1)$.
+```
+
+New:
+
+```latex
+Suppose that $\Im G(z)$ has two limit values $v_1<v_2$ as $z$ tends to a point $x_0$ of $(-1,1)$. We choose $v_1<v'<v''<v_2$ with $h(v')>-\infty$ and $h(v'')>-\infty$. There are half-circles about $x_0$, with radii that tend to $0$, whose images under $G$ have spherical diameters that tend to $0$. These images separate points of $N$ with imaginary parts close to $v_1$ and close to $v_2$ from the line $u=c_0+1$. So they meet the half-lines $\{v=v',\ u>h(v')\}$ and $\{v=v'',\ u>h(v'')\}$, and their diameters cannot tend to $0$. This is a contradiction. So $v$ is continuous on $(-1,1)$.
+```
+
+### 8. Lemma 8.1, Step 2, line 749 (optional; A2-O1)
+
+The exact place. The merger read this theorem in the article; it says what is used.
+
+Old:
+
+```latex
+so by a theorem of Lehto and Virtanen \cite{LV}
+```
+
+New:
+
+```latex
+so by a theorem of Lehto and Virtanen \cite[Theorem~2]{LV}
+```
+
+### 9. Lemma 8.1, Step 3, line 751 (optional, in both reports; A2-O3, A1 (Section 3.1 of the report))
+
+The comparison needs a positive lower bound of Y on the whole arc. Both reports say how to get it; the text is that of A2.
+
+Old:
+
+```latex
+We compare it in this sector with
+```
+
+New:
+
+```latex
+We may assume that the closed sector without $P$ lies in $N$. We compare $Y$ in this sector with
+```
+
+### 10. Section 8.2, "Vertices with two folded edges", line 765 (cosmetic; A2-5, A1-V7)
+
+If there is an up-edge at x, the glued neighbourhood is not a piece of O. The text of A2 is taken, because it is shorter and exact.
+
+Old:
+
+```latex
+then $\mathcal N^\pm$ is a piece of $O$.)
+```
+
+New:
+
+```latex
+then $\mathcal N^\pm$ is a piece of $O$, or two such pieces that are glued along this up-edge.)
+```
+
+### 11. Section 8.2, "nu is a solution", line 774 (minor; A1-V4)
+
+Theorem 1.12(a) follows the lines until they reach the support or a critical point; that the half-lines of O end at such points was not said.
+
+Old:
+
+```latex
+if this vertex is an end $x$ of a folded edge, then $t=0$ or $t=l_e$, and the level is $u(x)+u_0$.
+```
+
+New:
+
+```latex
+if this vertex is an end $x$ of a folded edge, then $t=0$ or $t=l_e$, and the level is $u(x)+u_0$. All these end points belong to the support of $\nu$ or are critical points of $U$. Indeed a vertex off $E$ has at least two down-edges. The vertices on $E$ belong to the support, because every piece of a folded edge at one of its ends has a positive measure. An end point $z\in E$ outside the support is an inner point of a gap of the support; $U$ has at $z$ its largest value on this gap, and $\nabla U(z)=0$ by the symmetry of $U$.
+```
+
+### 12. Section 8.2, "Uniqueness", first paragraph, line 776 (cosmetic; A1-V8)
+
+Used in change 13 and in Step 5 of Section 8.3.
+
+Old:
+
+```latex
+As in Section~\ref{ss:bijection} it follows that $D'=D(E')$, and the lines from infinity fill $\C\setminus(E'\cup D')$.
+```
+
+New:
+
+```latex
+As in Section~\ref{ss:bijection} it follows that $D'=D(E')$, and the lines from infinity fill $\C\setminus(E'\cup D')$. Every point of $Z'$ is the image of a vertex, because at least two lines of $D'$ go down from it, while $U$ is strictly monotone along a vertical edge. So every vertical edge is one line, and the ends of the lines of $D'$ are the images of the ends of the vertical edges.
+```
+
+### 13. Section 8.2, "Uniqueness", the case of a tip, line 787 (minor; A2-3)
+
+That the line continues along e down to p needs that there is no critical point between x and p. A1 had checked this (item 5 of its Section 2) but asked for no change.
+
+Old:
+
+```latex
+No line of $D(E')=D'$ ends at $x$. Hence $x$ is not a critical point, because otherwise a line outside $E'$ would go down from $x$. So exactly one line outside $E'$ ends at $x$; it comes down from infinity, and by (ii) it continues along $e$ down to $p$.
+```
+
+New:
+
+```latex
+No line of $D(E')=D'$ ends at $x$ or at an inner point of $e$. Hence $x$ is not a critical point, because otherwise a line outside $E'$ would go down from $x$. So exactly one line outside $E'$ ends at $x$; it comes down from infinity, and by (ii) $U$ is strictly decreasing along $e$ from $x$ to $p$. There is no critical point between $x$ and $p$, because from such a point, too, a line outside $E'$ would go down. So the line continues along $e$ down to $p$.
+```
+
+### 14. Section 8.3, Step 2, line 804 (cosmetic; A2-4)
+
+Lemma 7.4 stands in a section on a pair of solutions.
+
+Old:
+
+```latex
+and (H2) is Lemma~\ref{lem:T}.
+```
+
+New:
+
+```latex
+and (H2) is the first statement of Lemma~\ref{lem:T}, whose proof uses only one solution.
+```
+
+### 15. bibliography, line 856 (addition; task of the merger)
+
+New entry, for change 5.
+
+Old:
+
+```latex
+\bibitem[JN]{JN}
+```
+
+New:
+
+```latex
+\bibitem[Gl]{Gl} Curated by Paata Ivanisvili, \emph{Positive measures with vanishing Cauchy transform: gluing data, hidden continua and typical solutions}, companion preprint, 2026.
+\bibitem[JN]{JN}
+```
+
 ## Version 2, 30 December 2026 (addition: all positive solutions on finitely many analytic arcs)
 
 From version 1.1 (`main.tex` md5 51cbe83e0d53ab13c0e8d1c40ba50df6, 22 pages) to version 2 (md5 d8f6b8c25ccf9396526559e64fafe4b4, 28 pages).

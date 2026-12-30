@@ -1,40 +1,64 @@
 Curated by Paata Ivanisvili
 
-# STATUS: paper/pv-cauchy-arcs, version 2 (problem N054)
+# STATUS: paper/pv-cauchy-arcs, version 2.1 (problem N054)
 
-Status: DRAFT, paper audit of the new Sections 1.7, 8 and 9 pending. Version 1.1 (final, two paper audits, main.tex md5 51cbe83e0d53ab13c0e8d1c40ba50df6) stays valid; everything from it is in version 2 without a change of a statement or a proof.
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied). This holds for both parts: the text of version 1.1 had two paper audits, and the new Sections 1.7, 8 and 9 had two more.
 
-"Positive measures on finite unions of arcs with vanishing Cauchy transform". **Version 2**, 30 December 2026, 04:00 PT, 28 pages, amsart, 28 references. Target: `targets/cauchy-transform-zero-4`, supplement.
+"Positive measures on finite unions of arcs with vanishing Cauchy transform". **Version 2.1**, 30 December 2026, 05:12 PT, 28 pages, amsart, 29 references, one figure. Target: `targets/cauchy-transform-zero-4`, with the supplement.
 
-main.tex md5 d8f6b8c25ccf9396526559e64fafe4b4. Build: three runs of pdflatex, no errors, no undefined references, no overfull boxes.
+| file | md5 |
+|---|---|
+| main.tex | 894fbdec9652892838055e111d17f845 |
+| main.pdf | 38b6b62c5f7b776738efb174cdfb46a3 (contains a time stamp) |
+| AUDIT_paper_v2_1.md (A1) | ffb64e4c456ddfdfabfe3ce2e81de9ee |
+| AUDIT_paper_v2_2.md (A2) | 85368a942a6973195f701740ed8dd6e5 |
+| AUDIT_paper_1.md, AUDIT_paper_2.md (version 1) | 53537282a46e187ec49792a855c20181, 70ecb230589b8088d2852b54c6b2e0f6 |
+
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no undefined references, no overfull boxes. No number of a section, statement or equation changed from version 2 to version 2.1.
 
 ## Why an addition and not a new paper
 
 The supplement uses all of Section 7 (symmetry, lines, comb, Lemma 7.4) and completes the subject of the paper: Theorem 1.5 describes the solutions that fill finite unions of arcs, Theorem 1.12 those that are only carried by them. A separate paper would repeat about six pages.
 
-## What is new in version 2
+## What is new since version 1.1, and who has read it
 
 | paper | target | printed proof | read by |
 |---|---|---|---|
-| Section 1.7: Definition 1.11, Theorem 1.12 | Theorem 10 of `constructor_supplement.md` | constructor; statement and uniqueness in (a) corrected after `blind_reconstruction_3.md`, Remark U and Section 4, Step A | hostile audit 2 (VALID WITH FIXES G1 to G3), blind reader 3 (own proof, level 1), integrator |
-| Lemma 8.1 (one-sided condition and density) | Lemma S1 | constructor | hostile audit 2, blind reader 3 (own proof), integrator |
-| Section 8.2, "Uniqueness" | Theorem 10(a) | integrator, with the idea of blind reader 3 | the integrator only: **please read this part first** |
+| Section 1.7: Definition 1.11, Theorem 1.12 | Theorem 10 of `constructor_supplement.md` | constructor; statement and uniqueness in (a) corrected after `blind_reconstruction_3.md`, Remark U and Section 4, Step A | hostile audit 2 (VALID WITH FIXES G1 to G3), blind reader 3 (own proof, level 1), integrator, A1, A2 |
+| Lemma 8.1 (one-sided condition and density) | Lemma S1 | constructor; first lines of the proof by A1 | hostile audit 2, blind reader 3 (own proof), integrator, A1, A2 (A2 before change 7) |
+| Section 8.2, "Uniqueness" | Theorem 10(a) | integrator, with the idea of blind reader 3 | integrator, A1, A2: both auditors checked every sentence and call it correct |
 | Section 8.3 | Theorem 10(b) | constructor, with G2, G3 | as Theorem 1.12 |
-| Corollary 1.13, Section 9 | Corollary 11 | constructor | hostile audit 2 (VALID), blind reader 3 (own proof), integrator |
+| Corollary 1.13, Section 9 | Corollary 11 | constructor | hostile audit 2 (VALID), blind reader 3 (own proof), integrator, A1, A2 |
 
-Numbers: 1.1 to 1.10, Sections 2 to 7 and all their equations keep their numbers. Old Sections 1.7 and 1.8 are 1.8 and 1.9. New references: Lehto and Virtanen (1957), Ransford (1995).
+The author of A1 is also the author of hostile audit 2.
 
-## The correction in Theorem 1.12(a)
+## Result of the two audits of version 2
+
+No fatal and no major issue in either report. Fixes, with the numbers of `REVISIONS.md`:
+
+| no. | content | A1 | A2 |
+|---|---|---|---|
+| 1 | Theorem 1.12(b): ν is the image of ν_T under z ↦ az+b | V1 | 1 |
+| 2 | last sentence of Section 1.1 was too general | V3 | 2 |
+| 6 | Section 1.9: two special cases of Theorem 1.12 are not new | V5 | – |
+| 7 | Lemma 8.1 needs h > −∞ on a dense set; proof of the continuity of v | V2 | – |
+| 11 | Section 8.2, existence: the lines end in the support or at critical points | V4 | – |
+| 13 | Section 8.2, uniqueness, tip: no critical point between x and p | checked, no change asked | 3 |
+| 3, 10, 12, 14 | cosmetic | V6, V7, V8 | 5, 4 |
+| 4, 9 | small improvements that both reports propose | O4, Section 3.1 | O2, O3 |
+| 8 | exact place [LV, Theorem 2]; read by the merger, too | – | O1 |
+| 5, 15 | one sentence and one reference on the general text | task of the merger | |
+
+**Where the reports differ.** A2 calls Lemma 8.1 valid as printed; A1 is right that its first statement is false if h = −∞ on an interval (then v jumps at one point), so the hypothesis was added. A1 found the case of a tip complete; A2 is right that one reason was not printed, so it was added. For the last sentence of Section 1.1 and for change 10 the texts of A2 were taken, because they are clearer; the reasons are in `REVISIONS.md`.
+
+**Not applied** (optional, each in one report only): A1-O1, a simpler form of Theorem 1.12(a) in which the lines are followed only until they reach E (the sheet has this form, and it is correct, too). It would change the statement that both auditors have read, and with changes 11 and 13 the printed proofs are complete. A1-O2, O3, O5 (a letter, a further example, a second figure).
+
+## The correction in Theorem 1.12(a) (record of version 2)
 
 In the first text, and still after fix G1 of the hostile audit, the property "a line that ends on e at the distance t ends at the level H_e(t) + u_0" was asked for 0 < t < l_e only. Then the uniqueness is false: blind reader 3 has a decorated tree T and another one T*, in which a folded edge is longer by a gap at its end, such that ν_T has all these properties for T*, too, although ν_T and ν_{T*} are different. The property is now asked for t in [0, l_e], with the levels of the ends for t = 0 and t = l_e. The proof has a new step (no folded edge has a piece without charge at one of its ends). Existence, part (b) and the corollary are not affected.
 
-## Points to attack
+## Known limits
 
-1. Section 8.2, new step: facts (i) and (ii), and the case of a tip.
-2. Section 8.3, Step 5: here the goodness of E is now taken from the new step.
-3. Lemma 8.1, Step 3 (comparison in a sector with an opening larger than π).
-4. Section 9: E contains no set p⁻¹(I).
+Solutions with infinitely many gaps on analytic arcs that meet are not described; for given arcs with dim N(E) ≥ 2 there is no test (Section 1.8). For all positive solutions with compact support see Theorem 1 of the sheet N054 (`targets/cauchy-transform-zero-5`) and `paper/pv-cauchy-gluing`. Neither auditor opened the book [Ran]; Theorem 3.8.3 is quoted in other articles in the form that is used here.
 
-Known limits: solutions with infinitely many gaps on analytic arcs that meet are not described; for given arcs with dim N(E) ≥ 2 there is no test (Section 1.8).
-
-The records of version 1.1 (who read what, sources, literature) are in `STATUS_v1.1.md`; the audits are `AUDIT_paper_1.md` and `AUDIT_paper_2.md`; all changes are in `REVISIONS.md`.
+The records of version 1.1 (who read what, sources, literature) are in `STATUS_v1.1.md`; all changes are in `REVISIONS.md`.

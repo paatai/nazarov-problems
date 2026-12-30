@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+x =  -1.50   across the channel  -1.8478   along it  -1.7549
+x =  -1.00   across the channel  -1.5708   along it  -1.7549
+x =  -0.50   across the channel  -1.5708   along it  -2.2058
+x =  -0.10   across the channel  -1.5708   along it  -3.7531
+x =  -0.01   across the channel  -1.5708   along it  -6.0532
+x =   0.01   across the channel   1.5708   along it  -6.0532
+x =   0.10   across the channel   1.5708   along it  -3.7531
+x =   0.50   across the channel   1.5708   along it  -2.2058
+x =   1.00   across the channel   1.5708   along it  -1.7549
+x =   1.50   across the channel   1.8478   along it  -1.7549
+jump at 0: 3.1414 (width of the channel: 3.1416)
