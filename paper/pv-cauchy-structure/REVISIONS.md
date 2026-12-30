@@ -102,3 +102,15 @@ Changed:
 
 No old theorem, proof or constant changed. Title and acknowledgment unchanged.
 Before: `main.tex` md5 8144e7a3c30b6ed319921bf1c224a300 (17 pages). After: `main.tex` md5 54b051e2e02a2a1e91cace6691cfb0c3, 19 pages. Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, three runs, no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+
+## Version 2, final (29 December 2026, 17:45 PT): fixes of the two paper audits
+
+Before: `main.tex` md5 54b051e2e02a2a1e91cace6691cfb0c3 (19 pages). After: `main.tex` md5 024853015a507e04a20456fd92361f85, 19 pages.
+1. Abstract. Old: "For measures with atoms $m_j\delta_{z_j}$ and an integrable maximal Cauchy transform we show, …, that the principal values vanish if and only if …". New: "For measures with atoms $m_j\delta_{z_j}$ whose principal values exist $|\nu|$-almost everywhere and whose maximal Cauchy transform is integrable with respect to $|\nu|$ we show, …, that the principal values vanish $|\nu|$-almost everywhere if and only if …".
+2. Section 1.2, last sentence of "Solutions with atoms": "It" → "Proposition 11.1".
+3. Section 11, first paragraph. Old: "Their proof uses only once that there are no atoms. If atoms are allowed, it gives the following." New: "The hypothesis that there are no atoms is used at one place of their proof and is not repeated in the statement of the theorem; for $\nu=\delta_0$ the formula fails. If atoms are allowed, the proof gives the following."
+4. Proof of Proposition 11.1(a): "an absolutely convergent series" added.
+5. Remark 11.2: "stationary point vortices" → "an equilibrium of point vortices, in which all velocities are zero"; the kernels of [MPV, Theorem 2.6] are bounded outside every neighbourhood of 0.
+6. Remark 11.3(b): "a positively oriented circle such that $0$ does not belong to the closed disc bounded by it", and one sentence on the hypotheses. Remark 11.3(c): one sentence on the hypotheses.
+
+No number changed. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull boxes.

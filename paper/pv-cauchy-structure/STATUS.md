@@ -1,28 +1,38 @@
 Curated by Paata Ivanisvili
 
-**Status: DRAFT, paper audit pending** (version 2, 29 December 2026, 16:02 PT; the version before was FINAL, its record follows below).
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 2, 29 December 2026, 17:45 PT).
 
 | | |
 |---|---|
-| Version | 2: new Section 11, solutions with atoms and an integrable maximal function (problem N054) |
-| Pages | 19 (before: 17) |
-| `main.tex` | md5 54b051e2e02a2a1e91cace6691cfb0c3 |
-| `main.pdf` | md5 a7be78efc6f5eb43e2d62817631f830c |
-| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md` (a926d7b889a00a9a312260ff7bddbf7b), `audit_hostile_AD.md` (5c8a2034024fef560a3a2fc1261e2d48), `blind_reconstruction_AD.md` (eccb53e39c33c8e76d9447ef18129733); verdicts in `AUDIT.md` there |
-| Changes | `REVISIONS.md`, section "Version 2" |
+| Version | 2: Section 11, solutions with atoms and an integrable maximal function (problem N054) |
+| Pages | 19 (version 1: 17) |
+| `main.tex` | md5 024853015a507e04a20456fd92361f85 (audited draft: 54b051e2e02a2a1e91cace6691cfb0c3) |
+| `main.pdf` | md5 c0a0e40732764c5af5782bfb31275e8c |
+| Audit 1 | `AUDIT_paper_1_v2.md`, md5 b0848b70c099bc593cef85fdb89a364f: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 1 cosmetic, 1 optional); program in `code_audit1_v2/` |
+| Audit 2 | `AUDIT_paper_2_v2.md`, md5 8c51de14ba2458e2e087a9177d7151d8: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 4 cosmetic); program in `code_audit2_v2/` |
+| Sources | `targets/riesz-reflectionless-additions/`: `constructor_A.md`, `audit_hostile_AD.md`, `blind_reconstruction_AD.md`; verdicts in `AUDIT.md` there |
+| Changes | `REVISIONS.md`, sections "Version 2" and "Version 2, final" |
+
+**Fixes of the two paper audits.** (In the reports the program folders are called `riesz_code_audit1/` and `riesz_code_audit2/`.)
+
+| Item | Place | What was done |
+|---|---|---|
+| Audit 1 M1 = audit 2 no. 1 (minor) | abstract | the hypothesis that the principal values exist is stated; text of audit 2 |
+| Audit 1 M2 = audit 2 no. 2 (minor) | Remark 11.2 | "equilibrium of point vortices, in which all velocities are zero" instead of "stationary point vortices"; text of audit 2 |
+| Audit 2 no. 3 (cosmetic) | Remark 11.3(b), (c) | the hypotheses of Proposition 11.1 are checked, and the circle must not pass through 0. Changed against the report: "bounded at all points of the support", because C_*ν is not bounded near an atom off the support |
+| Audit 2 no. 4 (cosmetic) | Section 1.2, last sentence | "Proposition 11.1 does not cover …" |
+| Audit 2 no. 5 (cosmetic) | Section 11, first paragraph | where the absence of atoms is used in [MPV] |
+| Audit 2 no. 6 (cosmetic) | Remark 11.2 | kernels bounded outside every neighbourhood of 0 |
+| Audit 1 C1 (cosmetic) | proof of Proposition 11.1(a) | "an absolutely convergent series" |
+| Audit 1 S1 (optional) | – | not applied: a remark that the formula alone forces C_rν → 0 weakly in L¹(|ν|). It is not needed, and audit 2 did not check it |
+
+No number of a theorem, lemma or equation changed. Merged by paper auditor 1; every changed place was read again in the compiled PDF.
 
 **What is new.** Proposition 11.1: if C(ν) exists |ν|-a.e. and C_*ν ∈ L¹(|ν|), then (𝒞ν)² = Σ m_j²(z−z_j)^{−2} + 2𝒞(C(ν)ν) a.e.; so ν is a solution if and only if (𝒞ν)² = Σ m_j²(z−z_j)^{−2} a.e.; then ν(ℂ)² = Σ m_j², and a positive solution is 0 or a point mass. Compact support is not needed.
 
 **Credit (mandatory, from the hostile audit).** The proof is that of Melnikov, Poltoratski and Volberg, arXiv:0704.0621, Theorem 2.2, with atoms allowed; the statement on positive measures is in essence their Theorem 2.6 (with a correction for measures carried by a hyperplane). Both are quoted in the text and in Remark 11.2. The texts were opened by the integrator.
 
 **Which proof.** That of the blind reader (Sections 7 and 8), in the notation of the paper.
-
-**Points that a paper auditor should attack.**
-1. Proposition 11.1(a), (b) in the general form (C(ν) not assumed to be 0; the equivalence). It is the auditor's optional strengthening S2 (Section 9 of the hostile audit); the blind reader proved the direction from solution to formula. The integrator re-derived it.
-2. Proposition 11.1(c) without compact support: the means over annuli.
-3. Remark 11.2: the correction to Theorem 2.6 of Melnikov, Poltoratski and Volberg.
-4. Remark 11.3: the three examples.
-5. Why this paper and not `paper/cauchy-pv-zero-density`: Theorem 1 and Remark 10.2 here already treat solutions with atoms, and the example of Remark 10.2 shows that the integrability is needed.
 
 ---
 
