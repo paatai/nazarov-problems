@@ -31,3 +31,22 @@ Changed: `our_status`, `short_title`, three new `keywords` (separately analytic 
 3. Proposition F and Theorems D, E are not stated on the sheet; one sentence in the proof idea of Corollary G describes them.
 4. The remarks of the hostile auditor on a weaker gap condition and on wide pieces (first report, Section 5 (2)) are sketches without a second reader; they are not used.
 5. No paper now (`AUDIT.md`, Section 6).
+
+---
+
+# Second part: third text (`constructor_3.md`), 30 December 2026
+
+The label and the counts do not change: N130 stays partial.
+
+**(a) `problems.yaml`, N130.** Changed: `our_status` (three sentences added, the sentence on the case that is left replaced), `short_title` (last part), two new `keywords` (critical distances, Gabor transform). Unchanged: `progress`, `result`, `target`, `papers`. New `short_title`:
+
+> One-sided uncertainty in distribution: with both conditions only on a half-line, the exceptional sets of f and f̂ for the level e^{−M} have measures A and B with (1+A)(1+B) ≥ c·log² M, so decay of both like exp(−e^(t^p)) in distribution with some p > 1 forces f = 0; the rates of Morgan's theorem stay open; exp(−t^p) and exp(−t^q) with 1/p + 1/q < 1 force f = 0, unless the exceptional sets have pairs of points at critical distances, |x||x−y| between δM and M³, at arbitrarily large scales
+
+**(b) Line for `catalog/openness/E1_uncertainty.md`, block P004-Q6 / P005-Q6**
+
+- 2026-12-30 (time of the record, PT): literature status unchanged (STILL OPEN). **Progress of this project** (hostile audit VALID, blind reconstruction PROVED at level 1; sheet N130, Theorem K and Corollary M; `targets/one-sided-distribution-5/AUDIT.md`, Section 8): only critical distances matter. Call x, y in E (or in Σ) a critical pair if δM < |x||x−y| < M³. If for a sequence M → ∞ there are none with |x| ≥ R/2, M² ≤ R ≤ M^κ, and (1+|E∩(−2R,0)|)(1+|Σ∩(−2R,0)|) ≤ M/log⁵M, then f = 0; clusters with other gaps are allowed. Consequence for every f ≢ 0: if θ < 1, t < (1−θ)/2, M is large and (1+|E|)(1+|Σ|) ≤ M^θ, then E or Σ has critical pairs with |x| ≥ exp(M^t). So form (c) is open only for exceptional sets with critical distances at arbitrarily large scales; forms (a) and (b) are open also without them (products between M/log⁵M and cM). The line of 10:06 PT is out of date in its last sentences: clusters as such are harmless.
+
+**(c) Files.** Sheet N130: new subsection "Both conditions in distribution: only critical distances matter" (Theorem K, Corollary M, what is excluded, main ideas, the stronger form, state of the checks); header paragraph replaced; new version of "What remains open" with a paragraph on the sets that are left; two sentences adapted in the text on Theorems B and I. No theorem was removed. This folder: `constructor_3.md`, `constructor_3_v2.md`, `apply_fixes_3.py`, `blind_statements_3.md`, `audit_hostile_3.md`, `blind_reconstruction_3.md`, `AUDIT.md` (Section 8). Dated notes in `../one-sided-distribution-4B/AUDIT.md` and `paper/one-sided-uncertainty-square-root/STATUS.md`.
+
+**(d) Left out on purpose.** Theorem L (no bound for R, product at most c log^2 M) and the corollary of the text with the exponent c(K) are not stated on the sheet: the second one is weaker than Corollary M there. J+ is only a remark, because it has no hostile audit. No paper yet.
+

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target `one-sided-distribution-5` (problem N130; two conditions in distribution, only on a half-line; exceptional sets without clusters)
 
-30 December 2026, times in PT. Label of N130: unchanged, **partial**. All checks were made by automated readers (Grok Bot using Grok Build), not by human referees.
+30 December 2026, times in PT. *Sections 1 to 7 are the record of the first two texts (09:51 AM). The third text is in Section 8.* Label of N130: unchanged, **partial**. All checks were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 ## 1. What is claimed
 f in L^2(R), E, Sigma in R_- are sets outside of which f and f^ have norm at most e^{-M} on R_-. For 0 < eps <= 1/4, delta absolute, C = C(eps):
@@ -52,7 +52,7 @@ Two remarks of the blind reader are not carried out because no statement needs t
 ## 4. What is still open
 1. Questions (a), (b), (c) for general exceptional sets. Without a hypothesis on the shape only (1+A(M))(1+B(M)) >= c log^2 M is known; no power of M, and no example in which the product is much smaller than M.
 2. Exactly what Theorem I leaves: cut the far part of a set at all gaps >= lambda and take the convex hulls of the parts ("lambda-chains"). If f is not 0, M is large and (1+|E|)(1+|Sigma|) <= M/log^5 M, then for every lambda <= 1 with R = C M^{1+eps}/lambda <= M^kappa there is an r >= R/4 such that the lambda-chains of E or of Sigma that meet [-2r,-r] and are longer than delta M/r have total length > delta M/R. There are two kinds of long chains:
-   * *clusters*: many short pieces with gaps < lambda and a long hull. Nothing better than Theorem B of the sheet is known. For critical chains (Corollary G) only this kind is left;
+   * *clusters*: many short pieces with gaps < lambda and a long hull. *(Out of date: by the third text, Section 8, clusters are harmless if their gaps are not critical.)* For critical chains (Corollary G) only this kind is left;
    * *heavy intervals*: single intervals longer than delta M/r with total length between about lambda M^{-eps} and M in one dyadic interval. If there are few such dyadic intervals, one would expect a loss of a constant factor at each of them [heuristic, auditor; no proof].
 3. Some bound on the total length of the long pieces is necessary for the removal theorem: the auditor's function f_b (first report, Section 2) has, for every large M, pieces of length about M/(pi|x|) with gaps >= 1/2 at all scales. It is no counterexample to (a)-(c), because its exceptional sets are large (|E| of the order M^2).
 4. Theorem I does not reach question (b): the factor log^5 M is too large at the exponents 1/p + 1/p' = 1.
@@ -84,3 +84,54 @@ In the reports the texts are called `n130_5_audit_version.md` (= `constructor.md
 ## Recorded
 
 30 December 2026, 10:59 PT. Published in commit b6ab4e949 (10:06 PT). Entered: `problems.yaml` (N130; its target stays `one-sided-distribution-4B`), `catalog/openness/E1_uncertainty.md` (P004-Q6), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `../one-sided-distribution-4B/AUDIT.md`, `../one-sided-distribution-4/INTEGRATION.md` and `paper/one-sided-uncertainty-square-root/STATUS.md`. N130 stays **partial**, literature status STILL OPEN; no count changed.
+
+---
+
+## 8. Third text: only critical distances matter (`constructor_3.md`)
+
+### 8.1 What is claimed
+A *critical pair* of E at the scale r, for the level M, is a pair x, y in E with |x| = r and delta M <= |x| |x-y| <= M^3 (delta a small absolute constant). *Hypothesis NL(M,R)*, R >= M^2: 1. f and f^ have norm at most e^{-M} on R_- outside of E, Sigma, ||f|| <= 1; 2., 3. neither E nor Sigma has a critical pair at a scale r >= R/2; 4. E, Sigma in (-X,0) with log_2(X/R) <= e^{M/50}. Put E_0 = E cap (-2R,0), Sigma_0 = Sigma cap (-2R,0).
+* **Theorem J** (removal). NL(M,R) implies that there is F close to f which has norms at most e^{-M/6} for E_0, Sigma_0. One loss for all scales. Clusters with any other gaps, infinitely many pieces and infinite measure are allowed.
+* **Theorem K.** If NL(M,R) holds for a sequence M -> infinity with R <= M^kappa and (1+|E_0|)(1+|Sigma_0|) <= M/log^5 M, then f = 0.
+* **Theorem L.** The same without a bound for R, if (1+|E_0|)(1+|Sigma_0|) <= c log^2 M.
+* **Corollary M.** Critical chains (measure <= K/i in the i-th dyadic interval, i <= M^K) must have critical pairs at scales r >= exp(M^{c(K)}).
+
+### 8.2 Verdicts
+| Statement | Hostile audit (10:37-10:47 AM) | Blind reconstruction (10:38-10:45 AM), level 1 | Rests on |
+|---|---|---|---|
+| Theorem J | VALID | PROVED, norms e^{-0.44M}, by another proof | nothing outside of the text |
+| Theorem K | VALID | PROVED | J and Theorem 1 of `one-sided-distribution-3`, in the range in which its blind proof is complete |
+| Theorem L | VALID | PROVED | J and Theorem C of `one-sided-distribution-4B` |
+| Corollary M | VALID | PROVED | L |
+
+Auditor and blind reader are the two readers of the first two texts. No hint was asked. To be fixed according to the audit: P1, P2 (interpretation); P3-P5 cosmetic. All are carried out in `constructor_3_v2.md` (`apply_fixes_3.py`, 7 replacements).
+
+### 8.3 Improvements, and who has checked them
+| Improvement | Proof | Readers | Where it is used |
+|---|---|---|---|
+| Condition 4 of NL is superfluous in J, K, L, and log_2 X <= M^K in Corollary M | A1 of the hostile audit (local masses, sums over blocks); a second, different proof is contained in J+ of the blind report | auditor and blind reader, each with an own proof; integrator read both | Theorem K on the sheet has no condition on the tails |
+| **Corollary M for every function**: if f is not 0, theta < 1, t < (1-theta)/2, M is large and (1+\|E\|)(1+\|Sigma\|) <= M^theta, then E or Sigma has a critical pair at a scale >= exp(M^t) | A2 of the hostile audit | auditor, integrator | Corollary M of the sheet. The auditor has t < 1-theta. This needs Theorem 1 of `one-sided-distribution-3` for about M^t dyadic intervals; its blind proof covers J^2(1+log J)^3 ab <= c_0 M, that is t < (1-theta)/2. So the sheet has this range, and it names the larger one as resting on the hostile audit |
+| **J+**: only delta M <= \|x\| \|x-y\| <= C_0 M is critical (a window of constant ratio), R >= C_0 M, no condition 4 | blind report, Sections 1-5, 9 | its author and the integrator (line by line, with the lemmas that are taken from `blind_reconstruction_1.md`; no gap). No hostile audit | a remark on the sheet, marked as such |
+| A3 of the audit (the same window) | sketch | not checked | not used |
+
+### 8.4 Third reading
+The integrator read the text, both reports and the improvements. No gap. The points that decide the validity: (i) hypothesis 2 is used only for pairs with one point in the scale that is considered; clusters may be arbitrary measurable sets; (ii) the smoothing at different scales has different widths, and the moments of order less than k are the same for all of them (text), or the kernels reproduce each other (blind report); (iii) the errors of the scales are added.
+
+### 8.5 What is still open
+1. Exceptional sets with critical pairs at arbitrarily large scales. By Corollary M a counterexample to question (c) has such sets for all large M. For them only c log^2 M is known. No example is known.
+2. For sets without critical pairs: products between M/log^5 M and c M. So (a) and (b) are open also for them; (c) is settled for them.
+3. Neither of Theorems I and K contains the other: long intervals of small total length are allowed only in I, clusters only in K.
+4. The constructor has two more texts on critical pairs at many scales (`constructor_4.md`, `constructor_5.md`); they are being checked and are not part of this record.
+
+### 8.6 Files of the third text
+| File | md5 | Content |
+|---|---|---|
+| `constructor_3.md` | d1f1f3e2239573e518b71c457d764ccc | third text, audited version |
+| `constructor_3_v2.md` | 13b0a3cabf581c01d791765efaf866a1 | third text with P1-P5; to be cited |
+| `apply_fixes_3.py` | befee0ff76457e58545cfd7721676799 | makes it from the audited version |
+| `blind_statements_3.md` | 9bb48ec6e532fc239700a5fec3205eaf | what the blind reader got |
+| `audit_hostile_3.md` | 5ed8170e3d9893da4ec807bb7f4836a8 | hostile audit, with A1-A3 |
+| `blind_reconstruction_3.md` | 11f306c82ae0efbe5043c954a445ec72 | blind reconstruction, with J+ |
+
+No programs were left by the two readers of the third text (the auditor made one numerical test of the moment identity; it is described in his report). In the reports the text is called `n130_C3_audit_version.md`; [BR1], [BR2] are `blind_reconstruction_1.md`, `blind_reconstruction_2.md`.
+Paper: one paper for the third text and its continuation is planned (decision of the coordinator); nothing is published yet.
