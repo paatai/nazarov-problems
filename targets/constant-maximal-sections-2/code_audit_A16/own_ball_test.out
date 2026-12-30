@@ -1,0 +1,6 @@
+coefficient of tau^1: right side of (2.2) -17.191401184890 , exact left side -17.191401184890 , quotient-1 = 6.7e-16
+coefficient of tau^3: right side of (2.2) -13.483451909718 , exact left side -13.483451909718 , quotient-1 = 4.4e-16
+coefficient of tau^2: right side of (2.2) -213.937436967523 , exact left side -213.937436967523 , quotient-1 = 2.2e-16
+coefficient of tau^4: right side of (2.2) -37.753665347210 , exact left side -37.753665347210 , quotient-1 = 0.0e+00
+first formula of (2.2), h=1_B: -12 sqrt2 int_B 1/D = -8.389703410491 , exact A_tt = -14 kappa_14 = -8.389703410491
+mean of f=F/(60 sqrt2) over the sphere 0.20947265625000 ; exact mean of |<x,q>|: 0.20947265625000

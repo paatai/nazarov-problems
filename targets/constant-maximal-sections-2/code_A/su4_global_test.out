@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+decomposition of Psi: True  Lap_t(pi)=0: True  Lap_E(m0/D)=-24/D: True
+H = -Lap_E(m2/D)/12: True
+I_tau - eta tau^2 <x,N>/D = c0+c1 tau+S tau^2+c4 tau^2 (tau+c3/2c4)^2 and 4 c0 S-c1^2 = T/(384 abc D(N) D_N D^4), exact at 8 points: True
+unit ball, (2.3): mean of Psi_2 52.8703, expected 52.8787 ; mean of 3 Psi_4 9.3320, expected 9.3315
+Lemma 60, random set: surface integral 7.98873918e-01 , minus volume integral 7.98874899e-01

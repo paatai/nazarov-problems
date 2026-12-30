@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+grid points: 320
+l0(f_0-f_{tau s}) = sqrt2 Psi_tau on the grid (hence identically): True
+sqrt2 l0(f_0^(u)(x)) = C (3a+4b+3c) on the grid with C = 48 : True
+f = P/(60 sqrt2 D) on the grid: True
+coefficient of t^2 = (2b^2+3(ab+bc+ca))/(2D) for u=(1,0,0,-1) on the grid: True
+order zero coefficient vanishes: True
+the same at 6 random rational points: True

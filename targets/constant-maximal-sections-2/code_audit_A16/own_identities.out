@@ -1,0 +1,10 @@
+(i) l on 1,S^2,Y^2,S^4,S^2Y^2,Y^4 : [1425/2, -51, -57, 3, -3, 15]
+(ii) l(f_0-f_{tau s}) = sqrt2 Psi_tau identically: True
+     24(L_0-L_{tau/2}) = Psi_tau: True
+(iii) sqrt2 f = P/(60 D): True ; coefficient of t^1 = 0 ; coefficient of t^2 = m0/(2D) for |u|=sqrt2: True
+(iv) 4<x,N> as in the text: True ; pi harmonic: True
+     Lap(abc m0)=-24abc: True ; Lap(abc m2) as in the text: True
+     Psi_tau = tau Psi1+tau^2(Phi2+m2/D)+tau^3 Psi3+tau^4 Psi4: True
+     pi*Psi1/(abc) polynomial: True;     pi*Phi2/(abc) polynomial: True;     pi*Psi3/(abc) polynomial: True;     pi*Psi4/(abc) polynomial: True;
+     H=-Lap_E(m2/D)/12: True
+     12 pi^2 H homogeneous polynomial of degree {9}

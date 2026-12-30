@@ -1,0 +1,3 @@
+random search (N not almost parallel to x): min (S-c1^2/4c0)/(<x,N>/D) = 17.0795, min S/(<x,N>/D) = 20.7987 at [0.4496 0.4932 0.0572 0.4867 0.5033 0.01  ]
+local minimization (40 digits) of (S-c1^2/4c0)/(<x,N>/D) : [np.float64(16.7908), np.float64(16.7909), np.float64(16.7909), np.float64(16.7909), np.float64(16.791), np.float64(16.791)] at [0.42831 0.50571 0.06598] [0.47957 0.52043 0.     ]
+local minimization (40 digits) of min_tau I_tau/(tau^2 <x,N>/D) : [np.float64(18.2255), np.float64(18.2256), np.float64(18.2256), np.float64(18.2257), np.float64(18.2268), np.float64(18.2281)] at [0.27843 0.57967 0.1419 ] [0.39638 0.60362 0.     ]

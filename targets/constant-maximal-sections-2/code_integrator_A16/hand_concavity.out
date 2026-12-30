@@ -1,0 +1,5 @@
+formula for g: ok
+Q as a sum of fourth powers: ok
+X - g = sum of nine terms c*l^4/(l1 l2 l3), c>0: ok
+J1 = 187*sqrt(2)/315 , J2 = -64/63 + 53*sqrt(2)/63 , J = 64/63 - 26*sqrt(2)/105 = 0.665686800428249
+ALL EXACT CHECKS PASSED

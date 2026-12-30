@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+alpha/a<=beta/b<=gamma/c T terms 3502 negative 100 pairs used 409 verified True largest used share 0.860
+alpha/a<=beta/b<=gamma/c Y4 terms 356 negative 1 pairs used 4 verified True largest used share 0.260
+beta/b<=alpha/a<=gamma/c T terms 3451 negative 176 pairs used 548 verified True largest used share 0.743
+beta/b<=alpha/a<=gamma/c Y4 terms 348 negative 1 pairs used 4 verified True largest used share 0.260
+alpha/a<=gamma/c<=beta/b T terms 3811 negative 201 pairs used 643 verified True largest used share 0.583
+alpha/a<=gamma/c<=beta/b Y4 terms 362 negative 0 pairs used 0 verified True largest used share 0.000
+ALL VERIFIED

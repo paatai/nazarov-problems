@@ -46,7 +46,7 @@ questions with sections or chords through one fixed interior point, in place of 
 chords through the point have the same length and all its projections have the same area; this answers a question of Gardner, printed as Question~13 in \cite{RYZ12}. A convex body in $\R^d$,
 $3\le d\le6$, is a ball if all its hyperplane sections through the point have the same volume and all its projections have the same volume; for $d\ge7$ this is proved under an
 additional condition. It follows that a counterexample to the question of this sheet in $\R^3$ has no interior point through which all chords have the same length. (2)~No body with a mirror hyperplane, in
-particular no body of revolution, is a counterexample. There is also no counterexample whose symmetry group has an orbit of codimension at most one in the unit sphere, in any dimension $d\ge3$; for bodies in $\R^5$ that are far from a ball this is new (30~December 2026), and it holds also for groups that act only on a subspace $E$ of dimension at least $3$, with an orbit of codimension at most one in the unit sphere of $E$. A counterexample with a rotational symmetry of order $N$ in a plane satisfies $c_2-c_1\le\pi^2c_2/(2N^2)$. (3)~Near the ball the problem reduces at second order to one quadratic equation, with rigidity for support functions of
+particular no body of revolution, is a counterexample. There is also no counterexample whose symmetry group has an orbit of codimension at most one in the unit sphere, in any dimension $d\ge3$; for bodies in $\R^5$ that are far from a ball this is new (30~December 2026), and it holds also for groups that act only on a subspace $E$ of dimension at least $3$, with an orbit of codimension at most one in the unit sphere of $E$. Also new on 30~December 2026: a counterexample is not invariant under a non-trivial compact connected group that acts polarly on a subspace and trivially on its orthogonal complement, except possibly if all irreducible factors of the group belong to an explicit list, see (xvi) in Part~B; the smallest space in this list has dimension~$9$. The new group here is $SU(4)$, which acts by conjugation on the $15$-dimensional space of the Hermitian $4\times4$ matrices with trace zero. For bodies in $\R^3$ this gives nothing new. A counterexample with a rotational symmetry of order $N$ in a plane satisfies $c_2-c_1\le\pi^2c_2/(2N^2)$. (3)~Near the ball the problem reduces at second order to one quadratic equation, with rigidity for support functions of
 bounded degree. New on 29~December 2026: in every dimension $d\ge3$ the support function of a counterexample cannot extend holomorphically to a certain fixed, large complex
 neighbourhood of the sphere and be close to $1$ there; it is enough that $M_K$ and $P_K$ are constant on a non-empty open set of directions. New on 30~December 2026: the same holds for every fixed complex neighbourhood of the sphere, however small, for bodies with a rotational symmetry of sufficiently high order. For bodies near the ball that are only smooth, or real-analytic with a smaller complex
 neighbourhood and with few symmetries, the question is open. For smooth bodies near the ball it would be sufficient to prove one inequality for odd spherical polynomials; on the other hand, the equation of second order has many Lipschitz solutions that are not linear, so its uniqueness needs regularity (both 30~December 2026). (4)~In every dimension $d\ge3$, in particular in $\R^3$, there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions
@@ -394,13 +394,76 @@ inequality follows from the partial sums of a solution. (d) Let $s=\sup|h_K-1|$ 
 \item[(xv)] \emph{Only one largest section in every direction} (30~December 2026). Let $d\ge3$, and let $K\subset\R^d$ be a convex body for which $P_K$ is constant. Then for every $u\in S^{d-1}$ there is exactly one number $s(u)$ such that the section $K\cap\{\langle x,u\rangle=s(u)\}$ has the volume $M_K(u)$, and $s$ is a continuous odd function. So bodies with two largest sections in each direction
 cannot give a counterexample. \emph{Proof.} If there are two such sections, then by the Brunn--Minkowski theorem and its case of equality they are translates of each other, and the part of $K$ between them is a cylinder. The outer normals on its lateral surface lie in a great subsphere. But $P_K$ is constant only if the sum of the surface area measures of $K$ and of $-K$ is a multiple
 of the spherical measure, so the surface area measure of $K$ vanishes on great subspheres, a contradiction. The continuity follows, because the volume of the sections is upper semicontinuous and $M_K$ is continuous. $\square$
+
+\item[(xvi)] \emph{Polar groups; bodies with $SU(4)$-symmetry} (30~December 2026). Let $E$ be the real vector space of the Hermitian complex $4\times4$ matrices with trace zero, with the norm $(\operatorname{tr}x^2)^{1/2}$; $\dim E=15$. The group $SU(4)$ acts on $E$ by conjugation. As in (ix) let $\R^d=E\oplus F$, where $F=\{0\}$ is allowed.
+\begin{theorem*}[$SU(4)$-symmetry]
+Let $K\subset\R^d=E\oplus F$ be a convex body that is invariant under $SU(4)$, acting trivially on $F$. Suppose that
+
+\textup{(a)} $P_K$ is constant on $S(E)$, and $M_K$ is constant on $\{u\in S(E):\operatorname{tr}u^3=0\}$, or that
+
+\textup{(b)} $P_K-M_K$ is constant in a neighbourhood of the orbit of $\operatorname{diag}(1,0,0,-1)/\sqrt2$ in $S(E)$.
+
+Then $K$ is invariant under all of $O(E)$. If in addition $P_K$ and $M_K$ are constant on $S^{d-1}$, then $K$ is a ball.
+\end{theorem*}
+\noindent No smoothness and no closeness to a ball is assumed. By a theorem of Dadok \cite{Dad85} every polar action of a compact connected group $G$ on a Euclidean space $E'$ has, up to an isometry of $E'$, the same orbits as the isotropy representation of a symmetric space. So $E'=E_0\oplus E_1\oplus\dots\oplus E_k$, where $G$ is trivial on $E_0$, and the orbits of $G$ are the orbits of a product $G_1\times\dots\times G_k$,
+where $G_i$ acts on $E_i$ as the isotropy group of an \emph{irreducible} symmetric space. We call $G_1,\dots,G_k$ the irreducible factors of $G$.
+\begin{theorem*}[polar groups]
+Let $d\ge3$, let $E'\subset\R^d$ be a linear subspace, and let $G\subset O(E')$ be a compact connected group, $G\ne\{1\}$, whose action on $E'$ is polar. Let $K\subset\R^d$ be a convex body that is invariant under $G$, acting trivially on the orthogonal complement of $E'$. If $P_K$ and $M_K$ are constant, then $K$ is a ball, except possibly if \emph{every} irreducible factor of $G$ is one of the following:
+\begin{itemize}
+\item[\textup{(1)}] $SO(n)$, $n\ge4$, on the real symmetric $n\times n$ matrices with trace zero; dimension $\frac{(n-1)(n+2)}2=9,14,20,\dots$;
+\item[\textup{(2)}] $SU(n)$, $n\ge5$, on the complex Hermitian $n\times n$ matrices with trace zero; dimension $n^2-1=24,35,\dots$;
+\item[\textup{(3)}] $Sp(n)$, $n\ge4$, on the quaternionic Hermitian $n\times n$ matrices with trace zero; dimension $(n-1)(2n+1)=27,44,\dots$;
+\item[\textup{(4)}] $SO(n)\times SO(n)$, $n\ge5$ odd, on the real $n\times n$ matrices; dimension $n^2=25,49,\dots$;
+\item[\textup{(5)}] $SO(2n)$, $n\ge5$ odd, on the real skew-symmetric $2n\times2n$ matrices; dimension $n(2n-1)=45,91,\dots$;
+\item[\textup{(6)}] the isotropy groups of the two types of irreducible symmetric spaces of rank six with restricted roots of type $E_6$; dimensions $42$ and $78$.
+\end{itemize}
+\end{theorem*}
+\noindent \emph{What is excluded now, in short.} In $\R^d$, $3\le d\le8$, no counterexample is invariant under a non-trivial compact connected group with a polar action. In every dimension $d\ge3$ it is sufficient that one irreducible factor is not in the list. For the other factors the following was known before: those with $-x\in G_ix$ for all $x\in E_i$, see (ix)(1), and the groups $SO(3)$, $SU(3)$, $Sp(3)$, $F_4$ of (ix)(2),~(3). The new factor is
+$SU(4)$; as far as we know it is the first group of rank three or more without the property $-x\in G_ix$ for which the question is answered.
+\emph{What is not excluded.} The groups with all factors in the list; the smallest one is $SO(4)$, or, with the same orbits, $SO(3)\times SO(3)$ acting on the real $3\times3$ matrices by $x\mapsto axb^{-1}$. Connected groups that are not polar, for example the circle $(z_1,z_2)\mapsto(e^{i\theta}z_1,e^{2i\theta}z_2)$ in $\C^2$. Finite groups, see (x). For $d\le4$, in particular in $\R^3$, the theorem gives nothing new: there the bodies
+have a mirror hyperplane, see~(i).
+
+\emph{Proof of} (a) \emph{in brief.} For $x\in E$ with the eigenvalues $x_1\ge\dots\ge x_4$ put $X=x_1+x_2$, $Y=x_1+x_3$, $Z=x_1+x_4$. So $X\ge Y\ge|Z|$ and $|x|^2=X^2+Y^2+Z^2$. For $u\in S(E)$ with $Z=0$, that is, $\operatorname{tr}u^3=0$, the matrix $-u$ is conjugate to $u$; hence the volume of $K\cap\{\langle\cdot,u\rangle=t\}$ is an even function of $t$, and $M_K(u)=\mathrm{vol}_{d-1}(K\cap u^\perp)$.
+In all other directions the position of the largest section is not known, and they are not used for $M_K$. Let
+\[
+\Upsilon(X,Y)=|X^2-Y^2|\,(|X|^3-|Y|^3)\min(X^2,Y^2),\qquad g(x)=\frac{\Upsilon(X,Y)+\Upsilon(Y,Z)+\Upsilon(Z,X)}{(X^2-Y^2)(X^2-Z^2)(Y^2-Z^2)} .
+\]
+The function $g$ is invariant, even and homogeneous of degree $1$. It has three properties. (1) In the sense of distributions it is a superposition of the functions $x\mapsto|\langle x,v\rangle|$ with $\operatorname{tr}v^3=0$; this follows from Harish-Chandra's formula \cite{HC57}, because the numerator is a sum of functions of two of the three variables. (2) It is concave on each Weyl chamber, but not on $E$:
+for $X>Y>Z\ge0$ the difference $X-g$ is a sum of functions $c\,\ell^4/(\ell_1\ell_2\ell_3)$ with $c>0$ and linear forms $\ell,\ell_i>0$, and such functions are convex. (3) $\int_{S(E)}g\,d\sigma>0$, where $\sigma$ is the surface measure; up to a positive factor the integral is $\frac{64}{63}-\frac{26\sqrt2}{105}$.
+Let first $F=\{0\}$, and let $\nu_x$ be the outer unit normal of $K$ at $x\in\partial K$. The point $x$ and the normal $\nu_x$ lie in the same chamber, so (2) gives $g(\nu_x)\le\langle\nu_x,\nabla g(x)\rangle$. Let $P_K=c_2$, and $M_K(u)=c_1$ for $\operatorname{tr}u^3=0$. By Cauchy's formula the integral of $g(\nu_x)$ over $\partial K$ is $\frac{c_2}{\kappa}\int_{S(E)}g\,d\sigma$, where $\kappa$ is the volume of the unit
+ball of $\R^{14}$. By (1) and the divergence theorem the integral of $\langle\nu_x,\nabla g(x)\rangle$ is $\frac{c_1}\kappa\int_{S(E)}g\,d\sigma$. So $c_2\le c_1$ by (3). As always $c_1\le c_2$, equality holds almost everywhere on $\partial K$; then $\nu_x$ is a multiple of $x$, and $K$ is a ball. For $F\ne\{0\}$ one integrates over the slices
+$\{x\in E:(x,y)\in K\}$, $y\in F$, and finds that they are balls with the centre $0$. $\square$
+
+\emph{Idea of the proof of} (b). This is the first proof of the theorem, and it is quite different. Let $q=\operatorname{diag}(1,0,0,-1)/\sqrt2$. There is a linear relation between the values and the derivatives of $P_K-A_K(\cdot,0)$ on $S(E)$ up to the order $4$ at $q$. Up to terms of the third order the position of the largest section orthogonal to $u$, $u$ near $q$, is a linear function of $u$, by symmetry with one unknown
+coefficient $\tau$. So the relation becomes an exact identity with only one unknown number. After an integration by parts the integrand is a polynomial of degree $4$ in $\tau$ that is at least $\tau^2$ times a positive function. This needs two inequalities between polynomials in six variables with integer coefficients, which were verified by a computer with exact arithmetic. So $\tau=0$, and then $x$ and $\nu_x$ are parallel. $\square$
+
+\emph{The theorem on polar groups.} $K$ is invariant under every factor $G_i$. If $-x\in G_ix$ for all $x\in E_i$, then (ix)(1) applies. Otherwise the restricted roots of the symmetric space are of type $A_r$, $r\ge2$, $D_r$, $r\ge5$ odd, or $E_6$. By the classification of the symmetric spaces (see the tables in \cite{Hel78}) type $A_2$ gives the four groups of (ix)(2),~(3), type $A_3$ with roots of multiplicity $2$ gives
+$SU(4)$, and all other cases are in the list. $\square$
+
+\item[(xvii)] \emph{The equation of second order on one circle of directions} (30~December 2026). Let $d\ge3$, let $P\subset\R^d$ be a plane with the orthonormal basis $v',v$, and write the points of $S^{d-1}$ as $x=r(\cos\beta\,v'+\sin\beta\,v)+w$ with $w\perp P$. Let $\varphi$ be a real $C^1$ function on $S^{d-1}$ that is odd and that changes its sign also under the reflection in the hyperplane $v^\perp$. (For $d=3$ this means that $\varphi$ is odd and invariant under the
+rotation by the angle $\pi$ about the axis $v$.) Then $\varphi=\sum_{k\ge1}g_k(r,w)\sin k\beta$. Let
+\[
+\Lambda(\varphi)=\limsup_{k\to\infty}\,k\,\bigl(\sup|g_k/r|\bigr)^{1/k};
+\]
+so $\Lambda(\varphi)=0$ if only finitely many $g_k$ are different from $0$. Let $j_{0,1}=2.404\dots$ be the first zero of the Bessel function $J_0$.
+\begin{theorem*}[one circle of directions]
+If $V_\varphi$ is constant on the unit circle of $P$ and $\Lambda(\varphi)<\frac e2j_{0,1}=3.268\dots$, then $\varphi$ is linear. The number $\frac e2j_{0,1}$ is best possible: there is a function $\varphi\in C^\infty(S^{d-1})$ of this kind, not linear, with $\Lambda(\varphi)=\frac e2j_{0,1}$, for which $V_\varphi$ is constant and positive on the unit circle of $P$.
+\end{theorem*}
+\noindent For $d=3$ and finitely many Fourier modes this is (xiii)(b). The second part says nothing about $V_\varphi$ in other directions; so it does not give a counterexample to Lemma~V.
+
+\emph{Proof of the first part.} Let $u_\beta=-\sin\beta\,v'+\cos\beta\,v$. Let $\mathcal H$ be the real Hilbert space of the functions with mean value $0$ in $L^2(D)$, $D=\{(r,w):r>0,\ r^2+|w|^2=1\}$, and let $\hat g_k\in\mathcal H$ be $g_k/r$ minus its mean value. Then $V_\varphi(u_\beta)=2\|Q(\beta)\|^2$ with $Q(\beta)=\sum_kk\,\hat g_k\cos k\beta$. Let $T_k$ be the Chebyshev polynomials and $E(x)=\sum_kk\,\hat g_kT_k(x)$, so that $E(\cos\beta)=Q(\beta)$. This
+is an entire function of exponential type $\sigma\le2\Lambda(\varphi)/e<j_{0,1}$ with values in the complexification of $\mathcal H$. The bilinear form $\langle E(x),E(x)\rangle$ is constant, $=c'$, on $[-1,1]$, hence everywhere. For real $x$ the vector $E(x)$ is real. So $\|E(x)\|^2=c'$ on the whole real line. Suppose that $c'>0$. By Bernstein's inequality $\|E'\|\le\sigma\sqrt{c'}$ on the real line, so the angle
+between $E(x)$ and $E(0)$ is at most $\sigma|x|$, and $\langle E(\cos\beta),E(0)\rangle\ge c'\cos(\sigma\cos\beta)$. The mean value over $\beta$ of the left side is $0$, because the sum for $E$ begins with $k=1$. The mean value of the right side is $c'J_0(\sigma)>0$, a contradiction. So $c'=0$, all quotients $g_k/r$ are constant, and $\varphi=r\,G(\beta)$. Such a function is differentiable at the points with $r=0$ only if it is linear. $\square$
+
+\emph{The example.} Let $\tau=j_{0,1}$, and let $h_1,h_2\ne0$ be smooth functions with compact support in $D$, with mean value $0$ and equal norms, $h_1$ odd and $h_2$ even in $w$. Then $\varphi=r\int_0^\beta\bigl[\cos(\tau\cos b)\,h_1+\sin(\tau\cos b)\,h_2\bigr]db$ is well defined because $J_0(\tau)=0$, and $V_\varphi(u_\beta)=2\|h_1\|^2$ for all $\beta$. $\square$
 \end{itemize}
 
 \noindent\emph{Credits for Part~B.} That $M_K\equiv P_K$ pointwise forces a ball is known in substance (the inclusion of the cross-section body in the
 projection body, due to Petty and Martini, reduces it to the case of equal constants). The mirror-symmetry argument is elementary and may be
 folklore; it is not stated in the sources. The other statements are new as far as we can tell (for (iv): searches of 22 December 2026).
 In (v) the geometry of the orbits is due to Cartan and M\"unzner, in (vi) the integral formula to Harish-Chandra and the law of the eigenvalues of a compression, for all symmetric cones, to Sawyer; the statements about convex bodies are new as far as we can tell (searches of 22 December 2026).
-(ix)--(xv) are new as far as we can tell (searches of 30 December 2026); in (ix) the general facts on polar actions are due to Dadok \cite{Dad85} and to Palais and Terng, and (x)(a) is a quantitative form of (i). The method of (xiii)(a) is due to Dacorogna and Marcellini \cite{DM97} for differential equations of first order, and to De~Lellis and Sz\'ekelyhidi \cite{DLS09} for the Euler equations.
+(ix)--(xvii) are new as far as we can tell (searches of 30 December 2026); in (ix) the general facts on polar actions are due to Dadok \cite{Dad85} and to Palais and Terng, and (x)(a) is a quantitative form of (i). The method of (xiii)(a) is due to Dacorogna and Marcellini \cite{DM97} for differential equations of first order, and to De~Lellis and Sz\'ekelyhidi \cite{DLS09} for the Euler equations.
+In (xvi) the description of the polar groups is due to Dadok \cite{Dad85}, the classification of the symmetric spaces to Cartan; the integral formula is that of Harish-Chandra \cite{HC57}. A dual form of the consequence that is used here is known in random matrix theory as the derivative principle \cite{CDKW14,MZB17,KZ23}. (xvii) uses Bernstein's theorems on entire functions of exponential type.
 (vii) and (viii) are new as far as we can tell (searches of 29 December 2026). The method of (vii), the study of a holomorphic function near a point of maximum modulus outside an exceptional set of radii, is that of Wiman and Valiron, see \cite{Hay74};
 the use of the maximum modulus in place of the power series is due to Macintyre \cite{Mac38}, and for functions in general plane domains to Bergweiler, Rippon and Stallard \cite{BRS08}.
 
@@ -409,13 +472,17 @@ above; it is shorter, it needs $P_K-M_K$ only near one orbit, and it was read ag
 
 \noindent\emph{How {\rm(ix)(3)} and {\rm(xiii)--(xv)} were checked.} One reader checked all proofs line by line and tried to refute the statements; the same reader prepared this text. Another reader, who knew only the statements, found complete proofs of all of them, for (ix)(3) and (xiii)(a) by the same method, and for (xiv)(c) with a new proof of the main estimate. The exact computation for $F_4$ was repeated with two other programs. (The second reader also found numerically that the last inequality for $F_4$ is false for families of slices that do not come from a convex body. So the convexity of $K$ in the directions of $F$, which enters by Borell's inequality, is really needed.)
 
+\noindent\emph{How {\rm(xvi)} and {\rm(xvii)} were checked.} One reader checked all proofs line by line, tried to refute the statements, verified the formulas and the two polynomial inequalities for (xvi)(b) with own programs, and tested the main identities exactly on bodies with faces and edges. Another reader, who knew only the statements, found complete proofs of all of them: of the theorem on $SU(4)$ for bodies whose $P_K$ and $M_K$ are constant on $S^{d-1}$, of the theorem on polar groups, and
+of (xvii) for $\Lambda(\varphi)=0$. The proof of (xvi)(a) described above, and the weak hypothesis on $M_K$ in it, are due to this second reader; a third reader, who prepared this text, read it line by line. Three points were seen by fewer readers than the rest: the sum of convex functions in (xvi)(a) is due to the third reader (the second reader had proved the concavity of $g$ with exact computer algebra); the local hypothesis (xvi)(b) and the constant
+$\frac e2j_{0,1}$ in (xvii) were found by the first reader and checked by the third one.
+
 \subsection*{What remains open}
-\noindent\emph{Still open:} the question itself. It is settled for bodies with a mirror hyperplane, see (i), and for bodies with the symmetries described in (v) and (ix). Near the ball it is settled also for real-analytic bodies whose support functions are close to $1$ on the large complex neighbourhood $Q_{\rho_d}$ of the sphere, see (vii), and, for every $\rho>0$, for bodies whose support functions are close to $1$ on $Q_\rho$ and that have a rotational symmetry of order at least $N_0(\rho,d)$, see (x). It is open for bodies that are only smooth, and for real-analytic bodies
-with few symmetries whose support functions extend only to a small complex neighbourhood. By (xi) no linear inequality $c_2-\min M_K\le C\,\|M_K-\min M_K\|_{C^\alpha}$, $\alpha<\frac{d-2}2$, can prove uniqueness near the ball. The smallest missing step is the equation of second order. For smooth bodies near the ball the inequality in (xiv)(d) for odd spherical polynomials would be sufficient.
+\noindent\emph{Still open:} the question itself. It is settled for bodies with a mirror hyperplane, see (i), and for bodies with the symmetries described in (v), (ix) and (xvi). Near the ball it is settled also for real-analytic bodies whose support functions are close to $1$ on the large complex neighbourhood $Q_{\rho_d}$ of the sphere, see (vii), and, for every $\rho>0$, for bodies whose support functions are close to $1$ on $Q_\rho$ and that have a rotational symmetry of order at least $N_0(\rho,d)$, see (x). It is open for bodies that are only smooth, and for real-analytic bodies
+with few symmetries whose support functions extend only to a small complex neighbourhood. By (xi) no linear inequality $c_2-\min M_K\le C\,\|M_K-\min M_K\|_{C^\alpha}$, $\alpha<\frac{d-2}2$, can prove uniqueness near the ball. For bodies with a connected symmetry group the first open cases are the polar group $SO(3)\times SO(3)$ on the real $3\times3$ matrices, see (xvi), and groups that are not polar. Near the ball the smallest missing step is the equation of second order. For smooth bodies near the ball the inequality in (xiv)(d) for odd spherical polynomials would be sufficient.
 
 \smallskip\noindent\emph{Lemma V.} If $\varphi$ is an odd function on $S^{d-1}$, $d\ge3$, and $V_\varphi$ is constant, then $\varphi$ is linear. The state of this statement on 30~December 2026:
 \begin{itemize}
-\item \emph{Proved} for all functions that are holomorphic on $Q_{\rho_d}$, by (vii)(a), without any bound; this contains all spherical polynomials and all restrictions of entire functions on $\C^d$. It is also proved for zonal functions, because then $V_\varphi$ vanishes at the pole, for the invariant functions in (v), and, for every $\rho>0$, for the functions that are holomorphic on $Q_\rho$ and invariant under a rotation of order at least $N_0(\rho,d)$ in a plane, see (x). For $d=3$ it is proved for the $C^1$ functions in (xiii)(b).
+\item \emph{Proved} for all functions that are holomorphic on $Q_{\rho_d}$, by (vii)(a), without any bound; this contains all spherical polynomials and all restrictions of entire functions on $\C^d$. It is also proved for zonal functions, because then $V_\varphi$ vanishes at the pole, for the invariant functions in (v), and, for every $\rho>0$, for the functions that are holomorphic on $Q_\rho$ and invariant under a rotation of order at least $N_0(\rho,d)$ in a plane, see (x). For $d=3$ it is proved for the $C^1$ functions in (xiii)(b), and for every $d\ge3$ for those in (xvii).
 \item \emph{False} for Lipschitz functions, for every $d\ge3$, by (xiii)(a). We do not know whether there are nonlinear solutions of class $C^1$ or $C^{1,1}$.
 \item \emph{Open} for real-analytic functions that are holomorphic only on $Q_\rho$ with $\rho<\rho_d$. If it is true for all functions that are holomorphic on $Q_\rho$, then by (vii)(c) there is no counterexample for which $h_K-1$ is holomorphic and small on this $Q_\rho$. By (xiv)(c) Lemma~V is true for all real-analytic functions if and only if $\kappa_L=e^{-o(L)}$.
 \item \emph{Open} for $\varphi\in C^\infty(S^{d-1})$, already for $d=3$ (no solution up to degree 19 was found numerically). By (xii) a solution cannot be approximated well by polynomials of any degree. Here waves of high frequency are an additional difficulty, see (viii), and we do not know whether Lemma~V for smooth functions would settle the question for smooth
@@ -430,7 +497,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 {\raggedright
-Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B, (i)--(iii)), \texttt{targets/maximal-sections-projections/AUDIT.md} (Part~B, (iv); the complete proofs are in the same folder), \texttt{targets/maximal-sections-cartan/AUDIT.md} (Part~B, (v), (vi); the complete proofs are in the same folder), \texttt{targets/constant-maximal-sections-2/AUDIT.md} (Part~B, (vii)--(xv); the complete proofs are in the same folder).\\
+Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B, (i)--(iii)), \texttt{targets/maximal-sections-projections/AUDIT.md} (Part~B, (iv); the complete proofs are in the same folder), \texttt{targets/maximal-sections-cartan/AUDIT.md} (Part~B, (v), (vi); the complete proofs are in the same folder), \texttt{targets/constant-maximal-sections-2/AUDIT.md} (Part~B, (vii)--(xvii); the complete proofs are in the same folder).\\
 Paper on Part~A: Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant sections or chords through a point}
 (\texttt{paper/ball-chords-brightness/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains (A1)--(A4) with complete proofs and two additions, each checked by two readers but not by the
 full procedure behind (A1)--(A4): (A2) without the additional condition for $7\le d\le20$, where the last step is a short computation in interval arithmetic, and (A3) for $k=\frac{d-1}2$.\\
@@ -444,7 +511,9 @@ Paper on Part~B, (ix), cases (1) and (2): Curated by Paata Ivanisvili, \emph{Con
 (\texttt{paper/constant-maximal-sections-symmetry/main.pdf}, 19~pp.; paper final, passed two independent paper audits).\\
 Paper on Part~B, (x)--(xii): Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: rotations of high order and almost counterexamples}
 (\texttt{paper/constant-maximal-sections-rotations/main.pdf}, 11~pp.; paper final, passed two independent paper audits).\\
-(ix)(3) and (xiii)--(xv) are not yet in a paper.\par}
+Paper on Part~B, (xvi): Curated by Paata Ivanisvili, \emph{Convex bodies with $SU(4)$-symmetry, constant maximal sections and constant projections}
+(\texttt{paper/constant-maximal-sections-su4/main.pdf}, 10~pp.; draft, two paper audits pending). It contains a complete proof of (a), and a proof of the theorem on polar groups in which the groups $SO(3)$, $SU(3)$, $Sp(3)$, $F_4$ and those with $-x\in Gx$ are quoted.\\
+(ix)(3), (xiii)--(xv), (xvi)(b) and (xvii) are not yet in a paper.\par}
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
@@ -460,6 +529,7 @@ Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 10.1112/plms/pdn007; arXiv:0704.2712.
 \bibitem[Car39]{Car39} \'E.~Cartan, \emph{Sur des familles remarquables d'hypersurfaces isoparam\'etriques dans les espaces sph\'eriques}, Math.~Z. \textbf{45} (1939),
 335--367, DOI 10.1007/BF01580289.
+\bibitem[CDKW14]{CDKW14} M.~Christandl, B.~Doran, S.~Kousidis, M.~Walter, \emph{Eigenvalue distributions of reduced density matrices}, Comm. Math. Phys. \textbf{332} (2014), no.~1, 1--52, DOI 10.1007/s00220-014-2144-4; arXiv:1204.0741.
 \bibitem[Dad85]{Dad85} J.~Dadok, \emph{Polar coordinates induced by actions of compact Lie groups}, Trans. Amer. Math. Soc. \textbf{288} (1985), no.~1, 125--137, DOI
 10.1090/S0002-9947-1985-0773051-1.
 \bibitem[DLS09]{DLS09} C.~De~Lellis, L.~Sz\'ekelyhidi,~Jr., \emph{The Euler equations as a differential inclusion}, Ann. of Math. (2) \textbf{170} (2009), no.~3, 1417--1436, DOI 10.4007/annals.2009.170.1417.
@@ -481,11 +551,13 @@ Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[He26]{He26} Z.~He, \emph{What maximal section perimeters fail to determine}, unrefereed manuscript, version~1.0, 7~December 2026, DOI
 10.5281/zenodo.24913750 (the record has been removed from the repository; text at
 \url{https://worldresearchstate.com/research/papers/WRS-P004127/v/1/}).
+\bibitem[Hel78]{Hel78} S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces}, Pure Appl. Math. \textbf{80}, Academic Press, New York, 1978; Chapter~X, Table~VI.
 \bibitem[HR26]{HR26} J.~Haddad, D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, preprint, 2026, arXiv:2605.00299.
 \bibitem[How06]{How06} R.~Howard, \emph{Convex bodies of constant width and constant brightness}, Adv. Math. \textbf{204} (2006), 241--261, DOI
 10.1016/j.aim.2005.05.015.
 \bibitem[Kle69]{Kle69} V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly
 \textbf{76} (1969), 539--542.
+\bibitem[KZ23]{KZ23} M.~Kieburg, J.~Zhang, \emph{Derivative principles for invariant ensembles}, Adv. Math. \textbf{413} (2023), 108833, DOI 10.1016/j.aim.2022.108833; arXiv:2007.15259.
 \bibitem[Mac38]{Mac38} A.~J.~Macintyre, \emph{Wiman's method and the `flat regions' of integral functions}, Quart. J. Math. Oxford Ser. \textbf{9} (1938), 81--88, DOI 10.1093/qmath/os-9.1.81.
 \bibitem[MM96]{MM96} E.~Makai,~Jr., H.~Martini, \emph{On bodies associated with a given convex body}, Canad. Math. Bull. \textbf{39}
 (1996), 448--459, DOI 10.4153/CMB-1996-053-7.
@@ -493,6 +565,7 @@ Cambridge Univ. Press, Cambridge, 2006.
 \textbf{47} (2000), 19--30, DOI 10.1112/S0025579300015680.
 \bibitem[M\"un80]{Mun80} H.~F.~M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren}, Math. Ann. \textbf{251} (1980), 57--71, DOI 10.1007/BF01420281; II, Math. Ann.
 \textbf{256} (1981), 215--232, DOI 10.1007/BF01450799.
+\bibitem[MZB17]{MZB17} J.~Mej\'ia, C.~Zapata, A.~Botero, \emph{The difference between two random mixed quantum states: exact and asymptotic spectral analysis}, J. Phys.~A \textbf{50} (2017), no.~2, 025301, DOI 10.1088/1751-8121/50/2/025301; arXiv:1511.07278.
 \bibitem[NRZ13]{NRZ13} F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes
 of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221, DOI 10.1112/S0025579312001027;
 arXiv:1112.3976.

@@ -1,0 +1,5 @@
+W = -105*s**2*tau*(143*s**2*tau**3 - 1040*s**2*tau**2 + 3744*s**2*tau - 6400*s**2 + 832*tau*y**2 - 208*tau - 3584*y**2 + 384)/32768
+left  l0(A(u,0)-A(u,tau s))/Vol = -45045*sqrt(2)*tau**4/8192 + 20475*sqrt(2)*tau**3/512 - 85995*sqrt(2)*tau**2/512 + 13545*sqrt(2)*tau/64
+right (1/sqrt2) int_L Lap Psi_tau/Vol = -45045*sqrt(2)*tau**4/8192 + 20475*sqrt(2)*tau**3/512 - 85995*sqrt(2)*tau**2/512 + 13545*sqrt(2)*tau/64
+equal: True
+d_t^2 A(q,0)/Vol = -1365*sqrt(2)/512  ; -12 sqrt2 mean(1/D) = -1365*sqrt(2)/512

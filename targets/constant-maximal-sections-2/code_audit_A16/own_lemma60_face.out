@@ -1,0 +1,8 @@
+L1 {x1-x4<=1} : (95/16)A - int Lap Psi = int I_tau exactly: True ; int I_tau = [95/177408, 0, 13/2100, 0, 11/8400]
+     int(I_tau - tau^2<x,N>/D): real roots tau!=0: [] ; value at 0: 0.00053548882 ; positive at +-1: True True
+L2 {x1<=1} : (95/16)A - int Lap Psi = int I_tau exactly: True ; int I_tau = [4980736/21021, -45088768/225225, 131072/825, -131072/3465, 8192/1575]
+     int(I_tau - tau^2<x,N>/D): real roots tau!=0: [] ; value at 0: 236.94096 ; positive at +-1: True True
+L3 {x1+x2-x3-x4<=1} : (95/16)A - int Lap Psi = int I_tau exactly: True ; int I_tau = [1501/40360320, 0, 1/5775, 0, 1/6300]
+     int(I_tau - tau^2<x,N>/D): real roots tau!=0: [] ; value at 0: 3.7189993e-5 ; positive at +-1: True True
+L4 {x1-x4<=1, x1<=1/2} : (95/16)A - int Lap Psi = int I_tau exactly: True ; int I_tau = [4579/8072064, -4843/4804800, 863/201600, -3/3520, 47/50400]
+     int(I_tau - tau^2<x,N>/D): real roots tau!=0: [] ; value at 0: 0.00056726508 ; positive at +-1: True True

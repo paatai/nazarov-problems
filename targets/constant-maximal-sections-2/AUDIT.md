@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `constant-maximal-sections-2` (problem N110; Part I: 29 December 2026, Parts II and III: 30 December 2026, PT)
+# AUDIT — target `constant-maximal-sections-2` (problem N110; Part I: 29 December 2026, Parts II, III and IV: 30 December 2026, PT)
 
-Part I is about the texts A and A2 (real-analytic bodies near the ball), Part II about A3, A4, A5, A6, Part III about A7 to A11. Parts I and II are unchanged except for this line. (Since Part III the exception Sp(3), F₄ with F ≠ 0 in Part II is settled.)
+Part I is about the texts A and A2 (real-analytic bodies near the ball), Part II about A3, A4, A5, A6, Part III about A7 to A11, Part IV about A12, A13, A16 and the parts of A14 and A15 that A16 uses. Parts I to III are unchanged except for this line. (Since Part III the exception Sp(3), F₄ with F ≠ 0 in Part II is settled.)
 
 **Subject.** Bonnesen's question (Problem 1 of the survey of Alfonseca, Nazarov, Ryabogin and Yaskin, 2023; Nazarov, Ryabogin and Zvavitch 2013): is a convex body in ℝ^d, d ≥ 3, with constant maximal sections M_K and constant projections P_K a ball? Known near the ball before this target, for d = 3: the second-order equation V_φ = const, and rigidity for support functions of bounded degree (target `bonnesen-constant-sections`).
 
@@ -223,3 +223,97 @@ New as far as we can tell (30 December 2026). Credits: differential inclusions w
 ## Status of N110
 
 `partial`, unchanged. Open: general bodies, also smooth bodies near the ball. For these the smallest missing step is the inequality κ_L ≥ c₀L^{-C₀}.
+
+---
+
+# Part IV: texts A12, A13, A16, and parts of A14, A15 (30 December 2026, PT)
+
+**Verdict (30 December 2026): VERIFIED for the statements in the first table (hostile audit and blind reconstruction passed); the question of the source stays OPEN.** The second table lists what has *not* been audited.
+
+## Statements
+
+E = space of the Hermitian 4×4 matrices with trace 0 (dimension 15), SU(4) acts on it by conjugation; ℝ^d = E ⊕ F orthogonal, F = {0} allowed, SU(4) acts trivially on F; S(E) = unit sphere of E.
+
+| Text | Statement | Hostile audit | Blind reconstruction (level 1) |
+|---|---|---|---|
+| A16, Theorem 58 | K ⊂ ℝ^d convex, SU(4)-invariant, P_K and M_K constant on S^{d−1} ⇒ K is a ball; no smoothness, no closeness to a ball | VALID; computer-assisted (two polynomial inequalities, checked by an own exact program); issue 1 is one missing sentence | PROVED, by a different and much shorter method; stronger: P_K constant on S(E) and M_K constant on {u ∈ S(E): −u ∈ SU(4)·u} = {tr u³ = 0} ⇒ K is O(E)-invariant. Exact computer algebra only for the signs of 170 integer coefficients |
+| A13, Corollary 50 | K invariant under a non-trivial compact connected group that acts polarly on a subspace E and trivially on E^⊥, P_K and M_K constant ⇒ ball, except possibly if all irreducible factors have Weyl groups of type A_r (r ≥ 3), D_{2j+1} (j ≥ 2) or E₆ | VALID; the sentence "In particular …" after it: VALID WITH FIX (issue 2) | PROVED, given Theorems 19, 20, 21 (A5), 39 (A9) and the theorems of Dadok and Cartan |
+| A16, Corollary 62 | the same, and the type A₃ with multiplicity 2, that is SU(4), is no exception any more; in ℝ^d, 3 ≤ d ≤ 8, no counterexample is invariant under a non-trivial connected polar group | VALID | PROVED, given Theorem 58 and Corollary 50 |
+| A12, Theorem 49 (a), (b) | φ ∈ C¹(S^{d−1}) odd, and odd under the reflection in v^⊥; V_φ constant on the unit circle of one plane P ∋ v; k(sup abs(g_k/r))^{1/k} → 0 for the Fourier coefficients g_k ⇒ φ linear; boundedness is not sufficient | VALID | PROVED, (a) with another entire function, (b) with the same example |
+| A14: Proposition 51, Lemma 53 (a), formulas (1.1), (2.1), (2.2) for P_K − A_K, (2.3) | tools for A16 | VALID, as used by A16 | not needed |
+| A15: formula (2.1) and "The relation" | tools for the audited version of A16 | VALID, as used there, with issue 1 | not needed |
+
+**NOT audited, and not on the sheet:**
+
+| Text | Statement | Comment |
+|---|---|---|
+| A14, Lemma 54 and the interval program `code_A/su4_cert.py` | a convexity inequality and two integrals | not used by A16 |
+| A14, Theorem 52 (a) | odd SU(4)-invariant Lipschitz functions on S¹⁴ with V_φ constant almost everywhere vanish | not checked by a second reader |
+| A14, Theorem 52 (b); A15, Theorem 55, Corollary 57 | local uniqueness of the ball for these groups | contained in Theorem 58 and Corollary 62; their own proofs were not checked |
+| A15, Lemma 56 | a bound for one slice | not used by A16 |
+
+**Checked by one more reader only (the integrator):**
+
+1. *Second version of A16.* The audited file is `constructor_A16_v1_audited.md`. In `constructor_A16.md` Step 4 of Lemma 59 has a new direct proof (the functional ℓ₀ of u ↦ ∫abs⟨x,gu⟩dg is 24√2(3a+4b+3c), linear on the chamber); further differences: two path names, the degree n − 2 in Remark 3, the list of points to attack. All claims are the same. The new Step 4 was derived again: correct. Issue 1 concerns a passage that this version does not use any more.
+2. *(S1), (S2)* in Step 7 of the hostile report: Theorem 58 under the local hypothesis that P_K − M_K is constant near the orbit of diag(1,0,0,−1)/√2 in S(E), with the conclusion that K is O(E)-invariant; Theorem 49 for limsup k(sup abs(g_k/r))^{1/k} < (e/2)j_{0,1} = 3.268…, where this constant is best possible. Both proofs were derived again: correct. They are on the sheet with this remark.
+3. *A proof by hand of the only computer-assisted step of the blind reconstruction* (concavity of g on the chamber): X − g is a sum of nine functions c·ℓ⁴/(ℓ₁ℓ₂ℓ₃), c > 0, with positive linear forms. Found by the integrator; exact check: `code_integrator_A16/hand_concavity.py`. **Seen by one author only.** It is in the paper `constant-maximal-sections-su4`, Proposition 3.4; the paper auditors should begin there.
+
+**Not proved, and not claimed:** anything new for d = 3; bodies without symmetries; the polar groups with only factors in the list of Corollary 62, the first one being SO(3)×SO(3) on the real 3×3 matrices (dimension 9); groups that are not polar.
+
+## Files
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_A12.md` | da2e5d716b0a9f5e40ff2f68d0dccaba | one circle of directions, sharp growth condition (as audited) |
+| `constructor_A13.md` | 832b736c541c3004ac3aeb916c6a9781 | polar groups with one good factor (as audited; for the sentence after Corollary 50 see issue 2) |
+| `constructor_A14.md` | 6c0aea653fafcccf83c690c511c05bf0 | local relation for adjoint representations; SU(4) near the ball (as audited; parts not audited, see above) |
+| `constructor_A15.md` | 44cc7a93d985e3d95581b637f0b08d6c | SU(4) on a subspace, near the ball (as audited; parts not audited, see above) |
+| `constructor_A16.md` | c9bf7d910866e149cef6d4d7a4150558 | SU(4), global theorem, second version |
+| `constructor_A16_v1_audited.md` | f70abe1e5d8e0b578bc2fd0c6b1b4651 | the audited version of A16 |
+| `blind_statements_A12.md` | 27a5656cd3710ce20eacd3f6215eb885 | statements for the blind reader |
+| `blind_statements_A13.md` | c283e81a130d03d99aca166b7f60616e | statements for the blind reader |
+| `blind_statements_A14.md` | 2332dc4157be5df469b1a8647eb71bd5 | statements (not used for a blind reconstruction) |
+| `blind_statements_A15.md` | 8aaa8496672015c0dfacfe8e9440f206 | statements (not used for a blind reconstruction) |
+| `blind_statements_A16.md` | 419cb86c795811c1ea5318a2a38f19c2 | statements for the blind reader |
+| `audit_hostile_A16.md` | 349e8d4b06440d580d2fbbd607caa074 | hostile audit of A12, A13, A16 and of parts of A14, A15; programs `code_audit_A16/` (in the report: `n110_A16_code/`) |
+| `blind_reconstruction_A16.md` | fa0b75d8d3bf54003bf189f7a95b756e | blind reconstruction of A12, A13, A16; programs `code_blind_A16/` (in the report: `n110_A16_blind_code/`) |
+| `log_A.md` | 625f4292ec399ddbcaf6e61b49e8e1e9 | log of the constructor, continued |
+| `code_A/su4_relation.py` | a98c708aef57719e0f53f670fcf071f8 | exact coefficients of the relation (used by A16) |
+| `code_A/su4_global_check.py` | 02f0d2ce45e04facffcf843576b1e7cf | one identity between rational functions |
+| `code_A/su4_global_cert.py` | 6a52e50db9069480b04bc8b2cc7c834f | certificate for the two polynomial inequalities; data `su4_global_cert.json` |
+| `code_A/su4_cert.py` | 2e2386f2150f1c4477838b759b5d87e6 | interval program of A14, **not audited** |
+| `code_blind_A16/concave_certificate.py` | 3dfcc6aa70906b28a549570fc6c8e07d | exact proof of the concavity of g; printed polynomials `certificate_polynomials.txt` |
+| `code_integrator_A16/hand_concavity.py` | eaf63f00a023d461fdc0813f7be953fc | exact check of the decomposition of X − g |
+
+Exploratory programs of the constructor and of the blind reader (searches, plots, numerical tests that no text quotes as a proof) were left in the working folder. In `code_A/su4_global_test.py` and `code_blind_A16/sanity_check.py` only spaces around the sign for the matrix product were added.
+
+## Times (PT, 30 December 2026)
+
+Texts: A12 2:27, A13 2:37, A14 3:20, A15 7:05, A16 8:30 (second version later). Hostile audit: 8:33 to 9:19. Blind reconstruction: 8:33 to 9:20, at the same time and without contact. Integration: from 9:40.
+
+## Issues of the hostile audit, and where they were carried out
+
+| Issue | Content | Where |
+|---|---|---|
+| 1 | "0 in the interior of K" is used silently if F ≠ {0} (A15, "The relation"; A16, Step 4 of Lemma 59) | not used any more in the second version of A16, where Step 4 has a direct proof for every F. In A15 the sentence of the report is to be read at the beginning: *The centroid of K is fixed by G, so it lies in F; P_K, M_K and, for u ∈ S(E), A_K(u,t) do not change if K is translated by a vector of F; so we may assume that the centroid is 0.* In the paper only the slices K_y are used, and 0 is an interior point of each of them (Sections 2.2, 2.3) |
+| 2 | A13, sentence "In particular: a counterexample is not invariant under a group that acts on some subspace of dimension ≥ 2 transitively on the unit sphere" | **to be read as:** *… is not invariant under a compact group that acts on some subspace E′ of dimension ≥ 2 transitively on the unit sphere and trivially on the orthogonal complement of E′.* In this form it is true, but not new: the body has a mirror hyperplane then (sheet, (i)). So the sentence is not on the sheet. (A circle that also turns the complement is not excluded: (z₁,z₂) ↦ (e^{iθ}z₁, e^{2iθ}z₂).) |
+| 3 | second identity of (2.2) of A16 has a proof by hand | report, Step 1; not needed in the paper |
+| 4 | names c₁, c₂ used twice in A16; "Lemma 60" for Lemma 61 in two programs | cosmetic; not changed |
+| 5 | credit: Proposition 51 is the dual form of the *derivative principle* of random matrix theory (Christandl, Doran, Kousidis and Walter 2014; Mejía, Zapata and Botero 2017; Kieburg and Zhang 2023) | sheet, credits; paper, after Lemma 2.5 |
+| 6 | (2.2) of A14 for w = D_φ is not used by A16 | see the table of what is not audited |
+
+The texts A12 to A16 were not changed.
+
+## The paper
+
+New short paper `paper/constant-maximal-sections-su4` (10 pages, DRAFT, paper audits pending): Theorem 58 in the strong form of the blind reconstruction, Corollaries 50 and 62. The proof is that of the blind reconstruction, because it is much shorter and gives more; the concavity is proved by hand (see above). The proof of A16 is a second, independent proof, and it gives the local form (S1). Theorem 49 is not in this paper; together with A7, A8, A10, A11 it belongs to a later paper on the equation V_φ = const.
+
+**Independence.** Hostile auditor, blind reader and integrator are three different readers. The hostile auditor used own programs, and ran those of the constructor again. The blind reader saw the statements only; by a line search he also saw a few fragments of A5 and A9 about 3×3 matrices (disclosed in the report), nothing about 4×4 matrices. All checks were made by automated readers.
+
+## Known and new
+
+New as far as we can tell (30 December 2026, short searches). Credits: Harish-Chandra 1957, Itzykson and Zuber 1980, Dadok 1985, Cartan's classification of the symmetric spaces (tables in Helgason's book), the derivative principle, S. Bernstein's theorem on entire functions of exponential type, Brunn–Minkowski, Cauchy's formula.
+
+## Status of N110
+
+`partial`, unchanged. Open: general bodies, in ℝ³ and in every other dimension, also smooth bodies near the ball. For these the smallest missing step is the inequality κ_L ≥ c₀L^{-C₀}.

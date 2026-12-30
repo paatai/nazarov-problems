@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Hess f >= 0.15 T/|x|^3 on the chamber:
+   level 0, h = 0.00500: boxes 20100, not verified 15723
+   level 1, h = 0.00250: boxes 62746, not verified 37885
+   level 2, h = 0.00125: boxes 151522, not verified 2413
+   level 3, h = 0.00063: boxes 9652, not verified 0
+verified
+n 2000: E|grad G1|^2 <= 2.8886   E|grad G_B|^2 <= 14943.8
+Theta <= |S^14|/(2 |S^13| 712.5 cf) * sqrt(product) = 0.6629
+
+real	0m31.629s
+user	0m12.198s
+sys	0m2.192s

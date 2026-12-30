@@ -1,0 +1,458 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Convex bodies with SU(4)-symmetry, constant maximal sections and constant projections},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Sd}{S^{d-1}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\ft}{\mathfrak{t}}
+\newcommand{\pa}{\partial}
+\newcommand{\Us}{\Upsilon^\sharp}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\inte}{int}
+\DeclareMathOperator{\cl}{cl}
+
+\begin{document}
+
+\title[Bodies with $SU(4)$-symmetry]{Convex bodies with $SU(4)$-symmetry,\\ constant maximal sections and constant projections}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 52A38, 53C35, 57S15}
+\keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, polar action, Weyl chamber}
+
+\begin{abstract}
+For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant and $d\ge3$. The question is open, and we do not answer it. We consider bodies that are invariant under the group $SU(4)$, which acts by conjugation on the $15$-dimensional space $E$ of the complex Hermitian $4\times4$ matrices with trace zero; $E$ is a subspace of $\R^d$, and the group acts trivially on its orthogonal complement. We prove that such a body is a ball if $P_K$ and $M_K$ are constant. No smoothness and no closeness to a ball is assumed. For most directions $u$ the vector $-u$ is not in the orbit of $u$, and then the position of the largest section is not known. The proof uses only directions for which it is known. It rests on one explicit function that is concave on the Weyl chambers, but not on $E$, and whose mean value is positive. Together with earlier results we obtain: a body with constant $P_K$ and $M_K$ that is not a ball is not invariant under a non-trivial compact connected group that acts polarly on a subspace and trivially on its orthogonal complement, except possibly if all irreducible factors of the group belong to an explicit list. The smallest dimension in this list is $9$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+A \emph{convex body} is a compact convex set $K\subset\R^d$ with nonempty interior. For a unit vector $u$ and $t\in\R$ let
+\[
+A_K(u,t)=\vol_{d-1}\big(K\cap\{v:\ip vu=t\}\big),\qquad M_K(u)=\max_{t\in\R}A_K(u,t),\qquad P_K(u)=\vol_{d-1}(K|u^\perp),
+\]
+where $K|u^\perp$ is the orthogonal projection of $K$ to $u^\perp$. A section of $K$ by a hyperplane orthogonal to $u$ projects isometrically into $K|u^\perp$, so $M_K\le P_K$. For a ball both functions are constant. Bonnesen asked for the converse; the question is Problem~1 in the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23}:
+\begin{quote}
+Does there exist a convex body $K\subset\R^3$ for which all maximal sections and all projections have the same area (possibly different for sections and projections) but which is not a ball?
+\end{quote}
+Nazarov, Ryabogin and Zvavitch note that ``in any dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$'' \cite[p.~2]{NRZ13}. If $c_1=c_2$, then $K$ is a ball \cite[remark after Question~10]{RYZ12}; for $d=3$ this is already in a paper of Bonnesen \cite[p.~271]{Bon26}. A convex body that is not a ball and for which $M_K$ and $P_K$ are constant will be called a \emph{counterexample}. \emph{We do not answer the question.} We show that a counterexample does not have certain symmetries.
+
+If $K$ is symmetric with respect to a hyperplane $u^\perp$, then $K|u^\perp=K\cap u^\perp$, and hence $P_K(u)=M_K(u)$ for this one direction $u$. So $c_1=c_2$, and $K$ is a ball. The bodies in this paper have in general neither a mirror hyperplane nor a centre of symmetry.
+
+\subsection{Results}\label{ss:results}
+Let $E$ be the real vector space of the complex Hermitian $4\times4$ matrices with trace zero, with the scalar product $\ip xy=\tr(xy)$; so $\dim E=15$. The group $G=SU(4)$ acts on $E$ by $g\cdot x=gxg^*$, and two elements of $E$ lie in the same orbit if and only if they have the same eigenvalues. Let $\R^d=E\oplus F$ be an orthogonal decomposition; $F=\{0\}$ is allowed. The group acts on $\R^d$ by $g(x,y)=(g\cdot x,y)$ for $x\in E$ and $y\in F$. Let $S(E)$ be the unit sphere of $E$. We call $u\in E$ \emph{symmetric} if $-u\in G\cdot u$, that is, if the eigenvalues of $u$ are $\alpha,\beta,-\beta,-\alpha$ with some $\alpha\ge\beta\ge0$. By the characteristic polynomial this is equivalent to $\tr u^3=0$; so the symmetric elements form a set of codimension one.
+
+\begin{theorem}\label{t:main}
+Let $K\subset\R^d=E\oplus F$ be an $SU(4)$-invariant convex body. Suppose that $P_K$ is constant on $S(E)$ and that $M_K$ is constant on the set of the symmetric $u\in S(E)$. Then $K$ is invariant under all orthogonal transformations of $E$.
+\end{theorem}
+
+\begin{corollary}\label{c:ball}
+Let $K\subset\R^d$ be an $SU(4)$-invariant convex body for which $P_K$ and $M_K$ are constant on $\Sd$. Then $K$ is a ball.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{t:main} $K$ is symmetric with respect to the hyperplane $u^\perp$ for every $u\in S(E)$. As we have seen in Section~\ref{ss:question}, this implies that $K$ is a ball.
+\end{proof}
+
+In Theorem~\ref{t:main} one cannot conclude that $K$ is a ball, because every $O(E)$-invariant body satisfies the hypotheses. Up to a factor in the scalar product, $E$ is also the space of the real skew-symmetric $6\times6$ matrices with the action of $SO(6)$ by conjugation; so the results can be read as statements on $SO(6)$-invariant bodies.
+
+The action of a compact connected group $G\subset O(E')$ on a Euclidean space $E'$ is called \emph{polar} if there is a linear subspace of $E'$ that meets every orbit and is orthogonal to the orbits at each of its points. By a theorem of Dadok \cite[Proposition~6]{Dad85} there is a symmetric space whose isotropy representation has, after an isometry of $E'$, the same orbits as $G$. Hence $E'$ is an orthogonal sum $E_0\oplus E_1\oplus\dots\oplus E_k$, and the orbits of $G$ are the orbits of a product $G_1\times\dots\times G_k$. Here $G_i$ acts on $E_i$ as the isotropy representation of an irreducible symmetric space and trivially on the other summands, and $E_0$ consists of fixed vectors. We call $G_1,\dots,G_k$ the \emph{irreducible factors} of $G$; they matter only up to isometries and up to their orbits.
+
+\begin{theorem}\label{t:polar}
+Let $d\ge3$, let $E'\subset\R^d$ be a linear subspace, and let $G\subset O(E')$ be a compact connected group, $G\ne\{1\}$, whose action on $E'$ is polar. Let $K\subset\R^d$ be a convex body that is invariant under $G$, acting trivially on the orthogonal complement of $E'$, and let $P_K$ and $M_K$ be constant on $\Sd$. Then $K$ is a ball, except possibly if every irreducible factor of $G$ is one of the following:
+\begin{enumerate}
+\item[(1)] $SO(n)$, $n\ge4$, on the real symmetric $n\times n$ matrices with trace zero;
+\item[(2)] $SU(n)$, $n\ge5$, on the complex Hermitian $n\times n$ matrices with trace zero;
+\item[(3)] $Sp(n)$, $n\ge4$, on the quaternionic Hermitian $n\times n$ matrices with trace zero;
+\item[(4)] $SO(n)\times SO(n)$, $n\ge5$ odd, on the real $n\times n$ matrices;
+\item[(5)] $SO(2n)$, $n\ge5$ odd, on the real skew-symmetric $2n\times2n$ matrices;
+\item[(6)] the isotropy representations, of dimension $42$ and $78$, of the irreducible symmetric spaces of rank six with restricted roots of type $E_6$.
+\end{enumerate}
+\end{theorem}
+
+The proof in Section~\ref{s:polar} combines Corollary~\ref{c:ball} with results of \cite{Sym}, and for the groups $Sp(3)$ and $F_4$ with a result of \cite{N110}, which is not proved here.
+
+The smallest space in the list has dimension $9$: $SO(4)$ on the real symmetric $4\times4$ matrices with trace zero. This action has the same orbits as $SO(3)\times SO(3)$ on the real $3\times3$ matrices. So Theorem~\ref{t:polar} has the following consequence.
+
+\begin{corollary}\label{c:small}
+Let $3\le d\le8$. No counterexample in $\R^d$ is invariant under a non-trivial compact connected group whose action on $\R^d$ is polar.
+\end{corollary}
+
+For $d\le4$ this is elementary, because then such a group has the same orbits as a group that contains all rotations of a plane, and $K$ has a mirror hyperplane. In particular we say nothing new about the case $d=3$ of the original question.
+
+\subsection{What was known}\label{ss:known}
+For bodies with symmetries the question was studied in \cite{Sym}. If $G$ is polar on $E'$ and $-x\in Gx$ for all $x\in E'$, then a $G$-invariant body for which $P_K-M_K$ is constant on $S(E')$ is $O(E')$-invariant \cite[Theorem~1.1]{Sym}. An irreducible factor has this property if and only if $-1$ belongs to its Weyl group $W$. The simplest groups without it are $SO(3)$, $SU(3)$, $Sp(3)$ and $F_4$ on the Hermitian $3\times3$ matrices with trace zero over the real and complex numbers, the quaternions and the octonions. Here $W$ is of type $A_2$. If $P_K$ and $M_K$ are constant, the invariant bodies are balls, for $SO(3)$ and $SU(3)$ by \cite[Theorem~1.2]{Sym} and for $Sp(3)$ and $F_4$ by \cite{N110}; for $SO(3)$ and $F_4$ these proofs are computer-assisted. All these groups have rank two, and the proofs use expansions at one special orbit. For groups of rank three or more with $-1\notin W$ we know of no earlier result. The group $SU(4)$, whose Weyl group has the type $A_3$, is the first case. As far as we know, Theorems~\ref{t:main} and~\ref{t:polar} are new; our searches were short.
+
+Each of the two conditions alone has solutions that are not balls. For constant $P_K$ this goes back to Blaschke, see \cite{Gar06}; for constant $M_K$ it was proved by Nazarov, Ryabogin and Zvavitch \cite{NRZ13,NRZ14}.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Let $F=\{0\}$. For symmetric $u$ the largest section orthogonal to $u$ passes through the origin, so $M_K(u)=A_K(u,0)$. For all other directions we do not know its position, and we do not use $M_K(u)$.
+
+Let $\lambda$ be a signed measure on the set of the symmetric directions, and let $g(x)=\int|\ip xv|\dd\lambda(v)$. Let $\nu_x$ be the outer unit normal at $x\in\pa K$. Cauchy's formula for $P_K$ and the divergence theorem for $A_K(\cdot,0)$ give
+\begin{equation}\label{e:idea}
+\int\big(P_K(v)-A_K(v,0)\big)\dd\lambda(v)=\frac12\int_{\pa K}\big(g(\nu_x)-\ip{\nu_x}{\nabla g(x)}\big)\dd\cH^{14}(x).
+\end{equation}
+If $P_K\equiv c_2$ and $M_K=c_1$ in the symmetric directions, the left side is $(c_2-c_1)\lambda(S(E))$. On the right side $x$ and $\nu_x$ lie in the same Weyl chamber, because $K$ is invariant. Suppose that $g$ is concave \emph{on every Weyl chamber}. Since $g$ is homogeneous of degree $1$, the integrand on the right side is $\le0$, and we get $(c_2-c_1)\lambda(S(E))\le0$. If moreover $\lambda(S(E))>0$, then $c_2\le c_1$, so $c_1=c_2$, and the theorem follows.
+
+A function $g$ that is concave on all of $E$ would be useless: it is even and homogeneous of degree $1$, so it is $\le0$, and $\lambda(S(E))\le0$. So $g$ must fail to be concave across the walls of the chambers. By the formula of Harish-Chandra the measures $\lambda$ on the symmetric directions belong to functions of a simple form. In suitable coordinates $(X,Y,Z)$ of the space of the diagonal matrices one can prescribe one function of the two variables $X,Y$. We found a choice for which $g$ is concave on the chambers and has a positive mean value. The concavity has a short proof: $X-g$ is a sum of functions $\ell^4/(\ell_1\ell_2\ell_3)$ with linear forms that are positive for $X>Y>Z>0$, and such functions are convex. In the proof we define $g$ directly by a formula and do not need $\lambda$. The proof of Theorem~\ref{t:main} does not use a computer.
+
+\subsection{Organization}
+Section~\ref{s:prelim} contains the coordinates and three integral formulas. In Section~\ref{s:g} we define $g$ and prove its properties. Section~\ref{s:sym} evaluates the hypothesis on $M_K$. Theorem~\ref{t:main} is proved in Section~\ref{s:proof} and Theorem~\ref{t:polar} in Section~\ref{s:polar}. Section~\ref{s:rem} contains remarks and open questions. The letter $\cH^j$ denotes the $j$-dimensional Hausdorff measure, $\sigma=\cH^{14}$ is the surface measure of $S(E)$, $B$ is the unit ball of $E$, and $\kappa_{14}$ is the volume of the unit ball of $\R^{14}$.
+
+\section{Coordinates and integral formulas}\label{s:prelim}
+
+\subsection{The diagonal matrices}\label{ss:coord}
+Let $\ft\subset E$ be the space of the real diagonal matrices with trace zero. We write $x\in\ft$ as $\diag(x_1,x_2,x_3,x_4)$ and use the coordinates $(X,Y,Z)\in\R^3$ with
+\begin{equation}\label{e:coord}
+x_1=\tfrac{X+Y+Z}2,\qquad x_2=\tfrac{X-Y-Z}2,\qquad x_3=\tfrac{-X+Y-Z}2,\qquad x_4=\tfrac{-X-Y+Z}2 .
+\end{equation}
+They are orthonormal, $\sum x_i^2=X^2+Y^2+Z^2$. The differences $x_1-x_2$, $x_1-x_3$, $x_1-x_4$, $x_2-x_3$, $x_2-x_4$, $x_3-x_4$ are $Y+Z$, $X+Z$, $X+Y$, $X-Y$, $X-Z$, $Y-Z$. So
+\begin{equation}\label{e:pi}
+\Pi(x):=\prod_{i<j}(x_i-x_j)=(X^2-Y^2)(X^2-Z^2)(Y^2-Z^2).
+\end{equation}
+The symmetric group $W$ acts on $\ft$ by the permutations of $x_1,\dots,x_4$. In the coordinates $(X,Y,Z)$ these are the permutations of $X,Y,Z$ combined with an even number of changes of sign. Let $\varepsilon(w)=\pm1$ be the determinant of $w\in W$ on $\ft$; so $\Pi(wx)=\varepsilon(w)\Pi(x)$. A polynomial $p$ on $\ft$ with $p(wx)=\varepsilon(w)p(x)$ is divisible by $\Pi$. Hence it is $0$ if its degree is less than $6$. In particular $\Delta\Pi=0$.
+
+Let $\cC=\{x\in\ft:x_1>x_2>x_3>x_4\}=\{X>Y>|Z|\}$. We call $\cC$ and its images under $W$ the \emph{chambers}. Every orbit of $G$ in $E$ meets $\cl\cC$ in exactly one point, and it meets $\ft$ in an orbit of $W$. An element of $E$ is called \emph{regular} if its eigenvalues are different; so $x\in\ft$ is regular if and only if $\Pi(x)\ne0$. The elements that are not regular form a null set in $E$ and in $S(E)$. For regular $x\in\ft$ the tangent space of $G\cdot x$ at $x$ is the orthogonal complement of $\ft$. If $u=(X,Y,0)$, then $-u=(-X,-Y,0)\in Wu$; so the elements of $\ft$ with $Z=0$ are symmetric.
+
+\subsection{Integration}\label{ss:integration}
+By Weyl's integration formula there is a constant $c_E>0$ such that for all $G$-invariant Borel functions $\varphi\ge0$ on $E$
+\begin{equation}\label{e:weyl}
+\int_E\varphi\dd x=c_E\int_\ft\varphi\,\Pi^2\dd x,\qquad\int_{S(E)}\varphi\dd\sigma=c_E\int_{S(\ft)}\varphi\,\Pi^2\dd\cH^2 .
+\end{equation}
+The second formula follows from the first one in polar coordinates, because $15=3+12$ and $\Pi^2$ is homogeneous of degree $12$.
+
+Let $L\subset E$ be a $G$-invariant convex body. The mean value of $g\cdot x$ over $g\in G$ is a fixed vector, so it is $0$. If $x_0+v\in L$ for all $|v|<r$, then $v$ is the mean value of the points $g\cdot(x_0+g^{-1}\cdot v)\in L$. So $0\in\inte L$. For $\cH^{14}$-almost every $x\in\pa L$ the outer unit normal $\nu_x$ exists, and $x$ is regular, because the radial projection of $\pa L$ to $S(E)$ is bi-Lipschitz. Let such a point $x$ be in $\ft$. The function $\ip\cdot{\nu_x}$ has on $G\cdot x\subset L$ a maximum at $x$. So $\nu_x$ is orthogonal to the tangent space of $G\cdot x$, that is, $\nu_x\in\ft$, and $\nu_x$ is the outer normal of $L\cap\ft$ at $x$.
+
+\begin{lemma}\label{l:boundary}
+For all $G$-invariant Borel functions $\Phi\ge0$ on $\pa L$ we have $\displaystyle\int_{\pa L}\Phi\dd\cH^{14}=c_E\int_{\pa L\cap\ft}\Phi\,\Pi^2\dd\cH^2$.
+\end{lemma}
+
+\begin{proof}
+Let $x=\rho(\theta)\theta$, $\theta\in S(E)$, be the points of $\pa L$. The radial function $\rho$ is a $G$-invariant Lipschitz function. The measure $\cH^{14}$ on $\pa L$ has the density $\rho^{14}/\ip{\nu_x}\theta$ with respect to $\sigma$, and $\cH^2$ on $\pa L\cap\ft$ has the density $\rho^2/\ip{\nu_x}\theta$ with respect to $\cH^2$ on $S(\ft)$. As $\Pi(x)^2=\rho^{12}\Pi(\theta)^2$, the claim follows from \eqref{e:weyl}.
+\end{proof}
+
+\begin{lemma}[Harish-Chandra]\label{l:hc}
+Let $\phi\in C(\R)$, let $\Phi\in C^6(\R)$ with $\Phi^{(6)}=\phi$, and let $x,u\in\ft$ be regular. Then
+\[
+\int_G\phi(\ip{g\cdot x}u)\dd g=\frac{12}{\Pi(x)\Pi(u)}\sum_{w\in W}\varepsilon(w)\,\Phi(\ip{wx}u).
+\]
+\end{lemma}
+
+\begin{proof}
+For $\phi(t)=e^{st}$ and $\Phi(t)=s^{-6}e^{st}$, $s\ne0$, this is the formula of Harish-Chandra \cite{HC57}; for the unitary group see also \cite{IZ80}. The factor is $1!\,2!\,3!=12$. If one adds to $\Phi$ a polynomial of degree at most $5$, the sum does not change, because $\sum_w\varepsilon(w)\ip{wx}u^k$ is for $k\le5$ a polynomial in $x$ as in Section~\ref{ss:coord} of degree less than $6$. So we may take $\Phi(t)=\int_0^t\frac{(t-s)^5}{5!}\phi(s)\dd s$. Then both sides depend linearly on $\phi$, and they are continuous with respect to uniform convergence of $\phi$ on bounded intervals. The linear combinations of the functions $e^{st}$, $s\ne0$, are dense for this convergence.
+\end{proof}
+
+In random matrix theory a dual form of this lemma is called the \emph{derivative principle}, see \cite{CDKW14,MZB17,KZ23}.
+
+\subsection{Slices}\label{ss:slices}
+Let $K\subset\R^d=E\oplus F$ be a $G$-invariant convex body. Let $\Omega$ be the interior of the projection of $K$ to $F$ (a point if $F=\{0\}$; then the integrals over $\Omega$ below are to be omitted), let $K_y=\{x\in E:(x,y)\in K\}$ for $y\in\Omega$, and let
+\[
+f(x)=\vol\{y\in F:(x,y)\in K\}\qquad(x\in E),
+\]
+with $f=1_K$ if $F=\{0\}$. For $y\in\Omega$ the slice $K_y$ is a $G$-invariant convex body in $E$, so $0\in\inte K_y$. The function $f$ is $G$-invariant, bounded, and has compact support. For $u\in S(E)$ Fubini's theorem gives
+\begin{equation}\label{e:fubini}
+P_K(u)=\int_\Omega P_{K_y}(u)\dd y,\qquad A_K(u,t)=\int_{\{x\in E:\,\ip xu=t\}}f\dd\cH^{14}.
+\end{equation}
+Indeed, the slice of $K|u^\perp$ over $y$ is the projection of $K_y$, and the slice of $K\cap\{\ip\cdot u=t\}$ over $y$ is $K_y\cap\{\ip\cdot u=t\}$.
+
+\begin{lemma}\label{l:projection}
+Suppose that $P_K(u)=c_2$ for all $u\in S(E)$. For every even Borel function $\varphi$ on $S(E)$ that is integrable with respect to $\sigma$
+\[
+\int_\Omega\int_{\pa K_y}\varphi(\nu_x)\dd\cH^{14}(x)\dd y=\frac{c_2}{\kappa_{14}}\int_{S(E)}\varphi\dd\sigma,
+\]
+and the left side converges absolutely. In particular, for almost every $y\in\Omega$ the normal $\nu_x$ is regular for almost every $x\in\pa K_y$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu(A)$ be the integral over $\Omega$ of the measure of $\{x\in\pa K_y:\nu_x\in A\}$. It is defined, because the surface area measure of $K_y$ depends weakly continuously on $y\in\Omega$ \cite[Section~4.2]{Sch14}, and it is finite, because the bodies $K_y$ lie in one ball. By Cauchy's formula \cite[Section~5.3]{Sch14} and \eqref{e:fubini}
+\[
+\frac12\int_{S(E)}|\ip\nu u|\dd\mu(\nu)=\int_\Omega P_{K_y}(u)\dd y=c_2\qquad(u\in S(E)).
+\]
+For $\sigma$ in place of $\mu$ the value is $\kappa_{14}$. The cosine transform is injective on even signed measures \cite[Section~3.5]{Sch14}. So the even part of $\mu$ is $\frac{c_2}{\kappa_{14}}\sigma$. Since $\mu\ge0$, it follows that $\mu\le\frac{2c_2}{\kappa_{14}}\sigma$. This gives all statements; the elements of $S(E)$ that are not regular form a null set for $\sigma$.
+\end{proof}
+
+\begin{lemma}\label{l:even}
+If $u\in S(E)$ is symmetric, then $M_K(u)=A_K(u,0)$. For every $u\in S(E)$ the function $A_K(u,\cdot)$ is continuous near $0$.
+\end{lemma}
+
+\begin{proof}
+By the Brunn--Minkowski theorem \cite[Theorem~7.1.1]{Sch14} $A_K(u,\cdot)^{1/(d-1)}$ is concave on the interval on which the sections are not empty. This interval contains $0$ in its interior, because $(0,y)$ is an interior point of $K$ for $y\in\Omega$. This gives the second statement. If $g\cdot u=-u$, then $g$ maps the section $\{\ip\cdot u=t\}$ of $K$ to the section $\{\ip\cdot u=-t\}$. So $A_K(u,\cdot)$ is even, and its maximum is at $0$.
+\end{proof}
+
+\section{A function that is concave on the chambers}\label{s:g}
+
+\subsection{Definition}
+For $(X,Y)\in\R^2$ let
+\begin{equation}\label{e:ups}
+\Upsilon(X,Y)=|X^2-Y^2|\,\big(|X|^3-|Y|^3\big)\min(X^2,Y^2).
+\end{equation}
+Let $\Us(X,Y,Z)=\Upsilon(X,Y)+\Upsilon(Y,Z)+\Upsilon(Z,X)$, and let $g=\Us/\Pi$ on the set of the regular $x\in\ft$.
+
+\begin{lemma}\label{l:gprop}
+\begin{enumerate}
+\item[(a)] $\Us(wx)=\varepsilon(w)\Us(x)$ for $w\in W$. So $g$ is $W$-invariant. Moreover $g(-x)=g(x)$, and $g(sx)=sg(x)$ for $s>0$.
+\item[(b)] $\Upsilon$ is of class $C^1$, $\nabla\Upsilon$ is locally Lipschitz, and $\Delta\Upsilon=r^5h(\vartheta)$ almost everywhere in polar coordinates $X=r\cos\vartheta$, $Y=r\sin\vartheta$, with a bounded function $h$.
+\item[(c)] $V=\Pi\nabla\Us-\Us\nabla\Pi$ is a locally Lipschitz vector field on $\ft$. We have $V=\Pi^2\nabla g$ at the regular points, and $\dv V=\Pi\Delta\Us$ almost everywhere.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\Upsilon$ is even in $X$ and in $Y$ and changes its sign if $X$ and $Y$ are exchanged. So $\Us$ is even in every variable, and it is multiplied by the sign of the permutation if $X,Y,Z$ are permuted. $\Us$ is homogeneous of degree $7$ and $\Pi$ of degree $6$, and both are even in every variable.
+
+(b) For $X>|Y|$ we have $\Upsilon=(X^2-Y^2)(X^3-|Y|^3)Y^2$; so $\Upsilon$ has continuous second derivatives there, also on the axis $Y=0$. As $(X^2-Y^2)(X^3-|Y|^3)$ vanishes to second order for $|Y|=X$, the function $\Upsilon$ and its gradient tend to $0$ there from both sides, and the second derivatives stay bounded. By (a) the same is true in the other sectors. Since $\Upsilon$ is homogeneous of degree $7$, this proves (b).
+
+(c) The first statement follows from (b). The second one is the quotient rule. As $\Delta\Pi=0$, $\dv V=\Pi\Delta\Us+\ip{\nabla\Pi}{\nabla\Us}-\ip{\nabla\Us}{\nabla\Pi}-\Us\Delta\Pi=\Pi\Delta\Us$ almost everywhere.
+\end{proof}
+
+We extend $g$ to a $G$-invariant function on the set of all regular elements of $E$. It is of class $C^1$, because simple eigenvalues are smooth functions of the matrix. For regular $x\in\ft$ the gradient $\nabla g(x)$ is orthogonal to $G\cdot x$. So it lies in $\ft$, and it is the gradient of $g|_\ft$. By \eqref{e:weyl} $g\in L^1(S(E),\sigma)$, because $\Pi^2g=\Pi\Us$ is bounded on $S(\ft)$.
+
+\subsection{Concavity}
+\begin{lemma}\label{l:convex}
+Let $\ell,\ell_1,\dots,\ell_k$ be linear forms on $\R^n$ that are positive on a convex set $O\subset\R^n$. Then $\psi=\ell^{k+1}/(\ell_1\cdots\ell_k)$ is convex on $O$. If $p,p'\in O$ and $\psi$ is an affine function on the segment from $p$ to $p'$, then $\ell_i(p)/\ell(p)=\ell_i(p')/\ell(p')$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+The function $\omega(t)=(t_1\cdots t_k)^{-1}=\exp(-\sum\log t_i)$ is strictly convex on $(0,\infty)^k$, because $-\sum\log t_i$ is strictly convex and $\exp$ is increasing and convex. Let $t(p)=(\ell_1(p),\dots,\ell_k(p))/\ell(p)$; so $\psi=\ell\cdot\omega(t)$. For $0<s<1$ and $p_s=(1-s)p+sp'$ the vector $t(p_s)$ is the mean value of $t(p)$ and $t(p')$ with the weights $(1-s)\ell(p)/\ell(p_s)$ and $s\ell(p')/\ell(p_s)$. Hence $\psi(p_s)\le(1-s)\ell(p)\omega(t(p))+s\ell(p')\omega(t(p'))=(1-s)\psi(p)+s\psi(p')$, and equality holds only if $t(p)=t(p')$.
+\end{proof}
+
+\begin{proposition}\label{p:concave}
+The function $g$ is concave on the chamber $\cC=\{X>Y>|Z|\}$. If $x,\nu\in\cC$, then
+\begin{equation}\label{e:tangent}
+g(\nu)\le\ip\nu{\nabla g(x)},
+\end{equation}
+and equality holds only if $\nu$ is a positive multiple of $x$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a formula for $g$.} Let $X>Y>Z\ge0$. The terms of $\Us=\Upsilon(X,Y)+\Upsilon(Y,Z)-\Upsilon(X,Z)$ that contain the factor $X^3$ are $X^3$ times $(X^2-Y^2)Y^2-(X^2-Z^2)Z^2=(Y^2-Z^2)(X^2-Y^2-Z^2)$. The term with the factor $Y^3$ from $\Upsilon(Y,Z)$ is $(Y^2-Z^2)Y^3Z^2$. The other terms are $-(X^2-Y^2)Y^5-(Y^2-Z^2)Z^5+(X^2-Z^2)Z^5=-(X^2-Y^2)(Y^5-Z^5)$. We divide by $\Pi$ and use
+\[
+X^3(X^2-Y^2-Z^2)+Y^3Z^2=X(X^2-Y^2)(X^2-Z^2)-Y^2Z^2(X-Y).
+\]
+This gives
+\begin{equation}\label{e:g}
+X-g=\frac{Y^2Z^2}{(X+Y)(X^2-Z^2)}+\frac{Q(Y,Z)}{(Y+Z)(X^2-Z^2)},\qquad Q=Y^4+Y^3Z+Y^2Z^2+YZ^3+Z^4 .
+\end{equation}
+
+\emph{Step 2: a sum of convex functions.} We have $12Y^2Z^2=(Y+Z)^4+(Y-Z)^4-2(Y^4+Z^4)$ and
+\[
+\frac1{(Y+Z)(X^2-Z^2)}-\frac1{(X+Y)(X^2-Z^2)}=\frac1{(X+Y)(X+Z)(Y+Z)} .
+\]
+Moreover $Q=Q_1+\frac16(Y^4+Z^4)$ with
+\begin{equation}\label{e:Q1}
+Q_1=\tfrac1{144}\big[(3Y+Z)^4+(Y+3Z)^4\big]+\tfrac1{24}(Y+Z)^4+\tfrac29\,(Y^4+Z^4);
+\end{equation}
+to see this compare the coefficients of $Y^4$, $Y^3Z$ and $Y^2Z^2$, and use the symmetry in $Y$ and $Z$. So \eqref{e:g} becomes
+\begin{equation}\label{e:sum}
+X-g=\frac{(Y+Z)^4+(Y-Z)^4}{12(X+Y)(X-Z)(X+Z)}+\frac{Y^4+Z^4}{6(X+Y)(X+Z)(Y+Z)}+\frac{Q_1}{(Y+Z)(X-Z)(X+Z)} .
+\end{equation}
+All linear forms that occur here are positive if $X>Y>Z>0$. By Lemma~\ref{l:convex} with $k=3$ the function $X-g$ is convex on this set, and by continuity on $\{X>Y>Z\ge0\}$.
+
+\emph{Step 3: the chamber.} So $g$ is concave on $\cC\cap\{Z\ge0\}$, and by symmetry on $\cC\cap\{Z\le0\}$. Since $g\in C^1(\cC)$, it is concave on $\cC$: along a segment in $\cC$ the derivative of $g$ is continuous, and it does not increase on the two parts of the segment. As $g$ is homogeneous of degree $1$, $\ip x{\nabla g(x)}=g(x)$. So
+\[
+g(\nu)\le g(x)+\ip{\nu-x}{\nabla g(x)}=\ip\nu{\nabla g(x)} .
+\]
+
+\emph{Step 4: equality.} Let equality hold in \eqref{e:tangent}, and let $\nu\ne x$. The concave function $s\mapsto g(x+s(\nu-x))$ has at $s=1$ the same value as its tangent at $s=0$. So it is affine on $[0,1]$. The segment from $x$ to $\nu$ contains a segment from $p$ to $p'\ne p$ on which $Z$ does not change its sign; let $Z\ge0$ there. On this segment all the convex terms in \eqref{e:sum} are affine, in particular a multiple of $Y^4/\big((Y+Z)(X-Z)(X+Z)\big)$. The four linear forms in this term are positive on $\{X>Y>Z\ge0\}$. By Lemma~\ref{l:convex} the quotients $(Y+Z)/Y$, $(X-Z)/Y$ and $(X+Z)/Y$ have the same values at $p$ and at $p'$. So $p'$ is a multiple of $p$, the line through $x$ and $\nu$ contains $0$, and $\nu$ is a positive multiple of $x$, because both are in $\cC$.
+\end{proof}
+
+\subsection{The mean value}
+\begin{lemma}\label{l:mean}
+$\displaystyle\int_{S(E)}g\dd\sigma>0$.
+\end{lemma}
+
+\begin{proof}
+Let $X=r\cos\vartheta$, $Y=r\sin\vartheta$, $r=\cos\zeta$, $Z=\sin\zeta$ with $|\zeta|\le\frac\pi2$; so $\dd\cH^2=\cos\zeta\dd\zeta\dd\vartheta$ on $S(\ft)$. The cyclic permutations of $X,Y,Z$ do not change $\Pi$. By \eqref{e:weyl}
+\[
+\int_{S(E)}g\dd\sigma=c_E\int_{S(\ft)}\Pi\,\Us\dd\cH^2=3c_E\int_{S(\ft)}\Pi\,\Upsilon(X,Y)\dd\cH^2 .
+\]
+We have $\Upsilon=r^7\upsilon(\vartheta)$, and $\Pi=r^2\cos2\vartheta\,\big(\frac14r^4\sin^22\vartheta-r^2Z^2+Z^4\big)$ by \eqref{e:pi}. Let $I_k=\int_{-\pi/2}^{\pi/2}\cos^k\zeta\dd\zeta$; so $I_{12}=\frac{11}{12}I_{10}$ and $I_{14}=\frac{13}{14}I_{12}=\frac{143}{168}I_{10}$. The integral over $\zeta$ is
+\[
+\int_{-\pi/2}^{\pi/2}\cos^{10}\zeta\,\big(\tfrac14\cos^4\zeta\sin^22\vartheta+1-3\cos^2\zeta+2\cos^4\zeta\big)\dd\zeta=\frac{I_{10}}{672}\big(143\sin^22\vartheta-32\big).
+\]
+The function $\upsilon(\vartheta)\cos2\vartheta$ does not change under $\vartheta\mapsto-\vartheta$, $\vartheta\mapsto\pi-\vartheta$ and $\vartheta\mapsto\frac\pi2-\vartheta$. So $\int_{S(\ft)}\Pi\Upsilon\dd\cH^2=\frac{I_{10}}{84}J$ with
+\[
+J=\int_0^{\pi/4}\cos^22\vartheta\,\sin^2\vartheta\,(\cos^3\vartheta-\sin^3\vartheta)\,(143\sin^22\vartheta-32)\dd\vartheta .
+\]
+In the part with $\cos^3\vartheta$ we substitute $p=\sin\vartheta$, in the part with $\sin^3\vartheta$ we substitute $p=\cos\vartheta$. With $b(p)=(1-2p^2)^2\,(572p^2(1-p^2)-32)$
+\[
+J=\int_0^{1/\sqrt2}p^2(1-p^2)\,b(p)\dd p-\int_{1/\sqrt2}^1(1-p^2)^2\,b(p)\dd p=\frac{187\sqrt2}{315}-\Big(\frac{53\sqrt2}{63}-\frac{64}{63}\Big)=\frac{64}{63}-\frac{26\sqrt2}{105}>0.66 . \qedhere
+\]
+\end{proof}
+
+\section{Sections in the symmetric directions}\label{s:sym}
+Let $K$ be a $G$-invariant convex body, and let $f$ be as in Section~\ref{ss:slices}. We write $x=(r\cos\vartheta,r\sin\vartheta,Z)$ for the points of $\ft$.
+
+\begin{lemma}\label{l:sections}
+Suppose that $M_K(u)=c_1$ for all symmetric $u\in S(E)$. Then for every bounded measurable function $h$ on $\R/2\pi\Z$
+\[
+\int_\ft f\,\Pi\,r^5h(\vartheta)\dd x=\frac{c_1}{\kappa_{14}}\int_{B\cap\ft}\Pi\,r^5h(\vartheta)\dd x .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We show that for every regular $u\in S(\ft)$
+\begin{equation}\label{e:fifth}
+\Pi(u)\,A_K(u,0)=\tfrac65\,c_E\int_\ft f\,\Pi\,|\ip xu|^5\dd x .
+\end{equation}
+Let $\phi_\eta\ge0$ be a continuous even function with support in $[-\eta,\eta]$ and integral $1$, let $\Phi_0(t)=\frac1{240}|t|^5$, and let $\Phi_\eta=\phi_\eta*\Phi_0$. The fifth derivative of $|t|^5$ is $120$ for $t>0$ and $-120$ for $t<0$. So $\Phi_\eta^{(6)}=\phi_\eta$. Since $f$ is $G$-invariant, \eqref{e:weyl} and Lemma~\ref{l:hc} give
+\[
+\int_Ef(x)\,\phi_\eta(\ip xu)\dd x=c_E\int_\ft f\,\Pi^2\int_G\phi_\eta(\ip{g\cdot x}u)\dd g\dd x=\frac{12\,c_E}{\Pi(u)}\sum_{w\in W}\int_\ft f(x)\,\Pi(x)\,\varepsilon(w)\,\Phi_\eta(\ip{wx}u)\dd x .
+\]
+Here $\varepsilon(w)\Pi(x)=\Pi(wx)$ and $f(x)=f(wx)$. So the $24$ integrals of the sum are equal to $\int_\ft f\,\Pi\,\Phi_\eta(\ip xu)\dd x$. For $\eta\to0$ the left side tends to $A_K(u,0)$ by \eqref{e:fubini} and Lemma~\ref{l:even}, and $\Phi_\eta\to\Phi_0$ uniformly on bounded intervals. As $12\cdot24/240=\frac65$, this is \eqref{e:fifth}.
+
+\emph{Step 2.} For the unit ball $B$ of $E$ in place of $K$ (with $F=\{0\}$) \eqref{e:fifth} holds with $f=1_B$ and $A_B(u,0)=\kappa_{14}$. Let $u_\theta=(-\sin\theta,\cos\theta,0)\in S(\ft)$. This is a symmetric element. By Lemma~\ref{l:even} $A_K(u_\theta,0)=c_1$. So with $\delta=f-\frac{c_1}{\kappa_{14}}1_B$
+\begin{equation}\label{e:zero}
+\int_\ft\delta\,\Pi\,|\ip x{u_\theta}|^5\dd x=0
+\end{equation}
+for all $\theta$ with $\Pi(u_\theta)\ne0$, and then for all $\theta$ by continuity. Let
+\[
+q(\vartheta)=\int_0^\infty\int_\R\delta\,\Pi\,r^6\dd Z\dd r,\qquad\text{so that}\qquad\int_\ft\delta\,\Pi\,r^5h(\vartheta)\dd x=\int_0^{2\pi}q(\vartheta)h(\vartheta)\dd\vartheta
+\]
+for every bounded measurable function $h$. The function $q$ is bounded. Since $\ip x{u_\theta}=r\sin(\vartheta-\theta)$, \eqref{e:zero} says that
+\begin{equation}\label{e:conv}
+\int_0^{2\pi}q(\vartheta)\,|\sin(\vartheta-\theta)|^5\dd\vartheta=0\qquad(\theta\in\R).
+\end{equation}
+
+\emph{Step 3: $q=0$ almost everywhere.} The map $(X,Y,Z)\mapsto(-X,-Y,Z)$ belongs to $W$. It does not change $\Pi$ and $\delta$, so $q$ has the period $\pi$. It is therefore sufficient that the Fourier coefficients $a_k$ of $|\sin\vartheta|^5$ are different from $0$ for all even $k$. The function $\sin^5\vartheta$ is a linear combination of $\sin\vartheta$, $\sin3\vartheta$ and $\sin5\vartheta$, so it is annihilated by $(\pa^2+1)(\pa^2+9)(\pa^2+25)$. The function $|\sin\vartheta|^5$ is equal to $\pm\sin^5\vartheta$ between its zeros. At the zeros its derivatives up to the order $4$ are continuous, and the derivative of order $5$ jumps by $240$. So
+\[
+(\pa^2+1)(\pa^2+9)(\pa^2+25)\,|\sin\vartheta|^5=240\sum_{n\in\Z}\delta_{n\pi}
+\]
+in the sense of distributions, where $\delta_{n\pi}$ is the point mass at $n\pi$. Hence $(1-k^2)(9-k^2)(25-k^2)\,a_k=\frac{240}\pi$ for even $k$, and $a_k\ne0$. So $q=0$ almost everywhere, and the lemma follows.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main}}\label{s:proof}
+Let $P_K=c_2$ on $S(E)$, and let $M_K(u)=c_1$ for the symmetric $u\in S(E)$. Since $M_K\le P_K$, we have $c_1\le c_2$.
+
+\emph{Step 1: normals and chambers.} Let $y\in\Omega$, and let $x\in\pa K_y$ be a regular point at which the outer unit normal $\nu_x$ of $K_y$ exists and is regular. We claim that
+\begin{equation}\label{e:point}
+g(\nu_x)\le\ip{\nu_x}{\nabla g(x)},
+\end{equation}
+with equality only if $\nu_x=x/|x|$. Both sides do not change if $x$ is replaced by $g_0\cdot x$, $g_0\in G$, because then $\nu_x$ is replaced by $g_0\cdot\nu_x$. So we may assume that $x\in\cC$. Then $\nu_x\in\ft$, see Section~\ref{ss:integration}. Let $\nu_1,\dots,\nu_4$ be the diagonal entries of $\nu_x$, and let $i<j$. If the entries $x_i$ and $x_j$ of $x$ are exchanged, one gets a point $x'$ of $K_y$. So $0\le\ip{\nu_x}{x-x'}=(x_i-x_j)(\nu_i-\nu_j)$, and $\nu_i\ge\nu_j$. As $\nu_x$ is regular, $\nu_x\in\cC$. Now \eqref{e:point} is Proposition~\ref{p:concave}.
+
+\emph{Step 2: integration.} By Lemma~\ref{l:projection} \eqref{e:point} holds for almost every $y\in\Omega$ and almost every $x\in\pa K_y$. We integrate it over $\pa K_y$ and over $\Omega$. The integral of the left side is given by Lemma~\ref{l:projection} with $\varphi=g$. For the right side we use Lemma~\ref{l:boundary} and $\Pi^2\nabla g=V$; the integral converges absolutely, because $V$ is locally bounded. So
+\[
+\frac{c_2}{\kappa_{14}}\int_{S(E)}g\dd\sigma\le\int_\Omega\int_{\pa K_y}\ip{\nu_x}{\nabla g(x)}\dd\cH^{14}\dd y=c_E\int_\Omega\int_{\pa K_y\cap\ft}\ip{\nu_x}V\dd\cH^2\dd y .
+\]
+The field $V$ is Lipschitz on the convex body $K_y\cap\ft\subset\R^3$. By the divergence theorem and Lemma~\ref{l:gprop}(c) the last expression is
+\[
+c_E\int_\Omega\int_{K_y\cap\ft}\Pi\,\Delta\Us\dd x\dd y=c_E\int_\ft f\,\Pi\,\Delta\Us\dd x=3c_E\int_\ft f\,\Pi\,\Delta\Upsilon(X,Y)\dd x .
+\]
+In the last step we used that the cyclic permutations of $X,Y,Z$ belong to $W$ and do not change $f$ and $\Pi$. By Lemma~\ref{l:gprop}(b) $\Delta\Upsilon=r^5h(\vartheta)$ with a bounded function $h$. So Lemma~\ref{l:sections} shows that
+\begin{equation}\label{e:final}
+\frac{c_2}{\kappa_{14}}\int_{S(E)}g\dd\sigma\le\frac{c_1}{\kappa_{14}}\cdot3c_E\int_{B\cap\ft}\Pi\,\Delta\Upsilon\dd x .
+\end{equation}
+
+\emph{Step 3: the unit ball.} For $B$ in place of $K_y$ the same computation, read backwards, gives
+\[
+3c_E\int_{B\cap\ft}\Pi\,\Delta\Upsilon\dd x=c_E\int_{S(\ft)}\ip xV\dd\cH^2=c_E\int_{S(\ft)}\Pi^2\ip x{\nabla g(x)}\dd\cH^2=c_E\int_{S(\ft)}\Pi^2g\dd\cH^2=\int_{S(E)}g\dd\sigma .
+\]
+Hence $c_2\int g\dd\sigma\le c_1\int g\dd\sigma$. By Lemma~\ref{l:mean} $c_2\le c_1$. So $c_1=c_2$, and equality holds in \eqref{e:point} for almost every $y\in\Omega$ and almost every $x\in\pa K_y$.
+
+\emph{Step 4: conclusion.} For almost every $y\in\Omega$ we have $\nu_x=x/|x|$ for almost every $x\in\pa K_y$. So the gradient of the radial function of $K_y$, which is Lipschitz, is $0$ almost everywhere, and $K_y$ is a ball with the centre $0$. Since $K_y$ depends continuously on $y\in\Omega$, this is true for all $y\in\Omega$. As $K$ is the closure of its part over $\Omega$, it is invariant under $O(E)$. \qed
+
+\section{Polar groups: proof of Theorem~\ref{t:polar}}\label{s:polar}
+Let $E'=E_0\oplus E_1\oplus\dots\oplus E_k$ and $G_1,\dots,G_k$ be as in Section~\ref{ss:results}. As $G\ne\{1\}$, we have $k\ge1$. The body $K$ is a union of sets $Gx+z$ with $x\in E'$ and $z\perp E'$. The orbits of $G$ are the orbits of $G_1\times\dots\times G_k$. So $K$ is invariant under every $G_i$, which acts trivially on the orthogonal complement of $E_i$ in $\R^d$. Suppose that one of the factors, say $G_1$, is not in the list of the theorem. We show that $K$ is a ball. A connected group acts trivially on a line, so $\dim E_1\ge2$.
+
+Let $W_1$ be the Weyl group of the symmetric space that belongs to $G_1$. It acts on a cross-section $\Sigma\subset E_1$, and every orbit of $G_1$ meets $\Sigma$ in an orbit of $W_1$. The irreducible Weyl groups are those of the types $A_r$, $B_r$, $D_r$, $E_6$, $E_7$, $E_8$, $F_4$ and $G_2$ (the root systems $B_r$, $C_r$ and $BC_r$ have the same Weyl group), and $-1$ belongs to all of them except for $A_r$ with $r\ge2$, $D_r$ with odd $r\ge5$, and $E_6$ \cite[Planches I--IX]{Bou68}.
+
+\emph{The case $-1\in W_1$.} Then $-x\in G_1x$ for all $x\in\Sigma$, and hence for all $x\in E_1$. By \cite[Theorem~1.1 and Corollary~1.3]{Sym} $K$ is a ball.
+
+\emph{The case $-1\notin W_1$.} By the classification of the irreducible symmetric spaces \cite[Chapter~X, Table~VI]{Hel78} the spaces whose restricted roots are of type $A_r$, $D_r$ or $E_6$ are, up to duality, the following; $m$ is the multiplicity of the roots.
+\begin{enumerate}
+\item[--] Type $A_{n-1}$, $n\ge3$: $SL(n,\R)/SO(n)$, $SL(n,\C)/SU(n)$ and $SU^*(2n)/Sp(n)$, with $m=1,2,4$, and $E_{6(-26)}/F_4$ with $n=3$ and $m=8$. The isotropy representations are those on the Hermitian $n\times n$ matrices with trace zero over the real and complex numbers and the quaternions, and for $n=3$ also over the octonions.
+\item[--] Type $D_n$, $n\ge4$: $SO_0(n,n)/(SO(n)\times SO(n))$ and $SO(2n,\C)/SO(2n)$, with $m=1,2$. The isotropy representations are those on the real $n\times n$ matrices and on the skew-symmetric $2n\times2n$ matrices.
+\item[--] Type $E_6$: $E_{6(6)}/(Sp(4)/\{\pm1\})$ and $E_6(\C)/E_6$, with $m=1,2$ and with isotropy representations of dimension $6+36m$, that is, $42$ and $78$.
+\end{enumerate}
+Since $G_1$ is not in the list of Theorem~\ref{t:polar}, there are two possibilities. Either the type is $A_2$. Then $G_1$ has, up to an isometry of $E_1$, the orbits of $SO(3)$, $SU(3)$, $Sp(3)$ or $F_4$ on the Hermitian $3\times3$ matrices with trace zero, and $K$ is a ball by \cite[Theorem~1.2 and Corollary~1.3]{Sym} for the first two groups and by \cite[Theorem~39]{N110} for the last two. Or the type is $A_3$ and $m=2$. Then $G_1$ has, up to an isometry, the orbits of $SU(4)$ on the space $E$ of Theorem~\ref{t:main}. So $K$ is $SU(4)$-invariant for the decomposition $\R^d=E_1\oplus E_1^\perp$, and it is a ball by Corollary~\ref{c:ball}. \qed
+
+\medskip
+\emph{Dimensions.} The spaces in the list have the dimensions $\frac{(n-1)(n+2)}2$ in (1), $n^2-1$ in (2), $(n-1)(2n+1)$ in (3), $n^2$ in (4) and $n(2n-1)$ in (5). So the smallest dimensions are $9$ for $SO(4)$, $14$ for $SO(5)$ and $20$ for $SO(6)$ in (1), $24$ for $SU(5)$, $25$ in (4) and $27$ for $Sp(4)$. This proves Corollary~\ref{c:small}. The root system $D_3$ is $A_3$; so for $n=3$ the representations in (4) and (5) are those of $SO(4)$ in (1) and of $SU(4)$.
+
+\section{Remarks and open questions}\label{s:rem}
+
+(1) \emph{Where $g$ comes from.} Let $\lambda$ be an invariant signed measure on the symmetric elements of $S(E)$, and let $g(x)=\int|\ip xv|\dd\lambda(v)$ as in Section~\ref{ss:idea}. By Lemma~\ref{l:hc} with $\Phi(t)=\frac1{5040}|t|^7$ the function $\Pi g$ has the form $p(X,Y)+p(Y,Z)+p(Z,X)$, where $p$ is even in each variable and changes its sign if the variables are exchanged. If one adds a multiple of $|X|^7-|Y|^7$ to $p$, this sum does not change. So one can assume that $p(X,0)=0$, and then $p(X,Y)=X^2Y^2(X^2-Y^2)\,g(X,Y,0)$. We have chosen $g(X,Y,0)=X-Y^3/X^2$ for $X\ge Y\ge0$. (For this choice $\lambda$ is a distribution and not a measure. So we did not use it in the proof.) There are other possibilities: for $g(X,Y,0)=X-\gamma Y^3/X^2$ one has $\gamma Q-\frac16(Y^4+Z^4)$ in place of $Q_1$ in \eqref{e:sum}. For $\gamma\ge\frac25$ this is a sum of fourth powers of linear forms with nonnegative coefficients, and for $\gamma<4.8$ the mean value is positive. So every $\gamma$ with $\frac25\le\gamma\le4$ can be used.
+
+(2) \emph{Another proof, and a local hypothesis.} The first proof of Corollary~\ref{c:ball} is different \cite[Theorem~58]{N110}. It uses a relation between the derivatives of $P_K-A_K(\cdot,0)$ up to the order $4$ at the direction $q=\diag(1,0,0,-1)/\sqrt2$, and it reduces the problem to two inequalities between polynomials in six variables, which are verified by a computer with exact arithmetic. This method also shows that $K$ is $O(E)$-invariant if $P_K-M_K$ is constant in a neighbourhood of the orbit $G\cdot q$ in $S(E)$. In Theorem~\ref{t:main} a set of codimension one is sufficient for $M_K$, but $P_K$ has to be constant on all of $S(E)$.
+
+(3) \emph{Open questions.} Bonnesen's question is open in every dimension $d\ge3$, also for bodies near the ball. The simplest polar group that Theorem~\ref{t:polar} leaves open is $SO(3)\times SO(3)$, acting on the real $3\times3$ matrices by $x\mapsto axb^{-1}$ (dimension $9$, type $A_3$ with multiplicity $1$). For this group we know no elementary formula like the one in Lemma~\ref{l:hc}. For $SU(n)$ with $n\ge5$ there is such a formula, and one can look for a signed measure on the symmetric directions with positive total mass for which $g$ is concave on the chambers; we do not know whether it exists. The methods of this paper say nothing about connected groups that are not polar, for example about the circle that acts on $\C^2$ by $(z_1,z_2)\mapsto(e^{i\theta}z_1,e^{2i\theta}z_2)$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{CDKW14}
+
+\bibitem[ANRY23]{ANRY23}
+M.~A. Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[Bon26]{Bon26}
+T.~Bonnesen, \emph{Beweis f\"ur die Maximaleigenschaft der Kugel nebst einem Beitrag zur Theorie der konvexen K\"orper}, Math. Ann. \textbf{95} (1926), 267--276.
+
+\bibitem[Bou68]{Bou68}
+N.~Bourbaki, \emph{Groupes et alg\`ebres de Lie, Chapitres IV, V et VI}, Hermann, Paris, 1968.
+
+\bibitem[CDKW14]{CDKW14}
+M.~Christandl, B.~Doran, S.~Kousidis and M.~Walter, \emph{Eigenvalue distributions of reduced density matrices}, Comm. Math. Phys. \textbf{332} (2014), no.~1, 1--52; arXiv:1204.0741.
+
+\bibitem[Dad85]{Dad85}
+J.~Dadok, \emph{Polar coordinates induced by actions of compact Lie groups}, Trans. Amer. Math. Soc. \textbf{288} (1985), no.~1, 125--137.
+
+\bibitem[Gar06]{Gar06}
+R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[HC57]{HC57}
+Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), 87--120.
+
+\bibitem[Hel78]{Hel78}
+S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces}, Pure Appl. Math. \textbf{80}, Academic Press, New York, 1978.
+
+\bibitem[IZ80]{IZ80}
+C.~Itzykson and J.-B. Zuber, \emph{The planar approximation. II}, J. Math. Phys. \textbf{21} (1980), no.~3, 411--421.
+
+\bibitem[KZ23]{KZ23}
+M.~Kieburg and J.~Zhang, \emph{Derivative principles for invariant ensembles}, Adv. Math. \textbf{413} (2023), 108833; arXiv:2007.15259.
+
+\bibitem[MZB17]{MZB17}
+J.~Mej\'ia, C.~Zapata and A.~Botero, \emph{The difference between two random mixed quantum states: exact and asymptotic spectral analysis}, J. Phys.~A \textbf{50} (2017), no.~2, 025301; arXiv:1511.07278.
+
+\bibitem[N110]{N110}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections together with constant projections}, problem sheet N110 of a collection of open problems found in the papers of F.~Nazarov, December 2026. The proofs that are mentioned here are in the folder \texttt{targets/constant-maximal-sections-2} of the collection: $Sp(3)$ and $F_4$ in \texttt{constructor\_A9.md}, the other proof for $SU(4)$ in \texttt{constructor\_A16.md}, and the local hypothesis in \texttt{audit\_hostile\_A16.md}.
+
+\bibitem[NRZ13]{NRZ13}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221; arXiv:1112.3976. Page numbers refer to the arXiv version.
+
+\bibitem[NRZ14]{NRZ14}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), no.~1, 43--68; arXiv:1201.0393.
+
+\bibitem[RYZ12]{RYZ12}
+D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+
+\bibitem[Sch14]{Sch14}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\bibitem[Sym]{Sym}
+Curated by Paata Ivanisvili, \emph{Convex bodies with partial symmetries, constant maximal sections and constant projections}, companion paper, 2026.
+
+\end{thebibliography}
+\end{document}

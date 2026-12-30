@@ -1,0 +1,12 @@
+c4 = 3 D_N/D^2, D_N positive coefficients: ok
+terms of Y, T in (a,b,c,al,be,ga): 284 2923 ; degrees of Y in x, N: {9} {2} ; of T: {15} {6}
+integer coefficients: True True
+invariant under a<->c, al<->ga: True True
+lowest power of eps in T(x,x+eps v): 2
+alpha/a<=beta/b<=gamma/c T terms 3502 negative 100 used pairs 409 negative covered: True positive not exceeded: True max share 0.8601 lambdas ['1', '1/4', '4']
+alpha/a<=beta/b<=gamma/c Y4 terms 356 negative 1 used pairs 4 negative covered: True positive not exceeded: True max share 0.2597 lambdas ['1', '1/4']
+beta/b<=alpha/a<=gamma/c T terms 3451 negative 176 used pairs 548 negative covered: True positive not exceeded: True max share 0.7428 lambdas ['1', '1/4', '4']
+beta/b<=alpha/a<=gamma/c Y4 terms 348 negative 1 used pairs 4 negative covered: True positive not exceeded: True max share 0.2597 lambdas ['1', '1/4']
+alpha/a<=gamma/c<=beta/b T terms 3811 negative 201 used pairs 643 negative covered: True positive not exceeded: True max share 0.5832 lambdas ['1', '1/4', '4']
+alpha/a<=gamma/c<=beta/b Y4 terms 362 negative 0 used pairs 0 negative covered: True positive not exceeded: True max share 0.0000 lambdas []
+CERTIFICATE VALID
