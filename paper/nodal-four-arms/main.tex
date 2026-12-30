@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
@@ -42,7 +43,6 @@
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\re}{Re}
 
 \begin{document}
 
@@ -53,7 +53,7 @@
 \keywords{Random spherical harmonics, random plane wave, nodal components, variance, four-arm event, relative entropy, percolation, Kac--Rice formula}
 
 \begin{abstract}
-Let $f_n$ be the random Gaussian spherical harmonic of degree $n$ on the two-dimensional sphere, and let $N(f_n)$ be the number of connected components of its zero set. The heuristics of Bogomolny and Schmit predict that the variance of $N(f_n)$ is of the order $n^{2+o(1)}$. We prove that it is at least $cn^{1+\kappa}$ for some $\kappa>0$ that is not explicit; before, the bounds $n^\sigma$ with a small $\sigma>0$, by Nazarov and Sodin, and $cn$ were known. The proof rests on an estimate for saddles with the value $0$. Such a saddle has four sectors, two positive and two negative ones, and it has four arms to the distance $r$ if no two of them are joined within this distance. We show that this has probability at most $Cr^{-a}$ with some $a>0$, for $r$ in units of the wavelength $1/n$ and up to a fixed proportion of the sphere, and also for the random plane wave. No positive association, no crossing estimate and no independence of distant regions is available or used. For the random plane wave B.~Chen had proved that the probability tends to $0$. A second result bounds the variance from below by $n^{2-\eps}$ divided by the maximum of $r\pi_4(r)$, where $\pi_4(r)$ is the probability of four arms to the distance $r$. So the lower half of the prediction would follow from $\pi_4(r)\le r^{-1+o(1)}$.
+Let $f_n$ be the random Gaussian spherical harmonic of degree $n$ on the two-dimensional sphere, and let $N(f_n)$ be the number of connected components of its zero set. The heuristics of Bogomolny and Schmit predict that the variance of $N(f_n)$ is of the order $n^{2+o(1)}$. We prove that it is at least $cn^{1+\kappa}$ for some $\kappa>0$ that is not explicit; before, the bounds $n^\sigma$ with a small $\sigma>0$, by Nazarov and Sodin, and $cn$ were known. The proof rests on an estimate for saddles with the value $0$. Such a saddle has four sectors, two positive and two negative ones, and it has four arms to the distance $r$ if no two of them are joined within this distance. We show that this has probability at most $Cr^{-a}$ with some $a>0$, for $r$ in units of the wavelength $1/n$ and up to a fixed proportion of the sphere, and also for the random plane wave. No positive association, no crossing estimate and no independence of distant regions is available or used. For the random plane wave B.~Chen had proved that the probability tends to $0$; our proof of the estimate uses his method. A second result bounds the variance from below by $n^{2-\eps}$ divided by the maximum of $r\pi_4(r)$, where $\pi_4(r)$ is the probability of four arms to the distance $r$. So the lower half of the prediction would follow from $\pi_4(r)\le r^{-1+o(1)}$.
 \end{abstract}
 
 \maketitle
@@ -65,7 +65,7 @@ Let $n\ge1$. The random spherical harmonic $f_n$ of degree $n$ is the centred Ga
 \begin{equation}\label{eq:known}
 cn\le\Var N(f_n)\le Cn^{5/2}
 \end{equation}
-for large $n$ \cite[Theorem~1]{VL}, \cite[Theorem~1.1]{VU}. The number of nodal domains is $N(f_n)+1$, so the same bounds hold for it.
+for large $n$ \cite[Theorem~1]{VL}, \cite[Theorem~1.1]{VU}; the exponent $\frac52$ can be lowered by a positive number that is not explicit \cite[after Theorem~1.2]{VU}. The number of nodal domains is $N(f_n)+1$, so the same bounds hold for it.
 
 It is convenient to measure lengths in the unit $1/n$. Let $X=X_n$ be the sphere of radius $n$ in $\R^3$ with the geodesic distance $d$, and let $f(x)=f_n(x/n)$ for $x\in X$. Then
 \begin{equation}\label{eq:sphere}
@@ -94,6 +94,7 @@ There are $\kappa>0$, $c>0$, $n_0$ and $R_0$ such that
 \Var N(f_n)\ge cn^{1+\kappa}\quad(n\ge n_0),\qquad\Var N(R;F)\ge cR^{1+\kappa}\quad(R\ge R_0).
 \]
 \end{theorem}
+For the random plane wave the bounds $cR\le\Var N(R;F)\le CR^{5/2}$ for large $R$ were known \cite[Theorem~2]{VL}, \cite[Theorem~1.1(b)]{VU}.
 
 \begin{theorem}\label{thm:max}
 Let $\kappa_0$ be as in Theorem~\textup{\ref{thm:arms}}. For every $\eps>0$ there are $c_\eps>0$ and $n_0(\eps)$ such that for $n\ge n_0(\eps)$
@@ -107,9 +108,9 @@ The numbers $a$ and $\kappa$ are not explicit, and they are very small: the proo
 \subsection{Relation to earlier work}\label{ss:earlier}
 \emph{Variance.} For the lower bound Nazarov and Sodin \cite{NS20} write $f=\alpha u+\delta v$ with independent copies $u$, $v$ of $f$ and a small $\delta$, and use that at the critical points of $u$ with very small values the sign of $f$ is decided by $v$. We use the same splitting. The bound $cn$ in \cite{VL} comes from saddles at which a loop of bounded size is closed or not. The method of that paper cannot give more than the order $n$, because the effect of the other saddles is not controlled. For the random plane wave at levels $\ell\ne0$ the variance is of the order $R^3$ in a disc of radius $R$, at all levels where the mean density of the components has a derivative different from $0$; the lower bound is due to Beliaev, McAuley and Muirhead \cite{BMM22}, asymptotics are in \cite{VU}. At the level $0$ the leading terms vanish.
 
-\emph{Four-arm saddles.} Beliaev, McAuley and Muirhead \cite{BMM20} derived the differentiability of the mean density of the components of $\{F\ge\ell\}$, as a function of $\ell$, from the decay of the probability of four-arm events for the field conditioned to have a saddle at the origin, and they proved this decay for a wide class of fields. In \cite{BMM22} a bound for the mean number of four-arm saddles in a disc is an assumption for lower bounds of the variance. For the random plane wave at the level $0$ not even crossing estimates for boxes are known; the levels $\ell\ne0$ are treated in \cite{MRV23}.
+\emph{Four-arm saddles.} Beliaev, McAuley and Muirhead \cite{BMM20} derived the differentiability of the mean density of the components of $\{G\ge\ell\}$ for planar Gaussian fields $G$, as a function of $\ell$, from the decay of the probability of four-arm events for the field conditioned to have a saddle at the origin, and they proved this decay for a wide class of fields. In \cite{BMM22} a bound for the mean number of four-arm saddles in a disc is an assumption for lower bounds of the variance. For the random plane wave at the level $0$ not even crossing estimates for rectangles are known, except for squares, where the probability is $\frac12$ by symmetry; the levels $\ell\ne0$ are treated in \cite{MRV23}.
 
-\emph{The theorem of Chen.} On 26~December 2026 B.~Chen \cite{Che26} made public a proof that $\pi_4^F(R)\to0$ as $R\to\infty$, without a rate. It is not refereed. The method of our Sections~\ref{s:entropy}--\ref{s:divergence} is his: the relative entropy of the signs of the near-critical values, the directions $V_p$ of Section~\ref{s:directions}, and the conjugation that is used for their divergence. We do not quote anything from his text; all statements are proved here. That a percolation argument with a bounded number of large clusters gives a bound for the probability of two arms or four arms goes back to Aizenman, Kesten and Newman \cite{AKN87}. New here are the following points, as far as we know. The number of large clusters is not bounded in our situation; that it is smaller by a power than the number of the saddles that can be switched follows from our estimate for the number of long nodal arcs \cite[Theorem~8]{NDB}, see (Q4) below, and this gives the rate $R^{-a}$. The estimate for $f_n$ is uniform in $n$ and reaches up to $R=\kappa_0n$. Theorems~\ref{thm:var} and~\ref{thm:max} and the identity \eqref{eq:identity}, on which they rest, are new.
+\emph{The theorem of Chen.} On 26~December 2026 B.~Chen \cite{Che26} made public a proof that $\pi_4^F(R)\to0$ as $R\to\infty$, without a rate. It is not refereed. The method of our Sections~\ref{s:setup}--\ref{s:divergence} is his, and in the following points we follow his text closely: the rectangles about the saddles, the random selection of the switches and the graph with its terminals in Section~\ref{ss:switches}; the treatment of the points with a small $2$-jet in Lemma~\ref{lem:good}; the exploration inequality and the bound for the entropy in Lemmas~\ref{lem:explore} and~\ref{lem:entropy}, which are his inequalities (1) and (2); the weights $m^\tau$, the operators $A$ and $B_p$, the directions $V_p$ and the integration by parts with its jump terms in Section~\ref{s:directions}; the conjugation and the estimate of the terms of the derivative in Section~\ref{s:divergence}. He relates the exploration to the two-ghost inequality of Hutchcroft \cite{Hut20}. None of his results is used without proof. That a percolation argument with a bounded number of large clusters gives a bound for the probability of two arms or four arms goes back to Aizenman, Kesten and Newman \cite{AKN87}. New here are the following points, as far as we know. The number of large clusters is not bounded in our situation. Chen shows by an ergodic argument that it is $o(R)$ in the mean. That it is smaller by a power than the number of the saddles that can be switched follows from our estimate for the number of long nodal arcs \cite[Theorem~8]{NDB}, see (Q4) below, and this gives the rate $R^{-a}$. The splitting $f=\alpha u+\delta v$ of \cite{NS20}, here with fixed $u$, and the estimates under the Palm law in Section~\ref{s:palmend} make the other errors powers of $R$, too. The estimate for $f_n$ is uniform in $n$ and reaches up to $R=\kappa_0n$. Theorems~\ref{thm:var} and~\ref{thm:max} and the identity \eqref{eq:identity}, on which they rest, are new. Exact covariance formulas in which the critical points at the given level enter with a sign and are integrated against the covariance kernel are due to Beliaev, Muirhead and Rivera \cite{BMR20} for topological events and to Beliaev, McAuley and Muirhead \cite{BMM25} for the number of components; \eqref{eq:identity} is a formula of this kind for the covariance with a functional of the critical points of $u$.
 
 A lower bound $\pi_4(r)\ge cr^{-C}$, which is proved by a different method, and its consequences for the number of nodal components with a large diameter are the subject of \cite{FPP}.
 
@@ -118,7 +119,7 @@ A lower bound $\pi_4(r)\ge cr^{-C}$, which is proved by a different method, and 
 
 The signs are neither independent nor exactly fair. But the inequality above holds for every law of the signs if $k$ is replaced by $k+\Dg$, $\Dg$ the entropy relative to fair independent signs (Section~\ref{s:entropy}), and $\Dg$ is bounded by $\sum\E|\E[\sigma_p\mid\text{all other signs}]|$. To estimate this sum one moves $v$ in a direction $V_p$, which depends on $v$, such that $s_p$ changes with speed about $1$ while the other small values $s_y$ hardly change, and integrates by parts. The correlation of $f$ at two points decays only like the root of the inverse distance. This is not summable over the critical points in question. But the sum of the squares of the correlations is small, because there are about $\gamma R$ such points in a disc of radius $R$; and only squares occur. The estimate of the divergence of $V_p$ is the longest part of the proof (Section~\ref{s:divergence}).
 
-\emph{Theorems~\ref{thm:var} and~\ref{thm:max}.} Let again $f=\alpha u+\delta v$, now with $\delta=n^{-1+\kappa}$ on the whole sphere. Let $Z=\sum_qw_qH_5(v(q))$, where $q$ runs through the critical points of $u$ with $|u(q)|<\delta$, $H_5$ is the fifth Hermite polynomial and the weights $w_q=w_q(u)$ are bounded. The fifth powers of the correlations are summable, so $\E Z^2\le C\delta n^2$. An integration by parts in the single variable $v(q)$ and the Kac--Rice formula give an exact identity for $\E[N(f)Z]$, see \eqref{eq:identity}: it is the integral over $x$ of the Palm mean of $\eps_x\sum_qw_qP(x,q)H_4(v(q))$, where $2\eps_x$ is the change of $N$ when the value at the zero saddle $x$ passes through $0$. Suppose that two sectors at $x$ are joined in $B(x,Y)$. Then $\eps_x$ depends only on $f$ in $B(x,Y)$, hence essentially on $CY$ angular modes of $f$ about $x$, and these are nearly independent of $v(q)$ if $q$ is far away. As $H_4$ has mean $0$, only the points $q$ near $x$ remain, and the weights $w_q$ are chosen such that the point next to $x$ gives a contribution of constant sign. If no two sectors are joined in $B(x,Y)$, one uses the bound for $\pi_4(Y)$. The result is $|\E[N(f)Z]|\ge c\delta n^2$, and $\Var N(f)\ge(\E[N(f)Z])^2/\E Z^2\ge c\delta n^2$.
+\emph{Theorems~\ref{thm:var} and~\ref{thm:max}.} Let again $f=\alpha u+\delta v$, now with $\delta=n^{-1+\kappa}$ on the whole sphere. Let $Z=\sum_qw_qH_5(v(q))$, where $q$ runs through the critical points of $u$ with $|u(q)|<\delta$, $H_5$ is the fifth Hermite polynomial and the weights $w_q=w_q(u)$ are bounded. The fifth powers of the correlations are summable, so $\E Z^2\le C\delta n^2$. An integration by parts in the single variable $v(q)$ and the Kac--Rice formula give an exact identity for $\E[N(f)Z]$, see \eqref{eq:identity}: up to the factor $\delta p_0$, with $p_0$ the density of $(f(x),\nabla f(x))$ at $0$, it is the integral over $x$ of the Palm mean of $\eps_x\sum_qw_qP(x,q)H_4(v(q))$, where $2\eps_x$ is the change of $N$ when the value at the zero saddle $x$ passes through $0$. Suppose that two sectors at $x$ are joined in $B(x,Y)$. Then $\eps_x$ depends only on $f$ in $B(x,Y)$, hence essentially on $CY$ angular modes of $f$ about $x$, and these are nearly independent of $v(q)$ if $q$ is far away. As $H_4$ has mean $0$, only the points $q$ near $x$ remain, and the weights $w_q$ are chosen such that the point next to $x$ gives a contribution of constant sign. If no two sectors are joined in $B(x,Y)$, one uses the bound for $\pi_4(Y)$. The result is $|\E[N(f)Z]|\ge c\delta n^2$, and $\Var N(f)\ge(\E[N(f)Z])^2/\E Z^2\ge c\delta n^2$.
 
 \subsection{Conventions}\label{ss:conv}
 $C$ and $c$ denote positive constants that do not depend on $n$, $R$ and on points; they may change from line to line. $X\asymp Y$ means $cY\le X\le CY$. Derivatives at a point $x\in X_n$ are taken in normal coordinates about $x$; at a critical point the Hessian does not depend on this choice. $|\nabla^2f|$ is the largest modulus of an eigenvalue. $\Hm^s$ is the $s$-dimensional Hausdorff measure. For the plane $P(x,y)=J_0(|x-y|)$. Let $\Hn=\Hn_n$ be the space of the functions $h(x)=h_n(x/n)$ on $X$, $h_n$ a spherical harmonic of degree $n$, with the inner product for which $P$ is the reproducing kernel; its dimension is $2n+1$. We write $P_x=P(x,\cdot)\in\Hn$; so $\ip h{P_x}=h(x)$ and $\nm{P_x}=1$. The field $f$ is the standard Gaussian vector of $\Hn$.
@@ -408,7 +409,7 @@ Here $A_R^*(y_p)$ is the event that the two positive sectors at the zero saddle 
 
 The proof of the proposition fills Sections~\ref{s:directions} and~\ref{s:divergence}. Section~\ref{s:palmend} derives Theorem~\ref{thm:arms} from it.
 
-\section{The directions $V_p$ and the integration by parts}\label{s:directions}
+\section{\texorpdfstring{The directions $V_p$ and the integration by parts}{The directions V\_p and the integration by parts}}\label{s:directions}
 
 In Sections~\ref{s:directions} and~\ref{s:divergence} let $u\in\cU$ be fixed until the mean over $u$ is taken, and let $v$ run through the open set $\cO=\{\nm v_*<2M\}\subset\Hn$, on which $y_p,s_p,\mathsf P_p,U_p$, $p\in S$, are smooth functions of $v$ by Lemma~\ref{lem:near}.
 
@@ -473,7 +474,7 @@ On $\mathsf W$ the function $F_p^J$ is locally constant outside the union $K$ of
 Let $v\in\mathsf W\setminus K$. By Lemma~\ref{lem:near}(ii) the zeros of $f$ in $\overline{D_R}$ that are critical points would be points $y_y$ with $s_y=0$; so there are none in $G_\Lambda$. By Lemma~\ref{lem:switch} $f$ has no zero at the corners of the rectangles and only transversal zeros on their sides, and as $v\notin T$ also on $\partial D_R$. The rectangles do not meet $\partial D_R$. So $\{f=0\}\cap G_\Lambda$ is a one-dimensional manifold that is transversal to the boundary of $G_\Lambda$.
 For $v'$ near $v$, with $f'$ in place of $f$, the set $\{f'>0\}\cap G_\Lambda$ is the image of $\{f>0\}\cap G_\Lambda$ under a homeomorphism of $G_\Lambda$ close to the identity which preserves the sides of the rectangles and $\partial D_R$. Hence $\Gamma_\Lambda$ is locally constant, and so are the signs $\sigma_{p'}$, as $s_{p'}\ne0$.
 
-\emph{Structure of $K$.} As $Ds_y=\mathsf P_y\ne0$, $Z_y$ is a smooth hypersurface with unit normal $\mathsf P_y$. Two different $\mathsf P_y,\mathsf P_z$ are linearly independent by Lemma~\ref{lem:sep}, so $Z_y\cap Z_z$ has dimension $D-2$. Let $\partial_\tau$ be the tangential derivative on the circle. The set $\{(z,v):z\in\partial D_R,\ f(z)=\partial_\tau f(z)=0\}$ is a manifold of dimension $D-1$, since $P_z$ and $\partial_\tau P_z$ are independent and $\delta>0$. It is closed in $\partial D_R\times\mathsf W$, and $T$ is its image under the projection $(z,v)\mapsto v$ along the compact circle. So $T$ is closed in $\mathsf W$, and it has finite $\Hm^{D-1}$ measure on compact subsets, as a Lipschitz image of a compact part of a $(D-1)$-dimensional manifold. The same holds for the closed hypersurfaces $Z_y$. Where $\partial_\tau^2f(z)\ne0$, the critical point $z=z(v)$ of $f|_{\partial D_R}$ is a smooth function of $v$, and $T$ is locally the zero set of $f(z(v))/\delta$, whose gradient is $P_{z(v)}$. The points of $T$ with $\partial_\tau^2f(z)=0$ form a set of dimension at most $1+D-3$; those with two tangencies, or with a tangency and $s_y=0$, a set of dimension at most $D-2$. Here one uses that $P_z,\partial_\tau P_z,\partial_\tau^2P_z$, and the pairs at different points, are independent, by Lemmas~\ref{lem:sep} and~\ref{lem:close}.
+\emph{Structure of $K$.} As $Ds_y=\mathsf P_y\ne0$, $Z_y$ is a smooth hypersurface with unit normal $\mathsf P_y$. Two different $\mathsf P_y,\mathsf P_z$ are linearly independent by Lemma~\ref{lem:sep}, so $Z_y\cap Z_z$ has dimension $D-2$. Let $\partial_\tau$ be the tangential derivative on the circle. The set $\{(z,v):z\in\partial D_R,\ f(z)=\partial_\tau f(z)=0\}$ is a manifold of dimension $D-1$, since $P_z$ and $\partial_\tau P_z$ are independent and $\delta>0$. It is closed in $\partial D_R\times\mathsf W$, and $T$ is its image under the projection $(z,v)\mapsto v$ along the compact circle. So $T$ is closed in $\mathsf W$, and it has finite $\Hm^{D-1}$ measure on compact subsets, as a Lipschitz image of a compact part of a $(D-1)$-dimensional manifold. The same holds for the closed hypersurfaces $Z_y$. Where $\partial_\tau^2f(z)\ne0$, the critical point $z=z(v)$ of $f|_{\partial D_R}$ is a smooth function of $v$, and $T$ is locally the zero set of $f(z(v))/\delta$, whose gradient is $P_{z(v)}$. The points of $T$ with $\partial_\tau^2f(z)=0$ form a set of dimension at most $1+D-3$; those with two tangencies, or with a tangency at $z$ and $s_y=0$ for a point $y_y\ne z$, a set of dimension at most $D-2$. If $y_y=z$, then $f(z)=0$ and $\nabla f(z)=0$ at a point of the circle, and this is again a set of dimension at most $1+D-3$. Here one uses that $P_z,\partial_\tau P_z,\partial_\tau^2P_z$, that $P_z,\partial_1P_z,\partial_2P_z$, and that the vectors belonging to two different points are independent, by Lemmas~\ref{lem:sep} and~\ref{lem:close}.
 \end{proof}
 
 (Q7) applies to $F_p^J$ on a bounded open neighbourhood, with closure in $\mathsf W$, of the compact set $\supp\Theta_{p,J}$.
@@ -526,7 +527,7 @@ The first factor is at most $(C\gamma|S^*|)^{1/2}$. In the second one $V_p$ is a
 C(\gamma\cdot\gamma R)^{1/2}(\gamma^2\cdot\gamma^2M^2R)^{1/2}+R^{-10}\le C\gamma^3MR\le N\cdot C\gamma M .
 \]
 
-\section{The divergence of $V_p$}\label{s:divergence}
+\section{\texorpdfstring{The divergence of $V_p$}{The divergence of V\_p}}\label{s:divergence}
 
 It remains to estimate (E4).
 
@@ -548,7 +549,7 @@ This gives (E4). By the Cauchy--Schwarz inequality for $\E_u\one_\cU\E_v\sum_p$ 
 \end{align*}
 because the sums over the dyadic scales $\tau\le\gamma$ are geometric. With (E1)--(E3), all four quantities are at most $N\cdot C(\gamma M+\gamma^2M^2)\le\frac14\mathsf eN$ if $C_3$ is large. This proves Proposition~\ref{prop:main}, given Proposition~\ref{prop:div}.
 
-\subsection{The derivative of $Z_{p,\tau}$}\label{ss:derivative}
+\subsection{\texorpdfstring{The derivative of $Z_{p,\tau}$}{The derivative of Z}}\label{ss:derivative}
 Fix $p\in S^*$ and $\tau$, and write $B=B_p$, $h_p=B\mathsf P_p$, $c_y=\ip{\mathsf P_y}{h_p}$, $a_\tau=\alpha_\tau(s_p)$, $a_\tau'=\alpha_\tau'(s_p)$, $m_y'=(m^\tau)'(s_y)$ and $(a\otimes b)x=\ip bxa$. By (Q6)(b) $\E_v\delta(\tilde Z)^2=\E_v[\nm{\tilde Z}^2+\tr((D\tilde Z)^2)]$. As $\nm{Z_{p,\tau}}\le2$, the first term contributes at most $C\tau|S^*|$ after summation over $p$, in the mean at most $C\tau\gamma R$. For the second term we use the following: \emph{for every positive invertible $B$ and every operator $T$, $|\tr(T^2)|\le\nm{B^{-1/2}TB^{1/2}}_{\mathrm{HS}}^2$.} Indeed, the trace of $T^2$ is that of $\mathsf S^2$ with $\mathsf S=B^{-1/2}TB^{1/2}$, and $|\tr\mathsf S^2|\le\nm{\mathsf S}_{\mathrm{HS}}^2$.
 
 \emph{Cut-off.} $D\tilde Z=\tilde\theta DZ+Z\otimes D\tilde\theta$ and $\nm{B^{-1/2}Z}^2\le\ip{\mathsf P_p}{(I-B)(B^{-1}-I)\mathsf P_p}\le G_p\le|S|R^2\le CR^4$. So the second summand contributes at most $CR^4|S^*|\P_v(\nm v_*>M)\le R^{-10}$.
@@ -593,7 +594,7 @@ Now sum over the $p\in S^*$ with $\frac\tau2\le|s_p|\le2\tau$. The weights do no
 \]
 The exponent $-\frac13$ in the definition of the weights is chosen such that $\int m^\tau$ is finite and $(m_y')^2W_y$ is integrable with this bound.
 
-\subsection{The terms with $U$}\label{ss:bde}
+\subsection{\texorpdfstring{The terms with $U$}{The terms with U}}\label{ss:bde}
 By Lemmas~\ref{lem:near}(iii) and~\ref{lem:decay}, for $y\ne z$ in $S$
 \[
 \nm{U_y}_{\mathrm{HS}}\le\frac{C\delta}\lambda,\qquad\nm{U_p\mathsf P_y}^2\le\frac{C\delta^2}{A_p^2(1+d(p,y))},\qquad|\tr(U_yU_z)|\le\frac{C\delta^2}{\lambda^2(1+d(y,z))} ,
@@ -763,11 +764,11 @@ $\E Z^2\le C_m\delta n^2$ for $0<\delta\le1$.
 By (Q6)(a), $\E[Z^2\mid u]=m!\sum_{q,q'}w_qw_{q'}P(q,q')^m\le m!\sum_{q,q'}\one\{|u(q)|,|u(q')|<\delta\}|P(q,q')|^m$. The terms with $q'=\pm q$ give at most $2m!$ times the number of $q$ with $|u(q)|<\delta$, whose mean is at most $C\delta n^2$. For $q'\ne\pm q$ replace $q'$ by $-q'$ if $d(q,-q')<d(q,q')$. The pairs with $d^*<1$ give at most $C\delta^2n^2$ by Lemma~\ref{lem:crit}(ii). Those with $d^*\ge1$ have density at most $C\delta^2$ by Lemma~\ref{lem:crit}(iii), and they give at most $C\delta^2n^2\int_0^{\pi n}(1+D)^{-m/2}D\,dD\le C\delta^2n^2$, as $m\ge5$.
 \end{proof}
 
-\section{Estimates for the identity and proof of Theorem~\ref{thm:var} for $f_n$}\label{s:estimates}
+\section{\texorpdfstring{Estimates for the identity and proof of Theorem~\ref{thm:var} for $f_n$}{Estimates for the identity and proof of Theorem 1.2 for the spherical harmonics}}\label{s:estimates}
 
 In this section $\EP_x$ and $\cY(x)$ are as in Proposition~\ref{prop:identity}, with the weights \eqref{eq:wq}. The constants may depend on $m$, $Y_0$, $a_0$ and $h$.
 
-\subsection{The point next to $x$}\label{ss:next}
+\subsection{\texorpdfstring{The point next to $x$}{The point next to x}}\label{ss:next}
 Under $\EP_x$ let $\cG$ be the event that the derivatives of order at most $4$ of $f$ and $g$ on $B(x,Y_0+4)$ are at most $\delta^{-1/8}$. By Lemma~\ref{lem:palm}(ii), $\EP_x[\one_{\cG^c}]\le Ce^{-c\delta^{-1/4}}$. On $\cG$ we have $|u-f|\le2\delta^{7/8}$ in $C^4(B(x,Y_0+4))$. Let $\cG$ hold, and let $\delta$ be small. \emph{If $q$ is a regular critical point of $u$ with $d(q,x)\le1$, then either $d(q,x)\ge a_1$, or $q$ is the only critical point of $u$ in $B(x,3a_1)$ and $d(q,x)\le C\delta^{7/8}$; in the second case we write $q=q(x)$.} Indeed, let $d(q,x)<a_1$. As $q$ is regular for $u$, $|\nabla u(x)|\ge\frac12a_0d(q,x)$, and $|\nabla u(x)|=\delta|\nabla g(x)|\le\delta^{7/8}$.
 
 \begin{lemma}\label{lem:next}
@@ -786,7 +787,7 @@ The point $-q(x)$ gives the same as $q(x)$, because $w_{-q}P(x,-q)H_{m-1}(v(-q))
 Here $\eps_x\eps_x^{\le Y_0}$ is the indicator of the event that two sectors are joined in $B(x,Y_0)$, $h$ is even, and $g(x)$ is independent of $f$. The convergence is dominated, since $|w_q|\le C$ and $|v(q)|$ has bounded moments. \emph{Uniformity in $n$.} Otherwise there are $n_j$ and $\delta_j\to0$ with a difference bounded from below. If $n_j$ is bounded, this contradicts the convergence for fixed $n$. If $n_j\to\infty$, use the convergence of the laws in Lemma~\ref{lem:palm}, Skorokhod's representation and the same argument for $F$. \emph{Lower bound.} $hH_{m-1}$ has a constant sign and is not $0$. By the choice of $Y_0$ and $a_0$ the second factor is at least $(\frac12-\frac14)\EP_x[1]\ge c$.
 \end{proof}
 
-\subsection{Angular modes about $x$}\label{ss:modes}
+\subsection{\texorpdfstring{Angular modes about $x$}{Angular modes about x}}\label{ss:modes}
 In polar coordinates $(r,\omega)$ about $x$, $\Hn$ is the orthogonal sum of the spaces of functions of angular order $0,1,\dots,n$. For $k\in\Z$ let $c_k(r)=\frac1{2\pi}\int_0^{2\pi}P((r,\omega),(r,0))e^{-ik\omega}d\omega\ge0$. So $\sum_kc_k(r)=1$, and $\sum_{|k|\le K}c_k(r)$ is the variance, at a point at distance $r$ from $x$, of the part $f_{\le K}$ of $f$ of angular order at most $K$. The parts $f_{\le K}$ and $f_{>K}=f-f_{\le K}$ are independent, and $f(x),\nabla f(x),\nabla^2f(x)$ depend only on the orders at most $2$. Let $\mathsf s(r)=n\sin(r/n)$.
 
 \begin{lemma}\label{lem:modes}
@@ -803,7 +804,7 @@ In polar coordinates $(r,\omega)$ about $x$, $\Hn$ is the orthogonal sum of the 
 Let $\cY_I(x)=\sum\{w_qP(x,q)H_{m-1}(v(q)):d^*(q,x)\in I\}$.
 
 \begin{lemma}\label{lem:far}
-For $1\le\rho\le\frac{\pi n}2$ and $0<\delta\le1$ with $\delta\log n\le1$, $\EP_x[\cY_{[a_1,\rho]}(x)^2]\le C\delta\rho$.
+For $1\le\rho\le\frac{\pi n}2$, every interval $I\subset[a_1,\rho]$ and $0<\delta\le1$ with $\delta\log n\le1$, $\EP_x[\cY_I(x)^2]\le C\delta\rho$.
 \end{lemma}
 
 \begin{proof}
@@ -821,7 +822,7 @@ C\delta^2\Bigl[\iint D_q^{-1}(1+d^*(q,q'))^{-2}dq\,dq'+\Bigl(\int D_q^{-(k+1)/2}
 \]
 \end{proof}
 
-\subsection{Types that are decided near $x$}\label{ss:neartypes}
+\subsection{\texorpdfstring{Types that are decided near $x$}{Types that are decided near x}}\label{ss:neartypes}
 
 \begin{lemma}\label{lem:neartypes}
 Let $1\le L\le c_7n$ and $D_1\ge C_7L$, with $c_7$ small and $C_7$ large, let $\delta\log n\le1$, and let $\eps$ be one of the functions $\eps_x^{\le L}$ or $\eps_x^{\le2L}-\eps_x^{\le L}$. Then
@@ -901,7 +902,7 @@ Z=\sum_{|q|<R/2}w_qH_m(v(q)),\qquad\cY(x)=\sum_{|q|<R/2}w_q\,P(x,q)\,H_{m-1}(v(q
 Fix $u$ and $q$, write $v=yP_q+v^\perp$ and let $F_y=\alpha u+\delta yP_q+\delta v^\perp$, as in the proof of Proposition~\ref{prop:identity}. Let $F_y$ pass through a field with one zero saddle $x\in D_R$, the value at $x$ increasing, and let $1,2,3,4$ be as in the proof of Lemma~\ref{lem:type}. Outside of a small disc about $x$ each of the four nodal strands either ends at another of the four points without touching $\partial D_R$, or it touches $\partial D_R$. A strand from $1$ to $3$ is impossible, because it would enclose the strand from $2$ or the one from $4$. Counting the closed curves inside $D_R$ before and after the change, we see that the jump $\eps_x^R$ of $N(R;\cdot)$ is $1$ if $2,3$ or $4,1$ are joined by strands inside $D_R$, $-1$ if $1,2$ or $3,4$ are, and $0$ if all four strands touch $\partial D_R$. If two sectors at $x$ are joined in $B(x,Y)\subset D_R$, then the strands that bound the sector enclosed by the connection are joined. So $\eps_x^R=\eps_x^{\le Y}$ in this case, and $|\eps_x^R|\le1$ in all cases. The only other jumps occur when $F_y$ restricted to $\partial D_R$ has a zero $z$ with $\partial_\tau F_y(z)=0$. They are at most $1$ in modulus, since only one nodal curve touches $\partial D_R$ there.
 
 \subsection{The identity}\label{ss:planeid}
-$N(R;F)$ is at most the number of critical points of $F$ in $D_R$, because each closed nodal curve encloses one. This number has a finite second moment, by the proof of Lemma~\ref{lem:crit} with all values $s,s'\in\R$. So $N(R;F_y)H_m(y)\ph(y)$ is integrable in $y$ for almost every $(u,v^\perp)$, and $N(R;F_y)H_{m-1}(y)\ph(y)\to0$ along sequences $y\to\pm\infty$. The proof of Proposition~\ref{prop:identity} applies with $G(y,x)=(F_y(x),\nabla F_y(x))$ on $\R\times(D_R\setminus\{q\})$ for the saddles, and with $G_1(y,z)=(F_y(z),\partial_\tau F_y(z))$ on $\R\times\partial D_R$ for the tangencies, where $|\det G_1'|=\delta|P(z,q)||\partial_\tau^2F_y(z)|$ at a zero. Almost surely no two of these events occur at the same $y$: two zero saddles are six conditions with five parameters, a zero saddle and a tangency five with four, two tangencies four with three. Almost surely no zero saddle lies on $\partial D_R$ (three conditions, two parameters), and at a tangency $\partial_\tau^2F_y(z)\ne0$ (three, two) and $P(z,q)\ne0$ (two, one, because for $q\ne0$ the function $J_0(|z-q|)$ has only finitely many zeros $z\in\partial D_R$). In all cases (Q2) applies as before, because the vectors are non-degenerate by the last statement of Lemma~\ref{lem:sep} for $q$ and the one or two other points; $\partial_\tau^2F_y(z)$ is a combination of the entries of the reduced $2$-jet at $z$. This gives $\E Z=0$ and
+$N(R;F)$ is at most the number of critical points of $F$ in $D_R$: a closed nodal curve is the outer boundary of a nodal domain, which contains a critical point, and different curves belong to different domains. This number has a finite second moment, by the proof of Lemma~\ref{lem:crit} with all values $s,s'\in\R$. So $N(R;F_y)H_m(y)\ph(y)$ is integrable in $y$ for almost every $(u,v^\perp)$, and $N(R;F_y)H_{m-1}(y)\ph(y)\to0$ along sequences $y\to\pm\infty$. The proof of Proposition~\ref{prop:identity} applies with $G(y,x)=(F_y(x),\nabla F_y(x))$ on $\R\times(D_R\setminus\{q\})$ for the saddles, and with $G_1(y,z)=(F_y(z),\partial_\tau F_y(z))$ on $\R\times\partial D_R$ for the tangencies, where $|\det G_1'|=\delta|P(z,q)||\partial_\tau^2F_y(z)|$ at a zero. Almost surely no two of these events occur at the same $y$: two zero saddles are six conditions with five parameters, a zero saddle and a tangency five with four, two tangencies four with three. Almost surely no zero saddle lies on $\partial D_R$ (three conditions, two parameters), and at a tangency $\partial_\tau^2F_y(z)\ne0$ (three, two) and $P(z,q)\ne0$ (two, one, because for $q\ne0$ the function $J_0(|z-q|)$ has only finitely many zeros $z\in\partial D_R$). In all cases (Q2) applies as before, because the vectors are non-degenerate by the last statement of Lemma~\ref{lem:sep} for $q$ and the one or two other points; $\partial_\tau^2F_y(z)$ is a combination of the entries of the reduced $2$-jet at $z$. This gives $\E Z=0$ and
 \begin{equation}\label{eq:planeid}
 \E[N(R;F)Z]=\delta p_0\int_{D_R}\EP_x[\eps_x^R\cY(x)]\,dx+\mathsf R,\qquad|\mathsf R|\le\delta p_1\int_{\partial D_R}\E\bigl[|\partial_\tau^2F(z)||\cY(z)|\,\big|\,F(z)=\partial_\tau F(z)=0\bigr]\,dz ,
 \end{equation}
@@ -960,6 +961,12 @@ D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{Smoothness and monotonicity of th
 \bibitem{BMM22}
 D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian fields}, Probab. Math. Phys. \textbf{3} (2022), no.~1, 105--144; arXiv:1908.10708.
 
+\bibitem{BMM25}
+D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{61} (2025), no.~1, 713--745; arXiv:2303.07823.
+
+\bibitem{BMR20}
+D.~Beliaev, S.~Muirhead, and A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann. Probab. \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
+
 \bibitem{BS02}
 E.~Bogomolny and C.~Schmit, \emph{Percolation model for nodal domains of chaotic wave functions}, Phys. Rev. Lett. \textbf{88} (2002), no.~11, 114102.
 
@@ -977,6 +984,9 @@ Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number o
 
 \bibitem{VU}
 Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics}, companion paper, 2026.
+
+\bibitem{Hut20}
+T.~Hutchcroft, \emph{Locality of the critical probability for transitive graphs of exponential growth}, Ann. Probab. \textbf{48} (2020), no.~3, 1352--1371; arXiv:1808.08940.
 
 \bibitem{MRV23}
 S.~Muirhead, A.~Rivera, and H.~Vanneuville, with an appendix by L.~K\"ohler-Schindler, \emph{The phase transition for planar Gaussian percolation models without FKG}, Ann. Probab. \textbf{51} (2023), no.~5, 1785--1829, \href{https://doi.org/10.1214/23-AOP1633}{doi:10.1214/23-AOP1633}; arXiv:2010.11770.

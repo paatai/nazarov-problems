@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(1) Lemma 4.1: largest quotient left/right 0.266 (<=1), colouring identity violated 0 times
+(2) Lemma 9.2: max c_k(r)s(r) = 0.730; (b) max of log(tail)-(4r-2K) = -6.63 (<=0)
+(3) smallest eigenvalues for h=0,.01,.1,.3,.6,1: (a) ['2.16e-04', '2.16e-04', '2.16e-04', '2.19e-04', '2.26e-04', '2.46e-04'] (c) ['1.35e-05', '1.35e-05', '1.35e-05', '1.36e-05', '1.38e-05', '1.42e-05']
+    integral of k(t): 0.041667 = 1/24 = 0.041667
