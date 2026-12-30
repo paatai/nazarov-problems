@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -46,7 +47,9 @@ chords through the point have the same length and all its projections have the s
 $3\le d\le6$, is a ball if all its hyperplane sections through the point have the same volume and all its projections have the same volume; for $d\ge7$ this is proved under an
 additional condition. It follows that a counterexample to the question of this sheet in $\R^3$ has no interior point through which all chords have the same length. (2)~No body with a mirror hyperplane, in
 particular no body of revolution, is a counterexample. There is also no counterexample whose symmetry group has an orbit of codimension at most one in the unit sphere, except possibly in $\R^5$ and far from a ball. (3)~Near the ball the problem reduces at second order to one quadratic equation, with rigidity for support functions of
-bounded degree. (4)~In every dimension $d\ge3$, in particular in $\R^3$, there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions
+bounded degree. New on 29~December 2026: in every dimension $d\ge3$ the support function of a counterexample cannot extend holomorphically to a certain fixed, large complex
+neighbourhood of the sphere and be close to $1$ there; it is enough that $M_K$ and $P_K$ are constant on a non-empty open set of directions. For bodies near the ball that are only smooth, or real-analytic with a smaller complex
+neighbourhood, the question is open. (4)~In every dimension $d\ge3$, in particular in $\R^3$, there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions
 outside a set of positive but arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions, and they are not counterexamples. See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -108,10 +111,11 @@ $\R^3$ of constant width and constant brightness is a ball (Howard \cite[Theorem
 \cite{BF87}, so the planar analogue (with $c_1=c_2$) has non-trivial solutions.
 \item \textbf{Local behaviour} (catalogue remark): at the ball both linearizations (of the section and the projection
 functions, given by Radon-type and cosine transforms) vanish on odd perturbations, so the problem is decided at second
-order.
+order. For real-analytic bodies that are close to the ball on a large complex neighbourhood of the sphere this has been carried out, see (vii) in Part~B of the section \emph{Our progress}.
 \item \textbf{Best known in the literature:} $c_1=c_2$ forces a ball; each condition separately has non-ball solutions. For $c_1<c_2$ nothing was found in searches of the literature up to
 December 2026.
-\item \textbf{Most recent confirmation of openness:} the survey \cite{ANRY23} (2023), Problem~1 followed by ``We do not
+\item \textbf{Most recent confirmation of openness:} Gardner's update of his book \cite{Gar26} (version 3.0 of 14~September 2026, p.~37) says about Problem~8.9 of \cite{Gar06}: ``Parts (ii) and (iii) appear to be open.''
+Part~(ii) is the question of this sheet (see \cite[Section~4]{GRYZ12}). Earlier: the survey \cite{ANRY23} (2023), Problem~1 followed by ``We do not
 know the answer to any of these questions even in a small neighborhood of the unit ball''; and \cite{NRZ13}: ``in any
 dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for
 $c_1<c_2$.''
@@ -147,7 +151,8 @@ $P_K$, is the question of this sheet. (A1)--(A4) do not settle it: they say noth
 \item Suppose that $K\subset\R^3$ is such a body. By (A1), $K$ has no interior point through which all chords of $K$ have the same length. ($K$ has no interior point either through which all plane sections have the same area. This is
 true in every dimension, but it is not new: it is contained in \cite[Theorem~3]{MM96}, because $M_K$ is constant.)
 \item (A4) is the second-order form of (A2) at the ball. For the question itself the corresponding equation in $\R^3$ is $V_\varphi=\mathrm{const}$ with $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-2\pi m_u^2$, where $m_u$ is the mean of
-$\partial_u\varphi$ over $C_u$; see (ii) in Part~B. The term $-2\pi m_u^2$ comes from the choice of the largest section among the parallel ones. (A4) settles the equation without this term. With the term it is Lemma~V below, and we have no proof.
+$\partial_u\varphi$ over $C_u$; see (ii) in Part~B. The term $-2\pi m_u^2$ comes from the choice of the largest section among the parallel ones. (A4) settles the equation without this term. With the term it is Lemma~V below; we have a proof only for functions that extend holomorphically to a large complex neighbourhood of the sphere,
+see (vii) in Part~B.
 \end{itemize}
 
 \noindent\emph{How it was checked.} One reader checked all proofs line by line and tried to refute the statements. Another reader, who knew only the statements, found complete proofs of all of them. For (A1) and (A2) these are
@@ -259,16 +264,64 @@ eigenvalues of the complementary block of $u$ is due to Sawyer \cite{Saw97}. For
 estimated by the Cauchy--Schwarz inequality, with the constants $0.89$ and $0.94$ in place of $\frac49$. For $\R^{26}$ the coefficients and the last estimates are computed with exact computer algebra, which was repeated with two other programs. $\square$
 
 Other readers, who knew only the statements, found complete proofs of all three cases. For $\R^{14}$ and $\R^{26}$ one of them has a different last step, one pointwise inequality between polynomials along the boundary curve (constant $0.9$).
+
+\item[(vii)] \emph{Local rigidity for real-analytic bodies with a large complex neighbourhood} (29~December 2026). Let $d\ge3$. For $\rho>0$ let
+\[
+Q_\rho=\{z\in\C^d:\ z_1^2+\dots+z_d^2=1,\ |\operatorname{Im}z|<\sinh\rho\},
+\]
+a complex neighbourhood of $S^{d-1}$. A function on $S^{d-1}$ is called \emph{holomorphic on $Q_\rho$} if it extends to a holomorphic function on $Q_\rho$. Every real-analytic function has this property for some $\rho>0$; spherical polynomials
+and restrictions of entire functions on $\C^d$ have it for every $\rho$. For $\varphi\in C^1(S^{d-1})$ let
+$V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-\frac1{|C_u|}\big(\int_{C_u}\partial_u\varphi\big)^2$, where $|C_u|$ is the measure of $C_u=S^{d-1}\cap u^\perp$; for $d=3$ this is the $V_\varphi$ of (ii). \emph{Linear} means $\varphi(\theta)=\langle b,\theta\rangle$.
+\begin{theorem*}[local rigidity in the real-analytic category]
+\textup{(a)} For every $d\ge3$ there is $\rho_d<\infty$ such that every odd function $\varphi$ on $S^{d-1}$ that is holomorphic on $Q_{\rho_d}$ and for which $V_\varphi$ is constant is linear. No bound for $\varphi$ is assumed.
+
+\textup{(b)} For every $d\ge3$ there are $\rho_d<\infty$ and $\varepsilon_d>0$ such that the following holds. Let $K\subset\R^d$ be a convex body with $h_K=1+f$, where $f$ is holomorphic on $Q_{\rho_d}$ and $|f|\le\varepsilon_d$ there. If $M_K$ and $P_K$
+are constant on some non-empty open subset of $S^{d-1}$, then $K$ is a ball.
+
+\textup{(c)} Let $\rho>0$, and suppose that every odd function that is holomorphic on $Q_\rho$ and has constant $V_\varphi$ is linear. Then \textup{(b)} holds with $Q_\rho$ and some $\varepsilon(\rho,d)>0$ in place of $Q_{\rho_d}$ and $\varepsilon_d$.
+\end{theorem*}
+\noindent Consequently, if $\rho>\rho_d$ and $A<\infty$ are fixed, then among the bodies whose support functions are holomorphic and bounded by $A$ on $Q_\rho$ no counterexample is close to the unit ball in the Hausdorff metric.
+In (iii) the degree of $f$ was bounded and $\varepsilon_L$ depended on it. Here $f$ runs through a neighbourhood of $0$ in an infinite-dimensional space, and this neighbourhood contains many bodies with constant $P_K$ that are not balls.
+
+\emph{What this does not give.} The number $\rho_d$ is large, and the proof does not compute it. Nothing new is proved for bodies near the ball that are only smooth, and for real-analytic bodies with a smaller $Q_\rho$ part~(c) is only a reduction. So the question
+of the source, which is open ``even in a small neighborhood of the unit ball'', is not answered. For smooth bodies one cannot replace ``constant'' by ``constant on an open set'': see (iv).
+
+\emph{Idea of the proof.} For $g$ in the complex rotation group $SO(d,\C)$ with $\log\|g\|<\rho$ the image of $S^{d-1}\cap e_d^\perp$ under $g$ lies in $Q_\rho$. Integrals over these compact sets depend holomorphically on $g$, so $V_\varphi$, $P_K$ and, near the ball,
+$M_K$ (a critical value, by Brunn's theorem) extend to complex directions, and an identity on an open set of real directions holds for all of them. Let $M(t)$ be the maximum of $|\varphi|$ on $\{|\operatorname{Im}z|\le\sinh t\}$. Then $\log M$ is convex; let $N(t)$ be its derivative.
+Suppose that $N$ is large. As in the theory of Wiman and Valiron for entire functions, for suitable $t$ the function $\varphi$ looks near a point of maximum modulus like $e^{N\zeta}$ in one complex direction, and like a function of the scale $N^{-1/2}$ in the others. On a
+suitable complex great sphere through this point $\int(\partial_u\varphi)^2$ has the size $N^{3-d/2}M^2$, but $(\int\partial_u\varphi)^2$, the term that comes from the choice of the largest section, only $N^{4-d}M^2$. If $V_\varphi$ is constant, this is a contradiction,
+since $V_\varphi=O(M(1)^2)$ on the real sphere (for $d>6$ one also uses that $M$ grows fast when $N$ is large). So $N$ is bounded by a number that depends only on $d$. If $\rho_d$ is large in comparison with this number, then $\varphi$ is, up to its size, close to a spherical polynomial of bounded degree, and the theorem on polynomials in (iii), which
+holds in every dimension, gives (a). For bodies one has $P_K-M_K=\frac12V_f+{}$an error of at most $C\delta^{-2}\sup|f|\int_{C_u}|\partial_uf|^2$, also in complex directions, if $f$ is holomorphic in a $\delta$-neighbourhood; here $\delta=1/N$. Constant $P_K$ makes the even part of $f$ quadratically
+small. By convexity of $\log M$ the maximum $M(t)$ of $|f|$ at the radius in question is at most $\varepsilon e^{-cN}$, so all powers of $N$ are harmless, and $N$ stays bounded for every sequence of counterexamples that tends to the ball. A subsequence of the normalized functions
+$f$ converges on $Q_\rho$ to an odd function with constant $V$. This gives (c), and (b) follows from (a) and (c). \hfill$\square$
+
+There are two complete proofs by different methods. The second one was found by a reader who knew only the statements; it uses weighted norms on $Q_\rho$ and compactness, and for (a) a quadratic functional of functions of one complex variable.
+
+\item[(viii)] \emph{Why the smooth case is different: waves of high frequency in the plane.} There are a bounded odd function $m$ on the unit circle and a real-analytic function $g$ on $\R^2$, not affine, such that $\nabla g$ is almost periodic with mean value $0$ and such that for every unit
+vector $u$ the mean value of $(\partial_ug-m(u))^2$ over the line $\{y:\langle y,u\rangle=z\}$ exists and does not depend on $z$. If $m(u)=\langle p,u\rangle$ for a fixed vector $p$, there is no such $g$. This is the equation to which $V_\varphi=\mathrm{const}$ leads (by a heuristic
+computation, $d=3$) for functions that look like $\varphi_0+\lambda^{-1}g(\lambda\,\cdot)$ near a point, $\lambda\to\infty$. This suggests that for smooth functions high frequencies cannot be excluded by an argument at small scales only, while in (vii) they are excluded by the equation itself.
+This is not an example of a function on the sphere with constant $V_\varphi$. (These two statements on the plane were checked line by line by one reader only.)
 \end{itemize}
 
 \noindent\emph{Credits for Part~B.} That $M_K\equiv P_K$ pointwise forces a ball is known in substance (the inclusion of the cross-section body in the
 projection body, due to Petty and Martini, reduces it to the case of equal constants). The mirror-symmetry argument is elementary and may be
 folklore; it is not stated in the sources. The other statements are new as far as we can tell (for (iv): searches of 22 December 2026).
 In (v) the geometry of the orbits is due to Cartan and M\"unzner, in (vi) the integral formula to Harish-Chandra and the law of the eigenvalues of a compression, for all symmetric cones, to Sawyer; the statements about convex bodies are new as far as we can tell (searches of 22 December 2026).
+(vii) and (viii) are new as far as we can tell (searches of 29 December 2026). The method of (vii), the study of a holomorphic function near a point of maximum modulus outside an exceptional set of radii, is that of Wiman and Valiron, see \cite{Hay74};
+the use of the maximum modulus in place of the power series is due to Macintyre \cite{Mac38}, and for functions in general plane domains to Bergweiler, Rippon and Stallard \cite{BRS08}.
 
 \subsection*{What remains open}
-\noindent\emph{Still open:} the question itself, also near the ball, except for bodies with a symmetry group as in (v). For $SO(3)$-invariant bodies in $\R^5$, see (v), it is open far from the ball. The smallest missing step is
-\emph{Lemma V}: if $\varphi\in C^\infty(S^2)$ is odd and $V_\varphi$ is constant, then $\varphi\in H_1$ (no solution up to degree 19 was found numerically). A quadratic functional of the same kind, with other weights and with mean $0$, occurs in the asymptotics of the clusters of eigenvalues of $-\Delta+q$ on $S^2$, $q\in C^\infty(S^2)$ odd; there it is constant only for $q=0$ (Guillemin \cite{Gui78}, Widom \cite{Wid79}; of the first paper we know only the quotation in the second one). The proof uses the mean $0$ and does not carry over to $V_\varphi$.
+\noindent\emph{Still open:} the question itself. Near the ball it is settled for bodies with a symmetry group as in (v), and for real-analytic bodies whose support functions are close to $1$ on the large complex neighbourhood $Q_{\rho_d}$ of the sphere, see (vii); it is open for bodies that are only smooth, and for real-analytic bodies whose
+support functions extend only to a smaller complex neighbourhood. For $SO(3)$-invariant bodies in $\R^5$, see (v), it is open far from the ball. The smallest missing step is the equation of second order.
+
+\smallskip\noindent\emph{Lemma V.} If $\varphi$ is an odd function on $S^{d-1}$, $d\ge3$, and $V_\varphi$ is constant, then $\varphi$ is linear. The state of this statement on 29~December 2026:
+\begin{itemize}
+\item \emph{Proved} for all functions that are holomorphic on $Q_{\rho_d}$, by (vii)(a), without any bound; this contains all spherical polynomials and all restrictions of entire functions on $\C^d$. It is also proved for zonal functions, because then $V_\varphi$ vanishes at the pole, and for the invariant functions in (v).
+\item \emph{Open} for real-analytic functions that are holomorphic only on $Q_\rho$ with $\rho<\rho_d$. If it is true for all functions that are holomorphic on $Q_\rho$, then by (vii)(c) there is no counterexample for which $h_K-1$ is holomorphic and small on this $Q_\rho$.
+\item \emph{Open} for $\varphi\in C^\infty(S^{d-1})$, already for $d=3$ (no solution up to degree 19 was found numerically). Here waves of high frequency are an additional difficulty, see (viii), and we do not know whether Lemma~V for smooth functions would settle the question for smooth
+bodies near the ball.
+\end{itemize}
+A quadratic functional of the same kind, with other weights and with mean $0$, occurs in the asymptotics of the clusters of eigenvalues of $-\Delta+q$ on $S^2$, $q\in C^\infty(S^2)$ odd; there it is constant only for $q=0$ (Guillemin \cite{Gui78}, Widom \cite{Wid79}; of the first paper we know only the quotation in the second one). The proof uses the mean $0$ and does not carry over to $V_\varphi$.
 
 \noindent In Part~A it remains open whether the additional condition in (A2) is necessary for $d\ge21$ (for $7\le d\le20$ it is not needed, by the paper on Part~A named below), and whether (A3) holds for $k<d-1$ without closeness to a ball.
 For $d\ge4$ the theorems say nothing about chords, nor about sections of dimension $k<\frac{d-1}2$.
@@ -277,14 +330,16 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 {\raggedright
-Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B, (i)--(iii)), \texttt{targets/maximal-sections-projections/AUDIT.md} (Part~B, (iv); the complete proofs are in the same folder), \texttt{targets/maximal-sections-cartan/AUDIT.md} (Part~B, (v), (vi); the complete proofs are in the same folder).\\
+Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B, (i)--(iii)), \texttt{targets/maximal-sections-projections/AUDIT.md} (Part~B, (iv); the complete proofs are in the same folder), \texttt{targets/maximal-sections-cartan/AUDIT.md} (Part~B, (v), (vi); the complete proofs are in the same folder), \texttt{targets/constant-maximal-sections-2/AUDIT.md} (Part~B, (vii), (viii); the complete proofs are in the same folder).\\
 Paper on Part~A: Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant sections or chords through a point}
 (\texttt{paper/ball-chords-brightness/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains (A1)--(A4) with complete proofs and two additions, each checked by two readers but not by the
 full procedure behind (A1)--(A4): (A2) without the additional condition for $7\le d\le20$, where the last step is a short computation in interval arithmetic, and (A3) for $k=\frac{d-1}2$.\\
 Paper on Part~B, (i)--(iii): Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}
 (\texttt{paper/bonnesen-sections/main.pdf}, 16~pp.; paper final, passed two independent paper audits).\\
 Paper on Part~B, (iv)--(vi), without $\R^{14}$ and $\R^{26}$ in (vi): Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant maximal sections in most directions}
-(\texttt{paper/constant-projections-maximal-sections/main.pdf}, 25~pp.; paper final, passed two independent paper audits).\par}
+(\texttt{paper/constant-projections-maximal-sections/main.pdf}, 25~pp.; paper final, passed two independent paper audits).\\
+Paper on Part~B, (vii), (viii): Curated by Paata Ivanisvili, \emph{Real-analytic perturbations of the ball with constant maximal sections and constant projections}
+(\texttt{paper/constant-maximal-sections-analytic/main.pdf}, 19~pp.; draft of 29~December 2026, paper audit pending). It contains complete proofs of (vii) and (viii).\par}
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
@@ -294,6 +349,8 @@ Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 (translation of \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934).
 \bibitem[Bon26]{Bon26} T.~Bonnesen, \emph{Beweis f\"ur die Maximaleigenschaft der Kugel nebst einem Beitrag zur Theorie der konvexen K\"orper}, Math. Ann.
 \textbf{95} (1926), 267--276, DOI 10.1007/BF01206611.
+\bibitem[BRS08]{BRS08} W.~Bergweiler, P.~J.~Rippon, G.~M.~Stallard, \emph{Dynamics of meromorphic functions with direct or logarithmic singularities}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 368--400, DOI
+10.1112/plms/pdn007; arXiv:0704.2712.
 \bibitem[Car39]{Car39} \'E.~Cartan, \emph{Sur des familles remarquables d'hypersurfaces isoparam\'etriques dans les espaces sph\'eriques}, Math.~Z. \textbf{45} (1939),
 335--367, DOI 10.1007/BF01580289.
 \bibitem[Fir70]{Fir70} W.~J.~Firey, \emph{Convex bodies of constant outer $p$-measure}, Mathematika \textbf{17} (1970),
@@ -303,6 +360,9 @@ Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
 (September 14, 2026).
 \bibitem[Gui78]{Gui78} V.~Guillemin, \emph{Some spectral results for the Laplace operator with potential on the $n$-sphere}, Adv. Math. \textbf{27} (1978), 273--286.
+\bibitem[GRYZ12]{GRYZ12} R.~J.~Gardner, D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{A problem of Klee on inner section functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), no.~2, 261--279, DOI
+10.4310/jdg/1344430824; arXiv:1101.3364.
+\bibitem[Hay74]{Hay74} W.~K.~Hayman, \emph{The local growth of power series: a survey of the Wiman--Valiron method}, Canad. Math. Bull. \textbf{17} (1974), no.~3, 317--358, DOI 10.4153/CMB-1974-064-0.
 \bibitem[HC57]{HC57} Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), 87--120, DOI
 10.2307/2372387.
 \bibitem[He26]{He26} Z.~He, \emph{What maximal section perimeters fail to determine}, unrefereed manuscript, version~1.0, 7~December 2026, DOI
@@ -313,6 +373,7 @@ Cambridge Univ. Press, Cambridge, 2006.
 10.1016/j.aim.2005.05.015.
 \bibitem[Kle69]{Kle69} V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly
 \textbf{76} (1969), 539--542.
+\bibitem[Mac38]{Mac38} A.~J.~Macintyre, \emph{Wiman's method and the `flat regions' of integral functions}, Quart. J. Math. Oxford Ser. \textbf{9} (1938), 81--88, DOI 10.1093/qmath/os-9.1.81.
 \bibitem[MM96]{MM96} E.~Makai,~Jr., H.~Martini, \emph{On bodies associated with a given convex body}, Canad. Math. Bull. \textbf{39}
 (1996), 448--459, DOI 10.4153/CMB-1996-053-7.
 \bibitem[MMO00]{MMO00} E.~Makai,~Jr., H.~Martini, T.~\'Odor, \emph{Maximal sections and centrally symmetric bodies}, Mathematika

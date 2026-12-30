@@ -1,0 +1,893 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Real-analytic perturbations of the ball with constant maximal sections and constant projections},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{question}[equation]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vt}{\vartheta}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Sd}{S^{d-1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\pa}{\partial}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[Real-analytic perturbations of the ball]{Real-analytic perturbations of the ball\\ with constant maximal sections and constant projections}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 30D20, 44A12, 52A38}
+\keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, spherical harmonics, maximum modulus, Wiman--Valiron method}
+
+\begin{abstract}
+Bonnesen asked whether a convex body in $\R^d$, $d\ge3$, is a ball if all its maximal hyperplane sections have the same volume and all its projections to hyperplanes have the same volume. The question is open, also for bodies near the ball, and we do not answer it. We prove that the ball is locally unique in a class of real-analytic bodies. For every $d\ge3$ there are $\rho_d<\infty$ and $\eps_d>0$ with the following property. Let $K\subset\R^d$ be a convex body whose support function on the unit sphere is $1+f$, where $f$ extends to a holomorphic function with $|f|\le\eps_d$ on the complex neighbourhood $\{z\in\C^d:z\cdot z=1,\ |\im z|<\sinh\rho_d\}$ of the sphere. If the maximal section function and the projection function of $K$ are constant on a nonempty open set of directions, then $K$ is a ball. The main step concerns the equation of second order: if an odd function $\varphi$ is holomorphic on this neighbourhood, and if the variance of the derivative $\pa_u\varphi$ on the great sphere orthogonal to $u$ does not depend on $u$, then $\varphi$ is linear. For smaller neighbourhoods we reduce the local uniqueness of the ball to this equation. The proofs study a holomorphic function near a point of maximum modulus, as in the method of Wiman and Valiron. For smooth functions the situation is different: we show that a model equation in the plane, which describes waves of high frequency, has nontrivial almost periodic solutions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+A \emph{convex body} is a compact convex set $K\subset\R^d$ with nonempty interior. For $u\in\Sd$ and $s\in\R$ let
+\[
+A_K(u,s)=\vol_{d-1}\big(K\cap\{x:\ip xu=s\}\big),\qquad M_K(u)=\max_{s\in\R}A_K(u,s),\qquad P_K(u)=\vol_{d-1}(K|u^\perp),
+\]
+where $K|u^\perp$ is the orthogonal projection of $K$ to $u^\perp$. We call $M_K$ the maximal section function and $P_K$ the projection function of $K$; they are also known as the inner section function and the brightness function. A section of $K$ by a hyperplane orthogonal to $u$ projects isometrically into $K|u^\perp$, so $M_K\le P_K$. For a ball both functions are constant. Bonnesen asked for the converse. The question is Problem~1 in the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23}:
+\begin{quote}
+Does there exist a convex body $K\subset\R^3$ for which all maximal sections and all projections have the same area (possibly different for sections and projections) but which is not a ball?
+\end{quote}
+The authors write that they do not know the answer ``even in a small neighborhood of the unit ball''. Nazarov, Ryabogin and Zvavitch note that ``in any dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$'' \cite[p.~2]{NRZ13}. If $c_1=c_2$, then $K$ is a ball \cite[remark after Question~10]{RYZ12}. A body that is not a ball and for which $M_K$ and $P_K$ are constant will be called a \emph{counterexample}. \emph{We do not answer the question.} We show that there is no counterexample among the convex bodies whose support functions are close to that of the ball on a fixed large complex neighbourhood of the sphere.
+
+\subsection{Results}\label{ss:results}
+Let $z\cdot w=\sum_jz_jw_j$ be the bilinear product on $\C^d$, let $|z|$ be the Hermitian norm, and let
+\[
+Q=\{z\in\C^d:z\cdot z=1\},\qquad Q_\rho=\{z\in Q:|\im z|<\sinh\rho\}\quad(\rho>0).
+\]
+The sets $Q_\rho$ are complex neighbourhoods of $\Sd=Q\cap\R^d$ in the complex manifold $Q$. We say that a function on $\Sd$ is \emph{holomorphic on $Q_\rho$} if it extends to a holomorphic function on $Q_\rho$. The extension is unique, and we denote it by the same letter. Every real-analytic function on $\Sd$ is holomorphic on $Q_\rho$ for some $\rho>0$. Spherical polynomials and the restrictions of entire functions on $\C^d$ are holomorphic on $Q_\rho$ for every $\rho$.
+
+For $u\in\Sd$ let $C_u=\Sd\cap u^\perp$, let $\sigma$ be the $(d-2)$-dimensional surface measure on $C_u$, and let $|C_u|=\sigma(C_u)$. For $\varphi\in C^1(\Sd)$ and $\theta\in C_u$ let $\pa_u\varphi(\theta)$ be the derivative of $\varphi$ at $\theta$ in the direction $u$, which is tangent to $\Sd$ at $\theta$. Put
+\begin{equation}\label{e:V}
+V_\varphi(u)=\int_{C_u}(\pa_u\varphi)^2\dd\sigma-\frac1{|C_u|}\Big(\int_{C_u}\pa_u\varphi\dd\sigma\Big)^2 .
+\end{equation}
+For real $\varphi$ this is $|C_u|$ times the variance of $\pa_u\varphi$ on $C_u$. A function on $\Sd$ is called \emph{linear} if it has the form $\theta\mapsto\ip b\theta$. For such a function $\pa_u\varphi=\ip bu$ is constant on $C_u$, and $V_\varphi=0$. Let $h_K(v)=\max_{x\in K}\ip xv$ be the support function of $K$. If $h_K=1+f$ with a small function $f$, then
+\begin{equation}\label{e:secondorder}
+P_K-M_K=\tfrac12V_f+\text{terms of higher order in $f$};
+\end{equation}
+see Proposition~\ref{p:C2} for a precise statement. So the equation $V_\varphi=\mathrm{const}$ is the equation of second order that belongs to Bonnesen's question at the ball. Our first theorem is about this equation.
+
+\begin{theorem}\label{t:V}
+For every $d\ge3$ there is $\rho_d<\infty$ such that every odd function $\varphi$ on $\Sd$ that is holomorphic on $Q_{\rho_d}$ and for which $V_\varphi$ is constant is linear.
+\end{theorem}
+
+The function $\varphi$ may be complex-valued; then the squares in \eqref{e:V} are squares of complex numbers, and $b\in\C^d$. No bound for $\varphi$ is assumed.
+
+\begin{theorem}\label{t:ball}
+For every $d\ge3$ there are $\rho_d<\infty$ and $\eps_d>0$ with the following property. Let $K\subset\R^d$ be a convex body with $h_K=1+f$ on $\Sd$, where $f$ is holomorphic on $Q_{\rho_d}$ and $|f|\le\eps_d$ on $Q_{\rho_d}$. If $M_K$ and $P_K$ are constant on some nonempty open subset of $\Sd$, then $K$ is a ball.
+\end{theorem}
+
+For smaller neighbourhoods we have a reduction to the equation of second order.
+
+\begin{theorem}\label{t:red}
+Let $d\ge3$ and $\rho>0$, and suppose that every real odd function on $\Sd$ that is holomorphic on $Q_\rho$ and for which $V_\varphi$ is constant is linear. Then there is $\eps>0$ with the following property. Let $K\subset\R^d$ be a convex body with $h_K=1+f$ on $\Sd$, where $f$ is holomorphic on $Q_\rho$ and $|f|\le\eps$ on $Q_\rho$. If $M_K$ and $P_K$ are constant on some nonempty open subset of $\Sd$, then $K$ is a ball.
+\end{theorem}
+
+Theorem~\ref{t:ball} follows from Theorems~\ref{t:V} and~\ref{t:red}. With a bound on a slightly larger neighbourhood, closeness to the ball in the Hausdorff metric is sufficient.
+
+\begin{corollary}\label{c:haus}
+Let $d\ge3$, let $\rho_d$ be as in Theorem~\textup{\ref{t:ball}}, and let $\rho>\rho_d$ and $A<\infty$. There is $\eta>0$ with the following property. Let $K\subset\R^d$ be a convex body for which $M_K$ and $P_K$ are constant, $h_K$ is holomorphic on $Q_\rho$, and $|h_K|\le A$ on $Q_\rho$. If the Hausdorff distance of $K$ to the unit ball is at most $\eta$, then $K$ is a ball.
+\end{corollary}
+
+Some comments may be useful.
+
+(1) The proofs use compactness arguments and do not give values of $\rho_d$ and $\eps_d$. They work only if $\rho_d$ is large. We prove nothing new for bodies near the ball that are only smooth. For real-analytic bodies with a smaller neighbourhood $Q_\rho$ we have only the reduction in Theorem~\ref{t:red}. So the words ``even in a small neighborhood of the unit ball'' in \cite{ANRY23} remain justified.
+
+(2) The functions $f$ in Theorem~\ref{t:ball} form a neighbourhood of $0$ in a space of infinite dimension. It contains the functions $h_K-1$ of many bodies with constant $P_K$ that are not balls; see Remark~\ref{ex:brightness}. So the hypothesis on $M_K$ cannot be omitted.
+
+(3) For smooth bodies it is not sufficient that $M_K$ and $P_K$ are constant on an open set. In every dimension $d\ge3$ there are convex bodies of revolution, not balls, with $h_K$ arbitrarily close to $1$ in $C^\infty$, for which $P_K$ is constant and $M_K$ is constant on an open set whose complement has arbitrarily small measure \cite[Theorem~1]{CPMS}. In Theorem~\ref{t:ball} the step from the open set to the sphere is made by analytic continuation.
+
+\subsection{What was known}\label{ss:known}
+Each of the two conditions alone has solutions that are not balls. For constant $P_K$ this goes back to Blaschke, see \cite{Gar06}; for constant $M_K$ it was proved by Nazarov, Ryabogin and Zvavitch \cite{NRZ13,NRZ14}. If $K$ is centrally symmetric, or symmetric with respect to a hyperplane, and if both functions are constant, then $K$ is a ball; see \cite[Theorem~3.3.6]{Gar06} and \cite[Theorem~A]{CS}. In particular no body of revolution is a counterexample. For other symmetry groups with large orbits see \cite{CPMS}. If one of the two functions is replaced by the volume of the sections through a fixed interior point, there are positive results in \cite{MM96} and \cite{BC}.
+
+Near the ball the following was known for $d=3$. The expansion \eqref{e:secondorder} holds with an error $O(\|f\|_{C^2}^3)$ \cite[Theorem~B]{CS}. If $\varphi$ is an odd spherical polynomial and $V_\varphi$ is constant, then $\varphi$ is linear \cite[Theorem~C]{CS}. Hence for every $L$ there is $\eps_L>0$ such that there is no counterexample with $h_K=1+f$, where $f$ is a spherical polynomial of degree at most $L$ and $|f|\le\eps_L$ \cite[Theorem~D]{CS}. In these theorems $\eps_L$ depends on the degree. In Theorem~\ref{t:ball} there is no bound for the degree, and $f$ need not be a polynomial. If the second term of \eqref{e:V} is omitted, then the equation $\int_{C_u}(\pa_u\varphi)^2\dd\sigma=\mathrm{const}$ has only the solution $\varphi=0$ among all odd functions of class $C^3$; this is proved with a maximum principle in \cite[Theorem~1.5]{BC}. The second term comes from the choice of the largest section among the parallel ones, and the maximum principle does not apply to \eqref{e:V}.
+
+According to the update of Gardner's book from September 2026, parts (ii) and (iii) of its Problem~8.9 ``appear to be open'' \cite[p.~37]{Gar26}; part~(ii) is Bonnesen's question \cite[Section~4]{GRYZ12}. The report \cite{BIRS26} of a workshop mentions ``the Klee and Bonnesen problems'' among the problems that have been resolved, without a statement or a reference; we understand this as a reference to \cite{NRZ13,NRZ14}. As far as we know, the theorems of this paper are new.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+\emph{Complex directions.} Let $G=SO(d,\C)$ and $\tau(g)=\log\|g\|$ for $g\in G$, where $\|g\|$ is the operator norm. If $\varphi$ is holomorphic on $Q_\rho$ and $\tau(g)<\rho$, then the image under $g$ of the great sphere $\Sigma=\Sd\cap e_d^\perp$ is a compact subset of $Q_\rho$. So the integrals in \eqref{e:V} over $C_u=g\Sigma$, $u=ge_d$, are defined for complex $g$ also, and they are holomorphic functions of $g$. If $V_\varphi$ is constant for real directions, then it is constant for complex directions.
+
+\emph{Good radii.} Let $\mu(t)$ be the maximum of $|\varphi|$ on $\{z\in Q:|\im z|\le\sinh t\}$. By the three lines theorem $\log\mu$ is a convex function of $t$. Let $N(t)$ be its derivative. In the theory of Wiman and Valiron \cite{Hay74} an entire function is compared with a monomial near a point where its modulus is maximal on a circle, for all radii outside a small exceptional set. Macintyre \cite{Mac38} replaced the power series by the maximum modulus, and Bergweiler, Rippon and Stallard \cite[Section~2]{BRS08} extended the method to functions in more general plane domains. We use this idea for the domains $Q_t$. Suppose that $N=N(t)$ is large and that $t$ is a \emph{good} radius, which means that $N$ is almost constant near $t$. Near a point $z_0$ with $|\varphi(z_0)|=\mu(t)$ the function $\varphi$ looks like $e^{N\zeta}$ in the complex direction in which $|\im z|$ increases. In the other directions it looks like a fixed function $\cG$ at the scale $N^{-1/2}$, with $|\cG(\xi)|\le e^{-a|\xi|^2/2}$ on $\R^{d-2}$. We consider the complex great spheres $g\Sigma$ that touch the boundary of $Q_t$ at $z_0$. On such a sphere $\pa_u\varphi$ has the size $N\mu$ on a cap of radius $N^{-1/2}$. Hence $\int(\pa_u\varphi)^2$ is of the order $N^{3-d/2}\mu^2$, at least for one of these spheres, while $\big(\int\pa_u\varphi\big)^2=O(N^{4-d}\mu^2)$. For $d\ge3$ the second quantity is smaller than the first one. So the term of \eqref{e:V} that comes from the choice of the largest section is negligible for these complex directions. For real directions both terms are of the same order in general, and this is the difficulty in the smooth case.
+
+\emph{Theorem~\ref{t:V}.} The constant $V_\varphi$ is at most of the order $\mu(1)^2$. By the last paragraph this is impossible if $N$ is large; for $d>6$ one also uses that $\mu$ grows fast if $N$ is large. So $N$ is bounded by a number $m$ that depends only on $d$. If $\rho$ is large in comparison with $m$, then the components of $\varphi$ of degree larger than $m$ are very small on $\Sd$. So $\varphi$ is close to a polynomial of degree at most $m$, and for polynomials the theorem is proved by looking at the complex directions at infinity.
+
+\emph{Theorem~\ref{t:red}.} For bodies near the ball the function $P_K-M_K$ extends to complex directions also, because $M_K$ is a critical value of a holomorphic function. There is an exact formula for $P_K-A_K$ (Lemma~\ref{l:section}), which shows that $P_K-M_K-\frac12V_f$ is small in comparison with $\int_{C_u}|\pa_uf|^2$, also for complex directions. If $P_K$ is constant, then the even part of $f$ is quadratically small. Let $\mu(t)$ and $N(t)$ belong to the function $f$. In a neighbourhood of size $1/N$ all errors are bounded by $\mu(t)^3$ times a power of $N$. By convexity $\mu(t)\le\eps e^{-cN}$ at a distance from the boundary of $Q_\rho$, and so all powers of $N$ are harmless. Hence $N$ is bounded for every sequence of counterexamples that tends to the ball. A subsequence of the normalized functions $f$ converges to an odd function $\varphi\ne0$ on $Q_\rho$ without linear part, and $V_\varphi$ is constant.
+
+Theorems~\ref{t:V}--\ref{t:red} have a second proof by a different method, which was found independently: it uses weighted supremum norms on $Q_\rho$ and compactness in place of good radii, and for Theorem~\ref{t:V} a quadratic functional of holomorphic functions on the unit disc. It is contained in the records of the problem \cite{N110}. Our Lemma~\ref{l:comp} and Lemma~\ref{l:section} are taken from it.
+
+\subsection{Smooth functions}\label{ss:smooth}
+In Theorem~\ref{t:red} waves of high frequency are excluded by the equation, because the functions are holomorphic on a fixed neighbourhood of the sphere. For smooth functions there is no such argument. If $d=3$ and if $\varphi$ looks like $\varphi_0+\lambda^{-1}g(\lambda\,\cdot)$ near a point, where $\lambda$ is large, then a formal computation leads from $V_\varphi=\mathrm{const}$ to an equation for the function $g$ on $\R^2$: for every unit vector $u$ the mean value of $(\pa_ug-m(u))^2$ over the lines orthogonal to $u$ is the same for all these lines. Here $m$ is an odd function on the unit circle. We show in Section~\ref{s:waves} that this equation has real-analytic almost periodic solutions that are not affine. So it is unlikely that high frequencies can be excluded for smooth functions by an argument at small scales. This does not give a function on the sphere with constant $V_\varphi$. The question whether every odd function $\varphi\in C^\infty(\Sd)$ with constant $V_\varphi$ is linear is open for every $d\ge3$.
+
+\subsection{Organization and conventions}\label{ss:conventions}
+Section~\ref{s:prelim} contains the complex sphere, spherical harmonics and the form $V$ in complex directions. Good radii are treated in Section~\ref{s:radii}, and the lower bound at a good radius in Section~\ref{s:lower}. Theorem~\ref{t:V} is proved in Section~\ref{s:V}. Section~\ref{s:bodies} is about bodies near the ball, and Theorems~\ref{t:ball} and~\ref{t:red} and Corollary~\ref{c:haus} are proved in Section~\ref{s:proofs}. Section~\ref{s:compl} contains some complements, Section~\ref{s:waves} the plane waves, and Section~\ref{s:open} open questions.
+
+Throughout, $d\ge3$ and $n=d-1$. The letters $C$ and $c$ denote positive constants that depend only on $d$, unless something else is said; they may change from line to line. We write $\omega_n$ for the volume of the unit ball of $\R^n$, $e_1,\dots,e_d$ for the standard basis, and
+\[
+\Sigma=\Sd\cap e_d^\perp,\qquad |\Sigma|=\sigma(\Sigma)=n\omega_n .
+\]
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{The complex sphere and the complex rotation group}\label{ss:group}
+For $z\in Q$ let $t(z)\ge0$ be the number with $\sinh t(z)=|\im z|$. If $z=a+ib$ with $a,b\in\R^d$, then $|a|^2-|b|^2=1$ and $a\cdot b=0$. So
+\begin{equation}\label{e:t}
+|a|=\cosh t(z),\qquad |b|=\sinh t(z),\qquad |z|^2=\cosh2t(z),\qquad Q_\rho=\{z\in Q:t(z)<\rho\}.
+\end{equation}
+Let $G=SO(d,\C)$ be the group of the complex $d\times d$ matrices $g$ with $g^Tg=1$ and $\det g=1$. It acts on $Q$. Let $\tau(g)=\log\|g\|$, where $\|g\|$ is the operator norm for the Hermitian norm of $\C^d$. For $t\in\R$ let $a_t\in G$ be the identity on $e_2,\dots,e_{d-1}$ and
+\begin{equation}\label{e:at}
+a_te_1=\cosh t\,e_1-i\sinh t\,e_d,\qquad a_te_d=\cosh t\,e_d+i\sinh t\,e_1 .
+\end{equation}
+Let $so(d)$ be the space of the real antisymmetric matrices. We say that $L\in so(d)$ is a \emph{unit generator} if there are orthonormal vectors $v,w\in\R^d$ with $Lv=w$, $Lw=-v$ and $L=0$ on $\{v,w\}^\perp$. Then $e^{\zeta L}v=\cos\zeta\,v+\sin\zeta\,w$ for $\zeta\in\C$.
+
+\begin{lemma}\label{l:group}
+\begin{enumerate}
+\item[(a)] Every $z\in Q$ has the form $z=ka_te_1$ with $t=t(z)$ and $k\in SO(d)$.
+\item[(b)] $\tau(gh)\le\tau(g)+\tau(h)$ for $g,h\in G$; $\tau(kg)=\tau(gk)=\tau(g)$ for $k\in SO(d)$; $\tau(a_t)=|t|$; and $\tau(e^{\zeta L})=|\im\zeta|$ if $L$ is a unit generator.
+\item[(c)] $t(gz)\le\tau(g)+t(z)$ for $g\in G$ and $z\in Q$.
+\item[(d)] For $\rho>0$ the set $G_\rho=\{g\in G:\tau(g)<\rho\}$ is open and connected. If a holomorphic function on $G_\rho$ vanishes on a nonempty open subset of $SO(d)$, then it vanishes identically.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $z=a+ib$ as above. We choose $k\in SO(d)$ with $ke_1=a/|a|$ and, if $b\ne0$, $ke_d=-b/|b|$. This is possible because $d\ge3$.
+
+(b) The first two statements are clear. The matrix $a_t$ is Hermitian with the eigenvalues $e^{t}$, $e^{-t}$ and $1$. If $\zeta=\xi+i\eta$, then $e^{\xi L}\in SO(d)$, and $e^{i\eta L}$ is Hermitian with the eigenvalues $e^{\eta}$, $e^{-\eta}$ and $1$.
+
+(c) Every $g\in G$ has a polar decomposition
+\begin{equation}\label{e:polar}
+g=k\exp(iX),\qquad k\in SO(d),\quad X\in so(d).
+\end{equation}
+Indeed, $g^*g\in G$ is Hermitian and positive, so $g^*g=\exp(2H)$ with a Hermitian matrix $H$. Since $(g^*g)^T=(g^*g)^{-1}$, we have $H^T=-H$. So $H=iX$ with $X\in so(d)$. The matrix $k=g\exp(-iX)$ is unitary and $k^Tk=1$, hence $k$ is real. Let $\tau_1,\tau_2,\dots\ge0$ be the rotation speeds of $X$ in its invariant planes. The Hermitian matrix $\exp(iX)$ has the eigenvalues $e^{\pm\tau_j}$, and also $1$ if $X$ has a kernel. So $\tau(g)=\max_j\tau_j$. In the $j$-th plane $\exp(iX)$ is the map $x\mapsto\cosh\tau_j\,x+i\sinh\tau_j\,J_jx$, where $J_j$ is a rotation by a right angle. For $x\in\Sd$ with the components $x^{(j)}$ in these planes we get $|\im gx|^2=\sum_j\sinh^2\tau_j\,|x^{(j)}|^2\le\sinh^2\tau(g)$, that is, $t(gx)\le\tau(g)$. For $z\in Q$ we use (a): $gz=(gka_t)e_1$, so $t(gz)\le\tau(gka_t)\le\tau(g)+t(z)$.
+
+(d) The map $(k,X)\mapsto k\exp(iX)$ is a diffeomorphism of $SO(d)\times so(d)$ onto $G$, and $G_\rho$ corresponds to the set where the norm of $X$ is less than $\rho$. So $G_\rho$ is open and connected. The Lie algebra of $G$ is $so(d)\oplus i\,so(d)$. So $SO(d)$ is a totally real submanifold of $G$ of maximal dimension. A holomorphic function that vanishes on an open subset of $SO(d)$ vanishes in a neighbourhood of this subset in $G$, and hence on $G_\rho$.
+\end{proof}
+
+\subsection{The maximum modulus}\label{ss:mu}
+For orthonormal vectors $v,w\in\R^d$ let $\gamma_{v,w}(\zeta)=\cos\zeta\,v+\sin\zeta\,w$, $\zeta\in\C$. By \eqref{e:t} we have $t(\gamma_{v,w}(\zeta))=|\im\zeta|$, and every point of $Q$ lies on one of these curves. If a holomorphic function $f$ on $Q_\rho$ vanishes on $\Sd$, then all functions $f\circ\gamma_{v,w}$ vanish on the real line, and so $f=0$. In particular the holomorphic extension of a function on $\Sd$ is unique, and the extension of an odd function is odd.
+
+For a holomorphic function $f\ne0$ on $Q_\rho$ let
+\[
+\mu_f(t)=\max\{|f(z)|:z\in Q,\ t(z)\le t\},\qquad 0\le t<\rho .
+\]
+
+\begin{lemma}\label{l:convex}
+The function $\log\mu_f$ is finite, convex and nondecreasing on $[0,\rho)$, and $\mu_f(t)=\max\{|f(z)|:t(z)=t\}$. The same holds for $\max(\mu_f,\mu_{f_1})$ if $f_1$ is a second function of this kind. The right derivative $N_f$ of $\log\mu_f$ is finite and nondecreasing on $[0,\rho)$, and $\log\mu_f(t')-\log\mu_f(t)=\int_t^{t'}N_f(s)\dd s$.
+\end{lemma}
+
+\begin{proof}
+The function $f\circ\gamma_{v,w}$ has the period $2\pi$ and is holomorphic in $|\im\zeta|<\rho$. By Hadamard's three lines theorem $y\mapsto\sup_{x\in\R}\log|f(\gamma_{v,w}(x+iy))|$ is convex on $(-\rho,\rho)$, or it is identically $-\infty$. Let $\Lambda(y)$ be the supremum of these functions over all $(v,w)$. It is the logarithm of the maximum of $|f|$ on $\{t(z)=|y|\}$. So $\Lambda$ is convex and even, hence nondecreasing for $y\ge0$, and $\Lambda(t)=\log\mu_f(t)$. If $\Lambda(y)=-\infty$ for some $y$, then $\mu_f(0)=0$ and $f=0$. The remaining statements follow. The right derivative at $0$ is finite because $\Lambda$ is convex in a neighbourhood of $0$.
+\end{proof}
+
+If $L$ is a unit generator and $f$ is holomorphic on $Q_\rho$, then by Lemma~\ref{l:group}(b),(c) and Cauchy's estimate
+\begin{equation}\label{e:cauchy}
+\Big|\frac{\mathrm d}{\mathrm d\zeta}\Big|_{\zeta=0}f(ge^{\zeta L}x)\Big|\le\delta^{-1}\mu_f(\tau(g)+\delta)\qquad(g\in G,\ x\in\Sd,\ \delta>0,\ \tau(g)+\delta<\rho).
+\end{equation}
+
+\subsection{Spherical harmonics}\label{ss:harm}
+Let $H_k$ be the space of the complex-valued spherical harmonics of degree $k$ on $\Sd$, and let $N_k=\dim H_k\le C(1+k)^{d-2}$. Every $Y\in H_k$ is the restriction of a harmonic homogeneous polynomial of degree $k$, which we denote by $Y$ also; so $Y$ is defined on $\C^d$. Let $\bar\sigma$ be the rotation invariant probability measure on $\Sd$, and let $\|\cdot\|_2$ be the norm of $L^2(\bar\sigma)$. For a function $\varphi\in L^2(\bar\sigma)$ let $\varphi_k\in H_k$ be its component of degree $k$.
+
+\begin{lemma}\label{l:comp}
+There is $A=A(d)\ge1$ such that the following holds.
+\begin{enumerate}
+\item[(a)] If $\varphi$ is holomorphic on $Q_\rho$ and $0\le t<t'<\rho$, then for all $k\ge0$
+\[
+\mu_{\varphi_k}(t)\le C(1+k)^Ae^{-k(t'-t)}\mu_\varphi(t'),\qquad\sup_{\Sd}|\nabla\varphi_k|\le k\sup_{\Sd}|\varphi_k| .
+\]
+\item[(b)] The series $\sum_k\varphi_k$ converges to $\varphi$ locally uniformly on $Q_\rho$.
+\item[(c)] If $Y\in H_k$, $Y\ne0$ and $\nu=e_1-ie_d$, then $Y(h\nu)\ne0$ for some $h\in SO(d)$.
+\end{enumerate}
+\end{lemma}
+\noindent Here $|\nabla\varphi_k(\theta)|$ is the largest modulus of a derivative of $\varphi_k$ at $\theta$ in the direction of a unit tangent vector, and $\mu_0=0$.
+
+\begin{proof}
+Let $\alpha=\frac{d-2}2$, and let $P_k$ be the Gegenbauer polynomial $C_k^{(\alpha)}$ divided by its value at $1$. Let $(Y_j)$ be a basis of $H_k$ that consists of real functions and is orthonormal in $L^2(\bar\sigma)$. By the addition theorem \cite[Chapter~3]{Gro96}, $\sum_jY_j(z)Y_j(w)=N_kP_k(z\cdot w)$ for $z,w\in\Sd$. Both sides are holomorphic in $z\in Q$ and in $w\in Q$. So the identity holds for $z,w\in Q$. For $w=\bar z$ it gives
+\begin{equation}\label{e:add}
+\sum_j|Y_j(z)|^2=N_kP_k(\cosh2t(z))\qquad(z\in Q).
+\end{equation}
+The generating function $\sum_kC^{(\alpha)}_k(\cos\theta)r^k=(1-re^{i\theta})^{-\alpha}(1-re^{-i\theta})^{-\alpha}$ shows that
+\[
+P_k(\cosh s)=\sum_{j=0}^kp_{kj}e^{(k-2j)s},\qquad p_{kj}>0,\quad\sum_{j=0}^kp_{kj}=1,\quad p_{k0}=\frac{\alpha(\alpha+1)\cdots(\alpha+k-1)}{2\alpha(2\alpha+1)\cdots(2\alpha+k-1)}\ge c(1+k)^{-\alpha}.
+\]
+Hence
+\begin{equation}\label{e:P}
+c(1+k)^{-\alpha}e^{ks}\le p_{k0}e^{ks}\le P_k(\cosh s)\le e^{ks}\qquad(s\ge0).
+\end{equation}
+Let $\dd h$ be the Haar probability measure on $SO(d)$. For $Y\in H_k$ and $z\in Q$ we have
+\begin{equation}\label{e:schur}
+\int_{SO(d)}|Y(hz)|^2\dd h=P_k(\cosh2t(z))\,\|Y\|_2^2 .
+\end{equation}
+Indeed, the left side is a Hermitian form in $Y$ that is invariant under the maps $Y\mapsto Y\circ h_1$, $h_1\in SO(d)$. Since $d\ge3$, the representation of $SO(d)$ on $H_k$ is irreducible. By Schur's lemma the form is $c(z)\|Y\|_2^2$. The sum over $Y=Y_1,Y_2,\dots$ and \eqref{e:add} give $c(z)=P_k(\cosh2t(z))$.
+
+(c) Let $s\to\infty$. Then $2e^{-s}a_se_1\to\nu$. Since $Y$ is homogeneous of degree $k$, \eqref{e:schur} for $z=a_se_1$ gives $\int|Y(h\nu)|^2\dd h=\lim4^ke^{-2ks}P_k(\cosh2s)\|Y\|_2^2=4^kp_{k0}\|Y\|_2^2>0$.
+
+(a) Let $\chi_k$ be the character of the representation on $H_k$; it is real. Then $\varphi_k(z)=N_k\int\chi_k(h)\varphi(h^{-1}z)\dd h$ for $z\in\Sd$. Both sides are holomorphic on $Q_\rho$, so this holds on $Q_\rho$. As $\int|\chi_k|\dd h\le(\int\chi_k^2\dd h)^{1/2}=1$, we get $\mu_{\varphi_k}(t')\le N_k\mu_\varphi(t')$. By \eqref{e:schur} for a point $z$ with $t(z)=t'$ and by \eqref{e:P},
+\[
+c(1+k)^{-\alpha}e^{2kt'}\|\varphi_k\|_2^2\le\mu_{\varphi_k}(t')^2\le N_k^2\mu_\varphi(t')^2 .
+\]
+On the other hand, by the Cauchy--Schwarz inequality, \eqref{e:add} and \eqref{e:P}, $|\varphi_k(z)|^2\le N_ke^{2kt}\|\varphi_k\|_2^2$ if $t(z)\le t$. This gives the first estimate in (a). On a great circle $\varphi_k$ is a trigonometric polynomial of degree at most $k$, and the second estimate is Bernstein's inequality.
+
+(b) By (a) the series converges uniformly on $\{t(z)\le t\}$ for every $t<\rho$. Its sum is holomorphic on $Q_\rho$ and has the same components on $\Sd$ as $\varphi$. So it is equal to $\varphi$ on $\Sd$, and hence on $Q_\rho$.
+\end{proof}
+
+\subsection{The form \texorpdfstring{$V$}{V} in complex directions}\label{ss:Vcomplex}
+Let $f$ be holomorphic on $Q_\rho$. For $g\in G_\rho$ and $x\in\Sigma$ let
+\begin{equation}\label{e:Fg}
+F_{f,g}(x)=\frac{\mathrm d}{\mathrm d\vt}\Big|_{\vt=0}f\big(g(\cos\vt\,x+\sin\vt\,e_d)\big),\qquad
+\cV_f(g)=\int_\Sigma F_{f,g}^2\dd\sigma-\frac1{|\Sigma|}\Big(\int_\Sigma F_{f,g}\dd\sigma\Big)^2 .
+\end{equation}
+These numbers are defined, because $t(gx)\le\tau(g)<\rho$ by Lemma~\ref{l:group}(c).
+
+\begin{lemma}\label{l:Vc}
+\begin{enumerate}
+\item[(a)] $\cV_f$ is holomorphic on $G_\rho$, and $\cV_f(g)=V_f(ge_d)$ for $g\in SO(d)$. If $V_f$ has the constant value $c$ on a nonempty open subset of $\Sd$, then $\cV_f=c$ on $G_\rho$.
+\item[(b)] $|F_{f,g}(x)|\le\delta^{-1}\mu_f(\tau(g)+\delta)$ if $\delta>0$ and $\tau(g)+\delta<\rho$.
+\item[(c)] $\cV_{f\circ k}(g)=\cV_f(kg)$ for $k\in SO(d)$. If $\ell(z)=b\cdot z$ with $b\in\C^d$, then $\cV_{f+\ell}=\cV_f$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $F_{f,g}(x)$ is holomorphic in $g$ and smooth in $(g,x)$, and $\Sigma$ is compact; so $\cV_f$ is holomorphic. If $g\in SO(d)$ and $u=ge_d$, then $g$ maps $\Sigma$ onto $C_u$, and $F_{f,g}(x)=\pa_uf(gx)$. The last statement follows from Lemma~\ref{l:group}(d). (b) is \eqref{e:cauchy}, because $\cos\vt\,x+\sin\vt\,e_d=e^{\vt L}x$ with a unit generator $L$. The first statement in (c) is clear. For the second one note that $F_{\ell,g}(x)=b\cdot ge_d$ does not depend on $x$; adding a constant to $F_{f,g}$ does not change $\cV_f(g)$.
+\end{proof}
+
+\section{Good radii}\label{s:radii}
+
+For $x>1$ let $\ell(x)=(\log x)^2$. Let $N:[T,T+h)\to[0,\infty)$ be a nondecreasing function. A point $t\in[T,T+h)$ is called \emph{good} for $N$ if $N(t)>1$, the interval $\{t':|t'-t|\le2\ell(N(t))/N(t)\}$ is contained in $[T,T+h)$, and
+\begin{equation}\label{e:good}
+|N(t')-N(t)|\le\ell(N(t))^{-2}N(t)\qquad\text{for all $t'$ in this interval.}
+\end{equation}
+
+\begin{lemma}\label{l:good}
+There is an absolute constant $C_*$ such that the following holds for $0<h\le1$. If $N:[T,T+h)\to[0,\infty)$ is nondecreasing and $N(T)\ge C_*h^{-2}$, then there is a good point $t\in[T,T+\frac h2]$ for $N$.
+\end{lemma}
+
+\begin{proof}
+Let $t_0=T$. As long as $t_j<T+\frac h4$ let $N_j=N(t_j)$, $\ell_j=\ell(N_j)$ and $t_{j+1}=t_j+8\ell_j/N_j$. Suppose first that
+\begin{equation}\label{e:growth}
+N_{j+1}>(1+\tfrac12\ell_j^{-2})N_j
+\end{equation}
+for all these $j$. For $i\ge0$ let $L_i=\log(2^{i+1}N(T))$. If $2^iN(T)\le N_j<2^{i+1}N(T)$, then $\ell_j\le L_i^2$. So by \eqref{e:growth} this holds for at most $1+\log2/\log(1+\frac12L_i^{-4})\le4L_i^4$ indices $j$, and for each of them $t_{j+1}-t_j\le8L_i^2/(2^iN(T))$. Hence
+\begin{equation}\label{e:steps}
+\sum_j(t_{j+1}-t_j)\le32\sum_{i\ge0}\frac{L_i^6}{2^iN(T)}\le C\,\frac{(\log N(T))^6}{N(T)}<\frac h8,
+\end{equation}
+if $C_*$ is large. So the points $t_j$ do not leave $[T,T+\frac h8]$, and there are infinitely many of them. The quotients $N_{j+1}/N_j$ are bounded from below by $1+\frac12(\log N(T+\frac h8))^{-4}$. This contradicts $N_j\le N(T+\frac h8)<\infty$.
+
+So there is a first $j$ for which \eqref{e:growth} is false. The estimate \eqref{e:steps} holds for the sum over the steps up to this $j$, so $t_{j+1}\le T+\frac h8$. Let $t=\frac12(t_j+t_{j+1})$. Since $N(t)\ge N_j$ and $\ell(x)/x$ is decreasing for $x\ge e^2$, we have $2\ell(N(t))/N(t)\le2\ell_j/N_j$. Hence $|t'-t|\le2\ell(N(t))/N(t)$ implies $t'\in[t_j,t_{j+1}]$, and then
+\[
+|N(t')-N(t)|\le N_{j+1}-N_j\le\tfrac12\ell_j^{-2}N_j\le\ell(N(t))^{-2}N(t).
+\]
+In the last step we used $\ell(N(t))\le\sqrt2\,\ell_j$, which holds for large $C_*$ because $N_j\le N(t)\le(1+\frac12\ell_j^{-2})N_j$.
+\end{proof}
+
+In the main estimate of Section~\ref{s:lower} the factor $N^{3-d/2}$ appears. For $d>6$ it is small if $N$ is large. Then we need a good point at which the growth of the function compensates this factor.
+
+\begin{lemma}\label{l:good2}
+For $B\ge1$ and $0<h\le1$ there is $N_*=N_*(B,h,d)$ with the following property. Let $\Lambda:[T,T+h)\to\R$ be convex and nondecreasing with the right derivative $N$, and let $N(T)\ge N_*$. Then there is a good point $t\in[T,T+\frac h2]$ for $N$ with
+\begin{equation}\label{e:gain}
+N(t)^{3-\frac d2}e^{2(\Lambda(t)-\Lambda(T))}\ge B .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $h_j=2^{-j-4}h$, $s_0=T+\frac h8$ and $s_{j+1}=s_j+2h_j$ for $j\ge0$. Then $s_j<T+\frac38h$ for all $j$. If $N(s_j)\ge C_*h_j^{-2}$, then by Lemma~\ref{l:good}, applied on $[s_j,s_j+h_j)$, there is a good point $t_j\in[s_j,s_j+\frac12h_j]$ for $N$. We have
+\begin{equation}\label{e:gainj}
+\Lambda(t_0)-\Lambda(T)\ge\tfrac h8N(T),\qquad\Lambda(t_j)-\Lambda(T)\ge h_{j-1}N(t_{j-1})\quad(j\ge1),
+\end{equation}
+because $t_j-t_{j-1}\ge2h_{j-1}-\frac12h_{j-1}$. If $d\le6$, then $t=t_0$ satisfies \eqref{e:gain} if $N(T)$ is large, since $N(t_0)\ge1$.
+
+Let $d>6$ and $\beta=\frac d2-3>0$. Suppose that no good point in $[T,T+\frac h2]$ satisfies \eqref{e:gain}. Then
+\begin{equation}\label{e:nogain}
+N(t_j)>B^{-1/\beta}\exp\big(\tfrac2\beta(\Lambda(t_j)-\Lambda(T))\big)
+\end{equation}
+whenever $t_j$ is defined. Let $B_0\ge4C_*$ be a large constant that depends on $B$ and $d$. We show by induction that all $t_j$ are defined and that $N(t_j)\ge B_0h_j^{-3}$, if $N(T)$ is large. For $j=0$ this follows from \eqref{e:nogain} and \eqref{e:gainj}. Let $j\ge1$. Then $N(s_j)\ge N(t_{j-1})\ge B_0h_{j-1}^{-3}\ge C_*h_j^{-2}$. So $t_j$ is defined, and by \eqref{e:nogain} and \eqref{e:gainj}
+\[
+N(t_j)\ge B^{-1/\beta}\exp\big(\tfrac2\beta B_0h_{j-1}^{-2}\big)\ge8B_0h_{j-1}^{-3}=B_0h_j^{-3},
+\]
+if $B_0$ is large. Hence $N$ is unbounded on $[T,T+\frac h2]$. This is a contradiction.
+\end{proof}
+
+\section{The lower bound at a good radius}\label{s:lower}
+
+\begin{proposition}\label{p:lower}
+For every $t_*>0$ there are $c_*>0$ and $N_\circ<\infty$, depending only on $t_*$ and $d$, with the following property. Let $\varphi\ne0$ be an odd function that is holomorphic on $Q_\rho$, let $t_*\le t<\rho$, let $N=N_\varphi(t)\ge N_\circ$ and $\ell=(\log N)^2$, and suppose that $t+\ell/N<\rho$ and
+\begin{equation}\label{e:goodhyp}
+|N_\varphi(t')-N|\le\ell^{-2}N\qquad\text{for }|t'-t|\le\ell/N .
+\end{equation}
+Then there is $g\in G$ with $\tau(g)=t$ and $|\cV_\varphi(g)|\ge c_*N^{3-\frac d2}\mu_\varphi(t)^2$.
+\end{proposition}
+
+It is important for the proof of Theorem~\ref{t:V} that $c_*$ and $N_\circ$ do not depend on $t\in[t_*,\infty)$.
+
+\begin{proof}
+Suppose that this is false for some $t_*$. Then there are odd functions $\varphi_i\ne0$, holomorphic on $Q_{\rho_i}$, and $t_i\in[t_*,\rho_i)$ such that the hypotheses hold for $\varphi_i$, $t_i$, such that $N_i=N_{\varphi_i}(t_i)\to\infty$, and
+\begin{equation}\label{e:contra}
+\sup_{\tau(g)=t_i}|\cV_{\varphi_i}(g)|=o\big(N_i^{3-\frac d2}\mu_{\varphi_i}(t_i)^2\big)\qquad(i\to\infty).
+\end{equation}
+All this remains true if $\varphi_i$ is replaced by $b\,\varphi_i\circ k$ with $b\in\C\setminus\{0\}$ and $k\in SO(d)$; see Lemma~\ref{l:Vc}(c). By Lemmas~\ref{l:convex} and~\ref{l:group}(a) we may therefore assume that
+\[
+\varphi_i(a_{t_i}e_1)=\mu_{\varphi_i}(t_i)=1 .
+\]
+In the estimates we often omit the index $i$. We write $\lambda=N^{-1/2}$, and $C$, $c$ may depend on $t_*$ and $d$. After passing to a subsequence, $\tanh t_i\to a\in[\tanh t_*,1]$.
+
+\emph{Step 1: growth.} Let $\Lambda=\log\mu_\varphi$, so $\Lambda(t)=0$. By \eqref{e:goodhyp} and Lemma~\ref{l:convex}
+\begin{equation}\label{e:L}
+\Lambda(t+s)\le Ns+\ell^{-2}N|s|\ \ \big(|s|\le\ell/N\big),\qquad\Lambda(t-s)\le-\tfrac12\min(Ns,\ell)\ \ (0\le s\le t),
+\end{equation}
+if $i$ is large.
+
+\emph{Step 2: geometry.} For $w\in\C^d$ let $w'=(w_2,\dots,w_{d-1})\in\C^{d-2}$. From \eqref{e:at},
+\begin{equation}\label{e:atw}
+|a_tw|^2=\cosh2t\,\big(|w_1|^2+|w_d|^2\big)+|w'|^2-2\sinh2t\,\im(w_d\overline{w_1}).
+\end{equation}
+
+(i) \emph{If $y\in\Sd$, $w\in Q$ and $|w-y|\le2/N$, then $t(a_tw)\le t-c|y'|^2+C/N$.} By \eqref{e:atw}, $|a_ty|^2=\cosh2t-(\cosh2t-1)|y'|^2$. Let $c'=1-1/\cosh2t_*$. As $\|a_t\|=e^t\le(2\cosh2t)^{1/2}$, we get
+\[
+|a_tw|\,(\cosh2t)^{-1/2}\le(1-c'|y'|^2)^{1/2}+C/N .
+\]
+Here $1-c'|y'|^2\ge1/\cosh2t_*$. We take logarithms and use $|a_tw|^2=\cosh2t(a_tw)$; the result is $\log\cosh2t(a_tw)-\log\cosh2t\le-c'|y'|^2+C/N$. The function $s\mapsto\frac12\log\cosh2s$ has the derivative $\tanh2s$, which is at most $1$, and at least $\tanh2t_*$ for $s\ge t_*$. If $t(a_tw)\le t$, then $t-t(a_tw)\ge\frac12c'|y'|^2-C/N$. If $t(a_tw)>t$, then $t(a_tw)-t\le C/N$ and $|y'|^2\le C/N$. So (i) holds in both cases.
+
+(ii) For $s\in\C^{d-2}$ with $|s|<1$ and $\zeta\in\C$ let
+\begin{equation}\label{e:w}
+w(s,\zeta)=\cos\zeta\Big(\sqrt{1-s\cdot s}\;e_1+\sum_{j=1}^{d-2}s_je_{j+1}\Big)+\sin\zeta\,e_d\in Q .
+\end{equation}
+\emph{There is $r_0>0$, depending on $t_*$, such that for $|s|\le r$, $|\zeta|\le r^2$, $r\le r_0$}
+\begin{equation}\label{e:taylor}
+t(a_tw(s,\zeta))=t-\im\zeta+\tfrac12\big(\coth t\,|\im s|^2-\tanh t\,|\re s|^2\big)+O(r^4),
+\end{equation}
+\emph{with a constant in $O(r^4)$ that depends only on $t_*$ and $d$.}
+Let $w=w(s,\zeta)$. Up to terms $O(r^4)$ we have $|w_1|^2=|1-s\cdot s|=1-|\re s|^2+|\im s|^2$, $|w_d|^2=0$, $|w'|^2=|\re s|^2+|\im s|^2$ and $\im(w_d\overline{w_1})=\im\zeta$. By \eqref{e:atw}, $\cosh2t(a_tw)-\cosh2t$ is equal to
+\[
+(\cosh2t+1)|\im s|^2-(\cosh2t-1)|\re s|^2-2\sinh2t\,\im\zeta+O(r^4\cosh2t).
+\]
+This is $O(r^2\cosh2t)$. The inverse function of $s\mapsto\cosh2s$ has the derivative $1/(2\sinh2t)$ at $\cosh2t$, and its second derivative is $O(\cosh^{-2}2t)$ near this point, uniformly for $t\ge t_*$. So \eqref{e:taylor} follows from $\frac{\cosh2t+1}{2\sinh2t}=\frac12\coth t$ and $\frac{\cosh2t-1}{2\sinh2t}=\frac12\tanh t$.
+
+\emph{Step 3: the limit at the maximum.} Let $\Phi_i(\xi,\omega)=\varphi_i\big(a_{t_i}w(\lambda\xi,\lambda^2\omega)\big)$ for $\xi\in\C^{d-2}$ and $\omega\in\C$. Let $R\ge1$. If $i$ is large, then $\Phi_i$ is holomorphic for $|\xi|\le R$, $|\omega|\le R^2$, because $t(a_{t_i}w)\le t_i+CR^2/N<t_i+\ell/N<\rho_i$ by \eqref{e:taylor}. By \eqref{e:taylor} and \eqref{e:L},
+\[
+|\Phi_i(\xi,\omega)|\le\exp\Big(-\im\omega+\tfrac12\big(\coth t_i\,|\im\xi|^2-\tanh t_i\,|\re\xi|^2\big)+o(1)\Big),\qquad\Phi_i(0,0)=1 .
+\]
+By Montel's theorem a subsequence converges, locally uniformly on $\C^{d-1}$, to an entire function $\Phi$ with $\Phi(0,0)=1$, and $\Phi$ satisfies the limit of this bound. For fixed $\xi$ the entire function $\omega\mapsto\Phi(\xi,\omega)e^{-i\omega}$ is bounded, so it is constant. Hence
+\begin{equation}\label{e:limit}
+\Phi(\xi,\omega)=e^{i\omega}\cG(\xi),\qquad\cG\text{ entire on }\C^{d-2},\quad\cG(0)=1,\quad|\cG(\xi)|\le e^{-a|\xi|^2/2}\ \ (\xi\in\R^{d-2}).
+\end{equation}
+
+\emph{Step 4: great spheres through the maximum.} Let $b\in\R^{d-2}$, $|b|\le1$. If $b\ne0$, let $\hat b=b/|b|$, $\hat b'=\sum_j\hat b_je_{j+1}$, $\epsilon=\lambda|b|$, and let $k_b\in SO(d)$ be the rotation with
+\[
+k_b\hat b'=\cos\epsilon\,\hat b'+\sin\epsilon\,e_d,\qquad k_be_d=\cos\epsilon\,e_d-\sin\epsilon\,\hat b',
+\]
+which fixes the orthogonal complement of $\hat b'$ and $e_d$. Let $k_0=1$. We put $g_b=a_{t_i}k_b$. Then $\tau(g_b)=t_i$. Let $F_b=F_{\varphi_i,g_b}$. For $s\in\R^{d-2}$, $|s|\le1$, let $x(s)=\sqrt{1-|s|^2}\,e_1+\sum_js_je_{j+1}\in\Sigma$.
+
+(iii) \emph{For every $R$ we have $\lambda^2F_b(x(\lambda\xi))\to ie^{ib\cdot\xi}\cG(\xi)$, uniformly for $\xi\in\R^{d-2}$ with $|\xi|\le R$.} For small $\vt$ and $s$ we have $k_b(\cos\vt\,x(s)+\sin\vt\,e_d)=w(s(\vt),\zeta(\vt))$, where
+\begin{align*}
+\sin\zeta(\vt)&=\cos\vt\,(s\cdot\hat b)\sin\epsilon+\sin\vt\cos\epsilon,\\
+\cos\zeta(\vt)\,s(\vt)&=\cos\vt\,\big(s-(1-\cos\epsilon)(s\cdot\hat b)\hat b\big)-\sin\vt\sin\epsilon\,\hat b .
+\end{align*}
+For $s=\lambda\xi$ this gives at $\vt=0$: $\zeta=\lambda^2\,b\cdot\xi+O(\lambda^4)$, $s(0)=\lambda\xi+O(\lambda^3)$, $\zeta'=1+O(\lambda^2)$, $s'=O(\lambda)$. By the chain rule $F_b(x(\lambda\xi))=\lambda^{-2}\zeta'\,\pa_\omega\Phi_i+\lambda^{-1}s'\cdot\pa_\xi\Phi_i$ at a point that converges to $(\xi,b\cdot\xi)$. The derivatives of $\Phi_i$ converge locally uniformly. So (iii) follows from \eqref{e:limit}.
+
+(iv) \emph{$|F_b(x)|\le CN\exp\big(-c\min(N|x'|^2,\ell)\big)$ for all $x\in\Sigma$.} By Cauchy's estimate on the circle $|\vt|=1/N$, $|F_b(x)|\le N\max|\varphi_i(a_{t_i}w)|$, where $w$ runs through the points $k_b(\cos\vt\,x+\sin\vt\,e_d)$. With $y=k_bx$ we have $|w-y|\le2/N$ and $|y'|\ge\cos\epsilon\,|x'|$. By (i), $t(a_{t_i}w)\le t_i-c|x'|^2+C/N$, and we may assume that $c\le t_*$. Now \eqref{e:L} gives (iv).
+
+\emph{Step 5: conclusion.} Since $\varphi_i$ is odd, $F_b(-x)=F_b(x)$. On the half of $\Sigma$ where $x_1>0$ we use the coordinates $x=x(s)$, $|s|<1$; there $\dd\sigma=(1-|s|^2)^{-1/2}\dd s$. We put $s=\lambda\xi$; so $\dd s=\lambda^{d-2}\dd\xi$, where $\dd\xi$ is the Lebesgue measure on $\R^{d-2}$. By (iv), $\lambda^2|F_b(x(\lambda\xi))|\le C\exp(-c\min(|\xi|^2,\ell))$. On the set where $|\xi|^2\le\ell$ this is at most $Ce^{-c|\xi|^2}$, and $(1-\lambda^2|\xi|^2)^{-1/2}\to1$ uniformly. The part of $\Sigma$ where $|\xi|^2>\ell$ contributes at most $C|\Sigma|N^2e^{-2c\ell}$ to $\int_\Sigma|F_b|^2\dd\sigma$; as $\ell=(\log N)^2$, this is $o(N^{-p})$ for every $p$. So by (iii) and dominated convergence
+\begin{equation}\label{e:main}
+N^{\frac d2-3}\int_\Sigma F_b^2\dd\sigma=2\int_{|\xi|^2\le\ell}\frac{\big(\lambda^2F_b(x(\lambda\xi))\big)^2}{(1-\lambda^2|\xi|^2)^{1/2}}\dd\xi+o(1)\longrightarrow-2\int_{\R^{d-2}}\cG(\xi)^2e^{2ib\cdot\xi}\dd\xi ,
+\end{equation}
+where we used $\lambda^{d-2}\lambda^{-4}=N^{3-\frac d2}$. In the same way $|\int_\Sigma F_b\dd\sigma|\le CN\lambda^{d-2}=CN^{2-\frac d2}$. The square of this is $O(N^{4-d})=o(N^{3-\frac d2})$, because $d\ge3$. Hence $N^{\frac d2-3}\cV_{\varphi_i}(g_b)$ has the same limit as the left side of \eqref{e:main}. By \eqref{e:contra} this limit is $0$ for all $b\in\R^{d-2}$ with $|b|\le1$. By the bound in \eqref{e:limit} the integral on the right side of \eqref{e:main} is an entire function of $b\in\C^{d-2}$. So it vanishes for all $b\in\R^{d-2}$, and $\cG^2=0$ on $\R^{d-2}$. This contradicts $\cG(0)=1$.
+\end{proof}
+
+\begin{remark}\label{r:large}
+If $t_i\to\infty$, then $a=1$, and the bound for $\Phi$ gives $|\cG(\xi)|\le\exp\big(\frac12(|\im\xi|^2-|\re\xi|^2)\big)=|e^{-\xi\cdot\xi/2}|$ on $\C^{d-2}$. By Liouville's theorem $\cG(\xi)=e^{-\xi\cdot\xi/2}$. So for every $c_*<2\pi^{(d-2)/2}$ the proposition holds if $t_*$ is large enough, and then one can take $g=ka_t$, the case $b=0$. The other spheres are needed for small $t$, where $\cG$ can be a different function. For example, let $\varphi(z)=\sinh(\kappa z_1)$ with a large $\kappa$. Then $F_{\varphi,a_t}(x)=i\kappa\sinh t\,\cosh(\kappa\cosh t\,x_1)$, $\cG(\xi)=e^{-\coth t\,\xi\cdot\xi/2}$, and $\cV_\varphi(a_t)\sim-2(\pi\tanh t)^{(d-2)/2}N^{3-\frac d2}\mu_\varphi(t)^2$ as $\kappa\to\infty$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{t:V}}\label{s:V}
+
+For $m\in\N$ let $\cO_m=\bigoplus_{3\le k\le m,\ k\text{ odd}}H_k$. For a bounded function $V$ let $\osc V=\sup_{u,u'}|V(u)-V(u')|$.
+
+\begin{lemma}\label{l:poly}
+If $p$ is an odd spherical polynomial whose component of highest degree has a degree $m\ge3$, then $V_p$ is not constant. Consequently, for every $m\ge3$ there is $\kappa_m>0$ with $\osc V_p\ge\kappa_m\sup_{\Sd}|p|^2$ for all $p\in\cO_m$.
+\end{lemma}
+
+\begin{proof}
+Let $Y\in H_m$ be the component of degree $m$, and $\nu=e_1-ie_d$. By Lemma~\ref{l:comp}(c) there is $k\in SO(d)$ with $Y(k\nu)\ne0$. By \eqref{e:at}, $a_tw=\frac{e^t}2(w_1+iw_d)\nu+O(1)$ as $t\to\infty$, uniformly for bounded $w$. For $w=\cos\vt\,x+\sin\vt\,e_d$ with $x\in\Sigma$ we have $w_1+iw_d=x_1\cos\vt+i\sin\vt$. So
+\[
+p(ka_tw)=\big(\tfrac{e^t}2\big)^m(x_1\cos\vt+i\sin\vt)^mY(k\nu)+O(e^{(m-1)t}),
+\]
+uniformly for $x\in\Sigma$ and complex $\vt$ with $|\vt|\le1$. Hence $F_{p,ka_t}(x)=im\,x_1^{m-1}(\frac{e^t}2)^mY(k\nu)+O(e^{(m-1)t})$, and
+\begin{equation}\label{e:infinity}
+\cV_p(ka_t)=-m^2\Big(\frac{e^t}2\Big)^{2m}Y(k\nu)^2\bigg[\int_\Sigma x_1^{2m-2}\dd\sigma-\frac1{|\Sigma|}\Big(\int_\Sigma x_1^{m-1}\dd\sigma\Big)^2\bigg]+O(e^{(2m-1)t}).
+\end{equation}
+The bracket is positive by the Cauchy--Schwarz inequality, because $x_1^{m-1}$ is not constant on $\Sigma$. So $\cV_p$ is not constant on $G$. By Lemma~\ref{l:Vc}(a) $V_p$ is not constant. The second statement follows, because $p\mapsto\osc V_p$ is continuous on the finite-dimensional space $\cO_m$ and $\osc V_{sp}=|s|^2\osc V_p$ for $s\in\C$.
+\end{proof}
+
+\begin{lemma}\label{l:lowgrowth}
+For every $m\ge3$ there is $T_m\ge1$, depending only on $m$ and $d$, with the following property. Let $T\ge T_m$, let $\varphi$ be an odd function that is holomorphic on $Q_\rho$ for some $\rho>T$, let $\varphi_1=0$, and let $\mu_\varphi(T)\le e^{mT}\mu_\varphi(0)$. Then $\osc V_\varphi\ge\frac18\kappa_m\mu_\varphi(0)^2$.
+\end{lemma}
+
+\begin{proof}
+Let $p=\sum_{k\le m}\varphi_k\in\cO_m$ and $r=\varphi-p$. By Lemma~\ref{l:comp}(a) with $t=0$ and $t'=T$,
+\[
+\sup_{\Sd}(|r|+|\nabla r|)\le C\sum_{k>m}(1+k)^{A+1}e^{-kT}\mu_\varphi(T)\le C\sum_{k>m}(1+k)^{A+1}e^{-(k-m)T}\mu_\varphi(0)\le C_me^{-T}\mu_\varphi(0),
+\]
+where $C_m$ depends on $m$ and $d$. So for large $T$ we have $\frac12\mu_\varphi(0)\le\sup|p|\le2\mu_\varphi(0)$, and $\osc V_p\ge\frac14\kappa_m\mu_\varphi(0)^2$ by Lemma~\ref{l:poly}. Moreover $\sup|\nabla p|\le C_m\mu_\varphi(0)$. The form \eqref{e:V} is quadratic in $\varphi$, so
+\[
+|V_\varphi-V_p|\le2|\Sigma|\big(2\sup|\nabla p|\sup|\nabla r|+\sup|\nabla r|^2\big)\le C_me^{-T}\mu_\varphi(0)^2 .
+\]
+For large $T$ this is at most $\frac1{16}\kappa_m\mu_\varphi(0)^2$, and the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:V}]
+We choose the constants in the following order. Let $c_*$ and $N_\circ$ be the constants of Proposition~\ref{p:lower} for $t_*=1$. Let $B=1+2|\Sigma|/c_*$, let $N_*=N_*(B,1,d)$ be as in Lemma~\ref{l:good2}, and let $m\ge3$ be an integer with $m\ge\max(N_\circ,N_*)$. Let $T=T_m$ be as in Lemma~\ref{l:lowgrowth}, and $\rho_d=T+1$. All these numbers depend only on $d$.
+
+Let $\varphi$ be odd and holomorphic on $Q_{\rho_d}$, and let $V_\varphi=c$ be constant. By Lemma~\ref{l:Vc}(c) we may subtract the component of degree $1$, which is a linear function. So let $\varphi_1=0$. We have to show that $\varphi=0$. Suppose that $\varphi\ne0$, and let $N_\varphi$ be the right derivative of $\log\mu_\varphi$ on $[0,\rho_d)$.
+
+If $N_\varphi(T)<m$, then $\log\mu_\varphi(T)\le\log\mu_\varphi(0)+mT$ by Lemma~\ref{l:convex}. By Lemma~\ref{l:lowgrowth} $V_\varphi$ is not constant, a contradiction. So $N_\varphi(T)\ge m\ge N_*$. We apply Lemma~\ref{l:good2} to $\Lambda=\log\mu_\varphi$ on $[T,T+1)$. There is a good point $t\in[T,T+\frac12]$ for $N_\varphi$ such that $N=N_\varphi(t)$ satisfies
+\[
+N^{3-\frac d2}\mu_\varphi(t)^2\ge B\,\mu_\varphi(T)^2 .
+\]
+We have $t\ge1$, $N\ge m\ge N_\circ$ and $t+\ell(N)/N<\rho_d$, and \eqref{e:good} contains \eqref{e:goodhyp}. By Proposition~\ref{p:lower} there is $g\in G$ with $\tau(g)=t$ and
+\[
+|\cV_\varphi(g)|\ge c_*N^{3-\frac d2}\mu_\varphi(t)^2\ge c_*B\,\mu_\varphi(T)^2>2|\Sigma|\,\mu_\varphi(T)^2 .
+\]
+On the other hand $\cV_\varphi(g)=c=\cV_\varphi(1)$ by Lemma~\ref{l:Vc}(a). By Lemma~\ref{l:Vc}(b) with $g=1$ and $\delta=1$ we have $|F_{\varphi,1}|\le\mu_\varphi(1)\le\mu_\varphi(T)$, and hence $|c|\le2|\Sigma|\,\mu_\varphi(T)^2$. This is a contradiction, because $\mu_\varphi(T)>0$.
+\end{proof}
+
+\section{Bodies near the ball}\label{s:bodies}
+
+\subsection{Volumes and support functions}\label{ss:volume}
+For a complex-valued function $h\in C^2(\Sigma)$ let
+\begin{equation}\label{e:A}
+D(h)=\det\big(\nabla^2h+h\,g_\Sigma\big),\qquad\cA(h)=\frac1n\int_\Sigma h\,D(h)\dd\sigma ,
+\end{equation}
+where $\nabla^2$ is the covariant Hessian and $g_\Sigma$ the metric of the sphere $\Sigma$ of dimension $n-1$. If $h$ is the restriction to $\Sigma$ of the support function of a convex body in $e_d^\perp\cong\R^n$, then $\cA(h)$ is the volume of this body. In general $\cA(h)=\cA(h,\dots,h)$ with the $n$-linear form $\cA(h_1,\dots,h_n)=\frac1n\int_\Sigma h_1D(h_2,\dots,h_n)\dd\sigma$, where $D(h_2,\dots,h_n)$ is the mixed discriminant. For support functions this is the mixed volume, and it is symmetric \cite[Section~5.1]{Sch14}. Every real function in $C^2(\Sigma)$ is the difference of two support functions of class $C^2$. So the form is symmetric for all complex-valued functions in $C^2(\Sigma)$. It follows that
+\begin{equation}\label{e:variation}
+\frac{\mathrm d}{\mathrm d\vt}\cA(h_\vt)=\int_\Sigma\frac{\pa h_\vt}{\pa\vt}\,D(h_\vt)\dd\sigma
+\end{equation}
+for every continuously differentiable curve $\vt\mapsto h_\vt$ in $C^2(\Sigma)$.
+
+\subsection{The even part}\label{ss:even}
+For $f\in C^2(\Sd)$ let $A_f=\nabla^2f+f\,g_{\Sd}$, and let $s_j(A_f)$ be the $j$-th elementary symmetric function of its $n$ eigenvalues. If $K$ is a convex body with $h_K=1+f$, then its surface area measure has the density
+\[
+\det(1+A_f)=1+\sum_{j=1}^ns_j(A_f)
+\]
+with respect to the surface measure of $\Sd$ \cite[\S\S2.5, 4.2]{Sch14}. By Cauchy's formula for projections \cite[Section~5.3]{Sch14}
+\begin{equation}\label{e:cauchyproj}
+P_K(u)=\frac12\int_{\Sd}|\ip uv|\,\det(1+A_f)(v)\dd v .
+\end{equation}
+For the unit ball this gives $\frac12\int_{\Sd}|\ip uv|\dd v=\omega_n$. The cosine transform on the right side of \eqref{e:cauchyproj} is injective on even continuous functions \cite[Section~3.4]{Gro96}. So $P_K$ has the constant value $\omega_n$ if and only if the function $\sum_{j\ge1}s_j(A_f)$ is odd.
+
+\begin{lemma}\label{l:even}
+Let $\rho>0$. There are $A_1=A_1(d)$ and $C_\rho$, depending on $d$ and $\rho$, with the following property. Let $K$ be a convex body with $h_K=1+f$, where $f$ is holomorphic on $Q_\rho$, let $P_K\equiv\omega_n$, and let $f_e$ be the even part of $f$. If $t\ge0$, $0<\delta\le1$, $t+2\delta<\rho$ and $\delta^{-2}\mu_f(t+2\delta)\le1$, then
+\[
+\mu_{f_e}(t)\le C_\rho\,\delta^{-A_1}\mu_f(t+2\delta)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $s_1(A_f)=\Delta f+nf$. Let $\psi$ be the even part of $\sum_{j=2}^ns_j(A_f)$. Since $P_K\equiv\omega_n$,
+\begin{equation}\label{e:evenpart}
+(\Delta+n)f_e=-\psi\qquad\text{on }\Sd .
+\end{equation}
+
+\emph{Bound for $\psi$.} Let $\tilde f(z)=\sqrt{z\cdot z}\,f\big(z/\sqrt{z\cdot z}\big)$. This function is holomorphic in a neighbourhood of $Q_\rho$ in $\C^d$ and homogeneous of degree $1$. At $v\in\Sd$ its Hessian matrix $D^2\tilde f(v)$ maps $v$ to $0$ and is equal to $A_f$ on $v^\perp$. So $s_j(A_f)$ is the $j$-th elementary symmetric function of $D^2\tilde f$, and this extends $s_j(A_f)$ to a holomorphic function on $Q_\rho$. Let $z\in Q$ with $t(z)\le t+\delta$. If $w\in\C^d$ and $|w-z|\le c_\rho\delta$ with a small constant $c_\rho$, then $|w\cdot w-1|\le\frac12$, and $\hat w=w/\sqrt{w\cdot w}\in Q$ satisfies $|\im\hat w|\le|\im z|+\delta\le\sinh(t(z)+\delta)$. Hence $|\tilde f(w)|\le2\mu_f(t+2\delta)$. By Cauchy's estimates the entries of $D^2\tilde f(z)$ are at most $C_\rho\delta^{-2}\mu_f(t+2\delta)$. As $\delta^{-2}\mu_f(t+2\delta)\le1$, we get $\mu_\psi(t+\delta)\le C_\rho\delta^{-4}\mu_f(t+2\delta)^2$.
+
+\emph{Bound for $f_e$.} The operator $\Delta+n$ acts on $H_k$ as multiplication by $n-k(k+d-2)$. For even $k$ this number is not $0$, and its modulus is at least $1$. So \eqref{e:evenpart} determines the components of $f_e$. By Lemma~\ref{l:comp}(b), and by Lemma~\ref{l:comp}(a) with $t'=t+\delta$,
+\[
+\mu_{f_e}(t)\le\sum_{k\text{ even}}\mu_{\psi_k}(t)\le C\sum_k(1+k)^Ae^{-k\delta}\mu_\psi(t+\delta)\le C\delta^{-A-1}\mu_\psi(t+\delta).
+\]
+Together with the bound for $\psi$ this proves the lemma with $A_1=A+5$.
+\end{proof}
+
+\subsection{Sections and projections}\label{ss:sections}
+Let $0<r\le1$, and let $f$ be holomorphic on $Q_r$. For $x\in\Sigma$ and $q\in\C$ with $|q|\le r/4$ let
+\begin{equation}\label{e:p}
+p(x,q)=\sqrt{1+q^2}\,\bigg(1+f\Big(\frac{x+qe_d}{\sqrt{1+q^2}}\Big)\bigg),\qquad\beta(x)=\pa_qp(x,0).
+\end{equation}
+The point in the inner brackets is $\cos\vt\,x+\sin\vt\,e_d$ with $\vt=\arctan q$, and $|\vt|<\frac r3$. So $p$ is defined, and $\beta=F_{f,1}$ in the notation of \eqref{e:Fg}. If $f$ is real on $\Sd$ and $1+f=h_K$, then $p(x,q)=h_K(x+qe_d)$ for real $q$, where $h_K$ is extended to $\R^d$ as a function that is homogeneous of degree $1$.
+
+\begin{lemma}\label{l:section}
+There are $c_1,c_2\in(0,\frac14)$ and $C$, depending only on $d$, with the following properties. Let $0<r\le1$, let $f$ be holomorphic on $Q_r$, and let $|f|\le\eps\le c_1r^2$ on $Q_r$.
+\begin{enumerate}
+\item[(a)] For $x\in\Sigma$ and $s\in\C$ with $|s|<c_2r$ the equation $\pa_qp(x,q)=s$ has exactly one solution $q=q(x,s)$ in the disc $|q|<\frac r8$. Let $h_s(x)=p(x,q(x,s))-s\,q(x,s)$ and $\cE_f(s)=\cA(p(\cdot,0))-\cA(h_s)$. Then $\cE_f$ is holomorphic in $|s|<c_2r$, and
+\begin{equation}\label{e:E}
+\cE_f(s)=\frac12\int_\Sigma(s-\beta)^2\big(1+\nu(\cdot,s)\big)\dd\sigma,\qquad|\nu(x,s)|\le C\big(|s|^2+\eps r^{-2}\big),
+\end{equation}
+with a function $\nu$ that is continuous in $x$ and holomorphic in $s$.
+\item[(b)] The derivative $\cE_f'$ has exactly one zero $s_f$ in the disc $|s|<\frac12c_2r$. It is simple, and
+\begin{equation}\label{e:Ecrit}
+\big|\cE_f(s_f)-\tfrac12\cV_f(1)\big|\le C\eps r^{-2}\int_\Sigma|\beta|^2\dd\sigma .
+\end{equation}
+\item[(c)] If $f$ is real on $\Sd$ and $K$ is a convex body with $h_K=1+f$, then $\cE_f(s)=P_K(e_d)-A_K(e_d,s)$ for real $s$ with $|s|<c_2r$. Moreover $s_f$ is real, and $\cE_f(s_f)=P_K(e_d)-M_K(e_d)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\tilde p(x,q)=p(x,q)-\sqrt{1+q^2}$. For a unit vector $v$ orthogonal to $x$ and $e_d$ let $x(\xi)=\cos\xi\,x+\sin\xi\,v$. If $|\xi|,|q|\le\frac r4$, then $\cos\vt\,x(\xi)+\sin\vt\,e_d$, $\vt=\arctan q$, arises from $x$ by two complex rotations with the angles $\vt$ and $\xi$. So it lies in $Q_r$ by Lemma~\ref{l:group}, and $|\tilde p(x(\xi),q)|\le2\eps$. By Cauchy's estimates all derivatives of $\tilde p$ in $(x,q)$ of order $j\le2$ are at most $C\eps r^{-j}$ for $|q|\le\frac r8$. In the following $c_2$ is chosen small first, and then $c_1$ is chosen small, depending on $c_2$.
+
+(a) \emph{The solution $q(x,s)$.} We have $\pa_qp=q(1+q^2)^{-1/2}+\pa_q\tilde p$. On the circle $|q|=\frac r8$ the first term has at least the modulus $0.99\,\frac r8$, and $|s|+|\pa_q\tilde p|\le c_2r+Cc_1r$ is smaller. By Rouch\'e's theorem there is exactly one solution in the disc. Let $p''=\pa_q^2p$. Then
+\begin{equation}\label{e:p2}
+|p''(x,q)-1|\le C(|q|^2+\eps r^{-2})\le\tfrac12\qquad(|q|\le\tfrac r8).
+\end{equation}
+So $q(x,s)$ is smooth in $x$ and holomorphic in $s$, and $|q(x,s)|\le C(|s|+\eps r^{-1})$.
+
+\emph{The difference $p(\cdot,0)-h_s$.} Let $q=q(x,s)$. First, $s-\beta(x)=\pa_qp(x,q)-\pa_qp(x,0)=q\int_0^1p''(x,\xi q)\dd\xi$. Second, the function $\Phi(q)=p(x,0)-p(x,q)+q\,\pa_qp(x,q)$ satisfies $\Phi(0)=0$ and $\Phi'(q)=q\,p''(x,q)$, so that $p(x,0)-h_s(x)=\Phi(q)=q^2\int_0^1\xi p''(x,\xi q)\dd\xi$. Hence
+\begin{equation}\label{e:diff}
+p(x,0)-h_s(x)=\tfrac12\big(s-\beta(x)\big)^2\big(1+\nu_1(x,s)\big),\qquad1+\nu_1=\frac{2\int_0^1\xi p''(x,\xi q)\dd\xi}{\big(\int_0^1p''(x,\xi q)\dd\xi\big)^2},
+\end{equation}
+and $|\nu_1|\le C(|s|^2+\eps r^{-2})$ by \eqref{e:p2}.
+
+\emph{The functions $h_s$.} Since $\pa_qp=s$ at $q=q(x,s)$, we have $\nabla h_s=(\nabla_x\tilde p)(x,q(x,s))$, and
+\[
+\nabla^2h_s=\nabla_x^2\tilde p-(p'')^{-1}\,\nabla_x\pa_q\tilde p\otimes\nabla_x\pa_q\tilde p=O(\eps r^{-2})\qquad\text{at }(x,q(x,s)).
+\]
+Moreover $|h_s-1|\le C(|q|^2+\eps+|s||q|)\le C(|s|^2+\eps r^{-2})$. On $\Sigma$ we have $p(\cdot,0)=1+f$ and $|f|+|\nabla^2f|\le C\eps r^{-2}$. So $D\big((1-\vt)h_s+\vt\,p(\cdot,0)\big)=1+O(|s|^2+\eps r^{-2})$ for $0\le\vt\le1$. By \eqref{e:variation}
+\[
+\cE_f(s)=\int_\Sigma\big(p(\cdot,0)-h_s\big)\int_0^1D\big((1-\vt)h_s+\vt\,p(\cdot,0)\big)\dd\vt\dd\sigma ,
+\]
+and \eqref{e:E} follows from \eqref{e:diff}.
+
+(b) If $\eps=0$, then $f=0$ and $\beta=0$; in this case $\cE_f(s)=\omega_n(1-(1-s^2)^{n/2})$, and (b) is clear. Let $\eps>0$. By Cauchy's estimate $|\beta|\le C_0\eps r^{-1}$. Let $\bar\beta$ be the mean value of $\beta$ on $\Sigma$, and $I_j=\int_\Sigma|\beta|^j\dd\sigma$. Let $4C_0\eps r^{-1}\le R\le\frac12c_2r$. By \eqref{e:E}, $|\nu(x,s)|\le\eta_R:=C(4R^2+\eps r^{-2})$ for $|s|<2R$, and so $|\pa_s\nu|\le\eta_R/R$ for $|s|\le R$ by Cauchy's estimate. We differentiate \eqref{e:E} and use $|s-\beta|\le2R$:
+\begin{equation}\label{e:Eprime}
+\big|\cE_f'(s)-|\Sigma|(s-\bar\beta)\big|\le2\eta_R\int_\Sigma|s-\beta|\dd\sigma\qquad(|s|\le R).
+\end{equation}
+On the circle $|s|=R$ we have $|\Sigma||s-\bar\beta|\ge\frac34|\Sigma|R$, and the right side of \eqref{e:Eprime} is at most $4\eta_R|\Sigma|R$. If $\eta_R<\frac18$, then by Rouch\'e's theorem $\cE_f'$ has exactly one zero in $|s|<R$, and it is simple. We apply this to $R=\frac12c_2r$ and to $R_0=4C_0\eps r^{-1}$. In both cases $\eta_R<\frac18$ if $c_2$ and $c_1$ are small. So the zero $s_f$ in $|s|<\frac12c_2r$ satisfies $|s_f|<R_0$, and \eqref{e:Eprime} holds at $s=s_f$ with $\eta=\eta_{R_0}\le C\eps r^{-2}$ in place of $\eta_R$. This gives $|\Sigma||s_f-\bar\beta|\le2\eta(|\Sigma||s_f|+I_1)$. As $|\bar\beta|\le I_1/|\Sigma|$, we get $|s_f|\le2I_1/|\Sigma|$ and $|s_f-\bar\beta|\le C\eta I_1$. Now
+\[
+\int_\Sigma(s_f-\beta)^2\dd\sigma=\int_\Sigma(\beta-\bar\beta)^2\dd\sigma+|\Sigma|(s_f-\bar\beta)^2=\cV_f(1)+|\Sigma|(s_f-\bar\beta)^2 .
+\]
+By \eqref{e:E} the difference of $\cE_f(s_f)$ and $\frac12\cV_f(1)$ is at most $C\eta^2I_1^2+C\eta\int_\Sigma|s_f-\beta|^2\dd\sigma\le C\eta I_2$, because $I_1^2\le|\Sigma|I_2$. This is \eqref{e:Ecrit}.
+
+(c) Let $s$ be real, $|s|<c_2r$. By uniqueness $q(x,s)$ is real. The body $K$ contains the ball with radius $\frac12$ and centre $0$. So $K_s=\{y\in e_d^\perp:y+se_d\in K\}$ is a convex body in $e_d^\perp$. For $y\in K_s$ and real $q$ we have $\ip yx=\ip{y+se_d}{x+qe_d}-sq\le h_K(x+qe_d)-sq=p(x,q)-sq$. For $q=q(x,s)$ let $y^*=\nabla h_K(x+qe_d)$. This is a point of $K$ with $\ip{y^*}{e_d}=\pa_qp(x,q)=s$ and $\ip{y^*}x=\ip{y^*}{x+qe_d}-qs=p(x,q)-qs$. So $h_s$ is the support function of $K_s$. As $p(\cdot,0)$ is the support function of the projection of $K$ to $e_d^\perp$, we get $\cE_f(s)=P_K(e_d)-A_K(e_d,s)$. By uniqueness $s_f$ is real. So the derivative of $A_K(e_d,\cdot)$ vanishes at $s_f$. By Brunn's theorem \cite[Theorem~7.1.1]{Sch14} $A_K(e_d,\cdot)^{1/n}$ is concave on the interval where the section is not empty. Hence $s_f$ is a maximum point, and $M_K(e_d)=A_K(e_d,s_f)$.
+\end{proof}
+
+\subsection{Complex directions}\label{ss:complexdir}
+We recall that $G_\rho=\{g\in G:\tau(g)<\rho\}$. In the next proposition $c_1$ is the constant of Lemma~\ref{l:section}.
+
+\begin{proposition}\label{p:complex}
+Let $0<r\le1$, $r<\rho$, and let $K$ be a convex body with $h_K=1+f$, where $f$ is holomorphic on $Q_\rho$ and $|f|\le c_1r^2$ on $Q_\rho$. Then $M_K$ and $P_K$ are real-analytic functions on $\Sd$. Suppose that $M_K=\kappa_1$ and $P_K=\kappa_2$ on nonempty open subsets of $\Sd$, which may be different. Then $M_K\equiv\kappa_1$ and $P_K\equiv\kappa_2$ on $\Sd$. Moreover, if $g\in G_{\rho-r}$, $0<\delta\le r$ and $\mu_f(\tau(g)+\delta)\le c_1\delta^2$, then
+\begin{equation}\label{e:exact}
+\big|\kappa_2-\kappa_1-\tfrac12\cV_f(g)\big|\le C\delta^{-2}\mu_f(\tau(g)+\delta)\int_\Sigma|F_{f,g}|^2\dd\sigma\le C\delta^{-4}\mu_f(\tau(g)+\delta)^3 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $g\in G_{\rho-r}$. By Lemma~\ref{l:group}(c) the function $f\circ g$ is holomorphic on $Q_r$ and bounded there by $c_1r^2$. So Lemma~\ref{l:section} applies to $f\circ g$. We put
+\[
+\mathcal D(g)=\cE_{f\circ g}(s_{f\circ g}),\qquad\mathcal P(g)=\cA\big((1+f\circ g)|_\Sigma\big).
+\]
+The function $p$ that belongs to $f\circ g$ is holomorphic in $(g,q)$ and smooth in $x$. The solution $q(x,s)$ and the zero $s_{f\circ g}$ are simple zeros of holomorphic functions, and they are unique in fixed discs. So $\cE_{f\circ g}(s)$ is holomorphic in $(g,s)$, and $\mathcal D$ and $\mathcal P$ are holomorphic on $G_{\rho-r}$. For $g\in SO(d)$ we have $1+f\circ g=h_{g^{-1}K}$. So Lemma~\ref{l:section}(c), applied to the body $g^{-1}K$, gives
+\[
+\mathcal P(g)=P_K(ge_d),\qquad\mathcal D(g)=P_K(ge_d)-M_K(ge_d)\qquad(g\in SO(d)).
+\]
+The map $g\mapsto ge_d$ from $SO(d)$ to $\Sd$ has real-analytic local sections. So $P_K$ and $M_K$ are real-analytic.
+
+Let $U_1$ and $U_2$ be the open sets on which $M_K=\kappa_1$ and $P_K=\kappa_2$. The function $\mathcal P-\kappa_2$ vanishes on the nonempty open subset $\{g:ge_d\in U_2\}$ of $SO(d)$. By Lemma~\ref{l:group}(d) it vanishes on $G_{\rho-r}$. Hence $P_K\equiv\kappa_2$, and $\mathcal D(g)=\kappa_2-\kappa_1$ if $g\in SO(d)$ and $ge_d\in U_1$. In the same way $\mathcal D\equiv\kappa_2-\kappa_1$ on $G_{\rho-r}$, and so $M_K\equiv\kappa_1$.
+
+Now let $\delta$ be as in \eqref{e:exact}. On $Q_\delta$ the function $f\circ g$ is bounded by $\eps=\mu_f(\tau(g)+\delta)\le c_1\delta^2$. So Lemma~\ref{l:section} also applies with $\delta$ in place of $r$. The discs in the lemma become smaller if $r$ is replaced by $\delta$. So, by uniqueness, the solution $q(x,s)$ and the zero $s_{f\circ g}$ for $\delta$ are those for $r$. Since $F_{f\circ g,1}=F_{f,g}$ and $\cV_{f\circ g}(1)=\cV_f(g)$, the first inequality in \eqref{e:exact} is \eqref{e:Ecrit}. The second one follows from Lemma~\ref{l:Vc}(b).
+\end{proof}
+
+A maximum of analytic functions is in general not analytic. The function $M_K$ is analytic here because near the ball the largest section is a critical value which is unique by Brunn's theorem.
+
+\subsection{The expansion of second order for bodies of class \texorpdfstring{$C^2$}{C2}}\label{ss:C2}
+For real functions the same computation needs only two derivatives. It gives \eqref{e:secondorder} with a relative error. For $f\in C^2(\Sd)$ let $\|f\|_{C^2}$ be the maximum of $|f|+|\nabla f|+|\nabla^2f|$.
+
+\begin{proposition}\label{p:C2}
+There are $\eps_0>0$ and $C$, depending only on $d$, such that for every real function $f\in C^2(\Sd)$ with $\|f\|_{C^2}\le\eps\le\eps_0$ the function $1+f$ is the support function of a convex body $K$, and
+\[
+(1-C\eps)\,\tfrac12V_f(u)\le P_K(u)-M_K(u)\le(1+C\eps)\,\tfrac12V_f(u)\qquad\text{for all }u\in\Sd .
+\]
+In particular $P_K(u)=M_K(u)$ if and only if $\pa_uf$ is constant on $C_u$.
+\end{proposition}
+
+\begin{proof}
+If $\eps_0$ is small, then $\nabla^2f+(1+f)g_{\Sd}$ is positive definite, and $1+f$ is the support function of a convex body. By rotation invariance it suffices to consider $u=e_d$. Let $p(x,q)=h_K(x+qe_d)$ and $\beta(x)=\pa_uf(x)=\pa_qp(x,0)$ for $x\in\Sigma$ and $q\in\R$. Then $p(x,q)=\sqrt{1+q^2}+\tilde p(x,q)$, and for $|q|\le1$ the derivatives of $\tilde p$ of order at most $2$ are $O(\eps)$. For fixed $x$ the function $\pa_qp$ is strictly increasing in $q\in[-1,1]$, and its values at $\pm1$ are $\pm2^{-1/2}+O(\eps)$. So for real $s$ with $|s|\le\frac12$ there is exactly one $q=q(x,s)\in(-1,1)$ with $\pa_qp(x,q)=s$. It is continuously differentiable in $x$, and $|q(x,s)|\le C(|s|+\eps)$. Let $h_s(x)=p(x,q(x,s))-s\,q(x,s)$. As in the proof of Lemma~\ref{l:section}, $h_s$ is a function of class $C^2$ on $\Sigma$, it is the support function of the section $K_s$, and
+\begin{equation}\label{e:EC2}
+P_K(e_d)-A_K(e_d,s)=\frac12\int_\Sigma(s-\beta)^2(1+\nu(\cdot,s))\dd\sigma,\qquad|\nu(x,s)|\le C_1(s^2+\eps)\qquad(|s|\le\tfrac12).
+\end{equation}
+(Here \eqref{e:p2} is replaced by $|p''-1|\le C(q^2+\eps)$ and $p''\ge\frac14$ on $[-1,1]$.)
+
+Let $\bar\beta$ be the mean value of $\beta$ on $\Sigma$; so $V_f(e_d)=\int_\Sigma(\beta-\bar\beta)^2\dd\sigma$ and $|\bar\beta|\le C\eps$. For $s=\bar\beta$ we get
+\[
+P_K(e_d)-M_K(e_d)\le P_K(e_d)-A_K(e_d,\bar\beta)\le(1+C\eps)\tfrac12V_f(e_d)\le C\eps^2 .
+\]
+For the lower bound let $s_1\in(0,\frac12)$ be so small that $C_1(s_1^2+\eps_0)\le\frac12$, and let $s_*$ be a maximum point of $A_K(e_d,\cdot)$. Suppose that $|s_*|>s_1$. Let $s'=s_1\sgn s_*$. If $\eps_0$ is small, then $s'$ lies between $\bar\beta$ and $s_*$. By Brunn's theorem $A_K(e_d,s')\ge A_K(e_d,\bar\beta)$. So $P_K(e_d)-A_K(e_d,s')\le C\eps^2$. But by \eqref{e:EC2} the left side is at least $\frac14\int_\Sigma(s'-\beta)^2\dd\sigma\ge c\,s_1^2$, a contradiction for small $\eps_0$. So $|s_*|\le s_1$. Now \eqref{e:EC2} gives $\frac14|\Sigma|(s_*-\bar\beta)^2\le\frac14\int_\Sigma(s_*-\beta)^2\dd\sigma\le P_K(e_d)-A_K(e_d,s_*)\le C\eps^2$. Hence $|s_*|\le C\eps$ and $|\nu(\cdot,s_*)|\le C\eps$, and
+\[
+P_K(e_d)-M_K(e_d)\ge(1-C\eps)\,\frac12\int_\Sigma(s_*-\beta)^2\dd\sigma\ge(1-C\eps)\,\tfrac12V_f(e_d). \qedhere
+\]
+\end{proof}
+
+For $d=3$ the estimate $|P_K-M_K-\frac12V_f|\le C\eps^3$ is \cite[Theorem~B]{CS}.
+
+\begin{remark}[Bodies with constant projections]\label{ex:brightness}
+Let $\rho>0$ and $e\in\Sd$, and let $\eps>0$ be small. For $v\in\Sd$ let $y=\ip ve$, and let $K$ be the body of revolution with the support function
+\[
+h_K(v)=1+\sum_{j\ge1}\frac1{1-3j}\binom{1/n}j\eps^jy^{3j}.
+\]
+We claim that $K$ is not a ball, that $P_K$ is constant, and that $h_K-1$ is holomorphic on $Q_\rho$ and tends to $0$ uniformly on $Q_\rho$ as $\eps\to0$. In fact, let $\pi(y)=(1+\eps y^3)^{1/n}$, and write $h_K(v)=h(y)$. Then $h-yh'=\pi$. For a function of the form $h(y)$ the matrix $\nabla^2h+h\,g_{\Sd}$ has the eigenvalue $h-yh'=\pi$ with multiplicity $n-1$, and the eigenvalue $(1-y^2)h''-yh'+h=\pi-(1-y^2)\pi'/y$. So its determinant is
+\[
+\pi^n-\frac{1-y^2}{ny}(\pi^n)'=1+\eps\Big(y^3-\frac3n(1-y^2)y\Big).
+\]
+For small $\eps$ the matrix is positive definite, so $h_K$ is a support function, and $P_K$ is constant by \eqref{e:cauchyproj}, because the bracket is an odd function of $v$. On $Q_\rho$ we have $|z\cdot e|\le\cosh\rho$, so the series converges on $Q_\rho$ and $|h_K-1|\le C\eps\cosh^3\rho$ if $\eps\cosh^3\rho\le\frac12$. The same construction works with every odd polynomial $w$ with $w'(0)=0$ in place of $y^3$. By Theorem~\ref{t:ball}, or by \cite[Theorem~A]{CS}, $M_K$ is not constant.
+\end{remark}
+
+\section{Proofs of Theorems~\ref{t:red} and~\ref{t:ball} and of Corollary~\ref{c:haus}}\label{s:proofs}
+
+\subsection{Normalization}\label{ss:norm}
+Let $\rho>0$ be such that the hypothesis of Theorem~\ref{t:red} holds. In this section $C$ and $c$ may depend on $\rho$ and $d$. Suppose that the conclusion is false. Then there are convex bodies $K_i$, $i\in\N$, which are not balls, such that $M_{K_i}$ and $P_{K_i}$ are constant on nonempty open sets, $h_{K_i}=1+f_i$, and $f_i$ is holomorphic on $Q_\rho$ with $\sup_{Q_\rho}|f_i|\to0$. By Proposition~\ref{p:complex} with $r=\min(1,\frac\rho2)$, for large $i$ the functions $M_{K_i}$ and $P_{K_i}$ are constant on $\Sd$.
+
+The functions $M_K$ and $P_K$ do not change if $K$ is translated, and they are multiplied by $r^n$ if $K$ is replaced by $rK$. Let $\ip{b_i}\cdot$ be the component of $f_i$ of degree $1$. Then $|b_i|\le C\sup_{\Sd}|f_i|\to0$. The linear function $z\mapsto b_i\cdot z$ is bounded by $C|b_i|$ on $Q_\rho$. We replace $K_i$ by $r_i(K_i-b_i)$, where $r_i>0$ is chosen such that the projection function becomes $\omega_n$. Then $r_i\to1$. So we may assume in addition that $f_i$ has no component of degree $1$ and $P_{K_i}\equiv\omega_n$, and we still have
+\[
+\eps_i:=\sup_{Q_\rho}|f_i|\to0 .
+\]
+As $K_i$ is not a ball, $f_i\ne0$. Let $M_{K_i}\equiv\omega_n-\gamma_i$; so $\gamma_i\ge0$. Let $f_i=o_i+e_i$ be the decomposition into the odd and the even part. We put $\mu_i=\max(\mu_{o_i},\mu_{e_i})$ and denote by $N_i$ the right derivative of $\log\mu_i$; see Lemma~\ref{l:convex}. Then $\mu_i\le\mu_{f_i}\le2\mu_i$ and $\mu_i\le\eps_i$ on $[0,\rho)$.
+
+\subsection{The growth is bounded}\label{ss:claim1}
+\emph{Claim~1. For every $t_*\in(0,\rho)$ the sequence $N_i(t_*)$ is bounded.}
+
+Suppose that $N_i(t_*)\to\infty$ for a subsequence. We choose the constants in the following order. Let $h=\frac14\min(\rho-t_*,1)$ and $r=\frac h2$. Let $c_*$ and $N_\circ$ be the constants of Proposition~\ref{p:lower} for $t_*$. Let $C_2$ be the constant in \eqref{e:upper} below, which depends on $t_*$, $\rho$ and $d$, and let $B=1+4C_2/c_*$. Finally let $i\to\infty$.
+
+\emph{A good radius.} We apply Lemma~\ref{l:good2} to $\log\mu_i$ on $[t_*,t_*+h)$. For large $i$ there is a good point $t_i\in[t_*,t_*+\frac h2]$ for $N_i$ with
+\begin{equation}\label{e:gain2}
+N^{3-\frac d2}m^2\ge B\,\mu_i(t_*)^2,\qquad N:=N_i(t_i)\ge N_i(t_*),\quad m:=\mu_i(t_i).
+\end{equation}
+Let $\ell=(\log N)^2$. By \eqref{e:good} we have $N_i\le2N$ on the interval $J=\{|t'-t_i|\le2\ell/N\}$, and hence
+\begin{equation}\label{e:compare}
+\mu_i(t'')\le e^{2N|t''-t'|}\mu_i(t')\qquad(t',t''\in J).
+\end{equation}
+Since $\log\mu_i$ is convex and $t_i+h<\rho$, we have $\log\mu_i(t_i+h)\ge\log m+hN$. So $m\le\eps_ie^{-hN}$. By \eqref{e:compare} $\mu_i\le e^{4\ell}m$ on $J$, and therefore
+\begin{equation}\label{e:harmless}
+N^p\sup_J\mu_i\to0\qquad(i\to\infty)\qquad\text{for every }p .
+\end{equation}
+
+\emph{The even part.} Let $|t'-t_i|\le\frac32\ell/N$. By \eqref{e:harmless} we can apply Lemma~\ref{l:even} with $\delta=1/N$ for large $i$. With \eqref{e:compare} this gives
+\begin{equation}\label{e:evensmall}
+\mu_{e_i}(t')\le CN^{A_1}\mu_i(t'+\tfrac2N)^2\le CN^{A_1}\mu_i(t')^2\le\tfrac12\mu_i(t').
+\end{equation}
+Hence $\mu_i=\mu_{o_i}$ for $|t'-t_i|\le\frac32\ell/N$, and $N_{o_i}=N_i$ in the interior of this interval. So $o_i$ satisfies the hypotheses of Proposition~\ref{p:lower} at the radius $t_i$. There is $g_i\in G$ with $\tau(g_i)=t_i$ and
+\begin{equation}\label{e:lowero}
+|\cV_{o_i}(g_i)|\ge c_*N^{3-\frac d2}m^2 .
+\end{equation}
+
+\emph{The two bounds for $\gamma_i$.} By Lemma~\ref{l:Vc}(b) with $\delta=1/N$, by \eqref{e:compare} and by \eqref{e:evensmall} we have $|F_{o_i,g_i}|\le CNm$ and $|F_{e_i,g_i}|\le CN^{A_1+1}m^2$ on $\Sigma$. So
+\[
+|\cV_{f_i}(g_i)-\cV_{o_i}(g_i)|\le CN^{A_1+2}m^3+CN^{2A_1+2}m^4 .
+\]
+We apply \eqref{e:exact} with $g=g_i$ and $\delta=1/N$. This is possible for large $i$: we have $\sup_{Q_\rho}|f_i|\le c_1r^2$, $\tau(g_i)\le t_*+\frac h2<\rho-r$, and $\mu_{f_i}(t_i+\frac1N)\le Cm\le c_1N^{-2}$ by \eqref{e:harmless}. Since $\kappa_2-\kappa_1=\gamma_i$ for $K_i$, we get $|\gamma_i-\frac12\cV_{f_i}(g_i)|\le CN^4m^3$. By \eqref{e:harmless} all these errors are $o(N^{3-\frac d2}m^2)$. Therefore \eqref{e:lowero} and \eqref{e:gain2} give for large $i$
+\begin{equation}\label{e:lowergamma}
+\gamma_i\ge\tfrac14c_*N^{3-\frac d2}m^2\ge\tfrac14c_*B\,\mu_i(t_*)^2 .
+\end{equation}
+On the other hand let $\delta_2=\min(t_*,r)$. For large $i$ we may apply \eqref{e:exact} with $g=1$ and $\delta=\delta_2$. With Lemma~\ref{l:Vc}(b) this gives
+\begin{equation}\label{e:upper}
+\gamma_i\le C\delta_2^{-2}\mu_{f_i}(\delta_2)^2+C\delta_2^{-4}\mu_{f_i}(\delta_2)^3\le C_2\,\mu_i(t_*)^2,\qquad C_2=C_2(t_*,\rho,d).
+\end{equation}
+Since $\frac14c_*B=\frac14c_*+C_2>C_2$ and $\mu_i(t_*)>0$, \eqref{e:lowergamma} and \eqref{e:upper} contradict each other. This proves Claim~1.
+
+\subsection{The limit}\label{ss:claim2}
+Let $\pi_i=\mu_i(0)$. By Lemma~\ref{l:convex} $\pi_i>0$, and $\pi_i\le\eps_i\to0$. By Claim~1 there is for every $t_*<\rho$ a number $b(t_*)$ with $\mu_i(t_*)\le e^{b(t_*)t_*}\pi_i$ for all $i$. So the functions $f_i/\pi_i$ are bounded on $\{t(z)\le t_*\}$, uniformly in $i$. By Montel's theorem a subsequence converges, locally uniformly on $Q_\rho$, to a holomorphic function $\varphi$ on $Q_\rho$. It is real on $\Sd$ and has no component of degree $1$. By Lemma~\ref{l:even} with $t=0$ and a fixed $\delta$ we have $\mu_{e_i}(0)\le C\pi_i^2$. Hence $\varphi$ is odd, and $\sup_{\Sd}|\varphi|=\lim\mu_{o_i}(0)/\pi_i=1$. By \eqref{e:exact} for $g\in SO(d)$ and a fixed $\delta$,
+\[
+|\gamma_i-\tfrac12V_{f_i}|\le C\pi_i^3\qquad\text{on }\Sd .
+\]
+We divide by $\pi_i^2$. Since $V_{f_i/\pi_i}\to V_\varphi$, we see that $V_\varphi=\lim2\gamma_i/\pi_i^2$ is constant. By the hypothesis of Theorem~\ref{t:red} the function $\varphi$ is linear. As it has no component of degree $1$, $\varphi=0$. This contradicts $\sup_{\Sd}|\varphi|=1$ and proves Theorem~\ref{t:red}. \qed
+
+\subsection{Proofs of Theorem~\ref{t:ball} and Corollary~\ref{c:haus}}\label{ss:ends}
+Let $\rho_d$ be as in Theorem~\ref{t:V}. Then the hypothesis of Theorem~\ref{t:red} is satisfied for $\rho=\rho_d$. Theorem~\ref{t:ball} holds with this $\rho_d$ and with the number $\eps$ of Theorem~\ref{t:red} as $\eps_d$.
+
+Now let $K$, $\rho$ and $A$ be as in Corollary~\ref{c:haus}, and let $f=h_K-1$. The Hausdorff distance of $K$ to the unit ball is $\mu_f(0)=\max_{\Sd}|h_K-1|$. We may assume that $f\ne0$. By Lemma~\ref{l:convex} the function $\log\mu_f$ is convex on $[0,\rho)$, and it is bounded by $\log(A+1)$. Hence
+\[
+\mu_f(\rho_d)\le\mu_f(0)^{1-\rho_d/\rho}(A+1)^{\rho_d/\rho}.
+\]
+If $\mu_f(0)\le\eta$ and $\eta$ is so small that $\eta^{1-\rho_d/\rho}(A+1)^{\rho_d/\rho}\le\eps_d$, then $|f|\le\eps_d$ on $Q_{\rho_d}$, and $K$ is a ball by Theorem~\ref{t:ball}. \qed
+
+\section{Complements}\label{s:compl}
+
+\subsection{A bound for the growth of solutions}
+Theorem~\ref{t:V} does not say anything about odd functions with constant $V_\varphi$ that are holomorphic only on a small neighbourhood $Q_\rho$. But the lower bound of Section~\ref{s:lower} shows that up to their size they form a compact set.
+
+\begin{proposition}\label{p:apriori}
+Let $0<t_*<\rho$. There is $B'<\infty$, depending on $t_*$, $\rho$ and $d$, such that $N_\varphi(t_*)\le B'$, and hence $\mu_\varphi(t_*)\le e^{B't_*}\sup_{\Sd}|\varphi|$, for every odd function $\varphi\ne0$ that is holomorphic on $Q_\rho$ and for which $V_\varphi$ is constant. The set of these functions with $\sup_{\Sd}|\varphi|=1$ is compact for the locally uniform convergence on $Q_\rho$.
+\end{proposition}
+
+\begin{proof}
+Let $h=\min(1,\rho-t_*)$ and $\delta=\min(1,t_*)$. Let $c_*$, $N_\circ$ be the constants of Proposition~\ref{p:lower} for $t_*$, let $B=1+2|\Sigma|/(c_*\delta^2)$, and let $N_*(B,h,d)$ be as in Lemma~\ref{l:good2}. Suppose that $V_\varphi=c$ and $N_\varphi(t_*)\ge\max(N_\circ,N_*)$. By Lemma~\ref{l:good2} and Proposition~\ref{p:lower} there are $t\in[t_*,t_*+\frac h2]$ and $g\in G$ with $\tau(g)=t$ and $|c|=|\cV_\varphi(g)|\ge c_*B\mu_\varphi(t_*)^2>2|\Sigma|\delta^{-2}\mu_\varphi(t_*)^2$. But Lemma~\ref{l:Vc}(b) with $g=1$ gives $|c|\le2|\Sigma|\delta^{-2}\mu_\varphi(\delta)^2\le2|\Sigma|\delta^{-2}\mu_\varphi(t_*)^2$. This is a contradiction. The compactness follows from Montel's theorem, because the conditions on $\varphi$ are preserved under locally uniform convergence.
+\end{proof}
+
+\subsection{Families through the ball}
+\begin{proposition}\label{p:families}
+Let $K_\eps$, $0<\eps<\eps_1$, be convex bodies for which $M_{K_\eps}$ and $P_{K_\eps}$ are constant, and let $(h_{K_\eps}-1)/\eps\to\varphi$ in $C^2(\Sd)$ as $\eps\to0$. Then the even part of $\varphi$ is constant, and $V_\varphi$ is constant. If $\varphi$ is holomorphic on $Q_{\rho_d}$, where $\rho_d$ is as in Theorem~\textup{\ref{t:V}}, then $\varphi$ is the sum of a constant and a linear function.
+\end{proposition}
+
+\begin{proof}
+Let $f_\eps=h_{K_\eps}-1$, so $\|f_\eps\|_{C^2}=O(\eps)$. By \eqref{e:cauchyproj} $P_{K_\eps}(u)=\omega_n+\frac12\int_{\Sd}|\ip uv|(\Delta f_\eps+nf_\eps)(v)\dd v+O(\eps^2)$. We subtract $\omega_n$, divide by $\eps$ and let $\eps\to0$: the cosine transform of $\Delta\varphi+n\varphi$ is constant. So the even part of $\Delta\varphi+n\varphi$ is constant. Since the operator $\Delta+n$ is injective on even functions, the even part of $\varphi$ is constant. By Proposition~\ref{p:C2}, $\eps^{-2}(P_{K_\eps}-M_{K_\eps})\to\frac12V_\varphi$, so $V_\varphi$ is constant. The odd part $\varphi_o$ of $\varphi$ satisfies $V_{\varphi_o}=V_\varphi$. If $\varphi$ is holomorphic on $Q_{\rho_d}$, then $\varphi_o$ is linear by Theorem~\ref{t:V}.
+\end{proof}
+
+If $\varphi$ is a spherical polynomial and $d=3$, this is contained in \cite[Theorem~C]{CS}.
+
+\subsection{Other coefficients}\label{ss:gamma}
+For $\gamma\in\C$ let $V^\gamma_\varphi(u)=\int_{C_u}(\pa_u\varphi)^2\dd\sigma-\gamma\big(\int_{C_u}\pa_u\varphi\dd\sigma\big)^2$, and for odd $m\ge1$ let $\gamma_m=\int_\Sigma x_1^{2m-2}\dd\sigma\,\big(\int_\Sigma x_1^{m-1}\dd\sigma\big)^{-2}$. The coefficient in \eqref{e:V} is $\gamma_1=|\Sigma|^{-1}$, and $\gamma_m>\gamma_1$ for $m\ge3$.
+
+\begin{proposition}\label{p:gamma}
+Let $\gamma\in\C$ be different from all numbers $\gamma_m$, $m\ge1$ odd. There is $\rho<\infty$, depending on $\gamma$ and $d$, such that $\varphi=0$ is the only odd function that is holomorphic on $Q_\rho$ and for which $V^\gamma_\varphi$ is constant.
+\end{proposition}
+
+\begin{proof}
+We repeat the proof of Theorem~\ref{t:V} with the following changes. The second term of the form is of lower order in Step~5 of the proof of Proposition~\ref{p:lower}; so this proposition holds for $V^\gamma$, with constants that depend also on $\gamma$. In \eqref{e:infinity} the bracket is replaced by $\int_\Sigma x_1^{2m-2}\dd\sigma-\gamma(\int_\Sigma x_1^{m-1}\dd\sigma)^2$, which is not $0$ for any odd $m\ge1$. So Lemma~\ref{l:poly} holds for $V^\gamma$ and all odd spherical polynomials $p\ne0$, those of degree $1$ included, and Lemma~\ref{l:lowgrowth} holds without the condition $\varphi_1=0$. The component of degree $1$ is not subtracted. At the end we use $|V^\gamma_\varphi(e_d)|\le(|\Sigma|+|\gamma||\Sigma|^2)\mu_\varphi(1)^2$; so we take $B=1+(|\Sigma|+|\gamma||\Sigma|^2)/c_*$.
+\end{proof}
+
+\section{Waves of high frequency in the plane}\label{s:waves}
+
+In this section we consider the model equation of Section~\ref{ss:smooth}. For a unit vector $u\in\R^2$ and $z\in\R$ let $\mathfrak M_{u,z}[F]$ be the mean value of a function $F$ on the line $\{v\in\R^2:\ip vu=z\}$, that is, the limit of the mean values over the segments of length $2R$ with a fixed centre, as $R\to\infty$. Let $m$ be an odd function on the unit circle. For $g\in C^\infty(\R^2)$ we consider the condition
+\begin{equation}\label{e:waves}
+\mathfrak M_{u,z}\big[(\pa_ug-m(u))^2\big]\ \text{ exists and does not depend on $z$, for every unit vector $u$.}
+\end{equation}
+Affine functions satisfy \eqref{e:waves} for every $m$. If $g$ depends on one variable only, say on $\ip v{u_0}$, then \eqref{e:waves} for $u=u_0$ says that $(\pa_{u_0}g-m(u_0))^2$ is constant, and $g$ is affine because $\pa_{u_0}g$ is continuous. In two variables there are other solutions, but not if $m$ is linear.
+
+\begin{proposition}\label{p:waves}
+\begin{enumerate}
+\item[(a)] Let $g\in C^\infty(\R^2)$ be a real function whose derivatives of order $\ge1$ are bounded, and let $\nabla g$ be almost periodic. If \eqref{e:waves} holds with $m(u)=\ip pu$ for a fixed vector $p\in\R^2$, then $g$ is affine.
+\item[(b)] There are a bounded odd function $m$ on the unit circle and a real-analytic function $g:\R^2\to\R$, not affine, such that $\nabla g$ is almost periodic with mean value $0$, all derivatives of $g$ of order $\ge1$ are bounded, and \eqref{e:waves} holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of \textup{(a)}]
+Let $\tilde g=g-\ip p\cdot$ and $T=\nabla\tilde g\otimes\nabla\tilde g$. The entries of $T$ are almost periodic; let $\hat T(\xi)$ be the Fourier coefficients. The function $z\mapsto\mathfrak M_{u,z}[T(u,u)]$ is almost periodic with the coefficients $\hat T(su)(u,u)$, $s\in\R$. By hypothesis these are $0$ for $s\ne0$. So $\hat T(\xi)(\xi,\xi)=0$ for all $\xi$, which means that $\dv\dv T=0$. Since $\nabla\Delta\tilde g=\nabla\Delta g$ and $\nabla^2\tilde g=\nabla^2g$, this is the equation
+\begin{equation}\label{e:divdiv}
+2\ip{\nabla\tilde g}{\nabla\Delta g}+(\Delta g)^2+|\nabla^2g|^2=0 .
+\end{equation}
+Let $S=\sup|\Delta g|$, and let $v_j\in\R^2$ be points with $|\Delta g(v_j)|\to S$. A subsequence of the functions $g(v_j+\cdot)-g(v_j)$ converges in $C^3$ on compact sets to a function $g_\infty$, which satisfies \eqref{e:divdiv} with $\tilde g_\infty=g_\infty-\ip p\cdot$, and $|\Delta g_\infty|\le S$ with equality at $0$. At this point $\nabla\Delta g_\infty=0$, so \eqref{e:divdiv} gives $\Delta g_\infty(0)=0$. Hence $S=0$ and $\Delta g\equiv0$. Now \eqref{e:divdiv} gives $\nabla^2g\equiv0$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(b)}]
+\emph{Frequencies.} Let $J\ge3$, let $\mathbf e_1,\dots,\mathbf e_J$ be the standard basis of $\Z^J$, and let $\mathcal L=\{\nu\in\Z^J:\sum_i\nu_i=0\}$ and $\nu_{ij}=\mathbf e_i-\mathbf e_j$. For real numbers $x_1>\dots>x_J$, $y_1,\dots,y_J$ and $\eta\in(0,1]$ let $\xi(\nu)=\sum_i\nu_i\,(x_i,\eta y_i)\in\R^2$. We choose $x$ and $y$ such that the following holds for all $\eta\in(0,1]$:
+\begin{equation}\label{e:generic}
+\xi(\nu)\ne0\ \text{ for }\nu\in\mathcal L\setminus\{0\};\qquad\text{if $\xi(\nu)$ is parallel to $\xi(\nu_{ij})$, then }\nu\in\Z\nu_{ij}.
+\end{equation}
+Almost all $(x,y)$ have this property. Indeed, for each $\nu\ne0$ the first condition fails only on a null set. The determinant of $\xi(\nu)$ and $\xi(\nu_{ij})$ is $\eta$ times a polynomial in $(x,y)$ that does not depend on $\eta$, and which is not identically $0$ unless $\nu$ is a multiple of $\nu_{ij}$. Let $u_\nu=\xi(\nu)/|\xi(\nu)|$ for $\nu\in\mathcal L\setminus\{0\}$; so $u_{-\nu}=-u_\nu$.
+
+\emph{The equation.} We look for a function $g$ with
+\begin{equation}\label{e:gradg}
+\nabla g(v)=-\sum_{\nu\in\mathcal L\setminus\{0\}}q_\nu\,u_\nu\,e^{i\ip{\xi(\nu)}v},\qquad q_\nu\in\R,\quad q_{-\nu}=-q_\nu ,
+\end{equation}
+where the series converges absolutely, together with the series of all derivatives. The right side is a real vector field, and each term is a gradient. So the sum is the gradient of a function $g$. The mean value of $e^{i\ip\xi v}$ over the line $\ip vu=z$ is $0$ if $\xi$ is not parallel to $u$, and it is $e^{isz}$ if $\xi=su$. By \eqref{e:generic} the frequencies $\xi(\nu)$ are different from each other. We expand the square in \eqref{e:waves} and see that \eqref{e:waves} holds if and only if
+\begin{equation}\label{e:cell}
+B(q,q)_\nu+2m(u_\nu)q_\nu=0\quad(\nu\ne0),\qquad B(q,q')_\nu:=\sum_{\mu+\mu'=\nu}\ip{u_\mu}{u_\nu}\ip{u_{\mu'}}{u_\nu}\,q_\mu q'_{\mu'} ;
+\end{equation}
+here $\mu$ and $\mu'$ run through $\mathcal L\setminus\{0\}$, and the equations for $\nu$ and $-\nu$ are the same.
+
+Let $\mathcal K=\bigcup_{i<j}(\Z\nu_{ij}\setminus\{0\})$. We prescribe $q_{\nu_{ij}}=1$ and $q_{-\nu_{ij}}=-1$ for $i<j$, and denote by $r$ the family of the remaining numbers $q_\nu$. For given $r$ we define $m$ by
+\[
+m(\pm u_{\nu_{ij}})=\pm m_{ij},\qquad m_{ij}=-\tfrac12B(q,q)_{\nu_{ij}}\qquad(i<j),
+\]
+and by $m(u)=\pm M$ for all other directions, with a large number $M$ and with opposite signs for $u$ and $-u$. By \eqref{e:generic} this is a consistent definition of an odd function, and all $\nu$ with $u_\nu=\pm u_{\nu_{ij}}$ belong to $\Z\nu_{ij}$. Then \eqref{e:cell} holds for $\nu=\pm\nu_{ij}$. For the other $\nu$ it is the fixed point equation
+\begin{equation}\label{e:fixed}
+r_{k\nu_{ij}}=-\sgn(k)\,\frac{B(q,q)_{k\nu_{ij}}}{2m_{ij}}\quad(i<j,\ |k|\ge2),\qquad r_\nu=-\frac{B(q,q)_\nu}{2m(u_\nu)}\quad(\nu\notin\mathcal K).
+\end{equation}
+Since $B(q,q)$ is even in $\nu$, the right side is odd. Let $|\nu|=\frac12\sum_i|\nu_i|$ and $s_0=\frac1{100}$. We use the norm
+\[
+\|r\|=\max\Big(J\sup_{i<j}\sum_{|k|\ge2}|r_{k\nu_{ij}}|e^{s_0|k|},\ M^{1/2}\sum_{\nu\notin\mathcal K}|r_\nu|e^{s_0|\nu|}\Big)
+\]
+and show that the right side of \eqref{e:fixed} is a contraction of the ball $\{\|r\|\le2\}$, if first $J$ is large, then $\eta$ is small (depending on $J$, $x$, $y$), and then $M$ is large (depending on $J$). The constants in $O(\cdot)$ are absolute, except that the constant in $O(\eta^2)$ may depend on $J$, $x$ and $y$. Let $\|q\|_1=\sum_\nu|q_\nu|e^{s_0|\nu|}$. For $\|r\|\le2$ we have $\|q\|_1=O(J^2)$, $|q_\nu|\le1$ for all $\nu$, and $\sum_{\nu\notin\mathcal K}|q_\nu|e^{s_0|\nu|}\le2M^{-1/2}$.
+
+\emph{The numbers $m_{ij}$.} Let $i<j$. For each of the $J-2$ indices $k\ne i,j$ we have $\nu_{ij}=\nu_{ik}+\nu_{kj}$. As the vectors $\xi(\nu_{ik})$ are nearly horizontal, $\ip{u_{\nu_{ik}}}{u_{\nu_{ij}}}=\sgn(x_i-x_k)+O(\eta^2)$. Also $q_{\nu_{ik}}=\sgn(x_i-x_k)$. So $\ip{u_{\nu_{ik}}}{u_{\nu_{ij}}}q_{\nu_{ik}}=1+O(\eta^2)$, and the same holds for $\nu_{kj}$. \emph{All these interactions have the same sign}; this is the main point. Together they contribute $2(J-2)(1+O(\eta^2))$ to $B(q,q)_{\nu_{ij}}$. A comparison of the supports shows that the only other representations of $\nu_{ij}$ as a sum of two elements of $\mathcal K$ are $l\nu_{ij}+(1-l)\nu_{ij}$, $l\ne0,1$. One of the coefficients has absolute value at least $2$, so they contribute $O(\frac1J)$. The representations with an element that is not in $\mathcal K$ contribute $O(M^{-1/2})$. Hence
+\begin{equation}\label{e:mij}
+m_{ij}=-(J-2)(1+O(\eta^2))+O(\tfrac1J)+O(M^{-1/2}),\qquad|m_{ij}|\ge J-3 ,
+\end{equation}
+if $J$ is large, $\eta$ is small and $M$ is large.
+
+\emph{The ball is mapped into itself.} Let $k\ge2$. The representations of $k\nu_{ij}$ as a sum of two elements of $\mathcal K$ are $l\nu_{ij}+(k-l)\nu_{ij}$, $l\ne0,k$, and $k\nu_{ia}+k\nu_{aj}$ with $a\ne i,j$. We estimate $\sum_{k\ge2}e^{s_0k}|B(q,q)_{k\nu_{ij}}|$. The term with $k=2$, $l=1$ is $e^{2s_0}$. The other terms in which $l$ or $k-l$ is $\pm1$ contribute at most $C\|r\|/J$. The terms with $|l|,|k-l|\ge2$ contribute at most $(\|r\|/J)^2$, and the terms $k\nu_{ia}+k\nu_{aj}$ at most $2(J-2)(\|r\|/J)^2=O(\frac1J)$. The representations with an element $\mu\notin\mathcal K$ contribute at most $2\sum_{\mu\notin\mathcal K}|q_\mu|e^{s_0|\mu|}\,\|q\|_1=O(J^2M^{-1/2})$, because $|k\nu_{ij}|\le|\mu|+|k\nu_{ij}-\mu|$. The sum over $k\le-2$ is the same. With \eqref{e:mij} the first component of the norm of the right side of \eqref{e:fixed} is at most
+\[
+\frac{J}{J-3}\Big(e^{2s_0}+O\big(\tfrac1J\big)+O(J^2M^{-1/2})\Big)<2,
+\]
+and the second component is at most $M^{1/2}\cdot\frac1{2M}\|q\|_1^2=O(J^4M^{-1/2})<2$.
+
+\emph{Contraction.} Let $r$, $\bar r$ be in the ball, with the corresponding $q$, $\bar q$ and $m_{ij}$, $\bar m_{ij}$, and let $\delta=r-\bar r$. Then $B(q,q)-B(\bar q,\bar q)=B(q+\bar q,\delta)$, by the symmetry of $B$, and $\delta$ vanishes at $\pm\nu_{ij}$. With the same lists of representations we get
+\[
+|m_{ij}-\bar m_{ij}|=O\big(\tfrac1J+M^{-1/2}\big)\|\delta\|,\qquad\sum_{|k|\ge2}e^{s_0|k|}|B(q+\bar q,\delta)_{k\nu_{ij}}|=O\big(\tfrac1J+J^2M^{-1/2}\big)\|\delta\|,
+\]
+because $\|\delta\|_1=O(J)\|\delta\|$. With \eqref{e:mij} it follows that the first component of the difference of the right sides is $O(\frac1J+J^2M^{-1/2})\|\delta\|$. The second component is at most $\frac12M^{-1/2}\|q+\bar q\|_1\|\delta\|_1=O(J^3M^{-1/2})\|\delta\|$. So the map is a contraction if $J$ is large and then $M$ is large.
+
+\emph{End of the proof.} Let $r$ be the fixed point. Then \eqref{e:cell} holds for all $\nu\ne0$, and $|q_\nu|\le e^{s_0}e^{-s_0|\nu|}$. As $|\xi(\nu)|\le C_J|\nu|$, and the number of $\nu\in\mathcal L$ with $|\nu|\le R$ grows like a power of $R$, the series \eqref{e:gradg} converges absolutely and uniformly in a complex neighbourhood $\{|\im v|<c_J\}$ of $\R^2$, together with all derivatives. So $g$ is real-analytic, $\nabla g$ is almost periodic with mean value $0$, and the derivatives of $g$ of order $\ge1$ are bounded. The function $m$ is bounded, and \eqref{e:waves} holds. Since the coefficient of $\nabla g$ at the frequency $\xi(\nu_{12})$ is not $0$, $g$ is not affine.
+\end{proof}
+
+\section{Open questions}\label{s:open}
+
+Bonnesen's question is open, also for bodies near the ball. The following questions seem to be the next ones.
+
+(1) \emph{Real-analytic bodies near the ball.} Let $\varphi$ be an odd real-analytic function on $\Sd$ for which $V_\varphi$ is constant. Is $\varphi$ linear? By Theorem~\ref{t:V} this is true if $\varphi$ is holomorphic on $Q_{\rho_d}$. If it is true for all functions that are holomorphic on $Q_\rho$, then by Theorem~\ref{t:red} the ball is locally unique in the class of bodies with $h_K-1$ holomorphic and small on $Q_\rho$. By Proposition~\ref{p:apriori} the solutions on a given $Q_\rho$ form a compact set, up to their size.
+
+(2) \emph{Smooth bodies near the ball.} The same question is open for $\varphi\in C^\infty(\Sd)$, for every $d\ge3$. For $d=3$ a numerical search among the odd polynomials of degree at most $19$ gave no sign of a solution \cite[Section~9]{CS}. For smooth functions we do not know whether a positive answer would imply that the ball is locally unique in $C^\infty$, because high frequencies are not controlled.
+
+(3) \emph{Bodies far from the ball.} The methods of this paper do not apply to them.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{GRYZ12}
+
+\bibitem[ANRY23]{ANRY23}
+M.~A. Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
+
+\bibitem[BC]{BC}
+Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant sections or chords through a point}, companion paper, 2026.
+
+\bibitem[BIRS26]{BIRS26}
+A.~Koldobsky, D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch, \emph{Applications of Harmonic Analysis to Convex Geometry}, report of the workshop 26w5574 (April~26--May~1, 2026), Banff International Research Station, \url{https://www.birs.ca/workshops/2026/26w5574/report26w5574.pdf}.
+
+\bibitem[BRS08]{BRS08}
+W.~Bergweiler, P.~J. Rippon and G.~M. Stallard, \emph{Dynamics of meromorphic functions with direct or logarithmic singularities}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 368--400; arXiv:0704.2712.
+
+\bibitem[CPMS]{CPMS}
+Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant maximal sections in most directions}, companion paper, 2026.
+
+\bibitem[CS]{CS}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}, companion paper, 2026.
+
+\bibitem[Gar06]{Gar06}
+R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
+
+\bibitem[Gar26]{Gar26}
+R.~J. Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version~3.0, September~14, 2026.
+
+\bibitem[Gro96]{Gro96}
+H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math. Appl. \textbf{61}, Cambridge Univ. Press, Cambridge, 1996.
+
+\bibitem[GRYZ12]{GRYZ12}
+R.~J. Gardner, D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{A problem of Klee on inner section functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), no.~2, 261--279; arXiv:1101.3364.
+
+\bibitem[Hay74]{Hay74}
+W.~K. Hayman, \emph{The local growth of power series: a survey of the Wiman--Valiron method}, Canad. Math. Bull. \textbf{17} (1974), no.~3, 317--358.
+
+\bibitem[Mac38]{Mac38}
+A.~J. Macintyre, \emph{Wiman's method and the `flat regions' of integral functions}, Quart. J. Math. Oxford Ser. \textbf{9} (1938), 81--88.
+
+\bibitem[MM96]{MM96}
+E.~Makai, Jr. and H.~Martini, \emph{On bodies associated with a given convex body}, Canad. Math. Bull. \textbf{39} (1996), no.~4, 448--459.
+
+\bibitem[N110]{N110}
+Curated by Paata Ivanisvili, \emph{Constant maximal sections together with constant projections}, problem sheet N110 of a collection of open problems found in the papers of F.~Nazarov, December 2026. The second proof is in the folder \texttt{targets/constant-maximal-sections-2} of the collection.
+
+\bibitem[NRZ13]{NRZ13}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221; arXiv:1112.3976. Page numbers refer to the arXiv version.
+
+\bibitem[NRZ14]{NRZ14}
+F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), no.~1, 43--68; arXiv:1201.0393.
+
+\bibitem[RYZ12]{RYZ12}
+D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer, New York, 2013, 327--337.
+
+\bibitem[Sch14]{Sch14}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\end{thebibliography}
+\end{document}
