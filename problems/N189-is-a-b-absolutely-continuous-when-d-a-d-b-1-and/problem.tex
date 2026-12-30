@@ -9,6 +9,7 @@
 \newtheorem*{question*}{Question}
 \newtheorem*{theoremA}{Theorem A}
 \newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremI}{Theorem 1}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -27,13 +28,15 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; convolutions of Cantor measures; absolute continuity).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~4 ``The case $d_a+d_b>1$'', discussion after Theorem~4.1 (p.~15 of arXiv v1); see also the Introduction (p.~2).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, two computable examples. (A)~There is an algorithm that computes a number
-$a^*\in(0.4608,0.4832)$ outside the exceptional set $E$ of Shmerkin's theorem (see Section~\ref{sec:prev}). So
-$\mu_{a^*}*(\mu_b\circ S_\lambda^{-1})$ has a density in $L^2$ for every $\lambda\neq0$, for example with $b=\frac13$ or $b=\frac14$. (B)~For the pairs $(a,b)=(\frac13,\frac14)$,
-$(\frac13,\frac15)$, $(\frac13,\frac16)$, which have $a,b\in E$, there is an algorithm that computes in every given rational interval a number $\lambda^*$ for which
-$\mu_a*(\mu_b\circ S_{\lambda^*}^{-1})$ has a density in $L^2$. The source asks about \emph{all} pairs with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$, and about $\lambda=1$; so
-neither example answers the question. For the three pairs in (B) and $\lambda=1$ the answer is now known to be yes from a preprint of S.~Hokanson \cite{Hok} (December 2026; unrefereed; proof checked
-independently twice by this project). It remains open for the other pairs with $a,b\in E$; see Section~\ref{sec:own}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. \emph{The answer is yes for every pair of algebraic numbers $a,b$ to
+which the question applies}, for example for $(\frac1a,\frac1b)=(\frac52,5)$, $(2+\sqrt3,3)$ and $(1+\sqrt2,q)$ with an integer $5\le q\le25$. For every real algebraic $\lambda\neq0$,
+in particular for $\lambda=1$, the measure $\mu_a*(\mu_b\circ S_\lambda^{-1})$ has a density in $L^t$ for some $t>2$. If $\frac1a$ or $\frac1b$ is neither an integer nor a Pisot number nor a
+Salem number, this holds for every real $\lambda\neq0$ (Theorem~1 in Section~\ref{sec:own}). The method is that of a preprint of S.~Hokanson on integer bases \cite{Hok} (December 2026,
+unrefereed; its proof was checked independently twice by this project). Not decided are only pairs of numbers of the exceptional set $E$ of Shmerkin's theorem (see
+Section~\ref{sec:prev}) of which at least one is transcendental; we know no explicit pair of this kind. Earlier results of this project: (A)~an algorithm that computes a number
+$a^*\in(0.4608,0.4832)$ outside $E$; so $\mu_{a^*}*(\mu_b\circ S_\lambda^{-1})$ has a density in $L^2$ for every $\lambda\neq0$, for example with $b=\frac13$ or $b=\frac14$. (B)~For the
+pairs $(a,b)=(\frac13,\frac14)$, $(\frac13,\frac15)$, $(\frac13,\frac16)$ an algorithm that computes in every given rational interval a number $\lambda^*$ for which
+$\mu_a*(\mu_b\circ S_{\lambda^*}^{-1})$ has a density in $L^2$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -63,17 +66,63 @@ Is the convolution $\mu_a*\mu_b$ ($=\nu^1_{a,b}$) absolutely continuous with res
 \item \textbf{Fourier decay at $\lambda=1$.} Senge and Straus \cite{SS} showed that the Fourier transform of $\mu_a*\mu_b$ fails to tend to $0$ only if $1/a$ and $1/b$ are Pisot and $\log b/\log a\in\mathbb Q$. So under the present hypotheses $\mu_a*\mu_b$ is a Rajchman measure, which is consistent with, but does not imply, absolute continuity.
 \item \textbf{Fourier decay for algebraic $\lambda$ (2026 preprint).} K.~D.~Nguyen \cite[Theorem~1.6]{Ngu} settles the third problem in Salem's list of 1963. With $f_1(u)=(1-a)u$ and $f_2(u)=(1-b)|\lambda|u$ his theorem gives: if $1/a$ and $1/b$ are Pisot numbers and $\log b/\log a\notin\mathbb Q$, then the Fourier transform of $\nu^\lambda_{a,b}$ tends to $0$ at infinity for \emph{every algebraic} $\lambda\ne0$. The set $B$ constructed in the proof of \cite[Theorem~4.1]{NPS} consists of $\lambda$ for which it does not tend to $0$; so $B$ contains no algebraic number (for $\lambda=1$ this follows already from \cite{SS}). Singularity of $\nu^\lambda_{a,b}$ at an algebraic $\lambda$ for another reason is not excluded. T.~A.~Salem \cite[Theorem~1]{Sal26} (30~November 2026, unrefereed) gives an effective rate under the same hypotheses: for every algebraic $\lambda\ne0$ there is $c>0$ such that the Fourier transform of $\nu^\lambda_{a,b}$ is at most $\exp\bigl(-c\,\frac{\log\log|\xi|}{\log\log\log|\xi|}\bigr)$ in absolute value for all large $|\xi|$. We read the proof and found no error. This is weaker than any negative power of $\log|\xi|$ and gives no absolute continuity.
 \item \textbf{Algebraic $\lambda$, two factors of the same base (2026 preprint).} K.~Jiang and L.~Xi \cite[Theorem~1.2]{JX} (18~December 2026): let $\Omega\subset\{0,\dots,b-1\}^2$ be a digit set that is not contained in a line, with positive weights $p_{ij}$, $\sum p_{ij}=1$, and let $\lambda$ be real, algebraic and irrational. Then the law of $\sum_{n\ge1}b^{-n}(i_n+\lambda j_n)$, with independent digits of law $(p_{ij})$, has a density in $L^2$ if and only if $\sum p_{ij}^2<\frac1b$. For example, $\mu_{1/3}*(\mu_{1/3}\circ S_\lambda^{-1})$ has an $L^2$ density for every real algebraic irrational $\lambda$. Here both factors have the same contraction ratio, so this does not answer the question; but it is a theorem on absolute continuity at every prescribed algebraic $\lambda$. For two different bases see the next item.
-\item \textbf{All pairs of integers, every algebraic $\lambda$ (2026 preprint).} S.~Hokanson \cite[Theorem~1.1(iv) and Corollary~1.3]{Hok} (22~December 2026, unrefereed; automated assistance disclosed by the author): for $b=\frac14,\frac15,\frac16$ and every real algebraic $\lambda\neq0$ the measure $\nu^\lambda_{1/3,b}$ has a density in $L^2$. So \emph{the answer is yes for} $(a,b)=(\frac13,\frac14)$, the example of the source, \emph{and for} $(\frac13,\frac15)$, $(\frac13,\frac16)$. Up to order these are all pairs of reciprocals of integers with $a,b<\frac12$, $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$. The general theorem treats two multiplicatively independent integer bases with arbitrary digit sets and weights, if the sum of the dimensions is greater than~$1$. The proof combines a local bound for the products of the two periodic masks with bounds for near-coincidences of the powers of the two bases (Matveev's lower bound for linear forms in logarithms; the subspace theorem in the form of Evertse and Ferretti). Two readers of this project read the whole proof independently of each other and found no gap (reports in \texttt{catalog/recheck/sweep\_2026\_12\_29/}). A second text of the same author \cite{Hok2} (read by us in its main parts only) also covers bases with an integer power, for example $\frac1a=\sqrt{10}$, $b=\frac13$.
+\item \textbf{All pairs of integers, every algebraic $\lambda$ (2026 preprint).} S.~Hokanson \cite[Theorem~1.1(iv) and Corollary~1.3]{Hok} (22~December 2026, unrefereed; automated assistance disclosed by the author): for $b=\frac14,\frac15,\frac16$ and every real algebraic $\lambda\neq0$ the measure $\nu^\lambda_{1/3,b}$ has a density in $L^2$. So \emph{the answer is yes for} $(a,b)=(\frac13,\frac14)$, the example of the source, \emph{and for} $(\frac13,\frac15)$, $(\frac13,\frac16)$. Up to order these are all pairs of reciprocals of integers with $a,b<\frac12$, $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$. The general theorem treats two multiplicatively independent integer bases with arbitrary digit sets and weights, if the sum of the dimensions is greater than~$1$. The proof combines a local bound for the products of the two periodic masks with bounds for near-coincidences of the powers of the two bases (Matveev's lower bound for linear forms in logarithms; the subspace theorem in the form of Evertse and Ferretti). Two readers of this project read the whole proof independently of each other and found no gap (reports in \texttt{catalog/recheck/sweep\_2026\_12\_29/}). A second text of the same author \cite{Hok2} (read by us in its main parts only) also covers bases with an integer power, for example $\frac1a=\sqrt{10}$, $b=\frac13$; if one of $\frac1a$, $\frac1b$ is irrational, it gives the density in $L^2$ even for every real $\lambda\neq0$ (condition (Dio) there).
 \item \textbf{Almost every parameter.} Shmerkin--Solomyak \cite[Theorem~D]{ShSo}: if $d_a+d_b>1$, then $\nu^\lambda_{a,b}$ is absolutely continuous for all $\lambda$ outside a set of Hausdorff dimension $0$, and for these $\lambda$ the density is in $L^2$ if $\log b/\log a\notin\mathbb Q$. This holds for every pair, also for Pisot pairs, but it cannot certify a prescribed $\lambda$ such as $\lambda=1$.
 \item \textbf{H\"older continuous densities for almost every pair (2026 preprint).} S.~Hokanson \cite[Theorem~1.3]{Hok3} (22~December 2026, unrefereed; statement read, proof not checked by us): for every $a$ and almost every $b$ with $d_a+d_b>1$ the measure $\mu_a*\mu_b$ has a H\"older continuous density.
 \item \textbf{All pairs outside an exceptional set (2014).} P.~Shmerkin \cite[Theorem~1.3]{Shm14}: there is a set $E\subset(0,1)$ of Hausdorff dimension zero such that the following holds. If $\lambda_1\notin E$, $\log\lambda_2/\log\lambda_1\notin\mathbb Q$, the homogeneous self-similar systems $F_i$ with contraction ratio $\lambda_i$ satisfy the strong separation condition and $s(F_1)+s(F_2)>1$, then $\mu_1*(\mu_2\circ S_r^{-1})$ is absolutely continuous, with fractional derivatives in $L^2$, for every $r\neq0$, where $\mu_i$ is the uniform self-similar measure of $F_i$. The set $C_a$ is the attractor of $\{ax,\,ax+1-a\}$, which satisfies the strong separation condition for $a<\frac12$, with similarity dimension $d_a$, and $\mu_a*\mu_b=\mu_b*\mu_a$. Hence \emph{the answer is yes whenever $a\notin E$ or $b\notin E$}, and then $\nu^\lambda_{a,b}$ is absolutely continuous for every $\lambda\neq0$. The set $E$ is not explicit: it contains the reciprocals of all Pisot and Salem numbers, and ``it appears that no explicit elements of $(0,1)\setminus E$ are known'' \cite[after Proposition~2.3]{Shm14}. In 2019 Shmerkin writes about such families of parameters: ``we do not know how to find even one explicit parameter that is not exceptional'' \cite[Section~9]{Shm19}. (A computable number outside $E$ is constructed in Section~\ref{sec:own}.)
 \item \textbf{Nonlinear factors (2026 preprint).} A.~Algom, F.~Rodriguez Hertz, Z.~Wang \cite{ARW}: absolute continuity of convolutions (for every $\lambda\neq0$) holds when the dimensions sum to more than $1$, provided one measure is self-conformal and not $C^2$-conjugate to a linear one. This excludes the linear Cantor measures $\mu_a$.
 \item \textbf{Most recent confirmation of openness (remaining cases).} Jin--Sahlsten \cite{JS26} (Nov 2026) state Shmerkin's theorem as the current result for homogeneous systems: ``Shmerkin [48, Theorem 1.3] proved positive length of $uK+L$ for every $u\neq0$ for homogeneous systems with SSC and common contraction ratios $r$ for $K$ and $s$ for $L$, provided $\log r/\log s\notin\mathbb Q$ and $r$ avoids a fixed zero-dimensional exceptional set''; their own Diophantine criterion does not apply to a pair of homogeneous systems. Algom--Rodriguez Hertz--Wang \cite{ARW} (Sep 2026), on the example of Theorem~4.1: ``This shows that arithmetic non-resonance alone cannot force absolute continuity, and highlights the essential role of the nonlinearity hypothesis in Theorem~1.1'' (their Theorem~1.1). Before \cite{Hok} no paper proved absolute continuity of $\mu_a*\mu_b$ for a fixed linear pair with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$ (searches of the 31 scanned citing works of \cite{NPS}, arXiv and the web, December 2026).
-\item \textbf{What remains open.} Pairs with both $a,b\in E$ that are not covered by \cite{Hok,Hok2}. They include the other pairs of reciprocals of Pisot numbers, for example $\frac1a=1+\sqrt2$, $b=\frac13$, where $\lambda=1$ does not belong to the set $B$ above.
+\item \textbf{What was open before Theorem~1 of Section~\ref{sec:own}.} Pairs with both $a,b\in E$ that are not covered by \cite{Hok,Hok2}, among them the other pairs of reciprocals of Pisot numbers, for example $\frac1a=1+\sqrt2$, $b=\frac13$, where $\lambda=1$ does not belong to the set $B$ above. What remains open now is stated at the end of Section~\ref{sec:own}.
 \end{itemize}
 
 \section{Our progress}\label{sec:own}
-Theorem~A gives a computable pair, and Theorem~B a computable $\lambda$ for pairs of integers. Part~C describes what is missing at $\lambda=1$ for pairs of integers.
+Theorem~1 answers the question for all pairs of algebraic numbers. Theorem~A gives a computable pair outside Shmerkin's exceptional set, and Theorem~B a computable $\lambda$ for pairs of integers. Part~C describes what Shmerkin's method would need at $\lambda=1$ for pairs of integers.
+
+\subsection*{The theorem for algebraic ratios}
+\begin{theoremI}
+Let $0<a,b<\frac12$ be algebraic numbers with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$.
+\begin{itemize}
+\item[(i)] For every real algebraic $\lambda\neq0$, in particular for $\lambda=1$, the measure $\mu_a*(\mu_b\circ S_\lambda^{-1})$ has a density in $L^t(\R)$ for some $t>2$, and
+$\mathrm{Leb}(C_a+\lambda C_b)>0$.
+\item[(ii)] If at least one of the numbers $\frac1a$, $\frac1b$ is neither an integer nor a Pisot number nor a Salem number (for example, if it is not an algebraic integer), then the
+conclusion of (i) holds for every real $\lambda\neq0$.
+\end{itemize}
+The exponent $t$ depends on $a$ and $b$ only.
+\end{theoremI}
+
+Here a \emph{Pisot number} is an algebraic integer $\theta>1$ with $\theta\notin\Z$, all of whose other conjugates have modulus less than $1$; a \emph{Salem number} is an algebraic
+integer $\theta>1$ all of whose other conjugates have modulus at most $1$, one of them having modulus $1$.
+
+\emph{What this says and what it does not say.} So the answer to the question of the source is yes for every pair of algebraic numbers. By \cite[Theorem~1.3]{Shm14} it is also yes if
+$a\notin E$ or $b\notin E$. In (i) one cannot allow every real $\lambda$ in general: for pairs of Pisot numbers (integers included) $\nu^\lambda_{a,b}$ is singular for a dense
+$G_\delta$ set of $\lambda$ \cite[Theorem~4.1]{NPS}, and by (i) all these $\lambda$ are transcendental. Examples: for $(\frac1a,\frac1b)=(\frac52,5)$, $(\frac73,9)$ and $(3+\sqrt2,3)$
+the conclusion holds for every real $\lambda\neq0$, for $(2+\sqrt3,3)$ and $(1+\sqrt2,q)$, $5\le q\le25$, for every real algebraic $\lambda\neq0$. For all these pairs
+$(\frac1a-2)(\frac1b-2)>1$.
+
+\emph{Outline of the proof.} Put $\beta=\frac1a$, $\gamma=\frac1b$. Up to a dilation, $\mu_a*(\mu_b\circ S_\lambda^{-1})$ is the law $\nu$ of
+$\sum_{j\ge1}\omega_j\beta^{-j}+\lambda'\sum_{k\ge1}\omega'_k\gamma^{-k}$ with fair bits and $\lambda'=\lambda\frac{\gamma-1}{\beta-1}$. By symmetry let $\beta<\gamma$ and $\lambda'>0$.
+\begin{enumerate}
+\item \emph{Masks.} $|\widehat\nu(\xi)|$ is the product of all $|\cos(\pi\beta^{-j}\xi)|$ and $|\cos(\pi\lambda'\gamma^{-k}\xi)|$. For some $p<2$ and $s>0$ the power $|\cos\pi u|^p$ is
+at most $V(u)e^{-s(1-\cos2\pi u)}$, where $V$ is a positive trigonometric polynomial of period $1$ with nonnegative coefficients. So it is enough to bound, uniformly in $n$, the sums
+$Z_n$ of the corresponding finite products over all integers $z$ with $|z|\le\beta^n$.
+\item \emph{Subexponential growth.} One averages over the scalings $\lambda'\gamma^y$, $0\le y\le1$, and uses that the numbers $n\frac{\log\beta}{\log\gamma}$ are equidistributed
+modulo $1$. This gives $\log Z_n=o(n)$. Only here the condition $d_a+d_b>1$ is used.
+\item \emph{Local bound.} An integer $z$ is coded by a short word and by the rounded values of $\beta^{-j}z$ at few places. The number of places at which two integers with small energy
+can separate is bounded by a count of near-coincidences of the progressions $\beta^h$ and $\gamma^m$, which comes from the quantitative Subspace Theorem of Evertse and Ferretti and is
+uniform in $\lambda'$. The result is $\log Z_n\le\exp(C(\log n)^{1/30})$.
+\item \emph{Transport to all $n$.} One compares many independent copies of a random integer whose law is proportional to the product. If two integers have the same rounding errors, in the
+recurrences given by the minimal polynomials of $\beta$ and $\gamma$, over a long range of places, then their difference gives, for algebraic $\lambda$, a product of powers of $\beta$ and
+$\gamma$ and of an algebraic number of small height that is very close to $1$ but different from $1$, against Matveev's lower bound for linear forms in logarithms. If $\beta$ or $\gamma$ has
+a further place (a conjugate or a $p$-adic absolute value) at which its modulus is greater than $1$, the difference gives a nonzero algebraic number of small height that is very small at
+this place, against Liouville's inequality, and nothing is assumed about $\lambda$. Such a place exists if and only if the number is neither an integer nor a Pisot nor a Salem number.
+\item So $\widehat\nu\in L^p(\R)$ with $p<2$ depending only on $\beta$ and $\gamma$, and the Hausdorff--Young inequality gives a density in $L^{p/(p-1)}$, where $\frac p{p-1}>2$.
+\end{enumerate}
+
+\emph{Credit and novelty.} The scheme (masks, coding of integers, local bound, transport with many copies, and the use of the two arithmetic theorems) is that of S.~Hokanson's preprint
+\cite{Hok} for two integer bases and arbitrary digit sets; it has not been refereed. New here are bases that are algebraic but not integers, and part (ii). If both $\frac1a$ and $\frac1b$
+have a power in $\Z$ and one of them is irrational, (ii) is already in \cite{Hok2}. The condition in (ii) says that the Mahler measure of $\frac1a$ or of $\frac1b$ is greater than the
+number itself; this condition and the use of the minimal polynomial for rounding errors occur also in \cite{Hok4}, for one series. The proof passed a hostile audit and a blind
+reconstruction on 29 December 2026. Complete proofs are in the paper quoted at the end of this section.
 
 \subsection*{A. A computable pair}
 For $\ell\in\N$ let $G_\ell$ be the set of all $\beta>1$ with
@@ -189,8 +238,8 @@ of them that are close to $\alpha_n$; this increases the bound for the mean only
 \smallskip\noindent\emph{Credit and novelty.} That almost every $\lambda$ is good is the classical projection theorem, and \cite[Theorem~D]{ShSo} is much stronger. For the pair $(\frac13,\frac14)$ an explicit bound for a mean of
 the same kind is in the web article \cite[Theorems~3.5 and~3.7(i)]{Web125}. The passage to a computable number is again an instance of Schnorr's principle. New as far as we can tell is only that a good $\lambda$ can be computed for these pairs.
 
-\subsection*{C. What is missing at \texorpdfstring{$\lambda=1$}{lambda = 1} for pairs of integers}
-Let $(p,q)$ be one of the pairs in Theorem~B, in any order. Shmerkin's method \cite{Shm14} needs a convolution factor of $\nu^\lambda_{1/p,1/q}$ with power Fourier decay.
+\subsection*{C. What Shmerkin's method needs at \texorpdfstring{$\lambda=1$}{lambda = 1} for pairs of integers}
+Let $(p,q)$ be one of the pairs in Theorem~B, in any order. For these pairs the answer at $\lambda=1$ is yes (\cite{Hok}, and Theorem~1). Shmerkin's method \cite{Shm14}, which does not use the arithmetic of $\lambda$, would need a convolution factor of $\nu^\lambda_{1/p,1/q}$ with power Fourier decay.
 
 \emph{A sufficient condition.} Let $\rho$ and $\rho'$ be the laws of $\frac23\sum_{i\ge0}\omega_i3^{-9i}$ and $\frac34\sum_{i\ge0}\omega_i4^{-9i}$; they consist of every ninth digit of $\mu_{1/3}$ and
 $\mu_{1/4}$. If $\rho*\rho'$ has power Fourier decay, then $\mu_{1/3}*\mu_{1/4}$ has a density in $L^2$. For the remaining digits give a convolution of correlation dimension $1$, because
@@ -213,17 +262,27 @@ Wintner, by which $\nu^\lambda_{a,b}$ is either absolutely continuous or singula
 imply absolute continuity for $\lambda=1$.
 
 \subsection*{What remains open}
-The question itself, for all pairs with $a,b\in E$ that are not pairs of integers $\frac1a,\frac1b$ (these are settled in \cite{Hok}) and do not belong to the cases in \cite{Hok2}. They include the
-other pairs of reciprocals of Pisot numbers.
+\begin{itemize}
+\item \emph{The question itself} for pairs $a,b\in E$ with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$ of which at least one number is transcendental. (If $a\notin E$ or $b\notin E$,
+the answer is yes by \cite[Theorem~1.3]{Shm14}; if both numbers are algebraic, it is yes by Theorem~1.) We know no transcendental element of $E$, and so no explicit pair of this kind;
+it is not known to us whether $E$ contains a transcendental number at all. The proof of Theorem~1 does not apply to transcendental ratios, because it uses the minimal polynomials of
+$\frac1a$ and $\frac1b$ and heights of algebraic numbers.
+\item \emph{Transcendental scalings $\lambda$} for algebraic pairs to which part (ii) does not apply. If $\frac1a$ and $\frac1b$ are Pisot numbers (integers included), $\nu^\lambda_{a,b}$ is
+singular for a dense $G_\delta$ set of transcendental $\lambda$ \cite[Theorem~4.1]{NPS}. If one of the two numbers is a Salem number and the other one is an integer, a Pisot number or a
+Salem number, we do not know whether $\nu^\lambda_{a,b}$ can be singular for some $\lambda$.
+\end{itemize}
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 \smallskip\noindent Audit records: \texttt{targets/cantor-convolution-explicit-pair/AUDIT.md} (Theorem~A),\\
 \texttt{targets/cantor-convolution-integers/AUDIT.md} (Theorem~B and part~C),\\
-\texttt{targets/cantor-sums-pisot-2/AUDIT.md} (the zero--one law).\\
-Paper: Curated by Paata Ivanisvili, \emph{Sums and convolutions of two central Cantor sets} (\texttt{paper/cantor-sums/main.pdf}, 16~pp.; paper final, passed two independent paper audits). It contains
-complete proofs of Theorems~A and~B, of the necessary condition in part~C and of the zero--one law.
+\texttt{targets/cantor-sums-pisot-2/AUDIT.md} (the zero--one law),\\
+\texttt{targets/cantor-sums-algebraic/AUDIT.md} (Theorem~1).\\
+Papers: Curated by Paata Ivanisvili, \emph{Sums of two central Cantor sets with algebraic ratios} (\texttt{paper/cantor-sums-algebraic/main.pdf}; draft, the paper audits are pending). It
+contains the complete proof of Theorem~1, including all parts that are taken from \cite{Hok}. Curated by Paata Ivanisvili, \emph{Sums and convolutions of two central Cantor sets}
+(\texttt{paper/cantor-sums/main.pdf}, 16~pp.; paper final, passed two independent paper audits). It contains complete proofs of Theorems~A and~B, of the necessary condition in part~C and
+of the zero--one law.
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
@@ -235,6 +294,7 @@ complete proofs of Theorems~A and~B, of the necessary condition in part~C and of
 \bibitem{Hok} S.~Hokanson, \emph{Sums of missing-digit Cantor sets in independent bases at algebraic ratios}, preprint, 22~December 2026 (Pacific time), 34~pp., unrefereed (automated assistance disclosed by the author), public repository \url{https://github.com/shok-ing/maths-2026}, folder \texttt{papers/cantor-two-bases}, commit c0dc6d1b50.
 \bibitem{Hok2} S.~Hokanson, \emph{Sums of digit series in several independent bases at the dimension threshold}, preprint, 22~December 2026 (Pacific time), unrefereed, same repository and commit, folder \texttt{papers/cantor-several-bases}.
 \bibitem{Hok3} S.~Hokanson, \emph{Intervals in sums of self-similar sets}, preprint, 22~December 2026 (Pacific time), unrefereed, same repository and commit, folder \texttt{papers/intervals-self-similar-sums}.
+\bibitem{Hok4} S.~Hokanson, \emph{Sharp $L^s$ densities for algebraic digit series}, preprint, 22~December 2026 (Pacific time), unrefereed, same repository and commit, folder \texttt{papers/algebraic-digit-laws}.
 \bibitem{Bra26} J.~Branch, \emph{Zero-length projections of independent Cantor sets}, preprint, version 1.0.1, 1 December 2026 (unrefereed, published in a public repository of the author).
 \bibitem{An26} Anonymous, \emph{Zero-length projections of multiplicatively invariant sets}, preprint 2612.02339, 7 December 2026 (unrefereed; AI assistance disclosed), \url{https://aixiv.online/pdf/2612.02339}.
 \bibitem{Hoc18} M.~Hochman, \emph{Dimension theory of self-similar sets and measures}, in: Proceedings of the International Congress of Mathematicians (Rio de Janeiro, 2018), Vol.~III, World Scientific, Hackensack, NJ, 2018, 1949--1972 (number of the problem as in the author's version, read on 22 December 2026).

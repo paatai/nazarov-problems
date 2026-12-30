@@ -1,0 +1,1270 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sums of two central Cantor sets with algebraic ratios},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{theoremM}{Theorem M}
+\newtheorem*{theoremEF}{Theorem EF}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\bL}{\mathbb{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dz}[1]{\lVert#1\rVert}
+\newcommand{\nm}[2]{\lvert#1\rvert_{#2}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\bfx}{\mathbf{x}}
+\newcommand{\bfr}{\mathbf{r}}
+\newcommand{\bfn}{\mathbf{n}}
+\newcommand{\bfc}{\mathbf{c}}
+\newcommand{\sfa}{\mathsf{a}}
+\newcommand{\sfT}{\mathsf{T}}
+\newcommand{\sfR}{\mathsf{R}}
+\newcommand{\sfd}{\mathsf{d}}
+\newcommand{\sfv}{\mathsf{v}}
+\newcommand{\sfu}{\mathsf{u}}
+\newcommand{\sfb}{\mathsf{b}}
+\newcommand{\sfx}{\mathsf{x}}
+\newcommand{\fD}{\mathfrak{D}}
+\newcommand{\Pay}{\mathrm{Pay}}
+\newcommand{\Pred}{\mathrm{Pred}}
+\newcommand{\hh}{\mathsf{h}}
+\DeclareMathOperator{\supp}{supp}
+
+\begin{document}
+
+\title{Sums of two central Cantor sets with algebraic ratios}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 28A80; Secondary 11J86, 11J87, 28A78, 42A38}
+\keywords{Central Cantor sets, arithmetic sums, convolutions of singular measures, absolute continuity, algebraic numbers, Subspace Theorem, linear forms in logarithms, Pisot numbers, Salem numbers}
+
+\begin{abstract}
+For $0<a<\frac12$ let $C_a$ be the central Cantor set of ratio $a$, let $\mu_a$ be its natural measure and $d_a$ its dimension. Let $d_a+d_b>1$ and let $\log b/\log a$ be irrational. Peres and Shmerkin asked whether $C_a+C_b$ has positive Lebesgue measure, and Nazarov, Peres and Shmerkin whether $\mu_a*\mu_b$ is absolutely continuous. We show that the answers are yes for every pair of algebraic numbers $a,b$. More precisely, for every real algebraic $\lambda\neq0$ the law of $x+\lambda y$, with independent $x$ and $y$ of the laws $\mu_a$ and $\mu_b$, has a density in $L^t(\R)$ for some $t>2$. If $1/a$ or $1/b$ is neither an integer nor a Pisot number nor a Salem number, for example if it is not an algebraic integer, this holds for every real $\lambda\neq0$. The proof extends a method of S.~Hokanson for integers $1/a$ and $1/b$ to algebraic numbers. It uses the quantitative Subspace Theorem of Evertse and Ferretti and Matveev's bound for linear forms in logarithms; in the second case Liouville's inequality at a second place replaces Matveev's bound in the last step.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The questions}
+For $0<a<\frac12$ let
+\[
+C_a=\Bigl\{(1-a)\sum_{j\ge0}\omega_ja^j:\ \omega_j\in\{0,1\}\Bigr\}\subset[0,1]
+\]
+be the central Cantor set of ratio $a$, and let $\mu_a$ be its natural measure, the law of $(1-a)\sum_{j\ge0}\omega_ja^j$ for independent digits $\omega_j$ with $\PP(\omega_j=0)=\PP(\omega_j=1)=\frac12$. The dimension of $C_a$ is $d_a=\log2/\log(1/a)$. For $0<a,b<\frac12$ and a real number $\lambda\neq0$ let
+\[
+\nu^\lambda_{a,b}=\mu_a*(\mu_b\circ S_\lambda^{-1}),\qquad S_\lambda(x)=\lambda x .
+\]
+This is the law of $x+\lambda y$ for independent $x\sim\mu_a$ and $y\sim\mu_b$, and its support is $C_a+\lambda C_b$. We write $|E|$ for the Lebesgue measure of a set $E\subset\R$.
+
+Suppose that $d_a+d_b>1$ and $\log b/\log a\notin\Q$. Peres and Shmerkin \cite{PS} proved that then $\dim_H(C_a+\lambda C_b)=1$ for every $\lambda\neq0$, and they asked whether $|C_a+C_b|>0$. Nazarov, Peres and Shmerkin \cite{NPS} proved that $\nu^\lambda_{a,b}$ has correlation dimension $1$ for every $\lambda\neq0$. They showed that this does not imply absolute continuity: if $1/a$ and $1/b$ are Pisot numbers (integers included), then $\nu^\lambda_{a,b}$ is singular for a dense $G_\delta$ set of $\lambda>0$ \cite[Theorem~4.1]{NPS}. For $\lambda=1$ they left open whether $\mu_a*\mu_b$ is always absolutely continuous, and they repeated the question on $|C_a+C_b|$ \cite[Sections~4 and~5]{NPS}.
+
+Three answers for many pairs were known. By a theorem of Shmerkin \cite[Theorem~1.3]{Shm14} there is a set $E\subset(0,1)$ of Hausdorff dimension $0$ such that $\nu^\lambda_{a,b}$ is absolutely continuous for every $\lambda\neq0$, if $a\notin E$ or $b\notin E$; the set $E$ is not explicit, it contains the reciprocals of all Pisot and Salem numbers, and we know of no number in closed form that is proved to lie outside $E$. If $(\frac1a-2)(\frac1b-2)\le1$, Newhouse's gap lemma \cite{New} gives an interval in $C_a+\lambda C_b$ for every $\lambda\neq0$; see \cite{CS}. Finally, in a recent preprint S.~Hokanson \cite[Theorem~1.1 and Corollary~1.3]{H1} treats all pairs of integers $\frac1a,\frac1b$: for $a=\frac13$, $b\in\{\frac14,\frac15,\frac16\}$ (up to order, all pairs of reciprocals of integers with $d_a+d_b>1$ and $\log b/\log a\notin\Q$) and every real algebraic $\lambda\neq0$ the measure $\nu^\lambda_{a,b}$ has a density in $L^r$ for some $r>2$.
+
+\subsection{Results}
+A \emph{Pisot number} is a real algebraic integer $\theta>1$, $\theta\notin\Z$, all of whose other conjugates have modulus less than $1$. A \emph{Salem number} is a real algebraic integer $\theta>1$ all of whose other conjugates have modulus at most $1$, at least one of them having modulus $1$.
+
+\begin{theorem}\label{t:main}
+Let $0<a,b<\frac12$ be algebraic numbers with $d_a+d_b>1$ and $\log b/\log a\notin\Q$. Then there is $t>2$, depending only on $a$ and $b$, with the following properties.
+\begin{itemize}
+\item[(i)] For every real algebraic number $\lambda\neq0$, in particular for $\lambda=1$, the measure $\nu^\lambda_{a,b}$ has a density in $L^t(\R)$, and $|C_a+\lambda C_b|>0$.
+\item[(ii)] If at least one of the numbers $\frac1a$, $\frac1b$ is neither an integer nor a Pisot number nor a Salem number (for example, if it is not an algebraic integer), then the conclusion of \textup{(i)} holds for every real number $\lambda\neq0$.
+\end{itemize}
+\end{theorem}
+
+So the questions of Peres and Shmerkin and of Nazarov, Peres and Shmerkin have the answer yes for every pair of algebraic numbers. By Shmerkin's theorem the answer is also yes if $a\notin E$ or $b\notin E$. What remains open are pairs of numbers of $E$ of which at least one is transcendental. We know no explicit pair of this kind; it is not known to us whether $E$ contains a transcendental number.
+
+In (i) one cannot allow every real $\lambda$ in general. If each of $\frac1a$ and $\frac1b$ is an integer or a Pisot number, then $\nu^\lambda_{a,b}$ is singular for a dense $G_\delta$ set of $\lambda$ \cite[Theorem~4.1]{NPS}; for some of these pairs even $|C_a+\lambda C_b|=0$ for a dense $G_\delta$ set of $\lambda$ \cite{Bra,CS}. By (i) all these $\lambda$ are transcendental. If one of the numbers is a Salem number and the other one is an integer, a Pisot number or a Salem number, we do not know whether $\nu^\lambda_{a,b}$ can be singular for some transcendental $\lambda$.
+
+Theorem~\ref{t:main} is a consequence of a statement on Fourier transforms. For real numbers $\beta,\gamma>2$ let $\omega_1,\omega_2,\dots,\omega'_1,\omega'_2,\dots$ be independent fair bits (random variables with values $0,1$, each with probability $\frac12$), and put
+\[
+X=\sum_{j\ge1}\omega_j\beta^{-j},\qquad Y=\sum_{k\ge1}\omega'_k\gamma^{-k},\qquad \nu_\lambda=\text{law of }X+\lambda Y,\qquad s_\beta=\frac{\log2}{\log\beta},\quad s_\gamma=\frac{\log2}{\log\gamma}.
+\]
+The Fourier transform of a finite measure $\mu$ is $\widehat\mu(\xi)=\int e(\xi x)\,d\mu(x)$, where $e(t)=e^{2\pi it}$.
+
+\begin{theorem}\label{t:fourier}
+Let $\beta,\gamma>2$ be real algebraic numbers with $\log\beta/\log\gamma\notin\Q$ and $s_\beta+s_\gamma>1$. Let $\lambda\neq0$ be real, and assume that
+\begin{itemize}
+\item[\textup{(Alg)}] $\lambda$ is algebraic, or
+\item[\textup{(NP)}] at least one of $\beta,\gamma$ is neither an integer nor a Pisot number nor a Salem number.
+\end{itemize}
+Then there is $p_*<2$, depending only on $\beta$ and $\gamma$, with $\int_\R|\widehat{\nu_\lambda}|^{p_*}\,d\xi<\infty$. Consequently $\nu_\lambda$ has a density in $L^t(\R)$ for every $1\le t\le p_*/(p_*-1)$, where $p_*/(p_*-1)>2$.
+\end{theorem}
+
+Theorem~\ref{t:main} follows from Theorem~\ref{t:fourier} by scaling; see Section~\ref{s:proofs}. The number $p_*$ comes from a condition on $\beta$ and $\gamma$ only, see \eqref{e:kappa}. The $L^{p_*}$ norm of $\widehat{\nu_\lambda}$ may depend on $\lambda$.
+
+\begin{remark}\label{r:np}
+Let $\theta>1$ be a real algebraic number of degree $D$ with primitive minimal polynomial $a_Dx^D+\dots+a_0\in\Z[x]$, $a_D\ge1$, and conjugates $\theta_1=\theta,\theta_2,\dots,\theta_D$. Its Mahler measure is $M(\theta)=a_D\prod_i\max(1,|\theta_i|)\ge\theta$. Since $M(\theta)=\theta$ holds if and only if $a_D=1$ and $|\theta_i|\le1$ for all $i\ge2$, the number $\theta$ is an integer, a Pisot number or a Salem number if and only if $M(\theta)=\theta$. So \textup{(NP)} says that $M(\beta)>\beta$ or $M(\gamma)>\gamma$. We shall use it in the form that $\beta$ or $\gamma$ has a place, other than the given real one, at which its absolute value is greater than $1$; see Lemma~\ref{l:np}. For a single series with an algebraic ratio the condition $M(\theta)>\theta$ plays a similar role in \cite{H3}.
+\end{remark}
+
+\begin{remark}\label{r:examples}
+The following pairs satisfy the hypotheses of Theorem~\ref{t:main}, and $(\frac1a-2)(\frac1b-2)>1$, so that the gap lemma does not apply. The last column says for which $\lambda\neq0$ Theorem~\ref{t:main} applies.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{llll}
+$(\frac1a,\frac1b)$ & $d_a+d_b$ & remarks & $\lambda$\\\hline
+$(\frac52,5)$ & $1.187\ldots$ & & every real\\
+$(\frac73,9)$ & $1.133\ldots$ & & every real\\
+$(\frac{5+\sqrt3}2,3)$ & $1.202\ldots$ & $\frac{5+\sqrt3}2$ is a root of $2x^2-10x+11$ & every real\\
+$(3+\sqrt2,3)$ & $1.097\ldots$ & conjugate $3-\sqrt2>1$ & every real\\
+$(\sqrt{10},3)$ & $1.232\ldots$ & $(\sqrt{10})^2\in\Z$; also in \cite{H2} & every real\\
+$(2+\sqrt3,3)$ & $1.157\ldots$ & Pisot numbers & algebraic\\
+$(1+\sqrt2,q)$, $5\le q\le25$ & $\ge1.001\ldots$ & Pisot numbers, $q\in\Z$ & algebraic\\
+$(\tau,4)$ & $1.153\ldots$ & $\tau=2.890\ldots$ Salem, $\tau^4-2\tau^3-2\tau^2-2\tau+1=0$ & algebraic\\
+$(3,4),(3,5),(3,6)$ & $\ge1.017\ldots$ & integers; \cite{H1} & algebraic
+\end{tabular}
+\end{center}
+In each line $\log b/\log a$ is irrational: otherwise $(\frac1a)^m=(\frac1b)^n$ with integers $m,n\neq0$, and norms (or the valuation at a prime number) give a contradiction, for instance $(\frac{11}2)^m=9^n$ in the third line and $1=9^n$ in the sixth.
+\end{remark}
+
+\subsection{Relation to earlier work}
+\emph{The method.} The proof of Theorem~\ref{t:fourier} follows the scheme of S.~Hokanson's preprint \cite{H1}, which treats two integer bases with arbitrary digit sets and weights at every algebraic $\lambda$. This preprint has not been refereed. For this reason, and since many steps have to be changed for algebraic bases, we give complete proofs of everything that we use from it, and we say at each statement which statement of \cite{H1} it corresponds to. The parts that are taken from \cite{H1} are the general strategy, the use of the Subspace Theorem and of Matveev's bound for near-coincidences of powers (Section~\ref{s:near}), the coding of integer frequencies (Section~\ref{s:coding}), the local bound (Section~\ref{s:local}) and the transport to all lengths with many copies (Section~\ref{s:transport}); the initial bound (Section~\ref{s:initial}) is also modelled on \cite{H1}.
+
+New are the following points.
+\begin{itemize}
+\item \emph{Algebraic bases.} For an integer base $b$, the nearest integers $k_j$ of the numbers $b^jw$ satisfy $k_j=bk_{j-1}$ whenever the readings are close to integers. For an algebraic base we use instead the recurrence given by its minimal polynomial: the numbers $c_j=\sum_ia_ik_{j-D+i}$ are bounded integers, and they vanish if $D+1$ consecutive readings are close to integers. This device occurs also in \cite{CFMZ1} for rational ratios and in \cite{CFMZ2,H3} for algebraic ratios, in each case for one series. The arithmetic takes place in the number field $\Q(\beta,\gamma)$ and at its places; if both bases are units, the place that is used for near-coincidences is archimedean.
+\item \emph{Single digits.} For fair bits the mask $\cos^2\pi u$ of a single digit has period $1$ for every base. So we work with single digits, and all quantities are deterministic. (In \cite{H1} the digit sets and weights are arbitrary; there blocks of digits with random labels are used to reach the exact threshold for the entropies of the weights.)
+\item \emph{Every real $\lambda$ under \textup{(NP)}.} In the transport step Liouville's inequality at a second place replaces Matveev's bound, and no condition on $\lambda$ is needed. If both $\beta$ and $\gamma$ have a power in $\Z$ and at least one of them is irrational, this conclusion is contained in the second preprint \cite{H2} of the same author, which treats several integer bases and arbitrary real digits; there a Diophantine condition on the digits, which does not involve $\lambda$, plays the role of \textup{(NP)}.
+\end{itemize}
+
+\emph{Other results.} For almost every $\lambda$, and outside a set of $\lambda$ of Hausdorff dimension $0$, absolute continuity of $\nu^\lambda_{a,b}$ is due to Shmerkin and Solomyak \cite[Theorem~D]{ShSo}, for all pairs with $d_a+d_b>1$. Jiang and Xi \cite{JX} treat the laws of $\sum_nb^{-n}(i_n+\lambda j_n)$ with random pairs of digits $(i_n,j_n)$ in one integer base $b$, at every algebraic irrational $\lambda$, also with the Subspace Theorem. For one series with a rational or algebraic ratio, absolute continuity has recently been described by entropies, under various conditions \cite{CFMZ1,CFMZ2,H3}. If $d_a+d_b>1$, then $C_a+\lambda C_b$ contains an interval for almost every $\lambda$, and for every $a$ and almost every such $b$ also for $\lambda=1$ \cite{H4}; an interval in $C_a+C_b$ is also known for pairs near a pair of Pourbarat \cite{Pou}. Further references are in \cite{CS}. We do not prove that $C_a+\lambda C_b$ contains an interval.
+
+\subsection{Plan of the proof}
+In Section~\ref{s:masks} we reduce Theorem~\ref{t:fourier} to a bound, uniform in $n$, for the sums $Z_{0,n,\tau}$ of explicit functions $F_{0,n,\tau}$ over the integers $z$ with $|z|\le\beta^n$. The functions are finite products of periodic masks, one for each digit, which contain a small extra factor (tilt). After some facts on heights and the two quoted theorems (Section~\ref{s:arith}), Section~\ref{s:corr} treats the rounding errors of the numbers $b^jw$. Section~\ref{s:near} bounds the number of near-coincidences of the progressions $\beta^h$ and $\gamma^m$ by a subexponential function of an energy; the bound does not depend on the scaling. In Section~\ref{s:coding} integer frequencies are coded by short words and a few rounded values. Section~\ref{s:initial} shows $\log Z_{d,n,0}=o(n)$; here the condition $s_\beta+s_\gamma>1$ is used. Section~\ref{s:local} improves this to $\log Z_{d,n,t}\le\exp(C(\log n)^{1/30})$ with a small tilt $t$. Section~\ref{s:transport} proves a bound independent of $n$; the arithmetic condition (Alg) or (NP) is used only there, in Lemma~\ref{l:growth}. Section~\ref{s:proofs} completes the proofs of the theorems.
+
+\subsection{Notation}
+For $x\in\R$ let $\dz x$ be the distance from $x$ to the nearest integer and $[x]=\lfloor x+\frac12\rfloor$. We put
+\[
+\Phi(u)=1-\cos2\pi u=2\sin^2\pi u,\qquad 8\dz u^2\le\Phi(u)\le2\pi^2\dz u^2 .
+\]
+Logarithms are natural. The symbol $\#$ denotes the number of elements. $H(\cdot)$ is the Shannon entropy of a random variable with countably many values, in nats, and $H(Z\mid\cG)$ the conditional entropy. We use the chain rule, that conditioning does not increase entropy, and the following two facts.
+\begin{itemize}
+\item[(E1)] (Gibbs' inequality) Let $\cG$ be generated by a random variable with countably many values, and for each of its values $g$ let $c_g\ge0$ be weights on the countable range of $Z$ with $\sum_xc_g(x)\le1$. Then $H(Z\mid\cG)\le\EE[-\log c_g(Z)]$ (where $g$ is the value of the random variable).
+\item[(E2)] If $z\mapsto w(z)$ takes values in a finite prefix-free set of binary words, then $H(w(Z))\le(\log2)\,\EE|w(Z)|$, where $|w|$ is the length of $w$.
+\end{itemize}
+Constants $C,c>0$ may change from line to line. In each section we say on which quantities they may depend.
+
+\section{Reductions, masks and products}\label{s:masks}
+
+\subsection{Reductions}\label{ss:red}
+Let $\beta,\gamma,\lambda$ be as in Theorem~\ref{t:fourier}. We have $|\widehat{\nu_\lambda}(\xi)|=|\widehat{\nu_{-\lambda}}(\xi)|$, because $|\widehat{\mu}(-\xi)|=|\widehat\mu(\xi)|$ for every finite real measure $\mu$ and $\widehat{\nu_\lambda}(\xi)=\widehat{\mu_X}(\xi)\widehat{\mu_Y}(\lambda\xi)$ with the laws $\mu_X,\mu_Y$ of $X,Y$. Moreover $X+\lambda Y=\lambda(Y+\lambda^{-1}X)$; so $\int|\widehat{\nu_\lambda}|^p\,d\xi$ is $|\lambda|^{-1}$ times the corresponding integral for the law of $Y+\lambda^{-1}X$, in which the roles of $\beta$ and $\gamma$ are exchanged and $\lambda$ is replaced by $1/\lambda$. The hypotheses are symmetric in $\beta,\gamma$, and $\beta\ne\gamma$. So we assume from now on
+\[
+2<\beta<\gamma,\qquad \lambda>0,\qquad \theta:=\frac{\log\beta}{\log\gamma}\in(0,1)\setminus\Q .
+\]
+For integers $h\ge0$ put $k(h)=\lfloor h\theta\rfloor$. Then $k(h+1)-k(h)\in\{0,1\}$, $k(h+h')-k(h)-k(h')\in\{0,1\}$ and
+\begin{equation}\label{e:clock}
+\beta^h\gamma^{-k(h)}=\gamma^{h\theta-k(h)}\in[1,\gamma).
+\end{equation}
+
+Fix a number $\kappa\in(0,\frac14]$ with
+\begin{equation}\label{e:kappa}
+(s_\beta+s_\gamma)\bigl(1-\log_2(1+2\kappa)\bigr)>1 ;
+\end{equation}
+it exists because $s_\beta+s_\gamma>1$. We choose it by a rule that depends only on $\{\beta,\gamma\}$, for example $\kappa=1/m$ with the least integer $m\ge4$ for which \eqref{e:kappa} holds. Put
+\[
+p_*=2-2\kappa,\qquad \tau=\kappa/2 .
+\]
+
+\subsection{Masks}
+For $u\in\R$ and $0\le t\le1$ let
+\[
+V(u)=2\kappa+(1-2\kappa)\cos^2\pi u,\qquad \psi_t(u)=-\log V(u)+t\Phi(u),\qquad \varphi_t(u)=e^{-\psi_t(u)}=V(u)e^{-t\Phi(u)} .
+\]
+
+\begin{lemma}[masks]\label{l:masks}
+The function $V$ is an even trigonometric polynomial of period $1$ with nonnegative Fourier coefficients, and $2\kappa\le V\le1=V(0)$. For $0\le t\le1$ the function $\psi_t$ is even, smooth, of period $1$, $\psi_t(0)=0$,
+\begin{equation}\label{e:psi}
+t\Phi\le\psi_t\le C_V\Phi,\qquad \|\psi_t^{(j)}\|_\infty\le C_V\quad(1\le j\le4),
+\end{equation}
+and $\varphi_t$ has nonnegative Fourier coefficients with sum $1$. The constant $C_V$ depends only on $\kappa$. Moreover
+\begin{equation}\label{e:major}
+|\cos\pi u|^{p_*}\le\varphi_\tau(u)\qquad(u\in\R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\cos^2\pi u=\frac12+\frac14(e(u)+e(-u))$, we have $V(u)=\frac12+\kappa+\frac{1-2\kappa}4(e(u)+e(-u))$. As $V=1-\frac{1-2\kappa}2\Phi$ and $-\log(1-y)\le y/(1-y)\le y/(2\kappa)$ for $0\le y\le1-2\kappa$, we get $0\le-\log V\le\Phi/(4\kappa)$. The derivatives of $\psi_t$ up to order $4$ are bounded, because $V\ge2\kappa>0$ is smooth and periodic. The function $e^{-t\Phi(u)}=e^{-t}\sum_{j\ge0}\frac{t^j}{j!}\cos^j2\pi u$ has nonnegative Fourier coefficients, and so has its product with $V$; the sum of the coefficients of $\varphi_t$ is $\varphi_t(0)=1$. For \eqref{e:major} let $x=\cos^2\pi u$. By concavity $x^{1-2\kappa}\le1+(1-2\kappa)(x-1)=V(u)$, and $x^\kappa=(1-\sin^2\pi u)^\kappa\le e^{-\kappa\sin^2\pi u}=e^{-\tau\Phi(u)}$. Multiply; $|\cos\pi u|^{p_*}=x^{1-\kappa}=x^{1-2\kappa}x^\kappa$.
+\end{proof}
+
+\begin{lemma}[Fourier majorant; {\cite[Lemma~6.3]{H1}} for integers]\label{l:major}
+For every $\xi\in\R$,
+\[
+|\widehat{\nu_\lambda}(\xi)|^{p_*}\le\prod_{j\ge1}\varphi_\tau(\beta^{-j}\xi)\prod_{k\ge1}\varphi_\tau(\lambda\gamma^{-k}\xi).
+\]
+\end{lemma}
+
+\begin{proof}
+By independence $\widehat{\nu_\lambda}(\xi)=\prod_{j\ge1}\frac{1+e(\beta^{-j}\xi)}2\prod_{k\ge1}\frac{1+e(\lambda\gamma^{-k}\xi)}2$, and $|\frac{1+e(u)}2|=|\cos\pi u|$. Use \eqref{e:major} for every factor.
+\end{proof}
+
+\subsection{Products and pressures}
+For integers $d,n\ge0$, $0\le t\le\tau$ and $x\in\R$ put
+\begin{align*}
+F_{d,n,t}(x)&=\prod_{j=1}^n\varphi_t(\beta^{-j}x)\prod_{k(d)<k\le k(d+n)}\varphi_t(\lambda\beta^d\gamma^{-k}x),\\
+E_{d,n}(x)&=\sum_{j=1}^n\Phi(\beta^{-j}x)+\sum_{k(d)<k\le k(d+n)}\Phi(\lambda\beta^d\gamma^{-k}x),
+\end{align*}
+and, with $\cZ_n=\{z\in\Z:|z|\le\beta^n\}$,
+\[
+Z_{d,n,t}=\sum_{z\in\cZ_n}F_{d,n,t}(z),\qquad P_{d,n,t}=\log Z_{d,n,t}.
+\]
+(These definitions are those of \cite[Section~6.3]{H1}.) We call $E_{d,n}$ the \emph{energy} and $P_{d,n,t}$ the \emph{pressure}. Since $0<F_{d,n,t}\le1=F_{d,n,t}(0)$,
+\begin{equation}\label{e:Pbound}
+0\le P_{d,n,t}\le\log(2\beta^n+1).
+\end{equation}
+As $\log F_{d,n,t}=\log F_{d,n,0}-tE_{d,n}$, the function $t\mapsto P_{d,n,t}$ is smooth, convex and nonincreasing on $[0,\tau]$, and
+\begin{equation}\label{e:Pder}
+\frac{d}{dt}P_{d,n,t}=-\sum_{z\in\cZ_n}E_{d,n}(z)\,\frac{F_{d,n,t}(z)}{Z_{d,n,t}} .
+\end{equation}
+By Lemma~\ref{l:major}, since all factors are at most $1$,
+\begin{equation}\label{e:nuF}
+|\widehat{\nu_\lambda}(\xi)|^{p_*}\le F_{0,n,\tau}(\xi)\qquad(\xi\in\R,\ n\ge0).
+\end{equation}
+
+\begin{lemma}[splitting; {\cite[Lemma~6.4]{H1}}]\label{l:split}
+Let $d\le e<e+j\le d+n$. The factors of $F_{d,n,t}(x)$ at the positions $d+i$ with $e<d+i\le e+j$ \textup{(}factors $\varphi_t(\beta^{-i}x)$\textup{)} and those with $k(e)<k\le k(e+j)$ are exactly the factors of $F_{e,j,t}(\beta^{d-e}x)$. Hence, if $(d,d+n]$ is the disjoint union of the spans $(e_1,e_1+j_1],\dots,(e_N,e_N+j_N]$, then
+\[
+F_{d,n,t}(x)=\prod_{i=1}^NF_{e_i,j_i,t}(\beta^{d-e_i}x)\qquad\text{and}\qquad E_{d,n}(x)=\sum_{i=1}^NE_{e_i,j_i}(\beta^{d-e_i}x).
+\]
+\end{lemma}
+
+\begin{proof}
+We have $\beta^{-i'}\beta^{d-e}x=\beta^{-(e+i'-d)}x$ for $1\le i'\le j$, and $\lambda\beta^e\gamma^{-k}\beta^{d-e}x=\lambda\beta^d\gamma^{-k}x$. The sets $(k(e_i),k(e_i+j_i)]$ partition $(k(d),k(d+n)]$.
+\end{proof}
+
+\begin{lemma}[comparison; {\cite[Lemma~6.5]{H1}} for integers]\label{l:comp}
+There is $C_*\ge1$, depending only on $\beta,\gamma,\kappa,\lambda$, such that for all $d,n\ge0$ and $0\le t\le\tau$, with $F=F_{d,n,t}$ and $Z=Z_{d,n,t}$:
+\begin{itemize}
+\item[(a)] $|(\log F)'(x)|\le C_*$ for all $x\in\R$;
+\item[(b)] for every $D\ge1$ and every interval $J$ of length at most $D\beta^n$, each of the numbers
+\[
+\sum_{z\in J\cap\Z}F(z),\qquad \sum_{z\in\Z:\ [z,z+1]\cap J\neq\emptyset}\ \sup_{[z,z+1]}F,\qquad \int_JF\,dx
+\]
+is at most $C_*DZ$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{e:psi} and \eqref{e:clock} the derivative is at most $C_V\bigl(\sum_{j\ge1}\beta^{-j}+\lambda\sum_{k>k(d)}\beta^d\gamma^{-k}\bigr)\le C_V\bigl(1+\frac{\lambda\gamma}{\gamma-1}\bigr)$ in modulus. Let $C$ be this constant; so $F(x)\le e^CF(y)$ if $|x-y|\le1$.
+
+(b) By Lemma~\ref{l:masks} $F(x)=\EE\,e(xW)$ for a symmetric random variable $W$, a sum of independent variables whose laws are given by the Fourier coefficients of $\varphi_t$ on the multiples of $\beta^{-j}$ and of $\lambda\beta^d\gamma^{-k}$. For such a function $F\ge0$ and every interval $J_0$ of length $\beta^n$ we have
+\begin{equation}\label{e:fejer}
+\int_{J_0}F\,dx\le2\int_{-\beta^n}^{\beta^n}F\,dx .
+\end{equation}
+Indeed, let $\Delta(x)=(1-|x|/\beta^n)_+$; its Fourier transform is nonnegative. If $c$ is the centre of $J_0$, then $\one_{J_0}(x)\le2\Delta(x-c)$, so
+\[
+\int_{J_0}F\,dx\le2\int F(x)\Delta(x-c)\,dx=2\,\EE\bigl[e(cW)\widehat\Delta(W)\bigr]\le2\,\EE\,\widehat\Delta(W)=2\int F\Delta\,dx .
+\]
+Let $N=\lfloor\beta^n\rfloor$. The interval $[-\beta^n,\beta^n]$ is covered by the cells $[z,z+1]$ with $-N-1\le z\le N$. On the cell with $z\ge-N$ we have $F\le e^CF(z)$ by (a), and on $[-N-1,-N]$ we have $F\le e^CF(-N)$. So the integral of $F$ over $[-\beta^n,\beta^n]$ is at most $2e^CZ$. Finally let $|J|\le D\beta^n$. The cells that meet $J$ lie in an interval of length $D\beta^n+2\le3D\beta^n$, which is covered by at most $4D$ intervals of length $\beta^n$. On each cell, $F(z)$ and $\sup F$ are at most $e^C\int_z^{z+1}F$. So each of the three quantities is at most $e^C\cdot4D\cdot2\cdot2e^CZ$.
+\end{proof}
+
+\section{Arithmetic tools}\label{s:arith}
+
+\subsection{Places and heights}\label{ss:heights}
+Let $\bL\subset\R$ be a number field with its given embedding into $\R$. For a place $v$ of $\bL$ over $p\in\{\infty\}\cup\{\text{prime numbers}\}$ let $\nm\cdot v$ be the absolute value whose restriction to $\Q$ is $|\cdot|_p^{[\bL_v:\Q_p]/[\bL:\Q]}$; here $|\cdot|_\infty$ is the usual absolute value and $|p|_p=1/p$. Then $\prod_v\nm xv=1$ for $x\in\bL^*$ (product formula). Let $v_0$ be the real place given by the inclusion $\bL\subset\R$, so that $\nm x{v_0}=|x|^{1/[\bL:\Q]}$. The absolute logarithmic height is $h(x)=\sum_v\log^+\nm xv$; it does not depend on the field that contains $x$. We use the following standard facts.
+\begin{itemize}
+\item[(H1)] $h(xy)\le h(x)+h(y)$, $h(1/x)=h(x)$ and $h(x^m)=|m|\,h(x)$ for $m\in\Z$; $h(x_1+\dots+x_N)\le\sum_ih(x_i)+\log N$; and $h(m)=\log|m|$ for $m\in\Z\setminus\{0\}$.
+\item[(H2)] (Liouville) $|\log\nm xv|\le h(x)$ for $x\in\bL^*$ and every place $v$. Hence $\bigl|\log|\sigma(x)|\bigr|\le[\bL:\Q]\,h(x)$ for every embedding $\sigma$ of $\bL$ into $\C$, and the same for every embedding into $\C_p$ with $|\cdot|_p$.
+\item[(H3)] Let $S$ be a finite set of places of $\bL$ that contains the archimedean ones, and let $x\in\bL^*$ be an $S$-integer, that is, $\nm xv\le1$ for all $v\notin S$. Then $0\le\sum_{v\in S}\log\nm xv\le h(x)$. For an $S$-unit ($\nm xv=1$ for $v\notin S$) the sum is $0$.
+\item[(H4)] (Northcott) For every $c$ there are only finitely many $x\in\bL$ with $h(x)\le c$.
+\end{itemize}
+In (H2) the upper bound is clear, and the lower bound follows from the product formula, $\log\nm xv=-\sum_{w\ne v}\log\nm xw\ge-h(x)$. In (H3) the lower bound is $-\sum_{v\notin S}\log\nm xv\ge0$.
+
+\begin{lemma}[a place at which $\beta$ grows faster than $\gamma^\theta$]\label{l:place}
+Let $\bL\subset\R$ be a number field that contains $\beta$ and $\gamma$, and put $\rho_v=\log\nm\beta v-\theta\log\nm\gamma v$. There is a place $v_*$ of $\bL$ with $\rho_*:=\rho_{v_*}>0$. For every $H\ge0$ there is $C$, depending only on $\beta,\gamma,\bL,H$, such that for all integers $d\ge1$ and $e$ with $|e-\theta d|\le H$ the number $R=\beta^d\gamma^{-e}$ satisfies $|\log\nm R{v_*}-\rho_*d|\le C$ and $h(R)\ge\rho_*d-C$.
+\end{lemma}
+
+\begin{proof}
+By the product formula $\sum_v\rho_v=0$, and $\rho_{v_0}=(\log\beta-\theta\log\gamma)/[\bL:\Q]=0$. Let $S_0$ be the finite set of the archimedean places and of all $v$ with $\nm\beta v\ne1$ or $\nm\gamma v\ne1$; then $\rho_v=0$ for $v\notin S_0$. We show that not all $\rho_v$ vanish; since their sum is $0$, one of them is then positive. Suppose that $\rho_v=0$ for all $v$. For $x$ in the group of $S_0$-units let $\ell(x)=(\log\nm xv)_{v\in S_0}$. Then $\ell(\beta)=\theta\,\ell(\gamma)$, and $\ell(\gamma)\ne0$, because its component at $v_0$ is $\log\gamma/[\bL:\Q]>0$. For integers $i,j$ the $S_0$-unit $\beta^i\gamma^j$ has $\ell(\beta^i\gamma^j)=(i\theta+j)\ell(\gamma)$. As $\theta$ is irrational, the numbers $i\theta+j$ are distinct for distinct $(i,j)$, and infinitely many of them lie in $[-1,1]$. So there are infinitely many $S_0$-units $x$ with $\nm xv\le e^{|\ell(\gamma)_v|}$ for all $v\in S_0$; their heights are bounded, against (H4). (In particular all these numbers are different, since $\ell$ separates them.)
+
+Finally $\log\nm R{v_*}=d\log\nm\beta{v_*}-e\log\nm\gamma{v_*}=\rho_*d+(\theta d-e)\log\nm\gamma{v_*}$, and $h(R)\ge\log^+\nm R{v_*}$.
+\end{proof}
+
+For two integer bases $v_*$ is a prime number that divides $\beta\gamma$ \cite[Section~3.3]{H1}. In general $v_*$ may be archimedean, for example if $\beta$ and $\gamma$ are units.
+
+\subsection{Two quoted theorems}
+\begin{theoremM}[Matveev]
+Let $\bL\subset\R$ be a number field of degree $D$, let $\eta_1,\dots,\eta_t\in\bL$ be positive, let $b_1,\dots,b_t$ be nonzero integers, and suppose that $\Lambda=\eta_1^{b_1}\cdots\eta_t^{b_t}-1\ne0$. Then
+\[
+\log|\Lambda|>-1.4\cdot30^{t+3}\,t^{4.5}D^2(1+\log D)\,(1+\log\max_i|b_i|)\,A_1\cdots A_t
+\]
+for all real numbers $A_i\ge\max\{D\,h(\eta_i),|\log\eta_i|,0.16\}$, $1\le i\le t$.
+\end{theoremM}
+\noindent This is \cite{Mat} in the form of \cite[Theorem~2]{DGL}. For the proof any bound of the form $-C(D,t)(1+\log\max|b_i|)A_1\cdots A_t$ is sufficient.
+
+\begin{theoremEF}[Evertse and Ferretti]
+Let $\bL$ be a number field, $S$ a finite set of places of $\bL$, $n\ge2$ and $0<\delta\le1$. For every $v\in S$ let $L_1^{(v)},\dots,L_n^{(v)}$ be linearly independent linear forms, each of which is one of the forms $X_1,\dots,X_n,\ X_1+\dots+X_n$. Let $c_{iv}$ $(1\le i\le n$, $v\in S)$ be real numbers with
+\begin{equation}\label{e:civ}
+\sum_{i=1}^nc_{iv}=0\quad(v\in S),\qquad\sum_{v\in S}\max_ic_{iv}\le1 .
+\end{equation}
+For $Q\ge1$ and $\bfx=(x_1,\dots,x_n)\in\bL^n$ let
+\[
+H_Q(\bfx)=\prod_{v\in S}\max_{1\le i\le n}\bigl(\nm{L_i^{(v)}(\bfx)}v\,Q^{-c_{iv}}\bigr)\cdot\prod_{v\notin S}\max_{1\le i\le n}\nm{x_i}v ,
+\]
+and put $m=\bigl[10^5\,2^{2n}n^{10}\delta^{-2}\log(6n/\delta)\bigr]$ and $\omega=\delta^{-1}\log6n$. There are nonempty pairwise disjoint sets $I_1,\dots,I_q\subset\{1,\dots,n\}$, $q\ge1$, and real numbers $n^{1/\delta}\le Q_1<\dots<Q_m$ such that the following holds for the subspace
+\[
+T=\Bigl\{\bfx\in\bL^n:\ \sum_{j\in I_i}x_j=0\ \ (1\le i\le q)\Bigr\}.
+\]
+If $Q\ge1$ and $H_Q(\bfx)\le Q^{-\delta}$ for some $\bfx\in\bL^n\setminus T$, then
+\[
+Q\in[1,n^{1/\delta})\cup\bigcup_{i=1}^m[Q_i,Q_i^\omega).
+\]
+The sets $I_i$ and the numbers $Q_i$ depend only on $\bL$, $S$, the forms, the numbers $c_{iv}$ and $\delta$.
+\end{theoremEF}
+\noindent This is \cite[Theorem~1.2]{EF}, together with the description of the exceptional subspace in \cite[(1.7) and Lemma~15.3]{EF}. It is important for us that the exceptional set of $Q$ does not depend on $\bfx$. We use it in the following form.
+\begin{equation}\label{e:nosub}
+\text{If no nonempty subsum }\textstyle\sum_{j\in I}x_j\ \text{of the coordinates of }\bfx\in\bL^n\text{ vanishes, then }\bfx\notin T .
+\end{equation}
+
+\begin{lemma}[separation; {\cite[Lemma~3.3]{H1}} for integers]\label{l:sep}
+Let $\bL\subset\R$ be a number field containing $\beta,\gamma$, and let $H\ge0$. There are constants $a_0,a_1>0$ and $d_0\ge1$, depending only on $\beta,\gamma,\bL,H$, such that for all integers $d\ge1$ and $e$ with $|e-\theta d|\le H$ and $R=\beta^d\gamma^{-e}$:
+\begin{itemize}
+\item[(a)] if $d\ge d_0$, $\zeta\in\bL$, $\zeta>0$, $r\ge1$ and $h(\zeta)\le r\le a_0d$, then $|\zeta R-1|\ge\exp(-a_1r\log(2d))$;
+\item[(b)] $|R-1|\ge\exp(-a_1\log(2d))$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) If $\zeta R=1$, then $h(R)=h(\zeta)\le a_0d$, which contradicts Lemma~\ref{l:place} if $a_0<\rho_*/2$ and $d_0$ is large. So Theorem M applies with $\eta_1=\beta$, $\eta_2=\gamma$, $\eta_3=\zeta$ and the exponents $d,-e,1$ (omit $\gamma$ if $e=0$, and $\zeta$ if $\zeta=1$). Here $\max(d,|e|,1)\le Cd$, $A_1$ and $A_2$ are constants, and with $D=[\bL:\Q]$ we may take $A_3=Dr$, since $D\,h(\zeta)\le Dr$, $|\log\zeta|\le D\,h(\zeta)$ by (H2) and $Dr\ge1$. Hence $\log|\zeta R-1|\ge-Cr(1+\log(Cd))\ge-a_1r\log(2d)$.
+(b) $R=1$ would give $\theta=e/d$. So $R\ne1$, and Theorem M with $t\le2$ gives the claim.
+\end{proof}
+
+\subsection{Further places and recurrences}
+\begin{lemma}[the condition \textup{(NP)}]\label{l:np}
+Let $\rho>1$ be a real algebraic number that is neither an integer nor a Pisot number nor a Salem number. Then $\Q(\rho)$ has a place $v\ne v_0$ with $\nm\rho v>1$.
+\end{lemma}
+
+\begin{proof}
+If $\rho$ is not an algebraic integer, there is such a finite place. Let $\rho$ be an algebraic integer. Since $\rho\notin\Z$, it has degree at least $2$. If all conjugates $\sigma(\rho)\ne\rho$ had modulus at most $1$, then $\rho$ would be a Pisot or a Salem number. So $|\sigma(\rho)|>1$ for an embedding $\sigma$ with $\sigma(\rho)\ne\rho$. The place $v$ of $\Q(\rho)$ given by $\sigma$ satisfies $\nm\rho v>1$, and $v\ne v_0$, because $\sigma$ is neither the given embedding nor its complex conjugate.
+\end{proof}
+
+The next lemma contains the two arguments that are used in the last step of the proof, in the transport to all lengths. It concerns integer sequences that satisfy the recurrence of a minimal polynomial.
+
+\begin{lemma}[recurrent integer sequences]\label{l:rec}
+Let $P(x)=\sum_{i=0}^Da_ix^i\in\Z[x]$ be irreducible over $\Q$, $a_D\ge1$, with a real root $\rho>1$. There is $C_P$, depending only on $P$ and, in part \textup{(iv)}, on $v$, with the following property. Let $M\ge2D$, let $\Delta_0,\dots,\Delta_M$ be integers with
+\begin{equation}\label{e:rec}
+\sum_{i=0}^Da_i\Delta_{m-D+i}=0\qquad(D\le m\le M),
+\end{equation}
+and let $u_0\in\R$ be such that $|\Delta_m-\rho^mu_0|\le2$ for $0\le m\le M$. Then there is $\alpha\in\Q(\rho)$ with
+\begin{itemize}
+\item[(i)] $|\alpha-u_0|\le C_P\,\rho^{-(M-D+1)}$;
+\item[(ii)] $h(\alpha)\le\sum_{t=0}^{D-1}\log(1+|\Delta_t|)+C_P$;
+\item[(iii)] if $\alpha=0$, then $\Delta_m=0$ for all $0\le m\le M$;
+\item[(iv)] if $\alpha\ne0$ and $v\ne v_0$ is a place of $\Q(\rho)$ with $\nm\rho v>1$, then $M\le C_P(1+h(\alpha))$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $\rho_1=\rho,\rho_2,\dots,\rho_D\in\C$ be the roots of $P$. They are distinct, and $\bL'=\Q(\rho_1,\dots,\rho_D)$ is a splitting field of $P$. Let $U=(\rho_r^t)_{0\le t<D,\,1\le r\le D}$; it is invertible. Since $a_D\ne0$, the solutions of \eqref{e:rec} on $\{0,\dots,M\}$ form a space of dimension $D$ with the basis $(\rho_r^m)_m$, $1\le r\le D$. So there are unique numbers $\alpha_r$ with
+\begin{equation}\label{e:exp}
+\Delta_m=\sum_{r=1}^D\alpha_r\rho_r^m\qquad(0\le m\le M),\qquad(\alpha_r)_r=U^{-1}(\Delta_0,\dots,\Delta_{D-1})^T\in(\bL')^D .
+\end{equation}
+Let $\sigma\in\mathrm{Gal}(\bL'/\Q)$ with $\sigma(\rho_1)=\rho_r$. As the $\Delta_m$ are rational, applying $\sigma$ to \eqref{e:exp} and comparing coefficients gives $\sigma(\alpha_1)=\alpha_r$. In particular $\alpha:=\alpha_1$ is fixed by every $\sigma$ with $\sigma(\rho)=\rho$; hence $\alpha\in\Q(\rho)$, and if $\alpha=0$, then all $\alpha_r$ vanish. This is (iii). The coefficients of $U^{-1}$ depend only on $P$, so \eqref{e:exp} and (H1) give (ii).
+
+Put $e_m=\Delta_m-\rho^mu_0$, so $|e_m|\le2$ and $e_m=(\alpha-u_0)\rho^m+\sum_{r\ge2}\alpha_r\rho_r^m$. Solving the equations for the last $D$ values of $m$, we get
+\begin{equation}\label{e:last}
+\bigl((\alpha-u_0)\rho^{M-D+1},\ \alpha_2\rho_2^{M-D+1},\ \dots,\ \alpha_D\rho_D^{M-D+1}\bigr)^T=U^{-1}(e_{M-D+1},\dots,e_M)^T,
+\end{equation}
+so all entries on the left have modulus at most $C$. This proves (i).
+
+(iv) Let $\alpha\ne0$. First let $v$ be archimedean. It is given by an embedding $\sigma$ of $\Q(\rho)$ into $\C$ with $|\sigma(\rho)|>1$ and $\sigma(\rho)\ne\rho$; so $\sigma(\rho)=\rho_r$ for some $r\ge2$ with $|\rho_r|>1$. We extend $\sigma$ to an element of $\mathrm{Gal}(\bL'/\Q)$; then $\alpha_r=\sigma(\alpha)\ne0$. By \eqref{e:last} $|\alpha_r||\rho_r|^{M-D+1}\le C$, and by (H2) in $\bL'$ $|\alpha_r|\ge\exp(-[\bL':\Q]h(\alpha))$. Hence $(M-D+1)\log|\rho_r|\le C+[\bL':\Q]h(\alpha)$.
+
+Now let $v$ lie over the prime number $p$. Choose an embedding $\iota:\bL'\to\C_p$ that induces $v$ on $\Q(\rho)$; so $|\iota(\rho)|_p>1$. Apply $\iota$ to \eqref{e:exp} and solve the last $D$ equations as in \eqref{e:last}:
+\[
+\bigl(\iota(\alpha_r)\iota(\rho_r)^{M-D+1}\bigr)_{1\le r\le D}^T=\iota(U)^{-1}(\Delta_{M-D+1},\dots,\Delta_M)^T .
+\]
+Since $|\Delta_m|_p\le1$, the ultrametric inequality gives $|\iota(\alpha)|_p\,|\iota(\rho)|_p^{M-D+1}\le C$, while $|\iota(\alpha)|_p\ge\exp(-D\,h(\alpha))$ by (H2) in $\Q(\rho)$. Hence again $M\le C(1+h(\alpha))$.
+\end{proof}
+
+\section{Corrections and prefixes}\label{s:corr}
+Let $b\in\{\beta,\gamma\}$, and let $P_b(x)=\sum_{i=0}^{D}a_ix^i\in\Z[x]$ be its primitive minimal polynomial, $a_D\ge1$, $D=D_b$. Put $\nm{P_b}1=\sum_i|a_i|\ge2$. For a real number $w$ let
+\[
+k_j=k_j(w)=[b^jw],\qquad j\ge0 .
+\]
+For $j\ge D$ the \emph{correction} of $w$ in base $b$ is the integer
+\begin{equation}\label{e:corr}
+c_j=c_j(w)=\sum_{i=0}^{D}a_i\,k_{j-D+i} .
+\end{equation}
+If $c_j\ne0$, we say that $j$ \emph{is a correction}, and $j\log b$ is its \emph{time}. For $0\le t\le D-1$ let $q_t=\sum_{i=0}^ta_{D-i}b^{-i}$, and let $q_b=\sum_{t=0}^{D-1}q_t$. For $T\ge(D-1)\log b$ the \emph{prefix} of $w$ at time $T$ is
+\[
+\Pi_b(w,T)=\frac1{q_b}\sum_{t=0}^{D-1}q_t\,b^{t-J}k_{J-t},\qquad J=\lfloor T/\log b\rfloor .
+\]
+If $b$ is an integer, then $D=1$, $P_b(x)=x-b$, $c_j=k_j-bk_{j-1}$ and $\Pi_b(w,T)=b^{-J}k_J$; these are the objects of \cite[Section~4.1]{H1}. In general the recurrence says that $c_j=0$ whenever the numbers $k_{j-D},\dots,k_j$ are the values of $b^{j-D}w,\dots,b^jw$ up to a small error, because
+\begin{equation}\label{e:minpol}
+\sum_{i=0}^Da_i\,b^{j-D+i}w=b^{j-D}w\,P_b(b)=0 .
+\end{equation}
+
+\begin{lemma}[{\cite[Lemma~4.2]{H1}} for integers]\label{l:corr}
+Let $|w|\le C_1$. The constant $C_b$ below depends only on $b$.
+\begin{itemize}
+\item[(a)] $|c_j|\le\nm{P_b}1/2$, and if $c_j\ne0$, then $\max_{0\le i\le D}\dz{b^{j-i}w}\ge1/\nm{P_b}1$.
+\item[(b)] For $T\ge0$ the number of corrections with time at most $T$ is at most $(D+1)\nm{P_b}1^2\sum_{0\le j\log b\le T}\dz{b^jw}^2$.
+\item[(c)] $q_b=b^{1-D}P_b'(b)\ne0$. For $T\ge(D-1)\log b$ we have $|w-\Pi_b(w,T)|\le C_be^{-T}$ and $h(\Pi_b(w,T))\le C_b(T+\log(2+C_1))$.
+\item[(d)] $\Pi_b(w,T)=\Pi_b(w,t)+\frac1{q_b}\sum_{t<j\log b\le T}c_jb^{-j}$ for $(D-1)\log b\le t\le T$. In particular the prefix is constant on every interval of times without corrections. It is determined by $k_0,\dots,k_{D-1}$ and the corrections with time at most $T$.
+\item[(e)] $\Pi_b(w,T)=q_b^{-1}b^{-J}\kappa_b(w,J)$, where $\kappa_b(w,J)=\sum_{t=0}^{D-1}q_tb^tk_{J-t}$ is a polynomial of degree at most $D-1$ in $b$ with integer coefficients of modulus at most $C_be^T(C_1+1)$, and $J=\lfloor T/\log b\rfloor$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $e_j=k_j-b^jw$, so $|e_j|=\dz{b^jw}\le\frac12$. By \eqref{e:minpol} $c_j=\sum_ia_ie_{j-D+i}$. This gives (a). For (b) charge every correction $j$ to an index $j'\in[j-D,j]$ with $\dz{b^{j'}w}\ge1/\nm{P_b}1$; then $j'\log b\le T$, and every $j'$ is charged at most $D+1$ times.
+
+(d) Let $\Sigma_J=\sum_{t=0}^{D-1}q_tb^{t-J}k_{J-t}$. We have $q_0=a_D$, $q_t-q_{t-1}=a_{D-t}b^{-t}$ for $1\le t\le D-1$, and $q_{D-1}=b^{-D}(P_b(b)-a_0)=-a_0b^{-D}$. So for $J\ge D$, after a shift of the index in $\Sigma_{J-1}$,
+\[
+\Sigma_J-\Sigma_{J-1}=q_0b^{-J}k_J+\sum_{t=1}^{D-1}(q_t-q_{t-1})b^{t-J}k_{J-t}-q_{D-1}b^{D-J}k_{J-D}=b^{-J}\sum_{t=0}^Da_{D-t}k_{J-t}=c_Jb^{-J}.
+\]
+Summing over $\lfloor t/\log b\rfloor<J\le\lfloor T/\log b\rfloor$ we get the formula, since $\Pi_b(w,T)=\Sigma_J/q_b$ with $J=\lfloor T/\log b\rfloor$. With $t=(D-1)\log b$ it shows that the prefix is determined by $k_0,\dots,k_{D-1}$ and the corrections.
+
+(c) We have $q_b=\sum_{i=0}^{D-1}(D-i)a_{D-i}b^{-i}=b^{1-D}\sum_{m=1}^Dma_mb^{m-1}=b^{1-D}P_b'(b)$, and this is not $0$, because $b$ is a simple root of the irreducible polynomial $P_b$. Moreover
+\[
+\Sigma_J=\sum_{t=0}^{D-1}q_tb^{t-J}(b^{J-t}w+e_{J-t})=q_bw+\sum_{t=0}^{D-1}q_tb^{t-J}e_{J-t},
+\]
+so $|\Pi_b(w,T)-w|\le C_bb^{-J}\le C_bb\,e^{-T}$. By (H1) the height of $b^{t-J}$ is at most $J\,h(b)\le T\,h(b)/\log b$, and $|k_{J-t}|\le b^J(C_1+1)\le e^T(C_1+1)$. This gives the bound for the height.
+
+(e) By definition $\Pi_b(w,T)=q_b^{-1}b^{-J}\sum_tq_tb^tk_{J-t}$, and $q_tb^t=\sum_{i\le t}a_{D-i}b^{t-i}$.
+\end{proof}
+
+From now on $D_\beta,D_\gamma$ denote the degrees of $P_\beta,P_\gamma$, and we put
+\begin{equation}\label{e:L0}
+\bL_0=\Q(\beta,\gamma)\subset\R .
+\end{equation}
+
+\section{Near-coincidences of two geometric progressions}\label{s:near}
+This section corresponds to \cite[Section~4]{H1}, with $\bL_0$ in the place of $\Q$ and the prefixes of Section~\ref{s:corr}. Let $0<c_1\le C_1$ and $H\ge0$ be fixed. All constants depend only on $\beta,\gamma,c_1,C_1,H$. In particular, \emph{they do not depend on the real number $\alpha$ below}.
+
+\begin{definition}\label{d:witness}
+Let $\alpha\ne0$ be real. A \emph{witness} for an integer $h$ is a triple $(u,v,m)$ with $u,v\in\R$, $m\in\Z$ and
+\[
+c_1\le|u|,|v|\le C_1,\qquad|m-\theta h|\le H,\qquad v/u=\alpha\beta^h\gamma^{-m}.
+\]
+Its \emph{energy through the time} $T\ge0$ is $\cE_T(u,v)=\sum_{0\le j\log\beta\le T}\dz{\beta^ju}^2+\sum_{0\le j\log\gamma\le T}\dz{\gamma^jv}^2$.
+\end{definition}
+
+We always use the corrections and prefixes of $u$ in base $\beta$ and of $v$ in base $\gamma$. By Lemma~\ref{l:corr}(b), if the energy of $(u,v,m)$ through $T$ is at most $M$, then $u$ and $v$ have at most $CM$ corrections with time at most $T$.
+
+\begin{lemma}[diameter; {\cite[Lemma~4.3]{H1}}]\label{l:diam}
+There is $C_2$ such that the following holds. Let $h>h'$ have witnesses $(u,v,m)$ and $(u',v',m')$ for the same $\alpha$, both of energy at most $M$ through a time $T_*\ge h-h'$. Then $\log(2+h-h')\le C_2(1+M)\log(2+M)$.
+\end{lemma}
+
+\begin{proof}
+Put $d=h-h'$, $e=m-m'$ and $R=\beta^d\gamma^{-e}$. Then $|e-\theta d|\le2H$, so $R$ lies between two positive constants, and
+\begin{equation}\label{e:exact}
+R\,u\,v'=u'\,v,
+\end{equation}
+because $(v/u)/(v'/u')=R$. We may assume that $d\ge d_0$ with $d_0$ from Lemma~\ref{l:sep} for $2H$. Fix $t_0\ge\max(1,(D_\beta-1)\log\beta,(D_\gamma-1)\log\gamma)$, depending only on $\beta,\gamma,c_1$, such that for $t\ge t_0$ every prefix at time $t$ of $u$, $u'$, $v$, $v'$ has the sign of the number and modulus at least $c_1/2$ (Lemma~\ref{l:corr}(c)).
+
+Let $t_0\le t<T\le T_*$, and suppose that none of $u,u'$ (base $\beta$) and $v,v'$ (base $\gamma$) has a correction with time in $(t,T]$. Put
+\[
+\zeta=\frac{\Pi_\beta(u,t)\,\Pi_\gamma(v',t)}{\Pi_\beta(u',t)\,\Pi_\gamma(v,t)}\in\bL_0 .
+\]
+By \eqref{e:exact} $uv'/(u'v)=1/R>0$, so $\zeta>0$. By Lemma~\ref{l:corr}(d) the four prefixes at time $t$ are equal to those at time $T$. So Lemma~\ref{l:corr}(c) and \eqref{e:exact} give $|R\zeta-1|\le Ce^{-T}$, and $h(\zeta)\le C't=:r$ (with $C'\ge1$). If $r\le a_0d$, Lemma~\ref{l:sep}(a) with $\bL=\bL_0$ gives $T\le a_1C't\log(2d)+C$. So there is a constant $C_3$ with the following property: every interval $(t,C_3t\log(2d)]$ with $t\ge t_0$, $C't\le a_0d$ and $C_3t\log(2d)\le T_*$ contains the time of a correction of one of the four numbers.
+
+Put $t_k=t_0(C_3\log(2d))^k$. The intervals $(t_k,t_{k+1}]$ are disjoint, and since $T_*\ge d$, the conditions hold for all $k$ with $t_{k+1}\le cd$, where $c>0$ is a small constant. For large $d$ there are at least $c\log d/\log\log d$ such $k$. On the other hand, by Lemma~\ref{l:corr}(b) the four numbers have at most $C(1+M)$ corrections with time at most $T_*$. Hence $\log d\le C(1+M)\log\log d$, and the claim follows.
+\end{proof}
+
+For an integer $q\ge1$ let $\Upsilon_q=C_\Upsilon(q+1)^2$ with a constant $C_\Upsilon$ that will be chosen in the next proof.
+
+\begin{lemma}[exceptional levels; {\cite[Lemma~4.4]{H1}} for integers]\label{l:levels}
+If $C_\Upsilon$ is large enough, there is $C_4$ such that for every integer $q\ge1$ there is a set $\cX_q$ of positive integers with $\#\cX_q\le\exp(C_4q^2\log(2q))$ and the following property. If $j\ge1$ and $j\notin\cX_q$, then there are no integers $h>h'$ with $2^{j-1}<h-h'\le2^j$ and witnesses $(u,v,m)$, $(u',v',m')$ for a common $\alpha$ such that each of $u,u'$ \textup{(}base $\beta$\textup{)} and $v,v'$ \textup{(}base $\gamma$\textup{)} has at most $q$ corrections with time in $(d/\Upsilon_q,d]$, where $d=h-h'$.
+\end{lemma}
+
+\begin{proof}
+\emph{Setting.} Let $D_{\bL}=[\bL_0:\Q]$, let $q_\beta,q_\gamma$ be the numbers of Lemma~\ref{l:corr}(c), and let $S$ be the finite set of the archimedean places of $\bL_0$ and of all places $v$ at which one of $\beta,\gamma,q_\beta,q_\gamma$ has absolute value $\ne1$. Let $v_*,\rho_*$ be as in Lemma~\ref{l:place} for $\bL_0$; then $v_*\in S$. Put $\sigma_*=\min(\rho_*,1/D_{\bL})$. The constants $C_6,C_7$ below do not depend on $C_\Upsilon$, and $C_5$ is chosen last. Let $\cX_q^0=\{j:2^{j-1}\le C_5(q+1)^3\}$; it has at most $C\log(2q)$ elements if $C_5$ is fixed.
+
+Let $j\notin\cX_q^0$, and suppose that there is a pair as in the statement. Then $d>C_5(q+1)^3$. Put $s=d/\Upsilon_q$, $e=m-m'$ and $R=\beta^d\gamma^{-e}$. As in \eqref{e:exact} we have $R\,uv'=u'v$ and $|e-\theta d|\le2H$. If $C_5$ is large, then $s\ge t_0$ with $t_0$ from the proof of Lemma~\ref{l:diam}. By Lemma~\ref{l:corr}(c)
+\begin{equation}\label{e:approx}
+\bigl|R\,\Pi_\beta(u,d)\Pi_\gamma(v',d)-\Pi_\beta(u',d)\Pi_\gamma(v,d)\bigr|\le Ce^{-d}.
+\end{equation}
+
+\emph{A list of $S$-integers.} By Lemma~\ref{l:corr}(d) each of the four prefixes at time $d$ is the prefix at time $s$ plus at most $q$ terms $q_b^{-1}c_jb^{-j}$ with $s<j\log b\le d$ and nonzero integers $c_j$, $|c_j|\le C$. We expand the products in \eqref{e:approx}. So the expression between the bars in \eqref{e:approx} is the sum of a list of at most $N_0:=2(q+1)^2$ nonzero elements of $\bL_0$. Two of them are
+\[
+x=R\,\Pi_\beta(u,s)\Pi_\gamma(v',s),\qquad y=-\Pi_\beta(u',s)\Pi_\gamma(v,s),
+\]
+and $c\le|x|,|y|\le C$. Every other term contains a factor $q_b^{-1}c_jb^{-j}$ with $j\log b>s$, so its modulus is at most $Ce^{-s}$. By Lemma~\ref{l:corr}(e) every term has the form $z=\eta k$, where $\eta$ is an $S$-unit, namely $\pm1$ times a product of powers of $R,q_\beta,q_\gamma,\beta,\gamma$, and $k$ is a product of two factors; each factor is a number $\kappa_b(\cdot,J)$ with $J\log b\le s$ or a correction $c_j$. The number $\kappa_b(\cdot,J)$ is a polynomial in $b$ of degree less than $D_b$ with integer coefficients of modulus at most $Ce^s$, so it is an $S$-integer of height at most $s+C$ (estimate $\log^+\nm\cdot v$ at each place). Hence $k$ is a nonzero $S$-integer with $h(k)\le2s+C$, and by (H3)
+\begin{equation}\label{e:sunit}
+0\le\sum_{v\in S}\log\nm zv=\sum_{v\in S}\log\nm kv\le2s+C\qquad\text{for every term }z .
+\end{equation}
+Since $x/R$ and $y$ are products of $q_\beta^{-1},q_\gamma^{-1}$, powers $\beta^{-i},\gamma^{-i'}$ with $i\log\beta,i'\log\gamma\le s$ and numbers of height at most $s+C$, (H2) and Lemma~\ref{l:place} give
+\begin{equation}\label{e:vstar}
+\log\nm x{v_*}\ge\rho_*d-C_6s-C,\qquad\log\nm y{v_*}\le C_6s+C .
+\end{equation}
+All terms have height at most $Cd$. A nonzero subsum (the sum of a nonempty sublist) is an $S$-integer whose absolute values at the places of $S$ are at most $N_0$ times the largest absolute value of a term, so its height is at most $Cd$ as well (note $N_0\le d$). So there is $C_7$ with
+\begin{equation}\label{e:size}
+\bigl|\log\nm{\Sigma'}v\bigr|\le C_7d\qquad\text{for all }v\in S\text{ and all nonzero subsums }\Sigma'.
+\end{equation}
+
+\emph{A vector without vanishing subsums.} There are two cases.
+
+\emph{Case 1: no vanishing subsum contains $x$.} We remove vanishing subsums that do not contain $x$, one after another, until none is left. The remaining list $\bfx$ contains $x$, has no vanishing subsum, and has the same sum $\Sigma$ as the whole list. So $\Sigma\ne0$, and $|\Sigma|\le Ce^{-d}$ by \eqref{e:approx}. At the place $v_0$ we use the forms $X_i$ for all coordinates except the coordinate of $x$, which we replace by $X_1+\dots+X_n$; at all other places of $S$ we use the coordinates $X_1,\dots,X_n$. Compared with the coordinates this lowers $\sum_{v\in S}\sum_i\log\nm{L^{(v)}_i(\bfx)}v$ by $\log\nm x{v_0}-\log\nm\Sigma{v_0}=(\log|x|-\log|\Sigma|)/D_{\bL}\ge(d-C)/D_{\bL}$.
+
+\emph{Case 2: some vanishing subsum contains $x$.} Let $\bfx_0$ be a vanishing sublist that contains $x$ and is minimal under inclusion. It contains $y$. Otherwise $-x$ would be a sum of less than $N_0$ terms of modulus at most $Ce^{-s}$; this is impossible, since $|x|\ge c$ and $e^s>CN_0/c$ if $C_5$ is large. Let $\bfx$ be $\bfx_0$ without $y$. Its sum is $-y$, and it has no vanishing subsum: if $\bfx'$ were one, then $\bfx'$ (if it contains $x$) or $\bfx_0\setminus\bfx'$ (if not) would be a vanishing sublist containing $x$ and smaller than $\bfx_0$. At the place $v_*$ we replace the coordinate of $x$ by the sum $X_1+\dots+X_n$, and we use the coordinates at all other places of $S$. This lowers the sum above by $\log\nm x{v_*}-\log\nm y{v_*}\ge\rho_*d-2C_6s-2C$.
+
+Let $n$ be the length of $\bfx$. The case $n=1$ is impossible: in Case 1 we would have $|x|=|\Sigma|\le Ce^{-d}$, and in Case 2 $x=-y$, against \eqref{e:vstar} for large $d$ if $C_\Upsilon$ is large. If $n=2$, $\bfx=(x,z)$, we replace $\bfx$ by $(x,lz,(1-l)z)$ with $l\in\{2,3,4\}$ such that $x+lz\ne0$ and $x+(1-l)z\ne0$; each of these conditions excludes at most one $l$. The new vector has no vanishing subsum and the same sum, and the sums in \eqref{e:sunit} increase by at most $2s+C$. So we may assume that $3\le n\le N_0+1$. By \eqref{e:sunit} and the gains above, in both cases
+\begin{equation}\label{e:gain}
+\sum_{v\in S}\sum_{i=1}^n\log\nm{L_i^{(v)}(\bfx)}v\le(N_0+2)(2s+C)-\sigma_*d+2C_6s+C\le-\tfrac12\sigma_*d .
+\end{equation}
+Indeed $s=d/(C_\Upsilon(q+1)^2)$ and $N_0+2\le4(q+1)^2$, so the terms with $s$ are at most $\frac14\sigma_*d$ if $C_\Upsilon$ is large, and the remaining terms are at most $C(q+1)^2\le\frac14\sigma_*d$ because $d>C_5(q+1)^3$ and $C_5$ is large.
+
+\emph{Profiles.} Put $h_{iv}=\log\nm{L_i^{(v)}(\bfx)}v$ for $v\in S$, $1\le i\le n$. By \eqref{e:size} (with a larger $C_7$ in the case $n=2$) $|h_{iv}|\le C_7d$. Let $w=\sigma_*/(8n\,\#S)$ and $r_{iv}=w\lceil h_{iv}/(wd)\rceil$. Then $h_{iv}\le d\,r_{iv}$, $|r_{iv}|\le C_7+1$ and $\sum_{i,v}r_{iv}\le-\frac12\sigma_*+n\,\#S\,w\le-\frac14\sigma_*$. We call $n$, the case, the position of $x$ and the numbers $r_{iv}$ the \emph{profile} of the pair. For each $n$ there are at most $\exp(Cn\log(2n))$ profiles.
+
+Fix a profile. Put $\bar r_v=n^{-1}\sum_ir_{iv}$, $C_8=2\,\#S\,(C_7+1)$, $c_{iv}=(r_{iv}-\bar r_v)/C_8$, $\delta=\sigma_*/(4nC_8)$ and $Q=e^{C_8d}$. Then \eqref{e:civ} holds, $0<\delta\le1$, and the forms are as in Theorem EF. The coordinates of $\bfx$ are $S$-integers, so $\prod_{v\notin S}\max_i\nm{x_i}v\le1$. Since $h_{iv}\le d\,r_{iv}$,
+\[
+H_Q(\bfx)\le\prod_{v\in S}\max_i\exp\bigl(h_{iv}-d(r_{iv}-\bar r_v)\bigr)\le\exp\Bigl(d\sum_{v\in S}\bar r_v\Bigr)\le e^{-\sigma_*d/(4n)}=Q^{-\delta} .
+\]
+By \eqref{e:nosub} $\bfx\notin T$, and $T$ depends only on the profile. So by Theorem EF $Q=e^{C_8d}$ lies in $[1,n^{1/\delta})$ or in one of the intervals $[Q_i,Q_i^\omega)$, which depend only on the profile. In terms of $d$: either $d<4n\log n/\sigma_*$, or $d$ lies in one of $m$ intervals $[d_i,\omega d_i)$. Since $\delta^{-1}\le Cn$, we have $m\le e^{Cn}$ and $\omega\le Cn^2$. So these numbers $d$ lie in at most $e^{Cn}$ of the intervals $(2^{j-1},2^j]$, and these intervals depend only on the profile.
+
+\emph{The set $\cX_q$.} Let $\cX_q$ be the union of $\cX_q^0$ and of all levels $j$ obtained in this way from all profiles with $3\le n\le N_0+1$. It depends only on $\beta,\gamma,c_1,C_1,H$ and $q$, and
+\[
+\#\cX_q\le C\log(2q)+\sum_{n\le N_0+1}\exp(Cn\log(2n))\,e^{Cn}\le\exp(C_4q^2\log(2q)).
+\]
+If $j\notin\cX_q$ and there were a pair as in the statement with $2^{j-1}<d\le2^j$, then $j$ would be one of the added levels, a contradiction.
+\end{proof}
+
+\begin{proposition}[subexponential count; {\cite[Proposition~4.5]{H1}}]\label{p:count}
+For every $c_0>0$ there is a nondecreasing function $G:[0,\infty)\to[0,\infty)$ with $G(M)/M\to0$ as $M\to\infty$, depending only on $\beta,\gamma,c_1,C_1,H,c_0$, such that the following holds. For every real $\alpha\ne0$, every interval $J\subset\R$ of length $|J|\ge1$ and every $M\ge0$, the number of integers $h\in J$ that have a witness (for $\alpha$) with energy at most $M$ through the time $c_0|J|$ is at most $\exp(G(M))$.
+\end{proposition}
+
+\begin{proof}
+We cover $J$ by at most $\lceil1/c_0\rceil+1$ intervals $J'$ of length at most $\min(1,c_0)|J|$. Two integers in one $J'$ differ by at most $T_*:=c_0|J|$. It is enough to bound the number of admissible integers $h$ in one $J'$, where $h$ is \emph{admissible} if it has a witness of energy at most $M$ through $T_*$. We choose one such witness for every admissible $h\in J'$. By Lemma~\ref{l:diam} all admissible $h\in J'$ lie in an interval of length $2^{T_0}$ with $T_0=\lceil2C_2(1+M)\log(2+M)\rceil+1$. Fix an integer $q\ge1$.
+
+\emph{A tree.} We construct a rooted tree whose nodes are sets of admissible integers. The root is the set of all admissible integers in $J'$; the nodes at depth $T_0-j$, called \emph{level} $j$, have diameter at most $2^j$. A node at level $j\ge1$ is split as follows. If $j\in\cX_q$, we cut it at the midpoint of its convex hull into at most two children. If $j\notin\cX_q$, we call an element $h$ of the node \emph{expensive} if its $u$ or its $v$ has more than $q$ corrections with time in $W_j=(2^{j-1}/\Upsilon_q,\min(2^j,T_*)]$. The elements that are not expensive form one child, the \emph{default child}; the expensive ones are cut at the midpoint of their convex hull into at most two further children. The default child has diameter at most $2^{j-1}$. Indeed, if two of its elements had $2^{j-1}<d\le2^j$ for their difference $d$, then $d\le T_*$ and $(d/\Upsilon_q,d]\subset W_j$, and their witnesses would contradict Lemma~\ref{l:levels}. So all children have diameter at most $2^{j-1}$, and a node at level $0$ contains at most two integers.
+
+\emph{Counting.} An admissible $h$ is determined by its path from the root and one more bit. The path is determined by one bit for every level in $\cX_q$, by the set of the levels $j\notin\cX_q$ at which $h$ is expensive, and by one bit for each of these levels. A correction at time $t'$ lies in $W_j$ only if $\log_2t'\le j<\log_2t'+\log_2\Upsilon_q+1$, that is for at most $C\log(2q)$ values of $j$. By Lemma~\ref{l:corr}(b) $u$ and $v$ have at most $CM$ corrections with time at most $T_*$. So $h$ is expensive at not more than $q_1:=CM\log(2q)/q$ levels, and the number of admissible $h\in J'$ is at most
+\[
+2\cdot2^{\#\cX_q}\sum_{i\le\min(q_1,T_0)}\binom{T_0}i2^i .
+\]
+This is at most $2\cdot2^{\#\cX_q}(2eT_0/q_1)^{q_1}$ if $1\le q_1\le T_0$, and at most $2\cdot2^{\#\cX_q}3^{T_0}$ in any case.
+
+We take $q=\max(1,\lfloor(\log(2+M))^{1/3}\rfloor)$. By Lemma~\ref{l:levels} $\#\cX_q\le\exp(C(\log(2+M))^{2/3}\log\log(4+M))=o(M)$. For large $M$ we have $q_1\le q_2:=C M\log\log(4+M)/(\log(2+M))^{1/3}$ and $1\le q_2\le T_0$; since $x\mapsto(2eT_0/x)^x$ is increasing on $[1,T_0]$,
+\[
+q_2\log(2eT_0/q_2)\le C\,\frac{M(\log\log(4+M))^2}{(\log(2+M))^{1/3}}=o(M).
+\]
+So the logarithm of the number of admissible $h\in J'$ is at most $o(M)$ for $M\to\infty$, and it is bounded on every bounded range of $M$. Adding $\log(\lceil1/c_0\rceil+1)$ and making the bound nondecreasing (by a running supremum) we obtain $G$.
+\end{proof}
+
+\section{Coding of integer frequencies}\label{s:coding}
+This section corresponds to \cite[Section~5]{H1}. The parameters $\beta,\gamma,\lambda$ are fixed, and constants depend only on them unless said otherwise; in particular they do not depend on the integers $d$ and $n$ below. No arithmetic property of $\lambda$ is used.
+
+\subsection{Paths}
+Let $d\ge0$ and $n\ge1$ be integers and put $\lambda_d=\lambda\beta^d\gamma^{-k(d)}\in[\lambda,\lambda\gamma)$. For $z\in\cZ_n$ and $0\le i\le n$ we define the \emph{readings} and their distance from the integers,
+\[
+x_i(z)=\beta^{i-n}z,\qquad x_i'(z)=\lambda_d\gamma^{-k(n-i)}z,\qquad\delta_i(z)=\max\bigl(\dz{x_i(z)},\dz{x_i'(z)}\bigr)\le\tfrac12 ,
+\]
+and for a set $I$ of stages $i$ the \emph{path energy} $\cE_z(I)=\sum_{i\in I}\delta_i(z)^2$. So $x_i(z)=\beta x_{i-1}(z)$, and $x_i'(z)$ is $x_{i-1}'(z)$ or $\gamma x_{i-1}'(z)$; moreover $x_n(z)=z$ and $|x_0(z)|\le1$. The second reading uses the clock $k(n-i)$, which is counted from the end; this makes the ratio of the two readings of a difference of two paths equal to $\lambda_d$ times a power product as in Definition~\ref{d:witness}.
+
+\begin{lemma}[{\cite[Lemma~5.1]{H1}}]\label{l:path}
+Let $1\le i\le s\le n$ and $z,z'\in\cZ_n$ with $\frac16\le|x_i(z)-x_i(z')|\le2\beta$. Put $u=x_i(z)-x_i(z')$, $v=x_i'(z)-x_i'(z')$, $h=n-i$. Then $(u,v,k(h))$ is a witness for $h$ and $\alpha=\lambda_d$, with the constants
+\begin{equation}\label{e:const}
+c_1=\tfrac16\min(1,\lambda),\qquad C_1=2\max(1,\lambda)\beta\gamma^2,\qquad H=1 ,
+\end{equation}
+and its energy through the time $\frac12(s-i)\log\beta$ is at most $4\bigl(\cE_z([i,s])+\cE_{z'}([i,s])\bigr)$.
+\end{lemma}
+
+\begin{proof}
+We have $v/u=\lambda_d\beta^h\gamma^{-k(h)}$, and $\beta^h\gamma^{-k(h)}\in[1,\gamma)$ by \eqref{e:clock}. So $\lambda|u|\le|v|\le\lambda\gamma^2|u|$, and $|k(h)-\theta h|\le1$. For $0\le j\le s-i$ we have $\beta^ju=x_{i+j}(z)-x_{i+j}(z')$. The clock $k(n-i')$ decreases by $0$ or $1$ from one stage $i'$ to the next. So for every integer $j$ with $0\le j\le k(n-i)-k(n-s)$ there is a stage $i'\in[i,s]$ with $k(n-i')=k(n-i)-j$, and then $\gamma^jv=x_{i'}'(z)-x_{i'}'(z')$; different $j$ have different $i'$. The energy through the time $\frac12(s-i)\log\beta$ needs the terms with $j\le\frac12(s-i)$ in the first sum and with $j\le\frac\theta2(s-i)$ in the second. If $\theta(s-i)\ge1$, then $\frac\theta2(s-i)\le\lfloor\theta(s-i)\rfloor\le k(n-i)-k(n-s)$; if $\theta(s-i)<1$, only $j=0$ is needed. So all terms needed are differences of readings of $z$ and $z'$ at stages of $[i,s]$. Since $\dz{w-w'}^2\le2\dz w^2+2\dz{w'}^2$ and $\dz{x_{i'}(z)}^2+\dz{x_{i'}'(z)}^2\le2\delta_{i'}(z)^2$, the claim follows.
+\end{proof}
+
+\subsection{Blocks and lists}
+Let $n\ge3$ and $l_n=\log n$. Let $a_1$ be the constant of Lemma~\ref{l:sep} for $\bL_0$ and $H=1$, $C_0=\lceil2(a_1+3)/\log\beta\rceil$ and $r_n=\lceil C_0l_n\rceil$. We divide the stages $1,\dots,n$ into consecutive blocks
+\[
+\mathsf B_a=(s_{a-1},s_a]\cap\Z\quad(1\le a\le N_n),\qquad s_a=\min(ar_n,n),\quad N_n=\lceil n/r_n\rceil .
+\]
+All blocks except possibly the last one have $r_n$ stages. Let $m$ be a real number with $1\le m\le l_n$.
+
+\begin{definition}\label{d:lists}
+For $1\le s\le n$ and $U\ge1$ let $\cD(s,U)$ be the set of stages $i\in[1,s]$ for which there are $z,z'\in\cZ_n$ with $\frac16\le|x_i(z)-x_i(z')|\le2\beta$, $\cE_z([i,s])\le U$ and $\cE_{z'}([i,s])\le U$. Let $\cD_*$ be the set of stages $i\in[1,n-r_n]$ for which there are $z,z'\in\cZ_n$ with $\frac16\le|x_i(z)-x_i(z')|\le2\beta$, $\cE_z([i,i+r_n])\le m$ and $\cE_{z'}([i,i+r_n])\le m$.
+\end{definition}
+
+\begin{lemma}[{\cite[Lemma~5.3]{H1}}]\label{l:lists}
+Let $G$ be the function of Proposition~\ref{p:count} for the constants \eqref{e:const} and $c_0=\frac12\log\beta$.
+\begin{itemize}
+\item[(a)] $\#\cD(s,U)\le(2+\log_2n)\exp(G(8U))$.
+\item[(b)] There are $C_J$ and $n_1$ such that $\#\cD_*\le J_{n,m}:=\exp\bigl(C_Jm\log(el_n/m)\bigr)$ for $n\ge n_1$ and $1\le m\le l_n$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Let $i\in\cD(s,U)$, $i<s$, and $2^j\le s-i<2^{j+1}$. By Lemma~\ref{l:path} $h=n-i$ has a witness for $\alpha=\lambda_d$ with energy at most $8U$ through the time $c_0(s-i)\ge c_02^j$. The numbers $h=n-i$ with $2^j\le s-i<2^{j+1}$ lie in an interval of length $2^j$. By Proposition~\ref{p:count} there are at most $\exp(G(8U))$ of them. There are at most $1+\log_2n$ values of $j$; we add the stage $i=s$.
+
+(b) Let $i\in\cD_*$, let $(u,v,k(h))$ be the witness of Lemma~\ref{l:path} for $h=n-i$ and $s=i+r_n$, and let $T=c_0r_n$. Its energy through $T$ is at most $8m$. By Lemma~\ref{l:corr}(b) $u$ (base $\beta$) and $v$ (base $\gamma$) have together at most $C'm$ corrections with time at most $T$; these have indices at most $T/\log\beta=r_n/2$. The \emph{record} of $i$ consists of the integers $k_0,\dots,k_{D_\beta-1}$ of $u$, the integers $k_0,\dots,k_{D_\gamma-1}$ of $v$, and the indices and values of these corrections. For large $n$ we have $T\ge(D_b-1)\log b$ for both bases $b$. So by Lemma~\ref{l:corr}(d) the record determines the prefixes of $u$ and $v$ at the time $T$. By Lemma~\ref{l:corr}(c) and $|u|\ge c_1$, it determines $v/u$ up to an error of at most $Ce^{-T}=C\beta^{-r_n/2}\le Cn^{-a_1-3}$, by the choice of $C_0$.
+
+Let $i\ne i'$ be in $\cD_*$, and let $h=n-i>h'=n-i'$. The two ratios $v/u$ are $\lambda_d\beta^h\gamma^{-k(h)}$ and $\lambda_d\beta^{h'}\gamma^{-k(h')}\ge\lambda$. Their quotient is $R=\beta^{h-h'}\gamma^{-e}$ with $e=k(h)-k(h')$ and $|e-\theta(h-h')|\le1$. By Lemma~\ref{l:sep}(b) $|R-1|\ge(2n)^{-a_1}$. So the two ratios differ by at least $\lambda(2n)^{-a_1}$, and this is more than twice the error above if $n\ge n_1$. Hence different stages of $\cD_*$ have different records.
+
+The integers $k_0,\dots,k_{D-1}$ take at most $C$ values, since $|u|,|v|\le C_1$. A correction takes at most $C_c$ values by Lemma~\ref{l:corr}(a), and the corrections of $u$ and $v$ occupy at most $N':=r_n+2$ positions. So the number of records is at most
+\[
+C\sum_{k\le C'm}\binom{N'}kC_c^k .
+\]
+If $C'm\le N'$, this is at most $C(C'm+1)(eC_cN'/(C'm))^{C'm}$, because $k\mapsto(eC_cN'/k)^k$ is increasing on $[1,N']$; as $N'\le(C_0+3)l_n$, it is at most $\exp(C_Jm\log(el_n/m))$ with a suitable $C_J$. If $C'm>N'$, the sum is at most $(1+C_c)^{N'}\le e^{Cl_n}\le e^{C''m}$, because $l_n\le N'/C_0<C'm/C_0$.
+\end{proof}
+
+\subsection{The coding lemma}
+\begin{lemma}[coding lemma; {\cite[Lemma~5.4]{H1}}]\label{l:coding}
+Let $\varsigma\in(0,1)$. There are $n_\varsigma$, a constant $C$ and a sequence $\eps_\varsigma(n)\to0$ with the following property. Let $n\ge n_\varsigma$, $d\ge0$ and $l_n^\varsigma\le m\le l_n$. There are a finite prefix-free set $\cW$ of binary words, a set $\Pay(w)\subset\{1,\dots,N_n\}$ for every $w\in\cW$, and a map $z\mapsto w(z)$ from $\cZ_n$ to $\cW$ such that for every $z\in\cZ_n$:
+\begin{itemize}
+\item[(i)] There are integers $q_0,\dots,q_{N_n}$ with $|q_a-x_{s_a}(z)|\le\frac23$ for $0\le a\le N_n$, where $s_0=0$. The integer $q_0$ is a function of $w(z)$. For $a\ge1$: if $a\in\Pay(w(z))$, then $q_a=[x_{s_a}(z)]$; if $a\notin\Pay(w(z))$, then $q_a$ is a function of $w(z)$ and $q_{a-1}$. Moreover $N_n\in\Pay(w(z))$, so $q_{N_n}=z$. The functions, $\cW$ and $\Pay$ depend only on $\beta,\gamma,\lambda,d,n,m$.
+\item[(ii)] The length of $w(z)$ is at most $C+\eps_\varsigma(n)\cE_z([1,n])$.
+\item[(iii)] $\#\Pay(w(z))\le2+J_{n,m}+2\cE_z([1,n])/m$.
+\end{itemize}
+\end{lemma}
+
+By induction on $a$, (i) implies that $q_0,\dots,q_{a-1}$ are functions of $w(z)$ and of the \emph{paid} integers $[x_{s_b}(z)]$, $b\in\Pay(w(z))$, $b<a$. In particular $z$ is a function of $w(z)$ and of all paid integers.
+
+\begin{proof}
+Let $n\ge n_1$ with $n_1$ from Lemma~\ref{l:lists}. If $N_n\le2$, let $w(z)$ consist of two bits that give $[x_0(z)]\in\{-1,0,1\}$, and let $\Pay=\{1,\dots,N_n\}$. From now on $N_n\ge3$.
+
+\emph{Automatic blocks.} We call a block \emph{automatic} if it is one of the last two blocks or contains a stage of $\cD_*$. By Lemma~\ref{l:lists}(b) there are at most $2+J_{n,m}$ automatic blocks. They do not depend on $z$.
+
+\emph{Predictors.} For $1\le b\le N_n$ let $b^+=\min(N_n,b+1)$. Let $a$ be a block that is not automatic, $b\ge a$ a block and $q$ an integer, and let $\cC(a,q)=\{z'\in\cZ_n:|x_{s_{a-1}}(z')-q|\le\frac23\}$. If $\cC(a,q)\ne\emptyset$, let $z_*'$ be the element of $\cC(a,q)$ with the least energy $\cE_{z'}([s_{a-1}+1,s_{b^+}])$, the smallest one if there are several, and let $\Pred(a,b,q)=[x_{s_a}(z_*')]$. If $\cC(a,q)=\emptyset$, let $\Pred(a,b,q)=0$.
+
+\emph{Failures.} Fix $z\in\cZ_n$. A block $a\le b$ that is not automatic is a \emph{failure for $b$} if there is an integer $q$ with
+\begin{equation}\label{e:failure}
+|q-x_{s_{a-1}}(z)|\le\tfrac23\qquad\text{and}\qquad|\Pred(a,b,q)-x_{s_a}(z)|>\tfrac23 .
+\end{equation}
+Then $z\in\cC(a,q)$; so $z_*'$ exists, and
+\begin{equation}\label{e:M}
+\cE_{z_*'}([s_{a-1}+1,s_{b^+}])\le M:=\cE_z([s_{a-1}+1,s_{b^+}]).
+\end{equation}
+
+\emph{Claim. If $a$ is a failure for $b$, then $M>m$, and $\mathsf B_a$ contains a stage of $\cD(s_{b^+},U)$ for every $U\ge\max(M,1)$.} Let $\Delta_i=x_i(z_*')-x_i(z)$; so $|\Delta_i|=\beta|\Delta_{i-1}|$. By \eqref{e:failure} $|\Delta_{s_a}|>\frac23-\frac12=\frac16$, since $|\Pred(a,b,q)-x_{s_a}(z_*')|\le\frac12$; and $|\Delta_{s_{a-1}}|\le\frac43$, since both readings are within $\frac23$ of $q$. Let $i$ be the first stage of $\mathsf B_a$ with $|\Delta_i|>\frac16$. Then $|\Delta_{i-1}|\le\frac43$, so $\frac16<|\Delta_i|\le\frac43\beta\le2\beta$. By \eqref{e:M} $z$ and $z_*'$ have energy at most $M$ on $[i,s_{b^+}]$, so $i\in\cD(s_{b^+},U)$ for $U\ge\max(M,1)$. As $a$ is not automatic, $a\le N_n-2$. So the block $a+1$ has $r_n$ stages, $b^+\ge a+1$, $i+r_n\le s_a+r_n=s_{a+1}\le s_{b^+}$, and $i\le s_{a+1}-r_n\le n-r_n$. If $M\le m$, then $z$ and $z_*'$ have energy at most $m$ on $[i,i+r_n]\subset[s_{a-1}+1,s_{b^+}]$, so $i\in\cD_*$ and $a$ would be automatic. Hence $M>m$.
+
+\emph{The schedule.} Start with $b=N_n$. If no block that is not automatic is a failure for $b$, stop. Otherwise let $a$ be the \emph{largest} failure for $b$, let $M$ be as in \eqref{e:M}, and put $U=2^{\lceil\log_2M\rceil}$; so $M\le U<2M$, and $U\ge1$, because $M>m\ge1$. Record the step $(a,U)$, assign the blocks $a,\dots,b$ to this step, replace $b$ by $a-1$, and repeat (stop if $b=0$). At the stop, assign the blocks $1,\dots,b$ to a final step. For a block $a'$ let $b(a')$ be the value of $b$ at the step to which $a'$ is assigned. Let $\Pay$ consist of the automatic blocks and the blocks $a$ of the recorded steps. Then
+\begin{equation}\label{e:nofail}
+\text{a block $a'\notin\Pay$ is not a failure for $b(a')$.}
+\end{equation}
+Indeed, if $a'$ is assigned to a recorded step $(a,U)$, then $a<a'\le b(a')$, and $a$ is the largest failure for $b(a')$; for the final step there is no failure for $b(a')$ at all.
+
+\emph{The word $w(z)$.} It consists of two bits for $[x_0(z)]\in\{-1,0,1\}$ and then, for every step of the schedule in order, of one bit that says whether the schedule stops here; for a recorded step $(a,U)$ this bit is followed by the exponent $\log_2U$ in $\lceil\log_2(\log_2n+3)\rceil$ bits and by the position of $a$ in the increasing list of all blocks $a'\le b$ that contain a stage of $\cD(s_{b^+},U)$, in $\lceil\log_2(1+\#\cD(s_{b^+},U))\rceil$ bits. The first number is possible because $1<M\le\cE_z([1,n])\le n/4$, so $0\le\log_2U\le\log_2n$; the second is possible, because $a$ is in this list by the Claim. When a step is read, $b$ is known from the earlier steps and $U$ from the exponent. So the length and the list of the next field are known, and the reader knows when the word ends. Hence the set $\cW$ of all words $w(z)$, $z\in\cZ_n$, is prefix-free, and $w(z)$ determines all steps, all numbers $b(a')$ and the set $\Pay=:\Pay(w(z))$. The lists and the predictors depend only on $\beta,\gamma,\lambda,d,n,m$.
+
+\emph{Proof of (i).} Let $q_0=[x_0(z)]$, and for $a\ge1$ let $q_a=[x_{s_a}(z)]$ if $a\in\Pay$ and $q_a=\Pred(a,b(a),q_{a-1})$ otherwise. Then $|q_a-x_{s_a}(z)|\le\frac23$ for all $a$: this is clear for $a=0$ and for $a\in\Pay$. If $a\notin\Pay$ and the bound holds for $a-1$, then $q=q_{a-1}$ satisfies the first condition in \eqref{e:failure} for $b=b(a)$, and by \eqref{e:nofail} the second one fails; this is the bound for $a$. The last block is automatic, so it is paid and $q_{N_n}=[x_n(z)]=z$.
+
+\emph{Proof of (iii).} Every recorded step $(a,U)$, with its $b$, has the range $[s_{a-1}+1,s_{b^+}]$, that is, the blocks $a,\dots,b$ and at most one more block. The blocks $a,\dots,b$ of different recorded steps are disjoint, so every stage lies in at most two of these ranges, and by \eqref{e:M} the numbers $M$ of the recorded steps add up to at most $2\cE_z([1,n])$. By the Claim each of them is greater than $m$. So there are at most $2\cE_z([1,n])/m$ recorded steps, and there are at most $2+J_{n,m}$ automatic blocks.
+
+\emph{Proof of (ii).} By Lemma~\ref{l:lists}(a), $U<2M$ and the monotonicity of $G$, a recorded step costs at most
+\[
+1+\bigl(1+\log_2(\log_2n+3)\bigr)+\bigl(1+\log_2\bigl(2(2+\log_2n)\bigr)+\tfrac{G(16M)}{\log2}\bigr)\le\eps'(n)\,M
+\]
+bits, where $\eps'(n)=\bigl(4+2\log_2(\log_2n+3)\bigr)l_n^{-\varsigma}+\sup_{M'\ge l_n^\varsigma}\frac{G(16M')}{M'\log2}\to0$; here we used $M>m\ge l_n^\varsigma$. Adding over the recorded steps we get at most $2\eps'(n)\cE_z([1,n])$ bits; the first two bits and the last stop bit add a constant.
+\end{proof}
+
+\begin{remark}\label{r:order}
+The schedule is built from the right, and at each step the last failure is chosen. The decoder first reads the word and then determines $q_0,q_1,\dots$ from the left. The two orders are compatible because a failure is defined by testing \emph{every} integer $q$ near the left end of the block; the number $q_{a-1}$ of the decoder is one of them, whatever it is. This observation is due to \cite[Remark~5.5]{H1}.
+\end{remark}
+
+\section{The initial bound}\label{s:initial}
+In this section we prove that $\sup_{d\ge0}P_{d,n,0}=o(n)$. It is the only place where the condition $s_\beta+s_\gamma>1$ is used, in the form \eqref{e:kappa}. Put
+\[
+\varrho=\tfrac12+\kappa .
+\]
+Since $\log_2(1/\varrho)=1-\log_2(1+2\kappa)$, \eqref{e:kappa} says that $(s_\beta+s_\gamma)\log_2(1/\varrho)>1$. For $b\in\{\beta,\gamma\}$ let
+\[
+\sfR_b(x)=\prod_{j\ge1}V(b^{-j}x)\qquad(x\in\R).
+\]
+As $0\le-\log V(u)\le Cu^2$ by \eqref{e:psi}, the product converges locally uniformly, and $\sfR_b$ is continuous and positive. The factor $V(u)=2\kappa+(1-2\kappa)\cos^2\pi u$ is the Fourier transform of the law of a random variable $\sfT$ with $\PP(\sfT=0)=\varrho$ and $\PP(\sfT=\pm1)=\frac{1-2\kappa}4$.
+
+\begin{lemma}[mass bound]\label{l:mass}
+Let $\sfT_1,\sfT_2,\dots$ be independent copies of $\sfT$ and $Y_b=\sum_{j\ge1}b^{-j}\sfT_j$. There is $C$ with $\PP(|Y_b-v|\le b^{-m})\le C\varrho^m$ for all $v\in\R$ and all integers $m\ge0$.
+\end{lemma}
+
+\begin{proof}
+We may take $\sfT_j=\tau_j(\omega_j-\omega_j')$ with fair bits $\omega_j,\omega_j'$ and $\tau_j\in\{0,1\}$, $\PP(\tau_j=1)=1-2\kappa$, all independent. We condition on all $\tau_j$ and $\omega'_j$. Let $G=\{j:\tau_j=1\}$. Then $Y_b=\sum_{j\in G}b^{-j}\omega_j-c$ with a fixed number $c$. Choose an integer $m_b\ge0$ with $b^{m_b}\frac{b-2}{b-1}>2$. Suppose that $|Y_b-v|\le b^{-m}$ for two choices $(\omega_j)_{j\in G}$, $(\tilde\omega_j)_{j\in G}$, and that they differ for the first time at $j_0\le m-m_b$. Then
+\[
+2b^{-m}\ge\Bigl|\sum_{j\in G}b^{-j}(\omega_j-\tilde\omega_j)\Bigr|\ge b^{-j_0}-\sum_{j>j_0}b^{-j}=b^{-j_0}\,\frac{b-2}{b-1}>2b^{-m},
+\]
+a contradiction. So the bits $\omega_j$ with $j\in G$, $j\le m-m_b$, are determined, and the conditional probability is at most $2^{-\#(G\cap[1,m-m_b])}$. Taking the mean over the $\tau_j$ we get the bound $(2\kappa+\frac{1-2\kappa}2)^{\max(m-m_b,0)}\le\varrho^{-m_b}\varrho^m$.
+\end{proof}
+
+\begin{lemma}[one base; cf.\ {\cite[Lemma~8.2]{H1}}]\label{l:onelist}
+For every $c\ge1$ there is $C$ with $\int_{|x|\le cr}\sfR_b(x)\,dx\le C\,r\,\varrho^{\log_br}$ for all $r\ge1$.
+\end{lemma}
+
+\begin{proof}
+We have $\sfR_b(x)=\EE\,e(xY_b)$. Since $\sfR_b\ge0$ and $\one_{|x|\le cr}\le e^{1-x^2/(cr)^2}$,
+\begin{align*}
+\int_{|x|\le cr}\sfR_b\,dx&\le e\,\EE\int_\R e(xY_b)e^{-x^2/(cr)^2}\,dx=e\sqrt\pi\,cr\,\EE\,e^{-\pi^2c^2r^2Y_b^2}\\
+&\le C\,r\sum_{i\in\Z}e^{-\pi^2\min(i^2,(i+1)^2)}\,\PP\bigl(rY_b\in[i,i+1)\bigr).
+\end{align*}
+If $rY_b\in[i,i+1)$, then $Y_b$ lies within $\frac1{2r}\le b^{-\lfloor\log_br\rfloor}$ of $(i+\frac12)/r$. By Lemma~\ref{l:mass} each of the probabilities is at most $C\varrho^{\log_br-1}$.
+\end{proof}
+
+For $y\in[0,1]$ and an integer $n\ge0$ let
+\[
+I_n(y)=\int_{|x|\le\beta^n}\sfR_\beta(x)\,\sfR_\gamma(\lambda\gamma^yx)\,dx .
+\]
+
+\begin{lemma}[mean over the slopes; cf.\ {\cite[Lemma~8.4]{H1}}]\label{l:slopes}
+There is $C$ with $\int_0^1I_n(y)\,dy\le C$ for all $n\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $r\ge1$ and $r\le|x|\le2r$. We substitute $w=\lambda\gamma^y|x|$ and use Lemma~\ref{l:onelist} for $\gamma$:
+\[
+\int_0^1\sfR_\gamma(\lambda\gamma^yx)\,dy=\frac1{\log\gamma}\int_{\lambda|x|}^{\lambda\gamma|x|}\sfR_\gamma(w)\,\frac{dw}w\le\frac1{\lambda r\log\gamma}\int_{|w|\le2\lambda\gamma r}\sfR_\gamma(w)\,dw\le C\varrho^{\log_\gamma r}.
+\]
+By Tonelli's theorem and Lemma~\ref{l:onelist} for $\beta$, and since $\varrho^{\log_b2^i}=2^{is_b\log_2\varrho}$,
+\[
+\int_0^1I_n(y)\,dy\le2+\sum_{i\ge0}C\varrho^{\log_\gamma2^i}\int_{2^i\le|x|\le2^{i+1}}\sfR_\beta(x)\,dx\le2+C\sum_{i\ge0}2^{i\left(1-(s_\beta+s_\gamma)\log_2(1/\varrho)\right)}<\infty . \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[rotation; cf.\ {\cite[Lemma~8.5]{H1}}]\label{l:rot}
+Let $\Theta(y)=y+\theta\bmod1$ on $[0,1)$. There is $C_R\ge1$ with $I_{n+m}(y)\le C_R\,I_n(y)\,I_m(\Theta^ny)$ for all integers $n,m\ge0$ and $y\in[0,1)$.
+\end{lemma}
+
+\begin{proof}
+Let $N=\lfloor y+n\theta\rfloor$, so $\Theta^ny=y+n\theta-N$ and $\gamma^{y-N}=\gamma^{\Theta^ny}\beta^{-n}$. Put
+\[
+G(x)=\prod_{j=1}^nV(\beta^{-j}x)\prod_{k=1}^NV(\lambda\gamma^{y-k}x),\qquad G'(w)=\sfR_\beta(w)\,\sfR_\gamma(\lambda\gamma^{\Theta^ny}w).
+\]
+Then $\sfR_\beta(x)\sfR_\gamma(\lambda\gamma^yx)=G(x)\,G'(\beta^{-n}x)$ and $I_m(\Theta^ny)=\int_{|w|\le\beta^m}G'(w)\,dw$. As in Lemma~\ref{l:comp}(a), $|(\log G')'|\le C$.
+
+For $|w|\le1$ the arguments of the factors $V$ in $G'(w)$ have moduli at most $\beta^{-j}$ and $\lambda\gamma^{1-k}$, so $G'(w)\ge c>0$, because $-\log V(u)\le Cu^2$. Hence $\int_{|x|\le\beta^n}G\,dx\le C\,I_n(y)$. Let $J_i=\beta^n[i-\frac12,i+\frac12]$, $i\in\Z$. The function $G$ is the Fourier transform of the law of a symmetric random variable, so \eqref{e:fejer} gives $\int_{J_i}G\,dx\le C\,I_n(y)$, and
+\[
+\int_{J_i}G(x)G'(\beta^{-n}x)\,dx\le\sup_{[i-\frac12,i+\frac12]}G'\int_{J_i}G\,dx\le C\,I_n(y)\int_{i-\frac12}^{i+\frac12}G'(w)\,dw .
+\]
+We add this over all $i$ with $|i|\le\beta^m+\frac12$. So $I_{n+m}(y)\le C\,I_n(y)\int_{|w|\le\beta^m+1}G'\,dw$. Since $G'(w)\le CG'(w\mp1)$ and $\beta^m\ge1$, the last integral is at most $C\,I_m(\Theta^ny)$.
+\end{proof}
+
+\begin{proposition}[initial bound; cf.\ {\cite[Proposition~8.1]{H1}}]\label{p:initial}
+We have $\frac1n\sup_{d\ge0}P_{d,n,0}\to0$ as $n\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $f_n(y)=\log(C_RI_n(y))$ for $y\in[0,1)$. By Lemma~\ref{l:rot} $f_{n+m}(y)\le f_n(y)+f_m(\Theta^ny)$. Fix $m\ge1$ and $\eps>0$. The function $I_m$ is continuous and positive on $[0,1]$. So $f_{m'}$, $0\le m'\le m$, are bounded, and there is a continuous function $g$ on the circle $\R/\Z$ with $g\ge f_m$ and $\int_0^1g\le\int_0^1f_m+\eps$. As $m\theta$ is irrational, $\frac1q\sum_{i<q}g(\Theta^{im}y)\to\int_0^1g$ uniformly in $y$ (Weyl). For $n=qm+m'$ with $0\le m'<m$ we get $f_n(y)\le\sum_{i<q}g(\Theta^{im}y)+C(m)$. By Jensen's inequality and Lemma~\ref{l:slopes}
+\[
+\limsup_{n\to\infty}\frac1n\sup_yf_n(y)\le\frac1m\Bigl(\int_0^1f_m\,dy+\eps\Bigr)\le\frac1m\Bigl(\log\Bigl(C_R\int_0^1I_m\,dy\Bigr)+\eps\Bigr)\le\frac{C+\eps}m .
+\]
+We let $m\to\infty$ and get $\sup_y\log I_n(y)\le o(n)$.
+
+Now let $d\ge0$, $n\ge1$ and $y=d\theta-k(d)\in[0,1)$. Since $\beta^d\gamma^{-k}=\gamma^{y-(k-k(d))}$, the factors of $F_{d,n,0}(x)$ are the numbers $V(\beta^{-j}x)$, $1\le j\le n$, and $V(\lambda\gamma^{y-k'}x)$, $1\le k'\le k(d+n)-k(d)$. All of them are factors of $\sfR_\beta(x)\sfR_\gamma(\lambda\gamma^yx)$. Let $|x|\le\beta^n$. The arguments of the other factors of this product have moduli at most $\beta^{n-j}$, $j>n$, and at most $\lambda\gamma^{y-k'}\beta^n\le\lambda\gamma^{k(n)+2-k'}$ with $k'>k(d+n)-k(d)\ge k(n)$. By $-\log V(u)\le Cu^2$ these factors have a product at least $c>0$, so $F_{d,n,0}(x)\le C\,\sfR_\beta(x)\sfR_\gamma(\lambda\gamma^yx)$. By Lemma~\ref{l:comp}(a) we can compare $F_{d,n,0}(z)$, $z\in\cZ_n$, with the mean of $F_{d,n,0}$ over an interval of length $\frac12$ that has the endpoint $z$ and lies in $[-\beta^n,\beta^n]$ on the side of $0$. These intervals overlap only in endpoints. So $Z_{d,n,0}\le C\int_{|x|\le\beta^n}F_{d,n,0}\,dx\le C\,I_n(y)$, and $P_{d,n,0}\le C+\sup_y\log I_n(y)\le o(n)$ uniformly in $d$.
+\end{proof}
+
+\section{The local bound}\label{s:local}
+We improve Proposition~\ref{p:initial} to a bound that is smaller than every power of $n$, at the price of a small tilt. This section corresponds to \cite[Lemmas~6.6 and~6.7 and Proposition~6.8]{H1}; since our pressures are deterministic, the proof is shorter.
+
+\begin{lemma}[path energy; {\cite[Lemma~6.6]{H1}}]\label{l:energy}
+There is $C_E\ge1$ such that $\cE_z([1,n])\le C_E(1+E_{d,n}(z))$ for all $d\ge0$, $n\ge1$ and $z\in\cZ_n$.
+\end{lemma}
+
+\begin{proof}
+We have $\delta_i(z)^2\le\dz{x_i(z)}^2+\dz{x_i'(z)}^2$ and $\dz u^2\le\frac18\Phi(u)$. Here $\dz{x_n(z)}=0$, and $x_i(z)=\beta^{-(n-i)}z$ for $1\le i<n$ are arguments of the first sum in $E_{d,n}(z)$. Moreover $x_i'(z)=\lambda\beta^d\gamma^{-(k(d)+k(n-i))}z$. If $k(n-i)\ge1$, then $k(d)<k(d)+k(n-i)\le k(d+n)$, and $x_i'(z)$ is an argument of the second sum. Every value of $k(n-i)$ is taken for at most $1+1/\theta$ stages $i$, and for the stages with $k(n-i)=0$ we use $\dz{x_i'(z)}^2\le\frac14$.
+\end{proof}
+
+\begin{lemma}[from short to long products]\label{l:step}
+Let $0\le t_1<t_2\le\tau$ and $\varsigma\in(0,1)$. For large $n$ let $m_n$ be real numbers with $l_n^\varsigma\le m_n\le l_n$, and put $J_n=J_{n,m_n}$ \textup{(}see Lemma~\ref{l:lists}\textup{)} and
+\[
+Q_n=1+\sup_{e\ge0,\ 1\le j\le r_n}P_{e,j,t_1} .
+\]
+If $Q_n/m_n\to0$, then there are $C$ and $n_0$ with $P_{d,n,t_2}\le C(1+r_n)J_n$ for all $n\ge n_0$ and $d\ge0$.
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{l:coding} with $m=m_n$. To the block $\mathsf B_a$ belongs the span $(e_a,e_a+j_a]$ with $e_a=d+n-s_a$ and $j_a=s_a-s_{a-1}\le r_n$. These spans partition $(d,d+n]$, and $x_{s_a}(z)=\beta^{d-e_a}z$. So by Lemma~\ref{l:split}
+\begin{equation}\label{e:blocks}
+F_{d,n,t}(z)=\prod_{a=1}^{N_n}F_{e_a,j_a,t}(x_{s_a}(z))\qquad(z\in\cZ_n).
+\end{equation}
+Let $\xi$ be a random element of $\cZ_n$ with the law $F_{d,n,t_2}(z)/Z_{d,n,t_2}$. Then
+\begin{equation}\label{e:gibbs}
+P_{d,n,t_2}=H(\xi)-\EE[-\log F_{d,n,t_2}(\xi)] .
+\end{equation}
+Write $w=w(\xi)$ and $\cE=\cE_\xi([1,n])$. For $1\le a\le N_n$ let $\hat q_a=[x_{s_a}(\xi)]$ if $a\in\Pay(w)$, and let $\hat q_a$ be a fixed symbol $*$ otherwise. By Lemma~\ref{l:coding}(i) $\xi$ is a function of $w,\hat q_1,\dots,\hat q_{N_n}$. With $\cG_a=\sigma(w,\hat q_1,\dots,\hat q_{a-1})$ and (E2) we get
+\[
+H(\xi)\le H(w)+\sum_{a=1}^{N_n}H(\hat q_a\mid\cG_a),\qquad H(w)\le(\log2)\,\EE|w|\le C+\eps_\varsigma(n)\,\EE\,\cE .
+\]
+The set $\Pay(w)$ and the integer $q_{a-1}$ of Lemma~\ref{l:coding} are $\cG_a$-measurable. If $a\notin\Pay(w)$, then $\hat q_a$ is constant. If $a\in\Pay(w)$, then $|x_{s_a}(\xi)-\beta^{j_a}q_{a-1}|\le\frac23\beta^{j_a}$, because $x_{s_a}(\xi)=\beta^{j_a}x_{s_{a-1}}(\xi)$. So $\hat q_a$ lies in an interval $J_a$ of length at most $3\beta^{j_a}$ that is determined by $q_{a-1}$. We use (E1) with the weights $F_{e_a,j_a,t_1}/(3C_*Z_{e_a,j_a,t_1})$ on $J_a\cap\Z$; their sum is at most $1$ by Lemma~\ref{l:comp}(b). With Lemma~\ref{l:comp}(a) we obtain
+\[
+H(\hat q_a\mid\cG_a)\le\EE\Bigl[\one_{a\in\Pay(w)}\bigl(-\log F_{e_a,j_a,t_1}(x_{s_a}(\xi))+P_{e_a,j_a,t_1}+C\bigr)\Bigr].
+\]
+All terms $-\log F$ are nonnegative. So by \eqref{e:blocks} for $t_1$, by $P_{e_a,j_a,t_1}\le Q_n$ and by Lemma~\ref{l:coding}(iii),
+\[
+\sum_aH(\hat q_a\mid\cG_a)\le\EE[-\log F_{d,n,t_1}(\xi)]+(Q_n+C)\Bigl(2+J_n+\frac{2\,\EE\,\cE}{m_n}\Bigr).
+\]
+Finally $-\log F_{d,n,t_1}(\xi)+\log F_{d,n,t_2}(\xi)=-(t_2-t_1)E_{d,n}(\xi)\le-(t_2-t_1)(\cE/C_E-1)$ by Lemma~\ref{l:energy}. We insert all this into \eqref{e:gibbs}:
+\[
+P_{d,n,t_2}\le C+(2+J_n)(Q_n+C)+\EE\,\cE\cdot\Bigl(\eps_\varsigma(n)+\frac{2(Q_n+C)}{m_n}-\frac{t_2-t_1}{C_E}\Bigr).
+\]
+For $n\ge n_0$ the last bracket is negative, and $n_0$ does not depend on $d$. Since $Q_n\le1+\log(2\beta^{r_n}+1)\le C(1+r_n)$ by \eqref{e:Pbound} and $J_n\ge1$, the claim follows.
+\end{proof}
+
+\begin{proposition}[local bound; {\cite[Proposition~6.8]{H1}}]\label{p:local}
+There is $C_\Gamma$ such that for all integers $d,n\ge0$
+\[
+P_{d,n,\tau/2}\le\Gamma(n):=\exp\bigl(C_\Gamma(\log(2+n))^{1/30}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{First step: $t_1=0$, $t_2=\tau/4$, $\varsigma=\frac12$.} Choose $\delta_0\in(0,1)$ with $C_J\delta_0\log(e/\delta_0)\le\frac1{240}$ and put $m_n=\delta_0l_n$; this is at least $l_n^{1/2}$ for large $n$. By Proposition~\ref{p:initial} and since $r_n\to\infty$, we have $Q_n=o(r_n)=o(m_n)$. Moreover $J_n=\exp(C_J\delta_0l_n\log(e/\delta_0))\le n^{1/240}$. By Lemma~\ref{l:step} $P_{d,n,\tau/4}\le C(1+r_n)n^{1/240}\le Cn^{1/200}$ for large $n$, and by \eqref{e:Pbound} for all $n\ge1$ with another $C$.
+
+\emph{Second step: $t_1=\tau/4$, $t_2=\tau/2$, $\varsigma=\frac1{60}$, $m_n=l_n^{1/60}$.} By the first step $Q_n\le1+Cr_n^{1/200}=O(l_n^{1/200})=o(m_n)$. By Lemma~\ref{l:step}, for large $n$,
+\[
+P_{d,n,\tau/2}\le C(1+r_n)\exp\bigl(C_Jl_n^{1/60}\log(el_n)\bigr)\le\exp\bigl(C(\log n)^{1/30}\bigr).
+\]
+For the remaining $n$ we use \eqref{e:Pbound} and enlarge $C_\Gamma$.
+\end{proof}
+
+\section{Transport to all lengths}\label{s:transport}
+In this section we prove the following bound. It is the analogue of \cite[Proposition~7.1]{H1}, whose proof we follow, with two changes: the corrections are defined by the minimal polynomials and depend on a window of stages, and Lemma~\ref{l:growth} has a new proof, which under \textup{(NP)} needs no assumption on $\lambda$.
+
+\begin{proposition}[transport]\label{p:transport}
+Assume \textup{(Alg)} or \textup{(NP)}. Then $\sup_{n\ge0}P_{0,n,\tau}<\infty$.
+\end{proposition}
+
+The constants $C,c$ of this section depend on $\beta,\gamma,\kappa,\lambda$ and $C_\Gamma$ only.
+
+\subsection{The contact point}\label{ss:contact}
+Let $N\ge1$, $g(d)=(\log(2+d))^2$ and
+\[
+M_N(t)=\max_{d\ge0,\ 0\le n\le N}\bigl(P_{d,n,t}-g(d)\bigr)\qquad(\tau/2\le t\le\tau).
+\]
+By \eqref{e:Pbound} only finitely many pairs $(d,n)$ matter, the same for all $t$, because $g(d)\to\infty$ and $P_{0,0,t}-g(0)=\log3-(\log2)^2>0$. So $M_N$ is the maximum of finitely many smooth, convex and nonincreasing functions. Since $P_{0,n,\tau}\le M_N(\tau)+g(0)$ for $n\le N$, it suffices to find a constant $W_*$, independent of $N$, with $M_N(\tau)\le W_*$. We assume that $M_N(\tau)>W_*$ and derive a contradiction if $W_*$ is large enough. Every condition on $W_*$ below depends only on the constants that are allowed.
+
+Let $W_*\ge e^{2/\tau}$. The function $M_N$ is differentiable except at countably many points, and
+\[
+\int_{\tau/2}^\tau\frac{-M_N'(t)}{M_N(t)(\log M_N(t))^2}\,dt\le\frac1{\log M_N(\tau)}\le\frac\tau2 .
+\]
+So there is $t\in(\tau/2,\tau)$ at which $M_N$ is differentiable and $-M_N'(t)\le M_N(t)(\log M_N(t))^2$. We fix $t$ and a pair $(d,n)$ at which the maximum $M_N(t)$ is attained, and put
+\[
+W=P_{d,n,t}=M_N(t)+g(d),\qquad y=\log W .
+\]
+Then $W\ge M_N(\tau)>W_*$ and $\log(2+d)\le\sqrt W$. We write $o(W)$ for a quantity that is at most $W$ times a function of $W$ alone which tends to $0$ as $W\to\infty$; similarly $o(1)$. Since $P_{d,n,\cdot}-g(d)\le M_N$ with equality at $t$, the derivatives at $t$ are equal. By \eqref{e:Pder} the probability measure $\pi$ on $\cZ_n$ proportional to $F_{d,n,t}$ satisfies $\int E_{d,n}\,d\pi=-M_N'(t)\le Wy^2$.
+
+\emph{The random integer $X$.} Let $X$ have the law $\pi$ conditioned on $\{E_{d,n}\le2Wy^2\}$; this event has $\pi$-probability at least $\frac12$. The law of $X$ is symmetric. For $z$ in its support, \eqref{e:psi} gives $\PP(X=z)\ge F_{d,n,t}(z)e^{-W}\ge\exp(-W-2C_VWy^2)$, and $-\log\PP(X=z)\ge-\log F_{d,n,t}(z)+W-\log2$. Hence
+\begin{equation}\label{e:X}
+\log\#\supp X\le CWy^2,\qquad H(X)\ge W+\EE[-\log F_{d,n,t}(X)]-\log2 .
+\end{equation}
+We shall show that $H(X)\le\EE[-\log F_{d,n,t}(X)]+o(W)$. This contradicts \eqref{e:X} if $W_*$ is large.
+
+\subsection{Stages, states and corrections}\label{ss:states}
+For $0\le i\le n$ put $h_i=d+n-i$ and $\ell_i=k(h_i)$. The \emph{clock} $\ell_i$ is nonincreasing in $i$, with steps $0$ or $1$; we say that it \emph{advances} at $i\ge1$ if $\ell_i=\ell_{i-1}-1$. For $z\in\cZ_n$ we define the \emph{readings}
+\[
+\bfr_i(z)=\bigl(\beta^{i-n}z,\ \lambda\beta^d\gamma^{-\ell_i}z\bigr),\qquad \sfd_i(z)=\max_{j=1,2}\dz{\bfr_{i,j}(z)} .
+\]
+The ratio of the two coordinates is $\lambda_{h_i}=\lambda\beta^{h_i}\gamma^{-k(h_i)}\in[\lambda,\lambda\gamma)$; it does not depend on $z$. We have $\bfr_{i,1}=\beta\bfr_{i-1,1}$, and $\bfr_{i,2}$ is $\gamma\bfr_{i-1,2}$ if the clock advances at $i$, and $\bfr_{i-1,2}$ if not.
+
+\emph{Costs.} For $1\le i\le n$ let $\Psi_i(z)$ be $\psi_t(\bfr_{i-1,1}(z))$, plus $\psi_t(\bfr_{i-1,2}(z))$ if the clock advances at $i$. These are the terms of $-\log F_{d,n,t}(z)$, and by Lemma~\ref{l:split} for $0\le i_0<i_1\le n$
+\begin{equation}\label{e:cost}
+\sum_{i_0<i\le i_1}\Psi_i(z)=-\log F_{h_{i_1},\,i_1-i_0,\,t}\bigl(\bfr_{i_1,1}(z)\bigr).
+\end{equation}
+For a set $I$ of indices let $\Psi(I)=\EE\sum_{i\in I}\Psi_i(X)$; so $\Psi((0,n])=\EE[-\log F_{d,n,t}(X)]$. Let $\mu_i=\EE\,\sfd_i(X)^2$. As in Lemma~\ref{l:energy}, every $\bfr_{i,1}(z)$, $i<n$, and every $\bfr_{i,2}(z)$ with $\ell_i>k(d)$ is an argument in $E_{d,n}(z)$, each one for at most $1+1/\theta$ values of $i$. So
+\begin{equation}\label{e:mu}
+\sum_{i=0}^n\mu_i\le C(1+\EE E_{d,n}(X))\le C(1+Wy^2) .
+\end{equation}
+
+\emph{States.} Fix $\chi\in[\frac13,\frac23]$; it will be chosen in Lemma~\ref{l:records}. The \emph{state} at the stage $i$ is $\bfn_i=\lfloor\bfr_i+\chi\rfloor\in\Z^2$ (coordinatewise). So $|\bfr_{i,j}-\bfn_{i,j}|\le\frac23$. As $\bfr_{n,1}(z)=z\in\Z$, we have $\bfn_{n,1}(z)=z$. So $z$ is a function of $\bfn_n(z)$. The second coordinate depends only on the value of the clock, and we write $\tilde\bfn_\ell=\bfn_{i,2}$ if $\ell=\ell_i$.
+
+\emph{Corrections.} Let $P_\beta(x)=\sum_{e=0}^{D_\beta}a_ex^e$ and $P_\gamma(x)=\sum_{e=0}^{D_\gamma}b_ex^e$. Put
+\[
+L_0=\max\Bigl(D_\beta,\ \Bigl\lceil\frac{D_\gamma+1}\theta\Bigr\rceil\Bigr),\qquad c_*=\frac1{4\max(\nm{P_\beta}1,\nm{P_\gamma}1)}\le\frac18 .
+\]
+The clock decreases by at least $\lfloor L_0\theta\rfloor\ge D_\gamma+1$ on $L_0$ consecutive steps. So for $i\ge L_0$ the values $\ell_i+1,\dots,\ell_i+D_\gamma$ of the clock are taken at stages in $[i-L_0,i-1]$; in particular $\ell_i+D_\gamma\le\ell_0$. For $L_0\le i\le n$ the \emph{correction} is $\bfc_i=(\bfc_{i,1},\bfc_{i,2})\in\Z^2$ with
+\[
+\bfc_{i,1}=\sum_{e=0}^{D_\beta}a_e\,\bfn_{i-D_\beta+e,1},\qquad \bfc_{i,2}=\sum_{e=0}^{D_\gamma}b_e\,\tilde\bfn_{\ell_i+D_\gamma-e}\ \text{ if the clock advances at $i$},
+\]
+and $\bfc_{i,2}=0$ if the clock does not advance at $i$.
+
+\begin{lemma}\label{l:states}
+\begin{itemize}
+\item[(a)] For $i\ge L_0$ the correction $\bfc_i$ is a function of the states $\bfn_e$, $i-L_0\le e\le i$, and it takes at most $C$ values. The state $\bfn_i$ is a function of $\bfc_i$ and of the states $\bfn_e$, $i-L_0\le e<i$.
+\item[(b)] If $i\ge L_0$ and $\sfd_e(z)<c_*$ for all $e\in[i-L_0,i]$, then $\bfc_i(z)=0$.
+\item[(c)] $H(\bfn_0(Z),\dots,\bfn_{\min(n,L_0)}(Z))\le C$ for every random element $Z$ of $\cZ_n$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The first statement was explained before the definition. Since $\sum_ea_e\bfr_{i-D_\beta+e,1}=\bfr_{i-D_\beta,1}P_\beta(\beta)=0$ and $|\bfn-\bfr|\le\frac23$, we have $|\bfc_{i,1}|\le\frac23\nm{P_\beta}1$. In the same way $|\bfc_{i,2}|\le\frac23\nm{P_\gamma}1$, because the readings that belong to the clock values $\ell_i+D_\gamma-e$ are $\gamma^e$ times the one for $\ell_i+D_\gamma$. As $a_{D_\beta}\ne0$, we can solve the first equation for $\bfn_{i,1}$. If the clock advances at $i$, we can solve the second one for $\tilde\bfn_{\ell_i}=\bfn_{i,2}$, because $b_{D_\gamma}\ne0$; if not, $\bfn_{i,2}=\bfn_{i-1,2}$.
+
+(b) Let $r$ be a reading with $\dz r<c_*\le\frac18$, and let $q$ be the nearest integer. Then $r-q+\chi\in(0,1)$, so $\lfloor r+\chi\rfloor=q$, and state and reading differ by less than $c_*$. Hence $|\bfc_{i,1}|<\nm{P_\beta}1c_*\le\frac14$ and $|\bfc_{i,2}|<\frac14$. These numbers are integers, so they vanish.
+
+(c) For $i\le L_0$ we have $|\bfr_{i,1}(z)|\le\beta^i\le\beta^{L_0}$ and $|\bfr_{i,2}(z)|\le\lambda\gamma\beta^{L_0}$.
+\end{proof}
+
+If $\beta$ and $\gamma$ are integers, the corrections of \cite[Section~7.2]{H1} depend on two consecutive stages. Here we need a window of $L_0+1$ stages. We write $\bfn_{I}$ for the family $(\bfn_i)_{i\in I}$.
+
+\begin{lemma}[entropy of a span; {\cite[Lemma~7.5]{H1}}]\label{l:span}
+Let $Z$ be a random element of $\cZ_n$ and $0\le i_0<i_1\le n$, $m=i_1-i_0$. Then the states of $Z$ satisfy
+\[
+H\bigl(\bfn_{(i_0,i_1]}\mid\bfn_{[0,i_0]}\bigr)\le\EE\bigl[-\log F_{h_{i_1},m,t}(\bfr_{i_1,1}(Z))\bigr]+P_{h_{i_1},m,t}+C\log(2+m).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\sfx=\bfr_{i_1,1}(Z)$. For $i_0<i\le i_1$ the coordinates of $\bfr_i(Z)$ are $\sfx$ times fixed numbers of modulus at most $\max(1,\lambda\gamma)\beta^{i-i_1}$. So $\bfn_{(i_0,i_1]}$ is a function of $\sfx$, and when $\sfx$ runs through an interval of length $1$, the coordinates cross at most $\sum_i2\bigl(\max(1,\lambda\gamma)\beta^{i-i_1}+1\bigr)\le2m+C$ of the points of $\Z-\chi$ where the rounding changes. Hence at most $2m+C$ values of $\bfn_{(i_0,i_1]}$ occur on such an interval. Given $\bfn_{i_0}$, the number $\sfx=\beta^m\bfr_{i_0,1}(Z)$ lies in an interval $J$ of length $\frac43\beta^m$. We give to every value of $\bfn_{(i_0,i_1]}$ the sum of the numbers $\sup_{[q,q+1]}F_{h_{i_1},m,t}$ over all $q\in\Z$ for which $[q,q+1]$ meets $J$ and the value occurs for some $\sfx\in[q,q+1]\cap J$. By Lemma~\ref{l:comp}(b) the sum of all these weights is at most $(2m+C)\,2C_*Z_{h_{i_1},m,t}$, and the weight of the actual value is at least $F_{h_{i_1},m,t}(\sfx)$. We divide by the total weight and use (E1).
+\end{proof}
+
+Since $t\ge\tau/2$, Proposition~\ref{p:local} and the monotonicity in $t$ give $P_{h,m,t}\le\Gamma(m)$. With \eqref{e:cost} we obtain for the states of $X$
+\begin{equation}\label{e:span}
+H\bigl(\bfn_{(i_0,i_1]}\mid\bfn_{[0,i_0]}\bigr)\le\Psi((i_0,i_1])+\Gamma(i_1-i_0)+C\log(2+i_1-i_0).
+\end{equation}
+
+\subsection{Parameters, short paths and the cut}\label{ss:cut}
+Put
+\[
+R=\lceil e^{y^{14}}\rceil,\qquad T_0=\lceil e^{y^{15}}\rceil,\qquad\eps=y^{-3}.
+\]
+We have $\Gamma(3T_0)+C\log(2+3T_0)\le\exp(Cy^{1/2})+Cy^{15}=o(W)$, because $W=e^y$.
+
+\emph{Short paths.} If $n\le3T_0$, then \eqref{e:span} with $i_0=0$, $i_1=n$ and Lemma~\ref{l:states}(c) give $H(X)=H(\bfn_{[0,n]})\le\Psi((0,n])+o(W)$, and we are done (for $n=0$ even $H(X)\le C$). So let $n>3T_0$.
+
+\emph{The cut.} We take the mean of $\sum_{i=n-T-2R-1}^{n-T}\mu_i$ over the integers $T\in[T_0,2T_0]$. By \eqref{e:mu} we can choose $T$ with
+\begin{equation}\label{e:cut}
+\sum_{i=n-T-2R-1}^{n-T}\mu_i\le\frac{2R+2}{T_0}\sum_{i=0}^n\mu_i\le Ce^{y^{14}-y^{15}}(1+Wy^2)=o(1) .
+\end{equation}
+Put $n_1=n-T\ge T_0$. By \eqref{e:span} $H(\bfn_{(n_1,n]}\mid\bfn_{[0,n_1]})\le\Psi((n_1,n])+o(W)$. So it remains to prove that for some $\chi\in[\frac13,\frac23]$
+\begin{equation}\label{e:prefix}
+H(\bfn_{[0,n_1]})\le\Psi((0,n_1])+o(W).
+\end{equation}
+Then $H(X)=H(\bfn_{[0,n]})\le\Psi((0,n])+o(W)$, as required. We note that by the choice of $(d,n)$
+\begin{equation}\label{e:offset}
+P_{d+T,n_1,t}\le M_N(t)+g(d+T)\le CW,
+\end{equation}
+because $\log(2+d+T)\le\log(2+d)+\log(2+T)\le\sqrt W+Cy^{15}$.
+
+\subsection{Many copies and their sum}\label{ss:copies}
+Let $K$ be a power of $2$ with $y^4\le\log K\le2y^4$; it will be chosen in the next lemma. Let $X^{(1)},\dots,X^{(K)}$ be independent copies of $X$. Their readings, states, corrections and distances get the superscript $(k)$. Put
+\[
+\sfx^{(k)}=\bfr_{n_1,1}(X^{(k)})=\beta^{-T}X^{(k)},\qquad\Xi=\Bigl[\sum_{k=1}^K\sfx^{(k)}\Bigr].
+\]
+
+\begin{lemma}[sum of the copies; {\cite[Lemma~7.6]{H1}}]\label{l:sum}
+For some $K$ as above, $\frac1KH(\Xi)\le\Psi((0,n_1])+o(W)$.
+\end{lemma}
+
+\begin{proof}
+Since $|\sfx^{(k)}|\le\beta^{n_1}$, $\Xi$ is an integer in an interval of length $4K\beta^{n_1}$. We use (E1) with weights proportional to $F_{d+T,n_1,t}$ on this interval. By Lemma~\ref{l:comp} and \eqref{e:offset}
+\[
+H(\Xi)\le\EE\Bigl[-\log F_{d+T,n_1,t}\Bigl(\sum_k\sfx^{(k)}\Bigr)\Bigr]+CW+C\log(2K).
+\]
+By definition $-\log F_{d+T,n_1,t}(x)=\sum_f\psi_t(\alpha_fx)$, a sum over the factors $f$ of $F_{d+T,n_1,t}$ with real numbers $\alpha_f$, and $\sum_f\EE\,\psi_t(\alpha_f\sfx^{(1)})=\Psi((0,n_1])$ by \eqref{e:cost}. Fix $f$ and let $p_f=\EE\,\Phi(\alpha_f\sfx^{(1)})\le2$. Let $U_k\in[-\frac12,\frac12]$ be congruent to $\alpha_f\sfx^{(k)}$ modulo $1$, where in the case $\pm\frac12$ the sign is chosen at random, independently of everything else. As the law of $X$ is symmetric, $U_1,\dots,U_K$ are independent, symmetric and identically distributed, and $\EE\,U_k^2\le p_f/8$. Since $\psi_t$ has period $1$, $\psi_t(\alpha_f\sum_k\sfx^{(k)})=\psi_t(\sum_kU_k)$.
+
+\emph{A fourth-order inequality.} Let $\psi$ be an even function with period $1$, $\psi(0)=0$ and bounded fourth derivative. Then
+\begin{equation}\label{e:fourth}
+\Bigl|\tfrac12\bigl(\psi(u+u')+\psi(u-u')\bigr)-\psi(u)-\psi(u')\Bigr|\le\tfrac14\|\psi^{(4)}\|_\infty\,u^2u'^2\qquad(u,u'\in\R).
+\end{equation}
+Indeed, the function $D(u,u')$ between the bars is even in $u'$ and vanishes for $u'=0$, so $|D|\le\frac{u'^2}2\sup|\partial_{u'}^2D(u,\cdot)|$. The function $\partial_{u'}^2D(u,u')=\frac12(\psi''(u+u')+\psi''(u-u'))-\psi''(u')$ is even in $u$ and vanishes for $u=0$, so it is at most $\frac{u^2}2\|\psi^{(4)}\|_\infty$ in modulus.
+
+Let $V_j=U_1+\dots+U_j$. By the symmetry of $U_{j+1}$, by independence and by \eqref{e:fourth},
+\[
+\EE\,\psi_t(V_{j+1})=\EE\,\tfrac12\bigl(\psi_t(V_j+U_{j+1})+\psi_t(V_j-U_{j+1})\bigr)\le\EE\,\psi_t(V_j)+\EE\,\psi_t(U_1)+C\,\EE V_j^2\,\EE U_1^2,
+\]
+and $\EE V_j^2\,\EE U_1^2\le jp_f^2$. Hence $\frac1K\EE\,\psi_t(V_K)\le\EE\,\psi_t(U_1)+CKp_f^2$. Moreover $\frac1K\EE\,\psi_t(V_K)\le C/K$, because $\psi_t$ is bounded. We add over $f$ and obtain
+\[
+\frac1KH(\Xi)\le\Psi((0,n_1])+C\sum_f\min\bigl(Kp_f^2,\tfrac1K\bigr)+\frac{CW+C\log(2K)}K .
+\]
+For $0\le p\le2$ the sum of $\min(Kp^2,1/K)$ over all powers $K\ge1$ of $2$ is at most $4p$. There are at least $y^4$ powers of $2$ in $[e^{y^4},e^{2y^4}]$ (for large $W_*$), and $\sum_fp_f\le\EE E_{d,n}(X)\le2Wy^2$. So for one of these $K$ the sum over $f$ is at most $8W/y^2=o(W)$. The last term is $o(1)$, because $K\ge e^{y^4}$ and $W=e^y$.
+\end{proof}
+
+We fix this $K$ and put
+\[
+\eta=K^{-40},\qquad\fD=\frac{\log(2K)}{\eps}=O(y^7).
+\]
+
+\subsection{Conditional entropies}\label{ss:records}
+Let $C_9$ be an integer with $\max(1,\lambda\gamma)\beta^{-C_9}\le c_*/10$, and let $m_*=n_1-C_9$. The stages $i$ with $L_0\le i\le m_*$ are called \emph{working stages}. The \emph{summary} is
+\[
+\cS=\bigl(\Xi,\ (\bfn_i^{(k)})_{0\le i<L_0,\,1\le k\le K}\bigr).
+\]
+Let $\hat\bfr_i=\beta^{i-n_1}\,\Xi\,(1,\lambda_{h_i})$. Since $\sum_k\bfr_i^{(k)}=\beta^{i-n_1}\bigl(\sum_k\sfx^{(k)}\bigr)(1,\lambda_{h_i})$, we have
+\begin{equation}\label{e:agg}
+\Bigl|\hat\bfr_{i,j}-\sum_{k=1}^K\bfr_{i,j}^{(k)}\Bigr|<\frac{c_*}{10}\qquad(0\le i\le m_*,\ j=1,2).
+\end{equation}
+Let $\sigma$ be a value of $\cS$ that is taken with positive probability. For the conditional law given $\cS=\sigma$ and a working stage $i$ we define four numbers.
+\begin{itemize}
+\item $\sfa_i$ is the conditional entropy of $(\bfn_i^{(k)})_{k\le K}$ given $(\bfn_e^{(k)})_{k\le K,\,e<i}$.
+\item $\sfv_i$ is the entropy of $(\bfc_i^{(k)})_{k\le K}$.
+\item $\sfu_i=\sum_k\EE\bigl[\sum_{e=i-L_0}^i(\sfd_e^{(k)})^2\mid\cS=\sigma\bigr]$.
+\item $\sfb_i$ is the entropy of the \emph{boundary report} at $i$. This is the list of all pairs $(k,j)$ for which $\bfr_{i,j}^{(k)}$ has distance less than $\eta$ from $\Z-\chi$, together with the side of the nearest point of $\Z-\chi$ on which it lies; the point itself counts as the right side.
+\end{itemize}
+
+All this depends on $\sigma$. For a set $I$ of working stages let $\sfa(I)=\sum_{i\in I}\sfa_i$, and similarly for $\sfv,\sfu,\sfb$; for the set of all working stages we write $\sfa(\mathrm{all})$ and so on. By Lemma~\ref{l:states}(a) and \eqref{e:X}
+\begin{equation}\label{e:av}
+\sfa_i\le\sfv_i,\qquad\sfa(\mathrm{all})\le\log\bigl((\#\supp X)^K\bigr)\le CKWy^2 .
+\end{equation}
+Put $p_i=\sum_{e=i-L_0}^i\mu_e$. Then $\EE_{\cS}\sfu_i=Kp_i$, where $\EE_\cS$ is the expectation over $\sigma$, and $\sum_ip_i\le(L_0+1)\sum_e\mu_e\le C(1+Wy^2)$ by \eqref{e:mu}. We call $\sigma$ \emph{visible at $i$} if some coordinate of some $\hat\bfr_e$, $i-L_0\le e\le i$, has distance at least $c_*/3$ from $\Z$.
+
+For $0\le x\le1$ let $\hh(x)=x\log(e/x)$, $\hh(0)=0$, and let $\hh(x)=1$ for $x>1$. This function is concave and nondecreasing on $[0,\infty)$. If $\mathsf Y$ takes with probability at least $1-x$ a fixed value, and at most $q$ other values, then
+\begin{equation}\label{e:flag}
+H(\mathsf Y)\le\hh(x)+x\log q .
+\end{equation}
+(For $x\le1$ the binary entropy is at most $\hh(x)$.) The families $(\bfc_i^{(k)})_k$ and the boundary reports take at most $e^{CK}$ values.
+
+\begin{lemma}[{\cite[Lemma~7.7]{H1}}]\label{l:records}
+For every $\chi\in[\frac13,\frac23]$ and every working stage $i$
+\[
+\EE_\cS\sfv_i\le CK\log(2K)\,p_i,\qquad\EE_\cS\bigl[\sfa_i\one_{\sfu_i<K^{-40}}\bigr]\le o(1)\,\eps Kp_i ,
+\]
+and for some $\chi\in[\frac13,\frac23]$ we have $\EE_\cS\sfb(\mathrm{all})\le o(1)\,\eps K(1+Wy^2)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:states}(b) and Chebyshev's inequality $\PP(\bfc_i^{(k)}\ne0)\le p_i/c_*^2$ for every $k$.
+
+\emph{Case 1: $p_i\ge K^{-12}$.} Conditioning does not increase entropy, so by \eqref{e:flag} for each copy
+\[
+\EE_\cS\sfv_i\le K\bigl(\hh(p_i/c_*^2)+Cp_i\bigr)\le CKp_i\log(2K).
+\]
+If $\sfu_i<K^{-40}$, then, conditionally on $\cS=\sigma$, some $\bfc_i^{(k)}$ is not $0$ with probability at most $\sfu_i/c_*^2\le CK^{-40}$. So $\sfa_i\le\sfv_i\le\hh(CK^{-40})+CK\cdot K^{-40}\le CK^{-38}$, and this is $o(1)\,\eps Kp_i$, because $\eps Kp_i\ge y^{-3}K^{-11}$ and $K\ge e^{y^4}$.
+
+\emph{Case 2: $p_i<K^{-12}$, $\sigma$ visible at $i$.} By \eqref{e:agg} there are $e\in[i-L_0,i]$ and $j$ such that $\sum_k\bfr_{e,j}^{(k)}$ has distance at least $\frac{c_*}3-\frac{c_*}{10}\ge\frac{c_*}5$ from $\Z$, for all realizations with $\cS=\sigma$. Since $\dz{\sum_kx_k}\le\sum_k\dz{x_k}$, the Cauchy--Schwarz inequality gives $\sum_k(\sfd_e^{(k)})^2\ge c_*^2/(25K)$. So $\sfu_i\ge c/K$, and by Markov's inequality
+\begin{equation}\label{e:visible}
+\PP(\cS\text{ is visible at }i)\le CK\,\EE_\cS\sfu_i=CK^2p_i .
+\end{equation}
+For these $\sigma$ we use (E1) with the following weights for $(\bfc_i^{(k)})_k$: the weight $1-\frac1K$ for the zero family, and the weight $\frac1K2^{-q}(CK)^{-q}$ for a family with $q\ge1$ nonzero entries; there are at most $(CK)^q$ such families. So $\sfv_i\le\frac2K+C\log(2K)\,\EE[\#\{k:\bfc_i^{(k)}\ne0\}\mid\cS=\sigma]$, and the contribution of all $\sigma$ visible at $i$ to $\EE_\cS\sfv_i$ is at most $\frac2K\cdot CK^2p_i+C\log(2K)Kp_i/c_*^2\le CK\log(2K)\,p_i$.
+
+\emph{Case 3: $p_i<K^{-12}$, $\sigma$ not visible at $i$.} Suppose that $\bfc_i^{(k)}\ne0$ in some realization with $\cS=\sigma$. By Lemma~\ref{l:states}(b) $\dz{\bfr_{e,j}^{(k)}}\ge c_*$ for some $e\in[i-L_0,i]$ and $j$. By \eqref{e:agg} the sum $\sum_{k'}\bfr_{e,j}^{(k')}$ has distance less than $\frac{c_*}3+\frac{c_*}{10}$ from $\Z$. If all other copies had $\dz{\bfr_{e,j}^{(k')}}<c_*/(4K)$, this distance would be more than $\frac34c_*$. So the event
+\[
+\Omega_i=\Bigl\{\text{there are }k\ne k'\text{ and }e\in[i-L_0,i]\text{ with }\sfd_e^{(k)}\ge\frac{c_*}{4K}\text{ and }\sfd_e^{(k')}\ge\frac{c_*}{4K}\Bigr\}
+\]
+occurs. The copies are independent, so $\PP(\Omega_i)\le(L_0+1)K^2(16K^2p_i/c_*^2)^2\le CK^6p_i^2$. For $\sigma$ not visible at $i$ let $\pi_\sigma=\PP(\Omega_i\mid\cS=\sigma)$. By \eqref{e:flag} $\sfv_i\le\hh(\pi_\sigma)+CK\pi_\sigma$, and since $\hh$ is concave and $\hh(0)=0$, the contribution of these $\sigma$ to $\EE_\cS\sfv_i$ is at most
+\begin{equation}\label{e:invisible}
+\hh(CK^6p_i^2)+CK^7p_i^2\le CK^{-5}p_i .
+\end{equation}
+Here we used $p_i<K^{-12}$: we have $CK^7p_i^2\le CK^{-5}p_i$, and $\hh(CK^6p_i^2)\le CK^6p_i\cdot p_i\log(e/p_i)\le CK^{-6}\log(eK^{12})\,p_i$, as $x\log(e/x)$ is nondecreasing. Now $K^{-5}\le o(1)\,\eps K$. So the first claim is proved. If $\sfu_i<K^{-40}$, then $\sigma$ is not visible at $i$ in the case $p_i<K^{-12}$ (for large $W_*$), so \eqref{e:invisible} also gives the second claim.
+
+\emph{Boundary reports.} If $\bfr_{i,j}^{(k)}$ has distance less than $\eta$ from $\Z-\chi$, then its distance from $\Z$ is at least $\frac13-\eta\ge\frac14\ge c_*$. For a fixed real number $r$ the set of all $\chi\in[\frac13,\frac23]$ for which $r$ has distance less than $\eta$ from $\Z-\chi$ has measure at most $2\eta$. So if $\chi$ is uniformly distributed on $[\frac13,\frac23]$ and independent of the copies, the report at $i$ is not empty with probability at most $C\eta K\mu_i$. If $p_i\ge K^{-12}$ or $\sigma$ is visible at $i$, we use (E1) with the weight $1-\eta$ for the empty report and with equal weights, with sum $\eta$, for the others. This gives $\sfb_i\le2\eta+(\log\frac1\eta+CK)\,\PP(\text{report not empty}\mid\cS=\sigma)$. Let $\vartheta_i=1$ if $p_i\ge K^{-12}$, and $\vartheta_i=CK^2p_i$ otherwise. By \eqref{e:visible} the mean over $\chi$ of the contribution of these $\sigma$ to $\EE_\cS\sfb_i$ is at most
+\[
+2\eta\,\vartheta_i+C\eta K\mu_i\bigl(K+\log\tfrac1\eta\bigr)\le o(1)\,\eps Kp_i ,
+\]
+because $\eta=K^{-40}$, $\mu_i\le p_i$ and $\vartheta_i\le CK^{12}p_i$. If $p_i<K^{-12}$ and $\sigma$ is not visible at $i$, a nonempty report implies $\dz{\bfr_{i,j}^{(k)}}\ge c_*$ for some $k$ and $j$, so $\Omega_i$ occurs as in Case 3, and we get the bound \eqref{e:invisible} for every $\chi$. We add over $i$ and use $\sum_ip_i\le C(1+Wy^2)$. So the mean over $\chi$ of $\EE_\cS\sfb(\mathrm{all})$ is at most $o(1)\,\eps K(1+Wy^2)$, and some $\chi$ has the third property.
+\end{proof}
+
+We fix this $\chi$. For every $\sigma$ we call a working stage $i$ \emph{kept} if $\sfa_i>0$, $\sfu_i\ge K^{-40}$, and if for every integer $r'\ge0$ the set $I=[i-r',i+r']\cap[L_0,m_*]$ of working stages satisfies
+\begin{equation}\label{e:keep}
+(\sfv+\sfu)(I)\le\fD\,\sfa(I)\qquad\text{and}\qquad\sfb(I)\le\tfrac12\sfa(I) .
+\end{equation}
+
+\begin{lemma}[{\cite[Lemma~7.8]{H1}}]\label{l:discard}
+We have $\EE_\cS\sum_{i\text{ not kept}}\sfa_i=o(KW)$, and every kept stage $i$ satisfies $\sfa_i\ge K^{-40}/\fD$.
+\end{lemma}
+
+\begin{proof}
+The stages at which the first test in \eqref{e:keep} fails for some $r'$ are covered by intervals $I$ with $(\sfv+\sfu)(I)>\fD\,\sfa(I)$. We choose a minimal subfamily with the same union. Every point lies in at most two of its intervals, since of three intervals with a common point one is contained in the union of the two others. So the sum of $\sfa_i$ over these stages is at most $\fD^{-1}\sum_I(\sfv+\sfu)(I)\le2\fD^{-1}(\sfv+\sfu)(\mathrm{all})$. By Lemma~\ref{l:records} and $\EE_\cS\sfu_i=Kp_i$ its expectation is at most $C\fD^{-1}K\log(2K)\sum_ip_i\le C\eps K(1+Wy^2)=O(KW/y)$. In the same way the stages at which the second test fails contribute at most $4\,\EE_\cS\sfb(\mathrm{all})\le o(1)\,\eps K(1+Wy^2)$, and the stages with $\sfu_i<K^{-40}$ contribute at most $o(1)\,\eps K\sum_ip_i$. The last statement is the first test for $r'=0$.
+\end{proof}
+
+\subsection{One stage forces growth}\label{ss:growth}
+This is the only step in which \textup{(Alg)} or \textup{(NP)} is used. Intervals of stages are intersected with the set of working stages.
+
+\begin{lemma}[growth; cf.\ {\cite[Lemma~7.9]{H1}}]\label{l:growth}
+Assume \textup{(Alg)} or \textup{(NP)}. There are $C_{10},C_{11}\ge1$ with the following property. Let $i$ be a kept stage for $\sigma$ with $m_*-i>R$, and put $h=h_i$. Let $r\ge C_{10}(1+\log\frac1\eta)$ be an integer such that $l:=\lceil C_{11}\,r\log(2h)\rceil\le\sqrt{m_*-i}$. Then
+\[
+\tfrac12\,\sfa([i-r,i+r])\le\sfv([i+5r,i+l]) .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction.} Let $I_1=[i-r,i+r]$ and $I_2=[i+5r,i+l]$; note that $i+l\le m_*$. We claim that, given $\cS=\sigma$, the states of all copies at the stages of $I_1$ are a function of the states of all copies at the stages before $I_1$, of the boundary reports at the stages of $I_1$, and of the corrections of all copies at the stages of $I_2$. Then the chain rule gives $\sfa(I_1)\le\sfb(I_1)+\sfv(I_2)$, and the lemma follows from the second test in \eqref{e:keep}.
+
+Suppose that the claim is false. Then there are two realizations, both of positive conditional probability given $\cS=\sigma$, that agree on all these data, but some copy has different states at some stage $i_1\in I_1$. Let $z,z'\in\cZ_n$ be the two values of this copy, and put
+\[
+u=\bfr_{i,1}(z)-\bfr_{i,1}(z'),\qquad v=\bfr_{i,2}(z)-\bfr_{i,2}(z')=\lambda_hu,\qquad\lambda_h=\lambda\beta^h\gamma^{-k(h)}\in[\lambda,\lambda\gamma).
+\]
+
+\emph{Upper bound.} Let $i_-=\max(i-r,L_0)-1$. At the stage $i_-$ the states of $z$ and $z'$ are equal; for $i_-=L_0-1$ they are part of $\sigma$. So the first readings at $i_-$ differ by at most $\frac43$, and $|u|\le\frac43\beta^{r+1}$, $|v|\le C\beta^r$.
+
+\emph{Lower bound.} At the stage $i_1$ the values $\lfloor\bfr_{i_1,j}+\chi\rfloor$ for $z$ and $z'$ are different for some $j$. So a point of $\Z-\chi$ separates the two readings. If they differed by less than $\eta$, both would have distance less than $\eta$ from this point, and they would lie on different sides; so the boundary reports at $i_1$ would be different. Hence the two readings differ by at least $\eta$. Since the ratio of the coordinates of a reading lies in $[\lambda,\lambda\gamma)$ and the first coordinate is multiplied by $\beta^{i-i_1}\ge\beta^{-r}$ from $i_1$ to $i$, we get
+\begin{equation}\label{e:lower}
+|u|,|v|\ge c\,\eta\,\beta^{-r}\ge c\,\beta^{-r}e^{-r/C_{10}} .
+\end{equation}
+
+\emph{A recurrent sequence for $\beta$.} Let $M_1=l-5r+D_\beta$ and, for $0\le m\le M_1$,
+\[
+\Delta_m=\bfn_{i+5r-D_\beta+m,1}(z)-\bfn_{i+5r-D_\beta+m,1}(z'),\qquad u_0=\beta^{5r-D_\beta}u .
+\]
+The corresponding readings differ by $\beta^mu_0$, so $|\Delta_m-\beta^mu_0|\le\frac43$. For $m\ge D_\beta$ the stage $i+5r-D_\beta+m$ belongs to $I_2$, and since the corrections $\bfc_{\cdot,1}$ agree there, $\sum_ea_e\Delta_{m-D_\beta+e}=0$. So Lemma~\ref{l:rec} applies with $P=P_\beta$ (we have $M_1\ge2D_\beta$, since $l\ge C_{11}r$). It gives a number $\alpha\in\Q(\beta)$ with
+\begin{equation}\label{e:alpha}
+|\alpha-u_0|\le C\beta^{-(l-5r)},\qquad h(\alpha)\le Cr,\qquad\alpha\ne0 .
+\end{equation}
+The second bound holds because $|\Delta_m|\le e^{Cr}$ for $m<D_\beta$. By \eqref{e:lower} $|u_0|\ge c\beta^{4r}e^{-r/C_{10}}$, and this is larger than $C\beta^{-(l-5r)}$ if $C_{10}$ is large; so $\alpha\ne0$.
+
+\emph{A recurrent sequence for $\gamma$.} Let $\ell^+=\ell_{i+5r-1}+D_\gamma-1$ and $M_2=\ell^+-\ell_{i+l}$. All integers in $[\ell_{i+l},\ell^+]$ are values of the clock (see the remark before the definition of the corrections). For $0\le m\le M_2$ let
+\[
+\Delta_m'=\tilde\bfn_{\ell^+-m}(z)-\tilde\bfn_{\ell^+-m}(z'),\qquad v_0=\gamma^{\ell_i-\ell^+}v .
+\]
+The corresponding readings differ by $\gamma^mv_0$, so $|\Delta_m'-\gamma^mv_0|\le\frac43$. For $m\ge D_\gamma$ the value $\ell^+-m\in[\ell_{i+l},\ell_{i+5r-1}-1]$ is reached by an advance of the clock at a stage of $I_2$. Since the corrections $\bfc_{\cdot,2}$ agree there, $\sum_eb_e\Delta'_{m-D_\gamma+e}=0$. We have $\ell_i-\ell^+\in[5r\theta-C,5r\theta+C]$ and $\gamma^{5r\theta}=\beta^{5r}$, and $M_2\ge(l-5r)\theta-C$. As before, Lemma~\ref{l:rec} with $P=P_\gamma$ gives $\alpha'\in\Q(\gamma)$ with
+\begin{equation}\label{e:alphap}
+|\alpha'-v_0|\le C\gamma^{-(\ell_{i+5r-1}-\ell_{i+l})},\qquad h(\alpha')\le Cr,\qquad\alpha'\ne0 .
+\end{equation}
+
+\emph{End of the proof under \textup{(NP)}.} By Lemma~\ref{l:np} there are $b\in\{\beta,\gamma\}$ and a place $v\ne v_0$ of $\Q(b)$ with $\nm bv>1$. If $b=\beta$, Lemma~\ref{l:rec}(iv) and \eqref{e:alpha} give $M_1\le C(1+h(\alpha))\le Cr$; but $M_1\ge l-5r\ge(C_{11}-5)r$. If $b=\gamma$, Lemma~\ref{l:rec}(iv) and \eqref{e:alphap} give $M_2\le Cr$; but $M_2\ge(l-5r)\theta-C\ge(C_{11}-5)\theta r-C$. In both cases this is a contradiction if $C_{11}$ is large. So the claim is proved. The number $\lambda$ was not used.
+
+\emph{End of the proof under \textup{(Alg)}.} Now $\lambda$ is algebraic. Put $\hat u=\beta^{-(5r-D_\beta)}\alpha$ and $\hat v=\gamma^{\ell^+-\ell_i}\alpha'$. By \eqref{e:alpha} and \eqref{e:alphap}
+\[
+|\hat u-u|\le C\beta^{-l},\qquad|\hat v-v|\le C\gamma^{-(\ell_i-\ell^+)-(\ell_{i+5r-1}-\ell_{i+l})}\le C\gamma^{-(\ell_i-\ell_{i+l})}\le C\gamma^{-l\theta}=C\beta^{-l},
+\]
+and $h(\hat u),h(\hat v)\le Cr$. Since $l\ge5r$, \eqref{e:lower} shows that for large $C_{10}$ the errors are at most $|u|/2$ and $|v|/2$. So $\hat u,\hat v$ are not $0$ and have the signs of $u$ and $v$. As $v/u=\lambda_h>0$, the number $\zeta=\lambda\hat u/\hat v$ is positive, and
+\begin{equation}\label{e:close}
+\bigl|\zeta\beta^h\gamma^{-k(h)}-1\bigr|=\Bigl|\frac{\lambda_h\hat u-\hat v}{\hat v}\Bigr|=\frac{|\lambda_h(\hat u-u)-(\hat v-v)|}{|\hat v|}\le\exp(C_{12}r-l\log\beta),
+\end{equation}
+where $C_{12}$ does not depend on $C_{11}$. We apply Lemma~\ref{l:sep}(a) with the field $\bL=\Q(\beta,\gamma,\lambda)\subset\R$, $H=1$, $d=h$ and $e=k(h)$. We have $\zeta\in\bL$ and $h(\zeta)\le h(\lambda)+h(\hat u)+h(\hat v)\le C_{13}r$, where $C_{13}$ does not depend on $C_{11}$. Moreover $h=h_i\ge n-i\ge m_*-i>R$ and $r\le l\le\sqrt{m_*-i}\le\sqrt h$; so $h\ge d_0$ and $C_{13}r\le a_0h$ if $W_*$ is large. Hence
+\[
+\bigl|\zeta\beta^h\gamma^{-k(h)}-1\bigr|\ge\exp\bigl(-a_1C_{13}r\log(2h)\bigr).
+\]
+Since $l\ge C_{11}r\log(2h)$ and $\log(2h)\ge1$, this contradicts \eqref{e:close} if $C_{11}\log\beta>C_{12}+a_1C_{13}$. So the claim is proved.
+\end{proof}
+
+\begin{remark}
+For integers $\beta$ and $\gamma$ the recurrence says that the differences of the states are multiplied by $\beta$ or $\gamma$ from one stage to the next, and $\hat u$, $\hat v$ are rational numbers. In this case the proof under \textup{(Alg)} is that of \cite[Lemma~7.9]{H1}.
+\end{remark}
+
+\begin{lemma}[{\cite[Lemma~7.10]{H1}}]\label{l:near}
+For every $\sigma$ every kept stage $i$ satisfies $m_*-i\le R$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $i$ is kept and $j:=m_*-i>R$. Let $h=h_i$ and
+\[
+r_0=\lceil C_{10}(1+40\log K)\rceil\le Cy^4,\qquad l_q=\lceil C_{11}r_q\log(2h)\rceil,\qquad r_{q+1}=l_q+1\qquad(q\ge0).
+\]
+We have $r_q\le(2C_{11}\log(2h))^qr_0$. Moreover $h=d+T+C_9+j$ and $\log(2+d)\le\sqrt W=e^{y/2}$, $\log(2+T)\le Cy^{15}$, so $\log\log(2h)\le y/2+\log\log(2+j)+C$. Let $q_*$ be the number of the indices $q\ge0$ with $l_q\le\sqrt j$. Then $\sqrt j<l_{q_*}\le r_{q_*+1}$, and, since $\log j\ge y^{14}$,
+\begin{equation}\label{e:steps}
+q_*+1\ge\frac{\log(\sqrt j/r_0)}{\log(2C_{11}\log(2h))}\ge\frac{c\log j}{y+\log\log(2+j)}\ge c\,y^{13} ;
+\end{equation}
+for the last step, if $\log\log(2+j)\le y$, use $\log j\ge y^{14}$; otherwise $\log(2+j)>e^y$, and the quotient is at least $c\,(\log j)^{1/2}$.
+
+For $0\le q\le q_*$ let $\mathcal M_q=(\sfa+\sfv)([i-r_q,i+r_q])$. If $q<q_*$, then $[i-r_q,i+r_q]$ and $[i+5r_q,i+l_q]$ are disjoint subsets of $[i-r_{q+1},i+r_{q+1}]$. Lemma~\ref{l:growth} applies to $r=r_q$, because $\log\frac1\eta=40\log K$. With the first test in \eqref{e:keep} we get
+\[
+\mathcal M_{q+1}\ge\mathcal M_q+\tfrac12\sfa([i-r_q,i+r_q])\ge\Bigl(1+\frac1{2(1+\fD)}\Bigr)\mathcal M_q .
+\]
+By Lemma~\ref{l:discard} $\mathcal M_0\ge\sfa_i\ge K^{-40}/\fD$, and by \eqref{e:keep} and \eqref{e:av} $\mathcal M_{q_*}\le(1+\fD)\,\sfa(\mathrm{all})\le(1+\fD)CKWy^2$. Since $\log K\le2y^4$, $\fD=O(y^7)$ and $W=e^y$, we obtain
+\[
+q_*\log\Bigl(1+\frac1{2(1+\fD)}\Bigr)\le Cy^4 .
+\]
+By \eqref{e:steps} the left side is at least $cy^{13}/\fD\ge cy^6$. This is a contradiction if $W_*$ is large.
+\end{proof}
+
+\subsection{End of the proof of Proposition~\ref{p:transport}}\label{ss:end}
+The families $\bfn^{(k)}_{[0,n_1]}$, $1\le k\le K$, are independent and have the same law as $\bfn_{[0,n_1]}$. The summary $\cS$ contains all states at the stages before $L_0$. We define $\sfa_i$ and $\sfv_i$ also for $m_*<i\le n_1$, in the same way. By the chain rule
+\begin{equation}\label{e:final}
+K\,H(\bfn_{[0,n_1]})\le H(\cS)+\EE_\cS\Bigl[\sum_{L_0\le i\le m_*}\sfa_i+\sum_{m_*<i\le n_1}\sfa_i\Bigr].
+\end{equation}
+By Lemma~\ref{l:states}(c) and Lemma~\ref{l:sum} $H(\cS)\le H(\Xi)+CK\le K\Psi((0,n_1])+o(KW)$. The $C_9$ stages $i>m_*$ contribute at most $CK$, because $\sfa_i\le\sfv_i\le CK$ by Lemma~\ref{l:states}(a). The working stages that are not kept contribute $o(KW)$ by Lemma~\ref{l:discard}. By Lemma~\ref{l:near} the kept stages lie in $[m_*-R,m_*]$. By Lemma~\ref{l:records} they contribute at most
+\[
+\sum_{i=m_*-R}^{m_*}\EE_\cS\sfv_i\le CK\log(2K)\sum_{i=m_*-R}^{m_*}p_i\le CK\log(2K)(L_0+1)\sum_{e=n_1-2R-1}^{n_1}\mu_e=o(K) .
+\]
+Here we used $C_9+R+L_0\le2R+1$ for large $W_*$, $\log(2K)\le Cy^4$ and \eqref{e:cut}. We divide \eqref{e:final} by $K$ and get \eqref{e:prefix}. As explained in Section~\ref{ss:cut}, it follows that $H(X)\le\EE[-\log F_{d,n,t}(X)]+o(W)$. With \eqref{e:X} this gives $W\le o(W)+\log2$, which is false if $W_*$ is large enough. So $M_N(\tau)\le W_*$ for all $N$, and $P_{0,n,\tau}\le W_*+g(0)$ for all $n\ge0$. \qed
+
+\begin{remark}[on the parameters; cf.\ {\cite[Remark~7.11]{H1}}]\label{r:param}
+The number $T_0=e^{y^{15}}$ is so small that $\Gamma(3T_0)=o(W)$, and so large that a window of $2R+2$ stages with $R=e^{y^{14}}$ can be found that carries only the energy $o(1)$. From $\log K\ge y^4$ we get $\sum_f\min(Kp_f^2,1/K)=O(W/y^2)$ for a suitable $K$, and $\log K\le2y^4$, $\eps=y^{-3}$ give $\fD=O(y^7)$. A kept stage farther than $R$ from $m_*$ would lead to at least $cy^{13}$ steps of growth by a factor $1+c/\fD$, but the total range is at most $e^{Cy^4}$. The constants are chosen in this order: $\kappa$ and the constants of Sections~\ref{s:masks}--\ref{s:local}; then $L_0,c_*,C_9$; then $C_{10}$ and $C_{11}$; and finally $W_*$.
+\end{remark}
+
+\section{Proofs of the theorems}\label{s:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{t:fourier}]
+By Section~\ref{ss:red} we may assume that $2<\beta<\gamma$ and $\lambda>0$: the hypotheses and the number $p_*$ do not change, and the integral of $|\widehat{\nu_\lambda}|^{p_*}$ changes at most by a finite factor. By \eqref{e:nuF} and Lemma~\ref{l:comp}(b) for $J=[-\beta^n,\beta^n]$
+\[
+\int_{|\xi|\le\beta^n}|\widehat{\nu_\lambda}(\xi)|^{p_*}\,d\xi\le\int_{|\xi|\le\beta^n}F_{0,n,\tau}(\xi)\,d\xi\le2C_*Z_{0,n,\tau}=2C_*\exp(P_{0,n,\tau})
+\]
+for all $n\ge0$. By Proposition~\ref{p:transport} the right side is bounded, so $\int_\R|\widehat{\nu_\lambda}|^{p_*}\,d\xi<\infty$.
+
+Since $|\widehat{\nu_\lambda}|\le1$ and $p_*<2$, also $\widehat{\nu_\lambda}\in L^2(\R)$. So $\nu_\lambda$ has a density $f\in L^2(\R)$. We have $\frac32\le p_*<2$, and by the Hausdorff--Young inequality for the inverse Fourier transform $f\in L^{t_*}(\R)$ with $t_*=p_*/(p_*-1)=(2-2\kappa)/(1-2\kappa)>2$. As $f\ge0$ and $\int f=1$, H\"older's inequality gives $f\in L^t(\R)$ for $1\le t\le t_*$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Put $\beta=1/a$ and $\gamma=1/b$. These are real algebraic numbers greater than $2$, $\log\beta/\log\gamma=\log a/\log b\notin\Q$, $s_\beta=d_a$ and $s_\gamma=d_b$. Let $c_a=(1-a)/a$ and $c_b=(1-b)/b$. Since $(1-a)\sum_{j\ge0}\omega_ja^j=c_a\sum_{j\ge1}\omega_{j-1}a^j$, the measure $\mu_a$ is the law of $c_aX$; in the same way $\mu_b$ is the law of $c_bY$. So $\nu^\lambda_{a,b}$ is the law of $c_aX+\lambda c_bY=c_a(X+\lambda'Y)$ with $\lambda'=\lambda c_b/c_a\ne0$, that is, the image of $\nu_{\lambda'}$ under multiplication by $c_a$. The number $\lambda'$ is algebraic if and only if $\lambda$ is. So in case (i) condition (Alg) holds for $\lambda'$, and in case (ii) condition (NP) holds for $\beta,\gamma$. Theorem~\ref{t:fourier} gives a density of $\nu^\lambda_{a,b}$ in $L^t(\R)$ with $t=p_*/(p_*-1)>2$, and $t$ depends only on $a$ and $b$. Finally $\nu^\lambda_{a,b}$ is a probability measure on the compact set $C_a+\lambda C_b$. Since it is absolutely continuous, this set has positive Lebesgue measure.
+\end{proof}
+
+\section{Remarks and open questions}\label{s:remarks}
+
+\begin{remark}
+In the proof the assumption that $\lambda$ is algebraic was used only at the end of the proof of Lemma~\ref{l:growth}. There it is sufficient that $\lambda$ satisfies the following condition with some constants $a_0,a_1,d_0>0$: we have
+\[
+\bigl|\lambda\,\zeta'\beta^h\gamma^{-k(h)}-1\bigr|\ge\exp(-a_1r\log(2h))
+\]
+for all integers $h\ge d_0$, all $r$ with $1\le r\le a_0h$ and all positive $\zeta'\in\Q(\beta,\gamma)$ with $h(\zeta')\le r$. So Theorem~\ref{t:fourier} holds for every $\lambda>0$ with this property (if $\beta<\gamma$). By a Borel--Cantelli argument almost every $\lambda$ has it, but for almost every $\lambda$ much more is known \cite[Theorem~D]{ShSo}.
+\end{remark}
+
+\begin{remark}
+Every $\kappa\in(0,\frac14]$ with \eqref{e:kappa} is allowed, and then $t_*=(2-2\kappa)/(1-2\kappa)$. For example, for $(\beta,\gamma)=(\frac52,5)$ one can take every $t<2.13$, and for $(3,4)$ every $t<2.09$. We do not know the best exponents.
+\end{remark}
+
+\subsection*{Open questions}
+\begin{enumerate}
+\item \emph{Transcendental ratios.} Let $d_a+d_b>1$ and $\log b/\log a\notin\Q$. Theorem~\ref{t:main} and \cite[Theorem~1.3]{Shm14} leave open whether $\mu_a*\mu_b$ is absolutely continuous, and whether $|C_a+C_b|>0$, if $a$ and $b$ belong to the exceptional set $E$ of that theorem and at least one of them is transcendental. (For $(\frac1a-2)(\frac1b-2)\le1$ the second question has the answer yes by the gap lemma.) The present proof uses in an essential way that both ratios are algebraic: this gives the recurrences of Section~\ref{s:corr} and the finitely many places of Section~\ref{s:near}.
+\item \emph{Transcendental scalings.} Let both $\frac1a$ and $\frac1b$ be integers, Pisot numbers or Salem numbers. For which transcendental $\lambda$ is $\nu^\lambda_{a,b}$ singular? If none of them is a Salem number, these $\lambda$ form a residual set of Hausdorff dimension $0$ \cite{NPS,ShSo}. If one of the numbers is a Salem number, we do not know whether there is such a $\lambda$. For which pairs of integers or Pisot numbers is there $\lambda\ne0$ with $|C_a+\lambda C_b|=0$? Partial answers are in \cite{Bra,CS}.
+\item \emph{Intervals.} Let $a$ and $b$ be algebraic, $d_a+d_b>1$, $\log b/\log a\notin\Q$ and $(\frac1a-2)(\frac1b-2)>1$. Does $C_a+C_b$ contain an interval? For $(\frac13,\frac14)$ this is not known to us.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{CFMZ2}
+
+\bibitem[Br]{Bra}
+J.~Branch, \emph{Zero-length projections of independent Cantor sets}, unrefereed preprint, version 1.0.1, 1 December 2026 (in a public repository of the author).
+
+\bibitem[CFMZ1]{CFMZ1}
+G.~Cheng, X.~Fang, X.~Ma and H.~Zhang, \emph{Absolute continuity and sharp $L^r$ thresholds for rational Bernoulli convolutions}, unrefereed preprint, arXiv:2612.33422 (20 December 2026).
+
+\bibitem[CFMZ2]{CFMZ2}
+G.~Cheng, X.~Fang, X.~Ma and H.~Zhang, \emph{Absolute continuity and sharp integrability thresholds for algebraic Bernoulli convolutions outside the Salem case}, unrefereed preprint, arXiv:2612.39357 (23 December 2026).
+
+\bibitem[DGL]{DGL}
+M.~Ddamulira, C.~A.~G\'omez and F.~Luca, \emph{On a problem of Pillai with $k$-generalized Fibonacci numbers and powers of $2$}, Monatsh.\ Math.\ \textbf{187} (2018), no.~4, 635--664; arXiv:1707.07519 (the number of the theorem is that of the arXiv version).
+
+\bibitem[EF]{EF}
+J.-H.~Evertse and R.~G.~Ferretti, \emph{A further improvement of the quantitative subspace theorem}, Ann.\ of Math.\ (2) \textbf{177} (2013), no.~2, 513--590; arXiv:1008.2340 (the numbers of statements are those of the arXiv version).
+
+\bibitem[H1]{H1}
+S.~Hokanson, \emph{Sums of missing-digit Cantor sets in independent bases at algebraic ratios}, unrefereed preprint, 22 December 2026 (in this preprint and in the following three the author discloses automated assistance), public repository \url{https://github.com/shok-ing/maths-2026}, folder \texttt{papers/cantor-two-bases}, commit c0dc6d1b50.
+
+\bibitem[H2]{H2}
+S.~Hokanson, \emph{Sums of digit series in several independent bases at the dimension threshold}, unrefereed preprint, 22 December 2026, same repository and commit, folder \texttt{papers/cantor-several-bases}.
+
+\bibitem[H3]{H3}
+S.~Hokanson, \emph{Sharp $L^s$ densities for algebraic digit series}, unrefereed preprint, 22 December 2026, same repository and commit, folder \texttt{papers/algebraic-digit-laws}.
+
+\bibitem[H4]{H4}
+S.~Hokanson, \emph{Intervals in sums of self-similar sets}, unrefereed preprint, 22 December 2026, same repository and commit, folder \texttt{papers/intervals-self-similar-sums}.
+
+\bibitem[Iv]{CS}
+Curated by Paata Ivanisvili, \emph{Sums and convolutions of two central Cantor sets}, companion preprint, 2026.
+
+\bibitem[JX]{JX}
+K.~Jiang and L.~Xi, \emph{Slices of Cantor dusts and projections in algebraic directions}, unrefereed preprint, arXiv:2612.30267 (18 December 2026).
+
+\bibitem[Ma]{Mat}
+E.~M.~Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}, Izv.\ Math.\ \textbf{64} (2000), no.~6, 1217--1269.
+
+\bibitem[NPS]{NPS}
+F.~Nazarov, Y.~Peres and P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
+
+\bibitem[Ne]{New}
+S.~E.~Newhouse, \emph{The abundance of wild hyperbolic sets and non-smooth stable sets for diffeomorphisms}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{50} (1979), 101--151.
+
+\bibitem[PS]{PS}
+Y.~Peres and P.~Shmerkin, \emph{Resonance between Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{29} (2009), no.~1, 201--221.
+
+\bibitem[Po]{Pou}
+M.~Pourbarat, \emph{Stable intersection of middle-$\alpha$ Cantor sets}, Commun.\ Contemp.\ Math.\ \textbf{17} (2015), no.~5, 1550030; arXiv:1306.5879.
+
+\bibitem[Sh]{Shm14}
+P.~Shmerkin, \emph{On the exceptional set for absolute continuity of Bernoulli convolutions}, Geom.\ Funct.\ Anal.\ \textbf{24} (2014), no.~3, 946--958; arXiv:1303.3992.
+
+\bibitem[ShS]{ShSo}
+P.~Shmerkin and B.~Solomyak, \emph{Absolute continuity of self-similar measures, their projections and convolutions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), no.~7, 5125--5151; arXiv:1406.0204.
+
+\end{thebibliography}
+
+\end{document}
