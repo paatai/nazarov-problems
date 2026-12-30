@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+region 1, margin 0, N = 160: examined 38398, verified 19573, outside 394, OPEN 0, max depth 21, smallest proved excess 3.192e-08
+region 1, margin 0.0044, N = 160: examined 230884, verified 115792, outside 418, OPEN 0, max depth 46, smallest proved excess 4.400e-03
+region 2, margin 0, N = 160: examined 6024, verified 3684, outside 96, OPEN 0, max depth 10, smallest proved excess 4.647e-06
+region 2, margin 0.01, N = 160: examined 28948, verified 15146, outside 96, OPEN 0, max depth 25, smallest proved excess 1.000e-02
+min over tests of true LHS - box bound: 1.13e-05;  box bound - true RHS: region 1 0.00e+00, region 2 0.00e+00
+degenerate boxes: loss of the LHS bound between 1.1e-05 and 1.1e-04; loss of the RHS bound between 0.0e+00 and 1.0e-05

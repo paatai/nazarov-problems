@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+(A) bodies: 509  min (M-bound)/standard error: -1.44
+(B) cases 40  min over cases of max_c (Prob - c/a): 0.1846 (must be >= 0);  uniform on a segment, p = +-e: Prob(|z|<=c) = c/(sqrt3 sigma), so sqrt3 is sharp
+(C) n = 100: 0.88348586  (C) n = 1000: 0.97620582  (C) n = 10000: 1.0120292  (C) n = 1e+06: 1.0342184  (C) n = 1e+08: 1.0387965   limit 1.0400419

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+max error of I_j I_{j-1} = pi/2j: 2.220446049250313e-16  of gamma_d: 1.1102230246251565e-16
+max error of (4.3): 8.881784197001252e-16
+Lemma 4.1: half-circles tested 104340  negative integrals 0  smallest normalized value 0.7005
+d = 3: [(0.4, 'two antipodal points + region', np.float64(0.95), np.float64(0.7)), (0.4, 'two antipodal points + region', np.float64(0.9), np.float64(0.7)), (0.3999, 'two antipodal points + region', np.float64(1.0), np.float64(0.6))]  standard error about 0.0061
+d = 2, half-disc: s = (0, 1/pi); boundary points with obtuse phi in K: none, although tan(phi) <= 0 < 2/pi

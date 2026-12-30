@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+trapezoid (diameter) A = 1260/2809  M = 675/2809  3M>AH: True  s_L = 0.547422147691  max dist^2 = 1
+  g_5 = 0.16783677051338305  s_L-g = 0.37958538  thin cone: 0.375  numeric g: 0.16748
+  inequality for all p from 5 to 399: True ; for p = 4 : False
+hexagon (circumradius) A = 11746487089/7848861689  M = 25537680253658177/14734424734047341  3M>AH: True  s_L = 1.06510242295  max dist^2 = 3.961253288686917
+  |vertex|^2 = {Fraction(1, 1)}
+  g_7 = 0.2634968955896083  s_L-g = 0.80160553  thin cone: 0.8  numeric g: 0.26245
+  inequality for all p from 7 to 399: True ; for p = 6 : False

@@ -1,5 +1,5 @@
 // Curated by Paata Ivanisvili
-// Verification of the two inequalities in Section 2.5 (Theorem 1), for d = 8, n = 7, by branch and bound in the variables (c,t,y,h).
+// Verification of the two inequalities in Lemma 2.3 and Lemma 2.4 (Sections 2.3 and 2.4) (Theorem 1), for d = 8, n = 7, by branch and bound in the variables (c,t,y,h).
 //   theta = t y,  m = h t sqrt(1-y^2),  kappa in {0,.2,.4,.6,.8,1}
 //   J_kappa = 1/2 int_0^{pi/2} max(t cos, kappa theta cos + sqrt(R2 sin^2 - V cos^2)_+),  R2 = 1-theta+kappa theta(y-t)-kappa^2 m^2,  V = theta-kappa theta(y-t)-kappa^2 theta^2
 //   A       = 1/2 int max(c cos, sqrt(sin^2-theta)_+)

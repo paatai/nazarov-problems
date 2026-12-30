@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+2 c_d = 0.427873397125  sign changes of (1.1): 1
+3 c_d = 0.597082517059  sign changes of (1.1): 1
+4 c_d = 0.689641635212  sign changes of (1.1): 1
+5 c_d = 0.748123850319  sign changes of (1.1): 1
+6 c_d = 0.788397466608  sign changes of (1.1): 1
+8 c_d = 0.840170868636  sign changes of (1.1): 1
+10 c_d = 0.871947037476  sign changes of (1.1): 1
+14 c_d = 0.908799670318  sign changes of (1.1): 1
+d 2 random max 0.412443 ascent 0.427803 F_0 0.427873 c_d 0.427873
+d 3 random max 0.576302 ascent 0.596973 F_0 0.597083 c_d 0.597083
+d 4 random max 0.66853 ascent 0.689511 F_0 0.689642 c_d 0.689642
+d 6 random max 0.768594 ascent 0.788275 F_0 0.788397 c_d 0.788397
+d 10 random max 0.854976 ascent 0.871804 F_0 0.871947 c_d 0.871947

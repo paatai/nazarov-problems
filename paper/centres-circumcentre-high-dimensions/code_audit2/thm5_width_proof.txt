@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+largest value of (1) lhs-rhs: -2.8e-08, of (2): -7.2e-16, of J(F): -7.2e-16 (all must be <= 0 up to the grid error)
+m = 2, d = 4: value of the relaxation 0.34548 (cut at 0.803), c_d/2 = 0.34482
+m = 2, d = 5: value of the relaxation 0.39507 (cut at 0.863), c_d/2 = 0.37406
+m = 2, d = 6: value of the relaxation 0.42702 (cut at 0.897), c_d/2 = 0.39420

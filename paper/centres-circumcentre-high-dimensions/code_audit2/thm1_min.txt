@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+d=8 region 1: smallest excess 0.00694 at c=0.9884 t=0.9000 y=0.8243 h=0.6074
+d=8 region 2: smallest excess 0.01101 at c=1.0000 t=0.9000 y=0.8266 h=0.6139
+d=8 region 1 (y=0, second term of D omitted): smallest excess 0.01829 at c=0.9917 t=0.0000 y=0.0000 h=0.6734
+d=8 region 2 (y=0, second term of D omitted): smallest excess 0.32979 at c=1.0000 t=0.9000 y=0.0000 h=0.9292
+d=9 region 1: smallest excess 0.01909 at c=0.9912 t=0.9000 y=0.8220 h=0.6012
+d=7 region 1: smallest excess -0.02328 at c=0.9897 t=0.0026 y=0.3885 h=0.8962
+d=7 region 2: smallest excess -0.00028 at c=1.0000 t=0.9000 y=0.8304 h=0.6247
+d=6 region 1: smallest excess -0.08692 at c=0.9869 t=0.0008 y=0.3932 h=0.9794

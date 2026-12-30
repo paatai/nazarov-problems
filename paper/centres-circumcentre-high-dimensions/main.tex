@@ -5,7 +5,7 @@
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The circumcentre, the boundary centroid and the Steiner point of a convex body in high dimensions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={The centroids, the Steiner point and the circumcentre of a convex body in high dimensions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \newtheorem{theorem}{Theorem}
@@ -36,13 +36,13 @@
 
 \title[Centroids, Steiner point and circumcentre]{The centroids, the Steiner point and the circumcentre of a convex body in high dimensions}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Draft, version 0.2, \today}
+\date{Version 1.0, 30 December 2026}
 
 \subjclass[2020]{Primary 52A40; Secondary 52A20, 52A38, 65G30}
 \keywords{convex body, centroid, boundary centroid, circumcentre, Steiner point, mean width, circumradius, diameter}
 
 \begin{abstract}
-Let $K$ be a convex body in $\R^d$ with circumradius $R$, circumcentre $o$, Steiner point $s$, centroid $g$ and centroid $b$ of the boundary. We prove five results on the distances between these points. (1) For $d\ge8$ the distance of $b$ and $o$ is less than $\frac{d-2}{2d}$ times the first intrinsic volume of $K$, and this constant is best possible. (2) The best constant in $|b-o|\le\beta_dR$ is $\beta_d=1-\frac1d-\bigl((\frac98)^{1/3}+o(1)\bigr)d^{-4/3}$ as $d\to\infty$. (3) The best constant in $|s-o|\le\alpha_dR$ increases strictly with the dimension, and the bodies for which it is attained contain a part of the sphere of radius $R$ around $o$. (4) Thin cones, which are extremal for several inequalities of this kind, are not extremal for the distances of $s$ from $g$ and from $b$ relative to the diameter and to $R$ in high dimensions. (5) For every $d\ge2$ we find the best constant, relative to the diameter, for the component of $g-o$ that is orthogonal to contact points of $K$ with its circumscribed sphere, if $o$ is in the convex hull of these points. The last step in the proof of (1) is a computation in interval arithmetic for an inequality in four real variables; the other proofs do not use a computer.
+Let $K$ be a convex body in $\R^d$ with circumradius $R$, circumcentre $o$, Steiner point $s$, centroid $g$ and centroid $b$ of the boundary. We prove five results on the distances between these points. (1) For $d\ge8$ the distance of $b$ and $o$ is less than $\frac{d-2}{2d}$ times the first intrinsic volume of $K$, and this constant is best possible. (2) The best constant in $|b-o|\le\beta_dR$ is $\beta_d=1-\frac1d-\bigl((\frac98)^{1/3}+o(1)\bigr)d^{-4/3}$ as $d\to\infty$. (3) The best constant in $|s-o|\le\alpha_dR$ increases strictly with the dimension, and the bodies for which it is attained contain a part of the sphere of radius $R$ around $o$. (4) Thin cones, which are extremal for several inequalities of this kind, are not extremal for the distances of $s$ from $g$ and from $b$ relative to the diameter and to $R$ in high dimensions. (5) For every $d\ge2$ we describe, by an extremal problem for concave functions on simplices, the best constant, relative to the diameter, for the component of $g-o$ that is orthogonal to contact points of $K$ with its circumscribed sphere, if $o$ is in the convex hull of these points. The last step in the proof of (1) is a computation in interval arithmetic for an inequality in four real variables; the other proofs do not use a computer.
 \end{abstract}
 
 \maketitle
@@ -69,7 +69,7 @@ For $n\ge2$ let $c_n$ be the only solution $\gamma\in(0,\frac n{n+1})$ of
 \begin{equation}\label{e:cn}
 \int_\eta^1(t-\gamma)\,t^{n-2}\sqrt{1-t^2}\dd t=\frac{\eta^n}{(n-1)n(n+1)},\qquad\eta=\frac{n+1}n\,\gamma .
 \end{equation}
-This is the best constant in $|g-o|\le c_nR$ in $\R^n$; see \cite{Dut,Sco} for $n=2$ and \cite[Theorem~2]{Five} for $n\ge3$. Let $\beta_d$ be the supremum of $|b-o|/R$ over all convex bodies in $\R^d$. For $d\ge3$ it is known that $c_{d-1}<\beta_d<\frac d{d+1}$ \cite[Theorem~2]{Two}, where the lower bound comes from thin cylinders over the extremal bodies for $c_{d-1}$. The value of $\beta_d$ is not known for any $d\ge3$. The following theorem gives the first terms of its expansion.
+This is the best constant in $|g-o|\le c_nR$ in $\R^n$; see \cite{Dut,Sco} for $n=2$ and \cite[Theorem~2]{Five} for $n\ge3$. Let $\beta_d$ be the supremum of $|b-o|/R$ over all convex bodies in $\R^d$. For $d\ge3$ it is known that $c_{d-1}<\beta_d<\frac d{d+1}$ \cite[Theorem~2]{Two}. Thin cylinders over convex bodies in $\R^{d-1}$ give values that are arbitrarily close to $c_{d-1}$ \cite[Section~10]{Five}. The value of $\beta_d$ is not known for any $d\ge3$. The following theorem gives the first terms of its expansion.
 
 \begin{theorem}\label{t:R}
 As $d\to\infty$,
@@ -83,13 +83,13 @@ So thin cylinders, which are not optimal in any dimension, are optimal up to an 
 \begin{theorem}\label{t:so}
 For $d\ge2$ let $\alpha_d$ be the supremum of $|s-o|/R$ over all convex bodies $K\subset\R^d$.
 \begin{itemize}
-\item[(a)] We have $\frac1\pi=\alpha_2<\alpha_3<\alpha_4<\dots$ and $\alpha_d\to1$. The supremum $\alpha_d$ is attained. If $|s-o|=\alpha_dR$, then $K$ contains all points $x$ with $|x-o|=R$ for which the angle $\varphi$ between $x-o$ and $s-o$ satisfies $\tan\varphi<\bigl(d\int_0^{\pi/2}\sin^d\psi\dd\psi\bigr)^{-1}$.
+\item[(a)] We have $\frac1\pi=\alpha_2<\alpha_3<\alpha_4<\dots$ and $\alpha_d\to1$. The supremum $\alpha_d$ is attained. If $|s-o|=\alpha_dR$, then $K$ contains all points $x$ with $|x-o|=R$ for which the angle $\varphi$ between $x-o$ and $s-o$ satisfies $\varphi<\frac\pi2$ and $\tan\varphi<\bigl(d\int_0^{\pi/2}\sin^d\psi\dd\psi\bigr)^{-1}$.
 \item[(b)] For $d\ge3$ we have $\sup\dfrac{|s-o|}{\wb(K)}>\dfrac{2\varkappa_0}{\pi\gamma_d}$ and $\sup\dfrac{|s-o|}{\diam K}>\dfrac1{2\pi}$, where $\varkappa_0=0.19451\ldots$ is the best constant in $|s-o|\le\varkappa_0\,\wb(K)$ in the plane.
 \end{itemize}
 \end{theorem}
 
 
-For $d=2$ the values $\alpha_2=\frac1\pi$ and $\frac1{2\pi}$ and $\varkappa_0$ are from \cite[Theorem~7]{Five}. A set of $\R^2$ that is regarded as a subset of $\R^d$ is a limit of convex bodies of $\R^d$, and $\frac{2\varkappa_0}{\pi\gamma_d}$ is the value of the optimal planar body for the mean width of $\R^d$. So (a) and (b) say that no constant of the plane, and for $R$ no constant of a lower dimension, remains the best constant in dimension $d$. That $\alpha_d\to1$ is \cite[Theorem~6(c)]{High}. By (a) an extremal body for the circumradius is neither a polytope nor contained in a hyperplane. The upper bounds that we know are in \cite[Theorem~6(a)]{High}. As a stable substitute for the circumcentre the Steiner point was studied by Durocher and Kirkpatrick \cite{DK}. They show that a planar set lies in the disk with the radius $1.1153\ldots\,R$ around its Steiner point; the best constants of this kind for all dimensions are in \cite[Theorem~4]{High}.
+For $d=2$ the values $\alpha_2=\frac1\pi$ and $\frac1{2\pi}$ are from \cite[Proposition~5.3]{Five}, and $\varkappa_0$ is from \cite[Theorem~7]{Five}. A set of $\R^2$ that is regarded as a subset of $\R^d$ is a limit of convex bodies of $\R^d$, and $\frac{2\varkappa_0}{\pi\gamma_d}$ is the value of the optimal planar body for the mean width of $\R^d$. So (a) and (b) say that no constant of the plane, and for $R$ no constant of a lower dimension, remains the best constant in dimension $d$. That $\alpha_d\to1$ is \cite[Theorem~6(c)]{High}. By (a) an extremal body for the circumradius is neither a polytope nor contained in a hyperplane. The upper bounds that we know are in \cite[Theorem~6(a)]{High}. As a stable substitute for the circumcentre the Steiner point was studied by Durocher and Kirkpatrick \cite{DK}. They show that a planar set lies in the disk with the radius $1.1153\ldots\,R$ around its Steiner point; the best constants of this kind for all dimensions are in \cite[Theorem~4]{High}.
 
 For the pairs $s$, $g$ and $s$, $b$ and the mean width thin cones are optimal in every dimension $d\ge3$ \cite[Theorem~6(a)]{Five}, \cite[Theorem~1]{High}. In the plane this is also true for the pair $s$, $g$, the diameter and the circumradius \cite[Theorem~6(b)]{Five}. In high dimensions the situation is different.
 
@@ -124,12 +124,12 @@ Let $d\ge2$.
 \end{itemize}
 \end{theorem}
 
-So $|g-o|\le h_d^*\diam K$ if $g-o$ is orthogonal to contact points with $o$ in their convex hull. For $d=2$ and $d=3$ we have $\Delta_d=h_d^*=\frac12c_d$, because $h_{2,3}\le\frac1{2\sqrt3}<\frac12c_3$. The explicit lower bounds for $\Delta_d$ in \cite[Theorem~4]{Five} follow from (b) and (c). We do not know whether $\Delta_d=h_d^*$ for $d\ge4$; see Section~\ref{s:open}.
+So $|g-o|\le h_d^*\diam K$ if $g-o$ is orthogonal to contact points with $o$ in their convex hull; this is also sharp (Remark~\ref{r:sym}). For $d=2$ and $d=3$ we have $\Delta_d=h_d^*=\frac12c_d$, because $h_{2,3}\le\frac1{2\sqrt3}<\frac12c_3$. The explicit lower bounds for $\Delta_d$ in \cite[Theorem~4]{Five} follow from (b) and (c). We do not know whether $\Delta_d=h_d^*$ for $d\ge4$; see Section~\ref{s:open}.
 
 \subsection{Ideas of the proofs}
 \emph{Theorem~\ref{t:mw}.} Let $o=0$ and $R=1$, and suppose that the inequality is false for $K$. Let $\mu=d|K|/|\partial K|$. By the divergence theorem on $\partial K$ the vector $\frac1{d-1}(d\,b-p-e_p)$ belongs to $K$ for every $p\in K$, where $e_p$ is a vector of length at most $\mu$. We choose $p=\bar p$ in the convex hull of the contact points of $K$ with the unit sphere such that $\bar p$ is a lowest point of this hull in the direction of $z=d\,b-e_{\bar p}$. In this way $K$ contains a point whose height in the direction of $z$ is nearly $1$. For the lower bound of the mean width we compare a Gaussian vector with its reflection in the axis $\R z$. Then only the second moments of the contact points enter, and the bound is a concave function of the matrix of these moments. So matrices of rank one are the worst case, and four real parameters remain. The final inequality is most difficult for $d=8$. If a contact point is almost opposite to $z$, the inequality is nearly an equality, and we use a stability form of Linhart's inequality \cite{Lin} from \cite{High} and an argument on the surface area near the tip of $K$.
 
-\emph{Theorem~\ref{t:R}.} The upper bound $\beta_d<\frac d{d+1}$ was proved in \cite{Two} with the vector field $\frac12(1-|x|^2)\,x$ on $\partial K$. Here $x$ is replaced by $x-Y(x)$ with a convex combination $Y(x)$ of the contact points that depends on $x$. If $x$ is close to $b$, one can move $Y(x)$ with $x$, and this gives an additional term. How often $x$ is close enough is the subject of a lemma on random vectors (Lemma~\ref{l:proj}), whose constant $\sqrt3$ is sharp.
+\emph{Theorem~\ref{t:R}.} The upper bound $\beta_d<\frac d{d+1}$ was proved in \cite{Two} with the vector field $\frac12(1-|x|^2)\,x$ on $\partial K$. Here $x$ is replaced by $x-Y(x)$ with a convex combination $Y(x)$ of the contact points that depends on $x$. If $x$ is close to $b$, one can move $Y(x)$ with $x$, and this gives an additional term. How often $x$ is close enough is the subject of a lemma on random vectors (Lemma~\ref{l:proj}), whose constant $\sqrt3$ is sharp (Remark~\ref{r:sqrt}).
 
 \emph{Theorem~\ref{t:so}.} The points $s$ and $o$ and the numbers $R$ and $\wb(K)/\gamma_d$ do not depend on the dimension of the space in which $K$ lies. If $K$ is an extremal set and a point $x$ of the unit sphere is added to $K$, then $o$ and $R$ do not change. We show that $|s|$ increases if $x\notin K$ is close to the direction of $s$. So an extremal set contains a part of the sphere, and it cannot lie in a hyperplane.
 
@@ -146,7 +146,7 @@ Let $d\ge8$, $n=d-1$, and let $K\subset\R^d$ be a convex body with $o=0$ and $R=
 \[
 M=\frac{\wb(K)}{2\gamma_d}=\sqrt{\frac\pi2}\;\E h_K(G),
 \]
-where $G$ is a standard Gaussian vector in $\R^d$. By Linhart's inequality $M>1$. As $\frac{d-2}{2d\gamma_d}\wb(K)=\frac{d-2}dM$, we have to show that $M>\varrho$, where
+where $G$ is a standard Gaussian vector in $\R^d$. By Linhart's inequality \cite{Lin} (see also \cite[Section~6.3]{High}) $M>1$. As $\frac{d-2}{2d\gamma_d}\wb(K)=\frac{d-2}dM$, we have to show that $M>\varrho$, where
 \[
 \varrho:=\frac d{d-2}\,|b| .
 \]
@@ -210,7 +210,7 @@ D&=\frac12\int_0^{\pi/2}\max\Bigl\{c\cos\varphi,\ \sqrt{\tfrac{m^2}\theta\sin^2\
 \end{align*}
 
 \begin{proposition}\label{p:M}
-If $t>0$, then $m\le t\sqrt{1-y^2}$ and $M\ge J_\kappa+\max(A,D)$ for every $\kappa\in[0,1]$. \textup{(}If $\theta=0$, the second term in $D$ is omitted.\textup{)} If $t=0$, then $M\ge\frac12+\frac12\sqrt{1+c^2}$.
+If $t>0$, then $m\le t\sqrt{1-y^2}$ and $M\ge J_\kappa+\max(A,D)$ for every $\kappa\in[0,1]$. \textup{(}If $t>0$, then $\theta>0$, because $\theta=0$ means that all $\tau_j$ are $0$.\textup{)} If $t=0$, then $M\ge\frac12+\frac12\sqrt{1+c^2}$.
 \end{proposition}
 \begin{proof}
 Let $\tau=\ip Gv$, and let $G^*=\tau v-G'$ be the image of $G$ under the reflection in the axis $\R v$. The vectors $G$, $-G$ and $G^*$ have the same law. So
@@ -275,7 +275,7 @@ By Proposition~\ref{p:M} (and $m\le t\sqrt{1-y^2}$) $M$ is bounded from below by
 \[
 c\in[0,1],\qquad t\in[0,0.9],\qquad y\in[0,1],\qquad h:=\frac m{t\sqrt{1-y^2}}\in[0,1],
 \]
-and of $n=d-1$. (For $t=0$ put $\theta=m=0$; then $J_0+A$ is the bound of the proposition. For $y=1$ let $h=0$.) We compare it with an upper bound for $\varrho$. By \eqref{e:rho} and Lemma~\ref{l:b2} $\varrho\le\varrho^+_d(c,t)$, where
+and of $n=d-1$. (For $t=0$ put $\theta=m=0$; then $J_0+A$ is the bound of the proposition. For $y=1$ let $h=0$. If $t>0$, then $y>0$, because $\theta>0$.) We compare it with an upper bound for $\varrho$. By \eqref{e:rho} and Lemma~\ref{l:b2} $\varrho\le\varrho^+_d(c,t)$, where
 \begin{gather}
 \varrho_d^+(c,t)=\min\Bigl\{\frac\zeta{1-\vartheta},\ \max_{0\le\mu\le0.4}\min\Bigl(\zeta+\frac\mu{d-2},\,N_d(\mu)\Bigr)\Bigr\},\qquad\zeta=c+\frac{c-t}{d-2},\label{e:rplus}\\
 N_d(\mu)^2=\Bigl(\frac d{d-2}\Bigr)^2\Bigl[1-\mu^2-\frac2{d+1}X_d(\mu)\Bigr],\qquad X_d(\mu)=1-\Bigl(1+\frac1d\Bigr)\mu+\frac{(nc-t)\,t}d .\notag
@@ -295,7 +295,7 @@ The last bracket is $\frac12+\frac3{2(d+1)^2}<0.5186$, and $1-\mu^2>0.5186\,(1.9
 Hence it is enough to prove the following statement for $d=8$.
 
 \begin{lemma}\label{l:comp1}
-Let $d=8$, $n=7$, $0\le t\le0.9$, $c_0(t)\le c\le1$, $0\le y\le1$, $0\le h\le1$, $\theta=ty$ and $m=ht\sqrt{1-y^2}$. Then
+Let $d=8$, $n=7$, $0\le t\le0.9$, $c_0(t)\le c\le1$, $0\le y\le1$ (and $y>0$ if $t>0$), $0\le h\le1$, $\theta=ty$ and $m=ht\sqrt{1-y^2}$. Then
 \[
 \max_{\kappa\in\{0,\frac15,\frac25,\frac35,\frac45,1\}}J_\kappa+\max(A,D)>\varrho_8^+(c,t),
 \]
@@ -319,7 +319,7 @@ The second statement follows from the first one, since $\mu\ge(d-2)(\varrho-\zet
 \begin{equation}\label{e:comp2}
 \max_\kappa J_\kappa+\max(A,D)>c+\frac{(c-t)_+}{d-2}+\frac{2(1-t)}{d-2}
 \end{equation}
-for $c_0(t)\le c\le1$ and all $y,h\in[0,1]$. The right side decreases in $d$; so again $d=8$ is the worst case, and the same program verifies it (with $\kappa\in\{0,\frac15,\dots,1\}$; $42\,782$ boxes).
+for $c_0(t)\le c\le1$ and all $y\in(0,1]$, $h\in[0,1]$. The right side decreases in $d$; so again $d=8$ is the worst case, and the same program verifies it (with $\kappa\in\{0,\frac15,\dots,1\}$; $42\,782$ boxes).
 
 
 \emph{Let $0.9875\le t\le1$.} If $t=1$, then $M>1\ge\zeta$ by \eqref{e:c}. Let $\eps>0$, let $p_0$ be a contact point with $\ip{p_0}v=-t$, and $e=-p_0$. For $0\le\chi\le\pi$ let $\mathsf J(\chi)$ be the function of \cite[Lemma~6.4]{High}. By that lemma, \cite[Lemma~6.5]{High} and their proofs
@@ -353,7 +353,7 @@ As before let $0.9\le t\le1$, $\eps=1-t$, let $p_0$ be a contact point with $\ip
 \[
 \varrho(a)=\Bigl(\frac{p(a)}{n\,\omega_n}\Bigr)^{1/(n-1)},\qquad\varrho_m=\max_{0\le a\le2}\varrho(a).
 \]
-As in \cite[Section~6.8]{High} the function $\varrho(a)$ is concave where $K_a\ne\emptyset$, and
+(The radii $\varrho(a)$ and $\varrho_m$ are not related to the number $\varrho$. We use some facts from \cite[Sections~6.4--6.10]{High}. Their proofs do not use the standing assumptions made there, $d\ge12$ and the special direction; they hold for every convex body, every direction and every $d\ge3$. If $K_a=\emptyset$, that is, $a<1-h_K(e)$, we put $v(a)=p(a)=\varrho(a)=0$.) As in \cite[Section~6.8]{High} the function $\varrho(a)$ is concave where $K_a\ne\emptyset$, and
 \begin{equation}\label{e:sec}
 n\,v(a)\le p(a)\,\varrho(a),\qquad\varrho(a)\le\tfrac12\wb(K_a),\qquad\mu\le\frac dn\,\varrho_m .
 \end{equation}
@@ -362,7 +362,7 @@ n\,v(a)\le p(a)\,\varrho(a),\qquad\varrho(a)\le\tfrac12\wb(K_a),\qquad\mu\le\fra
 \begin{equation}\label{e:thin}
 \varrho(a)\le\varrho_m\,\xi\Bigl(\frac a{\varrho_m}\Bigr),\qquad\xi(x)=\frac1k\Bigl(\frac{3d}{2n(d-2)}+\frac x2\Bigr),\qquad\text{and}\qquad\varrho_m\le\frac1k\Bigl(1+\frac{\eps+\mu}{d-2}\Bigr)\le0.67 .
 \end{equation}
-For the last estimate we used $a\le2$, $k\ge1.6$, $\eps\le0.1$ and $\mu\le\gamma_d\frac\zeta{1-\vartheta}\le0.32$. For $d=8$ we have $k=1.6000\ldots$ and $\xi(1.3)\le0.585$; as $k$ increases with $d$, $\xi(1.3)$ decreases.
+For the last estimate we used $a\le2$, $k\ge1.6$, $\eps\le0.1$ and $\mu\le\gamma_d\frac\zeta{1-\vartheta}\le0.32$. For $d=8$ we have $k=\frac85$ and $\xi(1.3)\le0.585$; as $k$ increases with $d$, $\xi(1.3)$ decreases.
 
 
 \emph{Step 2: the position of $b$.} For $0\le a\le2$ let $\Phi(a)=\bigl(|\partial\{x\in K:\ip xe\le1-a\}|\,/\,|\partial K|\bigr)^{1/n}$. This function is concave by the Brunn--Minkowski inequality for the surface area \cite[Section~7.4]{Sch}, and $\Phi(0)=1$. As in \cite[Lemma~6.10]{High}, with $f=\Phi(a_0)$ for some $a_0\in(0,2)$,
@@ -378,7 +378,7 @@ d\,\mathcal D\le(d-2)\,\eps+3\mu\le\frac{d+4}2\,\mu,\qquad\text{hence}\qquad\mat
 \[
 H\ge\ip qe=\frac{\ip ze+\ip{\bar p}{p_0}}n\ge\frac{(d-2)\zeta t+2t^2-1}n\ge0.82 ,
 \]
-because $(d-2)\zeta\ge d-2-\gamma_d$. The body $K$ lies between the hyperplanes $\ip xe=H$ and $\ip xe=-1$, and it contains the point $-e$ of the second one. A point of $K$ in the first one has a component of length at most $\sqrt{1-H^2}$ orthogonal to $e$. Hence \cite[Lemma~6.11]{High} gives
+because $(d-2)\zeta\ge d-2-\gamma_d$. The body $K$ lies between the hyperplanes $\ip xe=H$ and $\ip xe=-1$, and it contains the point $-e$ of the second one. A point of $K$ in the first one has a component of length at most $\sqrt{1-H^2}$ orthogonal to $e$. If $a_0\le1-H$, then $f=1$, and the next inequality is trivial. Otherwise it follows from \cite[Lemma~6.11]{High} (see the remark before \eqref{e:sec}):
 \[
 |\partial K|\,(1-f^n)\le\int_0^{a_0}\Bigl[A_0\,p(a)+\frac{2n\,v(a)}{2-a}\Bigr]\dd a,\qquad A_0^2\le1+\frac{1-H^2}{(1+H)^2}=1+\frac{1-H}{1+H}\le1.05^2 .
 \]
@@ -390,7 +390,7 @@ On the other hand $|\partial K|\ge\int p(a)\dd a\ge\frac{1+H}n\,p_m\ge\frac{1.82
 \begin{equation}\label{e:loss}
 1-f^n\le1.745\cdot\frac{2k}{1.82}\,\xi(1.3)^n\,\varrho_m\le0.072\,\varrho_m\le0.049 .
 \end{equation}
-For $d=8$ this is a calculation with $k=1.6000\ldots$. If $d$ grows by $1$, $\xi(1.3)$ decreases and $k$ grows by a factor of less than $1.1$; so $k\,\xi(1.3)^n$ decreases.
+For $d=8$ this is a calculation with $k=\frac85$. If $d$ grows by $1$, $\xi(1.3)$ decreases and $k$ grows by a factor of less than $1.1$; so $k\,\xi(1.3)^n$ decreases.
 
 \emph{Step 4: the contradiction.} By \eqref{e:loss} $1+f+\dots+f^{n-1}\ge n\,f^n\ge0.951\,n$. So \eqref{e:be} gives
 \[
@@ -408,7 +408,7 @@ Let $\varkappa=(\frac98)^{1/3}$. We show that $c_n=1-\frac1n-(\varkappa+o(1))\,n
 It follows that $c_{d-1}=1-\frac1d-(\varkappa+o(1))\,d^{-4/3}$. As $\beta_d>c_{d-1}$ by \cite[Theorem~2]{Two}, only an upper bound for $\beta_d$ is left to prove.
 
 \subsection{First estimates}\label{ss:first}
-By \cite[Theorem~2]{Two} there is a convex body $K\subset\R^d$ with $o=0$, $R=1$ and $|b|=\beta_d$. We write $\beta=\beta_d$. We fix contact points $p_1,\dots,p_N$ and $\lambda_j>0$ with $\sum_j\lambda_j=1$, $\sum_j\lambda_jp_j=0$. Let $u(x)=\frac12(1-|x|^2)\ge0$, and let $\E$ be the mean over $\partial K$ with respect to the surface measure, $b=\E x$, and $\varsigma^2=\E|x-b|^2$. Then
+Let $K\subset\R^d$ be a convex body with $o=0$, $R=1$ and $|b|\ge\beta_d-d^{-2}$. We write $\beta=|b|$; then $\beta>c_{d-1}-d^{-2}$ by \cite[Theorem~2]{Two}. We fix contact points $p_1,\dots,p_N$ and $\lambda_j>0$ with $\sum_j\lambda_j=1$, $\sum_j\lambda_jp_j=0$. Let $u(x)=\frac12(1-|x|^2)\ge0$, and let $\E$ be the mean over $\partial K$ with respect to the surface measure, $b=\E x$, and $\varsigma^2=\E|x-b|^2$. Then
 \begin{equation}\label{e:bb}
 1-\beta^2=2\,\E u+\varsigma^2 .
 \end{equation}
@@ -487,6 +487,9 @@ m(c+h)+m(c-h)-2m(c)\le-h^2\operatorname{Prob}(z-x_0(c)\notin D_{c+h}).
 \]
 a contradiction.
 \end{proof}
+\begin{remark}\label{r:sqrt}
+The constant $\sqrt3$ in Lemma~\ref{l:proj} is sharp. Let $e$ and $-e$ be the contact points, and let $z=te$, where $t$ is uniformly distributed in $[-\sqrt3\,\sigma,\sqrt3\,\sigma]$. Then $\E|z|^2=\sigma^2$. For $0<c<\sqrt3\,\sigma$ the condition $\E\,\pi_c(z-x_0)=0$ holds only for $x_0=0$, and $\operatorname{Prob}(z\in D_c)=\frac c{\sqrt3\,\sigma}$.
+\end{remark}
 
 
 \subsection{End of the proof}
@@ -521,7 +524,7 @@ because $\frac1c\,\E u$, $\varsigma$ and $d^{-1/3}$ tend to $0$ and $c\ge\eps a$
 \[
 1-\beta^2\ge\frac2d+\varsigma^2+\frac{2\theta}{\sqrt3\,\sigma d^2}-\bigl(C\kappa\eps^{-2}+o(1)\bigr)\,d^{-4/3},
 \]
-because $\varsigma/d\le C\,d^{-5/3}$. If $\varsigma\ge\frac1{10}d^{-2/3}$, then $\sigma=\varsigma=\tau d^{-2/3}$ for some $\tau>0$, and the sum of the second and the third term is $\bigl(\tau^2+\frac{2\theta}{\sqrt3\,\tau}\bigr)d^{-4/3}\ge3^{2/3}\theta^{2/3}d^{-4/3}$; the minimum is attained for $\tau^3=\theta/\sqrt3$. If $\varsigma<\frac1{10}d^{-2/3}$, the third term alone is $\frac{20\,\theta}{\sqrt3}d^{-4/3}$, which is larger than $3^{2/3}\theta^{2/3}d^{-4/3}$ if $\theta\ge\frac1{10}$. Now let $\kappa\to0$ and then $\eps\to0$. This gives $1-\beta^2\ge\frac2d+(3^{2/3}-o(1))\,d^{-4/3}$. As $1-\beta\ge\frac12(1-\beta^2)$ and $\frac12\cdot3^{2/3}=(\frac98)^{1/3}=\varkappa$, we have $\beta_d\le1-\frac1d-(\varkappa-o(1))\,d^{-4/3}$. This proves Theorem~\ref{t:R}.\qed
+because $\varsigma/d\le C\,d^{-5/3}$. If $\varsigma\ge\frac1{10}d^{-2/3}$, then $\sigma=\varsigma=\tau d^{-2/3}$ for some $\tau>0$, and the sum of the second and the third term is $\bigl(\tau^2+\frac{2\theta}{\sqrt3\,\tau}\bigr)d^{-4/3}\ge3^{2/3}\theta^{2/3}d^{-4/3}$; the minimum is attained for $\tau^3=\theta/\sqrt3$. If $\varsigma<\frac1{10}d^{-2/3}$, the third term alone is $\frac{20\,\theta}{\sqrt3}d^{-4/3}$, which is larger than $3^{2/3}\theta^{2/3}d^{-4/3}$ if $\theta\ge\frac1{10}$. Now let $\kappa\to0$ and then $\eps\to0$. This gives $1-\beta^2\ge\frac2d+(3^{2/3}-o(1))\,d^{-4/3}$. As $1-\beta\ge\frac12(1-\beta^2)$ and $\frac12\cdot3^{2/3}=(\frac98)^{1/3}=\varkappa$, we have $\beta\le1-\frac1d-(\varkappa-o(1))\,d^{-4/3}$, and $\beta_d\le\beta+d^{-2}$. This proves Theorem~\ref{t:R}.\qed
 
 
 \section{The Steiner point and the circumcentre}\label{s:so}
@@ -552,7 +555,7 @@ On the other hand $u(\psi)=d\,(\cos\psi\cos\varphi+\sin\psi\ip ve)-c$ and $|\ip 
 \begin{equation}\label{e:uint}
 \int_0^{\pi/2}u(\psi)\sin^{d-1}\psi\dd\psi=\cos\varphi+d\,I_d\ip ve-cI_{d-1}>0
 \end{equation}
-by \eqref{e:cap}. Moreover $\cos\varphi>cI_{d-1}$ and $d\,I_{d-1}\ge d\int_0^{\pi/2}\sin^{d-1}\psi\cos\psi\dd\psi=1$, so $u(0)=d\cos\varphi-c>0$. The function $u$ is concave on $[0,\frac\pi2]$ if $\ip ve\ge0$, and decreasing if $\ip ve<0$. So there is $\psi_0\in(0,\frac\pi2]$ such that $u\ge0$ on $[0,\psi_0]$ and $u\le0$ on $[\psi_0,\frac\pi2]$. Hence
+by \eqref{e:cap}. Moreover $\cos\varphi>cI_{d-1}$ and $d\,I_{d-1}\ge d\int_0^{\pi/2}\sin^{d-1}\psi\cos\psi\dd\psi=1$, so $u(0)=d\cos\varphi-c>0$. The function $u$ is concave on $[0,\frac\pi2]$ if $\ip ve\ge0$, and decreasing if $\ip ve<0$. So there is $\psi_0\in(0,\frac\pi2]$ such that $u\ge0$ on $[0,\psi_0]$ and $u\le0$ on $(\psi_0,\frac\pi2]$. Hence
 \[
 \int_0^\pi f^+u\sin^{d-2}\psi\dd\psi=\int_0^{\pi/2}\rho\,u\sin^{d-1}\psi\dd\psi\ge\rho(\psi_0)\int_0^{\pi/2}u\sin^{d-1}\psi\dd\psi\ge0 .
 \]
@@ -560,16 +563,16 @@ If $\rho(\psi_0)>0$, the last number is positive by \eqref{e:uint}. If $\rho(\ps
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:so}]
-(a) Let $\alpha_d=\max\{|s(K)|:K\in\cK_d\}$. By the remark after \eqref{e:gauss} $\alpha_d\le\alpha_{d+1}$, and $\alpha_d\ge\alpha_2=\frac1\pi>0$. Let $K\in\cK_d$ be a set with $|s(K)|=\alpha_d$, and let $e$ be the direction of $s(K)$. Lemma~\ref{l:cap} with $q=0$ says that $K$ contains all points of $S^{d-1}$ whose angle $\varphi$ with $e$ satisfies $\tan\varphi<\frac1{dI_d}$. In particular $K$ does not lie in a hyperplane, so it is a convex body. If $\alpha_{d+1}=\alpha_d$, then $K$, as a subset of $\R^{d+1}$, would be a set in $\cK_{d+1}$ with $|s(K)|=\alpha_{d+1}$ that lies in a hyperplane, a contradiction. The limit $\alpha_d\to1$ is \cite[Theorem~6(c)]{High}.
+(a) Let $\alpha_d=\max\{|s(K)|:K\in\cK_d\}$. By the remark after \eqref{e:gauss} $\alpha_d\le\alpha_{d+1}$, and $\alpha_d\ge\alpha_2=\frac1\pi>0$. Let $K\in\cK_d$ be a set with $|s(K)|=\alpha_d$, and let $e$ be the direction of $s(K)$. Lemma~\ref{l:cap} with $q=0$ says that $K$ contains all points of $S^{d-1}$ whose angle $\varphi$ with $e$ satisfies $\varphi<\frac\pi2$ and $\tan\varphi<\frac1{dI_d}$. In particular $K$ does not lie in a hyperplane, so it is a convex body. If $\alpha_{d+1}=\alpha_d$, then $K$, as a subset of $\R^{d+1}$, would be a set in $\cK_{d+1}$ with $|s(K)|=\alpha_{d+1}$ that lies in a hyperplane, a contradiction. The limit $\alpha_d\to1$ is \cite[Theorem~6(c)]{High}.
 
 (b) Let $Q_d$ be the maximum of $|s|/M$ on $\cK_d$. As before $Q_d\ge Q_2>0$. Since $M\ge1$ on $\cK_2$ by Linhart's inequality, $Q_2\le\alpha_2=\frac1\pi<\frac2\pi$. Suppose that $Q_d=Q_2=:q$ for some $d\ge3$. Let $K\in\cK_2$ be a set with $|s(K)|=qM(K)$, regarded as a subset of $\R^d$. Then $|s(K')|-qM(K')\le0$ for all $K'\in\cK_d$, with equality for $K'=K$. By Lemma~\ref{l:cap} $K$ contains a neighbourhood of $s(K)/|s(K)|$ in $S^{d-1}$. This is impossible, because $K$ is planar and $d\ge3$. So $Q_d>Q_2$. By \cite[Theorem~7]{Five} the sharp constant for $|s-o|/\wb(K)$ in the plane is $\varkappa_0=0.19451\ldots$; so $Q_2=2\gamma_2\varkappa_0=\frac{4\varkappa_0}\pi$. This is the first inequality in (b). The second one follows from (a) and $\diam K\le2R$.
 \end{proof}
 
 
 \section{Thin cones are not optimal in high dimensions}\label{s:cones}
-In this section we prove Theorem~\ref{t:cones}. Let $L\subset\R^2$ be a convex polygon that is contained in the half-plane $y\ge0$ and has the edge $E=[-a,a]\times\{0\}$, $a>0$. Let $H$ be the maximum of $y$ on $L$, and let $f$ be the largest function on $L$ such that
+In this section we prove Theorem~\ref{t:cones}. Let $L\subset\R^2$ be a convex polygon that is contained in the half-plane $y\ge0$ and has the edge $E=[-a,a]\times\{0\}$, $a>0$. Let $H$ be the maximum of $y$ on $L$, and for $x\in L$ let
 \[
-f(x)\ge1-t\quad\text{for }x\in(1-t)E+tL,\ 0\le t\le1 .
+f(x)=\max\bigl\{1-t:\ 0\le t\le1,\ x\in(1-t)E+tL\bigr\} .
 \]
 The set of the points $(x,\tau)$ with $x\in L$, $0\le\tau\le f(x)$ is the convex hull of $E\times\{1\}$ and $L\times\{0\}$. So $f$ is concave, $f=1$ on $E$, and, as this convex hull is a polytope, $f$ is a Lipschitz function. For $k\ge2$ and $\eps>0$ let
 \[
@@ -647,6 +650,10 @@ As $T$ is concave, and positive in the interior of $P$, this is a convex body. B
 \]
 The vector $(0,e)$ is orthogonal to the contact points $(p_j,0)$. We let $\eps\to0$ and take the supremum over $T$ and $m$. This proves (b), because $|g-o|\ge\ip{g-o}{(0,e)}$.\qed
 
+\begin{remark}\label{r:sym}
+The supremum in \eqref{e:h} is attained by a function $T$ that is invariant under all permutations of the coordinates. Indeed, the quotient of the integrals is at most $\max T$; so by Blaschke's theorem a subsequence of the convex sets $\{(w,\tau):0\le\tau\le T(w)\}$ of a maximizing sequence converges to a set of this kind with $T\in\mathcal T_m$, and there are maximizers. Take one for which the second moment of this set about the axis over the centre of $W_m$ is as small as possible. On every line in the direction $e_i-e_j$ the function $q_m$ is concave and symmetric about $\{w_i=w_j\}$. So Steiner symmetrization in this direction leads to a function in $\mathcal T_m$ with the same integrals of powers and with a smaller second moment, unless $T$ is symmetric about $\{w_i=w_j\}$. For a symmetric $T$ the centroid of $K_\eps$ is a multiple of $(0,e)$. Hence $h_d^*$ is also the best constant in $|g-o|\le h_d^*\diam K$ for the bodies for which $g-o$ is orthogonal to contact points with $o$ in their convex hull.
+\end{remark}
+
 
 \subsection{Proof of (c)}\label{ss:goc}
 \emph{The bounds.} Let $k=d-m$, and let $\E$ be the mean over $W_m$. The function $T_0=q_m^{1/2}$ is concave, because $q_m(w)=\frac12(1-|w|^2)$ is concave and nonnegative on $W_m$. As $\E w_iw_j=\frac1{(m+1)(m+2)}$ for $i\ne j$, we have $\E T_0^2=\frac m{2(m+2)}$. By the Cauchy--Schwarz inequality the quotients $\E T_0^{j+1}/\E T_0^j$ do not decrease in $j\ge0$. So $\E T_0^{k+1}/\E T_0^k\ge\E T_0^2/\E T_0>(\E T_0^2)^{1/2}$, and this is the lower bound. The upper bound follows from $T\le(\max q_m)^{1/2}=\bigl(\frac m{2(m+1)}\bigr)^{1/2}$ for $T\in\mathcal T_m$.
@@ -655,33 +662,31 @@ The vector $(0,e)$ is orthogonal to the contact points $(p_j,0)$. We let $\eps\t
 \[
 2h_{1,d}=\frac{d-1}d\;\sup_F\frac{\int F^d}{\int F^{d-1}} .
 \]
-Let $\gamma=c_d$ and $\eta=\frac{d+1}d\gamma$; then $0<\gamma<\eta<1$. For such a function $F$ let $Q_F=\{(x,y):|x|\le1,\ 0\le y\le F(x)\}$ and
+Let $\gamma=c_d$ and $\eta=\frac{d+1}d\gamma$; then $0<\gamma<\eta<1$. For such a function $F$ let
 \[
-\mathcal J(F)=\int_{-1}^1\Bigl(\frac{F^d}d-\frac{\gamma F^{d-1}}{d-1}\Bigr)\dd x=\int_{Q_F}(y-\gamma)\,y^{d-2}\dd x\dd y .
+\mathcal J(F)=\int_{-1}^1\Bigl(\frac{F^d}d-\frac{\gamma F^{d-1}}{d-1}\Bigr)\dd x=\int_{-1}^1\int_0^{F(x)}(y-\gamma)\,y^{d-2}\dd y\dd x .
 \]
-We show that $\mathcal J(F)\le0$ for all $F$, with equality for one function $F_0$. This means that $2h_{1,d}=\gamma=c_d$.
+We show that $\mathcal J(F)\le0$ for all $F$, with equality for some $F$. This means that $2h_{1,d}=\gamma=c_d$.
 
-Steiner symmetrization of $Q_F$ about the line $x=0$ does not change $\mathcal J(F)$, and $Q_F$ remains a convex subset of the unit disc that contains $[-1,1]\times\{0\}$. So let $F$ be even. In the half $x\ge0$ we use polar coordinates with the centre $(1,0)$, that is, $(x,y)=(1-r\cos\theta,\,r\sin\theta)$ with $0<\theta<\frac\pi2$. Let $r(\theta)$ be the length of the ray with the angle $\theta$ in $Q_F\cap\{x\ge0\}$, and $r_+(\theta)$ its length in the quarter disc $\{x,y\ge0,\ x^2+y^2\le1\}$. Then
-\[
-\mathcal J(F)=2\int_0^{\pi/2}(\sin\theta)^{d-2}\,\Phi_\theta(r(\theta))\dd\theta,\qquad\Phi_\theta(r)=r^d\Bigl(\frac{r\sin\theta}{d+1}-\frac\gamma d\Bigr).
-\]
-We have $\Phi_\theta(r)>0$ if and only if $r\sin\theta>\eta$, and $\Phi_\theta$ increases for $r\sin\theta\ge\gamma$. As $r(\theta)\le r_+(\theta)$, it follows that
-\begin{equation}\label{e:Phi}
-\Phi_\theta(r(\theta))\le\max\{0,\Phi_\theta(r_+(\theta))\}.
-\end{equation}
-If $F(0)\le\eta$, then $r(\theta)\sin\theta\le\eta$ for all $\theta$, and $\mathcal J(F)\le0$. Let $F(0)>\eta$. The set $Q_F$ contains the triangle with the vertices $(0,0)$, $(1,0)$, $(0,F(0))$; so $r(\theta)=r_+(\theta)$ if $\tan\theta\le\eta$. The height $r_+(\theta)\sin\theta$ at which the ray leaves the quarter disc is $\tan\theta$ for $\theta\le\frac\pi4$ and $\sin2\theta$ for $\theta\ge\frac\pi4$. So it is at least $\eta$ exactly for $\theta_0\le\theta\le\theta_1$, where $\tan\theta_0=\eta$, $\sin2\theta_1=\eta$ and $\theta_1>\frac\pi4$. We use \eqref{e:Phi} for $\theta\ge\theta_0$ and get
-\[
-\mathcal J(F)\le2\int_0^{\theta_1}(\sin\theta)^{d-2}\,\Phi_\theta(r_+(\theta))\dd\theta .
-\]
-The right side is $\mathcal J(F_0)$ for the function $F_0$ for which $Q_{F_0}$ is the convex hull of $[-1,1]\times\{0\}$ and $\{x^2+y^2\le1,\ y\ge\eta\}$, because the segment from $(1,0)$ to the point of the unit circle at the height $\eta$ has the angle $\theta_1$. We compute $\mathcal J(F_0)$ with an integration over $x$ first. The width of $Q_{F_0}$ at the height $y$ is $2(1-y^2)^{1/2}$ for $y\ge\eta$, and it is an affine function of $y$ with the value $2$ at $y=0$ for $y\le\eta$. As $\gamma=\frac{d\,\eta}{d+1}$,
+Let $a=\max F$, and for $0\le y\le a$ let $\ell(y)$ be the length of the interval $\{x:F(x)\ge y\}$. Then $\ell$ is concave, $\ell(0)=2$, $\ell(y)\le2\sqrt{1-y^2}$, and $\mathcal J(F)=\int_0^a(y-\gamma)\,y^{d-2}\,\ell(y)\dd y$. As $\gamma=\frac{d\,\eta}{d+1}$,
 \[
 \int_0^\eta(y-\gamma)\,y^{d-1}\dd y=0,\qquad\int_0^\eta(y-\gamma)\,y^{d-2}\dd y=-\frac{\eta^d}{(d-1)d(d+1)} .
 \]
-So
+
+Let $a>\eta$. The function $(\ell(y)-2)/y$ does not increase, and $y-\gamma$ changes its sign from $-$ to $+$ at $\gamma\in(0,\eta)$. So
 \[
-\tfrac12\,\mathcal J(F_0)=\int_\eta^1(y-\gamma)\,y^{d-2}\sqrt{1-y^2}\dd y-\frac{\eta^d}{(d-1)d(d+1)}=0
+\int_0^\eta(y-\gamma)\,y^{d-2}\,(\ell(y)-2)\dd y\le\frac{\ell(\gamma)-2}\gamma\int_0^\eta(y-\gamma)\,y^{d-1}\dd y=0 .
 \]
-by \eqref{e:cn} for $n=d$.\qed
+For $y\ge\eta$ we use $\ell(y)\le2\sqrt{1-y^2}$. Hence
+\[
+\tfrac12\,\mathcal J(F)\le\int_\eta^1(y-\gamma)\,y^{d-2}\sqrt{1-y^2}\dd y-\frac{\eta^d}{(d-1)d(d+1)}=0
+\]
+by \eqref{e:cn} for $n=d$. There is equality if $\ell$ is affine on $[0,\eta]$ and $\ell(y)=2\sqrt{1-y^2}$ for $y\ge\eta$, that is, if $\{(x,y):0\le y\le F(x)\}$ is the convex hull of $[-1,1]\times\{0\}$ and $\{x^2+y^2\le1,\ y\ge\eta\}$.
+
+Let $a\le\eta$. If $a\le\gamma$, then $\mathcal J(F)\le0$ is clear. If $a>\gamma$, we use that $\ell(y)/y$ does not increase, and get
+\[
+\mathcal J(F)\le\frac{\ell(\gamma)}\gamma\int_0^a(y-\gamma)\,y^{d-1}\dd y=\frac{\ell(\gamma)}\gamma\;a^d\Bigl(\frac a{d+1}-\frac\gamma d\Bigr)\le0 .\qed
+\]
 
 
 \section{Open questions}\label{s:open}
@@ -689,7 +694,7 @@ by \eqref{e:cn} for $n=d$.\qed
 \item Is the inequality of Theorem~\ref{t:mw} true for $4\le d\le7$? For $d=7$ the bounds of Section~\ref{s:mw} are too weak by about $0.02$. What is the sharp constant for $d=3$?
 \item What is $\beta_d$ for a fixed $d\ge3$? What is $\alpha_d$ for a fixed $d\ge3$? For $d=3$ a numerical search gives bodies with $|s-o|/R\ge0.406$; this is not a proof. The upper bound is $\frac{3+\sqrt5}8=0.6545\ldots$ \cite[Theorem~6(a)]{High}.
 \item Are thin cones optimal for $s$, $g$ and the diameter if $3\le d\le6$? Are they optimal for $s$, $b$ and the diameter if $3\le d\le7$? The same questions can be asked for the circumradius. What are the sharp constants in high dimensions?
-\item Is $\Delta_d=h_d^*$ for $d\ge4$? By Theorem~\ref{t:go} one has to show that bodies for which $g-o$ is not orthogonal to the contact points are not better. In numerical experiments with regular contact simplices the distance decreased when $g-o$ was tilted by a small angle. Numerically the maximum $h_d^*$ in \eqref{e:h} is attained for $m=1$ if $d\le4$, for $m=2$ if $d=5$, $6$, for $m=3$ if $d=7$, $8$, and for $m=4$ if $d=10$, $11$.
+\item Is $\Delta_d=h_d^*$ for $d\ge4$? By Theorem~\ref{t:go} one has to show that bodies for which $g-o$ is not orthogonal to the contact points are not better. In numerical experiments with regular contact simplices the distance decreased when $g-o$ was tilted by a small angle. Numerically the maximum $h_d^*$ in \eqref{e:h} is attained for $m=1$ if $d\le4$, for $m=2$ if $d=5$, $6$, for $m=3$ if $d=7$, $8$, and for $m=4$ if $d=10$, $11$; for $d=9$ the values for $m=3$ and $m=4$ are nearly equal.
 \end{itemize}
 
 

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+quadrature check 1.0  largest |s| found: 0.40571  parameters [0.906 0.248 0.064 0.017]
+same body, 200000 directions: 0.40572
+coarse 0.4057176932566663  fine 0.4061289813206752
+improved 0.40602859466022734 [0.906 0.248 0.064 0.017 0.   ]  fine: 0.40615974378310743
