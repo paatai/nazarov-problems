@@ -1,14 +1,44 @@
 Curated by Paata Ivanisvili
 
-Status: DRAFT, paper audit pending
+Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-(Version 2; only the new parts have to be audited. Version 1 was final: both paper audits ACCEPT WITH FIXES, all fixes applied.)
+(This holds for version 1 and for the new parts of version 2. The record of version 1 is at the end of this file.)
 
 # STATUS: Sharp bounds for the distances between five centres of a convex body (problem N121)
 
-Version 2, 29 December 2026, 15:33 PT. 32 pages, 21 references.
-`main.tex` md5 4f5184e4a55226280d63d6ad270c8d49; `main.pdf` md5 b088dbe3ae2467eb4911b0b6b95ae7de (changes with every build).
-Compiled three times without errors, warnings, undefined references, overfull or underfull boxes.
+Version 2, final text of 29 December 2026, 17:43 PT. 32 pages, 21 references.
+`main.tex` md5 bb94205b02d96a92c62a80a9003d0d22; `main.pdf` md5 be9597dccb81951ed57816cb75b861d7 (changes with every build).
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no warnings, no undefined references, no overfull or underfull boxes.
+
+## Paper audits of version 2
+
+| report | md5 | verdict |
+|---|---|---|
+| `audit1_v2.md` (programs: `code_audit1_v2/`) | 64711a4648e70f3258f6f483529f6685 | ACCEPT WITH FIXES; fatal 0, major 0, minor 1, cosmetic 6 |
+| `audit2_v2.md` (programs and patch: `code_audit2_v2/`) | 7f345090f8ea9709fcd19c6cdcc44c04 | ACCEPT WITH FIXES; fatal 0, major 0, minor 1, cosmetic 4 |
+
+Audited text: draft of version 2, 29 December 2026, 15:33 PT, `main.tex` md5 4f5184e4a55226280d63d6ad270c8d49, 32 pages; scope: everything that differs from version 1 (both auditors compared the two texts). Both auditors derived all new proofs again and found no error in a statement or a proof. Both ran the two programs of Section 9.5 again and read them against the text. Audit 2 has also proved all computer-assisted inequalities of Section 9.5 again with an own program in integer arithmetic (`code_audit2_v2/n121_sec95_integer.py`). No number of a theorem, lemma, section or formula changed.
+
+## Fixes of both audits and where they were made
+
+| place | audit 1 | audit 2 | text in the paper |
+|---|---|---|---|
+| Abstract: the constant for s, g and the mean width is best possible | 2 | - | audit 1 |
+| Abstract: also the bound by R for s, g rests on the computation | - | 1(a) | audit 2 |
+| 1.6, after Theorem 6: (a) without, (b) with a computation | - | 1(b) | audit 2 |
+| 1.6: the bound 1/12 of the perimeter for g, b is in [NRY] | 1 | - | audit 1 |
+| 1.7, first paragraph: [NRY] treat for d = 2 also the perimeter | 1 | - | audit 1 |
+| 1.8: "For Theorem 6(a)", "For Theorem 6(b)", "For Theorem 7" | - | 3 | audit 2 |
+| 9.2: the case s = 0 | 3 | 4 | same text in both |
+| Remark 9.2(b): for d = 2 the lower number is 0 | - | 5 | audit 2 |
+| 9.3, Step 3: why A is an arc; sign of the second derivative and the exceptional values | 5 | - | audit 1 |
+| 9.3, Step 3: the whole arc from phi_3 to the bisector lies in N | - | 2 | audit 2 |
+| 9.5: rounding of the library functions in the second program | 4 | - | audit 1 |
+| Remark 9.4: conclusion written out | 6 | - | audit 1 |
+
+**Not applied.** Audit 1, issue 7 (a sentence on Conjecture 4.23 in Durocher's thesis, Section 10): marked as optional and in one report only. Audit 2, remark on the similar letters l and ell in Section 9.4: the report requires no change.
+
+**Checks at the merge.** The source was compared with the audited source word by word: only the places of the table are changed. The pages 1-5 and 25-32 of the new PDF were read. All programs of audit 2 were run again: same results, only the running times differ. The programs in `code/` were not changed. The texts taken from audit 1 (see the table) were written by the merger, who is the author of audit 1, and had no second reader. They are wording, one credit (checked in the text of [NRY]) and two reasons in Step 3 of Section 9.3. The texts taken from audit 2 were checked by the merger.
 
 ## New in version 2 (all changes: `REVISIONS.md`)
 
@@ -27,9 +57,7 @@ Compiled three times without errors, warnings, undefined references, overfull or
 | Section 9.5 | notes_F, Result 1c, with fix A3-1; programs of the constructor and of the auditor |
 | Remark 9.4 | constructor's remark; the proof follows the auditor's check |
 
-**Not in the audited texts (please check):** Remark 9.2(a), (b) (both are immediate from Lemma 9.1); in Section 9.3 the estimates ϰ < 0.2072, a < π/2, c > 0 without numerical values of α₀; in Section 9.4 the bound g₂ ≥ T/2 for D ≥ 3; the proof of N(f) ≥ 0 with the equality case; the formula 1+ζ−ζ²−ζ³+ζ⁴ in Section 10 (the auditor had checked its maximum).
-
-**What a paper auditor should attack first.** 1. Lemma 9.1: the function φ and the use of Chebyshev's inequality. 2. Section 9.3, Step 3: the arc 𝒜, the second derivative when a bisector leaves N, the second move. 3. Section 9.3, equality. 4. Lemma 9.3: convexity in ξ, the set X, the function G. 5. Section 9.5: the reduction from (9.11) to (9.12), the corner, the ranges of the two programs against the text. 6. Remark 9.4: the count of the means, the exponent o(n).
+**Points that were not in the audited texts of the target**: Remark 9.2(a), (b); in Section 9.3 the estimates ϰ < 0.2072, a < π/2, c > 0 without numerical values of α₀; in Section 9.4 the bound g₂ ≥ T/2 for D ≥ 3; the proof of N(f) ≥ 0 with the equality case; the formula 1+ζ−ζ²−ζ³+ζ⁴ in Section 10. Both paper audits checked them: correct.
 
 | command (folder `code`) | output | time |
 |---|---|---|

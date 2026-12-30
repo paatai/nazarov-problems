@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+|s-g|/diam  constant 0.166666667   largest random 0.166243047   largest after search 0.166666488   no violation
+|s-g|/R     constant 0.333333333   largest random 0.332486095   largest after search 0.333333085   no violation
+|s-g|/wbar  constant 0.261799388   largest random 0.261133752   largest after search 0.261798952   no violation
+|s-o|/wbar  constant 0.194512095   largest random 0.180627479   largest after search 0.193349177   no violation
+|s-b|/wbar  constant 0.392699082   largest random 0.054539923   largest after search 0.057177703   no violation

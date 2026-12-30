@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+polygons: 20000 ; largest (s2-g2)/D with D<3: 0.16605709252768258
+identity errors (9.5), g_2, (9.8): 2.220446049250313e-16 1.2295719997723609e-14 3.099742684753437e-13
+must be <= 0: |K|-S(D): -0.1890754822275269 ; (9.7) left-right: -2.3236157853146724e-06 ; Lemma 9.3(b) F_R-A(M_R): 2.220446049250313e-16 ; Lemma 9.3(c), with the maximum over a grid of t >= T: 3.642919299551295e-17

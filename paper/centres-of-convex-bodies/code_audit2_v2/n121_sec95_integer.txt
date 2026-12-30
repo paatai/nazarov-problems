@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+pi in [3.1415926535897931, 3.1415926535897931];  arctan(1), arctan(20) = 0.785398163397447 1.520837931072953
+lambda(1.2) >= 1.006009274962: proved > 1
+lambda(3) in [0.355768571204, 0.355768571204]
+(Phi0) 2 Phi(0) < (pi/3)(D-1), 1.2 <= D <= 3: proved, 4 boxes, depth 0, 0.0 s
+(H) hand bound for V >= 20, 1.2 <= D <= 3: proved, 4 boxes, depth 0, 0.0 s
+(Lam) Lemma 9.3(a), 1/2 <= t <= 0.9, 3/64 <= V <= 0.9: proved, 39 boxes, depth 6, 0.0 s
+(9.12) V <= 10, 0 <= m <= 85/128, without the corner: proved, 1344 boxes, depth 36, 0.1 s
+(9.11) V <= 20, 1.2 <= D <= 3, 0 <= m <= sqrt(D^2-1): proved, 2702 boxes, depth 18, 0.2 s
+ALL PROVED

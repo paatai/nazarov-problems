@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+# Rerun by paper auditor 1, 29 December 2026; the lines agree with the stored output.
+(a1) proved, 24669 boxes
+(a2) proved, 7 boxes
+(b) proved, 10994 boxes
+(c) proved, 313 boxes

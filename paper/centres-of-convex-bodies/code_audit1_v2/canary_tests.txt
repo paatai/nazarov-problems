@@ -1,0 +1,10 @@
+# Curated by Paata Ivanisvili
+# Paper audit 1 (N121, version 2): the two programs of Section 9.5 with changed right sides (one line changed each time).
+# Python program, right side of (a1) lowered by 0.1005 (false)            -> FAILED (assertion), as it should
+# Python program, right side of (a1) lowered by 0.095 (true)              -> limit of 4*10^5 boxes reached (first order test only; no conclusion)
+# Python program, right side of (b) lowered by 1.4e-4 (false at m = 1/64) -> FAILED, as it should
+# Python program, (c) with "> 0.012" (false at t = 1/2, V = 3/64)         -> FAILED, as it should
+# Python program, (c) with "> 0.0115" (true)                              -> proved, 1137 boxes
+# C++ program, (A) with right side lowered by 0.0995 (true)               -> proved, 17261 boxes
+# C++ program, (A) with right side lowered by 0.1005 (false)              -> FAILED near D = 1.2037, m = 0.670, t = 0.5, V/(1+V) = 0.398
+# C++ program, (B) with right side lowered by 1.4e-4 (false)              -> FAILED near D = 1.00012, m = 0.01565, t = 0.0195, V/(1+V) = 0.0016

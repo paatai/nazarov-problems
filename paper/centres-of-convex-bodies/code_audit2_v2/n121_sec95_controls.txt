@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+911 boxes accepted: 5859 points: 14505 violations: 0
+912 boxes accepted: 5704 points: 22816 violations: 0
+Lam boxes accepted: 5680 points: 22720 violations: 0
+largest value of (left-right) of (9.11) in random points: (-0.10098051346464677, (1.2004707220837827, 0.6625524256358526, 0.6269486043267517, 0.510799338428266))
+(9.11) with the right side reduced by 0.09: control: proved, 5083 boxes, depth 27, 0.4 s
+(9.11) with the right side reduced by 0.11: control FAILED at [1.2499999940395354, 1.25, 0.75, 0.7500001788139343, 0.782470703125, 0.7824718952178955, 0.5351686477661133, 0.5351696014404297]
+(9.12) in the box m in [1/64,85/128] with 0.9*pi/3: control: proved, 1305 boxes, depth 36, 0.1 s
+(9.12) with the sign of the right side changed: control FAILED at [0.664062498792191, 0.6640625, 1.411819802597165, 1.4118198049254715, 0.8125002384185791, 0.8125002393499017]
