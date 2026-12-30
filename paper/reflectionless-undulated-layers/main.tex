@@ -1,0 +1,433 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reflectionless measures on undulated layers and crossing hyperplanes},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+
+\begin{document}
+
+\title[Undulated layers and crossing hyperplanes]{Reflectionless measures on undulated layers\\ and crossing hyperplanes}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 31B10, 35B32, 45G10}
+\keywords{Reflectionless measures, Riesz transform, bifurcation from a simple eigenvalue, nonlocal equations}
+
+\begin{abstract}
+Let $d-1<s<d$. A measure in $\R^d$ is reflectionless for the $s$-Riesz transform if its Riesz field is constant on the support in a weak sense. Jaye, Nazarov, Reguera and Tolsa asked for a description of these measures. The measures that are invariant under the translations parallel to a hyperplane are described by their ordered masses. We show that for every $s$ there are many others. Near the equally spaced parallel hyperplanes, with equal weights, there are reflectionless measures on periodically undulated layers. In the plane they have no continuous symmetry. They exist for every even number of layers per period, with independent weights close to one. So the reflectionless measures that are not products are not contained in countably many families with a bounded number of parameters. We also find reflectionless measures on finitely many hyperplanes through a common $(d-2)$-plane that form equal angles. Their density is a power of the distance to this plane.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $d\ge2$, $d-1<s<d$ and $K_s(X)=X|X|^{-s-1}$, $X\in\R^d\setminus\{0\}$. A locally finite positive Borel measure $\mu$ on $\R^d$ is \emph{diffuse} if $\iint_{B\times B}|X-X'|^{1-s}\,d\mu\,d\mu<\infty$ for every ball $B$, and it has \emph{restricted growth at infinity} if $\int_{|X|\ge1}|X|^{-s-1}\,d\mu(X)<\infty$. Let $\Lip_0(\R^d)$ be the space of Lipschitz functions with compact support. For $f\in\Lip_0(\R^d)$ with $\int f\,d\mu=0$ put
+\begin{multline}\label{eq:pairing}
+\langle R(f\mu),1\rangle_\mu=\frac12\iint K_s(X-X')\bigl[f(X')\psi(X)-\psi(X')f(X)\bigr]\,d\mu(X)\,d\mu(X')\\
++\int(1-\psi(X))\int K_s(X-X')f(X')\,d\mu(X')\,d\mu(X),
+\end{multline}
+where $\psi\in\Lip_0(\R^d)$ is equal to $1$ in a neighbourhood of $\supp f$; the value does not depend on $\psi$. A diffuse measure with restricted growth is \emph{reflectionless} for the $s$-Riesz transform if $\langle R(f\mu),1\rangle_\mu=0$ for all these $f$ \cite[\S3.5]{JNRT}. Formally this says that the field $\int K_s(X-X')\,d\mu(X')$ is constant on $\supp\mu$.
+
+These measures occur in the proof of the theorem of Jaye, Nazarov, Reguera and Tolsa on the boundedness of the $s$-Riesz transform. The authors give three examples: the Lebesgue measure, the surface measure of a hyperplane, and the sum of the surface measures of equally spaced parallel hyperplanes. They write that a full description ``remains an interesting open problem'' \cite[\S5]{JNRT}.
+
+If $\mu$ is invariant under all translations parallel to a hyperplane, then after a rigid motion $\mu=m_{d-1}\otimes\nu$, where $m_j$ is the Lebesgue measure on $\R^j$ and $\nu$ is a measure on the line; we call such measures, and their images under rigid motions, \emph{products}. The reflectionless products are described completely in \cite{OM}: they are given by their ordered masses, that is, by the weights of the single hyperplanes, their order, and the amounts of non-atomic mass between them. All data with infinite total mass occur, and they determine the measure up to a translation and a dilation; the only other products are the single hyperplanes with a constant density. Known examples that are not products are self-similar families of concentric spheres \cite{RP} and, for one value of $s$, a homogeneous measure on two orthogonal hyperplanes \cite{RAD}. In this paper we show that for every $s\in(d-1,d)$ there are reflectionless measures that are not products, and that there are many of them.
+
+\subsection{Results}
+Let $\T=\R/2\pi\Z$, and write $\beta=s-d+1\in(0,1)$.
+
+\begin{theorem}[Undulated layers]\label{thm:layers}
+Let $d\ge2$, $d-1<s<d$, and let $L\ge2$ be an even integer. There are $\xi_0>0$, depending only on $s-d$, a neighbourhood $V$ of $(1,\dots,1)$ in $(0,\infty)^L$, $\eps_0>0$, and measures $\mu_{w,\eps}$ on $\R^d$, $(w,\eps)\in V\times(-\eps_0,\eps_0)$, that are reflectionless for the $s$-Riesz transform and have the following properties.
+\begin{enumerate}
+\item[(a)] Let $d=2$. Then $\mu_{w,\eps}$ is the sum over $j\in\Z$ of the measures $w_j(1+\sigma_j(kx))\,dx$ on the curves $y=p_j+h_j(kx)$. Here $w_{j+L}=w_j$, $h_{j+L}=h_j$, $\sigma_{j+L}=\sigma_j$ and $p_{j+L}=p_j+L$. The functions $h_j$, $\sigma_j$ on $\T$ are even, $\int\sigma_j=0$, $|\sigma_j|\le\frac12$, and the curves are disjoint. The data $k>0$, $p_j$, $h_j\in C^{1}(\T)$, $\sigma_j\in C(\T)$ are real-analytic functions of $(w,\eps)$, $k\to\xi_0$ as $(w,\eps)\to((1,\dots,1),0)$, and
+\[
+h_j(\theta)=(-1)^j\eps\cos\theta+O\bigl(|\eps|(|w-1|+|\eps|)\bigr),\qquad\sigma_j=O\bigl(|\eps|(|w-1|+|\eps|)\bigr).
+\]
+For $d>2$, $\mu_{w,\eps}$ is the product of $m_{d-2}$ with the plane measure for the index $s-d+2$.
+\item[(b)] The measure $\mu_{w,0}$ is a product. If $\eps\ne0$, then $\mu_{w,\eps}$ is not a product, it is not invariant under the rotations about any point, and for $d=2$ it is not invariant under any one-parameter group of rigid motions.
+\item[(c)] If $d=2$, then for each $(w,\eps)$ with $\eps\neq0$ there are at most $4L$ pairs $(w',\eps')$ such that $\mu_{w',\eps'}$ is the image of $\mu_{w,\eps}$ under a rigid motion.
+\end{enumerate}
+\end{theorem}
+
+For $w=(1,\dots,1)$ all curves are translates or reflections of one curve: neighbouring layers are bent in opposite directions. So arbitrarily close to the equally spaced hyperplanes of \cite{JNRT} there are reflectionless measures with quite different symmetry. The parameters of the family are the $L$ masses and the amplitude $\eps$. Since $L$ is arbitrary, the set of all reflectionless measures that are not products cannot be described by finitely many real parameters. We make this precise.
+
+\begin{corollary}\label{cor:size}
+Let $n\ge0$, and let $(\nu^i_t)_{t\in O_i}$, $i=1,2,\dots$, be countably many families of locally finite measures on $\R^d$, where $O_i$ is an open subset of some $\R^{n_i}$, $n_i\le n$. Suppose that for every $i$ and every $f\in\Lip_0(\R^d)$ the function $t\mapsto\int f\,d\nu^i_t$ is locally Lipschitz on $O_i$. Let $L$ be even with $L>n+\frac{d(d+1)}2$. Then for all small $\eps\ne0$ there is $w\in V$ such that the measure $\mu_{w,\eps}$ of Theorem~\ref{thm:layers} is not the image of any of the measures $\nu^i_t$ under a rigid motion.
+\end{corollary}
+
+\begin{theorem}[Crossing hyperplanes]\label{thm:cross}
+Let $d\ge2$, $d-1<s<d$ and $m\ge2$. Let $\Lambda$ be the union of $m$ hyperplanes that contain a common $(d-2)$-dimensional plane $E$ and divide $\R^d$ into $2m$ congruent sectors. There is $a\in(0,s-d+2)$ such that the measure $\dist(X,E)^a\,\cH^{d-1}|_\Lambda$ is reflectionless for the $s$-Riesz transform. It is not a product, and it is not invariant under the rotations about any point.
+\end{theorem}
+
+For $m=2$ these are two orthogonal hyperplanes. In \cite{RAD} the exponent $a=s-d+1$ was considered, for which the measure is homogeneous of degree $s$; then exactly one $s$ is possible. If the density may be another power, every $s$ is possible.
+
+\subsection{Relation to earlier work, and the idea}
+The measures of Theorem~\ref{thm:layers} are found by bifurcation from the flat layers. Equal parallel layers repel each other. This stabilizes them against bending with a long wave. A single layer is unstable against bending, and the more so the shorter the wave is. At one wave number the two effects balance, and there a branch of undulated layers leaves the branch of flat ones. The method is that of Cabr\'e, Fall, Sol\`a-Morales and Weth \cite{CFSW} and Cabr\'e, Fall and Weth \cite{CFW}, who constructed periodic bands and cylinders with constant nonlocal mean curvature. Minlend, Niang and Thiam \cite{MNT} bifurcate from infinitely many parallel slabs; for layers in a model of diblock copolymers see Ren and Wei \cite{RW}. In these papers the unknown is a set, and the equation is scalar. Here the unknown is a measure on hypersurfaces; the tangential force has to vanish as well, and this determines the density $1+\sigma$. A curve and a density on it are the unknowns also in the work of G\'omez-Serrano, Park, Shi and Yao \cite{GPSY} on vortex sheets, with the kernel of the exponent $s=1$. In our case $1<s<2$ if $d=2$, so the kernel is more singular than the dimension of the curves, and the forces are defined by cancellation.
+
+\section{A criterion, and the reduction to the plane}\label{sec:criterion}
+
+Let $d\ge2$, $d-1<s<d$ and $s'=s-d+2\in(1,2)$. For $d>2$ write $X=(x,z)$ with $x\in\R^2$, $z\in\R^{d-2}$; for $d=2$ there is no $z$, and $s'=s$. By scaling and since $K_s$ is odd,
+\begin{equation}\label{eq:integrateout}
+\int_{\R^{d-2}}K_s(x,z)\,dz=\bigl(c_dK_{s'}(x),0\bigr)\quad(x\ne0),\qquad c_d=\int_{\R^{d-2}}(1+|z|^2)^{-(s+1)/2}\,dz ,
+\end{equation}
+where $K_{s'}$ is the kernel in the plane, and $c_2=1$.
+
+\begin{lemma}\label{lem:criterion}
+Let $\nu$ be a locally finite measure on $\R^2$ that is diffuse and has restricted growth for the index $s'$. Let $D_1\subset D_2\subset\dots$ be open sets with the union $\R^2$ such that every bounded set is contained in some $D_J$ and
+\[
+\sup_{x\in B}\int_{D_J\cap\{|x-x'|>1\}}|x-x'|^{-s'}\,d\nu(x')<\infty\quad\text{for every ball }B\text{ and every }J .
+\]
+For $\delta>0$ let $F_{\delta,J}(x)=\int_{D_J\cap\{|x-x'|>\delta\}}K_{s'}(x-x')\,d\nu(x')$. If
+\begin{equation}\label{eq:fieldzero}
+\lim_{J\to\infty}\limsup_{\delta\to0}\int_B|F_{\delta,J}|\,d\nu=0\quad\text{for every ball }B,
+\end{equation}
+then the measure $\mu=\nu\otimes m_{d-2}$ on $\R^d$ is diffuse, has restricted growth at infinity and is reflectionless for the $s$-Riesz transform.
+\end{lemma}
+
+\begin{proof}
+We have $\int_{\R^{d-2}}(|x|^2+|z|^2)^{(1-s)/2}\,dz=C|x|^{1-s'}$, because $s-1>d-2$; so $\mu$ is diffuse. Similarly $\int(|x|^2+|z|^2)^{-(s+1)/2}\,dz=C|x|^{-s'-1}$, which we use for $|x|\ge\frac12$, and for $|x|<\frac12$, $|X|\ge1$ we have $|z|\ge\frac12$ and $\int_{|z|\ge1/2}|z|^{-s-1}\,dz<\infty$; so $\mu$ has restricted growth.
+
+Let $f\in\Lip_0(\R^d)$, $\int f\,d\mu=0$, and let $\psi$ be as in \eqref{eq:pairing}. Put $\widehat D_J=D_J\times\R^{d-2}$, and let $J$ be so large that $\supp\psi\subset\widehat D_J$. \emph{Claim:}
+\begin{equation}\label{eq:pairlimit}
+\langle R(f\mu),1\rangle_\mu=\lim_{J\to\infty}\frac12\iint_{\widehat D_J\times\widehat D_J}K_s(X-X')\bigl[f(X')-f(X)\bigr]\,d\mu(X)\,d\mu(X').
+\end{equation}
+The double integral converges absolutely: near the diagonal, because $\mu$ is diffuse, and for $|X-X'|>1$, because one of the points is in $\supp f$ and $\int_{\widehat D_J\cap\{|X-X'|>1\}}|X-X'|^{-s}\,d\mu(X')$ is bounded for $X\in\supp f$ by the hypothesis on $D_J$. Write
+\[
+f(X')-f(X)=\bigl[f(X')\psi(X)-\psi(X')f(X)\bigr]+f(X')(1-\psi(X))-f(X)(1-\psi(X')).
+\]
+The first bracket gives the first term of \eqref{eq:pairing}. Since $K_s$ is odd, the other two terms contribute equally, together $\int_{\widehat D_J}(1-\psi(X))\int K_s(X-X')f(X')\,d\mu(X')\,d\mu(X)$. As $\int f\,d\mu=0$, the inner integral is $O(|X|^{-s-1})$ for large $|X|$, so by restricted growth this tends to the second term of \eqref{eq:pairing}. This proves the claim.
+
+Fix $J$. The double integral in \eqref{eq:pairlimit} is the limit for $\delta\to0$ of the integrals over $|x-x'|>\delta$. In these the terms with $f(X')$ and $f(X)$ may be separated, and by antisymmetry each of the integrals is equal to
+\[
+-\int f(X)\int_{\widehat D_J\cap\{|x-x'|>\delta\}}K_s(X-X')\,d\mu(X')\,d\mu(X)=-\int f(X)\bigl(c_dF_{\delta,J}(x),0\bigr)\,d\mu(X),
+\]
+by \eqref{eq:integrateout}. If $\supp f\subset B\times B'$, its modulus is at most $c_d\sup|f|\,m_{d-2}(B')\int_B|F_{\delta,J}|\,d\nu$. Now \eqref{eq:fieldzero} shows that the limit in \eqref{eq:pairlimit} is $0$.
+\end{proof}
+
+From now on, in Sections~\ref{sec:equation}--\ref{sec:proof}, we work in the plane. We write $s\in(1,2)$ for the index and put
+\[
+b=s-1\in(0,1),\qquad K(X)=X|X|^{-s-1}=-\nabla U(X),\qquad U(X)=\frac{|X|^{1-s}}{s-1}\qquad(X\in\R^2\setminus\{0\}).
+\]
+
+\section{The equations}\label{sec:equation}
+
+\subsection{Flat layers}
+For $v\ne0$ let $c_1\sign(v)|v|^{-b}=\int_\R K_y(u,v)\,du$, where $K=(K_x,K_y)$ and $c_1>0$. A horizontal line with the uniform weight $1$ at the vertical distance $v$ acts with this force. Let $L\ge2$ be even and
+\[
+\Phi_L(v)=\lim_{n\to\infty}\sum_{|m|\le n}\sign(v+mL)|v+mL|^{-b}\qquad(v\notin L\Z),\qquad\Phi_L=0\text{ on }L\Z .
+\]
+The limit exists locally uniformly on $\R\setminus L\Z$, together with all derivatives. $\Phi_L$ is odd, $L$-periodic and real-analytic on $\R\setminus L\Z$, and $\Phi_L'<0$ there.
+
+\begin{lemma}\label{lem:positions}
+For $w\in(0,\infty)^L$ near $(1,\dots,1)$ there is exactly one solution $p=p(w)$ near $(1,\dots,L)$ of
+\begin{equation}\label{eq:positions}
+\sum_{j\ne i}w_j\Phi_L(p_i-p_j)=0\quad(1\le i\le L),\qquad\sum_jp_j=\sum_jj .
+\end{equation}
+It is real-analytic in $w$, and $p(1,\dots,1)=(1,\dots,L)$.
+\end{lemma}
+
+\begin{proof}
+Let $E_i(w,p)$ be the left side of the $i$-th equation. Since $\Phi_L$ is odd, $\sum_iw_iE_i=0$ for all $w,p$; so it suffices to solve $E_i=0$ for $i<L$ and the last equation, and then $E_L=0$ as well. At $w=(1,\dots,1)$, $p=(1,\dots,L)$ all $E_i$ vanish, again because $\Phi_L$ is odd and periodic. The derivative of $(E_i)$ in the direction $\pi$ is $\sum_j\Phi_L'(i-j)(\pi_i-\pi_j)$. Its scalar product with $\pi$ is $\frac12\sum_{i\ne j}\Phi_L'(i-j)(\pi_i-\pi_j)^2$, which is negative if $\sum\pi_j=0$ and $\pi\ne0$. So the analytic implicit function theorem applies.
+\end{proof}
+
+We extend $w_j$ and $p_j$ to $j\in\Z$ by $w_{j+L}=w_j$, $p_{j+L}=p_j+L$. The measure $\sum_jw_j\,dx$ on the lines $y=p_j$ has zero field on each of its lines, by \eqref{eq:positions}.
+
+\subsection{Undulated layers}
+Fix $\alpha\in(0,2-s)$ and put $\eta=s-1+\alpha\in(0,1)$. All function spaces consist of real functions on $\T$. Let
+\begin{align*}
+\cX&=\Bigl\{(h,\sigma)\colon h_j\in C^{1,\eta},\ \sigma_j\in C^{0,\eta}\ (1\le j\le L)\text{ even},\ \int\sigma_j=0,\ \sum_j\int h_j=0\Bigr\},\\
+\cY&=\Bigl\{(f,g)\colon f_j,g_j\in C^{0,\alpha}\ (1\le j\le L),\ f_j\text{ even},\ g_j\text{ odd},\ \sum_j\int f_j=0\Bigr\},
+\end{align*}
+with the obvious norms; for $j\in\Z$ the functions are continued $L$-periodically in $j$. For $w$ near $(1,\dots,1)$, $k>0$ and small $(h,\sigma)\in\cX$ let $\mu=\mu(w,k,h,\sigma)$ be the sum over $j\in\Z$ of the measures $w_j(1+\sigma_j(kx))\,dx$ on the curves $\Gamma_j=\{y=p_j(w)+h_j(kx)\}$. We always suppose that $(h,\sigma)$ is so small, and $w$ so close to $(1,\dots,1)$, that $|\sigma_j|\le\frac12$, $|h_j|\le\frac18$ and $|p_j(w)-j|\le\frac18$. Then the curves are disjoint and $\mu$ is positive.
+
+The field on the curve $\Gamma_i$, as a function of $\theta=kx$, is
+\begin{equation}\label{eq:field}
+F^i(\theta)=\lim_{n\to\infty}\sum_{j=1}^L\sum_{|m|\le n}w_j\int_\R K\Bigl(\frac vk,\;p_i-p_j-mL+h_i(\theta)-h_j(\theta-v)\Bigr)\bigl(1+\sigma_j(\theta-v)\bigr)\frac{dv}k ;
+\end{equation}
+the integral for $j=i$, $m=0$ is a principal value at $v=0$. We shall see that everything converges. By the reflection $x\mapsto-x$, $F^i_y$ is even and $F^i_x$ is odd. Put
+\[
+\Phi(w,k,h,\sigma)=\bigl((F^i_y-c_0)_{i},\,(F^i_x)_i\bigr),\qquad c_0=\frac1{2\pi L}\sum_{i=1}^L\int_\T F^i_y\,d\theta .
+\]
+
+\begin{lemma}\label{lem:analytic}
+$\Phi$ is a real-analytic map from a neighbourhood of $\{((1,\dots,1),k,0,0)\colon k>0\}$ in $\R^L\times(0,\infty)\times\cX$ to $\cY$, and $\Phi(w,k,0,0)=0$.
+\end{lemma}
+
+\begin{proof}
+\emph{The curve $\Gamma_i$ and itself.} Let $q(\theta,v)=(h_i(\theta)-h_i(\theta-v))/v=\int_0^1h_i'(\theta-\tau v)\,d\tau$. Then $K(\frac vk,qv)=|\frac vk|^{-s}\sign(v)\,(1,kq)(1+k^2q^2)^{-(s+1)/2}$, so the term with $j=i$, $m=0$ in \eqref{eq:field} is
+\[
+w_ik^{s-1}\int_0^\infty v^{-s}\bigl[A(\theta,v)-A(\theta,-v)\bigr]\,dv,\qquad A=(1,kq)(1+k^2q^2)^{-(s+1)/2}(1+\sigma_i(\theta-v)).
+\]
+Let $\cB$ be the space of the functions $A(\theta,v)$, $\theta\in\T$, $v\ne0$, with the finite norm
+\[
+\sup_v\|A(\cdot,v)\|_{C^{0,\eta}}+\sup_{0<v\le1}v^{-\eta}\sup_\theta|A(\theta,v)-A(\theta,-v)| .
+\]
+It is an algebra, $\|AA'\|\le C\|A\|\|A'\|$. The linear maps $h_i\mapsto q$ from $C^{1,\eta}$ to $\cB$ and $\sigma_i\mapsto\sigma_i(\theta-v)$ from $C^{0,\eta}$ to $\cB$ are bounded. So $A$ is given by convergent power series in $(k,h_i,\sigma_i)$ with values in $\cB$, near every point $(k,0,0)$. The linear map $A\mapsto I$, $I(\theta)=\int_0^\infty v^{-s}[A(\theta,v)-A(\theta,-v)]\,dv$, is bounded from $\cB$ to $C^{0,\alpha}$. Indeed $|I|\le C\|A\|(\int_0^1v^{\eta-s}\,dv+\int_1^\infty v^{-s}\,dv)$, where $\eta-s=\alpha-1>-1$. Let $\delta=|\theta-\theta'|\le1$. The part $v<\delta$ of $I(\theta)-I(\theta')$ is at most $C\|A\|\int_0^\delta v^{\eta-s}\,dv=C\|A\|\delta^\alpha$, and the part $v>\delta$ is at most $C\|A\|\delta^\eta\int_\delta^\infty v^{-s}\,dv=C\|A\|\delta^{\eta+1-s}=C\|A\|\delta^\alpha$.
+
+\emph{The other curves.} Let $D=p_i-p_j-mL$ with $(j,m)\ne(i,0)$; so $|D|\ge\frac12$. Put $\omega=h_i(\theta)-h_j(\theta-v)$, $|\omega|\le\frac14$. The function $K(\frac vk,D+\omega)-K(\frac vk,D)$ is a convergent power series in $\omega$ without constant term, of the size $O((v^2+D^2)^{-(s+1)/2})$, uniformly for $k$ in compact sets. Hence
+\[
+\int\Bigl[K\bigl(\tfrac vk,D+\omega\bigr)-K\bigl(\tfrac vk,D\bigr)\Bigr](1+\sigma_j(\theta-v))\,\frac{dv}k
+\]
+is an analytic function of $(k,D,h,\sigma)$ with values in $C^{0,\eta}$ and with the norm $O(|D|^{-s})$; the sum over $m$ converges, since $s>1$. The remaining term is $\int K(\frac vk,D)(1+\sigma_j(\theta-v))\frac{dv}k$. Here $\int K_x(\frac vk,D)\frac{dv}k=0$ and $\int K_y(\frac vk,D)\frac{dv}k=c_1\sign(D)|D|^{-b}$. The symmetric sum over $m$ of the latter is $c_1\Phi_L(p_i-p_j)$; for $j=i$ it is $0$. The sum over $j$ with the weights $w_j$ is $0$ by \eqref{eq:positions}. In the part with $\sigma_j$ write $\sigma_j=\Sigma_j'$ with $\Sigma_j\in C^{1,\eta}$, which is possible because $\int\sigma_j=0$. Integration by parts gives $\int\partial_v[K(\frac vk,D)]\Sigma_j(\theta-v)\frac{dv}k$, which is $O(|D|^{-s})$ in $C^{0,\eta}$. All series converge uniformly near the given points, also for complex values of the parameters. So $F$, and with it $c_0$ and $\Phi$, are real-analytic; the parities and the condition on the means in $\cY$ are clear. If $h=\sigma=0$, all terms vanish.
+\end{proof}
+
+The proof shows also that the limit in \eqref{eq:field} exists uniformly in $\theta$.
+
+\begin{lemma}\label{lem:zero}
+If $\Phi(w,k,h,\sigma)=0$, then $F^i=0$ on $\T$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+We have $F^i_x=0$ and $F^i_y=c_0$ for all $i$. The total vertical force on a period cell vanishes:
+\begin{equation}\label{eq:totalforce}
+\sum_{i=1}^Lw_i\int_\T(1+\sigma_i)F^i_y\,d\theta=0 .
+\end{equation}
+Indeed, insert \eqref{eq:field} with a fixed $n$, and with $|v|>\delta$ in the term $j=i$, $m=0$. We get a sum over $i,j$ and $|m|\le n$ of absolutely convergent integrals over $\theta\in\T$ and $\theta'=\theta-v\in\R$ of
+\[
+w_iw_j(1+\sigma_i(\theta))(1+\sigma_j(\theta'))\,K_y\Bigl(\frac{\theta-\theta'}k,\;p_i-p_j-mL+h_i(\theta)-h_j(\theta')\Bigr)\frac1k .
+\]
+Exchange $(i,\theta)$ with $(j,\theta')$ and $m$ with $-m$, and use the periodicity in $\theta$, $\theta'$. Since $K_y$ is odd, the sum is equal to its negative. Let $\delta\to0$ and $n\to\infty$. So \eqref{eq:totalforce} holds, and it says $2\pi c_0\sum_iw_i=0$. Hence $c_0=0$.
+\end{proof}
+
+\section{The linearization}\label{sec:linear}
+
+Let $L_k=D_{(h,\sigma)}\Phi((1,\dots,1),k,0,0)$. We identify the index set $\{1,\dots,L\}$ with $\Z/L\Z$. The operator $L_k$ commutes with the shift $j\mapsto j+1$ and with translations in $\theta$ (if we drop the parity conditions). So it acts on the Fourier modes
+\begin{equation}\label{eq:modes}
+h_j=A\,e^{i\zeta j}\cos l\theta,\qquad\sigma_j=B\,e^{i\zeta j}\cos l\theta,\qquad\zeta\in\tfrac{2\pi}L\Z/2\pi\Z,\ l=0,1,2,\dots
+\end{equation}
+(complex linear combinations are allowed for this computation). For $\xi>0$ and $v\in\R$ let
+\[
+\varphi_\xi(v)=\int_\R U(u,v)\cos\xi u\,du,
+\]
+a conditionally convergent integral. The Fourier transform of $U$ in $\R^2$ is $C_s(\xi^2+\tau^2)^{-(3-s)/2}$ with $C_s>0$, and $\frac{3-s}2\in(\frac12,1)$. So
+\begin{equation}\label{eq:phi}
+\varphi_\xi(v)=\frac{C_s}{2\pi}\int_\R\frac{e^{i\tau v}}{(\xi^2+\tau^2)^{(3-s)/2}}\,d\tau,\qquad
+\varphi_\xi(v)=C_s'\int_\xi^\infty\frac{e^{-tv}}{(t^2-\xi^2)^{(3-s)/2}}\,dt\quad(v>0),
+\end{equation}
+where $C_s'=C_s\sin(\frac{3-s}2\pi)/\pi>0$. The second formula follows from the first one by moving the path of integration to the cut $\{it\colon t\ge\xi\}$ in the upper half-plane; both sides of the cut are integrable, since $\frac{3-s}2<1$. In particular $\varphi_\xi$ is smooth off $0$ and decays exponentially, together with its derivatives.
+
+\begin{lemma}\label{lem:symbol}
+Let $l\ge1$ and $\xi=lk$. The operator $L_k$ maps \eqref{eq:modes} to
+\begin{equation}\label{eq:symbol}
+\bigl(e^{i\zeta j}\cos l\theta\,[E(\xi,\zeta)A+iO(\xi,\zeta)B]\bigr)_j,\qquad\bigl(e^{i\zeta j}\sin l\theta\,[i\xi O(\xi,\zeta)A+T(\xi,\zeta)B]\bigr)_j
+\end{equation}
+with
+\begin{align*}
+E(\xi,\zeta)&=\int_\R\frac{1-\cos\xi u}{|u|^{s+1}}\,du+2\sum_{m\ge1}\bigl[\varphi_\xi''(m)\cos\zeta m-bc_1m^{-s}\bigr],\\
+O(\xi,\zeta)&=2\sum_{m\ge1}\varphi_\xi'(m)\sin\zeta m,\qquad T(\xi,\zeta)=\xi\sum_{m\in\Z}\varphi_\xi(m)e^{-i\zeta m} .
+\end{align*}
+For $l=0$, $\zeta\ne0$ and $B=0$ the image of \eqref{eq:modes} is $(E(0,\zeta)Ae^{i\zeta j})_j$ in the first component and $0$ in the second one, where $E(0,\zeta)=-2bc_1\sum_{m\ge1}m^{-s}(1-\cos\zeta m)<0$.
+\end{lemma}
+
+\begin{proof}
+At $w=(1,\dots,1)$ the layer $i-m$, $m\in\Z\setminus\{0\}$, lies at the vertical distance $m$ below the layer $i$. With $u=v/k$ the linear part of its contribution to $F^i(\theta)$ is
+\[
+\int_\R\Bigl\{\partial_vK(u,m)\bigl[h_i(\theta)-h_{i-m}(\theta-ku)\bigr]+K(u,m)\,\sigma_{i-m}(\theta-ku)\Bigr\}\,du,
+\]
+where $\partial_v$ is the derivative in the second variable. Here $\cos l(\theta-ku)=\cos l\theta\cos\xi u+\sin l\theta\sin\xi u$, $K_y$ and $\partial_vK_y$ are even in $u$, $K_x$ and $\partial_vK_x$ are odd in $u$, and the layer $i-m$ has the phase factor $e^{-i\zeta m}$ relative to the layer $i$. Since $K=-\nabla U$,
+\begin{gather*}
+\int K_y(u,v)\cos\xi u\,du=-\varphi_\xi'(v),\qquad\int\partial_vK_y(u,v)\cos\xi u\,du=-\varphi_\xi''(v),\\
+\int K_x(u,v)\sin\xi u\,du=\xi\varphi_\xi(v),\qquad\int\partial_vK_x(u,v)\sin\xi u\,du=\xi\varphi_\xi'(v)
+\end{gather*}
+for $v\ne0$, and $\int\partial_vK_y(u,v)\,du=\frac d{dv}\bigl(c_1\sign(v)|v|^{-b}\bigr)=-bc_1|v|^{-s}$. We add over $m\ne0$ and use that $\varphi_\xi$ is even. The coefficient of $A$ in the $y$-component is $\sum_{m\ne0}[-bc_1|m|^{-s}+e^{-i\zeta m}\varphi_\xi''(m)]$, that of $B$ is $-\sum_{m\ne0}e^{-i\zeta m}\varphi_\xi'(m)=iO$; in the $x$-component the coefficient of $A$ is $-\xi\sum_{m\ne0}e^{-i\zeta m}\varphi_\xi'(m)=i\xi O$, and that of $B$ is $\xi\sum_{m\ne0}e^{-i\zeta m}\varphi_\xi(m)$. The curve $\Gamma_i$ itself contributes, to first order, $\int|u|^{-s-1}[h_i(\theta)-h_i(\theta-ku)]\,du$ to $F_y^i$ and $\int\sign(u)|u|^{-s}\sigma_i(\theta-ku)\,du$ to $F_x^i$; these give the first term of $E$ and the term $m=0$ of $T$. The mean value $c_0$ does not change under perturbations with $l\ge1$, to first order. For $l=0$ the computation is the same with $\cos\xi u$ replaced by $1$, and the mean over all $j$ is $0$ because $\zeta\ne0$.
+\end{proof}
+
+\begin{proposition}\label{prop:signs}
+\begin{enumerate}
+\item[(i)] $T(\xi,\zeta)>0$ for all $\xi>0$ and all real $\zeta$.
+\item[(ii)] $E(\cdot,\pi)$ is real-analytic on $(0,\infty)$ with a positive derivative; $E(0+,\pi)<0$ and $E(\xi,\pi)\to\infty$ as $\xi\to\infty$. So $E(\cdot,\pi)$ has exactly one zero $\xi_0$, and $\partial_\xi E(\xi_0,\pi)>0$.
+\item[(iii)] $E(\xi,\zeta)>E(\xi,\pi)$ for all $\xi>0$ and all $\zeta\notin\pi+2\pi\Z$.
+\item[(iv)] $O(\xi,\pi)=0$ for all $\xi>0$.
+\item[(v)] For $k=\xi_0$ and $l\ge1$ the matrix in \eqref{eq:symbol} is singular only if $l=1$ and $\zeta=\pi$; then its rows are $(0,0)$ and $(0,T)$ with $T>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $\varphi_\xi$ is continuous and decays exponentially and its Fourier transform $C_s(\xi^2+\tau^2)^{-(3-s)/2}$ is integrable, Poisson's summation formula gives $T(\xi,\zeta)=\xi C_s\sum_{n\in\Z}(\xi^2+(\zeta+2\pi n)^2)^{-(3-s)/2}>0$.
+
+(ii) The first term of $E$ is $c_2\xi^s$ with $c_2>0$. By \eqref{eq:phi} the series converges, together with its derivatives, locally uniformly for $\xi$ in a complex neighbourhood of $(0,\infty)$. So $E(\cdot,\pi)$ is real-analytic. We have $|\varphi_\xi''(m)|\le\int|\partial_vK_y(u,m)|\,du\le Cm^{-s}$, and $\varphi_\xi''(m)\to-\int\partial_vK_y(u,m)\,du=bc_1m^{-s}$ as $\xi\to0$. Hence $E(0+,\pi)=2bc_1\sum_{m\ge1}((-1)^m-1)m^{-s}<0$, and $E(\xi,\pi)=c_2\xi^s+O(1)\to\infty$.
+
+Let $g(v)=\partial_\xi\varphi_\xi''(v)$ for $v\ne0$. By the proof of Lemma~\ref{lem:symbol}, with $r^2=u^2+v^2$,
+\[
+g(v)=\int_\R u\sin(\xi u)\,\partial_vK_y(u,v)\,du=\int_\R u\sin(\xi u)\bigl[r^{-s-1}-(s+1)v^2r^{-s-3}\bigr]\,du .
+\]
+As $v\to0$, the second term is $O(v^2\int u^2r^{-s-3}\,du)=O(|v|^{2-s})\to0$, and the first one tends to $\int u\sin(\xi u)|u|^{-s-1}\,du$ by dominated convergence, since $1<s<2$. This limit is the derivative of $\int(1-\cos\xi u)|u|^{-s-1}\,du$. So with this value at $0$ the function $g$ is continuous on $\R$, and
+\[
+\partial_\xi E(\xi,\pi)=\sum_{m\in\Z}(-1)^mg(m).
+\]
+$g$ decays exponentially. By \eqref{eq:phi} its Fourier transform is
+\[
+\partial_\xi\bigl[-\tau^2C_s(\xi^2+\tau^2)^{-(3-s)/2}\bigr]=(3-s)C_s\,\xi\,\tau^2(\xi^2+\tau^2)^{-(5-s)/2},
+\]
+which is integrable, since $s<2$. Poisson's formula gives, with $\tau_n=(2n+1)\pi$,
+\[
+\partial_\xi E(\xi,\pi)=(3-s)C_s\,\xi\sum_{n\in\Z}\tau_n^2(\xi^2+\tau_n^2)^{-(5-s)/2}>0 .
+\]
+
+(iii) By \eqref{eq:phi}, $\varphi_\xi''(m)=C_s'\int_\xi^\infty t^2(t^2-\xi^2)^{-(3-s)/2}e^{-tm}\,dt$ for $m\ge1$. Since $1+2\sum_{m\ge1}e^{-tm}\cos\zeta m=\sinh t/(\cosh t-\cos\zeta)$ for $t>0$,
+\[
+E(\xi,\zeta)-E(\xi,\pi)=C_s'\int_\xi^\infty\frac{t^2}{(t^2-\xi^2)^{(3-s)/2}}\Bigl[\frac{\sinh t}{\cosh t-\cos\zeta}-\frac{\sinh t}{\cosh t+1}\Bigr]\,dt>0
+\]
+if $\cos\zeta\ne-1$; the sum and the integral may be exchanged because $t\ge\xi>0$.
+
+(iv) is clear. (v) The determinant of the matrix is $ET+\xi O^2$. If $l\ge2$, then $E(l\xi_0,\zeta)\ge E(l\xi_0,\pi)>E(\xi_0,\pi)=0$ by (ii) and (iii). If $l=1$ and $\zeta\ne\pi$, then $E(\xi_0,\zeta)>0$ by (iii). In both cases the determinant is positive. For $l=1$, $\zeta=\pi$ use (iv).
+\end{proof}
+
+Since $L$ is even, $\zeta=\pi$ is one of the admissible values, and the mode $e^{i\pi j}=(-1)^j$ is real. Let
+\[
+e=\bigl(((-1)^j\cos\theta)_j,\,0\bigr)\in\cX .
+\]
+
+\begin{lemma}\label{lem:fredholm}
+The operator $L_{\xi_0}\colon\cX\to\cY$ has the kernel $\R e$, and its range is the closed subspace $\cY_1$ of those $(f,g)\in\cY$ for which $\sum_j(-1)^j\int f_j\cos\theta\,d\theta=0$. Moreover $\frac d{dk}L_ke\big|_{k=\xi_0}=\partial_\xi E(\xi_0,\pi)\,((-1)^j\cos\theta,0)\notin\cY_1$.
+\end{lemma}
+
+\begin{proof}
+$L_k$ is given by the multipliers of Lemma~\ref{lem:symbol} on all of $\cX$. Trigonometric polynomials are not dense in $\cX$. But by the proof of Lemma~\ref{lem:analytic}, with a smaller $\alpha$, $L_k$ is continuous also for the norms with $\eta'<\eta$ and $\alpha'=\eta'-s+1$, and in these norms the Fej\'er means of $(h,\sigma)$ converge to $(h,\sigma)$. So the Fourier coefficients of $L_k(h,\sigma)$ are given by \eqref{eq:symbol}.
+
+By \eqref{eq:phi}, $\varphi_\xi$, $\varphi_\xi'$ and $\varphi_\xi''$ are $O(e^{-\xi/2})$ at the points $m\ne0$, summably in $m$, as $\xi\to\infty$. Hence, uniformly in $\zeta$,
+\[
+E(\xi,\zeta)=c_2\xi^s+c_4+O(e^{-\xi/2}),\qquad T(\xi,\zeta)=c_3\xi^{s-1}+O(\xi e^{-\xi/2}),\qquad O(\xi,\zeta)=O(e^{-\xi/2}),
+\]
+where $c_2,c_3>0$ and $c_4$ is a constant; the main terms come from the action of a curve on itself. Let $P$ be the operator that acts on the modes with $l\ge1$ by the main terms, $h_j\mapsto c_2k^s|D|^sh_j$ and $\sigma_j\mapsto c_3k^{s-1}|D|^{s-1}\mathsf H\sigma_j$, where $|D|$ is the multiplier $l$ and $\mathsf H$ maps $\cos l\theta$ to $\sin l\theta$, and on the modes with $l=0$ as $L_k$. On the functions with mean $0$ the operator $|D|^s$ is an isomorphism from $C^{1,\eta}=C^{s+\alpha}$ onto $C^{0,\alpha}$, and $|D|^{s-1}$ is one from $C^{0,\eta}=C^{s-1+\alpha}$ onto $C^{0,\alpha}$, because $\alpha$, $s-1+\alpha$ and $s+\alpha$ are not integers; $\mathsf H$ is bounded and invertible on the even functions of mean $0$ in $C^{0,\alpha}$, with values in the odd ones. On the modes with $l=0$, $L_k$ is invertible, since $E(0,\zeta)<0$ for $\zeta\ne0$. So $P$ is an isomorphism from $\cX$ onto $\cY$. The difference $L_k-P$ is the sum of $c_4$ times the embedding of $C^{1,\eta}$ into $C^{0,\alpha}$ in the first component and of operators with exponentially decaying multipliers; it is compact. Therefore $L_k$ is a Fredholm operator of index $0$.
+
+Let $k=\xi_0$. By Proposition~\ref{prop:signs}(v) and the invertibility for $l=0$, an element of the kernel has only the modes with $l=1$, $\zeta=\pi$, and for these $B=0$. So the kernel is $\R e$. The range has codimension $1$, it is closed, and it is contained in $\cY_1$, since the first row of the matrix for $l=1$, $\zeta=\pi$ is $0$. As $\cY_1$ has codimension $1$, the range is $\cY_1$. Finally $L_ke=E(k,\pi)((-1)^j\cos\theta,0)$ for all $k$, because $O(\cdot,\pi)=0$.
+\end{proof}
+
+\section{Undulated layers: proof of Theorem~\ref{thm:layers}}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:layers}]
+\emph{Bifurcation.} Let $\cX_1$ be the set of all $(h,\sigma)\in\cX$ with $\sum_j(-1)^j\int h_j\cos\theta\,d\theta=0$; so $\cX=\R e\oplus\cX_1$. For $\psi\in\cX_1$ put
+\[
+\Psi(w,k,\eps,\psi)=\eps^{-1}\Phi(w,k,\eps(e+\psi))\ (\eps\ne0),\qquad\Psi(w,k,0,\psi)=D_{(h,\sigma)}\Phi(w,k,0,0)(e+\psi).
+\]
+Since $\Phi(w,k,0,0)=0$, $\Psi$ is real-analytic near $(\mathbf1,\xi_0,0,0)$, $\mathbf1=(1,\dots,1)$, with values in $\cY$. We have $\Psi(\mathbf1,\xi_0,0,0)=L_{\xi_0}e=0$, and the derivative with respect to $(k,\psi)$ at this point is
+\[
+(\kappa,\psi)\mapsto\kappa\,\tfrac d{dk}L_ke\big|_{k=\xi_0}+L_{\xi_0}\psi .
+\]
+By Lemma~\ref{lem:fredholm} it is an isomorphism from $\R\times\cX_1$ onto $\cY$. The analytic implicit function theorem gives real-analytic functions $k(w,\eps)>0$ and $\psi(w,\eps)\in\cX_1$ near $(\mathbf1,0)$ with $k(\mathbf1,0)=\xi_0$, $\psi(\mathbf1,0)=0$ and $\Psi(w,k(w,\eps),\eps,\psi(w,\eps))=0$. Let $\mu_{w,\eps}$ be the measure $\mu(w,k,h,\sigma)$ of Section~\ref{sec:equation} with $k=k(w,\eps)$ and $(h,\sigma)=\eps(e+\psi(w,\eps))$. We take $V$ and $\eps_0$ so small that the smallness conditions of Section~\ref{sec:equation} are satisfied; so $\mu_{w,\eps}$ is a positive measure on disjoint curves. By Lemma~\ref{lem:zero} its field vanishes on all curves $\Gamma_i$. As $\psi(w,\eps)=O(|w-\mathbf1|+|\eps|)$, the data have the form stated in (a). This is the bifurcation from a simple eigenvalue of Crandall and Rabinowitz \cite{CR}, with the parameter $w$.
+
+\emph{The measures are reflectionless.} First let $d=2$. The measure $\nu=\mu_{w,\eps}$ is diffuse, since it is a locally finite sum of measures with bounded density on $C^1$ graphs and $s-1<1$. It has restricted growth, since $\int(x^2+j^2)^{-(s+1)/2}\,dx=C|j|^{-s}$ is summable. Let $D_J=\{|y|<J+\frac12\}$. As $|p_j+h_j-j|\le\frac14$, exactly the curves $\Gamma_j$ with $|j|\le J$ meet $D_J$, and they lie in $D_J$. The hypothesis of Lemma~\ref{lem:criterion} on $D_J$ holds because $\int_1^\infty u^{-s}\,du<\infty$. We claim that for every $i$
+\begin{equation}\label{eq:uniform}
+\lim_{J\to\infty}\limsup_{\delta\to0}\sup_{\Gamma_i}|F_{\delta,J}|=0 .
+\end{equation}
+Since a ball meets only finitely many curves, this gives \eqref{eq:fieldzero}. For $J\ge|i|$ and small $\delta$, $F_{\delta,J}$ on $\Gamma_i$ is the sum of the contributions of the curves $\Gamma_j$, $|j|\le J$, $j\ne i$, and of that of $\Gamma_i$ without the part $|X-X'|\le\delta$. By the proof of Lemma~\ref{lem:analytic} the contribution of $\Gamma_j$ is $O(|i-j|^{-b})$, uniformly on $\Gamma_i$. The sum over $|j|\le J$ and the partial sum in \eqref{eq:field} with $n=\lfloor J/L\rfloor$ differ by a bounded number of terms with $|j|\ge J-C$, where the bound and $C$ depend only on $i$ and $L$. So the sums over $|j|\le J$, with the principal value for $j=i$, converge uniformly on $\Gamma_i$ to $F^i=0$. It remains to compare the principal value with the integral over $|X-X'|>\delta$. With the notation of the proof of Lemma~\ref{lem:analytic}, $|X-X'|=\rho(v)$ with $\rho(v)^2=v^2(k^{-2}+q(\theta,v)^2)$. If $\eps$ is so small that $k\sup|h_i'|\le\frac12$, then $\rho$ is increasing in $|v|$ on both sides of $0$ with $|\rho'|\ge c>0$, and $|\rho(v)-\rho(-v)|\le C|v|^{1+\eta}$ for $|v|\le1$. Hence, for small $\delta$, $\{\rho>\delta\}$ is the complement of an interval $[-v_-,v_+]$ with $v_\pm$ comparable to $\delta$ and $|v_+-v_-|\le C\delta^{1+\eta}$, and the difference in question is at most
+\[
+C\int_0^{C\delta}v^{\eta-s}\,dv+C\delta^{1+\eta}\delta^{-s}\le C\delta^\alpha .
+\]
+This proves \eqref{eq:uniform}, and $\mu_{w,\eps}$ is reflectionless by Lemma~\ref{lem:criterion}. For $d>2$ apply the same argument with the index $s-d+2$ in place of $s$, and Lemma~\ref{lem:criterion}. This proves (a).
+
+\emph{Symmetries.} For $\eps=0$ we have $h=\sigma=0$, so $\mu_{w,0}$ is a product. The coefficient of $\cos\theta$ in $h_j$ is $(-1)^j\eps+O(|\eps|(|w-\one|+|\eps|))$. We choose $V$ and $\eps_0$ so small that it is not zero for $\eps\ne0$. Let $\eps\ne0$. The components of $\supp\mu_{w,\eps}$ are the sets $\Gamma_j\times\R^{d-2}$; each of them is a connected non-compact topological manifold of dimension $d-1$, closed in $\R^d$, and it is not a hyperplane. Suppose that $\mu_{w,\eps}$ is invariant under the translations parallel to a hyperplane $H$. This group is connected; so it maps each component $M$ to itself, and $M\supset X+H$ for $X\in M$. By invariance of domain $X+H$ is open in $M$. It is also closed, so $M=X+H$, a contradiction. If $\mu_{w,\eps}$ is invariant under all rotations about a point $z$, then $M$ contains the sphere about $z$ through each point $X\in M\setminus\{z\}$. In the same way $M$ is equal to this sphere, a contradiction since $M$ is not compact. Finally let $d=2$. A one-parameter group of rigid motions of the plane consists of the translations parallel to a line or of the rotations about a point. This proves (b).
+
+\emph{Coincidences.} Let $d=2$, $\eps\ne0$, and let $T$ be a rigid motion that maps $\mu_{w,\eps}$ to $\mu_{w',\eps'}$. It maps components of the supports to components. All of them lie at a bounded distance from horizontal lines. So $T(x,y)=(\pm x+x_0,\pm y+y_0)$. The components are ordered by height; hence $T\Gamma_j=\Gamma_{\tau(j)}'$ with $\tau(j)=n+j$ or $\tau(j)=n-j$, $n\in\Z$, where the prime refers to $(w',\eps')$. The weight $w_j$ is the mean density of the measure on $\Gamma_j$ with respect to $dx$. So $w'_{\tau(j)}=w_j$, and there are at most $2L$ possibilities for $w'$. The least period of $x\mapsto h_j(kx)$ is $2\pi/k$, because its first Fourier coefficient is not zero, and the same holds for $w',\eps'$. So $k'=k$, and up to an additive constant $h'_{\tau(j)}(\theta)=\pm h_j(\theta-kx_0)$; here we used that $h_j$ is even. As $h'_{\tau(j)}$ is also even, $h_j$ has the period $2kx_0$, so $kx_0\in\pi\Z$. Therefore the first Fourier coefficients of $h'_{\tau(j)}$ and $h_j$ are equal up to a sign that does not depend on $j$. Since $\psi(w,\eps)\in\cX_1$, $\pi L\eps=\sum_j(-1)^j\int h_j\cos\theta\,d\theta$, and similarly for $\eps'$. Thus $\eps'=\pm\eps$, and there are at most $4L$ pairs $(w',\eps')$. This proves (c).
+\end{proof}
+
+\section{The size of the set of non-products}\label{sec:size}
+
+\begin{proof}[Proof of Corollary~\ref{cor:size}]
+Let $\phi\in C_c^\infty(\R)$, $\phi\ge0$, $\int\phi=1$, let $\chi_j$ be Lipschitz functions on $\R$ with $\chi_j=1$ on $[j-\frac14,j+\frac14]$ and $\supp\chi_j\subset(j-\frac12,j+\frac12)$, and let $\gamma\in\Lip_0(\R^{d-2})$, $\int\gamma=1$. Put $f_j(x,y,z)=\phi(x)\chi_j(y)\gamma(z)$, $1\le j\le L$; for $d=2$ there is no $z$ and no $\gamma$. For a locally finite measure $\mu$ let $\Theta(\mu)=(\int f_j\,d\mu)_{1\le j\le L}\in\R^L$. The support of $f_j$ meets only the $j$-th layer of $\mu_{w,\eps}$. Therefore
+\[
+\Theta(\mu_{w,\eps})=\Bigl(w_j\int_\R\phi(x)\bigl(1+\sigma_j(kx)\bigr)\,dx\Bigr)_{1\le j\le L}.
+\]
+This is a continuous function of $(w,\eps)$ near $(\one,0)$, equal to $w$ for $\eps=0$. Let $\overline B\subset V$ be a closed ball with the centre $\one$. By Brouwer's theorem, for all small $\eps$ the image of $\overline B$ under $w\mapsto\Theta(\mu_{w,\eps})$ contains the concentric ball of half the radius, and so it has a positive Lebesgue measure in $\R^L$.
+
+Let $\mathcal G$ be the group of rigid motions of $\R^d$; it is a manifold of dimension $\frac{d(d+1)}2$. For $t\in O_i$ and $g\in\mathcal G$ let $g_\#\nu_t^i$ be the image of $\nu_t^i$. \emph{Claim:} $(t,g)\mapsto\Theta(g_\#\nu_t^i)$ is locally Lipschitz on $O_i\times\mathcal G$. Given this, the set of all vectors $\Theta(g_\#\nu^i_t)$, over all $i$, $t$ and $g$, has Hausdorff dimension at most $n+\frac{d(d+1)}2<L$. So it is a null set, and it does not contain the ball found above. This proves the corollary.
+
+For the claim fix $i$, a closed ball $O\subset O_i$ and a compact set $G\subset\mathcal G$. The functions $f_j\circ g$, $g\in G$, belong to the space $Y$ of all Lipschitz functions with support in a fixed closed ball $B$, with the norm $\|f\|_Y=\sup|f|+\Lip(f)$, and they form a bounded subset of it. For $t\ne t'$ in $O$ the functionals $f\mapsto|t-t'|^{-1}(\int f\,d\nu^i_t-\int f\,d\nu^i_{t'})$ on the Banach space $Y$ are continuous, and by hypothesis they are bounded for each $f$, since a locally Lipschitz function is Lipschitz on the compact convex set $O$. By the principle of uniform boundedness they are uniformly bounded on bounded subsets of $Y$. So $|\Theta(g_\#\nu_t^i)-\Theta(g_\#\nu_{t'}^i)|\le C|t-t'|$ for $t,t'\in O$, $g\in G$. Finally $|f_j(gX)-f_j(g'X)|\le C\dist(g,g')$ for $X\in B$, and $\nu_t^i(B)$ is bounded for $t\in O$, because it is at most $\int f\,d\nu_t^i$ for some $f\in\Lip_0(\R^d)$. This gives the Lipschitz condition with respect to $g$.
+\end{proof}
+
+\section{Crossing hyperplanes}\label{sec:cross}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cross}]
+By Lemma~\ref{lem:criterion} we work in the plane, and we write $s\in(1,2)$ for the index $s-d+2$. After a rotation $\Lambda$ is the union of the lines $\R e_l$, $e_l=(\cos\varphi_l,\sin\varphi_l)$, $\varphi_l=\pi l/m$, $0\le l<m$. For $a\in[0,s)$ let $\nu_a=|x|^a\,\cH^1|_\Lambda$. This measure is diffuse for the index $s$, since its density is locally bounded and $s-1<1$, and it has restricted growth, since $a<s$. Let $D_J=\{|x|<J\}$; the hypothesis of Lemma~\ref{lem:criterion} on $D_J$ is trivial, since $D_J$ is bounded.
+
+\emph{The field.} The measure $\nu_a$ is invariant under the rotation by the angle $\pi/m$ and under the reflections in the lines $\R e_l$. So it suffices to consider the field at the point $re_0=(r,0)$, $r>0$, and its second component is $0$. For $\tau\in\R$ let
+\[
+k_l(\tau)=\frac{1-\tau\cos\varphi_l}{(1-2\tau\cos\varphi_l+\tau^2)^{(s+1)/2}},\qquad g(\tau)=\sum_{l=0}^{m-1}\bigl[k_l(\tau)+k_l(-\tau)\bigr].
+\]
+$k_l(\tau)$ is the first component of $K(e_0-\tau e_l)$; $k_0(\tau)=\sign(1-\tau)|1-\tau|^{-s}$, and the $k_l$ with $l\ge1$ are smooth and bounded. As $\tau\to\infty$, $k_l(\tau)+k_l(-\tau)=2(1-(s+1)\cos^2\varphi_l)\tau^{-s-1}+O(\tau^{-s-3})$. Since $\sum_{l=0}^{m-1}\cos^2\varphi_l=\frac m2$ for $m\ge2$,
+\begin{equation}\label{eq:tail}
+g(\tau)=-m(s-1)\tau^{-s-1}+O(\tau^{-s-3})\qquad(\tau\to\infty).
+\end{equation}
+Therefore the number
+\[
+T(a)=\int_0^\infty g(\tau)\,\tau^a\,d\tau,
+\]
+a principal value at $\tau=1$, is well defined for $0\le a<s$, and it depends continuously on $a$. By scaling, the first component of the field $F_{\delta,J}$ of Lemma~\ref{lem:criterion} at $re_0$ is $r^{a+1-s}T_{\delta/r,J/r}$, where
+\[
+T_{\kappa,N}=\sum_{l=0}^{m-1}\int_{\{|\tau|<N,\ |e_0-\tau e_l|>\kappa\}}k_l(\tau)|\tau|^a\,d\tau .
+\]
+
+\emph{Estimate of $T_{\kappa,N}$.} We claim that $|T_{\kappa,N}|\le C$ for all $\kappa>0$, $N\ge2$, and that $T_{\kappa,N}\to T(a)$ as $\kappa\to0$ and $N\to\infty$. If $\kappa$ is smaller than all $\sin\varphi_l$, $l\ge1$, and $\kappa<\frac12$, then only the term with $l=0$ depends on $\kappa$. Its part $|1-\tau|\le\frac12$ is $\int_\kappa^{1/2}v^{-s}[(1-v)^a-(1+v)^a]\,dv$, which converges as $\kappa\to0$ because the bracket is $O(v)$ and $s<2$. The rest consists of integrals of $[k_l(\tau)+k_l(-\tau)]\tau^a$ away from the singularity, and they converge as $N\to\infty$ by the expansion above. For general $\kappa$ and each $l$ the set $\{\tau\colon|e_0-\tau e_l|\le\kappa\}$ is empty or an interval with the centre $\cos\varphi_l$ and a half-length $\kappa_l\le\kappa$. If $\kappa_l\ge2$, then the domain of the $l$-th integral differs from $\{\kappa_l<|\tau|<N\}$ by a set of length at most $2$, on which $|k_l(\tau)||\tau|^a\le C$, and the integral over $\{\kappa_l<|\tau|<N\}$ is bounded, by the expansion above. If $\kappa_l<2$ or the interval is empty, the part of the domain in $\{|\tau|>3\}$ is $\{3<|\tau|<N\}$ and gives a bounded contribution for the same reason; the part in $\{|\tau|\le3\}$ is clearly bounded for $l\ge1$, and for $l=0$ it is bounded because $\int_\kappa^{1/2}v^{-s}[(1-v)^a-(1+v)^a]\,dv$ is bounded for $0<\kappa<\frac12$. This proves the claim.
+
+\emph{Choice of $a$.} For $a=0$ the density is constant. The line $\R e_0$ exerts no force on its own points, and the line $\R e_l$ acts at $e_0$ with the force $c_1(\sin\varphi_l)^{1-s}$ in the direction of its normal, whose first component is $\sin\varphi_l$. So $T(0)=c_1\sum_{l=1}^{m-1}(\sin\varphi_l)^{2-s}>0$. By \eqref{eq:tail}, $T(a)=-m(s-1)(s-a)^{-1}+O(1)\to-\infty$ as $a\uparrow s$. Hence there is $a\in(0,s)$ with $T(a)=0$. We fix it.
+
+\emph{Conclusion.} Let $B$ be the ball $|x|<R$, and let $J\ge2R$. Then
+\[
+\int_B|F_{\delta,J}|\,d\nu_a=2m\int_0^Rr^{2a+1-s}\,|T_{\delta/r,J/r}|\,dr .
+\]
+Since $2a+1-s>-1$ and $T_{\kappa,N}$ is bounded, dominated convergence shows that the upper limit for $\delta\to0$ is at most $C\sup_{N\ge J/R}\limsup_{\kappa\to0}|T_{\kappa,N}|$, which tends to $|C\,T(a)|=0$ as $J\to\infty$. By Lemma~\ref{lem:criterion} the measure $\nu_a\otimes m_{d-2}=\dist(X,E)^a\,\cH^{d-1}|_\Lambda$ is reflectionless.
+
+\emph{Symmetries.} If the measure were invariant under the translations parallel to a hyperplane $H$, then its support $\Lambda$ would contain $X+H$ for all $X\in\Lambda$. But a hyperplane contained in $\Lambda$ is one of the $m\ge2$ given ones, and these are not parallel to each other. If it were invariant under all rotations about a point, then $\Lambda$ would contain a sphere, which is impossible.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}
+The number $\xi_0$ of Theorem~\ref{thm:layers} is the critical wave number for layers at the distance $1$. Numerically, $\xi_0=2.3111$, $2.1094$, $1.8582$, $1.5175$, $0.9430$ for $s-d=-0.9$, $-0.7$, $-0.5$, $-0.3$, $-0.1$. These values are not used in the proofs. The number $L$ is even only because the critical mode $(-1)^j$ has to be admissible. The measure $\mu_{w,-\eps}$ is a translate of $\mu_{w,\eps}$: the shift $\theta\mapsto\theta+\pi$ maps $e$ to $-e$ and preserves $\cX_1$ and the equations, so by the uniqueness in the implicit function theorem $k(w,-\eps)=k(w,\eps)$ and $\psi(w,-\eps)(\theta)=-\psi(w,\eps)(\theta+\pi)$.
+\end{remark}
+
+\begin{remark}
+Near the bifurcation point there are no other solutions: there is a neighbourhood of $(\one,\xi_0,0,0)$ in $\R^L\times(0,\infty)\times\cX$ in which every solution of $\Phi(w,k,h,\sigma)=0$ with $(h,\sigma)\ne0$ belongs to a measure $\mu_{w,\eps}$ of Theorem~\ref{thm:layers}. (The equation is also necessary: by the proofs of Lemma~\ref{lem:criterion} and of \eqref{eq:uniform}, $\langle R(f\mu),1\rangle_\mu=-\int fF\,d\mu$ for $\mu=\mu(w,k,h,\sigma)$, $d=2$; so if $\mu$ is reflectionless, then $F$ is constant on the curves, and $F_x$ is odd.) Indeed, write $(h,\sigma)=\eps e+\chi$ with $\chi\in\cX_1$. Since $\Phi$ is analytic and vanishes for $h=\sigma=0$, a solution satisfies $\|L_{\xi_0}\chi\|\le\omega(\|\chi\|+|\eps|)$, where $\omega$ is as small as we like if the neighbourhood is small. By Lemma~\ref{lem:fredholm} $L_{\xi_0}$ has a bounded inverse from $\cY_1$ to $\cX_1$; so $\|\chi\|\le C\omega|\eps|$ for small $\omega$. Hence $\eps\ne0$, $\psi=\chi/\eps$ is small, $\Psi(w,k,\eps,\psi)=0$, and the uniqueness in the implicit function theorem gives $k=k(w,\eps)$, $\psi=\psi(w,\eps)$.
+\end{remark}
+
+\begin{remark}
+By Theorem~\ref{thm:layers} the flat layers with periodic masses $w$ near $(1,\dots,1)$ are limits of reflectionless measures that are not products. We do not know how far the branches $\eps\mapsto\mu_{w,\eps}$ can be continued, and whether every reflectionless product with infinitely many atoms is a limit of reflectionless measures that are not products. By \cite{OM} the reflectionless products have arbitrary masses, so that they form a family with infinitely many parameters. It is natural to ask whether almost equal masses without a period also have undulated versions.
+\end{remark}
+
+\begin{remark}
+The question of a full description of all reflectionless measures remains open. The results above show that a description must contain, besides the ordered masses of the products, families of measures with arbitrarily many real parameters.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{CFSW} X.~Cabr\'e, M.~M.~Fall, J.~Sol\`a-Morales and T.~Weth, \emph{Curves and surfaces with constant nonlocal mean curvature: meeting Alexandrov and Delaunay}, J. Reine Angew. Math. \textbf{745} (2018), 253--280; arXiv:1503.00469.
+\bibitem{CFW} X.~Cabr\'e, M.~M.~Fall and T.~Weth, \emph{Delaunay hypersurfaces with constant nonlocal mean curvature}, J. Math. Pures Appl. (9) \textbf{110} (2018), 32--70; arXiv:1602.02623.
+\bibitem{CR} M.~G.~Crandall and P.~H.~Rabinowitz, \emph{Bifurcation from simple eigenvalues}, J. Funct. Anal. \textbf{8} (1971), 321--340.
+\bibitem{GPSY} J.~G\'omez-Serrano, J.~Park, J.~Shi and Y.~Yao, \emph{Remarks on stationary and uniformly rotating vortex sheets: flexibility results}, Philos. Trans. Roy. Soc. A \textbf{380} (2022), no.~2226, 20210045; arXiv:2012.08709.
+\bibitem{JNRT} B.~Jaye, F.~Nazarov, M.~C.~Reguera and X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem. Amer. Math. Soc. \textbf{266} (2020), no.~1293; arXiv:1602.02821.
+\bibitem{MNT} I.~A.~Minlend, A.~Niang and E.~H.~A.~Thiam, \emph{Multiply-periodic hypersurfaces with constant nonlocal mean curvature}, ESAIM Control Optim. Calc. Var. \textbf{26} (2020), Paper No.~10; arXiv:1804.01782.
+\bibitem{OM} Curated by Paata Ivanisvili, \emph{Reflectionless measures on the line and their ordered masses}, manuscript (2026).
+\bibitem{RP} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres}, manuscript, version 18 (2026).
+\bibitem{RAD} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}, manuscript (2026).
+\bibitem{RW} X.~Ren and J.~Wei, \emph{Wriggled lamellar solutions and their stability in the diblock copolymer problem}, SIAM J. Math. Anal. \textbf{37} (2005), no.~2, 455--489.
+\end{thebibliography}
+
+\end{document}

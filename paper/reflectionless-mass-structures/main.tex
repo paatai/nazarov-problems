@@ -1,0 +1,743 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reflectionless measures on the line and their ordered masses},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\La}{\Lambda}
+\newcommand{\tQ}{\widetilde Q}
+\newcommand{\tnu}{\widetilde\nu}
+\newcommand{\tN}{\widetilde N}
+\newcommand{\tLa}{\widetilde\Lambda}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\avg}{avg}
+
+\begin{document}
+
+\title[Reflectionless measures and ordered masses]{Reflectionless measures on the line\\ and their ordered masses}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 31A10, 70F45, 82B21}
+\keywords{Reflectionless measures, Riesz transform, Riesz gas on the line, equilibrium configurations, monotone rearrangement}
+
+\begin{abstract}
+Let $0<\beta<1$ and $k(t)=\sign(t)|t|^{-\beta}$. A measure $\nu$ on the line is called $k$-reflectionless if its field $\int k(x-t)\,d\nu(t)$, normalized at infinity, is constant $\nu$-almost everywhere; atoms are allowed, and an atom does not act on itself. We show that these measures are described completely by their ordered masses. The data are: which masses are atoms, in which order, and how much non-atomic mass lies between them. If the total mass is infinite, every choice of such data belongs to exactly one $k$-reflectionless measure, up to a translation and a dilation; the atoms may accumulate, and a non-atomic part is allowed. If the total mass is finite, the measure is a single atom. For the Riesz transform of order $s\in(d-1,d)$ in $\R^d$ this gives a complete description of the reflectionless measures that are invariant under all translations parallel to a hyperplane. Jaye, Nazarov, Reguera and Tolsa asked for a description of all reflectionless measures. The proof rests on two inequalities whose constants depend only on $\beta$: at every point of the support the mass between this point and a fixed atom dominates the mass on the other side, and it is comparable to the compression from outside.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $d\ge2$ and $d-1<s<d$. A locally finite measure $\mu$ on $\R^d$ is \emph{reflectionless} for the $s$-Riesz transform if, in a weak sense, the field $\int\frac{x-y}{|x-y|^{s+1}}\,d\mu(y)$, normalized at infinity, is constant on the support of $\mu$; see \cite[\S3.5]{JNRT} for the definition. One assumes that $\mu$ is diffuse, that is, $\iint_{B\times B}|x-y|^{1-s}\,d\mu\,d\mu<\infty$ for every ball $B$, and that it has restricted growth at infinity, $\int_{|x|\ge1}|x|^{-s-1}\,d\mu(x)<\infty$. Such measures appear as limits in the proof of the theorem of Jaye, Nazarov, Reguera and Tolsa on the boundedness of the $s$-Riesz transform. They write \cite[\S5]{JNRT}:
+\begin{quote}
+If one could provide a full description of the reflectionless measures associated to the $s$-Riesz transform, then it is likely that a much more straightforward proof of Theorem 4.1 could be found. This, however, remains an interesting open problem.
+\end{quote}
+They give three examples: the Lebesgue measure, the surface measure of a hyperplane, and the sum of the surface measures of equally spaced parallel hyperplanes. In this paper we describe all reflectionless measures that are invariant under the translations parallel to a hyperplane. Reflectionless measures without this symmetry exist as well \cite{RP,RAD,UL}, and a description of all reflectionless measures is not known.
+
+A locally finite measure that is invariant under the translations by the vectors of $\R^{d-1}\times\{0\}$ is a product $m_{d-1}\otimes\nu$, where $m_j$ is the Lebesgue measure on $\R^j$. Put
+\[
+\beta=s-d+1\in(0,1),\qquad k(t)=\sign(t)|t|^{-\beta}\quad(t\ne0),\qquad k(0)=0.
+\]
+The measure $m_{d-1}\otimes\nu$ is reflectionless for the $s$-Riesz transform if and only if $\nu$ is reflectionless for the kernel $k$ on the line \cite[Theorem~A]{RP}. The convention $k(0)=0$ means that an atom of $\nu$, that is, a hyperplane with a constant weight, does not act on itself. So the question is one-dimensional: describe the equilibria of positive masses on the line that repel each other with the force $|t|^{-\beta}$, where masses may be concentrated in points or spread out.
+
+\subsection{Results}
+Throughout the paper $0<\beta<1$, and \emph{measure} means a positive Borel measure on $\R$ that is finite on bounded sets. A measure $\nu$ has \emph{restricted growth} if $\int(1+|t|)^{-1-\beta}\,d\nu(t)<\infty$. At the points $x$ with $\int_{|t-x|<1}|k(x-t)|\,d\nu(t)<\infty$ its field is
+\begin{equation}\label{eq:field}
+W_\nu(x)=\int\bigl[k(x-t)-k(-t)\one_{\{|t|>1\}}\bigr]\,d\nu(t);
+\end{equation}
+this integral converges absolutely, and formally $W_\nu(x)-W_\nu(x')=\int[k(x-t)-k(x'-t)]\,d\nu(t)$.
+
+\begin{definition}\label{def:refl}
+A measure $\nu$ is \emph{$k$-reflectionless} if it has restricted growth, if
+\begin{equation}\label{eq:H1}
+\iint_{J\times J}|k(x-t)|\,d\nu(x)\,d\nu(t)<\infty\quad\text{for every bounded interval }J,
+\end{equation}
+and if $W_\nu$ is constant $\nu$-almost everywhere.
+\end{definition}
+
+In \cite{RP} the definition is the weak one of \cite{JNRT}, by a pairing with Lipschitz functions, and \eqref{eq:H1} is not required. By \cite[Lemma~3.4 and Corollary~21.7]{RP} the two definitions are equivalent.
+
+\begin{definition}\label{def:mass}
+Let $\nu$ be a measure of infinite mass. Its \emph{mass axis} is $I=(0,\infty)$ if $\nu((-\infty,x])<\infty$ for all $x$, it is $I=(-\infty,0)$ if $\nu([x,\infty))<\infty$ for all $x$, and $I=\R$ otherwise. A \emph{quantile function} of $\nu$ is a nondecreasing left-continuous function $Q\colon I\to\R$ that maps the Lebesgue measure on $I$ to $\nu$. It is unique if $I\ne\R$, and unique up to a translation of the variable if $I=\R$. For an atom $x$ of $\nu$ let $[s,s']$ be the closure of $\{Q=x\}$; so $s'-s=\nu(\{x\})$. The \emph{mass structure} of $\nu$ is the family $S$ of the intervals $(s,s']$, one for each atom. If $I=\R$, it is defined up to a translation.
+\end{definition}
+
+The points of $I$ are called \emph{labels}; the label $s$ sits at the position $Q(s)$. The mass structure tells which masses are atoms, in which order, and how much non-atomic mass lies between them. Every family of pairwise disjoint bounded intervals $(s,s']\subset I$ is the mass structure of some measure with the mass axis $I$. Two measures with the same mass axis have the same mass structure if and only if one of them is the image of the other under a nondecreasing map that merges no masses.
+
+\begin{theorem}\label{thm:main}
+\textup{(a)} A nonzero $k$-reflectionless measure of finite mass is $c\,\delta_p$ with $c>0$, $p\in\R$.
+
+\textup{(b)} Let $I$ be one of the three mass axes, and let $S$ be any family of pairwise disjoint bounded intervals $(s,s']\subset I$. There is a $k$-reflectionless measure $\nu_S$ with the mass axis $I$ and the mass structure $S$. It is unique up to the maps $x\mapsto p+bx$, $p\in\R$, $b>0$.
+\end{theorem}
+
+So the $k$-reflectionless measures are exactly $0$, the measures $c\,\delta_p$, and the images of the measures $\nu_S$ under increasing affine maps. Part (a) is \cite[Theorem~F]{RP}; it is included for completeness. If the mass axis is $(0,\infty)$, the support of $\nu_S$ is bounded below (Corollary~\ref{cor:below}).
+
+\begin{corollary}\label{cor:hyper}
+Let $d\ge2$, $d-1<s<d$ and $\beta=s-d+1$. The nonzero reflectionless measures for the $s$-Riesz transform in $\R^d$ that are invariant under all translations parallel to some hyperplane are, up to rigid motions, exactly the measures $c\,m_{d-1}\otimes\delta_0$ and $m_{d-1}\otimes\nu_S$, with $\nu_S$ and its images under increasing affine maps as in Theorem~\ref{thm:main}.
+\end{corollary}
+
+\begin{corollary}\label{cor:periodic}
+Let the mass axis be $\R$, and let $S$ be invariant under the translation by $\tau>0$. Then $\nu_S$ is periodic: there is $P>0$ with $\nu_S(E+P)=\nu_S(E)$ for all Borel sets $E$, and the mass of a period is $\tau$. In particular, if all masses are atoms and all have the same mass, then the atoms are equally spaced.
+\end{corollary}
+
+The positions are controlled by the masses, with constants that depend only on $\beta$.
+
+\begin{theorem}\label{thm:apriori}
+There are $C\ge1$ and $\kappa\in(0,1+\beta)$, depending only on $\beta$, with the following property. Let $\nu$ be a $k$-reflectionless measure of infinite mass with an atom at $0$. For $x\in\supp\nu$, $x\ne0$, let $n(x)$ be the mass of the closed interval with the end points $0$ and $x$. If $x,x'\in\supp\nu\setminus\{0\}$ and $|x|\ge|x'|$, then
+\[
+\frac1C\,\frac{n(x)}{n(x')}\le\Bigl(\frac{|x|}{|x'|}\Bigr)^{1+\beta}\qquad\text{and}\qquad\Bigl(\frac{|x|}{|x'|}\Bigr)^{\kappa}\le C\,\frac{n(x)}{n(x')} .
+\]
+\end{theorem}
+
+The points $x$ and $x'$ may lie on different sides of $0$. So the theorem contains a balance: at distances of the same order the masses on the two sides of an atom are of the same order.
+
+\subsection{Relation to earlier work}
+For the logarithmic kernel, $\beta=1$, reflectionless measures occur in the spectral theory of Jacobi and Schr\"odinger operators. There one prescribes the spectrum, a closed set, and parametrizes the reflectionless operators with this spectrum by a point, and a sign, in each of its gaps; see Craig \cite{Cr} and Poltoratski and Remling \cite{PR}. For $0<\beta<1$ the support cannot be prescribed \cite[Theorem~X]{RP}. Theorem~\ref{thm:main} says that the right data are the ordered masses.
+
+For equal atoms on the whole line and forces that are summable, Georgakopoulos and Kolountzakis \cite{GK} asked whether all equilibria are arithmetic progressions, and proved it if some gap has the largest or the smallest length. Ferudun \cite{Fe} proves it for the forces $|t|^{-\sigma}$, $1<\sigma\le2$, without this condition. The force $|t|^{-\beta}$ with $0<\beta<1$ is not summable; for it Corollary~\ref{cor:periodic} contains the statement for equal atoms, and Theorem~\ref{thm:main} treats arbitrary masses. For finite systems the convexity of the energy along monotone rearrangements is the displacement convexity of McCann \cite{Mc}.
+
+This paper continues \cite{RP}. There it is shown that the atoms of a $k$-reflectionless measure are isolated points of its support, that the rest of the measure has a density, that \eqref{eq:H1} holds automatically, and that a $k$-reflectionless measure minimizes a confined interaction energy in every window. We use these facts, which are listed in Section~\ref{sec:facts}, and give complete proofs of everything else.
+
+\subsection{Outline of the proof}
+(1) Let $\nu$ be $k$-reflectionless, and compare the averages of its constant field over two sets $A<B$. The repulsion between $A$ and $B$ is equal to the compression by the masses outside. If $0$ is an atom and $A$, $B$ lie on the right of it, near $0$ and near a point $y$ of the support, this bounds the compression from outside by the mass in $[0,y]$ alone; the mass on the other side does not enter. A second choice of $A$ and $B$ bounds the mass in $[-y,y]$ by the compression. These two inequalities (Lemma~\ref{lem:two}) have constants that depend only on $\beta$, and they hold also for finite systems in a harmonic trap. They give Theorem~\ref{thm:apriori} and compactness. Existence follows: discretize the masses, put finitely many of them into a trap, where the equilibrium solves a convex problem, and pass to the limit (Section~\ref{sec:compact}).
+
+(2) Uniqueness for the mass axis $(0,\infty)$ (Section~\ref{sec:half}). Take a large block of the masses of $\nu$ and replace its exterior by a trap. The map from the block to its equilibrium in the trap is convex, because the gaps respond monotonically when a confinement is switched on. The balance of momentum of the masses up to a given label is monotone under convex maps. So the two configurations differ by at most the strength of the trap, which tends to $0$ as the block grows. The equilibrium in the trap depends on the masses only.
+
+(3) Uniqueness for the mass axis $\R$ (Sections~\ref{sec:compare}--\ref{sec:proofs}). If the exterior of a block on the left is moved away to $-\infty$, the block is deformed by a concave map. Hence every $k$-reflectionless $\nu$ with the mass structure $S$ is the image under a convex map $T$ of one measure that does not depend on $\nu$. It remains to show that $T$ is linear. If its slopes at $-\infty$ and $+\infty$ were different, then the balance of forces far to the right in the two measures could hold only if the masses far to the left were negligible there, and conversely. But at the places where the support changes from the right side to the left side this contradicts the second inequality of step (1).
+
+\section{Facts from the earlier paper}\label{sec:facts}
+
+We write $V_\beta(z)=-|z|^{1-\beta}/(1-\beta)$, so $V_\beta'=-k$. For $\nu(A)>0$ let $\avg_Af=\nu(A)^{-1}\int_Af\,d\nu$. An \emph{affine map} is a map $x\mapsto p+bx$ with $b>0$. Affine maps preserve the class of $k$-reflectionless measures \cite[Remark~3.8]{RP}, and so does the reflection $x\mapsto-x$.
+
+A point $e$ is \emph{good} for $\nu$ if $\nu([e-h,e+h])\le Mh$ for some $M$ and all small $h>0$. By the differentiation theorem Lebesgue-almost every point is good. A good point is not an atom. For $a<b$ let $\Omega=(a,b]$ and, for $a\le x\le b$,
+\begin{equation}\label{eq:WOmega}
+W^\Omega(x)=\int_{\R\setminus\Omega}\bigl[k(x-t)-k(-t)\one_{\{|t|>1\}}\bigr]\,d\nu(t)-\int_\Omega k(-t)\one_{\{|t|>1\}}\,d\nu(t),
+\end{equation}
+the field of the masses outside $\Omega$, so that $W_\nu(x)=\int_\Omega k(x-t)\,d\nu(t)+W^\Omega(x)$.
+
+\begin{proposition}[Known facts]\label{prop:facts}
+Let $\nu$ be $k$-reflectionless.
+\begin{enumerate}
+\item[(i)] If $\nu$ is finite, then $\nu=0$ or $\nu$ is a single atom.
+\end{enumerate}
+Let now $\nu$ be neither $0$ nor a single atom.
+\begin{enumerate}
+\item[(ii)] Every atom of $\nu$ is an isolated point of $\supp\nu$, the rest of $\nu$ is absolutely continuous, and every bounded component of $\R\setminus\supp\nu$ has an atom at one of its end points. If $\supp\nu=\R$, then $\nu$ is a multiple of the Lebesgue measure.
+\item[(iii)] If $a<b$ are good points, then $W^\Omega$ is continuous on $[a,b]$, $\Omega=(a,b]$.
+\item[(iv)] Let $c$ be the constant value of $W_\nu$, let $a<b$ be good, $\Omega=(a,b]$, $m=\nu(\Omega)>0$, and let $Q\colon(0,m)\to(a,b]$ be the quantile function of $\nu|_\Omega$. For a partition of $(0,m)$ into intervals of the lengths $c_1,\dots,c_K$, in this order, there is exactly one minimizer $a\le q_1<\dots<q_K\le b$ of
+\[
+\frac12\sum_{i\ne l}c_ic_lV_\beta(q_i-q_l)+\sum_ic_i\Bigl(cq_i-\int_a^{q_i}W^\Omega(x)\,dx\Bigr)
+\]
+among all $a\le q_1\le\dots\le q_K\le b$. The forces $f_i=\sum_{l\ne i}c_lk(q_i-q_l)+W^\Omega(q_i)$ satisfy $f_i=c$ if $a<q_i<b$, $f_1\le c$ if $q_1=a$, and $f_K\ge c$ if $q_K=b$.
+Consider partitions $P_1,P_2,\dots$ such that the first $n$ atoms of $\nu$ in $\Omega$ (in a fixed enumeration) are intervals of $P_n$ and all other intervals of $P_n$ have length at most $1/n$. Then the step functions that take the value $q_i$ on the $i$-th interval of $P_n$ converge to $Q$ in $L^1(0,m)$, the measures $\sum_ic_i\delta_{q_i}$ converge weakly to $\nu|_\Omega$, and the point $q_i$ that belongs to a given atom converges to this atom.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is \cite[Theorem~F]{RP}. (ii) is contained in \cite[Theorems~IP$^*$, T$^*$(iii) and~19.13, Corollary~M$^*$]{RP}, (iii) in \cite[Lemma~19.1]{RP}, and (iv) in \cite[Proposition~19.5]{RP}. In all these statements the atoms may accumulate, and a non-atomic part is allowed.
+\end{proof}
+
+We need limits of $k$-reflectionless measures and of finite systems in a harmonic trap.
+
+\begin{definition}\label{def:theta}
+Let $\theta\ge0$. A \emph{$\theta$-equilibrium} is a $k$-reflectionless measure if $\theta=0$, and a finite sum $\nu=\sum_{i=0}^nw_i\delta_{x_i}$ with $n\ge1$, $x_0<\dots<x_n$, $w_i>0$, and
+\begin{equation}\label{eq:theta}
+F_i-F_{i'}=\theta(x_i-x_{i'})\quad(0\le i,i'\le n),\qquad F_i=\sum_{j\ne i}w_jk(x_i-x_j),
+\end{equation}
+if $\theta>0$. We also call the points $x_i$, or their gaps, a $\theta$-equilibrium of the weights $w_0,\dots,w_n$.
+\end{definition}
+
+So in both cases there is $c$ with $W_\nu(x)=\theta x+c$ for $\nu$-almost every $x$, and \eqref{eq:H1} holds.
+
+\begin{lemma}[Vague limits]\label{lem:vague}
+Let $\nu_n$ be $\theta_n$-equilibria, $\theta_n\to0$, that converge vaguely to a measure $\nu$, and let $\sup_n\int_{|t|>T}|t|^{-1-\beta}\,d\nu_n(t)\to0$ as $T\to\infty$. Then $\nu$ is $k$-reflectionless.
+\end{lemma}
+
+\begin{proof}
+If $\theta_n=0$ for all $n$, this is \cite[Lemma~23.1]{RP}. That proof uses the equation for $\nu_n$ only in the form that a pairing $\ell_{\nu_n}(g_n)$ vanishes for certain Lipschitz functions $g_n$ with a common bounded support, a common bound and $\int g_n\,d\nu_n=0$, and only in the limit $n\to\infty$. For a finite sum of atoms $\ell_{\nu_n}(g_n)=-\int g_nW_{\nu_n}\,d\nu_n$ by \cite[Lemma~3.4]{RP}, and this is $-\theta_n\int g_n(x)\,x\,d\nu_n(x)\to0$. So the proof applies without change.
+\end{proof}
+
+\section{Finite blocks}\label{sec:blocks}
+
+\subsection{Equilibria in a trap}
+
+\begin{lemma}\label{lem:trap}
+Let $n\ge1$, $w_0,\dots,w_n>0$ and $\theta>0$. There is exactly one $\theta$-equilibrium of these weights up to translations, and for different $\theta$ they are dilates of each other.
+\end{lemma}
+
+\begin{proof}
+On the closed convex set $X=\{x_0\le\dots\le x_n\}\subset\R^{n+1}$ consider
+\[
+U(x)=\sum_{i<j}w_iw_jV_\beta(x_i-x_j)+\frac\theta2\sum_iw_ix_i^2 .
+\]
+It is continuous and tends to $\infty$ at infinity, because $1-\beta<2$; so it has a minimizer. Suppose that a minimizer has coinciding points, and let $x_a=\dots=x_b$, $a<b$, be a maximal block of them. If $x_b$ is moved to the right by a small $\delta>0$, the pairs inside the block change $U$ by $-c\,\delta^{1-\beta}$, $c>0$, and all other terms by $O(\delta)$; so $U$ decreases, a contradiction. Hence the minimizer lies in the interior of $X$, where $\partial U/\partial x_i=w_i(\theta x_i-F_i)=0$. On $X$ the function $U$ is strictly convex, because $V_\beta$ is convex on $(-\infty,0]$. So there is exactly one point in the interior of $X$ with $F_i=\theta x_i$ for all $i$. If $x$ satisfies \eqref{eq:theta}, then $F_i=\theta x_i+c$ for some $c$, and the translate $x+c/\theta$ is this point. Finally, if $x$ is a $\theta$-equilibrium and $b>0$, then $bx$ is a $b^{-1-\beta}\theta$-equilibrium, since $k(bt)=b^{-\beta}k(t)$.
+\end{proof}
+
+\subsection{The response of the gaps}
+A \emph{block} is a configuration $z_0<\dots<z_n$, $n\ge1$, with weights $w_0,\dots,w_n>0$ and gaps $g_i=z_{i+1}-z_i$, $0\le i<n$. A \emph{right exterior} is a measure $\rho\ne0$ on $[z_n+\delta,\infty)$ for some $\delta>0$. A \emph{left exterior} is a measure $\rho^-$ on $(-\infty,z_0)$ with $\rho^-((z_0-h,z_0))\le Mh$ for some $M$ and all small $h>0$; it may be $0$. Both are supposed to have restricted growth. With the exterior $e=\rho+\rho^-$ the forces are given by
+\[
+F_i-F_{i'}=\sum_jw_j\bigl[k(z_i-z_j)-k(z_{i'}-z_j)\bigr]+\int\bigl[k(z_i-t)-k(z_{i'}-t)\bigr]\,de(t).
+\]
+For $t\notin[z_i,z_{i+1}]$ let $A_i(t)$ be the mean of $\beta(1+\beta)|t-x|^{-2-\beta}$ over $x\in(z_i,z_{i+1})$. Put
+\begin{gather*}
+Q_{il}=g_l\Bigl(\sum_{j>l}w_jA_i(z_j)+\int A_i\,d\rho\Bigr)\ (l>i),\qquad Q_{il}=g_l\Bigl(\sum_{j\le l}w_jA_i(z_j)+\int A_i\,d\rho^-\Bigr)\ (l<i),\\
+R_i=\int A_i(t)(t-z_n)\,d\rho(t)>0,\qquad L_i=\int A_i(t)(z_0-t)\,d\rho^-(t)\ge0 .
+\end{gather*}
+These numbers are finite: near $z_0$ one has $A_0(t)(z_0-t)\le C(z_0-t)^{-\beta}$, which is integrable by the bound on $\rho^-$, and $A_i$ is bounded there if $i\ge1$; for large $|t|$ use restricted growth.
+
+\begin{lemma}\label{lem:response}
+\textup{(i)} $Q_{il}\le Q_{i+1,l}$ for $l\ge i+2$, $Q_{il}\ge Q_{i+1,l}$ for $l\le i-1$, $R_i\le R_{i+1}$ and $L_i\ge L_{i+1}$.
+
+\textup{(ii)} Let the block move with the parameter $\sigma$ such that $z_n$ is fixed and $g_l'=g_l\varphi_l$ for $0\le l<n$. Let $\rho$ be fixed, and let $\rho^-$ be dilated about $z_0$: a mass that is at the distance $u$ from $z_0$ moves such that $u'=u$. Then
+\begin{equation}\label{eq:response}
+(F_{i+1}-F_i)'=-g_i\Bigl\{\sum_{l\ne i}Q_{il}(\varphi_i-\varphi_l)+(L_i+R_i)\varphi_i-L_i\Bigr\}-\beta(F_{i+1}-F_i)\varphi_i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(i) The function $|t-x|^{-2-\beta}$ of $x$ increases on both gaps $i$, $i+1$ if $t$ lies to the right of them, and decreases if $t$ lies to the left. If $l\ge i+2$, then all masses that occur in $Q_{il}$ and $Q_{i+1,l}$ lie to the right of both gaps, and if $l\le i-1$, they lie to the left. The same holds for $\rho$ and $\rho^-$.
+
+(ii) Let $b(u)=\beta u^{-1-\beta}$ for $u>0$; so $b(u)u=\beta u^{-\beta}$. Consider a mass at a point $t\notin[z_i,z_{i+1}]$, let $u>0$ be its distance to the interval $[z_i,z_{i+1}]$, and let $p=k(z_{i+1}-t)-k(z_i-t)$. On both sides of the interval $p=(u+g_i)^{-\beta}-u^{-\beta}$, and $g_iA_i(t)=b(u)-b(u+g_i)$. Hence
+\[
+p'=b(u)u'-b(u+g_i)(u'+g_i\varphi_i)=g_iA_i(t)u'-b(u+g_i)g_i\varphi_i,\qquad b(u+g_i)g_i=g_iA_i(t)u+\beta p,
+\]
+and therefore
+\begin{equation}\label{eq:pprime}
+p'=g_iA_i(t)(u'-u\varphi_i)-\beta p\,\varphi_i .
+\end{equation}
+Now $u$ is the sum of the gaps $g_l$ between the gap $i$ and the mass, of $t-z_n$ if the mass belongs to $\rho$, and of $z_0-t$ if it belongs to $\rho^-$. The derivative of $g_l$ is $g_l\varphi_l$, that of $t-z_n$ is $0$, and that of $z_0-t$ is $z_0-t$. So $u'-u\varphi_i$ is the sum of the numbers $g_l(\varphi_l-\varphi_i)$ over these gaps, of $-(t-z_n)\varphi_i$ for $\rho$, and of $(z_0-t)(1-\varphi_i)$ for $\rho^-$. The two points $z_i$ and $z_{i+1}$ contribute $(w_i+w_{i+1})g_i^{-\beta}$ to $F_{i+1}-F_i$, with the derivative $-\beta(w_i+w_{i+1})g_i^{-\beta}\varphi_i$. Adding all contributions with their weights gives \eqref{eq:response}. The integrals and their derivatives converge locally uniformly by the bounds stated before the lemma.
+\end{proof}
+
+\begin{lemma}[Monotone systems]\label{lem:system}
+Let $n\ge1$ and let $Q_{il}\ge0$ $(0\le i,l<n$, $l\ne i)$, $L_i,R_i\ge0$ satisfy the inequalities of Lemma~\ref{lem:response}(i), and let $L_i+R_i>0$. Then the system
+\begin{equation}\label{eq:system}
+\sum_{l\ne i}Q_{il}(\varphi_i-\varphi_l)+(L_i+R_i)\varphi_i=L_i\qquad(0\le i<n)
+\end{equation}
+has exactly one solution, and $1\ge\varphi_0\ge\varphi_1\ge\dots\ge\varphi_{n-1}\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $N$ be the matrix of the system. Its off-diagonal entries are $\le0$ and its row sums are $L_i+R_i>0$. So it is strictly diagonally dominant, $e^{-tN}$ has nonnegative entries for $t\ge0$ and tends to $0$ as $t\to\infty$. Let $f$ solve $f'=-Nf+L$, $f(0)=0$, with $L=(L_i)$. Then $f\ge0$ and $f(t)\to\varphi=N^{-1}L$. As $N(1,\dots,1)=L+R$, the function $1-f$ solves $(1-f)'=-N(1-f)+R$ with the initial value $1$, so $f\le1$. Put $d_i=f_i-f_{i+1}$, $0\le i\le n-2$. With $f_i-f_l=\sum_{m=i}^{l-1}d_m$ for $l>i$, and similarly for $l<i$, we get
+\[
+\sum_{l\ne i}Q_{il}(f_i-f_l)=\sum_{m\ge i}Q_i^>(m)d_m-\sum_{m<i}Q_i^<(m)d_m,\qquad Q_i^>(m)=\sum_{l>m}Q_{il},\quad Q_i^<(m)=\sum_{l\le m}Q_{il}.
+\]
+Subtract the equation for $f_{i+1}'$ from that for $f_i'$:
+\begin{multline*}
+d_i'=\sum_{m>i}\bigl[Q_{i+1}^>(m)-Q_i^>(m)\bigr]d_m+\sum_{m<i}\bigl[Q_i^<(m)-Q_{i+1}^<(m)\bigr]d_m-\bigl[Q_i^>(i)+Q_{i+1}^<(i)+L_i+R_i\bigr]d_i\\
++(L_i-L_{i+1})(1-f_{i+1})+(R_{i+1}-R_i)f_{i+1}.
+\end{multline*}
+The brackets in the two sums are $\ge0$, since they contain only $l\ge i+2$ and $l\le i-1$, respectively. The last line is $\ge0$ as well. So $d'=Cd+r$ with a constant matrix $C$ whose off-diagonal entries are $\ge0$, $r(t)\ge0$ and $d(0)=0$. Hence $d(t)=\int_0^te^{(t-\tau)C}r(\tau)\,d\tau\ge0$, and $\varphi_i-\varphi_{i+1}=\lim d_i(t)\ge0$.
+\end{proof}
+
+\subsection{Squeezing and relaxation}
+
+\begin{lemma}[Squeezing]\label{lem:squeeze}
+Let $z_0<\dots<z_n$ be a block with a right exterior $\rho$, without left exterior, and with $F_{i+1}=F_i$ for $0\le i<n$. Let $G_0<\dots<G_n$ be a $\theta$-equilibrium of the same weights, $\theta>0$. Then the ratios $(G_{i+1}-G_i)/(z_{i+1}-z_i)$ are nondecreasing in $i$.
+\end{lemma}
+
+\begin{proof}
+For $\tau\ge0$ we look for blocks with the same weights, the last point $z_n$, the exterior $\rho$, and
+\begin{equation}\label{eq:squeeze}
+F_{i+1}-F_i=\tau g_i\qquad(0\le i<n).
+\end{equation}
+For $\tau=0$ we have the given block. Along a differentiable curve of solutions with $g_i'=g_i\varphi_i$, \eqref{eq:response} without left exterior gives
+\[
+\sum_{l\ne i}Q_{il}(\varphi_i-\varphi_l)+K_i\varphi_i=-1,\qquad K_i=R_i+(1+\beta)\tau .
+\]
+Here $0<K_0\le K_1\le\dots$. So $\psi_i=-K_0\varphi_i$ solves \eqref{eq:system} with $K_0$ in place of $L_i$ and $K_i-K_0$ in place of $R_i$. By Lemma~\ref{lem:system} the linearized equation is uniquely solvable, and
+\begin{equation}\label{eq:squeezerates}
+0\ge\varphi_{n-1}\ge\dots\ge\varphi_1\ge\varphi_0\ge-1/K_0 .
+\end{equation}
+By the implicit function theorem there is a $C^1$ curve of solutions near every solution. The gaps do not increase along it, so the points stay in $[z_0,z_n]$ and $R_0$ is bounded below by a positive number. Hence the numbers $\log g_i$ are bounded on bounded intervals of $\tau$, and the curve that starts with the given block exists for all $\tau\ge0$.
+
+Let $h_i(\tau)=\tau^{1/(1+\beta)}g_i(\tau)$. Since $\varphi_i\ge-1/((1+\beta)\tau)$, $h_i$ is nondecreasing. In $F_{i+1}-F_i$ all contributions except those of the points $i$ and $i+1$ are negative; so \eqref{eq:squeeze} gives $(w_i+w_{i+1})g_i^{-\beta}\ge\tau g_i$, that is, $h_i^{1+\beta}\le w_i+w_{i+1}$. Hence $h_i(\tau)$ has a limit $h_i^*\in(0,\infty)$ as $\tau\to\infty$. Multiply \eqref{eq:squeeze} by $\tau^{-\beta/(1+\beta)}$. The part of the exterior is at most $\tau^{-\beta/(1+\beta)}g_i\int\beta(t-z_n)^{-1-\beta}\,d\rho(t)\to0$. In the limit we see that the numbers $h_i^*$ are the gaps of a $1$-equilibrium of the weights. By Lemma~\ref{lem:trap} they are proportional to the gaps of $G$. Finally, $\log(g_{i+1}/g_i)$ has the derivative $\varphi_{i+1}-\varphi_i\ge0$, so its limit at infinity is at least its value for $\tau=0$. This is the claim.
+\end{proof}
+
+\begin{lemma}[Relaxation]\label{lem:relax}
+Let $z_0<\dots<z_n$ be a block with a right exterior $\rho$ and a left exterior $\rho^-$, with $F_{i+1}=F_i$ for $1\le i<n$ and $F_1-F_0=e_0\ge0$. There is a block $y_0<\dots<y_n=z_n$ with the same weights such that, with the right exterior $\rho$ and without left exterior, $F_{i+1}=F_i$ for $0\le i<n$, and the ratios $(y_{i+1}-y_i)/(z_{i+1}-z_i)$ are at least $1$ and nonincreasing in $i$.
+\end{lemma}
+
+\begin{proof}
+For $\sigma\ge0$ let $\rho^-_\sigma$ be the image of $\rho^-$ under the map that moves a mass at the distance $u$ from $z_0$ to the distance $e^\sigma u$ from the first point of the block. We look for blocks with the last point $z_n$ and the exteriors $\rho$, $\rho^-_\sigma$ such that
+\begin{equation}\label{eq:relax}
+F_{i+1}-F_i=0\ (1\le i<n),\qquad F_1-F_0=e^{-\beta\sigma}e_0 .
+\end{equation}
+For $\sigma=0$ we have the given block. Along a curve of solutions with $g_i'=g_i\varphi_i$ put $e=e^{-\beta\sigma}e_0$. By \eqref{eq:response} the numbers $\varphi_i$ solve \eqref{eq:system} with $L_0+\beta e/g_0$ in place of $L_0$: for $i=0$, \eqref{eq:response} reads $-\beta e=-g_0\{\dots\}-\beta e\varphi_0$. The hypotheses of Lemma~\ref{lem:system} are satisfied, since $e\ge0$ and $R_i>0$. So the linearized equation is uniquely solvable, there is a $C^1$ curve of solutions near every solution, and $1\ge\varphi_0\ge\dots\ge\varphi_{n-1}\ge0$ along it. Hence $g_i(0)\le g_i(\sigma)\le e^\sigma g_i(0)$, the curve exists for all $\sigma\ge0$, and the ratios $g_i(\sigma)/g_i(0)$ are at least $1$ and nonincreasing in $i$.
+
+It remains to let $\sigma\to\infty$. In $F_{i+1}-F_i\ge0$ all contributions except those of the points $i$ and $i+1$ are $\le0$, so
+\[
+(w_i+w_{i+1})g_i^{-\beta}\ge\int\bigl[(t-z_{i+1})^{-\beta}-(t-z_i)^{-\beta}\bigr]\,d\rho(t).
+\]
+Let $i=n-1,n-2,\dots$ successively. If $z_{i+1}\ge z_n-C$ and $g_i\ge1$, the right side is at least $\int[(t-z_n+C)^{-\beta}-(t-z_n+C+1)^{-\beta}]\,d\rho(t)>0$. So all $g_i(\sigma)$ are bounded and increase to finite limits, which are the gaps of a block $y$ with $y_n=z_n$. The contribution of $\rho^-_\sigma$ to $F_{i+1}-F_i$ has the modulus
+\[
+\int\bigl[(z_i-z_0+e^\sigma u)^{-\beta}-(z_{i+1}-z_0+e^\sigma u)^{-\beta}\bigr]\,d\rho^-,\qquad u=\text{distance to the first point for }\sigma=0 .
+\]
+The integrand is at most $u^{-\beta}$ for $u\le1$ and at most $Cu^{-1-\beta}$ for $u>1$, and it tends to $0$. So the contribution tends to $0$ by dominated convergence, and $e^{-\beta\sigma}e_0\to0$. Hence $y$ has the required properties.
+\end{proof}
+
+\section{Two inequalities}\label{sec:two}
+
+Let $\nu\ne0$ be a $\theta$-equilibrium, $\theta\ge0$, and not a single atom. A point $o$ is \emph{two-sided} for $\nu$ if $\nu((o-h,o])>0$ and $\nu([o,o+h))>0$ for every $h>0$. Atoms are two-sided, and so is $\nu$-almost every point: a point of $\supp\nu$ that is not two-sided is no atom and is an end point of a component of $\R\setminus\supp\nu$, and there are countably many such points.
+
+In this section $0$ is two-sided. For $y>0$ put
+\begin{gather*}
+N^+(y)=\nu([0,y]),\qquad N^-(y)=\nu([-y,0]),\qquad N(y)=\nu([-y,y]),\\
+a(y)=\frac\theta\beta+\int_{|t|>y}|t|^{-1-\beta}\,d\nu(t).
+\end{gather*}
+These functions are continuous from the right. The number $a(y)$ measures the compression from outside. Let $d=\dist(0,\supp\nu\setminus\{0\})\ge0$. The constants $C_i$, $c_i$ depend only on $\beta$. For disjoint sets $A$, $B$ let $I(A,B)=\iint_{A\times B}|x-x'|^{-\beta}\,d\nu(x)\,d\nu(x')$.
+
+\begin{lemma}\label{lem:balance}
+Let $A<B$ be disjoint bounded intervals of positive measure, and let $M$ be the set of the points between them. Then
+\begin{multline}\label{eq:balance}
+\Bigl(\frac1{\nu(A)}+\frac1{\nu(B)}\Bigr)I(A,B)+\int_M\bigl[\avg_{x\in B}(x-t)^{-\beta}+\avg_{x\in A}(t-x)^{-\beta}\bigr]\,d\nu(t)\\
+=\theta\bigl[\avg_{x\in B}x-\avg_{x\in A}x\bigr]+\int_{t\text{ right of }B}\bigl[\avg_{x\in B}(t-x)^{-\beta}-\avg_{x\in A}(t-x)^{-\beta}\bigr]\,d\nu(t)\\
++\int_{t\text{ left of }A}\bigl[\avg_{x\in A}(x-t)^{-\beta}-\avg_{x\in B}(x-t)^{-\beta}\bigr]\,d\nu(t),
+\end{multline}
+and all integrands are $\ge0$.
+\end{lemma}
+
+\begin{proof}
+For $\nu$-almost all $x\in B$, $x'\in A$ we have $\int[k(x-t)-k(x'-t)]\,d\nu(t)=W_\nu(x)-W_\nu(x')=\theta(x-x')$. Average over $x\in B$ and $x'\in A$. The double integrals converge absolutely, over bounded sets of $t$ by \eqref{eq:H1}, and for large $|t|$ because $|k(x-t)-k(x'-t)|\le C|t|^{-1-\beta}$. Since $k$ is odd, $\iint_{A\times A}k(x-t)\,d\nu\,d\nu=0$, and the same holds for $B$. The remaining terms are \eqref{eq:balance}.
+\end{proof}
+
+In words: the repulsion between $A$ and $B$ equals the compression from outside.
+
+\begin{lemma}\label{lem:two}
+There are $C_1,C_2,c_2>0$, depending only on $\beta$, such that for all $y>0$:
+\begin{enumerate}
+\item[(a)] if $\nu([y/2,y])>0$ or $y\in\supp\nu$, then $a(y)\le C_1N^+(y)\,y^{-1-\beta}$; if $\nu([-y,-y/2])>0$ or $-y\in\supp\nu$, then $a(y)\le C_1N^-(y)\,y^{-1-\beta}$;
+\item[(b)] there are $y_1,y_2\in(y,2y)$ such that $\bigl(\frac1{\nu(A)}+\frac1{\nu(B)}\bigr)I(A,B)\le C_2\,y\,a(y)$ for every partition of $[-y_2,y_1]$ into two intervals $A<B$ of positive measure;
+\item[(c)] if $y\ge d$, then $a(y)\ge c_2N(y)\,y^{-1-\beta}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By reflection we may consider the first statement. Let first $\nu([y/2,y])>0$. Put
+\[
+\Phi(v)=\int_{[0,v)}(v-t)^{-\beta}\,d\nu(t),\qquad\Psi(u)=\int_{(u,y]}(t-u)^{-\beta}\,d\nu(t)\qquad(0<u,v<y).
+\]
+By Fubini's theorem $\int_0^y\Phi\,dv$ and $\int_0^y\Psi\,du$ are at most $y^{1-\beta}N^+(y)/(1-\beta)$. So there are $u\in(\frac y8,\frac y4)$ and $v\in(\frac{3y}8,\frac y2)$ with $\Psi(u),\Phi(v)\le8(1-\beta)^{-1}N^+(y)y^{-\beta}$. Apply \eqref{eq:balance} to $A=[0,u]$ and $B=[v,y]$; $\nu(A)>0$, because $0$ is two-sided. The left side of \eqref{eq:balance} is
+\[
+\avg_{x\in B}\int_{[0,v)}(x-t)^{-\beta}\,d\nu(t)+\avg_{x\in A}\int_{(u,y]}(t-x)^{-\beta}\,d\nu(t)\le\Phi(v)+\Psi(u).
+\]
+On the right side the first term is at least $\theta(v-u)$. For $t>y$ the integrand is at least $(t-v)^{-\beta}-(t-u)^{-\beta}\ge\beta(v-u)t^{-1-\beta}$, and for $t<-y$ it is at least $(u+|t|)^{-\beta}-(v+|t|)^{-\beta}\ge\beta(v-u)(2|t|)^{-1-\beta}$. The masses in $[-y,0)$ contribute nonnegative terms, which we omit. As $v-u\ge y/8$, the right side is at least $\beta2^{-4-\beta}\,y\,a(y)$. This proves (a) with $C_1=2^{8+\beta}/(\beta(1-\beta))$. If $y\in\supp\nu$, apply this to $(1+\frac1n)y$ and let $n\to\infty$.
+
+(b) By Fubini's theorem
+\[
+\int_y^{2y}\Bigl(\int_{(y_1,8y]}(t-y_1)^{-\beta}\,d\nu(t)\Bigr)dy_1\le\frac{(8y)^{1-\beta}}{1-\beta}\,\nu((y,8y]),\qquad\nu((y,8y])\le(8y)^{1+\beta}a(y).
+\]
+So there is $y_1\in(y,2y)$ with $\int_{(y_1,8y]}(t-y_1)^{-\beta}\,d\nu\le C\,y\,a(y)$. Choose $y_2$ in the same way on the left. Let $A<B$ be a partition of $[-y_2,y_1]$. Nothing lies between $A$ and $B$, so the left side of the claim is the right side of \eqref{eq:balance}. There the first term is at most $4\theta y$. For $y_1<t\le8y$ the integrand is at most $(t-y_1)^{-\beta}$, and for $t>8y$ it is at most $(t-y_1)^{-\beta}-(t+y_2)^{-\beta}\le4\beta y(3t/4)^{-1-\beta}$. The left side is symmetric.
+
+(c) Let first $\nu([-y,y]\setminus\{0\})>0$, say $\nu((0,y])>0$; the other case is symmetric. Use (b) with $A=[-y_2,0]$ and $B=(0,y_1]$. As $I(A,B)\ge(4y)^{-\beta}\nu(A)\nu(B)$,
+\[
+(4y)^{-\beta}N(y)\le(4y)^{-\beta}(\nu(A)+\nu(B))\le C_2\,y\,a(y).
+\]
+The remaining case is $y=d>0$; let $y'$ decrease to $d$.
+\end{proof}
+
+The point of (a) is that only the mass on the side of $y$ enters. The points $y_1$, $y_2$ in (b) do not depend on the partition.
+
+\begin{lemma}[Scale function]\label{lem:scale}
+For $R>0$ let
+\[
+\La(R)=\frac\theta\beta R^{1+\beta}+\int\min\bigl(1,(R/|t|)^{1+\beta}\bigr)\,d\nu(t).
+\]
+\begin{enumerate}
+\item[(a)] $\La(R)=N(R)+R^{1+\beta}a(R)$. The function $\La$ is continuous and nondecreasing, and $\La(\varrho R)\le\varrho^{1+\beta}\La(R)$ for $\varrho\ge1$.
+\item[(b)] $\La(\varrho R)\ge\varrho^\kappa\La(R)$ for $R\ge d$, $R>0$, $\varrho\ge1$, with $\kappa=(1+\beta)c_2/(1+c_2)\in(0,1+\beta)$.
+\item[(c)] For $x\in\supp\nu$, $x\ne0$, let $n(x)$ be the mass of the closed interval with the end points $0$ and $x$. Then $n(x)\le\La(|x|)\le C_3\,n(x)$ with $C_3=(1+1/c_2)C_1$.
+\item[(d)] For almost every $R$, $\;R\,\frac d{dR}\log\bigl(R^{-1-\beta}\La(R)\bigr)=-(1+\beta)N(R)/\La(R)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is clear. By Tonelli's theorem $\La(R_2)-\La(R_1)=\int_{R_1}^{R_2}(1+\beta)R^\beta a(R)\,dR$, so
+\[
+R\La'(R)=(1+\beta)R^{1+\beta}a(R)=(1+\beta)(\La(R)-N(R))
+\]
+almost everywhere, which is (d). By Lemma~\ref{lem:two}(c), $N(R)\le c_2^{-1}R^{1+\beta}a(R)$ for $R\ge d$, hence
+\begin{equation}\label{eq:Lambda}
+\La(R)\le(1+1/c_2)R^{1+\beta}a(R)\qquad(R\ge d,\ R>0),
+\end{equation}
+and $R\La'\ge\kappa\La$; this gives (b). In (c) we have $|x|\ge d$. The upper bound follows from \eqref{eq:Lambda} and Lemma~\ref{lem:two}(a), the lower bound from $n(x)\le N(|x|)\le\La(|x|)$.
+\end{proof}
+
+By (c), $N^-(y)\le C_3N^+(y)$ at every point $y>0$ of the support: the masses on the two sides are balanced.
+
+\begin{remark}
+Lemma~\ref{lem:two}(c) holds for all $y\ge d$, but the bound in (a) and the balance hold in general only at points of the support. Consider the $k$-reflectionless measure on a half-line whose atoms have the masses $1,1,M,1,1,\dots$, in this order, normalized such that the first two atoms are $0$ and $1$ (Theorem~\ref{thm:existence}). By (a) for $y=1$ the third atom $p$ satisfies $Mp^{-1-\beta}\le2C_1$, so $p\to\infty$ as $M\to\infty$. For $1\le y<p$ we have $a(y)=a(1)\ge2c_2$ and $N(y)=2$, so $a(y)y^{1+\beta}/N(y)$ is not bounded by a constant that depends only on $\beta$. If the masses are $1,M,1,1,\dots$ and the measure is reflected such that $0$ is its last atom, then $N^+(y)=1$ for all $y$, but $N(y)\ge1+M$ for $y\ge d$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:apriori}]
+Let $x,x'$ be as in the theorem. By Lemma~\ref{lem:scale}(a),(c), $(|x|/|x'|)^{1+\beta}\ge\La(|x|)/\La(|x'|)\ge n(x)/(C_3n(x'))$. By Lemma~\ref{lem:scale}(b),(c), $(|x|/|x'|)^\kappa\le\La(|x|)/\La(|x'|)\le C_3n(x)/n(x')$.
+\end{proof}
+
+\begin{corollary}\label{cor:below}
+If $\nu$ is $k$-reflectionless and has the mass axis $(0,\infty)$, then $\supp\nu$ is bounded below.
+\end{corollary}
+
+\begin{proof}
+Let $0$ be two-sided, after a translation. If $-y\in\supp\nu$, then $N(y)\le\La(y)\le C_3N^-(y)\le C_3\nu((-\infty,0])<\infty$. As $N(y)\to\infty$ for $y\to\infty$, such $y$ are bounded.
+\end{proof}
+
+\section{Compactness and existence}\label{sec:compact}
+
+Let $\nu$ be a $\theta$-equilibrium that is not a single atom, and let $Q$ be a nondecreasing left-continuous function on an interval $I'$ that maps the Lebesgue measure on $I'$ to $\nu$. As in Definition~\ref{def:mass}, $\nu$ has a mass structure $S'$, a family of pairwise disjoint intervals $(s,s']\subset I'$. By Proposition~\ref{prop:facts}(ii) all atoms are isolated points of $\supp\nu$. So
+\begin{equation}\label{eq:strict}
+Q(s)<Q(s')\quad\text{if }s<s'\text{ are labels that do not lie in one element of }S'.
+\end{equation}
+Let $(u,v]\in S'$ and $Q=0$ on $(u,v]$. For a label $s\notin(u,v]$ let $n(s)$ be the mass of the closed interval with the end points $0$ and $Q(s)$; it is $n(Q(s))$ in the notation of Lemma~\ref{lem:scale}(c). By \eqref{eq:strict},
+\begin{equation}\label{eq:ns}
+\begin{aligned}
+s-u&\le n(s)\le s^+-u&&\text{for }s>v,\text{ if }s^+\ge s\text{ is a label not interior to an element of }S',\\
+v-s&\le n(s)\le v-s^-&&\text{for }s\le u,\text{ if }s^-<s\text{ is a label not interior to an element of }S'.
+\end{aligned}
+\end{equation}
+Here $s^+$ and $s^-$ may also be the end points of $I'$. In particular $n(s)\ge v-u$. By Lemma~\ref{lem:scale}(c),
+\begin{equation}\label{eq:nLambda}
+n(s)\le\La(|Q(s)|)\le C_3\,n(s)\qquad(s\in I'\setminus(u,v]).
+\end{equation}
+
+\begin{proposition}[Compactness]\label{prop:compact}
+Let $I=(0,\infty)$ or $I=\R$, let $S\ne\emptyset$ be a family of pairwise disjoint bounded intervals $(s,s']\subset I$, let $J_0=(u,v]\in S$, and let $s_1>v$. Let $I_n=(\alpha_n,\omega_n)$ with $\omega_n\to\infty$ or $\omega_n=\infty$, and with $\alpha_n=0$ if $I=(0,\infty)$, $\alpha_n\to-\infty$ or $\alpha_n=-\infty$ if $I=\R$. Let $\nu_n$ be $\theta_n$-equilibria with quantile functions $Q_n\colon I_n\to\R$ and mass structures $S_n$. Suppose that
+\begin{enumerate}
+\item[(i)] every element of $S$ belongs to $S_n$ for all large $n$;
+\item[(ii)] every label in $I$ that is not interior to an element of $S$ is the limit of labels in $I_n$ that are not interior to elements of $S_n$;
+\item[(iii)] $Q_n=0$ on $J_0$ and $Q_n(s_1)=1$.
+\end{enumerate}
+Then $\theta_n\to0$, and a subsequence of $Q_n$ converges almost everywhere on $I$ to the quantile function of a $k$-reflectionless measure with the mass axis $I$ and the mass structure $S$.
+\end{proposition}
+
+\begin{proof}
+Let $\La_n$, $N_n$, $a_n$, $n_n$ be the quantities defined above for $\nu_n$. All statements are for large $n$. The letter $C$ stands for constants that do not depend on $n$, and $C(s)$ may depend on the label $s$.
+
+\emph{Step 1: positions.} For every $s\in I\setminus J_0$ we have $v-u\le n_n(s)\le C(s)$. Indeed, the elements of $S$ are bounded, so there is a label $s_0>s$ that is not interior to an element of $S$, and by (ii) and \eqref{eq:ns} $n_n(s)\le C(s)$ if $s>v$. If $s\le u$, we argue in the same way on the left if $I=\R$, and we use $s^-=\alpha_n=0$ if $I=(0,\infty)$. By \eqref{eq:nLambda}, $v-u\le\La_n(1)\le C$, and $1\in\supp\nu_n$. Lemma~\ref{lem:scale}(b) with $R=1$ or with $R=|Q_n(s)|$ gives
+\begin{equation}\label{eq:positions}
+|Q_n(s)|^\kappa\le\max\Bigl(1,\frac{C_3n_n(s)}{\La_n(1)}\Bigr)\le C(s),\qquad|Q_n(s)|^{-\kappa}\le\max\Bigl(1,\frac{\La_n(1)}{v-u}\Bigr)\le C .
+\end{equation}
+Moreover, by \eqref{eq:ns}, \eqref{eq:nLambda} and Lemma~\ref{lem:scale}(a),
+\begin{equation}\label{eq:labels}
+|s|\le C+n_n(s)\le C+C\max(1,|Q_n(s)|)^{1+\beta}\qquad(s\in I_n).
+\end{equation}
+
+\emph{Step 2: no mass escapes, and $\theta_n\to0$.} Let $h_n(R)=R^{-1-\beta}\La_n(R)$. By Lemma~\ref{lem:scale}(a) $h_n$ is nonincreasing and $h_n\ge a_n$, and $h_n(1)\le C$. Let $s\ge s_1$ be a label and $y=Q_n(s)\ge1$. For $y\le R\le2y$
+\[
+N_n(R)\ge n_n(s)\ge\La_n(y)/C_3\ge2^{-1-\beta}\La_n(R)/C_3,
+\]
+so Lemma~\ref{lem:scale}(d) gives $h_n(2y)\le2^{-c}h_n(y)$ with $c=(1+\beta)2^{-1-\beta}/C_3$. Choose labels $s_1<s_2<\dots$ in $I$, not depending on $n$, such that $n_n(s_{j+1})\ge2^{1+\beta}C_3n_n(s_j)$ for large $n$; this is possible by Step~1, since $n_n(s)\ge s-u$. By \eqref{eq:nLambda} and Lemma~\ref{lem:scale}(a),
+\[
+\Bigl(\frac{Q_n(s_{j+1})}{Q_n(s_j)}\Bigr)^{1+\beta}\ge\frac{\La_n(Q_n(s_{j+1}))}{\La_n(Q_n(s_j))}\ge\frac{n_n(s_{j+1})}{C_3n_n(s_j)}\ge2^{1+\beta} .
+\]
+So the intervals $[Q_n(s_j),2Q_n(s_j)]$, $1\le j\le K$, do not overlap, and $h_n(R)\le2^{-cK}C$ for $R\ge2Q_n(s_K)$. As $Q_n(s_K)\le C(s_K)$ and $a_n\le h_n$, we get: for every $\eps>0$ there are $R$ and $n_0$ with
+\[
+\frac{\theta_n}\beta+\int_{|t|>R}|t|^{-1-\beta}\,d\nu_n(t)=a_n(R)\le\eps\qquad(n\ge n_0).
+\]
+Hence $\theta_n\to0$ and $\sup_n\int_{|t|>R}|t|^{-1-\beta}\,d\nu_n\to0$ as $R\to\infty$; the finitely many $n<n_0$ are harmless.
+
+\emph{Step 3: the limit.} By \eqref{eq:positions} and Helly's theorem a subsequence of $Q_n$ converges on $I$, outside a countable set, to a finite nondecreasing function $Q$, which we make left-continuous. By \eqref{eq:labels} the sets $\{|Q_n|\le A\}$ lie in one bounded set of labels, for every $A$. So $\nu_n$ converges vaguely to the image $\nu$ of the Lebesgue measure on $I$ under $Q$, by dominated convergence, and $\nu$ is finite on bounded sets. Since $Q$ is finite on $I$, the mass axis of $\nu$ is $I$. By Step~2 and Lemma~\ref{lem:vague}, $\nu$ is $k$-reflectionless.
+
+\emph{Step 4: no masses merge.} If $J\in S$, then $Q_n$ is constant on $J$ for large $n$ by (i), and so is $Q$. Conversely, let $Q=x$ on an open interval $(s_a,s_b)$, and suppose that this interval is not contained in an element of $S$. Then it contains a label $s_0$ that is not interior to an element of $S$; otherwise the connected set $(s_a,s_b)$ would be covered by the disjoint open interiors, hence contained in one of them. Let $s_0^n\to s_0$ be as in (ii). Choose $s_a<s_-<s_0<s_+<s_b$ such that $Q_n$ converges at $s_\pm$; so $r_n=Q_n(s_+)-Q_n(s_-)\to0$. Let $Y=1+2|x|$, let $y_1,y_2\in(Y,2Y)$ be given by Lemma~\ref{lem:two}(b) for $\nu_n$ and $y=Y$, and let $A=[-y_2,Q_n(s_0^n)]$, $B=(Q_n(s_0^n),y_1]$. By \eqref{eq:strict} the labels in $(s_-,s_0^n]$ belong to $A$ and those in $(s_0^n,s_+)$ belong to $B$. Hence
+\[
+\tfrac12(s_0-s_-)(s_+-s_0)\,r_n^{-\beta}\le I(A,B)\le C_2\,Y\,a_n(Y)\,N_n(2Y)\le C .
+\]
+The second inequality is Lemma~\ref{lem:two}(b), and the last one holds because $Y^{1+\beta}a_n(Y)$ and $N_n(2Y)$ are at most $\La_n(2Y)\le(2Y)^{1+\beta}\La_n(1)$. This is a contradiction. So the maximal intervals of constancy of $Q$ are, up to end points, the elements of $S$, and $S$ is the mass structure of $\nu$.
+\end{proof}
+
+\begin{theorem}[Existence]\label{thm:existence}
+For every mass axis $I$ and every family $S$ of pairwise disjoint bounded intervals $(s,s']\subset I$ there is a $k$-reflectionless measure with the mass axis $I$ and the mass structure $S$.
+\end{theorem}
+
+\begin{proof}
+By reflection we may assume $I=(0,\infty)$ or $I=\R$. If $S$ is empty, take the measure $t_+^{\beta/2}\,dt$ on $(0,\infty)$ \cite[Theorem~I]{RP} or the Lebesgue measure on $\R$ \cite[Proposition~B]{RP}. Let $S$ be not empty, $J_0=(u,v]\in S$ and $s_1>v$. The end points of the elements of $S$, and the labels outside their closures, are not interior to elements of $S$, and such labels exist beyond every given label. So we can choose bounded intervals $I_n\subset I$ as in Proposition~\ref{prop:compact} whose end points are not interior to elements of $S$. Divide $I_n$ into finitely many intervals (cells) such that those of the first $n$ elements of $S$ (in a fixed enumeration that begins with $J_0$) which are contained in $I_n$ are cells, and all other cells have length at most $1/n$. By Lemma~\ref{lem:trap} there is an equilibrium in a trap whose weights are the lengths of the cells, in their order. Apply a translation and a dilation such that the point of the cell $J_0$ is $0$ and the point of the cell of $s_1$ is $1$. The result is a $\theta_n$-equilibrium for some $\theta_n>0$, and its mass structure $S_n$ is the family of all cells. (i) and (iii) hold. (ii) holds as well: if $s_0$ is not interior to an element of $S$, then the cell that contains $s_0$ is an element of $S$ that ends at $s_0$, or its length is at most $1/n$; in both cases its right end point converges to $s_0$. So Proposition~\ref{prop:compact} applies.
+\end{proof}
+
+\section{Half-lines: uniqueness}\label{sec:half}
+
+In this section $\nu$ is a $k$-reflectionless measure with the mass axis $(0,\infty)$ and $\min\supp\nu=0$ (Corollary~\ref{cor:below} and a translation). Let $c$ be the constant value of $W_\nu$.
+
+\begin{lemma}\label{lem:edge}
+$\int_{(0,1]}t^{-\beta}\,d\nu(t)<\infty$, and $c=W_\nu(0)=-\int_{(0,1]}t^{-\beta}\,d\nu(t)$.
+\end{lemma}
+
+\begin{proof}
+For $0<u<1$ let $E(u)=\avg_{x\in[0,u]}\int_{t>u}[(t-x)^{-\beta}-t^{-\beta}]\,d\nu(t)\ge0$. Average the equation $W_\nu=c$ over $[0,u]$. The interaction of $[0,u]$ with itself cancels, by \eqref{eq:H1} and since $k$ is odd, and we get
+\[
+c=-\int_{(u,1]}t^{-\beta}\,d\nu(t)-E(u).
+\]
+So $\int_{(u,1]}t^{-\beta}\,d\nu\le-c$ for all $u$; the integral over $(0,1]$ is finite, and $E(u)\to e_0:=-c-\int_{(0,1]}t^{-\beta}\,d\nu\ge0$ as $u\to0$. Suppose that $e_0>0$. As $(t-x)^{-\beta}$ increases with $x$, $\int_{t>u}[(t-u)^{-\beta}-t^{-\beta}]\,d\nu(t)\ge E(u)\ge e_0/2$ for all small $u$. Integrate over $u\in(0,r)$:
+\[
+\frac{re_0}2\le\int_{(0,2r]}\frac{t^{1-\beta}}{1-\beta}\,d\nu(t)+\int_{t>2r}C\,r^2t^{-1-\beta}\,d\nu(t)\le\frac{2r}{1-\beta}\int_{(0,2r]}t^{-\beta}\,d\nu+C\,r\int_{t>2r}\frac rt\,t^{-\beta}\,d\nu .
+\]
+The first integral on the right tends to $0$ as $r\to0$, and so does the second one, by dominated convergence on $(0,1]$ and because $\int_{t>1}t^{-1-\beta}\,d\nu<\infty$. So $re_0/2=o(r)$, a contradiction.
+\end{proof}
+
+Let $f(x,t)=(t-x)^{-\beta}-t^{-\beta}$ for $0\le x<t$. It is $\ge0$, nondecreasing in $x$ and nonincreasing in $t$. For $x>0$ it is continuous and strictly decreasing in $t$, from $\infty$ to $0$.
+
+\begin{lemma}[Comparison with a trap]\label{lem:compare}
+Let $z_0=0<z_1<\dots<z_n$ be a block with a right exterior $\rho$, without left exterior, and with $F_i=F_0$ for all $i$. Let $G_0=0<G_1<\dots<G_n$ be a $\theta$-equilibrium of the same weights, $\theta>0$, with $G_l=z_l$ for some $l$, $1\le l<n$. Put $M_l=\sum_{i\le l}w_i$ and $P_l(x)=\sum_{1\le i\le l}w_ix_i^{-\beta}$. Then $G_i\le z_i$ for $i\le l$, $G_i\ge z_i$ for $i\ge l$, and
+\begin{enumerate}
+\item[(a)] $0\le P_l(G)-P_l(z)\le\theta z_l$;
+\item[(b)] all terms of the sum $\sum_{i\le l<j\le n}w_iw_j[f(z_i,z_j)-f(G_i,G_j)]$ are $\ge0$, and the sum is at most $\theta M_lz_l$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:squeeze} the piecewise linear map with $z_i\mapsto G_i$ is convex. It fixes $0$ and $z_l$. So it is at most the identity on $[0,z_l]$ and at least the identity beyond $z_l$; this proves the first claim. Multiply $F_i-F_0=0$ by $w_i$ and add over $i\le l$. Since $k$ is odd, the interactions within $\{0,\dots,l\}$ cancel, and
+\begin{equation}\label{eq:momz}
+M_lP_l(z)=\sum_{i\le l<j}w_iw_jf(z_i,z_j)+\sum_{i\le l}w_i\int f(z_i,t)\,d\rho(t).
+\end{equation}
+In the same way $F_i-F_0=\theta G_i$ gives
+\begin{equation}\label{eq:momG}
+M_lP_l(G)-\sum_{i\le l<j}w_iw_jf(G_i,G_j)=\theta\sum_{i\le l}w_iG_i .
+\end{equation}
+Subtract \eqref{eq:momz} from \eqref{eq:momG}:
+\[
+M_l[P_l(G)-P_l(z)]+\sum_{i\le l<j}w_iw_j[f(z_i,z_j)-f(G_i,G_j)]+\sum_{i\le l}w_i\int f(z_i,t)\,d\rho(t)=\theta\sum_{i\le l}w_iG_i\le\theta M_lz_l .
+\]
+As $G_i\le z_i$ for $i\le l$ and $G_j\ge z_j$ for $j>l$, all terms on the left are $\ge0$. This proves (a) and (b).
+\end{proof}
+
+\subsection{Good labels, partitions and traps}\label{ss:good}
+Let $\nu$ be any $k$-reflectionless measure of infinite mass with the quantile function $Q\colon I\to\R$ and the mass structure $S$. A label $M$ is \emph{good} for $\nu$ if there is a good point $b$ of $\nu$ with $\{Q\le b\}=\{s\in I\colon s\le M\}$. Good labels are not interior to elements of $S$.
+
+\begin{lemma}\label{lem:goodlabels}
+Finitely many $k$-reflectionless measures $\nu^1,\dots,\nu^r$ whose mass axes are $\R$ or $(\alpha,\infty)$ and which have the same elements of the mass structures beyond some label have common good labels $M\to\infty$. They can be chosen such that either $M$ is the right end point of an element $(s,M]$ of the mass structures with $s\to\infty$ as $M\to\infty$, or the measures have no atoms beyond a fixed label. The analogous statement holds for $M\to-\infty$ and mass axes $\R$ or $(-\infty,\alpha)$.
+\end{lemma}
+
+\begin{proof}
+If there are elements $(s,s']$ with arbitrarily large $s$, take $M=s'$. The atom that belongs to this element is an isolated point of the support, so every point $b$ slightly to its right is good and $\{Q\le b\}=\{s\le M\}$. Otherwise, the measures have no atoms beyond some label $s_2$. By Proposition~\ref{prop:facts}(ii) they are absolutely continuous there, and Lebesgue-almost every point is good; so $Q(M)$ is good for almost every label $M>s_2$, and $\{Q\le Q(M)\}=\{s\le M\}$ by \eqref{eq:strict}. The proof for $M\to-\infty$ is the same; there one uses the left end points of the elements and points slightly to the left of the atoms.
+\end{proof}
+
+In the following let the mass axis be $(\alpha,\infty)$, with $\alpha=0$ or, after a translation of the labels, any real $\alpha$. Let $S\ne\emptyset$. For a good label $M$ let $P_n(M)$, $n=1,2,\dots$, be partitions of $(\alpha,M]$ into finitely many intervals (cells) such that those of the first $n$ elements of $S$, in a fixed enumeration, which are contained in $(\alpha,M]$ are cells, and all other cells have length at most $1/n$. They depend only on $S$, $\alpha$, $M$ and $n$. Let $a_S\ge0$ be the length of the element of $S$ that begins at $\alpha$, and $a_S=0$ if there is none. Fix a label $s_*>\alpha+a_S$ which is the right end point of an element of $S$, or which lies outside the closures of all elements of $S$ and is a continuity point of the quantile functions under consideration. Let the cells of $P_n(M)$ be numbered $0,1,\dots,m$, and let $l$ be the number of the cell that contains $s_*$. For large $M$ and $n$ we have $1\le l\le m-2$. Let
+\[
+G^{n,M}=(G_0,\dots,G_{m-1}),\qquad G_0=0,\quad G_l=1,
+\]
+be the equilibrium in a trap whose weights are the lengths of all cells but the last one, in their order, normalized by an affine map. It is a $\theta_{n,M}$-equilibrium for some $\theta_{n,M}>0$. By Lemma~\ref{lem:trap} it depends only on $S$, $\alpha$, $M$, $n$ and $s_*$. We use the letters $z$, $G$, $y$ for configurations, and also for the functions of the label that take on each cell the position of its point.
+
+\begin{lemma}\label{lem:thetatozero}
+Let $M_k\to\infty$ be good labels and $n_k\to\infty$ such that the last cells of $P_{n_k}(M_k)$ begin at labels $\omega_k\to\infty$. Then $\theta_{n_k,M_k}\to0$.
+\end{lemma}
+
+\begin{proof}
+Let $J_0=(u,v]\in S$ and $s_1>v$. For large $k$ the interval $J_0$ is a cell. Let $T_k(x)=p_k+b_kx$ be the affine map that sends the point of the cell $J_0$ to $0$ and the point of the cell of $s_1$ to $1$. The image of $G^{n_k,M_k}$ under $T_k$ is a $\theta_k'$-equilibrium with $\theta_k'=b_k^{-1-\beta}\theta_{n_k,M_k}$. It satisfies the hypotheses of Proposition~\ref{prop:compact}, for the labels in $(\alpha,\omega_k)$ and the family $S_k$ of all cells but the last one; (ii) is checked as in the proof of Theorem~\ref{thm:existence}. So $\theta_k'\to0$. The number $b_k$ is the distance between the positions of the cells $l$ and $0$ after the map $T_k$. By \eqref{eq:positions} it is bounded; note that $n_k(s)\le v-\alpha$ for all labels $s\le u$, by \eqref{eq:ns}. Hence $\theta_{n_k,M_k}=b_k^{1+\beta}\theta_k'\to0$.
+\end{proof}
+
+\begin{proposition}\label{prop:half}
+Let $\nu$ be a $k$-reflectionless measure with the mass axis $(\alpha,\infty)$, $\min\supp\nu=0$, the quantile function $Q$ and the mass structure $S\ne\emptyset$. There are good labels $M_k\to\infty$ and numbers $n_k\to\infty$ such that $\theta_{n_k,M_k}\to0$ and
+\[
+G^{n_k,M_k}(s)\to Q(s)/Q(s_*)\qquad\text{for almost every label }s>\alpha .
+\]
+They can be chosen common to finitely many such measures with the same $S$, and each $n_k$ may be replaced by any larger number, after passing to a subsequence.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: window problems.} Let $M$ be a good label, $b$ a good point with $\{Q\le b\}=(\alpha,M]$, and $\Omega=(-1,b]$; the point $-1$ is good, since $\nu$ vanishes near it. Let $q_0<\dots<q_m$ be the minimizer of Proposition~\ref{prop:facts}(iv) for $\Omega$ and the partition $P_n(M)$. As $n\to\infty$, the step functions $q$ converge to $Q$ in $L^1$. We claim that $q_0\to0$. If $0$ is an atom, its cell is the first one for large $n$, and the claim is part of Proposition~\ref{prop:facts}(iv). Let $\nu(\{0\})=0$. For $x<0$ we have, by Lemma~\ref{lem:edge},
+\[
+W_\nu(x)-c=W_\nu(x)-W_\nu(0)=\int_{(0,\infty)}\bigl[t^{-\beta}-(t+|x|)^{-\beta}\bigr]\,d\nu(t)>0,
+\]
+and this increases with $|x|$. Suppose that $q_0<-2h$ for some $h\in(0,\frac12)$ and infinitely many $n$. Let $\mu_n$ be the sum of the point masses of the minimizer, and $H_n(x)=W^\Omega(x)-\int_{t\ge-h/2}(t-x)^{-\beta}\,d\mu_n(t)$. By weak convergence $H_n\to W_\nu$ uniformly on $[-1,-h]$, so $H_n-c\ge\kappa_0:=\frac12(W_\nu(-h)-c)>0$ there, for large $n$. For $u\in(h,2h)$ such that $-u$ is not one of the points let $q_i$ be the largest point with $q_i<-u$. The force on it is $c$, or at most $c$ if $q_i=-1$, and the points on its left push it to the right. Hence
+\[
+\int_{(-u,-h/2)}(t+u)^{-\beta}\,d\mu_n(t)\ge\int_{(-u,-h/2)}(t-q_i)^{-\beta}\,d\mu_n(t)\ge H_n(q_i)-c\ge\kappa_0 .
+\]
+Integration over $u\in(h,2h)$ gives $h\kappa_0\le Ch^{1-\beta}\mu_n((-2h,-h/2))\to0$, a contradiction. So $\liminf q_0\ge0$. On the other hand $q_0$ is at most the value of $q$ at every label $s$, this value tends to $Q(s)$ for almost every $s$, and $Q(\alpha+)=0$. This proves the claim.
+
+Hence for large $n$ the points $q_0,\dots,q_{m-1}$ lie in $(-1,b)$ and feel the same force $c$. So $z_i=q_i-q_0$, $0\le i\le m-1$, is a block with $F_i=F_0$ for all $i$, without left exterior, whose right exterior consists of the last point $q_m$ and of the restriction of $\nu$ to $(b,\infty)$, shifted by $-q_0$. Moreover $z\to Q$ in $L^1$ on $(\alpha,s)$ for every $s$ below the last cells, and $z_l\to Q(s_*)>0$. The latter follows from Proposition~\ref{prop:facts}(iv) if $s_*$ is the right end point of an element of $S$, and otherwise from the convergence of monotone functions in $L^1$ at a continuity point of the limit.
+
+\emph{Step 2: the choice of $M_k$ and $n_k$.} Let $M_k\to\infty$ be good labels as in Lemma~\ref{lem:goodlabels}, common to the measures under consideration. For fixed $M_k$ and $n\to\infty$ the last cell of $P_n(M_k)$ is an element $(s,M_k]$ of $S$ for large $n$, or its length tends to $0$; so we can choose $n_k$ so large that the last cells begin at labels that tend to $\infty$, and, by Step~1, that the blocks $z=z^{(k)}$ of Step~1 for $M_k$ and $n_k$ satisfy $z^{(k)}\to Q$ almost everywhere on $(\alpha,\infty)$ and $z^{(k)}_l\to Q(s_*)$. All this remains true if the $n_k$ are replaced by larger numbers. By Lemma~\ref{lem:thetatozero}, $\theta_k:=\theta_{n_k,M_k}\to0$.
+
+\emph{Step 3: the limit.} Let $\hat z=z^{(k)}/z^{(k)}_l$ and $G=G^{n_k,M_k}$. These are blocks with the same weights, $\hat z_0=G_0=0$ and $\hat z_l=G_l=1$, and Lemma~\ref{lem:compare} applies to them with $\theta=\theta_k$. Put $x(s)=Q(s)/Q(s_*)$; so $\hat z(s)\to x(s)$ for almost every $s$, and $x(s)>0$ for $s>\alpha+a_S$. By Lemma~\ref{lem:compare}(a) the integral of $G^{-\beta}-\hat z^{-\beta}\ge0$ over the labels of the cells $1,\dots,l$ is at most $\theta_k$. So, for a subsequence, $G^{-\beta}-\hat z^{-\beta}\to0$ and hence $G(s)\to x(s)$ for almost every $s\in(\alpha+a_S,s_*)$. By Lemma~\ref{lem:compare}(b), for a further subsequence,
+\[
+f(\hat z(s),\hat z(s'))-f(G(s),G(s'))\to0\qquad\text{for almost all }s<s_*<s' .
+\]
+Fix such an $s\in(\alpha+a_S,s_*)$ with $\hat z(s),G(s)\to x(s)$, and let $s'>s_*$ be such that this holds and $\hat z(s')\to x(s')$. Since $s_*$ is not interior to an element of $S$, $x(s')>x(s)$ by \eqref{eq:strict}. So $f(G(s),G(s'))\to f(x(s),x(s'))\in(0,\infty)$. By Lemma~\ref{lem:compare}, $G(s')\ge\hat z(s')$; so every limit point $t\in[x(s'),\infty]$ of $G(s')$ satisfies $f(x(s),t)=f(x(s),x(s'))$, with $f(x(s),\infty)=0$, and $t=x(s')$ because $f(x(s),\cdot)$ is strictly decreasing. Hence $G(s')\to x(s')$. On the first cell, if $a_S>0$, both $G$ and $x$ are $0$. This proves the proposition.
+\end{proof}
+
+\begin{theorem}\label{thm:half}
+Two $k$-reflectionless measures with the mass axis $(0,\infty)$ and the same mass structure are images of each other under an affine map.
+\end{theorem}
+
+\begin{proof}
+Translate the measures $\nu^1$, $\nu^2$ such that $\min\supp\nu^i=0$. If $S=\emptyset$, the measures have no atoms, and by Proposition~\ref{prop:facts}(ii) their supports have no bounded gaps. So $\supp\nu^i=[0,\infty)$, and $\nu^i=b_it_+^{\beta/2}\,dt$ by \cite[Corollary~V$^*$]{RP}. These measures are dilates of each other. If $S\ne\emptyset$, use Proposition~\ref{prop:half} with common $M_k$, $n_k$ and $s_*$. The configurations $G^{n_k,M_k}$ depend only on $S$. So $Q^1/Q^1(s_*)=Q^2/Q^2(s_*)$ almost everywhere, hence everywhere, by left-continuity.
+\end{proof}
+
+By reflection the theorem holds for the mass axis $(-\infty,0)$ as well.
+
+\begin{remark}[Another proof]\label{rem:second}
+On a half-line a convex rearrangement is affine, and this has a short direct proof. Let $\nu$, $\tnu$ be $k$-reflectionless with the mass axis $(0,\infty)$, let $T\colon\supp\nu\to\supp\tnu$ be increasing and convex with $T_\#\nu=\tnu$, and let $\varsigma(x,t)=(T(x)-T(t))/(x-t)$. Let $x_*=\min\supp\nu$, and let $x>x_*$ be a point of $\supp\nu$ at which the field equations hold. Choose $\la$ with $\varsigma(t,x)\le\la\le\varsigma(x,t')$ for $t<x<t'$ in $\supp\nu$, and put $H(x_0,t)=\la^\beta k(T(x_0)-T(t))-k(x_0-t)$. Then $H(x,t)\ge0$ for all $t$. If $x_*\le x_0<x$ and $t>x_0$, then $H(x_0,t)\le H(x,t)$: for $t\le x$ we have $\varsigma(x_0,t)\le\la$ and $H(x_0,t)\le0$; for $t>x$ either $H(x_0,t)\le0$, or $0<H(x_0,t)<H(x,t)$, because $\varsigma(x_0,t)\le\varsigma(x,t)$ and $t-x_0>t-x$. Let $B=[x_*,x_*+h)$, $0<h<x-x_*$. The two field equations, taken at $x$ and averaged over $x_0\in B$, give
+\[
+0=\int_BH(x,t)\,d\nu(t)+\int_{\supp\nu\setminus B}\avg_{x_0\in B}\bigl[H(x,t)-H(x_0,t)\bigr]\,d\nu(t),
+\]
+since the interaction of $B$ with itself cancels. Both integrands are $\ge0$, so they vanish almost everywhere. Hence $H(x,t)=0$, that is $\varsigma(x,t)=\la$, for $\nu$-almost every $t$, and $T$ is affine. Together with Lemma~\ref{lem:squeeze}, by which the trap configurations are convex images of the blocks of Step~1 above, and with Proposition~\ref{prop:compact} this gives a second proof of Theorem~\ref{thm:half}. We use the comparison with a trap because we need it again in the next section.
+\end{remark}
+
+\section{Two-sided measures and half-line measures}\label{sec:compare}
+
+\begin{proposition}\label{prop:compare}
+Let $\nu$ be a $k$-reflectionless measure with the mass axis $\R$, the quantile function $Q$ and the mass structure $S$. Let $\alpha$ be a good label of $\nu$, and suppose that $S'=\{J\in S\colon J\subset(\alpha,\infty)\}$ is not empty. Let $\nu'$ be a $k$-reflectionless measure with the mass axis $(\alpha,\infty)$, the quantile function $Q'$ and the mass structure $S'$. Then for almost all labels $\alpha<s_1<s_2<s_3$
+\begin{equation}\label{eq:convexmap}
+\bigl(Q'(s_2)-Q'(s_1)\bigr)\bigl(Q(s_3)-Q(s_2)\bigr)\ge\bigl(Q'(s_3)-Q'(s_2)\bigr)\bigl(Q(s_2)-Q(s_1)\bigr).
+\end{equation}
+\end{proposition}
+
+In words: the monotone map from $\nu'$ to the part of $\nu$ with labels $>\alpha$, which merges no masses, is convex.
+
+\begin{proof}
+We may assume $\min\supp\nu'=0$. Let $a$ be a good point of $\nu$ with $\{Q>a\}=(\alpha,\infty)$. Choose common good labels $M_k\to\infty$ of $\nu'$ and $\nu$ as in Lemma~\ref{lem:goodlabels}, good points $b_k$ of $\nu$ with $\{Q\le b_k\}=(-\infty,M_k]$, a label $s_*$ as in \S\ref{ss:good} for $S'$, $Q'$ and $Q$, and numbers $n_k$ for which Proposition~\ref{prop:half} holds for $\nu'$. By Proposition~\ref{prop:facts}(iv) we can choose the $n_k$ so large that, in addition, the minimizers for $\nu$, the windows $(a,b_k]$ and the partitions $P_{n_k}(M_k)$ of $(\alpha,M_k]$ converge to $Q$ almost everywhere on $(\alpha,\infty)$.
+
+Fix $k$, let $q_0<\dots<q_m$ be this minimizer, and $z_i=q_i$, $0\le i\le m-1$. The points $q_1,\dots,q_{m-1}$ lie in the open window and feel the force $c$, the constant value of $W_\nu$, and the force $f_0$ on $q_0$ is at most $c$. So $z$ is a block with $F_{i+1}=F_i$ for $1\le i<m-1$ and $F_1-F_0=c-f_0\ge0$. Its left exterior is the restriction of $\nu$ to $(-\infty,a)$, which has bounded upper density at $a$, since $a$ is good, and does not charge a neighbourhood of $z_0$ if $z_0>a$. Its right exterior consists of $q_m$ and of the restriction of $\nu$ to $(b_k,\infty)$. Let $y$ be the block of Lemma~\ref{lem:relax}. Then
+\begin{equation}\label{eq:concave}
+\frac{y_{i+1}-y_i}{z_{i+1}-z_i}\quad\text{is nonincreasing in }i,
+\end{equation}
+$y$ has no left exterior, and all its points feel the same force. Let $\hat y$ be the image of $y$ under the affine map with $\hat y_0=0$, $\hat y_l=1$; the exterior is transformed in the same way, and the force differences are still $0$. Let $G=G^{n_k,M_k}$ be the trap configuration for $S'$. It has the same weights as $\hat y$, and Lemma~\ref{lem:compare} applies to $\hat y$ and $G$ with $\theta=\theta_{n_k,M_k}\to0$.
+
+We know from Proposition~\ref{prop:half} that $G(s)\to x'(s):=Q'(s)/Q'(s_*)$ for almost every $s>\alpha$. We argue as in Step~3 of its proof, with the roles exchanged. By Lemma~\ref{lem:compare}(a), for a subsequence, $G^{-\beta}-\hat y^{-\beta}\to0$ and hence $\hat y(s)\to x'(s)>0$ for almost every $s\in(\alpha+a_{S'},s_*)$. By Lemma~\ref{lem:compare}(b), for a further subsequence, $f(\hat y(s),\hat y(s'))\to f(x'(s),x'(s'))\in(0,\infty)$ for almost all such $s$ and almost all $s'>s_*$. As $1\le\hat y(s')\le G(s')$, the limit points $t$ of $\hat y(s')$ are finite, $t>x'(s)$ since otherwise $f(\hat y(s),\hat y(s'))$ would be unbounded, and $f(x'(s),t)=f(x'(s),x'(s'))$; so $t=x'(s')$. Hence $\hat y\to x'$ almost everywhere on $(\alpha,\infty)$; on the first cell, if $a_{S'}>0$, both are $0$.
+
+By \eqref{eq:concave}, $(\hat y_{i_2}-\hat y_{i_1})(z_{i_3}-z_{i_2})\ge(\hat y_{i_3}-\hat y_{i_2})(z_{i_2}-z_{i_1})$ for $i_1\le i_2\le i_3$. Apply this to the cells of three labels and let $k\to\infty$: \eqref{eq:convexmap} holds with $x'$ in place of $Q'$, and hence for $Q'$.
+\end{proof}
+
+\section{Rigidity of convex rearrangements}\label{sec:rigid}
+
+\begin{theorem}\label{thm:rigid}
+Let $\nu$ and $\tnu$ be $k$-reflectionless measures with the mass axis $\R$ and the same mass structure $S\ne\emptyset$, and let $Q$, $\tQ$ be their quantile functions. Let $0$ be an interior point of $J_0\in S$, and $Q=\tQ=0$ on $J_0$. Suppose that for almost all labels $s_1<s_2<s_3$
+\begin{equation}\label{eq:convexity}
+\bigl(Q(s_2)-Q(s_1)\bigr)\bigl(\tQ(s_3)-\tQ(s_2)\bigr)\ge\bigl(Q(s_3)-Q(s_2)\bigr)\bigl(\tQ(s_2)-\tQ(s_1)\bigr).
+\end{equation}
+Then $\tQ=bQ$ for some $b>0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 0: the map $T$.} By left-continuity \eqref{eq:convexity} holds for all $s_1<s_2<s_3$. The support of $\nu$ consists of the points $Q(s)$ and $Q(s+)$. Put $T(Q(s))=\tQ(s)$ and $T(Q(s+))=\tQ(s+)$. This is well defined: $Q$ and $\tQ$ have the same intervals of constancy; and if $Q(s+)=Q(s)=x$ but $\tQ(s+)>\tQ(s)$, then \eqref{eq:convexity} with $s_1=s$, $s_2\downarrow s$ and a fixed $s_3$ with $Q(s_3)>x$ gives $0\ge(Q(s_3)-x)(\tQ(s+)-\tQ(s))$, a contradiction. So $T$ maps $\supp\nu$ onto $\supp\tnu$, maps $\nu$ to $\tnu$, $T(0)=0$, and $T$ is nondecreasing and convex: the \emph{slopes} $(T(x')-T(x))/(x'-x)$, $x<x'$ in $\supp\nu$, do not decrease if $x$ or $x'$ increases. If $T$ were not strictly increasing, some slope would be $0$, by convexity $T$ would be constant on $\supp\nu\cap(-\infty,x]$ for some $x$, and $\tQ$ would be constant on a half-line. This is impossible, so $T$ is strictly increasing.
+
+We use the notation of Section~\ref{sec:two} for $\nu$, and we mark the corresponding quantities of $\tnu$ by a tilde. The point $0$ is an atom of both measures. Since $T$ is increasing and maps $\nu$ to $\tnu$,
+\begin{equation}\label{eq:samemass}
+\widetilde n(T(x))=n(x)\qquad(x\in\supp\nu,\ x\ne0).
+\end{equation}
+Let $r(x)=T(x)/x\in(0,\infty)$ for $x\in\supp\nu$, $x\ne0$. By convexity $r$ is nondecreasing. Let $r_-$ and $r_+$ be its limits at $-\infty$ and $+\infty$. Then $0\le r_-<\infty$, $0<r_+\le\infty$, $r_-\le r_+$, and all slopes lie in $[r_-,r_+]$. We shall show that $r_-=r_+$; then $r$ is constant, which is the claim.
+
+\emph{Step 1: transitions.} For $z\in\supp\nu$, $z>0$, let $u=\min\{|x|\colon x\in\supp\nu,\ x<0,\ |x|\ge z\}$ and $z_*=\max(\supp\nu\cap(0,u])$. Then $z\le z_*\le u$. There is no $x\in\supp\nu$ with $z_*<|x|<u$, and none with $z_*<x\le u$. We call $(z_*,-u)$ a transition.
+
+\emph{Step 2: $r_->0$ and $r_+<\infty$.} Let $(z_*,-u)$ be a transition. Every $t\in\supp\nu$ with $|t|>z_*$ satisfies $|t|\ge u$, so $\La(u)\ge u^{1+\beta}a(z_*)$, and by \eqref{eq:Lambda} $\La(z_*)\le(1+1/c_2)z_*^{1+\beta}a(z_*)$. Hence $\La(u)\ge c\,(u/z_*)^{1+\beta}\La(z_*)$ with $c=c_2/(1+c_2)$. By Lemma~\ref{lem:scale}(c) for $\nu$ and $\tnu$ and by \eqref{eq:samemass},
+\[
+\tLa(|T(-u)|)\ge n(-u)\ge\frac{\La(u)}{C_3}\ge\frac c{C_3}\Bigl(\frac u{z_*}\Bigr)^{1+\beta}n(z_*)\ge\frac c{C_3^2}\Bigl(\frac u{z_*}\Bigr)^{1+\beta}\tLa(T(z_*)).
+\]
+If $|T(-u)|\ge T(z_*)$, Lemma~\ref{lem:scale}(a) gives $(|T(-u)|/T(z_*))^{1+\beta}\ge cC_3^{-2}(u/z_*)^{1+\beta}$. If $|T(-u)|<T(z_*)$, Lemma~\ref{lem:scale}(b) gives
+\[
+\Bigl(\frac{T(z_*)}{|T(-u)|}\Bigr)^\kappa\le\frac{C_3^2}c\Bigl(\frac{z_*}u\Bigr)^{1+\beta}\le\frac{C_3^2}c\Bigl(\frac{z_*}u\Bigr)^\kappa .
+\]
+In both cases $|T(-u)|/T(z_*)\ge c_5\,u/z_*$, that is, $r(-u)\ge c_5\,r(z_*)\ge c_5\,r(z)$, with $c_5>0$ depending only on $\beta$. Let $z\to\infty$; then $u\to\infty$, and $r_-\ge c_5r_+$. As $r_-<\infty$ and $r_+>0$, the claim follows.
+
+\emph{Step 3: if the slopes at $\pm\infty$ differ, the far masses on the other side are negligible.} Suppose that $\vartheta:=r_-/r_+<1$. Let $a^+(y)$ and $a^-(y)$ be the parts of $a(y)=\int_{|t|>y}|t|^{-1-\beta}\,d\nu(t)$ from $t>y$ and from $t<-y$. \emph{Claim.} For every $\eta>0$ there is $Y$ such that
+\begin{align}
+a^-(y)&\le\eta\,N^+(y)\,y^{-1-\beta}&&\text{for }y\in\supp\nu,\ y\ge Y,\label{eq:R}\\
+a^+(y)&\le\eta\,N^-(y)\,y^{-1-\beta}&&\text{for }-y\in\supp\nu,\ y\ge Y.\label{eq:L}
+\end{align}
+
+\emph{Proof of \eqref{eq:R}.} Dilate $\tnu$ such that $r_+=1$. Then all slopes are at most $1$, and $r\le1$. Let $0<\eps<\frac18$. Choose $X\in\supp\nu$, $X>0$, with $r(X)\ge1-\eps$, and $X_1$ such that $r(t)\le\vartheta':=\frac{1+\vartheta}2$ for $t\le-X_1$. By convexity,
+\begin{equation}\label{eq:slopes}
+(1-\eps)(x'-x)\le T(x')-T(x)\le x'-x\qquad\text{for }x<x'\text{ in }\supp\nu,\ x\ge0,\ x'\ge X,
+\end{equation}
+because the slope between $x$ and $x'$ is at least $r(x')\ge r(X)$. Let $y\ge\max(8X,X_1)$ with $\nu([y/2,y])>0$, and let $u$, $v$, $A=[0,u]$, $B=[v,y]$ be as in the proof of Lemma~\ref{lem:two}(a). Let $H_0$ be the left side of \eqref{eq:balance}; we know that $H_0\le16(1-\beta)^{-1}N^+(y)y^{-\beta}$. Let $H_+$ and $H_-$ be the parts of the right side from $t>y$ and from $t<0$; so $H_0=H_++H_-$. Lemma~\ref{lem:balance} for $\tnu$ and the images of $A$ and $B$ under $T$ says that $\widetilde H_0=\widetilde H_++\widetilde H_-$, where the marked quantities are obtained from the unmarked ones if each distance $|x-t|$ is replaced by $|T(x)-T(t)|$; the averages are still with respect to $\nu$.
+
+In each pair of points that occurs in $H_0$ the larger one is at least $u>y/8\ge X$. So \eqref{eq:slopes} gives $\widetilde H_0\le(1-\eps)^{-\beta}H_0$. For $x\in A$, $x'\in B$ and $t>y$ we write
+\[
+(t-x')^{-\beta}-(t-x)^{-\beta}=\beta\int_0^1(x'-x)\bigl[(1-\sigma)(t-x)+\sigma(t-x')\bigr]^{-1-\beta}\,d\sigma,
+\]
+and for $t<0$, with $p=(1-\sigma)x+\sigma x'\le y$,
+\[
+(x+|t|)^{-\beta}-(x'+|t|)^{-\beta}=\beta\int_0^1(x'-x)(p+|t|)^{-1-\beta}\,d\sigma .
+\]
+Under $T$ the length $x'-x$ is multiplied by a factor $\ge1-\eps$, the other distances do not increase, and $|T(t)|\le\vartheta'|t|$ for $t<-y$. So $\widetilde H_+\ge(1-\eps)H_+$ and $\widetilde H_-\ge(1-\eps)(H_-+D)$ with
+\[
+D=\int_{t<-y}\avg_{x\in A,\,x'\in B}\ \beta\int_0^1(x'-x)\bigl[(p+\vartheta'|t|)^{-1-\beta}-(p+|t|)^{-1-\beta}\bigr]\,d\sigma\,d\nu(t)\ge c(\vartheta)\,y\,a^-(y),
+\]
+$c(\vartheta)>0$, because $x'-x\ge v-u\ge y/8$ and, for $p\le y\le|t|$, the bracket is at least $(1+\beta)(1-\vartheta')|t|(2|t|)^{-2-\beta}$. Altogether $(1-\eps)(H_0+D)\le\widetilde H_0\le(1-\eps)^{-\beta}H_0$. Hence $D\le C\eps H_0\le C\eps N^+(y)y^{-\beta}$, that is, $a^-(y)\le C\eps\,c(\vartheta)^{-1}N^+(y)y^{-1-\beta}$. For $y\in\supp\nu$ apply this to $(1+\frac1n)y$ and let $n\to\infty$. As $\eps$ is arbitrary, \eqref{eq:R} follows.
+
+\emph{Proof of \eqref{eq:L}.} Dilate $\tnu$ such that $r_-=1$. Then all slopes, and $r$, are at least $1$. Choose $X>0$ with $-X\in\supp\nu$ and $r(-X)\le1+\eps$, and $X_1$ such that $r(t)\ge\vartheta'':=\frac12(1+\frac1\vartheta)>1$ for $t\ge X_1$. For $x'<x\le0$ in $\supp\nu$ with $x'\le-X$ the slope between $x'$ and $x$ is at most $r(x')\le1+\eps$. Let $y\ge\max(8X,X_1)$ with $\nu([-y,-y/2])>0$. We use the reflected sets $A=[-u,0]$, $B=[-y,-v]$, and $H_0=H_-+H_+$, where $H_-$ comes from $t<-y$ and $H_+$ from $t>0$; now $H_0\le16(1-\beta)^{-1}N^-(y)y^{-\beta}$. As before $\widetilde H_0\ge(1+\eps)^{-\beta}H_0$. In the integral formulas the lengths $|x'-x|$ are multiplied by at most $1+\eps$, the other distances do not decrease, and $T(t)\ge\vartheta''t$ for $t>y$. So $\widetilde H_-\le(1+\eps)H_-$ and $\widetilde H_+\le(1+\eps)(H_+-D)$ with
+\[
+D=\int_{t>y}\avg_{x\in A,\,x'\in B}\ \beta\int_0^1|x'-x|\bigl[(p+t)^{-1-\beta}-(p+\vartheta''t)^{-1-\beta}\bigr]\,d\sigma\,d\nu(t)\ge c(\vartheta)\,y\,a^+(y),
+\]
+$p=(1-\sigma)|x|+\sigma|x'|\le y$. Hence $(1+\eps)^{-\beta}H_0\le(1+\eps)(H_0-D)$, so $D\le C\eps H_0$, and \eqref{eq:L} follows as before.
+
+\emph{Step 4: contradiction.} Let $0<\eta<c_2/2$, and let $(z_*,-u)$ be a transition with $z_*\ge Y(\eta)$. By Lemma~\ref{lem:two}(c) and \eqref{eq:R},
+\[
+a^+(z_*)=a(z_*)-a^-(z_*)\ge(c_2-\eta)N^+(z_*)z_*^{-1-\beta}\ge\frac{c_2}2N^+(z_*)z_*^{-1-\beta} .
+\]
+There is no point of $\supp\nu$ in $(z_*,u]$, so $a^+(u)=a^+(z_*)$. By \eqref{eq:R} and since $N^-(z_*)\le\La(z_*)\le C_3N^+(z_*)$,
+\[
+N^-(u)\le N^-(z_*)+u^{1+\beta}a^-(z_*)\le(C_3+\eta)\Bigl(\frac u{z_*}\Bigr)^{1+\beta}N^+(z_*).
+\]
+By \eqref{eq:L} at the point $-u$, therefore, $a^+(u)\le\eta N^-(u)u^{-1-\beta}\le\eta(C_3+\eta)N^+(z_*)z_*^{-1-\beta}$. So $c_2/2\le\eta(C_3+\eta)$, which is false for small $\eta$. Hence $r_-=r_+$.
+\end{proof}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(a) is Proposition~\ref{prop:facts}(i). (b) Existence is Theorem~\ref{thm:existence}. Uniqueness for the mass axis $(0,\infty)$ is Theorem~\ref{thm:half}, and the case $(-\infty,0)$ follows by reflection. Let $I=\R$, and let $\nu^1$, $\nu^2$ be $k$-reflectionless with the same mass structure $S$.
+
+If $S=\emptyset$, the measures have no atoms. By Proposition~\ref{prop:facts}(ii) their supports have no bounded gaps, and they are unbounded in both directions; so the supports are $\R$, and $\nu^i=b_im_1$. These measures are dilates of each other.
+
+Let $S\ne\emptyset$, and let $Q^1$, $Q^2$ be the quantile functions. Translate the labels and the measures such that $0$ is an interior point of some $J_0\in S$ and $Q^1=Q^2=0$ on $J_0$. Let $\alpha_j\to-\infty$ be common good labels of $\nu^1$ and $\nu^2$ (Lemma~\ref{lem:goodlabels}). By Theorem~\ref{thm:existence}, applied after a translation of the labels, there is a $k$-reflectionless measure $\nu_j'$ with the mass axis $(\alpha_j,\infty)$ and the mass structure $\{J\in S\colon J\subset(\alpha_j,\infty)\}$. After an affine map its quantile function $Q_j'$ satisfies $Q_j'=0$ on $J_0$ and $Q_j'(s_1)=1$ for a fixed label $s_1$ to the right of $J_0$. Good labels are not interior to elements of $S$. So Proposition~\ref{prop:compact} applies to $\nu_j'$, with $\theta_j=0$: a subsequence of $Q_j'$ converges almost everywhere to the quantile function $Q^*$ of a $k$-reflectionless measure with the mass axis $\R$ and the mass structure $S$. By Proposition~\ref{prop:compare}, \eqref{eq:convexmap} holds for $Q'=Q_j'$ and $Q=Q^i$, $i=1,2$, on the labels $>\alpha_j$. In the limit \eqref{eq:convexity} holds with $Q=Q^*$ and $\tQ=Q^i$. By Theorem~\ref{thm:rigid}, $Q^i=b_iQ^*$ with $b_i>0$. So $\nu^2$ is the image of $\nu^1$ under a dilation.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:hyper}]
+A locally finite measure that is invariant under all translations parallel to a hyperplane is, up to a rigid motion, a product $m_{d-1}\otimes\nu$, and rigid motions preserve the reflectionless measures \cite[Remark~2.9]{RP}. The product is reflectionless for the $s$-Riesz transform if and only if $\nu$ is $k$-reflectionless \cite[Theorem~A]{RP}. Use Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:periodic}]
+Let $Q$ be a quantile function of $\nu_S$. Since $S$ is invariant under the translation by $\tau$, $s\mapsto Q(s+\tau)$ is the quantile function of a $k$-reflectionless measure with the mass structure $S$; in fact it is another quantile function of $\nu_S$. We apply the uniqueness in the form that was just proved: two quantile functions of $k$-reflectionless measures with the same family $S$ of label intervals differ by an affine map. So $Q(s+\tau)=p+bQ(s)$ with $b>0$. If $b\ne1$, put $x_0=p/(1-b)$. Then $Q(s+j\tau)-x_0=b^j(Q(s)-x_0)$ tends to $0$ for $j\to\infty$ or for $j\to-\infty$, but $|Q(s)|\to\infty$ as $|s|\to\infty$. So $b=1$. As $Q$ is nondecreasing and unbounded, $P:=p>0$, and $\nu_S$ is invariant under the translation by $P$. The labels of one period have the length $\tau$. If all masses are atoms of the mass $w$, then $S$ is invariant under the translation by $w$, and there is one atom in each period.
+\end{proof}
+
+% RESERVED for a section "Measures with (d-1)-dimensional symmetry": text R4, Theorems E and E'. In its checks; not included.
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[The description and explicit positions]
+The measures $\nu_S$ are limits of solutions of finite convex problems (Theorem~\ref{thm:existence}, Proposition~\ref{prop:half}), but we have no formula for the positions, except in special cases: for $S=\emptyset$ the measures are $m_1$ and $t_+^{\beta/2}\,dt$; for equal atoms on the mass axis $\R$ the atoms are equally spaced; if the masses of the atoms alternate between two values, the atoms are equally spaced as well \cite[Proposition~B]{RP}.
+\end{remark}
+
+\begin{remark}[Earlier cases]
+For locally finite sequences of atoms existence can also be proved by comparing neighbouring gaps. For measures whose support begins with two isolated atoms uniqueness follows from the equation at the first gap: among all solutions one has the largest gaps relative to the first one. In the general case the first gap is not available. The comparison with a trap in Lemma~\ref{lem:compare} takes its place.
+\end{remark}
+
+\begin{remark}[Measures that are not products]
+There are reflectionless measures for the $s$-Riesz transform, $d-1<s<d$, that are not images of products under rigid motions: self-similar families of concentric spheres \cite{RP}, for one value of $s$ a homogeneous measure on two orthogonal hyperplanes \cite{RAD}, and for every $s$ measures on periodically undulated layers near the equally spaced hyperplanes and measures on hyperplanes through a common $(d-2)$-plane \cite{UL}. So Corollary~\ref{cor:hyper} does not describe all reflectionless measures, and we do not know what a complete description could look like.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{Cr} W.~Craig, \emph{The trace formula for Schr\"odinger operators on the line}, Comm. Math. Phys. \textbf{126} (1989), no.~2, 379--407.
+\bibitem{Fe} A.~Ferudun, \emph{Equilibria of inverse-square repulsion on the line are arithmetic progressions}, preprint (2026), arXiv:2610.06944.
+\bibitem{GK} A.~Georgakopoulos and M.~N.~Kolountzakis, \emph{On particles in equilibrium on the real line}, Proc. Amer. Math. Soc. \textbf{145} (2017), no.~8, 3501--3511; arXiv:1604.01649.
+\bibitem{JNRT} B.~Jaye, F.~Nazarov, M.~C.~Reguera and X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem. Amer. Math. Soc. \textbf{266} (2020), no.~1293; arXiv:1602.02821.
+\bibitem{Mc} R.~J.~McCann, \emph{A convexity principle for interacting gases}, Adv. Math. \textbf{128} (1997), no.~1, 153--179.
+\bibitem{PR} A.~Poltoratski and C.~Remling, \emph{Reflectionless Herglotz functions and Jacobi matrices}, Comm. Math. Phys. \textbf{288} (2009), no.~3, 1007--1021; arXiv:0805.4439.
+\bibitem{RP} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres}, manuscript, version 18 (2026).
+\bibitem{RAD} Curated by Paata Ivanisvili, \emph{Reflectionless measures for Riesz transforms in all dimensions: a virial inequality for positive measures, Wolff energy and growth}, manuscript (2026).
+\bibitem{UL} Curated by Paata Ivanisvili, \emph{Reflectionless measures on undulated layers and crossing hyperplanes}, manuscript (2026).
+\end{thebibliography}
+
+\end{document}
