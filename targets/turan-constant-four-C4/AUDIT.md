@@ -41,7 +41,7 @@ The integrator read the text and both reports, and derived S1 to S4 again when h
 
 ## Credits
 
-Theorem 1.7 of `paper/turan-constant-four-lists` (line P) turns S1 into S2. Known general bounds for the number of real zeros use only the largest frequency (I. Troch, SIAM J. Math. Anal. 12 (1981), 78–89). For real coefficients and the open strip S3 is the classical zero count for forms A+Bf with a Markov function f (see G. López Lagomasino, arXiv:1910.08548, Theorem 2.1); for complex coefficients and closed strips the hostile auditor found nothing. No statement like S1 was found. The search was short.
+Theorem 1.7 of `paper/turan-constant-four-lists` (line P) turns S1 into S2. Known general bounds for the number of real zeros use only the largest frequency (I. Troch, SIAM J. Math. Anal. 12 (1981), 78–89) or only the largest gap h (M. Voorhoeve, J. London Math. Soc. (2) 20 (1979), 446–456, Corollary 3: at most n − 1 zeros in closed strips of width smaller than π/h, also for complex coefficients). For pairs with ε ≠ D/2 the bound of S1 is better. For real coefficients and the open strip S3 is the classical zero count for forms A+Bf with a Markov function f (see G. López Lagomasino, arXiv:1910.08548, Theorem 2.1); for complex coefficients and closed strips the hostile auditor found nothing. No statement like S1 was found. The search was short.
 
 ## What this means for N129
 
@@ -51,7 +51,7 @@ The pairs {5j, 5j+ε} with |I| = 1 were on the list of open examples of the thir
 
 ## Sheet and paper
 
-Sheet N129: Section 3.3, item (j); Section 3.4; Section 3.5 (table and short proofs). Paper: Section 12 of `paper/turan-measurable-progressions`, version 2.1 (draft, not yet in the repository; no paper auditor has read this section): S1 with multiplicities, S2, S3, S4. S5 and S6 are tools for a proof in the middle range; they are not used in a paper.
+Sheet N129: Section 3.3, item (j); Section 3.4; Section 3.5 (table and short proofs). Paper: Section 12 of `paper/turan-measurable-progressions`, version 2.1 (final, two paper audits): S1 with multiplicities, S2, S3, S4. S5 and S6 are tools for a proof in the middle range; they are not used in a paper.
 
 ## Recorded
 

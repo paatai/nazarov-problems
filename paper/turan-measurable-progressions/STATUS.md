@@ -1,6 +1,70 @@
 Curated by Paata Ivanisvili
 
-# STATUS: paper/turan-measurable-progressions (problem N129), version 2
+# STATUS: paper/turan-measurable-progressions (problem N129), version 2.1
+
+Status: FINAL (two independent paper audits of the new Section 12: ACCEPT WITH FIXES, all fixes applied; Sections 1–11 are version 2, which has its own audits, see below).
+
+"Turán's lemma for measurable sets: arithmetic progressions and products". **Version 2.1**, 12:39 PM PT, 30 December 2026, 23 pages, amsart, 24 references. Problem N129. Targets: `targets/turan-measurable-sharp` (Sections 1–10), `targets/turan-constant-four-M6` (Section 11), `targets/turan-constant-four-C4` (Section 12), `targets/turan-constant-four-C5` (last sentences of Remark 12.6, not proved in the paper).
+
+| file | md5 |
+|---|---|
+| main.tex | 9b6ef2caff9d018e84276f5dc4a8f7b0 |
+| main.pdf | 0aa3905cf35d63a236608ffbc07defdb (contains a time stamp) |
+| AUDIT_paper_5.md | fdd11563358384c1c35f99d81d5b585b |
+| AUDIT_paper_6.md | e33c0bc4811c106585f44e9a8ff0e821 |
+
+Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull boxes. All numbers of version 2 are unchanged.
+
+## What is new against version 2
+
+Section 12 "Periodic lists with symmetric clusters": Theorem 12.1 (the constant 4 for consecutive translates of a symmetric cluster that is shorter than the step D ≤ 2π/|I|, and for unions of such lists with one centre), Proposition 12.2 and Lemma 12.3 (count of real zeros), Theorem 12.4 (complex zeros for pairs, closed strips), Proposition 12.5 (determinants), Remark 12.6 (open questions). One sentence of the abstract, the last paragraph of Section 1.2, a label in Section 11, and the references [L5], [LL], [Tr], [Vo]. Nothing else.
+
+## Section 12: who has read what
+
+| printed statement | source | readers of the source | readers of the printed proof |
+|---|---|---|---|
+| Theorem 12.1 | constructor C4, Theorem 1.2 | hostile VALID; blind PROVED level 1 (one list; unions with different periods: hostile only) | integrator, A5, A6: VALID, also for unions and for D = 2π/|I|; uses [L3, Theorem 1.7] |
+| Proposition 12.2, Lemma 12.3 | the same, S1 | hostile VALID (another proof); blind PROVED level 1 | integrator, A5, A6: VALID |
+| Theorem 12.4 | the same, S3 | hostile VALID; blind PROVED level 1 | integrator, A5, A6: VALID (also Step 3(c), which was new wording) |
+| Proposition 12.5 | the same, S4 | hostile VALID; blind PROVED level 1 | integrator, A5, A6: VALID |
+| Remark 12.6, last sentences | constructor C5, Theorems 1.1, 1.4 | hostile VALID; blind PROVED level 1 | remark without proof; the hypotheses were corrected by A5 and A6 |
+
+A5, A6 = `AUDIT_paper_5.md`, `AUDIT_paper_6.md` (30 December 2026). Both read the draft with md5 c628ab76a238a2b7eb4cad11c8be0505 and derived all proofs of Section 12 again. Both: 0 fatal, 0 major. All readers of this project are automated.
+
+## Fixes of the two paper audits
+
+The exact old and new texts are in `code_audit5/merged_fixes.py`.
+
+| no. | place | source |
+|---|---|---|
+| 1 | Abstract | A6-1a, A6-7, A5-1; last sentence: reader of the merge |
+| 2 | Section 1.2, last paragraph | A6-1b, A5-2 |
+| 3 | Section 1.2, last paragraph | A5-3 |
+| 4 | Section 12, first sentence | the same word as in 1 and 2 (merger) |
+| 5 | Section 12.1, first sentence | A5-9 |
+| 6 | Section 12.1, text after Theorem 12.1 | A6-6, A5-8 |
+| 7 | Section 12.1, text after Theorem 12.1 | A6-O1, A5 Section 8, no. 1 (a quotation, no new proof); reader of the merge |
+| 8 | Section 12.1, text after Proposition 12.2 | A6-3, A5-4; last sentence: reader of the merge |
+| 9 | Section 12.2, text after Theorem 12.4 | A6-4, A5-6 |
+| 10 | Proof of Theorem 12.4, Step 3(c) | A6-8, A5-11 |
+| 11 | Proof of Proposition 12.5, first sentence | A6-9, A5-10 |
+| 12 | Remark 12.6, first sentence | A6-2 |
+| 13 | Remark 12.6, last sentences | A6-5, A5-5 |
+| 14 | References | A6-ref-a (for 12) |
+| 15 | References | A6-ref-b, A5-7 (for 9); numbering: reader of the merge |
+| 16 | References | A6-ref-c (for 8, 9) |
+
+**The two corrections of content.** (8) The draft said that all known general bounds for intervals without n zeros depend only on the largest frequency, and that 2π/D_i is best possible. Both statements were wrong: Voorhoeve's bound π/h depends on the largest gap h, and 2π/D_i is not best possible for some unions (example in A5-4); for one progression it is, and the paper now says exactly this. (12) For pairs with large D|I| and large n the constant 4 is known from `paper/turan-constant-four-sets`, Theorem 1.3.
+
+**Not applied:** A6-O2 (AT systems on the unit circle), A5 Section 8, nos. 2 to 4 (critical lengths, sharpness of n−1, range 2π < D|I| < 8π for pairs up to e^(o(n))): optional; the last one has had two readers only. For the text after Proposition 12.2 the version A6-3 is used; it contains the content of A5-4.
+
+**New text of the merge:** one more independent reader (automated, 30 December 2026, 12:29 to 12:37 PM PT) read all 16 changes and derived the new mathematical sentences again. He found no false sentence, also not in the abstract as a whole, and proposed four corrections of wording: abstract ("short and elementary" is not said of progressions with missing terms, whose proof uses other tools), change 7 (c_n is defined in [L3]), change 8 (example for the last sentence), change 15 (numbering of the arXiv version). The merger checked them, and they are applied.
+
+Tests (evidence only): `code_section12/check12.py`, `code_audit5/`, `code_audit6/`.
+
+---
+
+# Records of version 2 (unchanged)
 
 Status: FINAL (Sections 1–9: two paper audits of version 1.1; Section 10: added later, blind reconstruction with a different proof; **Section 11 and all changes against version 1.3: two further independent paper audits, ACCEPT WITH FIXES, all fixes applied**).
 

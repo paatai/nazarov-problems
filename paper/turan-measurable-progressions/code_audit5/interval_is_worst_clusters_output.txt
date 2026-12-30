@@ -1,0 +1,5 @@
+one progression, N=3 (test of the program) D|I| < 2pi: against the worst interval 0.3748, against the bound 0.0302 | control D|I| > 2pi: 4.3335
+pairs, N=2                                 D|I| < 2pi: against the worst interval 0.5231, against the bound 0.1191 | control D|I| > 2pi: 0.4077
+pairs, N=3                                 D|I| < 2pi: against the worst interval 0.0283, against the bound 0.0039 | control D|I| > 2pi: 0.0344
+K={-k,0,k}, N=2                            D|I| < 2pi: against the worst interval 0.1924, against the bound 0.0418 | control D|I| > 2pi: 0.0738
+pairs N=2 and {0} N=2 with half the step   D|I| < 2pi: against the worst interval 0.0955, against the bound 0.0133 | control D|I| > 2pi: 0.2385

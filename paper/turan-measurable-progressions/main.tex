@@ -32,7 +32,7 @@
 \keywords{Tur\'an's lemma, Remez inequality, exponential sums, trigonometric polynomials, arithmetic progressions, arcsine law, geometric mean, polarization}
 
 \begin{abstract}
-Let $p$ be a sum of $n\ge2$ exponentials whose real frequencies belong to an arithmetic progression with $n$ terms, let $I$ be an interval of any length, and let $E\subset I$ be a measurable set of positive measure. We prove that $\sup_I|p|\le\frac12(4|I|/|E|)^{n-1}\sup_E|p|$. For every $n$ the number $\frac12\cdot4^{n-1}$ is best possible; it is the same as for algebraic polynomials of degree $n-1$. For these sums we also find the best constant for all values of $|I|$ and $|E|$; it is at most the constant of Remez for algebraic polynomials of degree $n-1$. For products of $N$ factors $a_k+b_ke^{ih_kt}$ with arbitrary real $h_k$ we prove $\sup_I|p|\le(4|I|/|E|)^N\sup_E|p|$, and here $4$ is the best absolute constant. On the right side the supremum can be replaced by the exponential of a mean value of $\log|p|$ over $E$ with respect to a measure that is built from arcsine laws. For the uniform distribution on $E$ the best constant is $2e$ in place of $4$. If the frequencies are arbitrary different elements of a progression with a step of at least $2.8/|I|$, then $\sup_I|p|\le(4|I|/|E|)^{n-1}\exp(\frac1{|E|}\int_E\log|p|)$, and $4$ can be replaced by $2$ if $I$ is one period. The proofs of the inequalities with the constant $4$ are short and elementary. They use the concavity of the sine, Chebyshev's theorem on monic polynomials, and a property of the arcsine law. For progressions with missing terms we estimate the mean cost of the removal of one term. The exact constants are found with Green functions and polarization.
+Let $p$ be a sum of $n\ge2$ exponentials whose real frequencies belong to an arithmetic progression with $n$ terms, let $I$ be an interval of any length, and let $E\subset I$ be a measurable set of positive measure. We prove that $\sup_I|p|\le\frac12(4|I|/|E|)^{n-1}\sup_E|p|$. For every $n$ the number $\frac12\cdot4^{n-1}$ is best possible; it is the same as for algebraic polynomials of degree $n-1$. For these sums we also find the best constant for all values of $|I|$ and $|E|$; it is at most the constant of Remez for algebraic polynomials of degree $n-1$. For products of $N$ factors $a_k+b_ke^{ih_kt}$ with arbitrary real $h_k$ we prove $\sup_I|p|\le(4|I|/|E|)^N\sup_E|p|$, and here $4$ is the best absolute constant. On the right side the supremum can be replaced by the exponential of a mean value of $\log|p|$ over $E$ with respect to a measure that is built from arcsine laws. For the uniform distribution on $E$ the best constant is $2e$ in place of $4$. If the frequencies are arbitrary different elements of a progression with a step of at least $2.8/|I|$, then $\sup_I|p|\le(4|I|/|E|)^{n-1}\exp(\frac1{|E|}\int_E\log|p|)$, and $4$ can be replaced by $2$ if $I$ is one period. The constant $4$ is also sufficient for consecutive translates of a symmetric cluster of frequencies if the step $D$ is at most $2\pi/|I|$ and the cluster is shorter than $D$; for this we count real zeros and use a theorem of a companion paper. For progressions without missing terms and for products the proofs of the inequalities with the constant $4$ are short and elementary. They use the concavity of the sine, Chebyshev's theorem on monic polynomials, and a property of the arcsine law. For progressions with missing terms we estimate the mean cost of the removal of one term. The exact constants are found with Green functions and polarization.
 \end{abstract}
 
 \maketitle
@@ -116,6 +116,8 @@ For every $N$ the number $2e$ cannot be replaced by a smaller one.
 \end{proposition}
 
 In Section~\ref{s:missing} we consider sums of $n$ exponentials whose frequencies are arbitrary different elements of a progression with step $D$. If $D|I|\ge2.8$, then $\sup_\R|p|\le(4|I|/|E|)^{n-1}\sup_E|p|$, also with the geometric mean of $|p|$ over $E$ on the right side (Theorem~\ref{thm:missing}). There is no condition on the number of the missing terms. If $I$ is one period, then $4$ can be replaced by $2$. Moreover, $o(n)$ arbitrary additional frequencies do not matter, up to a factor $e^{o(n)}$, if the spread of all frequencies is $O(n/|I|)$ and $|E|/|I|$ is bounded from below (Theorem~\ref{thm:adding} and Corollary~\ref{cor:almost}).
+
+In Section~\ref{s:clusters} we consider lists that consist of consecutive translates of one symmetric cluster of frequencies. The cluster lies in an open interval of length $D\le2\pi/|I|$, and it is translated by multiples of $D$. An example is given by the pairs $Dj,\,Dj+\epsilon$, $0\le j<N$, with $0<\epsilon<D$. We prove \eqref{eq:nazarov} with $A=4$ for these lists and for unions of such lists with the same centre (Theorem~\ref{thm:clusters}). The proof counts real zeros and uses a theorem from \cite{L3}. For pairs we also count complex zeros (Theorem~\ref{thm:pairs}).
 
 \subsection{Comparison with the literature}\label{ss:literature}
 \emph{Polynomials.} The inequality of Remez \cite{Re} says that $\sup_I|q|\le T_N(\frac{2|I|}{|E|}-1)\sup_E|q|$ for polynomials $q$ of degree at most $N$, where $T_N$ is the Chebyshev polynomial. It is stronger than \eqref{eq:main}, because $T_N(2r-1)\le\frac12(4r)^N$ for $r\ge1$. It is true also for the sums in Theorem~\ref{thm:progression}, see Section~\ref{s:exact}.
@@ -749,7 +751,7 @@ where $\binom{n-2}{-1}=\binom{n-2}{n-1}=0$. We add these inequalities and divide
 The number $2.8$ is almost the best possible one in this theorem. Let $n=2$, $E=I$, let $\tau$ be the centre of $I$ and $p(t)=1-e^{iD(t-\tau)}$ with $D|I|\le2\pi$. Then $|c_1|+|c_2|=2$ and $2/\operatorname{gm}_I(p)=e^{\mathfrak a(D|I|/4)}$. This is larger than $4$ for $D|I|<2.79$. For the supremum over $E$ in place of the geometric mean we do not know whether the constant $4$ is possible for smaller steps.
 \end{remark}
 
-\subsection{Additional frequencies}
+\subsection{Additional frequencies}\label{ss:adding}
 For a list $\Lambda$ of $n$ real numbers, in which repetitions are allowed, let $H_\Lambda$ be the span of the functions $t^re^{i\lambda t}$, where $\lambda$ occurs in $\Lambda$ and $0\le r<$ multiplicity of $\lambda$. The \emph{spread} of $\Lambda$ is the difference of its largest and its smallest element. The next theorem says that inequalities of the type \eqref{eq:nazarov} are stable if a few arbitrary frequencies are added.
 
 \begin{theorem}\label{thm:adding}
@@ -788,6 +790,148 @@ If $D\ge\pi/|I|$, then this is true with $e^{-n/20}$ in place of $e^{\epsilon n}
 \begin{proof}
 Let $|I|=1$ and $\delta=|E|$. Let $\Lambda_1$ be the list of $n-m$ different elements of the progression and $\Lambda_2$ the list of the other elements, $m\le\kappa_0n$. For $m=0$ we use Theorem~\ref{thm:missing}. Let $m\ge1$. By Theorem~\ref{thm:missing} the hypothesis of Theorem~\ref{thm:adding} is satisfied with $G_1=\bigl(\frac K{(1-\eta)\delta}\bigr)^{n-m-1}$. We choose first $\eta$ and then $\varrho$ small, depending on $\epsilon$, $s_0$ and $\delta_0$, and then $\kappa_0$. The function $m\mapsto m\log(e(\frac S{2m}+\frac1\varrho))$ increases, and at $m=\kappa_0n$ it is at most $\kappa_0n\log(e(\frac{s_0}{2\kappa_0}+\frac1\varrho))$. So the logarithm of the factor in Theorem~\ref{thm:adding} is at most $(n-1)\log\frac4\delta+(n-m-1)\log\frac K{4(1-\eta)}+\frac{n}{200}\min(1,100\epsilon)+\log(m+1)$. For $K=4$ and small $\eta$ this proves the first claim for large $n$. For $D\ge\pi$ we have $K=3.6$ and $\log\frac{3.6}4<-0.105$. We take $\eta=\frac1{100}$. Then the bound is at most $(n-1)\log\frac4\delta-0.09(n-m-1)+\frac n{200}+\log(m+1)$. This is smaller than $(n-1)\log\frac4\delta-\frac n{20}$ for small $\kappa_0$ and large $n$.
 \end{proof}
+
+\section{Periodic lists with symmetric clusters}\label{s:clusters}
+In this section we consider consecutive translates of one symmetric cluster of frequencies. The lists can have gaps of any length smaller than $2\pi/|I|$, and in general they are not contained in a progression. We use the spaces $H_\Lambda$ of Section~\ref{ss:adding}. Zeros are counted with multiplicities.
+
+\subsection{Real zeros and the constant \texorpdfstring{$4$}{4}}
+Let $D>0$, let $N\ge1$ be an integer, and let $K\subset(-\frac D2,\frac D2)$ be a finite non-empty set with $K=-K$. Let
+\[
+\Lambda(K,D,N)=\bigl\{\kappa+Dj\colon\kappa\in K,\ j=-\tfrac{N-1}2,-\tfrac{N-3}2,\dots,\tfrac{N-1}2\bigr\}.
+\]
+This is a set of $|K|N$ different numbers, and it is symmetric about $0$. For $K=\{0\}$ it is a progression. For $K=\{-\frac\epsilon2,\frac\epsilon2\}$ it is a translate of the set of the pairs $Dj,\,Dj+\epsilon$, $0\le j<N$.
+
+\begin{theorem}\label{thm:clusters}
+Let $I$ be a bounded interval, and let the list $\Lambda$ of $n\ge2$ real numbers be the union of finitely many lists $\omega+\Lambda(K_i,D_i,N_i)$ with the same $\omega\in\R$ and with $D_i\le2\pi/|I|$. Then for all measurable sets $E\subset I$ with $|E|>0$ and all $p\in H_\Lambda$
+\[
+\sup_I|p|\le\Bigl(\frac{49}{60}\Bigr)^{1/2}\Bigl(\frac{4|I|}{|E|}\Bigr)^{n-1}\sup_E|p| .
+\]
+\end{theorem}
+
+For example, this is true for the pairs $Dj,\,Dj+\epsilon$, $0\le j<N$, if $0<\epsilon<D\le2\pi/|I|$. For $K_i=\{0\}$ and $D_i<2\pi/|I|$ the theorem is contained in \cite[Theorem~1.7]{L3}, and also if the elements of $\Lambda$ are different and all gaps are smaller than $\pi/|I|$. That theorem says more: let $\Lambda$ be a list of $n\ge2$ real numbers that is symmetric about $\omega$, and suppose that for some $\eta>0$ every function $f\not\equiv0$ in $e^{-i\omega x}H_\Lambda$ that is real on $\R$ has at most $n-1$ zeros in every open interval of length $|I|+\eta$. Then the inequality of Theorem~\ref{thm:clusters} holds for $\Lambda$, even with the smaller factor $c_n(|I|/|E|)$ that is defined in \cite{L3}. So we have to count real zeros.
+
+\begin{proposition}\label{prop:chebyshev}
+Let $\Lambda$ be the union of finitely many lists $\Lambda(K_i,D_i,N_i)$, with $n$ elements in all. Then every function $f\not\equiv0$ in $H_\Lambda$ that is real on $\R$ has at most $n-1$ zeros in every open interval of length at most $2\pi/\max_iD_i$.
+\end{proposition}
+
+For one list with $K=\{0\}$ and $N\ge2$ the number $2\pi/D$ is best possible, as the function $\sin^{N-1}\frac{Dx}2$ shows. We know two general bounds for the length of such intervals. One of them depends only on the largest modulus of the frequencies, see Troch \cite{Tr}; for large $N_i$ it is much smaller than $2\pi/D_i$. The other one is $\pi/h$ if the frequencies are different and all gaps are at most $h$; this is a theorem of Voorhoeve \cite[Corollary~3]{Vo}, and it is true also for complex coefficients. For pairs with $N\ge2$ and $\epsilon\ne\frac D2$ we have $h>\frac D2$, and Proposition~\ref{prop:chebyshev} gives longer intervals. For other clusters $\pi/h$ can be larger than $2\pi/D$, for example for $K=\{-\kappa,0,\kappa\}$ with $\frac D4<\kappa<\frac D2$; then all gaps are smaller than $\frac D2$.
+
+\begin{lemma}\label{lem:chain}
+Let $0\le\kappa<\frac D2$, and let $L$ be the product of the operators $\frac d{dx}-i\lambda$ with $\lambda\in\Lambda(\{\kappa,-\kappa\},D,N)$. Its order is $\nu=2N$ if $\kappa>0$, and $\nu=N$ if $\kappa=0$. Let $f\not\equiv0$ be a real-valued real analytic function on an open interval $J$ of length at most $2\pi/D$. If $Lf\equiv0$, then $f$ has at most $\nu-1$ zeros in $J$. Otherwise the number of zeros of $f$ in $J$ is at most $\nu$ plus the number of zeros of $Lf$ in $J$.
+\end{lemma}
+\begin{proof}
+By a dilation and a translation we may assume that $D=1$ and $J\subset(-\pi,\pi)$. Let $c(x)=\cos\frac x2>0$ and $t=\tan\frac x2$, so $\frac{dt}{dx}=\frac{1+t^2}2=\frac1{2c^2}$. Let $\mathcal T$ be the span of $e^{ijx}$, $j=-\frac{N-1}2,\dots,\frac{N-1}2$. From $e^{\pm ix/2}=c\,(1\pm it)$ we get $e^{ijx}=c^{N-1}(1+it)^{(N-1)/2+j}(1-it)^{(N-1)/2-j}$. So $\mathcal T$ consists of the products of $c^{N-1}$ and the polynomials in $t$ of degree at most $N-1$; both spaces have the dimension $N$.
+
+\emph{The case $\kappa=0$.} We have $Lf=2^{-N}c^{-(N+1)}\bigl(2c^2\frac d{dx}\bigr)^N\bigl(c^{-(N-1)}f\bigr)$. Indeed, both sides are differential operators of order $N$ with the leading coefficient $1$, and both vanish on $\mathcal T$, because $2c^2\frac d{dx}=\frac d{dt}$. So their difference has an order smaller than $N$ and an $N$-dimensional kernel, and it is $0$. Now the assertion follows from Rolle's theorem.
+
+\emph{The case $\kappa>0$.} For $M\ge1$ let $\mathcal Y_M$ be the space of the functions $e^{i\kappa x}P(t)+e^{-i\kappa x}Q(t)$ with polynomials $P,Q$ of degree at most $M-1$, let $\mathcal Y_0=\{0\}$, and
+\[
+A_Mg=4c^2(g''+\kappa^2g)-M(M-1)g .
+\]
+(1) \emph{$A_M$ maps $\mathcal Y_M$ into $\mathcal Y_{M-1}$.} For $s=\pm\kappa$ and a polynomial $P$ one computes
+\[
+A_M\bigl(e^{isx}P(t)\bigr)=e^{isx}\bigl[(1+t^2)P''(t)+(2t+4is)P'(t)-M(M-1)P(t)\bigr].
+\]
+If $P=t^r$, then the coefficient of $t^r$ in the bracket is $r(r+1)-M(M-1)$, and there are no higher powers. It is $0$ for $r=M-1$.
+
+(2) \emph{Let $g\not\equiv0$ be real-valued and real analytic on $J$. If $A_Mg\equiv0$, then $g$ has at most one zero in $J$. Otherwise $g$ has at most two zeros more than $A_Mg$.} We have $A_Mg=4c^2(g''+\psi g)$ with $\psi=\kappa^2-\frac{M(M-1)}{4c^2}<\frac14$. The function $\cos\frac x2$ is a solution of $y''+\frac14y=0$ without zeros in $J$. So by Sturm's comparison theorem a solution $g_0\not\equiv0$ of $g_0''+\psi g_0=0$ has at most one zero in $J$, and this zero is simple. This is the first claim. Let $J'$ be an open interval whose closure is contained in $J$, and let $g_0$ vanish at its left end point. Then $g_0\ne0$ in $J'$, and with $g=g_0v$ we have $g''+\psi g=g_0^{-1}(g_0^2v')'$. If this is not identically $0$, then by Rolle's theorem $v$ has at most one zero more than $g_0^2v'$ in $J'$, and $g_0^2v'$ has at most one zero more than $(g_0^2v')'$. Since $J'$ is arbitrary, the second claim follows.
+
+(3) \emph{We have}
+\begin{equation}\label{eq:chain}
+Lf=4^{-N}c^{-(N+1)}A_1A_2\cdots A_N\bigl(c^{-(N-1)}f\bigr).
+\end{equation}
+Both sides are differential operators of order $2N$ with the leading coefficient $1$. The kernel of $L$ is $e^{i\kappa x}\mathcal T+e^{-i\kappa x}\mathcal T=c^{N-1}\mathcal Y_N$. By (1) the right side vanishes on it. As before the difference is $0$.
+
+We apply the operators in \eqref{eq:chain} one after the other and use (2). If $Lf\not\equiv0$, then at most $2N$ zeros are lost. If $Lf\equiv0$, then one of the operators maps a function $g\not\equiv0$ to $0$. This $g$ has at most one zero, and at most $2(N-1)$ zeros have been lost before.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \textup{\ref{prop:chebyshev}}]
+We write $\Lambda$ as the union of lists $\Lambda(\{\kappa,-\kappa\},D_i,N_i)$, $\kappa\ge0$. Let $L_1,\dots,L_q$ be their operators, and $\nu_1,\dots,\nu_q$ the orders. So $\sum_j\nu_j=n$. The operators have constant coefficients, and these are real, because the lists are symmetric. We have $L_q\cdots L_1f=0$ for $f\in H_\Lambda$. Let $f\not\equiv0$ be real, and let $j$ be the smallest index with $L_j\cdots L_1f\equiv0$. By Lemma~\ref{lem:chain} $f$ has at most $\nu_1+\dots+\nu_{j-1}+(\nu_j-1)\le n-1$ zeros in the interval.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \textup{\ref{thm:clusters}}]
+We may assume $\omega=0$. If $D_i<2\pi/|I|$ for all $i$, then Proposition~\ref{prop:chebyshev} is the hypothesis of the theorem from \cite{L3}. Otherwise we apply the result to intervals $I'\subset I$ with $|I'|<|I|$ and to $E\cap I'$, and let $I'$ increase to $I$.
+\end{proof}
+
+\subsection{Complex zeros for pairs}\label{ss:pairs}
+For pairs of frequencies we can also count complex zeros. Here the coefficients are arbitrary.
+
+\begin{theorem}\label{thm:pairs}
+Let $0<\epsilon<D$, and let $\Lambda$ consist of $n\ge1$ consecutive elements of the set $D\Z\cup(D\Z+\epsilon)$. Then every $p\not\equiv0$ in $H_\Lambda$ has at most $n-1$ zeros in every closed strip $\{\alpha\le\operatorname{Re}x\le\alpha+\frac{2\pi}D\}$.
+\end{theorem}
+
+For general lists the best bound that we know is due to Voorhoeve \cite[Corollary~2]{Vo}; here it is about $(\frac32-\theta)(n-1)$ with $\theta=\min\{\frac\epsilon D,1-\frac\epsilon D\}$. A part of the theorem is classical. In the open strip $p$ is, up to a factor without zeros, of the form $A(u)+u^\sigma B(u)$ with $u=-e^{iD(x-\alpha)}$, $\sigma\in\{\frac\epsilon D,1-\frac\epsilon D\}$, polynomials $A$, $B$ and the principal branch of the power. If $A$ and $B$ are real, then the bound $n-1$ is known. Its proof uses residues as in Step~2 below; compare \cite[Theorem~2.1]{LL}, where Markov functions take the place of the power. We did not find the case of complex coefficients in the literature.
+
+\begin{proof}
+By a dilation $D=1$. Let $\mathcal S=\{0\le\operatorname{Re}x\le2\pi\}$, and for $0<\epsilon<1$ let $\Lambda_n(\epsilon)$ be the set of the first $n$ elements of $0<\epsilon<1<1+\epsilon<2<\cdots$. Every set of $n$ consecutive elements of $\Z\cup(\Z+\epsilon)$ is a translate of $\Lambda_n(\epsilon)$ or of $\Lambda_n(1-\epsilon)$. Translations of the list or of the strip change only constants and a factor without zeros. So it is enough to prove for all $n\ge1$:
+
+$(\mathrm A_n)$ \emph{For all $\epsilon\in(0,1)$ every $p\not\equiv0$ in $H_{\Lambda_n(\epsilon)}$ has at most $n-1$ zeros in $\mathcal S$.}
+
+We use induction on $n$. For $n=1$ this is clear. Let $n\ge2$, and let $(\mathrm A_m)$ be true for $1\le m<n$. Let $N_1=\lceil\frac n2\rceil$ and $N_2=\lfloor\frac n2\rfloor$. The elements of $H_{\Lambda_n(\epsilon)}$ are the functions
+\begin{equation}\label{eq:PQ}
+p(x)=P(e^{ix})+e^{i\epsilon x}Q(e^{ix}),\qquad\deg P\le N_1-1,\quad\deg Q\le N_2-1 .
+\end{equation}
+
+\emph{Step 1: an integral.} Let $r_1,\dots,r_h>0$ be different, $n_i\ge1$, $\sum_in_i=n$, $q(z)=\prod_i(z-r_i)^{n_i}$, and let $F$ be a polynomial of degree at most $n-2$. With the principal branch of $z^\epsilon$ in $\C\setminus(-\infty,0]$
+\begin{equation}\label{eq:slit}
+\sum_i\operatorname*{Res}_{z=r_i}\frac{z^\epsilon F(z)}{q(z)}=(-1)^n\,\frac{\sin\pi\epsilon}\pi\int_0^\infty\frac{t^\epsilon F(-t)}{\prod_i(t+r_i)^{n_i}}\,dt .
+\end{equation}
+Indeed, $z^\epsilon F/q$ is $O(|z|^{\epsilon-2})$ at $\infty$ and $O(|z|^\epsilon)$ at $0$. So the contour can be deformed to the two sides of the negative half axis.
+
+\emph{Step 2: the boundary lines.} We claim that for $\epsilon\ne\frac12$ no $p\not\equiv0$ in $H_{\Lambda_n(\epsilon)}$ has $n$ or more zeros on the union of the lines $\operatorname{Re}x=0$ and $\operatorname{Re}x=2\pi$. Suppose that $p$ is such a function. Let $\tau=e^{2\pi i\epsilon}$. The map $z=e^{ix}$ takes both lines to $(0,\infty)$. Near the first line $p=P(z)+z^\epsilon Q(z)$, and near the second line $p=P(z)+\tau z^\epsilon Q(z)$.
+
+Let first $x_0$ and $x_0+2\pi$ be zeros on the two lines, and $r=e^{ix_0}$. Since $\tau\ne1$, we have $P(r)=Q(r)=0$. This is impossible for $n=2$, because then $P$ and $Q$ are constants. For $n\ge3$ we have $p=(e^{ix}-r)p_1$ with $p_1\in H_{\Lambda_{n-2}(\epsilon)}$. By $(\mathrm A_{n-2})$ $p_1$ has at most $n-3$ zeros in $\mathcal S$, and $e^{ix}-r$ has two. So $p$ has at most $n-1$ zeros in $\mathcal S$, a contradiction.
+
+Otherwise we choose $n$ of the zeros. This gives different numbers $r_i>0$ with multiplicities $n_i$, $\sum_in_i=n$, and $\tau_i\in\{1,\tau\}$ such that $P+\tau_iz^\epsilon Q$ has a zero of order at least $n_i$ at $r_i$. Let $Q^*(z)=\overline{Q(\bar z)}$. We multiply by $Q^*/q$ and add the residues at the points $r_i$. The terms with $P$ give $0$, because $\deg(PQ^*)\le n-2$. So $b_0+\tau b_1=0$, where $b_0$ and $b_1$ are the sums of the residues of $z^\epsilon QQ^*/q$ at the points with $\tau_i=1$ and with $\tau_i=\tau$. This function is real on $(0,\infty)$, so $b_0$ and $b_1$ are real. Since $\tau$ is not real, $b_0=b_1=0$. We have $\deg(QQ^*)\le2N_2-2\le n-2$ and $(QQ^*)(-t)=|Q(-t)|^2$. So \eqref{eq:slit} with $F=QQ^*$ shows that $Q=0$. Hence $q$ divides $P$, so $P=0$ and $p\equiv0$, a contradiction.
+
+\emph{Step 3: a determinant.} Let $\lambda_1<\dots<\lambda_n$ be the elements of $\Lambda_n(\epsilon)$, and for $x=(x_1,\dots,x_n)\in\C^n$ let
+\[
+\Delta_\epsilon(x)=\det\bigl(e^{i\lambda_jx_l}\bigr)_{j,l}\Big/\prod_{j<l}(x_l-x_j) .
+\]
+This is an entire function of $x$, and it is continuous in $\epsilon$. We have $\Delta_\epsilon(x)=0$ if and only if some $p\not\equiv0$ in $H_{\Lambda_n(\epsilon)}$ has the zeros $x_1,\dots,x_n$. Let $\mathcal E$ be the set of all $\epsilon\in(0,1)$ for which $\Delta_\epsilon$ has a zero in $\mathcal S^n$. We have to show that $\mathcal E$ is empty.
+
+(a) \emph{$\frac12\notin\mathcal E$.} For $\epsilon=\frac12$ the elements of $H_{\Lambda_n(\epsilon)}$ are polynomials of degree at most $n-1$ in $e^{ix/2}$. This function is injective on $\mathcal S$, and its derivative has no zeros.
+
+(b) \emph{$\mathcal E$ is open.} Let $\epsilon_*\in\mathcal E$, $x\in\mathcal S^n$ and $\Delta_{\epsilon_*}(x)=0$. By (a) and Step 2 one of the points, say $x_n$, is in the interior of $\mathcal S$. By $(\mathrm A_{n-1})$ no function $\not\equiv0$ in the span of the first $n-1$ exponentials has the zeros $x_1,\dots,x_{n-1}$. So the elements of $H_{\Lambda_n(\epsilon_*)}$ with these zeros are the multiples of one function $p_0\not\equiv0$, and $\zeta\mapsto\Delta_{\epsilon_*}(x_1,\dots,x_{n-1},\zeta)$ is not identically $0$. By the theorem of Hurwitz $\Delta_\epsilon(x_1,\dots,x_{n-1},\cdot)$ has a zero in $\mathcal S$ if $\epsilon$ is close to $\epsilon_*$. So $\epsilon\in\mathcal E$.
+
+(c) \emph{$\mathcal E$ is closed in $(0,1)$.} Let $\epsilon_k\in\mathcal E$, $\epsilon_k\to\epsilon_*\in(0,1)$ and $\Delta_{\epsilon_k}(x^{(k)})=0$ with $x^{(k)}\in\mathcal S^n$. If the same number $iy$ is added to all coordinates, then $\Delta_\epsilon$ is multiplied by a number different from $0$. So if the differences of the imaginary parts of the coordinates are bounded, then we may assume that $x^{(k)}$ converges, and $\epsilon_*\in\mathcal E$ by continuity. Suppose that they are not bounded. For a subsequence the set of the indices $l$ is the union of $h\ge2$ groups $G_1,\dots,G_h$, and there are real numbers $y_1<\dots<y_h$, which depend on $k$, such that $y_{g+1}-y_g\to\infty$ and $x_l^{(k)}-iy_g$ is bounded for $l\in G_g$. We expand the determinant along the groups. The terms are products of determinants for the pairs $(\Lambda_g,G_g)$, where the sets $\Lambda_g$ with $|\Lambda_g|=|G_g|$ form a partition of $\Lambda_n(\epsilon_k)$. We divide by the differences of the coordinates in the same group. Then the modulus of the term is $\exp(-\sum_gy_g\sum_{\lambda\in\Lambda_g}\lambda)$ times a bounded number. The exponent is largest if $\Lambda_h,\Lambda_{h-1},\dots,\Lambda_1$ are consecutive blocks in this order, so that $\Lambda_h$ contains the smallest frequencies. For all other partitions it is smaller by at least $\min(\epsilon_k,1-\epsilon_k)\min_g(y_{g+1}-y_g)$. For the consecutive blocks the bounded number is bounded from below by a positive number. This follows from $(\mathrm A_m)$ for $m=|G_g|<n$ and compactness, because every block is a translate of $\Lambda_m(\epsilon_k)$ or $\Lambda_m(1-\epsilon_k)$. So $\Delta_{\epsilon_k}(x^{(k)})\ne0$ for large $k$, a contradiction.
+
+Since $(0,1)$ is connected, $\mathcal E$ is empty.
+\end{proof}
+
+The next proposition is a quantitative form of Step~2.
+
+\begin{proposition}\label{prop:twolines}
+Let $\lambda_1<\dots<\lambda_n$ be the elements of a list $\Lambda$ as in Theorem \textup{\ref{thm:pairs}}, let $y_1,\dots,y_n$ be real, and let $x_l\in\{iy_l,\,iy_l+\frac{2\pi}D\}$ for all $l$. Then
+\[
+\bigl|\det(e^{i\lambda_jx_l})_{j,l}\bigr|\ge\bigl|\det(e^{-\lambda_jy_l})_{j,l}\bigr| .
+\]
+\end{proposition}
+\begin{proof}
+If two of the $y_l$ are equal, then the right side is $0$. So we may assume that $D=1$, $\Lambda=\Lambda_n(\epsilon)$, $n\ge2$, and that the numbers $r_l=e^{-y_l}$ satisfy $r_1<\dots<r_n$. For $\sigma\in\C$ let $\sigma_l=\sigma$ if $\operatorname{Re}x_l=2\pi$, and $\sigma_l=1$ otherwise. Let $\mathcal F(\sigma)$ be the determinant of the matrix with the rows
+\[
+\bigl(r_l^j\ (0\le j<N_1);\ \sigma_l\,r_l^{\epsilon+j}\ (0\le j<N_2)\bigr),\qquad l=1,\dots,n .
+\]
+The left side of the inequality is $|\mathcal F(e^{2\pi i\epsilon})|$, and the right side is $|\mathcal F(1)|$. We show that $|\mathcal F(\sigma)|\ge|\mathcal F(1)|$ for $|\sigma|=1$.
+
+(1) Let $q(z)=\prod_l(z-r_l)$. The numbers $\sum_lr_l^k/q'(r_l)$ are $0$ for $0\le k\le n-2$, and $1$ for $k=n-1$. We multiply the matrix of $\mathcal F(\sigma)$ from the left by the invertible matrix $(r_l^k/q'(r_l))_{0\le k<n,\,1\le l\le n}$. The first $N_2$ rows of the product are $(0\mid M(\sigma))$ with
+\[
+M(\sigma)=\Bigl(\sum_{l=1}^n\frac{\sigma_l\,r_l^{\epsilon+j+k}}{q'(r_l)}\Bigr)_{0\le j,k<N_2} .
+\]
+The other $N_1$ rows have in the first $N_1$ columns a triangular matrix with determinant $\pm1$. So $\mathcal F(\sigma)=c\det M(\sigma)$, where $c\ne0$ does not depend on $\sigma$. We have $M(\sigma)=M(1)+(\sigma-1)M_1$ with real symmetric matrices $M(1)$ and $M_1$. By \eqref{eq:slit} with $F(z)=(\sum_kv_kz^k)^2$ the matrix $(-1)^nM(1)$ is positive definite. So both matrices can be diagonalized simultaneously, and
+\[
+\mathcal F(\sigma)=\mathcal F(1)\prod_{k=1}^{N_2}\bigl(1+(\sigma-1)\mu_k\bigr),\qquad\mu_k\in\R,\quad\mathcal F(1)\ne0 .
+\]
+
+(2) We order the columns such that the exponents increase. Then the columns with an even number belong to $\Z+\epsilon$. We expand the determinant along the rows with $\sigma_l=\sigma$. The minors for $\sigma=1$ are positive, because they are generalized Vandermonde determinants with increasing nodes and exponents. The sign of a term changes with every column with an even number that is used in these rows, and each of these columns gives a factor $\sigma$. So $\mathcal F(\sigma)=\pm\sum_vR_v\,(-\sigma)^v$ with $R_v\ge0$, and $\mathcal F$ has no zeros in $(-\infty,0)$. A number $\mu_k\in(0,1)$ would give the zero $1-\frac1{\mu_k}<0$. So $\mu_k(1-\mu_k)\le0$ for all $k$, and for $|\sigma|=1$
+\[
+|1+(\sigma-1)\mu_k|^2=1-2\mu_k(1-\mu_k)(1-\operatorname{Re}\sigma)\ge1 .\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:pairsopen}
+For pairs and $D|I|>2\pi$ we do not know in general whether the constant $4$ is sufficient for all sets. It is sufficient if $n$ and $D|I|$ are larger than an absolute constant. This follows from \cite[Theorem~1.3]{L5}, a theorem on lists without concentration, because an interval of length $\ell$ contains at most $\frac{2\ell}D+2$ elements of the list. If $\epsilon/D=a/b$ is a rational number, then the pairs belong to a progression with the step $D/b$, and by Theorem~\ref{thm:missing} the constant $4$ is sufficient for $D|I|\ge2.8\,b$. For clusters that are not symmetric the proof of Theorem~\ref{thm:clusters} gives nothing. The symmetry is used only in order to have real functions: the theorem from \cite{L3} closes the gaps of $E$ by moving zeros, and for real functions the quotients that occur in this argument are monotone. For other lists the gaps can be closed in the same way, and one obtains \eqref{eq:nazarov} with $A=4$ and an additional factor $n$ on the right side, under two conditions on some open interval $J$ that contains the closure of $I$: no $p\not\equiv0$ in $H_\Lambda$ has $n$ zeros in $J$, and for all points in $J$ the argument of a certain quotient has a modulus of at most $\frac\pi2$. We do not prove this here. We know the second condition only for lists of small spread, and for these lists the inequality \eqref{eq:nazarov} with $A=4$ is proved in \cite[Theorem~1.1]{L4} in another way.
+\end{remark}
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -830,11 +974,17 @@ Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: clustere
 \bibitem[L4]{L4}
 Curated by Paata Ivanisvili, \emph{The canonical mean and Tur\'an's lemma for measurable sets}, companion preprint, version~1, 2026.
 
+\bibitem[L5]{L5}
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: dense sets and widely spread frequencies}, companion preprint, version~1.1, 2026.
+
 \bibitem[LA]{LA}
 A.~Lukashov and M.~A.~Akt\"urk, \emph{Remez type inequality for trigonometric polynomials on an interval}, AIP Conf. Proc. \textbf{1470} (2012), 42--44.
 
 \bibitem[Le]{Le}
 G.~Letac, \emph{Which functions preserve Cauchy laws?}, Proc. Amer. Math. Soc. \textbf{67} (1977), no.~2, 277--286.
+
+\bibitem[LL]{LL}
+G.~L\'opez Lagomasino, \emph{An introduction to multiple orthogonal polynomials and Hermite--Pad\'e approximation}, in: Orthogonal Polynomials: Current Trends and Applications, SEMA SIMAI Springer Ser., vol.~22, Springer, Cham, 2021, pp.~237--271; arXiv:1910.08548. We use the numbering of the arXiv version.
 
 \bibitem[Na1]{N1}
 F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. (N.Y.) \textbf{78} (1996), no.~2, 195--198.
@@ -851,8 +1001,14 @@ E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebych
 \bibitem[TY]{TY}
 S.~Tikhonov and P.~Yuditskii, \emph{Sharp Remez inequality}, Constr. Approx. \textbf{52} (2020), no.~2, 233--246; arXiv:1809.09726.
 
+\bibitem[Tr]{Tr}
+I.~Troch, \emph{On the interval of disconjugacy of linear autonomous differential equations}, SIAM J. Math. Anal. \textbf{12} (1981), no.~1, 78--89.
+
 \bibitem[Tu]{Tu}
 P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+
+\bibitem[Vo]{Vo}
+M.~Voorhoeve, \emph{A generalization of Descartes' rule}, J. London Math. Soc. (2) \textbf{20} (1979), no.~3, 446--456. We use the numbering of the preprint ZW 115/78, Mathematisch Centrum, Amsterdam, 1978.
 
 \end{thebibliography}
 

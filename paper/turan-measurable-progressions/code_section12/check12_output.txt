@@ -1,0 +1,3 @@
+(12.1): error 1.43e-41
+Prop. 12.5: smallest quotient 1.0
+(12.3): error 1.17e-7
