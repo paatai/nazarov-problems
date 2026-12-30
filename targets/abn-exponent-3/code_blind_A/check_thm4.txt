@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+max of K_S/K_J over 400 random cases: 0.9999360263863163
+sum 1/B' deviates from 1 by at most 1.9984014443252818e-15 ; all preimages in S: True
+int Lf - int f, largest error: 1.4404796127135062e-14
+max of (energy of Lf off I - energy of f off I)/||f||^2 over 3000 cases (Lemma B: <= 0): -0.04661484787237908

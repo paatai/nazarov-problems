@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+check, one interval: error of u_E 7.7e-06
+check, 300 random unions with |E| = 2: max u_E = 0.9922 (bound 1), min u_E = 1.4e-08
+T = 4, 200 random pairs each, largest excess: general 0.740, Sigma interval 0.778, E interval 0.406
+T = 6, 200 random pairs each, largest excess: general 0.782, Sigma interval 0.869, E interval 0.501
+T = 8, 200 random pairs each, largest excess: general 0.772, Sigma interval 0.834, E interval 0.560
