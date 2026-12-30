@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+A: max over j,k <= 25 and d of |E xi_j xi_k| e^{d^2/4} / 5^{(j+k)/2} = 1.0000 (should be <= 1)
+B: critical points on the positive real axis [(0.8007, np.float64(-0.86))] on the imaginary axis [(0.9715, np.float64(-457.13))] (second number < 0: saddle); at 0: -3.73
+   F_v = F0+v phi: (v, x-a) = [(-0.001, None), (-0.0001, None), (1e-05, 5.57e-05), (0.0001, 0.000557), (0.001, 0.00553), (0.01, 0.0505)]
+   400 pairs F, F' = F+v phi+g with v > 0, |g| = 0.02 v |phi| (another 0 without an arc): min of ((x'-a')-(x-a))/v = 4.270 (Lemma 5.3: bounded below by c_1 > 0)
