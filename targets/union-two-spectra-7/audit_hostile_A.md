@@ -1,0 +1,68 @@
+Curated by Paata Ivanisvili
+
+# N132, constructor A (folder 5), version 2: hostile audit of Section 8
+Audited file: n132_A5v2_audit_version.md, md5 1d4207b103442ced3d9f48f25cb1a1a6 (verified). Started 04:52 AM PT, finished 05:05 AM PT, December 30, 2026. Status: FINAL.
+
+**VERDICT: VALID WITH FIXES.** All statements of Section 8 are proved; the fixes concern the wording after Corollary 16, the disjointness in Example (a) and credit (Section 5). No gap.
+
+## 0. Verdicts
+| claim | verdict |
+|---|---|
+| Theorem 15 (components of the popular graph) | VALID; a direct application of Theorem 7 with K=2R+2T |
+| Corollary 16 (rank) | VALID; the two comments after it need fixes 1, 2 |
+| Corollary 17 (class systems) and Example (a) (pairs from F_p^3) | VALID with (i); fixes 3, 4. "Every placement" without (i) does NOT follow (Example L, Section 3) |
+| corrected wording of 04:51 PT ("differences across classes are not popular") | RIGHT, if "Lambda_1, Lambda_2 in Z_R" stays and the bound may depend on the multiplicity across classes |
+| Example (b) (reguli pairs, B_4 labels) | VALID |
+| Does Corollary 16/17 cover what item (xix) leaves open? | PARTLY: yes for interlaced placements without popular differences across classes (also contained in Theorem C of the sheet); no for linked placements and for the general statement at the end of (xix) (Section 6) |
+| Theorem 13, Theorem 1 | not needed in Section 8 (Theorem 13 not at all, Theorem 1 replaceable by Corollary 2) |
+
+## 1. What is new and what is used
+Sections 0-7 are byte-identical with the audited version n132_A5_audit_version.md, except for the status line (checked with diff). Section 8 uses: Theorem 7 (clusters) with Lemma 1 and Remark 1; Corollary 2 (Nazarov); Theorem 1 only through "M_C <= T', R(C_j) <= R implies C in a uniform family" (which also follows from Corollary 2 alone: R(C_1 u C_2) <= 2R+2T'). **Theorem 13 and Theorem 9 are not used in any proof of Section 8**; they appear only in the sentence "Natural choice" after Corollary 16.
+
+## 2. Steps checked
+| step | what I checked | result |
+|---|---|---|
+| Theorem 7 (used) | W^(0)=0; |W^(r)|^2 <= K sum|rho|^2, ||W||^2<=K/N; e_{-s}P_alpha gamma in L^2_Gamma has the same modulus; average >= c(m)-(K/N)^{1/2}. Lemma 1 and Remark 1 re-read (translation t_n, finite subsets). Constants depend on K and c_M only. | correct |
+| Theorem 15, count | lambda != lambda' in different components, r=lambda-lambda' != 0. Both in Lambda_j: <=R ordered pairs, j=1,2. (Lambda_1,Lambda_2): {lambda,lambda'} is no edge, so M(r)<=T, and M(r) counts ALL pairs with this r. (Lambda_2,Lambda_1): the same with -r. Total 2R+2T. | correct |
+| Theorem 15, clusters | every component (also isolated points and infinite components) lies in a translate of a member of M by hypothesis; index set arbitrary; Theorem 7 applies with K=2R+2T. Subsets: clusters C cap Lambda'. No use of Theorem 13. | correct |
+| Corollary 16 | induction; the union of two uniform families is uniform (minimum of the two functions). M_C <= M, so a second step inside a component refines the first one if its threshold is not smaller. | correct; the comment after it needs fixes 1, 2 |
+| Corollary 17 | (i) says that an edge joins points of one class, so a component lies in one A_c u B_c; there M_C <= T'; so R(C)<=2R+2T' and Corollary 2 applies (or Theorem 1). | correct; see fix 3 |
+| Example (a), inside a class | v-u=(s+t,c(s-t),c(s^2-t^2)); (s,t)->(s+t,c(s-t)) is bijective for p odd, c != 0; equal integer differences have equal residues, so T'=1. | correct |
+| Example (a), different classes | far apart Sidon labels: the label difference gives (c,c'). For c+c' != 0 the equations x=s+t, y=cs-c't have one solution; for c'=-c they give y=cx and z=c(s^2+t^2), two solutions (s,t),(t,s). So T=2, and R(Lambda_j)=1. | correct |
+| Example (a), disjointness | 0 lies in V_c and in U_c, so h_c lies in Lambda_1 and in Lambda_2. The hypothesis "disjoint" fails. | fix 4 |
+| Example (b) | B_4 gives L=L', M=M', {x,y'}={x',y}; a second representation only for x=y, x'=y' in L cap M, and #(L cap M)=p. For 1<=T<p the edges are ((x,L),(x,M)); component of x = K_{p+1,p+1}; M_C<=1. R(Lambda_1)<=1: all four cases of the B_4-identity checked; two different cosets L, L_1 have at most one common point (a (x) F^2 and a_1 (x) F^2 are complementary), the same for M. Lambda_1, Lambda_2 disjoint by B_2. | correct |
+
+## 3. "Every placement" is not covered: condition (i) can fail although Lambda_1, Lambda_2 are in Z_4
+The text states Example (a) with the hypotheses "Lambda_1, Lambda_2 in Z_R **and (i)**"; this is correct. The short form "bounded for every placement of the classes" is not a consequence. **Example L (linked classes).** Let L in N, p prime, p = 1 mod 8q for every odd prime q <= L+1; so 2,4,...,2(L+1) are squares mod p. Put f=2L+1 and choose c_j in F_p, 0<=j<L, with c_j+1/c_j=2(f-2j) (the discriminant (f-2j-1)(f-2j+1) is a square). Take V_j=V_{c_j}\{0}, U_j=U_{c_j}\{0} and the labels h_j=-j*delta, delta a large integer.
+*(1) R(Lambda_1), R(Lambda_2) <= 4.* A difference with label part m*delta comes from pairs (c,c')=(c_i,c_{i+m}). For m=0 see the text. Let m != 0, r=(x,y,z) != 0, P=cc', S=c-c'. From c+1/c-c'-1/c'=4m: S(P-1)=4mP; from r in V_c-V_{c'}: zS=y^2-x^2P. If z != 0: x^2P^2-(y^2+x^2-4mz)P+y^2=0, not the zero polynomial, so at most 2 values P, S is determined, at most 2 values c. If z=0: x != 0, P=(y/x)^2, and P=1 is impossible, so S is determined. For given c != c' the representation of r is unique. For U_c replace x by -x.
+*(2) (i) fails.* For all j the line {(x,x,0)} lies in V_{c_j}-U_{c_{j+1}}: with v=(s,cs,cs^2), u=(-t,c't,c't^2), t=(c-1)s/(c'+1), one gets v-u=(s+t,s+t,0) exactly if (c-1)^2/c=(c'+1)^2/c', that is c+1/c-2=c'+1/c'+2: true for neighbours. As c_j != 1, c_{j+1} != -1, c_j+c_{j+1} != 0, every residue (x,x,0), x != 0, has exactly one such (s,t) for each j, so L-1 representations between neighbouring classes, and one of its at most 8 integer lifts has M >= (L-1)/8 -> oo.
+*(3) Computer* (`linked.py`): p=311, L=9: R(Lambda_1)=R(Lambda_2)=2, max M between different classes 8, inside classes 9; for T=1,2,3 the graph G_T is connected (one component with all 5580 points and all 9 classes). The same for p=71, 191 with L=5. So Corollary 17 does not apply, and Theorem 15 is empty here (its hypothesis would be the claim itself).
+
+## 4. An addition that covers linked classes (found in this audit; needs its own check)
+**Theorem 15+ (two spectra; clusters and special pairs).** Let M be uniform, R,K,d in N, Lambda_1, Lambda_2 in Z_R disjoint, Lambda = Lambda_1 u Lambda_2 = union of disjoint sets C_alpha, each in a translate of a member of M, and let P be a set of pairs (a,b) in Lambda_1 x Lambda_2 such that every finite A in Lambda contains at most d#A of them. If every r != 0 has at most K representations r=lambda-lambda' with lambda, lambda' in different C_alpha and {lambda,lambda'} not in P, then C(E,Lambda) <= Phi(mu(E)) for all E, Phi depending on R,K,d,c_M only. In particular C_alpha = components of the graph G_T without the edges in P, K=2R+2T. (d=0: Theorem 15. Points as clusters: Corollary 10.)
+*Proof.* By Lemma 1 let Lambda be finite, mu(E)>=m, rho, rho_lambda as in Section 6, eps=int_E density, c=c_M(m).
+(1) *No difference carries mass:* for k != 0, s_k=sum{rho_a: a in Lambda_1, a-k in Lambda_2} <= tau:=(pi/(2m^2))(eps^{1/2}+(2R/N)^{1/2}), and s'_k=sum{rho_b: b in Lambda_2, b+k in Lambda_1} <= tau. Indeed let S be the set of these a and G=N^{-1}sum_l P_S gamma_l conj(gamma_l). Its mean is s_k, the pairs (a,a-k) give one term w e_k, and every r != 0 has at most 2R further representations (a-k, a-r in Lambda_2 have the fixed difference r-k). So G=s_k+w e_k+Z, ||Z||<=(2R/N)^{1/2}, int_E|G|<=eps^{1/2}, and int_E|s_k+w e_k| >= s_k int_E|sin(2 pi kx+arg w)| >= (2/pi)m^2 s_k. The same for s'_k.
+(2) *Special pairs are negligible:* assign every pair of P to one of its points, at most d per point (Hall). For the pairs between different clusters with a-b=k that are assigned to a: |sum rho(a,b)|^2 <= (sum rho_a)(sum rho_b) <= tau*o(k), o(k) = mass of the assigned points; the same for b. As sum_k o(k) <= d, their part of the density has norm <= 2(2d tau)^{1/2}.
+(3) The density is D+(special part)+e, D=N^{-1}sum_l sum_alpha|P_alpha gamma_l|^2, ||e||<=(K/N)^{1/2}, int_E D >= c. So eps >= c-2(2d tau)^{1/2}-(K/N)^{1/2}. If eps <= min{c/4,(c^2m^2/(128 pi d))^2} and N is large (2R/N <= that number, K/N <= c^2/16), the right side is >= c/4+c/4: contradiction. QED (Proposition 12 is not needed; the constants are explicit in c.)
+*Example L is covered:* let P be the pairs with residues (x,x,0) between classes j, j+1 and (x,-x,0) between j, j-1 (d=2). For all other r and m != 0 the same elimination gives a nonzero polynomial of degree <= 2 for P=cc' (it vanishes identically only for m=1, r=(x,x,0) and m=-1, r=(x,-x,0)), so K is bounded, and the classes are clusters in Z_4.
+
+## 5. The corrected wording of 04:51 PT, and numbered fixes
+**Is the restriction right?** "For every placement of the classes in which differences across classes are not popular" is right: it is hypothesis (i) of Corollary 17, and it cannot simply be dropped (Example L: with R<=4 the differences across classes can be popular and link all classes). Two things must stay in the sentence: Lambda_1, Lambda_2 in Z_R (this also restricts the placement), and "the bound depends on R and on the bound T for the multiplicity across classes". The restriction is sufficient, not necessary: it is enough to count representations by points of *different* classes (fix 3), and popular pairs across classes are allowed if they have bounded density (Theorem 15+).
+
+| no. | place | kind | fix |
+|---|---|---|---|
+| 1 | after Corollary 16, "Natural choice" | to be fixed | "All sets covered by Theorems 1, 9, 13" is not a uniform family (every finite set is covered with large parameters). Write: "M_0 = all sets covered by Theorems 1, 9, 13 (or Theorem 5 of folder 6) with fixed values of the parameters J,R,T,d and a fixed uniform family M." |
+| 2 | after Corollary 16, "a counterexample needs a component that is itself bad" | to be made precise | Write: "Let C(E_n,Lambda^(n)) be unbounded with mu(E_n)>=m. For every T the family of all components of the graphs G_T(Lambda_1^(n),Lambda_2^(n)), n>=1, is not uniform (Theorem 15); so there are components C^(n) and sets E'_n with mu(E'_n)>=m'>0 and C(E'_n,C^(n)) unbounded along a subsequence." If G_T is connected, this says nothing. |
+| 3 | Corollary 17 | to be simplified | It is a direct case of Theorem 7: clusters A_c u B_c in Z_{2R+2T'}, K=2R+2T; neither the graph nor Theorem 1 is needed. Moreover (i) can be weakened to (i'): every r has at most T representations r=a-b with a in A_c, b in B_{c'}, c != c' (representations inside classes do not count). Credit: Theorem 7 is Theorem C of the sheet, so Corollary 17 and both examples are applications of a known item. |
+| 4 | Example (a) | to be fixed | 0 lies in V_c and U_c, so Lambda_1 and Lambda_2 are not disjoint. Write "Lambda_2 is replaced by Lambda_2 minus Lambda_1 (0 is removed from U_c)" or move all V_c by one more common vector Z, as in item (xix); the common differences are then Z+(x,y,xy). |
+| 5 | Example (b) | cosmetic | Say "for 1<=T<p; take T=1", and K=2R+2T=4, clusters in Z_4. |
+| 6 | Theorem 15 | cosmetic | "M u {{0}}" is superfluous: isolated points lie in translates of members of M by hypothesis. |
+
+## 6. Does Corollary 16/17 cover what item (xix) leaves open?
+**Partly.** (1) Covered: the pairs of item (xix) themselves with the two spectra interlaced (any common shift Z, also Z=0 with 0 removed; labels 2^i T), R=1, T=2, for all E. I do not see how to get this from items (xvi), (xvii), (xx)-(xxii) of the sheet (inside a class popular differences have both signs), but Theorem C of the sheet gives it. So the remark in (xix) "the pairs can be chosen such that one spectrum lies to the left of the other" can be replaced by "for every placement in Z_R with boundedly many representations across classes". (2) Not covered: placements with popular differences across classes (Example L; settled by the addition 15+, if that is confirmed, when these popular pairs have bounded density; open in general). (3) Not touched: the statement at the end of (xix), "What is missing, in an equivalent form", and the count of singular values near mu(E) for general pairs. So (xix) as a whole stays open, and the examples of Section 8 are no evidence in either direction.
+
+## 7. Computer checks (folder n132_A5v2_audit_code)
+- `models15.py`: Example (a) interlaced (Z=0, common points removed), p=3,5,7,11,13: R=1; for T=2 and p>=5 the components of G_T are exactly the p-1 classes with 2p-1 points, M_C<=1; for T=1 the classes c and -c are joined (max M across classes is 2), as the text says. Reguli p=2,3 with random 220-bit labels: R=1, components = points x (16 and 81), M_C=1. The bound 2R+2T for representations across components was never exceeded (these models and 300 random pairs).
+- `linked.py`, `linked_check.py`: Example L (Section 3): connected popular graph for p=71, 191 (L=5) and p=311 (L=9), T=1,2,3, R=2; hypotheses of the addition 15+ hold with d=2, and at most 2 representations across classes outside the special pairs.
+- `bad_sets.py` (evidence only, heuristic minimum of int_E|f|^2 for mu(E)=1/2 / 1/4, generic labels): p=3: 1 class 0.067/0.0051, 2 classes 0.027/0.0015; p=5: 1, 2, 4 classes 0.066/0.0053, 0.061/0.0040, 0.027/0.0014; p=7: 1, 2, 4, 6 classes 0.064/0.0052, 0.060/0.0046, 0.025/0.0020, 0.027/0.0015. The values for all p-1 classes do not decrease with p.
+
