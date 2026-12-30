@@ -36,7 +36,7 @@
 \keywords{Tur\'an's lemma, exponential sums, Remez inequality, thick sets}
 
 \begin{abstract}
-Let $p$ be a sum of $n$ exponentials with real frequencies, and let $E$ be a measurable subset of an interval $I$. By a theorem of Nazarov, $\sup_I|p|\le(A|I|/|E|)^{n-1}\sup_E|p|$ with an absolute constant $A$. It is not known whether $A$ can be replaced by $4$, up to a factor $e^{o(n)}$. We prove this in three cases. (1) The set $E$ has relative density at least $\theta|E|/|I|$, with a fixed $\theta>\frac12$, in all subintervals of $I$ of length at least $r|I|$. Here $r>0$ is small and depends on $\theta$ and on a lower bound for $|E|/|I|$ only. There is no condition on the frequencies, and every constant larger than $2/\theta$ is sufficient. (2) At most $\theta n$ frequencies lie in one interval of length $Kn/|I|$, with absolute constants $\theta>0$ and $K$. There is no condition on $E$ in this case. With other values of $\theta$ and $K$ every constant larger than $2$ is sufficient. (3) $E$ is a union of two intervals and $|E|\ge\frac34|I|$. In the first two cases the frequencies are removed one after another. We compute the exact average cost of one step.
+Let $p$ be a sum of $n$ exponentials with real frequencies, and let $E$ be a measurable subset of an interval $I$. By a theorem of Nazarov, $\sup_I|p|\le(A|I|/|E|)^{n-1}\sup_E|p|$ with an absolute constant $A$. It is not known whether $A$ can be replaced by $4$, up to a factor $e^{o(n)}$. We prove this in three cases. (1) The set $E$ has relative density at least $\theta|E|/|I|$, with a fixed $\theta>\frac12$, in all subintervals of $I$ of length at least $r|I|$. Here $r>0$ is small and depends on $\theta$ and on a lower bound for $|E|/|I|$ only. There is no condition on the frequencies. Every constant larger than $2/\theta$ is sufficient, with a number $r$ that depends also on this constant. (2) At most $\theta n$ frequencies lie in one interval of length $Kn/|I|$, with absolute constants $\theta>0$ and $K$. There is no condition on $E$ in this case. With other values of $\theta$ and $K$ every constant larger than $2$ is sufficient. (3) $E$ is a union of two intervals and $|E|\ge\frac34|I|$. In the first two cases the frequencies are removed one after another. We compute the exact average cost of one step.
 \end{abstract}
 
 \maketitle
@@ -82,12 +82,12 @@ For the second theorem the set $E$ is arbitrary. The elements of $\Lambda$ are c
 \begin{theorem}\label{thm:spread}
 Let $A>2$. There are numbers $\theta>0$ and $K$, which depend only on $A$, with the following property. Let $\Lambda$ be a list of $n$ real numbers such that every interval of length $Kn/|I|$ contains at most $\theta n$ of them. Then
 \[
-\sup_I|p|\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}\sup_E|p|
+\sup_I|p|\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}\exp\Bigl(\frac1{|E|}\int_E\log|p|\,dt\Bigr)\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}\sup_E|p|
 \]
-for all measurable $E\subset I$ with $|E|>0$ and all $p\in\HL$.
+for all measurable $E\subset I$ with $|E|>0$ and all $p\in\HL$, $p\ne0$.
 \end{theorem}
 
-For $A=4$ this is \eqref{eq:T4} without a factor, for all ratios $|E|/|I|$.
+The hypothesis implies $n\ge1/\theta$. For $A=4$ the theorem contains \eqref{eq:T4} without a factor, for all ratios $|E|/|I|$.
 
 \begin{theorem}\label{thm:two}
 Let $E\subset I$ be the union of at most two intervals, and let $|E|\ge\frac34|I|$. Then
@@ -110,7 +110,7 @@ K_\Lambda(0;E)\le\sqrt2\,\sup\Bigl\{|q(0)|\,\colon\ q\in\cP_{n-1},\ \int_E|q|^2\
 \end{theorem}
 
 \subsection{Limits of the results}\label{ss:limits}
-(a) If $E$ satisfies \eqref{eq:dense} with $r\le1$, then every interval $G\subset I\setminus E$ has length at most $(1-\delta)r|I|$. Indeed, \eqref{eq:dense} excludes $|G|\ge r|I|$, and an interval $J$ of length $r|I|$ with $G\subset J\subset I$ satisfies $|G|\le|J\setminus E|\le(1-\delta)|J|$. The number $r(\delta,b)$ in our proof is very small. Examples for the theorem are periodic sets with a small period, and fat Cantor sets whose gaps are all short. Sets that live on one scale, for example unions of a few long intervals, are not covered by Theorem~\ref{thm:dense}. For them \eqref{eq:T4} is open if both the set and the list are general. For $|E|/|I|\to0$ and for $|E|/|I|\to1$ see \cite{R} and \cite{S}.
+(a) If $E$ satisfies \eqref{eq:dense} with $r\le1$, then every interval $G\subset I\setminus E$ has length at most $(1-\delta)r|I|$. Indeed, \eqref{eq:dense} excludes $|G|\ge r|I|$, and an interval $J$ of length $r|I|$ with $G\subset J\subset I$ satisfies $|G|\le|J\setminus E|\le(1-\delta)|J|$. The number $r(\delta,b)$ in our proof is very small. Examples for the theorem are periodic sets with a small period, and fat Cantor sets whose gaps are all short. Sets that live on one scale, for example unions of a few long intervals, are not covered by Theorem~\ref{thm:dense}. For them \eqref{eq:T4} is open if both the set and the list are general, except for the sets of Theorem~\ref{thm:two}. For $|E|/|I|\to0$ and for $|E|/|I|\to1$ see \cite{R} and \cite{S}.
 
 (b) The order $1/\delta$ of the base $e^b$ in Theorem~\ref{thm:dense} is right. Let $I=[0,1]$, and let $I\setminus E$ consist of the intervals of length $(1-\delta)/M$ with the centres $(k+\frac12)/M$, $0\le k<M$. Then \eqref{eq:dense} is true with $\delta-\eta$ in place of $\delta$ if $M\ge M(\eta,r)$. For $\Lambda=2\pi M\cdot\{0,1,\dots,N\}$, $N=n-1$, the space $\HL$ contains the function $p$ with $p(x)=e^{iNt/2}\,T_N\bigl(\cos\frac t2/\sin\frac{\pi\delta}2\bigr)$, $t=2\pi Mx-\pi$, where $T_N$ is the Chebyshev polynomial. We have $|p|\le1$ on $E$, and
 \[
@@ -438,12 +438,12 @@ So $D_\mu(q_i)$ has the same bound, and in all cases
 \[
 D_\mu(p)\le(n-1)\Bigl(\log\frac2\delta+\eta+\theta\bigl(1+\log\tfrac{A_1}2\bigr)\Bigr)\le(n-1)\Bigl(\log\frac2\delta+2\eta\Bigr)=(n-1)\log\frac A\delta .
 \]
-Since $\int\log|p|\,d\mu\le\log\sup_E|p|$, this proves the theorem for different frequencies.
+This is the first inequality of the theorem for different frequencies. The second one is clear, because $\int\log|p|\,d\mu\le\log\sup_E|p|$.
 
-Let now $\Lambda$ be a list with multiplicities, and suppose that every interval of length $2Kn/|I|$ contains at most $\theta n$ elements. Every $p\in\HL$ is the limit, uniformly on $I$, of functions $p_\nu\in H_{\Lambda_\nu}$, where the lists $\Lambda_\nu$ have $n$ different elements and converge to $\Lambda$. For large $\nu$ every interval of length $Kn/|I|$ contains at most $\theta n$ elements of $\Lambda_\nu$. So the inequality is true for $p_\nu$, and for $p$. This proves the theorem with $2K$ in place of $K$. \qed
+Let now $\Lambda$ be a list with multiplicities, and suppose that every interval of length $2Kn/|I|$ contains at most $\theta n$ elements. Every $p\in\HL$ is the limit, uniformly on $I$, of functions $p_\nu\in H_{\Lambda_\nu}$, where the lists $\Lambda_\nu$ have $n$ different elements and converge to $\Lambda$. For large $\nu$ every interval of length $Kn/|I|$ contains at most $\theta n$ elements of $\Lambda_\nu$. So the inequality is true for $p_\nu$. By \eqref{eq:weak} the functions $\log|p_\nu|$ are bounded in $L^2(I)$, and they converge to $\log|p|$ outside the finitely many zeros of $p$ in $I$. So they converge in $L^1(I)$, and the inequality is true for $p$. This proves the theorem with $2K$ in place of $K$. \qed
 
 \begin{remark}
-So for lists with a large spread the constant $4$ is not the natural one. By Remark~\ref{rem:sharp} the cost $\beta(\delta)$ of one step is exact, but we do not know whether these costs can occur in all steps at the same time. For one progression with a large step the constant is smaller, see (b) in Section~\ref{ss:limits}.
+So for lists with a large spread the constant $4$ is not the natural one. More precisely, for every $\eta>0$ the proof gives the base $e^{\beta(\delta)+\eta}$, $\delta=|E|/|I|$, in place of $A|I|/|E|$, if $\theta$ and $K$ may depend on $\eta$. For this one keeps $\beta(\delta)$ in \eqref{eq:spreadsteps}, and in the bound for $D_\mu(q_i)$ one uses $\log\frac2\delta\le\beta(\delta)+\log\frac\pi e$; this is the inequality $f(\delta)\le\delta f'(0+)$ for the concave function $f$ in Section~\ref{ss:beta}. For the geometric mean over $E$ this base is exact, because the costs $\beta(\delta)$ can occur in all steps at the same time. Let $I=[0,1]$, $\omega=2\pi M$ with an integer $M\ge1$, $p(t)=(1-e^{i\omega t})^{n-1}$, $x_0=\frac1{2M}$ and $E=\{t\in I\,\colon\ |\sin\frac{\omega t}2|\le\sin\frac{\pi\delta}2\}$. Then $|E|=\delta$, $|p(x_0)|=2^{n-1}=\max_I|p|$, and $D_\mu(p)=(n-1)\beta(\delta)$ for the uniform probability measure $\mu$ on $E$. For $n\ge2/\theta$ and large $M$ the frequencies $0,\omega,\dots,(n-1)\omega$ satisfy the hypothesis of the theorem. For the supremum over $E$ we do not know the best base. For one progression with a large step it is smaller, see (b) in Section~\ref{ss:limits}.
 \end{remark}
 
 \subsection{Finite unions of intervals}
@@ -456,7 +456,7 @@ D_\mu(q)\le D_\mu(q_1)+\log2+\eta .
 \]
 \end{proposition}
 \begin{proof}
-Let $\eta'>0$ be such that $(1+\eta')(\log2+\eta')\le\log2+\eta$. Up to finitely many points $E$ is a union of nonoverlapping intervals $J_1,\dots,J_l$ of positive length such that $\sum_iB_i|J_i|\le1+\eta'$ for $B_i=\sup_{J_i}w$. If $S(q)\min_i|J_i|\ge K_0(\eta')m$, then Lemma~\ref{lem:cost}(c) for the intervals $J_i$ and the function $Q$ of Lemma~\ref{lem:onestep} shows that the integral in \eqref{eq:onestep} is at most $\sum_i(\log2+\eta')B_i|J_i|\le\log2+\eta$.
+Let $\eta'>0$ be such that $(1+\eta')(\log2+\eta')\le\log2+\eta$. Up to finitely many points $E$ is a union of nonoverlapping intervals $J_1,\dots,J_l$ of positive length such that $\sum_iB_i|J_i|\le1+\eta'$ with numbers $B_i>0$ for which $w\le B_i$ on $J_i$. If $S(q)\min_i|J_i|\ge K_0(\eta')m$, then Lemma~\ref{lem:cost}(c) for the intervals $J_i$ and the function $Q$ of Lemma~\ref{lem:onestep} shows that the integral in \eqref{eq:onestep} is at most $\sum_i(\log2+\eta')B_i|J_i|\le\log2+\eta$.
 \end{proof}
 
 \begin{corollary}\label{cor:reduction}
@@ -486,7 +486,7 @@ Let $a=\essinf E$, $b=\esssup E$ and $G=(a,b)\setminus E$. Let $\varrho=W^{-2}$ 
 The polynomial $q$ in \eqref{eq:onepoly} satisfies $q(0)=p(0)$ and $\int_E|q|^2W^{-2}\,dt\le\int_0^b|q|^2\varrho\,dt\le2$. We divide $q$ by $\sqrt2$.
 \end{proof}
 
-The proof gives the constant $(1+|G|)^{1/2}$. It is $1$ if $E$ is an interval.
+The proof gives the constant $(1+|G|)^{1/2}$. It is $1$ if $E$ is an interval. The theorem and its proof are true also for complex $\lambda_j$ with $\im\lambda_j\le0$, because Theorem~1.2 of \cite{L1} is proved for them.
 
 For $x\ge0$ let $\varrho_0(x)=(\sqrt{1+x}+\sqrt x)^2$. By \cite[Corollary~1.4(b)]{L1}, and by approximation for lists with multiplicities, we have for all $p\in\HL$, for an interval $J$ of positive length and $y\in\R$
 \begin{equation}\label{eq:interval}
@@ -529,7 +529,7 @@ Curated by Paata Ivanisvili, \emph{The exact $L^2$ form of Tur\'an's lemma and t
 Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: frequencies without large gaps}, companion preprint, version~1.1, 2026.
 
 \bibitem[L4]{L4}
-Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: clustered frequencies and blocks of a progression}, companion preprint, version~1, 2026.
+Curated by Paata Ivanisvili, \emph{Tur\'an's lemma for measurable sets: clustered frequencies and blocks of a progression}, companion preprint, version~1.1, 2026.
 
 \bibitem[Na]{Na}
 F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
@@ -538,7 +538,7 @@ F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their appli
 E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebychef}, Commun. Inst. Sci. Math. M\'ec. Univ. Kharkoff Soc. Math. Kharkoff (4) \textbf{13} (1936), no.~1, 93--95.
 
 \bibitem[Rep]{R}
-Curated by Paata Ivanisvili, \emph{The constant $4$ is right for sets of small relative measure}, report, 2026; the complete proof is in the file \path{targets/turan-measurable-sharp/constructor_A.md} of the repository that contains this paper.
+Curated by Paata Ivanisvili, \emph{The constant $4$ is right for sets of small relative measure}, report, 2026, in the folder \path{targets/turan-measurable-sharp} of the repository that contains this paper. The proof in the file \path{constructor_A.md} has a gap in Lemma~7(a), which is closed in Section~3 of \path{audit_hostile_A.md}; another complete proof is in \path{blind_reconstruction_A.md}.
 
 \bibitem[S]{S}
 Curated by Paata Ivanisvili, \emph{Tur\'an's lemma with a small exceptional set}, companion preprint, version~1, 2026.

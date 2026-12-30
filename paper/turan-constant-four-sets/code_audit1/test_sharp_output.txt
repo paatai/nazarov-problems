@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+m=4 d=0.3 |E|=0.3000  D=7.0570  m*beta=7.0591  drops of D in the steps: 1.7628 1.7647 1.7647 1.7647  beta=1.7648
+m=3 d=0.1 |E|=0.1000  D=8.5567  m*beta=8.5571  drops of D in the steps: 2.8522 2.8522 2.8522  beta=2.8524
+m=3 d=0.7 |E|=0.7000  D=2.9219  m*beta=2.9219  drops of D in the steps: 0.9740 0.9740 0.9740  beta=0.9740
