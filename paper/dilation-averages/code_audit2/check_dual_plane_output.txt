@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+(A) n = 12;  value of the linear program | Lambda_w(m) of the dual solution | bound of Theorem 1.2
+  corner square (equality case)    delta 0.25: 0.2326 | 0.2326 | 0.2344   (8232 segments)
+  corner square (equality case)    delta 0.60: 0.5083 | 0.5083 | 0.5100   (8232 segments)
+  centred square (equality case)   delta 0.25: 0.2292 | 0.2292 | 0.2344   (8232 segments)
+  centred square (equality case)   delta 0.60: 0.5056 | 0.5056 | 0.5100   (8232 segments)
+  strip                            delta 0.25: 0.1875 | 0.1875 | 0.2344   (8736 segments)
+  strip                            delta 0.60: 0.4500 | 0.4500 | 0.5100   (8736 segments)
+  cross                            delta 0.25: 0.1736 | 0.1736 | 0.2111   (11592 segments)
+  cross                            delta 0.60: 0.4167 | 0.4167 | 0.4647   (11592 segments)
+  two corners                      delta 0.25: 0.2219 | 0.2219 | 0.2971   (5376 segments)
+  two corners                      delta 0.60: 0.5326 | 0.5326 | 0.6253   (5376 segments)
+  frame                            delta 0.25: 0.1736 | 0.1736 | 0.2111   (14784 segments)
+  frame                            delta 0.60: 0.4167 | 0.4167 | 0.4647   (14784 segments)
+  random cells                     delta 0.25: 0.2257 | 0.2257 | 0.3145   (8400 segments)
+  random cells                     delta 0.60: 0.5417 | 0.5417 | 0.6553   (8400 segments)
+(B) C = disc of radius s = 0.3 about 0, K = unit disc, g = smooth step from |x| = u to u + 0.05, u = 1 - delta + delta s, eps = 0.1
+  delta 0.3 j 1e+02: largest mu_J(G) / delta = 0.7942;  w(G) = 0.3027, (1-eps) int g dw = 0.3029
+  delta 0.3 j 1e+03: largest mu_J(G) / delta = 0.7946;  w(G) = 0.3019, (1-eps) int g dw = 0.3013
+  delta 0.3 j 1e+04: largest mu_J(G) / delta = 0.7984;  w(G) = 0.3024, (1-eps) int g dw = 0.3028
+  delta 0.3 j 1e+05: largest mu_J(G) / delta = 0.7970;  w(G) = 0.3027, (1-eps) int g dw = 0.3023
+  delta 0.7 j 1e+02: largest mu_J(G) / delta = 0.8548;  w(G) = 0.6434, (1-eps) int g dw = 0.6433
+  delta 0.7 j 1e+03: largest mu_J(G) / delta = 0.8551;  w(G) = 0.6424, (1-eps) int g dw = 0.6423
+  delta 0.7 j 1e+04: largest mu_J(G) / delta = 0.8580;  w(G) = 0.6408, (1-eps) int g dw = 0.6413
+  delta 0.7 j 1e+05: largest mu_J(G) / delta = 0.8577;  w(G) = 0.6419, (1-eps) int g dw = 0.6420

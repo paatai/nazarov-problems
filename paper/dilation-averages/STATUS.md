@@ -1,24 +1,22 @@
 Curated by Paata Ivanisvili
 
-# STATUS: `paper/dilation-averages`
+# STATUS: "From the dimension-free dilation inequality to the sharp one: duality and averages over segments", version 1.0
 
-Status: DRAFT, paper audit pending
+**Status: FINAL (version 1.0; two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-- **Title:** From the dimension-free dilation inequality to the sharp one: duality and averages over segments. **Version:** 0.9, 06:49 PT, 30 December 2026. **Pages:** 9, 12 references.
-- **Problem:** N104 (Bobkov and Nazarov 2007, Section 1, p. 55).
-- **Target:** `targets/dilation-averages/` (AUDIT.md there).
-- **md5 of main.tex:** 243e125b6c987edb5a2ac256e0e0a284
-- **Compilation:** `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes.
+Version 1.0, 30 December 2026, 07:17 PT. Problem N104 (Bobkov and Nazarov 2007, Section 1, p. 55), solved as a remark about a method.
 
-## Sources
-| File | md5 |
+| | |
 |---|---|
-| `constructor_A.md` (version 2, corrected) | 18def2a113b85291edc554c221bbf630 |
-| `constructor_A_v1_audited.md` | 88ed4c2abc6c8136e8000c13b06beb65 |
-| `audit_hostile_A.md` | 30ae75128f034194bb0a970dbc08b2f7 |
-| `blind_reconstruction_A.md` | 8ff150d66c2f963ac24a6696541bdd81 |
+| Pages | 10, `amsart`, 13 references |
+| md5 | `main.tex` 691c51791f90a7be132b7172d0b471b6 (the md5 of the PDF changes with every build) |
+| Build | `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes |
+| Audits | `AUDIT_paper_1.md` (md5 635f3edccc88d382e5205a904843d1bc, programs in `code_audit1/`), `AUDIT_paper_2.md` (md5 4bbfd677660a0c07178ca5745db84525, programs in `code_audit2/`); both read version 0.9, md5 243e125b6c987edb5a2ac256e0e0a284 |
+| Target | `targets/dilation-averages/` (AUDIT.md there) |
+| Sources | `constructor_A.md` (version 2, md5 18def2a113b85291edc554c221bbf630), `constructor_A_v1_audited.md` (88ed4c2abc6c8136e8000c13b06beb65), `audit_hostile_A.md` (30ae75128f034194bb0a970dbc08b2f7), `blind_reconstruction_A.md` (8ff150d66c2f963ac24a6696541bdd81) |
 
 ## Numbers here and in the target
+
 | Paper | Target | Sheet |
 |---|---|---|
 | Theorem 1.1 (derivation) | Theorem 5 | Theorem 1 |
@@ -27,17 +25,41 @@ Status: DRAFT, paper audit pending
 | Theorem 1.4 (duality) | Theorem 1 | Theorem 4 |
 | Propositions 5.1, 5.3, Corollary 5.2 | Theorem 3, Proposition 7, Corollary 6 | paragraph after Theorem 4 |
 
-## Where the paper differs from the audited text
-1. Theorem 1.4, Step 2 (from functions to sets): the deterministic construction D1 of the hostile audit (fractional part of j|x|²+θ, Lemma 2.2) in place of random unions of balls. The addition "A may be a finite union of balls" is therefore not stated.
-2. Theorem 1.4, Step 1: the right side of the minimax identity as in the blind reconstruction.
-3. Theorem 1.3 (a): bound uniform in k, δ and R (as in the blind reconstruction, but with the constructor's geometry); the case of small R is separate.
-4. Lemma 4.3 (compactness) has the proof of fix F4. Credits as in F3 (Section 1.5). Section 1.4 follows F2.
+## Who read what
 
-## Points that a paper auditor should attack
-1. Lemma 2.2 and formula (2.1): one j for all segments and all θ. Only the integrator has checked D1 as a second reader.
-2. Section 3.1: the estimate of the area of Q_R, X ≤ 1/2, the final constant; k large, δ small, short arcs.
-3. Section 3.2: the choice of η, the order of the limits (first j → ∞, then ε → 0).
-4. Lemma 4.2: gaps, infinitely many gaps, density unbounded at 0, κ < 0.
-5. Proof of Theorem 4.1: use of the theorem of Fradelizi and Guédon (closed convex hull, Milman).
-6. Section 1.4 and Section 6: is what (1.1) contributes described correctly, neither too much nor too little? Corollary 5.2 (iii) is a statement about a derivation.
-7. Section 1.5: credits, above all to Fradelizi 2009.
+Both paper auditors derived every proof again, with all constants, and found no gap; this holds also for the places where the paper differs from the audited text (Lemma 2.2 and the deterministic step from functions to sets, the bound in Theorem 1.3(a) for all R, the proof of Lemma 4.3).
+
+**Remark 4.5 is new and was read by one person only** (auditor 1, who is also the merger). It carries out remark 3 of `catalog/recheck/panel_N104_v3_G.md`: for a ball in a ball the exponent can be put into the map and into the parameter. No theorem depends on it.
+
+## Changes from version 0.9 to 1.0 (old and new texts: `REVISIONS.md`)
+
+A1 = audit 1, A2 = audit 2. No theorem has changed. The merger was auditor 1.
+
+| No. | Source | Place |
+|---|---|---|
+| F0 | A1 issue 7 | first line |
+| F0b | merger | date line |
+| F1 | A1 issue 1 | new Remark 4.5: for the pair of Example 4.4 the exponent can be put into the map (remark 3 of panel_N104_v3_G) |
+| F1b | A1 issue 1 | Section 6, the question |
+| F1c | A1 issue 1 | Section 1.4 |
+| F2 | A1 issues 2, 3; A2 correction 1 | Section 1.5, earlier papers |
+| F2b | A1 issue 2, A2 correction 1 | references |
+| F2c | A2 correction 1 | Section 1.5, duality: claim of novelty |
+| F3 | A2 correction 2 | Lemma 4.3: credit |
+| F3b | A2 correction 2, A1 issue 6 | references: Borell |
+| F4 | A1 issue 4, A2 correction 3 | Section 1.5: unimodal densities |
+| F5 | A1 issue 5, A2 correction 4 | abstract: supremum |
+| F6 | A2 correction 5 | proof of Lemma 4.2: the measure is finite |
+| F7 | A2 correction 6 | Section 5: sets that are not compact |
+| F8 | A2 correction 7 | Section 1.5: origin of the localization |
+| F9 | A1 issue 6 | Section 2: minimax theorem |
+| F10 | A1 issue 8 | Section 6: other values of kappa |
+| O1 | optional: A2 O1, as an alternative | proof of Theorem 4.1: the other theorem of Fradelizi and Guedon |
+| O2 | optional: A2 O2 | Theorem 1.3(a): the constant |
+| O3 | optional: A2 O3 | Section 1.1: page of the quotation |
+
+Remarks on the merge. F2 joins the texts of both reports on the earlier papers. F3: Theorem 2.2 of Borell 1974 is stated for s in [-infinity, 0] only (Definition 1.1 there), as A2 says; A1 had confirmed the number of the theorem, but had overlooked this restriction. O1: A2 proposed to replace the integral representation (Choquet, Milman, Lemma 4.3) by Theorem 2 of Fradelizi and Guédon; it is given as an alternative in one sentence, because Lemma 4.3 would otherwise be without use and the numbers in Section 4 would change. A1 opened the publisher's text of that paper: Theorems 1 and 2 are as quoted. Everything in both reports is applied, except A1's note on general pairs in Section 2 of its report, which was not proposed for the paper.
+
+## Older record
+
+Version 0.9 (draft), 30 December 2026, 06:49 PT, `main.tex` md5 243e125b6c987edb5a2ac256e0e0a284, 9 pages, commit 0a5eb57bb; written by the integrator of the target.

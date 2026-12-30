@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+segments tested: 96000; not core points: 50; of these outside of Q_R: 0
+largest (missing part)/(delta length) for z outside of Q_R: 1.000000000039 (allowed: 1)
+largest |Q_R| / (17 q R): 0.619
