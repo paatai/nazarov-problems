@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+46*4*sum_s max_sigma Phi = -2   (negative => no kappa exists)
