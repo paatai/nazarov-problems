@@ -37,7 +37,7 @@
 \keywords{Leja points, Lebesgue constants, Lagrange interpolation, greedy sequences, weighted Leja points, balayage, logarithmic potential, uniformly perfect sets}
 
 \begin{abstract}
-Let $x_0,x_1,\dots$ be a Leja sequence of an infinite compact set $K\subset\C$, let $w_n(z)=\prod_{j<n}(z-x_j)$, and let $\Lambda_n$ be the Lebesgue constant of Lagrange interpolation at $x_0,\dots,x_{n-1}$. If $\delta_n$ is the smallest distance between two of the points $x_0,\dots,x_n$, then trivially $\max_K\abs{w_n}\le\diam K\,(\diam K/\delta_n)^{n-1}\abs{w_n'(x_k)}$ for all $k<n$. We show that the exponent $n-1$ can be replaced by $C\log^2n\,\log\log n$ with an absolute constant $C$, and that $\Lambda_n$ has a bound of the same form. Nothing is assumed about $K$. For uniformly perfect sets $\delta_n$ is at least a power of $1/n$, and we get $\Lambda_n\le\exp(C\log^3n\,\log\log n)$. The best earlier bound was $\exp(C\log^4n)$, and a polynomial bound is known to be false for some uniformly perfect sets. The proof rests on two exact identities for a Markov chain of nodes, whose transition probabilities are the balayage of a point charge onto the later nodes. For weighted Leja sequences the same identities give the exponent $C\sqrt n$, and here no exponent smaller than $c\sqrt n/\log n$ is possible. This determines, up to a logarithm in the exponent, the size of the quotient in the Key Lemma of Andrievskii and Nazarov for separated points of the plane.
+Let $x_0,x_1,\dots$ be a Leja sequence of an infinite compact set $K\subset\C$, let $w_n(z)=\prod_{j<n}(z-x_j)$, and let $\Lambda_n$ be the Lebesgue constant of Lagrange interpolation at $x_0,\dots,x_{n-1}$. If $\delta_n$ is the smallest distance between two of the points $x_0,\dots,x_n$, then trivially $\max_K\abs{w_n}\le\diam K\,(\diam K/\delta_n)^{n-1}\abs{w_n'(x_k)}$ for all $k<n$. We show that for $n\ge3$ the exponent $n-1$ can be replaced by $C\log^2n\,\log\log n$ with an absolute constant $C$, and that $\Lambda_n$ has a bound of the same form. Nothing is assumed about $K$. For uniformly perfect sets $\delta_n$ is at least a power of $1/n$, and we get $\Lambda_n\le\exp(C\log^3n\,\log\log n)$. The best earlier bound was $\exp(C\log^4n)$, and a polynomial bound is known to be false for some uniformly perfect sets. The proof rests on two exact identities for a Markov chain of nodes, whose transition probabilities are the balayage of a point charge onto the later nodes. For weighted Leja sequences the same identities give the exponent $C\sqrt n$, with a constant that does not depend on the weight, and no exponent smaller than $c\sqrt n/\log n$ is possible for all weights. This determines, up to a logarithm in the exponent, the size of the quotient in the Key Lemma of Andrievskii and Nazarov for separated points of the plane.
 \end{abstract}
 
 \maketitle
@@ -66,7 +66,7 @@ Since $\abs{w_n'(x_k)}=\prod_{i<n,\,i\ne k}\abs{x_k-x_i}\ge\delta_n^{n-1}$, we h
 \[
 \norm{w_n}\le\diam K\,\Bigl(\frac{\diam K}{\delta_n}\Bigr)^{n-1}\,\abs{w_n'(x_k)}\qquad(0\le k<n).
 \]
-The following theorem replaces the exponent $n-1$ by $C(\log n)^2\log\log n$.
+The following theorem replaces the exponent $n-1$ by $C(\log n)^2\log(2+\log n)$.
 
 \begin{theorem}\label{t:main}
 For every $\tau\in(0,1]$ there is a constant $C$ that depends only on $\tau$, with the following property. Let $K\subset\C$ be an infinite compact set, let $(x_j)$ be a $\tau$-Leja sequence of $K$, let $n\ge2$ and $s_n=C\,(\log n)^2\log(2+\log n)$. Then for all $0\le k<n$ and all $z\in\C$
@@ -135,7 +135,7 @@ A finite sequence $x_0,\dots,x_n$ of distinct points with \eqref{wleja} for the 
 \[
 \Lambda_n^Q=\max_{z\in K}\sum_{k<n}\abs{L_{k,n}(z)}\,e^{Q(x_k)-Q(z)}
 \]
-is the norm of the interpolation operator with respect to the norm $\max_K\abs fe^{-Q}$ on $C(K)$. For weighted sequences the exponent $n-1$ of the trivial bound can be replaced by $C\sqrt n$, but not by a power of $\log n$.
+is the norm of the interpolation operator with respect to the norm $\max_K\abs fe^{-Q}$ on $C(K)$. By \eqref{wleja} for the index $k$ we have $\abs{w_k}e^{-Q}\le\tau^{-1}\abs{w_k(x_k)}e^{-Q(x_k)}$ on $K$. So the trivial bound is true for weighted sequences, too, with the additional factor $\tau^{-1}$. Its exponent $n-1$ can be replaced by $C\sqrt n$, but not by a power of $\log n$.
 
 \begin{theorem}\label{t:w}
 \textup{(a)} There is an absolute constant $C$ such that for every compact set $K$, every continuous $Q:K\to\R$, every finite $\tau$-Leja sequence $x_0,\dots,x_n$ for the weight $e^{-Q}$, $n\ge1$, and all $0\le k<n$
@@ -146,7 +146,7 @@ is the norm of the interpolation operator with respect to the norm $\max_K\abs f
 \[
 \max_{\abs z\le1}\abs{w_n}e^{-Q}\ge e^{c\sqrt n}\,\abs{w_n'(x_0)}\,e^{-Q(x_0)} .
 \]
-\textup{(c)} There is a continuum $K_\circ\subset\C$ with the following properties. $K_\circ$ is the boundary of its complement, and this complement is connected. The length of $K_\circ\cap D(a,r)$ is at most $C r$ for all discs. For infinitely many $n$ there are a continuous function $Q$ on $K_\circ$ and a finite Leja sequence $x_0,\dots,x_n$ of $K_\circ$ for the weight $e^{-Q}$ with $\delta_n\ge n^{-5}$ and
+\textup{(c)} There are a continuum $K_\circ\subset\C$ and absolute constants $c>0$ and $C$ with the following properties. $K_\circ$ is the boundary of its complement, and this complement is connected. The length of $K_\circ\cap D(a,r)$ is at most $C r$ for all discs. For infinitely many $n$ there are a continuous function $Q$ on $K_\circ$ and a finite Leja sequence $x_0,\dots,x_n$ of $K_\circ$ for the weight $e^{-Q}$ with $\delta_n\ge n^{-5}$ and
 \[
 \max_{K_\circ}\abs{w_n}e^{-Q}\ge\exp(c\log^2n)\,\abs{w_n'(x_0)}\,e^{-Q(x_0)} .
 \]
@@ -158,7 +158,7 @@ In (b) and (c) the function $Q$ depends on $n$. For one fixed weight the points 
 Let $\diam K=1$, let $K$ satisfy \eqref{hold}, let $Q:K\to\R$ be continuous and $0<\tau\le1$. Then for every $\tau$-Leja sequence of $K$ for the weight $e^{-Q}$ and all $n\ge2$ we have $\Lambda_n^Q\le\exp(C\sqrt n\,\log n)$, where $C$ depends only on $A$, $b$, $\tau$ and $\max_KQ-\min_KQ$.
 \end{corollary}
 
-In the corollary the point $x_0\in K$ may be arbitrary, because \eqref{wleja} holds for $n=0$ if $\tau$ is replaced by a smaller number that depends only on $\tau$ and $\max_KQ-\min_KQ$.
+For $Q=0$ this bound was proved in \cite[Theorem~3]{PL}, and Corollary~\ref{c:up} is better. In Corollary~\ref{c:w} the point $x_0\in K$ may be arbitrary, because \eqref{wleja} holds for $n=0$ if $\tau$ is replaced by a smaller number that depends only on $\tau$ and $\max_KQ-\min_KQ$.
 
 Narayan and Jakeman \cite[Section~3]{NJ} wrote in 2014 that it was unknown whether the weighted Lebesgue constants of weighted Leja sequences grow subexponentially. For the weights $e^{-\abs x^\alpha}$, $\alpha>1$, on $\R$ this was proved by Jantsch, Webster and Zhang \cite{JWZ}. We did not find a rate for general weights on compact sets in the literature.
 
@@ -181,15 +181,15 @@ with an absolute constant $C$.
 \end{corollary}
 
 \subsection{Ideas of the proofs}\label{ss:idea}
-Let $\diam K=1$, $\ell=\log\frac1\tau$ and $h_t=\log\norm{w_t}-\log\abs{w_t}$. We call $h_t(x)$ the \emph{depth} of $x$ at the time $t$. It is nonnegative on $K$, and $h_t(x_t)\le\ell$. We need an upper bound for the depth at the nodes that have been used before. There $h_t$ is infinite, but only because of the term $\log\frac1{\abs{x-x_i}}$ of the node $x_i$ itself, and we replace the infinite value of this term by a finite number of the order $\lambda=\log\frac{10}{\delta_n}$. Let $H$ be the largest depth of this kind up to the time $n$. Its value at a node $x_j$ is computed as in \cite{AN}: the factors of $w_n$ are split off one after the other, from the last one to the first one, and at the index $t$ a reference point may be moved to $x_t$, because $\abs{w_t(x_t)}$ is almost maximal. We use random reference points. (On the line, random reference points and the expected cost of a node were introduced by Pouchol \cite[Section~3.1]{Po}. In the plane, reference points that are distributed like the harmonic measure of small discs about the later nodes were used in \cite{PD,PS}.) Our reference point at the index $t$ is the first node with an index at least $t$ that is visited by the following Markov chain. It starts at $x_j$. From $x_s$ it jumps to a node $x_i$ with $i>s$. The probabilities $\pi^s_i$ of these jumps are the balayage of the unit charge at $x_s$ onto the later nodes. This means that the charges $\pi^s_i$ at the points $x_i$ and the unit charge at $x_s$ have the same logarithmic potential at all later nodes, up to a constant that does not depend on the node; here, too, the infinite potential of a charge at its own position is replaced by the finite number. With this choice there are exact formulas (Proposition~\ref{p:id}). Each visited node costs its self-energy, which lies between $\lambda$ and $4\lambda$, and nothing else costs anything. So $H\le C\lambda V$, where $V$ is the expected number of visited nodes, if the chain starts at the deepest point.
+Let $\diam K=1$, $\ell=\log\frac1\tau$ and $h_t=\log\norm{w_t}-\log\abs{w_t}$. We call $h_t(x)$ the \emph{depth} of $x$ at the time $t$. It is nonnegative on $K$, and $h_t(x_t)\le\ell$. We need an upper bound for the depth at the nodes that have been used before. There $h_t$ is infinite, but only because of the term $\log\frac1{\abs{x-x_i}}$ of the node $x_i$ itself, and we replace the infinite value of this term by a finite number of the order $\lambda=\log\frac{10}{\delta_n}$. Let $H$ be the largest depth of this kind up to the time $n$. Its value at a node $x_j$ is computed as in \cite{AN}: the factors of $w_n$ are split off one after the other, from the last one to the first one, and at the index $t$ a reference point may be moved to $x_t$, because $\abs{w_t(x_t)}$ is almost maximal. We use random reference points. (On the line, an average over many choices of the reference points is used in \cite[Section~5]{AN}; the probabilistic form, with random reference points and the expected cost of a node, is due to Pouchol \cite[Section~3.1]{Po}. In the plane, reference points that are distributed like the harmonic measure of small discs about the later nodes were used in \cite{PD,PS}.) Our reference point at the index $t$ is the first node with an index at least $t$ that is visited by the following Markov chain. It starts at $x_j$. From $x_s$ it jumps to a node $x_i$ with $i>s$. The probabilities $\pi^s_i$ of these jumps are the balayage of the unit charge at $x_s$ onto the later nodes. This means that the charges $\pi^s_i$ at the points $x_i$ and the unit charge at $x_s$ have the same logarithmic potential at all later nodes, up to a constant that does not depend on the node; here, too, the infinite potential of a charge at its own position is replaced by the finite number. With this choice there are exact formulas (Proposition~\ref{p:id}). Each visited node costs its self-energy, which lies between $\lambda$ and $4\lambda$, and at most $\ell$ in addition; nothing else costs anything. So $H\le C\lambda V$, where $V$ is the expected number of visited nodes, if the chain starts at the deepest point.
 
 To bound $V$ we use a second exact formula. It gives the mean of $h_a$ at the position of the chain at a later time. This mean is at most $H$, because at the later nodes the depth is not larger than at the old ones (Lemma~\ref{l:old}). Let $p_t$ be the probability that the node $x_t$ is visited. The result is, roughly,
 \begin{equation}\label{rough}
-\E\sum\frac{p_t}{p_l}\le C\,\frac H\lambda\le C'V ,
+\E\sum\frac{p_t}{p_l}\le C'V ,
 \end{equation}
 where the sum is over all pairs $l<t$ of visited nodes in a dyadic block $2^k\le n-t<2^{k+1}$, or in two blocks, with a suitable factor. We divide the nodes into cells according to the dyadic sizes of $n-t$ and of $p_t$. Two visited nodes in one cell contribute at least $\frac12$ to the sum in \eqref{rough}. Let $I$ be the expected number of cells that are visited. There are $O(\log n)$ blocks, and by the Cauchy--Schwarz inequality \eqref{rough} gives $V^2\le CI\,(V+V\log n)$, that is, $V\le CI\log n$. A path can visit many cells only if $p_t$ goes up many times along the path. By \eqref{rough} this is unlikely, and we get $I\le C\log n\,\log\log n$. So $V\le C\log^2n\,\log\log n$.
 
-For weighted sequences the first formula is still true, and it gives $H\le C\lambda V$. But the second step is not possible, because nothing is known about the depth at the time $0$. Instead we use an exact formula for the sum $\sum_tp_t^2\lambda_t$, where $\lambda_t$ is the self-energy of the node $x_t$ (Lemma~\ref{l:visit}). It shows that this sum is at most $4\lambda$, and this gives $V\le2\sqrt n$. The examples in Theorem~\ref{t:w} consist of points on concentric circles, which are visited from the inside to the outside.
+For weighted sequences the first formula is still true, and it gives $H\le C\lambda V$. But the second step is not possible, because nothing is known about the depth at the time $0$. Instead we use an exact formula for the sum $\sum_tp_t^2\lambda_t$, where $\lambda_t$ is the self-energy of the node $x_t$ (Lemma~\ref{l:visit}). It shows that this sum is at most $4\lambda$, and this gives $V\le2\sqrt n$. The examples in Theorem~\ref{t:w} consist of points on concentric circles, which are visited from the inside to the outside. A configuration of this kind, with radii whose quotient is $3$, was used in \cite[Section~8]{PC} to show that the Key Lemma fails in the plane.
 
 A second moment argument with dyadic blocks and dyadic classes of probabilities was already used in \cite[Section~8]{PS}, for Brownian motion and small discs. New are the exact formulas, which need no regularity of $K$, and the bound for the number of cells, which saves a logarithm. As far as we know, Theorems~\ref{t:main} and~\ref{t:w} and their corollaries are new, apart from the earlier bounds named above.
 
@@ -477,9 +477,9 @@ $I\le\kappa\,(8+2\log_2\kappa+\log_2Y)$.
 \end{lemma}
 
 \begin{proof}
-Let $\Lambda=\log_2(4\kappa^2Y)$. We call a pair $l<t$ of elements of $\cV$ \emph{bad} if $l\in B_{k+m}$, $t\in B_k$ for some $k\ge0$, $m\ge1$, and $p_t/p_l\ge2^{2m+\Lambda}$. For fixed $k$ and $m$ the number of the bad pairs is at most $2^{-2m-\Lambda}X(k+m,k)$. By Lemma~\ref{l:pairs} the expected number of all bad pairs is at most
+Let $\theta=\log_2(4\kappa^2Y)$. We call a pair $l<t$ of elements of $\cV$ \emph{bad} if $l\in B_{k+m}$, $t\in B_k$ for some $k\ge0$, $m\ge1$, and $p_t/p_l\ge2^{2m+\theta}$. For fixed $k$ and $m$ the number of the bad pairs is at most $2^{-2m-\theta}X(k+m,k)$. By Lemma~\ref{l:pairs} the expected number of all bad pairs is at most
 \[
-\sum_{k<\kappa}\sum_{m\ge1}2^{-2m-\Lambda}\,2^{m+1}\,Y=2\kappa Y\,2^{-\Lambda}=\frac1{2\kappa} .
+\sum_{k<\kappa}\sum_{m\ge1}2^{-2m-\theta}\,2^{m+1}\,Y=2\kappa Y\,2^{-\theta}=\frac1{2\kappa} .
 \]
 So the probability that there is a bad pair is at most $\frac1{2\kappa}$. In this case we use the trivial bound $\cN\le\kappa^2$.
 
@@ -487,9 +487,9 @@ Now consider a path without bad pairs. Let $k_1>k_2>\dots>k_r$ be the numbers of
 \begin{equation}\label{cells}
 \cN\le\sum_{i=1}^r(v_i^+-v_i^-+1)=r+v_r^+-v_1^-+\sum_{i<r}(v_i^+-v_{i+1}^-) .
 \end{equation}
-Let $i<r$, and choose $l\in\cV\cap B_{k_i}$ with $v(l)=v_i^+$ and $t\in\cV\cap B_{k_{i+1}}$ with $v(t)=v_{i+1}^-$. Then $l<t$. The pair is not bad. With $m_i=k_i-k_{i+1}$ this means $\log_2\frac1{p_l}<\log_2\frac1{p_t}+2m_i+\Lambda$, and so $v_i^+-v_{i+1}^-<1+2m_i+\Lambda$. Since $r\le\kappa$, $v_r^+\le\kappa$, $v_1^-\ge0$ and $\sum_{i<r}m_i=k_1-k_r\le\kappa$, \eqref{cells} gives $\cN\le\kappa(5+\Lambda)$.
+Let $i<r$, and choose $l\in\cV\cap B_{k_i}$ with $v(l)=v_i^+$ and $t\in\cV\cap B_{k_{i+1}}$ with $v(t)=v_{i+1}^-$. Then $l<t$. The pair is not bad. With $m_i=k_i-k_{i+1}$ this means $\log_2\frac1{p_l}<\log_2\frac1{p_t}+2m_i+\theta$, and so $v_i^+-v_{i+1}^-<1+2m_i+\theta$. Since $r\le\kappa$, $v_r^+\le\kappa$, $v_1^-\ge0$ and $\sum_{i<r}m_i=k_1-k_r\le\kappa$, \eqref{cells} gives $\cN\le\kappa(5+\theta)$.
 
-Together, $I\le\kappa(5+\Lambda)+\frac1{2\kappa}\kappa^2\le\kappa(6+\Lambda)$, and $\Lambda=2+2\log_2\kappa+\log_2Y$.
+Together, $I\le\kappa(5+\theta)+\frac1{2\kappa}\kappa^2\le\kappa(6+\theta)$, and $\theta=2+2\log_2\kappa+\log_2Y$.
 \end{proof}
 
 \subsection{Proof of Proposition~\ref{p:H}}
@@ -529,7 +529,7 @@ If $\abs{z-x_k}<\delta_n/n$, then
 Hence $\Lambda_n\le n\,\frac{en}{\delta_n}\,e^H\le\exp\bigl((s+1+2\log n)\log\frac e{\delta_n}\bigr)$, because $\log\frac e{\delta_n}\ge1$. Since $1+2\log n\le Cs$ for $n\ge2$, all three claims hold with a larger constant $C_0$.\qed
 
 \begin{remark}
-The bounds hold for all pairs of indices up to $n$ at the same time: Proposition~\ref{p:H} also bounds $\norm{w_t}/\abs{w_t'(x_i)}$ for all $i<t\le n$.
+The proof uses only the points $x_0,\dots,x_n$ and the numbers $\diam K$ and $\norm{w_t}$, $t\le n$; so it holds for finite sets $K$ with more than $n$ points, too. The bounds hold for all pairs of indices up to $n$ at the same time: Proposition~\ref{p:H} also bounds $\norm{w_t}/\abs{w_t'(x_i)}$ for all $i<t\le n$.
 \end{remark}
 
 \section{Regular sets: proof of Corollaries~\ref{c:reg} and~\ref{c:up}}\label{s:reg}
@@ -626,7 +626,7 @@ For an integer $p\ge0$ with the binary expansion $p=\sum_i\eta_i2^i$, $\eta_i\in
 \[
 e_p=\exp\Bigl(2\pi\sqrt{-1}\,\sum_i\eta_i2^{-i-1}\Bigr),\qquad\sigma(p)=\sum_i\eta_i,\qquad W_p(\zeta)=\prod_{l<p}(\zeta-e_l) .
 \]
-For $m=2^s$ the points $e_0,\dots,e_{m-1}$ are the $m$-th roots of unity in bit-reversal order. The sequence $(e_p)$ is a Leja sequence of the unit circle, and part (a) of the next lemma is known \cite{CP,Ch}.
+For $m=2^s$ the points $e_0,\dots,e_{m-1}$ are the $m$-th roots of unity in bit-reversal order. The sequence $(e_p)$ is a Leja sequence of the unit circle, and part (a) of the next lemma and the case $\abs\zeta=1$ of part (b) are known, see \cite{CP} and \cite[Theorem~2.2]{Ch}.
 
 \begin{lemma}\label{l:bit}
 \textup{(a)} $\abs{W_p(e_p)}=2^{\sigma(p)}$. \textup{(b)} $\abs{W_p(\zeta)}\le\prod_{i:\,\eta_i=1}(1+\abs\zeta^{2^i})$ for $\zeta\in\C$; in particular $\abs{W_p(\zeta)}\le2^{\sigma(p)}$ if $\abs\zeta=1$. \textup{(c)} Let $m=2^s$ and $0\le q<m$. If $\rho=\abs\zeta>1$ and $m(\rho-1)\ge2$, then $\abs{W_m(\zeta)}\ge2^{1-\sigma(q)}\abs{W_q(\zeta)}$. If $\abs\zeta\ge3$, then $\abs{W_m(\zeta)}\ge2^{s-\sigma(q)}\abs{W_q(\zeta)}$.
@@ -731,7 +731,7 @@ for every compact set $K$ that contains the points. So a large value of $I_1$ an
 
 2. \emph{The factor $\log(1/\delta_n)$.} In Theorem~\ref{t:main} the factor $\log\frac{e\diam K}{\delta_n}$ in the exponent comes from the self-energies $\lambda_t$. They are large because the diagonal of the kernel $k$ is the same for all nodes and depends on the smallest distance. Is this factor necessary? The elementary bound $(2/\tau)^n$ depends only on $n$ and $\tau$. Is there a much better bound of this kind, for instance $\Lambda_n\le\exp(C\log^Cn)$ with $C=C(\tau)$ for all infinite compact sets?
 
-3. \emph{Connected sets.} Does $\Lambda_n$ grow at most polynomially for the Leja sequences of every continuum $K\subset\C$? For polygons and smooth curves this is known \cite{PS,PG}. For the continuum $K_\circ$ of Theorem~\ref{t:w}\,(c), and for quasicircles and curves with cusps, Corollary~\ref{c:up} is the best bound that we know. By Theorem~\ref{t:w}\,(c) a proof of polynomial growth for $K_\circ$ has to use more than the inequalities \eqref{lev}.
+3. \emph{Connected sets.} Does $\Lambda_n$ grow at most polynomially for the Leja sequences of every continuum $K\subset\C$? For polygons and smooth curves this is known \cite{PS,PG}. For the continuum $K_\circ$ of Theorem~\ref{t:w}\,(c), and for quasicircles and curves with cusps, Corollary~\ref{c:up} is the best bound that we know. The inequalities \eqref{lev} hold for weighted Leja sequences, too, see the proof of Theorem~\ref{t:w}\,(a). So by Theorem~\ref{t:w}\,(c) a proof of polynomial growth for $K_\circ$ has to use more than these inequalities.
 
 4. \emph{Fixed weights.} In Theorem~\ref{t:w}\,(b) and (c) the weight depends on $n$. Can the bound $\exp(C\sqrt n\,\log n)$ of Corollary~\ref{c:w} be improved for one fixed continuous weight?
 
@@ -753,6 +753,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{PD} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure}, preprint, 2026.
 
 \bibitem{PS} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets}, preprint, 2026.
+
+\bibitem{PL} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and general compact sets}, preprint, 2026.
 
 \bibitem{PG} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets}, preprint, 2026.
 

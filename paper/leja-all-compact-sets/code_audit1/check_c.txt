@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+400 random sets: min c = 0.0652, max c/(2 lambda) = 0.9973, largest value of (min over s of c_s) = 3.082

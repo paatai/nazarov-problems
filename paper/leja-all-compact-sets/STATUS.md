@@ -2,18 +2,22 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/leja-all-compact-sets
 
-**Status: DRAFT, paper audit pending** (two paper audits to come)
+**Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-*Lebesgue constants of Leja points in the plane: an upper bound for all compact sets*. Version 0.9, 30 December 2026, 11:21 PT. Problem N162 (solved, the answer is no; this paper treats the size of the growth, a question of our own; after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607). Written by the integrator of the package n162v6.
+*Lebesgue constants of Leja points in the plane: an upper bound for all compact sets*. **Version 1.0, final**, 30 December 2026, 12:48 PT. Problem N162 (solved, the answer is no; this paper treats the size of the growth, a question of our own; after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607).
 
 | | |
 |---|---|
-| Pages | 15, 14 references, `amsart` |
-| `main.tex` | md5 55bd4de6554bb777cc4ea5e9218ad6b5 |
+| Pages | 15, 15 references, `amsart` |
+| `main.tex` | md5 cbe04c5205cef7f8c33bbe3e2949ac51 |
+| version 0.9, read by both auditors | md5 55bd4de6554bb777cc4ea5e9218ad6b5 |
+| `AUDIT_paper_1.md` (A1) | md5 5320bc0dc4ce6ba0da2923c6da6f078f: 0 fatal, 0 major, 1 minor, 5 cosmetic, 2 optional |
+| `AUDIT_paper_2.md` (A2) | md5 f5136ed6c49e26269074bc597e33c79a: 0 fatal, 0 major, 6 minor, 1 cosmetic, 6 optional |
 | Build | three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull or underfull boxes |
-| Sources | `targets/leja-general-3/constructor_B7.md` (md5 43a177755d6ccec3049dfb1761fca4d4) and `blind_reconstruction_B7.md` (md5 77ad3e560641f3c5346b5274d932b38c); for Section 6 `constructor_B5_v2.md` and `blind_reconstruction_B5.md` |
-| Checks of the sources | `targets/leja-general-3/AUDIT.md`, Sections 8 to 12 (B5) and 13 to 17 (B7) |
-| Programs | `code/` (evidence only) |
+| `code/` | programs of the paper, unchanged (evidence only) |
+| `code_audit1/`, `code_audit2/` | tests of the two auditors with output (evidence only) |
+
+**Readers.** Both auditors derived every proof again with all constants and found no error, also at the points that only one reader had seen in version 0.9. No theorem became weaker, no proof changed except for one letter (No. 11), no number of a statement or formula changed. The merger is the author of audit 1. All readers are automated readers, not human referees.
 
 ## Main results
 
@@ -21,6 +25,45 @@ Curated by Paata Ivanisvili
 - **Corollaries 2, 3.** Regular sets with n G(d) <= 1: Lambda_n <= exp(C log(e/d) log^2 n log(2+log n)), and the points in all windows of indices are distributed like the equilibrium measure up to the same error; uniformly perfect sets: exp(C log^3 n loglog n).
 - **Theorem 4.** Weighted Leja sequences: (a) the exponent C(1+log(1/tau)) sqrt(n) for every weight; (b) no exponent smaller than c sqrt(n)/log n is possible for weights that depend on n; (c) an Ahlfors regular continuum with the loss exp(c log^2 n).
 - **Corollaries 5, 6.** One fixed continuous weight: exp(C sqrt(n) log n). The quotient I_tau of the Key Lemma for separated points of the plane: log I_tau <= C(1+log(1/tau))(D/Delta)log(eD/Delta), and log I_1 >= c D/Delta occurs.
+
+## Fixes of the two audits (all applied; exact texts in `REVISIONS.md`)
+
+| No. | Source | Class | Place | What |
+|---|---|---|---|---|
+| 1 | A1-C2 | cosmetic | abstract, third sentence | log log n needs n >= 3 |
+| 2 | A2-6 | minor | abstract, last but one sentence | the lower bound is for weights that depend on n; the constant in the upper bound does not depend on the weight |
+| 3 | A1-C3 | cosmetic | Section 1.2, sentence before Theorem 1 | the exponent of the theorem, for all n >= 2 |
+| 4 | A2-5 (A1-O2) | minor | Section 1.3, before Theorem 4 | why the trivial bound holds for weighted sequences, and with which factor |
+| 5 | A1-C4 | cosmetic | Theorem 4(c) | the constants c and C are introduced |
+| 6 | A2-4 | minor | Section 1.3, after Corollary 5 | the case Q = 0 is a result of the companion paper [PL]; merger: 'In Corollary 5' instead of 'In the corollary', because the new sentence ends with Corollary 3 |
+| 7 | A2-3 | minor | Section 1.4, first paragraph | credit: the average over choices of the reference points is in [AN, Section 5] |
+| 8 | A1-C1 | cosmetic | Section 1.4, end of the first paragraph | the additional cost for tau < 1; wording by the merger |
+| 9 | A1-M1 | minor | Section 1.4, formula (1.6) | the middle term is not what the proof gives |
+| 10 | A2-1 | minor | Section 1.4, end of the paragraph on weighted sequences | credit: the configuration is from [PC, Section 8] |
+| 11 | A2-7 | cosmetic | proof of Lemma 4.4 | the letter of the Lebesgue constant is not used for a second purpose: Lambda becomes theta at all 11 places of this proof |
+| 12 | A1-O1 | optional | remark in Section 4.5 | why K may be finite (stated in Section 1.2) |
+| 13 | A2-2 | minor | Section 6.3, before Lemma 6.2 | credit: the case \|zeta\| = 1 of part (b) is known, too |
+| 14 | A1-C5 | cosmetic | Section 7, question 3, last sentence | why (3.4) is a statement on weighted sequences, too |
+| 15 | A2-4 | minor | references | new entry [PL] |
+
+**Differences from the texts of the reports.** No. 4: both reports have a text for this place; the one of A2 is used, because it gives the reason. No. 6: "In Corollary 5" instead of "In the corollary". No. 8 and 12: small changes of wording by the merger, who wrote both proposals.
+
+**Not applied** (optional items of A2; none of them concerns the correctness):
+- 1 (a shorter proof of the second part of Lemma 6.2(c), for |zeta| >= 2) and 2 (an explicit constant in Proposition 4.1): the printed statements are correct and sufficient; new text would need one more reader.
+- 3 (one more sentence on [AN] in the introduction) and 4 (such d exists for every n, because G(d) tends to 0): not necessary; no exact text in the report.
+- 5 (the base e diam K/delta_n in the abstract): settled by No. 1. For n >= 3 four points of the plane have diam K/delta_n >= sqrt 2, so the factor e goes into the constant.
+- 6 concerns a note in `paper/leja-planar-sets`, not this paper.
+
+**Sheet N162.** Changed: the twin of formula (1.6) (A1, S1) and the labels of this paper. Not carried out: the proposal S1 of A2 for the sheet (a sentence before the outline of the older proof of Theorem 4 and Corollary 6 in `targets/leja-general-3`, which is not the proof of this paper); it is left to the publisher.
+
+**Checks of the merger.** The new PDF was compared word by word with version 0.9: only the listed places differ. All 65 labels have the same numbers; the references [8] to [14] are now [9] to [15]. Every changed place was read again in the PDF. The four credits were compared with the sources: [AN, Section 5] ("multiplicative average"), [Po, Section 3.1] ("probabilistic reformulation"), [Ch, Theorem 2.2] (maximum on the circle), [PC, Section 8] (radii 3^(k-L)); also [PL, Theorem 3]. No. 4 was derived again. Not opened by any reader: [CP], [CT], [TT], [To].
+
+## Older records (version 0.9)
+
+| | |
+|---|---|
+| Sources | `targets/leja-general-3/constructor_B7.md` (md5 43a177755d6ccec3049dfb1761fca4d4) and `blind_reconstruction_B7.md` (md5 77ad3e560641f3c5346b5274d932b38c); for Section 6 `constructor_B5_v2.md` and `blind_reconstruction_B5.md` |
+| Checks of the sources | `targets/leja-general-3/AUDIT.md`, Sections 8 to 12 (B5) and 13 to 17 (B7) |
 
 ## What comes from where, and how it was checked
 
@@ -39,20 +82,6 @@ Curated by Paata Ivanisvili
 | Theorem 4(b), (c) | construction of the blind reader of B5 (Statements 3, 4); in (c) the simpler set of B5 with circles of radii 4^{-i} | both reports on B5 have this type of statement; the present set: one reader, numerical test |
 | Corollary 5 | **new** | one reader |
 | Corollary 6, Remark 6.4 | `constructor_B5_v2.md`, Section 7; (c) with the present set K_o | one reader |
-
-## What a paper auditor should attack
-
-1. Lemma 2.1: the numbers 2, 50, 100; the case that the infimum is approached at infinity.
-2. Lemma 2.3: the two computations of B; the case t = j in (b).
-3. (3.3) and (3.7): the signs of the omitted terms; Lemma 3.2 is used for h_a at indices i >= b > a.
-4. Section 4.1: the pair (j,n) is the extremal one and the chain lives on x_0,...,x_n, while kappa and the bound 1/N belong to N.
-5. Lemma 4.4: pairs in consecutive visited blocks only; the oscillation inside one block is contained in the telescoping sum (4.2).
-6. The elimination of Y in Section 4.4 and the dependence on tau.
-7. Theorem 1(iii): no regularity of K is used near the nodes.
-8. Section 5: (5.3) and the maximum principle in the unbounded component; the area integral near the nodes.
-9. Theorem 4(a) for finite K (used in Corollary 6); Corollary 5: separation for a weighted sequence.
-10. Proposition 6.3 and the two applications: (6.3) with alpha = 1 and alpha = p; the points lie in the set K_o.
-11. The comparison with the literature: weighted Leja sequences (references 10, 11), `leja-planar-sets`.
 
 ## Not in this paper
 

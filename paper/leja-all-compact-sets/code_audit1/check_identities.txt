@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+random  min pi                 min 4.496e-03  max 2.585e-01
+random  c in [0,2lam]          min 1.068e-01  max 2.259e+00
+random  lam_s/lam              min 1.663e+00  max 3.966e+00
+random  2.3a                   min 8.882e-16  max 7.105e-15
+random  2.3b                   min 0.000e+00  max 7.105e-15
+random  3.2                    min 0.000e+00  max 2.132e-14
+random  3.3                    min 0.000e+00  max 1.776e-14
+leja    min pi                 min 2.143e-03  max 3.253e-03
+leja    c in [0,2lam]          min 1.295e-01  max 9.984e-01
+leja    lam_s/lam              min 1.566e+00  max 3.993e+00
+leja    2.3a                   min 5.329e-15  max 1.421e-14
+leja    2.3b                   min 0.000e+00  max 1.421e-14
+leja    3.2                    min 0.000e+00  max 4.263e-14
+leja    3.3                    min 0.000e+00  max 9.326e-15
+leja    3.2 lemma: max h/H     min 2.504e-01  max 4.101e-01
+leja    3.7 slack              min 1.101e+01  max 3.060e+01
+leja    3.6 slack              min 2.610e+01  max 9.523e+01
+leja    H/(lam log^2 n)        min 1.184e-01  max 1.925e-01
