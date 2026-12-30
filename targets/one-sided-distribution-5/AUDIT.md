@@ -80,3 +80,7 @@ No section in an existing paper: Theorem I needs the theorem on few dyadic inter
 | `INTEGRATION.md` | - | texts for the records |
 
 In the reports the texts are called `n130_5_audit_version.md` (= `constructor.md`) and `n130_5b_audit_version.md` (= `constructor_2.md`); [4B] = `../one-sided-distribution-4B/constructor_B.md`.
+
+## Recorded
+
+30 December 2026, 10:59 PT. Published in commit b6ab4e949 (10:06 PT). Entered: `problems.yaml` (N130; its target stays `one-sided-distribution-4B`), `catalog/openness/E1_uncertainty.md` (P004-Q6), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `../one-sided-distribution-4B/AUDIT.md`, `../one-sided-distribution-4/INTEGRATION.md` and `paper/one-sided-uncertainty-square-root/STATUS.md`. N130 stays **partial**, literature status STILL OPEN; no count changed.

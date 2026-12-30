@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**Later result (30 December 2026, 10:38 PT; the paper stays FINAL and is not changed).** Not in a paper: `targets/leja-general-3/constructor_B6_v2.md` (hostile audit valid with fixes, blind reconstruction of level 1; sheet N162, result (j)). Let K be uniformly perfect with doubling equilibrium measure μ and let all points lie on the support of μ. If for all N, T every disc B contains at most A(1 + Tμ(B)) of the last T of the first N points, then Λ_n ≤ C n^C. The condition is sufficient, not necessary: it holds for Leja sequences of the circle and fails for some τ-Leja sequences of the circle with τ < 1.
+
 # STATUS — paper/leja-doubling
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

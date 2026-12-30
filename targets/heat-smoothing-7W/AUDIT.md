@@ -73,4 +73,4 @@ Audited versions: W md5 e42d52d71356839223a26f50383e9117, W2 md5 0bbf7e29fba954e
 
 Claim W: 30 December 2026, 08:17 PT. Published in commit 87b1dc4ec (08:10 PT). Entered: `problems.yaml` (N213; its target is this folder now), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in three final papers (`heat-smoothing-one-logarithm`, `heat-smoothing-iterated-averages`, `heat-smoothing-l4`). N213 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
 
-Claim W2, the paper `heat-smoothing-gauss-space` and the corrected notes: recorded with the merge of the paper audits (30 December 2026).
+Claim W2, the paper `heat-smoothing-gauss-space` (final) and the corrected notes: 30 December 2026, 10:59 PT. Published in commit 0ee2840b1 (10:39 PT). Entered: `problems.yaml` (N213), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; no count changed.

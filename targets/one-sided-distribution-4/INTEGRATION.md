@@ -42,7 +42,7 @@ With header S replace "Progress of this project" by "Answer of this project to t
 4. New entry in these bibliographies: "\bibitem{OSU} Curated by Paata Ivanisvili, \emph{A one-sided uncertainty principle for decay in distribution}, companion paper, 2026."
 5. **Sheet N134.** Optional sentence at the end of the remarks: "For conditions on two half-lines see Theorem U of N130." No change of the status.
 6. **`targets/one-sided-distribution/NOTE.md`** ("obstruction report"): it stays correct for questions (a) to (c). Add at the top: "See also `targets/one-sided-distribution-4/AUDIT.md`: a uniqueness theorem with one more exponential."
-7. **`targets/one-sided-distribution-3`** (exceptional sets with few scales or few pieces, original rates): hostile audit VALID, but the blind reconstruction proves only a weaker form so far (kappa < delta/2 in Theorem 2). It is not on the sheet. If it is completed, it belongs into the list "Known" of item (c) in the last part of Section 3.
+7. **`targets/one-sided-distribution-3`** (exceptional sets with few scales or few pieces, original rates): hostile audit VALID, but the blind reconstruction proves only a weaker form so far (kappa < delta/2 in Theorem 2). It is not on the sheet. If it is completed, it belongs into the list "Known" of item (c) in the last part of Section 3. *(Note of 30 December 2026, 10:06 PT: its two reports and an `AUDIT.md` are now in that folder. Theorem 1 is used in the proof of Theorem I of the sheet, in the range in which its blind proof is complete. It is still not an item of the sheet.)*
 
 ## (d) Files in `EX/integration/n130/`
 

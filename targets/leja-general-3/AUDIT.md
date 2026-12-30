@@ -149,3 +149,7 @@ The version of B5, Theorem 1, for C^4 arcs (circle with a gap) was checked less 
 - *Relation to the counterexample of the same day.* For general uniformly perfect sets polynomial growth is false (`../leja-general-2/AUDIT_U.md`, Theorem 12; published at 10:05 PT). So "Polynomial growth for all uniformly perfect sets" in Section 6 is answered: no. The set there has no doubling equilibrium measure, and the last points of its Leja sequences come in crowds; so there is no contradiction to Theorem 1 of B6, and the two conditions cannot both be dropped there. Proof: `note_main_theorem_set.md` (one reader). The texts B5 and B6 were written before the counterexample was known to their author; their remarks on the general case, and those in the reports, ("open", "the reduced model supports the polynomial bound" in B5, Sections 6.4 and 7) are superseded.
 
 **Integrator (third reader):** read both texts and the four reports completely; no error found beyond the points in Section 10. Not contained in a paper.
+
+## Recorded (second part)
+
+30 December 2026, 10:59 PT. Published in commit 7153bc7e8 (10:38 PT). Entered: `problems.yaml` (N162; its target stays `leja-general-2`), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in the `STATUS.md` of `leja-graphs-cantor`, `leja-complex` and `leja-doubling`. The second part changes no label and no count.

@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**Later result (30 December 2026, 10:38 PT; the paper stays FINAL and is not changed).** Not in a paper: `targets/leja-general-3/constructor_B5_v2.md` (hostile audit valid with fixes, blind reconstruction of level 2; sheet N162, result (b), last paragraph). If K is a compact subset of a finite union Γ of segments, the points x_j may lie on all segments of Γ, also on those that do not face the unbounded component, and log(‖w_N‖/|w_N'(x_j)|) ≤ C(Γ,τ) log(1/δ), where δ is the smallest distance of the points. So the constants do not depend on gaps in K. The proof is the one of the paper without the reduction to segments that face the unbounded component. The same text shows a limit of the method of the paper: it uses the earlier points only through h_j ≥ 0 at the later points and h_j(x_j) ≤ log(1/τ), and with this information alone the polynomial bound is false on some Ahlfors regular continuum. None of this answers an open question of Section 1.5; for quasicircles there is a sufficient condition now (sheet N162, result (j)).
+
 # STATUS: paper/leja-graphs-cantor
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**

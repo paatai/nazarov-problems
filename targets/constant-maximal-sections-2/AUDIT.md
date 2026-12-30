@@ -317,3 +317,7 @@ New as far as we can tell (30 December 2026, short searches). Credits: Harish-Ch
 ## Status of N110
 
 `partial`, unchanged. Open: general bodies, in ℝ³ and in every other dimension, also smooth bodies near the ball. For these the smallest missing step is the inequality κ_L ≥ c₀L^{-C₀}.
+
+## Recorded (Part IV)
+
+30 December 2026, 10:59 PT. Part IV was published in commit f5f771692 (10:29 PT); the paper `constant-maximal-sections-su4` is final since commit b514f15d8 (10:47 PT, two independent paper audits). Entered: `problems.yaml` (N110; its target stays `ball-chords-brightness`), `catalog/openness/D_convex.md` (P073-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and a dated note in `paper/constant-maximal-sections-symmetry/STATUS.md`. N110 stays **partial**, literature status STILL OPEN; no count changed.

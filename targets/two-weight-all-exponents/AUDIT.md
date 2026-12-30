@@ -95,3 +95,7 @@ The audited texts stay frozen. In `constructor_A.md`, Section 10, the sentence "
 
 ## Status of N017
 Not decided here. `QUESTION.md` compares the printed questions with the results. All checks were made by automated readers.
+
+## Recorded
+
+30 December 2026, 10:59 PT. Published in commit 5e4da5c36 (10:42 PT). Entered: `problems.yaml` (N017; its target is this folder now), `catalog/openness/A1_bellman.md` (P043-Q1, P077-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N017 stays **partial**, literature status PARTIALLY SOLVED; no count changed.

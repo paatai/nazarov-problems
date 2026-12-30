@@ -35,7 +35,7 @@ The form of Theorem 4 without changes of the list and without the property (P) i
 **F4 (credit).** Before: 316 (Nazarov 1993, Theorem 1.5); for integer frequencies and a full period Nazarov has 16e/π, even for the sum of the |c_j| (Theorem 1.4 there; printed on the sheet in Section 2). The form with the geometric mean over E, for complex exponents and with an unspecified absolute constant, is in O. Friedland, arXiv:2606.24823, Theorem 1.2. The first constant of this project was 21 (`../turan-measurable-all-ratios`, paper `turan-measurable-gaps`).
 **F5 (Theorem 3).** The multiplicity of the zero X = 0 is exactly Σa_g − k(k−1)/2.
 
-*Status line of the text.* It says "unaudited"; this was the status before the checks. *Section 7 of the text* lists open cases. Lists inside one progression with step at least 2.8/|I| are settled later by Theorem M6 (`../turan-constant-four-M6`), small sets by Theorem T (`../turan-constant-four-T`).
+*Status line of the text.* It says "unaudited"; this was the status before the checks. *Section 7 of the text* lists open cases. Lists inside one progression with step at least 2.8/|I| are settled later by Theorem M6 (`../turan-constant-four-M6`), small sets by Theorem T (`../turan-constant-four-T`), and the pairs {5j, 5j+ε} with |I| = 1 by the fourth text (`../turan-constant-four-C4`).
 *Names in the text.* [C1] is `../turan-measurable-all-ratios`; [C2] = `constructor_C2.md` is the file `../turan-constant-four-C2/constructor_C2b.md`; [M] is `../turan-constant-four-M/constructor_M2.md`, now also `../turan-constant-four-M6/constructor_M6.md`; `code_C2/` is here `code_constructor/`.
 
 ## The sheet
