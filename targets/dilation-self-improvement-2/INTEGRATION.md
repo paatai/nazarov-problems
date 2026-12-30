@@ -6,6 +6,8 @@ Written 02:15 PT, 30 December 2026. The status (partial or solved) is not decide
 
 Contents: (a) `problems.yaml`, two variants; (b) `catalog/openness`; (c) how to switch the header; (d) files; (e) deviations and open points.
 
+Note after the paper audits (30 December 2026): the rest of this file is the record of 02:15 PT and is unchanged. Out of date are in both variants of `our_status` the points (1), (2), "Not covered" and "Open", the short titles, the line for `D_convex.md`, and points 2, 3 and 5 of (e). The sentence "This contains the step that works for the Brunn–Minkowski inequality" is wrong: Theorem B is about families that are fixed before A. The current texts are in `problems.yaml`, in `catalog/openness/D_convex.md` and on the sheet.
+
 ## (a) `problems.yaml`: complete new entry
 
 Changed fields: `our_status`, `short_title`, `status_refs` (one new), `papers` (one new), `target`, `progress`, `result`, `keywords` (one new). `recorded` and `recorded_commit` have the old values; the coordinator enters the new ones. The same texts are in `problems_yaml_N104_partial.yaml` and `problems_yaml_N104_solved.yaml`; both were parsed without errors.

@@ -39,7 +39,7 @@ Text: `constructor_S.md` (frozen 01:29 PT). All fixes concern the description of
 | 6 | description of the earlier papers | paper 1.6; the sheet keeps its text on them |
 | cosmetic | status line, intervals I_J | not needed in the new text |
 
-Not used: Section 7 of the audit (maps that are not affine; no second reader). The paper names this class as not covered.
+Not used: Section 7 of the audit (maps that are not affine; no second reader). The paper names this class as not covered. Since version 1.1 its Remark 6.1 shows that with one such map, the insertion of a ball at the apex, and with cores that depend on A, inequality (1.3) can be derived for the pair (C, K). The argument is by reader H of the second vote; the reader who merged the two paper audits checked it and wrote the proof.
 
 ## Which proofs were taken
 
@@ -47,7 +47,7 @@ The two proofs have the same plan for Theorem 1(b) (needles are radial, carry ex
 - From the constructor: test sets (his Lemma 4; shorter than Lemmas 3–5 of the blind text), needles by bisection (his Lemma 3, which also gives planes), the proof of Theorem 2 by planes.
 - From the blind text: cutting the density on an interval (Lemma 2(b)); it replaces his Lemmas 1, 2 and 6.2.
 - **New in the paper, in neither text:** (i) inequality (2.4) for three equal intervals, with Lemma 2.5 on thin cones. It replaces the classification of limit needles (constructor, Lemma 5 and first case of Proposition 7; blind text, Lemma 10 and Proposition 11). (ii) Section 4.2: for δ′ → 0 one adds a small ball to B₀ directly; the geometric contradiction is that of the constructor, the needles disappear.
-So the theorems are verified in the sense of the two checks, but the written proofs in Sections 4.1 and 4.2 of the paper need their own check. The integrator is the blind reader of this target; the paper audit should be done by two other readers.
+So the theorems are verified in the sense of the two checks, but the written proofs in Sections 4.1 and 4.2 of the paper needed their own check. The integrator is the blind reader of this target, so two other readers made it on 30 December 2026 (`paper/dilation-only-segments/AUDIT_paper_1.md`, `AUDIT_paper_2.md`): both derived every step of these sections again and found no gap. Both found that the scope was described wrongly: finite families have to be fixed before A (row 5 of the table above is right only for one copy of A). Version 1.1 of the paper is corrected.
 
 ## Credits
 
@@ -55,4 +55,4 @@ Localization and needles: Lovász–Simonovits, Kannan–Lovász–Simonovits, K
 
 ## Status of N104
 
-Not decided by this record. Three fresh readers decide; the sheet has two headers for this (`header_partial.tex`, `header_solved.tex`). All checks were made by automated readers.
+**Decided on 30 December 2026: partial.** Second vote: readers G and I "solved", reader H "partial" (`catalog/recheck/panel_N104_G.md` to `_I.md`); a change of the label needs 3 to 0. At the time of this record: not decided, three fresh readers decide; the sheet has two headers for this (`header_partial.tex`, `header_solved.tex`). All checks were made by automated readers.

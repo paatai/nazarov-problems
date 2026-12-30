@@ -46,12 +46,13 @@ Both inequalities are theorems, so the question is about a method.
 
 \smallskip\noindent
 \emph{For $n\ge2$} we take a sector $K$ of a ball and a smaller sector $C$, and we ask for derivations of (1.3) for all $A$ with $C\subset A_\delta$; since (1.3) is claimed for all sets, one such pair is enough. We allow applications of (1.1), or of its form (1.2)
-for log-concave measures, to other convex sets and measures in any dimension, to preimages of $A$ under affine maps, with sets added outside of $K$, and with other values of $\delta$; the definition of $A_\delta$ may be used to find points of the new cores. No finite list of such applications, chosen independently of $A$, is enough, even if several affine copies of $A$ are used in one application (Theorem~B). Applications with one copy of $A$, infinitely many or chosen after $A$, are enough only if, on a given ball, some of them look like measures
-near a segment, or if values of $\delta$ close to $0$ are used and a part of the outside of $K$ is left out (Theorem~A(b)). This covers the step that works for the Brunn--Minkowski inequality: one application to other bodies. Applications to segments are enough (Theorem~A(a)); this is in essence the known proof by localization.
+for log-concave measures, to other convex sets and measures in any dimension, to preimages of $A$ under affine maps, with sets added outside of $K$, and with other values of $\delta$; the definition of $A_\delta$ may be used to find points of the new cores. A finite family of such applications that is fixed before $A$ is never enough, even
+if several affine copies of $A$ are used in one application (Theorem~B). Applications with one copy of $A$, also infinitely many, and also if they are chosen after $A$ as in the step that works for the Brunn--Minkowski inequality, are enough only if, on a given ball, some of them look like measures
+near a segment, or if values of $\delta$ close to $0$ are used and a part of the outside of $K$ is left out (Theorem~A(b)). Applications to segments are enough (Theorem~A(a)), and then one segment that is chosen after $A$ suffices; this is in essence the known proof by localization.
 
 \smallskip\noindent
 \emph{What is not covered:} cores that are chosen after $A$ (one set of core points has to serve for all $A$ with $C\subset A_\delta$; for cores that depend on $A$ the method fails), sets that are built from $A$ in another way (for example unions of preimages, or preimages under maps that are not affine),
-and infinite families of applications with several copies of $A$. The full list is in Section~\ref{sec:prog}. Earlier results on this sheet: the formal properties of $A\mapsto A_\delta$ alone do not suffice (Theorem~\ref{t:sharp}), and one further property suffices for a whole class of operations (Theorem~\ref{t:impl}).
+and applications with several copies of $A$ in infinite families or chosen after $A$. If the core points may be chosen after $A$ and a map that is not affine is allowed, then (1.3) can be derived for this pair, by the insertion of a ball at the apex of $K$. The full list and this derivation are in Section~\ref{sec:prog}. Earlier results on this sheet: the formal properties of $A\mapsto A_\delta$ alone do not suffice (Theorem~\ref{t:sharp}), and one further property suffices for a whole class of operations (Theorem~\ref{t:impl}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -96,6 +97,7 @@ deduced from the dimension-free inequality (1.1) (valid for all convex bodies in
 Brunn--Minkowski inequality $|\lambda X+(1-\lambda)Y|^{1/n}\ge\lambda|X|^{1/n}+(1-\lambda)|Y|^{1/n}$ follows from its
 multiplicative form $|\lambda X+(1-\lambda)Y|\ge|X|^{\lambda}|Y|^{1-\lambda}$ by homogeneity?
 \end{question*}
+This question is narrower than the printed words, which do not say which ways from (1.1) to (1.3) are meant.
 The main obstruction is that $A_\delta$ is determined by $A$, so there is no obvious free scaling parameter
 playing the role of the rescaling of $X$ and $Y$ in the Brunn--Minkowski argument. (For $n=1$ the length of an inserted interval can play this role,
 see Section~\ref{sec:prog}.)
@@ -127,14 +129,14 @@ proved; Theorems~A and~B and Theorem~\ref{t:impl} are precise versions of it. No
 \end{itemize}
 
 \section{Our progress}\label{sec:prog}
-verified (passed hostile audit and blind reconstruction). Theorems~A and~B are the main results: for $n\ge2$ applications of (1.1) and (1.2) to other bodies and measures do not give (1.3), unless they look like segments. For $n=1$ there is a derivation by a change of scale.
+verified (passed hostile audit and blind reconstruction). Theorems~A and~B are the main results: for $n\ge2$ applications of (1.1) and (1.2) to other bodies and measures through affine maps, within the classes described below, do not give (1.3), unless they are degenerate, for example close to segments. For $n=1$ there is a derivation by a change of scale.
 Theorems~\ref{t:pairs} and \ref{t:sharp} are an obstruction for arguments that use only formal properties of the core, Theorem~\ref{t:ext} gives a sufficient property, and Theorem~\ref{t:impl} is the implication from (1.1) to (1.3) for all operations with this property. Results on special classes of derivations follow at the end.
 
 \medskip
 Fix $\delta\in(0,1)$. We call $A_\delta$ the \emph{core} of $A$ in $K$, and we write (LC) for the inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave probability measures
 $\nu$ on open convex sets $K$, in all dimensions. Volume is one of these measures, so (LC) contains (1.1).
 
-\subsection*{Other bodies do not help: \texorpdfstring{$n\ge2$}{n>=2}}
+\subsection*{\texorpdfstring{$n\ge2$}{n>=2}: through affine maps, other bodies do not help unless they look like segments}
 \emph{The pair.} Let $n\ge1$, $0<s<1$, $u=1-\delta+\delta s$, $0<\theta_0<\pi/2$, and
 \begin{gather*}
 K=\{x\in\R^n:|x|\le1,\ x_1\ge|x|\cos\theta_0\},\qquad C=\{x\in K:|x|\le s\},\\
@@ -176,19 +178,20 @@ compared with $\nu(T)$.
 the exponential function with the same boundary values, normalize, and apply (1.2) again. This gives $\lambda(J_2)\le\sqrt{\lambda(J_1)\lambda(J_3)}+\mathrm{gap}/\delta'$ for intervals $J_1,J_2,J_3$ of equal length with equidistant centres. We sum over the needles. In the limit the measure $\nu$, normalized on $T$, satisfies
 $\nu(S_2)\le\sqrt{\nu(S_1)\nu(S_3)}$ for three pieces of a thin cone with the vertex $0$. But a log-concave density on a space of dimension $m\ge2$ gets the factor $z^{m-1}$ in such cones, and $z_2^2>z_1z_3$ for $z_2=\frac12(z_1+z_3)$. This is a contradiction.
 
-(ii)~\emph{$\delta'\to0$, full instances.} Now the points of $C'$ have a distance of order $1/\delta'$ from $T$. If one could add the ball $B(x,\varepsilon)$ to $B_0$ for many $x\in T$ without losing the core points $C'$, the gap would not be small. So for many $x$ there is a core point $c$ for which the core condition is almost sharp on a segment through $x$. By the test
+(ii)~\emph{$\delta'\to0$, full instances.} Now the points of $C'$ have a distance of at least the order $1/\delta'$ from $T$. If one could add the ball $B(x,\varepsilon)$ to $B_0$ for many $x\in T$ without losing the core points $C'$, the gap would not be small. So for many $x$ there is a core point $c$ for which the core condition is almost sharp on a segment through $x$. By the test
 sets this segment is almost radial. But seen from $c$, $B_0$ is a curved shell: among the parallel lines that meet $\{|x|<u\}$ those that miss $0$ cross it in longer segments. For two such points $x$ with different directions this gives a contradiction.
 
 \smallskip\noindent\emph{Theorem~B.} If there is equality for $A_0$, all needles are tight and, by the test sets, radial in every copy that is visible over $\Omega$. A decomposition into planes parallel to a suitable direction reduces the claim to dimension two, where the argument in (i) applies.
 
-\smallskip\noindent\emph{What is covered and what is not.} Covered are all dimensions $N$, all log-concave measures, restrictions, enlargements, liftings, all $\delta'$ (with the exception in the definition of $w$-degenerate), instances that are chosen after $A$, and products of instances. The definition of $A_\delta$ may be used on all segments, but only to find points
+\smallskip\noindent\emph{What is covered and what is not.} Covered are all dimensions $N$, all log-concave measures, restrictions, enlargements, liftings, all $\delta'$ (with the exception in the definition of $w$-degenerate), instances with one copy of $A$ that are chosen after $A$ (Theorem~A(b)), and products of instances. Theorem~B is about families that are fixed before $A$: if $|K\setminus A|>|B_0|$, then one instance of Theorem~A(a), with $\omega$ and $R$ that depend on $A$, already gives a contradiction. The definition of $A_\delta$ may be used on all segments, but only to find points
 of $C'$ for all $A\in\mathcal A$ at the same time. Not covered are:
 \begin{itemize}
 \item \emph{cores that depend on $A$}, i.e.\ derivations that use for each $A$ another set $C'(A)$ in the core of $A'$. For such data the bound $\beta\ge\nu(B_0)+\eta\,\nu(T)$ is false; the paper has an example. (With the whole core of $A'$ the conclusion is an inequality between two unknown numbers, which holds for every Borel set, also for $A_1$.)
-\item \emph{sets $A'$ that are built in other ways}: unions of several preimages, sets derived from $A$ such as $A_{\delta_1}$, preimages under maps that are not affine, and, in infinite families, fixed sets that are added over $K\setminus C$;
-\item \emph{infinite families with several copies of $A$} (other than products), and infinite families with $\delta'\to0$ that are not full;
+\item \emph{sets $A'$ that are built in other ways}: unions of several preimages, sets derived from $A$ such as $A_{\delta_1}$, preimages under maps that are not affine (for one such map see the next paragraph), and, in infinite families, fixed sets that are added over $K\setminus C$;
+\item \emph{infinite families with several copies of $A$} (other than products) and instances of this kind that are chosen after $A$, and infinite families with $\delta'\to0$ that are not full;
 \item derivations that use the definition of $A_\delta$ outside of (1.1) and (1.2). The known proofs of (1.3) are of this kind.
 \end{itemize}
+\smallskip\noindent\emph{A map that is not affine: the insertion of a ball.} Let $\Gamma=\{x\in\R^n:x_1\ge|x|\cos\theta_0\}$ and $A\in\mathcal A$. For $R\ge1$ take $K_R=\{x\in\Gamma:|x|<1+R\}$ and remove from it all $x$ with $|x|>s+R$ and $(|x|-R)x/|x|\in F$, where $F$ is a finite union of small cubes that approximates $K\setminus A$. If $R$ is large, depending on $A$, then the points with $|x|\le s+R$ lie in the core of the new set, with a parameter close to $\delta$. So (1.1) gives in the limit $R\to\infty$ that the mean value over the unit vectors $\omega\in K$ of $|\{r\in(0,1):r\omega\notin A\}|$ is at most $\delta(1-s)$, and \eqref{e:goal} follows by Jensen's inequality. For $n=1$ this is the insertion of a long interval. The core points are known only after $A$ has been chosen, and the map is not affine, so this does not contradict Theorems~A and~B. As for segments, (1.1) says here no more than the definition of the core, averaged over the directions $\omega$. The proof is in the paper (Remark~6.1).
 As far as we can tell, Theorems~A(b) and~B are new. The tools are known: needles \cite{LS93,KLS95,Kla17}, Borell's theorem, and the one-dimensional case of (1.2).
 
 \subsection*{One pair of sets}
@@ -333,7 +336,7 @@ line, and a reduction from intervals to half-lines, which settles the counterexa
 
 \subsection*{What remains open}
 \begin{itemize}
-\item For $n\ge2$: derivations of (1.3) from (1.1) or (LC) that are not covered by Theorems~A and~B, in particular with cores that depend on $A$, with sets that are built from $A$ in other ways, or with infinite families that use several copies of $A$. For them the question is open. Maps that are not affine are not covered either. An example is the radial insertion of a ball at the apex of $K$, the analogue of the change of scale for $n=1$: according to a reader of the status vote of 30~December 2026 it gives (1.3) for the pair $(K,C)$ of Theorems~A and~B (\texttt{catalog/recheck/panel\_N104\_H.md}); his proof has not been checked by a second reader. By Theorem~\ref{t:sharp} such a derivation must use more about the core than its formal properties. Theorem~\ref{t:impl} is not of this kind: for $A_\delta$ its proof uses (1.1) only to recover the definition of the core.
+\item For $n\ge2$: derivations of (1.3) from (1.1) or (LC) that are not covered by Theorems~A and~B, in particular with cores that depend on $A$, with sets that are built from $A$ in other ways, or with several copies of $A$, in infinite families or in applications that are chosen after $A$. For them the question is open. The insertion of a ball (see above) is of this kind; it gives (1.3) for the pair of Theorems~A and~B, and for other pairs we do not know such a construction. (The argument is by a reader of the second status vote of 30~December 2026, \texttt{catalog/recheck/panel\_N104\_H.md}; it was checked by one further reader.) By Theorem~\ref{t:sharp} such a derivation must use more about the core than its formal properties. Theorem~\ref{t:impl} is not of this kind: for $A_\delta$ its proof uses (1.1) only to recover the definition of the core.
 \item For $\kappa<0$: the conjecture in (v), which would give a derivation of $(K_\kappa)$ from (LC) for $n=1$. Theorems~\ref{t:pairs} and \ref{t:sharp} say nothing about $\kappa<0$.
 \end{itemize}
 
@@ -341,7 +344,7 @@ Audit records: \texttt{targets/dilation-self-improvement-2/AUDIT.md} (Theorems~A
 \texttt{targets/dilation-self-improvement/AUDIT.md} (Theorem~\ref{t:impl}),\\
 \texttt{targets/dilation-from-dimension-free-2/AUDIT.md} (Theorems~\ref{t:pairs}--\ref{t:ext}),\\
 \texttt{targets/dilation-lifting/AUDIT.md} (earlier results).\\
-Paper with complete proofs of Theorems~A and~B: Curated by Paata Ivanisvili, \emph{On deriving the sharp dilation inequality from the dimension-free one: other bodies do not help} (version~1.0, 11~pp.; draft, paper audit pending);\\
+Paper with complete proofs of Theorems~A and~B: Curated by Paata Ivanisvili, \emph{On deriving the sharp dilation inequality from the dimension-free one: through affine maps, other bodies do not help unless they look like segments} (version~1.1, 12~pp.; paper final, passed two independent paper audits);\\
 \texttt{paper/dilation-only-segments/main.pdf}.\\
 Paper with complete proofs of Theorems~\ref{t:pairs}--\ref{t:ext} and of the case $n=1$: Curated by Paata Ivanisvili, \emph{From the dimension-free dilation inequality to the sharp one: an
 obstruction and a sufficient property} (version~1.1, 13~pp.; paper final, passed two independent paper audits; it contains Theorem~\ref{t:impl} as well);\\
@@ -369,7 +372,6 @@ and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, 
 \bibitem[Kla06]{Kla06} B.~Klartag, \emph{On convex perturbations with a bounded isotropic constant}, Geom.\ Funct.\ Anal.\ \textbf{16} (2006), 1274--1290 (functions that are not even).
 \bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
 \textbf{249} (2017), no.~1180, DOI 10.1090/memo/1180; arXiv:1408.6322.
-\enlargethispage{1\baselineskip}
 \bibitem[LS93]{LS93} L.~Lov\'asz, M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm},
 Random Structures Algorithms \textbf{4} (1993), 359--412.
 \bibitem[NSV02]{NSV02} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma,
