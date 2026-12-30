@@ -1,0 +1,47 @@
+Curated by Paata Ivanisvili
+
+== annihilators.py
+Riesz vector: expected (n+1)(n+2)/2 for d>=1
+  n=2 degree<=0: dim 3  (last kept / first dropped singular value (np.float64(0.40541016468161956), np.float64(9.271501722709368e-17)))
+  n=2 degree<=1: dim 6  (last kept / first dropped singular value (np.float64(0.33733141183743365), np.float64(1.145494100421678e-16)))
+  n=2 degree<=2: dim 6  (last kept / first dropped singular value (np.float64(0.0549278410425508), np.float64(8.066717360118673e-17)))
+  n=2 degree<=3: dim 6  (last kept / first dropped singular value (np.float64(0.033611530419977595), np.float64(4.3095586239642293e-17)))
+  n=3 degree<=0: dim 4  (last kept / first dropped singular value (np.float64(0.29139829394406014), np.float64(6.58759479239869e-17)))
+  n=3 degree<=1: dim 10  (last kept / first dropped singular value (np.float64(0.22966569627395886), np.float64(1.51167192755243e-16)))
+  n=3 degree<=2: dim 10  (last kept / first dropped singular value (np.float64(0.034763597444044794), np.float64(1.3326181246562012e-16)))
+  n=4 degree<=0: dim 5  (last kept / first dropped singular value (np.float64(0.21352124044212464), np.float64(7.859085501746258e-17)))
+  n=4 degree<=1: dim 15  (last kept / first dropped singular value (np.float64(0.1357210314616848), np.float64(1.258713122392653e-16)))
+one operator, n=2:
+  R_1             [np.int64(1), np.int64(1), np.int64(1), np.int64(1)] expected 1
+  R_1R_2          [np.int64(0), np.int64(0), np.int64(0)] expected 0
+  R_1^2           [np.int64(0), np.int64(0), np.int64(0)] expected 0
+  exp(i x1x2/r^2 *something): unimodular, even: not real-valued operator; circle |z-1|=1: m=1+cos+ i sin(odd)
+                  [np.int64(1), np.int64(1), np.int64(1)] expected 1
+system Beurling-Ahlfors (cos2phi,-sin2phi): [np.int64(1), np.int64(3), np.int64(3), np.int64(3)]
+one operator, n=3: R_1 [np.int64(1), np.int64(1), np.int64(1)]  R_1R_2 [np.int64(0), np.int64(0)]
+two Riesz transforms (R_1,R_2) in R^3: [np.int64(2), np.int64(3), np.int64(3)]
+
+== prop31.py
+beta=0.1 M=1 leaves 2: K(3.1)=0.165 K(3.2)=1.260 |Vf|^2/|f|^2=0.337 (>= 3M/16=0.188)
+beta=0.1 M=2 leaves 4: K(3.1)=0.199 K(3.2)=1.460 |Vf|^2/|f|^2=0.975 (>= 3M/16=0.375)
+beta=0.1 M=3 leaves 8: K(3.1)=0.222 K(3.2)=1.567 |Vf|^2/|f|^2=1.811 (>= 3M/16=0.562)
+beta=0.1 M=4 leaves 16: K(3.1)=0.247 K(3.2)=1.622 |Vf|^2/|f|^2=2.762 (>= 3M/16=0.750)
+beta=0.1 M=5 leaves 32: K(3.1)=0.274 K(3.2)=1.650 |Vf|^2/|f|^2=3.777 (>= 3M/16=0.938)
+beta=0.1 M=6 leaves 96: K(3.1)=0.274 K(3.2)=1.879 |Vf|^2/|f|^2=5.009 (>= 3M/16=1.125)
+beta=0.1 M=7 leaves 288: K(3.1)=0.274 K(3.2)=1.975 |Vf|^2/|f|^2=6.250 (>= 3M/16=1.312)
+beta=0.5 M=1 leaves 2: K(3.1)=0.208 K(3.2)=1.192 |Vf|^2/|f|^2=0.304 (>= 3M/16=0.188)
+beta=0.5 M=2 leaves 6: K(3.1)=0.273 K(3.2)=1.457 |Vf|^2/|f|^2=0.951 (>= 3M/16=0.375)
+beta=0.5 M=3 leaves 48: K(3.1)=0.273 K(3.2)=1.800 |Vf|^2/|f|^2=1.915 (>= 3M/16=0.562)
+beta=0.5 M=4 leaves 6144: K(3.1)=0.273 K(3.2)=2.093 |Vf|^2/|f|^2=3.054 (>= 3M/16=0.750)
+beta=1.0 M=1 leaves 2: K(3.1)=0.286 K(3.2)=1.133 |Vf|^2/|f|^2=0.276 (>= 3M/16=0.188)
+beta=1.0 M=2 leaves 16: K(3.1)=0.286 K(3.2)=1.402 |Vf|^2/|f|^2=0.888 (>= 3M/16=0.375)
+beta=2.5 M=1 leaves 6: K(3.1)=0.298 K(3.2)=1.081 |Vf|^2/|f|^2=0.277 (>= 3M/16=0.188)
+
+== newton.py
+3 div N2 = 0: True; N2=cof: True; lowest eigenvalue at a = {-3.1: np.float64(-0.0167), -2.9: np.float64(0.0167), -1: np.float64(0.3333), 0: np.float64(0.5), 0.5: np.float64(0.25), 0.9: np.float64(0.05), 1.1: np.float64(-0.05)}
+4 div N2 = 0: True; lowest eigenvalue at a = {-4.1: np.float64(-0.025), -3.9: np.float64(0.025), -1: np.float64(0.75), 0: np.float64(1.0), 0.5: np.float64(0.75), 1.9: np.float64(0.05), 2.1: np.float64(-0.05)}
+5 div N2 = 0: True; lowest eigenvalue at a = {-5.1: np.float64(-0.03), -4.9: np.float64(0.03), -1: np.float64(1.2), 0: np.float64(1.5), 0.5: np.float64(1.25), 2.9: np.float64(0.05), 3.1: np.float64(-0.05)}
+
+== apply_corrections.py, compiled copies
+t1: Output written on main.pdf (14 pages, 622076 bytes)., errors 0, undefined references 0
+t2: Output written on main.pdf (15 pages, 624243 bytes)., errors 0, undefined references 0
