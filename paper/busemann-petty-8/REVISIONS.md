@@ -212,3 +212,7 @@ As far as we know, the following is new: Theorems~\ref{thm:p8} (for $n=3$ see al
 
 \bibitem[Sch14]{Sch14}
 ```
+
+## 29 December 2026, 18:40 PT: the repository of the texts of A. Vázquez is no longer public
+
+The words "(no longer public on 29 December 2026)" were added to the entries [Vaz1], [Vaz2], [Vaz3], [Vaz4], [Vaz5] of the bibliography. No theorem, proof or number of a statement changed, and the new words were not read by the paper auditors. `main.tex` md5 `111f634be3e7ab930eebe5541af8c084`, `main.pdf` md5 `a4502c7e83552669140f848006a8f20d`, 20 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `bba3dfa450e71c317bd8eedab99a6444`, `main.pdf` md5 `97f6f7d8581bc419fe970c4dbfd1cc0d`.

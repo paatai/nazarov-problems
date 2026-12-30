@@ -114,3 +114,7 @@ Before: `main.tex` md5 54b051e2e02a2a1e91cace6691cfb0c3 (19 pages). After: `main
 6. Remark 11.3(b): "a positively oriented circle such that $0$ does not belong to the closed disc bounded by it", and one sentence on the hypotheses. Remark 11.3(c): one sentence on the hypotheses.
 
 No number changed. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull boxes.
+
+## 29 December 2026, 18:40 PT: the repository of the texts of A. Vázquez is no longer public
+
+The words "(no longer public on 29 December 2026)" were added to the entries [Vaz1], [Vaz2] of the bibliography. No theorem, proof or number of a statement changed, and the new words were not read by the paper auditors. `main.tex` md5 `0a9bb576cd888c664ebea2668b23c285`, `main.pdf` md5 `64a162d4ab1ea827a7b3892b4b86f1bf`, 19 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `024853015a507e04a20456fd92361f85`, `main.pdf` md5 `c0a0e40732764c5af5782bfb31275e8c`.

@@ -35,3 +35,7 @@ Curated by Paata Ivanisvili
 1. F1: "contradictory for a solution in isotropic position that is not a ball" keeps the order of the old sentence; audit 2 proposed the same content in another order.
 2. Table 1, C for n = 6: audit 2 asked for 8.7183 (nearest value). The rule of audit 1 is used (C upward, g₁ downward, stated in the text), so 8.7184 stays and the value for n = 5 becomes 5.5788. With these numbers (6.2) stays true.
 3. For the points found by both audits (P on (0, r₀/s_b), the converter script) the shorter text, that of audit 1, was taken.
+
+## 29 December 2026, 18:40 PT: the repository of the texts of A. Vázquez is no longer public
+
+The words "(no longer public on 29 December 2026)" were added to the entries [Vaz1], [Vaz2] of the bibliography. No theorem, proof or number of a statement changed, and the new words were not read by the paper auditors. `main.tex` md5 `ba77ecb406bc16c2a42f2ff437a29dbf`, `main.pdf` md5 `4d5b8d658b0d95e0c5fb1c25eab87439`, 19 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `c1d824ec9bba8685cc1ae128e4aa1d2a`, `main.pdf` md5 `1c926ffcf31db66b6a77ac010d53da9a`.

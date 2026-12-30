@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**29 December 2026, 18:40 PT: the repository of the texts of A. Vázquez is no longer public.** The words "(no longer public on 29 December 2026)" were added to the entries [Vaz1], [Vaz2], [Vaz3] of the bibliography. No theorem, proof or number of a statement changed, and the new words were not read by the paper auditors. `main.tex` md5 `0b794615e55d0edbb201aadca453751c`, `main.pdf` md5 `15ca76e589ed0b3e5a755c27126537a2`, 12 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `bfbeb94ab146b7a8e9baf81328be0963`, `main.pdf` md5 `4b27962c33fe590fc48a6ca0c5a7226a`. Other md5 sums in this file are older.
+
 # STATUS: paper/busemann-petty-5-certificates
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

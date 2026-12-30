@@ -43,3 +43,7 @@ Reason: order of the coordinator of 22 December 2026, 02:09 PT (Section 4 of `ca
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` fbe0ab7f55044d07a8d84ed1604d1569, `main.pdf` 10bebb7a375ed2d352cc36c9a687d4d6. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## 29 December 2026, 18:40 PT: the repository of the texts of A. Vázquez is no longer public
+
+The words "(no longer public on 29 December 2026)" were added to the entries [Vaz1], [Vaz2] of the bibliography. No theorem, proof or number of a statement changed, and the new words were not read by the paper auditors. `main.tex` md5 `91a61c72b321cd756d1ef8d089e40470`, `main.pdf` md5 `553e560e614667e6553d558183b4e452`, 45 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `4fda81a631b5e5ae8ce5354bb73ea82b`, `main.pdf` md5 `7cb312556910bb9bf8c32214dfdafb90`.

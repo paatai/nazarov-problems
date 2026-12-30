@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**29 December 2026, 18:40 PT: the repository of the texts of A. Vázquez is no longer public.** The words "(no longer public on 29 December 2026)" were added to the entries [Vaz1], [Vaz2] of the bibliography. No theorem, proof or number of a statement changed, and the new words were not read by the paper auditors. `main.tex` md5 `ba77ecb406bc16c2a42f2ff437a29dbf`, `main.pdf` md5 `4d5b8d658b0d95e0c5fb1c25eab87439`, 19 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `c1d824ec9bba8685cc1ae128e4aa1d2a`, `main.pdf` md5 `1c926ffcf31db66b6a77ac010d53da9a`. Other md5 sums in this file are older.
+
 **22 December 2026, 16:51 PT: credit to earlier texts.** Section 1.2, one sentence: for all large n and for bodies with symmetries positive answers had been stated before in unrefereed texts of A. Vázquez (14 December 2026; not checked by this project). New references [Vaz1], [Vaz2]. The theorems of this paper are not touched. No theorem, proof or number of a statement changed; not read by the paper auditors. `main.tex` md5 c1d824ec9bba8685cc1ae128e4aa1d2a, `main.pdf` md5 1c926ffcf31db66b6a77ac010d53da9a, 19 pages (other md5 sums in this file belong to earlier versions).
 
 # STATUS: paper/busemann-petty-8-dimensions-five-six
