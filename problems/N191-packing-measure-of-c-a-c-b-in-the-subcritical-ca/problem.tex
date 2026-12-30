@@ -184,6 +184,13 @@ $\alpha$ is of finite type, and for any fixed $M$ the near-coincidences describe
 \end{itemize}
 The same holds for $C_a+\lambda C_b$ with any $\lambda>0$, with $\lambda\lambda_{jk}$ in place of $\lambda_{jk}$ and $2+\lambda$ in place of $3$. This is a reduction and not
 a proof of positivity: deep near-coincidences with few nonzero digits are not controlled for any explicit pair.
+\item[(14)] \emph{Exact coincidences, and every irrational ratio.} Let $\alpha\notin\mathbb Q$. A choice of $j,k\ge0$ and of finitely many nonzero digits with $U=\lambda_{jk}V$ is called an
+\emph{exact coincidence at $j$}; it gives a near-coincidence of every depth at $j$. For each $t$ the number of the exact coincidences with $t$ nonzero digits is at most a number that depends only on $t$. There is
+no exact coincidence at all if $a,b$ are algebraically independent, if exactly one of them is algebraic, if $1/a$ and $1/b$ are integers, or if $a,b$ are algebraic and some prime ideal of $\mathbb Q(a,b)$ has a negative
+exponent in exactly one of them. Exact coincidences occur for at most finitely many $j$ in two further cases: $a,b$ are algebraic and some prime ideal has a positive exponent in both; or $a,b$ are units all of whose conjugates have
+absolute values outside $[\frac12,2]$. If they occur for at most finitely many $j$, then these $j$ can be left out of the sums in (13), whatever the number and the weights of their coincidences. This alone does not give positivity: the other
+near-coincidences, none of which is exact, still have to be bounded on average. Finally, the assumption in (13)(iii) that $\alpha$ is of finite type is not needed if $N$ runs through the denominators of the convergents of $\alpha$. (The proofs are short. They use a
+theorem of Evertse, Schlickewei and Schmidt on linear equations in groups \cite[Theorem~1.1]{ESS}, valuations, Dirichlet's unit theorem and the Denjoy--Koksma inequality.)
 \end{itemize}
 
 \emph{Proof in brief.} For (1), one passes to the subcopy $C_a+b^mC_b$ because the family $b\mapsto C_a+b^mC_b$ is transversal for every pair of
@@ -273,7 +280,8 @@ instance $a=\frac18$, $b=8^{-(1+\sqrt5)/2}$, that is, the bound $\liminf_{n\to\i
 gives badly approximable ratios with positive packing measure, but no explicit one: an almost-everywhere statement cannot single out a given
 number such as the golden ratio. Nor do (11) and (12), which allow small exceptional sets. For
 $a,b<\frac13$ and $\alpha$ of finite type, which includes the example above, (13)(iii) says what would have to be shown: the deep near-coincidences with few nonzero digits have to
-be bounded on average over the scales. Numerically,
+be bounded on average over the scales. By (14) none of them is exact for this example, nor for $a=\frac14$, $b=\frac15$. So the obstacle that is left for these pairs consists of near-coincidences that are not exact, at infinitely many $j$. Whether
+a pair with $\alpha\notin\mathbb Q$ can have exact coincidences at infinitely many $j$ is open. Numerically,
 $E$ stays bounded over the computed range of scales for several sampled pairs (evidence only). It is also open whether some pair with
 irrational ratio and $s<1$ has zero packing measure, as Orponen's self-similar set does \cite{Orp}; by (10) a very Liouville ratio alone does not
 force this, and by (8) the overlap multiplicity would have to tend to infinity at almost every point.
@@ -284,7 +292,8 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 {\raggedright
 Audit records: \texttt{targets/packing-cantor-sums/AUDIT.md} (items (1)--(7)) and \texttt{targets/packing-cantor-sums-2/AUDIT.md}
-(items (8)--(10)) and \texttt{targets/packing-cantor-sums-5/AUDIT.md} (items (11)--(13)).\\
+(items (8)--(10)) and \texttt{targets/packing-cantor-sums-5/AUDIT.md} (items (11)--(13)) and
+\texttt{targets/packing-cantor-sums-6/AUDIT.md} (item (14), with complete proofs in this folder).\\
 Papers: Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets: almost every pair, and the critical line}
 (\texttt{paper/packing-cantor-sums/main.pdf}, version~1.2, 15~pp.; paper final, passed two independent paper audits; version~1.2 adds a note on item~(10)). Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets:
 exceptional sets of dimension zero} (\texttt{paper/packing-cantor-sums-exceptional/main.pdf}, version~1.0, 13~pp.; paper final, passed two independent paper audits). It contains complete proofs of items
@@ -310,5 +319,6 @@ exceptional sets of dimension zero} (\texttt{paper/packing-cantor-sums-exception
 \bibitem{Hoc14} M.~Hochman, \emph{On self-similar sets with overlaps and inverse theorems for entropy}, Ann.\ of Math.\ (2) \textbf{180} (2014), no.~2, 773--822; arXiv:1212.1873.
 \bibitem{Matv} E.~M.~Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers.~II}, Izv.\ Math.\ \textbf{64} (2000), no.~6, 1217--1269.
 \bibitem{Hok} S.~Hokanson, \emph{Sums of missing-digit Cantor sets in independent bases at algebraic ratios}, preprint, 22~December 2026 (Pacific time), 34~pp., unrefereed (automated assistance disclosed by the author), public repository \url{https://github.com/shok-ing/maths-2026}, folder \texttt{papers/cantor-two-bases}, commit c0dc6d1b50.
+\bibitem{ESS} J.-H.~Evertse, H.~P.~Schlickewei, W.~M.~Schmidt, \emph{Linear equations in variables which lie in a multiplicative group}, Ann.\ of Math.\ (2) \textbf{155} (2002), no.~3, 807--836; arXiv:math/0409604.
 \end{thebibliography}
 \end{document}
