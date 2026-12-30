@@ -50,3 +50,7 @@ No new class of lists is settled: small spread was known without a factor (Theor
 ## Sheet and paper
 
 Sheet N129: Section 3.3 (theorem on the capacity), Section 3.4 (the addendum), Section 3.5 (short proof, table, statement (5)). No paper yet. The text does not fit into the draft of Section 12 of `paper/turan-measurable-progressions`, because it uses the tools of Sections 2, 4 and 5 of `paper/turan-canonical-mean`; there the theorem on the capacity could be a short addition to Section 5 in a later version.
+
+## Recorded
+
+30 December 2026, 12:08 PT. This folder was published in commit 9d58c9e2c (12:03 PT). Entered: `problems.yaml` (N129), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.

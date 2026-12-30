@@ -96,3 +96,5 @@ Croft, Falconer and Guy (Problem A25); Nazarov, Ryabogin and Yaskin 2025 (questi
 30 December 2026, 06:41 PT. Version 4 of the sheet, part 1, was published in commit 588de7cc8 (06:35 PT). Entered: `problems.yaml` (N121, `our_status`), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**; no count changed.
 
 30 December 2026, 08:48 PT. The version of this folder with Theorems 8 and 9 was published in commit 8685fcdce (08:43 PT). Entered: `problems.yaml` (N121, `our_status` and `papers`), `catalog/openness/D_convex.md` (P139-Q3; commit 2ad84ba5f), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
+
+30 December 2026, 12:08 PT. Theorem 10 (d = 7), version 5 of the sheet: published in commit ca58843e7 (12:05 PT). Entered: `problems.yaml` (N121, `our_status`), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**, literature status PARTIALLY SOLVED; no count changed.

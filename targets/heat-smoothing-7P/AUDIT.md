@@ -76,4 +76,4 @@ All checks were made by automated readers, not by human referees.
 Text frozen 08:50; hostile audit 08:53–10:58; blind reconstruction 08:56–11:01; integration 11:26–12:01.
 
 ## Recorded
-(to be filled in by the coordinator: time, commit, files)
+30 December 2026, 12:08 PT. Published in commit 4d924857a (12:04 PT). Entered: `problems.yaml` (N213; its target stays `heat-smoothing-7W`), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
