@@ -72,3 +72,7 @@ The label is decided by a panel. The sheet for the panel is written without a pr
 ## Literature
 
 No earlier statement of Theorems A, B, C was found by the constructor (five searches, LITERATURE.md), by the auditors, and by the integrator. For what is close see the credits for Theorem 1 on the sheet: Melnikov, Poltoratski and Volberg; Eremenko and Yuditskii; Brelot and Choquet; Lin and Rohde; Ahlfors and Beurling; and the credits for part (J).
+
+## Recorded
+
+30 December 2026, 04:48 PT. Published in commit efcd7647c (04:44 PT). Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** until three readers vote on the general version; literature status STILL OPEN; no count changed.

@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**30 December 2026, 04:49 PT: note on a later paper.** Dated note in Section 1.6: Question 10.4 of Jaye and Nazarov is answered for many orders, for example for all s ≠ 3 if d ≤ 11 (`paper/reflectionless-growth-all-radii`, version 2.0, final). One reference added; no theorem and no proof changed. `main.tex` md5 3b11af37edf6d0b90fe9090b5617db78 (before: 30c2b95655c408fa0efd00ea05384e45), `main.pdf` 25 pages.
+
 - **Title:** Reflectionless measures for Riesz transforms of non-integer dimension: non-existence for 1 < s ≤ 4/3, and growth. **Version 1:** 25 pages, 18 references, `amsart`, merged 22 December 2026, 12:20 PT. (Draft 1: 24 pages, 11:28 PT.)
 - **Problems:** N052(a), N047, N055; all three stay partial. The paper says what stays open in Section 1.6.
 - **Target:** `targets/reflectionless-square-function/` (record of 22 December 2026, 04:51 PT and 05:38 PT: VERIFIED, partial).

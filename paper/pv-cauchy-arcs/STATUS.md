@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/pv-cauchy-arcs, version 2 (problem N054)
 
-Status: DRAFT, paper audit of the new Sections 1.7, 8 and 9 pending. Version 1.1 (FINAL, two paper audits, main.tex md5 51cbe83e0d53ab13c0e8d1c40ba50df6) stays valid; everything from it is in version 2 without a change of a statement or a proof.
+Status: DRAFT, paper audit of the new Sections 1.7, 8 and 9 pending. Version 1.1 (final, two paper audits, main.tex md5 51cbe83e0d53ab13c0e8d1c40ba50df6) stays valid; everything from it is in version 2 without a change of a statement or a proof.
 
 "Positive measures on finite unions of arcs with vanishing Cauchy transform". **Version 2**, 30 December 2026, 04:00 PT, 28 pages, amsart, 28 references. Target: `targets/cauchy-transform-zero-4`, supplement.
 

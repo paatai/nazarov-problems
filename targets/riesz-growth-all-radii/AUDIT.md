@@ -102,3 +102,7 @@ Searches of 29 and 30 December 2026 (constructors, all hostile auditors) found n
 ## 8. Not checked
 
 The proofs in [JN18] behind the facts on reflectionless measures. The numerical statements on d ≥ 20 are not proofs. No human referee has read the texts; all checks were made by automated readers.
+
+## 9. Recorded
+
+30 December 2026, 04:48 PT. Version 2.0 was published in commit e24283e60 (04:39 PT). Entered: `problems.yaml` (N055), `catalog/openness/B_riesz.md` (P104-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and the dated notes of `INTEGRATION.md`, part (f), in the four companion papers. N055 stays **partial**, literature status STILL OPEN; no count changed.

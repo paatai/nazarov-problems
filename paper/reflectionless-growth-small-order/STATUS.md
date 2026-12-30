@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 04:49 PT: note on a later paper.** Dated note in Section 6: for s = 2 the answer to the question on all large radii is yes, and for s = 3 the exponent is 4/3 (`paper/reflectionless-growth-all-radii`, version 2.0, final). One reference added; no theorem and no proof changed. `main.tex` md5 9e9b121679086eb513880c4fb48b7bba (before: b70fa3347d46207be5a1b5e95bbe88c1), `main.pdf` 14 pages (before: 13).
+
 "Growth of reflectionless measures for Riesz transforms of order at most three". Version 1.1, 30 December 2026, 00:00 PT (audited draft: version 1, 29 December 2026, 23:19 PT). Problem N055 (stays partial). No proof uses a computation.
 
 | | |
