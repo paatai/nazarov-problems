@@ -80,3 +80,31 @@ The letter (i) is left out on the sheet, because (i), (ii) are used for parts of
 1. The translation of Theorems 2 and 3 of B5 into bounds for I_tau (`constructor_B5_v2.md`, Section 7) needs one more reader before it goes into a paper. The same holds for Propositions X and Y in the hostile report on B6.
 2. For quasicircles and tau = 1: does every Leja sequence have no crowds? For all tau: an average version with an almost linear dependence on the crowd constant.
 3. A paper: Theorem 1 of B5 fits into a later version of `leja-graphs-cantor`; the rest would be a short paper on the Key Lemma in the plane.
+
+---
+
+# Third part: the text B7, an upper bound for all compact sets (30 December 2026, PT)
+
+Record: `AUDIT.md`, Sections 13 to 17. No label and no count changes. N162 stays solved, the answer is no; the size of the growth is a question of our own.
+
+## State of the checks
+
+| On the sheet | Hostile audit | Blind reconstruction |
+|---|---|---|
+| "The best known upper bound", first part (all infinite compact sets) | VALID, with log(2 + L_N log N) in place of log(2 + log N) | PROVED, level 1, in the form of the sheet |
+| the same, second part (uniformly perfect sets, exp(C log^3 n loglog n)) | VALID | PROVED, level 1 |
+| result (c), last sentence (the window estimate with the new error) | no | no; `paper/leja-all-compact-sets`, Corollary 2(iv), one reader |
+
+The version of the proof in the paper joins the two proofs and has one reader so far. The two paper audits should read it completely.
+
+## Where the texts go
+
+- `problems.yaml`, N162: five passages in `our_status`, the end of `short_title`, one more paper, one keyword. `target`, `progress`, `result`, `literature_status` do not change.
+- `catalog/openness/E2_approx_fourier.md`, block P129-Q1: one new last line. `catalog/recheck/LOG.md`, `PROGRESS.md`: one entry each. `STATE.md`: the paragraph N162, and the list of drafts.
+- `../leja-general-2/AUDIT_U.md` ("What stays open", no. 2) and `../leja-general-2/AUDIT.md` (Corollary 5): one dated sentence each.
+- Dated notes in the final papers that name exp(C log^4 n) as the best bound: `leja-superpolynomial-uniformly-perfect` (Sections 1.3 and 9.2(b)), `leja-planar-sets` (after Corollary 5), `leja-graphs-cantor` (Section 1.5(a)).
+
+## Open points
+
+1. The true order of the growth for uniformly perfect sets. Is the factor log(1/delta_n) needed for general compact sets?
+2. Connected sets: constructor B works on them. The criterion of the text B6 is not in the new paper and stays available for that work.

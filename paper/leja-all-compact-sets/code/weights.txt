@@ -1,0 +1,9 @@
+disc R=2: n=17, smallest distance 5.000e-01, smallest margin in (6.1) -2.2e-16, log of the loss at x_0: 1.386 (minimum over all paths 3.409), /sqrt(n) 0.336, /log^2 n 0.173
+disc R=3: n=49, smallest distance 5.000e-01, smallest margin in (6.1) -3.6e-15, log of the loss at x_0: 2.485 (minimum over all paths 5.487), /sqrt(n) 0.355, /log^2 n 0.164
+disc R=5: n=161, smallest distance 4.901e-01, smallest margin in (6.1) -2.5e-14, log of the loss at x_0: 4.382 (minimum over all paths 9.369), /sqrt(n) 0.345, /log^2 n 0.170
+disc R=8: n=257, smallest distance 5.000e-01, smallest margin in (6.1) -6.0e-14, log of the loss at x_0: 6.931 (minimum over all paths 10.900), /sqrt(n) 0.432, /log^2 n 0.225
+disc R=12: n=769, smallest distance 5.000e-01, smallest margin in (6.1) -3.8e-13, log of the loss at x_0: 10.110 (minimum over all paths 18.516), /sqrt(n) 0.365, /log^2 n 0.229
+continuum p=3: n=25, smallest distance 1.869e-04, smallest margin in (6.1) -1.4e-14, log of the loss at x_0: -2.079 (minimum over all paths 1.332), /sqrt(n) -0.416, /log^2 n -0.201
+continuum p=5: n=161, smallest distance 1.870e-07, smallest margin in (6.1) -3.8e-13, log of the loss at x_0: 3.466 (minimum over all paths 8.967), /sqrt(n) 0.273, /log^2 n 0.134
+continuum p=7: n=897, smallest distance 1.828e-10, smallest margin in (6.1) -2.5e-12, log of the loss at x_0: 14.556 (minimum over all paths 22.247), /sqrt(n) 0.486, /log^2 n 0.315
+continuum p=8: n=2049, smallest distance 5.714e-12, smallest margin in (6.1) -1.0e-11, log of the loss at x_0: 22.181 (minimum over all paths 30.970), /sqrt(n) 0.490, /log^2 n 0.381

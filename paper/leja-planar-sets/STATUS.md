@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 11:36 PT: a better upper bound; the paper stays FINAL.** Note added that the bound for all uniformly perfect sets is now exp(C log^3 n loglog n) (N162, theorem on the upper bound on the sheet; paper `leja-all-compact-sets`, draft). No theorem or proof changed. Place: after Corollary 5. `main.tex` md5 8fe79af21d38fb6eb180eb04f1704a68 (before: b179713ddf4cba469234d71fd861f57e).
+
 **30 December 2026, 10:09 PT: the general question is answered; the paper stays FINAL.** Note added that polynomial growth is false for some uniformly perfect sets in the plane (N162, Main Theorem of the sheet; paper leja-superpolynomial-uniformly-perfect). No theorem or proof changed. Places: Section 1.3 (lower bounds) and Section 1.5, question (a): the answer is no in general, yes for all finite unions of line segments, open for connected sets. The new sentences were not read by the paper auditors. `main.tex` md5 b179713ddf4cba469234d71fd861f57e (before: 1f279f2b1aa3ce13a0a3aac8ff35bf45), `main.pdf` 23 pages.
 
 *Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets*. Version 1.0, 29 December 2026, 20:13 PT. Problem N162 (after V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), arXiv:2111.04607, Section 2); the problem stayed PARTIAL with this paper (solved since 30 December 2026, see the note above). Target: `targets/leja-general-2`. Sheet N162, results (a) and (b).

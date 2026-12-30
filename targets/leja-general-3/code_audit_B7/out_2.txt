@@ -1,0 +1,1 @@
+N=2 N=2 LN=7.75 ea=3.33e-16 eb=3.55e-15 ec=1.78e-15 pimin=0.237 cmin=1.2 lmin=4.29 lmax_over=1 hmin=0 L4=0.361 r32=0.142 r33=0.152 r34bad=0 r35=0.0139 s36=4.44e-16 s37=121 s38=385 maxD=2.99 ratio=0.0395 steps=1.74

@@ -2,6 +2,10 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/leja-superpolynomial-uniformly-perfect
 
+## Two dated notes, 30 December 2026, 11:36 PT (the paper stays FINAL, version 1.0)
+
+Section 1.3, first paragraph, and Section 9.2(b): the upper bound exp(C log^4 n) for uniformly perfect sets has been improved to exp(C log^3 n loglog n) (N162, theorem on the upper bound on the sheet). No theorem, proof or number changed; 28 pages. `main.tex` md5 c8a7f15b51ada77816d9c255e4ed9f50 (before: 7c596c564904d9421037a6148e71b3f6).
+
 ## Version 1.0, 30 December 2026, 10:56 PT (FINAL)
 
 Base: version 0.91, `main.tex` md5 c62217dc404cc824e9ef58ee66a6c72d. New: md5 7c596c564904d9421037a6148e71b3f6. Fixes of the two paper audits (`AUDIT_paper_1.md` = A1, `AUDIT_paper_2.md` = A2) and four optional items. No error was found in a proof. The only change in a theorem is the normalization in Theorem 2 ("in the closed unit disc"), which the proof gives. No number of a theorem, lemma, equation or table changed. Each old text occurred exactly once.

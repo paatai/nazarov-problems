@@ -1,0 +1,6 @@
+separation 22.0 eps: min pi=0.0000  min c=0.0004  min G^S=0.0002  min G(m,m)=3.5745 (log 20=2.9957, log(rho-2)=2.9957)
+separation 10.0 eps: min pi=-0.0026  min c=0.0000  min G^S=-0.0067  min G(m,m)=2.8142 (log 20=2.9957, log(rho-2)=2.0794)
+separation  6.0 eps: min pi=-0.0206  min c=-0.0153  min G^S=-0.0491  min G(m,m)=2.1987 (log 20=2.9957, log(rho-2)=1.3863)
+separation  4.0 eps: min pi=-0.0629  min c=-0.0880  min G^S=-0.0871  min G(m,m)=1.6886 (log 20=2.9957, log(rho-2)=0.6931)
+separation  3.0 eps: min pi=-0.1256  min c=-0.0871  min G^S=-0.1169  min G(m,m)=1.3055 (log 20=2.9957, log(rho-2)=0.0000)
+separation  2.5 eps: min pi=-0.1959  min c=-0.0832  min G^S=-0.1547  min G(m,m)=1.0458 (log 20=2.9957, log(rho-2)=-0.6931)

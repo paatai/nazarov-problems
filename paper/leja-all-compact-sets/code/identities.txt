@@ -1,0 +1,48 @@
+circle             tau=1.0 N=  2 log(1/delta)= 0.35 H=  5.30: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.52, (3.6) 1.00, (3.7) 0.28, Lemma 4.2 0.01
+circle             tau=1.0 N=  3 log(1/delta)= 0.35 H=  5.30: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.51, (3.6) 1.00, (3.7) 0.33, Lemma 4.2 0.02
+circle             tau=1.0 N= 12 log(1/delta)= 1.63 H=  7.87: largest error of the identities 5e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 1.00, (3.7) 0.74, Lemma 4.2 0.04
+circle             tau=1.0 N= 48 log(1/delta)= 3.02 H= 10.65: largest error of the identities 2e-14; left/right: Lemma 2.3(c) 0.50, (3.6) 1.00, (3.7) 0.86, Lemma 4.2 0.04
+circle             tau=0.3 N=  2 log(1/delta)= 0.44 H=  5.49: largest error of the identities 5e-15; left/right: Lemma 2.3(c) 0.53, (3.6) 0.68, (3.7) 0.27, Lemma 4.2 0.01
+circle             tau=0.3 N=  3 log(1/delta)= 1.15 H=  7.70: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.82, (3.7) 0.00, Lemma 4.2 0.00
+circle             tau=0.3 N= 12 log(1/delta)= 2.57 H= 11.18: largest error of the identities 7e-15; left/right: Lemma 2.3(c) 0.55, (3.6) 0.41, (3.7) 0.73, Lemma 4.2 0.04
+circle             tau=0.3 N= 48 log(1/delta)= 3.85 H= 14.04: largest error of the identities 1e-14; left/right: Lemma 2.3(c) 0.52, (3.6) 0.45, (3.7) 0.80, Lemma 4.2 0.04
+segment            tau=1.0 N=  2 log(1/delta)= 1.02 H=  6.21: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.51, (3.6) 0.91, (3.7) 0.30, Lemma 4.2 0.01
+segment            tau=1.0 N=  3 log(1/delta)= 1.43 H=  7.19: largest error of the identities 4e-15; left/right: Lemma 2.3(c) 0.52, (3.6) 0.93, (3.7) 0.24, Lemma 4.2 0.02
+segment            tau=1.0 N= 12 log(1/delta)= 4.09 H= 12.39: largest error of the identities 5e-15; left/right: Lemma 2.3(c) 0.55, (3.6) 0.94, (3.7) 0.52, Lemma 4.2 0.02
+segment            tau=1.0 N= 48 log(1/delta)= 5.99 H= 16.42: largest error of the identities 1e-14; left/right: Lemma 2.3(c) 0.52, (3.6) 0.98, (3.7) 0.61, Lemma 4.2 0.05
+segment            tau=0.3 N=  2 log(1/delta)= 1.18 H=  6.81: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.70, (3.7) 0.00, Lemma 4.2 0.00
+segment            tau=0.3 N=  3 log(1/delta)= 1.46 H=  8.33: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.55, (3.6) 0.48, (3.7) 0.28, Lemma 4.2 0.03
+segment            tau=0.3 N= 12 log(1/delta)= 3.96 H= 13.83: largest error of the identities 5e-15; left/right: Lemma 2.3(c) 0.52, (3.6) 0.41, (3.7) 0.58, Lemma 4.2 0.04
+segment            tau=0.3 N= 48 log(1/delta)= 6.91 H= 20.59: largest error of the identities 2e-14; left/right: Lemma 2.3(c) 0.39, (3.6) 0.27, (3.7) 0.84, Lemma 4.2 0.05
+Cantor dust 1/3    tau=1.0 N=  2 log(1/delta)= 0.40 H=  5.24: largest error of the identities 9e-16; left/right: Lemma 2.3(c) 0.52, (3.6) 0.94, (3.7) 0.30, Lemma 4.2 0.01
+Cantor dust 1/3    tau=1.0 N=  3 log(1/delta)= 0.42 H=  5.40: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.53, (3.6) 0.99, (3.7) 0.34, Lemma 4.2 0.01
+Cantor dust 1/3    tau=1.0 N= 12 log(1/delta)= 2.56 H=  9.69: largest error of the identities 7e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.41, (3.7) 0.72, Lemma 4.2 0.04
+Cantor dust 1/3    tau=1.0 N= 48 log(1/delta)= 4.05 H= 13.11: largest error of the identities 5e-14; left/right: Lemma 2.3(c) 0.40, (3.6) 0.24, (3.7) 0.86, Lemma 4.2 0.06
+Cantor dust 1/3    tau=0.3 N=  2 log(1/delta)= 1.83 H=  7.89: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.70, (3.7) 0.00, Lemma 4.2 0.00
+Cantor dust 1/3    tau=0.3 N=  3 log(1/delta)= 0.90 H=  6.25: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.52, (3.6) 0.66, (3.7) 0.41, Lemma 4.2 0.02
+Cantor dust 1/3    tau=0.3 N= 12 log(1/delta)= 2.88 H= 11.55: largest error of the identities 5e-15; left/right: Lemma 2.3(c) 0.53, (3.6) 0.47, (3.7) 0.60, Lemma 4.2 0.04
+Cantor dust 1/3    tau=0.3 N= 48 log(1/delta)= 5.15 H= 17.63: largest error of the identities 1e-14; left/right: Lemma 2.3(c) 0.54, (3.6) 0.62, (3.7) 0.30, Lemma 4.2 0.05
+Cantor dust 1/20   tau=1.0 N=  2 log(1/delta)= 0.35 H=  5.27: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.52, (3.6) 0.99, (3.7) 0.29, Lemma 4.2 0.01
+Cantor dust 1/20   tau=1.0 N=  3 log(1/delta)= 0.35 H=  5.30: largest error of the identities 9e-16; left/right: Lemma 2.3(c) 0.51, (3.6) 1.00, (3.7) 0.52, Lemma 4.2 0.02
+Cantor dust 1/20   tau=1.0 N= 12 log(1/delta)= 3.34 H= 11.29: largest error of the identities 4e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 1.00, (3.7) 0.15, Lemma 4.2 0.04
+Cantor dust 1/20   tau=1.0 N= 48 log(1/delta)= 6.34 H= 17.47: largest error of the identities 2e-14; left/right: Lemma 2.3(c) 0.46, (3.6) 0.33, (3.7) 0.82, Lemma 4.2 0.06
+Cantor dust 1/20   tau=0.3 N=  2 log(1/delta)= 0.40 H=  5.40: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.52, (3.6) 0.69, (3.7) 0.23, Lemma 4.2 0.01
+Cantor dust 1/20   tau=0.3 N=  3 log(1/delta)= 0.40 H=  5.45: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.54, (3.6) 0.63, (3.7) 0.43, Lemma 4.2 0.02
+Cantor dust 1/20   tau=0.3 N= 12 log(1/delta)= 3.45 H= 12.18: largest error of the identities 1e-14; left/right: Lemma 2.3(c) 0.53, (3.6) 0.39, (3.7) 0.69, Lemma 4.2 0.04
+Cantor dust 1/20   tau=0.3 N= 48 log(1/delta)= 6.44 H= 18.85: largest error of the identities 2e-14; left/right: Lemma 2.3(c) 0.53, (3.6) 0.30, (3.7) 0.78, Lemma 4.2 0.05
+random points      tau=1.0 N=  2 log(1/delta)= 0.46 H=  5.35: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.52, (3.6) 0.94, (3.7) 0.00, Lemma 4.2 0.01
+random points      tau=1.0 N=  3 log(1/delta)= 0.78 H=  5.88: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.53, (3.6) 0.91, (3.7) 0.10, Lemma 4.2 0.02
+random points      tau=1.0 N= 12 log(1/delta)= 2.46 H=  9.46: largest error of the identities 4e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.99, (3.7) 0.24, Lemma 4.2 0.04
+random points      tau=1.0 N= 48 log(1/delta)= 4.58 H= 13.75: largest error of the identities 4e-14; left/right: Lemma 2.3(c) 0.41, (3.6) 0.26, (3.7) 0.90, Lemma 4.2 0.05
+random points      tau=0.3 N=  2 log(1/delta)= 0.89 H=  6.39: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.66, (3.7) 0.00, Lemma 4.2 0.00
+random points      tau=0.3 N=  3 log(1/delta)= 1.41 H=  7.91: largest error of the identities 3e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.76, (3.7) 0.00, Lemma 4.2 0.00
+random points      tau=0.3 N= 12 log(1/delta)= 2.48 H= 10.94: largest error of the identities 5e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.39, (3.7) 0.75, Lemma 4.2 0.04
+random points      tau=0.3 N= 48 log(1/delta)= 4.58 H= 17.49: largest error of the identities 2e-14; left/right: Lemma 2.3(c) 0.54, (3.6) 0.38, (3.7) 0.86, Lemma 4.2 0.05
+accumulating       tau=1.0 N=  2 log(1/delta)= 1.27 H=  6.60: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.52, (3.6) 0.86, (3.7) 0.27, Lemma 4.2 0.01
+accumulating       tau=1.0 N=  3 log(1/delta)= 1.27 H=  6.69: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.53, (3.6) 0.88, (3.7) 0.10, Lemma 4.2 0.02
+accumulating       tau=1.0 N= 12 log(1/delta)= 4.04 H= 12.21: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.93, (3.7) 0.51, Lemma 4.2 0.04
+accumulating       tau=1.0 N= 48 log(1/delta)= 9.58 H= 23.59: largest error of the identities 4e-14; left/right: Lemma 2.3(c) 0.51, (3.6) 0.41, (3.7) 0.66, Lemma 4.2 0.04
+accumulating       tau=0.3 N=  2 log(1/delta)= 1.64 H=  8.47: largest error of the identities 2e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.77, (3.7) 0.00, Lemma 4.2 0.00
+accumulating       tau=0.3 N=  3 log(1/delta)= 2.77 H= 10.57: largest error of the identities 4e-15; left/right: Lemma 2.3(c) 0.56, (3.6) 0.80, (3.7) 0.46, Lemma 4.2 0.02
+accumulating       tau=0.3 N= 12 log(1/delta)= 4.24 H= 13.98: largest error of the identities 5e-15; left/right: Lemma 2.3(c) 0.50, (3.6) 0.35, (3.7) 0.66, Lemma 4.2 0.04
+accumulating       tau=0.3 N= 48 log(1/delta)=10.57 H= 27.35: largest error of the identities 7e-14; left/right: Lemma 2.3(c) 0.42, (3.6) 0.26, (3.7) 0.88, Lemma 4.2 0.06

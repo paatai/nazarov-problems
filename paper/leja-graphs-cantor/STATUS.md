@@ -6,6 +6,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 11:36 PT: a better upper bound; the paper stays FINAL.** Note added that the bound for all uniformly perfect sets is now exp(C log^3 n loglog n) (N162, theorem on the upper bound on the sheet; paper `leja-all-compact-sets`, draft). No theorem or proof changed. Place: Section 1.5, question (a). `main.tex` md5 6baa9ffcdd7b1bfa0ff2754945ab148c (before: 22414ac83715450c14cbd07f5181d523).
+
 **30 December 2026, 10:09 PT: the general question is answered; the paper stays FINAL.** Note added that polynomial growth is false for some uniformly perfect sets in the plane (N162, Main Theorem of the sheet; paper leja-superpolynomial-uniformly-perfect). No theorem or proof changed. Place: Section 1.5, question (a): the answer is no in general, open for connected sets. The new sentences were not read by the paper auditors. `main.tex` md5 22414ac83715450c14cbd07f5181d523 (before: d9ed473a863932a673a72ac4ee3dc5c7), `main.pdf` 30 pages.
 
 *Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets*. Version 1.1, 30 December 2026, 05:19 PT. Problem N162 (it stayed partial with this paper; solved since 30 December 2026, see the note above).

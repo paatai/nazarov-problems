@@ -1,0 +1,5 @@
+separation 22.0 eps, |z-x_i|=2 eps: min pi  hex7: 0.0107   hex19: 0.0007646   hex37: 6.545e-5   random25: 0.0002599
+separation 16.0 eps, |z-x_i|=2 eps: min pi  hex7: 0.009553   hex19: 0.0005421   hex37: 3.542e-5   random25: 0.0001599
+separation 13.0 eps, |z-x_i|=2 eps: min pi  hex7: 0.006975   hex19: 0.0003654   hex37: 2.07e-5   random25: 0.0001003
+separation 11.5 eps, |z-x_i|=2 eps: min pi  hex7: 0.00403   hex19: 0.0001338   hex37: 1.017e-5   random25: 0.0001326
+separation 10.0 eps, |z-x_i|=2 eps: min pi  hex7: 0.0001308   hex19: -0.002441   hex37: -0.002448   random25: 5.626e-5

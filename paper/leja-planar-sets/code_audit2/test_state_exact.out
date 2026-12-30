@@ -1,0 +1,36 @@
+# Curated by Paata Ivanisvili
+# output of test_state_exact.py
+square angle/pi 0.5  c1= 0.0231  M= 12467.5  k0= 9974026.0
+   side, rho=1e-1: sup of rho*t*cost/(ab) = -51.6851 (claim <= -0.01), at |x-v|/rho = 1.0156
+   side, rho=1e-2: sup of rho*t*cost/(ab) = -31.2534 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-4: sup of rho*t*cost/(ab) = -25.1259 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-6: sup of rho*t*cost/(ab) = -24.8417 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-8: sup of rho*t*cost/(ab) = -24.8285 (claim <= -0.01), at |x-v|/rho = 1.0313
+triangle angle/pi 0.3333  c1= 0.0212  M= 13584.9  k0= 10867925.0
+   side, rho=1e-1: sup of rho*t*cost/(ab) = -58.7004 (claim <= -0.01), at |x-v|/rho = 1.0156
+   side, rho=1e-2: sup of rho*t*cost/(ab) = -35.6762 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-4: sup of rho*t*cost/(ab) = -25.5291 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-6: sup of rho*t*cost/(ab) = -24.8903 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-8: sup of rho*t*cost/(ab) = -24.85 (claim <= -0.01), at |x-v|/rho = 1.0313
+bent angle/pi 0.3333  c1= 0.0212  M= 13584.9  k0= 10867925.0
+   side, rho=1e-1: sup of rho*t*cost/(ab) = -59.5982 (claim <= -0.01), at |x-v|/rho = 1.0156
+   side, rho=1e-2: sup of rho*t*cost/(ab) = -36.0942 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-4: sup of rho*t*cost/(ab) = -25.5554 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-6: sup of rho*t*cost/(ab) = -24.892 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-8: sup of rho*t*cost/(ab) = -24.8501 (claim <= -0.01), at |x-v|/rho = 1.0313
+bent angle/pi 0.6667  c1= 0.0234  M= 12307.7  k0= 9846154.0
+   side, rho=1e-1: sup of rho*t*cost/(ab) = -51.3555 (claim <= -0.01), at |x-v|/rho = 1.0156
+   side, rho=1e-2: sup of rho*t*cost/(ab) = -30.5543 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-4: sup of rho*t*cost/(ab) = -25.6256 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-6: sup of rho*t*cost/(ab) = -25.4698 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-8: sup of rho*t*cost/(ab) = -25.4649 (claim <= -0.01), at |x-v|/rho = 1.0313
+bent angle/pi 0.05556  c1= 0.0184  M= 15652.2  k0= 12521740.0
+   side, rho=1e-1: sup of rho*t*cost/(ab) = -71.639 (claim <= -0.01), at |x-v|/rho = 1.0156
+   side, rho=1e-2: sup of rho*t*cost/(ab) = -45.3796 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-4: sup of rho*t*cost/(ab) = -26.78 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-6: sup of rho*t*cost/(ab) = -25.0476 (claim <= -0.01), at |x-v|/rho = 1.0313
+   side, rho=1e-8: sup of rho*t*cost/(ab) = -24.8854 (claim <= -0.01), at |x-v|/rho = 1.0313
+
+real	4m29.347s
+user	4m29.279s
+sys	0m0.020s

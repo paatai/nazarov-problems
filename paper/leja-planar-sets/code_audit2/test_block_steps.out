@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+# output of test_block_steps.py
+square                   kappa1 19.5 T 33.2 largest class 16  s1 0.620433 (434)  s2 0.552619 (434)  s3 0.500000 (399)  s4 0.022821 (35)  s5 0.310217 (4557)  s6 (one element) 1.000000 (18)  s6 (two or more) 0.431482 (54)  s7 0.265157 (72)
+triangle                 kappa1 19.5 T 33.2 largest class 21  s1 0.622866 (434)  s2 0.562482 (434)  s3 0.500000 (399)  s4 0.021818 (35)  s5 0.311433 (4557)  s6 (one element) 1.000000 (14)  s6 (two or more) 0.562668 (56)  s7 0.298340 (70)
+bent 60                  kappa1 19.5 T 33.0 largest class 15  s1 0.640470 (434)  s2 0.566631 (434)  s3 0.500000 (399)  s4 0.023032 (35)  s5 0.318388 (4557)  s6 (one element) 1.000000 (19)  s6 (two or more) 0.647532 (55)  s7 0.216524 (74)
+square, one side Cantor  kappa1 19.5 T 33.1 largest class 17  s1 0.618240 (434)  s2 0.552110 (434)  s3 0.500000 (399)  s4 0.021082 (35)  s5 0.307674 (4557)  s6 (one element) 1.000000 (19)  s6 (two or more) 0.450422 (55)  s7 0.275283 (74)

@@ -153,3 +153,58 @@ The version of B5, Theorem 1, for C^4 arcs (circle with a gap) was checked less 
 ## Recorded (second part)
 
 30 December 2026, 10:59 PT. Published in commit 7153bc7e8 (10:38 PT). Entered: `problems.yaml` (N162; its target stays `leja-general-2`), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in the `STATUS.md` of `leja-graphs-cantor`, `leja-complex` and `leja-doubling`. The second part changes no label and no count.
+
+---
+
+# Third part (30 December 2026, PT): the text B7 of constructor B, an upper bound for all compact sets
+
+This part changes no label and no count: N162 is solved, the answer is no (`../leja-general-2/AUDIT_U.md`). The question how large the growth can be for uniformly perfect sets is our own; the source does not ask it. All readers named here are automated readers, not human referees. ell = log(1/tau); delta_N = smallest distance between two of the points x_0,...,x_N; L_N = log(22/delta_N).
+
+## 13. Which statement has which check
+
+| Statement (`constructor_B7.md`) | Hostile audit (10:20 to 10:36 PT) | Blind reconstruction (10:20 to 10:35 PT) | Sheet |
+|---|---|---|---|
+| Theorem 1: for every infinite compact K, diam K <= 1, and every tau-Leja sequence log(‖w_N‖/|w_N'(x_j)|) <= C(ell) L_N log^2 N log(2 + L_N log N), 0 <= j < N | VALID, 7 cosmetic remarks | PROVED, **level 1**, with the smaller factor log(2 + log N) in place of log(2 + L_N log N) | "The best known upper bound", first part, in the form of the blind reader |
+| Theorem 2: uniformly perfect K: |w_n'(x_k)| >= exp(-C log^3 n loglog n)‖w_n‖, Lambda_n <= exp(C log^3 n loglog n) | VALID | PROVED, level 1 | the same, second part |
+| Proposition 1: three exact identities for the Markov chain of the nodes | VALID, with another derivation of (c); numerical tests | not in the statements for the reader | idea of the proof |
+| Remark 1 in Section 5: regular K with n G(d) <= 1, bound C l^3 log l, l = log(en/d) | correct | contained in the setting of the reader's Part B only for Hoelder continuous Green functions | result (c), one sentence |
+| Remarks 2, 3, 4 in Section 5 (individual radii, sharpness of the method, external fields) | not checked; remark 2 contains an expectation | - | not used |
+
+The blind reader disclosed that he had written the blind reconstruction of an earlier statement of this problem (exp(C log^4 n), `../leja-general-2/blind_reconstruction_A.md`). So the descent in the index and the second moment argument are his own older work; the version without any assumption on K and the count that saves a logarithm were found from the statements alone.
+
+**Two different proofs.** Constructor: point charges with a finite diagonal, exact identities, elimination with logarithms of random sums. Blind reader: Brownian motion and small discs, first and second moments, a count of the pairs (dyadic block, dyadic class of the hitting probability) that a path meets.
+
+## 14. Files of the third part
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B7.md` | 43a177755d6ccec3049dfb1761fca4d4 | audited text, unchanged |
+| `constructor_B7_v2.md` | 8b4f1f2f0cc59b5fc61bc08b0b6a9fee | version 2 with the seven remarks |
+| `blind_statements_B7.md` | 367f2ab8e8ecb27931da57b1837197f2 | what the blind reader received (Theorems 1 and 2 only) |
+| `audit_hostile_B7.md` | 2e481d19329a165a06640858b68c011c | hostile audit |
+| `blind_reconstruction_B7.md` | 77ad3e560641f3c5346b5274d932b38c | blind reconstruction |
+| `code_B/record_identities.py` | - | program of the constructor (evidence only) |
+| `code_audit_B7/` | - | programs and output of the hostile auditor (evidence only). `tree_limit.py` belongs to the remark on ultrametric kernels at the end of Section 3.4 of the audit; it is not needed for the claims |
+
+## 15. Remarks of the hostile audit and where they are carried out
+
+| Remark | Carried out |
+|---|---|
+| 1 (scaling), 2 (what "p can hardly increase" means), 3 (dependence on ell), 4 (rare indices), 5 (pairs (l,t) with t < N), 6 (reference for uniformly perfect sets), 7 (K may be finite) | version 2, list in its Section 7. In the paper: 1 Section 4, first line; 2 Section 1.4, (1.6), and Lemma 4.4; 3 Theorem 1; 4 Lemma 4.3; 5 not needed (the extremal pair is chosen at the beginning, Section 4.1); 6 after Corollary 3; 7 after Theorem 1 |
+
+## 16. The paper
+
+`paper/leja-all-compact-sets` (15 pages, version 0.9, draft; two paper audits to come). Its proof joins the two proofs: the exact identities of the constructor and the count of the cells of the blind reader. The integrator changed three things: (1) the radius is delta^2/100 in place of delta/22; then all self-energies lie between lambda and 4 lambda, lambda = log(10/delta), and this gives the factor log(2 + log N) without further work; (2) the visiting probabilities are computed by reciprocity, so that the Green function of the finite set and the lemma on adding a node are not needed;
+(3) the extremal pair is chosen first, so that no induction or closing argument is needed. **This version of the proof has one reader so far** (the integrator, with a numerical test of all identities and of the inequalities (3.6), (3.7) and Lemma 4.2). The table in `STATUS.md` of the paper says for each statement what was checked before.
+
+New in the paper, one reader so far: a lower bound for |w_n(z)| at all points z of the plane; the bound for Lambda_n without any regularity of K; the distribution of the points in windows of indices with the new error (it replaces C l^4 in result (c) of the sheet); the exact formula for the sum of p_t^2 lambda_t, which gives a short proof of Theorem 3 of B5; one fixed continuous weight: exp(C sqrt(n) log n).
+From the second part the paper contains Theorems 2 and 3 of B5 and their form for the quotient I_tau. Theorem 1 of B5 and the text B6 are not in it.
+
+## 17. What the third part says
+
+- For uniformly perfect plane sets Lambda_n <= exp(C log^3 n loglog n); before: exp(C log^4 n). For some of them Lambda_n exceeds every power of n for infinitely many n. The right order is not known.
+- For all infinite compact sets, also of capacity zero, the exponent n-1 in the trivial bound (diam K/delta_n)^{n-1} can be replaced by C(tau) log^2 n log(2 + log n).
+- The sequence must have no weight: with weights that depend on n the exponent can be as large as c sqrt(n)/log n (second part, B5), and it is never larger than C(1+ell) sqrt(n).
+- Open: whether the factor log(1/delta_n) is needed; connected sets.
+
+**Integrator (third reader):** read the text and both reports completely and derived every step again when writing the paper; no error found.

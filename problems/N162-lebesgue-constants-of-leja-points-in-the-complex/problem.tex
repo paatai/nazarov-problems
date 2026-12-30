@@ -8,6 +8,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{theoremmain}{Main Theorem}
 \newtheorem*{theoremfin}{Finite version}
+\newtheorem*{theoremup}{Upper bound}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\E}{\mathbb{E}}
@@ -32,8 +33,8 @@ On the line the source proves that $\Lambda_n$ grows subexponentially for every 
 \Lambda_n\ge n^A\qquad\text{for infinitely many }n .
 \]
 So no bound of the form of the source holds for this $K$, whatever the exponent.
-What is true for every uniformly perfect $K\subset\C$ is $\Lambda_n\le\exp(C\log^4n)$, and the growth is polynomial for large classes of sets, for example if $K$ is uniformly perfect and its outer boundary lies in a finite union of line segments, as for all polygons, or in a finite union of disjoint curves and arcs of class $C^{1,\alpha}$, and for all quasiconformal images of the middle-third Cantor set.
-\emph{Open:} polynomial growth for connected sets, for instance for quasicircles, Lipschitz graphs and curves with cusps; the largest possible growth for uniformly perfect sets; a geometric condition on $K$ that is equivalent to polynomial growth.
+What is true for every uniformly perfect $K\subset\C$ is $\Lambda_n\le\exp(C\log^3n\,\log\log n)$ for $n\ge3$, and the growth is polynomial for large classes of sets, for example if $K$ is uniformly perfect and its outer boundary lies in a finite union of line segments, as for all polygons, or in a finite union of disjoint curves and arcs of class $C^{1,\alpha}$, and for all quasiconformal images of the middle-third Cantor set.
+\emph{Open:} polynomial growth for connected sets, for instance for quasicircles, Lipschitz graphs and curves with cusps; a geometric condition on $K$ that is equivalent to polynomial growth; and the largest possible growth for uniformly perfect sets, between all powers of $n$ and the bound above (this is a question of our own, not a part of the question of the source).
 
 \section{Statement}\label{sec:statement}
 \subsection*{Verbatim statement}
@@ -65,7 +66,7 @@ Do these bounds hold for compact sets $K$ in the plane? That is, for Leja and $\
 \item \emph{Sets with corners.} For Leja sequences we found only the subexponential bounds above in the literature. For other interpolation points (adjusted Fej\'er points) on an arc that consists of two segments, Chui and Zhong \cite{CZ} report numerical values of the Lebesgue constant of order $\log^2n$, without proof.
 \item \emph{The nodal polynomials.} Let $w_n(z)=\prod_{j<n}(z-x_j)$. If the Green function of $K$ is H\"older continuous, as it is for every uniformly perfect $K$ \cite[pp.~562--563]{CT}, then for Leja sequences $\|w_n\|_K\le(\operatorname{cap}K)^n\exp(C\sqrt n\log n)$, and $|w_n|$ has two-sided bounds of the same precision where $g>1/n$ (Pritsker \cite[Theorem~2.2 and Corollary~2.3]{Pr}, by an equidistribution theorem for points of small discrete energy). On the circle the averages of $\log\|w_n\|$ over $n\le N$ are $O(\log N)$ (Steinerberger \cite{St}). On quasiconformal curves and arcs G\"otz \cite{Goe} estimates the discrepancy of Leja points.
 \item \emph{Real line, improved.} Pouchol \cite{Po} (2026) lowers the Key Lemma exponent from $9/8$ to $\gamma^\star\approx0.6304$ and localizes the separation argument, obtaining $\Lambda_n=O(n^{1+\gamma^\star})$ for finite unions of intervals (previously $O(n^{13/4})$). He also proves, for every nonpolar compact $K\subset\C$, $\limsup_{n\to\infty}\Lambda_n\sqrt{W_n(K)/n}\ge1/\sqrt2$, where $W_n(K)$ is the Chebyshev--Widom factor.
-\item \emph{What remains in the literature} (as of 29 December 2026). The subexponential growth for regular $K$ is settled by \cite{To}. In the literature we found no result on the following points: polynomial growth of $\Lambda_n$ for uniformly perfect $K\subset\C$ that are not contained in a line, other than the disk with $\tau=1$ and a starting point on the circle; any rate for general uniformly perfect or regular $K\subset\C$; a substitute for the Key Lemma for complex points. The next section settles the first point if the outer boundary is a finite union of disjoint piecewise smooth curves and arcs without cusps and re-entrant corners, or a uniformly perfect subset of such curves; if it is contained in a finite union of disjoint curves and arcs of class $C^{1,\alpha}$; if it is contained in a finite union of line segments; and if $K$ is a uniformly perfect and uniformly disconnected set. It gives the rate $\exp(C\log^4n)$ for all uniformly perfect $K$, and it shows that polynomial growth is false for some of them.
+\item \emph{What remains in the literature} (as of 29 December 2026). The subexponential growth for regular $K$ is settled by \cite{To}. In the literature we found no result on the following points: polynomial growth of $\Lambda_n$ for uniformly perfect $K\subset\C$ that are not contained in a line, other than the disk with $\tau=1$ and a starting point on the circle; any rate for general uniformly perfect or regular $K\subset\C$; a substitute for the Key Lemma for complex points. The next section settles the first point if the outer boundary is a finite union of disjoint piecewise smooth curves and arcs without cusps and re-entrant corners, or a uniformly perfect subset of such curves; if it is contained in a finite union of disjoint curves and arcs of class $C^{1,\alpha}$; if it is contained in a finite union of line segments; and if $K$ is a uniformly perfect and uniformly disconnected set. It gives a rate for all infinite compact sets, in terms of the smallest distance of the points, and the rate $\exp(C\log^3n\,\log\log n)$ for all uniformly perfect $K$, and it shows that polynomial growth is false for some of them.
 \item \emph{Most recent confirmation of openness.} Pouchol \cite{Po}: ``since our approach is grounded in the estimate \dots\ of [AN] which crucially requires $K\subset\R$, an extension to more general regular compact sets $K\subset\C$ requires significantly new ideas.''
 \end{itemize}
 
@@ -75,7 +76,7 @@ verified (passed hostile audit and blind reconstruction) --- solved; the answer 
 \medskip\noindent
 Let $K\subset\C$ be an infinite compact set, $w_0=1$ and $w_t(z)=\prod_{l<t}(z-x_l)$ for the points $x_0,x_1,\dots$ of a sequence. The question has two parts.
 
-(1) \emph{Subexponential growth} holds for all regular compact sets and all $\tau\in(0,1]$. This is the theorem of Totik \cite{To}. A bound with a rate, with a constant that depends only on $\tau$, is in (\ref{it:general}) below.
+(1) \emph{Subexponential growth} holds for all regular compact sets and all $\tau\in(0,1]$. This is the theorem of Totik \cite{To}. Bounds with a rate, with constants that depend only on $\tau$, are in the subsection on the best known upper bound and in (\ref{it:general}) below.
 
 (2) \emph{Polynomial growth for all uniformly perfect sets in the plane is false.} We call $K$ uniformly perfect with the constant $\kappa\in(0,1)$ if for all $z\in K$ and $0<r\le\operatorname{diam}K$ there is $z'\in K$ with $\kappa r\le|z-z'|\le r$.
 
@@ -129,6 +130,26 @@ The Main Theorem follows from the finite version. In a finite union of arcs one 
 
 \smallskip\noindent
 \emph{Credit.} New as far as we can tell. We found no example of a Leja sequence with superpolynomial Lebesgue constants on a uniformly perfect set in the literature, and no statement that contradicts the theorem (searches of 30 December 2026).
+
+\subsection*{The best known upper bound}
+\begin{theoremup}
+Let $K\subset\C$ be an infinite compact set, let $(x_j)$ be a $\tau$-quasi Leja sequence of $K$ with $0<\tau\le1$, and let $\delta_n$ be the smallest distance between two of the points $x_0,\dots,x_n$. Then for all $n\ge3$ and $0\le k<n$
+\[
+\|w_n\|_K\le\operatorname{diam}K\,\Bigl(\frac{e\operatorname{diam}K}{\delta_n}\Bigr)^{s_n}|w_n'(x_k)|,\qquad\Lambda_n\le\Bigl(\frac{e\operatorname{diam}K}{\delta_n}\Bigr)^{s_n},\qquad s_n=C\log^2n\,\log\log n ,
+\]
+where $C$ depends only on $\tau$. If $K$ is uniformly perfect, then for all $n\ge3$ and $0\le k<n$
+\[
+\Lambda_n\le\exp(C'\log^3n\,\log\log n),\qquad|w_n'(x_k)|\ge\|w_n\|_K\exp(-C'\log^3n\,\log\log n) ,
+\]
+where $C'$ depends only on $K$ and $\tau$.
+\end{theoremup}
+\noindent In the first part nothing is assumed about $K$; for instance $K$ may have capacity zero. The trivial bound has the exponent $n-1$ in place of $s_n$. The second part follows from the first one, because $\delta_n\ge cn^{-C}$ for uniformly perfect $K$. Before, $\exp(C\log^4n)$ was the best bound, see (\ref{it:general}). Together with the Main Theorem: for some uniformly perfect sets $\Lambda_n$ is larger than every power of $n$ for infinitely many $n$, and for all of them it is at most $\exp(C'\log^3n\,\log\log n)$. What the largest possible growth is, is a question of our own. It is not part of the question of the source, which is answered by the Main Theorem.
+
+\smallskip\noindent
+\emph{Idea of the proof} (complete proof: \texttt{paper/\allowbreak leja-all-compact-sets}). Let $\operatorname{diam}K=1$, $h_t=\log\|w_t\|_K-\log|w_t|$ and $\lambda=\log\frac{10}{\delta_n}$. A Markov chain jumps from $x_s$ to one of the later points $x_i$. Its probabilities $\pi^s_i$ are chosen such that the charges $\pi^s_i$ at the points $x_i$ and a unit charge at $x_s$ have the same logarithmic potential at all later points, up to a constant; here the infinite potential of a charge at its own position is replaced by $2\lambda$. Such probabilities exist; that they are nonnegative follows from Harnack's inequality. With this chain $\log(\|w_n\|_K/|w_n'(x_k)|)$ can be computed exactly: up to terms with a good sign, each visited point costs between $\lambda$ and $4\lambda$, and the other points cost nothing. So the largest value $H$ of $\log(\|w_t\|_K/|w_t'(x_i)|)+2\lambda$, $i<t\le n$, is at most $C\lambda V$, where $V$ is the expected number of visited points for the chain that belongs to this value. A second exact formula gives the mean of $h_a$ at the position of the chain at a later time. It lies between $0$ and $H$. This implies $\E\sum p_t/p_l\le CH/\lambda\le C'V$, where $p_t$ is the probability that $x_t$ is visited, and the sum is over the pairs $l<t$ of visited points in a block $2^k\le n-t<2^{k+1}$. So only few visited points of one block have comparable values of $p_t$, and along a path $p_t$ seldom increases. A count of the pairs (block, dyadic value of $p_t$) that a path meets gives $V\le C\log^2n\,\log\log n$.
+
+\smallskip\noindent
+\emph{Credit.} New as far as we can tell (searches of 30 December 2026). The scheme of changing reference points is from \cite{AN}; random reference points on the line are from \cite[Section~3.1]{Po}.
 
 \subsection*{What is true: positive results}
 The following results do not depend on the Main Theorem. Complete proofs are in the papers named with each result; here we give the statements and the ideas.
@@ -197,7 +218,7 @@ If $K$ is uniformly perfect, or if only $g(z)\le A\operatorname{dist}(z,K)^b$ ne
 \[
 \Lambda_n\le\exp(C\log^4n),\qquad|w_n'(x_k)|\ge\|w_n\|_K\exp(-C\log^4n)\qquad(n\ge2,\ 0\le k<n),
 \]
-with $C$ depending only on $A$, $b$ and $\tau$ if $\operatorname{diam}K=1$. This holds for every uniformly perfect $K\subset\C$. It is weaker than polynomial growth, which is false for some uniformly perfect $K$ by the Main Theorem.
+with $C$ depending only on $A$, $b$ and $\tau$ if $\operatorname{diam}K=1$. This holds for every uniformly perfect $K\subset\C$. It is weaker than polynomial growth, which is false for some uniformly perfect $K$ by the Main Theorem. For $n\ge3$ these bounds for $\Lambda_n$ and $w_n'(x_k)$ are not the best ones any more, see the theorem on the upper bound above. In \texttt{paper/\allowbreak leja-all-compact-sets}, Corollary~2, all statements of (\ref{it:general}) are proved with $\log\frac e\delta\,(\log n)^2\log(2+\log n)$ in place of $l^4$; for \eqref{eq:window} this has had one reader so far.
 \item\label{it:convex} \textbf{Convex arcs of small turning, corners allowed.} \emph{Let $\Gamma\subset\C$ be, up to a rigid motion, the graph of a convex function on a compact interval,
 and let the directions of its chords lie in an angle of size at most $\pi/4$ (\textup{``}turning at most $\pi/4$\textup{''}). Let $q\ge1$, $0<\Delta\le D$ and $x_0,\dots,x_q\in\Gamma$ with $x_j\ne x_0$ and $|x_j-x_0|\le D$ for $1\le j\le q$,
 and $|x_j-x_0|\ge\Delta$ for $1\le j\le q-1$. Then}
@@ -236,7 +257,7 @@ subsets of circles, which is also contained in (\ref{it:corners}); for Leja sequ
 \item\label{it:key} \textbf{No Key Lemma for separated points of the plane.} \emph{For every $\tau\in(0,1]$, $A\ge0$ and $C>0$ there are points $y_0,\dots,y_q$ of the closed unit disc with mutual distances
 at least $\Delta$ and with $|y_j-y_0|\le D$ for all $j$ such that $I_\tau(y_0,\dots,y_q)>C(D/\Delta)^A$.} So a proof of polynomial growth for a class of sets $K$ that bounds $I_\tau$, as in \cite{AN}, has to use more than the separation of the nodes. The proofs of (\ref{it:corners}), (\ref{it:general}) and (\ref{it:disc}) do not bound $I_\tau$; their reference points are not only nodes. The proof of (\ref{it:hit}) uses only later nodes as reference points, but it needs the geometry of the set.
 
-\textbf{The size of $I_\tau$ in the plane, and a limit of the method} (not in a paper). (1)~\emph{Let $y_0,\dots,y_q$ have mutual distances at least $\Delta$, and let $|y_j-y_0|\le D$ for all $j$. Then}
+\textbf{The size of $I_\tau$ in the plane, and a limit of the method} (\texttt{paper/\allowbreak leja-\allowbreak all-\allowbreak compact-sets}, Theorem~4 and Corollary~6). (1)~\emph{Let $y_0,\dots,y_q$ have mutual distances at least $\Delta$, and let $|y_j-y_0|\le D$ for all $j$. Then}
 \[
 \log I_\tau(y_0,\dots,y_q)\le C\Bigl(1+\log\frac1\tau\Bigr)\frac D\Delta\log\frac{eD}\Delta
 \]
@@ -321,7 +342,7 @@ With $L>A$ and $p\to\infty$ this violates every bound $C(D/\Delta)^A$. For $\tau
 \subsection*{Open questions}
 \begin{enumerate}\setlength{\itemsep}{2pt}
 \item[1.] \emph{Connected sets.} Does $\Lambda_n$ grow at most polynomially for every continuum $K\subset\C$? The simplest open cases are quasicircles, Lipschitz graphs and piecewise smooth curves with cusps. For quasicircles (\ref{it:crowds}) gives a sufficient condition. The construction of the Main Theorem does not apply to connected sets. It needs gaps of $K$ between neighbouring leaves, so that a leaf with one point is higher than its surroundings in $K$.
-\item[2.] \emph{The largest possible growth} for uniformly perfect sets $K\subset\C$. It is larger than every power of $n$ for some $K$ and infinitely many $n$, and at most $\exp(C\log^4n)$ for every $K$. The proof of the Main Theorem gives no rate, and nothing for all large $n$.
+\item[2.] \emph{The largest possible growth} for uniformly perfect sets $K\subset\C$. This is a question of our own, which the source does not ask. By the Main Theorem the growth is larger than every power of $n$ for some $K$ and infinitely many $n$, and by the theorem on the upper bound $\Lambda_n\le\exp(C\log^3n\,\log\log n)$ for every $K$ and all $n\ge3$. The proof of the Main Theorem gives no rate, and nothing for all large $n$.
 \item[3.] \emph{A geometric condition} on uniformly perfect sets $K$ that is equivalent to polynomial growth of $\Lambda_n$.
 % ROOM-B56-OPEN (changes or additions to the open questions: insert before this line)
 \end{enumerate}
@@ -339,13 +360,15 @@ All checks of this project mentioned on this sheet were made by automated reader
 
 \noindent Audit records: \texttt{targets/leja-general-2/AUDIT\_U.md} (Main Theorem and its finite version);\\
 \texttt{targets/leja-general-2/AUDIT.md} (results (\ref{it:corners}) and (\ref{it:general}));\\
-\texttt{targets/leja-general-3/AUDIT.md} (results (\ref{it:hit}) and (\ref{it:crowds}), and the second part of (\ref{it:key}));\\
+\texttt{targets/leja-general-3/AUDIT.md} (results (\ref{it:hit}) and (\ref{it:crowds}), the second part of (\ref{it:key}), and the theorem on the upper bound);\\
 \texttt{targets/leja-complex-3/AUDIT.md} (results (\ref{it:convex}) and (\ref{it:norms}));\\
 \texttt{targets/leja-complex-2/AUDIT.md} (results (\ref{it:disc}) and (\ref{it:norms}));\\
 \texttt{targets/leja-complex/AUDIT.md} and \texttt{paper/leja-complex/} (results (\ref{it:circ}) and (\ref{it:key}));\\
 \texttt{targets/leja-smooth-curves/AUDIT.md} and \texttt{targets/leja-complex-5/AUDIT.md} (earlier results contained in (\ref{it:corners}) and (\ref{it:general})).\\
 Paper on the Main Theorem, with complete proofs: Curated by Paata Ivanisvili, \emph{A uniformly perfect plane set whose Leja points have Lebesgue constants of superpolynomial growth}
 (\texttt{paper/\allowbreak leja-superpolynomial-uniformly-perfect/\allowbreak main.pdf}, 28~pp.; paper final, passed two independent paper audits).\\
+Paper on the upper bound, with complete proofs: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: an upper bound for all compact sets}
+(\texttt{paper/\allowbreak leja-all-compact-sets/\allowbreak main.pdf}, 15~pp.; draft, paper audits to come). The hostile audit confirmed the proof of the constructor, with $\log(2+\log\frac{22}{\delta_n}\log n)$ in place of $\log\log n$; its remarks were cosmetic. The blind reader proved both parts from the statements alone (level~1), the first one in the form given above. The proof in the paper joins the exact identities of the first proof with the count of the second one. This version of the proof has had one reader so far.\\
 % ROOM-B56-RECORDS (audit records and papers for the new items: insert before this line)
 Paper on (\ref{it:corners}) and (\ref{it:general}), with complete proofs: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets}
 (\texttt{paper/\allowbreak leja-planar-sets/\allowbreak main.pdf}, 23~pp.; paper final, passed two independent paper audits). The hostile audit and the blind reconstruction confirmed all statements of (\ref{it:corners}) and (\ref{it:general}). The hostile audit read a proof of
@@ -355,7 +378,7 @@ Paper on (\ref{it:hit}), with complete proofs: Curated by Paata Ivanisvili, \emp
 (\texttt{paper/\allowbreak leja-graphs-cantor/\allowbreak main.pdf}, 30~pp.; paper final, passed two independent paper audits). For each of the cases (1), (2), (3) a hostile audit confirmed a proof of the constructor (for (1) and (3) with corrections, which are built in), and a blind reader proved the statement.
 In the cases (2) and (3) this was done from the statement alone (level~1). In the case (1) the blind reader proved the existence of the generator of the process at level~1, but was stuck with the main statement; after receiving the statements of the key lemmas, without proofs, the reader proved these lemmas, in a slightly different form, and the main statement (level~2).
 For polygons and polygonal arcs without branch points there is also a hostile audit and a blind reconstruction of level~1. The blind readers assumed that $x_0$, too, lies on the outer boundary; the extension to all $x_0\in K$ is from the hostile audits and is proved in the paper (Lemma~2.5). For the statements (i) and (ii) at the end of (\ref{it:hit}) see there.\\
-Not in a paper: the paragraph on points on all segments in (\ref{it:hit}), the paragraph on the size of $I_\tau$ in (\ref{it:key}), and (\ref{it:crowds}). Complete proofs: \texttt{constructor\_B5\_v2.md} and \texttt{constructor\_B6\_v2.md} in \texttt{targets/\allowbreak leja-general-3}; checks: \texttt{AUDIT.md} there, Sections 8 to 12. Every statement passed a hostile audit; the first one and the criterion in (\ref{it:crowds}) needed corrections, which are carried out. The blind readers proved all of them: the first one after they had received the statements of the key lemmas (level~2), the others from the statements alone (level~1). There are three exceptions. The bounds for $\log I_\tau$ were checked in an equivalent form; the translation into $I_\tau$ has one reader. The $\tau$-Leja sequence of the circle with crowds was found by the hostile auditor and was checked by one more reader. The remark in (\ref{it:crowds}) on the set of the Main Theorem has one reader; proof: \texttt{note\_main\_theorem\_set.md} there.\\
+Not in a paper: the paragraph on points on all segments in (\ref{it:hit}), and (\ref{it:crowds}). Complete proofs of these two parts, and an older proof of the paragraph on the size of $I_\tau$ in (\ref{it:key}): \texttt{constructor\_B5\_v2.md} and \texttt{constructor\_B6\_v2.md} in \texttt{targets/\allowbreak leja-general-3}; checks: \texttt{AUDIT.md} there, Sections 8 to 12. Every statement passed a hostile audit; the first one and the criterion in (\ref{it:crowds}) needed corrections, which are carried out. The blind readers proved all of them: the first one after they had received the statements of the key lemmas (level~2), the others from the statements alone (level~1). There are three exceptions. The bounds for $\log I_\tau$ were checked in an equivalent form; the translation into $I_\tau$ has one reader. The $\tau$-Leja sequence of the circle with crowds was found by the hostile auditor and was checked by one more reader. The remark in (\ref{it:crowds}) on the set of the Main Theorem has one reader; proof: \texttt{note\_main\_theorem\_set.md} there.\\
 Paper on (\ref{it:convex}), (\ref{it:disc}) and (\ref{it:norms}), with complete proofs: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: the disc, convex arcs and
 general compact sets} (\texttt{paper/\allowbreak leja-plane/\allowbreak main.pdf}, 15~pp.; paper final, passed two independent paper audits).\\
 Paper on sets with doubling equilibrium measure: Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure}

@@ -1,0 +1,25 @@
+# Curated by Paata Ivanisvili
+# output of test_vertex_exact.py
+square angle/pi 0.5 c1(v)=0.5 M_v=100.0 k_v=160000 claim: t*cost/eps <= -c4 = -0.003125
+    Gamma, t<r*: sup = -0.999 at t=2.1544e-14 (near references -1.0, far references 0.0010019)
+    Gamma, t>=r*: sup = -16.821 at t=0.31623 (near references -1.0, far references -15.821)
+    W, t<r*: sup = -1.0243 at t=9.7532e-10 (near references -1.0253, far references 0.0010268)
+    W, t>=r*: sup = -13.664 at t=0.25125 (near references -1.0945, far references -12.57)
+triangle angle/pi 0.3333 c1(v)=0.5 M_v=100.0 k_v=160000 claim: t*cost/eps <= -c4 = -0.003125
+    Gamma, t<r*: sup = -1.4988 at t=1.4678e-12 (near references -1.5, far references 0.0012267)
+    Gamma, t>=r*: sup = -17.335 at t=0.31623 (near references -1.5, far references -15.835)
+    W, t<r*: sup = -1.5179 at t=9.6274e-10 (near references -1.5191, far references 0.0012422)
+    W, t>=r*: sup = -14.331 at t=0.25372 (near references -1.6258, far references -12.705)
+bent angle/pi 0.3333 c1(v)=0.5 M_v=100.0 k_v=160000 claim: t*cost/eps <= -c4 = -0.003125
+    Gamma, t<r*: sup = -1.4988 at t=1.4678e-12 (near references -1.5, far references 0.0012267)
+    Gamma, t>=r*: sup = -17.336 at t=0.31623 (near references -1.5, far references -15.836)
+bent angle/pi 0.6667 c1(v)=0.5 M_v=100.0 k_v=160000 claim: t*cost/eps <= -c4 = -0.003125
+    Gamma, t<r*: sup = -0.49929 at t=2.1544e-14 (near references -0.5, far references 0.00071102)
+    Gamma, t>=r*: sup = -16.315 at t=0.31623 (near references -0.5, far references -15.815)
+bent angle/pi 0.05556 c1(v)=0.5 M_v=100.0 k_v=160000 claim: t*cost/eps <= -c4 = -0.003125
+    Gamma, t<r*: sup = -1.9834 at t=4.6416e-13 (near references -1.9848, far references 0.001411)
+    Gamma, t>=r*: sup = -17.864 at t=0.31623 (near references -1.9848, far references -15.88)
+
+real	1m4.334s
+user	1m4.312s
+sys	0m0.008s

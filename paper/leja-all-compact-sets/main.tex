@@ -1,0 +1,773 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Lebesgue constants of Leja points in the plane: an upper bound for all compact sets},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\capa}{\operatorname{cap}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+
+\begin{document}
+
+\title[An upper bound for all compact sets]{Lebesgue constants of Leja points in the plane:\\ an upper bound for all compact sets}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 41A05; Secondary 31A15, 41A10, 60J10}
+\keywords{Leja points, Lebesgue constants, Lagrange interpolation, greedy sequences, weighted Leja points, balayage, logarithmic potential, uniformly perfect sets}
+
+\begin{abstract}
+Let $x_0,x_1,\dots$ be a Leja sequence of an infinite compact set $K\subset\C$, let $w_n(z)=\prod_{j<n}(z-x_j)$, and let $\Lambda_n$ be the Lebesgue constant of Lagrange interpolation at $x_0,\dots,x_{n-1}$. If $\delta_n$ is the smallest distance between two of the points $x_0,\dots,x_n$, then trivially $\max_K\abs{w_n}\le\diam K\,(\diam K/\delta_n)^{n-1}\abs{w_n'(x_k)}$ for all $k<n$. We show that the exponent $n-1$ can be replaced by $C\log^2n\,\log\log n$ with an absolute constant $C$, and that $\Lambda_n$ has a bound of the same form. Nothing is assumed about $K$. For uniformly perfect sets $\delta_n$ is at least a power of $1/n$, and we get $\Lambda_n\le\exp(C\log^3n\,\log\log n)$. The best earlier bound was $\exp(C\log^4n)$, and a polynomial bound is known to be false for some uniformly perfect sets. The proof rests on two exact identities for a Markov chain of nodes, whose transition probabilities are the balayage of a point charge onto the later nodes. For weighted Leja sequences the same identities give the exponent $C\sqrt n$, and here no exponent smaller than $c\sqrt n/\log n$ is possible. This determines, up to a logarithm in the exponent, the size of the quotient in the Key Lemma of Andrievskii and Nazarov for separated points of the plane.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Leja points and Lebesgue constants}
+Let $K\subset\C$ be an infinite compact set and $\norm f=\max_K\abs f$. For points $x_0,x_1,\dots$ of $K$ let $w_0=1$ and $w_n(z)=\prod_{j<n}(z-x_j)$ for $n\ge1$. Let $0<\tau\le1$. The sequence $(x_n)_{n\ge0}$ is a \emph{$\tau$-Leja sequence} of $K$ if $x_0\in K$ is arbitrary and
+\begin{equation}\label{leja}
+\abs{w_n(x_n)}\ge\tau\,\norm{w_n}\qquad(n\ge1).
+\end{equation}
+For $\tau=1$ this is a \emph{Leja sequence}. Since $\norm{w_n}>0$, the points are pairwise distinct. The fundamental Lagrange polynomials of the nodes $x_0,\dots,x_{n-1}$ and the Lebesgue constant are
+\[
+L_{k,n}(z)=\frac{w_n(z)}{(z-x_k)\,w_n'(x_k)}\quad(0\le k<n),\qquad\Lambda_n=\max_{z\in K}\sum_{k<n}\abs{L_{k,n}(z)} ,
+\]
+and $\Lambda_n$ is the norm of the interpolation operator $f\mapsto\sum_{k<n}f(x_k)L_{k,n}$ on $C(K)$.
+
+How fast can $\Lambda_n$ grow? Totik \cite{To} proved that $\Lambda_n^{1/n}\to1$ if $K$ has positive capacity; for many sets this is due to Taylor and Totik \cite{TT}. These theorems give no rate. For uniformly perfect sets $K$ on the real line Andrievskii and Nazarov \cite{AN} proved that $\Lambda_n$ grows at most polynomially. (A compact set $K$ with more than one point is \emph{uniformly perfect} if there is $c>0$ such that for all $a\in K$ and $0<r\le\diam K$ there is a point $z\in K$ with $cr\le\abs{z-a}\le r$.) In the plane polynomial growth is known for large classes of uniformly perfect sets \cite{PS,PG}, but it is false in general: there is a uniformly perfect compact set $K\subset\C$ such that for every Leja sequence of $K$ and every $A>0$ one has $\Lambda_n\ge n^A$ for infinitely many $n$ \cite{PX}. The best upper bound for all uniformly perfect sets was $\Lambda_n\le\exp(C\log^4n)$ \cite[Corollary~5]{PS}. In this paper we improve it to $\exp(C\log^3n\,\log\log n)$. This is a special case of an estimate for all infinite compact sets.
+
+\subsection{The upper bound}
+For $n\ge1$ let
+\begin{equation}\label{deltan}
+\delta_n=\min_{0\le i<l\le n}\abs{x_i-x_l}>0 .
+\end{equation}
+Since $\abs{w_n'(x_k)}=\prod_{i<n,\,i\ne k}\abs{x_k-x_i}\ge\delta_n^{n-1}$, we have the trivial bound
+\[
+\norm{w_n}\le\diam K\,\Bigl(\frac{\diam K}{\delta_n}\Bigr)^{n-1}\,\abs{w_n'(x_k)}\qquad(0\le k<n).
+\]
+The following theorem replaces the exponent $n-1$ by $C(\log n)^2\log\log n$.
+
+\begin{theorem}\label{t:main}
+For every $\tau\in(0,1]$ there is a constant $C$ that depends only on $\tau$, with the following property. Let $K\subset\C$ be an infinite compact set, let $(x_j)$ be a $\tau$-Leja sequence of $K$, let $n\ge2$ and $s_n=C\,(\log n)^2\log(2+\log n)$. Then for all $0\le k<n$ and all $z\in\C$
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\displaystyle\norm{w_n}\le\diam K\,\Bigl(\frac{e\diam K}{\delta_n}\Bigr)^{s_n}\abs{w_n'(x_k)}$;
+\item $\displaystyle\abs{w_n(z)}\ge\Bigl(\frac{\delta_n}{e\diam K}\Bigr)^{s_n}\min\Bigl\{1,\min_{j<n}\frac{\abs{z-x_j}}{\diam K}\Bigr\}\,\norm{w_n}$;
+\item $\displaystyle\Lambda_n\le\Bigl(\frac{e\diam K}{\delta_n}\Bigr)^{s_n}$.
+\end{enumerate}
+One can take $C=C_0(1+\log\frac1\tau)^2\log(2+\log\frac1\tau)$ with an absolute constant $C_0$.
+\end{theorem}
+
+No regularity of $K$ is used. The set may have capacity zero, for instance it may be countable; it may even be finite, as long as it has more than $n$ points. All information on $K$ is in the number $\delta_n$. If $\delta_n$ is extremely small, then the elementary bound $\Lambda_n\le(2/\tau)^n$ is better, which holds for all infinite compact sets (Section~\ref{ss:w}). So the theorem is of interest if $\log\frac{\diam K}{\delta_n}$ is small compared with $n/(\log^2n\,\log\log n)$. For regular sets there is a well-known lower bound for $\delta_n$, and we obtain the following corollaries.
+
+Suppose that $K$ has positive capacity. Let $\Omega$ be the unbounded component of $\C\setminus K$, $g_K$ the Green function of $\Omega$ with pole at $\infty$, and $\mu_K$ the equilibrium measure of $K$. The set $K$ is \emph{regular} if $g_K$ extends by $0$ to a continuous function on $\C$; then $g_K$ denotes this extension. For $d>0$ let
+\begin{equation}\label{G}
+G(d)=\max\{g_K(z):\dist(z,K)\le2d\} .
+\end{equation}
+Let $D(a,r)=\{z:\abs{z-a}<r\}$, and for $0\le s<t$ and $U\subset\C$ let $N_{s,t}(U)$ be the number of the indices $i$ with $s\le i<t$ and $x_i\in U$.
+
+\begin{corollary}\label{c:reg}
+For every $\tau\in(0,1]$ there is a constant $C$ that depends only on $\tau$, with the following property. Let $K$ be a regular compact set with $\diam K=1$, let $(x_j)$ be a $\tau$-Leja sequence of $K$, let $n\ge2$ and $0<d\le1$ with $n\,G(d)\le1$, and put
+\[
+E=\log\frac ed\;(\log n)^2\,\log(2+\log n) .
+\]
+Then for all $0\le k<n$ and $z\in\C$
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\abs{w_n'(x_k)}\ge e^{-CE}\,\norm{w_n}$;
+\item $\abs{w_n(z)}\ge e^{-CE}\min\bigl(1,\dist(z,\{x_0,\dots,x_{n-1}\})\bigr)\,\norm{w_n}$;
+\item $\Lambda_n\le e^{CE}$;
+\item for all $0\le s<t\le n$, $a\in\C$ and $r\ge d$
+\begin{align*}
+N_{s,t}(D(a,r))&\le(t-s)\,\mu_K(D(a,3r))+CE,\\
+N_{s,t}(D(a,3r))&\ge(t-s)\,\mu_K(D(a,r))-CE .
+\end{align*}
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}\label{c:up}
+Let $\diam K=1$, and suppose that there are $A\ge1$ and $0<b\le1$ with
+\begin{equation}\label{hold}
+g_K(z)\le A\dist(z,K)^b\qquad\text{if }\dist(z,K)\le1 .
+\end{equation}
+This holds for all uniformly perfect sets $K$ of diameter $1$; then $A$ and $b$ depend only on the constant $c$ in the definition. Let $0<\tau\le1$. There is a constant $C$ that depends only on $A$, $b$ and $\tau$ such that for every $\tau$-Leja sequence of $K$, all $n\ge3$ and $0\le k<n$
+\[
+\Lambda_n\le\exp(C\log^3n\,\log\log n)\qquad\text{and}\qquad\abs{w_n'(x_k)}\ge\norm{w_n}\exp(-C\log^3n\,\log\log n) .
+\]
+For every $\kappa>0$ the inequalities in Corollary~\textup{\ref{c:reg}\,(iv)} hold for all $r\ge n^{-\kappa}$ with $C\log^3n\,\log\log n$ in place of $CE$, where $C$ depends only on $A$, $b$, $\tau$ and $\kappa$.
+\end{corollary}
+
+The assumption $\diam K=1$ is only a normalization. The implication from uniform perfectness to \eqref{hold} is well known, see \cite[pp.~562--563]{CT} and \cite[Section~2.2]{PS}.
+
+\emph{Comparison.} In \cite[Theorem~4]{PS} we proved the statements of Corollary~\ref{c:reg} with $\log^4\frac{en}d$ in place of $E$ (part (ii) for $z\in K$), and in \cite[Corollary~5]{PS} those of Corollary~\ref{c:up} with $\log^4n$ in place of $\log^3n\,\log\log n$. The proof below does not use these results. The gain is larger for sets whose Green function is less regular. Suppose for example that $G(d)\le A(\log\frac ed)^{-a}$ for $0<d\le1$ with some $A,a\ge1$. Then we can take $\log\frac ed=(An)^{1/a}$, and Corollary~\ref{c:reg} gives
+\[
+\Lambda_n\le\exp\bigl(C'n^{1/a}(\log n)^2\log(2+\log n)\bigr) ,
+\]
+which is subexponential for every $a>1$. The earlier bound gives the power $n^{4/a}$ in the exponent.
+
+\emph{Lower bounds.} By \cite{PX} the bound in Corollary~\ref{c:up} cannot be replaced by a power of $n$. We do not know whether the power $3$ is the right one, see Section~\ref{s:open}. For the general lower bound $\limsup_n\Lambda_n(W_n(K)/n)^{1/2}\ge2^{-1/2}$ with the Widom factors $W_n(K)$ see Pouchol \cite[Theorem~1.1]{Po}.
+
+\subsection{Weighted Leja sequences and the Key Lemma}\label{ss:w}
+Let $Q:K\to\R$ be continuous and $0<\tau\le1$. We call $(x_n)_{n\ge0}$ a \emph{$\tau$-Leja sequence of $K$ for the weight $e^{-Q}$} if $x_n\in K$ and
+\begin{equation}\label{wleja}
+\abs{w_n(x_n)}\,e^{-Q(x_n)}\ge\tau\,\max_K\abs{w_n}e^{-Q}\qquad(n\ge0).
+\end{equation}
+A finite sequence $x_0,\dots,x_n$ of distinct points with \eqref{wleja} for the indices up to $n$ is a \emph{finite} $\tau$-Leja sequence for this weight. For $\tau=1$ we omit $\tau$. The weighted Lebesgue constant
+\[
+\Lambda_n^Q=\max_{z\in K}\sum_{k<n}\abs{L_{k,n}(z)}\,e^{Q(x_k)-Q(z)}
+\]
+is the norm of the interpolation operator with respect to the norm $\max_K\abs fe^{-Q}$ on $C(K)$. For weighted sequences the exponent $n-1$ of the trivial bound can be replaced by $C\sqrt n$, but not by a power of $\log n$.
+
+\begin{theorem}\label{t:w}
+\textup{(a)} There is an absolute constant $C$ such that for every compact set $K$, every continuous $Q:K\to\R$, every finite $\tau$-Leja sequence $x_0,\dots,x_n$ for the weight $e^{-Q}$, $n\ge1$, and all $0\le k<n$
+\[
+\max_K\abs{w_n}e^{-Q}\le\diam K\,\Bigl(\frac{e\diam K}{\delta_n}\Bigr)^{C(1+\log\frac1\tau)\sqrt n}\,\abs{w_n'(x_k)}\,e^{-Q(x_k)} .
+\]
+\textup{(b)} There is an absolute constant $c>0$ such that for infinitely many $n$ there are a continuous function $Q$ on the closed unit disc and a finite Leja sequence $x_0,\dots,x_n$ of the disc for the weight $e^{-Q}$ with $\delta_n\ge cn^{-1/2}$ and
+\[
+\max_{\abs z\le1}\abs{w_n}e^{-Q}\ge e^{c\sqrt n}\,\abs{w_n'(x_0)}\,e^{-Q(x_0)} .
+\]
+\textup{(c)} There is a continuum $K_\circ\subset\C$ with the following properties. $K_\circ$ is the boundary of its complement, and this complement is connected. The length of $K_\circ\cap D(a,r)$ is at most $C r$ for all discs. For infinitely many $n$ there are a continuous function $Q$ on $K_\circ$ and a finite Leja sequence $x_0,\dots,x_n$ of $K_\circ$ for the weight $e^{-Q}$ with $\delta_n\ge n^{-5}$ and
+\[
+\max_{K_\circ}\abs{w_n}e^{-Q}\ge\exp(c\log^2n)\,\abs{w_n'(x_0)}\,e^{-Q(x_0)} .
+\]
+\end{theorem}
+
+In (b) and (c) the function $Q$ depends on $n$. For one fixed weight the points are separated, and (a) gives the following.
+
+\begin{corollary}\label{c:w}
+Let $\diam K=1$, let $K$ satisfy \eqref{hold}, let $Q:K\to\R$ be continuous and $0<\tau\le1$. Then for every $\tau$-Leja sequence of $K$ for the weight $e^{-Q}$ and all $n\ge2$ we have $\Lambda_n^Q\le\exp(C\sqrt n\,\log n)$, where $C$ depends only on $A$, $b$, $\tau$ and $\max_KQ-\min_KQ$.
+\end{corollary}
+
+In the corollary the point $x_0\in K$ may be arbitrary, because \eqref{wleja} holds for $n=0$ if $\tau$ is replaced by a smaller number that depends only on $\tau$ and $\max_KQ-\min_KQ$.
+
+Narayan and Jakeman \cite[Section~3]{NJ} wrote in 2014 that it was unknown whether the weighted Lebesgue constants of weighted Leja sequences grow subexponentially. For the weights $e^{-\abs x^\alpha}$, $\alpha>1$, on $\R$ this was proved by Jantsch, Webster and Zhang \cite{JWZ}. We did not find a rate for general weights on compact sets in the literature.
+
+\emph{The Key Lemma.} For distinct points $y_0,\dots,y_q$ of the plane, $q\ge1$, let
+\[
+I_\tau(y_0,\dots,y_q)=\min_{0=n_0<n_1<\dots<n_m=q}\ \tau^{-m}\,\frac{\prod_{i=0}^{m-1}\prod_{n_i\le j<n_{i+1}}\abs{y_{n_{i+1}}-y_j}}{\prod_{j=1}^q\abs{y_0-y_j}} .
+\]
+If $y_0,\dots,y_q$ are the points $x_k,\dots,x_{n-1},x$, where $(x_j)$ is a $\tau$-Leja sequence of $K$ and $x\in K$ is different from these nodes, then $\abs{L_{k,n}(x)}\le I_\tau$. For arbitrary points $I_\tau\le\tau^{-1}(2/\tau)^{q-1}$; this is shown in \cite[Section~5]{AN} for real points, and the proof holds in the plane. It follows that $\Lambda_n\le\sum_{k<n}\tau^{-1}(2/\tau)^{n-k-1}\le(2/\tau)^n$ for all infinite compact sets $K$. The Key Lemma of \cite{AN} says that for \emph{real} points $I_\tau$ is at most a power of $D/\Delta$, if $\abs{y_j-y_0}\le D$ for all $j$ and $\abs{y_j-y_0}\ge\Delta$ for $1\le j<q$. For points of the plane it is false, even if all mutual distances are at least $\Delta$ \cite{PC}; the examples there have $\log I_1\ge c\log^2(D/\Delta)$. Theorem~\ref{t:w} gives the size of $I_\tau$ for such points, up to a logarithm in the exponent.
+
+\begin{corollary}\label{c:key}
+\textup{(a)} Let $0<\Delta\le D$, and let $y_0,\dots,y_q\in\C$, $q\ge1$, have mutual distances at least $\Delta$ and $\abs{y_j-y_0}\le D$ for all $j$. Then
+\[
+\log I_\tau(y_0,\dots,y_q)\le C\Bigl(1+\log\frac1\tau\Bigr)\frac D\Delta\,\log\frac{eD}\Delta
+\]
+with an absolute constant $C$.
+
+\textup{(b)} For every integer $R\ge2$ there are such points with $D/\Delta=4R$ and $\log I_1(y_0,\dots,y_q)\ge(R-1)\log2$.
+
+\textup{(c)} There is $c>0$ such that for arbitrarily large $D/\Delta$ there are such points in the continuum $K_\circ$ of Theorem~\textup{\ref{t:w}\,(c)} with $\log I_1(y_0,\dots,y_q)\ge c\log^2(D/\Delta)$.
+\end{corollary}
+
+\subsection{Ideas of the proofs}\label{ss:idea}
+Let $\diam K=1$, $\ell=\log\frac1\tau$ and $h_t=\log\norm{w_t}-\log\abs{w_t}$. We call $h_t(x)$ the \emph{depth} of $x$ at the time $t$. It is nonnegative on $K$, and $h_t(x_t)\le\ell$. We need an upper bound for the depth at the nodes that have been used before. There $h_t$ is infinite, but only because of the term $\log\frac1{\abs{x-x_i}}$ of the node $x_i$ itself, and we replace the infinite value of this term by a finite number of the order $\lambda=\log\frac{10}{\delta_n}$. Let $H$ be the largest depth of this kind up to the time $n$. Its value at a node $x_j$ is computed as in \cite{AN}: the factors of $w_n$ are split off one after the other, from the last one to the first one, and at the index $t$ a reference point may be moved to $x_t$, because $\abs{w_t(x_t)}$ is almost maximal. We use random reference points. (On the line, random reference points and the expected cost of a node were introduced by Pouchol \cite[Section~3.1]{Po}. In the plane, reference points that are distributed like the harmonic measure of small discs about the later nodes were used in \cite{PD,PS}.) Our reference point at the index $t$ is the first node with an index at least $t$ that is visited by the following Markov chain. It starts at $x_j$. From $x_s$ it jumps to a node $x_i$ with $i>s$. The probabilities $\pi^s_i$ of these jumps are the balayage of the unit charge at $x_s$ onto the later nodes. This means that the charges $\pi^s_i$ at the points $x_i$ and the unit charge at $x_s$ have the same logarithmic potential at all later nodes, up to a constant that does not depend on the node; here, too, the infinite potential of a charge at its own position is replaced by the finite number. With this choice there are exact formulas (Proposition~\ref{p:id}). Each visited node costs its self-energy, which lies between $\lambda$ and $4\lambda$, and nothing else costs anything. So $H\le C\lambda V$, where $V$ is the expected number of visited nodes, if the chain starts at the deepest point.
+
+To bound $V$ we use a second exact formula. It gives the mean of $h_a$ at the position of the chain at a later time. This mean is at most $H$, because at the later nodes the depth is not larger than at the old ones (Lemma~\ref{l:old}). Let $p_t$ be the probability that the node $x_t$ is visited. The result is, roughly,
+\begin{equation}\label{rough}
+\E\sum\frac{p_t}{p_l}\le C\,\frac H\lambda\le C'V ,
+\end{equation}
+where the sum is over all pairs $l<t$ of visited nodes in a dyadic block $2^k\le n-t<2^{k+1}$, or in two blocks, with a suitable factor. We divide the nodes into cells according to the dyadic sizes of $n-t$ and of $p_t$. Two visited nodes in one cell contribute at least $\frac12$ to the sum in \eqref{rough}. Let $I$ be the expected number of cells that are visited. There are $O(\log n)$ blocks, and by the Cauchy--Schwarz inequality \eqref{rough} gives $V^2\le CI\,(V+V\log n)$, that is, $V\le CI\log n$. A path can visit many cells only if $p_t$ goes up many times along the path. By \eqref{rough} this is unlikely, and we get $I\le C\log n\,\log\log n$. So $V\le C\log^2n\,\log\log n$.
+
+For weighted sequences the first formula is still true, and it gives $H\le C\lambda V$. But the second step is not possible, because nothing is known about the depth at the time $0$. Instead we use an exact formula for the sum $\sum_tp_t^2\lambda_t$, where $\lambda_t$ is the self-energy of the node $x_t$ (Lemma~\ref{l:visit}). It shows that this sum is at most $4\lambda$, and this gives $V\le2\sqrt n$. The examples in Theorem~\ref{t:w} consist of points on concentric circles, which are visited from the inside to the outside.
+
+A second moment argument with dyadic blocks and dyadic classes of probabilities was already used in \cite[Section~8]{PS}, for Brownian motion and small discs. New are the exact formulas, which need no regularity of $K$, and the bound for the number of cells, which saves a logarithm. As far as we know, Theorems~\ref{t:main} and~\ref{t:w} and their corollaries are new, apart from the earlier bounds named above.
+
+\section{Balayage onto finitely many points}\label{s:bal}
+
+\subsection{A kernel with a finite diagonal}
+Let $0<\delta\le1$, $n\ge1$, and let $x_0,\dots,x_n$ be points of the plane with
+\begin{equation}\label{sep}
+\delta\le\abs{x_i-x_l}\le1\qquad(0\le i<l\le n).
+\end{equation}
+We put
+\[
+\varepsilon=\frac{\delta^2}{100},\qquad\lambda=\log\frac{10}\delta,\qquad\text{so that}\quad\log\frac1\varepsilon=2\lambda\quad\text{and}\quad\lambda>2,
+\]
+and
+\[
+k(i,l)=\log\frac1{\abs{x_i-x_l}}\quad(i\ne l),\qquad k(i,i)=\log\frac1\varepsilon=2\lambda .
+\]
+Then $k$ is symmetric, and
+\begin{equation}\label{k}
+0\le k(i,l)\le2\lambda\quad\text{for all }i,l,\qquad k(i,l)\le\log\frac1\delta\quad\text{for }i\ne l .
+\end{equation}
+
+\begin{lemma}\label{l:pos}
+Let $S$ be a non-empty subset of $\{0,\dots,n\}$, and let $a_i$ $(i\in S)$ and $b$ be real numbers with $\sum_{i\in S}a_i\le0$. Let
+\[
+u(z)=b+\sum_{i\in S}a_i\log\frac1{\abs{z-x_i}},\qquad u[l]=b+\sum_{i\in S}a_i\,k(i,l)\quad(l\in S).
+\]
+If $u[l]\ge0$ for all $l\in S$, then $u(z)\ge0$ for all $z$ outside the discs $D(x_i,2\varepsilon)$, $i\in S$.
+\end{lemma}
+
+So $u[l]$ is the value of $u$ at $x_l$ if the infinite term $\log(1/\abs{z-x_l})$ is replaced by $\log(1/\varepsilon)$.
+
+\begin{proof}
+If all $a_i$ are $0$, then $u=u[l]\ge0$. Otherwise $u$ is not constant. Let $F$ be the complement of the discs, and suppose that $\inf_Fu=-m<0$. At infinity $u$ tends to $+\infty$ if $\sum a_i<0$, and if $\sum a_i=0$, then $u$ is harmonic at $\infty$. The closed discs are disjoint, so the interior of $F$, together with $\infty$, is connected. By the minimum principle the infimum is attained at a point $z_0$ with $\abs{z_0-x_i}=2\varepsilon$ for some $i\in S$. We write $a=a_i$ and $u(z)=a\log\frac1{\abs{z-x_i}}+v(z)$. The other points have at least the distance $\delta\ge\delta^2=100\varepsilon$ from $x_i$. So $v$ is harmonic in $D(x_i,100\varepsilon)$, and the circle $\abs{z-x_i}=50\varepsilon$ lies in $F$. The function
+\[
+W(z)=v(z)+m+a\log\frac1{50\varepsilon}
+\]
+is equal to $u+m\ge0$ on this circle, and hence $W\ge0$ in $D(x_i,50\varepsilon)$. Since $u(z_0)=-m$ and $v(x_i)=u[i]-a\log\frac1\varepsilon$, we have
+\[
+W(z_0)=-a\log25,\qquad W(x_i)=u[i]+m-a\log50 .
+\]
+The first equality gives $a\le0$. By Harnack's inequality $W(z_0)\ge\frac{50-2}{50+2}W(x_i)$. With $u[i]\ge0$ this means
+\[
+\abs a\log25\ge\tfrac{12}{13}\bigl(m+\abs a\log50\bigr) .
+\]
+But $\frac{12}{13}\log50>3.6>\log25$. So this is impossible for $m>0$.
+\end{proof}
+
+\begin{lemma}\label{l:bal}
+Let $S\subset\{0,\dots,n\}$ be non-empty, and let $z$ be a point outside the discs $D(x_i,2\varepsilon)$, $i\in S$. There are unique real numbers $\pi_i=\pi_i^S(z)$ $(i\in S)$ and $c=c^S(z)$ with
+\begin{equation}\label{bal}
+\sum_{i\in S}\pi_i\,k(i,l)=\log\frac1{\abs{z-x_l}}+c\quad(l\in S),\qquad\sum_{i\in S}\pi_i=1 .
+\end{equation}
+They satisfy $\pi_i\ge0$ and $c\ge0$. If $\abs{z-x_l}\le1$ for some $l\in S$, then $c\le2\lambda$.
+\end{lemma}
+
+\begin{proof}
+\eqref{bal} is a linear system for the $\abs S+1$ unknowns $\pi_i$, $-c$, and its matrix is
+\[
+A=\begin{pmatrix}k&\mathbf1\\\mathbf1^T&0\end{pmatrix},\qquad k=(k(i,l))_{i,l\in S} .
+\]
+Let $(a,b)$ be in the kernel of $A$, that is, $\sum_ia_ik(i,l)+b=0$ for $l\in S$ and $\sum_ia_i=0$. Then Lemma~\ref{l:pos} can be applied to $u(z)=b+\sum_ia_i\log\frac1{\abs{z-x_i}}$ and to $-u$. So $u=0$ outside the discs, and therefore $u$ vanishes identically. This gives $a=0$ and $b=0$. Hence $A$ is invertible, and \eqref{bal} has exactly one solution.
+
+This solution is $A^{-1}$ times the vector with the entries $\log\frac1{\abs{z-x_l}}$, $l\in S$, and $1$. So if $(a,b)$ is the row of $A^{-1}$ with the number $i\in S$, then $\pi_i(z)=b+\sum_la_l\log\frac1{\abs{z-x_l}}$. The equation $A^{-1}A=1$ says that $\sum_la_lk(l,m)+b$ is $1$ for $m=i$ and $0$ for the other $m\in S$, and that $\sum_la_l=0$. By Lemma~\ref{l:pos}, $\pi_i(z)\ge0$. In the same way, if $(a,b)$ is the last row of $A^{-1}$, then $-c(z)=b+\sum_la_l\log\frac1{\abs{z-x_l}}$, where $\sum_la_lk(l,m)+b=0$ for all $m\in S$ and $\sum_la_l=1$. Now Lemma~\ref{l:pos} for the function $c(z)$, whose coefficients $-a_l$ have the sum $-1$, gives $c(z)\ge0$.
+
+Finally let $\abs{z-x_l}\le1$. Then $c\le\sum_i\pi_ik(i,l)\le2\lambda$ by \eqref{bal} and \eqref{k}.
+\end{proof}
+
+We call the measure $\sum_i\pi_i^S(z)\,\delta_{x_i}$ the \emph{balayage} of the unit charge at $z$ onto the points $x_i$, $i\in S$. The numbers $\pi_i^S(z)$ play the role of a harmonic measure, and $c^S(z)$ that of the Green function with pole at $\infty$.
+
+\subsection{The chain}\label{ss:chain}
+For $0\le s<n$ let $S_s=\{s+1,\dots,n\}$. By \eqref{sep}, $x_s$ lies outside the discs $D(x_i,2\varepsilon)$, $i\in S_s$. Let
+\[
+\pi^s_i=\pi_i^{S_s}(x_s)\quad(i>s),\qquad c_s=c^{S_s}(x_s) ,
+\]
+\[
+\lambda_s=k(s,s)+c_s-\sum_{i>s}\pi^s_i\,k(i,s),\qquad G_s(l)=k(s,l)+c_s-\sum_{i>s}\pi^s_i\,k(i,l)\quad(l<s).
+\]
+By \eqref{bal} and these definitions the replacement of the unit charge at $x_s$ by its balayage changes the potential as follows:
+\begin{equation}\label{change}
+\sum_{i>s}\pi^s_i\,k(i,l)-k(s,l)=
+\begin{cases}
+c_s&(l>s),\\
+c_s-\lambda_s&(l=s),\\
+c_s-G_s(l)&(l<s).
+\end{cases}
+\end{equation}
+The numbers $\lambda_s$ are self-energies. All of them have the same order of magnitude:
+\begin{equation}\label{lam}
+0\le c_s\le2\lambda,\qquad\lambda\le\lambda_s\le4\lambda .
+\end{equation}
+The first part is in Lemma~\ref{l:bal}. Since $\pi^s_i\ge0$ and $k\ge0$, it implies $\lambda_s\le4\lambda$. Moreover $\sum_i\pi^s_ik(i,s)\le\log\frac1\delta$ by \eqref{k}, and so $\lambda_s\ge2\lambda-\log\frac1\delta=\log\frac{100}\delta\ge\lambda$.
+
+Consider the Markov chain on $\{0,\dots,n\}$ that goes from $s<n$ to $i>s$ with the probability $\pi^s_i$ and stops at $n$. For $0\le l\le t\le n$ let $P_{lt}$ be the probability that the chain started at $l$ visits $t$. We fix a starting point $j<n$, denote probability and expectation for the chain started at $j$ by $\P$ and $\E$, and put $p_t=P_{jt}$. So $p_j=p_n=1$. For $j\le t\le n$ let $\nu_t$ be the law of the first visited index that is at least $t$. Then $\nu_j$ is the unit mass $e_j$ at $j$, $\nu_n=e_n$, $\nu_t(\{t\})=p_t$, and
+\begin{equation}\label{nu}
+\nu_{t+1}=\nu_t+p_t\,(\pi^t-e_t)\qquad(j\le t<n),
+\end{equation}
+where $\pi^t$ is the measure with the masses $\pi^t_i$, $i>t$. We often use the potentials $U_t(l)=\sum_i\nu_t(i)\,k(i,l)$, $0\le l\le n$. By \eqref{nu} and \eqref{change}
+\begin{equation}\label{U}
+U_{t+1}(l)-U_t(l)=
+\begin{cases}
+p_t\,c_t&(l>t),\\
+p_t\,(c_t-\lambda_t)&(l=t),\\
+p_t\,(c_t-G_t(l))&(l<t).
+\end{cases}
+\end{equation}
+
+\begin{lemma}\label{l:visit}
+\textup{(a)} $\lambda_t\,P_{lt}=G_t(l)$ for $0\le l<t<n$.
+
+\textup{(b)} $\displaystyle\sum_{t=j}^{n-1}p_t\,c_t=\log\frac{\abs{x_j-x_n}}\varepsilon$ and $\displaystyle\sum_{t=j}^{n-1}p_t^2\,\lambda_t=2\log\frac{\abs{x_j-x_n}}\varepsilon$.
+
+\textup{(c)} $\displaystyle\sum_{t=j}^{n-1}p_t\le2\sqrt{n-j}$.
+\end{lemma}
+
+\begin{proof}
+(a) It is sufficient to consider $l=j$, since $j$ is arbitrary. Let $j<t<n$. For every index $m\ge t$ the first line of \eqref{U} gives
+\[
+U_t(m)=k(j,m)+\sum_{r=j}^{t-1}p_r\,c_r .
+\]
+The measure $\nu_t$ has mass $1$ and lives on $S_{t-1}=\{t,\dots,n\}$. So its masses solve \eqref{bal} with $S=S_{t-1}$ and $z=x_j$; that is, $\nu_t$ is the balayage of the unit charge at $x_j$ onto $x_t,\dots,x_n$. Let $\sigma=\pi^t-e_t$, a signed measure with total mass $0$. We compute $B=\sum_{i,m}\sigma(i)\nu_t(m)k(i,m)$ in two ways. If we sum over $i$ first, then \eqref{change} with $s=t$ gives
+\[
+B=\sum_m\nu_t(m)\,\bigl(c_t-\lambda_t\mathbf1_{m=t}\bigr)=c_t-\lambda_t\,p_t ,
+\]
+because $\nu_t$ lives on $m\ge t$. If we sum over $m$ first, then $\sum_m\nu_t(m)k(i,m)=U_t(i)=k(j,i)+\mathrm{const}$ for $i\ge t$. The constant does not contribute, and $B=\sum_i\sigma(i)k(i,j)=c_t-G_t(j)$ by the last line of \eqref{change}. So $\lambda_tp_t=G_t(j)$.
+
+(b) For $l=n$ only the first line of \eqref{U} occurs, so $\sum_tp_tc_t=U_n(n)-U_j(n)=\log\frac1\varepsilon-\log\frac1{\abs{x_j-x_n}}$. This is the first formula. For the second one let $\mathcal I(\nu)=\sum_{i,l}\nu(i)\nu(l)k(i,l)$. With $\sigma=\pi^t-e_t$ we have, by \eqref{nu},
+\[
+\mathcal I(\nu_{t+1})-\mathcal I(\nu_t)=2p_t\sum_{i,l}\sigma(i)\nu_t(l)k(i,l)+p_t^2\sum_{i,l}\sigma(i)\sigma(l)k(i,l) .
+\]
+The first sum is $c_t-\lambda_tp_t$; this was shown in (a) for $t>j$, and for $t=j$ it is \eqref{change}. By \eqref{change} the second sum is $\sum_l\sigma(l)(c_t-\lambda_t\mathbf1_{l=t})=\lambda_t$, because $\sigma$ has the total mass $0$ and $\sigma(t)=-1$. So the difference is $2p_tc_t-p_t^2\lambda_t$. Since $\mathcal I(\nu_j)=\mathcal I(\nu_n)=\log\frac1\varepsilon$, summation over $t$ gives $\sum_tp_t^2\lambda_t=2\sum_tp_tc_t$.
+
+(c) By (b), \eqref{sep} and \eqref{lam}, $\lambda\sum_tp_t^2\le2\log\frac1\varepsilon=4\lambda$. Hence $\sum_{t=j}^{n-1}p_t^2\le4$, and the claim follows from the Cauchy--Schwarz inequality.
+\end{proof}
+
+\section{Two identities for the depth}\label{s:id}
+
+\subsection{The identities}
+We keep the points $x_0,\dots,x_n$ with \eqref{sep}, the index $j<n$ and the chain started at $j$.
+
+\begin{proposition}\label{p:id}
+Let $M_0,\dots,M_n$ and $q_0,\dots,q_n$ be real numbers, and let
+\begin{equation}\label{h}
+h_t[i]=M_t+q_i+\sum_{l<t}k(l,i)\qquad(0\le t,i\le n).
+\end{equation}
+Then
+\begin{equation}\label{id1}
+h_n[j]=h_n[n]+\sum_{t=j}^{n-1}p_t\Bigl(\lambda_t-(n-t)\,c_t+h_t[t]-\sum_{i>t}\pi^t_i\,h_t[i]\Bigr) ,
+\end{equation}
+and for $j\le a<b\le n$
+\begin{equation}\label{id2}
+\sum_i\nu_b(i)\,h_a[i]=\sum_i\nu_a(i)\,h_a[i]+\sum_{t=a}^{b-1}p_t\Bigl(\sum_{i>t}\pi^t_i\,h_t[i]-h_t[t]\Bigr)+\sum_{a\le l<t<b}p_t\,(\lambda_t\,P_{lt}-c_t) .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\eqref{id1}: Let $y_t=\sum_i\nu_t(i)h_t[i]$ for $j\le t\le n$. By \eqref{h}, $h_{t+1}[i]=h_t[i]+M_{t+1}-M_t+k(t,i)$. With \eqref{nu} we get
+\[
+y_{t+1}=y_t+p_t\Bigl(\sum_{i>t}\pi^t_i\,h_t[i]-h_t[t]\Bigr)+M_{t+1}-M_t+U_{t+1}(t)\qquad(j\le t<n).
+\]
+By \eqref{U}, $U_{t+1}(t)=k(j,t)+\sum_{r=j}^tp_rc_r-p_t\lambda_t$. We sum over $t=j,\dots,n-1$. Since $y_n=h_n[n]$, $y_j=h_j[j]$ and
+\[
+h_j[j]+M_n-M_j+\sum_{t=j}^{n-1}k(j,t)=h_n[j],\qquad\sum_{t=j}^{n-1}\sum_{r=j}^tp_r\,c_r=\sum_{r=j}^{n-1}(n-r)\,p_r\,c_r ,
+\]
+the result is \eqref{id1}.
+
+\eqref{id2}: Let $a\le t<b$. By \eqref{nu}
+\[
+\sum_i\nu_{t+1}(i)h_a[i]-\sum_i\nu_t(i)h_a[i]=p_t\Bigl(\sum_{i>t}\pi^t_i\,h_a[i]-h_a[t]\Bigr) .
+\]
+We insert $h_a[i]=h_t[i]-(M_t-M_a)-\sum_{a\le l<t}k(l,i)$ on the right-hand side. The constant $M_t-M_a$ cancels, and by \eqref{change} and Lemma~\ref{l:visit}\,(a)
+\[
+-\sum_{a\le l<t}\Bigl(\sum_{i>t}\pi^t_i\,k(i,l)-k(t,l)\Bigr)=\sum_{a\le l<t}(G_t(l)-c_t)=\sum_{a\le l<t}(\lambda_t\,P_{lt}-c_t) .
+\]
+Summation over $t=a,\dots,b-1$ gives \eqref{id2}.
+\end{proof}
+
+\subsection{Leja sequences}\label{ss:levels}
+Let now $K$ be an infinite compact set with $\diam K=1$, let $(x_j)$ be a $\tau$-Leja sequence of $K$, $\ell=\log\frac1\tau$, $N\ge1$ and $0<\delta\le\delta_N$. Then \eqref{sep} holds for $x_0,\dots,x_N$. We define $\varepsilon$, $\lambda$ and $k(i,l)$, $0\le i,l\le N$, as in Section~\ref{s:bal}; they do not depend on the number of the points. For $0\le t,i\le N$ let
+\[
+h_t(z)=\log\norm{w_t}-\log\abs{w_t(z)},\qquad h_t[i]=\log\norm{w_t}+\sum_{l<t}k(l,i) .
+\]
+This is \eqref{h} with $M_t=\log\norm{w_t}$ and $q_i=0$. For $i\ge t$ we have $h_t[i]=h_t(x_i)$. So $h_0$ vanishes identically, and
+\begin{equation}\label{lev}
+h_t[i]\ge0\quad(i\ge t),\qquad h_t[t]\le\ell .
+\end{equation}
+For $i<t$ the number $h_t[i]$ is the depth at an old node, with the finite diagonal of $k$. Since $w_t'(x_i)=\prod_{l<t,\,l\ne i}(x_i-x_l)$,
+\begin{equation}\label{old}
+h_t[i]=\log\frac{\norm{w_t}}{\abs{w_t'(x_i)}}+2\lambda\qquad(i<t\le N).
+\end{equation}
+Our aim is a bound for
+\[
+H=\max\{h_t[i]:0\le i<t\le N\} .
+\]
+
+\begin{lemma}\label{l:old}
+Let $1\le t\le N$. Then $h_t(z)\le H$ for all $z\in\C$ outside the discs $D(x_l,2\varepsilon)$, $l<t$. In particular $0\le h_t[i]\le H$ for $0\le t\le i\le N$.
+\end{lemma}
+
+\begin{proof}
+Let $S=\{0,\dots,t-1\}$, $\pi=\pi^S(z)$ and $c=c^S(z)$. By \eqref{bal} and $c\ge0$
+\[
+\sum_{l<t}\pi_l\,h_t[l]=\log\norm{w_t}+\sum_{i<t}\sum_{l<t}\pi_l\,k(i,l)=\log\norm{w_t}+\sum_{i<t}\Bigl(\log\frac1{\abs{z-x_i}}+c\Bigr)=h_t(z)+t\,c\ge h_t(z) .
+\]
+The left-hand side is a mean value of numbers $h_t[l]\le H$. For $1\le t\le i$ we can take $z=x_i$ by \eqref{sep}, and \eqref{lev} gives $h_t[i]\ge0$. In particular $H\ge h_1[1]\ge0$. Since $h_0$ vanishes, the last claim holds for $t=0$, too.
+\end{proof}
+
+This lemma is the only place where it is used that the sequence has no weight: for a weighted sequence the depth at the time $0$ is not constant.
+
+Let $0\le j<n\le N$. We apply Proposition~\ref{p:id} to the points $x_0,\dots,x_n$ and to the chain that starts at $j$. From \eqref{id1}, \eqref{lev} and $\lambda_t\le4\lambda$ we get
+\begin{equation}\label{in1}
+h_n[j]\le\ell+\sum_{t=j}^{n-1}p_t\bigl(4\lambda+\ell-(n-t)\,c_t\bigr) .
+\end{equation}
+In \eqref{id2} the left-hand side is at most $H$ by Lemma~\ref{l:old}, because $\nu_b$ lives on indices $i\ge b>a$. The sums with $h_a[i]$ and $h_t[i]$ on the right-hand side are nonnegative. The number of the $l$ with $a\le l<t$ is $t-a$. Therefore
+\begin{equation}\label{in2}
+\sum_{a\le l<t<b}p_t\,\lambda_t\,P_{lt}\le H+\ell\sum_{t=a}^{b-1}p_t+\sum_{t=a}^{b-1}(t-a)\,p_t\,c_t\qquad(j\le a<b\le n).
+\end{equation}
+
+\section{Proof of Theorem~\ref{t:main}}\label{s:proof}
+
+All claims of Theorem~\ref{t:main} are invariant under similarities of the plane. So we may assume that $\diam K=1$. The main part of the proof is the following estimate.
+
+\begin{proposition}\label{p:H}
+There is an absolute constant $C$ with the following property. Let $K$, $(x_j)$, $\ell$, $N$, $\delta$, $\lambda$ and $H$ be as in Section~\textup{\ref{ss:levels}}, and let $N\ge2$. Then
+\[
+H\le C\,(1+\ell)^2\,\lambda\,(\log N)^2\,\log(2+\ell+\log N) .
+\]
+\end{proposition}
+
+\subsection{The extremal pair}
+We choose $0\le j<n\le N$ with $h_n[j]=H$ and consider the points $x_0,\dots,x_n$ and the chain started at $j$. Let
+\[
+V=\sum_{t=j}^{n-1}p_t,\qquad\Gamma=\sum_{t=j}^{n-1}(n-t)\,p_t\,c_t,\qquad\beta=1+\ell,\qquad Y=1+\frac{H+\ell V+\Gamma}\lambda .
+\]
+$V$ is the expected number of visited indices less than $n$, and $V\ge p_j=1$. By \eqref{in1}, $H+\Gamma\le(4\lambda+\ell)V+\ell\le(4\lambda+2\ell)V$. Since $\lambda>2$, this gives
+\begin{equation}\label{HV}
+H+\Gamma\le4\beta\lambda V\qquad\text{and}\qquad Y\le1+4\beta V+\ell V\le5\beta V .
+\end{equation}
+So it is sufficient to bound $V$.
+
+\subsection{Pairs of visited indices}
+Let $\kappa=1+\lfloor\log_2N\rfloor$, and for $0\le k<\kappa$ let
+\[
+B_k=\{t:\ j\le t<n,\ 2^k\le n-t<2^{k+1}\} .
+\]
+These blocks are disjoint, and their union is $\{j,\dots,n-1\}$. For $0\le k_2\le k_1<\kappa$ let $X(k_1,k_2)$ be the random variable
+\[
+X(k_1,k_2)=\sum\frac{p_t}{p_l},
+\]
+where the sum is over all pairs $l<t$ of visited indices in $B_{k_2}\cup B_{k_2+1}\cup\dots\cup B_{k_1}$.
+
+\begin{lemma}\label{l:pairs}
+$\E X(k_1,k_2)\le2^{k_1-k_2+1}\,Y$.
+\end{lemma}
+
+\begin{proof}
+The union of the blocks is empty or an interval $\{a,\dots,b-1\}$ with $j\le a<b\le n$. For $t$ in this interval $t-a<n-a<2^{k_1+1}\le2^{k_1-k_2+1}(n-t)$. By the Markov property the probability that both $l$ and $t$ are visited is $p_lP_{lt}$, for $l<t$. Hence, by \eqref{lam} and \eqref{in2},
+\[
+\E X(k_1,k_2)\le\sum_{a\le l<t<b}p_t\,P_{lt}\le\frac1\lambda\sum_{a\le l<t<b}p_t\,\lambda_t\,P_{lt}\le\frac1\lambda\bigl(H+\ell V+2^{k_1-k_2+1}\Gamma\bigr)\le2^{k_1-k_2+1}\,Y .\qedhere
+\]
+\end{proof}
+
+\subsection{Cells}
+Let $\cV$ be the random set of the visited indices $t<n$ with $p_t\ge\frac1N$. For such $t$ let $v(t)=\lfloor\log_2\frac1{p_t}\rfloor$; this is an integer with $0\le v(t)<\kappa$. The \emph{cells} are the $\kappa^2$ pairs $(k,v)$ of integers with $0\le k,v<\kappa$. We say that $t\in\cV$ lies in the cell $(k,v)$ if $t\in B_k$ and $v(t)=v$. Let $Z_{k,v}$ be the number of the elements of $\cV$ in this cell, let $\cN$ be the number of the cells with $Z_{k,v}\ge1$, and let $I=\E\cN$. Since $j$ is visited and $p_j=1$, we have $\cN\ge1$ and $I\ge1$.
+
+\begin{lemma}\label{l:VI}
+$V\le2I+3(\kappa IY)^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+The indices $t$ with $p_t<\frac1N$ contribute at most $1$ to $V$. So $V\le1+V'$, where $V'=\E\sum_{k,v}Z_{k,v}$ is the expected number of elements of $\cV$. If $l<t$ are in the same cell, then $\log_2\frac1{p_l}$ and $\log_2\frac1{p_t}$ differ by less than $1$, and so $p_t/p_l>\frac12$. Hence $\sum_{v}\frac12Z_{k,v}(Z_{k,v}-1)\cdot\frac12\le X(k,k)$, and Lemma~\ref{l:pairs} gives
+\[
+\E\sum_{k,v}Z_{k,v}^2\le V'+4\sum_{k<\kappa}\E X(k,k)\le V'+8\kappa Y .
+\]
+By the Cauchy--Schwarz inequality, first for the sum and then for the expectation,
+\[
+V'\le\E\Bigl(\cN\sum_{k,v}Z_{k,v}^2\Bigr)^{1/2}\le\bigl(I\,(V'+8\kappa Y)\bigr)^{1/2} .
+\]
+This implies $V'\le I+(8\kappa IY)^{1/2}$. Since $I\ge1$, the claim follows.
+\end{proof}
+
+\begin{lemma}\label{l:I}
+$I\le\kappa\,(8+2\log_2\kappa+\log_2Y)$.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda=\log_2(4\kappa^2Y)$. We call a pair $l<t$ of elements of $\cV$ \emph{bad} if $l\in B_{k+m}$, $t\in B_k$ for some $k\ge0$, $m\ge1$, and $p_t/p_l\ge2^{2m+\Lambda}$. For fixed $k$ and $m$ the number of the bad pairs is at most $2^{-2m-\Lambda}X(k+m,k)$. By Lemma~\ref{l:pairs} the expected number of all bad pairs is at most
+\[
+\sum_{k<\kappa}\sum_{m\ge1}2^{-2m-\Lambda}\,2^{m+1}\,Y=2\kappa Y\,2^{-\Lambda}=\frac1{2\kappa} .
+\]
+So the probability that there is a bad pair is at most $\frac1{2\kappa}$. In this case we use the trivial bound $\cN\le\kappa^2$.
+
+Now consider a path without bad pairs. Let $k_1>k_2>\dots>k_r$ be the numbers of the blocks that contain elements of $\cV$, and let $v_i^+$ and $v_i^-$ be the maximum and the minimum of $v(t)$ over all $t\in\cV\cap B_{k_i}$. Then
+\begin{equation}\label{cells}
+\cN\le\sum_{i=1}^r(v_i^+-v_i^-+1)=r+v_r^+-v_1^-+\sum_{i<r}(v_i^+-v_{i+1}^-) .
+\end{equation}
+Let $i<r$, and choose $l\in\cV\cap B_{k_i}$ with $v(l)=v_i^+$ and $t\in\cV\cap B_{k_{i+1}}$ with $v(t)=v_{i+1}^-$. Then $l<t$. The pair is not bad. With $m_i=k_i-k_{i+1}$ this means $\log_2\frac1{p_l}<\log_2\frac1{p_t}+2m_i+\Lambda$, and so $v_i^+-v_{i+1}^-<1+2m_i+\Lambda$. Since $r\le\kappa$, $v_r^+\le\kappa$, $v_1^-\ge0$ and $\sum_{i<r}m_i=k_1-k_r\le\kappa$, \eqref{cells} gives $\cN\le\kappa(5+\Lambda)$.
+
+Together, $I\le\kappa(5+\Lambda)+\frac1{2\kappa}\kappa^2\le\kappa(6+\Lambda)$, and $\Lambda=2+2\log_2\kappa+\log_2Y$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{p:H}}
+By Lemma~\ref{l:VI} and \eqref{HV}, $V\le2I+3(5\beta\kappa IV)^{1/2}$. An inequality $x\le\alpha+\gamma x^{1/2}$ with $x,\alpha,\gamma\ge0$ implies $x\le2\alpha+\gamma^2$. So
+\begin{equation}\label{VI2}
+V\le4I+45\beta\kappa I\le49\beta\kappa I\qquad\text{and}\qquad Y\le5\beta V\le245\,\beta^2\kappa I .
+\end{equation}
+Let $y=\log_2Y\ge0$ and $\rho=8+2\log_2\kappa+y$. By Lemma~\ref{l:I}, $I\le\kappa\rho$, and so $y\le8+2\log_2\beta+2\log_2\kappa+\log_2\rho$. Since $\rho\ge8$, we have $\log_2\rho\le\frac12\rho=4+\log_2\kappa+\frac12y$. It follows that $y\le24+4\log_2\beta+6\log_2\kappa$, and hence
+\[
+I\le\kappa\,(32+4\log_2\beta+8\log_2\kappa) .
+\]
+By \eqref{HV} and \eqref{VI2}, $H\le4\beta\lambda V\le196\,\beta^2\lambda\kappa I$. Since $\kappa\le1+\log_2N\le C\log N$ and $32+4\log_2\beta+8\log_2\kappa\le C\log(2+\ell+\log N)$, this proves Proposition~\ref{p:H}.\qed
+
+\subsection{End of the proof of Theorem~\ref{t:main}}
+Let $\diam K=1$, $n\ge2$, and apply Proposition~\ref{p:H} with $N=n$ and $\delta=\delta_n$. We have $\lambda=\log\frac{10}{\delta_n}\le3\log\frac e{\delta_n}$, and $\log(2+\ell+\log n)\le C\log(2+\ell)\log(2+\log n)$. So
+\begin{equation}\label{Hs}
+H\le s\,\log\frac e{\delta_n},\qquad s=C_0(1+\ell)^2\log(2+\ell)\,(\log n)^2\log(2+\log n) ,
+\end{equation}
+with an absolute constant $C_0$.
+
+(i) By \eqref{old}, $\log(\norm{w_n}/\abs{w_n'(x_k)})\le h_n[k]\le H$ for $k<n$.
+
+(ii) If $z$ lies outside the discs $D(x_l,2\varepsilon)$, $l<n$, then $\abs{w_n(z)}=\norm{w_n}e^{-h_n(z)}\ge e^{-H}\norm{w_n}$ by Lemma~\ref{l:old}. Let $z\in D(x_l,2\varepsilon)$ for some $l<n$. The other nodes have at least the distance $100\varepsilon$ from $x_l$, so $w_n(\zeta)/(\zeta-x_l)$ has no zeros in $D(x_l,100\varepsilon)$. The circle $\abs{\zeta-x_l}=2\varepsilon$ lies outside the discs. By the minimum principle for this function
+\begin{equation}\label{near}
+\abs{w_n(z)}\ge\abs{z-x_l}\,\min_{\abs{\zeta-x_l}=2\varepsilon}\frac{\abs{w_n(\zeta)}}{2\varepsilon}\ge\frac{\abs{z-x_l}}{2\varepsilon}\,e^{-H}\,\norm{w_n} .
+\end{equation}
+Since $2\varepsilon<1$, (ii) holds in both cases.
+
+(iii) Let $z\in K$ and $k<n$. If $\abs{z-x_k}\ge\delta_n/n$, then by (i)
+\[
+\abs{L_{k,n}(z)}=\frac{\abs{w_n(z)}}{\abs{z-x_k}\,\abs{w_n'(x_k)}}\le\frac n{\delta_n}\,e^H .
+\]
+If $\abs{z-x_k}<\delta_n/n$, then
+\[
+\abs{L_{k,n}(z)}=\prod_{i<n,\,i\ne k}\frac{\abs{z-x_i}}{\abs{x_k-x_i}}\le\Bigl(1+\frac1n\Bigr)^{n-1}\le e .
+\]
+Hence $\Lambda_n\le n\,\frac{en}{\delta_n}\,e^H\le\exp\bigl((s+1+2\log n)\log\frac e{\delta_n}\bigr)$, because $\log\frac e{\delta_n}\ge1$. Since $1+2\log n\le Cs$ for $n\ge2$, all three claims hold with a larger constant $C_0$.\qed
+
+\begin{remark}
+The bounds hold for all pairs of indices up to $n$ at the same time: Proposition~\ref{p:H} also bounds $\norm{w_t}/\abs{w_t'(x_i)}$ for all $i<t\le n$.
+\end{remark}
+
+\section{Regular sets: proof of Corollaries~\ref{c:reg} and~\ref{c:up}}\label{s:reg}
+
+Let $K$, $(x_j)$, $n$, $d$ and $E$ be as in Corollary~\ref{c:reg}, and $\ell=\log\frac1\tau$. In this proof $C$ denotes constants that depend only on $\tau$. By the Bernstein--Walsh inequality and the maximum principle
+\begin{equation}\label{BW}
+\abs{w_m(z)}\le\norm{w_m}\,e^{m\,g_K(z)}\qquad(z\in\C,\ m\ge0).
+\end{equation}
+
+\emph{Separation.} Let $0\le i<m\le n$. By \eqref{BW} and $n\,G(d)\le1$ we have $\abs{w_m}\le e\norm{w_m}$ on $D(x_i,2d)$. Since $w_m(x_i)=0$, the Schwarz lemma gives $\abs{w_m(z)}\le e\norm{w_m}\abs{z-x_i}/(2d)$ in this disc. If $x_m$ lies in this disc, then \eqref{leja} implies $\abs{x_m-x_i}\ge2\tau d/e$. So $\delta_n\ge\delta$ with $\delta=\tau d/2$. (This is known, see \cite{AN}.) We apply Proposition~\ref{p:H} with $N=n$ and this $\delta$. Then $\lambda=\log\frac{20}{\tau d}\le C\log\frac ed$, and we get
+\begin{equation}\label{HE}
+H\le CE .
+\end{equation}
+Since $E$ is bounded from below by a positive absolute constant, (i) follows from \eqref{old}, (ii) follows from Lemma~\ref{l:old} and \eqref{near} as in the proof of Theorem~\ref{t:main}, and (iii) follows from Theorem~\ref{t:main}\,(iii), because $\log\frac e{\delta_n}\le C\log\frac ed$.
+
+\emph{The distribution of the points.} We prove (iv). For $0\le m\le n$ let
+\[
+f_m=\log\norm{w_m}+m\,g_K-\log\abs{w_m} .
+\]
+By \eqref{BW}, $f_m\ge0$. We claim that
+\begin{equation}\label{fm}
+f_m\le H+1\ \text{ outside the discs }D(x_i,2\varepsilon),\ i<m,\qquad f_m(z)\le H+1+\log\frac{2\varepsilon}{\abs{z-x_i}}\ \text{ in }D(x_i,2\varepsilon),\ i<m .
+\end{equation}
+For $m=0$ this is clear. Let $m\ge1$. We have $2\varepsilon=\delta^2/50<2d$, and so $m\,g_K\le n\,G(d)\le1$ in the discs. By \eqref{near}, which holds for $w_m$ in place of $w_n$, too, this gives the second part of \eqref{fm}. If $z$ is outside the discs, then $\log\norm{w_m}-\log\abs{w_m(z)}\le H$ by Lemma~\ref{l:old}. This gives the first part of \eqref{fm} if $\dist(z,K)\le2d$, and also if $z$ lies in a bounded component of $\C\setminus K$, because $g_K=0$ there. In the remaining set $O=\{z\in\Omega:\dist(z,K)>2d\}$ the function $f_m$ is harmonic, also at $\infty$, and at the boundary points of $O$ we have $\dist(z,K)=2d$ and $f_m\le H+1$. So $f_m\le H+1$ in $O$ by the maximum principle.
+
+Let $a\in\C$, $r\ge d$, and let $\varphi$ be a smooth function with $0\le\varphi\le1$, $\varphi=1$ on $D(a,r)$, $\varphi=0$ outside $D(a,3r)$ and $\abs{\Delta\varphi}\le C/r^2$. Since $g_K(z)=\int\log\abs{z-\zeta}\,d\mu_K(\zeta)-\log\capa K$, we have $\frac1{2\pi}\Delta f_m=m\,\mu_K-\sum_{i<m}\delta_{x_i}$ in the sense of distributions. Hence for $0\le s<t\le n$
+\[
+\sum_{s\le i<t}\varphi(x_i)-(t-s)\int\varphi\,d\mu_K=\frac1{2\pi}\int(f_s-f_t)\,\Delta\varphi\,dA ,
+\]
+where $dA$ is the area measure. By \eqref{fm} the absolute value of the right-hand side is at most
+\[
+C(H+1)+\frac C{r^2}\sum_{i\in J}\int_{D(x_i,2\varepsilon)}\log\frac{2\varepsilon}{\abs{z-x_i}}\,dA(z)=C(H+1)+\frac C{r^2}\,\abs J\,2\pi\varepsilon^2 ,
+\]
+where $J$ is the set of the $i<n$ such that $D(x_i,2\varepsilon)$ meets $D(a,3r)$. The discs $D(x_i,\delta/2)$, $i\in J$, are disjoint and lie in $D(a,4r)$, because $2\varepsilon+\frac\delta2\le\delta\le r$. So $\abs J\le64r^2/\delta^2$, and the last term is bounded by a constant. With \eqref{HE} we obtain
+\[
+\Bigl|\sum_{s\le i<t}\varphi(x_i)-(t-s)\int\varphi\,d\mu_K\Bigr|\le CE ,
+\]
+and (iv) follows from $\mathbf1_{D(a,r)}\le\varphi\le\mathbf1_{D(a,3r)}$. This completes the proof of Corollary~\ref{c:reg}.\qed
+
+\emph{Proof of Corollary~\ref{c:up}.} Let $n\ge3$ and $d=\frac12(An)^{-1/b}$. Then $2d\le1$ and $n\,G(d)\le nA(2d)^b=1$. We have $\log\frac ed\le C\log n$ and $\log(2+\log n)\le C\log\log n$ with constants that depend only on $A$ and $b$. So the first claim follows from Corollary~\ref{c:reg}. For the last claim take $d=\min\{\frac12(An)^{-1/b},n^{-\kappa}\}$.\qed
+
+\section{Weighted sequences: proof of Theorem~\ref{t:w} and its corollaries}\label{s:w}
+
+\subsection{The upper bound}
+\begin{proof}[Proof of Theorem~\textup{\ref{t:w}\,(a)}]
+The claim is invariant under similarities, so let $\diam K=1$. We use Section~\ref{s:bal} with $\delta=\delta_n$, and $\ell=\log\frac1\tau$. Let $M_t=\max_K(\log\abs{w_t}-Q)$ and $q_i=Q(x_i)$. Then the numbers \eqref{h} satisfy
+\[
+h_t[i]=M_t-\bigl(\log\abs{w_t(x_i)}-Q(x_i)\bigr)\ge0\quad(i\ge t),\qquad h_t[t]\le\ell\quad(0\le t\le n)
+\]
+by \eqref{wleja}. For $j=k<n$ we have
+\[
+h_n[k]=M_n+Q(x_k)+2\lambda+\sum_{i<n,\,i\ne k}\log\frac1{\abs{x_i-x_k}}=\log\frac{\max_K\abs{w_n}e^{-Q}}{\abs{w_n'(x_k)}\,e^{-Q(x_k)}}+2\lambda .
+\]
+By \eqref{id1}, \eqref{lam} and Lemma~\ref{l:visit}\,(c)
+\[
+h_n[k]\le\ell+(4\lambda+\ell)\sum_{t=k}^{n-1}p_t\le(4\lambda+2\ell)\,2\sqrt n\le8(1+\ell)\,\lambda\sqrt n .
+\]
+Since $\lambda=\log\frac{10}{\delta_n}\le3\log\frac e{\delta_n}$, this is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{c:w}}]
+Let $n\ge2$, $d=\frac12(An)^{-1/b}$ and $\omega=\max_KQ-\min_KQ$. As in Section~\ref{s:reg}, $g_K\le\frac1n$ at all points $z$ with $\dist(z,K)\le2d$. Let $0\le i<m\le n$ and $B=\max_K\abs{w_m}e^{-Q}$. Then $\norm{w_m}\le B\,e^{\max Q}$, and by \eqref{BW} and the Schwarz lemma $\abs{w_m(z)}\le B\,e^{1+\max Q}\abs{z-x_i}/(2d)$ in $D(x_i,2d)$. On the other hand, $\abs{w_m(x_m)}\ge\tau B\,e^{\min Q}$ by \eqref{wleja}. So $\abs{x_m-x_i}\ge2\tau d\,e^{-1-\omega}$. Hence $\log\frac e{\delta_n}\le C\log n$ with a constant $C$ as in the corollary. Let $z\in K$ and $k<n$. If $\abs{z-x_k}\ge\delta_n/n$, then
+\[
+\abs{L_{k,n}(z)}\,e^{Q(x_k)-Q(z)}=\frac{\abs{w_n(z)}\,e^{-Q(z)}}{\abs{z-x_k}\,\abs{w_n'(x_k)}\,e^{-Q(x_k)}}\le\frac n{\delta_n}\exp(C\sqrt n\,\log n)
+\]
+by Theorem~\ref{t:w}\,(a). If $\abs{z-x_k}<\delta_n/n$, then the left-hand side is at most $e^{1+\omega}$, because $\abs{L_{k,n}(z)}\le e$ as in the proof of Theorem~\ref{t:main}\,(iii). The sum over the $n$ values of $k$ gives the claim.
+\end{proof}
+
+\subsection{From numbers to weights}
+The following lemma turns a finite sequence of points into a weighted Leja sequence.
+
+\begin{lemma}\label{l:num}
+Let $y_0,\dots,y_n$ be distinct points of the plane, $\ell\ge0$, $g_0=0$, and let $g_1,\dots,g_n$ be real numbers with
+\begin{equation}\label{num}
+g_t-g_s\le\ell+\sum_{s\le l<t}\log\abs{y_t-y_l}\qquad(0\le s<t\le n).
+\end{equation}
+Let $w_t(z)=\prod_{l<t}(z-y_l)$ and $Q(z)=\max_{0\le t\le n}(\log\abs{w_t(z)}-g_t)$. Then $Q$ is a continuous function from $\C$ to $[0,\infty)$, $Q(y_0)=0$, and for every compact set $K$ that contains the points and $0\le t\le n$
+\begin{equation}\label{numw}
+e^{g_t-\ell}\le\abs{w_t(y_t)}\,e^{-Q(y_t)}\le\max_K\abs{w_t}e^{-Q}\le e^{g_t} .
+\end{equation}
+So $y_0,\dots,y_n$ is a finite $\tau$-Leja sequence of $K$ for the weight $e^{-Q}$, $\tau=e^{-\ell}$.
+\end{lemma}
+
+\begin{proof}
+$Q$ is the maximum of finitely many continuous functions with values in $[-\infty,\infty)$, and the function with $t=0$ is constant $0$. So $Q$ is continuous and $Q\ge0$. Since $w_t(y_0)=0$ for $t\ge1$, we have $Q(y_0)=0$. The last inequality in \eqref{numw} is clear from the definition of $Q$. At $y_t$ we have $w_s(y_t)=0$ for $s>t$, and for $s<t$, by \eqref{num},
+\[
+\log\abs{w_s(y_t)}-g_s=\log\abs{w_t(y_t)}-\sum_{s\le l<t}\log\abs{y_t-y_l}-g_s\le\log\abs{w_t(y_t)}-g_t+\ell .
+\]
+So $Q(y_t)\le\log\abs{w_t(y_t)}-g_t+\ell$. This is the first inequality in \eqref{numw}.
+\end{proof}
+
+\subsection{Points on circles}
+For an integer $p\ge0$ with the binary expansion $p=\sum_i\eta_i2^i$, $\eta_i\in\{0,1\}$, let
+\[
+e_p=\exp\Bigl(2\pi\sqrt{-1}\,\sum_i\eta_i2^{-i-1}\Bigr),\qquad\sigma(p)=\sum_i\eta_i,\qquad W_p(\zeta)=\prod_{l<p}(\zeta-e_l) .
+\]
+For $m=2^s$ the points $e_0,\dots,e_{m-1}$ are the $m$-th roots of unity in bit-reversal order. The sequence $(e_p)$ is a Leja sequence of the unit circle, and part (a) of the next lemma is known \cite{CP,Ch}.
+
+\begin{lemma}\label{l:bit}
+\textup{(a)} $\abs{W_p(e_p)}=2^{\sigma(p)}$. \textup{(b)} $\abs{W_p(\zeta)}\le\prod_{i:\,\eta_i=1}(1+\abs\zeta^{2^i})$ for $\zeta\in\C$; in particular $\abs{W_p(\zeta)}\le2^{\sigma(p)}$ if $\abs\zeta=1$. \textup{(c)} Let $m=2^s$ and $0\le q<m$. If $\rho=\abs\zeta>1$ and $m(\rho-1)\ge2$, then $\abs{W_m(\zeta)}\ge2^{1-\sigma(q)}\abs{W_q(\zeta)}$. If $\abs\zeta\ge3$, then $\abs{W_m(\zeta)}\ge2^{s-\sigma(q)}\abs{W_q(\zeta)}$.
+\end{lemma}
+
+\begin{proof}
+Let $p=2^{i_1}+\dots+2^{i_r}$ with $i_1>\dots>i_r$. The integers $l<p$ are the numbers $2^{i_1}+\dots+2^{i_{a-1}}+l'$ with $1\le a\le r$ and $0\le l'<2^{i_a}$. For such an $l$ we have $e_l=\theta_ae_{l'}$ with $\theta_a=e_{2^{i_1}}\cdots e_{2^{i_{a-1}}}$, and the points $e_{l'}$, $l'<2^{i_a}$, are the $2^{i_a}$-th roots of unity. So
+\[
+W_p(\zeta)=\prod_{a=1}^r\bigl(\zeta^{2^{i_a}}-\theta_a^{2^{i_a}}\bigr) ,
+\]
+and (b) follows. For (a) let $\zeta=e_p=\prod_be_{2^{i_b}}$. Since $e_{2^i}=\exp(\pi\sqrt{-1}\,2^{-i})$, the power $e_{2^{i_b}}^{\,2^{i_a}}$ is equal to $1$ for $b>a$ and to $-1$ for $b=a$. Hence $\zeta^{2^{i_a}}=-\theta_a^{2^{i_a}}$, and each factor has the modulus $2$.
+
+(c) Let $q=\sum_i\eta_i2^i$. By (b)
+\[
+2^{-\sigma(q)}\abs{W_q(\zeta)}\le\prod_{i:\,\eta_i=1}\frac{1+\rho^{2^i}}2\le\prod_{i<s}\frac{1+\rho^{2^i}}2=\frac{\rho^m-1}{m\,(\rho-1)}\le\frac{\rho^m-1}2\le\frac{\abs{W_m(\zeta)}}2 ,
+\]
+since $W_m(\zeta)=\zeta^m-1$. If $\abs\zeta\ge3$, then $\abs{W_m(\zeta)}/\abs{W_q(\zeta)}=\prod_{q\le l<m}\abs{\zeta-e_l}\ge2^{m-q}$. Among the $s$ binary digits of $q$ there are $s-\sigma(q)$ zeros, and $m-1-q$ is the sum of $2^i$ over the positions $i$ of these zeros. So $m-q\ge1+(2^{s-\sigma(q)}-1)\ge s-\sigma(q)$.
+\end{proof}
+
+\begin{proposition}\label{p:circ}
+Let $0<r_0<r_1<\dots<r_I$, $I\ge1$, let $m=2^s$ with $s\ge1$, and let $\alpha\ge0$ be a number such that
+\begin{equation}\label{ass}
+\abs{W_m(\zeta)}\ge2^{\alpha-\sigma(q)}\,\abs{W_q(\zeta)}\qquad\text{for }0\le q<m\text{ and }\abs\zeta=r_i/r_{i'},\ 0\le i'<i\le I .
+\end{equation}
+Let $n=Im+1$, $y_0=0$, let $y_1,\dots,y_{n-1}$ be the points $r_ie_0,\dots,r_ie_{m-1}$ for $i=0,1,\dots,I-1$ in this order, and $y_n=r_I$. Then there are numbers $g_0=0,g_1,\dots,g_n$ with \eqref{num} for $\ell=0$ and
+\[
+g_n-\sum_{1\le l<n}\log\abs{y_0-y_l}=\log r_0+I\alpha\log2 .
+\]
+\end{proposition}
+
+\begin{proof}
+If $y_t=r_ie_p$ with $0\le p<m$ (and $i=I$, $p=0$ for $t=n$), let
+\[
+g_t=\log r_0+\sum_{i'<i}(m\log r_{i'}+\alpha\log2)+p\log r_i+\sigma(p)\log2 .
+\]
+Let $0\le s'<t\le n$, and let $y_t=r_ie_p$. We split the sum of $\log\abs{y_t-y_l}$ over $s'\le l<t$ into the following parts.
+
+If $s'=0$, there is the term with $y_0$, which is $\log r_i\ge\log r_0$.
+
+Consider a circle $i'<i$, whose points from the number $q$ on belong to the sum; $q=0$ if the circle belongs to it completely. With $\zeta=y_t/r_{i'}$ this part is
+\[
+(m-q)\log r_{i'}+\log\frac{\abs{W_m(\zeta)}}{\abs{W_q(\zeta)}}\ge(m-q)\log r_{i'}+(\alpha-\sigma(q))\log2
+\]
+by \eqref{ass}. The points of the circle $i$ from the number $q$ to the number $p-1$ contribute
+\[
+(p-q)\log r_i+\log\frac{\abs{W_p(e_p)}}{\abs{W_q(e_p)}}\ge(p-q)\log r_i+(\sigma(p)-\sigma(q))\log2
+\]
+by Lemma~\ref{l:bit}\,(a), (b). The sum of these lower bounds is $g_t-g_{s'}$. This proves \eqref{num}. Finally $\sum_{1\le l<n}\log\abs{y_l}=\sum_{i<I}m\log r_i$, and $g_n=\log r_0+\sum_{i<I}(m\log r_i+\alpha\log2)$.
+\end{proof}
+
+By Lemma~\ref{l:num} the points in Proposition~\ref{p:circ} are a finite Leja sequence, for every compact set $K$ that contains them, for a weight $e^{-Q}$ with $Q(y_0)=0$. By \eqref{numw} with $\ell=0$ and $t=n$
+\begin{equation}\label{loss}
+\frac{\max_K\abs{w_n}e^{-Q}}{\abs{w_n'(y_0)}\,e^{-Q(y_0)}}=\frac{e^{g_n}}{\prod_{1\le l<n}\abs{y_0-y_l}}=r_0\,2^{I\alpha} .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:w}\,(b)}]
+Let $R\ge2$ be an integer, $I=R$, $r_i=\frac12(R+i)$ for $0\le i\le R$, and let $m$ be the power of $2$ with $4R\le m<8R$. For $i'<i$ we have $m(r_i/r_{i'}-1)\ge4R\cdot\frac12/R=2$. So by Lemma~\ref{l:bit}\,(c), \eqref{ass} holds with $\alpha=1$. The points lie in the disc $\abs z\le R$. Points on different circles, and points on the circles and $y_0$, have distances at least $\frac12$. On one circle the distances are at least $2r_i\sin\frac\pi m\ge4r_i/m\ge\frac14$. By \eqref{loss} the quotient there is $\frac R22^R$. We apply the dilation $z\mapsto z/R$. It divides the quotient by $R$, and we get a finite Leja sequence of the closed unit disc for a continuous weight, with mutual distances at least $1/(4R)$ and with the quotient $2^{R-1}$. Since $4R^2<n=Rm+1\le9R^2$, we have $1/(4R)\ge\frac12n^{-1/2}$ and $2^{R-1}\ge2^{R/2}\ge2^{\sqrt n/6}$. This proves (b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:w}\,(c)}]
+Let
+\[
+K_\circ=[0,1]\cup\bigcup_{i\ge0}\bigl\{4^{-i}e^{\sqrt{-1}\,\theta}:4^{-i}\le\theta\le2\pi\bigr\} .
+\]
+The arcs accumulate only at $0$, so $K_\circ$ is compact. It is connected, because each arc contains the point $4^{-i}$ of the segment. Its complement consists of $\{\abs z>1\}$, of the domains $\{4^{-i-1}<\abs z<4^{-i}\}\setminus[0,1]$, and of the gaps of the circles, and each gap joins two neighbouring domains. So the complement is connected. Since $K_\circ$ has no interior points, it is the boundary of its complement. If $r\ge\abs a/2$, then $D(a,r)\subset D(0,3r)$, and the length of $K_\circ\cap D(a,r)$ is at most $3r+\sum_{4^{-i}\le3r}2\pi4^{-i}\le Cr$. If $r<\abs a/2$, then $D(a,r)$ meets at most one of the circles, because their radii have the quotient $4$, and the length is at most $2r+2\pi r$.
+
+Let $p\ge8$ be an integer, $s=I=p$, $m=2^p$, and $r_i=4^{-2p+i}$ for $0\le i\le p$. By Lemma~\ref{l:bit}\,(c), \eqref{ass} holds with $\alpha=p$. The points of Proposition~\ref{p:circ} lie in $K_\circ$: those with the argument $0$ lie on the segment, and the other ones have arguments in $[2\pi2^{-p},2\pi]$, while the gap of the circle with the radius $r_i$, $i<p$, consists of the arguments between $0$ and $4^{-(2p-i)}<2^{-p}$. The mutual distances are at least $\min\{4r_0/m,r_0\}=4\cdot2^{-5p}\ge n^{-5}$, since $n=p2^p+1>2^p$. By \eqref{loss} the quotient is $4^{-2p}\,2^{p^2}=2^{p^2-4p}\ge2^{p^2/2}$. Since $n\le4^p$, we have $p\ge\log n/\log4$. This proves (c).
+\end{proof}
+
+\subsection{The quotient in the Key Lemma}
+\begin{proof}[Proof of Corollary~\textup{\ref{c:key}}]
+(a) Let $\ell=\log\frac1\tau$, $g_0=0$, and for $1\le t\le q$ let $g_t$ be the minimum of
+\[
+m\,\ell+\sum_{i=0}^{m-1}\ \sum_{n_i\le l<n_{i+1}}\log\abs{y_{n_{i+1}}-y_l}
+\]
+over all $m\ge1$ and $0=n_0<n_1<\dots<n_m=t$. If we append $t$ to an optimal choice for $s<t$, we get \eqref{num}, with $n=q$. By Lemma~\ref{l:num}, $y_0,\dots,y_q$ is a finite $\tau$-Leja sequence of $K=\{y_0,\dots,y_q\}$ for a weight $e^{-Q}$ with $Q(y_0)=0$. We have $\diam K\le2D$. By \eqref{numw} and Theorem~\ref{t:w}\,(a) with $k=0$ and $n=q$
+\[
+e^{g_q-\ell}\le\max_K\abs{w_q}e^{-Q}\le2D\,\Bigl(\frac{2eD}\Delta\Bigr)^{C(1+\ell)\sqrt q}\,\prod_{1\le l<q}\abs{y_0-y_l} .
+\]
+Since $\log I_\tau(y_0,\dots,y_q)=g_q-\sum_{1\le l\le q}\log\abs{y_0-y_l}$ and $\abs{y_0-y_q}\ge\Delta$, we obtain
+\[
+\log I_\tau(y_0,\dots,y_q)\le\ell+\log\frac{2D}\Delta+C(1+\ell)\sqrt q\,\log\frac{2eD}\Delta .
+\]
+The discs $D(y_l,\Delta/2)$ are disjoint and lie in $D(y_0,D+\Delta/2)$. Hence $q+1\le(2D/\Delta+1)^2\le9(D/\Delta)^2$, and (a) follows.
+
+(b) We take the points from the proof of Theorem~\ref{t:w}\,(b) before the dilation, with $q=n$, $D=R$ and $\Delta=\frac14$. The numbers $g_t$ of Proposition~\ref{p:circ} satisfy \eqref{num} with $\ell=0$. If we add these inequalities along an arbitrary choice $0=n_0<\dots<n_m=q$, we see that $\log I_1(y_0,\dots,y_q)\ge g_q-\sum_{1\le l\le q}\log\abs{y_0-y_l}$. By Proposition~\ref{p:circ} this is $\log r_0+R\log2-\log\abs{y_q}=\log\frac R2+R\log2-\log R=(R-1)\log2$.
+
+(c) We take the points from the proof of Theorem~\ref{t:w}\,(c), with $D=\abs{y_q}=4^{-p}$ and $\Delta=4\cdot2^{-5p}$. As in (b), $\log I_1(y_0,\dots,y_q)\ge\log r_0+p^2\log2-\log\abs{y_q}=(p^2-2p)\log2\ge\frac12p^2\log2$, while $\log(D/\Delta)\le3p\log2$.
+\end{proof}
+
+\begin{remark}
+Let $\ell=0$, and let $g_1,\dots,g_q$ be the minimal numbers in the proof of (a). Then \eqref{numw} gives $\max_K\abs{w_q}e^{-Q}=e^{g_q}$, that is,
+\[
+\max_K\abs{w_q}e^{-Q}=\abs{y_q-y_0}\,I_1(y_0,\dots,y_q)\,\abs{w_q'(y_0)}\,e^{-Q(y_0)}
+\]
+for every compact set $K$ that contains the points. So a large value of $I_1$ and a large loss of a weighted Leja sequence at its first point are the same thing.
+\end{remark}
+
+\section{Open questions}\label{s:open}
+
+1. \emph{The order of growth.} For uniformly perfect sets in the plane the growth of $\Lambda_n$ is at most $\exp(C\log^3n\,\log\log n)$ by Corollary~\ref{c:up}, and for some of these sets it is larger than every power of $n$ for infinitely many $n$ by \cite{PX}. We do not know the largest possible growth.
+
+2. \emph{The factor $\log(1/\delta_n)$.} In Theorem~\ref{t:main} the factor $\log\frac{e\diam K}{\delta_n}$ in the exponent comes from the self-energies $\lambda_t$. They are large because the diagonal of the kernel $k$ is the same for all nodes and depends on the smallest distance. Is this factor necessary? The elementary bound $(2/\tau)^n$ depends only on $n$ and $\tau$. Is there a much better bound of this kind, for instance $\Lambda_n\le\exp(C\log^Cn)$ with $C=C(\tau)$ for all infinite compact sets?
+
+3. \emph{Connected sets.} Does $\Lambda_n$ grow at most polynomially for the Leja sequences of every continuum $K\subset\C$? For polygons and smooth curves this is known \cite{PS,PG}. For the continuum $K_\circ$ of Theorem~\ref{t:w}\,(c), and for quasicircles and curves with cusps, Corollary~\ref{c:up} is the best bound that we know. By Theorem~\ref{t:w}\,(c) a proof of polynomial growth for $K_\circ$ has to use more than the inequalities \eqref{lev}.
+
+4. \emph{Fixed weights.} In Theorem~\ref{t:w}\,(b) and (c) the weight depends on $n$. Can the bound $\exp(C\sqrt n\,\log n)$ of Corollary~\ref{c:w} be improved for one fixed continuous weight?
+
+\section*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AN} V. Andrievskii, F. Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J. Approx. Theory \textbf{275} (2022), Art.~105699; arXiv:2111.04607.
+
+\bibitem{CP} J.-P. Calvi, V. M. Phung, \emph{On the Lebesgue constant of Leja sequences for the unit disk and its applications to multivariate interpolation}, J. Approx. Theory \textbf{163} (2011), 608--622.
+
+\bibitem{CT} L. Carleson, V. Totik, \emph{H\"older continuity of Green's functions}, Acta Sci. Math. (Szeged) \textbf{70} (2004), 557--608.
+
+\bibitem{Ch} A. Chkifa, \emph{New bounds on the Lebesgue constants of Leja sequences on the unit disc and on $\Re$-Leja sequences}, in: Curves and Surfaces, Lecture Notes in Comput. Sci. \textbf{9213}, Springer, 2015, 109--128; arXiv:1503.01731.
+
+\bibitem{PC} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}, preprint, 2026.
+
+\bibitem{PD} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points on polygons and on sets with doubling equilibrium measure}, preprint, 2026.
+
+\bibitem{PS} Curated by Paata Ivanisvili, \emph{Lebesgue constants of Leja points in the plane: sets with corners and uniformly perfect sets}, preprint, 2026.
+
+\bibitem{PG} Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on plane graphs, smooth curves and Cantor sets}, preprint, 2026.
+
+\bibitem{PX} Curated by Paata Ivanisvili, \emph{A uniformly perfect plane set whose Leja points have Lebesgue constants of superpolynomial growth}, preprint, 2026.
+
+\bibitem{JWZ} P. Jantsch, C. G. Webster, G. Zhang, \emph{On the Lebesgue constant of weighted Leja points for Lagrange interpolation on unbounded domains}, IMA J. Numer. Anal. \textbf{39} (2019), 1039--1057; arXiv:1606.07093.
+
+\bibitem{NJ} A. Narayan, J. D. Jakeman, \emph{Adaptive Leja sparse grid constructions for stochastic collocation and high-dimensional approximation}, SIAM J. Sci. Comput. \textbf{36} (2014), A2952--A2983; arXiv:1404.5663.
+
+\bibitem{Po} C. Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, arXiv:2607.01836v2 (2026).
+
+\bibitem{TT} R. Taylor, V. Totik, \emph{Lebesgue constants for Leja points}, IMA J. Numer. Anal. \textbf{30} (2010), 462--486.
+
+\bibitem{To} V. Totik, \emph{The Lebesgue constants for Leja points are subexponential}, J. Approx. Theory \textbf{287} (2023), Art.~105863.
+
+\end{thebibliography}
+
+\end{document}
