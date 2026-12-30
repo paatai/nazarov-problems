@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(A) max relative error of the simplex identity: 1.3393480200543516e-07
+(C) max of K_Lambda(a,b)/kappa_n(a,b) over 400 random spectra (must be <=1): 0.9996492033294062
+(B) max K_z/kappa (must be <=1): 0.9972013408016775
+(D) defect of Gamma~ (low coefficients, Gamma~(z_j)-1): 1.47e-39  max ||Gamma~||^2/kappa: 0.9972027195246819

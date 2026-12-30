@@ -1,0 +1,122 @@
+Curated by Paata Ivanisvili
+n=2 [a,b]=[0,0.700] lambda=[(0.201, -0.201), (0.142, -0.092)]
+   (3.4): |series - simplex mean| <= 6.6e-59 on D;  third form: 1.5e-59;  w^(r)(b), r<n: 3.5e-59
+   h_Lambda: |int h e^{i lam t} - 1| <= 5.8e-59; |transform - F_Lambda| <= 1.2e-58; ||h_Lambda||^2/kappa = 0.951405140740
+n=2 [a,b]=[0,0.700] lambda=[(-0.105, 0.0), (-0.218, 0.0)]
+   (3.4): |series - simplex mean| <= 6.7e-59 on D;  third form: 1.1e-59;  w^(r)(b), r<n: 3.5e-59
+   h_Lambda: |int h e^{i lam t} - 1| <= 4.8e-59; |transform - F_Lambda| <= 8.9e-59; ||h_Lambda||^2/kappa = 0.999895550773
+n=3 [a,b]=[0.300,1.30] lambda=[(0.135, -0.487), (0.841, -0.222), (0.448, -0.325)]
+   (3.4): |series - simplex mean| <= 7.7e-54 on D;  third form: 4.3e-54;  w^(r)(b), r<n: 8.8e-55
+   h_Lambda: |int h e^{i lam t} - 1| <= 5.3e-54; |transform - F_Lambda| <= 2.0e-53; ||h_Lambda||^2/kappa = 0.668367728242
+n=3 [a,b]=[0,0.700] lambda=[(0.092, 0.0), (0.092, 0.0), (-0.164, 0.0)]
+   (3.4): |series - simplex mean| <= 1.0e-53 on D;  third form: 3.7e-58;  w^(r)(b), r<n: 1.4e-56
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.4e-56; |transform - F_Lambda| <= 2.6e-56; ||h_Lambda||^2/kappa = 0.999796678294
+n=4 [a,b]=[0,0.700] lambda=[(-2.49, 0.0), (-2.49, 0.0), (1.471, 0.0), (-1.261, 0.0)]
+   (3.4): |series - simplex mean| <= 1.3e-19 on D;  third form: 3.4e-37;  w^(r)(b), r<n: 1.3e-53
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.0e-52; |transform - F_Lambda| <= 2.1e-37; ||h_Lambda||^2/kappa = 0.980885535383
+n=2 [a,b]=[0,1.00] lambda=[(-0.344, 0.0), (-0.344, 0.0)]
+   (3.4): |series - simplex mean| <= 2.4e-59 on D;  third form: 1.2e-59;  w^(r)(b), r<n: 4.9e-60
+   h_Lambda: |int h e^{i lam t} - 1| <= 2.0e-59; |transform - F_Lambda| <= 5.5e-59; ||h_Lambda||^2/kappa = 1.000000000000
+n=2 [a,b]=[0.300,1.30] lambda=[(-1.106, -0.378), (1.253, -0.962)]
+   (3.4): |series - simplex mean| <= 4.2e-55 on D;  third form: 2.5e-55;  w^(r)(b), r<n: 3.4e-58
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.6e-57; |transform - F_Lambda| <= 1.6e-56; ||h_Lambda||^2/kappa = 0.388004918865
+n=3 [a,b]=[0,0.700] lambda=[(-0.669, -1.526), (0.096, -0.724), (2.107, -2.459)]
+   (3.4): |series - simplex mean| <= 3.2e-51 on D;  third form: 1.5e-53;  w^(r)(b), r<n: 1.4e-56
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.6e-55; |transform - F_Lambda| <= 6.2e-55; ||h_Lambda||^2/kappa = 0.759959880781
+n=3 [a,b]=[0.300,1.30] lambda=[(-1.802, -0.635), (-0.775, -0.307), (1.938, -1.541)]
+   (3.4): |series - simplex mean| <= 5.9e-37 on D;  third form: 1.3e-51;  w^(r)(b), r<n: 8.8e-55
+   h_Lambda: |int h e^{i lam t} - 1| <= 2.2e-53; |transform - F_Lambda| <= 1.2e-52; ||h_Lambda||^2/kappa = 0.346279629767
+n=4 [a,b]=[0,1.00] lambda=[(0.243, -1.819), (0.978, -1.439), (0.996, -0.178), (-2.078, -0.44)]
+   (3.4): |series - simplex mean| <= 2.5e-20 on D;  third form: 1.7e-36;  w^(r)(b), r<n: 8.6e-55
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.4e-53; |transform - F_Lambda| <= 1.1e-37; ||h_Lambda||^2/kappa = 0.829980590351
+n=2 [a,b]=[0,1.00] lambda=[(-0.023, 0.0), (0.122, 0.0)]
+   (3.4): |series - simplex mean| <= 1.4e-59 on D;  third form: 2.6e-60;  w^(r)(b), r<n: 4.9e-60
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.5e-59; |transform - F_Lambda| <= 1.6e-59; ||h_Lambda||^2/kappa = 0.999648308655
+n=2 [a,b]=[0,0.700] lambda=[(-1.561, 0.0), (-1.561, 0.0)]
+   (3.4): |series - simplex mean| <= 1.5e-57 on D;  third form: 1.2e-57;  w^(r)(b), r<n: 3.5e-59
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.8e-58; |transform - F_Lambda| <= 6.2e-58; ||h_Lambda||^2/kappa = 1.000000000000
+n=3 [a,b]=[0,1.00] lambda=[(-2.458, 0.0), (0.893, 0.0), (-0.09, 0.0)]
+   (3.4): |series - simplex mean| <= 1.1e-33 on D;  third form: 7.1e-54;  w^(r)(b), r<n: 1.5e-57
+   h_Lambda: |int h e^{i lam t} - 1| <= 5.7e-57; |transform - F_Lambda| <= 1.9e-55; ||h_Lambda||^2/kappa = 0.949871262650
+n=3 [a,b]=[1.00,2.00] lambda=[(1.437, 0.0), (1.437, 0.0), (-1.826, 0.0)]
+   (3.4): |series - simplex mean| <= 1.9e-31 on D;  third form: 1.7e-48;  w^(r)(b), r<n: 5.5e-53
+   h_Lambda: |int h e^{i lam t} - 1| <= 4.4e-52; |transform - F_Lambda| <= 1.4e-51; ||h_Lambda||^2/kappa = 0.320872331269
+n=4 [a,b]=[0.300,1.30] lambda=[(0.042, 0.0), (-1.447, 0.0), (0.481, 0.0), (1.741, 0.0)]
+   (3.4): |series - simplex mean| <= 5.5e-16 on D;  third form: 4.1e-33;  w^(r)(b), r<n: 5.8e-51
+   h_Lambda: |int h e^{i lam t} - 1| <= 4.3e-44; |transform - F_Lambda| <= 2.3e-33; ||h_Lambda||^2/kappa = 0.877328865063
+n=2 [a,b]=[1.00,1.70] lambda=[(-0.682, -0.469), (0.775, -0.752)]
+   (3.4): |series - simplex mean| <= 1.6e-54 on D;  third form: 1.2e-54;  w^(r)(b), r<n: 2.8e-56
+   h_Lambda: |int h e^{i lam t} - 1| <= 9.1e-56; |transform - F_Lambda| <= 1.6e-54; ||h_Lambda||^2/kappa = 0.161422199181
+n=2 [a,b]=[0.300,1.00] lambda=[(-0.21, -0.958), (-0.65, -0.354)]
+   (3.4): |series - simplex mean| <= 3.8e-57 on D;  third form: 3.1e-57;  w^(r)(b), r<n: 2.4e-58
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.0e-57; |transform - F_Lambda| <= 1.6e-57; ||h_Lambda||^2/kappa = 0.520797432218
+n=3 [a,b]=[1.00,1.70] lambda=[(-0.101, 0.0), (-0.215, 0.0), (-0.084, 0.0)]
+   (3.4): |series - simplex mean| <= 4.3e-51 on D;  third form: 1.3e-51;  w^(r)(b), r<n: 2.9e-51
+   h_Lambda: |int h e^{i lam t} - 1| <= 2.3e-51; |transform - F_Lambda| <= 5.5e-51; ||h_Lambda||^2/kappa = 0.998482382838
+n=3 [a,b]=[0,1.00] lambda=[(0.239, -0.598), (-0.366, -0.588), (0.675, -0.539)]
+   (3.4): |series - simplex mean| <= 2.7e-54 on D;  third form: 1.6e-56;  w^(r)(b), r<n: 1.5e-57
+   h_Lambda: |int h e^{i lam t} - 1| <= 5.7e-57; |transform - F_Lambda| <= 2.3e-56; ||h_Lambda||^2/kappa = 0.849124851042
+n=4 [a,b]=[0,1.00] lambda=[(-0.82, 0.0), (1.599, 0.0), (-0.173, 0.0), (1.791, 0.0)]
+   (3.4): |series - simplex mean| <= 5.8e-15 on D;  third form: 7.9e-37;  w^(r)(b), r<n: 8.6e-55
+   h_Lambda: |int h e^{i lam t} - 1| <= 4.4e-54; |transform - F_Lambda| <= 2.1e-38; ||h_Lambda||^2/kappa = 0.981322734228
+n=2 [a,b]=[1.00,2.00] lambda=[(1.793, 0.0), (1.793, 0.0)]
+   (3.4): |series - simplex mean| <= 6.4e-52 on D;  third form: 3.9e-52;  w^(r)(b), r<n: 1.3e-57
+   h_Lambda: |int h e^{i lam t} - 1| <= 2.0e-56; |transform - F_Lambda| <= 9.9e-55; ||h_Lambda||^2/kappa = 1.000000000000
+n=2 [a,b]=[0,1.00] lambda=[(0.995, 0.0), (0.791, 0.0)]
+   (3.4): |series - simplex mean| <= 1.6e-58 on D;  third form: 1.0e-58;  w^(r)(b), r<n: 4.9e-60
+   h_Lambda: |int h e^{i lam t} - 1| <= 3.8e-59; |transform - F_Lambda| <= 2.2e-58; ||h_Lambda||^2/kappa = 0.999305728892
+n=3 [a,b]=[0,0.700] lambda=[(0.648, -0.811), (2.314, -2.05), (-1.712, -2.124)]
+   (3.4): |series - simplex mean| <= 8.9e-42 on D;  third form: 1.2e-53;  w^(r)(b), r<n: 1.4e-56
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.4e-55; |transform - F_Lambda| <= 3.7e-55; ||h_Lambda||^2/kappa = 0.743901299947
+n=3 [a,b]=[1.00,2.00] lambda=[(-0.053, -0.476), (-0.491, -0.192), (-0.618, -0.469)]
+   (3.4): |series - simplex mean| <= 1.8e-51 on D;  third form: 9.9e-52;  w^(r)(b), r<n: 5.5e-53
+   h_Lambda: |int h e^{i lam t} - 1| <= 5.2e-52; |transform - F_Lambda| <= 3.3e-51; ||h_Lambda||^2/kappa = 0.349570272173
+n=4 [a,b]=[0.300,1.30] lambda=[(-0.018, -0.064), (0.127, -0.049), (-0.13, -0.231), (0.044, -0.216)]
+   (3.4): |series - simplex mean| <= 9.8e-27 on D;  third form: 6.5e-52;  w^(r)(b), r<n: 5.8e-51
+   h_Lambda: |int h e^{i lam t} - 1| <= 9.9e-51; |transform - F_Lambda| <= 1.6e-50; ||h_Lambda||^2/kappa = 0.844930801034
+n=2 [a,b]=[0,0.700] lambda=[(-0.544, 0.0), (-0.544, 0.0)]
+   (3.4): |series - simplex mean| <= 1.2e-58 on D;  third form: 7.2e-59;  w^(r)(b), r<n: 3.5e-59
+   h_Lambda: |int h e^{i lam t} - 1| <= 7.4e-59; |transform - F_Lambda| <= 1.6e-58; ||h_Lambda||^2/kappa = 1.000000000000
+n=2 [a,b]=[1.00,1.70] lambda=[(-0.941, 0.0), (-0.916, 0.0)]
+   (3.4): |series - simplex mean| <= 2.9e-55 on D;  third form: 2.0e-55;  w^(r)(b), r<n: 2.8e-56
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.2e-55; |transform - F_Lambda| <= 1.1e-55; ||h_Lambda||^2/kappa = 0.999906323217
+n=3 [a,b]=[0.300,1.00] lambda=[(-0.683, -2.012), (2.237, -2.24), (0.679, -1.273)]
+   (3.4): |series - simplex mean| <= 1.1e-49 on D;  third form: 5.3e-50;  w^(r)(b), r<n: 1.0e-54
+   h_Lambda: |int h e^{i lam t} - 1| <= 3.6e-53; |transform - F_Lambda| <= 1.3e-51; ||h_Lambda||^2/kappa = 0.173830177700
+n=3 [a,b]=[0,1.00] lambda=[(0.281, 0.0), (0.04, 0.0), (0.26, 0.0)]
+   (3.4): |series - simplex mean| <= 3.5e-57 on D;  third form: 3.7e-58;  w^(r)(b), r<n: 1.5e-57
+   h_Lambda: |int h e^{i lam t} - 1| <= 2.3e-57; |transform - F_Lambda| <= 6.4e-57; ||h_Lambda||^2/kappa = 0.999659393840
+n=4 [a,b]=[0.300,1.00] lambda=[(0.082, 0.0), (-0.3, 0.0), (-0.313, 0.0), (2.255, 0.0)]
+   (3.4): |series - simplex mean| <= 6.9e-23 on D;  third form: 6.4e-39;  w^(r)(b), r<n: 1.1e-50
+   h_Lambda: |int h e^{i lam t} - 1| <= 4.7e-47; |transform - F_Lambda| <= 9.2e-40; ||h_Lambda||^2/kappa = 0.920669180065
+n=2 [a,b]=[0,1.00] lambda=[(0.945, 0.0), (0.096, 0.0)]
+   (3.4): |series - simplex mean| <= 1.1e-58 on D;  third form: 9.7e-59;  w^(r)(b), r<n: 4.9e-60
+   h_Lambda: |int h e^{i lam t} - 1| <= 2.6e-59; |transform - F_Lambda| <= 5.8e-59; ||h_Lambda||^2/kappa = 0.988171624189
+n=2 [a,b]=[1.00,2.00] lambda=[(0.281, 0.0), (0.281, 0.0)]
+   (3.4): |series - simplex mean| <= 3.0e-57 on D;  third form: 1.9e-57;  w^(r)(b), r<n: 1.3e-57
+   h_Lambda: |int h e^{i lam t} - 1| <= 2.0e-57; |transform - F_Lambda| <= 3.2e-57; ||h_Lambda||^2/kappa = 1.000000000000
+n=3 [a,b]=[0.300,1.00] lambda=[(-0.919, 0.0), (-0.919, 0.0), (-0.771, 0.0)]
+   (3.4): |series - simplex mean| <= 8.5e-54 on D;  third form: 5.3e-54;  w^(r)(b), r<n: 1.0e-54
+   h_Lambda: |int h e^{i lam t} - 1| <= 6.9e-54; |transform - F_Lambda| <= 1.4e-53; ||h_Lambda||^2/kappa = 0.999535472758
+n=3 [a,b]=[0,1.00] lambda=[(-1.482, 0.0), (-1.482, 0.0), (-0.862, 0.0)]
+   (3.4): |series - simplex mean| <= 1.2e-55 on D;  third form: 5.6e-56;  w^(r)(b), r<n: 1.5e-57
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.4e-56; |transform - F_Lambda| <= 5.2e-56; ||h_Lambda||^2/kappa = 0.997571570935
+n=4 [a,b]=[0,0.700] lambda=[(0.16, -0.218), (0.144, -0.182), (0.09, -0.055), (0.106, -0.145)]
+   (3.4): |series - simplex mean| <= 1.7e-36 on D;  third form: 2.9e-55;  w^(r)(b), r<n: 1.3e-53
+   h_Lambda: |int h e^{i lam t} - 1| <= 2.1e-53; |transform - F_Lambda| <= 3.6e-53; ||h_Lambda||^2/kappa = 0.975095516929
+n=2 [a,b]=[1.00,1.70] lambda=[(0.74, 0.0), (0.075, 0.0)]
+   (3.4): |series - simplex mean| <= 4.3e-55 on D;  third form: 3.5e-55;  w^(r)(b), r<n: 2.8e-56
+   h_Lambda: |int h e^{i lam t} - 1| <= 4.9e-56; |transform - F_Lambda| <= 2.9e-55; ||h_Lambda||^2/kappa = 0.934861112217
+n=2 [a,b]=[0,0.700] lambda=[(-0.283, 0.0), (-0.229, 0.0)]
+   (3.4): |series - simplex mean| <= 8.0e-59 on D;  third form: 2.1e-59;  w^(r)(b), r<n: 3.5e-59
+   h_Lambda: |int h e^{i lam t} - 1| <= 5.3e-59; |transform - F_Lambda| <= 1.3e-58; ||h_Lambda||^2/kappa = 0.999976098534
+n=3 [a,b]=[1.00,2.00] lambda=[(-0.41, 0.0), (-0.41, 0.0), (0.251, 0.0)]
+   (3.4): |series - simplex mean| <= 1.1e-45 on D;  third form: 2.0e-52;  w^(r)(b), r<n: 5.5e-53
+   h_Lambda: |int h e^{i lam t} - 1| <= 9.3e-53; |transform - F_Lambda| <= 1.1e-52; ||h_Lambda||^2/kappa = 0.948675368586
+n=3 [a,b]=[1.00,1.70] lambda=[(0.851, -0.185), (0.306, -0.956), (-0.31, -0.657)]
+   (3.4): |series - simplex mean| <= 1.5e-45 on D;  third form: 4.0e-49;  w^(r)(b), r<n: 2.9e-51
+   h_Lambda: |int h e^{i lam t} - 1| <= 4.4e-50; |transform - F_Lambda| <= 4.8e-50; ||h_Lambda||^2/kappa = 0.207819297658
+n=4 [a,b]=[1.00,2.00] lambda=[(-0.373, 0.0), (-0.904, 0.0), (-0.786, 0.0), (-0.964, 0.0)]
+   (3.4): |series - simplex mean| <= 2.4e-22 on D;  third form: 3.4e-45;  w^(r)(b), r<n: 3.5e-48
+   h_Lambda: |int h e^{i lam t} - 1| <= 1.5e-46; |transform - F_Lambda| <= 4.4e-45; ||h_Lambda||^2/kappa = 0.977318297486
+WORST errors: (3.4) 5.8e-15, third form 4.1e-33, reproduction 4.3e-44, transform 2.3e-33; max ||h_Lambda||^2/kappa = 1.000000000000

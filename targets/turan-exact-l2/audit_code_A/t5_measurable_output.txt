@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+(1) D N' - N D' has only nonpositive coefficients in x = R-1 for n = 2..25: True
+(5) (49/60)(4r)^{2(n-1)} - sum(2k+1)P_k(2r-1)^2 has nonnegative coefficients in y = r-1 for n = 2..25: True
+    A_n bounds:  [(2, 2.0, 3.6148), (3, 2.8284, 3.8025), (4, 3.1748, 3.8672), (10, 3.7035, 3.9552), (100, 3.9721, 3.9959), (1000, 3.9972, 3.9996)]
+(2) polynomials, random E (exact): max of K_E(x,x) delta/S_n(2/delta-1): {(2, 'inside'): 0.844778, (2, 'x=0'): 0.986142, (2, 'x=1'): 0.992081, (3, 'inside'): 0.563622, (3, 'x=0'): 1.0, (3, 'x=1'): 0.977104, (4, 'inside'): 0.74786, (4, 'x=0'): 1.0, (4, 'x=1'): 0.966045, (5, 'inside'): 0.718109, (5, 'x=0'): 1.0, (5, 'x=1'): 1.0, (6, 'inside'): 0.278887, (6, 'x=0'): 0.949979, (6, 'x=1'): 0.816036} all <= 1: True
+(3) n=2 exponentials, E adversarial, x=0: max ratio = 0.999839074 (1-max = [0.000161 +/- 7.43e-8]) at density 0.597, gap*T = 0.063, 1 intervals
+(3) n=2 exponentials, E adversarial, inside: max ratio = 0.954520640 (1-max = [0.0455 +/- 2.07e-5]) at density 0.594, gap*T = 0.182, 1 intervals
+(4) Theorem 6(d), nondecreasing weights: max ratios {('complex', 2): 0.896413, ('complex', 3): 0.7155, ('complex', 4): 0.809726, ('complex', 5): 0.733772, ('real', 2): 0.991965, ('real', 3): 0.826335, ('real', 4): 0.995076, ('real', 5): 0.659996} all < 1: True
+(6) Corollary 7: max of (max_I|p|/sup_E|p|)/(2|I|/|E|-1) over random p and optimal E: 0.985858 (<= 1 up to the mesh 1e-3)

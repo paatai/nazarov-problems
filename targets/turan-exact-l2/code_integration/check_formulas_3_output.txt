@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+2 3 random max/sup 0.99985683 clustered/sup 0.999999999 Denisov (8)/sup 10.465362
+3 5 random max/sup 0.97966653 clustered/sup 0.99999999795 Denisov (8)/sup 22.111177
+4 9 random max/sup 0.94078743 clustered/sup 0.999999993548 Denisov (8)/sup 27.483891
+5 20 random max/sup 0.56847493 clustered/sup 0.999999957338 Denisov (8)/sup 15.947376
+ratio of bound (8) to exact, n=3, M= 1000 2.4999156  pi^2/4= 2.4674011
+ratio of bound (8) to exact, n=3, M= 100000 2.4677244  pi^2/4= 2.4674011
+N 50 kappa_disc/eta / kappa 1.005648364
+N 400 kappa_disc/eta / kappa 1.009746207
+N 3200 kappa_disc/eta / kappa 1.001204413
+arcs: max ratio 0.2332558744745788

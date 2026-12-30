@@ -1,0 +1,39 @@
+Curated by Paata Ivanisvili
+(1) explicit q: relative error of q(0)=p(0): 3.8e-43
+    n=2 complex  flat at b  max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.980806761976  (1 - max = [0.01919 +/- 3.24e-6])
+    n=2 complex  generic    max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.955943071506  (1 - max = [0.04406 +/- 3.08e-6])
+    n=2 complex  peak       max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.991210393898  (1 - max = [0.008790 +/- 3.95e-7])
+    n=2 real     flat at b  max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999955788615  (1 - max = [4.421e-5 +/- 1.39e-9])
+    n=2 real     generic    max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999989801472  (1 - max = [1.020e-5 +/- 1.48e-9])
+    n=2 real     peak       max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999998798112  (1 - max = [1.202e-6 +/- 1.12e-10])
+    n=3 complex  flat at b  max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.989283512374  (1 - max = [0.01072 +/- 3.52e-6])
+    n=3 complex  generic    max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.926381269144  (1 - max = [0.07362 +/- 1.28e-6])
+    n=3 complex  peak       max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.983410422651  (1 - max = [0.01659 +/- 4.23e-7])
+    n=3 real     flat at b  max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999756158980  (1 - max = [0.0002438 +/- 4.11e-8])
+    n=3 real     generic    max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999551945558  (1 - max = [0.0004481 +/- 4.56e-8])
+    n=3 real     peak       max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999966318719  (1 - max = [3.368e-5 +/- 1.29e-9])
+    n=4 complex  flat at b  max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.988980802338  (1 - max = [0.01102 +/- 8.03e-7])
+    n=4 complex  generic    max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.941754837434  (1 - max = [0.05825 +/- 4.84e-6])
+    n=4 complex  peak       max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.988084818186  (1 - max = [0.01192 +/- 4.82e-6])
+    n=4 real     flat at b  max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999937791973  (1 - max = [6.221e-5 +/- 1.98e-9])
+    n=4 real     generic    max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999552187485  (1 - max = [0.0004478 +/- 1.26e-8])
+    n=4 real     peak       max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999985431431  (1 - max = [1.457e-5 +/- 1.44e-9])
+    n=5 complex  flat at b  max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.990221572096  (1 - max = [0.009778 +/- 4.29e-7])
+    n=5 complex  generic    max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.930458838856  (1 - max = [0.06954 +/- 1.17e-6])
+    n=5 complex  peak       max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.989975777447  (1 - max = [0.01002 +/- 4.23e-6])
+    n=5 real     flat at b  max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999857282475  (1 - max = [0.0001427 +/- 1.76e-8])
+    n=5 real     generic    max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999684570601  (1 - max = [0.0003154 +/- 2.94e-8])
+    n=5 real     peak       max over p and a of int_a^b|q|^2/int_a^b|p|^2 = 0.999968998038  (1 - max = [3.100e-5 +/- 1.97e-9])
+(2) conic feasibility (no formula used): min over q of max over the grid of the ratio, worst case over p; must be <= 1
+    n=2 complex  flat at b  0.970994150
+    n=2 complex  generic    0.250607585
+    n=2 complex  peak       0.978042945
+    n=2 real     flat at b  0.994852747
+    n=2 real     generic    0.523005246
+    n=2 real     peak       1.000046491
+    n=3 complex  flat at b  0.972349546
+    n=3 complex  generic    0.207555093
+    n=3 complex  peak       0.986731046
+    n=3 real     flat at b  0.993470750
+    n=3 real     generic    0.286345899
+    n=3 real     peak       0.999867892

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+closed form of kappa_{d,p} (p <= 6, d <= 13): True
+max of E_z^2/(2 pi kappa) over random |z_l| = 1, N > p: 1.000000000 (< 1)
+p=2 d=10: exact maximum 0.318182, Denisov (8) 1.297996, p^2/d = 0.400000
+p=3 d=30: exact maximum 0.255865, Denisov (8) 0.964479, p^2/d = 0.300000
+p=5 d=100: exact maximum 0.220308, Denisov (8) 0.800429, p^2/d = 0.250000
+p=10 d=1000: exact maximum 0.095119, Denisov (8) 0.276736, p^2/d = 0.100000

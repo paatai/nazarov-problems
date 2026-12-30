@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+n 2 worst ratio 0.999700847637407
+n 3 worst ratio 0.998091069564679
+n 4 worst ratio 0.999666468718121
+n 5 worst ratio 0.999495103745723

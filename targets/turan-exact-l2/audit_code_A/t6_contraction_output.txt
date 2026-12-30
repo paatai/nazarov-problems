@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+(1) |transform of C h (closed form) - simplex mean of hhat(m_theta)| <= 7.3e-31 (tail of the integral beyond t=24: about 1e-28)
+(2) largest singular value of C on polynomials of degree <= 16 in L^2(0,T): {(2, 'complex'): 0.9991148025, (2, 'real'): 0.9999999256, (3, 'complex'): 0.9978059002, (3, 'real'): 0.9999999121, (4, 'complex'): 0.9985461432, (4, 'real'): 0.9999998784} ; all <= 1 up to rounding: True

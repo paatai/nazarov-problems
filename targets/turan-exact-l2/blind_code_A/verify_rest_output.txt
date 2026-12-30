@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Lemma 5: min relative second difference of D, n=1..8: -1.8503717077085943e-16
+Theorem 6(a) max ratio (<=1): 1.0000000000000009
+Theorem 6(b) max ratio (<=1): 0.7425594844077146
+Corollary 7 max ratio (<=1): 0.9712280627167228
+(1.1) max ratio (<=1): 0.5213363133529152  (1.2) max ratio (<=1): 0.3290275272833379
+adversarial search n=2, Theorem 6(b) best ratio: 1.0000000000113516
+adversarial search n=2, Corollary 7 best ratio: 0.9999739028623487

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+(1) |z|=1   N=n  max K_z/kappa = 1.000000000000, 1 - max = [+/- 3.70e-97] (n=2 m=6 N=2 spread 0.3)
+(1) |z|=1   N>n  max K_z/kappa = 1.000000000000, 1 - max = [+/- 3.20e-98] (n=2 m=4 N=7 spread 1)
+(1) |z|>=1  N=n  max K_z/kappa = 0.998041775134, 1 - max = [0.001958 +/- 2.25e-7] (n=2 m=5 N=2 spread 3.14159)
+(1) |z|>=1  N>n  max K_z/kappa = 0.999452835110, 1 - max = [0.0005472 +/- 3.52e-8] (n=2 m=5 N=4 spread 0.3)
+(2) F_z: coefficients outside m+1..m+N: 1.9e-89; F_z(z_j)-1: 4.4e-88; |F_z - simplex mean|: 1.0e-27; max |b_theta(u)|/|u| = 1.000000; max sum|h_z|^2/kappa = 0.980462446
+(3) control with |z_j| < 1: K_z/kappa = 6.0691 (must exceed 1)
+(4) literal case z_1=..=z_n=1 with constant coefficients: sup = 1/N = 0.2000, kappa(n=3,m=2,N=5) = 40.4857: kappa is the confluent (polynomial) value

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Lemma 2.1, n=3, upper half-plane: rel. error 2.24e-16
+Theorem 1.2, n=2, explicit q: max ratio 0.9996107024
+Corollary 1.7 (sublevel sets on a grid, discretisation error about 1/k): max ratio 0.968424

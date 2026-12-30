@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+(1),(2) max over Lambda, J, t0 of |J|K(t0,t0)/(e^{2B|I|} S_n(2r-1)): {('complex', 'I=J'): 0.991319, ('complex', 'J<I'): 0.949105, ('real', 'I=J'): 0.999961, ('real', 'J<I'): 0.999909} all < 1: True
+(3) max of sup_I|p|/sup_J|p| relative to (1.2): 0.5478, relative to Corollary 4(b): 0.2713 (both must be <= 1)
+(4) Corollary 4(c), chain of inequalities for a = 1e-4 ... 50, n <= 11: True

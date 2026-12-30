@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Claims: Theorems 1, 2, 3, Corollary 4, Theorems 5, 6, Corollary 7 (exact L2 form of the lemma of Turan for two intervals; best absolute constant 4)
+Ready for review: Tuesday 29 December 2026, 14:34 PT
+md5 constructor_A.md b6cad8c8328bf46e2d131c0fa269ee8d
+md5 blind_statements_A.md 5e995a0543c1087fad6c50866e0a5d64

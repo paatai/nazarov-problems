@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+self test K: 6.7786767566e+02 6.7786767566e+02
+n=3, spread of Lambda >= 0.3: 120 restarts, largest ratios K_E(0,0) delta/S_n(2/delta-1):
+   0.999315  density 0.95  Lambda [0.0, 0.182, 0.316]  E [(0.05, 1.0)]
+   0.999312  density 0.95  Lambda [0.0, 0.176, 0.318]  E [(0.05, 1.0)]
+   0.999309  density 0.95  Lambda [0.0, 0.15, 0.319]  E [(0.05, 1.0)]
+   0.999297  density 0.95  Lambda [0.0, 0.226, 0.311]  E [(0.05, 1.0)]
+   0.999285  density 0.95  Lambda [0.0, 0.227, 0.314]  E [(0.05, 1.0)]
+any ratio above 1 (up to the mesh error 1e-3): False
+self test K: 6.7786767566e+02 6.7786767566e+02
+n=3, spread of Lambda >= 3: 120 restarts, largest ratios K_E(0,0) delta/S_n(2/delta-1):
+   0.938646  density 0.95  Lambda [0.0, 1.692, 3.002]  E [(0.05, 1.0)]
+   0.938452  density 0.95  Lambda [0.0, 1.655, 3.01]  E [(0.05, 1.0)]
+   0.938347  density 0.95  Lambda [0.0, 1.709, 3.008]  E [(0.05, 1.0)]
+   0.938203  density 0.95  Lambda [0.0, 1.37, 3.017]  E [(0.05, 1.0)]
+   0.937593  density 0.95  Lambda [0.0, 1.895, 3.002]  E [(0.05, 1.0)]
+any ratio above 1 (up to the mesh error 1e-3): False

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+largest exact minimax values (n=2, same random stream):
+   minimax = 0.999997211290, 1 - minimax = [2.7887e-6 +/- 9.87e-12] ; max ratio of the explicit q = 0.999997681218 ; lambda = [0.1304 0.1425] real peak
+   minimax = 0.998023676373, 1 - minimax = [0.0019763 +/- 2.37e-8] ; max ratio of the explicit q = 0.998253433025 ; lambda = [-0.1076  0.1666] real peak
+   minimax = 0.994849920000, 1 - minimax = [0.0051501 +/- 2.01e-8] ; max ratio of the explicit q = 0.999824594713 ; lambda = [0.0935 0.166 ] real flat at b
+   minimax = 0.994608131146, 1 - minimax = [0.0053919 +/- 3.12e-8] ; max ratio of the explicit q = 0.999582199576 ; lambda = [-0.4192 -0.5312] real flat at b
+   minimax = 0.987785112456, 1 - minimax = [0.012215 +/- 1.13e-7] ; max ratio of the explicit q = 0.992741977134 ; lambda = [-0.6999 -0.2334] real flat at b
+   minimax = 0.980073211735, 1 - minimax = [0.019927 +/- 2.12e-7] ; max ratio of the explicit q = 0.985010410023 ; lambda = [ 0.1959 -0.4743] real flat at b
+all minimax values < 1: True  ( 77 instances )

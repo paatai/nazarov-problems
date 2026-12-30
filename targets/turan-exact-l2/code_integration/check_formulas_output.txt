@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Thm 1.1 largest ratio (n>=1, single real frequency gives 1): 1.0
+Thm 1.1, n>=2, real: 0.999233273232458
+centre, n=2: polynomial value 0.5  cos(pi t/2): 1.0
+(1.10) max of sum/(4r)^{2(n-1)}: 0.74999925  <= 49/60 = 0.8166666667
+Thm 1.5: explicit kappa vs Gram, rel. dev. 2.3e-49 ; largest ratio 1.0
+m=-1 closed form, rel. dev. 2.67e-51

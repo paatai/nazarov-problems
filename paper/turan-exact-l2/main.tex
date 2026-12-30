@@ -1,0 +1,723 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exact L2 form of Turan's lemma and the constant 4},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\E}{\mathop{\mathbb{E}}\nolimits}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\mathrm{meas}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\arsinh}{arsinh}
+
+\begin{document}
+
+\title[The exact $L^2$ form of Tur\'an's lemma]{The exact $L^2$ form of Tur\'an's lemma\\ and the constant $4$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A05; Secondary 26D15, 30H10, 41A17, 41A44}
+\keywords{Tur\'an's lemma, exponential sums, power sums, Legendre polynomials, Nikolskii inequality, Hardy spaces, composition operators}
+
+\begin{abstract}
+Let $p$ be a sum of $n$ exponentials with real frequencies, and let $0\le a<b$. We prove that $|p(0)|^2\le\kappa\int_a^b|p|^2$, where $\kappa$ is the best constant for algebraic polynomials of degree $n-1$; it is an explicit sum of squares of values of Legendre polynomials. The inequality is also true for complex frequencies with nonpositive imaginary parts. It follows that Tur\'an's lemma $\sup_I|p|\le(A|I|/|J|)^{n-1}\sup_J|p|$ for intervals $J\subset I$ holds with $A=4$ for every $n$, with the additional factor $e^{|I|\max|\im\lambda_j|}$ if the frequencies $\lambda_j$ are complex, and no smaller absolute constant is possible. Nazarov had pointed out that this constant was unknown. The $L^2$ inequality and its consequences also answer questions of Hal\'asz, Denisov, Erd\'elyi and Zhang. The proof is short. We compose the Fourier transform of the extremal function for polynomials with rational maps of the upper half-plane into itself, which does not increase the norm in the Hardy space $H^2$. The compositions have essential singularities, but their mean over a simplex is an entire function of the right exponential type. In this way we also find, for every $p$, one polynomial $q$ of degree at most $n-1$ with $q(0)=p(0)$ and $\int_a^b|q|^2\le\int_a^b|p|^2$ for all $a\in[0,b)$. The same method gives an exact inequality for power sums. For measurable sets $E\subset I$ in place of $J$ we prove the exact $L^2$ inequality for $n=2$ and for algebraic polynomials, and we reduce the general case to sums whose modulus is largest at an endpoint of $I$ only.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+Let $\Lambda=(\lambda_1,\dots,\lambda_n)$ be a list of complex numbers, in which repetitions are allowed. By $H_\Lambda$ we denote the $n$-dimensional space spanned by the functions $t^ke^{i\lambda t}$, where $\lambda$ is a member of $\Lambda$ and $k\ge0$ is an integer smaller than the multiplicity of $\lambda$ in $\Lambda$. If the $\lambda_j$ are distinct, then $H_\Lambda$ consists of the sums $\sum_jc_je^{i\lambda_jt}$. If all $\lambda_j$ are $0$, then $H_\Lambda=\cP_{n-1}$, the space of algebraic polynomials of degree at most $n-1$ with complex coefficients. We call the elements of $H_\Lambda$ \emph{exponential sums with $n$ terms}, and the $\lambda_j$ their \emph{frequencies}. Intervals are bounded, and $|\cdot|$ is the Lebesgue measure.
+
+Tur\'an's lemma \cite{Tu} says that for sums with $n$ terms and real frequencies
+\begin{equation}\label{eq:turan}
+\sup_I|p|\le\Bigl(\frac{A\,|I|}{|J|}\Bigr)^{n-1}\sup_J|p|\qquad(J\subset I\text{ intervals, }|J|>0)
+\end{equation}
+with $A=4e$. Nazarov \cite{N1,N2} proved that there is an absolute constant $A$ such that
+\begin{equation}\label{eq:nazarov}
+\sup_I|p|\le\Bigl(\frac{A\,|I|}{|E|}\Bigr)^{n-1}e^{|I|\max_j|\im\lambda_j|}\sup_E|p|
+\end{equation}
+for all $p\in H_\Lambda$, all intervals $I$ and all measurable sets $E\subset I$ with $|E|>0$. In the note \cite{N1}, an announcement of \cite{N2}, he introduces \eqref{eq:nazarov} with the words (p.~196 of the English translation; p.~119 of the Russian original):
+\begin{quote}
+The main obstacle for the proof of the best possible inequality (if not to get interested in the sharp value of the constant, the latter being unknown even for the case of two intervals), namely, [\eqref{eq:nazarov}] is the absence of complete information about complex zeros of $p(z)$ \dots
+\end{quote}
+In this paper we find the best absolute constant for two intervals. It is $4$, the constant for algebraic polynomials. For measurable sets $E$ the question remains open; we have only partial results (Theorem~\ref{thm:measurable}, Corollary~\ref{cor:two} and Section~\ref{s:open}). For polynomials the constant $4$ comes from the inequality of Remez \cite{Re},
+\begin{equation}\label{eq:remez}
+\sup_I|q|\le T_{n-1}\Bigl(\frac{2|I|}{|E|}-1\Bigr)\sup_E|q|\qquad(q\in\cP_{n-1}),
+\end{equation}
+where $T_{n-1}$ is the Chebyshev polynomial; for intervals $E$ this is Chebyshev's inequality. For $n\ge2$ all zeros of $T_{n-1}(2x-1)$ lie in $(0,1)$, and the leading coefficient is $2^{2n-3}$. So $T_{n-1}(2r-1)\le\frac12(4r)^{n-1}$ for $r\ge1$, and the quotient of the two sides tends to $1$ as $r\to\infty$.
+
+\subsection{The \texorpdfstring{$L^2$}{L2} inequality}\label{ss:results}
+Let $P_k$ be the Legendre polynomials, $P_k(1)=1$. For $0\le a<b$ we put
+\begin{equation}\label{eq:kappa}
+\kappa_n(a,b)=\frac1{b-a}\sum_{k=0}^{n-1}(2k+1)\,P_k\Bigl(\frac{b+a}{b-a}\Bigr)^2.
+\end{equation}
+The functions $\bigl(\frac{2k+1}{b-a}\bigr)^{1/2}P_k\bigl(\frac{2t-a-b}{b-a}\bigr)$, $0\le k<n$, are an orthonormal basis of $\cP_{n-1}$ in $L^2(a,b)$, and $P_k(-x)^2=P_k(x)^2$. Therefore
+\begin{equation}\label{eq:kappamax}
+\kappa_n(a,b)=\max\Bigl\{|q(0)|^2\Big/\int_a^b|q(t)|^2\,dt\,\colon\ 0\ne q\in\cP_{n-1}\Bigr\}.
+\end{equation}
+For example, $\kappa_n(0,b)=n^2/b$. Our main result says that this number is also the constant for exponential sums.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge1$, $0\le a<b$, and let $\Lambda=(\lambda_1,\dots,\lambda_n)$ be a list of complex numbers with $\im\lambda_j\le0$, for example of real numbers. Then
+\begin{equation}\label{eq:main}
+|p(0)|^2\le\kappa_n(a,b)\int_a^b|p(t)|^2\,dt\qquad\text{for all }p\in H_\Lambda.
+\end{equation}
+There is equality for some $p\ne0$ if and only if $\lambda_1=\dots=\lambda_n\in\R$. The constant $\kappa_n(a,b)$ cannot be replaced by a smaller one if only sums with $n$ distinct real frequencies are considered.
+\end{theorem}
+
+By a translation and, if necessary, a reflection, \eqref{eq:main} gives the following. Let the frequencies be real, let $J$ be an interval, and let $x\in\R$ be a point that is not in the interior of $J$, at distance $d\ge0$ from $J$. Then
+\begin{equation}\label{eq:distance}
+|p(x)|^2\le\frac1{|J|}\sum_{k=0}^{n-1}(2k+1)\,P_k\Bigl(1+\frac{2d}{|J|}\Bigr)^2\int_J|p|^2 .
+\end{equation}
+For $J=[-1,1]$ and $x\ge1$ this is $|p(x)|^2\le\sum_{k<n}(k+\frac12)P_k(x)^2\int_{-1}^1|p|^2$. For points in the interior of $J$ the comparison with polynomials is false (Remark~\ref{rem:hypotheses}).
+
+Theorem~\ref{thm:main} follows from a stronger statement, in which the same polynomial serves all left endpoints $a$.
+
+\begin{theorem}\label{thm:onepoly}
+Let $\im\lambda_j\le0$ for all $j$, and let $b>0$. For every $p\in H_\Lambda$ there is a polynomial $q\in\cP_{n-1}$ with $q(0)=p(0)$ and
+\begin{equation}\label{eq:onepoly}
+\int_a^b|q|^2\,dt\le\int_a^b|p|^2\,dt\qquad\text{for all }a\in[0,b).
+\end{equation}
+Consequently $\int_0^b|q|^2\varrho\,dt\le\int_0^b|p|^2\varrho\,dt$ for every nondecreasing function $\varrho\colon(0,b)\to[0,\infty)$.
+\end{theorem}
+
+So for every such weight $\varrho$ the best constant $C$ in $|p(0)|^2\le C\int_0^b|p|^2\varrho\,dt$ for $p\in H_\Lambda$ is at most the best constant for $p\in\cP_{n-1}$. For the characteristic function $\varrho$ of $(a,b)$ this is \eqref{eq:main}.
+
+\subsection{Tur\'an's lemma}
+From Theorem~\ref{thm:main} we obtain Tur\'an's lemma with the best absolute constant.
+
+\begin{theorem}\label{thm:turan}
+Let $\lambda_1,\dots,\lambda_n$ be complex numbers, $B=\max_j|\im\lambda_j|$ and $p\in H_\Lambda$. Let $J\subset I$ be intervals with $|J|>0$, and let $r=|I|/|J|$. Then
+\begin{equation}\label{eq:turanL2}
+\sup_I|p|^2\le e^{2B|I|}\,\sum_{k=0}^{n-1}(2k+1)P_k(2r-1)^2\cdot\frac1{|J|}\int_J|p|^2\,dt ,
+\end{equation}
+and for $n\ge2$
+\begin{equation}\label{eq:turan4}
+\sup_I|p|\le c\,\Bigl(\frac{4|I|}{|J|}\Bigr)^{n-1}e^{B|I|}\,\sup_J|p|,\qquad c=\bigl(\tfrac{49}{60}\bigr)^{1/2}<1 .
+\end{equation}
+\end{theorem}
+
+For $B=0$ the inequality \eqref{eq:turanL2} is sharp for all $n$ and $r$; there is equality for suitable polynomials. For $n\ge2$ let $A_n$ be the smallest number $A$ for which \eqref{eq:turan} holds for all sums $p$ with $n$ terms and real frequencies and for all intervals $J\subset I$. By \eqref{eq:turan4} and by the Chebyshev polynomials (see Section~\ref{ss:proofturan}),
+\begin{equation}\label{eq:An}
+4\cdot2^{-1/(n-1)}\le A_n\le4\,\bigl(\tfrac{49}{60}\bigr)^{1/(2(n-1))}<4\quad(n\ge2),\qquad \sup_nA_n=\lim_{n\to\infty}A_n=4 .
+\end{equation}
+So \eqref{eq:nazarov} is true for two intervals with $A=4$, for all $n$ and all complex frequencies, and no smaller absolute constant is possible, not even for real frequencies.
+
+\begin{corollary}\label{cor:consequences}
+Let $p$ be a sum with $n$ terms and real frequencies, let $J\subset I$ be intervals, $|J|>0$, and let $r=|I|/|J|$.
+\begin{enumerate}
+\item[(a)] $\sup_J|p|\le n\,|J|^{-1/2}\bigl(\int_J|p|^2\bigr)^{1/2}$, and the constant $n$ is best possible.
+\item[(b)] $\sup_I|p|\le n\,\rho(r)^{n-1}\sup_J|p|$, where $\rho(r)=2r-1+2\sqrt{r^2-r}$. So, if $M_n(r)$ is the best constant $M$ in $\sup_I|p|\le M\sup_J|p|$ for given $n$ and $r$, then
+\begin{equation}\label{eq:rate}
+\tfrac12\,\rho(r)^{n-1}\le T_{n-1}(2r-1)\le M_n(r)\le n\,\rho(r)^{n-1},\qquad\lim_{n\to\infty}M_n(r)^{1/(n-1)}=\rho(r).
+\end{equation}
+\item[(c)] If $f(x)=\sum_{j=1}^nb_je^{\mu_jx}$ with $b_j\in\C$ and $\re\mu_j\ge0$, then for every $a>0$
+\[
+|f(0)|\le n\,e^{2(n-1)\arsinh\sqrt a}\max_{a\le x\le a+1}|f(x)|\le n\,e^{2(n-1)\sqrt a}\max_{a\le x\le a+1}|f(x)|.
+\]
+Here $e^{2(n-1)\arsinh\sqrt a}\le2\,T_{n-1}(1+2a)$. So the first estimate is exact for every $n$ and $a$ up to the factor $2n$, and the constant $2$ in the last exponent is best possible.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Power sums}
+Tur\'an derived his lemma from inequalities for power sums. The method of this paper gives an exact inequality of this kind for the $\ell^2$ norm.
+
+\begin{theorem}\label{thm:powersums}
+Let $m\ge-1$ and $N\ge n\ge1$ be integers, and let
+\begin{equation}\label{eq:kappadisc}
+\kappa_n^\circ(m,N)=\max\Bigl\{|q(0)|^2\Big/\sum_{k=m+1}^{m+N}|q(k)|^2\,\colon\ 0\ne q\in\cP_{n-1}\Bigr\}.
+\end{equation}
+Let $b_j,z_j\in\C$, $|z_j|\ge1$, and $S_k=\sum_{j=1}^nb_jz_j^k$. Then
+\begin{equation}\label{eq:powersums}
+|S_0|^2\le\kappa_n^\circ(m,N)\sum_{k=m+1}^{m+N}|S_k|^2 .
+\end{equation}
+The constant is best possible, also for distinct $z_1,\dots,z_n$ with $|z_j|=1$.
+\end{theorem}
+
+So the confluent case, in which $S_k$ is replaced by $q(k)$ with $q\in\cP_{n-1}$ (this is the limit $z_1,\dots,z_n\to1$), is the extremal one. The number $\kappa_n^\circ(m,N)$ can be computed with the discrete Chebyshev polynomials, see \eqref{eq:discrete}. For $N=n$ the theorem is due to Makai \cite{Ma1} and, for $|z_j|=1$, to Dancs \cite{Da}; see Section~\ref{ss:literature}.
+
+\subsection{Measurable sets}
+One may ask whether \eqref{eq:turanL2}, with $B=0$, remains true if $J$ is replaced by a measurable set $E\subset I$ and $r$ by $|I|/|E|$. For $0<\delta\le T$ let
+\begin{equation}\label{eq:phi}
+\varphi_n(\delta,T)=\frac1{\kappa_n(T-\delta,T)}=\delta\,\Bigl(\sum_{k=0}^{n-1}(2k+1)P_k\Bigl(\frac{2T}\delta-1\Bigr)^2\Bigr)^{-1}.
+\end{equation}
+The question is whether
+\begin{equation}\label{eq:X}
+\int_E|p|^2\,dt\ge\varphi_n(|E|,T)\,|p(x)|^2\qquad(E\subset[0,T],\ |E|>0,\ x\in[0,T])
+\end{equation}
+for all sums $p$ with $n$ terms and real frequencies. By \eqref{eq:kappamax}, for $x=0$ and $E=[T-\delta,T]$ there is equality in \eqref{eq:X} for a polynomial.
+
+\begin{theorem}\label{thm:measurable}
+\begin{enumerate}
+\item[(a)] For every $n$, \eqref{eq:X} is true for all polynomials $p\in\cP_{n-1}$.
+\item[(b)] For $n=2$, \eqref{eq:X} is true for all sums $p$ with two terms and real frequencies.
+\item[(c)] Let $n$ be given. If \eqref{eq:X} is true for all sums $p$ with $n$ terms and real frequencies in the case in which $x=0$ and $|p(t)|<|p(0)|$ for $0<t\le T$, then it is true for all these sums without this restriction.
+\item[(d)] Let $\im\lambda_j\le0$ for all $j$, and let $\varrho\colon(0,T)\to[0,1]$ be nondecreasing with $\int_0^T\varrho=\delta>0$. Then $\int_0^T|p|^2\varrho\,dt\ge\varphi_n(\delta,T)\,|p(0)|^2$ for all $p\in H_\Lambda$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:two}
+Let $p$ be a sum with two terms and real frequencies, $I$ an interval, and $E\subset I$ a measurable set with $|E|>0$. Then
+\[
+\sup_I|p|\le\Bigl(\frac{2|I|}{|E|}-1\Bigr)\sup_E|p| ,
+\]
+and this is best possible for every value of $|I|/|E|$. So the best constant in \eqref{eq:turan} with measurable sets $E\subset I$ in place of $J$ is $2$ for $n=2$.
+\end{corollary}
+
+For $n\ge3$ we do not know whether \eqref{eq:X} is true for all measurable sets.
+
+\subsection{Comparison with the literature}\label{ss:literature}
+
+\emph{Two intervals.} Tur\'an deduced \eqref{eq:turan} from his first main theorem on power sums: if $|z_j|\ge1$ and $m\ge0$, then $|S_0|\le(2e(m+n)/n)^n\max_{m<k\le m+n}|S_k|$ (\cite[p.~40]{Tu}, quoted from \cite[(1)]{Ma2}). Makai \cite{Ma2} and de Bruijn \cite{dB} found the best constant in this theorem; it is $\sum_{j<n}2^j\binom{m+j}j$. From this one obtains $A_3=2\sqrt2$ and, for every $n\ge2$, an upper bound for $A_n$ that is less than $2e$ and tends to $2e$ as $n\to\infty$; see \cite[Appendix~A]{Old}. We know of no better bound in the literature for large $n$. For a sum $g(t)=\sum_{j=1}^nb_je^{2\pi im_jt}$ with integers $m_j$ and for an arc $J$ of length $L$ in the circle $\R/\mathbb Z$, Montgomery \cite[p.~282]{Mo} deduces $\max|g|\le(2e/L)^{n-1}\max_J|g|$ from Tur\'an's theorem. By \eqref{eq:turan4} with $|I|=1$ one can write $4$ in place of $2e$. Since every point of the circle lies in an interval $I\supset J$ with $|I|\le(1+L)/2$, one can even replace $2e/L$ by $2(1+L)/L$.
+
+\emph{The questions of Hal\'asz.} Let $f$ be as in Corollary~\ref{cor:consequences}(c). Hal\'asz recalls the estimate $|f(0)|\le(2e(a+1))^n\max_{[a,a+1]}|f|$ of Tur\'an and writes \cite[p.~259]{Ha}: ``For some of these applications it would be important to have the accurate constant factor up to $\exp(o(n))$ in this and related results.'' He proves $|f(0)|\le30\,n^2e^{6n\sqrt a}\max_{[a,a+1]}|f|$ for $0<a\le1$, and he says about the Chebyshev polynomials: ``It would be interesting to see whether they also furnish the best possible constant in place of our~$6$.'' Lorch and Russell \cite[Corollary~2.1]{LR} replaced $6$ by a constant close to $3.3$. Corollary~\ref{cor:consequences}(c) answers both questions. The factor is known up to $2n$, for every $a>0$, and the best constant in place of $6$ is $2$, the one of the Chebyshev polynomials.
+
+\emph{Evaluation at an endpoint.} For $[a,b]=[0,1]$ Theorem~\ref{thm:main} says that
+\begin{equation}\label{eq:endpoint}
+|f(0)|\le n\,\|f\|_{L^2[0,1]}\qquad\text{for }f(t)=\sum_{j=1}^na_je^{\mu_jt},\quad a_j\in\C,\ \re\mu_j\ge0 .
+\end{equation}
+K\'os \cite{Ko} proved this with $2n$ in place of $n$, see \cite[(1.2)]{Er}. Denisov \cite[Lemma~3.2]{De} has $\pi n/2$ for purely imaginary $\mu_j$, and Erd\'elyi \cite[(1.5)]{Er} observed that this holds for $\re\mu_j\ge0$. Denisov writes after his lemma: ``We believe that the duality argument can be used to replace $\pi/2$ by the optimal constant $1$ after the analysis of orthogonal polynomials for measures with Fisher--Hartwig singularities.'' Erd\'elyi proved \eqref{eq:endpoint} for real $a_j$ and distinct real $\mu_j\ge0$ \cite[Theorem~4.1 of the arXiv version]{Er}, and he writes about the general case (quoted from the arXiv version, Section~1): ``We suspect that the above inequality holds for all $f\in\mathcal T_n$ or perhaps for all $f\in\mathcal E_n^+$ at least with $n$ replaced by $(1+\eps_n)n$, where $\eps_n$ tends to $0$ as $n$ tends to $\infty$.'' Here $\mathcal E_n^+$ is the class in \eqref{eq:endpoint}, and $\mathcal T_n$ is the subclass with purely imaginary $\mu_j$. In the published version this is stated as a conjecture. Theorem~\ref{thm:main} proves it for $\mathcal E_n^+$, with $n$ itself.
+
+\emph{Evaluation outside of the interval.} For sums $g$ with $n$ terms and real frequencies and for $x\ge1$, Zhang \cite[Theorem~1.1]{Zh} proved $|g(x)|\le C\,n\,e^{4n\,\mathrm{arcosh}\,x}\,\|g\|_{L^2[-1,1]}$, which improves an estimate of Chen and Price \cite{CP}. He notes that the supremum of $|g(x)|^2/\|g\|_{L^2[-1,1]}^2$ is at least $\sum_{k<n}\frac{2k+1}2P_k(x)^2$ and writes \cite[Section~1.2.4]{Zh}: ``A natural question is whether equality holds. This would identify the exact finite-interval extrapolation constant and show that it is approached by coalescing frequencies.'' By \eqref{eq:distance} equality holds for all $n$ and all $x\ge1$; for $n\ge2$ the supremum is not attained in his class of sums $\sum_jc_je^{i\lambda_jt}$. He proves the analogous statement for the norm with the weight $e^{\alpha(t-1)}$ on $(-\infty,1]$, where Laguerre polynomials appear. This is not contained in our results, because the weights in Theorem~\ref{thm:onepoly} do not decrease with the distance from the point of evaluation.
+
+\emph{The $L^2$ norm on both sides.} Improving a result of Tur\'an, Tijdeman \cite[(1.6)]{Ti} proved for $\alpha\ge\beta$ and $\delta>0$ that
+\[
+\int_\beta^{\beta+\delta}|y|^2\,dt\le\Bigl(\frac{2e(\alpha-\beta+\delta)}\delta\Bigr)^{2n}e^{2(\alpha-\beta+\delta)|A|}\int_\alpha^{\alpha+\delta}|y|^2\,dt
+\]
+for all solutions $y$ of a linear differential equation of order $n$ with constant coefficients for which the zeros of the characteristic polynomial have real parts at least $A$. If the two intervals are disjoint, then we obtain from Theorem~\ref{thm:main}, as in Section~\ref{ss:proofturan}, the same estimate with $4$ in place of $2e$ and with the exponent $2(n-1)$ in place of $2n$.
+
+\emph{Power sums.} Let $N=n$. Then the numbers $\gamma_k$ with $\sum_{k=m+1}^{m+n}\gamma_kS_k=S_0$ are determined by $z_1,\dots,z_n$ (if these are distinct), and by a theorem of Makai each $|\gamma_k|$ is largest if all $z_j$ coincide and have modulus $1$; see \cite{Ma1}, \cite[Section~3]{dB} and, for the sum of the squares and $|z_j|=1$, \cite[Theorem~1]{Da}. This gives Theorem~\ref{thm:powersums} for $N=n$. For $N>n$ the numbers $\gamma_k$ are not unique, and we found only estimates that are not sharp, for example those that follow from \cite[(8)]{De} and \cite[(1)]{TV}. The cases $m=0$ and $m=-1$ are related to extremal problems for polynomials on the unit circle, see Remarks~\ref{rem:zeros} and~\ref{rem:denisov}.
+
+\emph{Arrays of radiators.} For real frequencies the case $a=0$ of \eqref{eq:main} has an interpretation in antenna theory. Let $n$ isotropic radiators lie on a line at the points $x_1,\dots,x_n$, and let $c_1,\dots,c_n$ be their complex amplitudes. In a direction that forms the angle $\phi$ with the line the field is proportional to $p(\cos\phi)$, where $p(u)=\sum_jc_je^{i\varkappa x_ju}$ and $\varkappa$ is the wave number. The directivity in the direction of the line is the quotient of $|p(1)|^2$ and $\frac12\int_{-1}^1|p(u)|^2\,du$. It is well known that for a given $n$ the maximal directivity tends to $n^2$ if the distances between the radiators tend to $0$ (Uzkov 1946, quoted from \cite[p.~1249]{MT}), and that $n^2$ is the largest value for all configurations in space with vanishing distances (Parsons \cite{Pa}). By \eqref{eq:distance} the directivity is at most $n^2$ for all positions $x_1,\dots,x_n$ on the line, and by Theorem~\ref{thm:main} it is smaller than $n^2$ if $n\ge2$. We did not find a proof of this in the literature on antennas.
+
+\emph{Measurable sets.} For real frequencies Nazarov \cite[Theorem~1.5]{N2} has $A=316$ in \eqref{eq:nazarov}. Friedland \cite{Fr} gave a new proof with an unspecified constant, and he writes: ``No sharpness is claimed for the absolute constant in the algebraic base.'' For sums with integer frequencies and subsets of the circle, Lawton \cite[Theorem~1]{La} and Dobrowolski \cite[Theorem~1.1]{Do} proved inequalities of this kind with a coefficient in place of the maximum on the left side. For polynomials, \eqref{eq:X} is an $L^2$ version of Remez' inequality. We did not find it in the literature, but it may be known. On the circle, the extremal sets for the inequality of Remez with $L^p$ norms on both sides were found recently by Gorbachev and Tikhonov \cite{GT}.
+
+\emph{Coinciding exponents.} For real exponents the extremality of coinciding exponents is known in a stronger form. Let $c\le a<b$, let $\delta_1<\dots<\delta_n$ and $\gamma_1<\dots<\gamma_n$ be real numbers with $\delta_j\le\gamma_j$, let $0<q\le\infty$, and let $w\not\equiv0$ be a continuous function on $[a,b]$. Then the supremum of $|f(c)|/\|fw\|_{L^q[a,b]}$ over the real span of the functions $e^{\delta_jt}$ is at least as large as the supremum over the real span of the functions $e^{\gamma_jt}$. This is proved in \cite[Lemma~3.4]{Er2} with a method of Smith \cite{Sm} and Pinkus; see also \cite[Lemma~12.9 of the arXiv version]{Er}. For $c=0$ and $\delta_j\to0$ one obtains \eqref{eq:main} for the exponentials $e^{\mu_jt}$ with real $\mu_j\ge0$, and the analogous statement for other norms. The proof uses Descartes' rule of signs for real exponential sums, and this tool is not available for complex exponents. For real frequencies the analogous statement for the supremum norm is even false (see Section~\ref{ss:earlier}). Apart from the theorem of Makai for power sums and the theorem of Zhang for the exponential weight, which are mentioned above, we know of no results of this type for complex exponents. Protasov \cite[Conjecture~1]{Pr} asks for one, for the inequality between the supremum norms of a sum and of its derivatives on a half-line. Our method works for $L^2$ norms only.
+
+\emph{Tools.} Lemma~\ref{lem:averages} is a case of the Euler transformation of Carlson's hypergeometric $R$-function \cite[(2.8) and (7.3)]{Ca}, and the first step of its proof is Feynman's formula for products. For real frequencies the maps in Section~\ref{ss:maps} preserve the Lebesgue measure of $\R$, by a theorem of Boole \cite[Art.~33]{Bo}; see also Letac \cite{Le}. The norms of composition operators on $H^2$ of a half-plane were determined by Elliott and Jury \cite{EJ}; their theorem contains Lemma~\ref{lem:maps}(ii), for which we give a short proof. The dual formulation of extremal problems for exponential sums, in which one looks for functions with small norm and prescribed values at the frequencies, goes back to Tur\'an and Hal\'asz. We did not find in the literature the step on which this paper rests, the average of compositions over a simplex.
+
+\emph{What is new.} As far as we know, the following is new: Theorem~\ref{thm:main}, apart from the case of real exponents $i\lambda_j\ge0$; Theorems~\ref{thm:onepoly} and~\ref{thm:turan}; Corollary~\ref{cor:consequences}; Theorem~\ref{thm:powersums} for $N>n$; and Theorem~\ref{thm:measurable} and Corollary~\ref{cor:two}, with the reservation made above for polynomials.
+
+\subsection{Relation to an earlier paper}\label{ss:earlier}
+This paper supersedes the main results of \cite{Old}. There \eqref{eq:turan} was proved with a constant that tends to $4$ if the spread of the frequencies is at most $\eps(n-1)/|I|$ and $\eps\to0$ (Theorem~A and Corollary~A1), and in the same range the growth rate $\rho(r)$ for a fixed ratio $r$ was found (Theorem~A$'$). By \eqref{eq:turan4} and \eqref{eq:rate} no condition on the spread is needed. This also answers Questions~8.1 and~8.2 of \cite{Old} affirmatively. Other results of \cite{Old} are not contained in this paper: the best constant for two exponentials with a given gap and a given ratio $r$ (Proposition~1.1); the optimality of $T_{n-1}(2r-1)$ for sums with nearly coinciding frequencies (Theorem~B); and the fact that $M_n(r)>T_{n-1}(2r-1)$ for every $n\ge3$ if $r>1$ is close to $1$ (Proposition~H). By the last result the analogue of \eqref{eq:distance} for the supremum norm, with the factor $T_{n-1}(1+2d/|J|)$, is false for every $n\ge3$.
+
+\subsection{Idea of the proof}\label{ss:idea}
+Let $h$ be the function on $(a,b)$ that is given by a polynomial of degree at most $n-1$ and satisfies $\int_a^bhq=q(0)$ for all $q\in\cP_{n-1}$. Then $\|h\|_{L^2}^2=\kappa_n(a,b)$, and the Fourier transform $F(z)=\int_a^bh(t)e^{izt}\,dt$ satisfies $F(z)=1+O(z^n)$ as $z\to0$. To prove \eqref{eq:main} we need a function $h_\Lambda\in L^2(a,b)$ with $\|h_\Lambda\|\le\|h\|$ whose Fourier transform $F_\Lambda$ takes the value $1$ at the frequencies $\lambda_j$, because then $p(0)=\int_a^bh_\Lambda p$ for all $p\in H_\Lambda$.
+
+For numbers $\theta_j\ge0$ with $\sum_j\theta_j=1$ consider the rational function $m_\theta(s)=\bigl(\sum_j\theta_j/(s-\lambda_j)\bigr)^{-1}$. It vanishes at the points $\lambda_j$ with $\theta_j>0$, so $F\circ m_\theta$ takes the value $1$ there. Moreover $m_\theta$ maps the upper half-plane into itself, and $m_\theta(s)=s+O(1)$ as $s\to\infty$. Therefore the map $F\mapsto F\circ m_\theta$ does not increase the norm in $H^2$; for real $\lambda_j$ it even preserves the norm, since $m_\theta$ preserves the Lebesgue measure of $\R$. But in general $F\circ m_\theta$ is not the Fourier transform of a function with bounded support, because it has essential singularities at the poles of $m_\theta$. These singularities disappear if we take the mean over all $\theta$. By Lemma~\ref{lem:averages}, for $k\ge n$ the mean of $m_\theta(s)^k$ with respect to the uniform measure on the simplex is a polynomial in $s$ that is divisible by $\prod_j(s-\lambda_j)$. So the mean $F_\Lambda$ of $F\circ m_\theta$ is an entire function, and $F_\Lambda-1$ is divisible by $\prod_j(s-\lambda_j)$. The Paley--Wiener theorem shows that $F_\Lambda$ is the Fourier transform of a function $h_\Lambda$ as required.
+
+The map $h\mapsto h_\Lambda$ is a linear contraction $S$ of $L^2(0,\infty)$. It is causal: if $h$ vanishes on $(0,a)$, then so does $Sh$. By duality this gives Theorem~\ref{thm:onepoly}, and Theorem~\ref{thm:main} follows from it.
+
+Section~\ref{s:averages} contains the lemma on averages and the operator $S$. In Section~\ref{s:mainproofs} we prove Theorems~\ref{thm:onepoly} and~\ref{thm:main}, in Section~\ref{s:turan} Theorem~\ref{thm:turan} and Corollary~\ref{cor:consequences}, in Section~\ref{s:powersums} Theorem~\ref{thm:powersums}, and in Section~\ref{s:measurable} Theorem~\ref{thm:measurable} and Corollary~\ref{cor:two}. Section~\ref{s:open} contains open questions.
+
+\section{Averages over a simplex}\label{s:averages}
+
+\subsection{A change of variables}
+Let $\Delta=\{\theta\in[0,1]^n\colon\sum_j\theta_j=1\}$, with the uniform probability measure. We write $\E$ for the mean with respect to $\theta\in\Delta$. (If $n=1$, then $\Delta$ is a point.) The set of all $x\in(0,\infty)^n$ with $\sum_jx_j\le\varrho$ has the measure $\varrho^n/n!$. Therefore
+\begin{equation}\label{eq:polar}
+\int_{(0,\infty)^n}g(x)\,dx=\int_0^\infty\frac{\varrho^{n-1}}{(n-1)!}\,\E\bigl[g(\varrho\,\theta)\bigr]\,d\varrho
+\end{equation}
+for all integrable functions $g$.
+
+\begin{lemma}\label{lem:averages}
+Let $\zeta_1,\dots,\zeta_n$ lie in an open half-plane $\{z\colon\re(cz)>0\}$ with some $c\ne0$, and let $m_\theta=\bigl(\sum_j\theta_j/\zeta_j\bigr)^{-1}$ for $\theta\in\Delta$. Then
+\begin{equation}\label{eq:averages}
+\E\bigl[m_\theta^n\,W(m_\theta)\bigr]=\zeta_1\zeta_2\cdots\zeta_n\ \E\Bigl[W\Bigl(\sum_j\theta_j\zeta_j\Bigr)\Bigr]
+\end{equation}
+for every entire function $W$.
+\end{lemma}
+
+\begin{proof}
+The numbers $1/\zeta_j$ lie in the half-plane $\{v\colon\re(c^{-1}v)>0\}$, which is convex. So $\sum_j\theta_j/\zeta_j\ne0$, and $m_\theta$ and $\sum_j\theta_j\zeta_j$ stay in compact sets. If we expand $W$ in its power series, which converges uniformly on compact sets, we see that it is enough to prove \eqref{eq:averages} for $W(z)=z^l$, $l\ge0$. Then both sides are homogeneous of degree $n+l$ in $(\zeta_1,\dots,\zeta_n)$, and we may assume that $c=1$, so that $\re\zeta_j>0$ and $\re(1/\zeta_j)>0$.
+
+If $\re v_j>0$ for all $j$, then by \eqref{eq:polar}
+\begin{equation}\label{eq:feynman}
+\prod_j\frac1{v_j}=\int_{(0,\infty)^n}e^{-\sum_jx_jv_j}\,dx=\int_0^\infty\frac{\varrho^{n-1}}{(n-1)!}\,\E\bigl[e^{-\varrho\sum_j\theta_jv_j}\bigr]\,d\varrho=\E\Bigl[\Bigl(\sum_j\theta_jv_j\Bigr)^{-n}\Bigr].
+\end{equation}
+Let $V=\sum_j\theta_j/\zeta_j$ and $Z=\sum_j\theta_j\zeta_j$. For real $x$ close to $0$ we apply \eqref{eq:feynman} to the numbers $v_j=\frac1{\zeta_j}-x$ and to the numbers $v_j=1-x\zeta_j$. Since $\sum_j\theta_j=1$, this gives
+\[
+\E\bigl[(V-x)^{-n}\bigr]=\prod_j\Bigl(\frac1{\zeta_j}-x\Bigr)^{-1}=\zeta_1\cdots\zeta_n\prod_j(1-x\zeta_j)^{-1}=\zeta_1\cdots\zeta_n\,\E\bigl[(1-xZ)^{-n}\bigr].
+\]
+Now $(V-x)^{-n}=\sum_{l\ge0}\binom{n+l-1}lV^{-n-l}x^l$ and $(1-xZ)^{-n}=\sum_{l\ge0}\binom{n+l-1}lZ^lx^l$, uniformly in $\theta$ if $x$ is close to $0$. We compare the coefficients of $x^l$ and obtain $\E[V^{-n-l}]=\zeta_1\cdots\zeta_n\,\E[Z^l]$. This is \eqref{eq:averages} for $W(z)=z^l$.
+\end{proof}
+
+\subsection{Rational maps of the upper half-plane}\label{ss:maps}
+Let $\C_+=\{s\in\C\colon\im s>0\}$. For $f\in L^2(0,\infty)$ let
+\[
+\hat f(s)=\int_0^\infty f(t)\,e^{ist}\,dt\qquad(s\in\C_+).
+\]
+Let $H^2$ be the space of all holomorphic functions $F$ on $\C_+$ for which $\|F\|_{H^2}^2=\sup_{y>0}\int_\R|F(x+iy)|^2\,dx$ is finite. By a theorem of Paley and Wiener \cite[Theorem~19.2]{Ru} the map $f\mapsto\hat f$ is a bijection from $L^2(0,\infty)$ onto $H^2$, and $\|\hat f\|_{H^2}^2=2\pi\|f\|^2$, where $\|\cdot\|$ is the norm of $L^2(0,\infty)$. For $F\in H^2$ the integrals $\int_\R|F(x+iy)|^2\,dx$ increase to $\|F\|_{H^2}^2$ as $y$ decreases to $0$, and $F$ is the Poisson integral of its boundary function $F^*\in L^2(\R)$, for which $\int_\R|F^*|^2=\|F\|_{H^2}^2$.
+
+Throughout this section, $\lambda_1,\dots,\lambda_n$ are complex numbers with $\im\lambda_j\le0$. For $\theta\in\Delta$ and $s\in\C_+$ we put
+\begin{equation}\label{eq:mtheta}
+m_\theta(s)=\Bigl(\sum_{j=1}^n\frac{\theta_j}{s-\lambda_j}\Bigr)^{-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:maps}
+\begin{enumerate}
+\item[(i)] The number $m_\theta(s)$ is well defined, it is continuous in $(\theta,s)\in\Delta\times\C_+$ and holomorphic in $s$, and $\im m_\theta(s)\ge\im s$.
+\item[(ii)] If $F\in H^2$, $\theta\in\Delta$ and $y>0$, then $\int_\R|F(m_\theta(x+iy))|^2\,dx\le\|F\|_{H^2}^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $v_j=1/(s-\lambda_j)$ and $V=\sum_j\theta_jv_j$. Since $\im(s-\lambda_j)\ge\im s$, we have $-\im v_j=\im(s-\lambda_j)\,|v_j|^2\ge\im s\,|v_j|^2$. By the Cauchy--Schwarz inequality
+\[
+-\im V\ge\im s\sum_j\theta_j|v_j|^2\ge\im s\,|V|^2,
+\]
+and the middle term is positive. So $V\ne0$, and $\im m_\theta(s)=\im(1/V)=-\im V/|V|^2\ge\im s$. The other claims are clear.
+
+(ii) Since $F$ is the Poisson integral of $F^*$, the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:poisson}
+|F(z)|^2\le\frac1\pi\int_\R|F^*(t)|^2\,\frac{\im z}{|z-t|^2}\,dt=\frac1\pi\int_\R|F^*(t)|^2\,\im\frac{-1}{z-t}\,dt\qquad(z\in\C_+).
+\end{equation}
+Fix $\theta$ and $t\in\R$, and let $g(s)=-1/(m_\theta(s)-t)$ for $s\in\C_+$. By (i), $g$ is holomorphic and $\im g>0$. As $|s|\to\infty$, we have $\sum_j\theta_j/(s-\lambda_j)=s^{-1}+O(|s|^{-2})$, hence $m_\theta(s)=s+O(1)$ and $g(s)=-s^{-1}+O(|s|^{-2})$. We apply Cauchy's theorem to $g$ in the half-disc $\{|s-iy|<X,\ \im s>y\}$. The integral over the arc from $X+iy$ to $-X+iy$ is $-\int s^{-1}\,ds+O(X^{-1})$, and it tends to $-i\pi$ as $X\to\infty$. So $\int_{-X}^Xg(x+iy)\,dx\to i\pi$, and since $\im g>0$,
+\[
+\int_\R\im g(x+iy)\,dx=\pi .
+\]
+Now we put $z=m_\theta(x+iy)$ in \eqref{eq:poisson}, integrate over $x$ and use Tonelli's theorem. The result is $\int_\R|F(m_\theta(x+iy))|^2\,dx\le\int_\R|F^*(t)|^2\,dt=\|F\|_{H^2}^2$.
+\end{proof}
+
+\subsection{The operator \texorpdfstring{$S$}{S}}\label{ss:operator}
+
+\begin{lemma}\label{lem:S}
+There is a linear operator $S$ on $L^2(0,\infty)$ with $\|Sf\|\le\|f\|$ and
+\begin{equation}\label{eq:S}
+\widehat{Sf}(s)=\E\bigl[\hat f(m_\theta(s))\bigr]\qquad(s\in\C_+).
+\end{equation}
+If $a>0$ and $f=0$ almost everywhere on $(0,a)$, then $Sf=0$ almost everywhere on $(0,a)$.
+\end{lemma}
+
+\begin{proof}
+Let $G(s)$ be the right side of \eqref{eq:S}. By Lemma~\ref{lem:maps}(i) the function $\hat f(m_\theta(s))$ is continuous in $(\theta,s)$ and holomorphic in $s$, so $G$ is holomorphic on $\C_+$. By the Cauchy--Schwarz inequality, Tonelli's theorem and Lemma~\ref{lem:maps}(ii),
+\[
+\int_\R|G(x+iy)|^2\,dx\le\E\int_\R|\hat f(m_\theta(x+iy))|^2\,dx\le\|\hat f\|_{H^2}^2=2\pi\|f\|^2\qquad(y>0).
+\]
+Hence $G\in H^2$, and $G=\widehat{Sf}$ for a unique $Sf\in L^2(0,\infty)$. Clearly $S$ is linear, and $\|Sf\|\le\|f\|$.
+
+If $f=0$ on $(0,a)$, then $f(t)=k(t-a)$ for $t>a$ with $k\in L^2(0,\infty)$, and $\hat f(z)=e^{iaz}\hat k(z)$. Therefore
+\[
+e^{-ias}G(s)=\E\bigl[e^{ia(m_\theta(s)-s)}\,\hat k(m_\theta(s))\bigr],\qquad\bigl|e^{ia(m_\theta(s)-s)}\bigr|=e^{-a(\im m_\theta(s)-\im s)}\le1 .
+\]
+As before it follows that $e^{-ias}G(s)$ belongs to $H^2$, so it is equal to $\hat g(s)$ with some $g\in L^2(0,\infty)$. Then $G(s)=e^{ias}\hat g(s)$ is the transform of the function that is $0$ on $(0,a)$ and $g(t-a)$ for $t>a$.
+\end{proof}
+
+The next proposition says that $S$ transplants the functional $q\mapsto q(0)$ from $\cP_{n-1}$ to $H_\Lambda$. We regard $L^2(0,b)$ as the subspace of all functions in $L^2(0,\infty)$ that vanish on $(b,\infty)$.
+
+\begin{proposition}\label{prop:transplant}
+Let $b>0$ and $c\in\C$, and let $h\in L^2(0,b)$ satisfy $\int_0^bh(t)\,t^k\,dt=c\,\delta_{k0}$ for $0\le k\le n-1$. Then $Sh=0$ almost everywhere on $(b,\infty)$, and
+\[
+\int_0^b(Sh)(t)\,p(t)\,dt=c\,p(0)\qquad\text{for all }p\in H_\Lambda.
+\]
+\end{proposition}
+
+\begin{proof}
+The function $F(z)=\int_0^bh(t)e^{izt}\,dt$ is entire, and by the assumption $F(z)=c+z^n\Phi(z)$ with an entire function $\Phi$. Since $|F(z)|\le e^{b|\im z|}\int_0^b|h|$, there is a constant $C$ with $|\Phi(z)|\le Ce^{b|\im z|}$ for all $z\in\C$; for $|z|\ge1$ this is clear, and on the unit disc $\Phi$ is bounded. Let $\omega(s)=\prod_j(s-\lambda_j)$. If $s\in\C_+$, then the numbers $\zeta_j=s-\lambda_j$ lie in $\C_+$. So by \eqref{eq:S} and Lemma~\ref{lem:averages}
+\begin{equation}\label{eq:entire}
+\widehat{Sh}(s)=c+\E\bigl[m_\theta(s)^n\,\Phi(m_\theta(s))\bigr]=c+\omega(s)\,\E\Bigl[\Phi\Bigl(s-\sum_j\theta_j\lambda_j\Bigr)\Bigr].
+\end{equation}
+The right side defines an entire function $G$, and with another constant $C$ we have $|G(s)|\le C(1+|s|)^ne^{b|s|}$ for all $s\in\C$. By Fatou's lemma $\int_\R|G(x)|^2\,dx\le\liminf_{y\to0+}\int_\R|G(x+iy)|^2\,dx\le2\pi\|Sh\|^2$. So we can apply the theorem of Paley and Wiener on entire functions \cite[Theorem~19.3]{Ru} with the exponential type $b+\eps$, for every $\eps>0$: the function $G$ is the Fourier transform of a function in $L^2(-b-\eps,b+\eps)$. By the uniqueness of the Fourier transform this function is $Sh$ (extended by $0$ to the negative half-line). Hence $Sh=0$ on $(b,\infty)$ and $G(s)=\int_0^b(Sh)(t)e^{ist}\,dt$ for all $s\in\C$.
+
+By \eqref{eq:entire}, $G-c$ is divisible by $\omega$. So if $\lambda$ has the multiplicity $\mu$ in $\Lambda$ and $0\le k<\mu$, then
+\[
+\int_0^b(Sh)(t)\,t^ke^{i\lambda t}\,dt=(-i)^kG^{(k)}(\lambda)=c\,\delta_{k0},
+\]
+and this is $c$ times the value of $t^ke^{i\lambda t}$ at $t=0$. The assertion follows by linearity.
+\end{proof}
+
+\section{Proof of Theorems \ref{thm:onepoly} and \ref{thm:main}}\label{s:mainproofs}
+
+\subsection{Proof of Theorem \ref{thm:onepoly}}
+Let $p\in H_\Lambda$. By Lemma~\ref{lem:S}, $h\mapsto\int_0^b(Sh)\,p\,dt$ is a bounded linear functional on $L^2(0,b)$. So there is a function $q\in L^2(0,b)$ with
+\begin{equation}\label{eq:dual}
+\int_0^b(Sh)\,p\,dt=\int_0^bh\,q\,dt\qquad\text{for all }h\in L^2(0,b).
+\end{equation}
+Let $h$ be orthogonal to $t,t^2,\dots,t^{n-1}$, that is, $\int_0^bh(t)t^k\,dt=0$ for $1\le k\le n-1$. Then $h$ satisfies the assumption of Proposition~\ref{prop:transplant} with $c=\int_0^bh$. Hence $\int_0^bh\,q=\int_0^b(Sh)\,p=p(0)\int_0^bh$, and so $\int_0^bh\,(q-p(0))\,dt=0$. Since this holds for all such $h$, the function $q-p(0)$ is a linear combination of $t,t^2,\dots,t^{n-1}$ (almost everywhere, and after a change on a null set everywhere). So $q\in\cP_{n-1}$ and $q(0)=p(0)$.
+
+Let $0\le a<b$ and $h\in L^2(a,b)$. By Lemma~\ref{lem:S}, $Sh$ vanishes on $(0,a)$ and $\|Sh\|\le\|h\|$. Therefore \eqref{eq:dual} gives
+\[
+\Bigl|\int_a^bh\,q\,dt\Bigr|=\Bigl|\int_a^b(Sh)\,p\,dt\Bigr|\le\|h\|\Bigl(\int_a^b|p|^2\,dt\Bigr)^{1/2}.
+\]
+We take the supremum over all $h\in L^2(a,b)$ with $\|h\|\le1$ and obtain \eqref{eq:onepoly}.
+
+Finally, let $\varrho\ge0$ be nondecreasing on $(0,b)$. For $s\ge0$ the set $\{\varrho>s\}$ is empty or an interval with the endpoints $a_s$ and $b$, where $0\le a_s<b$. By Tonelli's theorem and \eqref{eq:onepoly},
+\[
+\int_0^b|q|^2\varrho\,dt=\int_0^\infty\int_{\{\varrho>s\}}|q|^2\,dt\,ds\le\int_0^\infty\int_{\{\varrho>s\}}|p|^2\,dt\,ds=\int_0^b|p|^2\varrho\,dt .
+\]
+This completes the proof of Theorem~\ref{thm:onepoly}.\qed
+
+\subsection{Proof of Theorem \ref{thm:main}}\label{ss:proofmain}
+\emph{The inequality.} Let $p\in H_\Lambda$, and let $q$ be the polynomial of Theorem~\ref{thm:onepoly}. By \eqref{eq:kappamax} and \eqref{eq:onepoly},
+\[
+|p(0)|^2=|q(0)|^2\le\kappa_n(a,b)\int_a^b|q|^2\,dt\le\kappa_n(a,b)\int_a^b|p|^2\,dt .
+\]
+
+\emph{Distinct real frequencies.} Let $q\in\cP_{n-1}$ be a polynomial for which the maximum in \eqref{eq:kappamax} is attained. For $\eps>0$ let $u_\eps(t)=(e^{i\eps t}-1)/(i\eps)$. Then $q(u_\eps(t))$ is a linear combination of $1,e^{i\eps t},\dots,e^{i(n-1)\eps t}$, and as $\eps\to0$ it converges to $q(t)$ uniformly on $[0,b]$, because $|u_\eps(t)-t|\le\eps t^2/2$. So the constant $\kappa_n(a,b)$ is best possible for sums with $n$ distinct real frequencies.
+
+\emph{The case of equality.} If $\lambda_1=\dots=\lambda_n=\lambda\in\R$, then $H_\Lambda=e^{i\lambda t}\cP_{n-1}$, and there is equality for $e^{i\lambda t}q$ with $q$ as in the last paragraph. Conversely, let $p\in H_\Lambda$, $p\ne0$, and suppose that equality holds in \eqref{eq:main}. Since $p$ is a real analytic function, $\int_a^b|p|^2>0$ and $p(0)\ne0$. Let $h$ be the function on $(a,b)$ that is given by a polynomial in $\cP_{n-1}$ and satisfies $\int_a^bhq=q(0)$ for all $q\in\cP_{n-1}$. Then $\|h\|^2=\kappa_n(a,b)$. By Proposition~\ref{prop:transplant} and Lemma~\ref{lem:S}, $p(0)=\int_a^b(Sh)\,p\,dt$, and so
+\[
+\kappa_n(a,b)\int_a^b|p|^2\,dt=|p(0)|^2\le\|Sh\|^2\int_a^b|p|^2\,dt .
+\]
+Hence $\|Sh\|=\|h\|$. Let $F(z)=\int_a^bh(t)e^{izt}\,dt$, an entire function, let $F_\theta=F\circ m_\theta$, and let $G=\widehat{Sh}=\E F_\theta$. For every $s\in\C_+$ we have $\E|F_\theta(s)-G(s)|^2=\E|F_\theta(s)|^2-|G(s)|^2$. We integrate this over the line $\im s=y$ and use Lemma~\ref{lem:maps}(ii):
+\[
+\E\int_\R|F_\theta(x+iy)-G(x+iy)|^2\,dx\le\|F\|_{H^2}^2-\int_\R|G(x+iy)|^2\,dx .
+\]
+If $y$ decreases to $0$, then the left side does not decrease, because $F_\theta-G\in H^2$, and the right side tends to $\|F\|_{H^2}^2-\|G\|_{H^2}^2=2\pi(\|h\|^2-\|Sh\|^2)=0$. So the left side is $0$ for every $y>0$. It follows that $F_\theta=G$ on $\C_+$ for almost all $\theta\in\Delta$, and then for all $\theta\in\Delta$ by continuity. For the vertices of $\Delta$ this means that
+\[
+F(s-\lambda_1)=F(s-\lambda_2)=\dots=F(s-\lambda_n)\qquad(s\in\C_+).
+\]
+
+Since $F$ is entire, it has the period $\tau=\lambda_j-\lambda_k$ for all $j$ and $k$, that is, $F(z+\tau)=F(z)$ for all $z\in\C$. Suppose that $\tau\ne0$ for some $j,k$; we may assume that $\im\tau\ge0$. If $\im\tau>0$, then $F(z)=F(z+N\tau)\to0$ as $N\to\infty$, because $|F(z)|\le\int_a^b|h(t)|e^{-t\im z}\,dt\to0$ as $\im z\to\infty$. If $\tau$ is real, then the restriction of $F$ to $\R$ is a periodic function in $L^2(\R)$, and so it is $0$. In both cases $F=0$, but $F(0)=\int_a^bh=1$. This contradiction shows that all $\lambda_j$ are equal to one number $\lambda$. Then $p=e^{i\lambda t}q$ with $q\in\cP_{n-1}$, $q\ne0$, and
+\[
+|p(0)|^2=|q(0)|^2\le\kappa_n(a,b)\int_a^b|q|^2\,dt\le\kappa_n(a,b)\int_a^be^{-2t\im\lambda}|q|^2\,dt=\kappa_n(a,b)\int_a^b|p|^2\,dt .
+\]
+If $\im\lambda<0$, then the second inequality is strict. So $\lambda\in\R$.\qed
+
+\subsection{Remarks}
+
+\begin{remark}[explicit formulas]\label{rem:explicit}
+The proof of Proposition~\ref{prop:transplant} gives a formula for $Sh$, from which one can see its support without the theorem of Paley and Wiener. Let $w$ be the function on $[0,\infty)$ with $w^{(n)}=h$ and $w(0)=\dots=w^{(n-2)}(0)=0$, $w^{(n-1)}(0)=-c$, and let
+\[
+e(t)=\E\bigl[e^{-it\sum_j\theta_j\lambda_j}\bigr].
+\]
+By the assumption on the moments of $h$ we have $w=0$ on $[b,\infty)$. Integration by parts gives $\Phi(z)=(-i)^n\int_0^bw(t)e^{izt}\,dt$, and if one inserts this in \eqref{eq:entire}, one finds that $Sh=\prod_j\bigl(\frac d{dt}+i\lambda_j\bigr)(e\,w)$ on $(0,\infty)$. For $n=2$ the polynomial of Theorem~\ref{thm:onepoly} is
+\[
+q(t)=\Bigl(1-\frac tb\Bigr)p(0)+\frac tb\,e(b)\,p(b),\qquad e(b)=\int_0^1e^{-ib(x\lambda_1+(1-x)\lambda_2)}\,dx .
+\]
+We do not use these formulas.
+\end{remark}
+
+\begin{remark}[real frequencies]\label{rem:boole}
+Let $\lambda_1,\dots,\lambda_n$ be real and distinct and let $\theta_j>0$ for all $j$. Then $m_\theta$ preserves the Lebesgue measure of $\R$. This is a theorem of Boole \cite{Bo}, and the proof is short. We have $m_\theta=\omega/R_\theta$ with $\omega(x)=\prod_j(x-\lambda_j)$ and $R_\theta(x)=\sum_j\theta_j\prod_{k\ne j}(x-\lambda_k)$. The polynomial $R_\theta$ has $n-1$ real zeros. On each of the $n$ intervals between them $m_\theta$ increases from $-\infty$ to $\infty$, because $\frac d{dx}\sum_j\theta_j/(x-\lambda_j)<0$. So for $y\in\R$ the equation $m_\theta(x)=y$ has $n$ real solutions $x_1(y),\dots,x_n(y)$. They are the zeros of $\omega-yR_\theta$, and therefore $\sum_ix_i(y)=y+\sum_j\lambda_j$ and $\sum_ix_i'(y)=1$. Since $x_i'(y)>0$, this proves the claim. It follows that for real frequencies the maps $F\mapsto F\circ m_\theta$ are isometries of $H^2$, and $S$ is a mean of isometries.
+\end{remark}
+
+\begin{remark}[on the assumptions]\label{rem:hypotheses}
+For $\im\lambda_j>0$ the inequality \eqref{eq:main} is false already for $n=1$, since then $|e^{i\lambda t}|<1$ for $t>0$. It is also false if $0$ is replaced by a point in the interior of the interval. Let $n=2$, and consider the interval $[-1,1]$ and its center. For $q\in\cP_1$ we have $|q(0)|^2\le\frac12\int_{-1}^1|q|^2$, but for $p(t)=\cos(\pi t/2)$ we have $|p(0)|^2=\int_{-1}^1|p|^2=1$. For real frequencies and points $x$ in the interior of an interval $J$ our method gives $|p(x)|^2\le\frac{n^2}{|J|}\int_J|p|^2$, see \eqref{eq:interior} below. For the center of $J$ this is known with $2n$ in place of $n^2$ \cite[Lemma~9]{EMM}, which is better for $n\ge3$.
+\end{remark}
+
+\section{Tur\'an's lemma}\label{s:turan}
+
+We use the following facts on Legendre polynomials. The zeros of $P_k$ lie in $(-1,1)$ and $P_k(1)=1$, so $P_k\ge1$ and $P_k$ is nondecreasing on $[1,\infty)$. For $r\ge1$
+\begin{equation}\label{eq:legendre}
+P_k(2r-1)=\sum_{j=0}^k\binom kj^2(r-1)^{k-j}r^j\le\binom{2k}k\,r^k ,
+\end{equation}
+since $\sum_j\binom kj^2=\binom{2k}k$. By Laplace's integral, for $\eta\ge0$
+\begin{equation}\label{eq:laplace}
+P_k(\cosh\eta)=\frac1\pi\int_0^\pi(\cosh\eta+\sinh\eta\cos\phi)^k\,d\phi\le e^{k\eta}.
+\end{equation}
+
+\subsection{Proof of Theorem \ref{thm:turan} and of the bounds for \texorpdfstring{$A_n$}{An}}\label{ss:proofturan}
+\emph{Proof of \eqref{eq:turanL2}.} We may assume that $I$ and $J$ are closed. Let $x\in I$ and $\sigma\in\{1,-1\}$. The function $p_\sigma(t)=e^{Bt}p(x+\sigma t)$ belongs to $H_{\Lambda'}$, where $\Lambda'$ consists of the numbers $\sigma\lambda_j-iB$, and $\im(\sigma\lambda_j-iB)\le0$. So by Theorem~\ref{thm:main}
+\begin{equation}\label{eq:sigma}
+|p(x)|^2\le\kappa_n(a,b)\int_a^be^{2Bt}|p(x+\sigma t)|^2\,dt\qquad(0\le a<b).
+\end{equation}
+
+Suppose first that $x$ is not in the interior of $J$. We choose $\sigma$ such that $J=\{x+\sigma t\colon a\le t\le b\}$ with $0\le a<b$. Then $b\le|I|$ and $b-a=|J|$, so that $\frac{b+a}{b-a}=\frac{2b}{|J|}-1\le2r-1$. Since the $P_k$ are nondecreasing on $[1,\infty)$, $\kappa_n(a,b)\le|J|^{-1}\sum_{k<n}(2k+1)P_k(2r-1)^2$, and \eqref{eq:sigma} gives \eqref{eq:turanL2} at the point $x$.
+
+Suppose now that $x$ is in the interior of $J=[x-\ell_-,x+\ell_+]$. We apply \eqref{eq:sigma} with $\sigma=\pm1$, $a=0$ and $b=\ell_\pm$. As $\kappa_n(0,\ell)=n^2/\ell$, we obtain
+\[
+\ell_+|p(x)|^2\le n^2e^{2B|J|}\int_x^{x+\ell_+}|p|^2\,dt,\qquad\ell_-|p(x)|^2\le n^2e^{2B|J|}\int_{x-\ell_-}^x|p|^2\,dt .
+\]
+The sum of these inequalities is
+\begin{equation}\label{eq:interior}
+|J|\,|p(x)|^2\le n^2e^{2B|J|}\int_J|p|^2\,dt .
+\end{equation}
+Since $n^2=\sum_{k<n}(2k+1)\le\sum_{k<n}(2k+1)P_k(2r-1)^2$, \eqref{eq:turanL2} holds at $x$.
+
+There is equality in \eqref{eq:turanL2} for $B=0$, $I=[0,b]$, $J=[a,b]$ and a polynomial for which the maximum in \eqref{eq:kappamax} is attained, because $\frac{b+a}{b-a}=2r-1$.
+
+\emph{Proof of \eqref{eq:turan4}.} Let $n\ge2$, and let $c_k=(2k+1)\binom{2k}k^216^{-k}$. Then $c_0=1$, $c_1=\frac34$ and $c_{k+1}/c_k=\frac{(2k+1)(2k+3)}{(2k+2)^2}<1$. We put $X=16r^2\ge16$. By \eqref{eq:legendre},
+\[
+\sum_{k=0}^{n-1}(2k+1)P_k(2r-1)^2\le\sum_{k=0}^{n-1}c_kX^k\le X^{n-1}\Bigl(c_{n-1}+\sum_{i\ge1}X^{-i}\Bigr)\le\Bigl(\frac34+\frac1{15}\Bigr)X^{n-1}=\frac{49}{60}\,(4r)^{2(n-1)}.
+\]
+We insert this in \eqref{eq:turanL2} and use that $\int_J|p|^2\le|J|\sup_J|p|^2$.
+
+\emph{Proof of \eqref{eq:An}.} The upper bound is \eqref{eq:turan4} with $B=0$. For the lower bound let $J=[-1,1]$ and $I=[-1,2r-1]$ with $r>1$. As in Section~\ref{ss:proofmain}, $T_{n-1}$ is the uniform limit on $I$ of sums with $n$ distinct real frequencies. So $T_{n-1}(2r-1)\le(A_nr)^{n-1}$ for all $r>1$. Since $T_{n-1}(2r-1)\,r^{-(n-1)}\to2^{2n-3}=\frac12\,4^{n-1}$ as $r\to\infty$, we get $A_n\ge4\cdot2^{-1/(n-1)}$. Both bounds tend to $4$, and the upper bound is less than $4$.\qed
+
+\subsection{Proof of Corollary \ref{cor:consequences}}
+(a) This is \eqref{eq:turanL2} with $I=J$ and $B=0$, because $P_k(1)=1$ and $\sum_{k<n}(2k+1)=n^2$. By Theorem~\ref{thm:main} and $\kappa_n(0,b)=n^2/b$ the constant is best possible.
+
+(b) Let $\cosh\eta=2r-1$. Then $e^\eta=2r-1+\sqrt{(2r-1)^2-1}=\rho(r)$. By \eqref{eq:laplace},
+\begin{equation}\label{eq:eta}
+\sum_{k=0}^{n-1}(2k+1)P_k(\cosh\eta)^2\le\sum_{k=0}^{n-1}(2k+1)\,e^{2(n-1)\eta}=n^2e^{2(n-1)\eta} ,
+\end{equation}
+and \eqref{eq:turanL2} with $B=0$ gives the first claim and the upper bound for $M_n(r)$ in \eqref{eq:rate}. As in the proof of \eqref{eq:An}, $M_n(r)\ge T_{n-1}(2r-1)=\cosh((n-1)\eta)\ge\frac12\rho(r)^{n-1}$. The limit follows.
+
+(c) We have $f(x)=\sum_jb_je^{i\lambda_jx}$ with $\lambda_j=-i\mu_j$, and $\im\lambda_j=-\re\mu_j\le0$. We apply Theorem~\ref{thm:main} with $b=a+1$. Then $\frac{b+a}{b-a}=1+2a=\cosh\eta$ with $\eta=2\arsinh\sqrt a\le2\sqrt a$, and \eqref{eq:eta} gives
+\[
+|f(0)|^2\le n^2e^{2(n-1)\eta}\int_a^{a+1}|f|^2\,dx\le n^2e^{2(n-1)\eta}\max_{[a,a+1]}|f|^2 .
+\]
+This proves the two estimates. Moreover $T_{n-1}(1+2a)=\cosh((n-1)\eta)\ge\frac12e^{(n-1)\eta}$. The polynomial $f(x)=T_{n-1}(2(x-a)-1)$ satisfies $\max_{[a,a+1]}|f|=1$ and $|f(0)|=T_{n-1}(1+2a)$, and it is a uniform limit of sums with $n$ purely imaginary exponents. So the best constant in the first estimate is at least $\frac12e^{(n-1)\eta}$. Since $\eta/\sqrt a\to2$ as $a\to0$, an estimate $|f(0)|\le C_n\,e^{\gamma n\sqrt a}\max_{[a,a+1]}|f|$ for all $n$ and $0<a\le1$ with $C_n=e^{o(n)}$ is possible only for $\gamma\ge2$.\qed
+
+\section{Power sums: proof of Theorem \ref{thm:powersums}}\label{s:powersums}
+
+Let $\D$ be the unit disc. For a function $\Gamma(u)=\sum_{k\ge0}\gamma_ku^k$ that is holomorphic in $\D$ we put $\|\Gamma\|_2^2=\sum_k|\gamma_k|^2$; this is the supremum over $0<\varrho<1$ of the mean values of $|\Gamma|^2$ on the circles $|u|=\varrho$. Let $w_j=1/z_j$, so that $|w_j|\le1$, and let $\kappa=\kappa_n^\circ(m,N)$.
+
+\emph{Step 1: polynomials.} Since $N\ge n$, the square root of $\sum_{k=m+1}^{m+N}|q(k)|^2$ is a Hilbert space norm on $\cP_{n-1}$. By the Riesz representation theorem there are numbers $\gamma_{m+1},\dots,\gamma_{m+N}$ with
+\[
+\sum_{k=m+1}^{m+N}\gamma_k\,q(k)=q(0)\quad(q\in\cP_{n-1}),\qquad\sum_{k=m+1}^{m+N}|\gamma_k|^2=\kappa .
+\]
+Let $\Gamma(u)=\sum_{k=m+1}^{m+N}\gamma_ku^k$. For $0\le i<n$ we take $q(x)=x(x-1)\cdots(x-i+1)$ and obtain $\Gamma^{(i)}(1)=q(0)=\delta_{i0}$. Therefore
+\begin{equation}\label{eq:Gamma}
+1-\Gamma(u)=(1-u)^n\,V(u)
+\end{equation}
+with a polynomial $V$ of degree at most $m+N-n$ (and $V=0$ if this number is $-1$).
+
+\emph{Step 2: subordination.} Let $u\in\D$ and $\zeta_j=1-w_ju$. For $\zeta\ne0$ the inequalities $|\zeta-1|<1$, $|\zeta|^2<2\re\zeta$ and $\re(1/\zeta)>\frac12$ are equivalent. Since $|\zeta_j-1|<1$, it follows that $\re\sum_j\theta_j/\zeta_j>\frac12$ for $\theta\in\Delta$, and that the function
+\[
+\phi_\theta(u)=1-m_\theta,\qquad m_\theta=\Bigl(\sum_{j=1}^n\frac{\theta_j}{1-w_ju}\Bigr)^{-1},
+\]
+satisfies $|\phi_\theta(u)|<1$. It is holomorphic in $\D$ and continuous in $(\theta,u)$, and $\phi_\theta(0)=0$. By Littlewood's subordination theorem \cite{Li}, $\|\Gamma\circ\phi_\theta\|_2\le\|\Gamma\|_2$. (Let $U$ be the Poisson integral of $|\Gamma|^2$ in $\D$. Then $|\Gamma\circ\phi_\theta|^2\le U\circ\phi_\theta$, and the mean value of the harmonic function $U\circ\phi_\theta$ on a circle $|u|=\varrho$ is $U(\phi_\theta(0))=U(0)=\|\Gamma\|_2^2$.) Let $\widetilde\Gamma(u)=\E[\Gamma(\phi_\theta(u))]$. By the Cauchy--Schwarz inequality and Tonelli's theorem, $\|\widetilde\Gamma\|_2^2\le\E\|\Gamma\circ\phi_\theta\|_2^2\le\kappa$.
+
+\emph{Step 3: the mean is a polynomial.} The numbers $\zeta_j$ have positive real parts. We use \eqref{eq:Gamma} and Lemma~\ref{lem:averages} with $W(z)=V(1-z)$. Since $1-\sum_j\theta_j\zeta_j=u\sum_j\theta_jw_j$,
+\begin{equation}\label{eq:Gammatilde}
+1-\widetilde\Gamma(u)=\E\bigl[m_\theta^n\,V(1-m_\theta)\bigr]=\prod_{j=1}^n(1-w_ju)\ \E\Bigl[V\Bigl(u\sum_j\theta_jw_j\Bigr)\Bigr]\qquad(u\in\D).
+\end{equation}
+The last mean is a polynomial in $u$ of degree at most $m+N-n$. So $\widetilde\Gamma$ is a polynomial of degree at most $m+N$, and $\widetilde\Gamma(z_j)=1$ for all $j$, also if $|z_j|>1$. By Schwarz' lemma $|\phi_\theta(u)|\le|u|$. Since $\Gamma(u)=O(u^{m+1})$ as $u\to0$, we also have $\widetilde\Gamma(u)=O(u^{m+1})$. Hence $\widetilde\Gamma(u)=\sum_{k=m+1}^{m+N}\widetilde\gamma_ku^k$ with $\sum_k|\widetilde\gamma_k|^2\le\kappa$.
+
+\emph{Step 4: conclusion.} We have $S_0=\sum_jb_j=\sum_jb_j\widetilde\Gamma(z_j)=\sum_{k=m+1}^{m+N}\widetilde\gamma_kS_k$, and the Cauchy--Schwarz inequality gives \eqref{eq:powersums}.
+
+\emph{The constant is best possible.} Let $q\in\cP_{n-1}$ be a polynomial for which the maximum in \eqref{eq:kappadisc} is attained, and let $u_\eps$ be as in Section~\ref{ss:proofmain}. The function $q(u_\eps(t))$ is a linear combination of $e^{ij\eps t}$, $0\le j<n$. So the numbers $q(u_\eps(k))$ are power sums $S_k$ with $z_j=e^{i(j-1)\eps}$, and as $\eps\to0$ they converge to $q(k)$ for $k=0$ and for $m<k\le m+N$. If $\eps$ is small, then the $z_j$ are distinct.\qed
+
+\begin{remark}[a formula for the constant]\label{rem:discrete}
+Let $\nabla f(x)=f(x+1)-f(x)$ and $t_k(x)=k!\,\nabla^k\bigl[\binom xk\binom{x-N}k\bigr]$ for $0\le k<N$. These polynomials of degree $k$ were introduced by Chebyshev. They are orthogonal with respect to the counting measure on $\{0,1,\dots,N-1\}$, and $\sum_{x=0}^{N-1}t_k(x)^2=N(N^2-1^2)\cdots(N^2-k^2)/(2k+1)$, see \cite[Section~2.8]{Sz}. After a translation by $m+1$ we obtain
+\begin{equation}\label{eq:discrete}
+\kappa_n^\circ(m,N)=\sum_{k=0}^{n-1}\frac{(2k+1)\,t_k(-m-1)^2}{N(N^2-1^2)\cdots(N^2-k^2)} .
+\end{equation}
+For $m=-1$ we have $t_k(0)=(-1)^k(N-1)(N-2)\cdots(N-k)$, and \eqref{eq:discrete} becomes
+\begin{equation}\label{eq:discretezero}
+\kappa_n^\circ(-1,N)=\sum_{k=0}^{n-1}(2k+1)\,\frac{(N-1)(N-2)\cdots(N-k)}{N(N+1)\cdots(N+k)} .
+\end{equation}
+\end{remark}
+
+\begin{remark}[polynomials with prescribed zeros]\label{rem:zeros}
+Let $z_1,\dots,z_n$ be points of the unit circle, not necessarily distinct, and let $N\ge n$. Consider the polynomials $P$ of degree at most $N$ with $P(0)=1$ that vanish at $z_1,\dots,z_n$ (with multiplicities). The minimum of $\frac1{2\pi}\int_{-\pi}^\pi|P(e^{i\phi})|^2\,d\phi$ over these polynomials is at most $1+\kappa_n^\circ(0,N)$, and there is equality if all $z_j$ coincide. Indeed, for $m=0$ the polynomial $P=1-\widetilde\Gamma$ of Step~3 has these properties, and the mean value of $|P|^2$ is $1+\sum_k|\widetilde\gamma_k|^2$. If all $z_j$ coincide, we may assume that they are $1$; then $1-P(u)=\sum_{k=1}^Nr_ku^k$ with $\sum_kr_kq(k)=q(0)$ for all $q\in\cP_{n-1}$, and so $\sum_k|r_k|^2\ge\kappa_n^\circ(0,N)$. For fixed $n$ and $N\to\infty$ the bound is $1+n^2N^{-1}(1+o(1))$. Such polynomials with a small maximum norm are used in Tur\'an's power sum method. By a construction of Hal\'asz there is always one with $|P|\le\exp(4n^2/N)$ on the unit circle if $n<N/2$, and this is best possible up to the constant $4$; see \cite[(1) and Theorem~1]{TV}.
+\end{remark}
+
+\begin{remark}[a problem of Denisov]\label{rem:denisov}
+Let $z_1,\dots,z_n$ be distinct points of the unit circle, let $M\ge n-1$, and let $E(z_1,\dots,z_n)$ be the minimum of $\bigl(\int_{-\pi}^\pi|Q(e^{i\phi})|^2\,d\phi\bigr)^{1/2}$ over all polynomials $Q$ of degree at most $M$ with $Q(z_j)=1$ for all $j$. This is the problem (7) in \cite{De}, with other letters. Denisov proved an upper bound for $E(z_1,\dots,z_n)$ that does not depend on the points \cite[(8)]{De}, and he pointed out that his construction ``does not guarantee that this estimate is sharp''. By duality \cite[Lemma~3.1]{De}, $E(z_1,\dots,z_n)^2$ is $2\pi$ times the best constant in $|S_0|^2\le C\sum_{k=0}^M|S_k|^2$ for these $z_j$. So Theorem~\ref{thm:powersums} and \eqref{eq:discretezero} give the exact value
+\[
+\sup_{z_1,\dots,z_n}E(z_1,\dots,z_n)^2=2\pi\,\kappa_n^\circ(-1,M+1)=2\pi\sum_{k=0}^{n-1}(2k+1)\,\frac{M(M-1)\cdots(M-k+1)}{(M+1)(M+2)\cdots(M+k+1)} .
+\]
+If $n$ is fixed and $M\to\infty$, this is $2\pi n^2M^{-1}(1+o(1))$; the bound in \cite[(8)]{De} is larger by the factor $\pi^2/4$ in the limit.
+\end{remark}
+
+\begin{remark}[a second proof of \eqref{eq:main}]\label{rem:riemann}
+The inequality in Theorem~\ref{thm:main} is also a limit case of Theorem~\ref{thm:powersums}. Let $0\le a<b$ and let $p(t)=\sum_jc_je^{i\lambda_jt}$ with distinct $\lambda_j$, $\im\lambda_j\le0$. For $N\ge n$ put $\eta=(b-a)/N$ and $m=\lfloor a/\eta\rfloor$. The numbers $z_j=e^{i\lambda_j\eta}$ satisfy $|z_j|\ge1$, and for $b_j=c_j$ we have $S_k=p(k\eta)$. Hence
+\[
+|p(0)|^2\le\frac{\kappa_n^\circ(m,N)}\eta\cdot\eta\sum_{k=m+1}^{m+N}|p(k\eta)|^2 .
+\]
+As $N\to\infty$, the Riemann sum converges to $\int_a^b|p|^2$. The Riemann sums $\eta\sum_{k=m+1}^{m+N}|q(k\eta)|^2$ of polynomials $q\in\cP_{n-1}$ converge to $\int_a^b|q|^2$ uniformly on bounded subsets of $\cP_{n-1}$, and so $\kappa_n^\circ(m,N)/\eta\to\kappa_n(a,b)$. This proves \eqref{eq:main} for distinct $\lambda_j$, and the general case follows by approximation. Apart from Lemma~\ref{lem:averages} and Littlewood's theorem this proof is elementary, but it does not give Theorem~\ref{thm:onepoly} and the case of equality.
+\end{remark}
+
+\section{Measurable sets}\label{s:measurable}
+
+\subsection{The function \texorpdfstring{$\varphi_n$}{phi}}
+Let $\varphi=\varphi_n$ be the function in \eqref{eq:phi}, and put $\varphi(0,T)=0$ for $T\ge0$. By \eqref{eq:kappamax},
+\begin{equation}\label{eq:phimin}
+\varphi(\delta,T)=\min\Bigl\{\int_{T-\delta}^T|q|^2\,dt\,\colon\ q\in\cP_{n-1},\ q(0)=1\Bigr\}\qquad(0<\delta\le T).
+\end{equation}
+
+\begin{lemma}\label{lem:phi}
+\begin{enumerate}
+\item[(i)] We have $\varphi(\delta,T)\le\delta$; the function $\varphi$ is nonincreasing in $T$, and it is continuous on the set $\{0\le\delta\le T,\ T>0\}$.
+\item[(ii)] If $0\le\delta_i\le T_i$ for $i=1,2$, then $\varphi(\delta_1+\delta_2,T_1+T_2)\le\varphi(\delta_1,T_1)+\varphi(\delta_2,T_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) This follows from \eqref{eq:phi}, because $P_k\ge1$ and $P_k$ is nondecreasing on $[1,\infty)$.
+
+(ii) We may assume that $T_i>0$. Let $f(d)=\varphi(d,1)$ for $0\le d\le1$. Then $\varphi(\delta,T)=T\,f(\delta/T)$, and so it is enough to show that $f$ is convex. Let $a_k=2k+1$,
+\[
+\Sigma_1(R)=\sum_{k=0}^{n-1}a_kP_k(R),\qquad\Sigma_2(R)=\sum_{k=0}^{n-1}a_kP_k(R)^2 .
+\]
+Fix $d\in(0,1)$, let $R=\frac2d-1\ge1$, and let $q_d$ be the polynomial for which the minimum in \eqref{eq:phimin} with $T=1$ and $\delta=d$ is attained. Since the reproducing kernel of $\cP_{n-1}$ in $L^2(1-d,1)$ is $\frac1d\sum_ka_kP_k\bigl(\frac{2t-2+d}d\bigr)P_k\bigl(\frac{2u-2+d}d\bigr)$, and since $P_k(-1)P_k(-R)=P_k(R)$, we have $q_d(1-d)=\Sigma_1(R)/\Sigma_2(R)$. For $d'\in(0,1]$ the minimum property gives
+\[
+f(d')\le\int_{1-d'}^1q_d^2\,dt=f(d)+\int_{1-d'}^{1-d}q_d^2\,dt .
+\]
+The function $f(d)=d/\Sigma_2(\frac2d-1)$ is continuous on $(0,1]$ and differentiable on $(0,1)$. If we let $d'\to d$ from both sides, we obtain $f'(d)=q_d(1-d)^2=(\Sigma_1(R)/\Sigma_2(R))^2$. Since $R$ decreases if $d$ increases and $f(d)\le d\to0=f(0)$ as $d\to0$, it remains to show that the positive function $\Sigma_1/\Sigma_2$ is nonincreasing on $[1,\infty)$.
+
+Let $\ell_k=P_k'/P_k$ on $[1,\infty)$. This is the sum of $1/(R-\xi)$ over the zeros $\xi$ of $P_k$. The zeros of $P_{k-1}$ and $P_k$ interlace and lie in $(-1,1)$, so $0\le\ell_{k-1}\le\ell_k$. Hence $P_k/P_{k-1}$ is nondecreasing on $[1,\infty)$ with the value $1$ at the point $1$, and $P_{k-1}\le P_k$. Now
+\[
+\Sigma_1'\Sigma_2-\Sigma_1\Sigma_2'=\sum_{j,k}a_ja_kP_jP_k\,(\ell_jP_k-2\ell_kP_k)=\frac12\sum_{j,k}a_ja_kP_jP_k\,\bigl(\ell_jP_k+\ell_kP_j-2\ell_kP_k-2\ell_jP_j\bigr),
+\]
+and for $j\le k$ the last bracket is at most $\ell_kP_k+\ell_kP_j-2\ell_kP_k=\ell_k(P_j-P_k)\le0$. So $\Sigma_1'\Sigma_2-\Sigma_1\Sigma_2'\le0$.
+\end{proof}
+
+\subsection{Polynomials}
+
+\begin{lemma}\label{lem:density}
+Let $\varrho\colon[0,T]\to[0,1]$ be measurable, $\delta=\int_0^T\varrho>0$, and $q\in\cP_{n-1}$. Then $\int_0^T|q|^2\varrho\,dt\ge\varphi_n(\delta,T)\,|q(0)|^2$.
+\end{lemma}
+
+\begin{proof}
+Let $q(0)\ne0$. Then $q(t)=q(0)\prod_{j=1}^l(1-s_jt)$ with $s_j\in\C$ and $l\le n-1$. For $0\le t\le T$ we have $|1-s_jt|\ge|1-\sigma_jt|$ with $\sigma_j=\re s_j$. If $\sigma_j\le1/T$, then $1-\sigma_jt\ge1-t/T\ge0$, and we put $\tau_j=T$. If $\sigma_j>1/T$, then we put $\tau_j=1/\sigma_j$. So $0<\tau_j\le T$ and
+\begin{equation}\label{eq:realzeros}
+|q(t)|\ge|q(0)|\prod_{j=1}^l\Bigl|1-\frac t{\tau_j}\Bigr|\qquad(0\le t\le T).
+\end{equation}
+Let $\psi(t)=T-\int_t^T\varrho(s)\,ds$. This function is nondecreasing, $\psi(t)\ge t$, $|\psi(t)-\psi(t')|\le|t-t'|$, and $\psi$ maps $[0,T]$ onto $[T-\delta,T]$. Moreover $\psi'=\varrho$ almost everywhere, so that $\int_0^Tg(\psi(t))\varrho(t)\,dt=\int_{T-\delta}^Tg(u)\,du$ for continuous functions $g$. For all $t\in[0,T]$
+\[
+\Bigl|1-\frac t{\tau_j}\Bigr|=\frac{|\tau_j-t|}{\tau_j}\ge\frac{|\psi(\tau_j)-\psi(t)|}{\psi(\tau_j)}=\Bigl|1-\frac{\psi(t)}{\psi(\tau_j)}\Bigr| .
+\]
+Let $Q(u)=\prod_{j=1}^l(1-u/\psi(\tau_j))$. This is a polynomial in $\cP_{n-1}$ with $Q(0)=1$, and by \eqref{eq:realzeros} and \eqref{eq:phimin}
+\[
+\int_0^T|q|^2\varrho\,dt\ge|q(0)|^2\int_0^T|Q(\psi(t))|^2\varrho(t)\,dt=|q(0)|^2\int_{T-\delta}^T|Q(u)|^2\,du\ge\varphi_n(\delta,T)\,|q(0)|^2 .\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:measurable}}
+Let $E\subset[0,T]$ be measurable and $|E|>0$.
+
+(a) Let $q\in\cP_{n-1}$ and $x\in[0,T]$, and let $E_+=\{t-x\colon t\in E,\ t>x\}\subset[0,T-x]$ and $E_-=\{x-t\colon t\in E,\ t<x\}\subset[0,x]$. We apply Lemma~\ref{lem:density} to the polynomials $q(x\pm t)$ and to the characteristic functions of $E_\pm$ (if $|E_\pm|=0$ there is nothing to do), and then Lemma~\ref{lem:phi}(ii):
+\[
+\int_E|q|^2\,dt\ge\bigl(\varphi_n(|E_+|,T-x)+\varphi_n(|E_-|,x)\bigr)|q(x)|^2\ge\varphi_n(|E|,T)\,|q(x)|^2 .
+\]
+
+(d) Let $q$ be the polynomial of Theorem~\ref{thm:onepoly} for $b=T$. By this theorem and Lemma~\ref{lem:density},
+\[
+\int_0^T|p|^2\varrho\,dt\ge\int_0^T|q|^2\varrho\,dt\ge\varphi_n(\delta,T)\,|q(0)|^2=\varphi_n(\delta,T)\,|p(0)|^2 .
+\]
+
+(c) We assume that \eqref{eq:X} is true, for the given $n$ and for all real frequencies, in the case
+\begin{equation}\label{eq:special}
+x=0,\qquad|p(t)|<|p(0)|\quad\text{for }0<t\le T .
+\end{equation}
+Let $p\ne0$ be a sum with $n$ terms and real frequencies, and let $M=\max_{[0,T]}|p|$. It is enough to show that $\int_E|p|^2\ge\varphi_n(|E|,T)M^2$. If $|p|$ is constant on $[0,T]$, this follows from $\varphi_n(\delta,T)\le\delta$. Otherwise $|p|^2$ is a real analytic function that is not constant, and so $|p|=M$ holds only at finitely many points of $[0,T]$. They divide $[0,T]$ into finitely many intervals $I_i$ with lengths $T_i>0$. Let $E_i=E\cap I_i$ and $\delta_i=|E_i|$. We claim that
+\begin{equation}\label{eq:piece}
+\int_{E_i}|p|^2\,dt\ge\varphi_n(\delta_i,T_i)\,M^2 .
+\end{equation}
+At least one endpoint $x_i$ of $I_i$ satisfies $|p(x_i)|=M$, and $|p|<M$ in the interior of $I_i$. Let $p_i(t)=p(x_i+t)$ if $x_i$ is the left endpoint, and $p_i(t)=p(x_i-t)$ if it is the right one. For $0<T'<T_i$ the assumption applies to $p_i$ on $[0,T']$, and it gives $\int|p_i|^2\ge\varphi_n(\delta',T')M^2$, where the integral is over the part of the (translated and possibly reflected) set $E_i$ in $[0,T']$ and $\delta'$ is the measure of this part. Now let $T'\to T_i$. Then $\delta'\to\delta_i$, and since $\varphi_n$ is continuous, \eqref{eq:piece} follows. If we add these inequalities and use Lemma~\ref{lem:phi}(ii), we obtain $\int_E|p|^2\ge\sum_i\varphi_n(\delta_i,T_i)M^2\ge\varphi_n(|E|,T)M^2$.
+
+(b) Let $n=2$. By (c) we may assume \eqref{eq:special}, and we may assume that $p(0)=1$. We claim that there is a number $z>0$ with
+\begin{equation}\label{eq:linear}
+|p(t)|\ge\Bigl|1-\frac tz\Bigr|\qquad(0\le t\le T).
+\end{equation}
+Then Lemma~\ref{lem:density} for the polynomial $1-t/z$ and the characteristic function of $E$ gives $\int_E|p|^2\ge\varphi_2(|E|,T)$.
+
+If $\lambda_1=\lambda_2$, then $|p(t)|=|1+\beta t|\ge|1+t\re\beta|$ with some $\beta\in\C$. Since $|p(t)|<1$ for small $t>0$, we have $\re\beta<0$, and \eqref{eq:linear} holds with $z=-1/\re\beta$. Let $\lambda_1\ne\lambda_2$ and $y=\frac12|\lambda_1-\lambda_2|$. We multiply $p$ by $e^{-i(\lambda_1+\lambda_2)t/2}$, which does not change $|p|$, and obtain $p(t)=\cos yt+\beta\sin yt$ with $\beta\in\C$. Let $p_1=\re p$ and let $z\in(0,\pi/y)$ be the number with $\re\beta=-\cot(yz)$. Then
+\[
+p_1(t)=\cos yt-\cot(yz)\sin yt=\frac{\sin(y(z-t))}{\sin(yz)} .
+\]
+Since $|p_1|\le|p|<1$ on $(0,T]$ and $p_1(0)=1$, we have $p_1'(0)=-y\cot(yz)\le0$ and hence $0<yz\le\frac\pi2$. Moreover $|p_1(2z)|=1$, and so $T<2z$. Therefore $|z-t|\le z$ and $y|z-t|\le yz\le\frac\pi2$ for $0\le t\le T$. The function $(\sin s)/s$ is decreasing on $(0,\frac\pi2]$. So
+\[
+|p(t)|\ge|p_1(t)|=\frac{\sin(y|z-t|)}{\sin(yz)}\ge\frac{|z-t|}z\qquad(0\le t\le T),
+\]
+and this is \eqref{eq:linear}.\qed
+
+\subsection{Proof of Corollary \ref{cor:two}}
+We may assume that $I=[0,T]$. Let $M=\max_I|p|>0$ and $\vartheta=M^{-1}\sup_E|p|$. If $\vartheta=1$, there is nothing to prove. Let $\vartheta<1$. Then $|p|$ is not constant, and we divide $I$ into the intervals $I_i$ as in the proof of Theorem~\ref{thm:measurable}(c). Since $\sum_iT_i=T$ and $\sum_i\delta_i=|E|$, there is an $i$ with $\delta_i/T_i\ge|E|/T>0$. Let $p_i$ be as in that proof. By the proof of Theorem~\ref{thm:measurable}(b) there is a number $z>0$ with $|p_i(t)|\ge M|1-t/z|$ for $0\le t<T_i$; note that $z$ depends only on $p_i$. So, up to one point, the set $E_i$ corresponds to a subset of $[0,T_i]$ on which $|1-t/z|\le\vartheta$, and
+\[
+\delta_i\le\min\{(1+\vartheta)z,T_i\}-(1-\vartheta)z .
+\]
+If $(1+\vartheta)z\le T_i$, then $\delta_i\le2\vartheta z\le\frac{2\vartheta}{1+\vartheta}T_i$. If $(1+\vartheta)z>T_i$, then $\delta_i\le T_i-(1-\vartheta)z<T_i-\frac{1-\vartheta}{1+\vartheta}T_i=\frac{2\vartheta}{1+\vartheta}T_i$. In both cases $\vartheta>0$ and $\frac1\vartheta\le\frac{2T_i}{\delta_i}-1\le\frac{2T}{|E|}-1$. This is the assertion.
+
+For $0<\delta\le T$ the polynomial $q(t)=(2T-\delta-2t)/\delta$ satisfies $|q|\le1$ on $E=[T-\delta,T]$ and $q(0)=\frac{2T}\delta-1$. It is a uniform limit on $[0,T]$ of sums with two real frequencies. So the inequality is best possible, and the best constant in \eqref{eq:turan} for $n=2$ and measurable sets is $\sup_{r\ge1}(2r-1)/r=2$.\qed
+
+\begin{remark}\label{rem:gaps}
+In \eqref{eq:X} the behavior of $p$ on $E$ is compared with the behavior of polynomials on the interval $[T-|E|,T]$, and not on the set $E$. For a given set $E$ with gaps, coinciding frequencies need not be the extremal ones. For example, let $T\ge1$ be an integer, let $0<\eps<\frac12$, and let $E$ be the set of all $t\in[0,T]$ whose distance to the integers is at most $\eps$. For $p(t)=\sin\pi t$ we have $\sup_{[0,T]}|p|=1$ and $\sup_E|p|=\sin\pi\eps$, but $\sup_{[0,T]}|q|=\sup_E|q|$ for all $q\in\cP_1$, because $|q|^2$ is convex. This is also the reason why the operator $S$ does not give \eqref{eq:X}: if $h$ vanishes outside of $E$, we know only that $Sh$ vanishes outside of the convex hull of $E$.
+\end{remark}
+
+\section{What remains open}\label{s:open}
+
+\emph{Measurable sets.} Let $A_n^\meas$ be the best constant in \eqref{eq:turan} for sums with $n$ terms and real frequencies and for measurable sets $E\subset I$, $|E|>0$, in place of $J$. Then $A_n\le A_n^\meas\le316$ by \cite[Theorem~1.5]{N2}, and $A_2^\meas=2$ by Corollary~\ref{cor:two}. For $n\ge3$ the value of $A_n^\meas$ is open, and we do not know whether $\sup_nA_n^\meas=4$. If \eqref{eq:X} is true for some $n\ge2$, then it follows as in the proof of \eqref{eq:turan4} that $A_n^\meas<4$ for this $n$. By Theorem~\ref{thm:measurable}(c) it is enough to prove \eqref{eq:X} for sums whose modulus on $[0,T]$ is largest at the point $0$ only. We hope to return to measurable sets in a separate text.
+
+\emph{The constants $A_n$ for fixed $n$.} We have $A_2=2$ and $A_3=2\sqrt2$ \cite[Proposition~1.1 and Appendix~A]{Old}. In both cases $A_n$ is equal to the lower bound in \eqref{eq:An}. For $n\ge4$ we know only the two bounds in \eqref{eq:An}. Is $A_n=4\cdot2^{-1/(n-1)}$ for all $n\ge2$? The $L^2$ inequality alone does not decide this, because \eqref{eq:turan4} is not sharp for fixed $n$. The best constants $M_n(r)$ for a fixed ratio $r$ are known for $n=2$, where $M_2(r)=2r-1$, and for $n=3$ and $r=1+\frac k2$, $k=1,2,\dots$, where $M_3(r)=T_2(2r-1)$; see \cite{Old}. For $n\ge3$ and $r$ close to $1$ they are larger than $T_{n-1}(2r-1)$.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{EMM}
+
+\bibitem[Bo]{Bo} G.~Boole, \emph{On the comparison of transcendents, with certain applications to the theory of definite integrals}, Philos. Trans. Roy. Soc. London \textbf{147} (1857), 745--803.
+
+\bibitem[Ca]{Ca} B.~C.~Carlson, \emph{Lauricella's hypergeometric function $F_D$}, J. Math. Anal. Appl. \textbf{7} (1963), no.~3, 452--470.
+
+\bibitem[CP]{CP} X.~Chen and E.~Price, \emph{Estimating the frequency of a clustered signal}, preprint, arXiv:1904.13043 (2019).
+
+\bibitem[Da]{Da} I.~Dancs, \emph{On an extremal problem}, Acta Math. Acad. Sci. Hungar. \textbf{9} (1958), no.~3--4, 309--313.
+
+\bibitem[dB]{dB} N.~G.~de Bruijn, \emph{On Tur\'an's first main theorem}, Acta Math. Acad. Sci. Hungar. \textbf{11} (1960), no.~3--4, 213--216.
+
+\bibitem[De]{De} S.~A.~Denisov, \emph{On the size of the polynomials orthonormal on the unit circle with respect to a measure which is a sum of the Lebesgue measure and $p$ point masses}, Proc. Amer. Math. Soc. \textbf{144} (2016), no.~3, 1029--1039.
+
+\bibitem[Do]{Do} E.~Dobrowolski, \emph{A note on Lawton's theorem}, Canad. Math. Bull. \textbf{60} (2017), no.~3, 484--489.
+
+\bibitem[EJ]{EJ} S.~J.~Elliott and M.~T.~Jury, \emph{Composition operators on Hardy spaces of a half-plane}, Bull. Lond. Math. Soc. \textbf{44} (2012), no.~3, 489--495.
+
+\bibitem[Er1]{Er} T.~Erd\'elyi, \emph{Inequalities for exponential sums}, Mat. Sb. \textbf{208} (2017), no.~3, 132--164 (Russian); English transl., Sb. Math. \textbf{208} (2017), no.~3, 433--464, arXiv:1602.02315.
+
+\bibitem[Er2]{Er2} T.~Erd\'elyi, \emph{Markov--Nikolskii type inequalities for exponential sums on finite intervals}, Adv. Math. \textbf{208} (2007), no.~1, 135--146.
+
+\bibitem[EMM]{EMM} T.~Erd\'elyi, C.~Musco and C.~Musco, \emph{Fourier sparse leverage scores and approximate kernel learning}, preprint, arXiv:2006.07340 (2020).
+
+\bibitem[Fr]{Fr} O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
+
+\bibitem[GT]{GT} D.~V.~Gorbachev and S.~Yu.~Tikhonov, \emph{Remez inequality in $L^p$}, preprint, 29~December 2026, \url{https://hexagonmath.org/2612.11544v1}.
+
+\bibitem[Ha]{Ha} G.~Hal\'asz, \emph{On the first and second main theorem in Tur\'an's theory of power sums}, in: Studies in Pure Mathematics. To the Memory of Paul Tur\'an, Birkh\"auser, Basel, 1983, 259--269.
+
+\bibitem[Ko]{Ko} G.~K\'os, \emph{Two Tur\'an type inequalities}, Acta Math. Hungar. \textbf{119} (2008), no.~3, 219--226.
+
+\bibitem[La]{La} W.~M.~Lawton, \emph{A problem of Boyd concerning geometric means of polynomials}, J. Number Theory \textbf{16} (1983), no.~3, 356--362.
+
+\bibitem[Le]{Le} G.~Letac, \emph{Which functions preserve Cauchy laws?}, Proc. Amer. Math. Soc. \textbf{67} (1977), no.~2, 277--286.
+
+\bibitem[Li]{Li} J.~E.~Littlewood, \emph{On inequalities in the theory of functions}, Proc. London Math. Soc. (2) \textbf{23} (1925), 481--519.
+
+\bibitem[LR]{LR} L.~Lorch and D.~Russell, \emph{On some contributions of Hal\'asz to the Tur\'an power-sum theory, II}, in: Constructive Theory of Functions (Varna, 1987), Sofia, 1988, 297--304.
+
+\bibitem[M]{MT} M.~T.~Ma, \emph{Directivity of uniformly spaced optimum endfire arrays with equal sidelobes}, Radio Science, J. Res. NBS/USNC-URSI \textbf{69D} (1965), no.~9, 1249--1255.
+
+\bibitem[Ma1]{Ma1} E.~Makai, \emph{On a maximum problem}, Acta Math. Acad. Sci. Hungar. \textbf{9} (1958), no.~1--2, 105--110.
+
+\bibitem[Ma2]{Ma2} E.~Makai, \emph{The first main theorem of P.~Tur\'an}, Acta Math. Acad. Sci. Hungar. \textbf{10} (1959), no.~3--4, 405--411.
+
+\bibitem[Mo]{Mo} H.~L.~Montgomery, \emph{Harmonic analysis as found in analytic number theory}, in: Twentieth Century Harmonic Analysis---A Celebration, Kluwer, Dordrecht, 2001, 271--293.
+
+\bibitem[N1]{N1} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. (New York) \textbf{78} (1996), no.~2, 195--198.
+
+\bibitem[N2]{N2} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[P]{Old} Curated by Paata Ivanisvili, \emph{On the sharp constant in Tur\'an's lemma for exponential sums}, preprint, version~1.1, 2026.
+
+\bibitem[Pa]{Pa} A.~T.~Parsons, \emph{Maximum directivity proof for three-dimensional arrays}, J. Acoust. Soc. Am. \textbf{82} (1987), no.~1, 179--182.
+
+\bibitem[Pr]{Pr} V.~Yu.~Protasov, \emph{Generalized Markov--Bernstein inequalities and stability of dynamical systems}, Proc. Steklov Inst. Math. \textbf{319} (2022), 237--252, arXiv:2209.12250.
+
+\bibitem[Re]{Re} E.~J.~Remez, \emph{Sur une propri\'et\'e extr\'emale des polyn\^omes de Tchebychef}, Commun. Inst. Sci. Math. M\'ec. Univ. Kharkoff Soc. Math. Kharkoff (4) \textbf{13} (1936), no.~1, 93--95.
+
+\bibitem[Ru]{Ru} W.~Rudin, \emph{Real and Complex Analysis}, 3rd ed., McGraw-Hill, New York, 1987.
+
+\bibitem[Sm]{Sm} P.~W.~Smith, \emph{An improvement theorem for Descartes systems}, Proc. Amer. Math. Soc. \textbf{70} (1978), no.~1, 26--30.
+
+\bibitem[Sz]{Sz} G.~Szeg\H o, \emph{Orthogonal Polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ., vol.~23, Amer. Math. Soc., Providence, RI, 1975.
+
+\bibitem[Ti]{Ti} R.~Tijdeman, \emph{On an inequality of P.~Tur\'an}, Acta Math. Acad. Sci. Hungar. \textbf{21} (1970), no.~3--4, 357--363.
+
+\bibitem[TV]{TV} V.~Totik and P.~P.~Varj\'u, \emph{Polynomials with prescribed zeros and small norm}, Acta Sci. Math. (Szeged) \textbf{73} (2007), no.~3--4, 593--611.
+
+\bibitem[Tu]{Tu} P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953; English edition: \emph{On a New Method of Analysis and its Applications}, Wiley, New York, 1984.
+
+\bibitem[Zh]{Zh} R.~Zhang, \emph{Optimal extrapolation bounds for sparse Fourier sums}, preprint, arXiv:2607.10501v2 (2026).
+
+\end{thebibliography}
+
+\end{document}
