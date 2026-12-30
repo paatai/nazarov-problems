@@ -121,7 +121,7 @@ The integrator read the text, both reports and the improvements. No gap. The poi
 1. Exceptional sets with critical pairs at arbitrarily large scales. By Corollary M a counterexample to question (c) has such sets for all large M. For them only c log^2 M is known. No example is known.
 2. For sets without critical pairs: products between M/log^5 M and c M. So (a) and (b) are open also for them; (c) is settled for them.
 3. Neither of Theorems I and K contains the other: long intervals of small total length are allowed only in I, clusters only in K.
-4. The constructor has two more texts on critical pairs at many scales (`constructor_4.md`, `constructor_5.md`); they are being checked and are not part of this record.
+4. Critical pairs at few scales are harmless, too: Section 9 (`constructor_4.md`, `constructor_5.md`).
 
 ### 8.6 Files of the third text
 | File | md5 | Content |
@@ -134,4 +134,75 @@ The integrator read the text, both reports and the improvements. No gap. The poi
 | `blind_reconstruction_3.md` | 11f306c82ae0efbe5043c954a445ec72 | blind reconstruction, with J+ |
 
 No programs were left by the two readers of the third text (the auditor made one numerical test of the moment identity; it is described in his report). In the reports the text is called `n130_C3_audit_version.md`; [BR1], [BR2] are `blind_reconstruction_1.md`, `blind_reconstruction_2.md`.
-Paper: one paper for the third text and its continuation is planned (decision of the coordinator); nothing is published yet.
+Paper: see the end of Section 9.8.
+
+## 9. Fourth and fifth text: critical distances at many scales (`constructor_4.md`, `constructor_5.md`)
+
+### 9.1 What is claimed
+"f has the level m with (E,Sigma)" means: ||f|| <= 1, and f, f^ have norm at most e^{-m} on R_- outside of E, Sigma. An integer i with 2^i >= M^3 is *N-critical* if there are x, y in E or x, y in Sigma with 2^i <= |x| < 2^{i+1} and c_Q M/(N+1)^2 <= |x| |x-y| <= M^3. a = 1+|E|, b = 1+|Sigma|; delta, delta_1, c_Q, A, C are absolute constants.
+* **Theorem N, Corollary O** (fourth text). N groups of critical scales are allowed, if 7^N J a b <= M/log^5 M. So a function f that is not 0 has at least (theta/5) log M critical scales, if a b <= M^{1-theta} and M is large.
+* **Theorem P** (fifth text; removal with an additive loss). Let M^{-1} log^4 M <= omega <= delta_1 M, k = ceil((A omega M)^{1/2}), h = ceil(M/(9k))+2, r_0 >= M^3, R = 4^h r_0, log_2(X/r_0) <= e^{k/2}. If there are no x, y in E and none in Sigma with |x| >= r_0/4 and omega <= |x| |x-y| <= M^3, then there is F close to f with the level M-35k for the parts of E, Sigma in (-2R,0).
+* **Theorem Q.** If E, Sigma are in (-X,0) with log_2 X <= e^{M^{1/2}}, all N-critical scales lie in N disjoint intervals of integers with J elements altogether, and (N+1)^2 (J+(N+1)^2) a b <= M/log^5 M, all this for a sequence M -> infinity, then f = 0.
+* **Corollary R.** If f is not 0, 0 < theta < 1, M is large, a b <= M^{1-theta} and log_2 X <= e^{M^{1/2}}, then at least M^{theta/4}/log^2 M integers i with 2^i >= M^3 carry x, y in E or in Sigma with 2^i <= |x| < 2^{i+1} and c_Q M^{1-theta/2} <= |x| |x-y| <= M^3.
+
+Q and R contain N and O. The sheet has Q and R.
+
+### 9.2 Verdicts
+| Statement | Hostile audit | Blind reconstruction, level 1 | Rests on |
+|---|---|---|---|
+| Theorem N | VALID WITH FIXES (F1, F2; F3 cosmetic) | PROVED | Theorem J (Section 8), Step T, Theorem 1 of `one-sided-distribution-3` |
+| Corollary O | VALID | PROVED | N |
+| Theorem P | VALID | PROVED, by another proof (energy density in the phase plane; absolute constant C_P in place of 35) | nothing outside of the texts |
+| Theorem Q | VALID WITH ONE SMALL FIX (S1; S2 cosmetic) | PROVED from P and two black boxes: Step T, Theorem 1 of `one-sided-distribution-3` | P, Step T, Theorem 1 of `one-sided-distribution-3` |
+| Corollary R | VALID | PROVED | Q |
+
+Times (PT, 30 December): fourth text 10:58-11:06 (blind), fifth text 11:10-11:21 (hostile), 11:10-11:27 (blind). The readers are those of the first three texts. No hint was asked. In the file for the fifth text there was a paragraph "Hints"; the blind reader did not open it. The fixes are carried out in `constructor_4_v2.md` (7 replacements) and `constructor_5_v2.md` (3 replacements).
+
+### 9.3 One step has no independent proof
+**Step T** removes one group of critical scales: if E, Sigma are in (-2^{J'-1}Y,0), Y >= m^3, then their parts on the left of -Y can be deleted, and the level m becomes m-C_3 L, L = kappa J'+(kappa^2 J' a b m^2)^{1/3}, kappa = 1+log ceil(8m), if L <= c_3 m. (In the fourth text: 0.88 m, if J' a b log^2 m <= c m and J' log m <= c m.) The proof is Section 6 of `../one-sided-distribution-3/constructor_A.md` with three changes. It has been read by the hostile auditor of that target (without the changes), by the hostile auditor of this target (all changes) and by the integrator (Section 6 there line by line, with the changes). The blind reader got Step T as a black box, both times. The blind proof of target 3 does not cover it, because it has J^2(1+log J)^3 ab in place of J ab log^2 M. Theorems N, Q and Corollaries O, R rest on Step T, Theorem P does not. A statement for a blind check was prepared by the integrator (`n130_stepT_statement.md`, sent to the coordinator).
+Theorem 1 of `one-sided-distribution-3` is used at the end of the proof of Q for at most C(N+1+log M) dyadic intervals. In this range its blind proof is complete: J_0^2(1+log J_0)^3 ab log M <= C M/log M by the hypothesis of Q.
+*What remains without Step T (calculation of the integrator, not checked by others).* The lemmas of the blind proof of target 3 (one scale costs a factor exp(C(log log M+M/K+(K(1+log K)^3 a_k b M)^{1/2})), K free) give the same step with L' = J' log log m+(J'^2 a b m^2 log^3 m)^{1/3}. With it Theorem Q holds if (N+1)(J+(N+1)^2)^2 a b <= M/log^6 M, and Corollary R with M^{theta/5}/log^2 M scales and c M^{1-2 theta/5} in place of c M^{1-theta/2}. So a power of M remains in any case.
+
+### 9.4 Improvements, and who has checked them
+| Improvement | Proof | Readers | Where it is used |
+|---|---|---|---|
+| **D1**: no condition on X in Theorem P, Theorem Q and Corollary R; E, Sigma may be unbounded | hostile audit of the fifth text, Section 4 (all errors are localized to the dyadic scales and summed) | its author and the integrator (line by line, no gap) | an addition on the sheet, marked as such |
+| **R+**: let 0 <= s < theta, mu = min(theta/4, (theta-s)/3); there are at least M^mu/log^2 M critical integers i >= M^s with mutual distances >= M^s, and c_Q M^{1-2 mu} <= \|x\| \|x-y\| <= M^3 | the same report, Section 4 (a choice of the integers one after the other, and Theorem Q) | its author and the integrator | the case s = theta/4 is an addition on the sheet |
+| Corollary M of Section 8 for all t < 1-theta | Theorem Q with N = 1, J of the order M^t | integrator; it rests on Step T | one sentence on the sheet |
+| B1, B2, O+ of the hostile audit of the fourth text (no condition on X in N; 3 in place of 7; groups that are far apart) | that report | its author; read by the integrator | not used, because Q and R are stronger |
+| Window delta M <= \|x\| \|x-y\| <= C M in place of M^3, and 2^i >= C M in place of M^3 | blind reports: J+ (Section 8.3); fourth text, Section 3 and Proposition S (the level (1-eps)M in place of M/6); fifth text, remark (c), "checked only in outline" | see Section 8.3 for J+; the others only by their author | not used on the sheet |
+
+### 9.5 Third reading
+The integrator read both texts line by line, with the parts of `constructor_3_v2.md` and of `../one-sided-distribution-3/constructor_A.md` that are quoted with other numbers, and the four reports. No gap. The points that decide the validity:
+1. *The noise is relative to the content.* c(r) is the size of the part of f with x, xi <= -r, tested with smooth cut-offs. In the bilinear form <rho f, sigma(D)f> the noise e^{-M} stands in one place, and the other place contains a function that is counted in c(r). So the error is e^{-M}c(r).
+2. *The growth is relative to the content.* The transforms of the clusters are small on a half-line. In a slit disc the harmonic measure of the far circle is of the order (omega/M)^{1/2}. This gives the factor e^{Ck}, k = (A omega M)^{1/2}, with a constant C = 113 that does not depend on A. A is chosen after it.
+3. *The recursion* c(4r)^2 <= e^{23k-M}c(r)+e^{-20k}c(r)^2 needs no information at the start. It takes O(M/k) steps. These scales are not deleted; in Theorem Q they are added to the next group of critical scales.
+4. *The balance.* With k = M/(2000(N+1)) the N+1 removals cost at most M/8, and the steps T cost C M/log M under the hypothesis of Q (Hoelder's inequality for the sum over the groups).
+5. In the blind proof of P the square root comes from the harmonic measure omega/T of the clusters, seen from the height T/r, against the growth e^{CT}. The gain at each step is e^{-14N'} from Taylor polynomials of degree N' (a large multiple of k) against the loss e^{10.92N'} of the inequalities for polynomials.
+
+### 9.6 What is still open
+1. Exceptional sets whose critical scales cannot be covered by N intervals with J elements, (N+1)^2(J+(N+1)^2) a b <= M/log^5 M. Every counterexample to question (c) is of this kind for all large M. Example: critical chains with critical pairs at more than M scales. For them only c log^2 M is known (Theorem B). No example of a function with a product much smaller than M is known.
+2. For all sets: a bound M^s for one s > 0. For sets without critical pairs: products between M/log^5 M and c M. So (a), (b) and (c) are open, and the label stays partial.
+3. An independent proof of Step T (Section 9.3).
+
+### 9.7 Novelty and credit
+New as far as we can tell. The short searches of the auditor for the first three texts cover the subject; no separate search was made for the fourth and the fifth text. The method belongs to the constructor. The additions D1 and R+ are due to the hostile auditor, the second proof of Theorem P is due to the blind reader.
+
+### 9.8 Files of the fourth and the fifth text
+| File | md5 | Content |
+|---|---|---|
+| `constructor_4.md` | fab72e555e0e4e123696275488137091 | fourth text, audited version |
+| `constructor_4_v2.md` | 8f7b7b5482e950b3ddde545269829090 | fourth text with F1-F3; to be cited |
+| `apply_fixes_4.py` | 8b3c37f87b99946be6d98bbe7a73b2d7 | makes it from the audited version |
+| `blind_statements_4.md` | e59d10ae034961913262ea19a81e5ad6 | what the blind reader got |
+| `audit_hostile_4.md` | 725c55891c180b178d84cd2f76290b29 | hostile audit, with B1, B2, O+ |
+| `blind_reconstruction_4.md` | b1e74f7b398050b583bf285656653d42 | blind reconstruction, with Proposition S |
+| `constructor_5.md` | e8ada2cc9aaaa56e780ccc677b1c30d1 | fifth text, audited version |
+| `constructor_5_v2.md` | c51d07640f7d931395924a3cbcd0ece7 | fifth text with S1, S2; to be cited |
+| `apply_fixes_5.py` | 42a61104622dfb1cb09f28cd04902c23 | makes it from the audited version |
+| `blind_statements_5.md` | 9f70788dd4cfeeb62c27d7ce89e374c4 | what the blind reader got (without the last paragraph) |
+| `audit_hostile_5.md` | b0305925fe251137f593b7e72a512cbe | hostile audit, with D1, R+ |
+| `blind_reconstruction_5.md` | 190773b588894c13be3ead08bbd47bb0 | blind reconstruction, with a second proof of Theorem P |
+
+In the reports the texts are called `n130_C4_audit_version.md` and `n130_C5_audit_version.md`, and [3A] is `../one-sided-distribution-3/constructor_A.md`. [BR1], [BR2], [BR3], [BR4] are `blind_reconstruction_1.md` to `blind_reconstruction_4.md`. No programs were left by the readers (the auditor made a random test of the bookkeeping in Theorem Q and of two estimates of harmonic measure; they are described in his report).
+Paper: one paper for the third, the fourth and the fifth text is planned (decision of the coordinator); nothing is published yet.

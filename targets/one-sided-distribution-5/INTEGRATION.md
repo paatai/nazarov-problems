@@ -50,3 +50,19 @@ The label and the counts do not change: N130 stays partial.
 
 **(d) Left out on purpose.** Theorem L (no bound for R, product at most c log^2 M) and the corollary of the text with the exponent c(K) are not stated on the sheet: the second one is weaker than Corollary M there. J+ is only a remark, because it has no hostile audit. No paper yet.
 
+
+# Third part: fourth and fifth text (`constructor_4.md`, `constructor_5.md`), 30 December 2026
+
+The label and the counts do not change: N130 stays partial.
+
+**(a) `problems.yaml`, N130.** Changed: `our_status` (sentences on Theorem Q and Corollary R added, the sentence on the case that is left replaced), `short_title` (last part). Unchanged: `progress`, `result`, `target`, `papers`. New last part of `short_title`:
+
+> exp(−t^p) and exp(−t^q) with 1/p + 1/q < 1 force f = 0, unless the exceptional sets have pairs of points at critical distances, |x||x−y| between M^{1−ε} and M³, at a power of M different dyadic scales (with a mild condition on the tails)
+
+**(b) Line for `catalog/openness/E1_uncertainty.md`, block P004-Q6 / P005-Q6**
+
+- 2026-12-30 (time of the record, PT): literature status unchanged (STILL OPEN). **Progress of this project** (hostile audit VALID, blind reconstruction PROVED at level 1, one step as a black box; sheet N130, Theorem Q and Corollary R; `targets/one-sided-distribution-5/AUDIT.md`, Section 9): critical pairs at few scales are harmless, too. Let E, Σ ⊂ (−X,0), log₂X ≤ e^{√M}. If for a sequence M → ∞ the dyadic scales with pairs x, y in E (or in Σ), c₀M/(n+1)² ≤ |x||x−y| ≤ M³, form n groups with J scales altogether, and (n+1)²(J+(n+1)²)(1+|E|)(1+|Σ|) ≤ M/log⁵M, then f = 0. Consequence for every f ≢ 0: if 0 < θ < 1, M is large and (1+|E|)(1+|Σ|) ≤ M^{1−θ}, then there are pairs with c₀M^{1−θ/2} ≤ |x||x−y| ≤ M³ at no less than M^{θ/4}/log²M dyadic scales |x| ≈ 2^i. So form (c) is open only for exceptional sets with critical distances at a power of M different scales. The general bound c·log²M and the state of forms (a) and (b) do not change.
+
+**(c) Files.** Sheet N130: new subsection "Critical distances at many scales are necessary" (Theorem Q, Corollary R, two additions, main ideas, state of the checks); two sentences added in the header and in "What remains open"; the list of known cases of question (c) has one more case. No theorem was removed. This folder: `constructor_4.md`, `constructor_4_v2.md`, `constructor_5.md`, `constructor_5_v2.md`, `apply_fixes_4.py`, `apply_fixes_5.py`, `blind_statements_4.md`, `blind_statements_5.md`, `audit_hostile_4.md`, `audit_hostile_5.md`, `blind_reconstruction_4.md`, `blind_reconstruction_5.md`, `AUDIT.md` (Section 9). Dated notes in `../one-sided-distribution-4B/AUDIT.md` and `paper/one-sided-uncertainty-square-root/STATUS.md`.
+
+**(d) Left out on purpose.** Theorem N and Corollary O (fourth text) are contained in Theorem Q and Corollary R and are only mentioned. Theorem P is described in the ideas, with the reference to the text. The additions D1 and R+ of the auditor are marked as additions that only the integrator has read. The smaller window (C M in place of M^3) is not stated for Theorem Q, because it was only sketched. No paper yet.
