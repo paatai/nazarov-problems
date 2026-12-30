@@ -29,7 +29,15 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Amrein--Berthier--Nazarov inequality and Morgan-type theorems).\\
 \textbf{Source:} (1) F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034 \cite{N92}; passage after the uniqueness theorem for decreasing rearrangements, p.~121 of the Russian original. (2) F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66; English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717 \cite{N93}; introduction to Chapter~2 and end of \S2.3 (before Theorem~2.4). No arXiv versions.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: if one of the two conditions in question~(a) below is replaced by a condition on the $L^2$ tail (of $f$ over $(-\infty,-a)$, or of $\hat f$ over $(-\infty,-b)$), then the answer is yes for every $C>4\pi^2$ and no for every $C<4\pi^2$; in question~(a) itself every admissible $C$ is at least $4\pi^2$. Earlier: a sharp one-sided Morgan theorem with one condition in distribution ($f$ decaying on $\R_-$ and $|\hat f|$ small in distribution on $\R_-$ force $f\equiv0$ above Morgan's one-sided constant), and the doubly distributional problem when the exceptional sets of one side are localized. Questions (a)--(c) with both conditions in distribution stay open.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (strong partial result). There is now a quantitative uniqueness theorem in which \emph{both} conditions are in distribution and only on $\R_-$, without any other hypothesis on $f$. It is question~(a) below with $\exp(\exp(Cab))$ in place of $e^{Cab}$: there is an absolute constant $C$ such that
+\[
+\liminf_{a,b\to+\infty}\exp\bigl(\exp(Cab)\bigr)\Bigl(\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\Bigr)>0\qquad\text{for all }f\not\equiv0,
+\]
+if $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\R_-$. For example, $\Phi(t)=O(\exp(-e^{\varepsilon t^p}))$ and $\Psi(t)=O(\exp(-e^{\varepsilon t^q}))$ with $\varepsilon>0$ and $\frac1p+\frac1q<1$ force $f\equiv0$. For two conditions of this kind, without further hypotheses, it was known before only that the sets $\{x<0:f(x)\ne0\}$ and $\{\xi<0:\hat f(\xi)\ne0\}$ cannot both have finite measure (Nazarov). New as far as we can tell.
+
+\smallskip\noindent\emph{Not settled} are the questions~(a), (b) and~(c) themselves: the factor $e^{Cab}$, and the majorants $e^{-Bx^p}$ of Morgan's theorem, even in the weakest form~(c).
+
+\smallskip\noindent\emph{Earlier results.} If one of the two conditions in question~(a) is replaced by a condition on the $L^2$ tail (of $f$ over $(-\infty,-a)$, or of $\hat f$ over $(-\infty,-b)$), then the answer is yes for every $C>4\pi^2$ and no for every $C<4\pi^2$; in question~(a) itself every admissible $C$ is at least $4\pi^2$. There is a sharp one-sided Morgan theorem with one condition in distribution. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -49,7 +57,7 @@ Let $f\in L^2(\R)$, $f\not\equiv0$. A decreasing $\Phi\colon(0,\infty)\to[0,\inf
 \begin{problem*}
 Prove a genuinely quantitative uniqueness theorem in this doubly one-sided setting. For instance: (a) is there an absolute $C$ such that $\liminf_{a,b\to+\infty}e^{Cab}\bigl(\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\bigr)>0$? (b) (Morgan type) do $\Phi(x)=O(e^{-Bx^p})$, $\Psi(x)=O(e^{-B'x^{p'}})$, $\frac1p+\frac1{p'}=1$, with $B^{1/p}B'^{1/p'}$ large in terms of $p$, force $f\equiv0$? (c) (weakest form) do $\Phi=O(e^{-\varepsilon x^p})$, $\Psi=O(e^{-\varepsilon x^q})$ with $\frac1p+\frac1q<1$ force $f\equiv0$?
 \end{problem*}
-\noindent As in the two-sided case \cite[after Corollary~2.3]{N93}, (a) implies (b), and (b) implies (c).
+\noindent As in the two-sided case \cite[after Corollary~2.3]{N93}, (a) implies (b), and (b) implies (c). The source asks only ``What happens \ldots?''; the restatement and the forms (a), (b), (c) are ours. For what is known now see Theorem~U and the last part of Section~\ref{sec:progress}.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -61,7 +69,49 @@ Prove a genuinely quantitative uniqueness theorem in this doubly one-sided setti
 \item \textbf{Most recent confirmation of openness.} For conditions on two half-lines Kulikov, Nazarov and Sodin \cite[\S1.1]{KNS} (2023, published 2025) quote only the one-sided theorem on sets of finite measure mentioned above. No paper treating one-sided decay in distribution was found; recent Morgan/Hardy-type papers are pointwise, discrete or dynamical, e.g.\ \cite{CGP,Lys,JPR,HW} (openness check of 6 December 2026; a search on 22 December 2026 for $L^2$ tails on two half-lines found nothing either). Questions (a)--(c) remain open.
 \end{itemize}
 
-\section{Our progress}
+\section{Our progress}\label{sec:progress}
+\subsection*{Both conditions in distribution, and only on a half-line}
+For $f\in L^2(\R)$ and $a,b>0$ let
+\[\alpha_f(a)=\inf\Bigl\{\int_{\R_-\setminus E}|f|^2\,dx:\ E\subset\R_-,\ |E|\le a\Bigr\},\qquad \beta_f(b)=\inf\Bigl\{\int_{\R_-\setminus\Sigma}|\hat f|^2\,d\xi:\ \Sigma\subset\R_-,\ |\Sigma|\le b\Bigr\}.\]
+These are the smallest values of $\int_a^\infty\Phi^2$ and $\int_b^\infty\Psi^2$ that are possible in the questions above. For $M>0$ let $A_f(M)=\inf\{a:\alpha_f(a)\le e^{-2M}\}$ and $B_f(M)=\inf\{b:\beta_f(b)\le e^{-2M}\}$. So $A_f(M)$ is the measure of the smallest set in $\R_-$ outside of which $f$ has norm at most $e^{-M}$ on $\R_-$.
+
+\begin{quote}
+\textbf{Theorem U.} There is an absolute constant $C_*$ with the following property. If $f\in L^2(\R)$ and
+\[\liminf_{a,b\to+\infty}\exp\bigl(\exp(C_*ab)\bigr)\bigl(\alpha_f(a)+\beta_f(b)\bigr)=0,\]
+then $f=0$. In a quantitative form: there is an absolute constant $c>0$ such that for every $f\in L^2(\R)$, $f\not\equiv0$,
+\[\bigl(1+A_f(M)\bigr)\bigl(1+B_f(M)\bigr)\ \ge\ c\,\log M\qquad\text{for all }M\ge M(f).\]
+
+\textbf{Corollary V.} Let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\R_-$. Then $f=0$ in each of the following two cases:
+\begin{itemize}
+\item[(1)] $\Phi(t)=O(\exp(-e^{\varepsilon t^p}))$ and $\Psi(t)=O(\exp(-e^{\varepsilon t^q}))$ with $\varepsilon>0$, $p,q>1$ and $\frac1p+\frac1q<1$;
+\item[(2)] $\Phi(t)=O(\exp(-e^{Bt^p}))$ and $\Psi(t)=O(\exp(-e^{B't^{p'}}))$ with $\frac1p+\frac1{p'}=1$ and $B^{1/p}B'^{1/p'}>C_*$.
+\end{itemize}
+
+\textbf{Theorem R (removal of the exceptional set of $f$).} There are absolute constants $C_1,C_2$ with the following property. Let $f\in L^2(\R)$, $\|f\|_2\le1$, let $E,\Sigma\subset\R_-$ be measurable, $|E|\le a$, $|\Sigma|\le b$, $M\ge\exp(C_1(1+ab))$, and
+\[\int_{\R_-\setminus E}|f|^2\,dx\le e^{-2M},\qquad\int_{\R_-\setminus\Sigma}|\hat f|^2\,d\xi\le e^{-2M}.\]
+Then $f=f_1+h$, where $\hat h=0$ on $\R_-$, $\|f_1\|_2\le2$, and $\int_{-\infty}^{-X}|f_1|^2\,dx\le e^{-2M'}$ for some $X\le C_2a$ and $M'=M\exp(-C_1(1+ab))$.
+\end{quote}
+Nothing is assumed about the sets $E$ and $\Sigma$ except their measures. They may have infinitely many pieces, at all scales and arbitrarily far from $0$. Theorem~U contains Nazarov's theorem \cite[\S2.5]{N93}: if both sets have finite measure, then $\alpha_f(a)=\beta_f(b)=0$ for large $a$ and $b$. In Theorem~R the function $f_1$ has the same negative frequencies as $f$ and a tiny left tail. So one of the two conditions in distribution has become a condition on a tail.
+
+\smallskip\noindent\emph{Main ideas of the proof of Theorem~R.} Let $P_-$ be the projection of $L^2(\R)$ onto the functions with frequencies in $\R_-$, and let $H^2$ be the space of the functions without frequencies in $\R_-$; they extend analytically to the upper half-plane $\C_+$. ``Tiny'' means at most $e^{-c'M}$ with some $c'>0$. We look for a point $-X$ such that $P_-(f\mathbf 1_{(-\infty,-X)})$ is tiny; then $h=f\mathbf 1_{(-\infty,-X)}-P_-(f\mathbf 1_{(-\infty,-X)})$ will do.
+
+\emph{A small portion of $E$.} Suppose first that $|E|\le c/b$. Nazarov's device from \cite[\S2.5]{N93} is a one-sided combination of translates, $G_L=f+\sum_{k\ge1}q_kf(\cdot-kL)$, for which $\hat G_L(\xi)=q(L\xi)\hat f(\xi)$ with a function $q$ of period~$1$ that is tiny on $\Sigma$ and not too large elsewhere. This is possible if $L|\Sigma|$ is small. So $G_L$ has practically no negative frequencies, and on $\R_-$ it is practically equal to $f$ outside of the set $e_L=\bigcup_{k\ge1}(E+kL)$. For one $L$ the set $e_L$ is an obstacle. \emph{But every point of $\C_+$ sees most of the sets $e_L$, $\ell<L<2\ell$, with small harmonic measure.} Let $O_L$ be the outer function with $|O_L|=e^{-M}$ on $e_L$ and $|O_L|=1$ elsewhere. Then $\int|O_L(z)|^2\,dL\ge e^{-cM}$ for all $z\in\C_+$, with a small $c$. This is the hypothesis of the corona theorem for infinitely many functions \cite{Car,Ros,Tol,Tre}, which gives analytic functions $g_L$, not larger than $e^{3cM}$, with $\int g_LO_L\,dL=1$. As $O_Lf$ is practically equal to $O_LG_L$ on all of $\R_-$, the function $A=\int g_LO_LG_L\,dL$ belongs, practically, to $H^2$ and is equal to $f$ on \emph{all} of $\R_-$ up to a tiny error. The number, the scales and the positions of the pieces of $E$ play no role.
+
+\emph{The cut.} Let $x\le0$ be a point such that $E$ has small density in $(x-s,x)$ for all $s>0$. By Cauchy's theorem in the quarter-plane to the left of the vertical line through $x$, and by Jensen's inequality on this line, $P_-(f\mathbf 1_{(-\infty,x)})$ is tiny.
+
+\emph{Intervals in which $E$ is dense} have length at most $C|E|$. There one uses $\hat f$: at the depth $2b$ in the lower half-plane the exceptional set $\Sigma$ is no longer visible.
+
+\emph{Iteration.} One goes from $-\infty$ to the right. In each step either $E$ has measure at most $c/b$, or $E$ is dense in an interval of length at most $C|E|$. There are at most $C(1+ab)$ steps, and each step divides the level $M$ by a constant. This gives $M'=M\exp(-C_1(1+ab))$.
+
+\smallskip\noindent\emph{Theorem~R implies Theorem~U.} Let $f\ne0$ violate Theorem~U. For a sequence $M_k\to\infty$ we get functions $f_k$ with $\hat f_k=\hat f$ on $\R_-$ and tiny left tails. So $\hat f_k$ is, up to a tiny error and a factor of modulus~$1$, the boundary function of an $H^2$ function of the lower half-plane. Jensen's inequality at a depth that tends to $0$ slowly shows that $\hat f=0$ on $\R_-$. So $f\in H^2$. On $\R_-$ the function $f$ has norm at most $e^{-M_k}$ outside of a set of measure $a_k$, and $a_k/M_k\to0$. So Jensen's inequality in $\C_+$ gives $f=0$. \qed
+
+\smallskip\noindent\emph{Proof of Corollary~V.} We have $\alpha_f(a)\le\int_a^\infty\Phi^2$ and $\beta_f(b)\le\int_b^\infty\Psi^2$. In case~(2) take $a=(s/B)^{1/p}$ and $b=(s/B')^{1/p'}$, so $C_*ab=\theta s$ with $\theta<1$. For large $s$ both integrals are at most $\exp(-e^s)$, and $\exp(e^{\theta s})\exp(-e^s)\to0$ for $s\to\infty$. In case~(1) take $a=s^{1/p}$ and $b=s^{1/q}$, so $ab=s^{1/p+1/q}=o(s)$. \qed
+
+\smallskip\noindent\emph{What the theorem says, and what it does not say.} The quantity $\log M$ in Theorem~U is the logarithm of the level of smallness. If one condition is on a tail (item~(i) below), or if one of the two conditions holds on the whole line (N134), then the factor $e^{Cab}$ is enough, which corresponds to $M$ in place of $\log M$. We expect this also here, but we cannot prove it: every one of the $C(1+ab)$ steps in the proof divides $M$ by a constant, and a loss that adds up instead of multiplying would be needed. So Theorem~U gives uniqueness for majorants that decay doubly exponentially, and it says nothing on the majorants $e^{-Bx^p}$ of Morgan's theorem.
+
+\smallskip\noindent\emph{Novelty and credit.} Theorems~U and~R and Corollary~V are new as far as we can tell (searches on 29 December 2026). The one-sided combination of translates is Nazarov's device \cite[\S2.5]{N93}. The corona theorem is due to Carleson \cite{Car}; for infinitely many functions, with a bound that is a power of the lower bound, it is due to Rosenblum \cite{Ros}, Tolokonnikov \cite{Tol} and Uchiyama, see also Trent \cite{Tre}. The new points are the use of all periods $L\in(\ell,2\ell)$ at the same time, which are glued by the corona theorem, and the removal of the exceptional set from the left to the right.
+
+\subsection*{One condition in distribution, the other one on a tail or pointwise}
 Notation: $\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\,dx$; $p\in(1,\infty)$, $p'=p/(p-1)$, $b_2(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\sin\frac\pi{p'}$ (so $b_2(2)=\pi$ and $b_2(p)=b_2(p')$); a decreasing $\Psi$ \emph{majorizes $|g|$ in distribution on $\R_-$} if $|\{\xi<0:|g(\xi)|>\Psi(t)\}|\le t$ for all large $t$.
 \begin{itemize}
 \item[(i)] \emph{Question (a) with one tail condition: the sharp constant is $4\pi^2$.} For $f\in L^2(\R)$ and $a,b>0$ let
@@ -86,21 +136,34 @@ Let $f_0$ be smooth with compact support, $0<\delta<1$, and $h(x)=e^{2\pi ibx}f_
 \end{itemize}
 \noindent\emph{How (i) and (ii) are related.} (i) needs smallness only along one sequence of pairs $(a,b)$, (ii) needs decay at all scales. For the exponents of question~(b), with one tail condition, (i) gives only the constant $2\pi^2$, which is weaker than $b_2(p)\le\pi$ in (ii).
 
-\noindent\emph{Still open:} question~(a) with both conditions in distribution (is any $C$ admissible, and is $4\pi^2$ the threshold?); questions (b) and (c) when both conditions are in distribution and no localization is assumed (a localization lemma for the exceptional sets of one side would suffice).
-
 \noindent\emph{Credits.} (i) is new as far as we can tell; the tools (Jensen's inequality in a half-plane, the Mellin transform, Baire category) are classical. (ii) with the sharp constant is new as far as we can tell; with a non-sharp (half-plane) constant it follows from M.~M.~Dzhrbashyan's 1957 integral version of Morgan's theorem (Carleman's formula) combined with the rearrangement lemma, i.e.\ it is known in substance. (iii) is new (elementary); (iv) is known or known in substance.
+
+\subsection*{What remains open}
+Let $\Phi$ and $\Psi$ majorize $|f|$ and $|\hat f|$ in distribution on $\R_-$ only.
+\begin{itemize}
+\item[(a)] \emph{The factor $e^{Cab}$.} Is there an absolute $C$ such that $\liminf_{a,b\to\infty}e^{Cab}\bigl(\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\bigr)=0$ implies $f\equiv0$? In the language of Theorem~U, roughly: can $\log M$ be replaced by $M$? \emph{Known:} yes with $\exp(\exp(Cab))$ in place of $e^{Cab}$ (Theorem~U); yes if one of the two conditions is on a tail (item~(i)), or if one of the two majorants is for the whole line (N134); every admissible $C$ is at least $4\pi^2$.
+\item[(b)] \emph{Morgan type.} Let $\frac1p+\frac1{p'}=1$, $\Phi(x)=O(e^{-Bx^p})$, $\Psi(x)=O(e^{-B'x^{p'}})$. Is $f\equiv0$ if $B^{1/p}B'^{1/p'}$ is large enough in terms of $p$? \emph{Known:} yes if one of the two conditions is pointwise, with a sharp constant (item~(ii)), or if one of the two majorants is for the whole line (N134), or if the exceptional sets of one side are localized (item~(iii)); yes for the majorants $\exp(-e^{Bx^p})$, $\exp(-e^{B'x^{p'}})$ (Corollary~V(2)). This is the analogue of Morgan's one-sided theorem which the source of 1992 says it could not obtain.
+\item[(c)] \emph{The weakest form.} Is $f\equiv0$ if $\Phi(x)=O(e^{-\varepsilon x^p})$, $\Psi(x)=O(e^{-\varepsilon x^q})$ and $\frac1p+\frac1q<1$? In the language of Theorem~U it would be enough to replace $\log M$ by $M^{1-\delta}$ for every $\delta>0$. \emph{Known:} the same cases as in~(b); yes for the majorants $\exp(-e^{\varepsilon x^p})$, $\exp(-e^{\varepsilon x^q})$ (Corollary~V(1)).
+\end{itemize}
+A positive answer to~(a) implies one to~(b), and a positive answer to~(b) implies one to~(c). No counterexample to any of the three is known.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-Audit records: \texttt{targets/distributional-uncertainty-2/AUDIT.md} for (i),\\
+Audit records: \texttt{targets/one-sided-distribution-4/AUDIT.md} for Theorems~U and~R and Corollary~V,\\
+\texttt{targets/distributional-uncertainty-2/AUDIT.md} for (i),\\
 \texttt{targets/one-sided-distribution-uncertainty/AUDIT.md} for (ii)--(iv).\\
+Paper on Theorems~U and~R and Corollary~V: Curated by Paata Ivanisvili, \emph{A one-sided uncertainty principle for decay in distribution} (\texttt{paper/one-sided-uncertainty-distribution/main.pdf}; draft, paper audit pending).\\
 Paper on (i): Curated by Paata Ivanisvili, \emph{Sharp constants in one-sided uncertainty principles} (\texttt{paper/distributional-uncertainty-tail/main.pdf}, 11~pp.; paper final, passed two independent paper audits). It also proves, with complete proofs checked by both paper audits, that $C=4\pi^2$ itself is admissible in (i): for every $f\not\equiv0$ and every $K$ we have $\alpha_f(a)+\sigma_f(b)\ge e^{-4\pi^2ab+K(a+b)}$ for all large $a$ and $b$. If $\alpha_f(a)$ is replaced by the infimum of $\int_{\R\setminus E}|f|^2$ over all $E\subset\R$ with $|E|\le a$, the constant is $\pi^2$ (compare N134).\\
 Paper on (ii)--(iv): Curated by Paata Ivanisvili, \emph{A sharp one-sided Morgan theorem with one condition in distribution} (\texttt{paper/one-sided-morgan-distribution/main.pdf}, 20~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{Car} L.~Carleson, \emph{Interpolations by bounded analytic functions and the corona problem}, Ann.\ of Math.\ (2) \textbf{76} (1962), no.~3, 547--559, DOI 10.2307/1970375.
+\bibitem{Ros} M.~Rosenblum, \emph{A corona theorem for countably many functions}, Integral Equations Operator Theory \textbf{3} (1980), no.~1, 125--137, DOI 10.1007/BF01682874.
+\bibitem{Tol} V.~A.~Tolokonnikov, \emph{Estimates in the Carleson corona theorem, ideals of the algebra $H^\infty$, a problem of Sz.-Nagy}, Zap.\ Nauchn.\ Sem.\ LOMI \textbf{113} (1981), 178--198 (Russian); English transl.\ J.\ Soviet Math.\ \textbf{22} (1983), no.~6, 1814--1828, DOI 10.1007/BF01882580.
+\bibitem{Tre} T.~T.~Trent, \emph{A new estimate for the vector valued corona problem}, J.\ Funct.\ Anal.\ \textbf{189} (2002), no.~1, 267--282, DOI 10.1006/jfan.2001.3842.
 \bibitem{Mor} G.~W.~Morgan, \emph{A note on Fourier transforms}, J.\ London Math.\ Soc.\ \textbf{9} (1934), no.~3, 187--192, DOI 10.1112/jlms/s1-9.3.187.
 \bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), no.~3, 258--267, DOI 10.1016/0022-1236(77)90056-8.
 \bibitem{Ben} M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J.\ Math.\ Anal.\ Appl.\ \textbf{106} (1985), no.~1, 180--183, DOI 10.1016/0022-247X(85)90140-4.

@@ -1,6 +1,10 @@
+Curated by Paata Ivanisvili
+
 # Status — paper/one-sided-morgan-distribution
 
 **Status: FINAL.** Revision 2 (9 December 2026) was confirmed by both paper auditors; see "Revision 2" below.
+
+**29 December 2026, 23:38 PT: note on two half-lines.** Section 1.2: a uniqueness theorem with both conditions in distribution on the half-line only, for doubly exponential decay, is in the new paper `paper/one-sided-uncertainty-distribution` (draft). Questions (a), (b), (c) are still open. One reference added; no theorem and no proof changed. `main.tex` md5 99b7c90345152999b88f2e6361c0bc35 (before: 26e6e1d1cc39d532f98eec12883ca8fc).
 
 **29 December 2026, 18:40 PT: the logarithm in Nazarov's Theorem 2.4 can be removed.** Section 1.3, "Semi-one-sided case": the sentence "Whether the logarithm can be removed is problem N134 of this collection, on which the project's own paper [SOS] gives a partial answer." is replaced by "The logarithm can be removed [SHARP, Theorem C] (problem N134 of this collection); for special cases with explicit constants see [SOS]." New reference [SHARP] (`paper/semi-one-sided-sharp`). No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. `main.tex` md5 `26e6e1d1cc39d532f98eec12883ca8fc`, `main.pdf` md5 `343dcd05663ce1b7e1c9209a72f936a1`, 20 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no undefined references, no overfull boxes. The text before: `main.tex` md5 `013dfbcbf096ae40d37410e358c513a6`, `main.pdf` md5 `c6ff06c8403c1f4167d198107d8fd0e3`. Other md5 sums in this file are older.
 
