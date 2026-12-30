@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+T1 s-b/w 0.99291 ; T2 g-o/w 0.99616 ; T4 s-x/R 0.97478 ; T4 s-x/D 0.95996 ; T6 R^2+so^2 1.00000 ; T6 s-o/R 0.54355 ; T6 b-o/R 0.56128 ; c3 g-o/R 0.92595 ; (b-o/w, false for d=3) 1.06326
+T1 s-b/w 0.99162 ; T2 g-o/w 0.99551 ; T4 s-x/R 0.96852 ; T4 s-x/D 0.96371 ; T6 R^2+so^2 1.00000 ; T6 s-o/R 0.54255 ; T6 b-o/R 0.56028 ; c3 g-o/R 0.94115 ; (b-o/w, false for d=3) 1.05416
+T1 s-b/w 0.99919 ; T2 g-o/w 0.99934 ; T4 s-x/R 0.97155 ; T4 s-x/D 0.95296 ; T6 R^2+so^2 1.00000 ; T6 s-o/R 0.53524 ; T6 b-o/R 0.56337 ; c3 g-o/R 0.94453 ; (b-o/w, false for d=3) 1.06137
+T1 s-b/w 0.99912 ; T2 g-o/w 0.99921 ; T4 s-x/R 0.97120 ; T4 s-x/D 0.96304 ; T6 R^2+so^2 1.00000 ; T6 s-o/R 0.54175 ; T6 b-o/R 0.56674 ; c3 g-o/R 0.94391 ; (b-o/w, false for d=3) 1.05440
+T1 s-b/w 0.98608 ; T2 g-o/w 0.99310 ; T4 s-x/R 0.97096 ; T4 s-x/D 0.96473 ; T6 R^2+so^2 1.00000 ; T6 s-o/R 0.53446 ; T6 b-o/R 0.56663 ; c3 g-o/R 0.91576 ; (b-o/w, false for d=3) 1.06807
+T1 s-b/w 0.99839 ; T2 g-o/w 0.99915 ; T4 s-x/R 0.96777 ; T4 s-x/D 0.96162 ; T6 R^2+so^2 1.00000 ; T6 s-o/R 0.53506 ; T6 b-o/R 0.55992 ; c3 g-o/R 0.93166 ; (b-o/w, false for d=3) 1.05616
+T1 s-b/w 0.99393 ; T2 g-o/w 0.99731 ; T4 s-x/R 0.96949 ; T4 s-x/D 0.96231 ; T6 R^2+so^2 1.00000 ; T6 s-o/R 0.53955 ; T6 b-o/R 0.56312 ; c3 g-o/R 0.90274 ; (b-o/w, false for d=3) 1.06366

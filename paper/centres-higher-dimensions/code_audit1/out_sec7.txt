@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+11996 cases; smallest slack in (7.49): 0.4581, in (7.54): 0.4694 (sampling error about 1e-2)
+14552 cases; smallest slack in (7.49): 0.0855, in (7.54): 0.0982 (sampling error about 1e-2)

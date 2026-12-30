@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+
+vertices 8, edges 15, facets 9, Euler 2; facets by number of vertices: [3, 3, 3, 3, 3, 3, 4, 4, 4]
+b = ['[+/- 1.19e-30]', '[0.480344412571 +/- 4.24e-13]', '[+/- 4.45e-31]']
+mean width = [1.33554816876 +/- 1.45e-12]   |b-o|/w = [0.359660867205 +/- 1.61e-13]
+0.3596 < |b-o|/w < 0.3597: PROVED

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+d= 3  s-b 0.8429   b-o 0.9998   g-o 0.8977   (R^2+so^2)/W^2 0.98034   b-o/R 0.4667   | best b-o: max r 0.0681, r(0)/max 0.00, r(1)/max 1.00
+d= 4  s-b 0.7907   b-o 0.9270   g-o 0.8751   (R^2+so^2)/W^2 0.94805   b-o/R 0.6070   | best b-o: max r 0.0643, r(0)/max 0.00, r(1)/max 1.00
+d= 5  s-b 0.8390   b-o 0.9293   g-o 0.9060   (R^2+so^2)/W^2 0.98374   b-o/R 0.6885   | best b-o: max r 0.0410, r(0)/max 1.00, r(1)/max 0.00
+d= 6  s-b 0.7454   b-o 0.8544   g-o 0.8354   (R^2+so^2)/W^2 0.93830   b-o/R 0.7392   | best b-o: max r 0.0611, r(0)/max 0.04, r(1)/max 0.01
+d= 8  s-b 0.8341   b-o 0.9068   g-o 0.8994   (R^2+so^2)/W^2 0.96761   b-o/R 0.8038   | best b-o: max r 0.0301, r(0)/max 0.01, r(1)/max 1.00
+d=10  s-b 0.8402   b-o 0.8873   g-o 0.8849   (R^2+so^2)/W^2 0.98221   b-o/R 0.8447   | best b-o: max r 0.0261, r(0)/max 0.02, r(1)/max 0.05
+d=11  s-b 0.9808   b-o 0.9894   g-o 0.9888   (R^2+so^2)/W^2 0.99779   b-o/R 0.8615   | best b-o: max r 0.0029, r(0)/max 0.00, r(1)/max 1.00
+d=12  s-b 0.7626   b-o 0.7877   g-o 0.7785   (R^2+so^2)/W^2 0.98272   b-o/R 0.8721   | best b-o: max r 0.0630, r(0)/max 0.00, r(1)/max 1.00
+d=13  s-b 0.6959   b-o 0.7037   g-o 0.7032   (R^2+so^2)/W^2 0.98217   b-o/R 0.8455   | best b-o: max r 0.0288, r(0)/max 0.00, r(1)/max 0.00
+d=20  s-b 0.8986   b-o 0.9380   g-o 0.9367   (R^2+so^2)/W^2 0.98102   b-o/R 0.9243   | best b-o: max r 0.0122, r(0)/max 0.00, r(1)/max 1.00

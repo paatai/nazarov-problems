@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+largest |z - formula (5.12)|: 4.4e-04 ; smallest S(c-z) - 2 pi A_lambda over 1144 cases: 0.0023
