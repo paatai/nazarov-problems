@@ -1,0 +1,31 @@
+Curated by Paata Ivanisvili
+
+# N132, constructor B, log (folder union-two-spectra-6)
+- Tuesday 29 December 2026, 11:30 PM PT: started; reading rules, sheet, log A (union-two-spectra-5).
+- 11:48 PM PT skeleton saved; read log A Steps 1-10. A works on: homometric Sidon sets, derived spectra (Claim D, E). My line: order of ℤ, scales, small to large, or a model in ℤ²/ℤ³.
+- 12:18 AM PT 2.1 budget P=(1-m)/m, core question CBC (complete blocks), quadratic systems: r~log P only.
+- 12:58 AM PT 2.2 smaller goal reduced to (S2) Re∫w^2<3/4-c; 2.3 exact complete symmetric blocks have d=2.
+- 01:07 AM PT 2.4 CBC false (lifts of F_p^3, P=8); 2.5 Szego factorisation w=-i O/conj(O).
+- 01:13 AM PT 2.6 L2 form: int (Re w)^2 <= 1/2 would give threshold 1/3; equality in all known examples without 2-torsion.
+- 01:32 AM PT 2.7 numerics s(N)~1/2+1.4/N, hidden quadratic model excluded for real w; 2.8 Kraft inequality.
+- 01:37 AM PT 2.9 Galois closure for real exact systems; test case w=Legendre symbol of a quadratic form.
+- 01:50 AM PT 2.10 three statements: (SP) equivalence, (Q) few residue classes, (J) acyclic heavy sets.
+- 01:57 AM PT 2.11 record of failed routes (parity, factorisation, energy).
+- 01:59 AM PT Theorem 1 (equivalence of the smaller goal with c(R)>0) written with proof.
+- 02:00 AM PT Lemma U (uniqueness on connected groups) written with proof.
+- 02:00 AM PT Proposition 2 (R=1: coefficients of a near-exact pair tend to 0) written with proof.
+- 02:01 AM PT Theorem 3 (few residue classes, chains, mixed with one sign) written with proof.
+- 02:14 AM PT fixes in Lemma U (partial sums) and Proposition 2 (finite sets).
+- 02:15 AM PT blind_statements_B.md written (Theorem 1, Lemma U, Proposition 2, Theorem 3).
+- 02:15 AM PT Section 0 filled, MAIN_READY.txt written (Theorems 1, 3, Lemma U, Proposition 2).
+- 02:25 AM PT KEY: 2.12 smaller goal for pairs (B_4-set, B_2-set): complete argument via L2-matching of sums and differences and star/co-star rigidity in the free group.
+- 02:26 AM PT Theorem 4 (B_4 + B_2): statement and Steps 0-2 written.
+- 02:27 AM PT Theorem 4 (B_4-set + B_2-set: threshold below 1/2) written with complete proof (Steps 3-6).
+- 02:27 AM PT Section 0, blind statements, MAIN_READY updated with Theorem 4.
+- 02:41 AM PT NEW FILE constructor_B2.md. Key step: for a B_3-set and any Z_R-set the cross function g is close to few exponentials (trace of h^3); this should give all E of positive measure.
+- 02:43 AM PT Theorem 5 and Proposition 6: statements and tools written (B2 file).
+- 02:43 AM PT Proposition 6 (few frequencies for a B_3-set and a Z_R-set) written with complete proof.
+- 02:44 AM PT Theorem 5 written with complete proof: B_3-set + Z_R-set, ALL E of positive measure.
+- 02:46 AM PT blind_statements_B2.md and MAIN_READY (Theorem 5) written; numerical sanity check of Proposition 6 fine (code_B/check_prop6.py).
+- 02:48 AM PT NEW FILE constructor_B3.md (both spectra only in Z_R).
+- 03:16 AM PT NOTE_PLAN_B.md for constructor A. Next: Theorem 7 (every counterexample family of two B_2-sets carries a positive share of proper additive triangles).

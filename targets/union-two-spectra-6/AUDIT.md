@@ -1,0 +1,58 @@
+Curated by Paata Ivanisvili
+
+# AUDIT: target `union-two-spectra-6` (problem N132; a B_3-set and an arbitrary set from 𝒵_R; first step below measure 1/2; 30 December 2026, PT)
+
+**Subject.** Nazarov (1993, Section 3.4) asks whether the constant C(E,Λ) in Zygmund's inequality can be bounded in terms of μ(E) if Λ is a union of two spectra, each with a bounded number R of representations of every nonzero difference (class 𝒵_R).
+
+## Verdict (30 December 2026): VERIFIED (hostile audits and blind reconstructions passed)
+**New main result:** yes, for ALL sets E of positive measure, if one spectrum is a B_3-set (sums of three elements are unique up to the order) and the other one is any set from 𝒵_R; more generally for finitely many B_3-sets and one set from 𝒵_R. The question stays **open** for two sets neither of which is a union of a bounded number of B_3-sets (already for two B_2-sets) and μ(E) ≤ 1/2. The status of N132 stays **partial**.
+
+| Statement of the texts | Hostile audit | Blind reconstruction (level 1) | Paper `zygmund-union-three-sums` | Sheet |
+|---|---|---|---|---|
+| Theorem 5 (B2), J = 2 and J > 2 | VALID (B2), two more proofs for J = 2 | PROVED | Theorem 1.1 | Theorem D |
+| Proposition 6 (B2) | VALID | PROVED, error term 2/N in place of 2N^{-1/2} | Proposition 3.1 | step (2) of the proof |
+| Theorem 1 (B) | VALID | PROVED, with the explicit threshold 1/2 - c(R)^2/4 | Theorem 1.2 | (xxiv) |
+| Proposition 2 (B) | VALID WITH FIXES (one sentence) | PROVED, other proof | Proposition 1.3 | (xxv) |
+| Lemma U (B) | VALID, known (Hare 1988, Theorem B) | PROVED | Proposition 6.3 | (xxv) |
+| Theorem 3 (B) | VALID | PROVED | Theorem 1.4 | (xxvi) |
+| Theorem 4 (B) (B_4-set and B_2-set, μ(E) ≥ m_0, some m_0 < 1/2) | VALID, contained in Theorem 5 | PROVED | not printed: contained in Theorem 1.1 | not printed |
+| direct proof for J = 2 (audit B2, 3.2) | found by the auditor | – | Lemma 4.1, Section 4.2 | step (3), (xxvii) |
+| no large grids (audit B, 5.1) | found by the auditor, tested by computer | – | Proposition 5.1 | mentioned after Theorem D |
+
+B = `constructor_B.md`, B2 = `constructor_B2.md`. So Theorem D has been proved in four ways for two sets: text, blind reader (same plan), direct proof, and the proof through item (xx)(b).
+
+## Files
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B.md` | text above the line of the notes: 69b058e1b00b6295241e9277671cb207 | Theorems 1, 3, 4, Lemma U, Proposition 2 |
+| `constructor_B2.md` | text above the line of the notes: f35d3f4a3950c35ae73df538a106e7ac | Theorem 5, Proposition 6 |
+| `blind_statements_B.md`, `blind_statements_B2.md` | ca41f44a0329bf51cc3ab12dbc9b296c, 40db99a80808dcc82ec212a69eed9d33 | statements for the blind reader |
+| `audit_hostile_B.md`, `audit_hostile_B2.md` | ce8dfb65a15bfab328b55d4546a9d474, ae748cc5d0d521b602ceb4302c8ff736 | hostile audits |
+| `blind_reconstruction_B.md`, `blind_reconstruction_B2.md` | a914a768a3b021542b162609df8728ce, 8ae78cd808cd15e83012764e468253d5 | blind reconstructions |
+| `log_B.md` | – | log of the constructor |
+| `code_B/`, `code_audit_B/`, `code_audit_B2/` | – | programs of the constructor and of the auditor (evidence only) |
+| `code_integrator/check_paper.py` | – | test of Prop. 3.1, 5.1 and Lemma 4.1 of the paper on 120 random pairs: no violation |
+| `INTEGRATION.md` | – | texts for `problems.yaml` and the records |
+| `NOTES_older_papers.md` | – | dated notes: a question in Section 1.8 of `paper/zygmund-union-large-sets` is answered; Question 9.1 of `paper/zygmund-union` in part |
+
+Not in this folder: `constructor_B3.md` (unfinished work on two B_2-sets, not audited).
+
+## Points of the hostile audits and where they were carried out
+| Point | Carried out |
+|---|---|
+| B.1 (numbers of the quoted lemmas) | note 1 in `constructor_B.md`; the paper quotes Lemma 2.2 with Lemma 2.1(b) of the fourth paper |
+| B.2 (enumeration in Proposition 2) | the paper prints the proof of the blind reader, which does not need the sentence; note 2 |
+| B.3 (Theorem 4 is contained in a stronger theorem) | Theorem 4 is not printed; note 3 |
+| B.4, B.5 (cosmetic, Theorem 4 and Lemma 0) | not needed in the paper |
+| B.6 (elementary proof for two residue classes) | Remark 7.4 of the paper |
+| B.7 (better numerical pair) | recomputed by the integrator (0.98468, that is c(1) <= 0.1751 numerically); Remark 6.2, item (xxiv) |
+| B, credit to Hare for Lemma U | paper, Section 6.2 and Section 1.3; sheet (xxv) |
+| B2.1 (title and numbers of the quoted paper) | note 1 in `constructor_B2.md`; paper, bibliography |
+| B2.2-B2.4 (cosmetic, Proposition 6) | the paper prints the blind reader's proof, where these points are explicit |
+| B2.5 (better error term) | Proposition 3.1 of the paper (2/N) |
+| B2.6 (direct proof for J = 2) | Section 4.2 of the paper. The explicit constants and the weaker hypothesis of 3.3 of the report are not used: the first are only an outline, the second "needs its own check" |
+
+## What the paper changes against the audited texts
+1. The proofs of Proposition 3.1, Theorem 1.2, Proposition 6.3, Proposition 1.3 and Theorem 1.4 are those of the blind reader (shorter, or with better constants), rewritten by the integrator. The hostile audits checked the constructor's proofs of the same statements. **So the printed proofs were read only by their author and by the integrator.** The two paper audits must read them line by line.
+2. Added by the integrator: the example of a lacunary sequence and an arbitrary set from 𝒵_R (immediate); the use of the new family in Corollary 1.4(a) of the sixth paper (immediate); Remark 8.1 (structure of a counterexample, from Section 5 of audit B2).
+3. As third reader the integrator found no error in the texts.

@@ -1,0 +1,452 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zygmund's inequality for unions of spectra: sets with unique sums of three elements},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\br}{\varrho}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+\title[Unique sums of three elements]{Zygmund's inequality for unions of spectra:\\ sets with unique sums of three elements}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 42A55; Secondary 42A05, 11B30, 43A46}
+\keywords{Zygmund's theorem, lacunary series, uncertainty principle, $B_h$-sets, popular differences, uniqueness}
+\begin{abstract}
+For a set $\Lambda$ of integers let $R(\Lambda)$ be the largest number of representations of a nonzero integer as a difference of two elements of $\Lambda$. Nazarov proved that the constant in Zygmund's inequality $\|f\|_2^2\le C\int_E|f|^2$, for functions $f$ on the circle with spectrum in $\Lambda$, can be bounded in terms of $R(\Lambda)$ and the measure of $E$ only, and he asked whether this remains true if $\Lambda$ is a union of two sets with bounded $R$. We prove this for all sets $E$ of positive measure if one of the two sets has the property that sums of three of its elements are unique up to the order. The other set is an arbitrary set with bounded $R$, and nothing is assumed about the relation between the two sets. More generally, all but one of finitely many sets may be of this kind. For example, one of the two sets can be any lacunary sequence. For general pairs the answer is known for sets of measure larger than $\frac12$. We show that an extension to measures slightly below $\frac12$ is equivalent to a statement on two functions, and we find further classes of pairs with smaller thresholds.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{s:intro}
+\subsection{The question}
+Let $\T=\R/\Z$ with the normalized Lebesgue measure $\mu$, $e_k(x)=e^{2\pi ikx}$, and let $\|\cdot\|$ be the norm of $L^2(\T)$. For $\Lambda\subset\Z$ let $L^2_\Lambda=\{f\in L^2(\T):\spec f\subset\Lambda\}$, where $\spec f=\{k:\hat f(k)\ne0\}$. For $\mu(E)>0$ let $C(E,\Lambda)\in[1,\infty]$ be the best constant in
+\begin{equation}\label{eq:C}
+\|f\|^2\le C(E,\Lambda)\int_E|f|^2\,d\mu\qquad(f\in L^2_\Lambda),
+\end{equation}
+and let $\cZ_R$ be the family of all $\Lambda\subset\Z$ in which every nonzero integer has at most $R$ representations $\lambda-\lambda'$, $\lambda,\lambda'\in\Lambda$. Zygmund \cite{Z,Z2} proved that $C(E,\Lambda)<\infty$ for $\Lambda\in\cZ_R$; see \cite[\S3.4]{N93} for this form of the theorem. Nazarov \cite[Theorem~3.6]{N93} found a bound that depends only on $R$ and $\mu(E)$. In \cite[\S3.4]{N93} he writes that it remains unclear whether there is such a bound if $\Lambda=\Lambda_1\cup\Lambda_2$ is a union of two sets of this kind. This is known if $\mu(E)>\frac12$ \cite{L2}. For smaller sets $E$ it is known under various hypotheses on the pair, see \cite{L4,L5,L6} and the references there. The difficulty comes from the integers with many representations $a-b$, $a\in\Lambda_1$, $b\in\Lambda_2$.
+
+\subsection{Results}\label{ss:results}
+A set $\Lambda\subset\Z$ is called a \emph{$B_h$-set} if every integer has at most one representation as a sum of $h$ elements of $\Lambda$, up to the order; repetitions are allowed. The $B_2$-sets are the sets in $\cZ_1$, and every $B_3$-set is a $B_2$-set.
+
+\begin{theorem}\label{thm:main}
+For all $J,R\in\N$ there is a function $F_{J,R}\colon(0,1]\to[1,\infty)$ such that
+\[
+C(E,\Lambda)\le F_{J,R}(\mu(E))
+\]
+for all measurable $E\subset\T$ with $\mu(E)>0$ and all $\Lambda=\Lambda^{(1)}\cup\dots\cup\Lambda^{(J)}$, where $\Lambda^{(1)},\dots,\Lambda^{(J-1)}$ are $B_3$-sets and $\Lambda^{(J)}\in\cZ_R$.
+\end{theorem}
+
+So Nazarov's question has a positive answer, for all sets $E$ of positive measure, if one of the two spectra is a $B_3$-set. There is no condition on the number, the size or the position of the integers that have many representations $a-b$. Positive integers $a_1<a_2<\cdots$ with $a_{k+1}>3a_k$ form a $B_3$-set, and every lacunary sequence, $a_{k+1}\ge qa_k$ with $q>1$, is a union of a number of such sequences that depends only on $q$. So the theorem applies to the union of a lacunary sequence and an arbitrary set from $\cZ_R$; the bound depends only on $q$, $R$ and $\mu(E)$. For $R=1$ this case was left open in \cite[Section~1.8]{L2}. A $B_3$-set can have about $n^{1/3}$ elements in $\{1,\dots,n\}$, and a $B_2$-set about $n^{1/2}$ \cite{BC}. The proof gives no explicit function $F_{J,R}$. By \cite[Corollary~1.4(a)]{L6} the sets $\Lambda$ in the theorem can also be used as sets of popular differences: if $\Lambda_1,\Lambda_2\in\cZ_R$ and all $k\ne0$ with more than $T$ representations $k=a-b$, $a\in\Lambda_1$, $b\in\Lambda_2$, lie in one set $\Lambda$ of this kind, then $C(E,\Lambda_1\cup\Lambda_2)$ is bounded in terms of $J,R,T$ and $\mu(E)$. The case of two $B_2$-sets, and of two arbitrary sets from $\cZ_R$, remains open for $\mu(E)\le\frac12$. Our proof does not extend to it as it stands: its main step is false for two $B_2$-sets (Section~\ref{s:open}).
+
+The next results concern general pairs. For $R\in\N$ let
+\begin{equation}\label{eq:cR}
+c(R)=\inf\|\alpha-w\beta\| ,
+\end{equation}
+where the infimum is over all disjoint $\Lambda_1,\Lambda_2\in\cZ_R$, all $\alpha\in L^2_{\Lambda_1}$ and $\beta\in L^2_{\Lambda_2}$ with $\|\alpha\|=\|\beta\|=1$, and all measurable functions $w\colon\T\to\{1,-1\}$.
+
+\begin{theorem}\label{thm:two}
+For every $R\in\N$ the following are equivalent.
+\begin{enumerate}
+\item[(i)] $C(E,\Lambda_1\cup\Lambda_2)$ is bounded for all $\Lambda_1,\Lambda_2\in\cZ_R$ and all $E$ with $\mu(E)\ge\frac12$.
+\item[(ii)] There is $m_0<\frac12$ such that $C(E,\Lambda_1\cup\Lambda_2)$ is bounded for all $\Lambda_1,\Lambda_2\in\cZ_R$ and all $E$ with $\mu(E)\ge m_0$.
+\item[(iii)] $c(R)>0$.
+\end{enumerate}
+If $c(R)>0$, then \textup{(ii)} holds for every $m_0>\frac12-\frac14c(R)^2$.
+\end{theorem}
+
+So the first step below the measure $\frac12$ is a question on two functions: can a function with spectrum in $\Lambda_1$ be, up to a small error, equal to $\pm$ a function with spectrum in $\Lambda_2$? For $R=1$ it is enough to consider functions with small Fourier coefficients.
+
+\begin{proposition}\label{prop:small}
+For every $n\in\N$ let $\Lambda_1^{(n)},\Lambda_2^{(n)}\in\cZ_1$ be disjoint, $\alpha_n\in L^2_{\Lambda_1^{(n)}}$ and $\beta_n\in L^2_{\Lambda_2^{(n)}}$ with $\|\alpha_n\|=\|\beta_n\|=1$, and $w_n\colon\T\to\{1,-1\}$ measurable. If $\|\alpha_n-w_n\beta_n\|\to0$, then $\max_\lambda|\hat\alpha_n(\lambda)|\to0$ and $\max_\lambda|\hat\beta_n(\lambda)|\to0$.
+\end{proposition}
+
+For disjoint $\Lambda_1,\Lambda_2\subset\Z$ let $M(k)=\#\{(a,b)\in\Lambda_1\times\Lambda_2:a-b=k\}$. For an integer $q\ge2$ and a set $S\subset\{1,\dots,q-1\}$ let $Z(q,S)$ be the largest number of zeros $j\in\{0,\dots,q-1\}$ of a function $1+\sum_{r\in S}c_re^{2\pi ijr/q}$ with $c_r\in\C$. We have $Z(q,S)\le q-1$, because the mean value of this function is $1$. If $q$ is a prime, then $Z(q,S)\le\#S$ by Chebotarev's theorem on the minors of the matrix $(e^{2\pi ijr/q})$, see \cite{SL,Fr}.
+
+\begin{theorem}\label{thm:classes}
+Let $R,T\in\N$, $n\ge0$, $q_1,\dots,q_n\ge2$ and $S_i\subset\{1,\dots,q_i-1\}$. Let $Q_0=1$, $Q_i=q_1\cdots q_i$ and $\theta=1-\prod_{i=1}^n\bigl(1-Z(q_i,S_i)/q_i\bigr)$. Let $\cC$ be the class of all pairs of disjoint sets $\Lambda_1,\Lambda_2\in\cZ_R$ such that for all $k$ with $M(k)>T$:
+\begin{enumerate}
+\item[(A)] if $Q_{i-1}$ divides $k$ and $Q_i$ does not, $1\le i\le n$, then $k/Q_{i-1}$ is congruent modulo $q_i$ to an element of $S_i$;
+\item[(B)] all such $k$ that are divisible by $Q_n$ have the same sign.
+\end{enumerate}
+Then for every $m>\theta$ the constants $C(E,\Lambda_1\cup\Lambda_2)$, $(\Lambda_1,\Lambda_2)\in\cC$, $\mu(E)\ge m$, are bounded.
+\end{theorem}
+
+For example, let $q$ be a prime, and suppose that the $k$ with $M(k)>T$ are not divisible by $q$ and lie in $s$ residue classes modulo $q$. Then there is a bound for all sets with $\mu(E)\ge m$, for every $m>s/q$. For $\Lambda_1\subset q\Z$ and $\Lambda_2\subset q\Z-r$, where $q\ge2$ is any integer prime to $r$, the theorem gives the threshold $\theta=1/q$; in this case there is a direct proof (Remark~\ref{rem:elementary}). For $n=0$ the theorem is known \cite[Theorem~1.1]{L4}.
+
+\subsection{Comparison with the literature}\label{ss:lit}
+For a single set $E$ the number $C(E,\Lambda)$ is finite for all $\Lambda$ in Theorem~\ref{thm:main}, because a union of finitely many sets from $\cZ_R$ is a $\Lambda(4)$-set; this is a theorem of Mikheev \cite{Mi}. For compact abelian groups see Hare \cite{Ha}. The point is that the bound depends on $E$ only through $\mu(E)$. The scheme that reduces the inequality to a count of orthonormal functions that are small on $E$ is Nazarov's \cite{N93}. We use it in the form of \cite[Lemma~2.1]{L6} and \cite[Lemma~2.2]{L4}. The second tool is a proposition from \cite{L6}: the density of such functions is not close to a trigonometric polynomial with few frequencies. For two sets it is not needed, and the proof is short (Section~\ref{s:main}). A third proof for two sets shows that a $B_3$-set and another set contain no large grids; then \cite[Theorem~1.2(b)]{L5} applies (Section~\ref{s:second}). As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:two} and~\ref{thm:classes} and Proposition~\ref{prop:small} are new.
+
+\subsection{Idea of the proof of Theorem \ref{thm:main}}\label{ss:idea}
+Let $\gamma_1,\dots,\gamma_N$ be orthonormal functions with spectrum in $A\cup B$, where $A$ is a $B_3$-set and $B\in\cZ_R$, and let $g=\frac1N\sum_lP_A\gamma_l\overline{P_B\gamma_l}$. We show that all but boundedly many frequencies of $g$ together have a small norm (Proposition~\ref{prop:few}). The square of this norm is at most $\langle Zu,u\rangle+\frac1N$ for a Hermitian matrix $Z$ on $B\times B$ and a vector $u$ with $|u|\le1$. We estimate $\tr Z^3$. A nonzero term of this trace belongs to a hexagon, and it gives a relation $p_1+p_2+p_3=q_1+q_2+q_3$ in $A$. Since $A$ is a $B_3$-set, only two degenerate types of hexagons exist, and both contribute little. If the $\gamma_l$ are small on $E$, then their density $\frac1N\sum|\gamma_l|^2$ is close to a polynomial with boundedly many frequencies, and this is impossible by \cite{L6}.
+
+\section{Tools}\label{s:tools}
+\subsection{The matrix of an orthonormal family}
+Let $\Lambda\subset\Z$ be finite and let $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ be orthonormal. Put
+\[
+\rho(\lambda,\lambda')=\frac1N\sum_{l=1}^N\hat\gamma_l(\lambda)\overline{\hat\gamma_l(\lambda')},\qquad\rho_\lambda=\rho(\lambda,\lambda)\ge0\qquad(\lambda,\lambda'\in\Lambda).
+\]
+The matrix $N\rho$ is the orthogonal projection of $\C^\Lambda$ onto the span of the $N$ orthonormal vectors $\hat\gamma_l$. Hence
+\begin{equation}\label{eq:rho}
+\sum_\lambda\rho_\lambda=1,\qquad\rho_\lambda\le\frac1N,\qquad|\rho(\lambda,\lambda')|^2\le\rho_\lambda\rho_{\lambda'},\qquad\sum_\lambda|\rho(\lambda,\lambda')|^2=\frac{\rho_{\lambda'}}N .
+\end{equation}
+In particular $\sum_{\lambda,\lambda'}|\rho(\lambda,\lambda')|^2=\frac1N$. So a sum of numbers $\rho(\lambda,\lambda')$ over pairs with $\lambda-\lambda'=r$ is small in the norm of $\ell^2$ as a function of $r$ if every $r$ has few such pairs. For $\Lambda'\subset\Z$ let $P_{\Lambda'}$ be the orthogonal projection of $L^2(\T)$ onto $L^2_{\Lambda'}$.
+
+\begin{lemma}\label{lem:one}
+Let $\Lambda'\subset\Lambda$, $\Lambda'\in\cZ_R$, $F=\frac1N\sum_l|P_{\Lambda'}\gamma_l|^2$ and $p=\int F\,d\mu$. Then $\|F-p\|\le(R/N)^{1/2}$.
+\end{lemma}
+\begin{proof}
+For $r\ne0$ the coefficient $\hat F(r)$ is the sum of the numbers $\rho(\lambda,\lambda')$ over at most $R$ pairs in $\Lambda'$ with $\lambda-\lambda'=r$. By the Cauchy--Schwarz inequality $\sum_{r\ne0}|\hat F(r)|^2\le R\sum|\rho(\lambda,\lambda')|^2\le R/N$.
+\end{proof}
+
+\subsection{Two known results}
+A family $\cL$ of subsets of $\Z$ is called \emph{hereditary} if it contains with a set all its subsets.
+
+\begin{lemma}[Reduction]\label{lem:red}
+Let $0\le m_0<1$ and $J,R\in\N$, and let $\cL$ be a nonempty hereditary family of unions of $J$ sets from $\cZ_R$. Suppose that for every $m\in(m_0,1)$ there are $N\in\N$ and $\eps>0$ such that
+\begin{equation}\label{eq:many}
+\frac1N\sum_{l=1}^N\int_E|\gamma_l|^2\,d\mu>\eps
+\end{equation}
+for all finite $\Lambda\in\cL$, all $E$ with $\mu(E)\ge m$ and all orthonormal $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$. Then $\sup\{C(E,\Lambda):\Lambda\in\cL,\ \mu(E)\ge m\}<\infty$ for every $m\in(m_0,1)$.
+\end{lemma}
+\begin{proof}
+This is \cite[Lemma~2.2]{L4}. Its hypothesis (i), a bound for sets of measure close to $1$, holds by \cite[Lemma~2.1(b)]{L4}.
+\end{proof}
+
+\begin{proposition}[Density]\label{prop:density}
+For $J\in\N$ and $m\in(0,1)$ there is $\eta_0=\eta_0(J,m)>0$, and for all $R,L\in\N$ there is $N_0=N_0(J,R,m,L)$, with the following property. Let $\Lambda$ be a finite union of $J$ sets from $\cZ_R$, let $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ be orthonormal, $N\ge N_0$, $\mu(E)\ge m$ and $\br=\frac1N\sum_l|\gamma_l|^2$. If $\int_E\br\,d\mu\le\eta_0$, then $\sum_{r\notin S\cup\{0\}}|\hat\br(r)|^2\ge\eta_0^2$ for every $S\subset\Z\setminus\{0\}$ with $\#S\le L$.
+\end{proposition}
+This is \cite[Proposition~5.1]{L6}. It is important that $\eta_0$ does not depend on $R$ and $L$.
+
+\section{Few frequencies}\label{s:few}
+Let $\Lambda$, $\gamma_1,\dots,\gamma_N$ and $\rho$ be as in Section~\ref{s:tools}, let $A,B\subset\Lambda$ be disjoint, and for $k\in\Z$ let
+\[
+w(k)=\sum_{a\in A,\,b\in B,\,a-b=k}\rho(a,b),\qquad A_k=\{a\in A:a-k\in B\},\qquad s_k=\sum_{a\in A_k}\rho_a .
+\]
+The numbers $w(k)$ are the Fourier coefficients of $\frac1N\sum_lP_A\gamma_l\overline{P_B\gamma_l}$.
+
+\begin{proposition}\label{prop:few}
+Let $A$ be a $B_3$-set and $B\in\cZ_R$. For $0<\tau\le1$ let $S_\tau=\{k:s_k\ge\tau\}$. Then $\#S_\tau<\lceil2/\tau\rceil$ if $N\ge R\lceil2/\tau\rceil^2$, and for all $N$
+\begin{equation}\label{eq:few}
+\sum_{k\notin S_\tau}|w(k)|^2\le\Bigl(R\Bigl(\tau+\frac2N\Bigr)\Bigr)^{1/3}+\frac1N .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We use two facts. (F1) For $a\ne a'$ in $A$ there are at most $R$ integers $k$ with $a,a'\in A_k$, because the pair $(a-k,a'-k)\in B^2$ has the difference $a-a'\ne0$ and determines $k$. (F2) For $b\ne b'$ in $B$ there is at most one integer $k$ with $b+k,b'+k\in A$, because $A$ is a $B_2$-set.
+
+\emph{The number of elements of $S_\tau$.} Let $n=\lceil2/\tau\rceil$, $N\ge Rn^2$, and suppose that $S_\tau$ has $n$ different elements $k_1,\dots,k_n$. For $i\ne j$ the set $A_{k_i}\cap A_{k_j}$ has at most $R$ elements $a$, because $(a-k_i)-(a-k_j)=k_j-k_i\ne0$. Since $\rho_a\le\frac1N$,
+\[
+1\ge\sum_is_{k_i}-\sum_{i<j}\sum_{a\in A_{k_i}\cap A_{k_j}}\rho_a\ge n\tau-\frac{n^2}2\cdot\frac RN\ge2-\frac12 ,
+\]
+a contradiction.
+
+\emph{A Hermitian matrix.} Let $\cK=\Z\setminus S_\tau$. Expanding the square and using \eqref{eq:rho} we get $\sum_{k\in\cK}|w(k)|^2\le\frac1N+y$ with
+\[
+y=\sum_{k\in\cK}\ \sum_{b\ne b',\ b+k,b'+k\in A}\rho(b+k,b)\,\overline{\rho(b'+k,b')} .
+\]
+We may assume $y>0$. Let $B_+=\{b\in B:\rho_b>0\}$; if $\rho_b=0$, then $\rho(a,b)=0$ for all $a$. For $b\in B_+$ and $k\in\cK$ let $Y(b,k)=\rho(b+k,b)\rho_b^{-1/2}$ if $b+k\in A$, and $Y(b,k)=0$ otherwise. By \eqref{eq:rho}
+\begin{equation}\label{eq:Y}
+|Y(b,k)|^2\le\rho_{b+k}\quad(b+k\in A),\qquad\sum_{k\in\cK}|Y(b,k)|^2\le\frac1N .
+\end{equation}
+Let $Z$ be the Hermitian matrix on $B_+\times B_+$ with $Z(b,b)=0$ and $Z(b,b')=\sum_{k\in\cK}Y(b,k)\overline{Y(b',k)}$ for $b\ne b'$; by (F2) this sum has at most one nonzero term. With $u=(\rho_b^{1/2})_{b\in B_+}$, $|u|\le1$, we have $y=\langle Zu,u\rangle$. So the largest eigenvalue $\kappa_1$ of $Z$ is at least $y$. Since $Z=YY^*-\operatorname{diag}(YY^*)$, all eigenvalues are $\ge-\frac1N$ by \eqref{eq:Y}. By (F2), \eqref{eq:Y} and (F1)
+\begin{equation}\label{eq:trace2}
+\tr Z^2=\sum_{b\ne b'}\sum_{k\in\cK}|Y(b,k)|^2|Y(b',k)|^2\le\sum_k\sum_{a\ne a'\in A_k}\rho_a\rho_{a'}\le R .
+\end{equation}
+Hence $\tr Z^3\ge\kappa_1^3-\frac1N\tr Z^2\ge y^3-\frac RN$.
+
+\emph{Hexagons.} We claim that $\tr Z^3\le R(\tau+\frac1N)$. Then $y^3\le R(\tau+\frac2N)$, and \eqref{eq:few} follows. Since $Z$ has zero diagonal, $\tr Z^3$ is the sum of the products
+\[
+\prod_{i=1}^3Y(b_i,k_i)\,\overline{Y(b_{i+1},k_i)}\qquad(\text{indices modulo }3)
+\]
+over all triples of different $b_1,b_2,b_3\in B_+$ and all $k_1,k_2,k_3\in\cK$ for which $p_i:=b_i+k_i$ and $q_i:=b_{i+1}+k_i$ belong to $A$. We have $p_1+p_2+p_3=q_1+q_2+q_3$. Since $A$ is a $B_3$-set, there is a permutation $\pi$ of $\{1,2,3\}$ with $q_i=p_{\pi(i)}$. As $b_i\ne b_{i+1}$, we have $q_i\ne p_i$. So $\pi$ has no fixed point, and it is one of the two cyclic permutations.
+
+\emph{Case 1: $q_i=p_{i+1}$ for all $i$.} Then $b_{i+1}+k_i=b_{i+1}+k_{i+1}$, so $k_1=k_2=k_3=:k$. By \eqref{eq:Y} the sum of the moduli of these terms is at most
+\[
+\sum_{k\in\cK}\ \sum_{a\ne a'\in A_k}\rho_a\rho_{a'}\sum_{a''\in A_k}\rho_{a''}\le\tau\sum_k\sum_{a\ne a'\in A_k}\rho_a\rho_{a'}\le R\tau ,
+\]
+because $s_k<\tau$ for $k\in\cK$, and by (F1).
+
+\emph{Case 2: $q_i=p_{i+2}$ for all $i$.} Put $a_1=p_1=q_2$, $a_2=p_2=q_3$, $a_3=p_3=q_1$. Two of the six factors have $b+k=a_1$, namely $Y(b_1,k_1)$ and $Y(b_3,k_2)$, and two have $b+k=a_2$, namely $Y(b_2,k_2)$ and $Y(b_1,k_3)$. The other two are $Y(b_3,k_3)$ and $Y(b_2,k_1)$, with $b+k=a_3$. By \eqref{eq:Y} the modulus of the product is at most $\rho_{a_1}\rho_{a_2}|Y(b_2,a_3-b_2)||Y(b_3,a_3-b_3)|$. Moreover $a_2-a_1=(b_2+k_2)-(b_3+k_2)=b_2-b_3\ne0$. So for given $a_1\ne a_2$ there are at most $R$ pairs $(b_2,b_3)$. The numbers $a_1,a_2,a_3,b_2,b_3$ determine the term, because $k_2=a_2-b_2$, $k_1=a_3-b_2$, $k_3=a_3-b_3$ and $b_1=a_1-k_1$. By the Cauchy--Schwarz inequality for the sum over $a_3$ and by \eqref{eq:Y} the sum of the moduli of these terms is at most
+\[
+\sum_{a_1\ne a_2}\rho_{a_1}\rho_{a_2}\cdot R\cdot\frac1N\le\frac RN .
+\]
+If both cases hold for a term, we count it in Case 1. This proves the claim.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{s:main}
+\subsection{The general case}
+A subset of a $B_3$-set is a $B_3$-set, and a subset of a set from $\cZ_R$ belongs to $\cZ_R$. So the family $\cL$ of all $\Lambda$ as in the theorem is hereditary, and we may assume that $\Lambda^{(1)},\dots,\Lambda^{(J)}$ are disjoint. All of them belong to $\cZ_R$. By Lemma~\ref{lem:red} with $m_0=0$ it is enough to find, for every $m\in(0,1)$, numbers $N$ and $\eps$, depending only on $J,R,m$, such that \eqref{eq:many} holds. Let $\eta_0=\eta_0(J,m)$ be the number in Proposition~\ref{prop:density}. We choose in this order
+\begin{itemize}
+\item $\tau\in(0,1]$ with $J^2\bigl((3R\tau)^{1/3}+\tau\bigr)^{1/2}\le\frac14\eta_0$, and $L=J^2\lceil2/\tau\rceil$;
+\item $N\ge N_0(J,R,m,L)$ with $N\ge R\lceil2/\tau\rceil^2$, $N\ge1/\tau$ and $J(R/N)^{1/2}\le\frac14\eta_0$.
+\end{itemize}
+Let $\Lambda\in\cL$ be finite, $\mu(E)\ge m$, let $\gamma_1,\dots,\gamma_N\in L^2_\Lambda$ be orthonormal and $\br=\frac1N\sum_l|\gamma_l|^2$. We show that $\int_E\br\,d\mu>\eta_0$. For $1\le i,j\le J$ let $w_{ij}(k)$ be the sum of the numbers $\rho(a,b)$ over all $a\in\Lambda^{(i)}$, $b\in\Lambda^{(j)}$ with $a-b=k$. Since $\rho(\lambda',\lambda)=\overline{\rho(\lambda,\lambda')}$,
+\[
+\hat\br(r)=\sum_iw_{ii}(r)+\sum_{i<j}\bigl(w_{ij}(r)+\overline{w_{ij}(-r)}\bigr)\qquad(r\in\Z).
+\]
+By Lemma~\ref{lem:one} the norm of $w_{ii}$ in $\ell^2(\Z\setminus\{0\})$ is at most $(R/N)^{1/2}$. Let $i<j$. Then $\Lambda^{(i)}$ is a $B_3$-set and $\Lambda^{(j)}\in\cZ_R$. Proposition~\ref{prop:few} gives a set $S^{ij}$ with fewer than $\lceil2/\tau\rceil$ elements such that $\sum_{k\notin S^{ij}}|w_{ij}(k)|^2\le(3R\tau)^{1/3}+\tau$. Let $S$ be the union of the sets $S^{ij}\cup(-S^{ij})$, $i<j$, without $0$. Then $\#S\le L$, and the norm of $\hat\br$ in $\ell^2(\Z\setminus(S\cup\{0\}))$ is at most
+\[
+J\Bigl(\frac RN\Bigr)^{1/2}+J^2\bigl((3R\tau)^{1/3}+\tau\bigr)^{1/2}\le\frac12\eta_0 .
+\]
+If $\int_E\br\,d\mu\le\eta_0$, then this norm is at least $\eta_0$ by Proposition~\ref{prop:density}. This is a contradiction. \qed
+
+\subsection{A direct proof for two sets}
+For $J=2$ we do not need Proposition~\ref{prop:density}. The following lemma holds for all pairs of sets from $\cZ_R$.
+
+\begin{lemma}\label{lem:mass}
+Let $A,B\in\cZ_R$ be finite and disjoint, let $\gamma_1,\dots,\gamma_N\in L^2_{A\cup B}$ be orthonormal, $\br=\frac1N\sum_l|\gamma_l|^2$ and $\mu(E)\ge m>0$. Then for all $k\in\Z$ the numbers $s_k$ from Section~\textup{\ref{s:few}} satisfy
+\[
+s_k\le\frac\pi{2m^2}\biggl(\Bigl(\int_E\br\,d\mu\Bigr)^{1/2}+\Bigl(\frac{2R}N\Bigr)^{1/2}\biggr).
+\]
+\end{lemma}
+\begin{proof}
+We have $s_0=0$. Let $k\ne0$ and $G=\frac1N\sum_lP_{A_k}\gamma_l\,\overline{\gamma_l}$. So $G$ is the sum of all $\rho(a,\lambda)e_{a-\lambda}$, $a\in A_k$, $\lambda\in A\cup B$. The pairs with $a=\lambda$ give the constant $s_k$. The pairs with $a-\lambda=k$ are the pairs $(a,a-k)$, $a\in A_k$, and they give $w(k)e_k$. Let $r\ne0,k$. There are at most $R$ pairs with $a-\lambda=r$ and $\lambda\in A$. If $\lambda=a-r\in B$, then $a-k$ and $a-r$ are two elements of $B$ with the difference $r-k\ne0$, so there are at most $R$ such pairs. Hence $G=s_k+w(k)e_k+G'$ with $\|G'\|\le(2R/N)^{1/2}$, by the Cauchy--Schwarz inequality and \eqref{eq:rho}. By the Cauchy--Schwarz inequality also $\int_E|G|\,d\mu\le(\int_E\br\,d\mu)^{1/2}$. Finally $|s_k+w(k)e_k(x)|\ge s_k|\sin(2\pi kx+c)|$ with a real number $c$, and the integral of $|\sin(2\pi kx+c)|$ over a set of measure at least $m$ is at least
+\[
+4\int_0^{m/4}\sin(2\pi t)\,dt=\frac4\pi\sin^2\frac{\pi m}4\ge\frac{2m^2}\pi .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Second proof of Theorem \textup{\ref{thm:main}} for $J=2$]
+Suppose that the theorem is false. By Lemma~\ref{lem:red} there are $m\in(0,1)$ and for every $N\in\N$ finite disjoint sets $A,B$, where $A$ is a $B_3$-set and $B\in\cZ_R$, a set $E$ with $\mu(E)\ge m$ and orthonormal $\gamma_1,\dots,\gamma_N\in L^2_{A\cup B}$ with $\int_E\br\,d\mu\le\frac1N$. Let $g=\frac1N\sum_lP_A\gamma_l\overline{P_B\gamma_l}$. By Lemma~\ref{lem:mass} all $s_k$ are smaller than a number $\tau_N$, where $\tau_N\to0$ as $N\to\infty$. So $S_{\tau_N}$ is empty, and Proposition~\ref{prop:few} gives $\|g\|^2\le(R(\tau_N+\frac2N))^{1/3}+\frac1N\to0$. On the other hand $\br=\frac1N\sum_l(|P_A\gamma_l|^2+|P_B\gamma_l|^2)+2\re g$, and by Lemma~\ref{lem:one}
+\begin{equation}\label{eq:large}
+\int_E\br\,d\mu\ge m-2\Bigl(\frac RN\Bigr)^{1/2}-2\|g\| .
+\end{equation}
+For large $N$ this is a contradiction.
+\end{proof}
+
+\section{There are no large grids}\label{s:second}
+For $J=2$ Theorem~\ref{thm:main} also follows from a counting argument and a theorem in \cite{L5}. This proof does not use Proposition~\ref{prop:few}. For finite sets $A',B'\subset\Z$ let $\nu_r=\#\{(a,b)\in A'\times B':a-b=r\}$.
+
+\begin{proposition}\label{prop:grid}
+Let $A'$ be a finite $B_3$-set, let $B'$ be a finite set of integers, and $n=\max\{\#A',\#B'\}$. Then for every integer $K\ge2$
+\[
+\sum_{r:\,K\le\nu_r\le n/K}\nu_r^2\le\frac{20}K\,n^2 .
+\]
+\end{proposition}
+
+By \cite[Theorem~1.2(b)]{L5}, with $D_0=0$ and $\eps(K)=20/K$, the constants $C(E,A\cup B)$ are bounded in terms of $R$ and $\mu(E)$ for all disjoint $A,B\in\cZ_R$ such that this inequality holds for all $K\ge2$ and all finite $A'\subset A$, $B'\subset B$. So the proposition implies Theorem~\ref{thm:main} for $J=2$.
+
+\begin{proof}
+(a) \emph{If $z\notin A'$, then at most two elements $a\in A'$ satisfy $z-a\in A'-A'$.} Let $z=a+a_1-a_2=c+c_1-c_2$ with all letters in $A'$. Since $z\notin A'$, we have $a_2\ne a$ and $a_2\ne a_1$. From $a+a_1+c_2=c+c_1+a_2$ and the $B_3$-property we get $a_2=c_2$ and then $\{a,a_1\}=\{c,c_1\}$. So $a\in\{c,c_1\}$.
+
+(b) Let $L_r=\{b\in B':b+r\in A'\}$. We call the sets $L_r$ \emph{lines}; $\#L_r=\nu_r$. Two different points $b,b'\in B'$ lie on at most one common line, because $b-b'=(b+r)-(b'+r)$ and $A'$ is a $B_2$-set. If $b\notin L_r$, then at most two points $b'\in L_r$ lie on a common line with $b$. Indeed, let $z=b+r\notin A'$ and $a=b'+r\in A'$. If $b,b'\in L_s$, then $z-a=b-b'=(b+s)-(b'+s)\in A'-A'$, and we can use (a).
+
+(c) Let $\ell\ge2$ be real, $\cR_\ell=\{r:\ell\le\nu_r<2\ell\}$, $t(b)=\#\{r\in\cR_\ell:b\in L_r\}$ and $S=\sum_bt(b)=\sum_{r\in\cR_\ell}\nu_r$. So $\#\cR_\ell\le S/\ell$. We count the quadruples $(r,b',s,b)$ with $r\ne s$ in $\cR_\ell$, $b'\in L_r\cap L_s$, $b\in L_s$, $b\ne b'$. By (b) $b\notin L_r$; for given $r,b$ there are at most two such $b'$, and $s$ is determined by $b,b'$. So there are at most $2n\cdot\#\cR_\ell\le2nS/\ell$ quadruples. On the other hand, their number is at least $\sum_{b'}t(b')(t(b')-1)(\ell-1)$, and $\ell-1\ge\frac12\ell$. Hence $\sum_bt(b)^2\le S+4nS/\ell^2$. With $S^2\le n\sum_bt(b)^2$ this gives $S\le n+4n^2/\ell^2$, and
+\[
+\sum_{r\in\cR_\ell}\nu_r^2\le2\ell S\le2\ell n+\frac{8n^2}\ell .
+\]
+
+(d) We sum over $\ell=2^iK\le n/K$, $i\ge0$. The sum of these $\ell$ is at most $2n/K$, and the sum of $1/\ell$ is at most $2/K$. So the sum in the proposition is at most $4n^2/K+16n^2/K$.
+\end{proof}
+
+\section{Sets of measure about one half}\label{s:half}
+\subsection{Proof of Theorem \ref{thm:two}}
+Clearly (ii) implies (i). We may restrict all pairs to disjoint ones, since $\Lambda_1\cup\Lambda_2=\Lambda_1\cup(\Lambda_2\setminus\Lambda_1)$.
+
+\emph{\textup{(i)} implies \textup{(iii)}.} Let $\alpha,\beta,w$ be as in \eqref{eq:cR}. One of the sets $\{w=1\}$, $\{w=-1\}$ has measure at least $\frac12$; let $E$ be this set, and let $f=\alpha-\beta$ in the first case and $f=\alpha+\beta$ in the second one. Then $|f|=|\alpha-w\beta|$ on $E$, and $\|f\|^2=2$ because $\Lambda_1\cap\Lambda_2=\emptyset$. So $2\le C(E,\Lambda_1\cup\Lambda_2)\|\alpha-w\beta\|^2$, and (i) gives a lower bound for $\|\alpha-w\beta\|$.
+
+\emph{\textup{(iii)} implies \textup{(ii)}.} Let $c=c(R)>0$. Since $\|\alpha-w\beta\|^2+\|\alpha+w\beta\|^2=4$, we have $c^2\le2$. Let $\Lambda_1,\Lambda_2\in\cZ_R$ be finite and disjoint, let $\gamma_1,\dots,\gamma_N\in L^2_{\Lambda_1\cup\Lambda_2}$ be orthonormal, $\alpha_l=P_{\Lambda_1}\gamma_l$, $\beta_l=P_{\Lambda_2}\gamma_l$, let $E$ be measurable, and $w=1-2\cdot\one_E$. Then $\one_E=\frac12(1-w)$ and
+\begin{equation}\label{eq:split}
+\int_E|\gamma_l|^2\,d\mu=\frac12\Bigl(1-\int w|\alpha_l|^2\,d\mu-\int w|\beta_l|^2\,d\mu-2\re\int w\,\alpha_l\overline{\beta_l}\,d\mu\Bigr).
+\end{equation}
+We take the mean over $l$. Let $F_j=\frac1N\sum_l|P_{\Lambda_j}\gamma_l|^2$. Since $\int(F_1+F_2)\,d\mu=1$, $\int w\,d\mu=1-2\mu(E)$ and $\|w\|=1$, Lemma~\ref{lem:one} gives $\int w(F_1+F_2)\,d\mu\le1-2\mu(E)+2(R/N)^{1/2}$. For the last term let $s=\|\alpha_l\|$ and $t=\|\beta_l\|$, so $s^2+t^2=1$. If $s,t>0$, then $c^2\le\|\alpha_l/s-w\beta_l/t\|^2=2-2\re\int w\alpha_l\overline{\beta_l}/(st)$, and therefore
+\[
+2\re\int w\,\alpha_l\overline{\beta_l}\,d\mu\le(2-c^2)st\le1-\tfrac12c^2 .
+\]
+This is also true if $st=0$. Together we get
+\begin{equation}\label{eq:half}
+\frac1N\sum_{l=1}^N\int_E|\gamma_l|^2\,d\mu\ge\mu(E)-\Bigl(\frac12-\frac{c^2}4\Bigr)-\Bigl(\frac RN\Bigr)^{1/2}.
+\end{equation}
+Let $m_1=\frac12-\frac14c^2\in[0,\frac12)$. For $m\in(m_1,1)$ let $N\ge4R/(m-m_1)^2$. Then the right side of \eqref{eq:half} is at least $\frac12(m-m_1)$ if $\mu(E)\ge m$, and \eqref{eq:many} holds with $\eps=\frac14(m-m_1)$. The family of all unions of two sets from $\cZ_R$ is hereditary. So Lemma~\ref{lem:red} with $m_0=m_1$ gives (ii), and the last statement of the theorem. \qed
+
+\begin{remark}\label{rem:class}
+The same proof gives the theorem for every class of pairs of disjoint sets from $\cZ_R$ that is closed under the passage to subsets, with the infimum in \eqref{eq:cR} over this class.
+\end{remark}
+
+\begin{remark}
+We do not know whether $c(R)>0$ for some $R$. We have $c(R)\to0$ as $R\to\infty$: take the parts with even and with odd frequencies of a polynomial of degree $2R$ in $e_1$ that is small outside a half circle. For $\Lambda_1=\{-22,-12,-4,0,2,28\}\in\cZ_1$ and $\Lambda_2=\Lambda_1+1$ a computer search found $\alpha,\beta,w$ with $\|\alpha-w\beta\|<0.18$; this is numerical evidence only. By Theorem~\ref{thm:main} and Remark~\ref{rem:class} the infimum is positive for the class of all disjoint pairs of a $B_3$-set and a set from $\cZ_R$.
+\end{remark}
+
+\subsection{Uniqueness on connected groups}\label{ss:unique}
+For the proof of Proposition~\ref{prop:small} we need the following statement on limit objects. Let $K$ be a compact, connected, metrizable abelian group with Haar measure $\mu$, and let $G$ be its dual group, written additively. It is countable and torsion-free. For $k\in G$ let $e_k$ be the character $k$. The notations $L^2_\Lambda$, $\cZ_R$, $P_\Lambda$ have the same meaning as before, with $G$ in place of $\Z$.
+
+\begin{proposition}\label{prop:unique}
+Let $\Lambda_1,\Lambda_2\subset G$ be disjoint sets from $\cZ_R$, finite or infinite, $\Lambda=\Lambda_1\cup\Lambda_2$, and $f\in L^2_\Lambda(K)$. If $f=0$ on a set of positive measure, then $f=0$.
+\end{proposition}
+
+This is known in greater generality: $\Lambda$ is a $\Lambda(4)$-set, and Hare \cite[Theorem~B]{Ha} proved the statement for $\Lambda(p)$-sets, $p>2$, on all compact abelian groups, under a condition on the finite subgroups of the dual group that holds if $K$ is connected. For $K=\T$ it follows from \cite{Mi}. We give a short proof for our case.
+
+\begin{proof}
+\emph{Facts.} (1) For $k\ne0$ the character $e_k$ maps $K$ onto the circle and $\mu$ to the arc length measure. So $\mu\{e_k=\zeta\}=0$ for every $\zeta$. (2) A trigonometric polynomial $g\ne0$ on $K$ vanishes only on a null set: its frequencies lie in a finitely generated subgroup of $G$, which is free, so $g$ is a Laurent polynomial of several independent, uniformly distributed variables. (3) For bounded $\varphi$ the operator $P_{\Lambda_j}(\varphi-\int\varphi)P_{\Lambda_j}$ is a Hilbert--Schmidt operator; the square of its norm is at most $R\|\varphi\|^2$. (4) $\|h\|_{L^4}^4\le(1+R)\|h\|^4$ for $h\in L^2_{\Lambda_j}$.
+
+\emph{Step 1: for $\mu(E)>0$ the space $V_E$ of all $f\in L^2_\Lambda(K)$ with $f=0$ on $E$ has finite dimension.} Suppose not. Let $\gamma_1,\gamma_2,\dots$ be orthonormal in $V_E$, $\alpha_l=P_{\Lambda_1}\gamma_l$, $\beta_l=P_{\Lambda_2}\gamma_l$. These functions tend to $0$ weakly. By (3) $\int\varphi|\alpha_l|^2-\int\varphi\,\|\alpha_l\|^2\to0$ for bounded $\varphi$, and the same holds for $\beta_l$. Since $\beta_l=-\alpha_l$ on $E$, we get $\|\alpha_l\|^2-\|\beta_l\|^2\to0$, so both tend to $\frac12$, and $\int\varphi|\alpha_l|^2\to\frac12\int\varphi$.
+
+Let $c_l(k)$ be the Fourier coefficients of $\alpha_l\overline{\beta_l}$. We pass to a subsequence with $c_l(k)\to c(k)$ for all $k\in G$. We have $c(0)=0$, since $\Lambda_1\cap\Lambda_2=\emptyset$. We claim that $\sum_k|c(k)|\le\frac12$. Let $H\subset G$ be finite and $A_k=\{a\in\Lambda_1:a-k\in\Lambda_2\}$. For $k\ne k'$ the sets $A_k\cap A_{k'}$ and $(A_k-k)\cap(A_{k'}-k')$ have at most $R$ elements. So the set $D$ of all points that lie in two of the sets $A_k$, or in two of the sets $A_k-k$, $k\in H$, is finite. By the Cauchy--Schwarz inequality
+\[
+\sum_{k\in H}|c_l(k)|\le\Bigl(\|\alpha_l\|^2+\#H\sum_{a\in D}|\hat\alpha_l(a)|^2\Bigr)^{1/2}\Bigl(\|\beta_l\|^2+\#H\sum_{b\in D}|\hat\beta_l(b)|^2\Bigr)^{1/2}\longrightarrow\frac12 .
+\]
+This proves the claim. The functions $\alpha_l\overline{\beta_l}$ are bounded in $L^2(K)$ by (4). So they converge weakly to the continuous function $F=\sum_kc(k)e_k$. On $E$ they are equal to $-|\alpha_l|^2$, hence $F=-\frac12$ almost everywhere on $E$. For almost every $x\in E$ we get $\frac12=\sum_k\re(-c(k)e_k(x))\le\sum_k|c(k)|\le\frac12$, so $-c(k)e_k(x)=|c(k)|$ for all $k$. There is $k\ne0$ with $c(k)\ne0$, and $e_k$ is constant on $E$, up to a null set. This contradicts (1).
+
+\emph{Step 2: translates.} Let $f\in L^2_\Lambda(K)$, $f\ne0$, $f=0$ on $E$, $\mu(E)>0$. By (2) $\spec f$ is infinite. For every nonempty open set $U\subset K$ the translates $f(\cdot+t)$, $t\in U$, span a space of infinite dimension. Otherwise there would be different $\lambda_1,\dots,\lambda_n\in\spec f$ and $(c_i)\ne0$ with $\sum_ic_i\hat f(\lambda_i)e_{\lambda_i}(t)=0$ for all $t\in U$, against (2). So we can choose $t_1,t_2,\dots$ with $\mu(E\setminus(E-t_i))<2^{-i-1}\mu(E)$ such that the functions $f(\cdot+t_i)$ are linearly independent. All of them vanish on $E\cap\bigcap_i(E-t_i)$, a set of measure at least $\frac12\mu(E)$. This contradicts Step~1.
+\end{proof}
+
+\subsection{Proof of Proposition \ref{prop:small}}
+It is enough to find in every subsequence a further subsequence along which the two maxima tend to $0$. We pass to subsequences without changing the notation.
+
+\emph{Large coefficients.} Let $\lambda_{n,1},\lambda_{n,2},\dots$ be the elements of $\spec\alpha_n$, ordered such that the moduli of $a_{n,i}=\hat\alpha_n(\lambda_{n,i})$ do not increase, and $a_{n,i}=0$ if there is no $\lambda_{n,i}$. In the same way we define $\kappa_{n,i}\in\spec\beta_n$ and $b_{n,i}=\hat\beta_n(\kappa_{n,i})$. Since $\|\alpha_n\|=\|\beta_n\|=1$, we have $|a_{n,i}|,|b_{n,i}|\le i^{-1/2}$. We may assume that $a_{n,i}\to a_i$ and $b_{n,i}\to b_i$ for all $i$. Let $I=\{i:a_i\ne0\}$ and $I'=\{i:b_i\ne0\}$. The numbers $|a_i|$ and $|b_i|$ do not increase, and $|a_1|=\lim\max|\hat\alpha_n|$, $|b_1|=\lim\max|\hat\beta_n|$. So we have to show that $I=I'=\emptyset$. Suppose that this is false.
+
+\emph{The limit group.} Let $H$ be the free abelian group with the basis $x_i$ ($i\in I$), $y_i$ ($i\in I'$). For $v=\sum m_ix_i+\sum m_i'y_i\in H$ let $v(n)=\sum m_i\lambda_{n,i}+\sum m_i'\kappa_{n,i}\in\Z$; this is defined for large $n$. After passing to a subsequence we have for every $v\in H$ either $v(n)=0$ for all large $n$, or $v(n)\ne0$ for all large $n$. The elements of the first kind form a subgroup $H_0$. The group $G=H/H_0$ is countable, and it is torsion-free, since $mv(n)=0$ implies $v(n)=0$. So its dual $K$ is a compact, connected, metrizable group. Let $\Lambda_1$ and $\Lambda_2$ be the sets of the classes $[x_i]$, $i\in I$, and $[y_i]$, $i\in I'$. These classes are all different, because the corresponding integers are different for every $n$. Moreover $\Lambda_1,\Lambda_2\in\cZ_1$: an equation $[x_i]-[x_j]=[x_{i'}]-[x_{j'}]\ne0$ gives the same equation for the $\lambda_{n,\cdot}$ for large $n$, so $i=i'$ and $j=j'$. Let
+\[
+\alpha=\sum_{i\in I}a_ie_{[x_i]}\in L^2_{\Lambda_1}(K),\qquad\beta=\sum_{i\in I'}b_ie_{[y_i]}\in L^2_{\Lambda_2}(K).
+\]
+
+\emph{The squares converge.} Let $v\in H$ and $g=[v]$. We claim that $\widehat{\alpha_n^2}(v(n))\to\widehat{\alpha^2}(g)$; the same is true for $\beta_n$. In a set from $\cZ_1$ every element of the group is in at most one way a sum of two elements, up to the order. So $\widehat{\alpha_n^2}(k)$ is $0$, or $\hat\alpha_n(\lambda)^2$, or $2\hat\alpha_n(\lambda)\hat\alpha_n(\lambda')$ with $\lambda\ne\lambda'$, and similarly for $\alpha$. If $g=[x_i]+[x_j]$ with $i,j\in I$, then $v(n)=\lambda_{n,i}+\lambda_{n,j}$ for large $n$, and the claim is clear. Otherwise $\widehat{\alpha^2}(g)=0$. Suppose that $|\widehat{\alpha_n^2}(v(n))|\ge\eps_0>0$ for infinitely many $n$. For these $n$ there are $i,j$ with $v(n)=\lambda_{n,i}+\lambda_{n,j}$ and $|a_{n,i}|,|a_{n,j}|\ge\frac12\eps_0$, so $i,j\le4\eps_0^{-2}$. Hence one pair $(i,j)$ occurs for infinitely many $n$. Then $i,j\in I$, and $x_i+x_j-v$ vanishes for infinitely many $n$, so it belongs to $H_0$ and $g=[x_i]+[x_j]$. This is a contradiction.
+
+\emph{Conclusion.} Since $w_n^2=1$, we have $\alpha_n^2-\beta_n^2=(\alpha_n-w_n\beta_n)(\alpha_n+w_n\beta_n)$, and the norm of this function in $L^1(\T)$ is at most $2\|\alpha_n-w_n\beta_n\|\to0$. So $\alpha^2$ and $\beta^2$ have the same Fourier coefficients, that is, $(\alpha-\beta)(\alpha+\beta)=0$ almost everywhere on $K$. One of the two factors vanishes on a set of positive measure. By Proposition~\ref{prop:unique} it is $0$. Since $\Lambda_1\cap\Lambda_2=\emptyset$, it follows that $\alpha=\beta=0$. But $\alpha$ has the coefficients $a_i\ne0$, $i\in I$, and $\beta$ has $b_i\ne0$, $i\in I'$, and one of the sets $I$, $I'$ is not empty. This is a contradiction. \qed
+
+\section{Large multiplicities in few residue classes}\label{s:classes}
+\subsection{Three lemmas}
+\begin{lemma}\label{lem:average}
+Let $\Lambda_1,\Lambda_2\in\cZ_R$ be finite and disjoint, $T\in\N$, $\cK_T=\{k:M(k)>T\}$, let $\gamma_1,\dots,\gamma_N\in L^2_{\Lambda_1\cup\Lambda_2}$ be orthonormal, $N\ge R$, and $D=\frac1N\sum_l\int_E|\gamma_l|^2d\mu$. There is $G_0\in L^2(\T)$ with $\hat G_0(0)=1$, $\hat G_0(k)=0$ for $k\notin\cK_T\cup\{0\}$, $\|G_0\|\le4$ and
+\begin{equation}\label{eq:G0}
+\int_E|G_0|\,d\mu\le(2D)^{1/2}+2\Bigl(\frac RN\Bigr)^{1/2}+2\Bigl(\frac TN\Bigr)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $F_j=\frac1N\sum_l|P_{\Lambda_j}\gamma_l|^2$, $g=\frac1N\sum_lP_{\Lambda_1}\gamma_l\,\overline{P_{\Lambda_2}\gamma_l}$ and $\br=\frac1N\sum_l|\gamma_l|^2$. By Lemma~\ref{lem:one} $\|F_1+F_2-1\|\le2(R/N)^{1/2}$. Moreover $|g|\le(F_1F_2)^{1/2}\le\frac12(F_1+F_2)$, so $2\|g\|\le3$. The coefficient $\hat g(k)$ is the sum of $M(k)$ numbers $\rho(a,b)$, $a-b=k$. So the part $g'$ of $g$ with the frequencies $k\notin\cK_T$ satisfies $\|g'\|\le(T/N)^{1/2}$ by \eqref{eq:rho}, and $\hat g(0)=0$. Let $G_0=1+2(g-g')$. Then $\|G_0\|\le4$. The functions $F_1+g=\frac1N\sum_lP_{\Lambda_1}\gamma_l\overline{\gamma_l}$ and $F_2+g=\frac1N\sum_l\gamma_l\overline{P_{\Lambda_2}\gamma_l}$ are at most $(F_1\br)^{1/2}$ and $(F_2\br)^{1/2}$ in modulus. Hence
+\[
+\int_E|F_1+F_2+2g|\,d\mu\le\int_E\bigl(2(F_1+F_2)\br\bigr)^{1/2}d\mu\le(2D)^{1/2},
+\]
+because $\int(F_1+F_2)\,d\mu=1$. Since $G_0=(F_1+F_2+2g)-(F_1+F_2-1)-2g'$, this gives \eqref{eq:G0}.
+\end{proof}
+
+\begin{lemma}\label{lem:cyclic}
+For $q\ge2$ and $S\subset\{1,\dots,q-1\}$ there is $\eta(q,S)\in(0,1]$ such that for all $c\in\C^S$ at most $Z(q,S)$ of the numbers $j\in\{0,\dots,q-1\}$ satisfy $|1+\sum_{r\in S}c_re^{2\pi ijr/q}|<\eta(q,S)$.
+\end{lemma}
+\begin{proof}
+Let $J\subset\{0,\dots,q-1\}$ have $Z(q,S)+1\le q$ elements. The vectors $(1+\sum_rc_re^{2\pi ijr/q})_{j\in J}$, $c\in\C^S$, form an affine subspace of $\C^J$ that does not contain $0$. So its distance from $0$ in the maximum norm is positive. Let $\eta(q,S)$ be the minimum of $1$ and of these distances for all $J$.
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+Let $q_i,S_i,Q_i,\theta$ be as in Theorem~\textup{\ref{thm:classes}}, and let $\cK\subset\Z\setminus\{0\}$ have the properties \textup{(A)} and \textup{(B)} \textup(with ``$k\in\cK$'' in place of ``$M(k)>T$''\textup). Let $G_0\in L^2(\T)$, $\hat G_0(0)=1$, $\hat G_0(k)=0$ for $k\notin\cK\cup\{0\}$, and $\|G_0\|\le4$. Let $0<\delta<1$ and $\delta_0=\delta\prod_{i=1}^n\eta(q_i,S_i)$. Then
+\[
+\mu\{|G_0|>\delta_0\}\ge(1-\theta)\Bigl(1-\frac4{\log(1/\delta)}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+For $0\le i\le n$ let $G_i(x)=\frac1{Q_i}\sum_{j=0}^{Q_i-1}G_0(x+j/Q_i)$. So $\hat G_i(k)=\hat G_0(k)$ if $Q_i$ divides $k$, and $\hat G_i(k)=0$ otherwise. In particular $\hat G_i(0)=1$ and $\|G_i\|\le4$.
+
+\emph{From $i$ to $i-1$.} Let $1\le i\le n$ and $q=q_i$. For $r=0,\dots,q-1$ let $H_r$ be the part of $G_{i-1}$ with the frequencies $k=Q_{i-1}k'$, $k'\equiv r$ modulo $q$. Then $H_0=G_i$, and $H_r=0$ for $r\notin S_i\cup\{0\}$ by (A). Since $e_k(j/Q_i)=e^{2\pi ijk'/q}$, we have for almost all $x$
+\[
+G_{i-1}\Bigl(x+\frac j{Q_i}\Bigr)=G_i(x)+\sum_{r\in S_i}e^{2\pi ijr/q}H_r(x)\qquad(0\le j<q).
+\]
+Suppose that $|G_i(x)|>\delta_i>0$. We divide by $G_i(x)$ and use Lemma~\ref{lem:cyclic}: at most $Z(q_i,S_i)$ of the numbers $j$ satisfy $|G_{i-1}(x+j/Q_i)|\le\delta_{i-1}:=\eta(q_i,S_i)\delta_i$. Since $\mu$ is invariant under translations, integration over $x$ gives
+\[
+\mu\{|G_{i-1}|>\delta_{i-1}\}\ge\Bigl(1-\frac{Z(q_i,S_i)}{q_i}\Bigr)\mu\{|G_i|>\delta_i\}.
+\]
+We start with $\delta_n=\delta$ and get $\mu\{|G_0|>\delta_0\}\ge(1-\theta)\mu\{|G_n|>\delta\}$.
+
+\emph{The last step.} By (B) $G_n$ or its complex conjugate has all its frequencies in $\{0,1,2,\dots\}$. So it is the boundary function of a function in the Hardy space $H^2$ of the disc with the value $1$ at the origin. By Jensen's inequality and $\log^+t\le t$
+\[
+0\le\int\log|G_n|\,d\mu\le-\mu\{|G_n|\le\delta\}\log\frac1\delta+\|G_n\|_{L^1},
+\]
+and $\|G_n\|_{L^1}\le4$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:classes}}
+Since $Z(q_i,S_i)\le q_i-1$, we have $0\le\theta<1$. The family of the sets $\Lambda_1\cup\Lambda_2$, $(\Lambda_1,\Lambda_2)\in\cC$, is hereditary. By Lemma~\ref{lem:red} with $m_0=\theta$ it is enough to prove \eqref{eq:many} for $\theta<m<1$. We choose in this order
+\[
+\kappa=\tfrac12(m-\theta),\quad\delta=e^{-4/\kappa},\quad\delta_0=\delta\prod_{i=1}^n\eta(q_i,S_i),\quad N\ge R\ \text{ with }\ 2\Bigl(\frac RN\Bigr)^{1/2}+2\Bigl(\frac TN\Bigr)^{1/2}\le\frac12\delta_0\kappa .
+\]
+Let $(\Lambda_1,\Lambda_2)\in\cC$ be finite, $\mu(E)\ge m$, let $\gamma_1,\dots,\gamma_N\in L^2_{\Lambda_1\cup\Lambda_2}$ be orthonormal, and take $G_0$ and $D$ from Lemma~\ref{lem:average}. The set $\cK_T$ has the properties (A) and (B), and $0\notin\cK_T$. Lemma~\ref{lem:descent} gives $\mu\{|G_0|\le\delta_0\}\le1-(1-\theta)(1-\kappa)\le\theta+\kappa$, so $\mu(E\cap\{|G_0|>\delta_0\})\ge m-\theta-\kappa=\kappa$. By \eqref{eq:G0}
+\[
+\delta_0\kappa\le\int_E|G_0|\,d\mu\le(2D)^{1/2}+\tfrac12\delta_0\kappa .
+\]
+Hence $D\ge\frac18\delta_0^2\kappa^2$, and this implies \eqref{eq:many} with $\eps=\frac19\delta_0^2\kappa^2$. \qed
+
+\begin{remark}\label{rem:elementary}
+Let $\Lambda_1\subset q\Z$ and $\Lambda_2\subset q\Z-r$ with $r$ prime to $q\ge2$, both in $\cZ_R$, and $\mu(E)\ge m>1/q$. Here is a direct proof. For $\alpha\in L^2_{\Lambda_1}$ and $\beta\in L^2_{\Lambda_2}$ we have $(\alpha+\beta)(x+j/q)=\alpha(x)+e^{-2\pi ijr/q}\beta(x)$. Let $X$ be the set of all $x$ such that at least two of the points $x+j/q$, $0\le j<q$, belong to $E$. Then $qm\le1+(q-1)\mu(X)$, so $\mu(X)\ge(qm-1)/(q-1)>0$. For $x\in X$ the sum of $|(\alpha+\beta)(x+j/q)|^2$ over the points $x+j/q\in E$ is at least $(2-2\cos\frac\pi q)(|\alpha(x)|^2+|\beta(x)|^2)$. So
+\[
+q\int_E|\alpha+\beta|^2\,d\mu\ge\Bigl(2-2\cos\frac\pi q\Bigr)\int_X(|\alpha|^2+|\beta|^2)\,d\mu ,
+\]
+and Nazarov's theorem for the single sets $\Lambda_1$, $\Lambda_2$ and the set $X$ finishes the proof.
+\end{remark}
+
+\section{What remains open}\label{s:open}
+The question of Nazarov remains open for two sets from $\cZ_R$ if none of them is a union of a bounded number of $B_3$-sets and the measure of $E$ is at most $\frac12$. The first open case is that of two $B_2$-sets. By Theorem~\ref{thm:two} the first step is the question whether $c(1)>0$. No counterexample is known to us.
+
+\begin{remark}\label{rem:diffuse}
+Suppose that there is no uniform bound for the unions $A\cup B$ of two sets from $\cZ_R$. By Lemma~\ref{lem:red} there are $m\in(0,1)$ and, for $N\to\infty$, finite disjoint $A,B\in\cZ_R$, sets $E$ with $\mu(E)\ge m$ and orthonormal $\gamma_1,\dots,\gamma_N\in L^2_{A\cup B}$ with $\int_E\br\,d\mu\to0$. Let $g=\frac1N\sum_lP_A\gamma_l\overline{P_B\gamma_l}$. By Lemma~\ref{lem:mass} we have $\max_ks_k\to0$. Since $|\hat g(k)|=|w(k)|\le s_k^{1/2}$, the Fourier coefficients of $g$ tend to $0$ uniformly, but $\liminf\|g\|\ge\frac m2$ by \eqref{eq:large}. If one of the sets is a $B_3$-set, this contradicts Proposition~\ref{prop:few}. For two $B_2$-sets the numbers $\rho(a,b)$ alone give no contradiction: by \cite[Theorem~8.1(a)]{L4} there are, for every $M\in\N$, disjoint finite sets $A,B\in\cZ_1$ and orthonormal functions $\gamma_1,\dots,\gamma_N\in L^2_{A\cup B}$, $N\ge M$, with $|\hat g(k)|\le\frac1M$ for all $k$ and $\|g\|^2\ge\frac1{32}$. So Proposition~\ref{prop:few} is false for two $B_2$-sets; indeed, for fixed $\tau$ the set $S_\tau$ has fewer than $\lceil2/\tau\rceil$ elements, and its share of $\|g\|^2$ tends to $0$ as $M\to\infty$. We do not know whether such functions can be small on a set $E$ of given measure.
+\end{remark}
+
+\begin{remark}
+In the proof of Proposition~\ref{prop:few} the $B_3$-property is used only for the hexagons, that is, for relations $p_1+p_2+p_3=q_1+q_2+q_3$ in $A$ with $p_i-q_i=b_i-b_{i+1}$ for three different elements $b_1,b_2,b_3$ of $B$. All other steps need only that $A$ is a $B_2$-set and $B\in\cZ_R$. So for two $B_2$-sets the only obstruction to this proof are the hexagons whose relation is not of one of the two types in the proof.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{SL}
+
+\bibitem[BC]{BC}
+R.~C.~Bose and S.~Chowla, \emph{Theorems in the additive theory of numbers}, Comment. Math. Helv. \textbf{37} (1962/63), 141--147.
+
+\bibitem[Fr]{Fr}
+P.~E.~Frenkel, \emph{Simple proof of Chebotar\"ev's theorem on roots of unity}, preprint, arXiv:math/0312398.
+
+\bibitem[Ha]{Ha}
+K.~E.~Hare, \emph{Strict-$2$-associatedness for thin sets}, Colloq. Math. \textbf{56} (1988), no.~2, 367--381.
+
+\bibitem[Iv2]{L2}
+Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}, companion preprint, 2026.
+
+\bibitem[Iv4]{L4}
+Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large multiplicities at few scales}, companion preprint, 2026.
+
+\bibitem[Iv5]{L5}
+Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of two spectra: popular differences}, companion preprint, 2026.
+
+\bibitem[Iv6]{L6}
+Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: uniform families and a transfer principle}, companion preprint, 2026.
+
+\bibitem[Mi]{Mi}
+I.~M.~Mikheev, \emph{On lacunary series}, Mat. Sb. (N.S.) \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl., Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502.
+
+\bibitem[Na]{N93}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[SL]{SL}
+P.~Stevenhagen and H.~W.~Lenstra, Jr., \emph{Chebotar\"ev and his density theorem}, Math. Intelligencer \textbf{18} (1996), no.~2, 26--37.
+
+\bibitem[Zy1]{Z}
+A.~Zygmund, \emph{On a theorem of Hadamard}, Ann. Soc. Polon. Math. \textbf{21} (1948), 52--69.
+
+\bibitem[Zy2]{Z2}
+A.~Zygmund, \emph{Trigonometric Series}, Vols.~I, II, 2nd ed., Cambridge University Press, New York, 1959.
+
+\end{thebibliography}
+
+\end{document}
