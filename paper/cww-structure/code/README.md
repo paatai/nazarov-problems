@@ -8,7 +8,7 @@ Requirements: Python 3 with `python-flint` (ball arithmetic of the library Arb);
 |---|---|---|---|---|
 | (C1) | Lemma 3.3 (four points) | `four_points.py` | `four_points_output.txt` | `second/four_point.py` (same inequalities) |
 | (C2) | Propositions 4.1, 4.2 (contact chain, value of c) | `chain.py` | `chain_output.txt` | `second/chain.py` (shooting method, same digits) |
-| (C3) | Proposition 4.4 (functions H_i) | `zone_graph.py` | `zones_output.txt` | `second/leftfun.py`, `second/zone.py` (`graph`) |
+| (C3) | Proposition 4.4 (functions H_i) | `zone_graph.py` (part (b) for ½ ≤ ζ ≤ ζ_c: `zone_far.py`) | `zones_output.txt` | `second/leftfun.py`, `second/zone.py` (`graph`) |
 | (C4) | Theorem 5.4 (tree) | `zone_tree.py` | `zones_output.txt` | `second/zone.py` (`levels`) |
 | (C5) | Proposition 6.3 (ends of the gap) | `zone_ends.py` | `zones_output.txt` | `second/zone.py` (`ends`, same numbers Lambda) |
 | (C6a)-(C6e) | Lemma 7.3 (pairs in different zones) | `zone_far.py` | `zones_output.txt` | `second/zone.py` (`far`, other inequalities, same purpose) |
@@ -21,3 +21,5 @@ How to run: `python3 four_points.py`, `python3 chain.py`, `python3 run_zones.py`
 `python3 global_g.py`, `python3 left.py`, `python3 identities.py`. `scaled.py` contains the enclosures of the scaled functions. To compute B(x): `python3 evaluate.py 1.2 4`.
 
 Order in `second/`: `chain.py`, `leftfun.py`, `run_zones.py`, `left_region.py`, `four_point.py` (the first two write json files which the next ones read). The logs are the exact outputs.
+
+Changes after the paper audits (29 December 2026): two assertions were added, in `chain.py` (z_j lies in [0.799, 0.8001] also for 20 <= j < 26) and in `zone_ends.py`, function `X1` (its argument is larger than 0.02, and so larger than the value of lambda_{i+1}/T^4 at the end e_{i+1}). All programs of the first set were run again with `python-flint` 0.9.0; the outputs did not change, apart from the times. The line "Curated by Paata Ivanisvili" at the top of the output files is not part of the output.

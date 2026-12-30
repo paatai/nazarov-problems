@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+zone 0  : (a) E >= 0.01136  (b) margin 0.12292  (c) boxes, depth (2304, 0)  (d) boxes, depth (2304, 0)  (e) quotient >= 0.5059  Y(rho) in [0.44625,0.44631]  R at zeta_E <= -0.00882  ok
+zone 1  : (a) E >= 0.00626  (b) margin 0.02362  (c) boxes, depth (2304, 0)  (d) boxes, depth (2304, 0)  (e) quotient >= 1.0959  Y(rho) in [0.34509,0.34527]  R at zeta_E <= -0.00838  ok
+zone 2  : (a) E >= 0.00214  (b) margin 0.00669  (c) boxes, depth (2304, 0)  (d) boxes, depth (2304, 0)  (e) quotient >= 1.8935  Y(rho) in [0.31510,0.31533]  R at zeta_E <= -0.00450  ok
+zone 3  : (a) E >= 0.00128  (b) margin 0.00355  (c) boxes, depth (2304, 0)  (d) boxes, depth (2304, 0)  (e) quotient >= 2.3974  Y(rho) in [0.31086,0.31096]  R at zeta_E <= -0.00232  ok
+zone 4  : (a) E >= 0.00114  (b) margin 0.00255  (c) boxes, depth (2304, 0)  (d) boxes, depth (2320, 1)  (e) quotient >= 2.3383  Y(rho) in [0.30934,0.31047]  R at zeta_E <= -0.00125  ok
+zone 5  : (a) E >= 0.00115  (b) margin 0.00266  (c) boxes, depth (2304, 0)  (d) boxes, depth (2340, 1)  (e) quotient >= 2.4499  Y(rho) in [0.30913,0.30994]  R at zeta_E <= -0.00143  ok
+zone 6  : (a) E >= 0.00115  (b) margin 0.00287  (c) boxes, depth (2304, 0)  (d) boxes, depth (2324, 1)  (e) quotient >= 2.4686  Y(rho) in [0.30929,0.31000]  R at zeta_E <= -0.00147  ok
+zone >=7: (a) E >= 0.00114  (b) margin 0.00283  (c) boxes, depth (2304, 0)  (d) boxes, depth (2320, 1)  (e) quotient >= 2.4551  Y(rho) in [0.30925,0.31011]  R at zeta_E <= -0.00142  ok
+(C6a)-(C6e) hold

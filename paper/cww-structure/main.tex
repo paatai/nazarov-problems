@@ -32,12 +32,12 @@
 \newcommand{\prog}[1]{\texttt{#1}}
 \title[A Bellman function between $1$ and $\sqrt3$]{The Bellman function of the Chang--Wilson--Wolff problem between $1$ and $\sqrt3$}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.0, 29 December 2026}
+\date{Version 1.1, 29 December 2026}
 \subjclass[2020]{Primary 42B25, 60G42; Secondary 60E15, 49L20}
 \keywords{Bellman function, dyadic square function, Rademacher sums, tail estimates, interval arithmetic}
 \begin{document}
 \begin{abstract}
-Let $\BB(x)$ be the largest possible measure of the set $\{f\ge x\}$ for functions $f$ on $[0,1]$ whose dyadic square function is at most $1$. Nazarov, Vasyunin and Volberg described $\BB$ on $[0,1]$ and proved that $\BB$ is a multiple $c\,\Phi$ of the Gaussian tail on $[\sqrt3,\infty)$. We describe $\BB$ on the interval $(1,\sqrt3)$ between these two regions. There are disjoint compact intervals $I_s$, one for every dyadic rational $s>0$, whose union is dense in $(1,\sqrt3)$. Each point of $I_s$ has exactly one extremal splitting, and its two ends lie in the intervals of the two dyadic neighbours of $s$. The points outside the intervals have no extremal splitting. This gives a recursion which computes $\BB$ up to an error $O(16^{-n})$ after $n$ dyadic levels. The proof is computer-assisted: a finite number of explicit inequalities is verified in interval arithmetic. No closed formula is obtained.
+Let $\BB(x)$ be the supremum of the measures of the sets $\{f\ge x\}$ over all functions $f$ on $[0,1]$ with mean zero whose dyadic square function is at most $1$. Nazarov, Vasyunin and Volberg described $\BB$ on $[0,1]$ and proved that $\BB$ is a multiple $c\,\Phi$ of the Gaussian tail on $[\sqrt3,\infty)$. We describe $\BB$ on the interval $(1,\sqrt3)$ between these two regions. There are disjoint compact intervals $I_s$, one for every dyadic rational $s>0$, whose union is dense in $(1,\sqrt3)$. Each point of $I_s$ has exactly one extremal splitting. If $s$ is not an integer, its two ends lie in the intervals of the two dyadic neighbours of $s$; if $s$ is an integer, they lie in $I_{s-1}$ (where $I_0=\{1\}$) and beyond $\sqrt3$. The points outside the intervals have no extremal splitting. This gives a recursion which computes $\BB$ up to an error $O(16^{-n})$ after $n$ dyadic levels. The proof is computer-assisted: a finite number of explicit inequalities is verified in interval arithmetic. No closed formula is obtained.
 \end{abstract}
 \maketitle
 \section{Introduction}\label{s:intro}
@@ -46,7 +46,7 @@ For a dyadic interval $J\subset[0,1]$ let $h_J$ be the Haar function with the va
 \[
 \BB(x)=\sup\bigl\{|\{t\in[0,1]:f(t)\ge x\}|:\ \|Sf\|_\infty\le1\bigr\},\qquad x\in\R ,
 \]
-which was studied by Nazarov, Vasyunin and Volberg \cite{NVV}. In terms of coin tossing: a player bets in each round an amount $v_i\ge0$, which may depend on the past, under the restriction $\sum v_i^2\le1$; then $\BB(x)$ is the largest probability of a total gain of at least $x$.
+which was studied by Nazarov, Vasyunin and Volberg \cite{NVV}. In terms of coin tossing: a player bets in each round an amount $v_i\ge0$, which may depend on the past, under the restriction $\sum v_i^2\le1$; then $\BB(x)$ is the supremum of the probabilities of a total gain of at least $x$.
 
 If the first bet is $\tau$, then after a win or a loss the player needs $x-\tau$ or $x+\tau$, and the remaining budget is $1-\tau^2$. After rescaling the new targets are $a=(x-\tau)/\sqrt{1-\tau^2}$ and $b=(x+\tau)/\sqrt{1-\tau^2}$. The pairs $a<b$ which arise in this way are exactly the pairs $a<b$ with $M(a,b)=x$, where
 \begin{equation}\label{e:M}
@@ -95,7 +95,7 @@ Start with $\BB(1)=\frac12$ and with the known function $c\,\Phi$ beyond $\sqrt3
 \begin{equation}\label{e:I1}
 \BB(x)=\tfrac14+\tfrac c2\,\Phi(b),\qquad b=\frac{1+x^2-2x\sqrt{2-x^2}}{x^2-1}.
 \end{equation}
-Combine the points of $I_1$ with points beyond $\sqrt3$: this gives the arc $I_2$ near $a_2\approx1.6334$, and so on. The arcs $I_i$ approach $\sqrt3$ geometrically; the quotient of consecutive distances tends to $0.2005\ldots$ Between $I_i$ and $I_{i+1}$ the picture is that of a dyadic bridge. Combine a point of $I_i$ with a point of $I_{i+1}$: this gives the arc $I_{i+1/2}$. Combine $I_i$ with $I_{i+1/2}$ and $I_{i+1/2}$ with $I_{i+1}$, which gives $I_{i+1/4}$ and $I_{i+3/4}$, and so on. The lengths of the arcs decrease like $8^{-n}$ and the gaps between them like $2^{-n}$. So, in contrast to the bridge on $[0,1]$, the points of the bridge are replaced by intervals, and the points without an extremal splitting have positive measure.
+Combine the points of $I_1$ with points beyond $\sqrt3$: this gives the arc $I_2$ near $a_2\approx1.6334$, and so on. The arcs $I_i$ approach $\sqrt3$ geometrically; the quotient of consecutive distances tends to $0.2005\ldots$ Between $I_i$ and $I_{i+1}$ the picture is that of a dyadic bridge. Combine a point of $I_i$ with a point of $I_{i+1}$: this gives the arc $I_{i+1/2}$. Combine $I_i$ with $I_{i+1/2}$ and $I_{i+1/2}$ with $I_{i+1}$, which gives $I_{i+1/4}$ and $I_{i+3/4}$, and so on. The lengths of the arcs are at most $C8^{-n}$, and the gaps between them decrease like $2^{-n}$. So, in contrast to the bridge on $[0,1]$, the points of the bridge are replaced by intervals; the points without an extremal splitting still have positive measure.
 
 For a computation the end points of the arcs are not needed. The rule in Theorem~\ref{t:main}\ref{i:form} defines functions $H_s$ also near the arcs: $H_0(1)=\frac12$; for integers, $H_{i+1}(x)$ is the maximum of $\frac12(H_i(a)+c\,\Phi(b))$ over $M(a,b)=x$ with $a$ near $a_i$ and $b\ge\sqrt3$; for $s\notin\Z$, $H_s(x)$ is the maximum of $\frac12(H_{s^-}(a)+H_{s^+}(b))$ over $M(a,b)=x$ (the domains are given in Sections~\ref{s:int} and \ref{s:tree}). All these functions are $\le\BB$, and $H_s=\BB$ on $I_s$.
 
@@ -119,7 +119,7 @@ for all $s,t$ (Theorem~\ref{t:strong}). So the supremum of the $H_s$ satisfies t
 \subsection{Credits and earlier work}\label{ss:credit}
 From \cite{NVV} we use the setting and the following facts, all proved there without a computer: the characterization of $\BB$ as the least supersolution, the majorant $1/(1+x^2)$, the identity $\BB=c\,\Phi$ on $[\sqrt3,\infty)$ and the Bellman inequality for $\Phi$ there. The computer-assisted identity on $[0,1]$ is not used. The scheme of our induction over the dyadic labels, with its two cases, is that of \cite{NVV} for the inequality $\mathfrak A(\frac{s+t}2)\ge M(\mathfrak A(s),\mathfrak A(t))$, and Theorem~\ref{t:four} is the analogue on $[1,\sqrt3]$ of their inequalities for $M$ on $[0,1]$. The Bellman inequality for $\Phi$ beyond $\sqrt3$ is already in Bobkov, G\"otze and Houdr\'e \cite{BGH}.
 
-From Eriksson \cite{Er26} we take the logarithmic slope and the weights $P,R$ of Section~\ref{s:prel} with the formula for $\partial_bR$, the sequence of contact points $a_i,b_i$ with the equation $R(a_i,b_i)=g(a_{i+1},b_{i+1})$, the formula for $c$ in Theorem~\ref{t:main}\ref{i:const}, and the limit of $(\sqrt3-a_{i+1})/(\sqrt3-a_i)$. We give an own proof for the existence of the sequence and for the value of $c$, because we need more information near the points $a_i$; the value agrees with his.
+From Eriksson \cite{Er26} we take the logarithmic slope and the weights $P,R$ of Section~\ref{s:prel} with the formula for $\partial_bR$, the sequence of contact points $a_i,b_i$ with the equation $R(a_i,b_i)=g(a_{i+1},b_{i+1})$ (in \cite{Er26} in the form $R(a_i,b_i)+L(a_{i+1})=0$, $L(a_i)=P(a_i,b_i)+L(a_{i+1})$, with his logarithmic slope $L$), the formula for $c$ in Theorem~\ref{t:main}\ref{i:const}, and the limit of $(\sqrt3-a_{i+1})/(\sqrt3-a_i)$. We give an own proof for the existence of the sequence and for the value of $c$, because we need more information near the points $a_i$; the value agrees with his.
 
 For constant bets $v_i$ the sharp Gaussian comparison is due to Bentkus and Dzindzalieta \cite{BD15}. Sharp moment estimates for general filtrations are in \cite{SVZZ}. Lower and upper bounds for $c$ and a certified approximation of $\BB$ were given in \cite{N033}; they are not used here.
 
@@ -130,15 +130,16 @@ The proof uses the certified statements \cert{C1}--\cert{C7}: finitely many ineq
 We use the following facts from \cite{NVV}.
 \begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=2.7em]
 \item\label{F1} (\S2.3) $\BB$ is the least element of the class of continuous non-increasing functions $B\ge0$ on $\R$ with $B=1$ on $(-\infty,0]$ and $2B(M(a,b))\ge B(a)+B(b)$ for all $a,b\in\R$.
-\item\label{F2} (\S2.5) $K(x)=1/(1+x^2)$ satisfies $2K(M(a,b))\ge K(a)+K(b)$ for $a,b\ge0$. Moreover $\BB\le K$ on $[0,\infty)$, and $\BB(1)=\frac12$ (\S2.7).
-\item\label{F3} (\S2.6) $2\Phi(M(a,b))>\Phi(a)+\Phi(b)$ if $a<b$ and $M(a,b)\ge\sqrt3$. Moreover $\BB=c\,\Phi$ on $[\sqrt3,\infty)$ and $\BB\le c\,\Phi$ on $\R$.
+\item\label{F2} (\S2.5 and \S3.1) $K(x)=1/(1+x^2)$ satisfies $2K(M(a,b))\ge K(a)+K(b)$ for $a,b\ge0$. Moreover $\BB\le K$ on $[0,\infty)$, and $\BB(1)=\frac12$ (\S2.7).
+\item\label{F3} (\S2.6) $2\Phi(M(a,b))>\Phi(a)+\Phi(b)$ if $a<b$ and $M(a,b)\ge\sqrt3$. (In \cite{NVV} this is stated with $\ge$. The inequality is strict, because in the series $\sum_{k\ge1}x\bigl(\frac{x^{2k}}{2k+1}-1\bigr)\tau^{2k+1}$ of the proof all coefficients are non-negative for $x\ge\sqrt3$ and the one with $k=2$ is positive.) Moreover $\BB=c\,\Phi$ on $[\sqrt3,\infty)$ and $\BB\le c\,\Phi$ on $\R$.
 \end{enumerate}
 
 \subsection{The functions of a pair}
 For a pair $a,b$ we write
-\[
-\mu=\tfrac{a+b}2,\quad h=\tfrac{b-a}2,\quad d=1+h^2,\quad m=M(a,b)=\tfrac\mu{\sqrt d},\quad U=1+bh=d+\mu h,\quad V=1-ah=d-\mu h .
-\]
+\begin{gather*}
+\mu=\tfrac{a+b}2,\quad h=\tfrac{b-a}2,\quad d=1+h^2,\quad m=M(a,b)=\tfrac\mu{\sqrt d},\\
+U=1+bh=d+\mu h,\quad V=1-ah=d-\mu h .
+\end{gather*}
 Then $M_a=U/(2d^{3/2})$, $M_b=V/(2d^{3/2})$ (indices denote partial derivatives), so $M_a+M_b=d^{-1/2}$. For $U,V>0$ we define the weights $P,R$ by
 \begin{equation}\label{e:PR}
 e^{P(a,b)}=\frac{2M_a\vf(m)}{\vf(a)},\qquad e^{R(a,b)}=\frac{2M_b\vf(m)}{\vf(b)},\qquad g=R-P=\frac{b^2-a^2}2-\log\frac UV .
@@ -407,13 +408,13 @@ Let $N_0=\{1\}$, $H_0(1)=\frac12$. There are compact intervals $N_i=[l_i,e_i]\su
 \begin{proof}
 Induction on $i$. Let \ref{Ha} hold for $i$ (for $i=0$ there is nothing to assume). The program \prog{zone\_graph.py} works with interval enclosures of $T_i,z_i,\Lambda_i,G_i,T_{i+1}/T_i$ from \cert{C2}, for $i=0,\dots,9$ separately and for all $i\ge10$ at once.
 
-\emph{The point $a(b)$.} It is checked that $0.09Y^4<\hat g(Y,1-2\zeta)<0.48Y^4$ for all coordinates $Y$ of points of $N_i$. By \ref{Ha} the function $Y\mapsto\lambda_i/T^4-\hat g(Y,1-2\zeta)$ is negative at $e_i$, positive at $l_i$, and its slope is at least $D:=K_i-\sup|\partial\hat g/\partial Y_1|>0$. So $a(b)$ exists and is unique, and since the value at $a_i$ is $\Lambda_i-\hat g(1,1-2\zeta)$, the coordinate of $a(b)$ differs from $1$ by at most $|\hat g(1,1-2\zeta)-\Lambda_i|/D$, with a known sign. With these enclosures the hypotheses of Lemma~\ref{l:curve} and the bound for \eqref{e:lamslope} are verified for all $\vr\in[0,1/(K_iT^3)]$ on closed intervals which cover $[\zeta_c,\zeta_E]$; this is \ref{Hb}. For $b=b_i$ we have $a(b_i)=a_i$, $x(b_i)=a_{i+1}$, and by \eqref{e:contact} $\lambda_{i+1}(a_{i+1})=R(a_i,b_i)=g(a_{i+1},b_{i+1})$. In the unit of zone $i$ \eqref{e:Hnext} reads
+\emph{The point $a(b)$.} It is checked that $0.09Y^4<\hat g(Y,1-2\zeta)<0.48Y^4$ for all coordinates $Y$ of points of $N_i$ and all $\zeta\in[\frac12,\zeta_E]$ (for $\zeta\ge\zeta_c$ by \prog{zone\_graph.py}; for $\zeta\le\zeta_c$ by the same routine in \prog{zone\_far.py}, during the computation of \cert{C6a} and \cert{C6b}). By \ref{Ha} the function $Y\mapsto\lambda_i/T^4-\hat g(Y,1-2\zeta)$ is negative at $e_i$, positive at $l_i$, and its slope is at least $D:=K_i-\sup|\partial\hat g/\partial Y_1|>0$. So $a(b)$ exists and is unique, and since the value at $a_i$ is $\Lambda_i-\hat g(1,1-2\zeta)$, the coordinate of $a(b)$ differs from $1$ by at most $|\hat g(1,1-2\zeta)-\Lambda_i|/D$, with a known sign. With these enclosures the hypotheses of Lemma~\ref{l:curve} and the bound for \eqref{e:lamslope} are verified for all $\vr\in[0,1/(K_iT^3)]$ on closed intervals which cover $[\zeta_c,\zeta_E]$; this is \ref{Hb}. For $b=b_i$ we have $a(b_i)=a_i$, $x(b_i)=a_{i+1}$, and by \eqref{e:contact} $\lambda_{i+1}(a_{i+1})=R(a_i,b_i)=g(a_{i+1},b_{i+1})$. In the unit of zone $i$ \eqref{e:Hnext} reads
 \begin{equation}\label{e:Gnext}
 G_{H_{i+1}}(x(b))=\tfrac12G_{H_i}(a(b))-\hat\psi(a(b),b),
 \end{equation}
 since $\Phi(b)-\cs\Phi(b)/\cs=0$. At $b=b_i$ the right side is $\frac12G_i-\hat\psi_i=(T_{i+1}/T_i)^5G_{i+1}$; so $G_{H_{i+1}}(a_{i+1})=G_{i+1}$ in the unit of zone $i+1$. (For $i=0$, $G_{H_0}(1)=G_0$ is the definition of $\cs$.)
 
-\emph{The interval $N_{i+1}$.} On an explicit interval of $\zeta$ around $z_i$ the quotient $\lambda_{i+1}(x)/(\sqrt3-x)^4$ is shown to be monotone, $>0.48$ at the left end and $<0.09$ at the right end, and $-\lambda_{i+1}'\ge K_{i+1}T_{i+1}^3$. Let $N_{i+1}$ be the set where the quotient lies in $[0.09,0.48]$. In the coordinate $u=(\sqrt3-x)/T_{i+1}$ the derivative of the quotient is at least $K_{i+1}u^{-4}-4\cdot0.48\,u^{-1}\ge K_{i+1}-4$ for $0.99\le u\le1.0007$ (as $K_{i+1}\le700$), and the quotient is $\Lambda_{i+1}$ at $u=1$. This gives $\delta_{i+1}^-=(\Lambda_{i+1}-0.09)/(K_{i+1}-4)$ and $\delta_{i+1}^+=(0.48-\Lambda_{i+1})/(K_{i+1}-4)$. So \ref{Ha} holds for $i+1$. For $i\ge9$ the program uses $K_{i+1}=140$ and the fixed numbers $\delta^-=0.0024$, $\delta^+=0.00053$, and checks that they are reproduced; so the induction covers all $i$.
+\emph{The interval $N_{i+1}$.} On the interval $z_i-0.003\le\zeta\le z_i+0.003$ ($z_0-0.0007\le\zeta\le z_0+0.0029$ if $i=0$) the existence of $a(b)$ and the hypotheses of Lemma~\ref{l:curve} are verified as well; for $i\ge3$ its right end is a little larger than $\zeta_E$. On this interval the quotient $\lambda_{i+1}(x)/(\sqrt3-x)^4$ is shown to be monotone, $>0.48$ at the left end and $<0.09$ at the right end, and $-\lambda_{i+1}'\ge K_{i+1}T_{i+1}^3$. Let $N_{i+1}$ be the set where the quotient lies in $[0.09,0.48]$. In the coordinate $u=(\sqrt3-x)/T_{i+1}$ the derivative of the quotient is at least $K_{i+1}u^{-4}-4\cdot0.48\,u^{-1}\ge K_{i+1}-4$ for $0.99\le u\le1.0007$ (as $K_{i+1}\le700$), and the quotient is $\Lambda_{i+1}$ at $u=1$. This gives $\delta_{i+1}^-=(\Lambda_{i+1}-0.09)/(K_{i+1}-4)$ and $\delta_{i+1}^+=(0.48-\Lambda_{i+1})/(K_{i+1}-4)$. So \ref{Ha} holds for $i+1$. For $i\ge9$ the program uses $K_{i+1}=140$ and the fixed numbers $\delta^-=0.0024$, $\delta^+=0.00053$, and checks that they are reproduced; so the induction covers all $i$.
 
 \ref{Hc} is a comparison of numbers. For \ref{Hd} the program checks $R<0$ and $R_b<0$ at $b(\zeta_E)$ for all $a\in N_i$; then use Lemma~\ref{l:one}. For \ref{He}: $H_0(1)=\BB(1)$, and if $H_i\le\BB$ on $N_i$, then $H_{i+1}(x(b))\le\frac12(\BB(a(b))+c\,\Phi(b))\le\BB(x(b))$ by $\cs\le c$ and \eqref{e:bell}.
 \end{proof}
@@ -515,7 +516,7 @@ The program checks $\eta>0$ for the largest $H$ of the level. This gives (b) for
 \begin{equation}\label{e:D}
 D'\le\tfrac12D_n\bigl(1+\tfrac{\sqrt3}4TD_n\bigr)+\tfrac r8(c_R+c_P)D'^3,\qquad D'=\frac{b'-a'}T .
 \end{equation}
-An a priori bound comes from the domains. Let $w$ be the largest length (in coordinates) of the domains of the labels of level $\le4$. Since $M_a,M_b\ge0$ and $M_a+M_b\le1$, no domain of a higher level is longer. Let $S_n$ be the largest value of $(\beta_t-\alpha_s)/T$ for consecutive labels of level $n$. Then $S_{n+1}\le\frac12S_n+\frac12w+\frac{\sqrt3}8TS_n^2$. The program computes $S_4$ and checks $w+\frac{\sqrt3}4TS_4^2<S_4$; so $S_n\le S_4=:D_5$ for all $n\ge4$, and all solutions of level $\ge5$ satisfy $b-a\le D_5T$. Starting with $D'\le D_5$, \eqref{e:D} is iterated; this gives numbers $D_6,D_7,\dots$ with $D_{n+1}<0.6D_n$, computed for $n\le40$, where $D_{41}<10^{-9}$. For $n>40$ the same inequality gives $D_{n+1}<0.51D_n$. So $D_n\le C2^{-n}$ by \eqref{e:D}, and the product of the remaining factors in \eqref{e:loss} is less than $1+10^{-6}$. This proves (a) for all levels, with the number $\hat r$ printed by the program.
+An a priori bound comes from the domains. Let $w$ be the largest length (in coordinates) of the domains of the labels of level $\le4$. Since $M_a,M_b\ge0$ and $M_a+M_b\le1$, no domain of a higher level is longer. Let $S_n$ be the largest value of $(\beta_t-\alpha_s)/T$ for consecutive labels of level $n$. Then $S_{n+1}\le\frac12S_n+\frac12w+\frac{\sqrt3}8TS_n^2$. The program computes $S_4$ and checks $w+\frac{\sqrt3}4TS_4^2<S_4$; so $S_n\le S_4=:D_5$ for all $n\ge4$, and all solutions of level $\ge5$ satisfy $b-a\le D_5T$. Starting with $D'\le D_5$, \eqref{e:D} is iterated; this gives numbers $D_6,D_7,\dots$ with $D_{n+1}<0.6D_n$, computed for $n\le40$, where $D_{41}<10^{-9}$. For $n>40$ the same inequality gives $D_{n+1}<0.51D_n$. So $D_n\le C2^{-n}$ by \eqref{e:D}, and the product of the remaining factors in \eqref{e:loss} is less than $1+10^{-6}$. For $n>40$ the conditions \eqref{e:uniq}, $rW+r^2|J|<1$ and $\eta>0$ need no computation: there $H<10^{-9}$, by \eqref{e:der} $|P_a|,|P_b|,|R_a|,|R_b|\le10^{-15}T^3$ on $Q$, and $r\le4$. This proves (a) for all levels, with the number $\hat r$ printed by the program.
 
 (6) The upper bounds in (c) are proved. The lower bound holds for $n=0$, since the coordinates of $\dom_0$ and $\dom_1$ differ by at least $0.54$. For the higher levels it follows from \eqref{e:cross} and $TH\ge\frac12(X_t(\ell)-X_s(\ell))$, because $\eta\ge1-C2^{-n}$ and $\eta>0$ on every level. Finally (d) follows from $\hat g\le(c_R+c_P)H^3$ and $\hat r(c_R+c_P)w^2/8<1$. This is an inequality between the numbers which the program computes, and the intervals $\dom_s$ are defined independently of the systems \eqref{e:S}; so there is no circle in the use of (d) in step (1).
 \end{proof}
@@ -649,7 +650,7 @@ $\Lambda_i^-$&$0.1525$&$0.119$&$0.0985$&$0.0922$&$0.0906$&$0.0902$
 \begin{proof}
 (\prog{zone\_ends.py}) For \ref{Ea}: if $b\in\dom_1$ and $m=M(a_i,b)$, then by the definition of $H_{1/2}$ $D_{1/2}(\xi)\ge\check\xi\,\hat t(m)-\frac12(G_i+G_{H_1}(b))+\hat\psi(a_i,b)$, while $D_1(\xi)=\check\xi\,\hat t(x_c)-G_{H_1}(x_c)$. The first number is larger for a suitable $b$.
 
-\ref{Eb}, \ref{Ec}: \emph{Enclosures.} Let $X_s$ be the profile for a label $s=2^{-n}$. Its value at $\xi$ is $M(a,b)$, where $a=X_0(\xi-\hat P(a,b))$ and $b=X_{2s}(\xi-\hat R(a,b))$. Here $X_0$ is known up to the small interval $\dom_0$, $X_1$ is the inverse function of $\lambda_{i+1}/T^4$ on $\dom_1$, and all profiles are monotone. Starting from the known domains, a few iterations of these two equations, recursively in $n$, give small intervals which contain the coordinates of $a$ and $b$. The same is done for $s=1-2^{-n}$. \emph{The series} in \eqref{e:crit} is computed for $n\le5$ with these enclosures; for $n>5$ one uses $\hat\psi\le0.08\,(\vf(l_i)/\vf(\sqrt3))\,((b-a)/T)^4$, which follows from $\psi(a,b)=\frac12\int_a^b(e^{R(a,q)}-1)\vf(q)\,dq$ and \eqref{e:cub}, and \eqref{e:D}, by which $b-a$ decreases at least by the factor $0.6$ in every step. \emph{The number} $D_{1/2}$. Because of $\Phi(M)=\frac12(\Phi(a)+\Phi(b))-\psi$,
+\ref{Eb}, \ref{Ec}: \emph{Enclosures.} Let $X_s$ be the profile for a label $s=2^{-n}$. Its value at $\xi$ is $M(a,b)$, where $a=X_0(\xi-\hat P(a,b))$ and $b=X_{2s}(\xi-\hat R(a,b))$. Here $X_0$ is known up to the small interval $\dom_0$, $X_1$ is the inverse function of $\lambda_{i+1}/T^4$ on $\dom_1$, and all profiles are monotone. Starting from the known domains, a few iterations of these two equations, recursively in $n$, give small intervals which contain the coordinates of $a$ and $b$. (The end $e_{i+1}$ of $\dom_1$ is known only approximately. This does not matter: all arguments of $X_1$ in these iterations are larger than $0.02$, while $\lambda_{i+1}(e_{i+1})/T^4\le0.09\,(T_{i+1}/T_i)^4<0.0036$; the program checks this.) The same is done for $s=1-2^{-n}$. \emph{The series} in \eqref{e:crit} is computed for $n\le5$ with these enclosures; for $n>5$ one uses $\hat\psi\le0.08\,(\vf(l_i)/\vf(\sqrt3))\,((b-a)/T)^4$, which follows from $\psi(a,b)=\frac12\int_a^b(e^{R(a,q)}-1)\vf(q)\,dq$ and \eqref{e:cub}, and \eqref{e:D}, by which $b-a$ decreases at least by the factor $0.6$ in every step. \emph{The number} $D_{1/2}$. Because of $\Phi(M)=\frac12(\Phi(a)+\Phi(b))-\psi$,
 \[
 D_{1/2}(\xi)=F(a,b):=\tfrac12\bigl(\check\xi\,\hat t(a)-G_{H_0}(a)\bigr)+\tfrac12\bigl(\check\xi\,\hat t(b)-G_{H_1}(b)\bigr)+e^{-\xi T^4}\hat\psi(a,b)
 \]
@@ -795,11 +796,11 @@ In particular $R(a,b)\ge0$, because $m<b$ and $\lambda$ is non-increasing. Let $
 G(x)\ge\check\Lambda_i^+\bigl(\hat t(x)-\hat t(a_i)\bigr)+G_i-\frac{\vf(a_i)}{\vf(\sqrt3)}\frac{(\Lambda_i-\Lambda_i^+)^2}{2K_i},\qquad
 G(x)\ge\check\Lambda_i^-\,\hat t(x)-D_1(\Lambda_i^-),
 \end{equation}
-where the term with $K_i$ is absent if $i=0$. (It bounds the difference between $D_0(\Lambda_i^+)$ and the value of $\check\xi\,\hat t-G_{H_0}$ at $a_i$, as in \eqref{e:half}.) For upper bounds we use that $G$ is a convex, non-decreasing function of $\Phi(x)$ with $G(\sqrt3)=0$. Hence between two points it is below its chord, and the values at finitely many points give bounds everywhere. Such points are $a_i$, with $G(a_i)=G_i$; points $x(b)\in[x_c,a_{i+1}]$, where $G\le G_{H_{i+1}}$ is given by \eqref{e:Gnext}; and by \eqref{e:Bi} further points $M(p,q)$ with
+where the term with $K_i$ is absent if $i=0$. (It bounds the difference between $D_0(\Lambda_i^+)$ and the value of $\check\xi\,\hat t-G_{H_0}$ at $a_i$, as in \eqref{e:half}.) For upper bounds we use that $G$ is a convex, non-decreasing function of $\Phi(x)$ on the whole interval $[1,\sqrt3]$ (Corollary~\ref{c:Bi}, Lemma~\ref{l:hB}), with $G(\sqrt3)=0$. Hence between two points it is below its chord, and the values at finitely many points give bounds everywhere. Such points are $a_i$, with $G(a_i)=G_i$; points $x(b)\in[x_c,a_{i+1}]$, where $G\le G_{H_{i+1}}$ is given by \eqref{e:Gnext}; and by \eqref{e:Bi} further points $M(p,q)$ with
 \begin{equation}\label{e:Gup}
 G(M(p,q))\le\tfrac12(G(p)+G(q))-\hat\psi(p,q),
 \end{equation}
-if bounds at $p,q$ are known. The program \prog{zone\_far.py} uses some twenty points of the form $M(a_i,x(b))$, $M(a_i,M(a_i,x(b)))$, etc. There are four cases.
+if bounds at $p,q$ are known. The program \prog{zone\_far.py} uses about $30$ points $x(b)$ and $128$ points of the form $M(a_i,x(b))$, $M(a_i,M(a_i,x(b)))$, etc. There are four cases.
 
 \emph{Case I: $a\le r_i$, $b\ge\sqrt3$.} If $i\ge1$, \eqref{e:eqg} says $\lambda_i(a)=g(a,b)$, because of $\lambda(b)=0$; if $i=0$, then $a=1$. If $b\ge b(\zeta_E)$, then $R(a,b)<0$ by Proposition~\ref{p:Hi}\ref{Hd}, which is excluded. So $b=b(\zeta)$ with $\frac12\le\zeta<\zeta_E$, $a=a(b)$ and $m=x(b)$. Let $\zeta^*$ be $0.93,0.71,0.635,0.61$ for $i=0,1,2,3$ and $0.605$ for $i\ge4$.
 \begin{itemize}[leftmargin=1.5em]
@@ -916,7 +917,7 @@ X_s'(\ell_0)=\RR(a_0,b_0;\vr_-,\vr_+)\ge\RR(a_0,b_0;0,\vr_+)=\frac{M_b\vr_+}{1-R
 \]
 Hence $L=\log(-H_s'/\vf)=X_s^{-1}$ is analytic near $I_s$ with $0<L'<\infty$, and so is $H_s$. From $H_s'=-\vf e^L$ we get $H_s''+xH_s'=-\vf e^LL'<0$. \emph{Finite sum.} $\BB(1)=\frac12$, so $p_0=1$. If $x\in I_{i+1}$, then $\BB(x)=\frac12\BB(a)+\frac12c\,\Phi(b)$ with $a\in I_i$; so $p_{i+1}=\frac12p_i$, and the weights add up to $\frac12(1-p_i)+\frac12=1-p_{i+1}$. If $x\in I_s$, then $\BB(x)=\frac12(\BB(a)+\BB(b))$ gives $p_s=\frac12(p_{s^-}+p_{s^+})$. So $p_i=2^{-i}$, and $p$ is affine on $\DD\cap[i,i+1]$. The recursion ends after finitely many steps, since the levels decrease.
 
-\emph{Part \ref{i:err}.} The bounds for the lengths are Proposition~\ref{p:arcs}. Since $\BB$ is concave in $\Phi$ with the derivative $e^L$, we have on $[r_s,q_t]$
+\emph{Part \ref{i:err}.} The bounds for the lengths are Proposition~\ref{p:arcs}; for the integers $s=i,i+1$ the bound for the length of $I_s$ is trivial, because $\sqrt3-q_s\le5T_i$. Since $\BB$ is concave in $\Phi$ with the derivative $e^L$, we have on $[r_s,q_t]$
 \[
 0\le\BB-\ell\le\bigl(e^{L(q_t)}-e^{L(r_s)}\bigr)\bigl(\Phi(r_s)-\Phi(q_t)\bigr)\le C8^{-n}T_i^4\cdot C2^{-n}T_i ,
 \]
@@ -942,7 +943,7 @@ Every statement is verified on finitely many closed boxes which cover the stated
 label&statement&program&second\\\hline
 \cert{C1}&Lemma~\ref{l:theta}: the two mixed derivatives, three parameters&\prog{four\_points.py}&\prog{four\_point.py}\\
 \cert{C2}&Proposition~\ref{p:chain}: contact chain; value of $\cs$&\prog{chain.py}&\prog{chain.py}\\
-\cert{C3}&Proposition~\ref{p:Hi}: the functions $H_{i+1}$, windows $N_i$&\prog{zone\_graph.py}&\prog{zone.py}\\
+\cert{C3}&Proposition~\ref{p:Hi}: the functions $H_{i+1}$, windows $N_i$ (for $\frac12\le\zeta\le\zeta_c$: \prog{zone\_far.py})&\prog{zone\_graph.py}&\prog{zone.py}\\
 \cert{C4}&Theorem~\ref{t:tree}: uniqueness, slopes, sizes of the trees&\prog{zone\_tree.py}&\prog{zone.py}\\
 \cert{C5}&Proposition~\ref{p:ends}: position of $r_i$ and $q_{i+1}$&\prog{zone\_ends.py}&\prog{zone.py}\\
 \cert{C6a--e}&Lemma~\ref{l:far}: pairs in different zones&\prog{zone\_far.py}&\prog{zone.py}\\

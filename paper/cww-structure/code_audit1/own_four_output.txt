@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+   test: 1.29075287 1.68510954 | 1.29075287 1.68510954
+   test: 1.19820151 1.20799773 | 1.19820151 1.20799773
+   test: 1.41735799 0.80819804 | 1.41735799 0.80819804
+   test: 1.49623326 1.61387106 | 1.49623326 1.61387106
+   test: 1.46725171 0.54573603 | 1.46725171 0.54573603
+   test: 0.98982546 0.77114271 | 0.98982546 0.77114271
+depth 0: 2304 boxes, 1109 left
+depth 1: 2218 boxes, 1773 left
+depth 2: 3546 boxes, 1629 left
+depth 3: 3258 boxes, 2695 left
+depth 4: 5390 boxes, 3729 left
+depth 5: 7458 boxes, 1779 left
+depth 6: 3558 boxes, 2382 left
+depth 7: 4764 boxes, 2557 left
+depth 8: 5114 boxes, 0 left
+(C1) holds: A>=0.16, B>=0.17 on all 37610 boxes; the minima are at most 0.4221 and 0.5081

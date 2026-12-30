@@ -22,6 +22,7 @@ class Ends(Tree):
         for j in range(a+1, b): k = hull(k, s.cell[j][2])
         y = P[a][0]-(P[a][1]-v)/k; return y if P[a][1] >= v else hull(y, P[0][0])
     def X1(s, L):
+        assert lo(L) > arb("0.02") and arb("0.02") > arb("0.09")*sq(sq(s.rho))         # L > lambda_{i+1}(e_{i+1})/T^4, so the cut at ye (a lower bound for Y(e_{i+1})) is allowed
         a, b = lo(s.X1num(lo(L))), up(s.X1num(up(L))); return hull(min(max(a, s.ye), lo(s.yc)), max(min(b, up(s.yc)), s.ye))
     def sol(s, n, L, side):
         """solution (a,b) of (5.2) for the label 2^-n resp. 1-2^-n, n>=1"""

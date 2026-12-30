@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 zone 0
    (C3a) slope of lambda_{i+1} >= k > 0 on [x_c,x_E]                   ok  k=15.29 Y(x_c)=0.4520 lambda(x_c)=0.2894
    (C3b) lambda_{i+1}/(sqrt3-x)^4 falls from >0.48 to <0.09 at a_{i+1} ok  

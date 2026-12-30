@@ -41,6 +41,7 @@ def run(verbose=True):
         v = 2*F.psih(ONE, 1-2*zz)+2*GT*t_(F, zz)**5; assert v > arb("0.0815") and v < arb("0.0825")
     G = [None]*N+[GT]
     for j in range(N-1, -1, -1): G[j] = 2*S[j].psih(ONE, 1-2*Z[j])+2*G[j+1]*t_(S[j], Z[j])**5
+    for j in range(20, N): assert ZT.contains(Z[j])                             # used below for all j >= 20 at once
     # common enclosures for all j >= 10
     Zf = hull("0.7994812", "0.7994815"); Gf = hull("0.08197", "0.081975"); rl, ru = arb("0.200517"), arb("0.200520")
     for j in range(10, 20): assert Zf.contains(Z[j]) and Gf.contains(G[j]) and t_(S[j], Z[j]) > rl and t_(S[j], Z[j]) < ru
