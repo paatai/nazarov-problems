@@ -1,0 +1,557 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reflectionless measures and the David-Semmes theorem in all dimensions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rest}{\llcorner}
+\newcommand{\pair}[1]{\langle #1\rangle_\mu}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\osc}{osc}
+
+\begin{document}
+
+\title[Reflectionless measures and the David--Semmes theorem]{Reflectionless measures and the David--Semmes theorem\\ in all dimensions}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 28A75; Secondary 28A78, 49Q15}
+\keywords{Reflectionless measure, Riesz transform, Ahlfors--David regular measure, uniform rectifiability, bilateral weak geometric lemma, flat measure}
+
+\begin{abstract}
+Let $1\le n<d$ be integers. An $n$-dimensional Ahlfors--David regular measure $\mu$ on $\R^d$ is reflectionless if, in a weak and renormalized sense, the $n$-dimensional Riesz transform of $\mu$ is constant on the support of $\mu$. We consider two properties of these measures. First, the support is almost flat somewhere in every ball, at a comparable scale. Secondly, if the support is almost flat at all large scales around one point, then $\mu$ is a constant multiple of the Hausdorff measure on an $n$-plane. We show that these two properties are enough to carry out, for all $1\le n<d$, the scheme that Jaye and Nazarov used for the Cauchy transform in the plane. The result is a new proof of a known theorem: an $n$-dimensional Ahlfors--David regular measure with bounded Riesz transform is uniformly rectifiable. The proof does not need the classification of the regular reflectionless measures, which is open for $2\le n\le d-2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}\label{ss:problem}
+Let $1\le n<d$ be integers and $K(x)=x|x|^{-n-1}$ for $x\in\R^d\setminus\{0\}$. In this paper a \emph{measure} is a nonnegative Borel measure on $\R^d$ that is finite on bounded sets, and $B(x,r)$ is the open ball with centre $x$ and radius $r$. Let $\mu$ be a measure whose support $E=\supp\mu$ has more than one point. We call $\mu$ \emph{$n$-AD-regular} with the constants $0<c_0\le C_0$ if
+\begin{equation}\label{eq:AD}
+c_0r^n\le\mu(B(x,r))\le C_0r^n\qquad\text{for all }x\in E\text{ and }0<r<\diam E.
+\end{equation}
+The \emph{$n$-Riesz transform} of $\mu$ is bounded with the constant $C_R$ if the operators
+\[
+R_{\mu,\delta}f(x)=\int_{|x-y|>\delta}K(x-y)f(y)\,d\mu(y),\qquad\delta>0,
+\]
+satisfy $\|R_{\mu,\delta}f\|_{L^2(\mu)}\le C_R\|f\|_{L^2(\mu)}$ for all $f\in L^2(\mu)$ and all $\delta>0$. The measure $\mu$ is \emph{uniformly $n$-rectifiable} if there are $\theta,M>0$ such that for all $x\in E$ and $0<r<\diam E$ there is an $M$-Lipschitz map $g$ from the ball $B^n(0,r)\subset\R^n$ to $\R^d$ with $\mu\bigl(B(x,r)\cap g(B^n(0,r))\bigr)\ge\theta r^n$.
+
+\begin{theorem}[known; see \cite{MMV96,NToV14,UR26}]\label{th:DS}
+Let $1\le n<d$ be integers, and let $\mu$ be an $n$-AD-regular measure on $\R^d$ whose $n$-Riesz transform is bounded. Then $\mu$ is uniformly $n$-rectifiable. The numbers $\theta$ and $M$ can be chosen depending only on $n$, $d$, the constants $c_0,C_0$ in \eqref{eq:AD} and the constant $C_R$.
+\end{theorem}
+
+This answers a question of David and Semmes \cite{DS91,DS93}. The theorem was proved by Mattila, Melnikov and Verdera \cite{MMV96} for $n=1$, $d=2$, by Nazarov, Tolsa and Volberg \cite{NToV14} for $n=d-1$, and in the unrefereed preprint \cite{UR26} for $2\le n\le d-2$; the argument in \cite{UR26} works for all $1\le n<d$. For many pairs $(n,d)$, among them all pairs with $1<n<d\le59$, it also follows from \cite[Theorem~1.8(d)]{SF} and \cite{DS91}, by a different method.
+
+Jaye and Nazarov \cite{JN14} gave another proof for $n=1$, $d=2$. It uses measures for which the Cauchy transform is constant on the support in a weak sense. They wrote about higher dimensions:
+\begin{quote}
+To find the analogous generalization of the proof we carry out here would answer a longstanding problem of David and Semmes [DS]. \cite[Section~1]{JN14}
+\end{quote}
+In this paper we carry out such a generalization for all $1\le n<d$.
+
+\subsection{Reflectionless measures}\label{ss:refl}
+Let $\mu$ be $n$-AD-regular, and let $\varphi$ be a real-valued Lipschitz function on $\R^d$ with bounded support and $\int\varphi\,d\mu=0$. Choose a ball $B=B(a,\varrho)$ such that $\varphi=0$ outside $B(a,\varrho/2)$, and put
+\begin{equation}\label{eq:pair}
+\pair\varphi=\frac12\iint_{B\times B}K(x-y)\bigl(\varphi(y)-\varphi(x)\bigr)\,d\mu(y)\,d\mu(x)+\int_{\R^d\setminus B}\int K(x-y)\varphi(y)\,d\mu(y)\,d\mu(x).
+\end{equation}
+Both integrals converge absolutely, and the sum does not depend on $B$; see Section~\ref{ss:growth}. This is the pairing of \cite[Section~2.3]{JN19}, written out. Formally $\pair\varphi=-\int\varphi\,R_\mu1\,d\mu$. The measure $\mu$ is \emph{reflectionless} if $\pair\varphi=0$ for all such $\varphi$. So the Riesz transform of a reflectionless measure, suitably renormalized at infinity, is constant on the support in a weak sense.
+
+For $0<c_0\le C_0$ let $\cR=\cR(n,d,c_0,C_0)$ be the set of all reflectionless measures $\mu\neq0$ on $\R^d$ that satisfy \eqref{eq:AD} for all $x\in\supp\mu$ and \emph{all} $r>0$. The supports of these measures are unbounded. We do not assume that the Riesz transform of $\mu\in\cR$ is bounded. A measure is \emph{flat} if it is equal to $c\,\cH^n\rest L$, where $L$ is an affine $n$-plane, $\cH^n\rest L$ is the Hausdorff measure on $L$, and $c>0$ is a constant. By symmetry every flat measure is reflectionless.
+
+For $n=1$, $d=2$ Jaye and Nazarov proved that all measures in $\cR$ with bounded Riesz transform are flat \cite[Proposition~8.5 of the arXiv version]{JN14}, and this is the key step of their proof of Theorem~\ref{th:DS}. For $n=d-1$ the same is proved in \cite[Theorem~1]{F}. For $2\le n\le d-2$ it is not known whether all measures in $\cR$ are flat \cite[Question~1.2(b)]{JN19}, \cite[Question~4.10]{Tol26}. If this is true for some $n$ and $d$, then Theorem~\ref{th:DS} follows for these $n$ and $d$ \cite[Proposition~3.1]{JN19}. We show that much less is enough.
+
+\subsection{Results}\label{ss:results}
+Let $\mu$ be a measure, $E=\supp\mu$, $x\in E$ and $r>0$. We put
+\begin{equation}\label{eq:b}
+b_\mu(x,r)=\frac1r\,\inf_P\Bigl(\sup_{y\in E\cap B(x,r)}\dist(y,P)+\sup_{p\in P\cap B(x,r)}\dist(p,E)\Bigr),
+\end{equation}
+where $P$ runs through all affine $n$-planes, and $\sup\emptyset=0$. The number $b_\mu(x,r)$ is small if and only if $E$ and an $n$-plane are close to each other in $B(x,r)$, compared with $r$. It was introduced by David and Semmes.
+
+\begin{theorem}\label{th:F}
+Let $1\le n<d$ be integers and $0<c_0\le C_0$.
+\begin{enumerate}
+\item[\textup{(F1)}] For every $\eps>0$ there is $\lambda\in(0,\frac14)$ such that for all $\mu\in\cR$, $x\in\supp\mu$ and $r>0$ there are $z\in\supp\mu\cap B(x,\frac r2)$ and $s\in[\lambda r,\frac r4]$ with $b_\mu(z,s)<\eps$.
+\item[\textup{(F2)}] There is $\eps_0>0$ such that a measure $\mu\in\cR$ is flat if $b_\mu(x_0,R)\le2\eps_0$ for one point $x_0\in\supp\mu$ and all $R\ge1$.
+\end{enumerate}
+Here $\lambda$ depends only on $\eps,n,d,c_0,C_0$, and $\eps_0$ depends only on $n,d,c_0,C_0$.
+\end{theorem}
+
+In words: a regular reflectionless measure is almost flat somewhere in every ball, at a comparable scale; and if it is almost flat at all large scales around one point, then it is flat. Part (F2) is a special case of \cite[Theorem~3]{F}, which we quote as Theorem~\ref{th:blow} below. Part (F1) follows from a known argument with balls that touch the support. Our main point is that (F1) and (F2) are enough to prove Theorem~\ref{th:DS} by the scheme of Jaye and Nazarov. The classification of the measures in $\cR$ is not needed.
+
+\subsection{Plan of the proof}\label{ss:plan}
+For $x\in E$ and $r>0$ let $\osc_\mu(x,r)$ be the supremum of $r^{-n}|\pair\varphi|$ over all Lipschitz functions $\varphi$ with Lipschitz constant at most $\frac1r$, with $\varphi=0$ outside $B(x,r)$ and with $\int\varphi\,d\mu=0$. This number measures how much $R_\mu1$ oscillates on $E\cap B(x,r)$. It vanishes for all $x$ and $r$ if and only if $\mu$ is reflectionless. We use dyadic cells $Q$ on $E$.
+\begin{enumerate}
+\item[1.] \emph{Large oscillation is rare} (Section~\ref{s:rare}). If the Riesz transform is bounded, then the cells around which the oscillation is larger than a given number satisfy a Carleson packing condition. The reason is that Lipschitz functions with mean zero that belong to different cells are almost orthogonal.
+\item[2.] \emph{Small oscillation} (Sections~\ref{s:F} and~\ref{s:persist}). If the oscillation of $\mu_j$ tends to $0$ on larger and larger balls, then the limits of $\mu_j$ lie in $\cR$. So (F1) and (F2) pass to measures with small oscillation. A ball in which the oscillation is small contains a flat ball of comparable size. And flatness at large scales persists at smaller scales, as long as the oscillation is small.
+\item[3.] \emph{Counting} (Section~\ref{s:count}). A cell $T$ with small oscillation contains a cell $F(T)$ of comparable size that lies in the middle of a very flat ball. If one goes from $F(T)$ to smaller cells, then all of them are flat, until one meets a cell with large oscillation. So the mass of the cells that are not flat decreases geometrically from generation to generation, as long as the oscillation is small. With step~1 it follows that the cells that are not flat satisfy a Carleson packing condition. This is the bilateral weak geometric lemma of David and Semmes, and it is equivalent to uniform rectifiability \cite{DS93}.
+\end{enumerate}
+
+\subsection{Comparison with the literature}\label{ss:lit}
+\emph{The scheme of Jaye and Nazarov.} In \cite{JN14}, where $n=1$ and $d=2$, the first step is the same. In the second step a square that is geometrically bad and has small oscillation leads, by a blow-up, to a measure in $\cR$ that is bad at the unit scale. By the classification there is no such measure. A geometric criterion for sets in the plane then gives uniform rectifiability. For all $1\le n<d$ the scheme was carried out in \cite[Proposition~3.1 and Section~7]{JN19}, for general singular integrals and under the assumption that all regular reflectionless measures are flat. The numbers $\osc_\mu(x,r)$ are, up to normalization, the Lipschitz oscillation coefficients of \cite[Section~4]{JN19}, and the geometric criterion there is the local convexity condition of David and Semmes. We replace the classification by (F1) and (F2), which are true for the Riesz transform for all $1\le n<d$, and the criterion by the bilateral weak geometric lemma. The counting is needed in addition, because (F2) speaks about measures that are almost flat at all large scales.
+
+\emph{Uniform measures and the preprint \cite{UR26}.} The plan ``flat balls in every ball, persistence of flatness, counting, bilateral weak geometric lemma'' is that of Tolsa's proof that uniform measures are uniformly rectifiable \cite[Sections~3 and~4]{Tol15}. There a theorem of Preiss has the role of (F2): a uniform measure is flat if it is flat at infinity. The preprint \cite{UR26} has the same plan for the Riesz transform. In it, persistence of flatness comes from a quantitative estimate for measures with small oscillation \cite[Proposition~6.3 and Theorem~6.4]{UR26}: the heights over a plane, divided by the flatness, converge to a solution of a linear equation. The proof of \cite[Theorem~3]{F} has the same mechanism, but for reflectionless measures only. Here the passage to small oscillation is made by compactness.
+
+\emph{Balls that touch the support.} The argument for (F1) is due to Vihtil\"a \cite{Vih96} and, in the form that is used here, to Nazarov, Tolsa and Volberg \cite[Sections~10 and~15]{NToV14}.
+
+\emph{What is new.} Theorem~\ref{th:DS} is known. New as far as we know is that the two properties in Theorem~\ref{th:F} can take the place of the classification in the scheme of Jaye and Nazarov, for all $1\le n<d$. The proof does not use the proofs in \cite{MMV96}, \cite{NToV14} or \cite{UR26}. We do not prove that all measures in $\cR$ are flat. For $2\le n\le d-2$ this remains open.
+
+\section{Preliminaries}\label{s:prel}
+
+\subsection{Growth and the pairing}\label{ss:growth}
+From now on $1\le n<d$ and $0<c_0\le C_0$ are fixed. \emph{AD-regular} means $n$-AD-regular with the constants $c_0,C_0$. We denote by $C$ and $c$ positive constants that depend only on $n,d,c_0,C_0$. They may change from line to line.
+
+Let $\mu$ be AD-regular and $E=\supp\mu$. Then
+\begin{equation}\label{eq:growth}
+\mu(B(x,r))\le Cr^n\qquad\text{for all }x\in\R^d\text{ and }r>0.
+\end{equation}
+For $x\in E$ and $r<\diam E$ this is \eqref{eq:AD}. If $\diam E<\infty$, then $E$ is covered by $C$ balls with radius $\frac12\diam E$ and centres in $E$, so $\mu(E)\le C(\diam E)^n$. If $x\notin E$ and $B(x,r)$ contains a point $x'$ of $E$, then $B(x,r)\subset B(x',2r)$. Adding \eqref{eq:growth} over dyadic shells we obtain, for all $x\in\R^d$ and $t>0$,
+\begin{equation}\label{eq:shells}
+\int_{B(x,t)}|x-y|^{1-n}\,d\mu(y)\le Ct,\qquad\int_{\R^d\setminus B(x,t)}|x-y|^{-n-1}\,d\mu(y)\le\frac Ct .
+\end{equation}
+Moreover $|K(u+h)-K(u)|\le C|h||u|^{-n-1}$ if $|h|\le\frac12|u|$. So if $\varphi$ is a Lipschitz function with $\int\varphi\,d\mu=0$ and $\varphi=0$ outside $B(a,t)$, then
+\begin{equation}\label{eq:tail}
+\Bigl|\int K(x-y)\varphi(y)\,d\mu(y)\Bigr|=\Bigl|\int\bigl(K(x-y)-K(x-a)\bigr)\varphi(y)\,d\mu(y)\Bigr|\le\frac{Ct}{|x-a|^{n+1}}\int|\varphi|\,d\mu\quad\text{if }|x-a|\ge2t.
+\end{equation}
+The first integrand in \eqref{eq:pair} is at most $\Lip(\varphi)|x-y|^{1-n}$. By \eqref{eq:shells} and \eqref{eq:tail} both integrals in \eqref{eq:pair} converge absolutely. To see that the sum does not depend on $B$, compare $B$ with a larger ball $B'$. The first integral over $(B'\setminus B)\times B$ and $B\times(B'\setminus B)$ gives twice the same contribution, because $K$ is odd and $\varphi=0$ outside $B$; the sum is the integral of $K(x-y)\varphi(y)$ over $x\in B'\setminus B$, which is missing in the second integral for $B'$. Two arbitrary balls are compared with a ball that contains both.
+
+For $a\in\R^d$ and $r>0$ let $\mu_{a,r}(A)=r^{-n}\mu(a+rA)$. This measure is AD-regular too, and $\langle\varphi\rangle_{\mu_{a,r}}=r^{-n}\pair{\varphi((\cdot-a)/r)}$, because $K(u/r)=r^nK(u)$. Hence $\cR$ is invariant under $\mu\mapsto\mu_{a,r}$, and
+\begin{equation}\label{eq:scale}
+\osc_{\mu_{a,r}}(x,\rho)=\osc_\mu(a+rx,r\rho),\qquad b_{\mu_{a,r}}(x,\rho)=b_\mu(a+rx,r\rho).
+\end{equation}
+We call a function $\varphi$ \emph{admissible for} $\osc_\mu(x,r)$ if it is as in the definition of this number. Then $|\varphi|\le1$, because $\varphi$ vanishes on the sphere around $x$ with radius $r$. If $B(x,r)\subset B(x',r')$, then
+\begin{equation}\label{eq:mono}
+\osc_\mu(x,r)\le\Bigl(\frac{r'}r\Bigr)^{n+1}\osc_\mu(x',r'),\qquad b_\mu(x,r)\le\frac{r'}r\,b_\mu(x',r').
+\end{equation}
+For the first inequality note that $\frac r{r'}\varphi$ is admissible for $\osc_\mu(x',r')$ if $\varphi$ is admissible for $\osc_\mu(x,r)$. The second one is clear, because the suprema in \eqref{eq:b} increase with the ball.
+
+\subsection{Limits of measures with small oscillation}\label{ss:limits}
+Weak convergence $\mu_j\to\mu$ means that $\int f\,d\mu_j\to\int f\,d\mu$ for all continuous functions $f$ with compact support.
+
+\begin{lemma}\label{le:limit}
+Let $\mu_j$, $j=1,2,\dots$, be AD-regular measures with supports $E_j\ni0$, such that
+\[
+\diam E_j>j\qquad\text{and}\qquad\osc_{\mu_j}(0,j)\le j^{-n-2}.
+\]
+Then a subsequence converges weakly to a measure $\mu\in\cR$ with $0\in\supp\mu$. For this subsequence the following is true. If $x_j\in E_j$ and a subsequence of $(x_j)$ converges to $x$, then $x\in\supp\mu$. Every $x\in\supp\mu$ is the limit of a sequence $x_j\in E_j$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:growth} a subsequence, again denoted by $\mu_j$, converges weakly to a measure $\mu$. Let $E=\supp\mu$, and let $\bar B(x,r)$ be the closed ball.
+
+\emph{Supports.} Let $x$ be the limit of a subsequence of $x_j\in E_j$, and let $t>0$. Then $\mu(\bar B(x,2t))\ge\limsup\mu_j(B(x_j,t))\ge c_0t^n$ along this subsequence. So $x\in E$. Conversely, if $x\in E$ and $t>0$, then $\liminf\mu_j(B(x,t))\ge\mu(B(x,t))>0$, and $E_j$ meets $B(x,t)$ for large $j$. In particular $0\in E$.
+
+\emph{Regularity.} Let $x\in E$, $E_j\ni x_j\to x$, $r>0$ and $0<t<\frac r2$. Since $\diam E_j\to\infty$, we have
+\begin{align*}
+\mu(B(x,r))&\le\liminf\mu_j(B(x_j,r+t))\le C_0(r+t)^n,\\
+\mu(B(x,r))&\ge\mu(\bar B(x,r-t))\ge\limsup\mu_j(B(x_j,r-2t))\ge c_0(r-2t)^n .
+\end{align*}
+Let $t\to0$. So $\mu$ satisfies \eqref{eq:AD} for all $x\in E$ and all $r>0$.
+
+\emph{Test functions.} Let $\varphi$ be Lipschitz, $\varphi=0$ outside $B(0,\varrho)$ and $\int\varphi\,d\mu=0$. Take a Lipschitz function $\psi\ge0$ with $\psi=0$ outside $B(0,\varrho)$ and $\int\psi\,d\mu>0$, and let $\varphi_j=\varphi-a_j\psi$ with $a_j=\int\varphi\,d\mu_j/\int\psi\,d\mu_j\to0$. Then $\int\varphi_j\,d\mu_j=0$, and $|\varphi_j|\le M$, $\Lip(\varphi_j)\le M$ with a number $M$ that does not depend on $j$. For $j\ge\varrho$ the function $(jM)^{-1}\varphi_j$ is admissible for $\osc_{\mu_j}(0,j)$. So
+\[
+|\langle\varphi_j\rangle_{\mu_j}|\le jM\cdot j^n\cdot j^{-n-2}=\frac Mj .
+\]
+It remains to show that $\langle\varphi_j\rangle_{\mu_j}\to\pair\varphi$. Then $\pair\varphi=0$ and $\mu\in\cR$.
+
+\emph{Convergence of the pairing.} Use \eqref{eq:pair} with $B=B(0,\varrho')$, where $\varrho'\ge2\varrho$ and $\mu(\partial B)=0$. By \eqref{eq:tail} and \eqref{eq:shells} the second integral in \eqref{eq:pair} is at most $CM\varrho^{n+1}/\varrho'$ for all $(\varphi_j,\mu_j)$ and for $(\varphi,\mu)$. For $t>0$ let $\chi_t$ be a continuous function on $\R^d$ with $0\le\chi_t\le1$, $\chi_t(u)=0$ for $|u|\le\frac t2$ and $\chi_t(u)=1$ for $|u|\ge t$. The part of the first integral with the factor $1-\chi_t(x-y)$ is at most
+\[
+\tfrac12M\iint_{B\times B,\,|x-y|<t}|x-y|^{1-n}\,d\mu_j\,d\mu_j\le CMt\varrho'^n
+\]
+for all $j$, and the same holds for $(\varphi,\mu)$. The functions $\chi_t(x-y)K(x-y)(\varphi_j(y)-\varphi_j(x))$ are bounded and continuous, and they converge uniformly on $\bar B\times\bar B$ to the function with $\varphi$ in place of $\varphi_j$. The measures $\mu_j\otimes\mu_j$ converge weakly to $\mu\otimes\mu$, and $\partial(B\times B)$ is a null set for $\mu\otimes\mu$. So the integrals over $B\times B$ converge. Let first $j\to\infty$, then $t\to0$, and then $\varrho'\to\infty$.
+\end{proof}
+
+\begin{lemma}\label{le:b}
+Let $\mu_j\to\mu$ be as in the conclusion of Lemma~\textup{\ref{le:limit}}, let $x_j\in E_j$ and $x_j\to x$, and let $0<r<r'$. Then
+\begin{equation}\label{eq:semi1}
+r\,\limsup_{j\to\infty}b_{\mu_j}(x_j,r)\le r'\,b_\mu(x,r').
+\end{equation}
+If $b_{\mu_j}(x_j,r')\le\beta$ for all $j$, then
+\begin{equation}\label{eq:semi2}
+r\,b_\mu(x,r)\le r'\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $E=\supp\mu$. We use two consequences of Lemma~\ref{le:limit}. If $p_j\to p$, then $\limsup\dist(p_j,E_j)\le\dist(p,E)$, because a point of $E$ nearest to $p$ is a limit of points of $E_j$. And $\dist(p,E)\le\liminf\dist(p_j,E_j)$, because every limit point of the points of $E_j$ nearest to $p_j$ lies in $E$.
+
+\emph{Proof of \eqref{eq:semi1}.} Fix an $n$-plane $P$. Every limit point of a sequence $y_j\in E_j\cap B(x_j,r)$ lies in $E\cap B(x,r')$, and every limit point of a sequence $p_j\in P\cap B(x_j,r)$ lies in $P\cap B(x,r')$. Hence the limits superior of the two suprema in \eqref{eq:b} for $\mu_j,x_j,r$ and this plane $P$ are at most the suprema for $\mu,x,r'$ and $P$. Take the infimum over $P$.
+
+\emph{Proof of \eqref{eq:semi2}.} Choose planes $P_j$ for which the sum of the two suprema in \eqref{eq:b} for $\mu_j,x_j,r'$ is at most $r'(\beta+\frac1j)$. Then $\dist(x_j,P_j)\le r'(\beta+1)$, and after passing to a subsequence $P_j$ converges to an $n$-plane $P$, locally in the Hausdorff metric. Let $y\in E\cap B(x,r)$ and $p\in P\cap B(x,r)$. There are $y_j\in E_j$ and $p_j\in P_j$ with $y_j\to y$ and $p_j\to p$. For large $j$ they lie in $B(x_j,r')$. So
+\[
+\dist(y,P)+\dist(p,E)\le\liminf\bigl(\dist(y_j,P_j)+\dist(p_j,E_j)\bigr)\le r'\beta .
+\]
+If $P\cap B(x,r)$ is empty, omit $p$ and $p_j$. Now take the supremum over $y$ and $p$.
+\end{proof}
+
+\subsection{Dyadic cells}\label{ss:cells}
+Let $\mu$ be AD-regular and $E=\supp\mu$. For every $k\in\Z$ there is a partition $\cD_k$ of $E$ into Borel sets, called \emph{cells of generation $k$}, with the following properties. Let $c_1=\frac16$ and $C_1=3$.
+\begin{enumerate}
+\item[(i)] If $Q\in\cD_k$, $Q'\in\cD_l$ and $l\ge k$, then $Q'\subset Q$ or $Q\cap Q'=\emptyset$.
+\item[(ii)] If $Q\in\cD_k$, then $\diam Q\le C_1\,4^{-k}$, and there is a point $x_Q\in Q$ with $E\cap B(x_Q,c_1\,4^{-k})\subset Q$.
+\end{enumerate}
+See \cite[Theorem~2.1]{KRS12} with $r=\frac14$ there; earlier constructions are due to David \cite{Dav91} and Christ \cite{Chr90}. The same set can be a cell of several generations. So for us a cell is a pair that consists of a set and a generation, and $Q\subset Q'$ means that the sets satisfy this inclusion and that the generation of $Q$ is at least that of $Q'$. We put $\ell(Q)=4^{-k}$ for $Q\in\cD_k$, and we use only the cells with $\ell(Q)<4\diam E$. The set of all these cells is denoted by $\cD$. Let $Q\in\cD$. Since $c_1\ell(Q)<\diam E$, we have
+\begin{equation}\label{eq:mass}
+c\,\ell(Q)^n\le\mu(Q)\le C\ell(Q)^n .
+\end{equation}
+For $i\ge0$ we denote by $Q^{(i)}$ the cell of the generation $k-i$ that contains $Q\in\cD_k$. We say that $Q$ is $i$ generations younger than $Q^{(i)}$.
+
+\section{The two properties of reflectionless measures}\label{s:F}
+
+\subsection{Flatness at all large scales}
+We quote the following theorem. In \cite{F} it is stated with the square root of the integral.
+
+\begin{theorem}[{\cite[Theorem~3]{F}}]\label{th:blow}
+There is $\eps_1>0$, depending only on $n,d,c_0,C_0$, with the following property. Let $\mu\in\cR$ and $x_0\in\supp\mu$. If
+\begin{equation}\label{eq:L2flat}
+\liminf_{R\to\infty}\ \inf_P\ R^{-n-2}\int_{B(x_0,R)}\dist(y,P)^2\,d\mu(y)<\eps_1,
+\end{equation}
+where $P$ runs through all affine $n$-planes, then $\mu$ is flat.
+\end{theorem}
+
+The proof in \cite{F} uses an improvement of flatness by compactness. If the statement were false, then for a sequence of measures in $\cR$ the heights over suitable planes, divided by their size, would converge to a function $h$ on $\R^n$ of slow growth with $(-\Delta)^{1/2}h=\mathrm{const}$. Such a function is affine, and this contradicts the choice of the planes. We need the theorem only in the case that the infimum in \eqref{eq:L2flat} is less than $\eps_1$ for all $R\ge1$.
+
+\begin{proof}[Proof of \textup{(F2)}]
+Let $\eps_0=\frac14(\eps_1/C_0)^{1/2}$, let $\mu\in\cR$, and let $b_\mu(x_0,R)\le2\eps_0$ for all $R\ge1$. For every $R\ge1$ there is an $n$-plane $P$ with $\dist(y,P)\le3\eps_0R$ for all $y\in\supp\mu\cap B(x_0,R)$. So the infimum in \eqref{eq:L2flat} is at most $9\eps_0^2C_0<\eps_1$ for all $R\ge1$, and $\mu$ is flat by Theorem~\ref{th:blow}.
+\end{proof}
+
+If the support of $\mu\in\cR$ lies in an $n$-plane, then the infimum in \eqref{eq:L2flat} is $0$, and $\mu$ is flat. We use this below.
+
+\subsection{Balls that touch the support}
+The next lemma goes back to Vihtil\"a \cite{Vih96}; see also \cite[Section~10]{NToV14}.
+
+\begin{lemma}\label{le:touch}
+Let $\mu\in\cR$, let $B(p,\varrho)$ be a ball that does not meet $\supp\mu$, let $a\in\supp\mu$ with $|a-p|=\varrho$, and let $e=(p-a)/\varrho$. Then
+\[
+\int_{B(a,\varrho)}\frac{|\langle y-a,e\rangle|}{|y-a|^{n+1}}\,d\mu(y)\le C .
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume that $a=0$. We first show that
+\begin{equation}\label{eq:trunc}
+\Bigl|\int_{4t\le|x|<4T}K(x)\,d\mu(x)\Bigr|\le C\qquad\text{for }0<t<T .
+\end{equation}
+For $u>0$ let $\chi_u(x)=\min\{1,(2-|x|/u)_+\}$ and $\psi_u=\chi_u/\int\chi_u\,d\mu$. Since $0\in\supp\mu$, we have $\int\chi_u\,d\mu\ge c_0u^n$. For $M>4u$ let $J_u(M)$ be the first integral in \eqref{eq:pair}, including the factor $\frac12$, with $\varphi=\psi_u$ and $B=B(0,M)$. The integral over $B(0,4u)\times B(0,4u)$ contributes at most
+\[
+\frac C{u\cdot u^n}\iint_{B(0,4u)\times B(0,4u)}|x-y|^{1-n}\,d\mu\,d\mu\le C .
+\]
+The points with $|x|\ge4u$ or $|y|\ge4u$ contribute, because $K$ is odd and $\psi_u=0$ outside $B(0,2u)$,
+\[
+\int_{4u\le|x|<M}\int K(x-y)\psi_u(y)\,d\mu(y)\,d\mu(x)=\int_{4u\le|x|<M}K(x)\,d\mu(x)+O(1).
+\]
+Here we used $\int\psi_u\,d\mu=1$, the inequality $|K(x-y)-K(x)|\le Cu|x|^{-n-1}$ for $|y|\le2u\le\frac12|x|$, and \eqref{eq:shells}. The function $\varphi=\psi_t-\psi_T$ has $\int\varphi\,d\mu=0$. The second integral in \eqref{eq:pair} tends to $0$ as $M\to\infty$ by \eqref{eq:tail}. So
+\[
+0=\pair\varphi=\lim_{M\to\infty}\bigl(J_t(M)-J_T(M)\bigr)=\int_{4t\le|x|<4T}K(x)\,d\mu(x)+O(1),
+\]
+where $O(1)$ is bounded by a constant $C$. This is \eqref{eq:trunc}.
+
+For $y\in\supp\mu$ we have $|y-p|\ge\varrho=|p|$, that is, $\langle y,e\rangle\le|y|^2/(2\varrho)$. So by \eqref{eq:shells} the integral of $\langle y,e\rangle_+|y|^{-n-1}$ over $B(0,\varrho)$ is at most $C$. By \eqref{eq:trunc} with $4T=\varrho$ the integral of $\langle y,e\rangle|y|^{-n-1}$ over $\{4t\le|y|<\varrho\}$ is at most $C$ in modulus. Hence the integral of $\langle y,e\rangle_-|y|^{-n-1}$ over the same set is at most $C$. Let $t\to0$.
+\end{proof}
+
+\subsection{Flat balls}
+Let $\nu\in\cR$, $a\in\supp\nu$ and $t_j\to0$. By Lemma~\ref{le:limit} a subsequence of the measures $\nu_{a,t_j}$ converges weakly to a measure $\nu'\in\cR$ with $0\in\supp\nu'$. We call $\nu'$ a \emph{blow-up} of $\nu$ at $a$.
+
+\begin{lemma}\label{le:flatball}
+For every $\eps>0$ there are $\lambda\in(0,\frac14)$, $A\ge1$ and $\tau>0$, depending only on $\eps,n,d,c_0,C_0$, with the following property. Let $\mu$ be AD-regular, $E=\supp\mu$, $x\in E$, $r>0$, $Ar<\diam E$ and $\osc_\mu(x,Ar)\le\tau$. Then there are $z\in E\cap B(x,\frac r2)$ and $s\in[\lambda r,\frac r4]$ with $b_\mu(z,s)<\eps$.
+\end{lemma}
+
+If $\mu\in\cR$, then $\diam E=\infty$ and all numbers $\osc_\mu(x,r)$ vanish. So the lemma contains (F1).
+
+\begin{proof}
+Suppose that the lemma is false for some $\eps>0$. For $j\ge5$ the numbers $\lambda=\frac1j$, $A=j$, $\tau=j^{-n-2}$ do not have the property. By \eqref{eq:scale} we may take $x=0$ and $r=1$ in the counterexample. So there are AD-regular measures $\mu_j$ as in Lemma~\ref{le:limit} with
+\[
+b_{\mu_j}(z,s)\ge\eps\qquad\text{for all }z\in E_j\cap B(0,\tfrac12)\text{ and }\tfrac1j\le s\le\tfrac14 .
+\]
+Let $\mu\in\cR$ be a limit as in Lemma~\ref{le:limit}. If $z\in\supp\mu\cap B(0,\frac12)$ and $0<s<s'\le\frac14$, then $s\eps\le s'b_\mu(z,s')$ by \eqref{eq:semi1}. Let $s\to s'$. Hence $b_\mu(z,s)\ge\eps$ for all $z\in\supp\mu\cap B(0,\frac12)$ and $0<s\le\frac14$.
+
+In the same way one sees the following. If $\nu\in\cR$, $a\in\supp\nu$, and if there is $\rho>0$ such that $b_\nu(z,s)\ge\eps$ for all $z\in\supp\nu\cap B(a,\rho)$ and $0<s\le\rho$, then every blow-up $\nu'$ of $\nu$ at $a$ has the property
+\begin{equation}\label{eq:never}
+b_{\nu'}(z,s)\ge\eps\qquad\text{for all }z\in\supp\nu'\text{ and all }s>0 .
+\end{equation}
+Let $\cX$ be the set of all $\nu'\in\cR$ with $0\in\supp\nu'$ and \eqref{eq:never}. The blow-ups of $\mu$ at $0$ belong to $\cX$. So $\cX$ is not empty. Choose $\nu\in\cX$ and a linear space $W\supset\supp\nu$ such that $k=\dim W$ is as small as possible.
+
+We compare the regularity of $\nu$ with the dimension of $W$. The set $W\cap B(0,1)$ is covered by $C\delta^{-k}$ balls of radius $\delta\in(0,1)$. By \eqref{eq:growth} their total measure is at most $C\delta^{n-k}$. Since $\nu(B(0,1))\ge c_0$, we get $k\ge n$. If $k=n$, then $\nu$ is flat, as we saw after the proof of (F2), and $b_\nu(0,1)=0$. This contradicts \eqref{eq:never}. So $k>n$. Then $\supp\nu\ne W$: otherwise the $c\,\delta^{-k}$ disjoint balls with radius $\delta$ and centres in $W\cap B(0,1)$ would have total measure at least $c\,\delta^{n-k}$, which is larger than $\nu(B(0,2))$ for small $\delta$.
+
+Let $p\in W\setminus\supp\nu$, let $a$ be a point of $\supp\nu$ nearest to $p$, $\varrho=|p-a|$ and $e=(p-a)/\varrho$. Then $e\in W$. By Lemma~\ref{le:touch} the function $|\langle y-a,e\rangle||y-a|^{-n-1}$ is integrable with respect to $\nu$ on $B(a,\varrho)$. Let $\nu'$ be a blow-up of $\nu$ at $a$, the limit of $\nu_{a,t_j}$ with $t_j\to0$. For every $M>0$
+\[
+\int_{B(0,M)}\frac{|\langle y,e\rangle|}{|y|^{n+1}}\,d\nu_{a,t_j}(y)=\int_{B(a,Mt_j)}\frac{|\langle y-a,e\rangle|}{|y-a|^{n+1}}\,d\nu(y)\to0\qquad(j\to\infty).
+\]
+So $\int f(y)|\langle y,e\rangle||y|^{-n-1}\,d\nu'(y)=0$ for all continuous $f\ge0$ with compact support in $\R^d\setminus\{0\}$. Therefore $\supp\nu'\subset e^\perp$. Moreover $\supp\nu'\subset W$, because $a\in W$. So $\nu'$ is carried by $W\cap e^\perp$, a space of dimension $k-1$. As $\nu'\in\cX$, this contradicts the choice of $k$.
+\end{proof}
+
+\section{Large oscillation is rare}\label{s:rare}
+In this section $\mu$ is an AD-regular measure whose $n$-Riesz transform is bounded with the constant $C_R$, and $E=\supp\mu$. We use the cells of Section~\ref{ss:cells}. Let $A\ge1$ and $0<\tau\le1$. A cell $Q\in\cD$ is called \emph{bad} (with respect to $A$ and $\tau$) if
+\[
+A\ell(Q)\ge\diam E\qquad\text{or}\qquad\osc_\mu(x_Q,A\ell(Q))>\tau .
+\]
+
+\begin{lemma}\label{le:rare}
+There is a constant $C_{\mathrm{bad}}$ that depends only on $A,\tau,C_R,n,d,c_0,C_0$, such that for every $Q_0\in\cD$
+\[
+\sum_{Q\subset Q_0,\ Q\ \mathrm{bad}}\mu(Q)\le C_{\mathrm{bad}}\,\mu(Q_0).
+\]
+\end{lemma}
+
+This corresponds to \cite[Sections~5 and~7]{JN14} and \cite[Section~7]{JN19}, where dyadic squares or cubes are used.
+
+\begin{proof}
+In this proof $C(A)$ denotes constants that depend only on $A,n,d,c_0,C_0$. The cells of one generation that are contained in $Q_0$ have total measure at most $\mu(Q_0)$. Let $m_0\ge1$ be an integer that will be chosen below, depending only on $\tau,n,d,c_0,C_0$. The cells $Q\in\cD$ with $A\ell(Q)\ge\diam E$ belong to at most $C(A)$ generations. So these cells and the first $m_0$ generations in $Q_0$ contribute at most $(C(A)+m_0)\mu(Q_0)$ to the sum. Let $\cQ$ be the set of all other bad cells $Q\subset Q_0$. For $Q\in\cQ$ there is a function $\varphi_Q$ that is admissible for $\osc_\mu(x_Q,A\ell(Q))$ with
+\begin{equation}\label{eq:big}
+|\pair{\varphi_Q}|>\tau(A\ell(Q))^n .
+\end{equation}
+
+\emph{Localization.} Let $F=B(x_{Q_0},\varrho_0)$ with $\varrho_0=4(A+C_1)\ell(Q_0)$. Since $|x_Q-x_{Q_0}|\le C_1\ell(Q_0)$, all functions $\varphi_Q$ vanish outside $B(x_{Q_0},\varrho_0/4)$, and we may use the ball $F$ in \eqref{eq:pair}. Write $\pair{\varphi_Q}=I_Q+II_Q$ with the two integrals in \eqref{eq:pair}. If $x\notin F$, then $|x-x_Q|\ge\frac34\varrho_0\ge2A\ell(Q)$. By \eqref{eq:tail}, \eqref{eq:growth} and \eqref{eq:shells}
+\[
+|II_Q|\le C(A\ell(Q))^{n+1}\int_{|x-x_Q|\ge\frac34\varrho_0}\frac{d\mu(x)}{|x-x_Q|^{n+1}}\le\frac{C(A\ell(Q))^{n+1}}{\varrho_0}\le C_2(A\ell(Q))^n\,\frac{\ell(Q)}{\ell(Q_0)},
+\]
+where $C_2$ is one of the constants $C$. Choose $m_0$ with $C_2\,4^{-m_0}\le\frac\tau2$. Then $|I_Q|\ge\frac\tau2(A\ell(Q))^n$ for all $Q\in\cQ$.
+
+The functions $R_{\mu,\delta}\mathbf 1_F$, $\delta>0$, are bounded in $L^2(\mu)$ by $C_R\,\mu(F)^{1/2}$. Take a sequence $\delta_i\to0$ for which they converge weakly in $L^2(\mu)$ to a function $g$. Then
+\[
+\|g\|_{L^2(\mu)}^2\le C_R^2\,\mu(F)\le C(A)C_R^2\,\mu(Q_0).
+\]
+Since $K$ is odd, we have for $\varphi=\varphi_Q$
+\[
+\int\varphi\,R_{\mu,\delta}\mathbf 1_F\,d\mu=\frac12\iint_{F\times F,\ |x-y|>\delta}K(x-y)\bigl(\varphi(x)-\varphi(y)\bigr)\,d\mu(y)\,d\mu(x).
+\]
+The integrand is at most $\Lip(\varphi)|x-y|^{1-n}$, which is integrable on $F\times F$. Let $\delta=\delta_i\to0$. The right hand side tends to $-I_Q$. So $I_Q=-\int\varphi_Q\,g\,d\mu$.
+
+\emph{Almost orthogonality.} Let $\psi_Q=\ell(Q)^{-n/2}\varphi_Q$. By \eqref{eq:mass}, for every $Q\in\cQ$
+\[
+\Bigl|\int\psi_Q\,g\,d\mu\Bigr|^2=\ell(Q)^{-n}|I_Q|^2\ge\frac{\tau^2}4\,\ell(Q)^n\ge c\,\tau^2\mu(Q).
+\]
+So it is enough to prove that
+\begin{equation}\label{eq:bessel}
+\sum_{Q\in\cQ}\Bigl|\int\psi_Q\,g\,d\mu\Bigr|^2\le C(A)\,\|g\|_{L^2(\mu)}^2 .
+\end{equation}
+By duality this follows if the matrix with the entries $G(Q,Q')=\int\psi_Q\psi_{Q'}\,d\mu$ is bounded on $\ell^2(\cQ')$ by $C(A)$ for every finite set $\cQ'\subset\cQ$. Let $\ell(Q')\le\ell(Q)$. We have $G(Q,Q')=0$ if the balls $B(x_Q,A\ell(Q))$ and $B(x_{Q'},A\ell(Q'))$ are disjoint. In the other case we use $\int\psi_{Q'}\,d\mu=0$, $|\varphi_{Q'}|\le1$ and the Lipschitz constant of $\varphi_Q$:
+\[
+|G(Q,Q')|=\Bigl|\int\bigl(\psi_Q-\psi_Q(x_{Q'})\bigr)\psi_{Q'}\,d\mu\Bigr|\le\ell(Q)^{-\frac n2}\,\frac{\ell(Q')}{\ell(Q)}\,\ell(Q')^{-\frac n2}\,C(A\ell(Q'))^n=C(A)\Bigl(\frac{\ell(Q')}{\ell(Q)}\Bigr)^{1+\frac n2}.
+\]
+For a given $Q$ there are at most $C(A)\max\{1,(\ell(Q)/\ell')^n\}$ cells $Q'$ with $\ell(Q')=\ell'$ and $G(Q,Q')\ne0$, by \eqref{eq:mass} and \eqref{eq:growth}. Hence
+\[
+\sum_{Q'}|G(Q,Q')|\,\ell(Q')^{\frac n2}\le C(A)\,\ell(Q)^{\frac n2}\Bigl(\sum_{\ell'\le\ell(Q)}\frac{\ell'}{\ell(Q)}+\sum_{\ell'>\ell(Q)}\frac{\ell(Q)}{\ell'}\Bigr)\le C(A)\,\ell(Q)^{\frac n2},
+\]
+where $\ell'$ runs through powers of $4$. By Schur's test the matrix is bounded by $C(A)$.
+\end{proof}
+
+\section{Persistence of flatness}\label{s:persist}
+Let $\eps_0$ be the number in (F2). The next lemma says: if $E$ is almost flat at many larger scales and the oscillation is small, then $E$ is very flat.
+
+\begin{lemma}\label{le:persist}
+For every $\eta>0$ there are $A\ge2$ and $\tau>0$, depending only on $\eta,n,d,c_0,C_0$, with the following property. Let $\mu$ be AD-regular, $E=\supp\mu$, $y\in E$, $\sigma>0$, $A\sigma<\diam E$, $\osc_\mu(y,A\sigma)\le\tau$, and let
+\[
+b_\mu(y,\rho)\le\eps_0\qquad\text{for all }\rho\in[\sigma,A\sigma].
+\]
+Then $b_\mu(y,\sigma)<\eta$.
+\end{lemma}
+
+\begin{proof}
+Suppose that this is false for some $\eta>0$. For $j\ge2$ the numbers $A=j$ and $\tau=j^{-n-2}$ do not have the property. By \eqref{eq:scale} we may take $y=0$ and $\sigma=1$. So there are measures $\mu_j$ as in Lemma~\ref{le:limit} with $b_{\mu_j}(0,\rho)\le\eps_0$ for $1\le\rho\le j$ and $b_{\mu_j}(0,1)\ge\eta$. Let $\mu\in\cR$ be a limit as in that lemma. Let $R\ge1$. For $j\ge2R$ we have $b_{\mu_j}(0,2R)\le\eps_0$, so $b_\mu(0,R)\le2\eps_0$ by \eqref{eq:semi2}. By (F2) the measure $\mu$ is flat. So $b_\mu(0,2)=0$, and by \eqref{eq:semi1} $\limsup b_{\mu_j}(0,1)\le2b_\mu(0,2)=0$. This is a contradiction.
+\end{proof}
+
+We use the lemma again and again, from a very flat ball down to smaller scales.
+
+\begin{corollary}\label{co:persist}
+Let $0<\eta\le\frac12\eps_0$, and let $A$ and $\tau$ be the numbers of Lemma~\textup{\ref{le:persist}} for $\eta$. Let $\mu$ be AD-regular, $E=\supp\mu$, $z\in E$, $s>0$ and
+\[
+b_\mu(z,s)\le\frac\eta{4A} .
+\]
+Let $y\in E\cap B(z,\frac s2)$ and $0<r\le\frac s2$. Suppose that $A\sigma<\diam E$ and $\osc_\mu(y,A\sigma)\le\tau$ for all $\sigma\in[r,\frac s{4A}]$. Then $b_\mu(y,r)\le2\eta$.
+\end{corollary}
+
+\begin{proof}
+Let $\rho_i=2^{-i-1}s$ for $i=0,1,\dots$. We show by induction that $b_\mu(y,\rho_i)\le\eta$ for all $i$ with $\rho_i\ge r$. If $\rho_i\ge\frac s{4A}$, then $B(y,\rho_i)\subset B(z,s)$, and \eqref{eq:mono} gives
+\[
+b_\mu(y,\rho_i)\le\frac s{\rho_i}\,b_\mu(z,s)\le4A\cdot\frac\eta{4A}=\eta .
+\]
+Let now $r\le\rho_i<\frac s{4A}$, and suppose that the claim is true for all smaller indices. Let $\rho\in[\rho_i,A\rho_i]$. Then $\rho<\frac s4$, and there is $k<i$ with $\rho\le\rho_k\le2\rho$. By \eqref{eq:mono} $b_\mu(y,\rho)\le2b_\mu(y,\rho_k)\le2\eta\le\eps_0$. So we can apply Lemma~\ref{le:persist} with $\sigma=\rho_i$, and we get $b_\mu(y,\rho_i)<\eta$.
+
+Finally let $i$ be the largest index with $\rho_i\ge r$. Then $\rho_i<2r$ and $b_\mu(y,r)\le\frac{\rho_i}r\,b_\mu(y,\rho_i)\le2\eta$.
+\end{proof}
+
+\section{Counting, and the end of the proof}\label{s:count}
+In this section $\mu$ is an AD-regular measure whose $n$-Riesz transform is bounded with the constant $C_R$, and $E=\supp\mu$. Let $0<\eps<1$.
+
+\subsection{Choice of the constants}\label{ss:const}
+We choose, in this order:
+\begin{itemize}
+\item $\eta=\frac14\min\{\eps,\eps_0\}$, and the numbers $A_2,\tau_2$ of Lemma~\ref{le:persist} for $\eta$;
+\item the numbers $\lambda,A_1,\tau_1$ of Lemma~\ref{le:flatball} for $\frac\eta{4A_2}$ in place of $\eps$;
+\item an integer $N$ with $C_1\,4^{-N}\le\frac14\lambda c_1$, so that $N\ge1$;
+\item $A=\max\{A_1,A_2+C_1\}$ and $\tau=\min\bigl\{1,\ \tau_1\bigl(\tfrac{c_1A_1}A\bigr)^{n+1},\ \tau_2\bigl(\tfrac{A_2}{4A}\bigr)^{n+1}\bigr\}$.
+\end{itemize}
+These numbers depend only on $\eps,n,d,c_0,C_0$. \emph{Bad} cells are defined as in Section~\ref{s:rare}, with this $A$ and this $\tau$. We call a cell $Q\in\cD$ \emph{non-flat} if there are $x\in Q$ and $r\in[\frac14\ell(Q),\ell(Q)]$ with $b_\mu(x,r)>\eps$.
+
+\subsection{A flat cell inside every cell that is not bad}\label{ss:flatcell}
+Let $T\in\cD$ be a cell that is not bad. Since $c_1<1$, we have $A_1c_1\ell(T)\le A\ell(T)<\diam E$. By \eqref{eq:mono}
+\[
+\osc_\mu(x_T,A_1c_1\ell(T))\le\Bigl(\frac A{A_1c_1}\Bigr)^{n+1}\osc_\mu(x_T,A\ell(T))\le\tau_1 .
+\]
+So Lemma~\ref{le:flatball} with $x=x_T$ and $r=c_1\ell(T)$ gives a point $z_T\in E\cap B(x_T,\frac12c_1\ell(T))$ and a number $s_T\in[\lambda c_1\ell(T),\frac14c_1\ell(T)]$ with
+\begin{equation}\label{eq:seed}
+b_\mu(z_T,s_T)<\frac\eta{4A_2} .
+\end{equation}
+The point $z_T$ lies in $T$. Let $F(T)$ be the cell that contains $z_T$ and is $N$ generations younger than $T$. Then $F(T)\subset T$, and both $\ell(F(T))=4^{-N}\ell(T)$ and $\diam F(T)\le C_1\,4^{-N}\ell(T)$ are at most $\frac14s_T$. In particular
+\begin{equation}\label{eq:FT}
+F(T)\subset B(z_T,\tfrac12s_T).
+\end{equation}
+By \eqref{eq:mass} there is $\kappa\in(0,1)$, depending only on $\eps,n,d,c_0,C_0$, with $\mu(F(T))\ge\kappa\,\mu(T)$.
+
+\begin{lemma}\label{le:nonflat}
+Let $Q\in\cD$ be non-flat, let $i\ge N$ and $T=Q^{(i)}\in\cD$. If none of the cells $Q=Q^{(0)},Q^{(1)},\dots,Q^{(i)}=T$ is bad, then $Q\not\subset F(T)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $Q\subset F(T)$. Let $x\in Q$ and $r\in[\frac14\ell(Q),\ell(Q)]$ with $b_\mu(x,r)>\eps$. We check the assumptions of Corollary~\ref{co:persist} for $z=z_T$, $s=s_T$, $y=x$ and the numbers $A_2,\tau_2$. By \eqref{eq:FT} $x\in B(z_T,\frac12s_T)$, and $r\le\ell(F(T))\le\frac14s_T$. Let $\sigma\in[r,\frac{s_T}{4A_2}]$. Then $\frac14\ell(Q)\le\sigma<\ell(T)$. So there is $l\in\{0,\dots,i\}$ such that $Q'=Q^{(l)}$ satisfies $\frac14\ell(Q')\le\sigma\le\ell(Q')$. The cell $Q'$ contains $x$ and is not bad. Hence $A_2\sigma\le A\ell(Q')<\diam E$ and
+\[
+B(x,A_2\sigma)\subset B\bigl(x_{Q'},(A_2+C_1)\ell(Q')\bigr)\subset B(x_{Q'},A\ell(Q')).
+\]
+By \eqref{eq:mono}
+\[
+\osc_\mu(x,A_2\sigma)\le\Bigl(\frac{A\ell(Q')}{A_2\sigma}\Bigr)^{n+1}\osc_\mu(x_{Q'},A\ell(Q'))\le\Bigl(\frac{4A}{A_2}\Bigr)^{n+1}\tau\le\tau_2 .
+\]
+Corollary~\ref{co:persist} gives $b_\mu(x,r)\le2\eta<\eps$, a contradiction.
+\end{proof}
+
+\subsection{Packing of the non-flat cells}\label{ss:pack}
+\begin{proposition}\label{pr:pack}
+There is a constant $C_\eps$ that depends only on $\eps,n,d,c_0,C_0,C_R$, such that for every $Q_0\in\cD$
+\[
+\sum_{Q\subset Q_0,\ Q\ \text{\rm non-flat}}\mu(Q)\le C_\eps\,\mu(Q_0).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Decay below one cell.} Let $S\in\cD$. For $m\ge1$ let $\cW_m(S)$ be the set of all cells $Q\subset S$ that are $m$ generations younger than $S$ and have the following two properties:
+\begin{enumerate}
+\item[(a)] the cells $Q^{(0)},\dots,Q^{(m-1)}$ are not bad;
+\item[(b)] $Q^{(i-N)}\ne F(Q^{(i)})$ for all $i$ with $N\le i\le m-1$.
+\end{enumerate}
+Let $w_m$ be the sum of $\mu(Q)$ over $Q\in\cW_m(S)$. So $w_m\le\mu(S)$. Let $m\ge N+1$ and $Q\in\cW_m(S)$. Then $T=Q^{(N)}$ is not bad, it belongs to $\cW_{m-N}(S)$, and $Q\ne F(T)$ by (b) with $i=N$. The cells $Q$ and $F(T)$ have the same generation, and both are contained in $T$. Hence $Q\subset T\setminus F(T)$, and
+\[
+w_m\le\sum_{T}\mu(T\setminus F(T))\le(1-\kappa)\,w_{m-N},
+\]
+where the sum is over all $T\in\cW_{m-N}(S)$ that are not bad. It follows that
+\begin{equation}\label{eq:decay}
+\sum_{m\ge1}w_m\le N\sum_{k\ge0}(1-\kappa)^k\mu(S)=\frac N\kappa\,\mu(S).
+\end{equation}
+
+\emph{Summation.} Let $\cS$ be the set that consists of $Q_0$ and of all bad cells $Q\subset Q_0$. By Lemma~\ref{le:rare} the sum of $\mu(S)$ over $S\in\cS$ is at most $(1+C_{\mathrm{bad}})\mu(Q_0)$. Let $Q\subset Q_0$ be a non-flat cell that does not belong to $\cS$. Let $S$ be the youngest cell in $\cS$ that contains $Q$, and let $S=Q^{(m)}$. Then $m\ge1$, and the cells $Q^{(0)},\dots,Q^{(m-1)}$ are not bad. If $N\le i\le m-1$, then $Q\not\subset F(Q^{(i)})$ by Lemma~\ref{le:nonflat}, and therefore $Q^{(i-N)}\ne F(Q^{(i)})$. So $Q\in\cW_m(S)$. By \eqref{eq:decay} the sum of $\mu(Q)$ over all non-flat cells $Q\subset Q_0$ is at most
+\[
+\sum_{S\in\cS}\Bigl(1+\frac N\kappa\Bigr)\mu(S)\le\Bigl(1+\frac N\kappa\Bigr)(1+C_{\mathrm{bad}})\,\mu(Q_0).\qedhere
+\]
+\end{proof}
+
+\subsection{The bilateral weak geometric lemma}\label{ss:bwgl}
+Let $x_0\in E$ and $0<R<\diam E$. We claim that
+\begin{equation}\label{eq:carleson}
+\int_{E\cap B(x_0,R)}\int_0^R\mathbf 1_{\{b_\mu(x,r)>\eps\}}\,\frac{dr}r\,d\mu(x)\le C'_\eps R^n
+\end{equation}
+with a constant $C'_\eps$ that depends only on $\eps,n,d,c_0,C_0,C_R$. The set $\{b_\mu>\eps\}$ is relatively open in $E\times(0,\infty)$. Indeed, for a fixed plane the sum of the two suprema in \eqref{eq:b} is a lower semicontinuous function of the plane, of $x$ and of $r$, because the balls are open; and only planes with $\dist(x,P)\le2r$ matter in the infimum, which form a compact set.
+
+Let $k$ be the integer with $4^{-k-1}<R\le4^{-k}$. Then $4^{-k}<4\diam E$. By \eqref{eq:mass} and \eqref{eq:growth} at most $C$ cells $Q_0\in\cD_k$ meet $B(x_0,R)$, and $\mu(Q_0)\le CR^n$. Let $x\in E\cap B(x_0,R)$ and $0<r<R$ with $b_\mu(x,r)>\eps$. There is exactly one cell $Q$ with $x\in Q$ and $\frac14\ell(Q)<r\le\ell(Q)$. It is non-flat and is contained in a cell $Q_0\in\cD_k$ that meets $B(x_0,R)$. Since $\int_{\ell/4}^{\ell}\frac{dr}r=\log4$, the left hand side of \eqref{eq:carleson} is at most
+\[
+\log4\sum_{Q_0}\ \sum_{Q\subset Q_0,\ Q\ \text{non-flat}}\mu(Q)\le C\,C_\eps R^n .
+\]
+
+\subsection{End of the proof of Theorem~\ref{th:DS}}\label{ss:end}
+By \eqref{eq:AD}, \eqref{eq:growth} and a standard density theorem \cite[Theorem~6.9]{Mat95} the measures $\mu$ and $\cH^n\rest E$ are comparable: $c\,\cH^n(E\cap A)\le\mu(A)\le C\,\cH^n(E\cap A)$ for all Borel sets $A$. So \eqref{eq:carleson} holds with $\cH^n\rest E$ in place of $\mu$, for every $\eps\in(0,1)$. This property of $E$ is the \emph{bilateral weak geometric lemma}. By a theorem of David and Semmes \cite[Part~I, Theorem~2.4]{DS93} an $n$-AD-regular set $E$ with this property is uniformly $n$-rectifiable, and $\theta$ and $M$ depend only on $n$, $d$, the constants of regularity and the constants in \eqref{eq:carleson}. The theorem is stated for radii less than $\diam E$, as we need it here, in \cite[Definitions~1.0.1--1.0.3 and Theorem~1.0.4]{BHS23}. Hence $\mu$ is uniformly $n$-rectifiable. This completes the proof of Theorem~\ref{th:DS}. \qed
+
+\begin{remark}[bounded supports]\label{re:bounded}
+The theorem of David and Semmes is sometimes stated only for measures that satisfy \eqref{eq:AD} for all $r>0$, for example in \cite[Theorem~2.5]{Tol15}. The case $D=\diam E<\infty$ can be reduced to this one as follows. Let $a\in E$, let $P$ be an $n$-plane with $\dist(a,P)=2D$, and let $\nu=\mu+\cH^n\rest P$, so that $\supp\nu=E\cup P$. We have $D\le\dist(x,P)\le3D$ for $x\in E$.
+
+\emph{Regularity.} We claim that $cr^n\le\nu(B(x,r))\le Cr^n$ for all $x\in E\cup P$ and all $r>0$. The upper bound follows from \eqref{eq:growth}. The lower bound is clear if $x\in P$, or if $x\in E$ and $r<D$. For $x\in E$ and $D\le r<6D$ it follows from $\nu(B(x,r))\ge\mu(B(x,\frac D2))$. For $x\in E$ and $r\ge6D$ the set $P\cap B(x,r)$ contains an $n$-dimensional ball of radius $\frac r2$.
+
+\emph{Flatness.} Let $r\le D$. If $x\in E$, then $B(x,r)$ does not meet $P$, and $b_\nu(x,r)\le b_\mu(x,r)$. If $x\in P$, then $B(x,r)$ does not meet $E$, and $b_\nu(x,r)=0$. For $r>D$ the plane $P$ shows that $b_\nu(x,r)\le3D/r$, and this is less than $\eps$ if $r>3D/\eps$. The radii between $\frac D2$ and $3D/\eps$ contribute at most $\log(6/\eps)\,\nu(B(x_0,R))$ to the integral in \eqref{eq:carleson} for $\nu$. For the points $x\in E$ and the radii $r<\frac D2$ we use \eqref{eq:carleson} for $\mu$; if $R\ge\frac D2$, we first cover $E$ by $C$ balls with radius $\frac D2$ and centres in $E$. So \eqref{eq:carleson} holds for $\nu$, for all $x_0\in E\cup P$ and $R>0$.
+
+Hence $\nu$ is uniformly $n$-rectifiable. If $x\in E$ and $0<r<D$, then $\nu=\mu$ on $B(x,r)$. So $\mu$ is uniformly $n$-rectifiable with the same $\theta$ and $M$.
+\end{remark}
+
+\begin{remark}\label{re:where}
+The boundedness of the Riesz transform is used only in Lemma~\ref{le:rare}. The two properties of reflectionless measures are used only through Lemmas~\ref{le:flatball} and~\ref{le:persist}. If one knows for some $n$ and $d$ that all measures in $\cR$ are flat, then both lemmas follow from Lemmas~\ref{le:limit} and~\ref{le:b} at once, and the condition on the larger scales in Lemma~\ref{le:persist} can be omitted. Then every non-flat cell is bad, for a suitable choice of $A$ and $\tau$, and no counting is needed. This is the situation in \cite{JN14} and in \cite[Section~7]{JN19}.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BHS23}
+D.~Bate, M.~Hyde and R.~Schul, \emph{Uniformly rectifiable metric spaces: Lipschitz images, Bi-Lateral Weak Geometric Lemma and Corona Decompositions}, preprint, 2023, arXiv:2306.12933.
+
+\bibitem{Chr90}
+M.~Christ, \emph{A $T(b)$ theorem with remarks on analytic capacity and the Cauchy integral}, Colloq. Math. \textbf{60/61} (1990), no.~2, 601--628.
+
+\bibitem{Dav91}
+G.~David, \emph{Wavelets and singular integrals on curves and surfaces}, Lecture Notes in Math. \textbf{1465}, Springer, Berlin, 1991.
+
+\bibitem{DS91}
+G.~David and S.~Semmes, \emph{Singular integrals and rectifiable sets in $\mathbf R^n$: Au-del\`a des graphes lipschitziens}, Ast\'erisque \textbf{193} (1991).
+
+\bibitem{DS93}
+G.~David and S.~Semmes, \emph{Analysis of and on uniformly rectifiable sets}, Mathematical Surveys and Monographs \textbf{38}, American Mathematical Society, Providence, RI, 1993.
+
+\bibitem{F}
+Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}, companion paper, 2026 (\path{paper/flat-reflectionless-measures/main.pdf} in the same repository).
+
+\bibitem{JN14}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
+
+\bibitem{JN19}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+
+\bibitem{KRS12}
+A.~K\"aenm\"aki, T.~Rajala and V.~Suomala, \emph{Existence of doubling measures via generalised nested cubes}, Proc. Amer. Math. Soc. \textbf{140} (2012), no.~9, 3275--3281; arXiv:1011.0683.
+
+\bibitem{Mat95}
+P.~Mattila, \emph{Geometry of sets and measures in Euclidean spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{MMV96}
+P.~Mattila, M.~S.~Melnikov and J.~Verdera, \emph{The Cauchy integral, analytic capacity, and uniform rectifiability}, Ann. of Math. (2) \textbf{144} (1996), no.~1, 127--136.
+
+\bibitem{NToV14}
+F.~Nazarov, X.~Tolsa and A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~$1$}, Acta Math. \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
+
+\bibitem{SF}
+Curated by Paata Ivanisvili, \emph{Square functions, Riesz transforms and all odd kernels of dimension greater than one}, companion paper, 2026 (\path{paper/square-function-riesz-all-odd-kernels/main.pdf} in the same repository).
+
+\bibitem{Tol15}
+X.~Tolsa, \emph{Uniform measures and uniform rectifiability}, J. Lond. Math. Soc. (2) \textbf{92} (2015), no.~1, 1--18; arXiv:1310.0658.
+
+\bibitem{Tol26}
+X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, in: Proc. Int. Congr. Math. 2026, Vol.~2, 313--340; arXiv:2607.16457.
+
+\bibitem{UR26}
+\emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, 56~pp., \href{https://doi.org/10.83295/x64v-efgw}{doi:10.83295/x64v-efgw}; no human author is named.
+
+\bibitem{Vih96}
+M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\mathbb R^n$}, Proc. Amer. Math. Soc. \textbf{124} (1996), no.~12, 3797--3804.
+
+\end{thebibliography}
+
+\end{document}

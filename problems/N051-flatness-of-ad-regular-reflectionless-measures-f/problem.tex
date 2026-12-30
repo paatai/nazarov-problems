@@ -16,6 +16,7 @@
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
 \newtheorem{theorem}{Theorem}
+\newtheorem*{theoremS}{Theorem S}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -34,13 +35,13 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Israel Seminar (GAFA) 2011--2013, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229, DOI~10.1007/978-3-319-09477-9\_15; arXiv:1307.1156; \S1 Introduction, p.~1, together with Proposition~8.5 of the arXiv version \cite{JN14}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the answer is yes for $n=d-1$, for every $d\ge3$. Every
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. (1)~\emph{The proof scheme.} The proof of \cite{JN14} is carried over to all integers $1\le n<d$. In place of the classification of the reflectionless measures it uses two weaker properties of them. It shows that every $n$-AD-regular measure with bounded $n$-Riesz transform is uniformly rectifiable. This theorem, the answer to the problem of David and Semmes, was known before (see problem N046); new is the proof. (2)~\emph{The classification}, which is the key step in \cite{JN14}. The answer is yes for $n=d-1$, for every $d\ge3$. Every
 $(d-1)$-AD-regular measure on $\R^d$ that is reflectionless for the $(d-1)$-Riesz transform is $c\,\mathcal H^{d-1}|_L$ for a hyperplane $L$ and a constant
 $c>0$; the $L^2(\mu)$ bound in the definition of a good measure is not needed. For $2\le n\le d-2$ the answer is yes if one blow-down of $\mu$ is close to an
 $n$-plane, if the support lies in an $(n+1)$-plane, if $\mu(B(x,r))/r^n$ is almost constant on the support, if the support is a locally finite union of convex
 polyhedra or a generalized minimal submanifold (a stationary varifold), and, for $d\le11$, for $\min(n,d-n)\le3$ and for a few more pairs, if $\mu$ is
 conical or its support is a Lipschitz graph, a bi-Lipschitz image of $\R^n$ or a $C^1$ submanifold. For these $(n,d)$, if $\mu$ is not flat, then the set of points
-near which the support is not a $C^1$ submanifold has Hausdorff dimension larger than $n-1$. In general the case $2\le n\le d-2$ is open --- see the section \emph{Our progress} below.
+near which the support is not a $C^1$ submanifold has Hausdorff dimension larger than $n-1$. In general the classification is open for $2\le n\le d-2$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -55,6 +56,8 @@ Subsequently, Mattila's theorem was generalized to the case of singular integral
 \end{quote}
 \noindent\hfill --- \cite[\S8 of the arXiv version]{JN14}
 
+\noindent In September 2013 the authors wrote about the classification of the reflectionless measures: ``The deduction of the uniform rectifiability property from the classification of reflectionless measures was carried out in detail for the Cauchy transform in our recent lecture notes [JN1]. The higher dimensional case can be derived similarly by employing the deep geometric constructions of David and Semmes in their monograph [DS].'' \cite[p.~3]{JN13}; here [JN1] is \cite{JN14}. So for the authors the classification is the missing part. For this reason a panel of three readers decided on 29~December 2026 (3 to 0) that the label of this sheet stays ``partial'', although the proof scheme works for all $1\le n<d$.
+
 \subsection*{Precise restatement}
 Let $1\le n<d$ be integers and $R_\mu f(x)=\int\frac{x-y}{|x-y|^{n+1}}f(y)\,d\mu(y)$. Following \cite{JN14} (where $n=1$, $d=2$): a measure $\mu$ on $\R^d$ is \emph{$C_0$-good} if $\mu(B(x,r))\le C_0r^n$ for all balls and the smoothly regularized operators $R_{\mu,\delta}$ satisfy $\sup_{\delta>0}\|R_{\mu,\delta}\|_{L^2(\mu)\to L^2(\mu)}\le C_0$; it is \emph{AD-regular} if moreover $\mu(B(x,r))\ge c_0r^n$ for all $x\in\operatorname{supp}\mu$, $r>0$; it is \emph{reflectionless} if $\langle R_\mu(\varphi),1\rangle_\mu=0$ for every compactly supported Lipschitz $\varphi$ with $\int\varphi\,d\mu=0$ (the pairing being defined through weak limits of the regularized operators, as in \cite{JN14,JN18}).
 \begin{problem*}
@@ -62,7 +65,7 @@ Let $2\le n\le d-1$. Is every non-trivial good $n$-AD-regular measure on $\R^d$ 
 \end{problem*}
 \noindent Measures of this form are called \emph{flat}.
 
-By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for general CZOs), a positive answer for some $n$ gives a new proof of the David--Semmes theorem for this $n$. The theorem is known by other methods: \cite{NToV14} for $n=d-1$ and the preprint \cite{UR26} for $2\le n\le d-2$ (problem N046). It is not known to imply a positive answer to the problem; see Section~\ref{sec:prev}.
+By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for general CZOs), a positive answer for some $n$ gives a new proof of the David--Semmes theorem for this $n$. The theorem is known by other methods: \cite{NToV14} for $n=d-1$ and the preprint \cite{UR26} for $2\le n\le d-2$ (problem N046). It is not known to imply a positive answer to the problem; see Section~\ref{sec:prev}. In the other direction less than a positive answer is needed: for every $1\le n<d$ the scheme works with two weaker properties of reflectionless measures (Theorem~S in the section \emph{Our progress}).
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -81,9 +84,47 @@ the infimum over affine $n$-planes $P$. By \cite[Theorem~6.4 and Lemma~3.3]{UR26
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result: the answer is yes for $n=d-1$. For $2\le n\le d-2$ it is yes for the classes of measures in Theorems~\ref{thm:B}, \ref{thm:C}, \ref{thm:D} and~\ref{thm:F}, and open in general.
+verified (passed hostile audit and blind reconstruction). There are two kinds of results. First, the proof of \cite{JN14} is carried over to all integers $1\le n<d$, without the classification of the reflectionless measures (Theorem~S). Secondly, the classification, that is, the problem as it is restated above: the answer is yes for $n=d-1$; for $2\le n\le d-2$ it is yes for the classes of measures in Theorems~\ref{thm:B}, \ref{thm:C}, \ref{thm:D} and~\ref{thm:F}, and open in general.
 
-\medskip\noindent In this section \emph{$n$-AD-regular} means only that $c_0r^n\le\mu(B(x,r))\le C_0r^n$ for all $x\in\operatorname{supp}\mu$ and $r>0$, with constants $0<c_0\le C_0$. No $L^2(\mu)$ bound is assumed. For such a measure $\mu$ and a compactly supported Lipschitz function $\varphi$ with $\int\varphi\,d\mu=0$ we use the pairing of \cite[\S2.3]{JN19},
+\subsection*{The scheme of \cite{JN14} for all $1\le n<d$}
+In this subsection $1\le n<d$ are integers, $\mu$ is a Radon measure on $\R^d$, and $E=\operatorname{supp}\mu$ has more than one point. Here \emph{$n$-AD-regular} means that $c_0r^n\le\mu(B(x,r))\le C_0r^n$ for all $x\in E$ and $0<r<\operatorname{diam}E$; so the support may be bounded. The $n$-Riesz transform of $\mu$ is \emph{bounded} with the constant $C_R$ if the truncations $R_{\mu,\eta}f(x)=\int_{|x-y|>\eta}\frac{x-y}{|x-y|^{n+1}}f(y)\,d\mu(y)$ satisfy $\|R_{\mu,\eta}f\|_{L^2(\mu)}\le C_R\|f\|_{L^2(\mu)}$ for all $f\in L^2(\mu)$ and $\eta>0$. The measure $\mu$ is \emph{uniformly $n$-rectifiable} if there are $\theta,M>0$ such that for all $x\in E$ and $0<r<\operatorname{diam}E$ there is an $M$-Lipschitz map $g:B^n(0,r)\to\R^d$ with $\mu(B(x,r)\cap g(B^n(0,r)))\ge\theta r^n$. For $x\in E$ and $r>0$ let
+\[
+b_\mu(x,r)=\frac1r\,\inf_P\Bigl(\sup_{y\in E\cap B(x,r)}\operatorname{dist}(y,P)+\sup_{p\in P\cap B(x,r)}\operatorname{dist}(p,E)\Bigr),
+\]
+where $P$ runs through the affine $n$-planes. This number measures, from both sides, how close $E$ and an $n$-plane are in $B(x,r)$.
+
+\begin{theoremS}
+Let $1\le n<d$ be integers and $0<c_0\le C_0$. Let $\mathcal R$ be the set of all measures $\mu\ne0$ on $\R^d$ that are reflectionless for the $n$-Riesz transform and satisfy $c_0r^n\le\mu(B(x,r))\le C_0r^n$ for all $x\in\operatorname{supp}\mu$ and \emph{all} $r>0$. \textup{(}The pairing is that of the next subsection. No $L^2(\mu)$ bound is assumed.\textup{)}
+\begin{enumerate}
+\item[\textup{(F1)}] For every $\varepsilon>0$ there is $\lambda\in(0,\frac14)$, depending only on $\varepsilon,n,d,c_0,C_0$, such that for all $\mu\in\mathcal R$, $x\in\operatorname{supp}\mu$ and $r>0$ there are $z\in\operatorname{supp}\mu\cap B(x,\frac r2)$ and $s\in[\lambda r,\frac r4]$ with $b_\mu(z,s)<\varepsilon$.
+\item[\textup{(F2)}] There is $\varepsilon_0>0$, depending only on $n,d,c_0,C_0$, such that a measure $\mu\in\mathcal R$ is flat if $b_\mu(x_0,R)\le2\varepsilon_0$ for one point $x_0\in\operatorname{supp}\mu$ and all $R\ge1$.
+\item[\textup{(DS)}] Let $\mu$ be $n$-AD-regular with the constants $c_0,C_0$, and let its $n$-Riesz transform be bounded with the constant $C_R$. Then $\mu$ is uniformly $n$-rectifiable, and $\theta,M$ can be chosen depending only on $n,d,c_0,C_0,C_R$.
+\end{enumerate}
+\end{theoremS}
+\noindent In words: a reflectionless measure is almost flat somewhere in every ball, at a comparable scale (F1); and if it is almost flat at all large scales around one point, then it is flat (F2). The proof of (DS) is the scheme of \cite{JN14}, with (F1) and (F2) in place of Proposition~8.5.
+
+\smallskip\noindent\emph{What was known.} The statement (DS) is \textbf{not new}. It is due to Mattila, Melnikov and Verdera \cite{MMV96} for $n=1$, $d=2$ and to Nazarov, Tolsa and Volberg \cite{NToV14} for $n=d-1$, and it is proved in the preprint \cite{UR26} for $2\le n\le d-2$ (see problem N046); the argument in \cite{UR26} works for all $1\le n<d$. New is the way to it: the proof of \cite{JN14} has an analogue for all $1\le n<d$, and this analogue does not need the classification of the reflectionless measures. The classification itself is not touched by Theorem~S; it stays open for $2\le n\le d-2$.
+
+\smallskip\noindent\emph{Outline of the proof.} Let $\langle\varphi\rangle_\mu$ be the pairing $\langle R_\mu(\varphi),1\rangle_\mu$ for Lipschitz functions $\varphi$ with bounded support and $\int\varphi\,d\mu=0$; it exists for every $n$-AD-regular $\mu$. For $x\in E$, $r>0$ and $A\ge1$ let $W_A(x,r)$ be the supremum of $r^{-n}|\langle\varphi\rangle_\mu|$ over all such $\varphi$ with Lipschitz constant at most $\frac1r$ and $\varphi=0$ off $B(x,Ar)$. This number measures the oscillation of $R_\mu1$. Dyadic cells on $E$ are used as usual; $\ell(Q)$ is the size of a cell $Q$ and $z_Q$ its centre. A family of cells is \emph{Carleson} if the total measure of its members inside any cell $P$ is at most $C\mu(P)$.
+\begin{enumerate}
+\item \emph{\textup{(F2)}.} The mean square distance of $\mu$ from a plane in $B(x_0,R)$, as in Theorem~\ref{thm:B}, is at most $C_0\,b_\mu(x_0,R)^2$. So (F2) is a special case of Theorem~\ref{thm:B}.
+\item \emph{\textup{(F1)}.} Suppose that it fails for some $\varepsilon$. By compactness there is $\nu\in\mathcal R$ with $0\in\operatorname{supp}\nu$ and $b_\nu(z,s)\ge\varepsilon$ for all $z\in\operatorname{supp}\nu$ and all $s>0$. Among these measures choose one that is carried by a linear space $W$ of the smallest possible dimension $k\ge n$. If $k=n$, then $\nu$ is flat (consequence in step~2 of the outline for Theorem~\ref{thm:B} below), a contradiction. If $k>n$, then $\operatorname{supp}\nu\ne W$. Take a ball centred at a point of $W\setminus\operatorname{supp}\nu$ that touches $\operatorname{supp}\nu$ at a point $a$, with the unit normal $\omega\in W$. By (T) below, $\int_{B(a,\rho)}|\langle\omega,y-a\rangle|\,|y-a|^{-n-1}\,d\nu(y)<\infty$. This integral is invariant under dilations about $a$. Hence it vanishes for the blow-ups of $\nu$ at $a$, and they are carried by $W\cap\omega^\perp$. They have the same property as $\nu$, which contradicts the choice of $W$.
+\item \emph{Large oscillation is rare} \cite[Sections~5 and~7]{JN14}. Let $\mu$ be as in (DS). For all $A\ge1$ and $v>0$ the cells $Q$ with $W_A(z_Q,\ell(Q))>v$ form a Carleson family. This follows from the $L^2$ bound, because Lipschitz functions with mean zero that belong to different cells are almost orthogonal.
+\item \emph{Small oscillation.} Measures with constants $c_0,C_0$, with $W_{A_j}(0,1)\to0$ and $A_j\to\infty$, and with diameters that tend to infinity have limits in $\mathcal R$ (as in \cite[Section~8]{JN14}). So (F1) and (F2) pass to measures with small oscillation. First, for every $\varepsilon>0$ there are $\lambda,A,v$ such that $W_A(x,r)\le v$ and $Ar<\operatorname{diam}E$ imply $b_\mu(z,s)<\varepsilon$ for some $z\in E\cap B(x,\frac r2)$ and $s\in[\lambda r,\frac r4]$. Secondly, \emph{flatness persists}: for every $\varepsilon>0$ there are $A,v$ such that $W_A(x,r)\le v$, $Ar<\operatorname{diam}E$ and $b_\mu(x,2^ir)\le\varepsilon_0$ for $0\le i\le\log_2A$ imply $b_\mu(x,r)<\varepsilon$. Otherwise there would be a limit $\mu\in\mathcal R$ that is not flat, but has $b_\mu(0,R)\le2\varepsilon_0$ for all $R\ge1$; this contradicts (F2).
+\item \emph{Counting.} Outside a Carleson family every cell $Q$ contains a cell $S(Q)$ of comparable size that lies in the middle of a very flat ball. If one goes from $S(Q)$ to smaller cells, the support stays almost flat until one meets a cell with large oscillation. So between $S(Q)$ and a cell inside $S(Q)$ that is not $\varepsilon$-flat there is a cell with large oscillation. With step~3 it follows that for every $\varepsilon>0$ the cells that are not $\varepsilon$-flat form a Carleson family. This is the \emph{bilateral weak geometric lemma}, and by a theorem of David and Semmes \cite[Part~I, Theorem~2.4]{DS93} it implies that $\mu$ is uniformly rectifiable. For sets of finite diameter the criterion is stated in this form in \cite[Definitions~1.0.1--1.0.3 and Theorem~1.0.4]{BHS23}.
+\end{enumerate}
+
+\smallskip\noindent\emph{Comparison with \cite{JN14}, novelty and credit.}
+\begin{itemize}
+\item In \cite{JN14} ($n=1$, $d=2$) the steps are: large oscillation is rare; a geometrically bad square with small oscillation leads, by a blow-up, to a reflectionless measure that is bad at the unit scale; by Proposition~8.5 there is no such measure; a geometric criterion for sets in the plane gives uniform rectifiability. For all $1\le n<d$ the scheme was carried out in \cite[Proposition~3.1 and Section~7]{JN19} under the assumption that all $n$-AD-regular reflectionless measures are flat. Here the first two steps are the same. Proposition~8.5 is replaced by (F1) and (F2). The criterion is the bilateral weak geometric lemma. A counting argument is needed in addition, because (F2) speaks about measures that are almost flat at all large scales.
+\item The plan ``flat balls in every ball, persistence of flatness, counting, bilateral weak geometric lemma'' is that of Tolsa's theorem on uniform measures \cite[Sections~3 and~4]{Tol15}. There a theorem of Preiss, that a uniform measure is flat if it is flat at infinity, has the role of (F2). The preprint \cite{UR26} has the same plan and the same counting (Lemma~7.1 and Proposition~7.2 there) for the Riesz transform.
+\item (F1) is the argument with touching balls of Vihtil\"a \cite{Vih96} and of Nazarov, Tolsa and Volberg \cite[Sections~10 and~15]{NToV14}. It is also a consequence of the known theorem (DS), see Section~\ref{sec:prev}; the proof above does not use (DS).
+\item (F2) is contained in Theorem~\ref{thm:B}. The mechanism behind Theorem~\ref{thm:B}, improvement of flatness by compactness for the heights over a plane, is that of \cite[Proposition~6.3 and Theorem~6.4]{UR26}. There it is a quantitative statement for measures with small oscillation; here it is an exact statement for reflectionless measures, and compactness does the rest.
+\item New as far as we can tell: Theorem~\ref{thm:B} alone is enough to run the scheme of \cite{JN14} for every $1\le n<d$. Neither \cite{UR26} nor \cite{NToV14} is used in the proof.
+\end{itemize}
+
+\subsection*{The classification of the reflectionless measures}
+In this subsection \emph{$n$-AD-regular} means only that $c_0r^n\le\mu(B(x,r))\le C_0r^n$ for all $x\in\operatorname{supp}\mu$ and $r>0$, with constants $0<c_0\le C_0$. No $L^2(\mu)$ bound is assumed. For such a measure $\mu$ and a compactly supported Lipschitz function $\varphi$ with $\int\varphi\,d\mu=0$ we use the pairing of \cite[\S2.3]{JN19},
 \[
 \langle R_\mu(\varphi),1\rangle_\mu=\lim_{N\to\infty}\frac12\iint_{|x|,|y|<N}\frac{x-y}{|x-y|^{n+1}}\,\bigl(\varphi(y)-\varphi(x)\bigr)\,d\mu(x)\,d\mu(y).
 \]
@@ -287,7 +328,7 @@ This integral is invariant under dilations. Hence its part over $|x|\le R$, $R\l
 \item For $n=d-1$, flatness was first proved under the assumption that the support bounds a uniformly rectifiable domain (item~(1) of the progress section of problem N052). For AD-regular measures this is contained in Theorem~\ref{thm:A}.
 \end{itemize}
 
-\medskip\noindent\emph{What remains open.} The case $2\le n\le d-2$ (so $d\ge4$), for measures without a blow-down close to an $n$-plane: for such a measure the lower limit in Theorem~\ref{thm:B} is at least $\varepsilon$ at every point of the support. Missing is an argument that produces one blow-down close to an $n$-plane. In codimension one it comes from the subharmonicity of $|\nabla u|^2$; for $n\le d-2$ the potential $|x|^{1-n}$ of the kernel is not harmonic. By Theorem~\ref{thm:F}(ii) the first variation of the support of such a measure has total variation at least $c\,r^{n-1}$ in every ball $B(x,r)$ with $x\in S$, and its total variation in $B(0,R)$ is not $o(R^{n-1})$ as $R\to\infty$.
+\medskip\noindent\emph{What remains open.} The classification for $2\le n\le d-2$ (so $d\ge4$), for measures without a blow-down close to an $n$-plane. Theorem~S does not help here, because (F1) and (F2) hold for all measures of the class, flat or not. Open is the following: for such a measure the lower limit in Theorem~\ref{thm:B} is at least $\varepsilon$ at every point of the support. Missing is an argument that produces one blow-down close to an $n$-plane. In codimension one it comes from the subharmonicity of $|\nabla u|^2$; for $n\le d-2$ the potential $|x|^{1-n}$ of the kernel is not harmonic. By Theorem~\ref{thm:F}(ii) the first variation of the support of such a measure has total variation at least $c\,r^{n-1}$ in every ball $B(x,r)$ with $x\in S$, and its total variation in $B(0,R)$ is not $o(R^{n-1})$ as $R\to\infty$.
 \begin{itemize}
 \item \emph{Good pairs with $2\le n\le d-2$:} $4\le d\le11$; $\min(n,d-n)\in\{2,3\}$; $\min(n,d-n)=4$ and $d\le15$; $\min(n,d-n)=5$ and $d=12$. Only measures with a very large singular set are left: $S\ne\emptyset$, and for every ball $B$ centred at a point of $S$ the dimension of $S\cap B$ is at least $n-1+\alpha$ (while $\mu(S)=0$), and the first variation of $G$ has infinite total variation in $B$. The question can be reduced further. If the class of measures with constants $c_0,C_0$ contains one that is not flat, then by a compactness argument it contains one with the following property: $S$ contains a line $\{te:t\in\R\}$, $|e|=1$, and there is $\lambda>0$ such that $u(te)=-\lambda t$ for all $t$ and $u(y)\ge-\lambda\langle y,e\rangle$ for all $y\in S$. By Theorem~\ref{thm:C}(iv) this inequality does not hold for all $y\in G$. So one has to exclude pieces of $G\setminus S$ on which $u$ is smaller than this linear function.
 \item \emph{All other pairs:} $\min(n,d-n)=4$ and $d\ge16$; $\min(n,d-n)=5$ and $d\ge13$; $\min(n,d-n)\ge6$. For them only (i)--(iii) of Theorems~\ref{thm:C} and~\ref{thm:D}, (iv) of Theorem~\ref{thm:E}, and Theorems~\ref{thm:F} and~\ref{thm:G} are known. The question is open even if $G$ is a Lipschitz graph or a $C^1$ submanifold (special cases are Theorem~\ref{thm:F}(iv) and \cite[Theorem~1.2]{CLL26}), and also if $\mu$ is conical; for the pairs listed after Theorem~\ref{thm:G} only cones with $S=\{0\}$ are left. The proofs of Theorem~\ref{thm:D}(iv), (v) and Theorem~\ref{thm:E}(i)--(iii) use that $(n,d)$ is good only through the following case of Theorem~\ref{thm:C}(iv): if $u|_G$ attains its minimum, then $\mu$ is flat.
@@ -305,9 +346,11 @@ Measures with $\mu(B(x,r))\le C_0r^n$ but without a lower bound are not covered 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-{\raggedright\noindent Audit records: \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A}--\ref{thm:C}; complete proof of Theorem~\ref{thm:C} there in two versions, \texttt{constructor\_A2.md} and \texttt{blind\_reconstruction\_A2.md}), \texttt{targets/reflectionless-higher-codimension/AUDIT.md} (Theorems~\ref{thm:D} and~\ref{thm:E}), \texttt{targets/reflectionless-positive-pairs/AUDIT.md} (Theorems~\ref{thm:F} and~\ref{thm:G}; two complete proofs there, \texttt{constructor\_A.md} and \texttt{blind\_reconstruction\_A.md}), \texttt{targets/reflectionless-liouville/AUDIT.md} and
+{\raggedright\noindent Audit records: \texttt{targets/\allowbreak reflectionless-scheme-all-dimensions/\allowbreak AUDIT.md} (Theorem~S), \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A}--\ref{thm:C}; complete proof of Theorem~\ref{thm:C} there in two versions, \texttt{constructor\_A2.md} and \texttt{blind\_reconstruction\_A2.md}), \texttt{targets/reflectionless-higher-codimension/AUDIT.md} (Theorems~\ref{thm:D} and~\ref{thm:E}), \texttt{targets/reflectionless-positive-pairs/AUDIT.md} (Theorems~\ref{thm:F} and~\ref{thm:G}; two complete proofs there, \texttt{constructor\_A.md} and \texttt{blind\_reconstruction\_A.md}), \texttt{targets/reflectionless-liouville/AUDIT.md} and
 \texttt{targets/reflectionless-codim-one/AUDIT.md} (earlier results); hostile audits and blind reconstructions, December 2026.\\
-Papers: Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}
+Papers: Curated by Paata Ivanisvili, \emph{Reflectionless measures and the David--Semmes theorem in all dimensions}
+(\texttt{paper/\allowbreak reflectionless-scheme/\allowbreak main.pdf}; draft, paper audit pending). It contains the complete proof of Theorem~S.\\
+Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures of codimension one are flat}
 (\texttt{paper/flat-reflectionless-measures/main.pdf}, 16~pp.; paper final, passed two independent paper audits). It contains complete proofs of Theorems~\ref{thm:A} and~\ref{thm:B} (Theorems~1 and~3 there).\\
 Curated by Paata Ivanisvili, \emph{Ahlfors--David regular reflectionless measures in codimension at least two}
 (\texttt{paper/\allowbreak reflectionless-higher-codimension/\allowbreak main.pdf}, 22~pp.; paper final, passed two independent paper audits). It contains complete proofs of Theorem~\ref{thm:C}(ii)--(iv) for $n\ge2$ and of Theorems~\ref{thm:D} and~\ref{thm:E}, for all good pairs. In addition, if $\mu$ is not flat and $(n,d)$ is good, then from every point of $S$ starts a curve in $S$ along which $u$ decreases at least linearly, and the upper Minkowski dimension of $S\cap B(x,r)$ is less than $n$ (Theorem~4 there).\\
@@ -316,6 +359,7 @@ Curated by Paata Ivanisvili, \emph{The first variation of the support of a refle
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN14} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
+\bibitem{JN13} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (September 2013).
 \bibitem{MP95} P.~Mattila, D.~Preiss, \emph{Rectifiable measures in $\R^n$ and existence of principal values for singular integrals}, J.\ London Math.\ Soc.\ (2) \textbf{52} (1995), no.~3, 482--496.
 \bibitem{DS93} G.~David, S.~Semmes, \emph{Analysis of and on uniformly rectifiable sets}, Math.\ Surveys Monogr.\ \textbf{38}, Amer.\ Math.\ Soc., Providence, RI, 1993.
 \bibitem{NToV14} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math.\ \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
@@ -345,5 +389,7 @@ Curated by Paata Ivanisvili, \emph{The first variation of the support of a refle
 \bibitem{HL14} F.~R. Harvey, H.~B. Lawson, Jr., \emph{Removable singularities for nonlinear subequations}, Indiana Univ.\ Math.\ J.\ \textbf{63} (2014), no.~5, 1525--1552; arXiv:1303.0437.
 \bibitem{NTT10} A.~Nachman, A.~Tamasan, A.~Timonov, \emph{Reconstruction of planar conductivities in subdomains from incomplete data}, SIAM J.\ Appl.\ Math.\ \textbf{70} (2010), no.~8, 3342--3362.
 \bibitem{Rod16} R.~Rodiac, \emph{Regularity properties of stationary harmonic functions whose Laplacian is a Radon measure}, SIAM J.\ Math.\ Anal.\ \textbf{48} (2016), no.~4, 2495--2531; arXiv:1504.07457.
+\bibitem{Tol15} X.~Tolsa, \emph{Uniform measures and uniform rectifiability}, J.\ London Math.\ Soc.\ (2) \textbf{92} (2015), no.~1, 1--18. DOI~10.1112/jlms/jdv013; arXiv:1310.0658.
+\bibitem{BHS23} D.~Bate, M.~Hyde, R.~Schul, \emph{Uniformly rectifiable metric spaces: Lipschitz images, Bi-Lateral Weak Geometric Lemma and Corona Decompositions}, arXiv:2306.12933 (2023), preprint.
 \end{thebibliography}
 \end{document}
