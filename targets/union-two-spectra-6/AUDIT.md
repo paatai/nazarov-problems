@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Subject.** Nazarov (1993, Section 3.4) asks whether the constant C(E,Λ) in Zygmund's inequality can be bounded in terms of μ(E) if Λ is a union of two spectra, each with a bounded number R of representations of every nonzero difference (class 𝒵_R).
 
 ## Verdict (30 December 2026): VERIFIED (hostile audits and blind reconstructions passed)
-**New main result:** yes, for ALL sets E of positive measure, if one spectrum is a B_3-set (sums of three elements are unique up to the order) and the other one is any set from 𝒵_R; more generally for finitely many B_3-sets and one set from 𝒵_R. The question stays **open** for two sets neither of which is a union of a bounded number of B_3-sets (already for two B_2-sets) and μ(E) ≤ 1/2. The status of N132 stays **partial**.
+**New main result:** yes, for ALL sets E of positive measure, if one spectrum is a B_3-set (sums of three elements are unique up to the order) and the other one is any set from 𝒵_R; more generally for finitely many B_3-sets and one set from 𝒵_R. The question stays **open** for two sets neither of which is a union of a bounded number of B_3-sets (already for two B_2-sets) and μ(E) ≤ 1/2. The status of N132 stays **partial**. *(This was the state at 03:46 PT. Later on the same day more cases were settled: `../union-two-spectra-7/AUDIT.md`, and the second part of this file.)*
 
 | Statement of the texts | Hostile audit | Blind reconstruction (level 1) | Paper `zygmund-union-three-sums` | Sheet |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ B = `constructor_B.md`, B2 = `constructor_B2.md`. So Theorem D has been proved i
 | `INTEGRATION.md` | – | texts for `problems.yaml` and the records |
 | `NOTES_older_papers.md` | – | dated notes: a question in Section 1.8 of `paper/zygmund-union-large-sets` is answered; Question 9.1 of `paper/zygmund-union` in part |
 
-Not in this folder: `constructor_B3.md` (unfinished work on two B_2-sets, not audited).
+Not in this folder: `constructor_B3.md` (unfinished work on two B_2-sets, not audited). *(Later: it was completed, audited, and is in `../union-two-spectra-7`. The fourth text of constructor B, `constructor_B4.md`, is described in the second part below.)*
 
 ## Points of the hostile audits and where they were carried out
 | Point | Carried out |
@@ -62,3 +62,48 @@ Not in this folder: `constructor_B3.md` (unfinished work on two B_2-sets, not au
 30 December 2026, 04:24 PT. Published in commit 7c2b267d2 (03:46 PT). Entered: `problems.yaml` (N132; its target is this folder now), `catalog/openness/E1_uncertainty.md` (P005-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N132 stays **partial**, literature status STILL OPEN; no count changed. The notes of `NOTES_older_papers.md`, Sections 1 and 2, are in the `STATUS.md` of the two papers and in `../union-two-spectra-2/AUDIT.md`. Left out: the same sentence in `constructor_A.md` there (its md5 is recorded), and the additions proposed in Section 3, because the sentences in question stay correct.
 
 **Added on 30 December 2026, 06:41 PT.** Theorem 5 is contained in a stronger theorem (one spectrum a Λ(q)-set, q > 6, or a B₂-set with few proper relations), see `targets/union-two-spectra-7/AUDIT.md`. The paper `zygmund-union-three-sums` is final (version 1.1).
+
+---
+
+# Second part: the fourth text of constructor B (`constructor_B4.md`; 30 December 2026, PT)
+
+**Subject.** Which sets can be added to a known uniform family; a form of the first step below the measure 1/2 without a set E; a random dense model.
+
+## Verdict: VERIFIED for Sections 4, 5, 6 (hostile audit VALID, no fatal error; blind reconstruction PROVED, level 1). N132 stays **partial**, no label and no count changes
+**New:** a bounded number of Λ(q)-sets from 𝒵_R (one q > 6, bounded constant) or of B_2-sets with few proper relations can be added to every member of a uniform family of unions of at most J sets from 𝒵_R; the bound holds for ALL sets E of positive measure. Theorem D of the sheet is the case of the family 𝒵_R.
+**Not checked by anybody:** Sections 2 and 3 of `constructor_B4.md` (plan and working log). They are left out in version 2. One idea in 3.3 is wrong as stated, (FS) in 3.4 is a conjecture.
+
+| Statement | Hostile audit (08:17–08:49 PT) | Blind reconstruction (08:17–08:47 PT) | Sheet |
+|---|---|---|---|
+| Theorem 16' (no mass on such subsets in a bad family) | VALID; own proof of the Turán step (T), new derivation of (F) | PROVED, level 1, with another selection (all types of points at once) | Theorem F, second statement |
+| Theorem 16 (adding sets to a uniform family) | VALID | PROVED, level 1 | Theorem F |
+| Corollary 17 (fractional form) | VALID; for Λ(q)-sets not more than Theorem D (own proof) | not in the statements | remark after Theorem F |
+| Corollary 18 (removal from a counterexample) | VALID | not in the statements | (6), (8) in the list on counterexamples |
+| Example (2) after Corollary 18 | false as written, corrected (issue 2, with a counterexample) | not in the statements | after Theorem F, corrected form |
+| Theorem 15 (c(R) > 0 ⟺ κ(R) > 0) | VALID | PROVED, level 1, with Gaussian averages | (xxiv) |
+| Proposition 14 (random dense model, all E at once) | VALID | PROVED, level 1, with other constants | (xxix) |
+| inputs (K1), (F), (T), (C), (D), (L) | (K1) read line by line, (F), (T), (C) derived again | all proved again (Appendices A, B, C), up to Nazarov's form of Turán's lemma | – |
+| threshold with κ(R)⁴, no phases for R = 1, examples with S → 3/4 and S → 31/54 | found and proved by the hostile auditor | – | (xxiv); checked by the integrator only |
+
+## Files of the second part
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B4.md` | 2c1d9b95379d818983a8271d04746dc7 | audited text, unchanged; its Sections 2 and 3 are not checked |
+| `constructor_B4_v2.md` | 15f831632eef09d7e59e20f6122096d7 | version 2 with all corrections, without Sections 2 and 3 |
+| `blind_statements_B4.md` | 37a0a7cfa0671c464167906b6a45582c | statements for the blind reader (without hints) |
+| `audit_hostile_B4.md` | 775702889e48062255c7b9801781041d | hostile audit |
+| `blind_reconstruction_B4.md` | 78f2ed9ce62822fc7dc5ceb20ae01a6c | blind reconstruction, with proofs of the inputs |
+| `log_B4.md` | – | log of the constructor |
+| `code_B/dense_model_multiplicities.py`, `code_B/pairsum_overlap.cpp` | – | programs of the constructor (evidence only) |
+| `code_integrator/check_pair_sums.py` | – | exact check of the auditor's pairs of B_2-sets for p ≤ 101 and of two of his examples (evidence only) |
+
+## Points of the hostile audit and where they were carried out
+| Point | Carried out |
+|---|---|
+| 1 (Corollary 17 advertised too strongly) | version 2, Section 0 and remark after Corollary 17; sheet, after Theorem F |
+| 2 (example (2) false as written) | version 2, example (2); sheet, after Theorem F |
+| 3–7 (quotations, wording, edge condition) | version 2, list in its Section 7 |
+| 8 (table and trend of the search) | version 2, Section 5, Remark (4) and the Fact; sheet (xxiv) |
+| 7(1), 7(2) (meaning, credit) | sheet, Theorem F ("Credit") and "What remains open" |
+
+**Integrator (third reader):** read the text and both reports completely; no error found in Sections 4, 5, 6. The proof of Theorem F on the sheet follows the constructor's proof. It is not contained in a paper.

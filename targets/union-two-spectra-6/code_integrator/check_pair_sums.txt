@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+p= 11 n= 22: B_2, disjoint; S in F_p^3 x Z = 0.7143, S in Z = 0.5671
+p= 23 n= 46: B_2, disjoint; S in F_p^3 x Z = 0.7333, S in Z = 0.5807
+p= 31 n= 62: B_2, disjoint; S in F_p^3 x Z = 0.7377, S in Z = 0.5695
+p= 61 n=122: B_2, disjoint; S in F_p^3 x Z = 0.7355, S in Z = 0.5646
+p=101 n=202: B_2, disjoint; S in F_p^3 x Z = 0.7413, S in Z = 0.5759
+limits 3/4 = 0.75 and 31/54 = 0.5741
+n=8: S=23/28=0.821
+n=10: S=35/45=0.778
