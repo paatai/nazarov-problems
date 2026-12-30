@@ -1,0 +1,34 @@
+Curated by Paata Ivanisvili
+Outputs of the programs of paper audit 1, N017 (30 December 2026)
+
+== prop124.py: n, J, const (1), const (2)/J, (3)/J, norm^2/J, tests of T, tests of T*
+2 1 359.6 359.6 359.6 352.2 352.2 176.1  lower bound claimed: c3/J>=64, norm^2/J>=8
+2 2 1089 595.5 554 664.7 1087 534.6  lower bound claimed: c3/J>=64, norm^2/J>=8
+2 3 1257 683.1 638.1 723.8 1257 796.2  lower bound claimed: c3/J>=64, norm^2/J>=8
+2 4 1271 708.1 681.2 755.8 1271 936.8  lower bound claimed: c3/J>=64, norm^2/J>=8
+2 5 1272 723.9 707.1 774.1 1272 1020  lower bound claimed: c3/J>=64, norm^2/J>=8
+2 6 1272 737.7 724.3 785.4 1272 1072  lower bound claimed: c3/J>=64, norm^2/J>=8
+3 1 2557 2557 2557 2487 2487 1244  lower bound claimed: c3/J>=256, norm^2/J>=16
+3 2 1.306e+04 7025 5353 7324 1.303e+04 6306  lower bound claimed: c3/J>=256, norm^2/J>=16
+3 3 1.652e+04 7687 6655 8076 1.652e+04 8960  lower bound claimed: c3/J>=256, norm^2/J>=16
+3 4 1.681e+04 7937 7327 8510 1.681e+04 1.05e+04  lower bound claimed: c3/J>=256, norm^2/J>=16
+3 5 1.683e+04 8185 7730 8777 1.683e+04 1.153e+04  lower bound claimed: c3/J>=256, norm^2/J>=16
+
+== remark125.py
+n=2 J= 2 tau=0 norm^2=3.731 A_P^2>=0.207 | sup tests: T1=2.399  T*1=1.701  T*(x1 1)=3.729 | T* on all c0+c1x1: 3.729
+n=2 J= 2 tau=1e+06 norm^2=3.731 A_P^2>=0.207 | sup tests: T1=2.399  T*1=1.701  T*(x1 1)=1.701 | T* on all c0+c1x1: 3.729
+n=2 J= 4 tau=0 norm^2=7.845 A_P^2>=1.718 | sup tests: T1=2.566  T*1=2.627  T*(x1 1)=7.844 | T* on all c0+c1x1: 7.844
+n=2 J= 4 tau=1e+06 norm^2=7.845 A_P^2>=1.718 | sup tests: T1=2.566  T*1=2.627  T*(x1 1)=2.627 | T* on all c0+c1x1: 7.844
+n=2 J= 8 tau=0 norm^2=15.921 A_P^2>=8.502 | sup tests: T1=2.571  T*1=2.976  T*(x1 1)=15.921 | T* on all c0+c1x1: 15.921
+n=2 J= 8 tau=1e+06 norm^2=15.921 A_P^2>=8.502 | sup tests: T1=2.571  T*1=2.976  T*(x1 1)=2.976 | T* on all c0+c1x1: 15.921
+n=2 J=12 tau=0 norm^2=23.947 A_P^2>=16.415 | sup tests: T1=2.571  T*1=2.999  T*(x1 1)=23.947 | T* on all c0+c1x1: 23.947
+n=2 J=12 tau=1e+06 norm^2=23.947 A_P^2>=16.415 | sup tests: T1=2.571  T*1=2.999  T*(x1 1)=2.999 | T* on all c0+c1x1: 23.947
+
+== model61.py 12000 (hill climbing, 8 processes, 90 s)
+Remark 6.2, depth 2..8, ||V||^2/max(K1,K2) without the factor: 1.206 1.505 1.772 2.021 2.258 2.485 2.707 (>= m/6); with the factor: 0.603 0.376 0.222 0.126 0.071 0.039 0.021
+Proposition 6.1, best quotient found, with the factor: D=1, depth 2..5: 2.218 2.784 2.494 3.054;  D=2: 2.430 2.975 3.269 3.281
+the same without the factor: D=1: 2.370 3.038 3.228 3.285;  D=2: 2.780 3.214 3.559 3.467
+== lemma31.py (random trees), largest constant in (b), depth 2,4,6,8
+A0<=2: 3.409 4.102 5.018 4.488;  A0<=5: 10.913 10.748 13.674 13.081;  A0<=20: 37.778 45.514 53.433 56.546
+== theorem12.py 5000 (p=2, hill climbing, grids), max norm/(A2+tests)
+Hilbert n=1, 8/16/32 points: 0.426 0.430 0.433;  one Riesz transform n=2, 3x3/5x5/7x7: 0.551 0.528 0.527;  Beurling-Ahlfors: 0.624 0.593 0.605

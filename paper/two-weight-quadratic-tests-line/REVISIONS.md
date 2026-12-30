@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/two-weight-quadratic-tests-line
 
+**Version 1.01, 30 December 2026, 09:40 PT.** One dated note before the Acknowledgments and three bibliography items, [IT], [V16], [V17] (the note also names Vuorinen as the origin of the quadratic tests); nothing else has changed. `main.tex` md5 ac577f884d5e3e1849ef4286d902b85a.
+
 **Version 1.0 (final), 30 December 2026.** Merge of two independent paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`; both ACCEPT WITH FIXES, no fatal and no major issue). Theorems 1.1 and 1.2 are unchanged, and so are all numbers of statements and equations; in the proofs there are only short additions (changes 6 to 10). One statement is stronger: Proposition 8.1, a model example that the theorems do not use, now covers all p ≠ 2; version 0.9 excluded p′−1 ∈ {2,…,N}, although the sentence before it spoke of all p ≠ 2. Lemma 5.1 (values of b) and Lemma 7.1 (p = 2 is included) are stated more exactly. In the proof of Proposition 4.2 one hypothesis of Lemma 4.1 is now checked. The credits are more exact: the Hilbert transform for p = 2, [AST26], real-valued kernels in the new step, the local Tb theorem of Sawyer, Shen and Uriarte-Tuero (new reference [SSU]).
 
 **Version 0.9 (draft), 30 December 2026, 00:12 PT.** First version, 14 pages, `main.tex` md5 7ee221316a5f23594905f14702ad395b.

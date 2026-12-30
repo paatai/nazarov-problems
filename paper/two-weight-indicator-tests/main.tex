@@ -1,0 +1,1826 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-weight inequalities for Calderon-Zygmund operators: quadratic tests on indicators in all dimensions},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\fN}{\mathfrak{N}}
+\newcommand{\fT}{\mathfrak{T}}
+\newcommand{\fX}{\mathfrak{X}}
+\newcommand{\sD}{\mathsf{D}}
+\newcommand{\wT}{\widetilde T}
+\newcommand{\wk}{\widetilde k}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bignorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\Reg}{Reg}
+
+\begin{document}
+
+\title[Quadratic tests on indicators in all dimensions]{Two-weight inequalities for Calder\'on--Zygmund operators:\\ quadratic tests on indicators in all dimensions}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 47G10}
+\keywords{Two-weight inequality, Calder\'on--Zygmund operator, T1 theorem, testing conditions, quadratic testing, Muckenhoupt condition, Riesz transform, common point masses}
+
+\begin{abstract}
+Let $\sigma$ and $w$ be locally finite positive measures on $\R^n$, let $1<p<\infty$, and let $k$ be a smooth Calder\'on--Zygmund kernel. No cancellation is assumed, and the measures may have common point masses. We prove that the smoothly truncated operators $f\mapsto\int k(\cdot,y)f(y)\,d\sigma(y)$ are bounded from $L^p(\sigma)$ to $L^p(w)$, uniformly in the truncation, if $\sigma,w$ satisfy a quadratic $A_p$ condition and if the operators and their adjoints satisfy the quadratic tests on indicators of cubes. If $|k(x,y)|\ge c|x-y|^{-n}$, then the tests alone are necessary and sufficient. For $p=2$ the tests are the two usual ones, one cube at a time; so the $A_2$ conditions and the tests on indicators of cubes imply the boundedness for all kernels with bounds for $n+1$ derivatives, in every dimension. This was known on the line and for the vector of the Riesz transforms; for general kernels in $\R^n$, $n\ge2$, tests on polynomials times indicators were needed. The new tool is an induction over the degree of the monomials in the Taylor polynomials of the outer parts of the operator. For $p=2$ we also characterize the boundedness of a single Riesz transform, and of all operators whose kernel is the product of a polynomial $P(x,y)$ and a non-degenerate kernel, by tests on polynomials times indicators of cubes, if $P(t,t)=0$ at every common point mass $t$. Here the $A_2$ condition is in general not necessary, and we determine its substitute. For one Riesz transform in $\R^n$, $n\ge2$, tests on indicators are not sufficient.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}\label{ss:question}
+Let $T$ be a singular integral operator on $\R^n$, and let $\sigma,w$ be two positive measures. When is the operator $f\mapsto T(f\sigma)$ bounded from $L^p(\sigma)$ to $L^p(w)$? For the Hilbert transform and $p=2$ this question is solved, by a condition of Muckenhoupt type and tests on indicators of intervals \cite{LSSUT,L,Hy}. Nazarov, Treil and Volberg write in \cite{NTV08} that
+\begin{quote}
+the case of more general Calder\'on--Zygmund operators seems to be of great interest as well. For such operators no ``real variable'' necessary and sufficient condition is known.
+\end{quote}
+Nazarov, Reznikov, Treil and Volberg \cite{NRTV13} call the problem for $1<p<\infty$ the ``original (still open) question about two weight estimates for the singular integral operators''. In this paper we give such a condition for all smooth kernels that do not degenerate, in every dimension and for all $1<p<\infty$: quadratic tests on indicators of cubes. We also treat one Riesz transform and similar degenerate kernels for $p=2$, and we say in Section~\ref{ss:open} what is not covered.
+
+\subsection{Setting}\label{ss:setting}
+Let $\sigma,w$ be positive locally finite Borel measures on $\R^n$, $n\ge1$. They are arbitrary; common point masses are allowed. We write $\sigma_t=\sigma(\{t\})$, $w_t=w(\{t\})$. Let $1<p<\infty$ and $\frac1p+\frac1{p'}=1$. A \emph{cube} $R$ is a product of $n$ bounded intervals of the same length $\ell(R)>0$; each interval may be open, closed or half-open. The centre of $R$ is $c_R$.
+
+\emph{Kernels.} We put
+\begin{equation}\label{eq:Mnp}
+M(n,2)=n+1,\qquad M(n,p)=1+\bigl\lceil(2n+1)(\max(p,p')-1)\bigr\rceil\quad(p\ne2).
+\end{equation}
+Let $\cK_p(C_0)$ be the set of all kernels $k\colon\{(x,y)\in\R^n\times\R^n:x\ne y\}\to\C^q$ whose derivatives in $x$ and in $y$ up to order $M(n,p)$ are continuous and satisfy
+\begin{equation}\label{eq:kernel}
+|D_x^jk(x,y)|+|D_y^jk(x,y)|\le C_0|x-y|^{-n-j},\qquad0\le j\le M(n,p).
+\end{equation}
+Here $|D_x^jk(x,y)|$ is the norm of the $j$-linear form of the derivatives of order $j$. Nothing is assumed about mixed derivatives, and no cancellation is assumed. We call $k$ \emph{non-degenerate} (with constant $c_0>0$) if
+\begin{equation}\label{eq:nondeg}
+|k(x,y)|\ge c_0|x-y|^{-n}\qquad\text{for all }x\ne y.
+\end{equation}
+We always put $k(x,x)=0$. If $k$ is bounded and $k(x,y)=0$ for $|x-y|\ge b$ with some $b<\infty$, then we say that $k$ is a \emph{truncated} kernel, and we define
+\begin{equation}\label{eq:T}
+Tf(x)=\int k(x,y)f(y)\,d\sigma(y),\qquad T^*g(y)=\int\overline{k(x,y)}\,g(x)\,dw(x).
+\end{equation}
+Fix a nondecreasing $\chi\in C^\infty(\R)$ with $\chi=0$ on $(-\infty,1]$ and $\chi=1$ on $[2,\infty)$. For a general kernel $k$ and $0<a<b<\infty$ let $T_{a,b}$, $T_{a,b}^*$ be the operators with the truncated kernel
+\begin{equation}\label{eq:kab}
+k_{a,b}(x,y)=\chi\Bigl(\frac{|x-y|}a\Bigr)\chi\Bigl(\frac b{|x-y|}\Bigr)k(x,y).
+\end{equation}
+If $k\in\cK_p(C_0)$, then $k_{a,b}\in\cK_p(C)$, where $C$ depends on $n,p,C_0$ and $\chi$, but not on $a,b$. We ask for bounds for $T_{a,b}$ that are uniform in $a,b$. This is the usual meaning of the boundedness of the operator with the kernel $k$; for measures without common point masses it is equivalent to the existence of a bounded operator with this kernel \cite{LT}.
+
+\emph{Quadratic tests.} For a truncated kernel $k$ let $\cT(T)$ be the least constant such that for all finite families of cubes $R_i$ and complex numbers $a_i$
+\begin{align}
+\bignorm{\Bigl(\sum_i|a_i|^2|T\one_{R_i}|^2\Bigr)^{1/2}}_{L^p(w)}&\le\cT(T)\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^p(\sigma)},\label{eq:test}\\
+\bignorm{\Bigl(\sum_i|a_i|^2|T^*\one_{R_i}|^2\Bigr)^{1/2}}_{L^{p'}(\sigma)}&\le\cT(T)\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^{p'}(w)}.\label{eq:testdual}
+\end{align}
+For $p=2$ it is enough to have these inequalities for one cube at a time; so $\cT(T)<\infty$ means $\int|T\one_R|^2dw\le C\sigma(R)$ and $\int|T^*\one_R|^2d\sigma\le Cw(R)$ for all cubes $R$. These tests are \emph{global}: $T\one_R$ is integrated over all of $\R^n$, not only over $R$.
+
+\emph{The quadratic $A_p$ condition.} Let $\cA$ be the least constant such that for all finite families of cubes $R_i$ and complex numbers $a_i$
+\begin{align}
+\bignorm{\Bigl(\sum_i|a_i|^2\Bigl(\frac{\sigma(R_i\setminus\{x\})}{(\ell(R_i)+|x-c_{R_i}|)^n}\Bigr)^2\Bigr)^{1/2}}_{L^p(w)}&\le\cA\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^p(\sigma)},\label{eq:Ap}\\
+\bignorm{\Bigl(\sum_i|a_i|^2\Bigl(\frac{w(R_i\setminus\{y\})}{(\ell(R_i)+|y-c_{R_i}|)^n}\Bigr)^2\Bigr)^{1/2}}_{L^{p'}(\sigma)}&\le\cA\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^{p'}(w)};\label{eq:Apdual}
+\end{align}
+here $x$ is the variable of $L^p(w)$ and $y$ the variable of $L^{p'}(\sigma)$.
+
+\subsection{Results}\label{ss:results}
+\begin{theorem}\label{thm:nondeg}
+Let $1<p<\infty$, and let $k\in\cK_p(C_0)$ be non-degenerate. Then for all $\sigma,w$
+\[
+C^{-1}\sup_{0<a<b<\infty}\cT(T_{a,b})\le\sup_{0<a<b<\infty}\norm{T_{a,b}}_{L^p(\sigma)\to L^p(w)}\le C\sup_{0<a<b<\infty}\cT(T_{a,b}),
+\]
+where $C$ depends only on $n,p,q,C_0,c_0$ and $\chi$.
+\end{theorem}
+So the quadratic tests on indicators of cubes, for $T$ and for $T^*$, characterize the boundedness, and for $p=2$ the two usual tests, one cube at a time. No $A_p$ condition is assumed, because it follows from the tests. Examples are the vector of the Riesz transforms, for which the theorem is known \cite{LSVW,LSSW2}, the Beurling--Ahlfors transform, and all kernels $\Omega(\frac{x-y}{|x-y|})|x-y|^{-n}$ with a smooth function $\Omega$ without zeros.
+
+\begin{theorem}\label{thm:all}
+Let $1<p<\infty$, and let $k\in\cK_p(C_0)$ be a truncated kernel. Then for all $\sigma,w$
+\[
+\norm T_{L^p(\sigma)\to L^p(w)}\le C\bigl(\cA+\cT(T)\bigr),
+\]
+where $C$ depends only on $n,p,q$ and $C_0$. In particular it does not depend on $\sup|k|$ and $b$.
+\end{theorem}
+
+For $p=2$ the condition $\cA<\infty$ follows from the one-tailed $A_2$ conditions with holes. Let
+\begin{equation}\label{eq:A2}
+\cA_2^2=\sup_R\sigma(R)\int_{\R^n\setminus R}\frac{dw(x)}{(\ell(R)+|x-c_R|)^{2n}}+\sup_Rw(R)\int_{\R^n\setminus R}\frac{d\sigma(y)}{(\ell(R)+|y-c_R|)^{2n}} .
+\end{equation}
+\begin{corollary}\label{cor:two}
+Let $p=2$, and let $k\in\cK_2(C_0)$ be a truncated kernel; so bounds for $n+1$ derivatives are assumed. Then for all $\sigma,w$
+\[
+\norm T_{L^2(\sigma)\to L^2(w)}\le C\Bigl(\cA_2+\sup_R\frac{\norm{T\one_R}_{L^2(w)}}{\sigma(R)^{1/2}}+\sup_R\frac{\norm{T^*\one_R}_{L^2(\sigma)}}{w(R)^{1/2}}\Bigr),\qquad C=C(n,q,C_0).
+\]
+Here $0/0=0$.
+\end{corollary}
+\begin{proof}
+We show $\cA\le C\cA_2$ and use Theorem~\ref{thm:all}. For $p=2$ it is enough to consider one cube $R$ in \eqref{eq:Ap}. By \eqref{eq:A2} the integral over $x\in\R^n\setminus R$ is at most $\cA_2^2\sigma(R)$. The integral over $x\in R$ is at most $\sigma(R)\,\ell(R)^{-2n}(w\times\sigma)\{(x,y)\in R\times R:x\ne y\}$. For $x\ne y$ let $S$ be the smallest dyadic subcube of $R$ that contains $x$ and $y$. Then $x\in S'$ and $y\in S''$ for two different children $S',S''$ of $S$, and $w(S')\sigma(S'')\le C\cA_2^2\ell(S)^{2n}$ by \eqref{eq:A2} for the cube $S'$. There are $2^{jn}$ cubes $S$ of side $2^{-j}\ell(R)$, and $\sum_j2^{jn}(2^{-j}\ell(R))^{2n}\le2\ell(R)^{2n}$. This proves \eqref{eq:Ap}, and \eqref{eq:Apdual} follows in the same way.
+\end{proof}
+Corollary~\ref{cor:two} is a form of the general $T1$ conjecture; see Section~\ref{ss:known}.
+
+\subsection{One Riesz transform and other degenerate kernels, \texorpdfstring{$p=2$}{p=2}}\label{ss:deg}
+If the kernel has zeros, then an $A_p$ condition is in general not necessary for the boundedness, and Theorem~\ref{thm:all} is only a sufficient condition. We can characterize the boundedness for $p=2$ if the zeros come from a polynomial factor. Let $m\ge0$ and $r\ge1$ be integers, and
+\begin{equation}\label{eq:PK}
+k(x,y)=P(x,y)\,k_0(x,y),\qquad P(x,y)=\sum_{j=1}^r\alpha_j(x)\,\overline{\beta_j(y)},
+\end{equation}
+where $\alpha_j,\beta_j$ are polynomials with complex coefficients and $k_0$ is a kernel of order $n+m$ with values in $\C^q$: its derivatives in $x$ and in $y$ up to order $n+m+1$ are continuous for $x\ne y$, and
+\begin{equation}\label{eq:k0}
+|D_x^ik_0(x,y)|+|D_y^ik_0(x,y)|\le C_0|x-y|^{-n-m-i},\qquad0\le i\le n+m+1 .
+\end{equation}
+We call $k_0$ non-degenerate if $|k_0(x,y)|\ge c_0|x-y|^{-n-m}$ for all $x\ne y$. The polynomial $P$ may vanish anywhere. Let $\cP_\beta$ be the set of all sums $\sum_j\beta_jp_j$, where the $p_j$ are polynomials of degree at most $n+m$, and define $\cP_\alpha$ in the same way.
+The kernels $k_{a,b}$ need not be bounded, but they are bounded on bounded sets and vanish for $|x-y|\ge b$; so $T_{a,b}f$ and $T_{a,b}^*g$ are defined by \eqref{eq:T} for all $f\in L^2(\sigma)$, $g\in L^2(w)$. For such an operator $T$ let $\cB_P(T)$ be the least constant such that for all cubes $R$
+\begin{equation}\label{eq:testP}
+\begin{aligned}
+\norm{T(\one_Rh)}_{L^2(w)}&\le\cB_P(T)\norm{\one_Rh}_{L^2(\sigma)}\quad(h\in\cP_\beta),\\
+\norm{T^*(\one_Rh)}_{L^2(\sigma)}&\le\cB_P(T)\norm{\one_Rh}_{L^2(w)}\quad(h\in\cP_\alpha).
+\end{aligned}
+\end{equation}
+The place of the $A_2$ condition is taken by the constant
+\begin{equation}\label{eq:AP}
+\cA_P^2=\sup_R\int_R\int_{\R^n}\frac{|P(x,y)|^2\,d\sigma(y)\,dw(x)}{(\ell(R)+|y-c_R|)^{2n+2m}}+\sup_R\int_R\int_{\R^n}\frac{|P(x,y)|^2\,dw(x)\,d\sigma(y)}{(\ell(R)+|x-c_R|)^{2n+2m}} .
+\end{equation}
+\begin{theorem}\label{thm:PK}
+Let $p=2$, let $\sigma,w$ be arbitrary, and let $k=Pk_0$ be as in \eqref{eq:PK}, \eqref{eq:k0}.
+\begin{enumerate}
+\item[(i)] For all $0<a<b<\infty$ we have $\norm{T_{a,b}}_{L^2(\sigma)\to L^2(w)}\le C\bigl(\cA_P+\cB_P(T_{a,b})\bigr)$.
+\item[(ii)] Let $k_0$ be non-degenerate, and let $P(t,t)=0$ for every common point mass $t$ of $\sigma$ and $w$. Then $\cA_P\le C\sup_{a,b}\cB_P(T_{a,b})$. Consequently
+\[
+C^{-1}\sup_{0<a<b<\infty}\cB_P(T_{a,b})\le\sup_{0<a<b<\infty}\norm{T_{a,b}}_{L^2(\sigma)\to L^2(w)}\le C\sup_{0<a<b<\infty}\cB_P(T_{a,b}),
+\]
+and $\cA_P<\infty$ is necessary for the boundedness.
+\end{enumerate}
+The constants depend only on $n,m,r,q,C_0,\chi$ and in \textup{(ii)} on $c_0$. They do not depend on the coefficients of $P$.
+\end{theorem}
+\begin{corollary}[one Riesz transform]\label{cor:riesz}
+Let $k(x,y)=(x_i-y_i)/|x-y|^{n+1}$ for one $i\in\{1,\dots,n\}$. For all pairs $\sigma,w$, common point masses allowed, the operators $T_{a,b}$ are uniformly bounded from $L^2(\sigma)$ to $L^2(w)$ if and only if, uniformly in $a,b$, for all cubes $R$ and all polynomials $h$ of degree at most $n+2$
+\[
+\norm{T_{a,b}(\one_Rh)}_{L^2(w)}\le C\norm{\one_Rh}_{L^2(\sigma)}\quad\text{and}\quad\norm{T_{a,b}^*(\one_Rh)}_{L^2(\sigma)}\le C\norm{\one_Rh}_{L^2(w)} .
+\]
+The following condition and its dual are necessary:
+\[
+\sup_R\int_R\int_{\R^n}\frac{(x_i-y_i)^2}{(\ell(R)+|y-c_R|)^{2n+2}}\,d\sigma(y)\,dw(x)<\infty .
+\]
+\end{corollary}
+\begin{corollary}\label{cor:symbols}
+Let $k(x,y)=\Omega_m(x-y)\,\Omega'\bigl(\tfrac{x-y}{|x-y|}\bigr)\,|x-y|^{-n-m}$, where $\Omega_m\not\equiv0$ is a homogeneous polynomial of degree $m\ge1$ with complex coefficients and $\Omega'\in C^{n+m+1}(S^{n-1})$ has no zeros. Then the same characterization holds with polynomials $h$ of degree at most $n+2m$.
+\end{corollary}
+Corollary~\ref{cor:symbols} covers the Riesz transforms of every order. For $n=2$ it covers every even or odd function $\Omega\in C^\infty(S^1)$ that has at least one zero and all of whose zeros have finite order. (If $\Omega$ has no zeros, then Theorem~\ref{thm:nondeg} applies.) For $n\ge2$ the usual $A_2$ condition is in general not necessary here. For example, let $\sigma=w$ be the surface measure on the hyperplane $\{x_i=0\}$; then $T_{a,b}=0$ for the Riesz transform in Corollary~\ref{cor:riesz}, but $\sigma(R)w(R)\ell(R)^{-2n}=\ell(R)^{-2}$ is not bounded.
+
+In contrast to Theorem~\ref{thm:nondeg}, polynomials cannot be avoided here: for one Riesz transform in $\R^n$, $n\ge2$, the tests on indicators of cubes are not sufficient, not even together with the necessary condition $\cA_P<\infty$. This is Proposition~\ref{prop:noind}. By Corollary~\ref{cor:two} they are sufficient if in addition the $A_2$ conditions hold.
+
+\subsection{What was known}\label{ss:known}
+\emph{The $T1$ conjecture.} Lacey, Sawyer and Uriarte-Tuero conjectured in \cite[Conjecture~1.17]{LSU} that for every standard singular integral operator on $\R^n$ and all $1<p<\infty$ the boundedness from $L^p(\sigma)$ to $L^p(w)$ is equivalent to the $A_p$ condition together with the two tests on indicators of cubes, where the output is restricted to the cube. They add that the $A_p$ condition can probably be strengthened to a condition of Poisson type \cite[Remark~1.18]{LSU}. For $p=2$ Alexis, Sawyer and Uriarte-Tuero call this ``the general $T1$ conjecture'' and write that no counterexample is known \cite{AST24}. Corollary~\ref{cor:two} proves the sufficiency for $p=2$ and all kernels with $n+1$ derivatives, with the one-tailed $A_2$ conditions with holes and with tests in the whole space. The converse is false for degenerate kernels, because $A_2$ is not necessary for one Riesz transform \cite[Remark~1]{SSU14}. For $p\ne2$ tests on one cube at a time are not sufficient \cite{AST25,AST26}; for operators related to Haar multipliers this was observed by Nazarov (unpublished, see \cite[Section~1]{V16}). The quadratic tests and the quadratic $A_p$ condition were introduced by Vuorinen \cite{V16,V17} for dyadic operators; a quadratic condition of Poisson type is \cite[(4.8)]{HV}. Hyt\"onen and Vuorinen \cite[Conjecture~4.2]{HV} conjectured that the quadratic tests \eqref{eq:test}, \eqref{eq:testdual} characterize the boundedness of the Hilbert transform for all $1<p<\infty$; this is the case $n=1$, $k(x,y)=1/(x-y)$ of Theorem~\ref{thm:nondeg}, and it was proved in \cite{LSSW2}.
+
+\emph{Special kernels.} For the Hilbert transform and $p=2$ the problem was solved by Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}, Lacey \cite{L} and Hyt\"onen \cite{Hy}, who treats all measures; see also \cite{S26}. For the vector of the Riesz transforms and arbitrary measures Theorem~\ref{thm:nondeg} is due to Li, Shen, Volberg and Wick \cite{LSVW} for $p=2$ and to Li, Sawyer, Shen and Wick \cite{LSSW2} for all $p$ (preprints of December 2026); they need the tests only on the cube itself. Measures of uniformly full dimension were treated before by Lacey and Wick \cite{LW}.
+
+\emph{General kernels.} For $p=2$ and arbitrary measures the $A_2$ conditions and the tests on polynomials of degree at most $n$ times indicators imply the boundedness \cite[Theorem~3.1]{LSVW}; another proof is in \cite{GK}, where also matrix measures are treated. So for $p=2$ and non-degenerate kernels the tests on polynomials alone characterize the boundedness \cite[Theorem~1.2(a)]{GK}. The passage from polynomials to indicators in \cite{LSVW,LSSW2} uses the normal component of the Riesz kernel. For arbitrary measures Sawyer \cite[Theorem~3]{S19} deduced from the tests on indicators, up to a small multiple of the norm of $T$, the estimates $\norm{T(\one_Rh)}_{L^2(w)}\le C\,\sigma(R)^{1/2}\sup_R|h|$ for polynomials $h$. For doubling measures these are the tests on polynomials. In general $\norm{\one_Rh}_{L^2(\sigma)}$ can be much smaller than $\sigma(R)^{1/2}\sup_R|h|$, and \cite[Theorem~3.1]{LSVW} needs the tests with $\norm{\one_Rh}_{L^2(\sigma)}$ on the right-hand side; so Corollary~\ref{cor:two} does not follow from these two results. For $n=1$ and real kernels indicators suffice \cite[Corollary~5.5]{LSSW2}; for $n=1$ and all $p$ see \cite{QL}. For doubling measures the $T1$ theorem for smooth kernels was announced in \cite{AST23}; a corrigendum \cite{AST24} replaces one of the two tests on cubes by the weak type inequality or by tests on all measurable subsets. For doubling measures see also \cite{S19,S22,SW2,SW,GK}. For a single Riesz transform in $\R^n$, $n\ge2$, and arbitrary measures we know of no earlier characterization.
+
+\emph{What is new,} as far as we know: Theorem~\ref{thm:all} and Corollary~\ref{cor:two} for $n\ge2$; Theorem~\ref{thm:nondeg} for $n\ge2$ and all kernels other than the vector of the Riesz transforms; Theorem~\ref{thm:PK} and its corollaries; Proposition~\ref{prop:noind}; and the main tool, Theorem~\ref{thm:core}.
+
+\subsection{About the proofs}\label{ss:ideas}
+\emph{The main term.} We expand $f$ and $g$ with respect to two random dyadic grids and discard the bad cubes \cite{NTV03}. Let $p=2$, and suppose for simplicity that there are no common point masses. Let $J$ be a good cube of the grid for $w$, and let $h_J$ be a function on $J$ that is constant on the children of $J$ and has integral $0$ with respect to $w$. The main term is
+\[
+\sum_{P\supset P'\supset J}f_P\int T\one_{P\setminus P'}\,\overline{h_J}\,dw,
+\]
+where $P$ runs through the cubes of the grid for $\sigma$ that are much larger than $J$, $P'$ is the child of $P$ that contains $J$, and $f_P$ is the average of $f$ over $P$. The function $T\one_{P\setminus P'}$ is smooth on $J$, and $\int h_J\,dw=0$; but the $A_2$ conditions are not strong enough to sum the linear part of its Taylor polynomial. In \cite{LSVW,GK} the functions $h_J$ are orthogonal to all polynomials of degree at most $n$. Then only the remainder of Taylor's formula is left, but one has to test on polynomials.
+
+\emph{The induction over the degree.} We keep averages, and functions $h_J$ with mean zero only, and we remove the monomials one after the other, in the order of their degree. Let $x^e$ be the first monomial that has not been removed, let $g_J=\int x^e\overline{h_J}\,dw$, and let $a$ be the measure on the set of the cubes $J$ with the masses $|g_J|^2$. The $A_2$ condition and the smoothness of the kernel imply that a typical cube $J$, with respect to $a$, lies in only few cubes $P$ for which the coefficient of $x^e$ is not small. So one can stop at a sparse family of cubes. Between the stops the part with $x^e$ is bounded by itself; it can be subtracted from the tests on indicators, and what remains has one monomial less. By induction this gives the estimate that a test on $x^e$ would give. Then we subtract a multiple of the vector $(g_J)$, which is a perfect dyadic $T1$ argument, and expand the rest in martingale differences with respect to $a$. In the new basis the coefficient of $x^e$ is a difference of two averages of the constant function $1$, that is, $0$. After finitely many steps only remainders of Taylor's formula are left. This is Theorem~\ref{thm:core}; Section~\ref{ss:model} contains the argument in a dyadic model without technicalities.
+
+\emph{What we take from the literature.} The summation by parts that leads to $\sum_Pf_PX_\eta(P)$, and the treatment of the terms with a large gain by a splitting at cubes that are not much lighter than their ancestors (Section~\ref{sec:base}), follow \cite[Section~3]{LSVW}, where these cubes are called regular; there they are used for functions that are orthogonal to all polynomials of degree at most $n$. The perfect dyadic $T1$ argument is well known \cite{NTV03,AHMTT}. For $p\ne2$ we choose one weight on each side, by the method of Maurey and Rubio de Francia; for the present problem this was done in \cite{LSSW2}, together with a change of the measures. We do not change the measures, because we use averages with respect to $\sigma$ and $w$ and weights with an $A_1$ property. Weighted martingale differences without doubling were studied by Thiele, Treil and Volberg \cite{TTV}, who prove more than our Lemma~\ref{lem:tree}. Common point masses are treated as in \cite{GK}.
+
+\emph{One Riesz transform.} A kernel $P(x,y)k_0(x,y)$ with $P=\alpha^{\mathsf T}\overline\beta$ is the scalar kernel $k_0$ between two matrix measures of rank one. In this way the zeros of $P$ disappear from the kernel, and $k_0$ has none. The kernel $k_0$ has the order $n+m$; therefore we regard $\R^n$ as a subspace of $\R^{n+m}$. Then the theorem for matrix measures of \cite{GK} applies. We repeat its proof in the appendix, so that this paper is self-contained.
+
+\subsection{What is not covered}\label{ss:open}
+(1) \emph{Other degenerate kernels.} For kernels with zeros that do not come from a polynomial factor, Theorem~\ref{thm:all} gives a sufficient condition, but the condition $\cA<\infty$ is in general not necessary. Examples are symbols $\Omega$ with a one-sided zero, $\Omega(\theta)=0\ne\Omega(-\theta)$, or with a zero of infinite order, and for $n\ge3$ symbols whose zero set is not the zero set of a polynomial factor. For $p=2$ there is a smooth degenerate kernel for which all tests on polynomials times indicators hold, but the operators are not uniformly bounded \cite[Theorem~1.4]{GK}. So no theorem of the kind of Theorem~\ref{thm:PK} can hold for all degenerate kernels. For $p\ne2$ we have no characterization for any degenerate kernel except trivial ones. For $p=2$ and one Riesz transform in $\R^n$, $n\ge2$, tests on indicators are not enough; we do not know whether tests on indicators times the affine functions of the one variable $x_i$ are enough (Remark~\ref{rem:simple}(c)).
+
+(2) \emph{Local tests.} Our tests are global. One can ask whether it is enough to integrate $|T\one_R|$ over $R$ only. This is true for the vector of the Riesz transforms \cite{LSVW,LSSW2} and for $n=1$ \cite{GK,QL}. For $n\ge2$ and other kernels we do not prove it. We use the global tests for pairs of cubes of comparable size, for the top cubes, in Lemma~\ref{lem:nodes} (common point masses), and in Section~\ref{sec:nondeg}.
+
+(3) \emph{Kernels with few derivatives.} We use bounds for $M(n,p)$ derivatives; no attempt was made to make this number small. Standard kernels that satisfy only a H\"older condition are not covered.
+
+(4) \emph{Criteria of another type.} For the Hilbert transform and $p=2$ there is the criterion of Cotlar and Sadosky \cite{CS1}, which does not use tests. We know of no analogue for the other kernels in this paper.
+
+\subsection{Conventions}\label{ss:conv}
+Components of $k$ with values in $\C$ satisfy the same hypotheses, except \eqref{eq:nondeg}. Since $\norm T\le\sum_j\norm{T_j}$ and $\cT(T_j)\le\cT(T)$ for the operators $T_j$ of the components, it is enough to prove Theorem~\ref{thm:all} for $q=1$. The letter $C$ denotes constants, not always the same, that depend only on $n,p,C_0$; other dependences are indicated. If a set $E$ has measure zero for the measure in question, then averages over $E$ are defined by the average over the parent of $E$; see Section~\ref{sec:trees}. The following facts are used without proof: Doob's maximal inequality, Burkholder's theorem on martingale transforms, the Riesz--Thorin theorem, and the separation of convex sets.
+
+\begin{remark}\label{rem:closed}
+The proofs use the tests and \eqref{eq:Ap}, \eqref{eq:Apdual} only for cubes in general position, that is, for cubes such that the boundaries of all their dyadic subcubes are null sets for $\sigma$ and $w$. For them it does not matter whether they are open, closed or half-open. So in all theorems it is enough to test on closed cubes.
+\end{remark}
+
+\section{Common point masses. Finiteness}\label{sec:atoms}
+In Sections~\ref{sec:atoms}--\ref{sec:end} we prove Theorem~\ref{thm:all}. Let $k\in\cK_p(C_0)$ be a truncated kernel with values in $\C$, let $T$ be its operator, and suppose that $\cA<\infty$, $\cT(T)<\infty$. We may replace $\cA$ by a larger number; so let $\cA>0$. If $\sigma$ and $w$ have no common point masses, then $h=0$ and $\wT=T$ in what follows, and only Lemma~\ref{lem:finite} of this section is needed.
+
+\subsection{Two simple facts}
+(a) If $|Sf|\le B|f|$ with a positive linear operator $B$ from $L^p(\sigma)$ to $L^p(w)$, then for all finite families
+\begin{equation}\label{eq:positive}
+\bignorm{\Bigl(\sum_i|Sf_i|^2\Bigr)^{1/2}}_{L^p(w)}\le\norm B\,\bignorm{\Bigl(\sum_i|f_i|^2\Bigr)^{1/2}}_{L^p(\sigma)},
+\end{equation}
+because $\bigl(\sum_i|B|f_i||^2\bigr)^{1/2}\le B\bigl(\bigl(\sum_i|f_i|^2\bigr)^{1/2}\bigr)$.
+
+(b) Let $\sigma_t>0$. We use \eqref{eq:Ap} for one cube $R\ni t$ in general position (Remark~\ref{rem:closed}) and let $\ell(R)\to0$. For $x\ne t$ we have $\sigma(R\setminus\{x\})\ge\sigma_t$ and $\ell(R)+|x-c_R|\to|x-t|$, and $\sigma(R)\to\sigma_t$. With Fatou's lemma, and in the same way from \eqref{eq:Apdual} if $w_t>0$, we obtain
+\begin{equation}\label{eq:points}
+\sigma_t^{1/p'}\Bigl(\int_{x\ne t}\frac{dw(x)}{|x-t|^{np}}\Bigr)^{1/p}\le\cA,\qquad w_t^{1/p}\Bigl(\int_{y\ne t}\frac{d\sigma(y)}{|y-t|^{np'}}\Bigr)^{1/p'}\le\cA .
+\end{equation}
+
+\subsection{The length \texorpdfstring{$h(t)$}{h(t)}}\label{ss:length}
+Let $Z=\{t:\sigma_tw_t>0\}$; this set is countable. Let $\Gamma=\Gamma(n,p)\ge1$ be a large constant, and
+\begin{equation}\label{eq:lt}
+\ell_t^{\,n}=\frac{\sigma_t^{1/p'}w_t^{1/p}}{\Gamma\cA}\quad(t\in Z),\qquad h(x)=\ell_x\quad(x\in Z),\qquad h(x)=0\quad(x\notin Z).
+\end{equation}
+By \eqref{eq:points} the numbers $\sigma_t^{1/p'}w_s^{1/p}$ and $\sigma_s^{1/p'}w_t^{1/p}$ are at most $\cA|s-t|^n$ for $s\ne t$ in $Z$. We multiply these two inequalities and get
+\begin{equation}\label{eq:sep}
+|s-t|\ge\Gamma^{1/n}(\ell_s\ell_t)^{1/2}\qquad(s\ne t\text{ in }Z).
+\end{equation}
+We take $\Gamma^{1/n}\ge8\sqrt n$. Then every cube $J$ contains at most one $t\in Z$ with $\ell_t\ge\ell(J)/2$.
+
+\begin{lemma}[near field]\label{lem:near}
+If $\Gamma$ is large, then the operator
+\[
+\cN f(t)=\int_{0<|y-t|<\ell_t}\frac{f(y)\,d\sigma(y)}{|y-t|^n}\quad(t\in Z),\qquad\cN f=0\text{ off }Z,
+\]
+has norm at most $C\cA$ from $L^p(\sigma)$ to $L^p(w)$.
+\end{lemma}
+\begin{proof}
+Let $E_t=\{y:0<|y-t|<\ell_t\}$ and $Z(y)=\{t\in Z:y\in E_t\}$. For $s\ne t$ in $Z(y)$ we have $|s-t|<2\max(\ell_s,\ell_t)$, so \eqref{eq:sep} gives
+\[
+\min(\ell_s,\ell_t)\le4\Gamma^{-2/n}\max(\ell_s,\ell_t).
+\]
+Hence the numbers $\ell_t$, $t\in Z(y)$, are different, and in decreasing order they decrease at least geometrically. Let $\mathsf n_t(y)\in\{0,1,\dots,\infty\}$ be the number of the $s\in Z(y)$ with $\ell_s<\ell_t$, and $F_m(t)=\int_{y\in E_t,\,\mathsf n_t(y)\ge m}|y-t|^{-np'}d\sigma(y)$. We claim that
+\begin{equation}\label{eq:Fm}
+w_t^{p'/p}F_m(t)\le(2^n/\Gamma)^{p'm}\cA^{p'},\qquad m\ge0 .
+\end{equation}
+For $m=0$ this is \eqref{eq:points}. Let $m\ge1$, $y\in E_t$ and $\mathsf n_t(y)\ge m$. Among the $s\in Z(y)$ with $\ell_s<\ell_t$ let $s$ be the one with the largest $\ell_s$; then $\mathsf n_s(y)\ge m-1$. By \eqref{eq:sep} and $\ell_t\ge\frac14\Gamma^{2/n}\ell_s$ we have $|s-t|\ge\frac12\Gamma^{2/n}\ell_s\ge2|y-s|$, so $|y-t|\ge\frac12|s-t|$.
+Therefore
+\[
+F_m(t)\le2^{np'}\sum_{s\in Z,\,s\ne t}|s-t|^{-np'}\sigma\{y\in E_s:\mathsf n_s(y)\ge m-1\}\le2^{np'}\sum_{s\in Z,\,s\ne t}|s-t|^{-np'}\ell_s^{np'}F_{m-1}(s).
+\]
+We have $\ell_s^{np'}=\sigma_sw_s^{p'/p}(\Gamma\cA)^{-p'}$. So \eqref{eq:Fm} for $m-1$ gives $2^{np'}\ell_s^{np'}F_{m-1}(s)\le(2^n/\Gamma)^{p'm}\sigma_s$, and by \eqref{eq:points} $\sum_{s\ne t}|s-t|^{-np'}\sigma_s\le\cA^{p'}w_t^{-p'/p}$. This proves \eqref{eq:Fm}.
+
+Let $(\Gamma/2^n)^{p'}\ge4$. By \eqref{eq:Fm} $\mathsf n_t(y)<\infty$ for $\sigma$-almost every $y\in E_t$, and
+\[
+\int_{E_t}\frac{2^{\mathsf n_t(y)}}{|y-t|^{np'}}\,d\sigma(y)\le\sum_{m\ge0}2^mF_m(t)\le2\cA^{p'}w_t^{-p'/p}.
+\]
+Let $g\ge0$ be a function on $Z$. For almost every $y$ the numbers $\mathsf n_t(y)$, $t\in Z(y)$, are finite and different. So H\"older's inequality with the factors $2^{\pm\mathsf n_t(y)/p'}$ gives
+\[
+\int\Bigl(\sum_{t\in Z(y)}\frac{g(t)w_t}{|y-t|^n}\Bigr)^{p'}d\sigma(y)\le C\sum_{t\in Z}g(t)^{p'}w_t^{p'}\int_{E_t}\frac{2^{\mathsf n_t(y)}}{|y-t|^{np'}}\,d\sigma(y)\le C\cA^{p'}\sum_{t\in Z}g(t)^{p'}w_t .
+\]
+This is the claim for the adjoint operator.
+\end{proof}
+
+\subsection{The operator \texorpdfstring{$\wT$}{T~}}\label{ss:tilde}
+Let
+\[
+\wk(x,y)=k(x,y)\,\chi\Bigl(\frac{2|x-y|}{h(x)}\Bigr)\ \text{ if }h(x)>0,\qquad\wk(x,y)=k(x,y)\ \text{ if }h(x)=0,
+\]
+and let $\wT$, $\wT^*$ be the operators with the kernel $\wk$, as in \eqref{eq:T}. Since $|k-\wk|\le C_0|x-y|^{-n}\one_{0<|x-y|<h(x)}$, Lemma~\ref{lem:near} and \eqref{eq:positive} show that $\norm{T-\wT}\le C\cA$, and that $\wT$, $\wT^*$ satisfy the inequalities \eqref{eq:test}, \eqref{eq:testdual} with the constant
+\begin{equation}\label{eq:Ttilde}
+\widetilde\cT=\cT(T)+C\cA .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:ktilde}
+\begin{gathered}
+\wk(x,y)=k(x,y)\quad\text{if }|x-y|\ge h(x),\\
+|D_y^j\wk(x,y)|\le C(|x-y|+h(x))^{-n-j}\quad\text{for }x\ne y,\ 0\le j\le M(n,p),
+\end{gathered}
+\end{equation}
+because $|x-y|\ge h(x)/2$ on the support of $\wk$; if $h(x)>0$, then $\wk(x,\cdot)$ vanishes near $x$. We never use derivatives of $\wk$ in $x$ where $\wk\ne k$.
+
+The advantage of $\wT$ is that in \eqref{eq:Ap} one may omit the hole $\{x\}$ if $\ell(R_i)>h(x)$: for all finite families of cubes and numbers
+\begin{equation}\label{eq:nohole}
+\bignorm{\Bigl(\sum_i|a_i|^2\Bigl(\frac{\one_{h(x)<\ell(R_i)}\,\sigma(R_i)}{(\ell(R_i)+|x-c_{R_i}|)^n}\Bigr)^2\Bigr)^{1/2}}_{L^p(w)}\le C\cA\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^p(\sigma)}.
+\end{equation}
+Indeed, $\sigma(R_i)=\sigma(R_i\setminus\{x\})+\one_{R_i}(x)\sigma(\{x\})$. The first part is \eqref{eq:Ap}. The second part is zero for $w$-almost all $x\notin Z$, and for $x=t\in Z\cap R_i$ with $\ell_t<\ell(R_i)$ it is at most $\sigma_t\ell_t^{-n}$. So the $p$-th power of its norm is at most
+\[
+\sum_{t\in Z}w_t\sigma_t^p\ell_t^{-np}\Bigl(\sum_i|a_i|^2\one_{R_i}(t)\Bigr)^{p/2}=(\Gamma\cA)^p\sum_{t\in Z}\sigma_t\Bigl(\sum_i|a_i|^2\one_{R_i}(t)\Bigr)^{p/2},
+\]
+because $w_t\sigma_t^p\ell_t^{-np}=(\Gamma\cA)^p\sigma_t$.
+
+\begin{lemma}\label{lem:finite}
+We have $\norm T_{L^p(\sigma)\to L^p(w)}<\infty$, and hence $\fN:=\norm\wT_{L^p(\sigma)\to L^p(w)}<\infty$.
+\end{lemma}
+\begin{proof}
+Let $k(x,y)=0$ for $|x-y|\ge b$. Let $G$ be a cube with $\ell(G)=3b$, and let $F\ge0$ be a function with $F=0$ off $G$. We show that
+\begin{equation}\label{eq:finite}
+\Bigl\lVert\one_G(x)\int_{G\setminus\{x\}}F\,d\sigma\Bigr\rVert_{L^p(w)}\le C\cA b^n\norm F_{L^p(\sigma)} .
+\end{equation}
+Since $k(x,x)=0$, the lemma follows from \eqref{eq:finite} and a decomposition of $\R^n$ into half-open cubes $Q$ of side $b$ for which all cubes $3Q$ are in general position: for $x\in Q$ we have $|Tf(x)|\le\sup|k|\int_{3Q\setminus\{x\}}|f|\,d\sigma$, where $3Q$ is the cube with the centre $c_Q$ and side $3b$.
+
+By \eqref{eq:Ap}, \eqref{eq:Apdual} for the cube $G$
+\begin{equation}\label{eq:G}
+\int_G\sigma(G\setminus\{x\})^p\,dw(x)\le C(\cA b^n)^p\sigma(G),\qquad\int_Gw(G\setminus\{y\})^{p'}d\sigma(y)\le C(\cA b^n)^{p'}w(G).
+\end{equation}
+\emph{Case 1: no point of $G$ carries more than half of $\sigma(G)$.} Then the first inequality in \eqref{eq:G} gives $w(G)\sigma(G)^{p-1}\le C(\cA b^n)^p$, and \eqref{eq:finite} follows from $\int_GF\,d\sigma\le\norm F_{L^p(\sigma)}\sigma(G)^{1/p'}$.
+
+\emph{Case 2: $\sigma_t>\sigma(G)/2$ for some $t\in G$.} For $x\in G\setminus\{t\}$ we have $\sigma(G\setminus\{x\})>\sigma(G)/2$; so $w(G\setminus\{t\})\sigma(G)^{p-1}\le C(\cA b^n)^p$. As in Case 1 this gives the part of \eqref{eq:finite} with $x\ne t$. For $x=t$ we need
+\begin{equation}\label{eq:xt}
+w_t\,\sigma(G\setminus\{t\})^{p-1}\le C(\cA b^n)^p .
+\end{equation}
+If $w_t\le w(G\setminus\{t\})$, then this follows from the last inequality. Otherwise $w(G\setminus\{y\})\ge w_t\ge\frac12w(G)$ for $y\in G\setminus\{t\}$, and the second inequality in \eqref{eq:G} gives $w_t^{p'}\sigma(G\setminus\{t\})\le2C(\cA b^n)^{p'}w_t$. We divide by $w_t$ and raise to the power $p-1$; since $(p'-1)(p-1)=1$ and $p'(p-1)=p$, this is \eqref{eq:xt}.
+\end{proof}
+Since $\norm T\le\fN+C\cA$, it remains to prove the bound $\fN\le C(\cA+\widetilde\cT)$.
+
+\section{Weights on trees}\label{sec:trees}
+\subsection{Trees}\label{ss:trees}
+A \emph{tree} $\cS$ is a finite family of Borel sets, called nodes, in a measure space $(X,\sigma)$, with $\sigma(S)<\infty$ for $S\in\cS$ and with one top node. Every other node $S$ has a parent $\widehat S\supseteq S$ in $\cS$, and different children $S'\in\ch(S)$ of a node $S$ are disjoint. The children need not cover $S$; let $R_S=S\setminus\bigcup\ch(S)$. Let $\av fS$ be the average of $f$ over $S$ with respect to $\sigma$. If $\sigma(S)=0$, then we put $\av fS=\av f{\widehat S}$ (and $0$ for the top). Let
+\[
+\sD_Sf=\sum_{S'\in\ch(S)}(\av f{S'}-\av fS)\one_{S'}+(f-\av fS)\one_{R_S}.
+\]
+This is the orthogonal projection of $L^2(\sigma)$ onto the space of the functions on $S$ that have integral $0$ and are constant on each child of $S$. For different $S$ these spaces are orthogonal. When we write $S\subseteq S_0$ for nodes, then we mean that $S=S_0$ or that $S_0$ is an ancestor of $S$.
+
+A \emph{weight} is a Borel function $\alpha>0$ such that $\alpha$ and $1/\alpha$ are integrable over the top. We write $\alpha(S)=\int_S\alpha\,d\sigma$, $\norm f_\alpha^2=\int|f|^2\alpha\,d\sigma$, where the integral is over the top, and we assume that with a constant $A_0$
+\begin{equation}\label{eq:A2tree}
+\av\alpha S\,\av{1/\alpha}S\le A_0\qquad\text{for all nodes $S$ with }\sigma(S)>0 .
+\end{equation}
+This condition is symmetric in $\alpha$ and $1/\alpha$. No doubling is assumed.
+
+\begin{lemma}\label{lem:tree}
+Let $\cS$ be a tree and let $\alpha$ be a weight with \eqref{eq:A2tree}. With constants $C=C(A_0)$ we have:
+\begin{enumerate}
+\item[(a)] $|\av fS|^2\alpha(S)\le A_0\int_S|f|^2\alpha\,d\sigma$ for all nodes $S$.
+\item[(b)] $\sum_S\norm{\sD_Sf}_\alpha^2\le C\norm f_\alpha^2$.
+\item[(c)] $\norm{\sum_Sh_S}_\alpha^2\le C\sum_S\norm{h_S}_\alpha^2$ if $h_S=\sD_Sh_S$ for all $S$.
+\item[(d)] If $c_S\ge0$ and $\sum_{S\subseteq S_0}c_S\le\alpha(S_0)$ for all nodes $S_0$, then $\sum_Sc_S|\av fS|^2\le C\norm f_\alpha^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is the Cauchy--Schwarz inequality. For the rest let $\widetilde\sigma=\sigma/\alpha$ and $f=H/\alpha$; so $\norm f_\alpha=\norm H_{L^2(\widetilde\sigma)}$. Let $H_S$ be the average of $H$ over $S$ with respect to $\widetilde\sigma$, and $X_S=\av\alpha S$, $Y_S=\av{1/\alpha}S$. Then $1\le X_SY_S\le A_0$ and $\av fS=Y_SH_S$.
+
+(d) Let $\cM$, $\cM^{\widetilde\sigma}$, $\cM^{\alpha\sigma}$ be the maximal functions over the nodes for the measures $\sigma$, $\widetilde\sigma$, $\alpha\sigma$. For $S\ni x$
+\[
+\av{|f|}S\le\frac{A_0}{X_S}\inf_S\cM^{\widetilde\sigma}H\le\frac{A_0}{\alpha(S)}\int_S\bigl(\alpha^{-1}\cM^{\widetilde\sigma}H\bigr)\alpha\,d\sigma ,
+\]
+so $\cM f\le A_0\cM^{\alpha\sigma}(\alpha^{-1}\cM^{\widetilde\sigma}H)$. Two nodes are disjoint, or one is an ancestor of the other. So by Doob's inequality $\cM^{\widetilde\sigma}$ and $\cM^{\alpha\sigma}$ have norm at most $2$ on $L^2(\widetilde\sigma)$ and $L^2(\alpha\sigma)$. Hence $\norm{\cM f}_\alpha\le4A_0\norm f_\alpha$. For $\lambda>0$ the maximal nodes $S_0$ with $|\av f{S_0}|>\lambda$ are disjoint and lie in $\{\cM f>\lambda\}$; so the sum of all $c_S$ with $|\av fS|>\lambda$ is at most $\alpha(\{\cM f>\lambda\})$. Integrate this against $2\lambda\,d\lambda$.
+
+(b) If $S'$ is a child of $S$, then
+\[
+\av f{S'}-\av fS=Y_{S'}(H_{S'}-H_S)+H_S(Y_{S'}-Y_S).
+\]
+For a point $x\in R_S$ the same formula holds for $f(x)-\av fS$, if we put $X_x=\alpha(x)$, $Y_x=1/\alpha(x)$, $H_x=H(x)$. So we treat the points of $R_S$ as children of $S$. Since $X_{S'}Y_{S'}\le A_0$, we obtain
+\[
+\norm{\sD_Sf}_\alpha^2\le2A_0\norm{\sD_S^{\widetilde\sigma}H}_{L^2(\widetilde\sigma)}^2+2|H_S|^2c_S,\qquad c_S=\sum_{S'\in\ch(S)}\sigma(S')X_{S'}(Y_{S'}-Y_S)^2+\int_{R_S}\alpha\,(1/\alpha-Y_S)^2d\sigma,
+\]
+where $\sD_S^{\widetilde\sigma}$ is defined with $\widetilde\sigma$ in place of $\sigma$. The sum of the first terms over $S$ is at most $2A_0\norm H_{L^2(\widetilde\sigma)}^2$. By (d) for the measure $\widetilde\sigma$ and the weight $1$ it is therefore enough to show
+\begin{equation}\label{eq:carlesonY}
+\sum_{S\subseteq S_0}c_S\le C(A_0)\,\widetilde\sigma(S_0)\qquad\text{for all nodes }S_0 .
+\end{equation}
+Let $s=X_{S'}/X_S$ and $t=Y_{S'}/Y_S$ for a child (or point) $S'$ of $S$. Then $st=X_{S'}Y_{S'}/(X_SY_S)\in[1/A_0,A_0]$. There is the identity
+\begin{equation}\label{eq:identity}
+\sqrt{t/s}=1+\tfrac12(t-s)-\tfrac12\bigl(\sqrt t-1/\sqrt s\bigr)^2+\tfrac12\frac{(s-1)^2}s .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:ts}
+\frac{(t-1)^2}t\le C(A_0)\Bigl(\bigl(\sqrt t-1/\sqrt s\bigr)^2+\frac{(s-1)^2}s\Bigr).
+\end{equation}
+To see this, let $u=\sqrt t$ and $v=1/\sqrt s$; then $u/v\in[A_0^{-1/2},A_0^{1/2}]$, $(t-1)^2/t=(u-1/u)^2$ and $(s-1)^2/s=(v-1/v)^2$. If $v\ge\frac12$, then $uv\ge\frac14A_0^{-1/2}$, and \eqref{eq:ts} follows from
+\[
+u-\frac1u=(u-v)\Bigl(1+\frac1{uv}\Bigr)+\Bigl(v-\frac1v\Bigr).
+\]
+If $v<\frac12$, then $|v-1/v|\ge\frac3{4v}$ and $|u-1/u|\le u+1/u\le2A_0^{1/2}/v$. By \eqref{eq:identity} and \eqref{eq:ts} there is $c=c(A_0)>0$ with
+\begin{equation}\label{eq:concave}
+\sqrt{t/s}\le1+\tfrac12(t-s)-c\,\frac{(t-1)^2}t+\frac{(s-1)^2}s .
+\end{equation}
+Let $\EE$ be the mean over the children and points $S'$ of $S$ with the weights $\sigma(S')/\sigma(S)$. Then $\EE s=\EE t=1$ and $\EE\frac{(s-1)^2}s=\EE\frac1s-1\ge0$. Let $e_S=(Y_S/X_S)^{1/2}$; then $\sqrt{t/s}=e_{S'}/e_S$ and $1/X_S\le e_S\le A_0^{1/2}/X_S$. We take the mean of \eqref{eq:concave} and multiply by $\sigma(S)e_S$:
+\[
+c\,\sigma(S)e_S\,\EE\frac{(t-1)^2}t\le\Bigl[\sigma(S)e_S-\sum_{S'}\sigma(S')e_{S'}\Bigr]+A_0^{1/2}\Bigl[\sum_{S'}\frac{\sigma(S')}{X_{S'}}-\frac{\sigma(S)}{X_S}\Bigr],
+\]
+where the sums over the points of $R_S$ are integrals. Now we add over all $S\subseteq S_0$. Both brackets telescope; a node without children is divided into its points. The first brackets give at most $\sigma(S_0)e_{S_0}\le A_0^{1/2}\sigma(S_0)/X_{S_0}\le A_0^{1/2}\widetilde\sigma(S_0)$, the second ones at most $\int_{S_0}\alpha^{-1}d\sigma=\widetilde\sigma(S_0)$. On the other hand $X_{S'}\le A_0/(tY_S)$ and $Y_S\le A_0^{1/2}e_S$, so
+\[
+c_S=\sigma(S)Y_S^2\,\EE\bigl[X_{S'}(t-1)^2\bigr]\le A_0\,\sigma(S)Y_S\,\EE\frac{(t-1)^2}t\le A_0^{3/2}\,\sigma(S)e_S\,\EE\frac{(t-1)^2}t .
+\]
+This proves \eqref{eq:carlesonY} and (b).
+
+(c) For every function $H$ we have
+\[
+\Bigl|\int\sum_Sh_S\,\overline H\,d\sigma\Bigr|=\Bigl|\sum_S\int h_S\,\overline{\sD_SH}\,d\sigma\Bigr|\le\Bigl(\sum_S\norm{h_S}_\alpha^2\Bigr)^{1/2}\Bigl(\sum_S\norm{\sD_SH}_{1/\alpha}^2\Bigr)^{1/2},
+\]
+and by (b) for the weight $1/\alpha$ the last factor is at most $C\norm H_{1/\alpha}$. This proves (c) by duality.
+\end{proof}
+
+\subsection{Weights with an \texorpdfstring{$A_1$}{A1} property}\label{ss:A1}
+Let $w$ be a finite measure, and let $\cS_1,\cS_2$ be countable families of sets of positive measure $w$. Suppose that two sets of the same family are disjoint or nested, and that every set lies in only finitely many others of its family. Let $s>1$. We use weights $v>0$ with the following property for some $c_*>0$:
+\begin{equation}\label{eq:A1}
+v\ge c_*\lambda_S\quad w\text{-a.e. on }S,\qquad\lambda_S=\Bigl(\frac1{w(S)}\int_Sv^s\,dw\Bigr)^{1/s},\qquad S\in\cS_1\cup\cS_2 .
+\end{equation}
+Let $\av vS$ be the average with respect to $w$. For $S,S'\in\cS_1\cup\cS_2$, $S'\subset S$, and Borel sets $E\subset S$ we have
+\begin{equation}\label{eq:A1cons}
+\av vS\av{1/v}S\le\frac1{c_*},\qquad\av v{S'}\ge c_*\av vS,\qquad\int_Ev\,dw\le\frac1{c_*}\Bigl(\frac{w(E)}{w(S)}\Bigr)^{1-1/s}\int_Sv\,dw .
+\end{equation}
+The first two inequalities follow from $\av vS\le\lambda_S$. The third one follows from H\"older's inequality $\int_Ev\,dw\le\bigl(\int_Sv^s\,dw\bigr)^{1/s}w(E)^{1-1/s}=\lambda_Sw(S)(w(E)/w(S))^{1-1/s}$ and $\lambda_S\le c_*^{-1}\av vS$.
+
+\begin{lemma}\label{lem:A1}
+Let $1<s<r<\infty$, $0\le v_0\in L^r(w)$ and $\eps>0$. There is a weight $v\ge v_0+\eps$ with \eqref{eq:A1}, where $c_*=c_*(r,s)$, and with $\norm v_{L^r(w)}\le C(r,s)\norm{v_0+\eps}_{L^r(w)}$.
+\end{lemma}
+\begin{proof}
+Let $\cM$ be the maximal function over the sets in $\cS_1\cup\cS_2$. It is the maximum of two operators that are bounded on $L^{r/s}(w)$ by Doob's inequality. So it has a finite norm $C_1=C_1(r/s)$ on $L^{r/s}(w)$. Let
+\[
+v^s=\sum_{j\ge0}(2C_1)^{-j}\cM^j\bigl((v_0+\eps)^s\bigr).
+\]
+Then $\cM(v^s)\le2C_1v^s$ and $\norm{v^s}_{L^{r/s}(w)}\le2\norm{(v_0+\eps)^s}_{L^{r/s}(w)}$. Since $\lambda_S^s\le\cM(v^s)$ on $S$, we get \eqref{eq:A1} with $c_*=(2C_1)^{-1/s}$.
+\end{proof}
+
+\subsection{One weight on each side}\label{ss:maurey}
+Let $2<p<\infty$, let $\sigma,w$ be finite measures, and let
+\begin{equation}\label{eq:r}
+r=(p/2)'=\frac p{p-2}=\frac{p'}{2-p'} .
+\end{equation}
+The following lemma is an application of the method of Maurey and Rubio de Francia; see \cite[Chapter~VI]{GCRF}. The point is that one weight $u$ serves for two families of inequalities, one from $L^p(\sigma)$ to $L^p(w)$ and one from $L^{p'}(w)$ to $L^{p'}(\sigma)$.
+\begin{lemma}\label{lem:maurey}
+Let $\cF$ be a set of pairs $(\varphi,\psi)$ with $0\le\varphi\in L^p(w)$, $0\le\psi\in L^p(\sigma)$, and let $\cG$ be a set of pairs $(\varphi,\psi)$ with $0\le\varphi\in L^{p'}(\sigma)$, $0\le\psi\in L^{p'}(w)$. Suppose that for all finite families in $\cF$, respectively in $\cG$, and all numbers $\lambda_i\ge0$
+\begin{align}
+\bignorm{\Bigl(\sum_i\lambda_i\varphi_i^2\Bigr)^{1/2}}_{L^p(w)}&\le H\,\bignorm{\Bigl(\sum_i\lambda_i\psi_i^2\Bigr)^{1/2}}_{L^p(\sigma)}\qquad(\cF),\label{eq:F}\\
+\bignorm{\Bigl(\sum_i\lambda_i\varphi_i^2\Bigr)^{1/2}}_{L^{p'}(\sigma)}&\le H\,\bignorm{\Bigl(\sum_i\lambda_i\psi_i^2\Bigr)^{1/2}}_{L^{p'}(w)}\qquad(\cG).\label{eq:Gfam}
+\end{align}
+Let $v>0$ and $\norm v_{L^r(w)}\le C_2$. Then there is a function $u_0\ge0$ with $\norm{u_0}_{L^r(\sigma)}\le2$ such that for every $u\ge u_0$, $u>0$,
+\begin{equation}\label{eq:maurey}
+\begin{aligned}
+\int\varphi^2v\,dw&\le C_2H^2\int\psi^2u\,d\sigma\quad\text{for all }(\varphi,\psi)\in\cF,\\
+\int\varphi^2u^{-1}d\sigma&\le C_2H^2\int\psi^2v^{-1}dw\quad\text{for all }(\varphi,\psi)\in\cG.
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\cU=\{u\ge0:\norm u_{L^r(\sigma)}\le1\}$. This set is convex and weakly compact. It is enough to find $u_1\in\cU$ for $\cF$ and $u_2\in\cU$ for $\cG$; then we take $u_0=u_1+u_2$.
+
+\emph{The family $\cF$.} For finitely many pairs and $\lambda_i\ge0$ we have, since $r'=p/2$,
+\[
+\sum_i\lambda_i\int\varphi_i^2v\,dw\le C_2\bignorm{\sum_i\lambda_i\varphi_i^2}_{L^{p/2}(w)}\le C_2H^2\bignorm{\sum_i\lambda_i\psi_i^2}_{L^{p/2}(\sigma)}=C_2H^2\max_{u\in\cU}\sum_i\lambda_i\int\psi_i^2u\,d\sigma .
+\]
+So no $\lambda\ge0$ strictly separates the compact convex set of all vectors $\bigl(\int\varphi_i^2v\,dw-C_2H^2\int\psi_i^2u\,d\sigma\bigr)_i$, $u\in\cU$, from the cone $\{s:s_i\le0\text{ for all }i\}$. Hence the two sets meet. The set of all $u\in\cU$ that satisfy one of the inequalities is weakly closed; by compactness there is one $u_1\in\cU$ for all pairs in $\cF$.
+
+\emph{The family $\cG$.} Put $0/0=0$. For $0\le\Phi\in L^{p'}(\sigma)$ we have
+\begin{equation}\label{eq:min}
+\min_{u\in\cU}\int\Phi^2u^{-1}d\sigma=\norm\Phi_{L^{p'}(\sigma)}^2 .
+\end{equation}
+Indeed, H\"older's inequality for $\Phi^{p'}=(\Phi^2u^{-1})^{p'/2}u^{p'/2}$ gives $\norm\Phi_{L^{p'}(\sigma)}^2\le\int\Phi^2u^{-1}d\sigma\,\norm u_{L^r(\sigma)}$, with equality for $u=\Phi^{2-p'}/\norm{\Phi^{2-p'}}_{L^r(\sigma)}$. In the same way $\norm\Psi_{L^{p'}(w)}^2\le C_2\int\Psi^2v^{-1}dw$. Hence for finitely many pairs in $\cG$ and $\lambda_i\ge0$
+\begin{equation}\label{eq:minimax}
+\begin{aligned}
+\min_{u\in\cU}\sum_i\lambda_i\int\varphi_i^2u^{-1}d\sigma&=\bignorm{\Bigl(\sum_i\lambda_i\varphi_i^2\Bigr)^{1/2}}_{L^{p'}(\sigma)}^2\\
+&\le H^2\bignorm{\Bigl(\sum_i\lambda_i\psi_i^2\Bigr)^{1/2}}_{L^{p'}(w)}^2\le C_2H^2\sum_i\lambda_i\int\psi_i^2v^{-1}dw .
+\end{aligned}
+\end{equation}
+We omit the pairs with $\int\psi^2v^{-1}dw=\infty$. For the others let $\gamma_i(u)=\int\varphi_i^2u^{-1}d\sigma-C_2H^2\int\psi_i^2v^{-1}dw$. The functions $\gamma_i\colon\cU\to(-\infty,\infty]$ are convex, and by Fatou's lemma and convexity they are weakly lower semicontinuous.
+
+Take finitely many pairs, and suppose that for some $\eps>0$ there is no $u\in\cU$ with $\gamma_i(u)\le\eps$ for all $i$. Let $\cU'=\{u\in\cU:\gamma_i(u)<\infty\text{ for all }i\}$; by \eqref{eq:minimax} with $\lambda_i=1$ there is some $u'\in\cU'$. The convex sets $\{s:s_i\ge\gamma_i(u)\text{ for all }i,\text{ for some }u\in\cU'\}$ and $\{s:s_i\le\eps\text{ for all }i\}$ are disjoint. So there are $\lambda_i\ge0$ with $\sum_i\lambda_i=1$ and $\sum_i\lambda_i\gamma_i\ge\eps$ on $\cU'$. Let $u_\lambda$ be a minimizer in \eqref{eq:minimax}, and $u=(1-\eta)u_\lambda+\eta u'$ with $0<\eta<1$; then $u\in\cU'$ and
+\[
+\sum_i\lambda_i\gamma_i(u)\le\Bigl(\frac1{1-\eta}-1\Bigr)C_2H^2\sum_i\lambda_i\int\psi_i^2v^{-1}dw\to0\qquad(\eta\to0),
+\]
+a contradiction. So for every $\eps>0$ there is $u\in\cU$ with $\gamma_i(u)\le\eps$ for all $i$. By weak compactness and lower semicontinuity this holds for $\eps=0$, and there is one $u_2\in\cU$ for all pairs in $\cG$.
+\end{proof}
+
+\section{Grids, nodes and good cubes}\label{sec:grids}
+\subsection{Grids}\label{ss:grids}
+By duality we may assume $p\ge2$: the operator $\wT^*$ is not of the same form as $\wT$, but Theorem~\ref{thm:all} for $T$ and $(\sigma,w,p)$ is the same statement as Theorem~\ref{thm:all} for $T^*$ and $(w,\sigma,p')$, because $\cA$ and $\cT(T)$ do not change. We fix $L=2^{M_0}$ and $K_0=[-L/4,L/4)^n$. It is enough to bound $\ip{\wT f}g=\int\wT f\,\overline g\,dw$ for $f\in L^p(\sigma)$ and $g\in L^{p'}(w)$ of norm $1$ that vanish off $K_0$, with a constant that does not depend on $L$.
+
+For $\omega\in[0,L/8)^n$ let $Q_0=\omega+[-L/2,L/2)^n$; then $K_0\subset Q_0$. Let $\cD_j$ be the set of the $2^{jn}$ half-open dyadic subcubes of $Q_0$ of side $2^{-j}L$, and $\cD=\cD^\omega=\bigcup_{j\ge0}\cD_j$. Let $\cD'=\cD^{\omega'}$ be a second grid with the top cube $Q_0'$ and the generations $\cD_j'$. We use $\cD$ for $\sigma$ and $\cD'$ for $w$. For almost all $\omega,\omega'$ the boundaries of all these cubes and of their dyadic subcubes are null sets for $\sigma$ and $w$, and only such $\omega,\omega'$ are used. If $S\subseteq P$ are cubes of the same grid, then $d(S,P)\ge0$ is defined by $\ell(P)=2^{d(S,P)}\ell(S)$; $\ch(P)$ is the set of the $2^n$ children of $P$, and $\widehat P$ is the parent of $P$.
+
+\subsection{The two trees}\label{ss:nodes}
+For a cube $P$ let
+\[
+P^\circ=\{x\in P:h(x)<\ell(P)\}.
+\]
+By \eqref{eq:sep} $P^\circ=P$ or $P^\circ=P\setminus\{t\}$ with one $t\in Z$; if $P_1\subset P$, then $P_1^\circ\subset P^\circ$.
+
+For $\sigma$ we use the tree of the cubes $I\in\cD$. For $w$ we use the following nodes: the sets $J^\circ$, $J\in\cD'$, and singletons. The children of $J^\circ$ are the sets $S^\circ$, $S\in\ch(J)$, and the singleton $\{t\}$ if there is $t\in Z\cap J$ with $\ell(J)/2\le\ell_t<\ell(J)$; by \eqref{eq:sep} there is at most one such $t$. Above $Q_0'^\circ$ we put the node $Q_0'$; its children are $Q_0'^\circ$ and, if there is $t\in Z\cap Q_0'$ with $\ell_t\ge L$, the singleton $\{t\}$. Singletons are not divided. So the children of a node always cover the node.
+
+In what follows $\av fI$ is an average with respect to $\sigma$, and $\av g{J^\circ}$ is an average with respect to $w$. Put
+\begin{align*}
+\Pi_jf&=\sum_{I\in\cD_j}\av fI\one_I,&\Delta_If&=\sum_{S\in\ch(I)}\av fS\one_S-\av fI\one_I,\\
+\Pi_j'g&=\sum_{J\in\cD_j'}\av g{J^\circ}\one_{J^\circ}+\sum_{\substack{t\in Z\cap Q_0'\\\ell_t\ge2^{-j}L}}g(t)\one_{\{t\}},&\Delta_J'g&=\sum_{S\in\ch(J)}\bigl(\av g{S^\circ}-\av g{J^\circ}\bigr)\one_{S^\circ}+\bigl(g(t)-\av g{J^\circ}\bigr)\one_{\{t\}},
+\end{align*}
+where the last term is present only if $\{t\}$ is a child of $J^\circ$. Then $\Pi_{j+1}-\Pi_j=\sum_{I\in\cD_j}\Delta_I$ and $\Pi_{j+1}'-\Pi_j'=\sum_{J\in\cD_j'}\Delta_J'$. The functions $\Delta_If$ and $\Delta_J'g$ have integral $0$, and $\Delta_J'g$ vanishes off $J^\circ$. These are martingale differences. If $f=0$ off $K_0$, then
+\begin{equation}\label{eq:conv}
+\Pi_jf\to f\ \text{in }L^p(\sigma),\qquad\Pi_j'g\to g\ \text{in }L^{p'}(w)\qquad(j\to\infty),
+\end{equation}
+uniformly in $\omega$ and $\omega'$: for continuous functions we compare values on small sets, and the $\Pi_j$, $\Pi_j'$ are contractions.
+
+\subsection{Parameters and good cubes}\label{ss:good}
+If $p>2$, let $r=p/(p-2)$ and $s=(1+r)/2$, so that $1-1/s=1/(p-1)$. We put
+\begin{equation}\label{eq:param}
+\begin{gathered}
+B=(2n+1)(p-1),\quad N=\lceil B\rceil,\quad\delta_0=1\qquad(p>2);\qquad B=n+\tfrac12,\quad N=n,\quad\delta_0=\tfrac12\qquad(p=2);\\
+\gamma'=\frac1{4(n+N+1)},\qquad N_1=N+1-\gamma'(n+N+1)=N+\tfrac34,\qquad\gamma=\frac{\gamma'}{16(N+1)} .
+\end{gathered}
+\end{equation}
+So $N+1=M(n,p)$ is the number of derivatives in \eqref{eq:kernel}, and $N_1-B\ge\frac14$. Let $\kappa\ge4$ be an integer with $2^{\kappa/2}\ge8\sqrt n$, and $U=2^{-\kappa/2}$. At the end $\kappa$ will be chosen depending on $n$ and $p$.
+
+A cube $J\in\cD_{j+\kappa}'$, $j\ge0$, that meets $K_0$ lies in $Q_0$, because its side is at most $L/16$. It is called \emph{good} if for all $1\le i\le j$ its distance to the boundaries of the cubes of $\cD_i$ is at least $U2^{-\gamma(j-i)}2^{-i}L$. Then for $0\le i\le j$ the cube $J$ lies in exactly one cube $P_i(J)\in\cD_i$. We write $Q(J)=P_j(J)$; so $\ell(Q(J))=2^\kappa\ell(J)$. The cubes of $\cD_i'$ with $i<\kappa$ are called good, too. The good cubes of $\cD$ are defined in the same way with respect to $\cD'$. Thus, if $\omega'$ is fixed, it depends only on $\omega$ whether $J\in\cD'$ is good.
+
+\emph{Probability.} Let $J$ be fixed, and let $\omega$ be uniformly distributed in $[0,L/8)^n$. For $1\le i\le j$, $1\le m\le n$ and $\varrho>0$ the probability that $J$ has distance less than $\varrho$ to one of the hyperplanes $\{y_m=\omega_m+L/2+2^{-i}Lz\}$, $z\in\Z$, is at most $8\cdot2^iL^{-1}(\ell(J)+2\varrho)$. (The $\omega_m$ in question lie in the translates of an interval of length $\ell(J)+2\varrho$ by the multiples of $2^{-i}L$. For $i\ge3$ the interval $[0,L/8)$ consists of full periods; for $i\le2$ at most one translate meets it, or the bound is at least $1$.) Hence
+\begin{equation}\label{eq:prob}
+\PP(J\text{ is not good})\le8n\sum_{i=1}^j2^i\bigl(2^{-j-\kappa}+2U2^{-\gamma(j-i)-i}\bigr)\le8n\Bigl(2\cdot2^{-\kappa}+\frac{2U}{1-2^{-\gamma}}\Bigr)=:\delta_\kappa,
+\end{equation}
+and $\delta_\kappa\to0$ as $\kappa\to\infty$.
+
+\emph{Separation.} Let $J\in\cD'$ be good, $Q(J)\subsetneq P\in\cD$, $i=d(Q(J),P)$, and let $P'$ be the child of $P$ with $J\subset P'$. Then
+\begin{equation}\label{eq:separation}
+\dist(J,P\setminus P')\ge\tfrac12U2^{-\gamma i}\ell(P)\ge4\sqrt n\,\ell(J).
+\end{equation}
+The first inequality is the definition of a good cube for the generation of $P'$. For the second one note that $\ell(J)=2^{-\kappa-i}\ell(P)$ and $\frac12U2^{-\gamma i}2^{\kappa+i}\ge\frac122^{\kappa/2}\ge4\sqrt n$.
+
+\section{The weights and the measures \texorpdfstring{$\mu,\nu$}{mu, nu}}\label{sec:weights}
+In Sections~\ref{sec:weights}--\ref{sec:main} the grids $\cD,\cD'$ and a function $g$ with $\norm g_{L^{p'}(w)}=1$ and $g=0$ off $K_0$ are fixed. The constants do not depend on them. Let
+\[
+\Lambda=\cA+\widetilde\cT,\qquad X=[-2L,2L]^n .
+\]
+All measures are restricted to $X$, which contains $Q_0$ and $Q_0'$.
+
+\subsection{Choice of the weights}\label{ss:choice}
+\emph{Let $p>2$.} Let $v_0=|g|^{2-p'}$. Then $\norm{v_0}_{L^r(w)}=1$ and $\int|g|^2v_0^{-1}dw=1$, by \eqref{eq:r}. Let $v\ge v_0+\eps$ be the weight of Lemma~\ref{lem:A1} for $w$, for $r,s$ as in Section~\ref{ss:good}, and for the two families $\{J:J\in\cD'\}$ and $\{J^\circ:J\in\cD'\}$; sets of measure zero are omitted from these families. For small $\eps>0$ we have $\norm v_{L^r(w)}\le C$. Now we apply Lemma~\ref{lem:maurey} to the following pairs, where $R$ runs through all cubes in $X$ in general position (Remark~\ref{rem:closed}): $\cF$ consists of
+\[
+\bigl(|\wT\one_R|,\one_R\bigr),\qquad\Bigl(\frac{\sigma(R\setminus\{x\})}{(\ell(R)+|x-c_R|)^n},\one_R\Bigr),\qquad\Bigl(\frac{\one_{h(x)<\ell(R)}\sigma(R)}{(\ell(R)+|x-c_R|)^n},\one_R\Bigr),
+\]
+and $\cG$ consists of $\bigl(|\wT^*\one_R|,\one_R\bigr)$ and $\bigl(w(R\setminus\{y\})(\ell(R)+|y-c_R|)^{-n},\one_R\bigr)$. The hypotheses \eqref{eq:F}, \eqref{eq:Gfam} hold with $H=C\Lambda$, by \eqref{eq:Ttilde}, \eqref{eq:Ap}, \eqref{eq:nohole} and \eqref{eq:Apdual}; a family of pairs of different kinds is divided into its kinds. Let $u_0$ be the function given by Lemma~\ref{lem:maurey}, and let $u\ge u_0+\eps$ be the weight of Lemma~\ref{lem:A1} for $\sigma$, $u_0$ and the family $\cD$; then $\norm u_{L^r(\sigma)}\le C$. \emph{If $p=2$,} let $u=v=1$.
+
+For Borel sets $E$ let $u(E)=\int_Eu\,d\sigma$ and $v^{-1}(E)=\int_Ev^{-1}dw$. In all cases we have for all cubes $R\subset X$ in general position
+\begin{align}
+\int|\wT\one_R|^2v\,dw,\ \int\frac{\sigma(R\setminus\{x\})^2\,v\,dw(x)}{(\ell(R)+|x-c_R|)^{2n}},\ \int_{\{h<\ell(R)\}}\frac{\sigma(R)^2\,v\,dw(x)}{(\ell(R)+|x-c_R|)^{2n}}&\le C\Lambda^2u(R),\label{eq:L2test}\\
+\int|\wT^*\one_R|^2u^{-1}d\sigma,\ \int\frac{w(R\setminus\{y\})^2\,u^{-1}d\sigma(y)}{(\ell(R)+|y-c_R|)^{2n}}&\le C\Lambda^2v^{-1}(R),\label{eq:L2testdual}
+\end{align}
+and
+\begin{equation}\label{eq:normsfg}
+\int|f|^2u\,d\sigma\le C\norm f_{L^p(\sigma)}^2,\qquad\int|g|^2v^{-1}dw\le1 .
+\end{equation}
+The order of the choices is $v_0$, $v$, $u_0$, $u$; the inequalities \eqref{eq:L2test}, \eqref{eq:L2testdual} remain true if $u$ is made larger. If $R$ shrinks to a point $t$, then $\wT\one_R\to\wT\one_{\{t\}}$ pointwise, because $\wk$ is bounded, and the same holds for $\wT^*$. So by Fatou's lemma \eqref{eq:L2test} and \eqref{eq:L2testdual} hold also for $\{t\}$ in place of $R$, where the second integrals are over $x\ne t$, respectively $y\ne t$, with the denominators $|x-t|^{2n}$ and $|y-t|^{2n}$.
+
+\subsection{\texorpdfstring{$A_2$}{A2} conditions for \texorpdfstring{$\mu,\nu$}{mu, nu}}\label{ss:munu}
+Let
+\[
+\mu=\one_{Q_0}u^{-1}\sigma,\qquad\nu=\one_{Q_0'}v\,w .
+\]
+By \eqref{eq:A1cons} we have for $I\in\cD$, $J\in\cD'$ and $E=J$ or $E=J^\circ$
+\begin{equation}\label{eq:uv}
+u(I)\,\mu(I)\le C\sigma(I)^2,\qquad\nu(E)\,v^{-1}(E)\le Cw(E)^2 .
+\end{equation}
+\begin{lemma}\label{lem:munu}
+\begin{enumerate}
+\item[(a)] For $I\in\cD$ and $\lambda\ge1$: $\nu\{x:|x-c_I|\le\lambda\ell(I),\ h(x)<\ell(I)\}\,\mu(I)\le C_\lambda\Lambda^2\ell(I)^{2n}$.
+\item[(b)] For all cubes $R$: $(\nu\times\mu)\{(x,y)\in R\times R:x\ne y\}\le C\Lambda^2\ell(R)^{2n}$.
+\item[(c)] For $t\in Q_0\cup Q_0'$ and $\varrho>0$
+\[
+\nu\{0<|x-t|<\varrho\}\int_{|y-t|\ge\varrho}\frac{d\mu(y)}{|y-t|^{2n}}+\mu\{0<|y-t|<\varrho\}\int_{|x-t|\ge\varrho}\frac{d\nu(x)}{|x-t|^{2n}}\le C\Lambda^2 .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By the third integral in \eqref{eq:L2test}, $\sigma(I)^2\,\nu\{\dots\}\le C_\lambda\Lambda^2\ell(I)^{2n}u(I)$. Multiply by $\mu(I)$ and use \eqref{eq:uv}.
+
+(b) Let $x\in R\cap Q_0'$, $y\in R\cap Q_0$, $x\ne y$. As $|x-y|\le2\sqrt nL$, there is $j\ge1$ with $4\sqrt nl<|x-y|\le8\sqrt nl$, $l=2^{-j}L$. Let $x\in S'\in\cD_j'$ and $y\in S\in\cD_j$. Then $\dist(S',S)\ge2\sqrt nl$. So $w(S'\setminus\{\cdot\})=w(S')$ on $S$, and the second integral in \eqref{eq:L2testdual} gives $w(S')^2\mu(S)\le C\Lambda^2l^{2n}v^{-1}(S')$. With \eqref{eq:uv} we get $\nu(S')\mu(S)\le C\Lambda^2l^{2n}$. We have $l<\ell(R)/4$, and there are at most $C(\ell(R)/l)^n$ such pairs $(S',S)$. The sum over $l$ is at most $C\Lambda^2\ell(R)^{2n}$.
+
+(c) We estimate the first term. We may assume $\varrho\le2\sqrt nL$, since otherwise the integral is $0$. We cover $\{|x-t|<\varrho\}\cap Q_0'$ by at most $C$ cubes $S'\in\cD'$ of the same side $l$, where $c\varrho\le l\le\varrho$. If $|y-t|\ge4\sqrt n\varrho$, then $y\notin S'$ and $l+|y-c_{S'}|\le C|y-t|$. So \eqref{eq:L2testdual} and \eqref{eq:uv} give
+\[
+\nu(S')\int_{|y-t|\ge4\sqrt n\varrho}|y-t|^{-2n}d\mu(y)\le C\Lambda^2 .
+\]
+For $\varrho\le|y-t|<4\sqrt n\varrho$ we use (b) for the cube with centre $t$ and side $8\sqrt n\varrho$. The second term is estimated in the same way, with cubes of $\cD$ and with the second integral in \eqref{eq:L2test}.
+\end{proof}
+
+\begin{lemma}[Hardy's inequality \cite{Mu}]\label{lem:hardy}
+Let $t\in\R^n$, $\rho(x)=|x-t|$, and let $A_H^2=\sup_{\varrho>0}\nu\{0<\rho<\varrho\}\int_{\rho\ge\varrho}\rho^{-2n}d\mu<\infty$. Then
+\[
+\int_{\R^n\setminus\{t\}}\Bigl(\rho(y)^{-n}\int_{0<\rho(x)<\rho(y)}|F(x)|\,d\nu(x)\Bigr)^2d\mu(y)\le4A_H^2\int|F|^2d\nu .
+\]
+\end{lemma}
+\begin{proof}
+Let $\Phi(\varrho)=\nu\{0<\rho\le\varrho\}$, $\Phi_-(\varrho)=\nu\{0<\rho<\varrho\}$, $\Psi(\varrho)=\int_{\rho\ge\varrho}\rho^{-2n}d\mu$ and $\Psi_+(\varrho)=\int_{\rho>\varrho}\rho^{-2n}d\mu$. From $a-b\le2\sqrt a(\sqrt a-\sqrt b)$ for $a\ge b\ge0$ we get
+\[
+\int_{0<\rho<\varrho}\Phi(\rho)^{-1/2}d\nu\le2\Phi_-(\varrho)^{1/2},\qquad\int_{\rho>\varrho}\rho^{-2n}\Psi(\rho)^{-1/2}d\mu\le2\Psi_+(\varrho)^{1/2} .
+\]
+So by the Cauchy--Schwarz inequality
+\[
+\Bigl(\int_{0<\rho<\varrho}|F|\,d\nu\Bigr)^2\le2\Phi_-(\varrho)^{1/2}\int_{0<\rho<\varrho}|F|^2\Phi(\rho)^{1/2}d\nu .
+\]
+We take $\varrho=\rho(y)$, integrate against $\rho(y)^{-2n}d\mu(y)$, exchange the integrals, and use $\Phi_-\le A_H^2/\Psi$. So the left side of the claim is at most
+\[
+2\int|F|^2\Phi(\rho)^{1/2}\cdot2A_H\Psi_+(\rho)^{1/2}d\nu\le4A_H^2\int|F|^2d\nu ,
+\]
+because $\Phi(\varrho)\Psi_+(\varrho)=\lim_{\varrho'\downarrow\varrho}\Phi_-(\varrho')\Psi(\varrho')\le A_H^2$.
+\end{proof}
+
+\begin{lemma}[tests on nodes]\label{lem:nodes}
+Let $E$ be a node of the tree for $w$, that is, $E=J$ or $E=J^\circ$ with $J\in\cD'$, or $E=\{t\}$. Then $\int_{Q_0}|\wT^*\one_E|^2u^{-1}d\sigma\le C\Lambda^2v^{-1}(E)$.
+\end{lemma}
+\begin{proof}
+For $E=J$ and $E=\{t\}$ this is \eqref{eq:L2testdual}. Let $E=J\setminus\{t\}$ with $t\in Z\cap J$. Let $\cS$ be the set of the dyadic subcubes $S$ of $J$ with $t\notin S$ whose parent contains $t$. They are disjoint, and their union is $E$. Let $m(x,y)=\max(|x-t|,|y-t|)$, and for $y\ne t$ let $\cS(y)$ be the set of all $S\in\cS$ that meet the ball with centre $y$ and radius $\frac12|y-t|$; let $\cS(t)=\emptyset$.
+
+If $x\in S\in\cS$ and $|x-y|<\frac14m(x,y)$, then $y\ne t$ and $|x-y|<\frac13|y-t|$, so $S\in\cS(y)$. If $S\in\cS(y)$, then $S$ contains a point whose distance to $t$ is at least $\frac12|y-t|$, and therefore $\ell(S)\ge c|y-t|$. Hence $\cS(y)$ has at most $C$ elements, because these cubes are disjoint, have side at least $c|y-t|$ and meet a ball of radius $\frac12|y-t|$. In $\wT^*\one_E(y)-\sum_{S\in\cS(y)}\wT^*\one_S(y)$ only points $x$ with $|x-y|\ge\frac14m(x,y)$, $x\ne y$, remain. So
+\begin{equation}\label{eq:nodesplit}
+|\wT^*\one_E(y)|\le\sum_{S\in\cS(y)}|\wT^*\one_S(y)|+C\int_{E\setminus\{y\}}\frac{dw(x)}{m(x,y)^n} .
+\end{equation}
+By \eqref{eq:L2testdual} the square of the norm of the first sum in $L^2(\mu)$ is at most
+\[
+C\sum_{S\in\cS}\int|\wT^*\one_S|^2d\mu\le C\Lambda^2\sum_{S\in\cS}v^{-1}(S)=C\Lambda^2v^{-1}(E).
+\]
+In the second term $dw=F\,d\nu$ with $F=v^{-1}\one_E$, and $\int|F|^2d\nu=v^{-1}(E)$. So it is enough to show that the operator $F\mapsto\int_{x\ne y,\,x\ne t}m(x,y)^{-n}F(x)\,d\nu(x)$ has norm at most $C\Lambda$ from $L^2(\nu)$ to $L^2(\mu)$.
+For $y=t$ use $\mu(\{t\})\int_{x\ne t}|x-t|^{-2n}d\nu(x)\le C\Lambda^2$, which follows from the second integral in \eqref{eq:L2test} for $\{t\}$. For $y\ne t$ we divide the integral into three parts. If $x$ and $y$ lie in the same shell $\{2^i\le|\cdot-t|<2^{i+1}\}$, then we use Lemma~\ref{lem:munu}(b): on each shell the Hilbert--Schmidt norm is at most $C\Lambda$, and different shells are orthogonal. The part with $|x-t|<|y-t|$ is bounded by Lemma~\ref{lem:hardy} and Lemma~\ref{lem:munu}(c). The part with $|x-t|>|y-t|$ is the adjoint of an operator of the same kind, with $\mu$ and $\nu$ exchanged.
+\end{proof}
+
+\section{The core theorem}\label{sec:core}
+\subsection{A dyadic model}\label{ss:model}
+This subsection is not used later. It shows the two steps of the proof without Taylor remainders, good cubes and weights. Let $\cS$ be a finite tree of dyadic cubes, and let $f_P$ be the average of $f$ over $P$ with respect to a measure $\sigma$. Let finitely many \emph{leaves} $\eta$ be given, each with a cube $Q(\eta)\in\cS$, a mass $r_\eta>0$, a number $\zeta_\eta$ and a vector $\xi_\eta\in\R^D$, $D\ge0$, and for every $P\in\cS$ a vector $m_P\in\R^D$. We write $\eta\in S$ if $Q(\eta)\subseteq S$, and $d(\eta,S)=d(Q(\eta),S)$. Let $X_\eta(P)=m_P\cdot\xi_\eta$ and
+\[
+z_\eta^S=\zeta_\eta+\sum_{S\supseteq P\supsetneq Q(\eta)}X_\eta(P),\qquad Vf(\eta)=\zeta_\eta f_{Q(\eta)}+\sum_{P\supsetneq Q(\eta)}f_PX_\eta(P).
+\]
+Here $z_\eta^S$ stands for a coefficient of $T\one_S$, and $X_\eta(P)$ for the same coefficient of $T\one_{P\setminus P'}$.
+\begin{proposition}\label{prop:model}
+Suppose that for all $P,S\in\cS$ and $i\le D$
+\begin{equation}\label{eq:modelN}
+(m_P^i)^2\sum_{\eta\in P}2^{d(\eta,P)}r_\eta|\xi_\eta^i|^2\le\sigma(P),\qquad\sum_{\eta\in S}r_\eta|z_\eta^S|^2\le\sigma(S).
+\end{equation}
+Then $\sum_\eta r_\eta|Vf(\eta)|^2\le C(D)\int|f|^2d\sigma$.
+\end{proposition}
+\begin{proof}[Proof in brief]
+We use induction on $D$. For $D=0$ this is Carleson's embedding theorem. Let $D\ge1$ and $g_\eta=\xi_\eta^1$. The leaves with $g_\eta=0$ have only $D-1$ coordinates; so let $g_\eta\ne0$ for all $\eta$. Let $a_\eta=g_\eta^2r_\eta$ and $a(S)=\sum_{\eta\in S}a_\eta$.
+
+\emph{Step A.} Let $\rho_P=|m_P^1|(a(P)/\sigma(P))^{1/2}$. By \eqref{eq:modelN} $\rho_P^2$ is at most $1$ divided by the $a$-mean of $2^{d(\eta,P)}$ over $\eta\in P$. So by Jensen's inequality $\rho_P$ is at most the $a$-mean of $2^{-d(\eta,P)/2}$, and $\sum_{P\subseteq S}a(P)\rho_P\le Ca(S)$. We stop when the sum of the $\rho_P$ along a chain exceeds a large constant. The stopping cubes $T$ form a sparse family with respect to $a$. Between the stops the sum of the $\rho_P$ is at most $C$ on every chain; hence $\sum_{P\subseteq P_0}\rho_P\sigma(P)\le C\sigma(P_0)$, and by the Cauchy--Schwarz inequality and Carleson's theorem the operator $f\mapsto g_\eta\sum_Pf_Pm_P^1$ is bounded there. If we subtract it, then $D-1$ coordinates remain, and the second condition in \eqref{eq:modelN} still holds with another constant. So by induction the part of $V$ between $T$ and the next stops is bounded. We pair with $g$ and add over the stopping cubes in $S_0$. With $\beta_S=\sum_{\eta\in S}r_\eta z_\eta^Sg_\eta$ this gives
+\begin{equation}\label{eq:modeldual}
+\Bigl|\sum_{S\subsetneq S_0}(f_S-f_{\widehat S})\beta_S\Bigr|\le C\norm f_{L^2(\sigma)}a(S_0)^{1/2}\qquad(S_0\in\cS).
+\end{equation}
+\emph{Step B.} Let $n_S=\beta_S/a(S)$ be the $a$-mean of $z^S/g$ over $S$, and write $z^S=gn_S+(z^S-gn_S)$. The part of $V$ with $gn_S$ is bounded by the $T1$ argument for perfect dyadic operators, whose dual test is \eqref{eq:modeldual}. In the second part we expand $(z^S-gn_S)/g$ into martingale differences with respect to $a$. This gives an operator of the same type. Its leaves are the pairs of a cube $S_1$ and a child $c$ of $S_1$, and its vectors are differences of $a$-means, $\av{\xi/g}c-\av{\xi/g}{S_1}$. The first coordinate of these vectors is $1-1=0$. So $D$ has dropped by one.
+\end{proof}
+\begin{remark}\label{rem:factor}
+The factor $2^{d(\eta,P)}$ in \eqref{eq:modelN} comes from the smoothness of the kernel, and it cannot be omitted. Take $D=1$, a binary tree of depth $\mathsf m$, one leaf at each of the $2^{\mathsf m}$ smallest cubes, $\xi_\eta=1$ and $r_\eta=a_\eta=2^{-\mathsf m}$. Let $\varkappa=1$ at the top, and let $\varkappa$ be $\frac32\varkappa(P)$ and $\frac12\varkappa(P)$ at the two children of $P$; let $\sigma(S)=\varkappa(S)a(S)$. Put $e(S)=(\varkappa(P)/2)^{1/2}$ for the children $S$ of $P$, $e=0$ at the top, $m_P=e(S)-e(P)$, $m_P=0$ for the smallest cubes, and $\zeta_\eta=-e(Q(\eta))$. Then $z_\eta^S=-e(S)$, and both conditions hold without the factor $2^{d(\eta,P)}$. But the square of the norm of $f\mapsto\sum_\eta r_\eta Vf(\eta)$ on $L^2(\sigma)$ is $\frac16\sum_Pa(P)=\mathsf m/6$, where $P$ runs through the cubes that have children. So $V$ is not bounded uniformly in $\mathsf m$.
+\end{remark}
+For the operator $T$ the numbers $m_P^i$ become Taylor coefficients of $T\one_{P\setminus P'}$. They depend on the position. This produces remainders with a large gain, which are treated in Section~\ref{sec:base}, and it requires that the monomials are ordered by their degree.
+
+\subsection{Setting}\label{ss:coresetting}
+We treat $\wT$ and $\wT^*$ together. \emph{Case \textup{(F)}, from $\sigma$ to $w$:} let $\cG=\cD$, $\tau=\sigma$, $\alpha=u$, $P^\bullet=P$ and $b(P)=\nu(P^\circ)$ for $P\in\cG$. \emph{Case \textup{(B)}, from $w$ to $\sigma$:} let $\cG=\cD'$, $\tau=w$, $\alpha=v^{-1}$, $P^\bullet=P^\circ$ and $b(P)=\mu(P)$. For $P\in\cG$ let
+\[
+\alpha(P)=\int_{P^\bullet}\alpha\,d\tau,\qquad A_P=\frac{\tau(P^\bullet)}{\Lambda\,\ell(P)^n},
+\]
+let $f_P$ be the average of $f$ over $P^\bullet$ with respect to $\tau$, and $\norm f_\alpha^2=\int|f|^2\alpha\,d\tau$. We use the following facts.
+\begin{enumerate}
+\item[(P1)] The nodes $P^\bullet$, $P\in\cG$, satisfy \eqref{eq:A2tree} with $A_0=A_0(n,p)$.
+\item[(P2)] $\sum_ib(P_i)\le b(P)$ for disjoint cubes $P_i\subset P$ in $\cG$.
+\item[(P3)] $A_P^2b(P)\le C\alpha(P)$.
+\item[(P4)] If $S\subset S_1$ in $\cG$, $j=d(S,S_1)\ge1$ and $A_S\le2^{-Bj}A_{S_1}$, then $A_S^2b(S)\le C2^{-\delta_0j}\alpha(S)$.
+\item[(P5)] For $P\in\cG$ and $P'\in\ch(P)$ a function $F_{P,P'}$ is given on $\{x\in P':\dist(x,P\setminus P')>0\}$ with
+\begin{equation}\label{eq:F1}
+|\partial^kF_{P,P'}(x)|\le CA_P\,\ell(P)^n\dist(x,P\setminus P')^{-n-|k|},\qquad1\le|k|\le N+1 .
+\end{equation}
+\end{enumerate}
+\begin{proof}[Proof of \textup{(P1)--(P4)}]
+(P1) is \eqref{eq:A1cons}, and (P2) is clear. \emph{Case \textup{(F)}.} (P3) is the third integral in \eqref{eq:L2test}. For (P4) we may assume $\sigma(S)>0$. By \eqref{eq:A1cons} $\av uS\ge c\av u{S_1}$. So
+\[
+\frac{A_S^2b(S)}{\alpha(S)}=\frac{A_S\,\nu(S^\circ)}{\Lambda\ell(S)^n\av uS}\le C2^{-Bj}2^{nj}\frac{A_{S_1}\nu(S_1^\circ)}{\Lambda\ell(S_1)^n\av u{S_1}}=C2^{-(B-n)j}\frac{A_{S_1}^2b(S_1)}{\alpha(S_1)}\le C2^{-(B-n)j},
+\]
+and $B-n\ge\delta_0$.
+
+\emph{Case \textup{(B)}.} By the Cauchy--Schwarz inequality $w(P^\circ)^2\le\nu(P^\circ)v^{-1}(P^\circ)$, so
+\begin{equation}\label{eq:P3B}
+A_P^2b(P)\le\alpha(P)\,\frac{\nu(P^\circ)\mu(P)}{\Lambda^2\ell(P)^{2n}} .
+\end{equation}
+We cover $P\cap Q_0$ by at most $2^n$ cubes $I\in\cD$ of side $\ell(P)$ and apply Lemma~\ref{lem:munu}(a) to each of them; this gives $\nu(P^\circ)\mu(P)\le C\Lambda^2\ell(P)^{2n}$ and (P3). For (P4) let first $p>2$. The hypothesis says $w(S^\circ)\le2^{-(B+n)j}w(S_1^\circ)$. By the last inequality in \eqref{eq:A1cons} $\nu(S^\circ)\le C2^{-(B+n)j/(p-1)}\nu(S_1^\circ)$. We insert this in \eqref{eq:P3B} for $S$ and get
+\[
+A_S^2b(S)\le C\alpha(S)\,2^{-(B+n)j/(p-1)}2^{2nj}\frac{\nu(S_1^\circ)\mu(S_1)}{\Lambda^2\ell(S_1)^{2n}}\le C2^{(2n-B/(p-1))j}\alpha(S)=C2^{-j}\alpha(S).
+\]
+If $p=2$, then $v=1$ and $A_S^2b(S)/\alpha(S)=A_S\mu(S)/(\Lambda\ell(S)^n)$, and the computation in Case (F) gives the factor $2^{-(B-n)j}=2^{-j/2}$.
+\end{proof}
+The functions $F_{P,P'}$ and (P5) are given in Section~\ref{sec:main}. In Case (B) the set $P^\bullet\setminus\bigcup_{P'\in\ch(P)}P'^\bullet$ can contain a point; it belongs to the set $R_S$ of Section~\ref{ss:trees} for $S=P^\bullet$.
+
+\subsection{Functionals on polynomials}\label{ss:functionals}
+Let $k_1,k_2,\dots,k_D$ be the multi-indices with $1\le|k|\le N$, ordered in such a way that $|k_i|$ does not decrease. For $0\le m\le D$ let $\cQ_m^*$ be the space of the linear functionals $\xi$ on the polynomials of degree at most $N$ such that $\xi(1)=0$ and $\xi(x^{k_i})=0$ for $i\le m$. So $\cQ_D^*=\{0\}$. For a cube $S$ put
+\[
+\norm\xi_S=\max_{1\le|k|\le N}\ell(S)^{-|k|}\,|\xi((x-c_S)^k)| .
+\]
+By the binomial formula and $\xi(1)=0$ we have, for $S\subset P$, for polynomials $q$ of degree at most $N$ and for points $c\in S$,
+\begin{equation}\label{eq:xi1}
+\norm\xi_P\le C2^{-d(S,P)}\norm\xi_S,\qquad|\xi(q)|\le C\norm\xi_S\max_{1\le|k|\le N}\ell(S)^{|k|}|\partial^kq(c)| .
+\end{equation}
+If $\xi\in\cQ_m^*$, $m<D$ and $e=k_{m+1}$, then $\xi((x-c)^e)=\xi(x^e)$ for all $c$, because $\xi$ vanishes on all monomials of smaller degree. Hence
+\begin{equation}\label{eq:xi2}
+|\xi(x^e)|\le\ell(S)^{|e|}\norm\xi_S\qquad\text{for all cubes }S .
+\end{equation}
+
+Let $S\subsetneq P$ be cubes of $\cG$, and let $P[S]$ be the child of $P$ that contains $S$. The pair $(S,P)$ is called \emph{inside} if
+\[
+\dist(S,P\setminus P[S])\ge2^{-\gamma'd(S,P)}\ell(P).
+\]
+In this case let $p_{P,S}$ be the Taylor polynomial of degree $N$ of $F_{P,P[S]}$ at the point $c_S$. If the pair is not inside, let $p_{P,S}=0$.
+If $(S,P)$ is inside and $d=d(S,P)$, then \eqref{eq:F1} gives on $S$
+\begin{equation}\label{eq:inside}
+\ell(S)^{|k|}|\partial^kF_{P,P[S]}|\le CA_P2^{-d(|k|-\gamma'(n+|k|))}\le\begin{cases}CA_P2^{-d/2}&(1\le|k|\le N+1),\\CA_P2^{-N_1d}&(|k|=N+1).\end{cases}
+\end{equation}
+If moreover $S_1\subset S$, then $(S_1,P)$ is inside too, and by Taylor's formula for $\partial^kF_{P,P[S]}$ at $c_S$ and by \eqref{eq:xi1} with $c=c_{S_1}$ we have
+\begin{equation}\label{eq:taylor}
+|\xi(p_{P,S_1}-p_{P,S})|\le C\norm\xi_S\,A_P\,2^{-N_1d(S,P)}\qquad\text{for all functionals $\xi$ with }\xi(1)=0 .
+\end{equation}
+For $S_1\in\cG$ let $\lambda(S_1)\ge0$ be the maximum of $0$ and of all numbers
+\begin{equation}\label{eq:lambda}
+\frac{\gamma'}\gamma\,d(S,P)-d(S_1,P),\qquad S_1\subseteq S\subsetneq P,\quad S,P\in\cG,\quad(S,P)\text{ not inside}.
+\end{equation}
+This number depends only on $S_1$ and the grid $\cG$, not on a stopped tree.
+
+\subsection{The class of operators}\label{ss:class}
+A \emph{stopped tree} $\cS\subset\cG$ with the top $T$ consists of all cubes $S\in\cG$, $S\subseteq T$, that are not strictly contained in one of certain disjoint cubes. We always assume that it is finite. If $S\in\cS$ and $S\subseteq P\subseteq T$, $P\in\cG$, then $P\in\cS$.
+
+\begin{definition}\label{def:class}
+Let $0\le m\le D$, $K\ge1$, and let $\cS$ be a stopped tree with the top $T$. The class $\cC_m(K,\cS)$ consists of the following data: a finite set $\cL$ of \emph{leaves}; for each leaf $\eta$ a cube $Q(\eta)\in\cS$, a mass $r_\eta>0$, a functional $\xi_\eta\in\cQ_m^*$, a number $\zeta_\eta\in\C$, and numbers $Y_\eta(P)\in\C$ for $P\in\cS$, $P\supsetneq Q(\eta)$. We write $\eta\in S$ if $Q(\eta)\subseteq S$, $d(\eta,S)=d(Q(\eta),S)$, and for $S\in\cS$, $\eta\in S$
+\begin{equation}\label{eq:Xz}
+X_\eta(P)=\xi_\eta(p_{P,Q(\eta)})+Y_\eta(P),\qquad z_\eta^S=\zeta_\eta+\sum_{S\supseteq P\supsetneq Q(\eta)}X_\eta(P).
+\end{equation}
+The conditions are, for all $S\in\cS$, and in \textup{(K2)} for all $P\in\cS$ with $S\subsetneq P$ and all $i\ge d(S,P)$,
+\begin{enumerate}
+\item[(K1)] $\sum_{\eta\in S}2^{d(\eta,S)}r_\eta\norm{\xi_\eta}_S^2\le K2^{-\lambda(S)}b(S)$,
+\item[(K2)] $\sum_{\eta\in S,\,d(\eta,P)=i}r_\eta|Y_\eta(P)|^2\le K2^{-2N_1i}A_P^2b(S)$,
+\item[(K3)] $\sum_{\eta\in S}r_\eta|z_\eta^S|^2\le K\alpha(S)$.
+\end{enumerate}
+The operator of the data is
+\begin{equation}\label{eq:V}
+Vf(\eta)=\zeta_\eta f_{Q(\eta)}+\sum_{P\supsetneq Q(\eta)}f_PX_\eta(P)=\sum_{S\supseteq Q(\eta)}\delta_Sz_\eta^S,\qquad\delta_S=f_S-f_{\widehat S}\ (S\ne T),\quad\delta_T=f_T,
+\end{equation}
+where $P$ and $S$ run through $\cS$. Let $\norm\varphi_{\ell^2(r)}^2=\sum_\eta r_\eta|\varphi_\eta|^2$.
+\end{definition}
+The two formulas in \eqref{eq:V} agree by summation by parts. (K1) says that $\xi_\eta$ has the size of the functional $q\mapsto\int qh\,dw$ for a normalized function $h$ with integral $0$ that lives far below $S$, (K2) says that the $Y_\eta(P)$ are remainders with a gain, and (K3) is the test on indicators.
+\begin{theorem}\label{thm:core}
+Let $0\le m\le D$ and $K\ge1$. For all stopped trees $\cS$, all data in $\cC_m(K,\cS)$ and all $f$ we have $\norm{Vf}_{\ell^2(r)}\le C(K)\norm f_\alpha$, where $C(K)$ depends only on $K$ and on $n,p,C_0$.
+\end{theorem}
+
+\section{Proof of the core theorem: the induction step}\label{sec:step}
+We prove Theorem~\ref{thm:core} by induction from $m=D$ down to $m=0$. The case $m=D$, where all $\xi_\eta$ are $0$, is treated in Section~\ref{sec:base}. Now let $m<D$ and $e=k_{m+1}$, and suppose that the theorem holds for $m+1$, for all $K$ and all stopped trees. Let data in $\cC_m(K,\cS)$ be given. A subset of the leaves satisfies (K1)--(K3) again. The leaves with $\xi_\eta(x^e)=0$ belong to $\cC_{m+1}(K,\cS)$. So we may assume that
+\[
+g_\eta:=\xi_\eta(x^e)\ne0\quad\text{for all }\eta .
+\]
+Let $a_\eta=|g_\eta|^2r_\eta$ and $a(S)=\sum_{\eta\in S}a_\eta$.
+\begin{lemma}[change of the centre]\label{lem:recenter}
+Let $\xi_\eta'$ be functionals with $\xi_\eta'(1)=0$ and $\norm{\xi_\eta'}_S\le C\norm{\xi_\eta}_S$ for all $\eta$ and $S\supseteq Q(\eta)$, let $S_1\subsetneq P$ be in $\cS$, and $i=d(S_1,P)$. Then
+\[
+\sum_{\eta\in S_1}r_\eta|\xi_\eta'(p_{P,Q(\eta)}-p_{P,S_1})|^2\le C(K)2^{-2N_1i}A_P^2b(S_1).
+\]
+\end{lemma}
+\begin{proof}
+If $(S_1,P)$ is inside, then by \eqref{eq:taylor} the sum is at most $C2^{-2N_1i}A_P^2\sum_{\eta\in S_1}r_\eta\norm{\xi_\eta}_{S_1}^2$, and we use (K1). If $(S_1,P)$ is not inside, then $p_{P,S_1}=0$. Let $Q\subseteq S_1$ and $i'=d(Q,P)\ge i$. For the leaves with $Q(\eta)=Q$ we have $|\xi_\eta'(p_{P,Q})|\le C\norm{\xi_\eta}_QA_P2^{-i'/2}$ by \eqref{eq:xi1} and \eqref{eq:inside}. By \eqref{eq:lambda} $\lambda(Q)\ge\frac{\gamma'}\gamma i-i'$; so (K1) for $Q$ gives $\sum_{Q(\eta)=Q}r_\eta\norm{\xi_\eta}_Q^2\le K2^{-\lambda(Q)}b(Q)$, where $\lambda(Q)\ge\max(0,\frac{\gamma'}\gamma i-i')$. Hence by (P2) the sum is at most
+\[
+CKA_P^2b(S_1)\sum_{i'\ge i}2^{-\max(i',\,\gamma'i/\gamma)}\le CKA_P^2b(S_1)\Bigl(2+\frac{\gamma'}\gamma i\Bigr)2^{-\gamma'i/\gamma},
+\]
+and $\gamma'/\gamma=16(N+1)>4N_1$.
+\end{proof}
+
+\subsection{Step A: the dual test with \texorpdfstring{$g$}{g}}\label{ss:stepA}
+For $S\in\cS$ let $\beta_S=\sum_{\eta\in S}r_\eta z_\eta^S\overline{g_\eta}$. By (K3)
+\begin{equation}\label{eq:beta}
+|\beta_S|^2\le K\alpha(S)a(S).
+\end{equation}
+\begin{proposition}\label{prop:dualtest}
+For all $S_0\in\cS$ and all $f$ we have $\bigl|\sum_{S\in\cS,\,S\subsetneq S_0}\delta_S\beta_S\bigr|\le C(K)\norm f_\alpha\,a(S_0)^{1/2}$.
+\end{proposition}
+\begin{proof}
+\emph{The numbers $\rho_P$.} Let $\eta\in P$ and $Q=Q(\eta)\ne P$. Let $m_P(\eta)=\partial^eF_{P,P[Q]}(c_Q)/e!$ if $(Q,P)$ is inside, and $m_P(\eta)=0$ otherwise; this is the coefficient of $(x-c_Q)^e$ in $p_{P,Q}$. By \eqref{eq:F1}
+\[
+|m_P(\eta)|\le CA_P\,\ell(P)^{-|e|}2^{\gamma'(n+N)d(\eta,P)},\qquad2\gamma'(n+N)\le\tfrac12 .
+\]
+Let $\rho_P\ge0$ be defined by $\rho_P^2\alpha(P)=\sum_{\eta\in P,\,Q(\eta)\ne P}|m_P(\eta)|^2a_\eta$. If $\alpha(P)=0$, then $A_P=0$, the right side is $0$, and we put $\rho_P=0$. By \eqref{eq:xi2}, (K1) and (P3)
+\[
+\sum_{\eta\in P}2^{d(\eta,P)}a_\eta\le\ell(P)^{2|e|}Kb(P),\qquad A_P^2b(P)\le C\alpha(P).
+\]
+Let $\EE$ be the mean over the leaves $\eta\in P$ with the weights $a_\eta$. Then, by the Cauchy--Schwarz inequality and Jensen's inequality,
+\[
+\rho_P^2\le C(K)\frac{\EE2^{d(\eta,P)/2}}{\EE2^{d(\eta,P)}}\le C(K)\bigl(\EE2^{d(\eta,P)}\bigr)^{-1/2}\le C(K)\bigl(\EE2^{-d(\eta,P)/4}\bigr)^2 .
+\]
+So $a(P)\rho_P\le C(K)\sum_{\eta\in P}2^{-d(\eta,P)/4}a_\eta$. We add over the cubes $P\subseteq S$. With a suitable $C_2=C_2(K)$ we obtain $\rho_P\le C_2$ for all $P\in\cS$ ($\rho_P=0$ if $a(P)=0$) and
+\begin{equation}\label{eq:sumrho}
+\sum_{P\in\cS,\,P\subseteq S}a(P)\rho_P\le C_2a(S),\qquad S\in\cS .
+\end{equation}
+
+\emph{Stopping cubes.} For $T'\in\cS$ let $\st(T')$ be the set of the maximal cubes $S\in\cS$, $S\subsetneq T'$, with $\sum_{T'\supseteq P\supsetneq S}\rho_P>2C_2$. By \eqref{eq:sumrho}
+\[
+2C_2\sum_{S\in\st(T')}a(S)\le\sum_{P\subseteq T'}\rho_Pa(P)\le C_2a(T').
+\]
+Let $\fT=\{S_0\}\cup\st(S_0)\cup\bigcup_{T'\in\st(S_0)}\st(T')\cup\dots$; then $\sum_{T'\in\fT}a(T')\le2a(S_0)$. Let $\Reg(T')$ be the set of all $S\in\cS$, $S\subseteq T'$, that lie in no cube of $\st(T')$, and let $\cS_{T'}=\Reg(T')\cup\st(T')$. This is a stopped tree with the top $T'$. On every chain in $\Reg(T')$ the sum of the $\rho_P$ is at most $3C_2$. Every $S\in\cS$, $S\subsetneq S_0$, belongs to exactly one of the sets $\cS_{T'}\setminus\{T'\}$, $T'\in\fT$.
+
+For $\eta\in T'$ let $Q''(\eta)$ be the smallest cube of $\cS_{T'}$ that contains $Q(\eta)$, and
+\begin{equation}\label{eq:VT}
+V_{T'}f(\eta)=\sum_{S\in\cS_{T'},\,S\supseteq Q''(\eta)}(f_S-f_{\widehat S})z_\eta^S=z_\eta^{Q''(\eta)}f_{Q''(\eta)}+\sum_{T'\supseteq P\supsetneq Q''(\eta)}f_PX_\eta(P),
+\end{equation}
+where $f_{\widehat{T'}}:=0$. We shall show that for all $f$
+\begin{equation}\label{eq:VTbound}
+\Bigl(\sum_{\eta\in T'}r_\eta|V_{T'}f(\eta)|^2\Bigr)^{1/2}\le C(K)\norm{f\one_{T'^\bullet}}_\alpha .
+\end{equation}
+\emph{The proposition follows from \eqref{eq:VTbound}.} Let $\sD_P$ be the projections of Section~\ref{ss:trees} for the tree of the nodes $P^\bullet$, $P\in\cS$, and let $f^{(T')}$ be the sum of $\sD_Pf$ over the $P\in\Reg(T')$ that have children in $\cS$. Then $(f^{(T')})_S=f_S-f_{T'}$ for $S\in\cS_{T'}$. Hence
+\begin{align*}
+\Bigl|\sum_{S\subsetneq S_0}\delta_S\beta_S\Bigr|&=\Bigl|\sum_{T'\in\fT}\sum_{\eta\in T'}r_\eta V_{T'}f^{(T')}(\eta)\,\overline{g_\eta}\Bigr|\le C(K)\sum_{T'\in\fT}\norm{f^{(T')}}_\alpha a(T')^{1/2}\\
+&\le C(K)\Bigl(\sum_{T'\in\fT}\norm{f^{(T')}}_\alpha^2\Bigr)^{1/2}(2a(S_0))^{1/2},
+\end{align*}
+and $\sum_{T'}\norm{f^{(T')}}_\alpha^2\le C\sum_P\norm{\sD_Pf}_\alpha^2\le C\norm f_\alpha^2$ by Lemma~\ref{lem:tree}(b), (c), since the sets $\Reg(T')$ are disjoint.
+
+\emph{Proof of \eqref{eq:VTbound}.} Let
+\[
+E_{T'}f(\eta)=g_\eta\sum_{T'\supseteq P\supsetneq Q''(\eta)}f_Pm_P(\eta);
+\]
+the cubes $P$ in this sum belong to $\Reg(T')$. By the Cauchy--Schwarz inequality with the weights $\rho_P$ (if $\rho_P=0$, then $m_P(\eta)=0$ for all $\eta$)
+\begin{equation}\label{eq:ET}
+\begin{aligned}
+\sum_{\eta\in T'}r_\eta|E_{T'}f(\eta)|^2&\le\sum_{\eta\in T'}a_\eta\Bigl(\sum_P\rho_P\Bigr)\Bigl(\sum_P\frac{|f_P|^2|m_P(\eta)|^2}{\rho_P}\Bigr)\\
+&\le3C_2\sum_{P\in\Reg(T')}|f_P|^2\rho_P\alpha(P).
+\end{aligned}
+\end{equation}
+For $P_0\in\cS$ we have, by the bound for the chains in $\Reg(T')$,
+\[
+\sum_{P\in\Reg(T'),\,P\subseteq P_0}\rho_P\alpha(P)=\int_{P_0^\bullet}\Bigl(\sum_{P\in\Reg(T'),\,P\subseteq P_0,\,P^\bullet\ni x}\rho_P\Bigr)\alpha\,d\tau(x)\le3C_2\alpha(P_0).
+\]
+So Lemma~\ref{lem:tree}(d) shows that the left side of \eqref{eq:ET} is at most $C(K)\norm{f\one_{T'^\bullet}}_\alpha^2$. The computation in \eqref{eq:ET} with $1$ in place of $f_P$ for $P\subseteq S$ and $0$ for $P\supsetneq S$ gives
+\begin{equation}\label{eq:ETtest}
+\sum_{\eta\in S}r_\eta\Bigl|g_\eta\sum_{S\supseteq P\supsetneq Q''(\eta)}m_P(\eta)\Bigr|^2\le C(K)\alpha(S),\qquad S\in\cS_{T'} .
+\end{equation}
+Now let $\xi_\eta'(q)=\xi_\eta(q)-g_\eta\,\partial^eq(c_{Q(\eta)})/e!$. Since $\partial^ex^{k_i}=0$ for $i\le m$, we have $\xi_\eta'\in\cQ_{m+1}^*$, and by \eqref{eq:xi2} $\norm{\xi_\eta'}_S\le C\norm{\xi_\eta}_S$ for $S\supseteq Q(\eta)$. Moreover $X_\eta(P)-g_\eta m_P(\eta)=\xi_\eta'(p_{P,Q(\eta)})+Y_\eta(P)$. So by \eqref{eq:VT} $V_{T'}-E_{T'}$ is the operator of the following data on $\cS_{T'}$: the leaves are the $\eta\in T'$, with the cube $Q''(\eta)$, the mass $r_\eta$, the functional $\xi_\eta'$, the number $z_\eta^{Q''(\eta)}$, and
+\[
+Y_\eta'(P)=Y_\eta(P)+\xi_\eta'\bigl(p_{P,Q(\eta)}-p_{P,Q''(\eta)}\bigr).
+\]
+\emph{These data belong to $\cC_{m+1}(C(K),\cS_{T'})$.} (K1) holds because $d(Q''(\eta),S)\le d(\eta,S)$. (K2): for the first part of $Y_\eta'(P)$ we add (K2) over all $i'\ge i$. For the second part we use Lemma~\ref{lem:recenter} for the cubes $S_1=Q''(\eta)\subseteq S$ with $d(S_1,P)=i$, and (P2). (K3): the new numbers are $z_\eta^S-g_\eta\sum_{S\supseteq P\supsetneq Q''(\eta)}m_P(\eta)$, and we use (K3) and \eqref{eq:ETtest}. So by the induction hypothesis $V_{T'}-E_{T'}$ is bounded by $C(K)$; only the values of $f$ on $T'^\bullet$ matter. This proves \eqref{eq:VTbound}.
+\end{proof}
+
+\subsection{Step B: change of the basis}\label{ss:stepB}
+For a function $\varphi$ on the leaves and a set $c$ of leaves let $a(c)=\sum_{\eta\in c}a_\eta$ and $\av\varphi c=a(c)^{-1}\sum_{\eta\in c}a_\eta\varphi_\eta$. We write $S$ also for the set of all $\eta\in S$. Let $n_S=\av{z^S/g}S=\beta_S/a(S)$ (and $n_S=0$ if $a(S)=0$), and $V=V_1+V_2$ with
+\[
+V_1f(\eta)=g_\eta\sum_{S\ni\eta}\delta_Sn_S,\qquad V_2f(\eta)=\sum_{S\ni\eta}\delta_S(z_\eta^S-g_\eta n_S).
+\]
+\emph{The operator $V_2$.} For $S_1\in\cS$ with $a(S_1)>0$ the \emph{parts} $c$ of $S_1$ are the sets $\{\eta:\eta\in S'\}$ for $S'\in\ch(S_1)\cap\cS$ with $a(S')>0$, and the sets $\{\eta\}$ with $Q(\eta)=S_1$. For $\eta\in S$ the number $z_\eta^S/g_\eta-n_S$ is the sum of the differences $\av{z^S/g}c-\av{z^S/g}{S_1}$ over all $S_1\subseteq S$ and all parts $c\ni\eta$ of $S_1$. Hence
+\[
+V_2f(\eta)=g_\eta\sum_{c\ni\eta}V^\natural f(c),\qquad V^\natural f(c)=\sum_{S\supseteq S_1}\delta_S\bigl(\av{z^S/g}c-\av{z^S/g}{S_1}\bigr)\quad(c\text{ a part of }S_1).
+\]
+For fixed $S_1$ the function $\sum_cV^\natural f(c)\one_c$ is constant on the parts of $S_1$, and its $a$-mean over $S_1$ is zero. So by orthogonality in $\ell^2(a)$
+\begin{equation}\label{eq:V2}
+\norm{V_2f}_{\ell^2(r)}^2=\sum_ca(c)|V^\natural f(c)|^2 .
+\end{equation}
+$V^\natural$ is the operator of the following data: the leaves are the parts $c$ of all $S_1$; the part $c$ of $S_1$ has the cube $Q(c)=S_1$, the mass $a(c)$, and
+\begin{gather*}
+\xi_c=\av{\xi/g}c-\av{\xi/g}{S_1},\qquad\zeta_c=\av{z^{S_1}/g}c-\av{z^{S_1}/g}{S_1},\\
+Y_c(P)=\av{\varphi/g}c-\av{\varphi/g}{S_1},\quad\varphi_\eta=Y_\eta(P)+\xi_\eta\bigl(p_{P,Q(\eta)}-p_{P,S_1}\bigr)\qquad(P\supsetneq S_1).
+\end{gather*}
+Indeed, then $X_c(P)=\xi_c(p_{P,S_1})+Y_c(P)=\av{X(P)/g}c-\av{X(P)/g}{S_1}$, and $z_\eta^S=z_\eta^{S_1}+\sum_{S\supseteq P\supsetneq S_1}X_\eta(P)$ for $\eta\in S_1$; so $z_c^S=\av{z^S/g}c-\av{z^S/g}{S_1}$.
+
+\emph{These data belong to $\cC_{m+1}(C(K),\cS)$.} First, $\xi_c(x^{k_i})=0$ for $i\le m$, and
+\[
+\xi_c(x^e)=\av{g/g}c-\av{g/g}{S_1}=1-1=0;
+\]
+so $\xi_c\in\cQ_{m+1}^*$. For every family of numbers $\varphi_\eta$, and also for functionals $\varphi_\eta$ with one of the norms $\norm\cdot_S$ in place of the absolute value, we have
+\begin{equation}\label{eq:parts}
+\sum_{c\text{ part of }S_1}a(c)\bigl|\av{\varphi/g}c-\av{\varphi/g}{S_1}\bigr|^2\le4\sum_{\eta\in S_1}r_\eta|\varphi_\eta|^2 .
+\end{equation}
+(K1): by \eqref{eq:parts} with the norm $\norm\cdot_S$,
+\[
+\sum_{c:\,d(Q(c),S)=i}a(c)\norm{\xi_c}_S^2\le4\sum_{\eta\in S,\,d(\eta,S)\ge i}r_\eta\norm{\xi_\eta}_S^2 .
+\]
+We multiply by $2^i$, add over $i$, and use (K1) for the given data.
+
+(K2): let $S_1\subseteq S$ and $i=d(S_1,P)$. By \eqref{eq:parts}, by (K2) for $S_1$, summed over $i'\ge i$, and by Lemma~\ref{lem:recenter},
+\[
+\sum_{c\text{ part of }S_1}a(c)|Y_c(P)|^2\le C(K)2^{-2N_1i}A_P^2b(S_1).
+\]
+We add over the $S_1\subseteq S$ with $d(S_1,P)=i$ and use (P2).
+
+(K3): by orthogonality
+\[
+\sum_{Q(c)\subseteq S}a(c)|z_c^S|^2=\sum_{\eta\in S}a_\eta\Bigl|\frac{z_\eta^S}{g_\eta}-n_S\Bigr|^2\le\sum_{\eta\in S}r_\eta|z_\eta^S|^2\le K\alpha(S).
+\]
+So \eqref{eq:V2} and the induction hypothesis give $\norm{V_2f}_{\ell^2(r)}\le C(K)\norm f_\alpha$.
+
+\emph{The operator $V_1$.} Let $\varphi\in\ell^2(a)$ and $\varphi_S=\av\varphi S$; if $a(S)=0$, then $\beta_S=0$, and we put $\varphi_S=\varphi_{\widehat S}$. We have $\sum_\eta r_\eta V_1f(\eta)\overline{g_\eta\varphi_\eta}=\sum_S\delta_S\beta_S\overline{\varphi_S}$, and we must bound this by $C(K)\norm f_\alpha\norm\varphi_{\ell^2(a)}$. The term with $S=T$ is at most $K^{1/2}|f_T|\alpha(T)^{1/2}a(T)^{1/2}|\varphi_T|$ by \eqref{eq:beta}, and we use Lemma~\ref{lem:tree}(a). The sum of the other terms is
+\begin{equation}\label{eq:V1split}
+\sum_P\sum_{S\in\ch(P)\cap\cS}\delta_S\beta_S(\overline{\varphi_S}-\overline{\varphi_P})+\sum_P\overline{\varphi_P}\,L_P(f),\qquad L_P(f)=\sum_{S\in\ch(P)\cap\cS}\delta_S\beta_S .
+\end{equation}
+By \eqref{eq:beta} the first double sum is at most
+\[
+\Bigl(\sum_{S\ne T}\alpha(S)|\delta_S|^2\Bigr)^{1/2}\Bigl(K\sum_{S\ne T}a(S)|\varphi_S-\varphi_{\widehat S}|^2\Bigr)^{1/2}\le C(K)\norm f_\alpha\norm\varphi_{\ell^2(a)} ,
+\]
+where the first factor was estimated by Lemma~\ref{lem:tree}(b). It remains to estimate the last sum in \eqref{eq:V1split}.
+
+The number $L_P(f)$ depends only on $\sD_Pf$. Let $\theta_P$ be the least constant with $|L_P(f)|\le\theta_P\norm{\sD_Pf}_\alpha$ for all $f$, and choose $h_P=\sD_Ph_P$ with $\norm{h_P}_\alpha\le1$ and $L_P(h_P)\ge\theta_P/2$. Let $S_0\in\cS$ and $f_0=\sum_{P\subseteq S_0}\theta_Ph_P$. By Proposition~\ref{prop:dualtest} and Lemma~\ref{lem:tree}(c)
+\begin{align*}
+\tfrac12\sum_{P\subseteq S_0}\theta_P^2&\le\sum_{P\subseteq S_0}L_P(f_0)=\sum_{S\subsetneq S_0}\bigl((f_0)_S-(f_0)_{\widehat S}\bigr)\beta_S\\
+&\le C(K)\norm{f_0}_\alpha a(S_0)^{1/2}\le C(K)\Bigl(\sum_{P\subseteq S_0}\theta_P^2\Bigr)^{1/2}a(S_0)^{1/2} .
+\end{align*}
+So $\sum_{P\subseteq S_0}\theta_P^2\le C(K)a(S_0)$ for all $S_0\in\cS$. Lemma~\ref{lem:tree}(d) for the measure $a$ on the set of the leaves with the weight $1$, and Lemma~\ref{lem:tree}(b) give
+\[
+\Bigl|\sum_P\overline{\varphi_P}L_P(f)\Bigr|\le\Bigl(\sum_P|\varphi_P|^2\theta_P^2\Bigr)^{1/2}\Bigl(\sum_P\norm{\sD_Pf}_\alpha^2\Bigr)^{1/2}\le C(K)\norm\varphi_{\ell^2(a)}\norm f_\alpha .
+\]
+Hence $\norm{V_1f}_{\ell^2(r)}\le C(K)\norm f_\alpha$. This completes the induction step. \qed
+
+\section{Proof of the core theorem: the base case \texorpdfstring{$m=D$}{m=D}}\label{sec:base}
+Now $\xi_\eta=0$ and $X_\eta(P)=Y_\eta(P)$ for all $\eta$ and $P$. The sums are estimated by their size only. A cube $S\in\cS$ is called \emph{heavy} if
+\[
+A_S\ge2^{-Bd(S,P)}A_P\qquad\text{for all }P\in\cS,\ P\supsetneq S,
+\]
+and otherwise \emph{light}. The top $T$ is heavy. Let $S_*$ be the smallest heavy cube that contains $S$, and $j(S)=d(S,S_*)$. We claim that for light $S$
+\begin{equation}\label{eq:light}
+A_S<2^{-Bj(S)}A_{S_*},\qquad A_S^2b(S)\le C2^{-\delta_0j(S)}\alpha(S).
+\end{equation}
+By definition there is $P_1\supsetneq S$ with $A_S<2^{-Bd(S,P_1)}A_{P_1}$. If $P_1\subsetneq S_*$, then $P_1$ is light, and we continue with $P_1$. After finitely many steps we get $A_S<2^{-Bd(S,P)}A_P$ with $P\supseteq S_*$. Since $S_*$ is heavy, $A_P\le2^{Bd(S_*,P)}A_{S_*}$; this gives the first claim. The second one is (P4). Moreover, for $t\ge1$ and with the ancestor $P^{(t)}$ of $P$ in $\cS$ such that $d(P,P^{(t)})=t$ (if it exists),
+\begin{equation}\label{eq:ancestors}
+\sum_{P\in\cS}|f_P-f_{P^{(t)}}|^2\alpha(P)\le Ct^2\norm f_\alpha^2 ,
+\end{equation}
+because $|f_P-f_{P^{(t)}}|\le\sum_{i<t}|\delta_{P^{(i)}}|$, $\sum_P|\delta_{P^{(i)}}|^2\alpha(P)\le\sum_{S\ne T}|\delta_S|^2\alpha(S)$ for each $i<t$, and Lemma~\ref{lem:tree}(b) applies.
+
+Let $Q=Q(\eta)$. We split $Vf(\eta)=\mathrm I+\mathrm{II}+\mathrm{III}$, where
+\[
+\mathrm I=\zeta_\eta(f_Q-f_{Q_*}),\qquad\mathrm{II}=\sum_{P\supsetneq Q}(f_P-f_{P_*})X_\eta(P),\qquad\mathrm{III}=\zeta_\eta f_{Q_*}+\sum_{P\supsetneq Q}f_{P_*}X_\eta(P).
+\]
+\emph{The term $\mathrm{II}$.} Let $i,t\ge1$. The terms with $d(\eta,P)=i$ and $j(P)=t$ have a square sum of at most
+\[
+\sum_{j(P)=t}|f_P-f_{P^{(t)}}|^2K2^{-2N_1i}A_P^2b(P)\le C(K)2^{-2N_1i-\delta_0t}t^2\norm f_\alpha^2 ,
+\]
+by (K2) for the children of $P$, (P2), \eqref{eq:light} and \eqref{eq:ancestors}. We add the square roots over $i$ and $t$.
+
+\emph{The term $\mathrm I$.} If $Q$ is heavy, then $\mathrm I=0$. Let $R$ be a light cube with a heavy parent, and let $\cL_R$ be the set of all $S\in\cS$, $S\subseteq R$, such that all cubes between $S$ and $R$ (both included) are light. Then $S_*=\widehat R$ for $S\in\cL_R$, and every light cube lies in exactly one $\cL_R$. Let $c_Q=\sum_{Q(\eta)=Q}r_\eta|\zeta_\eta|^2$. For $S\in\cL_R$ we have
+\begin{equation}\label{eq:lightC}
+\sum_{Q\in\cL_R,\,Q\subseteq S}c_Q\le C(K)\alpha(S).
+\end{equation}
+Indeed, $\zeta_\eta=z_\eta^S-\sum_{S\supseteq P\supsetneq Q}X_\eta(P)$. For $z_\eta^S$ we use (K3). For fixed $i=d(\eta,P)$ the terms of the sum have a square sum of at most
+\[
+\sum_{P\in\cL_R,\,P\subseteq S}K2^{-2N_1i}A_P^2b(P)\le C(K)2^{-2N_1i}\sum_{P\in\cL_R,\,P\subseteq S}2^{-\delta_0j(P)}\alpha(P)\le C(K)2^{-2N_1i}\alpha(S),
+\]
+because $j(P)>d(P,S)$, and the cubes $P$ with $d(P,S)=t$ contribute at most $2^{-\delta_0t}\alpha(S)$. We add the square roots over $i$. This proves \eqref{eq:lightC}. If $S_0\in\cS$, $S_0\subseteq R$ and $S_0\notin\cL_R$, then no $Q\in\cL_R$ lies in $S_0$; if $S_0\supsetneq R$, we use \eqref{eq:lightC} for $S=R$. So the numbers $c_Q$, $Q\in\cL_R$, satisfy the hypothesis of Lemma~\ref{lem:tree}(d) up to the factor $C(K)$. Let $f^R=\delta_R\one_{R^\bullet}+\sum\sD_Pf$, where the sum is over the $P\in\cL_R$ that have children in $\cS$. Then $(f^R)_Q=f_Q-f_{\widehat R}$ for $Q\in\cL_R$. By Lemma~\ref{lem:tree}(d), (c) the leaves with $Q(\eta)\in\cL_R$ contribute to $\norm{\mathrm I}_{\ell^2(r)}^2$ at most
+\[
+C(K)\norm{f^R}_\alpha^2\le C(K)\Bigl(|\delta_R|^2\alpha(R)+\sum_{P\in\cL_R}\norm{\sD_Pf}_\alpha^2\Bigr).
+\]
+The sum over all $R$ is at most $C(K)\norm f_\alpha^2$ by Lemma~\ref{lem:tree}(b).
+
+\emph{The term $\mathrm{III}$.} We have
+\[
+\mathrm{III}=z_\eta^Tf_{Q_*}+\sum_{P\supsetneq Q}(f_{P_*}-f_{Q_*})X_\eta(P),
+\]
+and $P_*=Q_*$ unless $P\supsetneq Q_*$. \emph{First term.} Let $G_0$ be heavy. For $\eta\in G_0$ we have $z_\eta^T=z_\eta^{G_0}+\sum_{P\supsetneq G_0}X_\eta(P)$. Let $P\supsetneq G_0$ and $i=d(G_0,P)$. By (K2), summed over $i'\ge i$, by the definition of a heavy cube and by (P3)
+\[
+\sum_{\eta\in G_0}r_\eta|X_\eta(P)|^2\le CK2^{-2N_1i}A_P^2b(G_0)\le CK2^{-2(N_1-B)i}A_{G_0}^2b(G_0)\le C(K)2^{-2(N_1-B)i}\alpha(G_0).
+\]
+Since $N_1-B\ge\frac14$, we may add the square roots over $i$; with (K3) for $G_0$ we get $\sum_{\eta\in G_0}r_\eta|z_\eta^T|^2\le C(K)\alpha(G_0)$. The sets $G^\bullet$, $G$ heavy, form a tree that satisfies \eqref{eq:A2tree}. So Lemma~\ref{lem:tree}(d) for this tree bounds the first term.
+
+\emph{Second term.} For $P\supsetneq Q_*$ we have $|f_{P_*}-f_{Q_*}|\le|f_P-f_{Q_*}|+|f_P-f_{P_*}|$. The part with $|f_P-f_{P_*}|$ is estimated like $\mathrm{II}$. For the other part let $G=Q_*$, $P=G^{(i)}$ with $i\ge1$, and $t=d(Q,G)\ge0$. For fixed $i$ and $t$ the square sum is, by (K2) for $S=G$, by heaviness, (P3) and \eqref{eq:ancestors}, at most
+\[
+\sum_G|f_{G^{(i)}}-f_G|^2K2^{-2N_1(i+t)}A_{G^{(i)}}^2b(G)\le C(K)2^{-2(N_1-B)i-2N_1t}\,i^2\norm f_\alpha^2 .
+\]
+We add the square roots over $i$ and $t$. This completes the proof of Theorem~\ref{thm:core}. \qed
+
+\section{The main sums}\label{sec:main}
+Let $\mathsf M\ge1$ be an integer and $l_j=2^{-j}L$. Constants $C_\kappa$ may depend also on $\kappa$. We write $\norm f_u^2=\int_{Q_0}|f|^2u\,d\sigma$ and $\norm g_{1/v}^2=\int_{Q_0'}|g|^2v^{-1}dw$. In this section $f$ and $g$ are arbitrary functions with finite norms; the weights $u,v$ are fixed.
+\begin{proposition}\label{prop:main}
+We have
+\begin{align}
+\sum_{j\le\mathsf M}\ \sum_{\substack{J\in\cD_{j+\kappa}'\text{ good}\\J\cap K_0\ne\emptyset}}\norm{\Delta_J'\wT\Pi_jf}_{L^2(\nu)}^2&\le C_\kappa\Lambda^2\norm f_u^2,\label{eq:mainF}\\
+\sum_{j\le\mathsf M}\ \sum_{\substack{I\in\cD_{j+\kappa}\text{ good}\\I\cap K_0\ne\emptyset}}\norm{\Delta_I\wT^*\Pi_j'g}_{L^2(\mu)}^2&\le C_\kappa\Lambda^2\norm g_{1/v}^2 .\label{eq:mainB}
+\end{align}
+\end{proposition}
+
+\subsection{Coefficients}\label{ss:coeff}
+Let $J\in\cD'$. Let $h_1,\dots,h_{d'}$ be an orthonormal basis of the range of $\Delta_J'$ in $L^2(\nu)$; $d'\le2^n$. Let $\widetilde h_i=\Delta_J'(v\overline{h_i})$. Since $\Delta_J'$ is an orthogonal projection in $L^2(w)$, we have $\int\Delta_J'\varphi\,\overline{h_i}\,d\nu=\int\varphi\,\widetilde h_i\,dw$. So
+\begin{equation}\label{eq:coeff}
+\norm{\Delta_J'\varphi}_{L^2(\nu)}^2=\sum_i\Bigl|\int\varphi\,\widetilde h_i\,dw\Bigr|^2 .
+\end{equation}
+The functions $\widetilde h_i$ vanish off $J^\circ$ and have integral $0$ with respect to $w$. By Lemma~\ref{lem:tree}(b) for the weight $v^{-1}$ we have $\norm{\widetilde h_i}_{1/v}\le C\norm{v\overline{h_i}}_{1/v}=C$. Hence
+\begin{equation}\label{eq:coeffL1}
+\int|\widetilde h_i|\,dw\le C\nu(J^\circ)^{1/2} .
+\end{equation}
+In the same way $\norm{\Delta_I\varphi}_{L^2(\mu)}^2=\sum_i|\int\varphi\,\widetilde h_i\,d\sigma|^2$ for $I\in\cD$, with functions $\widetilde h_i$ on $I$ that have integral $0$ with respect to $\sigma$ and satisfy $\int|\widetilde h_i|\,d\sigma\le C\mu(I)^{1/2}$.
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:mainF}}{(9.1)}}\label{ss:mainF}
+Let $d_0=\Pi_0f$ and $d_k=(\Pi_k-\Pi_{k-1})f$ for $k\ge1$. Let $J$ be as in \eqref{eq:mainF} and $Q(J)=P_j(J)$. On $P_k(J)$ the function $d_k$ is constant and equal to $\delta_{P_k(J)}=f_{P_k(J)}-f_{P_{k-1}(J)}$ (and $\delta_{Q_0}=f_{Q_0}$). So
+\begin{equation}\label{eq:twosums}
+\wT\Pi_jf=\sum_{k=0}^j\delta_{P_k(J)}\wT\one_{P_k(J)}+\sum_{k=1}^j\wT\bigl(\one_{Q_0\setminus P_k(J)}d_k\bigr).
+\end{equation}
+\emph{The first sum.} By \eqref{eq:coeff} the coefficients of its image under $\Delta_J'$ are $\Lambda\sum_{S\supseteq Q(J)}\delta_Sz_\eta^S=\Lambda Vf(\eta)$ for the following data in Case (F), with the stopped tree $\cS=\cD_0\cup\dots\cup\cD_{\mathsf M}$. The leaves are the pairs $\eta=(J,i)$, with $Q(\eta)=Q(J)$, $r_\eta=1$,
+\begin{equation}\label{eq:dataF}
+\begin{gathered}
+\xi_\eta(q)=\int q\,\widetilde h_i\,dw,\qquad z_\eta^S=\frac1\Lambda\int\wT\one_S\,\widetilde h_i\,dw,\qquad\zeta_\eta=z_\eta^{Q(J)},\\
+F_{P,P'}(x)=\frac1\Lambda\int_{P\setminus P'}k(x,y)\,d\sigma(y),\qquad X_\eta(P)=z_\eta^P-z_\eta^{P[Q]}=\int F_{P,P[Q]}\,\widetilde h_i\,dw\quad(Q=Q(J)),
+\end{gathered}
+\end{equation}
+and $Y_\eta(P)=X_\eta(P)-\xi_\eta(p_{P,Q})$. In the last formula for $X_\eta(P)$ we could replace $\wk$ by $k$, because $|x-y|\ge4\sqrt n\ell(J)>h(x)$ for $x\in J^\circ$ and $y\in P\setminus P[Q]$ by \eqref{eq:separation}. (P5) holds because $|D_x^jk(x,y)|\le C_0|x-y|^{-n-j}$ for $j\le N+1$.
+
+\emph{These data belong to $\cC_0(C_\kappa,\cS)$.} (K3): by \eqref{eq:coeff}, by Lemma~\ref{lem:tree}(b) for the weight $v$, and by \eqref{eq:L2test}
+\[
+\sum_{\eta\in S}|z_\eta^S|^2\le\Lambda^{-2}\sum_J\norm{\Delta_J'\wT\one_S}_{L^2(\nu)}^2\le C\Lambda^{-2}\norm{\wT\one_S}_{L^2(\nu)}^2\le Cu(S).
+\]
+(K1): let $S\supseteq Q(J)$. Since $\int\widetilde h_i\,dw=0$, we have
+\[
+\xi_\eta((x-c_S)^k)=\int\bigl[(x-c_S)^k-(c_J-c_S)^k\bigr]\widetilde h_i\,dw ,
+\]
+so by \eqref{eq:coeffL1} $\norm{\xi_\eta}_S\le C2^{-d(\eta,S)}\nu(J^\circ)^{1/2}$. For fixed $d(\eta,S)$ the sets $J^\circ$ are disjoint subsets of $S^\circ$. With $d_S=\min_{\eta\in S}d(\eta,S)$ we get
+\[
+\sum_{\eta\in S}2^{d(\eta,S)}\norm{\xi_\eta}_S^2\le C\sum_{i\ge d_S}2^{-i}b(S)\le C2^{-d_S}b(S).
+\]
+We show that $d_S\ge\lambda(S)-C_\kappa$. Let $S\subseteq S'\subsetneq P$, let $(S',P)$ be not inside, $d=d(S',P)$, and $Q(J)\subseteq S$. Then
+\[
+\dist(J,P\setminus P[S'])\le\diam S'+2^{-\gamma'd}\ell(P)\le C2^{-\gamma'd}\ell(P),
+\]
+and by \eqref{eq:separation} this distance is at least $\frac12U2^{-\gamma d(\eta,P)}\ell(P)$. So $d(\eta,P)\ge\frac{\gamma'}\gamma d-C_\kappa$, that is, $d(\eta,S)\ge\frac{\gamma'}\gamma d(S',P)-d(S,P)-C_\kappa$. This proves (K1).
+
+(K2): we have $Y_\eta(P)=\int(F_{P,P[Q]}-p_{P,Q})\,\widetilde h_i\,dw$. Let $i'=d(Q,P)$. If $(Q,P)$ is inside, then $|F_{P,P[Q]}-p_{P,Q}|\le CA_P2^{-N_1i'}$ on $Q$ by Taylor's formula and \eqref{eq:inside}. If $(Q,P)$ is not inside, then $p_{P,Q}=0$, and $i'\le C_\kappa$, because by \eqref{eq:separation}
+\[
+2^{-\gamma'i'}\ell(P)>\dist(Q,P\setminus P[Q])\ge\bigl(\tfrac12U2^{-\gamma i'}-\sqrt n\,2^{-i'}\bigr)\ell(P)
+\]
+and $\gamma<\gamma'<1$. In this case we use $\int\widetilde h_i\,dw=0$ and, on $J$, by \eqref{eq:F1} and \eqref{eq:separation},
+\[
+|F_{P,P[Q]}(x)-F_{P,P[Q]}(c_J)|\le C\ell(J)\sup_J|\nabla F_{P,P[Q]}|\le C_\kappa A_P\le C_\kappa'A_P2^{-N_1i'} .
+\]
+In both cases $|Y_\eta(P)|\le C_\kappa A_P2^{-N_1i'}\nu(J^\circ)^{1/2}$ by \eqref{eq:coeffL1}. We add the squares over the disjoint cubes $J\subset S$ of one generation. This proves (K2).
+
+So Theorem~\ref{thm:core} shows that the first sum in \eqref{eq:twosums} contributes at most $C_\kappa\Lambda\norm f_u$ to the square root of the left side of \eqref{eq:mainF}.
+
+\emph{The second sum.} Let $1\le k\le j$ and $P=P_k(J)$. By the definition of a good cube, $|x-y|\ge\varrho_k:=U2^{-\gamma(j-k)}l_k\ge4\sqrt n\ell(J)$ for $x\in J$, $y\in Q_0\setminus P$. So $\wk=k$ again, and since $\widetilde h_i$ has integral $0$,
+\begin{equation}\label{eq:far1}
+\begin{aligned}
+\Bigl|\int\wT(\one_{Q_0\setminus P}d_k)\,\widetilde h_i\,dw\Bigr|&\le C\nu(J^\circ)^{1/2}\ell(J)\int_{Q_0\setminus P}\frac{|d_k(y)|\,d\sigma(y)}{|c_J-y|^{n+1}}\\
+&\le C_\kappa\nu(J^\circ)^{1/2}2^{-(j-k)/2}\,l_k\int\frac{|d_k(y)|\,d\sigma(y)}{(l_k+|c_P-y|)^{n+1}} .
+\end{aligned}
+\end{equation}
+Here we used $|c_J-y|\ge\frac{\varrho_k}{2l_k}(l_k+|c_J-y|)$, $\ell(J)=2^{-\kappa-(j-k)}l_k$ and $\gamma(n+1)\le\frac12$. We claim that
+\begin{equation}\label{eq:far2}
+\sum_{P\in\cD_k}\nu(P^\circ)\Bigl(l_k\int\frac{|d_k(y)|\,d\sigma(y)}{(l_k+|c_P-y|)^{n+1}}\Bigr)^2\le C\Lambda^2\norm{d_k}_u^2 .
+\end{equation}
+\emph{Proof of \eqref{eq:far2}.} For $q\ge0$ consider the part of the integral with $2^ql_k\le l_k+|c_P-y|<2^{q+1}l_k$; it is empty if $2^ql_k>CL$. Let $l=\min(2^ql_k,L)$. This part, with the factor $l_k$, is at most
+\[
+C2^{-q}(2^ql_k)^{-n}\sum_I\int_I|d_k|\,d\sigma\le C2^{-q}(2^ql_k)^{-n}\sum_I\mu(I)^{1/2}\norm{\one_Id_k}_u ,
+\]
+where $I$ runs through at most $C$ cubes of $\cD$ of side $l$ with distance at most $C2^ql_k$ to $P$. So its contribution to \eqref{eq:far2} is at most
+\[
+C2^{-2q}(2^ql_k)^{-2n}\sum_{I\in\cD,\,\ell(I)=l}\norm{\one_Id_k}_u^2\,\mu(I)\,\nu\{x:|x-c_I|\le Cl,\ h(x)<l\}\le C2^{-2q}\Lambda^2\norm{d_k}_u^2
+\]
+by Lemma~\ref{lem:munu}(a). We add the square roots over $q$. This proves \eqref{eq:far2}.
+
+In \eqref{eq:far1} we square, add over $i$ and over the $J\in\cD_{j+\kappa}'$ in $P$, whose sets $J^\circ$ are disjoint subsets of $P^\circ$, and then over $P\in\cD_k$. With \eqref{eq:far2} we get for fixed $j$ and $k$ the bound $C_\kappa2^{-(j-k)}\Lambda^2\norm{d_k}_u^2$. For fixed $j-k$ we add over $k$; by Lemma~\ref{lem:tree}(b) $\sum_k\norm{d_k}_u^2\le C\norm f_u^2$. Finally we add the square roots over $j-k\ge0$. So the second sums in \eqref{eq:twosums} contribute at most $C_\kappa\Lambda\norm f_u$ to the square root of the left side of \eqref{eq:mainF}. This proves \eqref{eq:mainF}.
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:mainB}}{(9.2)}}\label{ss:mainB}
+Let $d_0'=\Pi_0'g$ and $d_k'=(\Pi_k'-\Pi_{k-1}')g$ for $k\ge1$. Let $I$ be as in \eqref{eq:mainB}, let $P_k=P_k(I)\in\cD_k'$ for $0\le k\le j$, and $Q(I)=P_j$. Let $g_S$ be the average of $g$ over $S^\circ$ with respect to $w$, $\delta_S=g_S-g_{\widehat S}$ and $\delta_{Q_0'}=g_{Q_0'}$. On $P_k$ we have
+\begin{equation}\label{eq:dprime}
+d_k'=\delta_{P_k}\one_{P_k^\circ}+e_t\one_{\{t\}},
+\end{equation}
+where $\{t\}$ is the singleton in $P_k$ that is new in the generation $k$, if there is one: for $k\ge1$ this means $l_k\le\ell_t<2l_k$, and $e_t=g(t)-g_{P_{k-1}}$; for $k=0$ it means $\ell_t\ge L$, and $e_t=g(t)$. So $\Delta_I\wT^*\Pi_j'g$ consists of three parts.
+
+\emph{Part \textup{(i)}: $\sum_{S\supseteq Q(I)}\delta_S\,\Delta_I\wT^*\one_{S^\circ}$.} Its coefficients are $\Lambda Vg(\eta)$ for data in Case (B) with $\cS=\cD_0'\cup\dots\cup\cD_{\mathsf M}'$: the leaves are the pairs $\eta=(I,i)$, with $Q(\eta)=Q(I)$, $r_\eta=1$,
+\begin{gather*}
+\xi_\eta(q)=\int q\,\widetilde h_i\,d\sigma,\qquad z_\eta^S=\frac1\Lambda\int\wT^*\one_{S^\circ}\,\widetilde h_i\,d\sigma,\qquad\zeta_\eta=z_\eta^{Q(I)},\\
+F_{P,P'}(y)=\frac1\Lambda\int_{P^\circ\setminus P'^\circ}\overline{\wk(x,y)}\,dw(x),\qquad X_\eta(P)=z_\eta^P-z_\eta^{P[Q]}=\int F_{P,P[Q]}\,\widetilde h_i\,d\sigma .
+\end{gather*}
+To check (P5), note that $P^\circ\setminus P'^\circ$ is contained in $P\setminus P'$ or in $(P\setminus P')\cup\{t\}$ with one point $t\in P'$ such that $\ell_t\ge\ell(P)/2$. By \eqref{eq:ktilde}
+\[
+|D_y^j\wk(x,y)|\le C|x-y|^{-n-j}\quad(x\in P\setminus P'),\qquad|D_y^j\wk(t,y)|\le C\ell(P)^{-n-j}\le C\dist(y,P\setminus P')^{-n-j}
+\]
+for $y\in P'$; so \eqref{eq:F1} holds. (K3) follows from Lemma~\ref{lem:nodes} and from Lemma~\ref{lem:tree}(b) for the weight $1/u$. (K1) and (K2) are proved as in Section~\ref{ss:mainF}, with $\mu(I)$ in place of $\nu(J^\circ)$ and $b(S)=\mu(S)$. So by Theorem~\ref{thm:core} Part (i) contributes at most $C_\kappa\Lambda\norm g_{1/v}$.
+
+\emph{Part \textup{(ii)}: $\sum_ke_{t_k}\Delta_I\wT^*\one_{\{t_k\}}$,} where $\{t_k\}$ is the singleton in \eqref{eq:dprime} for $P_k=P_k(I)$. For $k=0$ we use $\sum_I\norm{\Delta_I\wT^*\one_{\{t\}}}_{L^2(\mu)}^2\le C\Lambda^2v(t)^{-1}w_t$, by Lemma~\ref{lem:tree}(b) and Lemma~\ref{lem:nodes}. Let $k\ge1$ and $t=t_k$. By \eqref{eq:ktilde} $|D_y\wk(t,y)|\le Cl_k^{-n-1}$ for $y\in I$. So the coefficients are at most $C|e_t|\,\mu(I)^{1/2}\ell(I)\,w_t\,l_k^{-n-1}$. For the cubes $I\in\cD_{j+\kappa}$ in a fixed $P_k\in\cD_k'$ their square sum is at most
+\[
+C2^{-2(j-k)}|e_t|^2w_t^2\,l_k^{-2n}\mu(P_k)\le C2^{-2(j-k)}\Lambda^2|e_t|^2v(t)^{-1}w_t .
+\]
+Here we used $w_t^2=\nu(\{t\})v(t)^{-1}w_t$ and $\nu(\{t\})\mu(P_k)\le C\Lambda^2l_k^{2n}$; for the last inequality we cover $P_k\cap Q_0$ by cubes $I'\in\cD$ of side $2l_k>h(t)$ and apply Lemma~\ref{lem:munu}(a) to them. For fixed $j-k$ we add over $k$ and over all $P_k$; since $|e_t|^2v(t)^{-1}w_t$ is the contribution of the point $t$ to $\norm{\Delta_{P_{k-1}}'g}_{1/v}^2$, the sum is at most $C2^{-2(j-k)}\Lambda^2\sum_{J\in\cD'}\norm{\Delta_J'g}_{1/v}^2\le C2^{-2(j-k)}\Lambda^2\norm g_{1/v}^2$. We add the square roots over $j-k$.
+
+\emph{Part \textup{(iii)}: $\sum_{k=1}^j\Delta_I\wT^*(\one_{Q_0'\setminus P_k}d_k')$.} For $x\in Q_0'\setminus P_k$ and $y\in I$ we have $|x-y|\ge\varrho_k$ and $|D_y\wk(x,y)|\le C|x-y|^{-n-1}$. So we obtain \eqref{eq:far1} with the roles of $\sigma$ and $w$ exchanged. In the proof of \eqref{eq:far2} we use now the cubes $J'\in\cD'$ of side $l=\min(2^{q+1}l_k,L)\ge2l_k$. Since $d_k'(x)=0$ if $h(x)\ge2l_k$, we have $\int_{J'}|d_k'|\,dw\le\nu(J'^\circ)^{1/2}\norm{\one_{J'}d_k'}_{1/v}$, and
+\[
+\nu(J'^\circ)\,\mu\{y:|y-c_{J'}|\le Cl\}\le C\Lambda^2l^{2n}
+\]
+by Lemma~\ref{lem:munu}(a), if we cover the second set by cubes of $\cD$ of side $l$. The rest is unchanged. This completes the proof of Proposition~\ref{prop:main}. \qed
+
+\section{End of the proof of Theorem \ref{thm:all}}\label{sec:end}
+Let $p\ge2$ and let $f,g$ be as in Section~\ref{ss:grids}. Let $\mathsf M>\kappa$, let $\omega,\omega'$ be independent and uniformly distributed in $[0,L/8)^n$, and let $\E$ be the expectation. Put
+\[
+f^{\mathrm{good}}=\sum\{\Delta_If:I\in\cD_i,\ i<\mathsf M,\ I\text{ good}\},\qquad f^{\mathrm{bad}}=\sum\{\Delta_If:I\in\cD_i,\ i<\mathsf M,\ I\text{ not good}\},
+\]
+so $\Pi_{\mathsf M}f=\Pi_0f+f^{\mathrm{good}}+f^{\mathrm{bad}}$. Define $g^{\mathrm{good}}$, $g^{\mathrm{bad}}$ in the same way with $\Delta_J'$, $J\in\cD'$. If $I\cap K_0=\emptyset$, then $\Delta_If=0$; so only cubes that meet $K_0$ occur.
+
+\subsection{The bad cubes}\label{ss:bad}
+Let $\omega$ be fixed. Then it depends only on $\omega'$ whether $I\in\cD$ is good. For every $\omega'$ the map $f\mapsto f^{\mathrm{bad}}$ is a martingale transform with multipliers $0$ and $1$. So for $1<q<\infty$ it is bounded on $L^q(\sigma)$ with a norm that depends only on $q$ (Burkholder). By \eqref{eq:prob} and orthogonality $\E\norm{f^{\mathrm{bad}}}_{L^2(\sigma)}^2\le\delta_\kappa\norm f_{L^2(\sigma)}^2$. We interpolate the linear operator $f\mapsto f^{\mathrm{bad}}$ on the functions that vanish off $K_0$, considered as a map from $L^q(\sigma)$ to $L^q(\sigma\otimes d\omega')$, between $q=2$ and $q=2p$. In the same way we interpolate $g\mapsto g^{\mathrm{bad}}$ between $q=2$ and $q=(1+p')/2$. By the Riesz--Thorin theorem
+\begin{equation}\label{eq:bad}
+\E\norm{f^{\mathrm{bad}}}_{L^p(\sigma)}+\E\norm{g^{\mathrm{bad}}}_{L^{p'}(w)}\le\eps_\kappa,\qquad\eps_\kappa\to0\quad(\kappa\to\infty),
+\end{equation}
+where $\eps_\kappa$ depends only on $\kappa,n,p$.
+Since the norms of $\Pi_{\mathsf M}'g$ and $\Pi_0f+f^{\mathrm{good}}$ are at most $C$, we get with $C_3=C_3(n,p)$
+\begin{equation}\label{eq:badest}
+\E\bigl|\ip{\wT\Pi_{\mathsf M}f}{\Pi_{\mathsf M}'g}-\ip{\wT(\Pi_0f+f^{\mathrm{good}})}{\Pi_0'g+g^{\mathrm{good}}}\bigr|\le C_3\eps_\kappa\fN .
+\end{equation}
+
+\subsection{The good cubes}\label{ss:goodsum}
+We show that for all grids
+\begin{equation}\label{eq:goodest}
+\bigl|\ip{\wT(\Pi_0f+f^{\mathrm{good}})}{\Pi_0'g+g^{\mathrm{good}}}\bigr|\le C_\kappa\Lambda .
+\end{equation}
+Fix the grids, and let $u,v,\mu,\nu$ be as in Section~\ref{sec:weights} for this function $g$. By \eqref{eq:normsfg} and Lemma~\ref{lem:tree} we have $\norm f_u\le C$, $\norm g_{1/v}\le1$, $\sum_I\norm{\Delta_If}_u^2\le C$, $\sum_J\norm{\Delta_J'g}_{1/v}^2\le C$, and $\norm{f^{\mathrm{good}}}_u,\norm{g^{\mathrm{good}}}_{1/v}\le C$. We use
+\[
+|\ip{\wT\varphi}\psi|\le\norm{\wT\varphi}_{L^2(\nu)}\norm\psi_{1/v},\qquad|\ip{\wT\varphi}\psi|\le\norm\varphi_u\norm{\wT^*\psi}_{L^2(\mu)} .
+\]
+\emph{The top.} By \eqref{eq:L2test} and Lemma~\ref{lem:tree}(a)
+\[
+\norm{\wT\Pi_0f}_{L^2(\nu)}=|\av f{Q_0}|\,\norm{\wT\one_{Q_0}}_{L^2(\nu)}\le C\Lambda|\av f{Q_0}|u(Q_0)^{1/2}\le C\Lambda .
+\]
+The function $\Pi_0'g$ is constant on $Q_0'^\circ$, and $Q_0'\setminus Q_0'^\circ$ has at most one point; so $\norm{\wT^*\Pi_0'g}_{L^2(\mu)}\le C\Lambda$ by Lemmas~\ref{lem:nodes} and~\ref{lem:tree}(a). It remains to estimate $\ip{\wT f^{\mathrm{good}}}{g^{\mathrm{good}}}=\sum\ip{\wT\Delta_If}{\Delta_J'g}$, where the sum is over the good cubes $I\in\cD_i$, $J\in\cD_{i'}'$ with $i,i'<\mathsf M$.
+
+\emph{\textup{(I)} The pairs with $|i-i'|\le\kappa$.} Let $s_0=\max(\ell(I),\ell(J))$ and $\varrho_0=|c_I-c_J|$. If $\varrho_0\le8\sqrt ns_0$, then we use the tests on the children of $I$: with $\Delta_If=\sum_{S\in\ch(I)}e_S\one_S$ and \eqref{eq:L2test}
+\[
+|\ip{\wT\Delta_If}{\Delta_J'g}|\le C\Lambda\sum_{S\in\ch(I)}|e_S|u(S)^{1/2}\norm{\Delta_J'g}_{1/v}\le C\Lambda\norm{\Delta_If}_u\norm{\Delta_J'g}_{1/v} .
+\]
+For fixed $i,i'$ every $I$ has at most $C_\kappa$ such partners $J$, and conversely. By the Cauchy--Schwarz inequality, first for fixed $i,i'$ and then over $i$ for fixed $i-i'$, these pairs contribute at most $C_\kappa\Lambda$. (At this place the global tests are used.)
+
+Let $\varrho_0>8\sqrt ns_0$. For $x\in J^\circ$, $y\in I$ we have $|x-y|\ge\varrho_0/2>h(x)$; so $\wk=k$, and since $\Delta_J'g$ has integral $0$,
+\[
+|\ip{\wT\Delta_If}{\Delta_J'g}|\le Cs_0\varrho_0^{-n-1}\int|\Delta_If|\,d\sigma\int|\Delta_J'g|\,dw .
+\]
+Fix $i,i'$ and $q\ge0$, and consider the pairs with $2^qs_0<\varrho_0\le2^{q+1}s_0$. Let $l=\min(2^qs_0,L)$, and let $I\subset I_1\in\cD$, $J\subset J_1\in\cD'$ with $\ell(I_1)=\ell(J_1)=l$; then $|c_{I_1}-c_{J_1}|\le Cl$. Let $d$ be the sum of $\Delta_If$ over the good $I\in\cD_i$, and $d'$ the sum of $\Delta_J'g$ over the good $J\in\cD_{i'}'$; $d'$ vanishes on $J_1\setminus J_1^\circ$. By Lemma~\ref{lem:munu}(a)
+\[
+\int_{I_1}|d|\,d\sigma\int_{J_1}|d'|\,dw\le\bigl(\mu(I_1)\nu(J_1^\circ)\bigr)^{1/2}\norm{\one_{I_1}d}_u\norm{\one_{J_1}d'}_{1/v}\le C\Lambda\,l^n\norm{\one_{I_1}d}_u\norm{\one_{J_1}d'}_{1/v} .
+\]
+Every $I_1$ has at most $C$ partners $J_1$, and conversely. So these pairs contribute at most $C2^{-q}\Lambda\norm d_u\norm{d'}_{1/v}$. We add over $q$, over $i$ for fixed $i-i'$, and over the $2\kappa+1$ values of $i-i'$, and get at most $C_\kappa\Lambda$.
+
+\emph{\textup{(II)} The pairs with $i'>i+\kappa$.} Let $i'=j+\kappa$; so $0\le i<j$. Since $\Pi_0f^{\mathrm{good}}=0$, we have $\sum_{i<j}\sum_{I\in\cD_i\text{ good}}\Delta_If=\Pi_jf^{\mathrm{good}}$. So these pairs contribute
+\[
+\sum_j\ \sum_{J\in\cD_{j+\kappa}'\text{ good}}\int\Delta_J'\wT\Pi_jf^{\mathrm{good}}\ \overline{\Delta_J'g}\,dw ,
+\]
+which is at most $\bigl(\sum\norm{\Delta_J'\wT\Pi_jf^{\mathrm{good}}}_{L^2(\nu)}^2\bigr)^{1/2}\bigl(\sum\norm{\Delta_J'g}_{1/v}^2\bigr)^{1/2}\le C_\kappa\Lambda$ by \eqref{eq:mainF} for $f^{\mathrm{good}}$.
+
+\emph{\textup{(III)} The pairs with $i>i'+\kappa$.} In the same way we use $\ip{\wT\Delta_If}{\Delta_J'g}=\int\Delta_If\,\overline{\wT^*\Delta_J'g}\,d\sigma$, the identity $\sum_{i'<j}\sum_{J\in\cD_{i'}'\text{ good}}\Delta_J'g=\Pi_j'g^{\mathrm{good}}$ and \eqref{eq:mainB} for $g^{\mathrm{good}}$. This proves \eqref{eq:goodest}.
+
+\subsection{Conclusion}\label{ss:conclusion}
+By \eqref{eq:badest} and \eqref{eq:goodest} $\E|\ip{\wT\Pi_{\mathsf M}f}{\Pi_{\mathsf M}'g}|\le C_\kappa\Lambda+C_3\eps_\kappa\fN$. As $\mathsf M\to\infty$, \eqref{eq:conv} and $\fN<\infty$ show that $\ip{\wT\Pi_{\mathsf M}f}{\Pi_{\mathsf M}'g}\to\ip{\wT f}g$ uniformly in $\omega,\omega'$. So
+\[
+|\ip{\wT f}g|\le C_\kappa\Lambda+C_3\eps_\kappa\fN ,\qquad\text{hence}\qquad\fN\le C_\kappa\Lambda+C_3\eps_\kappa\fN .
+\]
+We choose $\kappa=\kappa(n,p)$ with $2^{\kappa/2}\ge8\sqrt n$ and $C_3\eps_\kappa\le\frac12$. Since $\fN<\infty$ by Lemma~\ref{lem:finite}, we get $\fN\le2C_\kappa\Lambda$. Finally $\norm T\le\fN+C\cA$ and $\Lambda=\cA+\widetilde\cT\le C(\cA+\cT(T))$. This proves Theorem~\ref{thm:all}. \qed
+
+\emph{Measurability.} The functions of $\omega,\omega'$ whose expectations we take are Borel functions, because $\ip{\wT\Delta_If}{\Delta_J'g}$ and the norms of $\Delta_If$ and $\Delta_J'g$ are Borel functions of the shifts for every fixed position of $I$ and $J$ in their grids.
+
+\emph{The order of the constants.} First $r,s,B,N,\gamma',N_1,\gamma$, which depend on $n$ and $p$; then $\Gamma$ in \eqref{eq:lt}; then $c_*$ and $A_0$; then $C$ and $C_3$; then $\kappa$; and then $C_\kappa$ and the constants $C(K)$ of Theorem~\ref{thm:core} for $m=D,D-1,\dots,0$. The numbers $\sup|k|$ and $b$ enter only in Lemma~\ref{lem:finite}, not in a constant. The function $\chi$ enters through \eqref{eq:ktilde}; so the constants depend on the choice of $\chi$, which may be fixed once and for all in Section~\ref{ss:tilde}.
+
+\section{Non-degenerate kernels: proof of Theorem \ref{thm:nondeg}}\label{sec:nondeg}
+\emph{Necessity of the tests.} Let $S$ be a bounded linear operator from $L^p(\sigma)$ to $L^p(w)$, and let $\mathsf g_1,\mathsf g_2,\dots$ be independent standard complex Gaussian variables. For complex numbers $z_i$ we have $\E|\sum_i\mathsf g_iz_i|^p=c_p(\sum_i|z_i|^2)^{p/2}$. So for finitely many $f_i\in L^p(\sigma)$
+\begin{equation}\label{eq:MZ}
+\bignorm{\Bigl(\sum_i|Sf_i|^2\Bigr)^{1/2}}_{L^p(w)}^p=\frac1{c_p}\E\Bigl\lVert S\Bigl(\sum_i\mathsf g_if_i\Bigr)\Bigr\rVert_{L^p(w)}^p\le\norm S^p\,\bignorm{\Bigl(\sum_i|f_i|^2\Bigr)^{1/2}}_{L^p(\sigma)}^p .
+\end{equation}
+With $f_i=a_i\one_{R_i}$ this gives \eqref{eq:test} for the components of $T_{a,b}$, and \eqref{eq:testdual} follows from the same inequality for the adjoint operators. So $\cT(T_{a,b})\le C(q)\norm{T_{a,b}}$.
+
+\emph{Sufficiency.} Let $\cT_0=\sup_{a,b}\cT(T_{a,b})<\infty$. The components of $k_{a,b}$ are truncated kernels in one class $\cK_p(C)$, and their tests are bounded by $\cT_0$. By Theorem~\ref{thm:all} it is enough to prove $\cA\le C\cT_0$. By symmetry we prove \eqref{eq:Ap}.
+
+\subsection{Points far from the cube}\label{ss:farpoints}
+By \eqref{eq:kernel} and \eqref{eq:nondeg} there is a number $\Lambda_0\ge4\sqrt n$, $\Lambda_0=\Lambda_0(n,c_0,C_0)$, such that for all cubes $R$, all $x$ with $|x-c_R|\ge\Lambda_0\ell(R)$ and all $y\in R$
+\[
+|k(x,y)-k(x,c_R)|\le\tfrac12c_0|x-c_R|^{-n},\qquad\text{hence}\qquad\Bigl|\int_Rk(x,y)\,d\sigma(y)\Bigr|\ge\tfrac12c_0\,\sigma(R)\,|x-c_R|^{-n} .
+\]
+We claim that for all finite families of cubes $S_i$ and complex numbers $a_i$
+\begin{equation}\label{eq:farAp}
+\bignorm{\Bigl(\sum_i|a_i|^2\Bigl(\one_{|x-c_{S_i}|\ge\Lambda_0\ell(S_i)}\frac{\sigma(S_i)}{|x-c_{S_i}|^n}\Bigr)^2\Bigr)^{1/2}}_{L^p(w)}\le C\cT_0\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{S_i}\Bigr)^{1/2}}_{L^p(\sigma)} .
+\end{equation}
+Let first $x$ be restricted to a ball $|x|\le\varrho$. If $a$ is small and $b$ is large, then $k_{a,b}(x,y)=k(x,y)$ for all $i$, all $y\in S_i$ and all these $x$ with $|x-c_{S_i}|\ge\Lambda_0\ell(S_i)$. So the $i$-th function in \eqref{eq:farAp} is at most $C|T_{a,b}\one_{S_i}|$, and \eqref{eq:test} for this one operator $T_{a,b}$ gives \eqref{eq:farAp} for $|x|\le\varrho$. Let $\varrho\to\infty$.
+
+\subsection{All points}\label{ss:allpoints}
+Let $R$ be a cube and $x\in\R^n$. We divide $R$ dyadically. For $l\ge0$ let $\cW_l(R,x)$ be the set of the dyadic subcubes $S$ of $R$ with $\ell(S)=2^{-l}\ell(R)$ and $|x-c_S|\ge\Lambda_0\ell(S)$ such that no larger dyadic subcube $S_1\supset S$ of $R$ satisfies $|x-c_{S_1}|\ge\Lambda_0\ell(S_1)$. If $y\in R$ and $y\ne x$, then all small dyadic cubes $S\ni y$ satisfy $|x-c_S|\ge\Lambda_0\ell(S)$. So $R\setminus\{x\}$ is covered by the cubes of all $\cW_l(R,x)$.
+
+Let $S\in\cW_l(R,x)$ and $l\ge1$. For the parent $\widehat S$ we have $|x-c_{\widehat S}|<\Lambda_0\ell(\widehat S)$; so $|x-c_S|\le3\Lambda_0\ell(S)$. Hence $\cW_l(R,x)$ has at most $C$ elements, and $\ell(R)^{-n}=2^{-ln}\ell(S)^{-n}\le C2^{-ln}|x-c_S|^{-n}$. If $R\in\cW_0(R,x)$, then $(\ell(R)+|x-c_R|)^{-n}\le|x-c_R|^{-n}$. In all cases
+\[
+\frac{\sigma(R\setminus\{x\})}{(\ell(R)+|x-c_R|)^n}\le C\sum_{l\ge0}2^{-ln}\sum_{S\in\cW_l(R,x)}\frac{\sigma(S)}{|x-c_S|^n} .
+\]
+We apply this to $R=R_i$. We use the triangle inequality, the Cauchy--Schwarz inequality for the at most $C$ cubes in $\cW_l(R_i,x)$, and \eqref{eq:farAp} for the family of all dyadic subcubes $S$ of all $R_i$ with $\ell(S)=2^{-l}\ell(R_i)$, with the numbers $a_i$. So the left side of \eqref{eq:Ap} is at most
+\[
+\sum_{l\ge0}C2^{-ln}\cT_0\bignorm{\Bigl(\sum_i|a_i|^2\sum_{\substack{S\subset R_i\\\ell(S)=2^{-l}\ell(R_i)}}\one_S\Bigr)^{1/2}}_{L^p(\sigma)}=\sum_{l\ge0}C2^{-ln}\cT_0\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^p(\sigma)} .
+\]
+This is \eqref{eq:Ap} with $C\cT_0$ in place of $\cA$. The dual inequality \eqref{eq:Apdual} follows in the same way from the tests for $T_{a,b}^*$. \qed
+
+\section{A polynomial times a non-degenerate kernel: proof of Theorem \ref{thm:PK}}\label{sec:PK}
+In this section $p=2$ and $k=Pk_0$ is as in \eqref{eq:PK}, \eqref{eq:k0}. Let $\alpha(x),\beta(y)\in\C^r$ be the columns with the entries $\alpha_j(x)$, $\beta_j(y)$; so $P(x,y)=\alpha(x)^{\mathsf T}\overline{\beta(y)}$. Constants $C$ depend only on $n,m,r,q,C_0,\chi$, and where $k_0$ is non-degenerate also on $c_0$. We may treat the components of $k_0$ separately in part (i); so let $q=1$ there.
+
+\subsection{Reduction to matrix measures}\label{ss:reduction}
+We use the matrix measures (see the appendix for the notation)
+\begin{equation}\label{eq:SigmaW}
+d\Sigma(y)=\overline{\beta(y)}\,\beta(y)^{\mathsf T}d\sigma(y),\qquad dW(x)=\overline{\alpha(x)}\,\alpha(x)^{\mathsf T}dw(x).
+\end{equation}
+They are positive semidefinite of rank at most one and locally finite. For $F\colon\R^n\to\C^r$ let $f=\beta^{\mathsf T}F$. Then $\ip{d\Sigma F}F=|\beta^{\mathsf T}F|^2d\sigma$, so $\norm F_\Sigma=\norm f_{L^2(\sigma)}$. In the same way $\norm G_W=\norm{\alpha^{\mathsf T}G}_{L^2(w)}$. Let $k_{0;a,b}$ be the kernel $k_0$ with the cut-off factors of \eqref{eq:kab}. Then
+\begin{equation}\label{eq:TPK}
+T_{a,b}f(x)=\alpha(x)^{\mathsf T}G(x),\qquad G(x)=\int k_{0;a,b}(x,y)\,d\Sigma(y)F(y),\qquad\norm{T_{a,b}f}_{L^2(w)}=\norm G_W .
+\end{equation}
+Every $f\in L^2(\sigma)$ that vanishes on $\{\beta=0\}$ is of the form $\beta^{\mathsf T}F$, namely with $F=\overline\beta f/|\beta|^2$, and $T_{a,b}f$ does not depend on the values of $f$ on $\{\beta=0\}$. So $\norm{T_{a,b}}_{L^2(\sigma)\to L^2(w)}$ is the norm of the operator with the \emph{scalar} kernel $k_{0;a,b}$ from $L^2(\Sigma)$ to $L^2(W)$. The adjoint of this operator maps $G$ to $\int\overline{k_{0;a,b}(x,y)}\,dW(x)G(x)$, and $\beta^{\mathsf T}$ applied to this function is $T_{a,b}^*(\alpha^{\mathsf T}G)$.
+
+\subsection{The kernel of order \texorpdfstring{$n+m$}{n+m} in \texorpdfstring{$\R^{n+m}$}{R(n+m)}}\label{ss:lift}
+We regard $\Sigma$, $W$ as measures on $\R^{n+m}$ that live on $\R^n\times\{0\}$, and we extend the kernel: for $\mathbf x=(x,x')$, $\mathbf y=(y,y')$ in $\R^n\times\R^m$, $\mathbf x\ne\mathbf y$, let
+\begin{equation}\label{eq:khat}
+\widehat k_{a,b}(\mathbf x,\mathbf y)=k_{0;a,b}(x,y)\,\chi\Bigl(\frac{4|x-y|}{|x'-y'|}\Bigr),
+\end{equation}
+where the second factor is $1$ if $x'=y'$, and the product is $0$ if $x=y$. The function $\chi(4|z|/|z'|)$ is homogeneous of degree $0$; it is $1$ for $|z'|\le2|z|$ and $0$ for $|z|\le|z'|/4$, so it is smooth away from $(z,z')=0$. On its support $|z|\le|(z,z')|\le5|z|$. Hence $\widehat k_{a,b}$ is a truncated kernel in dimension $n+m$, and
+\[
+|D_{\mathbf x}^i\widehat k_{a,b}|+|D_{\mathbf y}^i\widehat k_{a,b}|\le C|\mathbf x-\mathbf y|^{-(n+m)-i},\qquad0\le i\le n+m+1,
+\]
+where $C$ does not depend on $a,b$. This is \eqref{eq:kernel} for $p=2$ in dimension $n+m$.
+
+\subsection{Proof of part (i)}\label{ss:PKi}
+A cube of $\R^{n+m}$ with side $l$ and centre $\mathbf c$ meets $\R^n\times\{0\}$ in the empty set or in a set $R\times\{0\}$, where $R$ is a cube with $\ell(R)=l$, and $(c_R,0)$ has distance at most $Cl$ to $\mathbf c$. Theorem~\ref{thm:matrix} in dimension $n+m$ bounds $\norm{T_{a,b}}$ by $C$ times the sum of the three constants in \eqref{eq:ABmatrix} for $\Sigma,W$ and $\widehat k_{a,b}$. Since
+\[
+\tr\bigl(\overline\alpha\alpha^{\mathsf T}\,\overline\beta\beta^{\mathsf T}\bigr)=|\alpha^{\mathsf T}\overline\beta|^2=|P(x,y)|^2,
+\]
+the first constant is at most $C\cA_P$. The tests in Theorem~\ref{thm:matrix} are made on functions $\one_{Q}p$ with $\C^r$-valued polynomials $p$ of degree at most $n+m$. By \eqref{eq:TPK} they are the tests of $T_{a,b}$ on the functions $\one_R\beta^{\mathsf T}p$, and $\beta^{\mathsf T}p\in\cP_\beta$. In the same way the dual tests are those of $T_{a,b}^*$ on $\one_R\alpha^{\mathsf T}p$. So the other two constants are at most $\cB_P(T_{a,b})$. This proves (i). Here only the tests for the same $a,b$ were used, and nothing was assumed about common point masses; if $P(t,t)\ne0$ at a common point mass $t$, then $\cA_P=\infty$.
+
+\subsection{Proof of part (ii)}\label{ss:PKii}
+Now let $k_0$ be non-degenerate, let $\cB_0=\sup_{a,b}\cB_P(T_{a,b})<\infty$, and let $P(t,t)=0$ for every common point mass $t$. The lower bound for the norm is clear: $\cB_P(T_{a,b})\le C(q)\norm{T_{a,b}}$. By (i) it remains to show $\cA_P\le C\cB_0$.
+
+\emph{Step 1.} There is $\Lambda_0=\Lambda_0(n,m,r,C_0,c_0)\ge2\sqrt n$ such that for every cube $S$
+\begin{equation}\label{eq:PKfar}
+\int_{|x-c_S|\ge\Lambda_0\ell(S)}\frac1{|x-c_S|^{2n+2m}}\int_S|P(x,y)|^2\,d\sigma(y)\,dw(x)\le C\cB_0^2 .
+\end{equation}
+Let $M=\Sigma(S)=\int_S\overline\beta\beta^{\mathsf T}d\sigma$, let $r'\le r$ be the rank of $M$, and choose $e_1,\dots,e_{r'}\in\C^r$ such that the vectors $M^{1/2}e_i$ are an orthonormal basis of the range of $M$. Then $e_i^*Me_i=1$ and $\sum_iMe_ie_i^*M=M$. (If $M=0$, then the inner integral in \eqref{eq:PKfar} is $0$.) Let $f_i=\one_S\beta^{\mathsf T}e_i$. Then $\beta^{\mathsf T}e_i\in\cP_\beta$ and $\norm{f_i}_{L^2(\sigma)}^2=e_i^*Me_i=1$. Let
+\[
+\Lambda_0=\max\Bigl(2\sqrt n,\ \bigl(\tfrac43\bigr)^{n+m+1}\sqrt{nr}\,\frac{C_0}{c_0}\Bigr).
+\]
+Fix $x$ with $|x-c_S|\ge\Lambda_0\ell(S)$, and let $\varkappa=k_0(x,c_S)$. For $y\in S$ the segment from $c_S$ to $y$ has distance at least $\frac34|x-c_S|$ to $x$. So by \eqref{eq:k0}
+\[
+|k_0(x,y)-\varkappa|\le C_0\bigl(\tfrac34|x-c_S|\bigr)^{-n-m-1}\,\tfrac12\sqrt n\,\ell(S)\le\eps|\varkappa|,\qquad\eps=\frac1{2\sqrt r}.
+\]
+If $a$ is small and $b$ is large, then $k_{0;a,b}(x,y)=k_0(x,y)$ for these $x$ with $|x|\le\varrho$ and all $y\in S$. Let $\mathsf A^2=\int_S|P(x,y)|^2d\sigma(y)=\alpha(x)^{\mathsf T}M\overline{\alpha(x)}$. Since $\int_S|P(x,y)||\beta(y)^{\mathsf T}e_i|\,d\sigma(y)\le\mathsf A$, we have
+\[
+|T_{a,b}f_i(x)|=\Bigl|\alpha(x)^{\mathsf T}\int_Sk_0(x,y)\,\overline{\beta(y)}\beta(y)^{\mathsf T}e_i\,d\sigma(y)\Bigr|\ge|\varkappa|\bigl(|\alpha(x)^{\mathsf T}Me_i|-\eps\mathsf A\bigr),
+\]
+and $\sum_i|\alpha^{\mathsf T}Me_i|^2=\alpha^{\mathsf T}M\overline\alpha=\mathsf A^2$. With $\max(s-t,0)^2\ge\frac12s^2-t^2$ we get
+\[
+\sum_{i\le r'}|T_{a,b}f_i(x)|^2\ge|\varkappa|^2\bigl(\tfrac12-r\eps^2\bigr)\mathsf A^2\ge\tfrac14c_0^2\,|x-c_S|^{-2n-2m}\int_S|P(x,y)|^2\,d\sigma(y).
+\]
+We integrate over $|x-c_S|\ge\Lambda_0\ell(S)$, $|x|\le\varrho$, with respect to $w$. The left side gives at most $r\cB_0^2$. Let $\varrho\to\infty$. This is \eqref{eq:PKfar}. In the same way, with $W$ and $T_{a,b}^*$,
+\begin{equation}\label{eq:PKfardual}
+\int_{|y-c_S|\ge\Lambda_0\ell(S)}\frac1{|y-c_S|^{2n+2m}}\int_S|P(x,y)|^2\,dw(x)\,d\sigma(y)\le C\cB_0^2 .
+\end{equation}
+
+\emph{Step 2.} For every cube $R$
+\begin{equation}\label{eq:PKlocal}
+\int_R\int_R|P(x,y)|^2\,d\sigma(y)\,dw(x)\le C\cB_0^2\,\ell(R)^{2n+2m} .
+\end{equation}
+Let $x,y\in R$, $x\ne y$, and let $S$ be the largest dyadic subcube of $R$ with $y\in S$ and $|x-c_S|\ge\Lambda_0\ell(S)$. It exists because $x\ne y$, and $S\ne R$ because $\Lambda_0\ge2\sqrt n$. The parent of $S$ does not satisfy the inequality; so $\Lambda_0\ell(S)\le|x-c_S|\le3\Lambda_0\ell(S)$.
+By \eqref{eq:PKfar} the set of the pairs $(x,y)$ that belong to a given cube $S$ contributes at most $C\cB_0^2\ell(S)^{2n+2m}$ to \eqref{eq:PKlocal}. There are $2^{jn}$ cubes $S$ with $\ell(S)=2^{-j}\ell(R)$, and $\sum_j2^{jn}2^{-j(2n+2m)}\le2$. The pairs with $x=y$ contribute $\sum_t|P(t,t)|^2\sigma_tw_t=0$; only here the hypothesis on the common point masses is used. This proves \eqref{eq:PKlocal}.
+
+\emph{Step 3.} In the first integral in \eqref{eq:AP} the points $y$ with $|y-c_R|\ge\Lambda_0\ell(R)$ contribute at most $C\cB_0^2$, by \eqref{eq:PKfardual} for $S=R$. The other points $y$ contribute at most $C\cB_0^2$, by \eqref{eq:PKlocal} for the cube with the centre $c_R$ and the side $2\Lambda_0\ell(R)$. The second integral is estimated in the same way with \eqref{eq:PKfar} and \eqref{eq:PKlocal}. So $\cA_P\le C\cB_0$, and Theorem~\ref{thm:PK} is proved. \qed
+
+\subsection{Proof of the corollaries, and remarks}\label{ss:PKcor}
+\begin{proof}[Proof of Corollary~\ref{cor:riesz}]
+Let $m=1$, $r=2$, $\alpha(x)=(x_i,-1)$, $\beta(y)=(1,y_i)$; so $P(x,y)=x_i-y_i$ and $P(t,t)=0$. The kernel $k_0(x,y)=|x-y|^{-n-1}$ is non-degenerate of order $n+1$. The functions in $\cP_\alpha$ and $\cP_\beta$ are polynomials of degree at most $n+2$.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:symbols}]
+We expand $\Omega_m(x-y)$ in monomials of $x$ and $y$; then $r\le C(n,m)$, the degrees in $\cP_\alpha$, $\cP_\beta$ are at most $n+2m$, and $P(t,t)=\Omega_m(0)=0$. The kernel $k_0=\Omega'|x-y|^{-n-m}$ is non-degenerate. Now let $n=2$, let $\Omega\in C^\infty(S^1)$ be even or odd, and suppose that it has at least one zero and that all its zeros have finite order. Then there are only finitely many zeros $\pm\theta_1,\dots,\pm\theta_s$, and $\pm\theta_i$ have the same order $m_i$. Let $\Omega_m(x)=\prod_i(x\cdot\theta_i^\perp)^{m_i}$ with $\theta_i^\perp\perp\theta_i$, $|\theta_i^\perp|=1$. On $S^1$ the factor $x\cdot\theta_i^\perp$ has simple zeros at $\pm\theta_i$ and no other zeros. So $\Omega/\Omega_m$ is smooth and has no zeros on $S^1$.
+\end{proof}
+\begin{remark}\label{rem:needed}
+The hypothesis on the common point masses in Theorem~\ref{thm:PK}(ii) cannot be omitted: for $P=1$ and $\sigma=w=\delta_0$ all $T_{a,b}$ are $0$, but $\cA_P=\infty$. This example concerns the inequality $\cA_P\le C\sup_{a,b}\cB_P(T_{a,b})$, not the two-sided estimate of the norm; for $P=1$, $m=0$ the latter holds without the hypothesis, by Theorem~\ref{thm:nondeg}.
+\end{remark}
+\begin{remark}\label{rem:borel}
+The proof does not use that the $\alpha_j$, $\beta_j$ are polynomials. Theorem~\ref{thm:PK} holds for all Borel functions $\alpha_j\in L^2_{\mathrm{loc}}(w)$, $\beta_j\in L^2_{\mathrm{loc}}(\sigma)$ with the same definition of $\cP_\alpha$, $\cP_\beta$. Polynomials are needed only if one wants to test on polynomials times indicators.
+\end{remark}
+\begin{remark}\label{rem:slab}
+Consider one Riesz transform, and let $R$, $S$ be cubes of side $l$ at distance about $l$. Let $c,c'$ be the means and $\mathsf v,\mathsf v'$ the variances of the $i$-th coordinate over $R$ and $S$ with respect to $w$ and $\sigma$. Then the condition $\cA_P<\infty$ says that $w(R)\sigma(S)\bigl((c-c')^2+\mathsf v+\mathsf v'\bigr)\le Cl^{2n+2}$. So the $A_2$ condition may fail only as far as both measures concentrate on the same thin slab $\{x_i\approx\mathrm{const}\}$.
+\end{remark}
+
+\subsection{Tests on indicators are not enough for one Riesz transform}\label{ss:noind}
+\begin{proposition}\label{prop:noind}
+Let $n\ge2$ and $k(x,y)=(x_1-y_1)/|x-y|^{n+1}$. For $J=1,2,\dots$ there are finite measures $\sigma_J$, $w_J$ with finite supports and without common point masses such that, with constants $C$ that depend only on $n$,
+\begin{equation}\label{eq:noind}
+\cA_P\le C,\qquad\norm{T_{a,b}\one_R}_{L^2(w_J)}^2\le C\sigma_J(R),\qquad\norm{T_{a,b}^*\one_R}_{L^2(\sigma_J)}^2\le Cw_J(R)
+\end{equation}
+for all cubes $R$ and all $0<a<b<\infty$, but $\sup_{a,b}\norm{T_{a,b}}_{L^2(\sigma_J)\to L^2(w_J)}^2\ge2^{n+1}J$.
+\end{proposition}
+\begin{proof}
+Let $\mathsf N=n+1$. \emph{Cantor intervals:} $[0,1]$ has level $0$; an interval $Q$ of level $j$ has length $4^{-j}$, its centre is $z_Q$, and its two children of level $j+1$ lie at its two ends. On $\R$ let
+\[
+w_0=2^{-J}\sum_{\text{level }J}\delta_{z_Q},\qquad\sigma_0=\sum_{j<J}s_j\sum_{\text{level }j}\delta_{z_Q},\qquad s_j=2^j4^{-2\mathsf Nj},
+\]
+$Uf(u)=\int|u-v|^{-\mathsf N}f(v)\,d\sigma_0(v)$ and $U^*g(v)=\int|u-v|^{-\mathsf N}g(u)\,dw_0(u)$. For $Q$ of level $j$ we have $w_0(Q)=2^{-j}$, and $s_j\le\sigma_0(Q)\le2s_j$ if $j<J$. If $P$, of level $l$, is the smallest Cantor interval that contains $u\in\operatorname{supp}w_0$ and $v\in\operatorname{supp}\sigma_0$, then $\frac144^{-l}\le|u-v|\le4^{-l}$. In what follows we sort the points by $l$.
+
+(1) \emph{$\norm{U\one_I}_{L^2(w_0)}^2\le C\sigma_0(I)$ for all intervals $I$.} Between two disjoint Cantor intervals lies the centre of a larger one. So, if $j$ is the smallest level of a $Q$ with $z_Q\in I$, then this $Q$ is unique and $I\cap\operatorname{supp}\sigma_0\subset Q$. Hence $\sigma_0(I)\ge s_j$ and $U\one_I\le U\one_Q$. On $Q$ we have $U\one_Q\le C\sum_{l\ge j}4^{\mathsf Nl}s_l\le C2^j4^{-\mathsf Nj}$, and for each $l<j$ we have $U\one_Q\le C4^{\mathsf Nl}s_j$ on a set of $w_0$-measure at most $2^{-l}$. So
+\[
+\norm{U\one_Q}_{L^2(w_0)}^2\le C2^{-j}\bigl(2^j4^{-\mathsf Nj}\bigr)^2+C\sum_{l<j}2^{-l}4^{2\mathsf Nl}s_j^2\le Cs_j .
+\]
+
+(2) \emph{$\norm{U^*\one_I}_{L^2(\sigma_0)}^2\le CJw_0(I)$ for all intervals $I$.} First let $I=Q$ be of level $i$. If $Q'\subseteq Q$ has level $i'$, then $U^*\one_Q(z_{Q'})\le C\sum_{l=i}^{i'}2^{-l}4^{\mathsf Nl}\le C2^{-i'}4^{\mathsf Ni'}$. The square of this times $s_{i'}$ is at most $C2^{-i'}$, and there are $2^{i'-i}$ such $Q'$; the sum over $i'<J$ is at most $CJ2^{-i}$. For $l<i$ we have $U^*\one_Q\le C4^{\mathsf Nl}2^{-i}$ on a set of $\sigma_0$-measure at most $2s_l$, and $\sum_{l<i}4^{2\mathsf Nl}4^{-i}s_l\le C2^{-i}$. In general $I\cap\operatorname{supp}w_0$ is a disjoint union of sets $Q\cap\operatorname{supp}w_0$ with at most two $Q$ of each level, and the triangle inequality gives a geometric sum.
+
+(3) \emph{$\norm{U^*1}_{L^2(\sigma_0)}^2\ge4^{\mathsf N}J$,} because $U^*1(z_Q)\ge2^{-j}(\frac124^{-j})^{-\mathsf N}$ for $Q$ of level $j$.
+
+(4) \emph{For all intervals $I$ with centre $c_I$}
+\begin{equation}\label{eq:cantorA2}
+w_0(I)\int\frac{d\sigma_0(v)}{(|I|+|v-c_I|)^{2\mathsf N}}\le C,\qquad\sigma_0(I)\int\frac{dw_0(u)}{(|I|+|u-c_I|)^{2\mathsf N}}\le C .
+\end{equation}
+For the first inequality let $P$, of level $j$, be the smallest Cantor interval that contains $I\cap\operatorname{supp}w_0\ne\emptyset$. Then $w_0(I)\le2^{-j}$; if $j<J$, then $|I|\ge\frac124^{-j}$, and if $j=J$, then $\sigma_0(P)=0$. For $u\in I$ we have $|I|+|v-c_I|\ge|u-v|$. So the integral is at most $C\sum_{l\le j}4^{2\mathsf Nl}s_l\le C2^j$. For the second inequality let $Q$ and $j$ be as in (1). Then $\sigma_0(I)\le2s_j$, and the integral is at most $C\sum_{l\le j}2^{-l}4^{2\mathsf Nl}\le C2^{-j}4^{2\mathsf Nj}=C/s_j$.
+
+(5) \emph{The measures in $\R^n$.} Let $\epsilon=\frac144^{-J}$ and
+\[
+\varpi=\frac1{J\epsilon^2}\sum_{l=1}^J\frac{4^l}2\bigl(\delta_{2^{-l}\epsilon}+\delta_{-2^{-l}\epsilon}\bigr),\qquad\text{so}\quad\int t^2d\varpi(t)=1 .
+\]
+Let $\sigma_J$ be the image of $\sigma_0$ under $v\mapsto ve_2$, and $w_J$ the image of $\varpi\times w_0$ under $(t,u)\mapsto te_1+ue_2$. For $x=te_1+ue_2$ and $y=ve_2$ in the supports we have $x_1-y_1=t$, $|t|\le\epsilon\le|u-v|$, and the truncated kernel is $t\,K(x,y)$ with $0\le K(x,y)\le|u-v|^{-\mathsf N}$. A cube $R$ gives an interval $E$ for $t$ and an interval $I$ for $u$ and $v$, $|E|=|I|=\ell(R)$. If $0\notin E$, then $\sigma_J(R)=0$.
+
+By (1) $\norm{T_{a,b}\one_R}_{L^2(w_J)}^2\le\int t^2d\varpi\,\norm{U\one_I}_{L^2(w_0)}^2\le C\sigma_J(R)$ if $0\in E$. For $T_{a,b}^*$ let $l_0$ be the largest $l$ with $2^{-l}\epsilon\in E$ or $-2^{-l}\epsilon\in E$. Then
+\[
+\int_E|t|\,d\varpi\le\frac{2\cdot2^{l_0}}{J\epsilon},\quad\varpi(E)\ge\frac{4^{l_0}}{2J\epsilon^2},\qquad\text{so}\quad\Bigl(\int_E|t|\,d\varpi\Bigr)^2\le\frac8J\,\varpi(E),
+\]
+and by (2) $\norm{T_{a,b}^*\one_R}_{L^2(\sigma_J)}^2\le\frac8J\varpi(E)\cdot CJw_0(I)=Cw_J(R)$. Since $|P(x,y)|^2=t^2$ and $\int t^2d\varpi=1$, \eqref{eq:cantorA2} gives $\cA_P\le C$. Finally let $a$ be so small and $b$ so large that $k_{a,b}=k$ on the supports, and let $g(x)=x_1$. Then $\norm g_{L^2(w_J)}=1$ and $T_{a,b}^*g(ve_2)\ge2^{-\mathsf N/2}U^*1(v)$, because $|t|\le|u-v|$. By (3) $\norm{T_{a,b}^*g}_{L^2(\sigma_J)}^2\ge2^{\mathsf N}J$.
+\end{proof}
+\begin{remark}\label{rem:simple}
+(a) \emph{A simpler example.} If the condition $\cA_P\le C$ is omitted, then one can take $\sigma=\sum_{j=1}^J4^{(n+1)j}\delta_{2^je_2}$ and $w=\frac1J\sum_{i=1}^J4^i(\delta_{2^{-i}e_1}+\delta_{-2^{-i}e_1})$.
+
+(b) \emph{One pair of measures.} Let $\sigma=\sum_J\sigma_J'$ and $w=\sum_Jw_J'$, where $\sigma_J'$, $w_J'$ are the translates of $\sigma_J$, $w_J$ by $8^{J+1}e_2$. These measures are locally finite. For $J\ne J'$ the supports of $\sigma_J'$ and $w_{J'}'$ have a distance of at least $2^{J+J'}$; since $\int x_1^2\,dw_{J'}'=1$ and $\sigma_J'(\R^n)\le2$, the part of $T_{a,b}$ from $L^2(\sigma_J')$ to $L^2(w_{J'}')$ has a Hilbert--Schmidt norm of at most $2\cdot2^{-(n+1)(J+J')}$. The sum of these numbers is finite, and the parts with $J=J'$ are orthogonal to each other. So the tests on indicators hold for $\sigma,w$ with a constant $C$. In $\cA_P^2$ the terms with $J\ne J'$ are at most $C2^{-(2n+2)(J+J')}$, because $\ell(R)+|y-c_R|\ge c|x-y|$ for $x\in R$. If $R$ meets the supports of several of the $w_J'$, then $\ell(R)\ge8^J$ for all these $J$, and the terms with $J=J'$ are at most $2\cdot8^{-(2n+2)J}$; if $R$ meets only one of them, we use \eqref{eq:noind}. The second integral in \eqref{eq:AP} is similar. So $\cA_P<\infty$ and the tests on indicators hold, but $\sup_{a,b}\norm{T_{a,b}}=\infty$.
+
+(c) \emph{Which functions are enough?} By Corollary~\ref{cor:two} the $A_2$ condition does not hold uniformly in these examples. The test that fails is the one of $T^*$ on $x_1\one_R$. For $n\ge2$ we do not know whether the tests of $T$ on the functions $(c_0+c_1y_i)\one_R$ and of $T^*$ on the functions $(c_0+c_1x_i)\one_R$, for all cubes $R$ and all $c_0,c_1\in\C$, are sufficient for one Riesz transform. They imply $\cA_P<\infty$: only these functions were used in Section~\ref{ss:PKii}. It is not enough to test $\one_R$ and $y_i\one_R$, respectively $\one_R$ and $x_i\one_R$, separately: if the measures in (a) are translated by $Je_1$, then these tests hold with a constant that does not depend on $J$, but $\cA_P^2$ and the square of the norm are at least $cJ$. For doubling measures the tests on indicators are sufficient \cite[Theorem~1.2(c)]{GK}.
+\end{remark}
+
+\appendix
+\section{The theorem for matrix measures}\label{A:sec:trees}
+In Section~\ref{sec:PK} we used the following theorem. It is \cite[Theorem~1.5]{GK}; the proof below is the one given there, restricted to this case. The notation of the appendix is independent of the rest of the paper. The dimension is called $n$; in Section~\ref{sec:PK} the theorem is applied in dimension $n+m$. The proof uses, besides random grids \cite{NTV03}, projections that annihilate polynomials, as the weighted wavelets of Rahm, Sawyer and Wick \cite{RSW} do, and from \cite{LSVW} the coefficients $a_{P,Q}$ of Appendix~\ref{A:sec:mainsum} and the rearrangement of the sum over the large cubes.
+
+\subsection{Statement}\label{A:ss:statement}
+Let $r\ge1$. A \emph{matrix measure} of size $r$ on $\R^n$ is a countably additive map $\sigma$ from the bounded Borel sets to the positive semidefinite complex $r\times r$ matrices. Let $\norm f_\sigma^2=\int\ip{d\sigma f}f$ for Borel functions $f\colon\R^n\to\C^r$, and let $L^2(\sigma)$ be the corresponding Hilbert space. Let $k\in\cK_2(C_0)$ be a scalar truncated kernel, and
+\begin{equation}\label{eq:Tmatrix}
+Tf(x)=\int k(x,y)\,d\sigma(y)f(y),\qquad T^*g(y)=\int\overline{k(x,y)}\,dw(x)g(x).
+\end{equation}
+Let $\cP$ be the space of the $\C^r$-valued polynomials on $\R^n$ of degree at most $n$, and
+\begin{equation}\label{eq:ABmatrix}
+\begin{gathered}
+\mathsf A^2=\sup_Q\tr\Bigl(w(Q)\int_{\R^n}\frac{d\sigma(y)}{(\ell(Q)+|y-c_Q|)^{2n}}\Bigr)+\sup_Q\tr\Bigl(\sigma(Q)\int_{\R^n}\frac{dw(x)}{(\ell(Q)+|x-c_Q|)^{2n}}\Bigr),\\
+\cB_T=\sup_{Q,\,p\in\cP}\frac{\norm{T(\one_Qp)}_w}{\norm{\one_Qp}_\sigma},\qquad\cB_{T^*}=\sup_{Q,\,p\in\cP}\frac{\norm{T^*(\one_Qp)}_\sigma}{\norm{\one_Qp}_w} ,
+\end{gathered}
+\end{equation}
+where $0/0=0$.
+\begin{theorem}\label{thm:matrix}
+We have $\norm T_{L^2(\sigma)\to L^2(w)}\le C(\mathsf A+\cB_T+\cB_{T^*})$, where $C$ depends only on $n,r,C_0$.
+\end{theorem}
+
+\subsection{Two directions}\label{A:ss:cases}
+Let $\mathsf B=\mathsf A+\cB_T+\cB_{T^*}<\infty$; $C$ depends only on $n,r,C_0$. We shall prove
+\begin{equation}\label{A:eq:goal}
+\norm T_{L^2(\sigma)\to L^2(w)}\le C\,\mathsf B .
+\end{equation}
+$T$ is bounded: let $k(x,y)=0$ for $|x-y|\ge b$, and divide $\R^n$ into cubes of side $b$; for two of them, $I$ and $I'$, at distance less than $b$, the square of the Hilbert--Schmidt norm of $\one_IT\one_{I'}$ is at most $\sup|k|^2\tr(w(I)\sigma(I'))\le C\sup|k|^2b^{2n}\mathsf A^2$, and each $I$ has at most $C$ partners $I'$.
+
+We treat $T$ and $T^*$ in the same way. Let $T_\sigma=T$ and $T_w=T^*$, and let $(\mu,\nu)$ be one of the pairs $(\sigma,w)$, $(w,\sigma)$. So $T_\mu$ maps $L^2(\mu)$ to $L^2(\nu)$, and $T_\mu f(u)=\int s(u,z)\,d\mu(z)f(z)$, where $s(x,y)=k(x,y)$ if $\mu=\sigma$ and $s(y,x)=\overline{k(x,y)}$ if $\mu=w$. If $0\le X\le X'$ and $0\le Y\le Y'$ are matrices, then $\tr(XY)\le\tr(X'Y')$. We use this without comment. For every cube $G$
+\begin{equation}\label{A:eq:A2G}
+\tr\bigl(\sigma(G)\,w(G)\bigr)\le C\mathsf A^2\ell(G)^{2n},
+\end{equation}
+because $\ell(G)+|y-c_G|\le C\ell(G)$ for $y\in G$.
+
+\begin{lemma}\label{A:lem:vector}
+Let $E,F$ be bounded Borel sets, $f\in L^2(\mu)$, let $\psi$ be a Borel function on $F\times E$ with $|\psi|\le\beta$, and $v(u)=\int_E\psi(u,z)\,d\mu(z)f(z)$. Then $\norm{\one_Fv}_\nu^2\le\beta^2\,\tr(\nu(F)\mu(E))\,\norm{\one_Ef}_\mu^2$.
+\end{lemma}
+\begin{proof}
+For $e\in\C^r$ we have $|\ip{v(u)}e|\le\beta\,\norm{\one_Ef}_\mu\ip{\mu(E)e}e^{1/2}$. So $v(u)=\mu(E)^{1/2}v'(u)$ with $|v'(u)|\le\beta\norm{\one_Ef}_\mu$. Write $d\nu=W\,d|\nu|$ with $|\nu|=\tr\nu$. Then $|W^{1/2}v|^2\le\tr(W\mu(E))\,|v'|^2$. Integrate over $F$ with respect to $|\nu|$.
+\end{proof}
+
+\subsection{Grids}\label{A:ss:grids}
+It is enough to bound $\ip{Tf}g_w$ for $f\in L^2(\sigma)$, $g\in L^2(w)$ of norm $1$ that vanish outside $K_0=[-\frac L4,\frac L4)^n$, with a constant that does not depend on $L=2^{M_0}$. For $\omega\in[0,\frac L8)^n$ let $Q_0^\sigma=\omega+[-\frac L2,\frac L2)^n$, let $\cD_j^\sigma$ be the set of the $2^{jn}$ half-open dyadic subcubes of $Q_0^\sigma$ of side $2^{-j}L$, and $\cD^\sigma=\bigcup_{j\ge0}\cD_j^\sigma$. Let $\cD^w$ be a second grid of this kind, with the shift $\omega'$ and the top cube $Q_0^w$. For every $i$ only countably many hyperplanes $\{x_i=c\}$ have positive measure. So for almost all $\omega,\omega'$ the boundaries of all cubes are null sets for $\sigma$ and $w$; only such shifts are used. We write $X_0=Q_0^\mu$ and call the cubes in $\cD_j^\mu$ the \emph{nodes of generation $j$} of the tree $\cD^\mu$.
+\begin{lemma}\label{A:lem:tree}
+\begin{enumerate}
+\item[(a)] A node has $2^{ni}$ descendants $i$ generations below it.
+\item[(b)] $\norm{T_\mu(\one_Xp)}_\nu\le C\,\mathsf B\,\norm{\one_Xp}_\mu$ for all $X\in\cD^\mu$ and all $p\in\cP$.
+\item[(c)] For $P\in\cD^\mu$, with the sum over all $A\in\cD^\mu$ that contain $P$,
+\[
+\tr\Bigl(\nu(P)\sum_{A\supseteq P}\Bigl(\frac{\ell(P)}{\ell(A)}\Bigr)^{2n}\mu(A)\Bigr)\le C\mathsf A^2\ell(P)^{2n}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is clear, and (b) is the definition of $\cB_T$, $\cB_{T^*}$. (c) For $y\in X_0$ let $A(y)$ be the smallest $A\supseteq P$ in $\cD^\mu$ that contains $y$. Then $\sum_{A\supseteq P,\,A\ni y}\ell(A)^{-2n}\le2\ell(A(y))^{-2n}\le C(\ell(P)+|y-c_P|)^{-2n}$. So the left side is at most $C\ell(P)^{2n}\tr\bigl(\nu(P)\int(\ell(P)+|y-c_P|)^{-2n}d\mu(y)\bigr)\le C\mathsf A^2\ell(P)^{2n}$.
+\end{proof}
+
+For a node $X$ let $\Pi_Xf$ be the orthogonal projection in $L^2(\mu)$ of $\one_Xf$ onto $\{\one_Xp:p\in\cP\}$, $\Pi_j=\Pi_j^\mu=\sum\Pi_X$, the sum over the nodes of generation $j$, and $\Delta_X=\sum_Y\Pi_Y-\Pi_X$, where $Y$ runs through the children of $X$. Since $\one_Xp=\sum_Y\one_Yp$, the $\Delta_X$ are orthogonal projections, mutually orthogonal and orthogonal to $\ran\Pi_0$; the function $\Delta_Xf$ is of the form $\one_Yp$, $p\in\cP$, on each child $Y$ of $X$, and
+\begin{equation}\label{A:eq:cancel}
+\Delta_X(\one_Xp)=0\qquad(p\in\cP).
+\end{equation}
+If $f=0$ outside $K_0$, then $\Pi_jf\to f$ in $L^2(\mu)$ for $j\to\infty$, uniformly in the shift of the grid: for a continuous $f$ compare with the function that is $f(c_P)$ on $P$.
+
+\subsection{Good cubes}\label{A:ss:good}
+Let $\gamma=\frac1{4n+2}$, let $\kappa\ge4$ be an integer with $2^{\kappa/2}\ge8\sqrt n$, which will be chosen at the end and depends only on $n$, and $U=2^{-\kappa/2}$. For $1\le i\le j$ let
+\begin{equation}\label{A:eq:Rij}
+R_{i,j}=U\,2^{-\gamma j-(1-\gamma)i}L .
+\end{equation}
+A cube $I\in\cD^\nu_{j+\kappa}$, $j\ge0$, that meets $K_0$ lies in $Q_0^\mu$, because its side is at most $\frac L{16}$. It is called \emph{good} if for all $1\le i\le j$ its distance to the boundaries of the cubes of $\cD_i^\mu$ is at least $R_{i,j}$. Then $I$ lies in exactly one cube $P_i(I)\in\cD_i^\mu$ for every $0\le i\le j$. Let $Q(I)=P_j(I)$; so $\ell(Q(I))=2^\kappa\ell(I)$. All cubes of $\cD^\nu_i$ with $i<\kappa$ are called good.
+
+Let the shift of $\cD^\mu$ be uniformly distributed in $[0,\frac L8)^n$ and let $I\in\cD^\nu_{j+\kappa}$ be fixed. For $1\le i\le j$ and $\rho>0$ the probability that one of the hyperplanes that contain faces of cubes of $\cD^\mu_i$ is at a distance less than $\rho$ from $I$ is at most $8n\,2^iL^{-1}(\ell(I)+2\rho)$. Hence
+\begin{equation}\label{A:eq:bad}
+\PP(I\text{ is not good})\le8n\sum_{i=1}^j2^i\bigl(2^{-j-\kappa}+2U2^{-\gamma j-(1-\gamma)i}\bigr)\le8n\Bigl(2\cdot2^{-\kappa}+\frac{2U}{1-2^{-\gamma}}\Bigr)=:\delta_\kappa ,
+\end{equation}
+and $\delta_\kappa\to0$ for $\kappa\to\infty$.
+
+\begin{lemma}[separation]\label{A:lem:separation}
+Let $I\in\cD_{j+\kappa}^\nu$ be good and $I\cap K_0\ne\emptyset$. For $1\le i\le j$ and $z\in X_0\setminus P_i(I)$ we have $|z-c_I|\ge R_{i,j}$. Moreover $R_{i,j}\le\frac12\,2^{-i}L$ and
+\begin{equation}\label{A:eq:lR}
+\frac{\ell(I)}{R_{i,j}}=2^{-\kappa/2}\,2^{-(1-\gamma)(j-i)}\le\frac1{8\sqrt n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first claim holds because $I$ is good. The rest is clear.
+\end{proof}
+Let $m\ge1$, $i=j-m+1\ge1$ and $\ell(P)=2^{-(j-m)}L$. Then $R_{i,j}/\ell(P)=U2^{-\gamma m-(1-\gamma)}$. So for $\beta\in\{n+1,n+\frac12\}$ the number $R_{i,j}^{-n}(\ell(I)/R_{i,j})^\beta$ is at most $C\ell(P)^{-n}2^{-m(\beta(1-\gamma)-n\gamma)}$. By the choice of $\gamma$ the exponent $\beta(1-\gamma)-n\gamma$ is $n+\frac12$ for $\beta=n+1$, and at least $n$ for $\beta=n+\frac12$. Hence, with $R=R_{j-m+1,j}$,
+\begin{equation}\label{A:eq:gain}
+R^{-n}\Bigl(\frac{\ell(I)}R\Bigr)^{n+1}\le C\ell(P)^{-n}2^{-(n+\frac12)m},\qquad R^{-n}\Bigl(\frac{\ell(I)}R\Bigr)^{n+\frac12}\le C\ell(P)^{-n}2^{-nm}.
+\end{equation}
+
+\subsection{Taylor remainders}\label{A:ss:taylor}
+Let $I$ be a cube. For $x\in I$ and $|y-c_I|\ge2\sqrt n\,\ell(I)$ let
+\begin{equation}\label{A:eq:rho0}
+\rho^0_I(x,y)=k(x,y)-\sum_{|\alpha|\le n}\frac{(x-c_I)^\alpha}{\alpha!}D_x^\alpha k(c_I,y).
+\end{equation}
+\begin{lemma}\label{A:lem:taylor}
+\begin{enumerate}
+\item[(a)] $|\rho_I^0(x,y)|\le C\ell(I)^{n+1}|y-c_I|^{-2n-1}$.
+\item[(b)] Let $\eta=\frac1{2(n+1)^2}$. If $R\ge4\sqrt n\,\ell(I)$, $|y-c_I|\ge R$, $|y'-c_I|\ge R$ and $|y-y'|\le\frac18R$, then
+\[
+|\rho_I^0(x,y)-\rho_I^0(x,y')|\le CR^{-n}\Bigl(\frac{\ell(I)}R\Bigr)^{n+\frac12}\Bigl(\frac{|y-y'|}R\Bigr)^\eta .
+\]
+\end{enumerate}
+The same estimates hold for the kernel $\overline{k(y,x)}$ in place of $k(x,y)$.
+\end{lemma}
+\begin{proof}
+(a) For $x'\in I$ we have $|x'-c_I|\le\frac12\sqrt n\,\ell(I)\le\frac14|y-c_I|$, so $|x'-y|\ge\frac34|y-c_I|$. Use Taylor's formula and \eqref{eq:kernel}.
+
+(b) Let $\tau=|y-y'|/R>0$, $B=B(c_I,\frac14R)$ and $F(x)=k(x,y)-k(x,y')$ on $B$. The points of the segment from $y$ to $y'$ have a distance at least $\frac58R$ from the points of $B$. So $|F|\le C\tau R^{-n}$ and $|D^{n+1}F|\le CR^{-2n-1}$ on $B$. For $0\le i\le n$ and $0<\lambda\le\frac14R$
+\[
+|D^iF(c_I)|\le C\bigl(\lambda^{-i}\sup_B|F|+\lambda^{n+1-i}\sup_B|D^{n+1}F|\bigr);
+\]
+to see this, compare $F$ on $B(c_I,\lambda)$ with its Taylor polynomial of degree $n$ and use the equivalence of norms on the space of polynomials of degree at most $n$. With $\lambda=\frac14R\tau^{1/(n+1)}$ we get $|D^iF(c_I)|\le CR^{-n-i}\tau^{1-\frac i{n+1}}\le CR^{-n-i}\tau^{\frac1{n+1}}$. Since $I\subset B$, the difference in (b), which is $F$ minus its Taylor polynomial of degree $n$ at $c_I$, is at most $CR^{-n}\tau^{1/(n+1)}$. By (a) it is also at most $CR^{-n}(\ell(I)/R)^{n+1}$. Now use $\min(A,B)\le A^{\theta}B^{1-\theta}$ with $\theta=\frac1{2(n+1)}$. The class $\cK_2(C_0)$ is symmetric in the two variables.
+\end{proof}
+No mixed derivatives were used. Now we return to the kernel $s(u,z)$ of $T_\mu$.
+
+\begin{lemma}\label{A:lem:remainder}
+Let $I\in\cD^\nu$, let $E$ be a bounded Borel set and $R\ge2\sqrt n\,\ell(I)$ with $|z-c_I|\ge R$ for all $z\in E$. For $u\in I$, $z\in E$ let $\rho_I(u,z)$ be the function \eqref{A:eq:rho0} for the kernel $k(u,z)$ if $\mu=\sigma$ and for the kernel $\overline{k(z,u)}$ if $\mu=w$. Then
+\begin{equation}\label{A:eq:remsize}
+|\rho_I(u,z)|\le C\ell(I)^{n+1}|z-c_I|^{-2n-1},
+\end{equation}
+and for all $f\in L^2(\mu)$
+\begin{equation}\label{A:eq:remuse}
+\norm{\Delta_IT_\mu(\one_Ef)}_\nu\le\Bigl\|\one_I\int_E\rho_I(\cdot,z)\,d\mu(z)f(z)\Bigr\|_\nu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{A:eq:remsize} is Lemma~\ref{A:lem:taylor}(a). The function $s(u,z)-\rho_I(u,z)$ is for $u\in I$ a polynomial in $u$ of degree at most $n$, whose coefficients are bounded Borel functions of $z\in E$. So $T_\mu(\one_Ef)-\int_E\rho_I(\cdot,z)\,d\mu(z)f(z)$ coincides on $I$ with an element of $\cP$, and \eqref{A:eq:cancel} gives \eqref{A:eq:remuse}.
+\end{proof}
+
+\begin{lemma}[discretization]\label{A:lem:discrete}
+Let $I\in\cD^\nu_{j+\kappa}$ be good, $I\cap K_0\ne\emptyset$, $1\le m\le j$, $P=P_{j-m}(I)$, $P_1=P_{j-m+1}(I)$, $E=P\setminus P_1$, $R=R_{j-m+1,j}$, and let $\rho_I$ be the function of Lemma~\textup{\ref{A:lem:remainder}}. Let $i_0$ be the least integer $i\ge1$ with $2\sqrt n\,2^{-i}\ell(P)\le\frac18R$. For $i\ge i_0$ there is a Borel function $A_i$ on $I\times E$ that is constant in $z$ on every node $i$ generations below $P$ that lies in $E$, such that
+\[
+|\rho_I-A_i|\le C\ell(P)^{-n}2^{-nm}2^{-\eta(i-i_0)},\qquad|A_{i_0}|\le C\ell(P)^{-n}2^{-nm}.
+\]
+The number $i_0$ depends only on $n,\kappa,m$, and $i_0\le C(n)(\kappa+m)$.
+\end{lemma}
+\begin{proof}
+The last claim follows from $R/\ell(P)=2^{-\kappa/2}2^{-\gamma m-(1-\gamma)}$. For $i\ge i_0$ the set $E$ is the union of the subcubes $C$ of $P$ of side $2^{-i}\ell(P)$ that are not contained in $P_1$. We put $A_i(u,z)=\rho_I(u,c_C)$ for $z\in C$. Since $I$ is good and $C\cap P_1=\emptyset$, we have $|z-c_I|\ge R$ and $|c_C-c_I|\ge R$, and $R\ge8\sqrt n\,\ell(I)$ by Lemma~\ref{A:lem:separation}. Since $|z-c_C|\le\frac12\sqrt n\,\ell(C)\le2^{-(i-i_0)}\frac R{32}$, Lemma~\ref{A:lem:taylor}(b) and \eqref{A:eq:gain} give the first estimate. The second one follows from Lemma~\ref{A:lem:taylor}(a) and \eqref{A:eq:gain}.
+\end{proof}
+
+\section{Averages of Poisson type and embedding theorems}\label{A:sec:averages}
+In this section we consider the tree $\cD^\mu$ with the measure $\mu$. For a node $P$ let $\hat P$ be its parent. We write $A\supseteq P$ for nodes if $A=P$ or if $A$ is an ancestor of $P$; so there is one such $A$ for each generation up to that of $P$. We write $A\supsetneq P$ if in addition $A\ne P$. The generation of a descendant of $P$ is counted from $P$, and $\ch_i(P)$ is the set of the descendants $i$ generations below $P$. $C$ depends only on $n$ and $r$, and in Lemma~\ref{A:lem:expansion} also on $C_0$.
+
+\subsection{Coordinates}\label{A:ss:coord}
+Let $D=r\binom{2n}n$. For $c=(c_\alpha)_{|\alpha|\le n}\in\C^D$, $c_\alpha\in\C^r$, let $p_c(z)=\sum_\alpha z^\alpha c_\alpha=V(z)c$; these are the elements of $\cP$. For a bounded Borel set $E$ let $\hat\mu(E)=\int_EV^*d\mu V$, a positive semidefinite $D\times D$ matrix, and let $\iota e$ be the vector of the coefficients of the constant polynomial $e\in\C^r$. For a positive semidefinite matrix $M$ and a vector $c$ we write $M[c]=\ip{Mc}c$. Then
+\begin{equation}\label{A:eq:coord}
+\hat\mu(E)[c]=\norm{\one_Ep_c}_\mu^2,\qquad\int_Ed\mu\,p_c=\iota^*\hat\mu(E)c,\qquad\iota^*\hat\mu(E)\iota=\mu(E).
+\end{equation}
+Let $\fX=\ran\hat\mu(X_0)$, where $X_0$ is the top node. Since $\hat\mu(E)\le\hat\mu(X_0)$ for $E\subset X_0$, these matrices are operators on $\fX$. Every polynomial $p_c$ coincides $\mu$-almost everywhere on $X_0$ with one $p_{c'}$, $c'\in\fX$; we take all vectors of coefficients in $\fX$. For a node $P$ let
+\begin{equation}\label{A:eq:mhat}
+\hat m_P=\sum_{A\supseteq P}\Bigl(\frac{\ell(P)}{\ell(A)}\Bigr)^{2n}\hat\mu(A),
+\end{equation}
+and $\hat m_{\hat P}=0$ if $P=X_0$. Then $\hat m_P$ is invertible on $\fX$ and
+\begin{equation}\label{A:eq:YP}
+\hat m_P=\hat\mu(P)+4^{-n}\hat m_{\hat P},\qquad Y_P:=1-\hat m_P^{-1}\hat\mu(P)=4^{-n}\hat m_P^{-1}\hat m_{\hat P}.
+\end{equation}
+By \eqref{A:eq:coord} $\iota^*\hat m_P\iota=\sum_{A\supseteq P}(\ell(P)/\ell(A))^{2n}\mu(A)$. So Lemma~\ref{A:lem:tree}(c) says that
+\begin{equation}\label{A:eq:A2hat}
+\tr\bigl(\nu(P)\,\iota^*\hat m_{P}\iota\bigr)\le C\mathsf A^2\ell(P)^{2n}\qquad(P\in\cD^\mu).
+\end{equation}
+
+\subsection{Averages}\label{A:ss:averages}
+Fix a node $P_0$ and $\varphi\in L^2(\mu)$ with $\varphi=0$ outside $P_0$. In the rest of this section $P,S,Q$ are descendants of $P_0$ or $P_0$ itself. Let $\varphi_P\in\fX$ be a vector with $\Pi_P\varphi=\one_Pp_{\varphi_P}$; if it is not unique, one choice is fixed. For $c\in\fX$
+\begin{equation}\label{A:eq:pyth}
+\norm{\one_P(\varphi-p_c)}_\mu^2=\norm{\one_P(\varphi-p_{\varphi_P})}_\mu^2+\hat\mu(P)[\varphi_P-c].
+\end{equation}
+Let
+\begin{equation}\label{A:eq:JP}
+J_P(c)=\sum_{P\subseteq A\subseteq P_0}\Bigl(\frac{\ell(P)}{\ell(A)}\Bigr)^{2n}\norm{\one_A(\varphi-p_c)}_\mu^2+\Bigl(\frac{\ell(P)}{\ell(\hat P_0)}\Bigr)^{2n}\hat m_{\hat P_0}[c],
+\end{equation}
+without the last term if $P_0=X_0$. This is a quadratic polynomial in $c$ with the leading part $\hat m_P[c]$; its minimum is attained at
+\[
+g_P=\hat m_P^{-1}\sum_{P\subseteq A\subseteq P_0}\Bigl(\frac{\ell(P)}{\ell(A)}\Bigr)^{2n}\hat\mu(A)\varphi_A .
+\]
+We put $g_{\hat P_0}=0$, $\delta_P=g_P-g_{\hat P}$ and $y_P=\varphi_P-g_P$. From $\hat m_Pg_P=\hat\mu(P)\varphi_P+4^{-n}\hat m_{\hat P}g_{\hat P}$ and \eqref{A:eq:YP} we get
+\begin{equation}\label{A:eq:delta}
+\hat m_P\delta_P=\hat\mu(P)(\varphi_P-g_{\hat P}),\qquad y_P=Y_P(\varphi_P-g_{\hat P}).
+\end{equation}
+
+\begin{lemma}\label{A:lem:square}
+$\sum_{P\subseteq P_0}\hat m_P[\delta_P]\le\norm\varphi_\mu^2$.
+\end{lemma}
+\begin{proof}
+Let $V(P)=\min J_P$; so $J_P(c)=V(P)+\hat m_P[c-g_P]$. For a child $C$ of $P$ we have $J_C(c)=\norm{\one_C(\varphi-p_c)}_\mu^2+4^{-n}J_P(c)$. We take $c=g_P$ and sum over the children; let $q_P$ be their number:
+\[
+\sum_CV(C)+\sum_C\hat m_C[\delta_C]=\norm{\one_P(\varphi-p_{g_P})}_\mu^2+4^{-n}q_PV(P).
+\]
+On the other hand $V(P)=\norm{\one_P(\varphi-p_{g_P})}_\mu^2+Z(P)$, where $Z(P)=4^{-n}J_{\hat P}(g_P)$ for $P\ne P_0$ and $Z(P_0)=4^{-n}\hat m_{\hat P_0}[g_{P_0}]\ge0$. Moreover
+\begin{equation}\label{A:eq:ZV}
+\sum_CZ(C)=4^{-n}\sum_CJ_P(g_C)\ge4^{-n}q_PV(P).
+\end{equation}
+Hence $\sum_C\hat m_C[\delta_C]\le V(P)-\sum_CV(C)+\sum_CZ(C)-Z(P)$. Let $\mathcal V_j,\mathcal Z_j$ be the sums of $V(P)$, $Z(P)$ over $P\in\ch_j(P_0)$. We add up over the generations $0,\dots,M-1$. The sum of $\hat m_P[\delta_P]$ over the generations $1,\dots,M$ is at most $\mathcal V_0-\mathcal V_M+\mathcal Z_M-\mathcal Z_0\le\mathcal V_0$, since $\mathcal Z_M\le\mathcal V_M$. Finally $\hat m_{P_0}[\delta_{P_0}]=\hat m_{P_0}[g_{P_0}]=J_{P_0}(0)-V(P_0)=\norm\varphi_\mu^2-\mathcal V_0$. Let $M\to\infty$.
+\end{proof}
+
+The constant $1$ in Lemma~\ref{A:lem:square} is sharp: if $P_0=X_0$ and $\varphi=\one_{X_0}p_c$, then $g_P=c$ for all $P$, and the sum is $\hat m_{X_0}[c]=\norm\varphi_\mu^2$. The next fact is a device of Culiuc and Treil \cite{CT}.
+\begin{lemma}\label{A:lem:cramer}
+Let $\mathfrak Y$ be a space of dimension at most $D$, let $0\le X_1\le X_0$ be operators on $\mathfrak Y$, $X_0$ invertible, $u\in\mathfrak Y$, $c(\tau)=(X_0+\tau X_1)^{-1}u$ for $0\le\tau\le1$, and let $R$ be a linear map from $\mathfrak Y$ to a Hilbert space. Then $\norm{Rc(0)}^2\le C(D)\int_0^1\tau\norm{Rc(\tau)}^2d\tau$.
+\end{lemma}
+\begin{proof}
+Let $D_0=X_0^{-1/2}X_1X_0^{-1/2}$; so $0\le D_0\le1$. By Cramer's rule $G(\tau)=\det(1+\tau D_0)Rc(\tau)$ is a polynomial in $\tau$ of degree less than $D$, and $1\le\det(1+\tau D_0)\le2^D$. For polynomials of bounded degree $\norm{G(0)}^2\le C\int_0^1\tau\norm{G(\tau)}^2d\tau$.
+\end{proof}
+
+\begin{lemma}[embedding for the averages]\label{A:lem:embedg}
+Let $M\ge0$, let $\cD_{\le M}$ be the set of the nodes $P\subseteq P_0$ at most $M$ generations below $P_0$, let $\Lambda_P$, $P\in\cD_{\le M}$, be positive semidefinite on $\fX$, and $B>0$. Suppose that for all $S\in\cD_{\le M}$
+\begin{equation}\label{A:eq:carleson1}
+L_S:=\sum_{P\in\cD_{\le M},\,P\subseteq S}\Lambda_P\le B\sum_{A\supseteq S}\Bigl(\frac{\ell(S)}{\ell(A)}\Bigr)^{2n+1}\hat\mu(A).
+\end{equation}
+Then $\sum_{P\in\cD_{\le M}}\Lambda_P[g_P]\le CB\norm\varphi_\mu^2$.
+\end{lemma}
+\begin{proof}
+Let $B=\frac12$. For $\mathcal L_P=\sum_{P\subseteq A\subseteq P_0}(\ell(P)/\ell(A))^{2n}L_A$ we have $\mathcal L_P\le\hat m_P$, because
+\[
+\sum_{P\subseteq A\subseteq A'}\Bigl(\frac{\ell(P)}{\ell(A)}\Bigr)^{2n}\Bigl(\frac{\ell(A)}{\ell(A')}\Bigr)^{2n+1}=\Bigl(\frac{\ell(P)}{\ell(A')}\Bigr)^{2n}\sum_{P\subseteq A\subseteq A'}\frac{\ell(A)}{\ell(A')}\le2\Bigl(\frac{\ell(P)}{\ell(A')}\Bigr)^{2n}.
+\]
+Let $0<\tau\le1$, $L_P=0$ for the nodes $M+1$ generations below $P_0$, and for $P\in\cD_{\le M+1}$
+\[
+J_P^\tau(c)=\sum_{P\subseteq A\subseteq P_0}\Bigl(\frac{\ell(P)}{\ell(A)}\Bigr)^{2n}\bigl(\norm{\one_A(\varphi-p_c)}_\mu^2+\tau L_A[c]\bigr)+\Bigl(\frac{\ell(P)}{\ell(\hat P_0)}\Bigr)^{2n}\hat m_{\hat P_0}[c].
+\]
+The minimum $V(P)$ is attained at $c_P(\tau)=(\hat m_P+\tau\mathcal L_P)^{-1}\hat m_Pg_P$. Let $P\in\cD_{\le M}$. For the children $C$ of $P$ we have $J_C^\tau(c)=\norm{\one_C(\varphi-p_c)}_\mu^2+\tau L_C[c]+4^{-n}J_P^\tau(c)$ and $\sum_CL_C=L_P-\Lambda_P$. With $c=c_P(\tau)$ we get, as in the proof of Lemma~\ref{A:lem:square},
+\[
+\sum_CV(C)\le V(P)-Z(P)-\tau\Lambda_P[c_P(\tau)]+4^{-n}q_PV(P),
+\]
+where $Z(P)=4^{-n}J_{\hat P}^\tau(c_P(\tau))$ for $P\ne P_0$ and $Z(P_0)=4^{-n}\hat m_{\hat P_0}[c_{P_0}(\tau)]$. Since \eqref{A:eq:ZV} holds here too, we can add up over the generations $0,\dots,M$:
+\[
+\tau\sum_{P\in\cD_{\le M}}\Lambda_P[c_P(\tau)]\le\mathcal V_0-\mathcal V_{M+1}+\mathcal Z_{M+1}-\mathcal Z_0\le\mathcal V_0\le J_{P_0}^\tau(0)=\norm\varphi_\mu^2 .
+\]
+Apply Lemma~\ref{A:lem:cramer} with $X_0=\hat m_P$, $X_1=\mathcal L_P$, $u=\hat m_Pg_P$ and $R=\Lambda_P^{1/2}$; note that $c_P(0)=g_P$.
+\end{proof}
+
+\begin{lemma}[embedding for the remainders]\label{A:lem:embedy}
+Let $P_0=X_0$, $M\ge0$, let $\cD_{\le M}$ be the set of the nodes of generation at most $M$, and let $\Lambda_P$, $P\in\cD_{\le M}$, be positive semidefinite on $\fX$. For $P\in\cD_{\le M}$ and $c\in\fX$ let
+\begin{equation}\label{A:eq:LL}
+\mathbb L_P[c]=\sum_{Q\in\cD_{\le M},\,Q\subseteq P}\Lambda_Q\bigl[Y_QY_{\hat Q}\cdots Y_Pc\bigr],
+\end{equation}
+where the product is taken over all nodes between $Q$ and $P$. If $\mathbb L_P\le B\hat\mu(P)$ for all $P\in\cD_{\le M}$, then $\sum_{P\in\cD_{\le M}}\Lambda_P[y_P]\le CB\norm\varphi_\mu^2$.
+\end{lemma}
+\begin{proof}
+Let $B=1$, and $\mathbb L_C=0$ for the nodes of generation $M+1$. Then $\mathbb L_P[c]=\Lambda_P[Y_Pc]+\sum_C\mathbb L_C[Y_Pc]$ for $P\in\cD_{\le M}$, with the sum over the children $C$ of $P$. For $P\in\cD_{\le M+1}$ let $u_P=\varphi_P-g_{\hat P}$ and $\varphi^P=\one_P(\varphi-p_{g_{\hat P}})$. Then $\Pi_P\varphi^P=\one_Pp_{u_P}$, by \eqref{A:eq:delta} $\delta_P=(1-Y_P)u_P$ and $y_P=Y_Pu_P$, and $\varphi^C=\one_C(\varphi^P-p_{\delta_P})$ for a child $C$ of $P$. For $0<\tau\le1$ let
+\[
+\mathcal Q_P=\min_{c\in\fX}\bigl\{\norm{\one_P(\varphi^P-p_c)}_\mu^2+\tau\mathbb L_P[c]\bigr\},
+\]
+and let $c_P=c_P(\tau)$ be a minimizer. For the children $C$ of $P\in\cD_{\le M}$ we use the vector $Y_Pc_P$. Since $\varphi^C-p_{Y_Pc_P}=\varphi^P-p_{\delta_P+Y_Pc_P}$ on $C$,
+\[
+\sum_C\mathcal Q_C\le\norm{\one_P(\varphi^P-p_{\delta_P+Y_Pc_P})}_\mu^2+\tau\sum_C\mathbb L_C[Y_Pc_P].
+\]
+Here $u_P-(\delta_P+Y_Pc_P)=Y_P(u_P-c_P)$. We claim that
+\begin{equation}\label{A:eq:contract}
+\hat\mu(P)[Y_Pc]\le\hat\mu(P)[c]\qquad(c\in\fX).
+\end{equation}
+With $\Theta=\hat m_P^{-1/2}\hat\mu(P)\hat m_P^{-1/2}$, $0\le\Theta\le1$, and $v=\hat m_P^{1/2}c$ this says $\ip{\Theta(1-\Theta)^2v}v\le\ip{\Theta v}v$. By \eqref{A:eq:pyth} for $\varphi^P$ and \eqref{A:eq:contract} the first term on the right is at most $\norm{\one_P(\varphi^P-p_{c_P})}_\mu^2$. So
+\[
+\sum_C\mathcal Q_C\le\norm{\one_P(\varphi^P-p_{c_P})}_\mu^2+\tau\mathbb L_P[c_P]-\tau\Lambda_P[Y_Pc_P]=\mathcal Q_P-\tau\Lambda_P[Y_Pc_P].
+\]
+Summation over $\cD_{\le M}$ gives $\tau\sum_{P\in\cD_{\le M}}\Lambda_P[Y_Pc_P(\tau)]\le\mathcal Q_{X_0}\le\norm\varphi_\mu^2$.
+
+Now fix $P$ and let $\mathfrak Y=\ran\hat\mu(P)$, with the orthogonal complement $\ker\hat\mu(P)$ in $\fX$. By assumption $\Lambda_P[Y_Pc]\le\mathbb L_P[c]\le\hat\mu(P)[c]$. So the forms $c\mapsto\Lambda_P[Y_Pc]$ and $\mathbb L_P$ depend only on the component of $c$ in $\mathfrak Y$. This component of $c_P(\tau)$ is $(\hat\mu(P)+\tau\mathbb L_P)^{-1}\hat\mu(P)u_P$, with the inverse on $\mathfrak Y$, and for $\tau=0$ it is the component of $u_P$. By Lemma~\ref{A:lem:cramer} with $X_0=\hat\mu(P)|_{\mathfrak Y}$, $X_1=\mathbb L_P|_{\mathfrak Y}$ and $R=\Lambda_P^{1/2}Y_P|_{\mathfrak Y}$ we get $\Lambda_P[y_P]=\Lambda_P[Y_Pu_P]\le C\int_0^1\tau\Lambda_P[Y_Pc_P(\tau)]\,d\tau$. Sum over $P$.
+\end{proof}
+
+\begin{remark}\label{A:rem:poly}
+Let $P_0$ be any node and $\varphi=\one_{P_0}p_c$ with $c\in\fX$. Then we can take $\varphi_P=c$ for all $P\subseteq P_0$, and by \eqref{A:eq:delta} $y_{P_0}=Y_{P_0}c$ and $y_P=Y_P(\varphi_{\hat P}-g_{\hat P})=Y_Py_{\hat P}$ for $P\subsetneq P_0$. Hence
+\begin{equation}\label{A:eq:LLy}
+\mathbb L_{P_0}[c]=\sum_{Q\in\cD_{\le M},\,Q\subseteq P_0}\Lambda_Q[y_Q],
+\end{equation}
+where the vectors $y_Q$ belong to $\varphi=\one_{P_0}p_c$ and $P_0$.
+\end{remark}
+
+\begin{lemma}[expansion]\label{A:lem:expansion}
+Let $P_0$ and $\varphi$ be as in Section~\textup{\ref{A:ss:averages}} and $i\ge1$. For every $P\in\cD^\mu$ with $P\subseteq P_0$ and every $C\in\ch_i(P)$ let $\theta_{P,C}$ be a Borel function on $P$ with $|\theta_{P,C}|\le1$. Then
+\[
+\sum_P\ell(P)^{-2n}\Bigl\|\one_{P}\sum_{C\in\ch_i(P)}\theta_{P,C}\int_Cd\mu\,p_{y_{P}}\Bigr\|_\nu^2\le C\mathsf A^2(i+1)^2\norm\varphi_\mu^2 .
+\]
+\end{lemma}
+\begin{proof}
+(a) Let $N_C$, $C\in\ch_i(P)$, be positive semidefinite on $\fX$ with $\sum_CN_C\le3\hat m_P$, let $x_C\in\fX$ and $v(u)=\sum_C\theta_{P,C}(u)N_Cx_C$. For $e\in\C^D$ (operators on $\fX$ are extended by $0$ to $\C^D$)
+\[
+|\ip{v(u)}e|\le\sum_CN_C[x_C]^{1/2}N_C[e]^{1/2}\le\Bigl(\sum_CN_C[x_C]\Bigr)^{1/2}\Bigl(\sum_CN_C\Bigr)[e]^{1/2}.
+\]
+With $d\nu=W\,d|\nu|$ this gives $|W^{1/2}\iota^*v|^2\le\tr\bigl(W\iota^*(\sum_CN_C)\iota\bigr)\sum_CN_C[x_C]$. We integrate over $P$ and use \eqref{A:eq:A2hat}:
+\begin{equation}\label{A:eq:NC}
+\ell(P)^{-2n}\norm{\one_{P}\iota^*v}_\nu^2\le3\ell(P)^{-2n}\tr\bigl(\nu(P)\iota^*\hat m_P\iota\bigr)\sum_CN_C[x_C]\le C\mathsf A^2\sum_{C\in\ch_i(P)}N_C[x_C].
+\end{equation}
+
+(b) By \eqref{A:eq:coord} the inner sum in the lemma is $\iota^*\sum_C\theta_{P,C}\hat\mu(C)y_P$. Let $P=C_0,C_1,\dots,C_i=C$ be the chain of the nodes between $P$ and $C$. Then $y_P=\varphi_P-g_P=(\varphi_C-g_{C_{i-1}})-(\varphi_C-\varphi_P)+\sum_{t=1}^{i-1}\delta_{C_t}$, and by \eqref{A:eq:delta}
+\[
+\hat\mu(C)y_P=\hat m_C\delta_C-\hat\mu(C)(\varphi_C-\varphi_P)+\sum_{t=1}^{i-1}\hat\mu(C)\delta_{C_t}.
+\]
+We apply \eqref{A:eq:NC} to each of the $i+1$ terms. \emph{First term:} $N_C=\hat m_C=\sum_{t=1}^i4^{-n(i-t)}\hat\mu(C_t)+4^{-ni}\hat m_P$. By Lemma~\ref{A:lem:tree}(a) a node $t$ generations below $P$ has $2^{n(i-t)}$ descendants in $\ch_i(P)$; so $\sum_C\hat m_C\le\sum_{t=1}^i2^{-n(i-t)}\hat\mu(P)+2^{-ni}\hat m_P\le3\hat m_P$. By Lemma~\ref{A:lem:square} the sum of $\sum_C\hat m_C[\delta_C]$ over $P$ is at most $\norm\varphi_\mu^2$. \emph{Second term:} $N_C=\hat\mu(C)$, and the sum of $\hat\mu(C)[\varphi_C-\varphi_P]$ over $P$ and $C$ is at most $\sum_{j\ge j_0}\norm{(\Pi_{j+i}-\Pi_j)\varphi}_\mu^2\le i\norm\varphi_\mu^2$, where $j_0$ is the generation of $P_0$. \emph{The other terms:} $N_C=\hat\mu(C)$ and $\sum_C\hat\mu(C)[\delta_{C_t}]=\sum_{A\in\ch_t(P)}\hat\mu(A)[\delta_A]\le\sum_{A\in\ch_t(P)}\hat m_A[\delta_A]$; by Lemma~\ref{A:lem:square} the sum over $P$ is at most $\norm\varphi_\mu^2$. By the triangle inequality the square root of the left side in the lemma is at most $C\mathsf A(1+\sqrt i+i)\norm\varphi_\mu$.
+\end{proof}
+
+\section{The sum over the large cubes}\label{A:sec:mainsum}
+We continue with a pair $(\mu,\nu)$ as in Section~\ref{A:ss:cases}. In this section $P,Q,S,A$ are cubes of $\cD^\mu$. $C$ depends only on $n,r,C_0$, not on $\kappa$.
+
+\subsection{Coefficients}\label{A:ss:coeff}
+For $Q\in\cD_j^\mu$ let $\mathcal G(Q)$ be the set of the good cubes $I\in\cD^\nu_{j+\kappa}$ with $I\cap K_0\ne\emptyset$ and $Q(I)=Q$, and $B[Q]=\sum_{I\in\mathcal G(Q)}\Delta_I$. Here $\Delta_I$ acts in $L^2(\nu)$. The $B[Q]$ are orthogonal projections, mutually orthogonal, and $B[Q]v=B[Q](\one_{Q}v)$, since $I\subset Q$ for $I\in\mathcal G(Q)$. For $Q\subseteq S$ and $c\in\fX$ let
+\[
+b_{S,Q}c=B[Q]T_\mu(\one_{S}p_c),\qquad a_{Q,Q}=b_{Q,Q},\qquad a_{P,Q}c=B[Q]T_\mu(\one_{P\setminus P[Q]}p_c)\quad(Q\subsetneq P),
+\]
+where $P[Q]$ is the child of $P$ that contains $Q$. The set $S$ is the disjoint union of $Q$ and the sets $P\setminus P[Q]$, $Q\subsetneq P\subseteq S$. Hence
+\begin{equation}\label{A:eq:bsum}
+b_{S,Q}=\sum_{Q\subseteq P\subseteq S}a_{P,Q},\qquad\sum_{Q\subseteq S}\norm{b_{S,Q}c}_\nu^2\le\norm{T_\mu(\one_{S}p_c)}_\nu^2\le C\mathsf B^2\,\hat\mu(S)[c],
+\end{equation}
+by Lemma~\ref{A:lem:tree}(b). For $m\ge0$ let $\cD_m(S)$ be the set of the cubes $Q\subseteq S$ of $\cD^\mu$ of side $2^{-m}\ell(S)$.
+
+\begin{lemma}\label{A:lem:tails}
+For cubes $S\subseteq P_0$ of $\cD^\mu$ and $Q\subseteq S$ let $e_{S,Q}=\sum_{S\subsetneq P\subseteq P_0}a_{P,Q}$. For all $m\ge0$ and $c\in\fX$
+\[
+\sum_{Q\in\cD_m(S)}\norm{e_{S,Q}c}_\nu^2\le C\mathsf A^2\,2^{-(2n+1)m}\sum_{A\supsetneq S}\Bigl(\frac{\ell(S)}{\ell(A)}\Bigr)^{2n+1}\hat\mu(A)[c].
+\]
+\end{lemma}
+\begin{proof}
+Let $Q\in\cD_m(S)$, $S\subsetneq P\subseteq P_0$, $I\in\mathcal G(Q)$, $\ell(Q)=2^{-j}L$ and $\ell(P)=2^{m'}\ell(Q)$. By Lemma~\ref{A:lem:separation} $|z-c_I|\ge R:=R_{j-m'+1,j}$ for $z\in E=P\setminus P[Q]$. By Lemmas~\ref{A:lem:remainder} and~\ref{A:lem:vector} and \eqref{A:eq:gain}
+\begin{align*}
+\norm{\Delta_IT_\mu(\one_Ep_c)}_\nu&\le CR^{-n}\Bigl(\frac{\ell(I)}R\Bigr)^{n+1}\tr\bigl(\nu(I)\mu(P)\bigr)^{1/2}\hat\mu(P)[c]^{1/2}\\
+&\le C\ell(P)^{-n}\Bigl(\frac{\ell(Q)}{\ell(P)}\Bigr)^{n+\frac12}\tr\bigl(\nu(I)\mu(P)\bigr)^{1/2}\hat\mu(P)[c]^{1/2}.
+\end{align*}
+The sets $I$, $I\in\mathcal G(Q)$, are disjoint. We square and sum over $I$, and then we apply the Cauchy--Schwarz inequality to the sum over $P$:
+\[
+\norm{e_{S,Q}c}_\nu^2\le C\Bigl(\sum_{P\supsetneq S}\ell(P)^{-2n}\sum_{I\in\mathcal G(Q)}\tr\bigl(\nu(I)\mu(P)\bigr)\Bigr)\Bigl(\sum_{P\supsetneq S}\Bigl(\frac{\ell(Q)}{\ell(P)}\Bigr)^{2n+1}\hat\mu(P)[c]\Bigr).
+\]
+Sum over $Q\in\cD_m(S)$. All these sets $I$ are disjoint subsets of $S$, so by Lemma~\ref{A:lem:tree}(c) for $S$ the sum of the first factors is at most $C\mathsf A^2$.
+\end{proof}
+
+\begin{lemma}\label{A:lem:offdiag}
+Let $P_0$, $\varphi$ and $y_P$ be as in Section~\textup{\ref{A:ss:averages}}. For every $m\ge1$
+\[
+\sum_{P\subseteq P_0}\sum_{Q\in\cD_m(P)}\norm{a_{P,Q}y_P}_\nu^2\le C\mathsf A^2(\kappa+m)^2\,2^{-2m}\norm\varphi_\mu^2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $P\subseteq P_0$, $Q\in\cD_m(P)$, $I\in\mathcal G(Q)$. We use the notation $E,\rho_I,i_0,A_i$ of Lemma~\ref{A:lem:discrete}. By \eqref{A:eq:remuse} it is enough to estimate $\one_{I}\int_E\rho_I(\cdot,z)d\mu(z)p_{y_P}(z)$. We write $\rho_I=A_{i_0}+\sum_{i>i_0}(A_i-A_{i-1})$. By Lemma~\ref{A:lem:discrete} the $i$th term is constant in $z$ on the nodes $i$ generations below $P$ and is at most $C\ell(P)^{-n}2^{-nm}2^{-\eta(i-i_0)}$. So for $u\in I$
+\[
+\int_E\rho_I(u,z)\,d\mu(z)p_{y_P}(z)=C\ell(P)^{-n}2^{-nm}\sum_{i\ge i_0}2^{-\eta(i-i_0)}\sum_{C'\in\ch_i(P)}\theta^{(i)}_{P,C'}(u)\int_{C'}d\mu\,p_{y_P},\qquad|\theta^{(i)}_{P,C'}|\le1 .
+\]
+For given $P$ and $m$ the sets $I$ with $I\in\mathcal G(Q)$, $Q\in\cD_m(P)$, are disjoint subsets of $P$. So the functions $\theta^{(i)}_{P,C'}$ are defined on their union, and we put $\theta^{(i)}_{P,C'}=0$ on the rest of $P$. By the triangle inequality and Lemma~\ref{A:lem:expansion} the square root of the left side in the lemma is at most
+\[
+C2^{-nm}\sum_{i\ge i_0}2^{-\eta(i-i_0)}\,\mathsf A\,(i+1)\norm\varphi_\mu\le C\mathsf A\,2^{-nm}(i_0+1)\norm\varphi_\mu,
+\]
+and $i_0\le C(\kappa+m)$.
+\end{proof}
+
+\subsection{The main sum}\label{A:ss:mainsum}
+\begin{proposition}\label{A:prop:mainsum}
+Let $f\in L^2(\mu)$, $f=0$ outside $X_0$, $M\ge0$, and let $f_P$ be the vectors $\varphi_P$ of Section~\textup{\ref{A:ss:averages}} for $P_0=X_0$ and $\varphi=f$. Then
+\[
+\sum_{Q\in\cD_0^\mu\cup\dots\cup\cD_M^\mu}\Bigl\|\sum_{P\supseteq Q}a_{P,Q}f_P\Bigr\|_\nu^2\le C(\kappa+1)^2\,\mathsf B^2\norm f_\mu^2 .
+\]
+\end{proposition}
+\begin{proof}
+Let $H=(\kappa+1)^2\mathsf B^2$. The cubes $Q$ are always of generation at most $M$. Note that $a_{P,Q}c=0$ if $p_c=0$ $\mu$-almost everywhere on $P$, and similarly for $b_{S,Q}$.
+
+\emph{Step 1.} Let $P_0$ be a cube of $\cD^\mu$ and $\varphi\in L^2(\mu)$, $\varphi=0$ outside $P_0$; we use the notation of Section~\ref{A:ss:averages} for the node $P_0$. We claim that
+\begin{equation}\label{A:eq:step1}
+\sum_{Q\subseteq P_0}\Bigl\|\sum_{Q\subseteq P\subseteq P_0}a_{P,Q}\varphi_P-a_{Q,Q}y_Q\Bigr\|_\nu^2\le CH\norm\varphi_\mu^2 .
+\end{equation}
+Since $\varphi_P=g_P+y_P$, the vector on the left is $\sum_{Q\subseteq P\subseteq P_0}a_{P,Q}g_P+\sum_{Q\subsetneq P\subseteq P_0}a_{P,Q}y_P$. For the second sum we use Lemma~\ref{A:lem:offdiag} and the triangle inequality; it contributes at most $C\mathsf A^2\bigl(\sum_{m\ge1}(\kappa+m)2^{-m}\bigr)^2\norm\varphi_\mu^2\le CH\norm\varphi_\mu^2$. In the first sum we insert $g_P=g_Q-\sum_{Q\subseteq S\subsetneq P}\delta_S$ and get
+\begin{equation}\label{A:eq:parts}
+\sum_{Q\subseteq P\subseteq P_0}a_{P,Q}g_P=b_{P_0,Q}g_Q-\sum_{Q\subseteq S\subsetneq P_0}e_{S,Q}\delta_S ,
+\end{equation}
+with $e_{S,Q}$ as in Lemma~\ref{A:lem:tails}. By Lemma~\ref{A:lem:tails}, by $\sum_{A\supsetneq S}(\ell(S)/\ell(A))^{2n+1}\hat\mu(A)\le\hat m_S$ and by Lemma~\ref{A:lem:square}
+\[
+\Bigl(\sum_Q\Bigl\|\sum_Se_{S,Q}\delta_S\Bigr\|_\nu^2\Bigr)^{1/2}\le\sum_{m\ge0}\Bigl(\sum_S\sum_{Q\in\cD_m(S)}\norm{e_{S,Q}\delta_S}_\nu^2\Bigr)^{1/2}\le C\mathsf A\sum_{m\ge0}2^{-(n+\frac12)m}\Bigl(\sum_S\hat m_S[\delta_S]\Bigr)^{1/2}\le C\mathsf A\norm\varphi_\mu .
+\]
+For the first term in \eqref{A:eq:parts} we apply Lemma~\ref{A:lem:embedg} with $\Lambda_{Q}[c]=\norm{b_{P_0,Q}c}_\nu^2$ for the cubes $Q\subseteq P_0$ of generation at most $M$. We check \eqref{A:eq:carleson1}. For $Q\subseteq S\subseteq P_0$ we have $b_{P_0,Q}=b_{S,Q}+e_{S,Q}$. By \eqref{A:eq:bsum} and Lemma~\ref{A:lem:tails}
+\[
+\sum_{Q\subseteq S}\norm{b_{P_0,Q}c}_\nu^2\le C\mathsf B^2\hat\mu(S)[c]+C\mathsf A^2\sum_{A\supsetneq S}\Bigl(\frac{\ell(S)}{\ell(A)}\Bigr)^{2n+1}\hat\mu(A)[c].
+\]
+So \eqref{A:eq:carleson1} holds with $B=C\mathsf B^2$, and $\sum_Q\norm{b_{P_0,Q}g_Q}_\nu^2\le C\mathsf B^2\norm\varphi_\mu^2$. This proves \eqref{A:eq:step1}.
+
+\emph{Step 2.} Let $P_0=X_0$ and $\varphi=f$. We apply Lemma~\ref{A:lem:embedy} with $\Lambda_{Q}[c]=\norm{a_{Q,Q}c}_\nu^2$ for the cubes $Q$ of generation at most $M$. Let $S$ be a cube of generation at most $M$, and let $c\in\fX$. We use \eqref{A:eq:step1} with $S$ in place of $P_0$ and with $\varphi=\one_{S}p_c$, $\varphi_P=c$ for all $P\subseteq S$. Then $\sum_{Q\subseteq P\subseteq S}a_{P,Q}\varphi_P=b_{S,Q}c$, and by Remark~\ref{A:rem:poly} $\mathbb L_{S}[c]=\sum_{Q\subseteq S}\norm{a_{Q,Q}y_Q}_\nu^2$ with the vectors $y_Q$ that belong to this $\varphi$. By \eqref{A:eq:bsum} and \eqref{A:eq:step1}
+\[
+\mathbb L_{S}[c]\le2\sum_{Q\subseteq S}\norm{b_{S,Q}c}_\nu^2+CH\norm{\one_{S}p_c}_\mu^2\le CH\,\hat\mu(S)[c].
+\]
+So Lemma~\ref{A:lem:embedy} gives $\sum_Q\norm{a_{Q,Q}y_Q}_\nu^2\le CH\norm f_\mu^2$, now with the vectors $y_Q$ that belong to $f$. Together with \eqref{A:eq:step1} for $P_0=X_0$ and $\varphi=f$ this proves the proposition.
+\end{proof}
+
+\begin{proposition}\label{A:prop:small}
+Let $f\in L^2(\mu)$, $f=0$ outside $X_0$, and $M\ge0$. Then
+\[
+\sum_{j=0}^M\ \sum_I\norm{\Delta_IT_\mu\Pi_j^\mu f}_\nu^2\le C(\kappa+1)^2\,\mathsf B^2\norm f_\mu^2 ,
+\]
+where $I$ runs through the good cubes in $\cD^\nu_{j+\kappa}$ with $I\cap K_0\ne\emptyset$.
+\end{proposition}
+\begin{proof}
+Let $d_0=\Pi_0^\mu f$ and $d_i=(\Pi_i^\mu-\Pi_{i-1}^\mu)f$ for $i\ge1$. So $\Pi_j^\mu f=\sum_{i\le j}d_i$ and $\sum_i\norm{d_i}_\mu^2\le\norm f_\mu^2$. For $I$ as in the sum
+\[
+\Delta_IT_\mu\Pi_j^\mu f=\sum_{i=0}^j\Delta_IT_\mu(\one_{P_i(I)}d_i)+\sum_{i=1}^j\Delta_IT_\mu(\one_{X_0\setminus P_i(I)}d_i).
+\]
+\emph{First sum.} On $P$ with $P=P_i(I)$ we have $d_i=p_{f_P}-p_{f_{\hat P}}$ $\mu$-almost everywhere, with $f_{\hat P}:=0$ for $i=0$. We add over all $I\in\mathcal G(Q)$ and get $\sum_{P\supseteq Q}b_{P,Q}(f_P-f_{\hat P})=\sum_{P\supseteq Q}a_{P,Q}f_P$, by \eqref{A:eq:bsum}. Now use Proposition~\ref{A:prop:mainsum}.
+
+\emph{Second sum.} For $1\le i\le j$ let $V_{i,j}=\sum_I\Delta_IT_\mu(\one_{X_0\setminus P_i(I)}d_i)$, the sum over the $I$ of generation $j+\kappa$. We show
+\begin{equation}\label{A:eq:Vij}
+\norm{V_{i,j}}_\nu\le C\mathsf A\,2^{-(j-i)}\norm{d_i}_\mu .
+\end{equation}
+Since the ranges of the $\Delta_I$ are mutually orthogonal, the contribution of the second sums is $\sum_j\norm{\sum_{i=1}^jV_{i,j}}_\nu^2$. By \eqref{A:eq:Vij} and the triangle inequality in $\ell^2$, with $l=j-i$, it is at most $\bigl(\sum_{l\ge0}C\mathsf A2^{-l}(\sum_i\norm{d_i}_\mu^2)^{1/2}\bigr)^2\le C\mathsf A^2\norm f_\mu^2$.
+
+Let $R=R_{i,j}$ and $E_q=\{z\in X_0\setminus P_i(I):2^qR\le|z-c_I|<2^{q+1}R\}$, $q\ge0$. By Lemma~\ref{A:lem:separation} these sets cover $X_0\setminus P_i(I)$. By Lemmas~\ref{A:lem:remainder} and~\ref{A:lem:vector}
+\[
+\norm{\Delta_IT_\mu(\one_{X_0\setminus P_i(I)}d_i)}_\nu\le C\sum_{q\ge0}\ell(I)^{n+1}(2^qR)^{-2n-1}\tr\bigl(\nu(I)\mu(E_q)\bigr)^{1/2}\norm{\one_{E_q}d_i}_\mu .
+\]
+Fix $q$, and divide $\R^n$ into half-open cubes $G$ of side $2^qR$; let $G_*$ be the cube with the same centre and side $8\cdot2^qR$. If $c_I\in G$, then $I\subset G_*$ and $E_q\subset G_*$: for $z\in E_q$ we have $|z-c_I|<2^{q+1}R$. The sets $I$ are disjoint, and they lie in $G_*$ if $c_I\in G$, since $\ell(I)\le\ell(G_*)$. By \eqref{A:eq:A2G}
+\[
+\sum_{I:\,c_I\in G}\tr\bigl(\nu(I)\mu(E_q)\bigr)\norm{\one_{E_q}d_i}_\mu^2\le\tr\bigl(\nu(G_*)\,\mu(G_*)\bigr)\norm{\one_{G_*}d_i}_\mu^2\le C\mathsf A^2(2^qR)^{2n}\norm{\one_{G_*}d_i}_\mu^2 .
+\]
+Every point lies in at most $C$ of the cubes $G_*$. So
+\[
+\norm{V_{i,j}}_\nu\le C\mathsf A\sum_{q\ge0}\Bigl(\frac{\ell(I)}{2^qR}\Bigr)^{n+1}\norm{d_i}_\mu\le C\mathsf A\Bigl(\frac{\ell(I)}R\Bigr)^{n+1}\norm{d_i}_\mu ,
+\]
+and \eqref{A:eq:Vij} follows from \eqref{A:eq:lR}, since $(n+1)(1-\gamma)\ge1$.
+\end{proof}
+
+\section{End of the proof of Theorem \ref{thm:matrix}}\label{A:sec:end}
+\subsection{The estimate}
+Let $N=\norm{T}<\infty$, and let $f,g$ and the grids be as in Section~\ref{A:ss:grids}, with $\norm f_\sigma=\norm g_w=1$. The shifts $\omega,\omega'$ are independent and uniformly distributed in $[0,\frac L8)^n$; $\E$ is the expectation. Let $M>\kappa$ be an integer. Let $f_{\mathrm{good}}$ be the sum of $\Delta_If$ over the good cubes $I\in\cD^\sigma$ of generation less than $M$, and $f_{\mathrm{bad}}$ the sum over the other $I\in\cD^\sigma$ of generation less than $M$. So $\Pi_M^\sigma f=\Pi_0^\sigma f+f_{\mathrm{good}}+f_{\mathrm{bad}}$. In the same way we define $g_{\mathrm{good}}$, $g_{\mathrm{bad}}$ with $\Delta_Jg$, $J\in\cD^w$. If $I\cap K_0=\emptyset$, then $\Delta_If=0$; so only cubes that meet $K_0$ occur.
+
+\emph{Bad cubes.} For a fixed shift $\omega$ it depends only on $\omega'$ whether $I\in\cD^\sigma$ is good. By \eqref{A:eq:bad} and orthogonality $\E\norm{f_{\mathrm{bad}}}_\sigma^2\le\delta_\kappa$, and in the same way $\E\norm{g_{\mathrm{bad}}}_w^2\le\delta_\kappa$. Hence
+\begin{equation}\label{A:eq:badpart}
+\E\bigl|\ip{T\Pi_M^\sigma f}{\Pi_M^wg}_w-\ip{T(\Pi_0^\sigma f+f_{\mathrm{good}})}{\Pi_0^wg+g_{\mathrm{good}}}_w\bigr|\le2\delta_\kappa^{1/2}N .
+\end{equation}
+
+\emph{Top nodes.} By Lemma~\ref{A:lem:tree}(b) $\norm{T\Pi_0^\sigma f}_w\le C\mathsf B$ and $\norm{T^*\Pi_0^wg}_\sigma\le C\mathsf B$. So up to an error of at most $C\mathsf B$ the second product in \eqref{A:eq:badpart} is
+\[
+\ip{Tf_{\mathrm{good}}}{g_{\mathrm{good}}}_w=\sum_{I,J}\ip{T\Delta_If}{\Delta_Jg}_w ,
+\]
+the sum over the good cubes $I\in\cD_i^\sigma$, $J\in\cD_{i'}^w$, $i,i'<M$. $C_\kappa$ denotes constants that depend also on $\kappa$.
+
+(I) \emph{$|i-i'|\le\kappa$.} Let $\lambda=\max(\ell(I),\ell(J))$ and $\rho=|c_I-c_J|$. \emph{First let $\rho\le8\sqrt n\,\lambda$.} On each child $I_1$ of $I$ the function $\Delta_If$ is of the form $\one_{I_1}p$ with $p\in\cP$. So by Lemma~\ref{A:lem:tree}(b) $|\ip{T\Delta_If}{\Delta_Jg}_w|\le C\mathsf B\,\norm{\Delta_If}_\sigma\norm{\Delta_Jg}_w$. For fixed $i,i'$ each $I$ has at most $C_\kappa$ such partners $J$, and conversely. By the Cauchy--Schwarz inequality, first for fixed $i,i'$ and then in the sum over $i$ for a fixed difference $i-i'$, these pairs contribute at most $C_\kappa\mathsf B$. \emph{Now let $\rho>8\sqrt n\,\lambda$.} Then $|y-c_J|\ge\frac12\rho\ge4\sqrt n\,\ell(J)$ for $y\in I$, and $I$ and $J$ lie in a cube $G$ of side at most $2\rho$. By Lemma~\ref{A:lem:remainder} for $\mu=\sigma$, with $J$ and $I$ in place of $I$ and $E$, and by Lemma~\ref{A:lem:vector},
+\[
+\norm{\Delta_JT\Delta_If}_w\le C\,\frac{\ell(J)^{n+1}}{\rho^{2n+1}}\,\tr\bigl(w(J)\sigma(I)\bigr)^{1/2}\norm{\Delta_If}_\sigma\le C\mathsf A\Bigl(\frac\lambda\rho\Bigr)^{n+1}\norm{\Delta_If}_\sigma ,
+\]
+by \eqref{A:eq:A2G} for $G$. For fixed $i,i'$ and $q\ge0$ each $I$ has at most $C_\kappa2^{nq}$ partners $J$ with $2^q\lambda<\rho\le2^{q+1}\lambda$, and conversely. So the pairs with these $i,i',q$ contribute at most $C_\kappa\mathsf A\,2^{-(n+1)q}2^{nq}\norm{\sum_{I\in\cD_i^\sigma}\Delta_If}_\sigma\norm{\sum_{J\in\cD_{i'}^w}\Delta_Jg}_w$. The sum over $q$, over $i$ for a fixed difference $i-i'$, and over the $2\kappa+1$ values of $i-i'$ is at most $C_\kappa\mathsf A$.
+
+(II) \emph{$i'>i+\kappa$.} Let $i'=j+\kappa$; so $0\le i<j$. Let $J\in\cD^w_{j+\kappa}$ be good, $J\cap K_0\ne\emptyset$. Since $\Pi_0^\sigma f_{\mathrm{good}}=0$, we have $\sum_{i<j}\sum_{I\in\cD_i^\sigma}\Delta_If_{\mathrm{good}}=\Pi_j^\sigma f_{\mathrm{good}}$. So the sum over these pairs is $\sum_j\sum_J\ip{\Delta_JT\Pi_j^\sigma f_{\mathrm{good}}}{\Delta_Jg_{\mathrm{good}}}_w$. By the Cauchy--Schwarz inequality and Proposition~\ref{A:prop:small} for $(\mu,\nu)=(\sigma,w)$ and the function $f_{\mathrm{good}}$ it is at most $C(\kappa+1)\mathsf B$.
+
+(III) \emph{$i>i'+\kappa$.} In the same way, by Proposition~\ref{A:prop:small} for $(\mu,\nu)=(w,\sigma)$ and $g_{\mathrm{good}}$, these pairs contribute at most $C(\kappa+1)\mathsf B$.
+
+\emph{Conclusion.} Together we have $\E|\ip{T\Pi_M^\sigma f}{\Pi_M^wg}_w|\le C_\kappa\mathsf B+2\delta_\kappa^{1/2}N$. For $M\to\infty$ we have $\Pi_M^\sigma f\to f$ and $\Pi_M^wg\to g$, uniformly in $\omega,\omega'$. So $|\ip{Tf}g_w|\le C_\kappa\mathsf B+2\delta_\kappa^{1/2}N$. By Section~\ref{A:ss:grids} the same bound holds for $N$. Now we choose $\kappa=\kappa(n)$ so large that $2\delta_\kappa^{1/2}\le\frac12$. Since $N<\infty$, we get $N\le2C_\kappa\mathsf B$, and this is \eqref{A:eq:goal}. \qed
+
+(The functions of $\omega,\omega'$ whose expectations we take are finite sums of Borel functions of $(\omega,\omega')$, because $\ip{T\Delta_If}{\Delta_Jg}_w$ and $\norm{\Delta_If}_\sigma$ are Borel functions of the shifts for every fixed position of $I$ and $J$ in their grids.)
+
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{ALSU25}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{arXiv:#1}
+\bibitem[AHMTT]{AHMTT} P.~Auscher, S.~Hofmann, C.~Muscalu, T.~Tao, and C.~Thiele, \emph{Carleson measures, trees, extrapolation, and $T(b)$ theorems}, Publ. Mat. \textbf{46} (2002), no.~2, 257--325, \doi{10.5565/PUBLMAT_46202_01}.
+\bibitem[ALSU25]{AST25} M.~Alexis, J.~L. Luna-Garcia, E.~T. Sawyer, and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal. Math. \textbf{156} (2025), 27--33, \doi{10.1007/s11854-025-0373-4}; arXiv:2301.10046.
+\bibitem[ALSU26]{AST26} M.~Alexis, J.~L. Luna-Garcia, E.~Sawyer, and I.~Uriarte-Tuero, \emph{The scalar $T1$ theorem for pairs of doubling measures fails for Riesz transforms when $p$ not $2$}, J. Lond. Math. Soc. (2) \textbf{113} (2026), no.~1, e70385, \doi{10.1112/jlms.70385}; arXiv:2308.15739.
+\bibitem[ASU23]{AST23} M.~Alexis, E.~Sawyer, and I.~Uriarte-Tuero, \emph{A $T1$ theorem for general smooth Calder\'on--Zygmund operators with doubling weights, and optimal cancellation conditions, II}, J. Funct. Anal. \textbf{285} (2023), no.~11, 110139, \doi{10.1016/j.jfa.2023.110139}; arXiv:2111.06277v4.
+\bibitem[ASU24]{AST24} M.~Alexis, E.~Sawyer, and I.~Uriarte-Tuero, \emph{Corrigendum to ``A $T1$ theorem for general Calder\'on--Zygmund operators with doubling weights, and optimal cancellation conditions, II''}, J. Funct. Anal. \textbf{287} (2024), no.~8, 110531, \doi{10.1016/j.jfa.2024.110531}; corrected version: arXiv:2111.06277v5.
+\bibitem[CS]{CS1} M.~Cotlar and C.~Sadosky, \emph{On the Helson--Szeg\H{o} theorem and a related class of modified Toeplitz kernels}, in: Harmonic Analysis in Euclidean Spaces, Part~1, Proc. Sympos. Pure Math., vol.~35, Amer. Math. Soc., Providence, RI, 1979, pp.~383--407.
+\bibitem[CT]{CT} A.~Culiuc and S.~Treil, \emph{The Carleson embedding theorem with matrix weights}, Int. Math. Res. Not. IMRN \textbf{2019}, no.~11, 3301--3312, \doi{10.1093/imrn/rnx222}; arXiv:1508.01716.
+\bibitem[GK]{GK} Curated by Paata Ivanisvili, \emph{Two-weight inequalities for Calder\'on--Zygmund operators with general kernels}, unrefereed preprint, December 2026.
+\bibitem[GR]{GCRF} J.~Garc\'ia-Cuerva and J.~L. Rubio de Francia, \emph{Weighted norm inequalities and related topics}, North-Holland Math. Stud., vol. 116, North-Holland, Amsterdam, 1985.
+\bibitem[HV]{HV} T.~Hyt\"onen and E.~Vuorinen, \emph{A two-weight inequality between $L^p(\ell^2)$ and $L^p$}, Mathematika \textbf{64} (2018), no.~1, 284--302, \doi{10.1112/S0025579317000511}; numbers as in \arxiv{1608.07199}.
+\bibitem[Hy]{Hy} T.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc. Lond. Math. Soc. (3) \textbf{117} (2018), no.~3, 483--526, \doi{10.1112/plms.12136}; arXiv:1312.0843.
+\bibitem[L]{L} M.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math. J. \textbf{163} (2014), 2821--2840, \doi{10.1215/00127094-2826799}; arXiv:1301.4663.
+\bibitem[LSSU]{LSSUT} M.~Lacey, E.~Sawyer, C.-Y. Shen, and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math. J. \textbf{163} (2014), 2795--2820, \doi{10.1215/00127094-2826690}; arXiv:1201.4319.
+\bibitem[LSSW]{LSSW2} J.~Li, E.~T. Sawyer, C.-Y. Shen, and B.~D. Wick, \emph{Quadratic testing for the Hilbert transform and the Riesz transforms}, preprint (22~December 2026), arXiv:2612.37913v1.
+\bibitem[LSU]{LSU} M.~T. Lacey, E.~T. Sawyer, and I.~Uriarte-Tuero, \emph{A characterization of two weight norm inequalities for maximal singular integrals with one doubling measure}, Anal. PDE \textbf{5} (2012), no.~1, 1--60, \doi{10.2140/apde.2012.5.1}; arXiv:0807.0246v8 (numbers as there).
+\bibitem[LSVW]{LSVW} J.~Li, C.-Y. Shen, A.~Volberg, and B.~D. Wick, \emph{Two-weight $T1$ theorem for the Riesz transform}, preprint (19~December 2026), arXiv:2612.32079v1.
+\bibitem[LT]{LT} C.~Liaw and S.~Treil, \emph{Regularizations of general singular integral operators}, Rev. Mat. Iberoam. \textbf{29} (2013), no.~1, 53--74, \doi{10.4171/rmi/712}; arXiv:1010.6184.
+\bibitem[LW]{LW} M.~Lacey and B.~Wick, \emph{Two weight inequalities for Riesz transforms: uniformly full dimension weights}, preprint, arXiv:1312.6163.
+\bibitem[Mu]{Mu} B.~Muckenhoupt, \emph{Hardy's inequality with weights}, Studia Math. \textbf{44} (1972), 31--38, \doi{10.4064/sm-44-1-31-38}.
+\bibitem[NRTV13]{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil, and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal. Math. \textbf{121} (2013), 255--277, \doi{10.1007/s11854-013-0035-9}; arXiv:1202.2406.
+\bibitem[NTV03]{NTV03} F.~Nazarov, S.~Treil, and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239, \doi{10.1007/BF02392690}.
+\bibitem[NTV08]{NTV08} F.~Nazarov, S.~Treil, and A.~Volberg, \emph{Two weight inequalities for individual Haar multipliers and other well localized operators}, Math. Res. Lett. \textbf{15} (2008), no.~3, 583--597, \doi{10.4310/MRL.2008.v15.n3.a16}; arXiv:math/0702758.
+\bibitem[QL]{QL} Curated by Paata Ivanisvili, \emph{Quadratic tests for Calder\'on--Zygmund operators on the line with two weights}, unrefereed preprint, December 2026.
+\bibitem[RSW]{RSW} R.~Rahm, E.~T. Sawyer, and B.~D. Wick, \emph{Weighted Alpert wavelets}, J. Fourier Anal. Appl. \textbf{27} (2021), Paper No.~1, \doi{10.1007/s00041-020-09784-0}; arXiv:1808.01223.
+\bibitem[Sa19]{S19} E.~T. Sawyer, \emph{$T1$ testing implies $Tp$ polynomial testing: optimal cancellation conditions for CZO's}, preprint (2019), arXiv:1907.10734.
+\bibitem[Sa22]{S22} E.~T. Sawyer, \emph{A $T1$ theorem for general Calder\'on--Zygmund operators with comparable doubling weights, and optimal cancellation conditions}, J. Anal. Math. \textbf{146} (2022), no.~1, 205--297, \doi{10.1007/s11854-022-0198-3}; arXiv:1906.05602v10.
+\bibitem[Sa26]{S26} E.~T. Sawyer, \emph{An optimal reprise of the NTV conjecture for the Hilbert transform}, preprint, arXiv:2302.13920v14 (2026).
+\bibitem[SSU14]{SSU14} E.~Sawyer, C.-Y. Shen, and I.~Uriarte-Tuero, \emph{A geometric condition, necessity of energy, and two weight boundedness of fractional Riesz transforms}, preprint (2014), arXiv:1310.4484v3.
+\bibitem[SW23]{SW2} E.~T. Sawyer and B.~D. Wick, \emph{Two weight Sobolev norm inequalities for smooth Calder\'on--Zygmund operators and doubling weights}, Math. Z. \textbf{303} (2023), 81, \doi{10.1007/s00209-023-03220-x}; correction: Math. Z. \textbf{307} (2024), 40, \doi{10.1007/s00209-024-03515-7}; corrected version: arXiv:2207.14684v2.
+\bibitem[SW25]{SW} E.~T. Sawyer and B.~D. Wick, \emph{Two weight $L^p$ inequalities for $\lambda$ fractional vector Riesz transforms and doubling measures}, J. Geom. Anal. \textbf{35} (2025), 44, \doi{10.1007/s12220-024-01858-5}; arXiv:2211.01920.
+\bibitem[TTV]{TTV} C.~Thiele, S.~Treil, and A.~Volberg, \emph{Weighted martingale multipliers in the non-homogeneous setting and outer measure spaces}, Adv. Math. \textbf{285} (2015), 1155--1188, \doi{10.1016/j.aim.2015.08.019}; arXiv:1411.5345.
+\bibitem[V16]{V16} E.~Vuorinen, \emph{$L^p(\mu)\to L^q(\nu)$ characterization for well localized operators}, J. Fourier Anal. Appl. \textbf{22} (2016), no.~5, 1059--1075, \doi{10.1007/s00041-015-9453-7}; arXiv:1412.2127.
+\bibitem[V17]{V17} E.~Vuorinen, \emph{Two-weight $L^p$-inequalities for dyadic shifts and the dyadic square function}, Studia Math. \textbf{237} (2017), no.~1, 25--56, \doi{10.4064/sm8288-9-2016}; arXiv:1504.05759.
+\end{thebibliography}
+
+\end{document}

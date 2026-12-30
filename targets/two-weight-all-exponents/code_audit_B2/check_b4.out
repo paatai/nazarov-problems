@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+8 int u K_0^2 du = 4.00000000
+8 int_{u>0.01} u K_1^2 du = 33.7711
+8 int_{u>0.0001} u K_1^2 du = 70.6102
+8 int_{u>1e-06} u K_1^2 du = 107.4515
+|R_2 1_[0,1]|^2_{L^2(w)} = 4.00013 (exact 4)
+R_1: int over [a,1]x[0,1] of |R_1 1_I|^2 dw, a=0.1: 4.880   4 log(1/a)=9.210
+R_1: int over [a,1]x[0,1] of |R_1 1_I|^2 dw, a=0.01: 13.468   4 log(1/a)=18.421
+R_1: int over [a,1]x[0,1] of |R_1 1_I|^2 dw, a=0.001: 22.614   4 log(1/a)=27.631
+R_1: int over [a,1]x[0,1] of |R_1 1_I|^2 dw, a=0.0001: 31.818   4 log(1/a)=36.841

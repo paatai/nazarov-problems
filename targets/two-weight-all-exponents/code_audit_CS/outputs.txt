@@ -1,0 +1,62 @@
+Curated by Paata Ivanisvili
+Outputs of the programs (30 December 2026)
+== poly_n12
+Hilbert transform (expected 2(d+1))                        n=1 deg<=1: unknowns   6, nullity   4   (singular values around the gap: 6.0e-01 | 5.5e-11)
+Hilbert transform (expected 2(d+1))                        n=1 deg<=2: unknowns   9, nullity   6   (singular values around the gap: 1.3e-01 | 5.7e-09)
+Hilbert transform (expected 2(d+1))                        n=1 deg<=3: unknowns  12, nullity   8   (singular values around the gap: 8.7e-02 | 4.8e-08)
+one Riesz transform R1 (C1(ii): 1)                         n=2 deg<=1: unknowns   9, nullity   1   (singular values around the gap: 1.2e-02 | 1.9e-17)
+R1R2 (C1(i): 0)                                            n=2 deg<=1: unknowns   9, nullity   0   (singular values around the gap: 8.5e-02 | 0.0e+00)
+m = exp(1.3 i sin t), unimodular (C1(iii): 1)              n=2 deg<=1: unknowns   9, nullity   1   (singular values around the gap: 7.4e-03 | 8.1e-17)
+m = s + rho exp(i psi), circle, s != 0 (C1(iii): 1)        n=2 deg<=1: unknowns   9, nullity   1   (singular values around the gap: 5.0e-03 | 3.5e-17)
+generic m (C1(i): 0)                                       n=2 deg<=1: unknowns   9, nullity   0   (singular values around the gap: 4.4e-02 | 0.0e+00)
+Riesz vector n=2 (Killing fields of R^3: 6; 3 const)       n=2 deg<=1: unknowns  18, nullity   6   (singular values around the gap: 4.4e-03 | 7.2e-12)
+Beurling as real system (cos 2t, sin 2t)                   n=2 deg<=1: unknowns  18, nullity   3   (singular values around the gap: 7.0e-02 | 3.4e-12)
+one Riesz transform R1 (C1(ii): 1)                         n=2 deg<=2: unknowns  18, nullity   1   (singular values around the gap: 9.4e-04 | 1.3e-18)
+R1R2 (C1(i): 0)                                            n=2 deg<=2: unknowns  18, nullity   0   (singular values around the gap: 9.2e-03 | 0.0e+00)
+m = exp(1.3 i sin t), unimodular (C1(iii): 1)              n=2 deg<=2: unknowns  18, nullity   1   (singular values around the gap: 1.5e-03 | 2.5e-17)
+m = s + rho exp(i psi), circle, s != 0 (C1(iii): 1)        n=2 deg<=2: unknowns  18, nullity   1   (singular values around the gap: 7.5e-04 | 4.1e-17)
+generic m (C1(i): 0)                                       n=2 deg<=2: unknowns  18, nullity   0   (singular values around the gap: 4.6e-03 | 0.0e+00)
+Riesz vector n=2 (Killing fields of R^3: 6; 3 const)       n=2 deg<=2: unknowns  36, nullity   6   (singular values around the gap: 2.1e-05 | 9.7e-12)
+Beurling as real system (cos 2t, sin 2t)                   n=2 deg<=2: unknowns  36, nullity   3   (singular values around the gap: 5.1e-04 | 6.2e-12)
+one Riesz transform R1 (C1(ii): 1)                         n=2 deg<=3: unknowns  30, nullity   1   (singular values around the gap: 9.3e-04 | 2.1e-18)
+R1R2 (C1(i): 0)                                            n=2 deg<=3: unknowns  30, nullity   0   (singular values around the gap: 7.0e-03 | 0.0e+00)
+m = exp(1.3 i sin t), unimodular (C1(iii): 1)              n=2 deg<=3: unknowns  30, nullity   1   (singular values around the gap: 3.9e-04 | 3.6e-17)
+m = s + rho exp(i psi), circle, s != 0 (C1(iii): 1)        n=2 deg<=3: unknowns  30, nullity   1   (singular values around the gap: 5.4e-04 | 2.2e-17)
+generic m (C1(i): 0)                                       n=2 deg<=3: unknowns  30, nullity   0   (singular values around the gap: 1.9e-03 | 0.0e+00)
+Riesz vector n=2 (Killing fields of R^3: 6; 3 const)       n=2 deg<=3: unknowns  60, nullity   6   (singular values around the gap: 6.7e-06 | 6.1e-12)
+Beurling as real system (cos 2t, sin 2t)                   n=2 deg<=3: unknowns  60, nullity   3   (singular values around the gap: 1.2e-04 | 5.6e-12)
+
+real	0m3.908s
+user	0m3.531s
+sys	0m0.172s
+== poly_n3
+Riesz vector n=3 (expected 4,10,10)                        n=3 deg<=0: unknowns  10, nullity   4   (singular values around the gap: 2.1e-01 | 1.1e-16)
+Riesz vector n=3 (expected 4,10,10)                        n=3 deg<=1: unknowns  40, nullity  10   (singular values around the gap: 1.7e-03 | 2.3e-11)
+Riesz vector n=3 (expected 4,10,10)                        n=3 deg<=2: unknowns 100, nullity  10   (singular values around the gap: 5.6e-06 | 5.3e-12)
+one Riesz transform n=3 (C1(ii): 1)                        n=3 deg<=1: unknowns  12, nullity   1   (singular values around the gap: 4.3e-03 | 1.1e-17)
+unimodular n=3 (C1(iii): 1)                                n=3 deg<=1: unknowns  12, nullity   1   (singular values around the gap: 7.3e-03 | 1.2e-14)
+one Riesz transform n=3 (C1(ii): 1)                        n=3 deg<=2: unknowns  30, nullity   1   (singular values around the gap: 2.8e-03 | 5.8e-19)
+unimodular n=3 (C1(iii): 1)                                n=3 deg<=2: unknowns  30, nullity   1   (singular values around the gap: 1.3e-03 | 8.6e-17)
+second order Riesz system n=3 (>= 6, 24, 54)               n=3 deg<=0: unknowns  21, nullity   6   (singular values around the gap: 3.3e-02 | 9.6e-17)
+second order Riesz system n=3 (>= 6, 24, 54)               n=3 deg<=1: unknowns  84, nullity  24   (singular values around the gap: 1.1e-02 | 3.6e-11)
+second order Riesz system n=3 (>= 6, 24, 54)               n=3 deg<=2: unknowns 210, nullity  54   (singular values around the gap: 4.7e-04 | 7.5e-11)
+
+real	9m30.419s
+user	9m19.432s
+sys	0m9.365s
+== second_order
+pointwise: smallest eigenvalue of  C(tr G)^2 - |G|^2 - M E:cof G  on symmetric G (6-dim.), |x| = 1, several directions
+  a= 0.25:  certificate with M=5, C=10, min eigenvalue 0.875
+  a= 0.50:  certificate with M=5, C=10, min eigenvalue 0.250
+  a= 0.90:  certificate with M=50, C=100, min eigenvalue 1.500
+  a=-1.00:  certificate with M=5, C=10, min eigenvalue 0.603
+  a=-2.50:  certificate with M=20, C=100, min eigenvalue 0.137
+  a= 1.10:  no certificate of this form (tried M<=400, C<=1e5)
+trial 0, a=0.5: int E:cof D^2g = -4.70e-02  (integral of absolute values 2.06e+02);  int u|D^2g|^2 / int u|Lap g|^2 = 0.947
+trial 0, a=-1.0: int E:cof D^2g = 1.09e-03  (integral of absolute values 5.02e+02);  int u|D^2g|^2 / int u|Lap g|^2 = 1.095
+trial 1, a=0.5: int E:cof D^2g = -2.73e-02  (integral of absolute values 7.55e+01);  int u|D^2g|^2 / int u|Lap g|^2 = 0.924
+trial 1, a=-1.0: int E:cof D^2g = 6.31e-04  (integral of absolute values 1.64e+02);  int u|D^2g|^2 / int u|Lap g|^2 = 1.132
+
+real	0m10.009s
+user	0m4.667s
+sys	0m4.863s

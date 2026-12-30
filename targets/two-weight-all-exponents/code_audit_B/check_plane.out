@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+set, K: N^2/(B^2+B*^2) at start and after optimization of the masses; N^2/A_P
+  uniform        K= 40: 0.50 -> 0.55;  N^2/A_P = 1.69
+  uniform        K= 90: 0.50 -> 0.59;  N^2/A_P = 3.79
+  cantor         K= 40: 0.50 -> 0.57;  N^2/A_P = 2.51
+  cantor         K= 90: 0.50 -> 0.50;  N^2/A_P = 8.46
+  slab           K= 40: 0.50 -> 0.64;  N^2/A_P = 2.68
+  slab           K= 90: 0.50 -> 0.50;  N^2/A_P = 371.47
+  common points  K= 40: 0.50 -> 0.52;  N^2/A_P = 1.70
+  common points  K= 90: 0.50 -> 0.52;  N^2/A_P = 3.39
+real	4m38.242s

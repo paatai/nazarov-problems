@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/two-weight-general-kernels
 
+**Version 1.01, 30 December 2026, 09:40 PT.** One dated note before the Acknowledgments and one bibliography item, [IT]; nothing else has changed. `main.tex` md5 5b88cbd2829e6d1ded0ae97af5cac4ec.
+
 **Version 1.0 (final), 30 December 2026, 02:42 PT.** Merge of two independent paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`; both ACCEPT WITH FIXES, no fatal and no major issue). `main.tex` md5 8c037c5ac39458a3b2780195da5dcbbd. All theorems, lemmas and propositions are unchanged, and so are all numbers of statements and equations (139 labels compared). One formula was false and is corrected: the first inequality in (1.6) needs the factor 1/2 (changes 3 and 14); it is used only up to constants. The other changes are credits, short additions and one new reference, [Sa22].
 
 **Version 0.91 (draft), 30 December 2026, 00:12 PT.** Credits and one reference, [QL]. `main.tex` md5 3cba0d8b09abbad214d9b5705bc10694, 27 pages. Object of both audits.

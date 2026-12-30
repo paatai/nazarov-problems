@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+R3: distance/side=    6  max of HS/(test on 1_S + dual test on 1_S')=2.159  min=0.141
+R3: distance/side=   12  max of HS/(test on 1_S + dual test on 1_S')=1.520  min=0.273
+R3: distance/side=   40  max of HS/(test on 1_S + dual test on 1_S')=1.124  min=0.421
+R2: n=1  A_P^2/A^2 (P=|x-y|^2, hole in A, common point masses, 150 random pairs): max 1.000
+R2: n=2  A_P^2/A^2 (P=|x-y|^2, hole in A, common point masses, 150 random pairs): max 1.000

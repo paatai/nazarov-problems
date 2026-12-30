@@ -1,0 +1,570 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two weights for Calderon-Zygmund operators: one doubling measure, and the condition of Cotlar and Sadosky},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\fN}{\mathfrak{N}}
+\newcommand{\fT}{\mathfrak{T}}
+\newcommand{\fX}{\mathfrak{X}}
+\newcommand{\sD}{\mathsf{D}}
+\newcommand{\wT}{\widetilde T}
+\newcommand{\wk}{\widetilde k}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bignorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\st}{st}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[One doubling measure, and the condition of Cotlar and Sadosky]{Two weights for Calder\'on--Zygmund operators:\\ one doubling measure, and the condition of Cotlar and Sadosky}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B15, 42B25, 47B35}
+\keywords{Two-weight inequality, Calder\'on--Zygmund operator, testing conditions, doubling measure, Riesz transform, Helson--Szeg\H{o} theorem, Cotlar--Sadosky theorem, Haar multiplier}
+
+\begin{abstract}
+This paper contains two results on two-weight inequalities for singular integral operators in $\R^n$. The first one concerns kernels that may vanish, for example a single Riesz transform or $\Omega(\frac{x-y}{|x-y|})|x-y|^{-n}$ with any smooth $\Omega\not\equiv0$. If one of the two measures is doubling and the other one is arbitrary, then the boundedness from $L^p(\sigma)$ to $L^p(w)$ is characterized by the quadratic tests on indicators of cubes for the operator and its adjoint, for all $1<p<\infty$; for $p=2$ these are the two usual tests. Without a doubling measure this is false in general. The second result concerns the criterion of Cotlar and Sadosky for the Hilbert transform. It says that the inequality $\int|Hf|^2v\le C\int|f|^2u$ holds for all $f$ if and only if it can be made true pointwise by adding a quadratic form in $(f,Hf)$ whose integral is zero for all $f$. We determine all such quadratic forms for every homogeneous multiplier operator with a smooth symbol in $\R^n$, $n\ge2$, for the vector of the Riesz transforms and for individual Haar multipliers. There are so few of them that the pointwise inequality holds only for trivial pairs of weights. So the criterion has no analogue of the same form for these operators. For larger systems, for example all Riesz transforms of order two in $\R^3$, such conditions are not trivial, but they are only sufficient.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{Two questions}\label{ss:questions}
+Nazarov, Treil and Volberg consider in \cite{NTV08} two-weight estimates for singular integral operators. After the Hilbert transform they mention ``the case of more general Calder\'on--Zygmund operators'' and write:
+\begin{quote}
+For such operators no ``real variable'' necessary and sufficient condition is known.
+\end{quote}
+In a footnote they recall the criterion of Cotlar and Sadosky \cite{CS1} for the Hilbert transform (see Section~\ref{ss:introCS}) and add:
+\begin{quote}
+No generalization of this condition to other Calder\'on--Zygmund operators is known.
+\end{quote}
+This paper contains one result on each of these two sentences. The two parts are independent of each other. The first part (Sections~\ref{sec:doubling} and~\ref{sec:obstruction}) uses a theorem of the companion paper \cite{IT}. The second part (Sections~\ref{sec:CS} to~\ref{sec:haar}) is self-contained.
+
+\subsection{One doubling measure}\label{ss:introD}
+Let $\sigma,w$ be positive locally finite Borel measures on $\R^n$, $1<p<\infty$ and $\frac1p+\frac1{p'}=1$. A \emph{cube} $R$ is a product of $n$ bounded intervals of the same length $\ell(R)>0$; its centre is $c_R$, and $\lambda R$ is the cube with the centre $c_R$ and the side $\lambda\ell(R)$. As in \cite{IT} let $\cK_p(C_0)$ be the set of all kernels $k\colon\{x\ne y\}\to\C^q$ with
+\begin{equation}\label{eq:kernel}
+|D_x^jk(x,y)|+|D_y^jk(x,y)|\le C_0|x-y|^{-n-j},\qquad0\le j\le M(n,p),
+\end{equation}
+where $M(n,2)=n+1$ and $M(n,p)=1+\lceil(2n+1)(\max(p,p')-1)\rceil$ for $p\ne2$. No cancellation is assumed. We call $k$ \emph{weakly non-degenerate} with the constant $c_0>0$ if for every $z\in\R^n$ and $s>0$ there are points $x',y'$ with
+\begin{equation}\label{eq:WN}
+\begin{gathered}
+|x'-z|\ge s,\quad|k(x',z)|\ge c_0s^{-n},\\
+|y'-z|\ge s,\quad|k(z,y')|\ge c_0s^{-n} .
+\end{gathered}
+\end{equation}
+By \eqref{eq:kernel} then $|x'-z|,|y'-z|\le C_2s$ with $C_2=(C_0/c_0)^{1/n}$. The first line of \eqref{eq:WN} is the notion of a non-degenerate kernel of Hyt\"onen \cite[(1.1)]{Hyt21}; \eqref{eq:WN} is its symmetric form. So $k$ may vanish on large sets. Every kernel $\Omega(\frac{x-y}{|x-y|})|x-y|^{-n}$ with a smooth function $\Omega\not\equiv0$ on $S^{n-1}$ is weakly non-degenerate: if $\Omega(\theta)\ne0$, take $x'=z+s\theta$ and $y'=z-s\theta$.
+
+Fix a nondecreasing $\chi\in C^\infty(\R)$ with $\chi=0$ on $(-\infty,1]$ and $\chi=1$ on $[2,\infty)$. For $0<a<b<\infty$ let $T_{a,b}f(x)=\int k_{a,b}(x,y)f(y)\,d\sigma(y)$ and $T_{a,b}^*g(y)=\int\overline{k_{a,b}(x,y)}g(x)\,dw(x)$, where
+\[
+k_{a,b}(x,y)=\chi\Bigl(\frac{|x-y|}a\Bigr)\chi\Bigl(\frac b{|x-y|}\Bigr)k(x,y),\qquad k_{a,b}(x,x)=0 .
+\]
+Let $\cT(T_{a,b})$ be the least constant such that for all finite families of cubes $R_i$ and complex numbers $a_i$
+\begin{align}
+\bignorm{\Bigl(\sum_i|a_i|^2|T_{a,b}\one_{R_i}|^2\Bigr)^{1/2}}_{L^p(w)}&\le\cT(T_{a,b})\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^p(\sigma)},\label{eq:test}\\
+\bignorm{\Bigl(\sum_i|a_i|^2|T_{a,b}^*\one_{R_i}|^2\Bigr)^{1/2}}_{L^{p'}(\sigma)}&\le\cT(T_{a,b})\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^{p'}(w)}.\label{eq:testdual}
+\end{align}
+For $p=2$ it is enough to test one cube at a time. A measure $w\ne0$ is \emph{doubling} if $w(2R)\le D\,w(R)$ for all cubes $R$, with some constant $D$.
+\begin{theorem}\label{thm:doubling}
+Let $1<p<\infty$, let $k\in\cK_p(C_0)$ be weakly non-degenerate, let one of the measures $\sigma,w$ be doubling, and let the other one be an arbitrary locally finite measure. Then
+\[
+C^{-1}\sup_{0<a<b<\infty}\cT(T_{a,b})\le\sup_{0<a<b<\infty}\norm{T_{a,b}}_{L^p(\sigma)\to L^p(w)}\le C\sup_{0<a<b<\infty}\cT(T_{a,b}),
+\]
+where $C$ depends only on $n,p,q,C_0,c_0,\chi$ and on the doubling constant.
+\end{theorem}
+\begin{corollary}\label{cor:doubling}
+Let $\Omega\in C^{M(n,p)}(S^{n-1})$, $\Omega\not\equiv0$, and $k(x,y)=\Omega(\frac{x-y}{|x-y|})|x-y|^{-n}$; for example, let $T$ be one Riesz transform. If one of the measures $\sigma,w$ is doubling, then the operators $T_{a,b}$ are uniformly bounded from $L^p(\sigma)$ to $L^p(w)$ if and only if the quadratic tests on indicators of cubes hold uniformly in $a,b$.
+\end{corollary}
+The kernels in Theorem~\ref{thm:doubling} may have arbitrary zeros. For kernels without zeros, $|k(x,y)|\ge c|x-y|^{-n}$, the theorem holds without a doubling measure \cite[Theorem~1.1]{IT}. For kernels with zeros the doubling hypothesis cannot be omitted: for one Riesz transform in $\R^n$, $n\ge2$, and $p=2$ there are measures $\sigma,w$, both not doubling, for which the tests on indicators hold and the operators $T_{a,b}$ are not uniformly bounded \cite[Proposition~12.4]{IT}. The proof of Theorem~\ref{thm:doubling} is short: by \cite[Theorem~1.2]{IT} it is enough to derive a quadratic $A_p$ condition from the tests, and for this the doubling measure is used. If $w$ is doubling, only the first line of \eqref{eq:WN} is needed, and if $\sigma$ is doubling, only the second one. The tests are global, that is, the norms on the left-hand sides are norms over $\R^n$; we did not study local tests.
+
+For $p=2$ and one Riesz transform less than doubling is enough if one also tests on one linear function.
+\begin{proposition}\label{prop:variance}
+Let $p=2$, $1\le i\le n$ and $k(x,y)=(x_i-y_i)/|x-y|^{n+1}$. Suppose that one of the measures $\sigma,w$, say $\varrho$, satisfies with some $c_1>0$
+\begin{equation}\label{eq:variance}
+\inf_{c\in\R}\int_R|x_i-c|^2\,d\varrho(x)\ge c_1\ell(R)^2\varrho(R)\qquad\text{for all cubes }R\text{ with }c_R\in\supp\varrho,
+\end{equation}
+and let the other one be an arbitrary locally finite measure. Then $\sup_{a,b}\norm{T_{a,b}}_{L^2(\sigma)\to L^2(w)}$ is comparable with the least constant $K$ such that for all $a,b$, all cubes $R$ and all functions $h(x)=c_2+c_3x_i$, $c_2,c_3\in\C$,
+\[
+\norm{T_{a,b}(\one_Rh)}_{L^2(w)}\le K\norm{\one_Rh}_{L^2(\sigma)}\qquad\text{and}\qquad\norm{T_{a,b}^*(\one_Rh)}_{L^2(\sigma)}\le K\norm{\one_Rh}_{L^2(w)} .
+\]
+The constants of comparison depend only on $n,c_1,\chi$.
+\end{proposition}
+Condition \eqref{eq:variance} says that the coordinate $x_i$ is not almost constant on $R$ with respect to $\varrho$. It holds for doubling measures, and also, for example, for the length measure on every line that is not orthogonal to the $x_i$-axis.
+
+\emph{What was known.} If \emph{both} measures are doubling, then tests on indicators are sufficient for $p=2$ and for all smooth kernels that are elliptic in one direction \cite[Theorem~1.2(c)]{GK}; for earlier results, with additional hypotheses or for the vector of the Riesz transforms, see \cite{LW,S22,AST23,AST24,SW}. For \emph{one} doubling measure there are two earlier results. Cruz-Uribe and MacLellan \cite[Theorem~1.3]{CM} showed that the $A_p$ condition on one scale is necessary if the kernel is non-degenerate on all lines of one direction, one measure is doubling in this direction, and the other one is arbitrary. Lacey, Sawyer and Uriarte-Tuero \cite[Theorem~1.24]{LSU} characterized the boundedness of the maximal truncations $T_\natural$, for $1<p<\infty$ and all standard kernels: if the maximal function satisfies the two-weight inequalities in both directions, then it is enough to test $T_\natural$ on all functions $\one_Rg$ with $|g|\le1$, together with a dual test. They write that they do not know whether $g=1$ is enough. Theorem~\ref{thm:doubling} concerns $T$ and not $T_\natural$; it needs smooth kernels, but no hypothesis on the maximal function, and only indicators are tested. As far as we know the characterization by tests on indicators is new, already for $p=2$ and one Riesz transform.
+
+\subsection{The condition of Cotlar and Sadosky}\label{ss:introCS}
+Let $H$ be the Hilbert transform on $\R$, and let $u,v\ge0$ be functions with $\int(u+v)(1+x^2)^{-1}dx<\infty$. By the theorem of Cotlar and Sadosky \cite{CS1}, in the form given in \cite{NTV08}, the inequality $\int|Hf|^2v\le C\int|f|^2u$ holds for all $f$ (with some constant $C$) if and only if there are $C>0$ and an analytic function $h$ such that
+\begin{equation}\label{eq:CSmatrix}
+\begin{pmatrix}Cu-v&Cu+v-h\\Cu+v-\overline h&Cu-v\end{pmatrix}\ge0\qquad\text{a.e.}
+\end{equation}
+Here ``analytic'' means that $h(x)(x+i)^{-2}$ belongs to the Hardy class $H^1(\R)$. (In \cite{CS1} the theorem is stated on the circle $\mathbb T$, with $h\in H^1(\mathbb T)$. The condition $h\in H^1(\R)$ would be too strong: \eqref{eq:CSmatrix} implies $\re h\ge2v$, but $\int h\,dx=0$ for $h\in H^1(\R)$.) For real $f$ the condition can be written without analytic functions. There are a constant $C$ and a function $N$ with values in the real symmetric $2\times2$ matrices such that
+\begin{equation}\label{eq:CSreal}
+\int\ip{N(x)F(x)}{F(x)}\,dx=0\ \text{ for }F=(f,Hf)\text{ and all }f\in\cS_0,\qquad\diag(Cu,-v)+N\ge0\ \text{ a.e.}
+\end{equation}
+In Section~\ref{ss:reformulation} we show that \eqref{eq:CSmatrix} is \eqref{eq:CSreal} with
+\begin{equation}\label{eq:NH}
+N=\frac12\begin{pmatrix}-\re h&\im h\\\im h&\re h\end{pmatrix}.
+\end{equation}
+It is obvious that \eqref{eq:CSreal} implies the weighted inequality: add the first relation to $\int(Cu|f|^2-v|Hf|^2)\,dx$. The content of the theorem is the converse. The formulation \eqref{eq:CSreal} makes sense for every linear operator; the class $\cS_0$ of functions $f$ is defined now.
+
+\begin{definition}\label{def:annihilator}
+Let $T_1,\dots,T_M$ be Fourier multiplier operators on $\R^n$, $\widehat{T_jf}=m_j\widehat f$, where $m_j\in C^\infty(\R^n\setminus\{0\})$ is homogeneous of degree $0$ and $m_j(-\xi)=\overline{m_j(\xi)}$; so $T_jf$ is real for real $f$. Let $\cS_0$ be the set of the real Schwartz functions $f$ with $\widehat f\in C_c^\infty(\R^n\setminus\{0\})$, and $F=(f,T_1f,\dots,T_Mf)$.
+
+(a) An \emph{annihilator} of $T=(T_1,\dots,T_M)$ is a measurable function $N$ on $\R^n$ with values in the real symmetric $(M+1)\times(M+1)$ matrices such that $\int|N(x)|(1+|x|)^{-L}dx<\infty$ for some $L$ and
+\[
+\int\ip{N(x)F(x)}{F(x)}\,dx=0\qquad\text{for all }f\in\cS_0 .
+\]
+
+(b) A \emph{certificate} for $T$ and the weights $u,v\ge0$ is an annihilator $N$ with $\diag(Cu,-v,\dots,-v)+N\ge0$ a.e.\ for some constant $C$.
+\end{definition}
+If there is a certificate, then $\int\sum_j|T_jf|^2v\,dx\le C\int|f|^2u\,dx$ for all $f\in\cS_0$. Hermitian matrices $N$ would give nothing new, because then $\re N$ has the same properties. The first theorem concerns one operator.
+\begin{theorem}\label{thm:one}
+Let $n\ge2$, $M=1$, let $m=m_1$ be not constant, and $\Gamma=m(S^{n-1})\subset\C$. Then every annihilator is constant. More precisely:
+\begin{enumerate}
+\item[(i)] If $\Gamma$ lies neither on a line $\re z=s$ nor on a circle with the centre on the real axis, then $N=0$ is the only annihilator.
+\item[(ii)] If $\Gamma$ lies on the line $\re z=s$, then the annihilators are the matrices $b\begin{pmatrix}-2s&1\\1&0\end{pmatrix}$, $b\in\R$. This is the case for one Riesz transform, with $s=0$.
+\item[(iii)] If $\Gamma$ lies on the circle $|z-s|=\varrho$, $s\in\R$, then they are the matrices $b\begin{pmatrix}s^2-\varrho^2&-s\\-s&1\end{pmatrix}$, $b\in\R$.
+\end{enumerate}
+A certificate for $T$ and $u,v$ exists in the cases \textup{(i)} and \textup{(ii)} only if $v=0$ a.e., and in the case \textup{(iii)} only if $v\le b\le Cu$ a.e.\ with constants $b,C$.
+\end{theorem}
+For the vector of the Riesz transforms there are more annihilators, but not enough. Let $E_{jk}$ be the matrix units, $0\le j,k\le M$, and let $R_1,\dots,R_n$ be the Riesz transforms, with the symbols $-i\xi_j/|\xi|$.
+\begin{theorem}\label{thm:riesz}
+Let $n\ge2$ and $T=(R_1,\dots,R_n)$. The annihilators are exactly the functions
+\[
+N(x)=\alpha(x)\diag(1,-1,\dots,-1)+\sum_{k=1}^n\beta_k(x)(E_{0k}+E_{k0}),
+\]
+where $\alpha$ is a real affine function and $(\beta_1,\dots,\beta_n)(x)=\beta^\circ+Lx$ with $\beta^\circ\in\R^n$ and a real antisymmetric matrix $L$. A certificate for $T$ and $u,v$ exists if and only if there are constants $b,C$ with $v\le b\le Cu$ a.e.
+\end{theorem}
+\begin{theorem}\label{thm:plane}
+Let $n=2$, let the restrictions of $1,m_1,\dots,m_M$ to $S^1$ be real-analytic and linearly independent. Then every annihilator of $(T_1,\dots,T_M)$ is a polynomial. So a certificate for $u,v$ exists only if $v$ is bounded on bounded sets. The last statement remains true if only $T_1$ has the weight $v$, that is, if $\diag(Cu,-v,0,\dots,0)$ is used in Definition~\textup{\ref{def:annihilator}(b)}.
+\end{theorem}
+Theorem~\ref{thm:plane} covers, for example, the Beurling--Ahlfors transform, whose real and imaginary parts have the symbols $\cos2\varphi$, $-\sin2\varphi$, and finite systems of iterated Riesz transforms.
+
+The paper \cite{NTV08} is about individual Haar multipliers. For them the notions of Definition~\ref{def:annihilator} are used on $[0,1)$ with finite sums of Haar functions $f$ and with integrable $N$. Let $h_I$ be the Haar functions of the dyadic intervals $I\subseteq[0,1)$, and $T_\eps h_I=\eps_Ih_I$ with $\eps_I=\pm1$.
+\begin{theorem}\label{thm:haar}
+Suppose that for almost every $x\in[0,1)$ the numbers $\eps_I$, $I\ni x$, change their sign infinitely often. Let $\cJ$ be the set of the maximal dyadic intervals $K\subset[0,1)$ with $\eps_K\ne\eps_{[0,1)}$. Then the annihilators of $T_\eps$ are exactly the functions $N=A(x)\diag(1,-1)$, where $A$ is integrable and constant on each $K\in\cJ$. A certificate for $u,v$ exists if and only if $v\le A\le Cu$ a.e.\ for such a function $A$ and some constant $C$.
+\end{theorem}
+\begin{corollary}\label{cor:nocriterion}
+Let $T$ be one of the operators, or systems of operators, in Theorems~\ref{thm:one} to~\ref{thm:haar}. Then there are weights $u,v$ for which $T$ is bounded from $L^2(u)$ to $L^2(v)$, but for which there is no certificate. For $T$ as in Theorems~\ref{thm:one} to~\ref{thm:plane} one can take $u=v=|x|^{-a}$, $0<a<n$.
+\end{corollary}
+So for these operators the existence of a certificate is not a criterion for the two-weight inequality, not even for one weight $u=v$. For one operator the difference to the Hilbert transform is this. For the Hilbert transform the pair $(\re m,|m|^2)$ takes only the value $(0,1)$. On the connected sphere $S^{n-1}$, $n\ge2$, it takes infinitely many values if $m$ is not constant. Therefore every $N(x)$ is a multiple of one fixed matrix, and only constant multiples are possible.
+
+For larger systems in $\R^n$, $n\ge3$, this rigidity fails, and certificates are of use. In Section~\ref{ss:notexcluded} we show for the system of all Riesz transforms of order two in $\R^3$ and $u=v=|x|^{-a}$ that there is a certificate for $-3<a<1$, but none for $1\le a<3$. So also for this system the existence of a certificate is sufficient, but not necessary.
+
+\emph{What was known.} Cotlar and Sadosky asked for an extension of their results to $\R^n$ \cite[last remark]{CS75}. We found no theorem that excludes a condition of this kind. Sadosky writes in \cite[p.~134]{Sad08} that the property which is the basis of the lifting theorem ``is not valid for the $n$-dimensional Calder\'on--Zygmund singular integrals, which do not share the scattering property''; this explains why the method fails. In the introduction of \cite{CMP} it is said that the condition ``does not readily extend to higher dimensions and general singular integrals''. Ba\~nuelos \cite[(2.7)]{Ban} determines the multipliers for which Cotlar's identity holds; it fails for the Riesz transforms and for the Beurling--Ahlfors transform. For \emph{one} weight there is an analogue in $\R^n$ that is not a matrix condition \cite[Corollary~1.2]{GJ}: if $\log w=g_0+\sum_jR_jg_j$ with bounded functions $g_j$ and small $\sum_{j\ge1}\norm{g_j}_\infty$, then $w$ is an $A_2$ weight, and there is a converse with another constant.
+
+Parts of the theorems are classical. If only the off-diagonal entry $b$ of $N$ is not $0$, then $\int b\,f\,R_jf\,dx=0$ for all $f$ means that the multiplication by $b$ commutes with $R_j$, and $b$ is constant by the lower bounds for commutators \cite{Jan,Uch}. The identities behind the annihilators in Theorem~\ref{thm:riesz} are Rellich identities for the half-space (Remark~\ref{rem:killing}). Quadratic forms with constant coefficients and with integral zero are well studied in the theory of compensated compactness, see \cite{Lin}; the forms in Theorem~\ref{thm:riesz} appear in \cite{PZ}.
+
+\subsection{What stays open}\label{ss:open}
+\emph{One doubling measure.} For kernels with zeros and two arbitrary measures we know of a characterization only for $p=2$ and for kernels whose zeros come from a polynomial factor, by tests on polynomials times indicators \cite[Theorem~1.4]{IT}. For one Riesz transform and two arbitrary measures we do not know a characterization for $p\ne2$, and for $p=2$ we do not know whether tests on the functions $(c_2+c_3x_i)\one_R$ are sufficient; Section~\ref{sec:obstruction} shows an obstruction for the known method. For symbols with a one-sided zero, $\Omega(\theta)=0\ne\Omega(-\theta)$, or with zeros of infinite order, we know of no characterization for two arbitrary measures. For the class of \emph{all} smooth kernels no criterion with tests on polynomials times indicators can hold \cite[Theorem~1.4]{GK}.
+
+\emph{The condition of Cotlar and Sadosky.} We consider only conditions of the form \eqref{eq:CSreal}. Operators with symbols that are discontinuous on $S^{n-1}$, for example directional Hilbert transforms, and other systems for $n\ge3$ are not covered (Section~\ref{ss:notexcluded}). For the product Hilbert transform on the torus $\mathbb T^2$, whose symbol is discontinuous, there is an analogue of the criterion; see \cite{CS90} and \cite[Theorem~3.5]{Sad98}.
+
+\section{One doubling measure}\label{sec:doubling}
+\subsection{Preparations}\label{ss:prep}
+The \emph{quadratic $A_p$ constant} $\cA$ is the least constant such that for all finite families of cubes $R_i$ and complex numbers $a_i$
+\begin{align}
+\bignorm{\Bigl(\sum_i|a_i|^2\Bigl(\frac{\sigma(R_i\setminus\{x\})}{(\ell(R_i)+|x-c_{R_i}|)^n}\Bigr)^2\Bigr)^{1/2}}_{L^p(w)}&\le\cA\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^p(\sigma)},\label{eq:Ap}\\
+\bignorm{\Bigl(\sum_i|a_i|^2\Bigl(\frac{w(R_i\setminus\{y\})}{(\ell(R_i)+|y-c_{R_i}|)^n}\Bigr)^2\Bigr)^{1/2}}_{L^{p'}(\sigma)}&\le\cA\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^{p'}(w)}.\label{eq:Apdual}
+\end{align}
+For Theorem~\ref{thm:doubling} we need textbook facts and the following theorem from \cite{IT}.
+\begin{theorem}[{\cite[Theorem~1.2]{IT}}]\label{thm:IT}
+Let $1<p<\infty$ and $k\in\cK_p(C_0)$. Then $\norm{T_{a,b}}_{L^p(\sigma)\to L^p(w)}\le C(\cA+\cT(T_{a,b}))$ for all $\sigma,w$ and all $0<a<b<\infty$, where $C$ depends only on $n,p,q,C_0$ and $\chi$.
+\end{theorem}
+No lower bound for $k$ is assumed here. That the tests are necessary is the inequality of Marcinkiewicz and Zygmund for $\ell^2$-valued extensions of linear operators; see \cite[(11.1)]{IT}. So for Theorem~\ref{thm:doubling} it is enough to prove
+\begin{equation}\label{eq:goal}
+\cA\le C\cT_0,\qquad\cT_0=\sup_{0<a<b<\infty}\cT(T_{a,b})<\infty .
+\end{equation}
+The hypotheses, $\cA$ and $\cT_0$ do not change if $(T,\sigma,w,p)$ is replaced by $(T^*,w,\sigma,p')$. So let $w$ be doubling and $\sigma$ arbitrary. In this section $C$ may depend on the constants named in Theorem~\ref{thm:doubling}. We use three facts about a doubling measure $w$.
+
+(D1) $w(R)>0$ for all cubes $R$, and $w(Q')\le C_\lambda w(Q)$ if $Q\subset Q'$ and $\ell(Q')\le\lambda\ell(Q)$.
+
+(D2) There is $\eps=\eps(D)>0$ with $w(R)\le C2^{-\eps j}w(2^jR)$ for all cubes $R$ and $j\ge0$. Indeed, let $R_1=R+\frac32\ell(R)e_1$. Then $R_1\subset4R$, $R_1\cap R=\emptyset$ and $R\subset8R_1$; so $w(R)\le D^3w(R_1)$ and $w(4R)\ge(1+D^{-3})w(R)$. Iterate this.
+
+(D3) Let $\cM_wF(x)=\sup_{Q\ni x}w(Q)^{-1}\int_Q|F|\,dw$, with the supremum over all cubes $Q\ni x$. For $1<q,r<\infty$ and all functions $F_i$ the inequality of Fefferman and Stein holds:
+\[
+\bignorm{\Bigl(\sum_i(\cM_wF_i)^q\Bigr)^{1/q}}_{L^r(w)}\le C(q,r)\,\bignorm{\Bigl(\sum_i|F_i|^q\Bigr)^{1/q}}_{L^r(w)},
+\]
+because $\R^n$ with the measure $w$ is a space of homogeneous type \cite{GLY}.
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:Ap}}{(2.1)}}\label{ss:firsthalf}
+Fix a finite family of cubes $R_i$ and numbers $a_i$, and let $\varrho_0>0$. We estimate the left side of \eqref{eq:Ap} for $|x|\le\varrho_0$. Let $R=R_i$, and let $\Lambda_0\ge1$ be large and $\delta>0$ small. Put $s=\Lambda_0(\ell(R)+|x-c_R|)$. By \eqref{eq:WN} with $z=c_R$ there is $x'$ with $s\le|x'-c_R|\le C_2s$ and $|k(x',c_R)|\ge c_0s^{-n}$. Let $Q'$ be the cube with centre $x'$ and side $\delta s$. For $\xi\in Q'$ and $y\in R$ we have by \eqref{eq:kernel}
+\begin{align*}
+|k(\xi,y)-k(x',c_R)|&\le|k(\xi,y)-k(\xi,c_R)|+|k(\xi,c_R)-k(x',c_R)|\\
+&\le C(\ell(R)+\delta s)s^{-n-1}\le C(\Lambda_0^{-1}+\delta)s^{-n}\le\tfrac12c_0s^{-n},
+\end{align*}
+if $\Lambda_0$ and $\delta$ are chosen suitably, depending only on $n,c_0,C_0$.
+All distances $|\xi-y|$ that occur here, for all $i$ and all $|x|\le\varrho_0$, lie in a compact subset of $(0,\infty)$. So for one small $a$ and one large $b$ we have $k_{a,b}=k$ at all these points, and
+\[
+|T_{a,b}\one_R(\xi)|\ge|k(x',c_R)|\sigma(R)-\tfrac12c_0s^{-n}\sigma(R)\ge\tfrac12c_0s^{-n}\sigma(R),\qquad\xi\in Q' .
+\]
+Let $Q$ be the cube with centre $x'$ and side $4(C_2+1)s$. It contains $Q'$, and it contains $x$, because $|x-x'|\le|x-c_R|+C_2s\le(1+C_2)s$. By (D1) $w(Q)\le Cw(Q')$. Hence
+\begin{equation}\label{eq:pointwise}
+\frac{\sigma(R)}{(\ell(R)+|x-c_R|)^n}=\Lambda_0^ns^{-n}\sigma(R)\le\frac C{w(Q)}\int_{Q'}|T_{a,b}\one_R|\,dw\le C\,\cM_w(T_{a,b}\one_R)(x).
+\end{equation}
+The cube $Q'$ depends on $x$ and $i$, but \eqref{eq:pointwise} is a pointwise estimate. By (D3) with $q=2$, $r=p$ and by \eqref{eq:test} for this operator $T_{a,b}$ the left side of \eqref{eq:Ap}, restricted to $|x|\le\varrho_0$, is at most $C\cT_0\norm{(\sum_i|a_i|^2\one_{R_i})^{1/2}}_{L^p(\sigma)}$. Let $\varrho_0\to\infty$.
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:Apdual}}{(2.2)}}\label{ss:secondhalf}
+Let $|y|\le\varrho_0$. For each $i$ let $j=j_i(y)\ge0$ be the integer with $2^j\ell(R_i)\le\ell(R_i)+|y-c_{R_i}|<2^{j+1}\ell(R_i)$, and $s=2^j\ell(R_i)$. By \eqref{eq:WN} with $z=y$ there is $x'$ with $s\le|x'-y|\le C_2s$ and $|k(x',y)|\ge c_0s^{-n}$. Let $G_{i,j}$ be the half-open cube with centre $c_{R_i}$ and side $2(C_2+4)2^j\ell(R_i)$. It contains $R_i$, and it contains $x'$, since $|x'-c_{R_i}|\le(C_2+2)s$. We divide $G_{i,j}$ into $\mathsf M^n$ equal half-open cubes $S$. If $\mathsf M=\mathsf M(n,c_0,C_0,C_2)$ is large, then $|k(\xi,y)-k(x',y)|\le\frac12c_0s^{-n}$ for all $\xi$ in the cube $S$ that contains $x'$. For this $S$, and for one small $a$ and one large $b$ (common for all $i$ and all $|y|\le\varrho_0$), (D1) gives
+\[
+|T_{a,b}^*\one_S(y)|\ge\tfrac12c_0s^{-n}w(S)\ge cs^{-n}w(G_{i,j}).
+\]
+With $\lambda_{i,j}=w(R_i)/w(G_{i,j})$ we obtain
+\[
+\frac{w(R_i)}{(\ell(R_i)+|y-c_{R_i}|)^n}\le s^{-n}w(R_i)\le C\lambda_{i,j}\Bigl(\sum_{S\subset G_{i,j}}|T_{a,b}^*\one_S(y)|^2\Bigr)^{1/2},\qquad j=j_i(y).
+\]
+The cubes $S$ with fixed $i$ and $j$ form a partition of $G_{i,j}$. So by the triangle inequality for the sum over $j$ and by \eqref{eq:testdual} the left side of \eqref{eq:Apdual}, restricted to $|y|\le\varrho_0$, is at most
+\begin{equation}\label{eq:sumj}
+C\sum_{j\ge0}\bignorm{\Bigl(\sum_i\sum_{S\subset G_{i,j}}|a_i|^2\lambda_{i,j}^2|T_{a,b}^*\one_S|^2\Bigr)^{1/2}}_{L^{p'}(\sigma)}\le C\cT_0\sum_{j\ge0}\bignorm{\Bigl(\sum_i|a_i|^2\lambda_{i,j}^2\one_{G_{i,j}}\Bigr)^{1/2}}_{L^{p'}(w)} ;
+\end{equation}
+only finitely many $j$ occur for $|y|\le\varrho_0$. Now $\lambda_{i,j}\le C2^{-\eps j}$ by (D2), and $\lambda_{i,j}\one_{G_{i,j}}\le\cM_w\one_{R_i}$, because $\lambda_{i,j}$ is the average of $\one_{R_i}$ over $G_{i,j}$. Choose $\theta\in(0,1)$ such that $q:=2(1-\theta)>1$ and $r:=p'(1-\theta)>1$. Then $\lambda_{i,j}\one_{G_{i,j}}\le C2^{-\eps\theta j}(\cM_w\one_{R_i})^{1-\theta}$.
+Let $F_i=|a_i|^{1/(1-\theta)}\one_{R_i}$. Since $(\cM_wF_i)^q=|a_i|^2(\cM_w\one_{R_i})^{2(1-\theta)}$ and $\sum_iF_i^q=\sum_i|a_i|^2\one_{R_i}$, (D3) gives
+\begin{align*}
+\bignorm{\Bigl(\sum_i|a_i|^2(\cM_w\one_{R_i})^{2(1-\theta)}\Bigr)^{1/2}}_{L^{p'}(w)}&=\bignorm{\Bigl(\sum_i(\cM_wF_i)^q\Bigr)^{1/q}}_{L^r(w)}^{1-\theta}\\
+&\le C\,\bignorm{\Bigl(\sum_iF_i^q\Bigr)^{1/q}}_{L^r(w)}^{1-\theta}=C\,\bignorm{\Bigl(\sum_i|a_i|^2\one_{R_i}\Bigr)^{1/2}}_{L^{p'}(w)} .
+\end{align*}
+So the $j$-th term on the right-hand side of \eqref{eq:sumj} is at most $C2^{-\eps\theta j}\cT_0\norm{(\sum_i|a_i|^2\one_{R_i})^{1/2}}_{L^{p'}(w)}$. We add over $j$ and let $\varrho_0\to\infty$. This proves \eqref{eq:Apdual}, hence \eqref{eq:goal} and Theorem~\ref{thm:doubling}. \qed
+
+\subsection{Proof of Proposition \ref{prop:variance}}\label{ss:variance}
+First we note that the examples named after Proposition~\ref{prop:variance} satisfy \eqref{eq:variance}. Let $\varrho$ be doubling. Every cube $R$ contains two cubes of side $\ell(R)/4$ whose projections to the $x_i$-axis have the distance $\ell(R)/2$. Both have at least the measure $c\varrho(R)$, and for every $c'\in\R$ one of the two projections has a distance of at least $\ell(R)/4$ from $c'$. Let $\varrho$ be the length measure on a line with the unit direction $v$, $v_i\ne0$, and let $c_R$ be a point of this line. The segment of the line in $R$ has a length $\lambda\ge\ell(R)$, and the infimum in \eqref{eq:variance} is $v_i^2\lambda^3/12$.
+
+Let $K<\infty$. Proposition~\ref{prop:variance} is symmetric in $\sigma$ and $w$; so let $w$ satisfy \eqref{eq:variance}. With $P(x,y)=x_i-y_i$ let
+\[
+\cA_P^2=\sup_R\int_R\int_{\R^n}\frac{(x_i-y_i)^2\,d\sigma(y)\,dw(x)}{(\ell(R)+|y-c_R|)^{2n+2}}+\sup_R\int_R\int_{\R^n}\frac{(x_i-y_i)^2\,dw(x)\,d\sigma(y)}{(\ell(R)+|x-c_R|)^{2n+2}} .
+\]
+By \cite[Theorem~1.4(ii)]{IT} the tests imply $\cA_P<\infty$; in its proof \cite[Section~12.4]{IT} only the functions $(c_2+c_3x_i)\one_R$ are tested, and so it gives $\cA_P\le CK$. By \cite[Corollary~1.3]{IT} it is enough to show that the one-tailed $A_2$ conditions hold:
+\begin{equation}\label{eq:tails}
+\sigma(R)\int_{\R^n\setminus R}\frac{dw(x)}{|x-c_R|^{2n}}+w(R)\int_{\R^n\setminus R}\frac{d\sigma(y)}{|y-c_R|^{2n}}\le CK^2\qquad\text{for all cubes }R.
+\end{equation}
+
+\emph{One scale.} Let $R$ be a cube with $w(R)>0$. Choose a maximal set of points in $R\cap\supp w$ with mutual distances at least $\ell(R)/8$ in the maximum norm. It has at most $C$ points. The closed cubes of side $\ell(R)/4$ with these centres cover $R\cap\supp w$ and lie in $2R$. We add \eqref{eq:variance} for these cubes and get
+\[
+\ell(R)^2w(R)\le C\int_{2R}(x_i-y_i)^2dw(x)\qquad\text{for every }y\in\R^n .
+\]
+We integrate over $y\in R$ and use $\cA_P\le CK$:
+\begin{equation}\label{eq:onescale}
+w(R)\sigma(R)\le CK^2\ell(R)^{2n}\qquad\text{for all cubes }R .
+\end{equation}
+\emph{The first term in \eqref{eq:tails}.} For $j\ge1$ let $A_j=2^jR\setminus2^{j-1}R$. The same argument with points of $A_j\cap\supp w$ and cubes of side $2^{j-3}\ell(R)$ gives
+\[
+(2^j\ell(R))^2w(A_j)\le C\int_{2^{j+1}R\setminus2^{j-2}R}(x_i-y_i)^2dw(x)\qquad\text{for every }y\in\R^n .
+\]
+So the first term is at most
+\[
+C\sum_{j\ge1}\frac{\sigma(R)w(A_j)}{(2^j\ell(R))^{2n}}\le C\sum_{j\ge1}\int_R\int_{2^{j+1}R\setminus2^{j-2}R}\frac{(x_i-y_i)^2\,dw(x)\,d\sigma(y)}{(2^j\ell(R))^{2n+2}}\le C\cA_P^2\le CK^2 .
+\]
+\emph{The second term.} We need reverse doubling for $w$. Let $4^{-m}\le c_1/2$, and let $S$ be a cube with centre $z\in\supp w$. By \eqref{eq:variance} for the cube $2^mS$
+\[
+c_1(2^m\ell(S))^2w(2^mS)\le\int_{2^mS}(x_i-z_i)^2dw(x)\le\ell(S)^2w(S)+(2^m\ell(S))^2w(2^mS\setminus S),
+\]
+so $w(2^mS\setminus S)\ge\frac{c_1}2w(2^mS)$ and $w(S)\le(1-\frac{c_1}2)w(2^mS)$. Hence $w(S)\le C2^{-\eps j}w(2^jS)$ for all $j\ge0$, with $\eps=\eps(c_1)>0$. If $w(R)>0$, we use this for a closed cube $S$ of side $2\ell(R)$ with centre in $R\cap\supp w$. Since $R\subset S$ and $2^jS\subset2^{j+2}R$, we get $w(R)\le C2^{-\eps j}w(2^jR)$ for all $j\ge0$. With \eqref{eq:onescale} for the cubes $2^jR$ the second term is at most
+\[
+C\sum_{j\ge1}\frac{w(R)\sigma(2^jR)}{(2^j\ell(R))^{2n}}\le C\sum_{j\ge1}2^{-\eps j}\frac{w(2^jR)\sigma(2^jR)}{(2^j\ell(R))^{2n}}\le CK^2 .
+\]
+This proves \eqref{eq:tails}, and $\norm{T_{a,b}}\le CK$ follows. The converse inequality is trivial. \qed
+
+\section{An obstruction for two arbitrary measures}\label{sec:obstruction}
+The main step in the proof of \cite[Theorem~1.2]{IT} has the following dyadic model \cite[Proposition~6.1]{IT}. Let $\sigma$ be a finite measure, let $\cS$ be a finite tree of dyadic cubes of positive measure, and let $f_P$ be the average of $f$ over $P$ with respect to $\sigma$. Let finitely many leaves $\eta$ be given, each with a cube $Q(\eta)\in\cS$, a mass $r_\eta>0$, a number $\zeta_\eta$ and numbers $X_\eta(P)$ for $P\in\cS$, $P\supsetneq Q(\eta)$. We write $\eta\in S$ if $Q(\eta)\subseteq S$, and $d(\eta,P)$ for the number of generations between $Q(\eta)$ and $P$. Let
+\[
+z_\eta^S=\zeta_\eta+\sum_{S\supseteq P\supsetneq Q(\eta)}X_\eta(P),\qquad Vf(\eta)=\zeta_\eta f_{Q(\eta)}+\sum_{P\supsetneq Q(\eta)}f_PX_\eta(P).
+\]
+Suppose that $X_\eta(P)=\sum_{i\le D}m_P^i\xi_\eta^i$. If the condition
+\begin{equation}\label{eq:N}
+\sum_{\eta:\,Q(\eta)\subsetneq P}2^{\beta d(\eta,P)}r_\eta|X_\eta(P)|^2\le K\sigma(P)\qquad(P\in\cS)
+\end{equation}
+holds with $\beta=1$ for each of the $D$ terms $m_P^i\xi_\eta^i$ in place of $X_\eta(P)$, and if
+\begin{equation}\label{eq:LT}
+\sum_{\eta\in S}r_\eta|z_\eta^S|^2\le K\sigma(S)\qquad(S\in\cS),
+\end{equation}
+then $V$ is bounded from $L^2(\sigma)$ to $\ell^2(r)$ with a bound that depends only on $D$ and $K$. For one Riesz transform and two arbitrary measures the condition $\cA_P<\infty$, which replaces the $A_2$ condition, gives such a bound only for the sum $X_\eta(P)$, not for the single terms. In the model this is not enough.
+\begin{proposition}\label{prop:total}
+Let $\beta>0$. For every integer $M\ge1$ there are data with \eqref{eq:N} and \eqref{eq:LT} for $K=22$, and with $X_\eta(P)=A_P(t_\eta-\tau_P)$, where $A_P,t_\eta,\tau_P\in\R$, for which the square of the norm of $V$ is at least $M/6$.
+\end{proposition}
+Here $D=2$, $\xi_\eta=(1,t_\eta)$ and $m_P=A_P(-\tau_P,1)$.
+\begin{proof}
+\emph{The tree.} We define regions $R_M,R_{M-1},\dots,R_0$ and numbers $u_t$, $D_t$. The region $R_M$ is one cube with one leaf; $u_M=1$, $D_M=0$. If $R_{t+1}$ is known, let $d_t=1+D_{t+1}$ and $N_t=\lceil2^{\beta d_t}\rceil$. The region $R_t$ is a chain of cubes $R_t=P_1\supset P_2\supset\dots\supset P_{N_t}$, each a child of the preceding one. Besides $P_{k+1}$ the cube $P_k$ has one more child $R^k$, which carries a copy of $R_{t+1}$; the second child of $P_{N_t}$ is a cube that contains a point $z_t$. So $R_t$ has $u_t=N_tu_{t+1}$ leaves, at a depth of at most $D_t=N_t+D_{t+1}$. All leaves have $r_\eta=1$ and lie in the copies of $R_M$.
+
+\emph{The measure.} Every copy of $R_t$, $t<M$, has a point mass $\frac344^{-t}u_t$ at its point $z_t$, and $\sigma(R_M)=4^{-M}$. By induction $\sigma(R_t)=4^{-t}u_t$, because $\sum_k\sigma(R^k)=N_t4^{-t-1}u_{t+1}=\frac144^{-t}u_t$. So $\frac34\sigma(R_t)\le\sigma(P_k)\le\sigma(R_t)$ for the cubes $P_k$ of $R_t$.
+
+\emph{The numbers $t_\eta$.} Let $\lambda=2^{1+\beta}$. Every copy of a region $R_t$ gets a base point $\tau\in\R$ and a scale $h>0$. The copy of $R_{t+1}$ in $R^k$ gets the base point $\tau+\lambda^{-k}h$ and the scale $\frac18\lambda^{-k}h$. For the leaf in a copy of $R_M$ let $t_\eta=\tau$. By induction $\tau\le t_\eta\le\tau+h$ for all leaves of a region with base point $\tau$ and scale $h$. So for the leaves in $R^k$
+\begin{equation}\label{eq:teta}
+t_\eta-\tau=\lambda^{-k}h(1+\vartheta_\eta),\qquad0\le\vartheta_\eta\le\tfrac18 .
+\end{equation}
+For the cubes $P_k$ of this copy of $R_t$ let $\tau_{P_k}=\tau$ and $A_{P_k}=2^{-t-1}\lambda^k/h$, and let $\zeta_\eta=2^{-M}$ for all leaves. By \eqref{eq:teta} we have for $\eta\in R^{k'}\subset P_k$, $k'\ge k$,
+\begin{equation}\label{eq:Xeta}
+X_\eta(P_k)=2^{-t-1}\lambda^{-(k'-k)}(1+\vartheta_\eta)>0 .
+\end{equation}
+
+\emph{Condition \eqref{eq:LT}.} Let $S=P_k$ in a copy of $R_t$ and $\eta\in S$. Since $\lambda\ge2$, by \eqref{eq:Xeta} the cubes of this region contribute at most $\frac98\cdot2^{-t}$ to $z_\eta^S$, and the regions of the generations $s>t$ at most $\frac98\cdot2^{-s}$ each. So $0\le z_\eta^S\le2^{-M}+\frac98\sum_{s\ge t}2^{-s}\le4\cdot2^{-t}$, and $\sum_{\eta\in S}|z_\eta^S|^2\le16\cdot4^{-t}u_t=16\sigma(R_t)\le22\sigma(S)$. For $S=R_M$ the sum is $4^{-M}=\sigma(S)$. The cubes that contain only a point $z_t$ have no leaves.
+
+\emph{Condition \eqref{eq:N}.} Let $P=P_k$ in $R_t$. For $\eta\in R^{k'}$ we have $d(\eta,P)\le k'-k+d_t$. By \eqref{eq:Xeta} the sum is at most
+\[
+\sum_{k'\ge k}u_{t+1}2^{\beta(k'-k+d_t)}\Bigl(\frac98\Bigr)^24^{-t-1}\lambda^{-2(k'-k)}\le\frac12\,4^{-t}2^{\beta d_t}u_{t+1}\le\frac12\,4^{-t}u_t\le\sigma(P),
+\]
+because $2^\beta\lambda^{-2}\le\frac14$ and $2^{\beta d_t}\le N_t$.
+
+\emph{$V$ is large.} Let $f=2^t$ at the point $z_t$ of every copy of $R_t$, $0\le t<M$, and $f=0$ elsewhere. All copies of $R_t$ together have $u_0$ leaves; so
+\[
+\int f^2d\sigma=\sum_{t<M}4^t\cdot\tfrac344^{-t}u_0=\tfrac34Mu_0 .
+\]
+For the cubes $P_k$ of $R_t$ we have $f_{P_k}\ge2^t\sigma(\{z_t\})/\sigma(P_k)\ge\frac342^t$. For each $t<M$ every leaf $\eta$ lies in exactly one cube $R^k$ of exactly one copy of $R_t$, and $X_\eta(P_k)\ge2^{-t-1}$ for this $k$. All terms in $Vf(\eta)$ are nonnegative. Hence $Vf(\eta)\ge\sum_{t<M}2^{-t-1}\cdot\frac342^t=\frac38M$ and $\sum_\eta|Vf(\eta)|^2\ge\frac9{64}M^2u_0=\frac3{16}M\int f^2d\sigma$.
+\end{proof}
+Proposition~\ref{prop:total} concerns only the dyadic model. It is not a counterexample for Riesz transforms, and we did not examine the corresponding variant of the theorem in \cite{IT} from which \cite[Theorem~1.2]{IT} is derived. It indicates that a proof for one Riesz transform and two arbitrary measures with tests on $\one_R$ and $x_i\one_R$ has to use more about the kernel than size conditions like $\cA_P<\infty$ and tests in the form \eqref{eq:LT}. It is possible that the positivity of the factor $|x-y|^{-n-1}$ helps; we have no proof.
+
+\section{The condition of Cotlar and Sadosky and its annihilators}\label{sec:CS}
+\subsection{The reformulation}\label{ss:reformulation}
+Let $H$ have the symbol $-i\operatorname{sgn}\xi$, let $f$ be real and $f_\pm=\frac12(f\pm iHf)$; so $\widehat{f_\pm}$ lives on $\{\pm\xi>0\}$ and $f_-=\overline{f_+}$. From $f=f_++f_-$ and $iHf=f_+-f_-$ we get
+\[
+\int\bigl(Cu|f|^2-v|Hf|^2\bigr)dx=\int(Cu-v)\bigl(|f_+|^2+|f_-|^2\bigr)dx+2\re\int(Cu+v)f_+\overline{f_-}\,dx .
+\]
+Let $h$ be analytic in the sense of Section~\ref{ss:introCS} and $f\in\cS_0$. Then $f_+\overline{f_-}=f_+^2$, the function $(x+i)^2f_+^2$ is bounded and analytic, so $hf_+^2\in H^1(\R)$ and $\int hf_+\overline{f_-}\,dx=0$. Hence $h$ may be subtracted from $Cu+v$, and \eqref{eq:CSmatrix} makes the integrand nonnegative at every point. Since $f_+^2=\frac14(f^2-(Hf)^2+2if\,Hf)$, we have
+\[
+2\re\bigl(hf_+\overline{f_-}\bigr)=\tfrac12\re h\,\bigl(f^2-(Hf)^2\bigr)-\im h\,f\,Hf=-\ip{NF}F
+\]
+with $N$ as in \eqref{eq:NH} and $F=(f,Hf)$. Therefore $N$ satisfies the first condition in \eqref{eq:CSreal}. At a given point the vector $(f_-,f_+)$ is $(\overline z,z)$ with $z=\frac12(f+iHf)\in\C$. The Hermitian form of the matrix in \eqref{eq:CSmatrix} at $(\overline z,z)$ is $\ip{(\diag(Cu,-v)+N)F}F$. A matrix $\begin{pmatrix}a&b\\\overline b&a\end{pmatrix}$ with real $a$ is positive semidefinite if and only if $a\ge|b|$, that is, if its form is nonnegative on all vectors $(\overline z,z)$. So \eqref{eq:CSmatrix} is equivalent to the second condition in \eqref{eq:CSreal}.
+
+\subsection{The Fourier transform of an annihilator}\label{ss:fourier}
+Let $T_1,\dots,T_M$ be as in Definition~\ref{def:annihilator}, $m_0=1$, $T_0f=f$, and let $N=(N_{jk})_{0\le j,k\le M}$ be an annihilator. The symmetric bilinear form $\int\ip{NF}G\,dx$, where $F,G$ belong to $f,g\in\cS_0$, vanishes by polarization. So its sesquilinear extension vanishes for all complex-valued $f,g$ with $\widehat f,\widehat g\in C_c^\infty(\R^n\setminus\{0\})$. The functions $N_{jk}$ define tempered distributions. Let $\widehat{N_{jk}}$ be their Fourier transforms. Since
+\[
+\int N_{jk}\,T_jf\,\overline{T_kg}\,dx=c\iint\widehat f(\xi)\,\overline{\widehat g(\zeta)}\,m_j(\xi)\,\overline{m_k(\zeta)}\,\widehat{N_{jk}}(\zeta-\xi)\,d\xi\,d\zeta ,
+\]
+we obtain, as an identity of distributions on $\{(\xi,\eta):\xi\ne0,\ \xi+\eta\ne0\}$,
+\begin{equation}\label{eq:dist}
+\sum_{j,k=0}^Mm_j(\xi)\,\overline{m_k(\xi+\eta)}\,\widehat{N_{jk}}(\eta)=0 .
+\end{equation}
+For $n=1$ and $T=H$ this shows that the annihilators are exactly the functions \eqref{eq:NH} for which $\widehat h$ vanishes on $(-\infty,0)$. Indeed, let $N=\begin{pmatrix}A&B\\B&D\end{pmatrix}$. If $\xi$ and $\xi+\eta$ have the same sign, then \eqref{eq:dist} says $\widehat A+\widehat D=0$; for $\xi<0<\xi+\eta$ it says $\widehat A+2i\widehat B-\widehat D=0$, and for $\xi>0>\xi+\eta$ it says $\widehat A-2i\widehat B-\widehat D=0$. For $n\ge2$ the situation is different.
+\begin{lemma}\label{lem:polynomial}
+Suppose that for every $\eta_0\ne0$ the only complex symmetric matrix $Z$ with
+\begin{equation}\label{eq:Z}
+\sum_{j,k=0}^MZ_{jk}\,m_j(\xi)\,\overline{m_k(\xi+\eta_0)}=0\qquad\text{for all }\xi\ne0,-\eta_0
+\end{equation}
+is $Z=0$. Then every annihilator is a polynomial.
+\end{lemma}
+\begin{proof}
+Let $\varphi_{jk}(\xi,\eta)=m_j(\xi)\overline{m_k(\xi+\eta)}+m_k(\xi)\overline{m_j(\xi+\eta)}$ for $j<k$ and $\varphi_{jj}(\xi,\eta)=m_j(\xi)\overline{m_j(\xi+\eta)}$. By hypothesis these $L=\frac12(M+1)(M+2)$ functions are linearly independent as functions of $\xi$ for $\eta=\eta_0$. So there are points $\xi_1,\dots,\xi_L\ne0,-\eta_0$ such that the matrix $(\varphi_{jk}(\xi_i,\eta_0))$ is invertible. Let $a_i\ge0$ be smooth functions with integral $1$ and with small supports near $\xi_i$. We test \eqref{eq:dist} with $a_i(\xi)$ and get $\sum_{j\le k}\Phi_{i,jk}(\eta)\widehat{N_{jk}}(\eta)=0$ near $\eta_0$, with the smooth functions $\Phi_{i,jk}(\eta)=\int a_i(\xi)\varphi_{jk}(\xi,\eta)\,d\xi$. If the supports are small, then the matrix $(\Phi_{i,jk}(\eta))$ is invertible for $\eta$ near $\eta_0$. Hence $\widehat{N_{jk}}=0$ near $\eta_0$. So the supports of all $\widehat{N_{jk}}$ are contained in $\{0\}$.
+\end{proof}
+\begin{lemma}\label{lem:symbol}
+Let $N$ be a polynomial with values in the real symmetric matrices. It is an annihilator if and only if for all $r=0,1,2,\dots$, all $x\in\R^n$ and all $\xi\in\R^n\setminus\{0\}$
+\begin{equation}\label{eq:symbol}
+\sum_{|\kappa|=r}\frac1{\kappa!}\sum_{j,k=0}^M\overline{m_j(\xi)}\,\partial^\kappa m_k(\xi)\,\partial^\kappa N_{jk}(x)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the Fourier side the multiplication by $x_l$ is the operator $i\partial_{\xi_l}$. So $\int\ip{NF}G\,dx$, with $F,G$ belonging to complex-valued $f,g$ as above, is a constant times $\int\overline{\widehat g}\,\mathcal D\widehat f\,d\xi$, where by Leibniz' rule
+\[
+\mathcal D\psi=\sum_{j,k}\overline{m_j}\,N_{jk}(i\partial)(m_k\psi)=\sum_\kappa\frac{i^{|\kappa|}}{\kappa!}\sum_{j,k}\overline{m_j}\,\partial^\kappa m_k\,(\partial^\kappa N_{jk})(i\partial)\psi .
+\]
+Hence $N$ is an annihilator if and only if $\mathcal D\psi=0$ for all $\psi\in C_c^\infty(\R^n\setminus\{0\})$. Apply $\mathcal D$ to functions $\psi$ that are equal to $e^{-ix\cdot\xi}$ near a given point. Since $(i\partial)^\kappa e^{-ix\cdot\xi}=x^\kappa e^{-ix\cdot\xi}$, the condition is $\sum_ri^r\varsigma_r(\xi,x)=0$ for all $\xi\ne0$ and $x$, where $\varsigma_r$ is the left-hand side of \eqref{eq:symbol}. As a function of $\xi$, $\varsigma_r$ is homogeneous of degree $-r$. So all $\varsigma_r$ vanish.
+\end{proof}
+
+\section{Proofs of Theorems \ref{thm:one}, \ref{thm:riesz} and \ref{thm:plane}}\label{sec:proofs}
+\subsection{One operator}\label{ss:one}
+\emph{Every annihilator is a polynomial.} Let $\eta_0\ne0$, and let $Z=\begin{pmatrix}A&B\\B&D\end{pmatrix}$ satisfy \eqref{eq:Z}, that is,
+\[
+A+B\bigl(m(\xi)+\overline{m(\xi+\eta_0)}\bigr)+D\,m(\xi)\,\overline{m(\xi+\eta_0)}=0\qquad(\xi\ne0,-\eta_0).
+\]
+Let $\mu=\overline{m(\eta_0)}$. We take $\xi=t\omega$ with $\omega\in S^{n-1}$ and let $t\to0+$. This gives $(A+B\mu)+(B+D\mu)m(\omega)=0$ for all $\omega$. Since $m$ is not constant, $B=-D\mu$ and $A=D\mu^2$. If $D\ne0$, then
+\[
+(m(\xi)-\mu)\bigl(\overline{m(\xi+\eta_0)}-\mu\bigr)=0\qquad(\xi\ne0,-\eta_0).
+\]
+Let $\omega\in S^{n-1}$ and $m(\omega)\ne\mu$. Then $\overline{m(t\omega+\eta_0)}=\mu$ for all large $t$, and $t\to\infty$ gives $m(\omega)=\overline\mu$. So $m$ has only the values $\mu$ and $\overline\mu$ on $S^{n-1}$. Since $n\ge2$, the sphere is connected, and $m$ is constant, a contradiction. Hence $D=0$ and $Z=0$, and Lemma~\ref{lem:polynomial} applies.
+
+\emph{The values of $N$.} Let $N=\begin{pmatrix}\alpha&\beta\\\beta&\gamma\end{pmatrix}$ be an annihilator. By \eqref{eq:symbol} with $r=0$
+\begin{equation}\label{eq:Gamma}
+\alpha(x)+2\beta(x)\re z+\gamma(x)|z|^2=0\qquad\text{for all }x\in\R^n\text{ and }z\in\Gamma .
+\end{equation}
+The set $\Gamma$ is connected and has more than one point; so it is infinite. An equation $\alpha+2\beta\re z+\gamma|z|^2=0$ with real coefficients that are not all $0$ describes a line $\re z=s$, or a circle with the centre $s\in\R$, or a set with at most one point. Two different sets of this kind have at most two common points. So $N=0$ in the case (i). In the cases (ii) and (iii) we get $N(x)=p(x)N^0$ with a real polynomial $p$, where $N^0$ is the matrix given there for $b=1$.
+
+\emph{$p$ is constant.} Let $N^0=\begin{pmatrix}\alpha^0&\beta^0\\\beta^0&\gamma^0\end{pmatrix}$, fix $x$ and let $e=\nabla p(x)$. By \eqref{eq:symbol} with $r=1$
+\[
+\bigl(\beta^0+\gamma^0\,\overline{m(\xi)}\bigr)\,e\cdot\nabla m(\xi)=0\qquad\text{for all }\xi\ne0 .
+\]
+Let $O$ be the open set of all $\xi\ne0$ with $e\cdot\nabla m(\xi)\ne0$. On $O$ we have $\beta^0+\gamma^0\overline m=0$. In the case (ii) this is impossible, because $\beta^0=1$ and $\gamma^0=0$. In the case (iii) $\gamma^0=1$, so $m$ is constant on $O$ and $e\cdot\nabla m=0$ there. Hence $O$ is empty. If $e\ne0$, then $m(\xi)=\lim_{t\to\infty}m(\xi+te)=m(e)$ for all $\xi\notin\R e$, and $m$ is constant, a contradiction. So $\nabla p=0$. Conversely, the constant matrices $bN^0$ satisfy \eqref{eq:Gamma}, that is \eqref{eq:symbol} for $r=0$; for $r\ge1$ there is nothing to check. So they are annihilators.
+
+\emph{Certificates.} In the cases (i) and (ii) the last diagonal entry of $\diag(Cu,-v)+N$ is $-v$, so $v=0$. In the case (iii)
+\[
+\begin{pmatrix}Cu+b(s^2-\varrho^2)&-sb\\-sb&b-v\end{pmatrix}\ge0 .
+\]
+So $0\le v\le b$. If $b=0$, then $v=0$. Let $b>0$. If $s=0$, then $Cu\ge\varrho^2b$. If $s\ne0$, then $v<b$ and $Cu\ge b(\varrho^2-s^2)+s^2b^2/(b-v)\ge\varrho^2b$. This proves Theorem~\ref{thm:one}. \qed
+
+\begin{remark}[complex operators]\label{rem:complex}
+Let $m$ be as before, but without the condition $m(-\xi)=\overline{m(\xi)}$; then one considers complex-valued $f$ and functions $N$ with values in the Hermitian matrices. Theorem~\ref{thm:one} remains true, if in (i)--(iii) all lines and circles in $\C$ are admitted. For the circle $|z-s|=\varrho$, $s\in\C$, the annihilators are given by $\ip{NF}F=b\,(|(T-s)f|^2-\varrho^2|f|^2)$, $b\in\R$. So for the Beurling--Ahlfors transform, where $|m|=1$, a certificate exists if and only if $v\le b\le Cu$ a.e.\ with constants $b,C$. The proof is the same except for the first step. There $Z$ is an arbitrary complex matrix $(Z_{jk})_{0\le j,k\le1}$, and one takes $\xi=t\omega$ and $\xi=t\omega-\eta_0$ and lets $t\to0+$. This gives $Z_{11}\,(m(\xi)-m(-\eta_0))\,\overline{(m(\xi+\eta_0)-m(\eta_0))}=0$ for all $\xi\ne0,-\eta_0$. If $Z_{11}\ne0$, then $m$ has only the values $m(\pm\eta_0)$ on $S^{n-1}$, and $m$ is constant.
+\end{remark}
+
+\subsection{The Riesz transforms}\label{ss:riesz}
+\emph{Every annihilator is a polynomial.} Now $m_k(\xi)=-i\omega_k$ with $\omega=\xi/|\xi|$. For unit vectors $\omega$ let $\mathsf m(\omega)=(1,-i\omega)\in\C^{n+1}$. Let $\eta_0\ne0$, and let $Z=\begin{pmatrix}A&B^{\mathsf T}\\B&D\end{pmatrix}$ satisfy \eqref{eq:Z}, where $B\in\C^n$ and $D$ is symmetric. We put $\zeta=-\eta_0$ and $e=\zeta/|\zeta|$. Since $\overline{m_k(\xi+\eta_0)}=m_k(\zeta-\xi)$, \eqref{eq:Z} says
+\[
+\mathsf m(\omega)^{\mathsf T}Z\,\mathsf m(\omega')=0\qquad\text{for}\quad\omega=\frac\xi{|\xi|},\quad\omega'=\frac{\zeta-\xi}{|\zeta-\xi|}\qquad(\xi\ne0,\zeta).
+\]
+For $\xi=t\omega$ and $t\to\infty$ we get $0=\mathsf m(\omega)^{\mathsf T}Z\,\mathsf m(-\omega)=A+\omega^{\mathsf T}D\omega$ for all $\omega$; so $D=-A\cdot1$. For $t\to0+$ we get $\mathsf m(\omega)^{\mathsf T}Z\,\mathsf m(e)=0$ for all $\omega$. The vectors $\mathsf m(\omega)$ span $\C^{n+1}$, so $Z\,\mathsf m(e)=0$, and the last $n$ components of this equation give $B=-iAe$. Since $n\ge2$, there are orthogonal unit vectors $\omega,\omega'$ with $\omega+\omega'=\sqrt2\,e$. They occur for $\xi=|\zeta|\omega/\sqrt2$, and
+\[
+0=\mathsf m(\omega)^{\mathsf T}Z\,\mathsf m(\omega')=A-iB\cdot(\omega+\omega')-\omega^{\mathsf T}D\omega'=A\bigl(1-e\cdot(\omega+\omega')+\omega\cdot\omega'\bigr)=A(1-\sqrt2).
+\]
+So $A=0$ and $Z=0$. By Lemma~\ref{lem:polynomial} every annihilator is a polynomial.
+
+\emph{The form of $N$.} Let $N=\begin{pmatrix}\alpha&\beta^{\mathsf T}\\\beta&Q\end{pmatrix}$ with polynomials $\alpha,\beta,Q$. For $r=0$ \eqref{eq:symbol} says $\alpha(x)+\omega^{\mathsf T}Q(x)\omega=0$ for all $\omega$; so $Q=-\alpha\cdot1$. Let $r=1$ and $\partial_l=\partial/\partial\xi_l$, so that $\partial_l\omega_k=(\delta_{kl}-\omega_k\omega_l)/|\xi|$. The terms with $Q$ vanish, because $\sum_k\omega_k\partial_l\omega_k=0$. With the matrix $J=(\partial\beta_k/\partial x_l)_{k,l}$ we get
+\[
+\sum_{k,l}(\delta_{kl}-\omega_k\omega_l)J_{kl}(x)=0,\qquad\text{that is}\qquad\operatorname{tr}J(x)=\omega^{\mathsf T}J(x)\,\omega\qquad\text{for all }\omega .
+\]
+Hence the symmetric part of $J$ is $(\operatorname{tr}J)\cdot1$. The trace of this equation is $\operatorname{tr}J=n\operatorname{tr}J$, so $\operatorname{tr}J=0$, and $J$ is antisymmetric. Then $c_{ilk}=\partial^2\beta_k/\partial x_i\partial x_l$ is symmetric in $i,l$ and antisymmetric in $l,k$. This implies $c=0$. So $\beta(x)=\beta^\circ+Lx$ with an antisymmetric matrix $L$.
+
+Let $r=2$. The second derivatives of $\beta$ are $0$. We differentiate $\sum_k\omega_k\partial_l\omega_k=0$ and get $\sum_k\omega_k\partial_l\partial_{l'}\omega_k=-\sum_k\partial_l\omega_k\,\partial_{l'}\omega_k=-(\delta_{ll'}-\omega_l\omega_{l'})/|\xi|^2$. So \eqref{eq:symbol} says that $\Delta\alpha(x)=\omega^{\mathsf T}\mathrm{Hess}\,\alpha(x)\,\omega$ for all $\omega$. As before we get $\mathrm{Hess}\,\alpha=(\Delta\alpha)\cdot1$, $\Delta\alpha=n\Delta\alpha$ and $\mathrm{Hess}\,\alpha=0$. So $\alpha$ is affine. Conversely, if $\alpha$ is affine and $\beta(x)=\beta^\circ+Lx$ with an antisymmetric matrix $L$, then $N$ satisfies \eqref{eq:symbol} for $r=0$ and $r=1$ by these computations, and for $r\ge2$ there is nothing to check.
+
+\emph{Certificates.} If $v\le b\le Cu$, then $N=b\diag(-1,1,\dots,1)$ is a certificate. Conversely, let $N$ be a certificate. The diagonal entries of $\diag(Cu,-v,\dots,-v)+N$ give $v\le-\alpha\le Cu$ a.e. The affine function $-\alpha$ is nonnegative, so it is a constant $b$. This proves Theorem~\ref{thm:riesz}. \qed
+
+\begin{remark}\label{rem:killing}
+The annihilators in Theorem~\ref{thm:riesz} have a geometric meaning. Up to the order and the signs of its components, $F=(f,R_1f,\dots,R_nf)$ is the boundary value of $\nabla U$, where $U$ is harmonic in the half-space $\R^{n+1}_+$. The tensor $\nabla U\otimes\nabla U-\frac12|\nabla U|^2\cdot1$ is divergence free, and so every vector field $X$ on $\R^{n+1}$ with $\partial_aX_b+\partial_bX_a=0$ (Killing field) gives an annihilator. The theorem says that there are no others. For $n=1$ the tensor is also trace free, and all conformal fields are allowed. They are the analytic functions, and they give the functions $h$ in \eqref{eq:CSmatrix}. This remark is not used in the proofs.
+\end{remark}
+
+\subsection{Systems in the plane}\label{ss:plane}
+Let $n=2$ and let $1,m_1,\dots,m_M$ be real-analytic and linearly independent on $S^1$. Let $Z$ satisfy \eqref{eq:Z}, $e=\eta_0/|\eta_0|$, and write $m_j(\varphi)$ for the value of $m_j$ at $\cos\varphi\,e+\sin\varphi\,\nu$, where $\nu\perp e$ is a fixed unit vector. For all $0<\varphi'<\varphi<\pi$ there is $\xi$ with the direction $\cos\varphi\,e+\sin\varphi\,\nu$ such that $\xi+\eta_0$ has the direction $\cos\varphi'\,e+\sin\varphi'\,\nu$, because the addition of a positive multiple of $e$ turns the direction of a vector towards $e$, by any amount. So
+\[
+\sum_{j,k=0}^MZ_{jk}\,m_j(\varphi)\,\overline{m_k(\varphi')}=0\qquad\text{for all }0<\varphi'<\varphi<\pi .
+\]
+The left-hand side is real-analytic in $(\varphi,\varphi')\in\R^2$; so it vanishes for all $\varphi,\varphi'$. Since the functions $m_j$ are linearly independent, and hence also the functions $\overline{m_k}$, we get $Z=0$. By Lemma~\ref{lem:polynomial} every annihilator $N$ is a polynomial. If $N$ is a certificate, then $v\le N_{11}$ a.e., and Theorem~\ref{thm:plane} is proved. \qed
+
+\section{Haar multipliers, proof of Corollary \ref{cor:nocriterion}, and what is not excluded}\label{sec:haar}
+\subsection{Proof of Theorem \ref{thm:haar}}\label{ss:haar}
+Let $N=\begin{pmatrix}A&B\\B&D\end{pmatrix}$ be integrable on $[0,1)$. By polarization $N$ is an annihilator if and only if for all dyadic $I,J\subseteq[0,1)$
+\begin{equation}\label{eq:IJ}
+\int\bigl(A+(\eps_I+\eps_J)B+\eps_I\eps_JD\bigr)h_Ih_J\,dx=0 .
+\end{equation}
+For disjoint $I,J$ this is trivial. Let $\Sigma=A+D$, let $\langle\cdot\rangle_I$ be the average over $I$, and $(g,h_J)=\int gh_J\,dx$. For $I=J$ \eqref{eq:IJ} says
+\begin{equation}\label{eq:II}
+\langle\Sigma\rangle_I=-2\eps_I\langle B\rangle_I .
+\end{equation}
+For $J\subsetneq I$ the function $h_I$ is a nonzero constant on $J$, and \eqref{eq:IJ} says
+\begin{equation}\label{eq:JI}
+\bigl(A+(\eps_I+\eps_J)B+\eps_I\eps_JD,\;h_J\bigr)=0 .
+\end{equation}
+
+\emph{$B=0$ and $D=-A$.} Let $J$ have strict dyadic ancestors in $[0,1)$ with both signs. Then \eqref{eq:JI} with $\eps_I=\eps_J$ gives $(\Sigma,h_J)=-2\eps_J(B,h_J)$. Together with \eqref{eq:II} for $J$ we get $\langle\Sigma\rangle_{J'}=-2\eps_J\langle B\rangle_{J'}$ for the two halves $J'$ of $J$. On the other hand $\langle\Sigma\rangle_{J'}=-2\eps_{J'}\langle B\rangle_{J'}$ by \eqref{eq:II} for $J'$. So $\langle B\rangle_{J'}=\langle\Sigma\rangle_{J'}=0$ if $\eps_{J'}\ne\eps_J$. For almost every $x$ this happens for infinitely many $J'\ni x$. By Lebesgue's theorem $B=\Sigma=0$ a.e.
+
+\emph{The form of $A$.} Now \eqref{eq:JI} says $(1-\eps_I\eps_J)(A,h_J)=0$, and \eqref{eq:II} is trivial. So $N=A\diag(1,-1)$ is an annihilator if and only if $(A,h_J)=0$ for every $J$ that has a strict ancestor with the opposite sign. If $K\in\cJ$, then $K$ and all $J\subsetneq K$ have such an ancestor, namely $[0,1)$ or $K$. So $A$ is constant on $K$. Conversely, if $J$ is not contained in any $K\in\cJ$, then $J$ and all its ancestors have the sign $\eps_{[0,1)}$, and nothing is required. The intervals $K\in\cJ$ cover $[0,1)$ up to a null set.
+
+\emph{Certificates.} The condition $\diag(Cu,-v)+A\diag(1,-1)\ge0$ means $v\le-A\le Cu$. We replace $A$ by $-A$. \qed
+
+\subsection{Proof of Corollary \ref{cor:nocriterion}}\label{ss:corollary}
+Let $u=v=|x|^{-a}$, $0<a<n$. This is an $A_2$ weight, so the operators $T_j$ are bounded on $L^2(u)$ \cite{CF}. By Theorems~\ref{thm:one}, \ref{thm:riesz} and~\ref{thm:plane} a certificate would make $v$ bounded on bounded sets, which is false.
+
+Let $T=T_\eps$ be as in Theorem~\ref{thm:haar}. It is bounded on $L^2(u)$ for every dyadic $A_2$ weight $u$ \cite{Wit}. The function $u_0(x)=\frac12x^{-1/2}$ on $[0,1)$ is a dyadic $A_2$ weight with $\langle u_0\rangle_{[0,1)}=1$ and $\langle u_0^{-1}\rangle_{[0,1)}=\frac43$. Let $u$ be the copy of $u_0$, by translation and dilation of the variable, on each $K\in\cJ$. If $I\subseteq K$ for some $K\in\cJ$, then $\langle u\rangle_I\langle u^{-1}\rangle_I$ is at most the $A_2$ constant of $u_0$. Every other dyadic $I\subseteq[0,1)$ is, up to a null set, a union of intervals $K\in\cJ$, and so $\langle u\rangle_I\langle u^{-1}\rangle_I=\frac43$. Hence $u$ is a dyadic $A_2$ weight that is unbounded on every $K\in\cJ$. A certificate for $u=v$ would make $v$ bounded on $K$. \qed
+
+\subsection{Larger systems: certificates that are not trivial}\label{ss:notexcluded}
+For systems of more operators in $\R^n$, $n\ge3$, there are more annihilators, and they are of use for weights. The following example shows this. It also shows that the existence of a certificate is still not necessary for the weighted inequality.
+\begin{proposition}\label{prop:second}
+Let $n=3$, let $T=(R_jR_k)_{1\le j\le k\le3}$ be the system of all Riesz transforms of order two, and $u=v=|x|^{-a}$. For $-3<a<1$ there is a certificate. For $1\le a<3$ there is none, although $T$ is bounded on $L^2(|x|^{-a})$ for $-3<a<3$.
+\end{proposition}
+\begin{proof}
+For $f\in\cS_0$ let $f=-\Delta g$ and $G=D^2g$. Then $R_jR_kf=G_{jk}$ and $f=-\operatorname{tr}G$. Let $\operatorname{cof}G$ be the matrix of the cofactors and $A:B=\operatorname{tr}(AB)$ for symmetric matrices.
+
+\emph{Existence.} The rows of $\operatorname{cof}D^2g$ are divergence free. So $\int E:\operatorname{cof}G\,dx=0$ for $E=\frac12(DX+DX^{\mathsf T})$ and every smooth vector field $X$ with polynomial growth, and also for $X(x)=x|x|^{-a}$, since $a<3$. With $e=x/|x|$ we have $E=|x|^{-a}(1-a\,e e^{\mathsf T})$. If $\operatorname{tr}G=0$, then $\operatorname{tr}\operatorname{cof}G=-\frac12|G|^2$ and $e^{\mathsf T}(\operatorname{cof}G)e=|Ge|^2-\frac12|G|^2$, hence
+\[
+-E:\operatorname{cof}G=|x|^{-a}\Bigl(\frac{1-a}2|G|^2+a|Ge|^2\Bigr)\ge c\,|x|^{-a}|G|^2,\qquad c=c(a)>0 .
+\]
+This is clear for $0\le a<1$; for $-3<a<0$ we use $|Ge|^2\le\frac23|G|^2$, which holds because $\operatorname{tr}G=0$. By the Cauchy--Schwarz inequality there are constants $M,C_1$ such that $C_1|x|^{-a}(\operatorname{tr}G)^2-|x|^{-a}|G|^2-M\,E:\operatorname{cof}G\ge0$ for all symmetric matrices $G$. For arbitrary $z_0\in\R$ and $G$ we have $(\operatorname{tr}G)^2\le2z_0^2+2(z_0+\operatorname{tr}G)^2$. So the quadratic form
+\[
+-M\,E:\operatorname{cof}G+2C_1|x|^{-a}(z_0+\operatorname{tr}G)^2\qquad\text{in }(z_0,(G_{jk})_{j\le k})
+\]
+is a certificate with $C=2C_1$; it is an annihilator, since $f+\operatorname{tr}G=0$.
+
+\emph{Non-existence.} Let $1\le a<3$ and let $N$ be a certificate. For symmetric matrices $G$ let $q_x(G)=\ip{N(x)z}z$ with $z=(-\operatorname{tr}G,(G_{jk})_{j\le k})$. Then $\int q_x(D^2g)\,dx=0$ for all $g$ as above.
+
+(1) Let $\omega\in S^2$ and $f(x)=\chi_0(x)\cos(\lambda x\cdot\omega)$ with $\widehat{\chi_0}\in C_c^\infty(\R^3)$. For large $\lambda$ we have $f\in\cS_0$ and $R_jR_kf=-\omega_j\omega_kf+O(\lambda^{-1}(1+|x|)^{-L})$ for every $L$. As $\lambda\to\infty$ we obtain $\int q_x(\omega\omega^{\mathsf T})\chi_0^2\,dx=0$. So $q_x(\omega\omega^{\mathsf T})=0$ for almost all $x$ and all $\omega$. The quadratic forms on the symmetric $3\times3$ matrices have dimension $21$. The restriction to the matrices $\omega\omega^{\mathsf T}$ maps them onto the forms of degree $4$ in $\omega$, which have dimension $15$. The forms $A:\operatorname{cof}G$ have dimension $6$ and belong to the kernel. Hence $q_x(G)=A(x):\operatorname{cof}G$ with symmetric matrices $A(x)$.
+
+(2) Since $\operatorname{cof}(\xi\xi^{\mathsf T}+\zeta\zeta^{\mathsf T})=(\xi\times\zeta)(\xi\times\zeta)^{\mathsf T}$, polarization of $\int A:\operatorname{cof}D^2g\,dx=0$ gives, as in \eqref{eq:dist}, $(\xi\times\eta)^{\mathsf T}\widehat A(\eta)(\xi\times\eta)=0$. This is a polynomial in $\xi$, and its coefficients are the Fourier transforms of the components of $\operatorname{curl}\operatorname{curl}A$. By the lemma of Saint-Venant $-A=S:=\frac12(DW+DW^{\mathsf T})$ with a vector field $W$ on $\R^3$.
+
+(3) Let $p,q,r$ be an orthonormal basis of $\R^3$. In the inequality for the certificate we insert the vector $z$ that belongs to $G=pp^{\mathsf T}-qq^{\mathsf T}$. Here $\operatorname{tr}G=0$, $\operatorname{cof}G=-rr^{\mathsf T}$ and $\sum_{j\le k}G_{jk}^2\ge\frac12|G|^2=1$; so $r^{\mathsf T}Sr\ge v$. For $G=pp^{\mathsf T}+qq^{\mathsf T}$ we have $\operatorname{tr}G=2$ and $\operatorname{cof}G=rr^{\mathsf T}$; so $r^{\mathsf T}Sr\le4Cu$. Hence $|x|^{-a}\le r^{\mathsf T}S(x)r\le4C|x|^{-a}$ for almost all $x$ and all unit vectors $r$.
+
+(4) Away from $0$ the matrix $S$ is bounded, and by Korn's inequality $W$ is continuous there. For $0<\delta<\frac12$ we integrate $\partial_1W_1=S_{11}\ge|x|^{-a}$ over the cylinder $\{|x_1|<1,\ x_2^2+x_3^2<\delta^2\}$. The values of $W_1$ for $x_1=\pm1$ are bounded, so the integral is at most $C'\delta^2$. But the integral of $|x|^{-a}$ is at least $c\,\delta^2\log(1/\delta)$, because $a\ge1$. For small $\delta$ this is a contradiction.
+\end{proof}
+So for this system the vector field $X$ plays the role of the function $h$ in \eqref{eq:CSmatrix}, and \eqref{eq:CSreal} is a sufficient condition for the weighted inequality that is not trivial, but it is not necessary. The form in the first part of the proof is also a certificate for each single operator $R_jR_k$, if the other operators are admitted as auxiliary operators, that is, with the weight $0$ in place of $v$. By Theorem~\ref{thm:one} there is none without auxiliary operators if $a\ne0$.
+
+\emph{Not excluded} are certificates for operators with symbols that are discontinuous on $S^{n-1}$ (for the directional Hilbert transform with the symbol $-i\operatorname{sgn}(\xi\cdot\theta)$ every bounded function $h$ with spectrum in $\{\xi\cdot\theta\ge0\}$ gives an annihilator by \eqref{eq:NH}, as for $n=1$), other systems for $n\ge3$, and conditions that are not of the form ``a pointwise inequality for a matrix function from a linear space''.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{NTV08}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{arXiv:#1}
+\bibitem[ASU23]{AST23} M.~Alexis, E.~Sawyer, and I.~Uriarte-Tuero, \emph{A $T1$ theorem for general smooth Calder\'on--Zygmund operators with doubling weights, and optimal cancellation conditions, II}, J. Funct. Anal. \textbf{285} (2023), no.~11, 110139, \doi{10.1016/j.jfa.2023.110139}; arXiv:2111.06277v4.
+\bibitem[ASU24]{AST24} M.~Alexis, E.~Sawyer, and I.~Uriarte-Tuero, \emph{Corrigendum to ``A $T1$ theorem for general Calder\'on--Zygmund operators with doubling weights, and optimal cancellation conditions, II''}, J. Funct. Anal. \textbf{287} (2024), no.~8, 110531, \doi{10.1016/j.jfa.2024.110531}; corrected version: arXiv:2111.06277v5.
+\bibitem[Ba]{Ban} R.~Ba\~nuelos, \emph{Cotlar martingale transforms and related singular integrals}, preprint, arXiv:2604.09365.
+\bibitem[CF]{CF} R.~R.~Coifman and C.~Fefferman, \emph{Weighted norm inequalities for maximal functions and singular integrals}, Studia Math. \textbf{51} (1974), no.~3, 241--250, \doi{10.4064/sm-51-3-241-250}.
+\bibitem[CM]{CM} D.~Cruz-Uribe and J.-O.~MacLellan, \emph{Necessary conditions for two-weight inequalities for singular integral operators}, Studia Math. \textbf{261} (2021), no.~2, 187--205, \doi{10.4064/sm200430-12-3}; arXiv:2004.08988.
+\bibitem[CMP]{CMP} D.~Cruz-Uribe, J.~M.~Martell, and C.~P\'erez, \emph{Sharp two-weight inequalities for singular integrals, with applications to the Hilbert transform and the Sarason conjecture}, Adv. Math. \textbf{216} (2007), no.~2, 647--676, \doi{10.1016/j.aim.2007.05.022}.
+\bibitem[CS]{CS1} M.~Cotlar and C.~Sadosky, \emph{On the Helson--Szeg\H{o} theorem and a related class of modified Toeplitz kernels}, in: Harmonic Analysis in Euclidean Spaces, Part~1, Proc. Sympos. Pure Math., vol.~35, Amer. Math. Soc., Providence, RI, 1979, pp.~383--407.
+\bibitem[CS75]{CS75} M.~Cotlar and C.~Sadosky, \emph{A moment theory approach to the Riesz theorem on the conjugate function with general measures}, Studia Math. \textbf{53} (1975), no.~1, 75--101, \doi{10.4064/sm-53-1-75-101}.
+\bibitem[CS90]{CS90} M.~Cotlar and C.~Sadosky, \emph{The Helson--Szeg\H{o} theorem in $L^p$ of the bidimensional torus}, in: Harmonic Analysis and Partial Differential Equations, Contemp. Math., vol.~107, Amer. Math. Soc., Providence, RI, 1990, pp.~19--37, \doi{10.1090/conm/107/1066468}.
+\bibitem[GJ]{GJ} J.~B.~Garnett and P.~W.~Jones, \emph{The distance in BMO to $L^\infty$}, Ann. of Math. (2) \textbf{108} (1978), no.~2, 373--393, \doi{10.2307/1971171}.
+\bibitem[GK]{GK} Curated by Paata Ivanisvili, \emph{Two-weight inequalities for Calder\'on--Zygmund operators with general kernels}, unrefereed preprint, December 2026.
+\bibitem[GLY]{GLY} L.~Grafakos, L.~Liu, and D.~Yang, \emph{Vector-valued singular integrals and maximal functions on spaces of homogeneous type}, Math. Scand. \textbf{104} (2009), no.~2, 296--310, \doi{10.7146/math.scand.a-15099}.
+\bibitem[H21]{Hyt21} T.~Hyt\"onen, \emph{The $L^p$-to-$L^q$ boundedness of commutators with applications to the Jacobian operator}, J. Math. Pures Appl. (9) \textbf{156} (2021), 351--391, \doi{10.1016/j.matpur.2021.10.007}; arXiv:1804.11167.
+\bibitem[IT]{IT} Curated by Paata Ivanisvili, \emph{Two-weight inequalities for Calder\'on--Zygmund operators: quadratic tests on indicators in all dimensions}, unrefereed preprint, December 2026.
+\bibitem[J]{Jan} S.~Janson, \emph{Mean oscillation and commutators of singular integral operators}, Ark. Mat. \textbf{16} (1978), 263--270, \doi{10.1007/BF02386000}.
+\bibitem[L]{Lin} S.~Lindberg, \emph{On the Hardy space theory of compensated compactness quantities}, Arch. Ration. Mech. Anal. \textbf{224} (2017), no.~2, 709--742, \doi{10.1007/s00205-017-1087-2}.
+\bibitem[LSU]{LSU} M.~T. Lacey, E.~T. Sawyer, and I.~Uriarte-Tuero, \emph{A characterization of two weight norm inequalities for maximal singular integrals with one doubling measure}, Anal. PDE \textbf{5} (2012), no.~1, 1--60, \doi{10.2140/apde.2012.5.1}; arXiv:0807.0246v8 (numbers as there).
+\bibitem[LW]{LW} M.~Lacey and B.~Wick, \emph{Two weight inequalities for Riesz transforms: uniformly full dimension weights}, preprint, arXiv:1312.6163.
+\bibitem[NTV08]{NTV08} F.~Nazarov, S.~Treil, and A.~Volberg, \emph{Two weight inequalities for individual Haar multipliers and other well localized operators}, Math. Res. Lett. \textbf{15} (2008), no.~3, 583--597, \doi{10.4310/MRL.2008.v15.n3.a16}; arXiv:math/0702758.
+\bibitem[PZ]{PZ} L.~Peng and J.~Zhao, \emph{Characterization of Clifford-valued Hardy spaces and compensated compactness}, Proc. Amer. Math. Soc. \textbf{132} (2004), no.~1, 47--58, \doi{10.1090/S0002-9939-03-07034-5}.
+\bibitem[S08]{Sad08} C.~Sadosky, \emph{The Hilbert transform and scattering}, Rev. Un. Mat. Argentina \textbf{49} (2008), no.~2, 133--142.
+\bibitem[S98]{Sad98} C.~Sadosky, \emph{Liftings of kernels shift-invariant in scattering systems}, in: Holomorphic Spaces, Math. Sci. Res. Inst. Publ., vol.~33, Cambridge Univ. Press, Cambridge, 1998, pp.~303--336.
+\bibitem[Sa22]{S22} E.~T. Sawyer, \emph{A $T1$ theorem for general Calder\'on--Zygmund operators with comparable doubling weights, and optimal cancellation conditions}, J. Anal. Math. \textbf{146} (2022), no.~1, 205--297, \doi{10.1007/s11854-022-0198-3}; arXiv:1906.05602v10.
+\bibitem[SW25]{SW} E.~T. Sawyer and B.~D. Wick, \emph{Two weight $L^p$ inequalities for $\lambda$ fractional vector Riesz transforms and doubling measures}, J. Geom. Anal. \textbf{35} (2025), 44, \doi{10.1007/s12220-024-01858-5}; arXiv:2211.01920.
+\bibitem[U]{Uch} A.~Uchiyama, \emph{On the compactness of operators of Hankel type}, T\^ohoku Math. J. (2) \textbf{30} (1978), no.~1, 163--171, \doi{10.2748/tmj/1178230105}.
+\bibitem[W]{Wit} J.~Wittwer, \emph{A sharp estimate on the norm of the martingale transform}, Math. Res. Lett. \textbf{7} (2000), no.~1, 1--12, \doi{10.4310/MRL.2000.v7.n1.a1}.
+\end{thebibliography}
+
+\end{document}

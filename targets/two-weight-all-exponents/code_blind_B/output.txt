@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+# example_5_2.py
+n=2 L= 2: norm 2.732 (norm/L 1.366); tests on 1_R: T 2.191, T* 1.845 (/sqrt L: 1.549, 1.304); T* on 1_R(alpha+beta x_1): 2.731
+n=2 L= 4: norm 5.602 (norm/L 1.400); tests on 1_R: T 3.204, T* 3.242 (/sqrt L: 1.602, 1.621); T* on 1_R(alpha+beta x_1): 5.602
+n=2 L= 8: norm 11.286 (norm/L 1.411); tests on 1_R: T 4.536, T* 4.879 (/sqrt L: 1.604, 1.725); T* on 1_R(alpha+beta x_1): 11.286
+n=2 L=16: norm 22.613 (norm/L 1.413); tests on 1_R: T 6.414, T* 6.928 (/sqrt L: 1.604, 1.732); T* on 1_R(alpha+beta x_1): 22.613
+n=3 L= 2: norm 2.701 (norm/L 1.351); tests on 1_R: T 2.074, T* 1.828 (/sqrt L: 1.466, 1.292); T* on 1_R(alpha+beta x_1): 2.700
+n=3 L= 4: norm 5.585 (norm/L 1.396); tests on 1_R: T 3.009, T* 3.238 (/sqrt L: 1.504, 1.619); T* on 1_R(alpha+beta x_1): 5.584
+n=3 L= 8: norm 11.277 (norm/L 1.410); tests on 1_R: T 4.258, T* 4.879 (/sqrt L: 1.506, 1.725); T* on 1_R(alpha+beta x_1): 11.277
+n=3 L=16: norm 22.609 (norm/L 1.413); tests on 1_R: T 6.022, T* 6.928 (/sqrt L: 1.506, 1.732); T* on 1_R(alpha+beta x_1): 22.609
+# example_5_2b.py (squares of the constants)
+n=2 J=1: norm^2    299.80 (/J 299.80); T on 1_R: 299.80; T* on 1_R: 149.90; A_P^2 terms: 179.80, 359.59; T* on x_1 1_R (R = all): 299.80
+n=2 J=2: norm^2   1290.61 (/J 645.31); T on 1_R: 1073.92; T* on 1_R: 524.26; A_P^2 terms: 684.91, 1057.35; T* on x_1 1_R (R = all): 1060.96
+n=2 J=3: norm^2   2142.13 (/J 714.04); T on 1_R: 1256.41; T* on 1_R: 790.16; A_P^2 terms: 841.14, 1213.48; T* on x_1 1_R (R = all): 1880.64
+n=2 J=4: norm^2   3000.25 (/J 750.06); T on 1_R: 1271.09; T* on 1_R: 934.02; A_P^2 terms: 928.92, 1225.35; T* on x_1 1_R (R = all): 2699.01
+n=2 J=5: norm^2   3852.05 (/J 770.41); T on 1_R: 1272.06; T* on 1_R: 1018.67; A_P^2 terms: 971.53, 1226.10; T* on x_1 1_R (R = all): 3514.67
+n=2 J=6: norm^2   4696.99 (/J 782.83); T on 1_R: 1272.12; T* on 1_R: 1071.93; A_P^2 terms: 993.00, 1226.15; T* on x_1 1_R (R = all): 4328.74
+n=3 J=1: norm^2   2006.48 (/J 2006.48); T on 1_R: 2006.48; T* on 1_R: 1003.24; A_P^2 terms: 1278.56, 2557.11; T* on x_1 1_R (R = all): 2006.48
+n=3 J=2: norm^2  14234.57 (/J 7117.29); T on 1_R: 12830.85; T* on 1_R: 6178.63; A_P^2 terms: 7664.13, 12985.65; T* on x_1 1_R (R = all): 10220.31
+n=3 J=3: norm^2  23923.11 (/J 7974.37); T on 1_R: 16502.93; T* on 1_R: 8893.71; A_P^2 terms: 9347.08, 16408.97; T* on x_1 1_R (R = all): 19615.06
+n=3 J=4: norm^2  33799.23 (/J 8449.81); T on 1_R: 16808.21; T* on 1_R: 10471.51; A_P^2 terms: 10420.24, 16694.62; T* on x_1 1_R (R = all): 29038.33
+n=3 J=5: norm^2  43692.65 (/J 8738.53); T on 1_R: 16827.60; T* on 1_R: 11519.40; A_P^2 terms: 10802.58, 16712.88; T* on x_1 1_R (R = all): 38436.16
+n=3 J=6: norm^2  53493.78 (/J 8915.63); T on 1_R: 16828.81; T* on 1_R: 12172.24; A_P^2 terms: 11089.06, 16714.03; T* on x_1 1_R (R = all): 47817.45

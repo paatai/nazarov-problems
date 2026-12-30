@@ -1,16 +1,17 @@
 Curated by Paata Ivanisvili
 
-# STATUS: "Two-weight inequalities for Calderón–Zygmund operators with general kernels", version 1.0
+# STATUS: "Two-weight inequalities for Calderón–Zygmund operators with general kernels", version 1.01
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Version 1.0, 30 December 2026, 02:44 PT. Problem N017, which stays PARTIAL (open: p ≠ 2 with n ≥ 2; degenerate kernels). Targets: `two-weight-general-kernels` (Theorems 1.1, 1.5), `two-weight-t1-corollaries` (Theorems 1.2, 1.4), `two-weight-tests-2` (Theorem 1.3).
+Version 1.01, 30 December 2026, 09:40 PT: version 1.0 (02:44 PT; both paper audits merged) with one dated note before the Acknowledgments. Problem N017. Targets: `two-weight-general-kernels` (Theorems 1.1, 1.5), `two-weight-t1-corollaries` (Theorems 1.2, 1.4), `two-weight-tests-2` (Theorem 1.3).
 
 | | |
 |---|---|
-| Pages | 27, 31 references |
-| `main.tex` | md5 `8c037c5ac39458a3b2780195da5dcbbd` |
-| `main.pdf` | md5 `2f867284867d6162c30cc4b3330a193f` (contains a time stamp) |
+| Pages | 27, 32 references |
+| `main.tex` | md5 `5b88cbd2829e6d1ded0ae97af5cac4ec` |
+| `main.tex` of version 1.0 | md5 `8c037c5ac39458a3b2780195da5dcbbd` |
+| `main.pdf` | md5 `be558ea7c1806c38a8155734ab7c51d6` (contains a time stamp) |
 | `main.tex` of version 0.91, the object of both audits | md5 `3cba0d8b09abbad214d9b5705bc10694` |
 | `AUDIT_paper_1.md` | md5 `43ae102acb9ad20fe432af03ac662ed3`; no fatal or major issue, 4 minor changes, 6 optional (3 of them cosmetic); its programs (there called `n017_AUDIT_paper_kernels_1_code/`) with outputs in `code_audit1/` |
 | `AUDIT_paper_2.md` | md5 `242ac593ea3e9832ac63dd66120b4327`; no fatal or major issue, 4 minor and 2 cosmetic changes, 4 optional |
@@ -91,3 +92,7 @@ Places where the paper differs from the audited target texts; both paper auditor
 6. Theorem 1.4: the example of blind reader A, with λ_j^{-j} in place of λ_j^{-M}, so that one example serves all degrees and all orders of smoothness.
 
 The points that version 0.91 recommended for attack (Lemmas 3.1(c), 3.2, 4.2(c), 4.4(b), 4.6, 5.1, 5.3, 5.4, Proposition 6.3, Section 7, Lemmas 9.1 and 9.5, credits in Section 1.7) are treated in both audits; no gap was found.
+
+## The note of version 1.01
+
+The section "Note added on 30 December 2026" says that the questions called open after Theorem 1.2 and in Section 1.7 (n ≥ 2, arbitrary measures: tests on indicators for p = 2, and all p ≠ 2) are answered in `paper/two-weight-indicator-tests` (target `two-weight-all-exponents`), with global tests. One bibliography item, [IT], is new. No theorem, proof or number has changed. **Condition:** enter this version only after the checks of that target are complete; until then version 1.0 stays valid.

@@ -1,16 +1,17 @@
 Curated by Paata Ivanisvili
 
-# STATUS: "Quadratic tests for Calderón–Zygmund operators on the line with two weights", version 1.0
+# STATUS: "Quadratic tests for Calderón–Zygmund operators on the line with two weights", version 1.01
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Version 1.0, 30 December 2026, 01:55 PT. Problem N017, which stays PARTIAL (open: n ≥ 2 with p ≠ 2, degenerate kernels). Target: `two-weight-general-kernels-lp`.
+Version 1.01, 30 December 2026, 09:40 PT: version 1.0 (01:55 PT; both paper audits merged) with one dated note before the Acknowledgments. Problem N017. Target: `two-weight-general-kernels-lp`.
 
 | | |
 |---|---|
-| Pages | 15, 19 references, one figure |
-| `main.tex` | md5 `c77f74545263b57efe55e5d1bad83205` |
-| `main.pdf` | md5 `7f29be96fc44be77a0bdd48164ce2a56` (contains a time stamp) |
+| Pages | 15, 22 references, one figure |
+| `main.tex` | md5 `ac577f884d5e3e1849ef4286d902b85a` |
+| `main.tex` of version 1.0 | md5 `c77f74545263b57efe55e5d1bad83205` |
+| `main.pdf` | md5 `d412e1b7720a28b027740344305b4fd2` (contains a time stamp) |
 | `main.tex` of version 0.9, the object of both audits | md5 `7ee221316a5f23594905f14702ad395b` |
 | `AUDIT_paper_1.md` | md5 `1506cc643b7fbfae6adbefe049feb330`; no fatal or major issue, 2 minor and 2 cosmetic changes; programs in `code_audit1/` (cleaned versions of the tests, with more examples) |
 | `AUDIT_paper_2.md` | md5 `41aa99f3f62a2a9dcedb8ed71ed51d95`; no fatal or major issue, 2 minor and 4 cosmetic changes |
@@ -75,3 +76,7 @@ Differences against the audited working text, which only the integrator had read
 3. Lemma 5.3 (selection of u): minimax theorem with u+ε in the denominator, in place of a separation argument with infinite values.
 4. Lemma 2.3 is proved again for one fixed kernel, because the companion paper states it with a supremum over a, b.
 5. Notation in Section 4: λ, D, ω of the paper are κ, d, ρ of the working text; κ is a kernel in the paper.
+
+## The note of version 1.01
+
+The section "Note added on 30 December 2026" says that the question in the section on higher dimensions (n ≥ 2, p ≠ 2) is answered in `paper/two-weight-indicator-tests` (target `two-weight-all-exponents`), with global tests. It also adds a missing credit: quadratic tests and the quadratic A_p condition are due to Vuorinen (found by paper audit 1 of `two-weight-indicator-tests`). Three bibliography items, [IT], [V16] and [V17], are new. No theorem, proof or number has changed. **Condition:** enter this version only after the checks of that target are complete; until then version 1.0 stays valid.

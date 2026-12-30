@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+(a) grid m x m:  N^2, rho, N^2/A_P
+   m=10  19.05  0.51  64.21
+   m=14  22.55  0.51  62.29
+   m=18  24.86  0.51  99.45
+(b) products, 6 points in x1, an interval of length 2, 8, 32 in x2: N(R_1)^2 against N(H)^2, H the kernel 2/(x1-y1) between sigma_1, w_1
+   N(H)^2=152.738;  N(R_1)^2 for x2-length 2, 8, 32: 145.566 151.836 152.649
+   N(H)^2=105.739;  N(R_1)^2 for x2-length 2, 8, 32: 100.244 104.927 105.652
+   N(H)^2=240507.989;  N(R_1)^2 for x2-length 2, 8, 32: 240504.243 240507.546 240507.946
+   N(H)^2=1381.647;  N(R_1)^2 for x2-length 2, 8, 32: 1371.424 1380.425 1381.532
+(c) parallel lines at distance h=1, unit-scale masses: N^2, rho with indicators and with deg<=4 on intervals
+   N^2=72.396  rho(indicators)=0.51  rho(deg 4)=0.50  N^2/A_P=22.80
+   N^2=32.251  rho(indicators)=0.52  rho(deg 4)=0.51  N^2/A_P=11.24
+   N^2=421.061  rho(indicators)=0.53  rho(deg 4)=0.50  N^2/A_P=9.40
+   N^2=71.791  rho(indicators)=0.54  rho(deg 4)=0.50  N^2/A_P=7.52
+real	0m7.949s

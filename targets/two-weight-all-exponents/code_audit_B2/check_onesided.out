@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+a=0.01 b=100: max over xi of |m| = 1.059
+a=0.0001 b=10000: max over xi of |m| = 2.092
+a=1e-06 b=1e+06: max over xi of |m| = 1.834
+a=1e-08 b=1e+08: max over xi of |m| = 1.852
+|I|=1: w(I)sigma(I)/|I|^2 = 1.38
+|I|=5: w(I)sigma(I)/|I|^2 = 220
+|I|=20: w(I)sigma(I)/|I|^2 = 1.47e+14
