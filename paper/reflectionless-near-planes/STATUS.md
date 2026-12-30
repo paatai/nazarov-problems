@@ -4,12 +4,12 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"Reflectionless measures near planes". **Version 1.0, final**, 30 December 2026, 11:36 PT. Problems N041, N045 (both stay PARTIAL; no new pair (s,d) is settled). Target `targets/riesz-near-planes`, Part 1. Second part: `paper/reflectionless-near-planes-2`.
+"Reflectionless measures near planes". **Version 1.1, final**, 30 December 2026, 12:12 PT: a dated note in Section 1.4 and one reference (the second part) are added; nothing else has changed against version 1.0 (11:36 PT, `main.tex` md5 `05e67a78037bf3b73b9eb42c1ccb9c5e`). Problems N041, N045 (both stay PARTIAL; no new pair (s,d) is settled). Target `targets/riesz-near-planes`, Part 1. Second part: `paper/reflectionless-near-planes-2`.
 
 | | |
 |---|---|
-| Pages | 24, 25 references, `amsart` |
-| `main.tex` | md5 `05e67a78037bf3b73b9eb42c1ccb9c5e` |
+| Pages | 24, 26 references, `amsart` |
+| `main.tex` | md5 `0102b1496c2032f22890f83f769fdfd4` |
 | Build | `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, largest overfull box 3.2 pt |
 | Audits | `AUDIT_paper_1.md` (md5 `6b55861a7806577850ea8371125bdd5b`), `AUDIT_paper_2.md` (md5 `f32d022c5ba3e0265417b3fc633e1af6`), programs of audit 1 in `code_audit1/`. Both: no error in a theorem or a proof |
 | Sources | `targets/riesz-near-planes/constructor_L_v2.md` (hostile audit VALID WITH FIXES, all built in; blind reconstruction PROVED); `targets/riesz-all-dimensions-5/theorem_N.md` (both checks passed) |
@@ -18,7 +18,7 @@ Curated by Paata Ivanisvili
 
 **Scope (the major point of both audits).** For measures with this growth Corollary 1.3 has content only for d ≥ 59 and 14 < s < d−14: for all other pairs the integral in its hypothesis is finite almost everywhere (`paper/square-function-riesz-all-odd-kernels`). Theorems 1.1(b) and 1.2 have content only for d ≥ 12 and 3 < s < d−3: for the other pairs the decay is known at almost every point (`paper/reflectionless-cubic-identity`, Theorem 5). There is no such restriction for Theorem 1.1(a), Proposition 8.3 and Theorems 1.4, 1.5. The abstract, Sections 1.1, 1.2 and 1.4 say this now.
 
-**What stays open** (Section 1.4): the question of Jaye and Nazarov for all pairs (s,d) for which it was open; integers s; random measures that are not recurrent.
+**What stays open** (Section 1.4): the question of Jaye and Nazarov for all pairs (s,d) for which it was open; integers s; random measures that are not recurrent (see the second part for what is known).
 
 ## The fixes (exact texts in `REVISIONS.md`)
 | Audit, issue | Kind | Place |

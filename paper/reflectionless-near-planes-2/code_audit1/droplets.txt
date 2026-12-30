@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+square    k=2 alpha=1.05: E(0.3)=0.36421 E(0.5)=0.05521; first critical point of E at rho = 0.750  (disjoint needs < 0.5): consistent
+square    k=2 alpha=1.25: E(0.3)=0.23533 E(0.5)=0.03291; first critical point of E at rho = 0.730  (disjoint needs < 0.5): consistent
+square    k=2 alpha=1.50: E(0.3)=0.13628 E(0.5)=0.01685; first critical point of E at rho = 0.710  (disjoint needs < 0.5): consistent
+square    k=2 alpha=1.75: E(0.3)=0.07876 E(0.5)=0.00838; first critical point of E at rho = 0.670  (disjoint needs < 0.5): consistent
+square    k=2 alpha=1.95: E(0.3)=0.05065 E(0.5)=0.00468; first critical point of E at rho = 0.640  (disjoint needs < 0.5): consistent
+hexagonal k=2 alpha=1.05: E(0.3)=0.28011 E(0.5)=0.02435; first critical point of E at rho = 0.610  (disjoint needs < 0.5): consistent
+hexagonal k=2 alpha=1.25: E(0.3)=0.17730 E(0.5)=0.01255; first critical point of E at rho = 0.590  (disjoint needs < 0.5): consistent
+hexagonal k=2 alpha=1.50: E(0.3)=0.09974 E(0.5)=0.00504; first critical point of E at rho = 0.570  (disjoint needs < 0.5): consistent
+hexagonal k=2 alpha=1.75: E(0.3)=0.05576 E(0.5)=0.00175; first critical point of E at rho = 0.550  (disjoint needs < 0.5): consistent
+hexagonal k=2 alpha=1.95: E(0.3)=0.03480 E(0.5)=0.00065; first critical point of E at rho = 0.530  (disjoint needs < 0.5): consistent
+cubic     k=3 alpha=1.05: E(0.3)=0.95815 E(0.5)=0.15110; first critical point of E at rho = 0.860  (disjoint needs < 0.5): consistent
+cubic     k=3 alpha=1.25: E(0.3)=0.60473 E(0.5)=0.09414; first critical point of E at rho = 0.840  (disjoint needs < 0.5): consistent
+cubic     k=3 alpha=1.50: E(0.3)=0.34185 E(0.5)=0.05176; first critical point of E at rho = 0.810  (disjoint needs < 0.5): consistent
+cubic     k=3 alpha=1.75: E(0.3)=0.19408 E(0.5)=0.02821; first critical point of E at rho = 0.780  (disjoint needs < 0.5): consistent
+cubic     k=3 alpha=1.95: E(0.3)=0.12367 E(0.5)=0.01722; first critical point of E at rho = 0.760  (disjoint needs < 0.5): consistent
+fcc       k=3 alpha=1.05: E(0.3)=0.60286 E(0.5)=0.05407; first critical point of E at rho = 0.650  (disjoint needs < 0.5): consistent
+fcc       k=3 alpha=1.25: E(0.3)=0.37181 E(0.5)=0.03002; first critical point of E at rho = 0.630  (disjoint needs < 0.5): consistent
+fcc       k=3 alpha=1.50: E(0.3)=0.20338 E(0.5)=0.01394; first critical point of E at rho = 0.610  (disjoint needs < 0.5): consistent
+fcc       k=3 alpha=1.75: E(0.3)=0.11119 E(0.5)=0.00620; first critical point of E at rho = 0.590  (disjoint needs < 0.5): consistent
+fcc       k=3 alpha=1.95: E(0.3)=0.06849 E(0.5)=0.00313; first critical point of E at rho = 0.570  (disjoint needs < 0.5): consistent

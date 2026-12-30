@@ -2,6 +2,33 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: `paper/reflectionless-near-planes`
 
+## Version 1.1 (FINAL), 30 December 2026, 12:12 PT
+
+Base: version 1.0. New `main.tex` md5 0102b1496c2032f22890f83f769fdfd4. Two changes; no number has changed except those of the references.
+
+**1.** dated note in Section 1.4 (proposed by paper audit 2 of the second paper, O6)
+
+Old:
+```latex
+We have no result for a random measure as in \cite[Theorem~1.4]{RA} that is not recurrent.
+```
+New:
+```latex
+We have no result here for a random measure as in \cite[Theorem~1.4]{RA} that is not recurrent. (\emph{Note added on 30 December 2026.} In the second part \cite{II} it is shown that near a $k$-plane the density decays at all points of the support, and that a random measure of this kind, recurrent or not, does not look like an $m$-plane or a $k$-plane from far away.)
+```
+
+**2.** new reference II
+
+Old:
+```latex
+\bibitem{NI} Curated by Paata Ivanisvili,
+```
+New:
+```latex
+\bibitem{II} Curated by Paata Ivanisvili, \emph{Reflectionless measures near planes II: a Liouville theorem}, companion paper, 2026 (\path{paper/reflectionless-near-planes-2/main.pdf} in the same repository).
+\bibitem{NI} Curated by Paata Ivanisvili,
+```
+
 ## Version 1.0 (FINAL), 30 December 2026, 11:36 PT
 
 Base: draft of 30 December 2026, 10:14 PT, `main.tex` md5 27d3f4fc45f67134788596640769d00f. New `main.tex` md5 05e67a78037bf3b73b9eb42c1ccb9c5e. 27 changes. No statement of a theorem, lemma or corollary has changed (Corollary 9.1: the word "recurrent" is added), no number has changed. 24 pages (before: 23), 25 references (before: 15).

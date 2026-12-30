@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+ok   Phi = r^{1-s}E, Phi' = 2r^{1-s}P
+ok   (5.5) first equality
+ok   (5.5) second equality
+ok   (5.5) third equality, E = T + c0 M
+ok   Prop. 5.2: r h' = 2(N_1-alpha)h
+ok   (5.8) first equality
+ok   (5.8) second equality
+ok   W = h (N - alpha)
+ok   k+alpha = s-1+2alpha
+ok   (4.8) E: s+1-2 = s-1
+ok   (4.8) H: a+k = s
+ok   (4.8) P: a+k-2 = s-2
+ok   defect scales like theta^2
+ok   Taylor term of order 1
+ok   Taylor term of order 2 = Q_sigma
+ok   div(|y|^a grad Q_sigma) = 0
+ok   div(|y|^a grad |X|^{1-s}) = 0
+ok   degree of lambda_*
+beta_1: remaining power of rho_i = alpha - 2*eta - 1, rest = 0
+beta_2: remaining power of rho_i = alpha - 2*eta - 1, rest = 0
+beta_3: remaining power of rho_i = alpha - 2*eta - 1, rest = 0
+ok   kappa-k+1-alpha+4eta = -(alpha-1)/2+4eta
+ALL OK

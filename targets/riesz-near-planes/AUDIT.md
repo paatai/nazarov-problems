@@ -123,22 +123,22 @@ Notation of Part 1; 1 < s < d, s not an integer, k = ⌈s⌉, α = k+1−s ∈ (
 His proof that points of the support do not leave the plane is also different: at a light point Theorem N shows that the mass of small balls decreases faster than every power that can occur.
 
 ## The paper
-`paper/reflectionless-near-planes-2` ("Reflectionless measures near planes II: a Liouville theorem", version 1.0, 15 pages, draft of 30 December 2026, paper audits pending). It contains the proof of the blind reader, because this proof needs only four facts from the first paper and gives a result on densities. The proof of the constructor, which has the hostile audit, is in `constructor_K_v2.md`.
+`paper/reflectionless-near-planes-2` ("Reflectionless measures near planes II: a Liouville theorem", version 1.0, final, 16 pages; two paper audits, both ACCEPT WITH FIXES without a fatal or major point, all fixes applied). It contains the proof of the blind reader; both paper auditors derived it again completely (before, it had no hostile audit). It was chosen, because this proof needs only four facts from the first paper and gives a result on densities. The proof of the constructor, which has the hostile audit, is in `constructor_K_v2.md`.
 | Statement | Number in the paper |
 |---|---|
 | Theorem K\*, Corollary K1 | Theorem 1.1, Corollary 1.2 |
 | Theorem 2 (Liouville) | Theorem 1.3 |
 | by-product of the blind proof: densities in L³_loc | Theorem 1.4, Proposition 5.2 |
-| Corollary K2 | Corollary 1.5 |
+| Corollary K2 | Corollary 1.5, in a stronger form: for all random measures of Section 9 of the first paper, without the hypothesis on the integral, and with a bound for the probability (proof by paper audit 2, checked by the integrator; paper audit 1 has read the weaker form) |
 | Lemma (pairs), version with content | Lemma 6.1(a), (b), (c) |
-Written by the integrator and read by nobody else: the quantitative form of Theorem 1.4 (weight (1+|x|)^{−3s−4}) and the text of the proof of Corollary 1.5.
+The quantitative form of Theorem 1.4 (in the final version with the weight (1+|x|)^{−3s−3}) was written by the integrator; both paper auditors found it correct. Two steps of the blind proof that the integrator had shortened were incomplete in the draft: the change to other k-planes in the proof of Theorem 1.1, and the exponent β = 1 in Lemma 5.1. Both are complete in the final version.
 
 ## The fixes of the hostile audit
 | Fix | Content | Version 2 of the text |
 |---|---|---|
 | 1 | T ≥ 60 in place of T ≥ 10 | Section 4 |
 | 2 | remainder C(ρ^{2g+1/2}+ρ⁴) in the energy estimate | Lemma 2.2 |
-| 3 | the constants are not bounded as s tends to an integer | Section 0 |
+| 3 | no bounds for the constants that are uniform as s tends to an integer (the text says "not bounded"; this is not proved, paper audit 1) | Section 0 |
 | 4 | Theorem N is applied to measures on ℝ^k ⊂ ℝ^d; only tangential components matter | Lemma 2.1 |
 | 5 (optional) | shorter end of the proof, without Helly's theorem | Lemma 2.2 |
 Credits asked for by the auditor: the energy at the exponent α plays the role of the Pohozaev identity for the fractional Laplacian (Ros-Oton and Serra); energies of this type are known for the obstacle problem for the fractional Laplacian (Caffarelli, Salsa and Silvestre). The integrator compared version 2 with version 1: only these five places and the header were changed.
@@ -147,7 +147,7 @@ Credits asked for by the auditor: the energy at the exponent α plays the role o
 
 ## What stays open
 - Points of the support near which ν is not close to a plane at any scale. Nothing is known about the size of the set of these points. If ∫₀¹D² dt/t = ∞ almost everywhere, then all points are of this kind, by Part 1.
-- Random measures that are not recurrent: only Corollary K2. They are not excluded.
+- Random measures that are not recurrent: only Corollary K2, in the stronger form of the paper (Corollary 1.5). They are not excluded.
 - The last part of Section 6.1 of the text K* (C^{1,γ} surfaces with a Hölder continuous density near k-planes) is a sketch, as the text says. It is not claimed.
 - No new pair (s,d) for N041 and N045. Nothing for integers s (N050): α > 1 and the distance of s from the integers are used in many places, and the constants are not uniform.
 
