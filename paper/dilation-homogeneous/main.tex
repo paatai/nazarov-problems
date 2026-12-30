@@ -1,0 +1,643 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The sharp dilation inequality from the dimension-free one: homogeneous measures and a converse},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Leb}{\mathrm{Leb}}
+\newcommand{\loc}{\mathrm{loc}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\interior}{int}
+
+\begin{document}
+
+\title[The sharp dilation inequality from the dimension-free one]{The sharp dilation inequality from the dimension-free one:\\ homogeneous measures and a converse}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 0.9, 30 December 2026}
+
+\subjclass[2020]{Primary 52A40; Secondary 26B25, 28A75, 52A20, 60E15}
+\keywords{Dilation inequality, convex body, log-concave measure, homogeneous measure, Brunn--Minkowski inequality, localization}
+
+\begin{abstract}
+Let $A$ be a Borel subset of a convex body $K\subset\R^n$, and let $A_\delta$ be the set of all $x\in A$ such that $A$ has density at least $1-\delta$ on every segment in $K$ that contains $x$. Nazarov, Sodin and Volberg proved the dimension-free inequality $|A|\ge|A_\delta|^\delta|K|^{1-\delta}$; the sharp inequality $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$ is due to Bobkov and Nazarov and to Fradelizi. We derive the sharp inequality from the dimension-free one. The dimension-free inequality is applied to half-space cuts of convex bodies in high dimensions. There it gives the log-concave form of the Brunn--Minkowski inequality for convex bodies. A change of scale gives the exponent $1/n$, and the known reduction to segments gives the sharp inequality. No other inequality is used. For the volume all these inequalities are theorems. The implication gets a content if the volume is replaced by a measure that is homogeneous of degree $\alpha$ on an open convex cone. For such a measure the dimension-free inequality for its products with Lebesgue measures, in all dimensions, and the sharp inequality with the exponent $1/\alpha$ in the given dimension are equivalent, and both are equivalent to log-concavity. For $|x|^d\,dx$, $d>0$, on narrow cones both are false, although the dimension-free inequality is true there in all dimensions with a constant $c<1$, or with an exponent $\delta'>\delta$, or to first order, and with the constant $1$ in every dimension up to a given bound. We also show that the dimension-free inequality in all dimensions characterizes the log-concave measures among all measures with a density.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Two dilation inequalities}\label{ss:two}
+A \emph{convex body} is a compact convex set with interior points. Let $K\subset\R^n$ be a convex body, $A\subset K$ a Borel set and $0<\delta<1$. We write $|\cdot|$ for Lebesgue measure in $\R^n$ and on lines, and also for the Euclidean norm; $[x,y]$ is the segment with the end points $x$ and $y$. The \emph{core} of $A$ in $K$ is the set
+\begin{equation}\label{eq:core}
+A_\delta=\bigl\{x\in A:\ |[x,y]\setminus A|\le\delta\,|x-y|\ \text{ for all }y\in K\bigr\}.
+\end{equation}
+A segment that contains $x$ is the union of two segments with the end point $x$. So $A_\delta$ is the set of all $x\in A$ such that $|\Delta\setminus A|\le\delta|\Delta|$ for every segment $\Delta\subset K$ that contains $x$; this is the usual definition. The set $A\setminus A_\delta$ is the projection of a Borel set. Hence $A_\delta$ is measurable with respect to every measure with a density.
+
+Nazarov, Sodin and Volberg \cite{NSV} proved the dimension-free inequality
+\begin{equation}\label{eq:df}
+|A|\ \ge\ |A_\delta|^{\delta}\,|K|^{1-\delta}
+\end{equation}
+and, for every log-concave probability measure $\mu$ on $K$, the inequality
+\begin{equation}\label{eq:lc}
+\mu(A)\ \ge\ \mu(A_\delta)^{\delta}.
+\end{equation}
+In \cite{NSV} the set $A$ is closed; for Borel sets see \cite[Theorem~1.1]{BN} and \cite[Theorem~1]{Fra}. In a fixed dimension the sharp inequality is
+\begin{equation}\label{eq:sharp}
+|A|^{1/n}\ \ge\ \delta\,|A_\delta|^{1/n}+(1-\delta)\,|K|^{1/n}\qquad(|A_\delta|>0).
+\end{equation}
+It is due to Bobkov and Nazarov \cite[Theorem~1.1]{BN} and, independently, to Fradelizi \cite[Theorem~1]{Fra}. It implies \eqref{eq:df} in every dimension, by the inequality between the arithmetic and the geometric mean, and it becomes \eqref{eq:df} for $n\to\infty$. Bobkov and Nazarov write about the converse \cite[p.~55]{BN}: ``Although it is not clear whether one can go in the opposit direction, the difference between (1.1) and (1.3) seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant.'' Their (1.1) and (1.3) are our \eqref{eq:df} and \eqref{eq:sharp}. Both inequalities are theorems. So this remark is about a method.
+
+The log-concave variant of the Brunn--Minkowski inequality is $|(1-t)U+tV|\ge|U|^{1-t}|V|^t$. The inequality itself, $|U+V|^{1/n}\ge|U|^{1/n}+|V|^{1/n}$, follows from it by a change of scale: one applies it to $U/|U|^{1/n}$ and $V/|V|^{1/n}$. For \eqref{eq:df} and one pair $A\subset K$ nothing of this kind is possible, because $A$ determines $A_\delta$. We show that the missing parameter is found one dimension higher.
+
+\subsection{The derivation}\label{ss:main}
+A \emph{cap} of a convex body $K\subset\R^N$ is a set $\{x\in K:g(x)\le z\}$ with an affine function $g$.
+\begin{theorem}\label{thm:main}
+Let $\delta_0,\delta'\in(0,1)$, and let $c_N\in(0,1]$, $N\ge1$, be numbers with $c_N^{1/N}\to1$ as $N\to\infty$. Suppose that
+\begin{equation}\label{eq:hyp}
+|A|\ \ge\ c_N\,|A_{\delta_0}|^{\delta'}\,|K|^{1-\delta'}
+\end{equation}
+for all $N\ge1$, all convex bodies $K\subset\R^N$ and all caps $A$ of $K$. Then \eqref{eq:sharp} holds for all $n\ge1$, all convex bodies $K\subset\R^n$, all $\delta\in(0,1)$ and all Borel sets $A\subset K$ with $|A_\delta|>0$.
+\end{theorem}
+For $\delta'=\delta_0$ and $c_N=1$ the hypothesis is \eqref{eq:df} for one parameter and for caps only. For $\delta'=1$, which is not admitted, \eqref{eq:hyp} would be trivial. (For $\delta'<\delta_0$ it is false for cones in high dimensions.) So every dimension-free inequality of this kind that is not trivial improves itself to the sharp one. The proof has three parts. First, \eqref{eq:hyp} gives the log-concave form of the Brunn--Minkowski inequality for convex bodies (Section~\ref{s:caps}). Secondly, a change of scale gives the inequality itself, with the exponent $1/n$ (Section~\ref{s:scale}). Thirdly, the inequality for convex bodies suffices for the known reduction of \eqref{eq:sharp} to an inequality on segments (Sections~\ref{s:segment} and~\ref{s:needles}). No form of the Brunn--Minkowski inequality is quoted.
+
+\subsection{Homogeneous measures and the converse}\label{ss:hom}
+For the volume the hypothesis and the conclusion of Theorem~\ref{thm:main} are both true. In order to see what \eqref{eq:df} is worth as a hypothesis we replace the volume by other measures.
+
+Let $\Omega\subset\R^n$ be an open convex set and let $\mu=p\,dx$ with $p\in L^1_\loc(\Omega)$, $p\ge0$, $\mu\ne0$. For $k\ge1$ and $m\ge0$ let $\mu_{k,m}=\mu^{\otimes k}\otimes\Leb_m$, a measure on $\Omega^k\times\R^m$, and $\mu_m=\mu_{1,m}$. We consider two forms of the dimension-free inequality. The first one, with the parameter $\delta$, is
+\begin{equation}\label{eq:D}
+\mu_m(A)\ \ge\ \mu_m(A_\delta)^\delta\,\mu_m(K)^{1-\delta}\quad\text{for all $m\ge0$, all convex bodies $K\subset\Omega\times\R^m$, all Borel sets $A\subset K$.}
+\end{equation}
+The second one is weaker, but it is about more measures. It says that there are $\delta_0,\delta'\in(0,1)$ and $c_N\in(0,1]$ with $c_N^{1/N}\to1$ such that
+\begin{equation}\label{eq:Dstar}
+\mu_{k,m}(A)\ \ge\ c_N\,\mu_{k,m}(A_{\delta_0})^{\delta'}\mu_{k,m}(K)^{1-\delta'}\quad\text{for all $k\ge1$, $m\ge0$, $K\subset\Omega^k\times\R^m$, $A\subset K$, \ $N=kn+m$.}
+\end{equation}
+We say that one of these inequalities holds \emph{for caps} if it holds whenever $A$ is a cap of $K$.
+
+Now let $\Omega=\Gamma$ be an open convex cone with the vertex $0$; $\Gamma=\R^n$ is allowed. Let $\mu$ be \emph{homogeneous of degree} $\alpha>0$, that is, $\mu(rE)=r^\alpha\mu(E)$ for $r>0$ and all Borel sets $E\subset\Gamma$. The sharp inequality for $\mu$, with the parameter $\delta$, is
+\begin{equation}\label{eq:S}
+\mu(A)^{1/\alpha}\ \ge\ \delta\,\mu(A_\delta)^{1/\alpha}+(1-\delta)\,\mu(K)^{1/\alpha}\quad\text{for all convex bodies $K\subset\Gamma$ and $A\subset K$ with $\mu(A_\delta)>0$.}
+\end{equation}
+For the volume we have $\alpha=n$, \eqref{eq:D} is \eqref{eq:df} in all dimensions $\ge n$, and \eqref{eq:S} is \eqref{eq:sharp}.
+\begin{theorem}\label{thm:equiv}
+Let $\mu$ be a homogeneous measure of degree $\alpha$ on $\Gamma$. The following are equivalent:
+\begin{itemize}
+\item[\textup{(i)}] \eqref{eq:D} for all $\delta\in(0,1)$;
+\item[\textup{(ii)}] \eqref{eq:D} for one $\delta\in(0,1)$ and for caps;
+\item[\textup{(iii)}] \eqref{eq:Dstar} for caps;
+\item[\textup{(iv)}] \eqref{eq:S} for all $\delta\in(0,1)$;
+\item[\textup{(v)}] \eqref{eq:S} for one $\delta\in(0,1)$ and for caps;
+\item[\textup{(vi)}] $\mu(U+V)^{1/\alpha}\ge\mu(U)^{1/\alpha}+\mu(V)^{1/\alpha}$ for all convex bodies $U,V\subset\Gamma$ of positive measure;
+\item[\textup{(vii)}] $p$ has a log-concave version.
+\end{itemize}
+\end{theorem}
+So for homogeneous measures \eqref{eq:df} in all dimensions is necessary and sufficient for the sharp inequality in the given dimension. Both are false whenever $p$ is not log-concave, for example for $p=|x|^d$, $d>0$, on a cone in $\R^n$, $n\ge2$. The implications (ii) $\Rightarrow$ (vi), (iii) $\Rightarrow$ (vi) and (v) $\Rightarrow$ (vii) are new, as far as we know. The other ones are known or are proved as for the volume; see Section~\ref{ss:lit}.
+
+\subsection{Weaker hypotheses}\label{ss:weak}
+Let $n\ge2$, $d>0$, $0<\eps<\pi/2$,
+\begin{equation}\label{eq:mueps}
+\Gamma_\eps=\{x\in\R^n:x_1>|x|\cos\eps\},\qquad\mu^\eps=|x|^d\,dx\ \text{ on }\Gamma_\eps .
+\end{equation}
+This measure is homogeneous of degree $\alpha=n+d$. The function $\log|x|^d$ is not concave on $\Gamma_\eps$, since its second derivative at $x$ in a direction orthogonal to $x$ is $d/|x|^2>0$. So by Theorem~\ref{thm:equiv} \emph{the sharp inequality \eqref{eq:S} is false for $\mu^\eps$, for every $\eps$ and every $\delta$, already for caps.}
+\begin{theorem}\label{thm:weak}
+Let $\mu^\eps_{k,m}$ and $\mu^\eps_m=\mu^\eps_{1,m}$ be the products of $\mu^\eps$ and Lebesgue measures as above.
+\begin{itemize}
+\item[\textup{(a)}] For all $k,m$, all convex bodies $K\subset\Gamma_\eps^k\times\R^m$, all Borel sets $A\subset K$ and all $\delta\in(0,1)$
+\[
+\mu^\eps_{k,m}(A)\ \ge\ (\cos\eps)^{dk}\,\mu^\eps_{k,m}(A_\delta)^\delta\,\mu^\eps_{k,m}(K)^{1-\delta}.
+\]
+For $k=1$ this is \eqref{eq:D} with the constant $(\cos\eps)^d$ in all dimensions.
+\item[\textup{(b)}] Let $M\ge n$ and $\eps\le(250(1+d))^{-1}M^{-1/2}$. Then \eqref{eq:D} is true for $\mu^\eps$, for all $\delta\in(0,1)$, as long as $n+m\le M$.
+\item[\textup{(c)}] Let $\eps\le\min(0.16,(1000d)^{-1/2})$. For all $m$, all convex bodies $K\subset\Gamma_\eps\times\R^m$, all Borel sets $A\subset K$ and all $\delta\in(0,1)$
+\[
+\frac{\mu^\eps_m(A)}{\mu^\eps_m(K)}\ \ge\ 1-\delta t-10t^2,\qquad t=1-\frac{\mu^\eps_m(A_\delta)}{\mu^\eps_m(K)} .
+\]
+\item[\textup{(d)}] Let $0<\delta<1$ and let $G:(0,1]\to[0,1]$ be a function with $\sup\{G(r)r^{-\delta}:0<r\le1-\tau\}<1$ for every $\tau\in(0,1)$ and $G(1-t)\le1-\delta t-10t^2$ for small $t>0$. For example, let $G(r)=r^{\delta'}$ with $\delta<\delta'<1$. If $\eps\le\eps(G,\delta,d)$, then for all $m$, all convex bodies $K\subset\Gamma_\eps\times\R^m$ and all Borel sets $A\subset K$ with $\mu^\eps_m(A_\delta)>0$
+\[
+\frac{\mu^\eps_m(A)}{\mu^\eps_m(K)}\ \ge\ G\Bigl(\frac{\mu^\eps_m(A_\delta)}{\mu^\eps_m(K)}\Bigr).
+\]
+\item[\textup{(e)}] The measure $e^{-x}dx$ on the cone $(0,\infty)$ satisfies \eqref{eq:D} for all $\delta$. But \eqref{eq:S} is false for it, for every $\alpha>0$ and every $\delta$.
+\end{itemize}
+\end{theorem}
+So in Theorem~\ref{thm:equiv}\,(ii) the inequality \eqref{eq:D} cannot be replaced by a weaker one: not by \eqref{eq:D} with a constant $c<1$, not by \eqref{eq:D} with an exponent $\delta'>\delta$, not by its first-order form near $\mu_m(A_\delta)=\mu_m(K)$, and not by \eqref{eq:D} in a bounded number of dimensions. In (iii), where the powers of $\mu$ are used, every exponent $\delta'<1$ is allowed, but by (a) the condition $c_N^{1/N}\to1$ cannot be replaced by $c_N\ge e^{-\eta N}$, for any fixed $\eta>0$. By (e) the exponent $1/\alpha$ needs a change of scale.
+\begin{proposition}\label{prop:dim}
+Let $c_d=(250(1+d))^{-2}$ and $C_d=1+256/d$. There is $\eps_2(d)>0$ such that for $0<\eps\le\eps_2(d)$ the following holds in $\Gamma_\eps\times\R^m$, $N=n+m$. If $N\le c_d\,\eps^{-2}$, then $\mu^\eps_m(A)\ge\mu^\eps_m(A_\delta)^\delta\mu^\eps_m(K)^{1-\delta}$ for all $K$, $A$ and $\delta$. If $N\ge C_d\,\eps^{-2}\log^2(1/\eps)$, then for every $\delta$ this inequality is false for some convex body $K$ and some cap $A$ of $K$.
+\end{proposition}
+So for the class of homogeneous measures \eqref{eq:df} is needed in unboundedly many dimensions. This is different for the Brunn--Minkowski inequality, where the log-concave form in the given dimension is enough for the change of scale.
+
+\subsection{Log-concave measures}\label{ss:lc}
+The homogeneity is not used in the first part of the proof. This gives a converse of \eqref{eq:lc}.
+\begin{theorem}\label{thm:char}
+Let $\Omega\subset\R^n$ be open and convex, and let $\mu=p\,dx\ne0$ with $p\in L^1_\loc(\Omega)$, $p\ge0$. The following are equivalent: \textup{(i)} $p$ has a log-concave version; \textup{(ii)} \eqref{eq:D} for all $\delta\in(0,1)$; \textup{(iii)} \eqref{eq:D} for one $\delta\in(0,1)$ and for caps; \textup{(iv)} \eqref{eq:Dstar} for caps.
+\end{theorem}
+In one fixed dimension this is false: by Theorem~\ref{thm:weak}\,(b) the measures $\mu^\eps$ satisfy \eqref{eq:D} in every dimension up to a given bound.
+
+\subsection{What is claimed and what is not}\label{ss:claims}
+\emph{The volume.} Theorem~\ref{thm:main} is a proof of \eqref{eq:sharp} in which \eqref{eq:hyp} is the only inequality that is used. There is no new case of \eqref{eq:sharp}. For the volume alone \eqref{eq:df}, \eqref{eq:sharp} and the Brunn--Minkowski inequality are theorems, so for the volume alone the statement that \eqref{eq:df} is needed has no meaning. If one quotes the Brunn--Minkowski inequality for convex bodies instead of deriving it from \eqref{eq:df}, then the first two parts of the proof can be left out, and what remains is the known proof of \eqref{eq:sharp} by a reduction to segments.
+
+\emph{How \eqref{eq:df} is used.} It is used in all high dimensions, and only for caps. The core of a cap is again a cap or empty (Lemma~\ref{lem:cap}), and \eqref{eq:df} for caps says that $|L\cap\{g\le s\}|$ is a log-concave function of $s$ for all convex bodies $L$ and all affine functions $g$. This is a known corollary of the Brunn--Minkowski inequality in which the operation $A\mapsto A_\delta$ plays no role. The set $A$ of \eqref{eq:sharp} is never put into \eqref{eq:df}. It enters in the last part of the proof, through the definition of the core. The change of scale is applied to two auxiliary convex bodies, not to $K$, $A$ and $A_\delta$. In short: \eqref{eq:df} for caps in all dimensions contains the Brunn--Minkowski inequality for convex bodies, and this inequality contains \eqref{eq:sharp}.
+
+\emph{Homogeneous measures.} Theorem~\ref{thm:equiv} gives a meaning to the word ``needed'' for a class of measures. The definition of the core is the same for all these measures, but \eqref{eq:S} is false for some of them. So a proof of \eqref{eq:S} has to use some information about the measure, and by Theorem~\ref{thm:equiv} every assumption on $\mu$ that implies \eqref{eq:S} also implies \eqref{eq:D}. This does not contradict the duality theorem of \cite{Avg}, which says that for a compact set $C\subset K$ every bound for $|K\setminus A|$ that holds for all $A$ with $C\subset A_\delta$ is an average of the definition of the core over segments that start in $C$, together with $C\subset A$. In order to find this average one has to know something about volumes, and here this information comes from \eqref{eq:df}.
+
+\subsection{Relation to the literature}\label{ss:lit}
+\emph{The question.} We found no paper that discusses the way from \eqref{eq:df} to \eqref{eq:sharp}, except for \cite{DL,Obs,Seg,Avg}. In \cite{Avg} \eqref{eq:sharp} is derived from \eqref{eq:df} for discs in the plane. In that derivation \eqref{eq:df} is applied to sets made from $A$, but it can be replaced by the definition of the core, and the Brunn--Minkowski inequality is quoted. In \cite{Seg} it is shown for $n\ge2$ that applications of \eqref{eq:df} to preimages of $A$ under affine maps do not suffice, unless some of them look like segments. In \cite{Obs} it is shown that formal properties of the operation $A\mapsto A_\delta$ do not suffice. Theorem~\ref{thm:main} is not of these kinds, since \eqref{eq:df} is not applied to sets made from $A$.
+
+\emph{The first two parts.} That the Brunn--Minkowski inequality for convex bodies expresses the log-concavity of the volumes of parallel sections is classical, and its functional form is the theorem of Pr\'ekopa \cite{Pre}; see the introduction of \cite{CEK}. The change of scale is classical. That a measure that satisfies the log-concave form for convex bodies has a log-concave density goes back to Pr\'ekopa and Borell \cite{Pre,Bor}. New, as far as we know, is that \eqref{eq:df} for caps in all dimensions gives the log-concave form (Proposition~\ref{prop:caps}), and that every exponent $\delta'<1$ is enough if the powers of the measure are used.
+
+\emph{The third part.} The bisection is due to Payne and Weinberger \cite{PW}; as a localization lemma it is due to Lov\'asz and Simonovits \cite{LS} and to Kannan, Lov\'asz and Simonovits \cite{KLS}. The reduction of \eqref{eq:df} and \eqref{eq:sharp} to segments and the inequality on a segment are in \cite{NSV,BN,Fra}. We prove everything again, in order to show that Theorem~\ref{thm:equiv}\,(vi) for convex bodies is the only information about $\mu$ that enters.
+
+\emph{Homogeneous measures.} A homogeneous measure of degree $\alpha$ with a log-concave density is $\frac1\alpha$-concave; this follows from the theorem of Borell \cite{Bor}, see also Brascamp and Lieb \cite{BL}, because the power $\frac1{\alpha-n}$ of the density is concave (Remark~\ref{rem:root}). Such measures are used in isoperimetric problems, for example in \cite{CRS,MR}. For them \eqref{eq:S} is a case of \cite[Theorem~1.1]{BN}. So (vii) $\Rightarrow$ (iv) and (vii) $\Rightarrow$ (vi) are known. New, as far as we know, are the converse (v) $\Rightarrow$ (vii), Theorems~\ref{thm:weak} and~\ref{thm:char}, except for (i) $\Rightarrow$ (ii), which is \eqref{eq:lc}, and Proposition~\ref{prop:dim}.
+
+\subsection{What is quoted}\label{ss:quoted}
+In the proof of Theorem~\ref{thm:main}, and for (ii) $\Rightarrow$ (vi) $\Rightarrow$ (iv) and (iii) $\Rightarrow$ (vi) in Theorem~\ref{thm:equiv}, nothing is quoted except standard facts of measure theory. For (vii) $\Rightarrow$ (i), (iii), and in the proofs of Theorems~\ref{thm:weak} and~\ref{thm:char} we use the inequality \eqref{eq:lc} of \cite{NSV,BN,Fra}. In the proof of Theorem~\ref{thm:weak}\,(b),\,(c) we use the localization theorem of Fradelizi and Gu\'edon \cite{FG}.
+
+\section{From half-space cuts to convex bodies}\label{s:caps}
+\begin{lemma}\label{lem:cap}
+Let $L\subset\R^N$ be a convex body, $g$ an affine function, $T=\max_Lg$, $\eta<T$, $0<\delta<1$ and $z=\delta\eta+(1-\delta)T$. The core of the cap $A=\{x\in L:g(x)\le z\}$ is $A_\delta=\{x\in L:g(x)\le\eta\}$.
+\end{lemma}
+\begin{proof}
+Let $x\in A$ and $y\in L$. If $g(y)\le z$, then $[x,y]\subset A$. If $g(y)>z$, then
+\[
+\frac{|[x,y]\setminus A|}{|x-y|}=\frac{g(y)-z}{g(y)-g(x)} .
+\]
+This increases in $g(y)$, because $g(x)\le z$. So $x\in A_\delta$ if and only if $T-z\le\delta(T-g(x))$. As $T-z=\delta(T-\eta)$, this means $g(x)\le\eta$.
+\end{proof}
+\begin{lemma}\label{lem:comp}
+Let $f:[a,b]\to[-\infty,\infty)$ be continuous, let $0<\delta<1$, and let $f(\delta\eta+(1-\delta)\tau)\ge\delta f(\eta)+(1-\delta)f(\tau)$ for $a\le\eta<\tau\le b$. Then $f$ is concave.
+\end{lemma}
+\begin{proof}
+Otherwise there is an affine function $\ell$ such that $f=\ell$ at two points and $f<\ell$ somewhere between them. Let $(\eta,\tau)$ be a component of the open set where $f<\ell$ between these two points. Then $f=\ell$ at $\eta$ and $\tau$, and the assumption is false for $\eta$ and $\tau$.
+\end{proof}
+\begin{proposition}\label{prop:caps}
+Let $\Omega\subset\R^n$ be open and convex, $\mu=p\,dx\ne0$, $p\in L^1_\loc(\Omega)$, $p\ge0$. Suppose that \eqref{eq:D} holds for one $\delta$ and for caps, or that \eqref{eq:Dstar} holds for caps. Then for all convex bodies $U_0,U_1\subset\Omega$
+\begin{equation}\label{eq:mult}
+\mu((1-t)U_0+tU_1)\ \ge\ \mu(U_0)^{1-t}\,\mu(U_1)^t\qquad(0\le t\le1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $U_t=(1-t)U_0+tU_1$ and $S(t)=\mu(U_t)$. All $U_t$ lie in the compact set $\conv(U_0\cup U_1)\subset\Omega$, and $\one_{U_{t'}}\to\one_{U_t}$ outside of the boundary of $U_t$ as $t'\to t$. So $S$ is continuous on $[0,1]$. For convex sets $(1-\lambda)U_s+\lambda U_t=U_{(1-\lambda)s+\lambda t}$. We show that $\log S:[0,1]\to[-\infty,\infty)$ is concave.
+
+\emph{First case: \eqref{eq:D} holds for the parameter $\delta$ and for caps.} Let $0<\tau\le1$, $m\ge1$, $c=m^{1/4}$ and
+\[
+K_\tau=\{(x,t,y)\in\Omega\times\R\times\R^m:\ 0\le t\le\tau,\ x\in U_t,\ |y|\le1+ct/m\}.
+\]
+This is a convex body, because $1+ct/m$ is an affine function of $t$. Let $\omega_m$ be the volume of the unit ball in $\R^m$. Then $\mu_{m+1}(K_\tau)=\omega_mV(\tau)$ with $V(\tau)=\int_0^\tau S(t)(1+ct/m)^m\,dt$. For $0<\eta<\tau$ and $z=\delta\eta+(1-\delta)\tau$ the cap $\{t\le z\}$ of $K_\tau$ has the core $\{t\le\eta\}$, by Lemma~\ref{lem:cap}. So \eqref{eq:D} gives
+\begin{equation}\label{eq:V}
+V(z)\ \ge\ V(\eta)^\delta\,V(\tau)^{1-\delta}.
+\end{equation}
+Let $m\to\infty$. Since $(1+ct/m)^m=e^{ct}(1+O(m^{-1/2}))$ uniformly in $t\in[0,1]$, we have for every fixed $\tau\in(0,1]$
+\[
+V(\tau)=(1+o(1))\int_0^\tau S(t)e^{ct}\,dt=(1+o(1))\,\frac{e^{c\tau}}c\int_0^{c\tau}S\Bigl(\tau-\frac uc\Bigr)e^{-u}\,du=\frac{e^{c\tau}}c\,(S(\tau)+o(1)).
+\]
+As $cz=\delta c\eta+(1-\delta)c\tau$, the factors $e^{c\tau}/c$ cancel in \eqref{eq:V}. The limit is $S(z)\ge S(\eta)^\delta S(\tau)^{1-\delta}$ for $0<\eta<\tau\le1$, and by continuity also for $\eta=0$. Now apply Lemma~\ref{lem:comp}.
+
+\emph{Second case: \eqref{eq:Dstar} holds for caps.} Suppose that $\log S$ is not concave. As in the proof of Lemma~\ref{lem:comp} there are $0\le a<b\le1$ and an affine function $\ell$ with $\log S=\ell$ at $a$ and $b$ and $\log S<\ell$ on $(a,b)$. We replace $U_0,U_1$ by $U_a,U_b$. So we may assume that $a=0$ and $b=1$. Let $\ell(t)=\ell_0+\ell_1t$ and $D=\ell-\log S$. The function $D:[0,1]\to[0,\infty]$ is continuous, $D(0)=D(1)=0$, and $D>0$ on $(0,1)$.
+
+Let $0<\sigma\le1$, let $r>|\sigma-\ell_1|$ be an integer, and let $\rho_r(t)=1+(\sigma-\ell_1)t/r$, which is positive on $[0,1]$. For $k\ge1$ let
+\[
+K=\{(X,t,y)\in\Omega^k\times\R\times\R^{rk}:\ 0\le t\le1,\ X\in U_t^k,\ |y|\le\rho_r(t)\}.
+\]
+As $U_t^k=(1-t)U_0^k+tU_1^k$, this is a convex body. Its dimension is $N=kn+1+rk$, and
+\[
+W(s):=\mu_{k,1+rk}(K\cap\{t\le s\})=\omega_{rk}\int_0^sS(t)^k\rho_r(t)^{rk}\,dt=\omega_{rk}\int_0^se^{kg_r(t)}\,dt,\qquad g_r=\log S+r\log\rho_r .
+\]
+Let $0<\eta<1$ and $z=\delta_0\eta+1-\delta_0$. By Lemma~\ref{lem:cap} and \eqref{eq:Dstar}, $W(z)\ge c_NW(\eta)^{\delta'}W(1)^{1-\delta'}$. Take the $k$-th root and let $k\to\infty$. As $N/k\le n+r+1$, we have $c_N^{1/k}=(c_N^{1/N})^{N/k}\to1$, and $(\int_0^se^{kg_r})^{1/k}\to\exp(\max_{[0,s]}g_r)$. So $\max_{[0,z]}g_r\ge\delta'g_r(0)+(1-\delta')g_r(1)$. Now let $\eta\to0$ and then $r\to\infty$. Since $r\log\rho_r(t)\to(\sigma-\ell_1)t$ uniformly, $g_r(t)\to\ell_0+\sigma t-D(t)$, and we get
+\[
+\max_{0\le t\le1-\delta_0}(\sigma t-D(t))\ \ge\ (1-\delta')\,\sigma .
+\]
+So for every $\sigma\in(0,1]$ there is $t_\sigma\le1-\delta_0$ with $D(t_\sigma)\le\sigma t_\sigma-(1-\delta')\sigma$. Because of $D\ge0$ this implies $t_\sigma\ge1-\delta'$ and $D(t_\sigma)\le\sigma$. But $D$ has a positive minimum on the compact set $[1-\delta',1-\delta_0]\subset(0,1)$, or this set is empty. This is a contradiction for small $\sigma$.
+\end{proof}
+\begin{remark}\label{rem:which}
+In the first case \eqref{eq:D} is used near its case of equality, an exponential density on a half-line, which bodies in high dimensions approach. In the second case one needs only that $\mu(A)$ is much larger than $\mu(A_{\delta_0})$ when $\mu(A)/\mu(K)$ is exponentially small. In both cases the bodies $U_0$ and $U_1$, the two ends of $K$, can be chosen freely. This is the parameter that is missing for one pair $A\subset K$.
+\end{remark}
+
+\section{The change of scale}\label{s:scale}
+In this section $\mu=p\,dx$ is a homogeneous measure of degree $\alpha$ on the cone $\Gamma\subset\R^n$.
+\begin{proposition}\label{prop:scale}
+Suppose that \eqref{eq:mult} holds for all convex bodies in $\Gamma$. Then
+\begin{equation}\label{eq:BM}
+\mu(U+V)^{1/\alpha}\ \ge\ \mu(U)^{1/\alpha}+\mu(V)^{1/\alpha}
+\end{equation}
+for all convex bodies $U,V\subset\Gamma$ of positive measure.
+\end{proposition}
+\begin{proof}
+This is the classical argument. Let $u=\mu(U)^{1/\alpha}$ and $v=\mu(V)^{1/\alpha}$. The bodies $U/u$ and $V/v$ lie in the cone $\Gamma$ and have the measure $1$. By \eqref{eq:mult} with $t=v/(u+v)$ the body $(U+V)/(u+v)=(1-t)\,U/u+t\,V/v$ has at least the measure $1$. So $\mu(U+V)\ge(u+v)^\alpha$.
+\end{proof}
+For $\Gamma=\R^n$ and the volume, \eqref{eq:BM} is the Brunn--Minkowski inequality for convex bodies. We apply \eqref{eq:BM} to $(1-\lambda)U$ and $\lambda V$ and get
+\begin{equation}\label{eq:BMl}
+\mu((1-\lambda)U+\lambda V)^{1/\alpha}\ \ge\ (1-\lambda)\,\mu(U)^{1/\alpha}+\lambda\,\mu(V)^{1/\alpha}\qquad(0\le\lambda\le1).
+\end{equation}
+\begin{lemma}\label{lem:alpha}
+If \eqref{eq:BM} holds for all convex bodies of positive measure in $\Gamma$, then $\alpha\ge n$.
+\end{lemma}
+\begin{proof}
+Let $x$ be a Lebesgue point of $p$ with $p(x)>0$. We apply \eqref{eq:BMl} with $\lambda=\frac12$ to the balls with the centre $x$ and the radii $r$ and $2r$, divide by $r^{n/\alpha}$ and let $r\to0$. This gives $(\frac32)^{n/\alpha}\ge\frac12(1+2^{n/\alpha})$. So the function $s\mapsto s^{n/\alpha}$ is not strictly convex, that is, $n\le\alpha$.
+\end{proof}
+\begin{lemma}\label{lem:marg}
+Suppose that \eqref{eq:BM} holds for all convex bodies of positive measure in $\Gamma$. Let $L\subset\Gamma$ be a convex body with $\mu(L)>0$, let $g$ be a non-constant affine function, and let $\nu$ be the distribution of $g$ under the probability measure $\mu|_L/\mu(L)$. There are $a<b$ such that $\nu$ has a density $\psi$ that is positive on $(a,b)$ and $0$ outside of $[a,b]$. The functions $\nu([a,s])^{1/\alpha}$ and $\nu([s,b])^{1/\alpha}$ are concave on $[a,b]$. If $\alpha>1$, then $\psi^{1/(\alpha-1)}$ is concave on $(a,b)$; if $\alpha=1$, then $\psi$ is constant on $(a,b)$. Moreover $\psi\le\alpha/(b-a)$.
+\end{lemma}
+\begin{proof}
+Let $G(s)=\nu((-\infty,s])$. As $\mu$ has a density, $G$ is continuous. Let $[a,b]$ be the smallest interval of measure $1$; so $0<G<1$ on $(a,b)$. For $s,s'\in(a,b]$ the sets $L\cap\{g\le s\}$ and $L\cap\{g\le s'\}$ are convex bodies of positive measure, and
+\[
+(1-\lambda)(L\cap\{g\le s\})+\lambda(L\cap\{g\le s'\})\subset L\cap\{g\le(1-\lambda)s+\lambda s'\}.
+\]
+So by \eqref{eq:BMl} $G^{1/\alpha}$ is concave on $(a,b]$, and by continuity on $[a,b]$. In the same way $(1-G)^{1/\alpha}$ is concave. Hence $G$ is locally Lipschitz on $(a,b)$ and has a right derivative $\psi$ at every point of $(a,b)$, and $\psi$ is a density of $\nu$. Let $u,u'\in(a,b)$ with $\psi(u),\psi(u')>0$, let $w=(1-\lambda)u+\lambda u'$ and $h,h'>0$. We apply \eqref{eq:BMl} to the slabs $L\cap\{u\le g\le u+rh\}$ and $L\cap\{u'\le g\le u'+rh'\}$, divide by $r^{1/\alpha}$ and let $r\to0$. This gives
+\begin{equation}\label{eq:dens}
+\bigl((1-\lambda)h+\lambda h'\bigr)^{1/\alpha}\psi(w)^{1/\alpha}\ \ge\ (1-\lambda)(h\,\psi(u))^{1/\alpha}+\lambda(h'\psi(u'))^{1/\alpha}.
+\end{equation}
+By Lemma~\ref{lem:alpha}, $\alpha\ge1$. If $\alpha>1$, let $h=\psi(u)^{1/(\alpha-1)}$ and $h'=\psi(u')^{1/(\alpha-1)}$. Then $(h\,\psi(u))^{1/\alpha}=h$ and $(h'\psi(u'))^{1/\alpha}=h'$, and \eqref{eq:dens} says that $\psi(w)^{1/(\alpha-1)}\ge(1-\lambda)h+\lambda h'$. If $\alpha=1$, let $h'\to0$ or $h\to0$; then $\psi(w)\ge\max(\psi(u),\psi(u'))$ for all such $u,u',\lambda$, so $\psi$ is constant where it is positive. In both cases $\{\psi>0\}$ is an interval, and by the choice of $a$ and $b$ it is $(a,b)$.
+
+Let $\alpha>1$, $\varphi=\psi^{1/(\alpha-1)}$ and $H=\sup\varphi$. The concave function $\varphi$ is at least $H$ times a function that is linear on two adjacent intervals with the union $(a,b)$, with the values $0$ and $1$ at their end points. So $1=\int\varphi^{\alpha-1}\ge H^{\alpha-1}(b-a)/\alpha$. For $\alpha=1$ the last statement is clear.
+\end{proof}
+\begin{remark}\label{rem:sections}
+For the volume Lemma~\ref{lem:marg} is the theorem of Brunn, and it follows at once from \eqref{eq:BM} in the dimension $n-1$, applied to the sections $L\cap\{g=s\}$.
+\end{remark}
+
+\section{An inequality on a segment}\label{s:segment}
+Let $\alpha\ge1$ and $0<\delta<1$. For $0\le X\le Y$ let
+\[
+M(X,Y)=\bigl(\delta X^{1/\alpha}+(1-\delta)Y^{1/\alpha}\bigr)^\alpha .
+\]
+This function is homogeneous of degree $1$, nondecreasing in both variables, and $X\le M\le Y$. So
+\begin{equation}\label{eq:M}
+\frac{\partial M}{\partial X}=\delta\Bigl(\frac MX\Bigr)^{1-1/\alpha}\ge\delta\quad(X>0),\qquad
+\frac{\partial M}{\partial Y}=(1-\delta)\Bigl(\frac MY\Bigr)^{1-1/\alpha}\le1-\delta\quad(Y>0).
+\end{equation}
+\begin{lemma}\label{lem:needle}
+Let $\nu$ be a probability measure on $[0,1]$ with a continuous density $\psi$ that is nondecreasing on $[0,e]$ and nonincreasing on $[e,1]$ for some $e\in[0,1]$. Suppose that $\nu([0,s])^{1/\alpha}$ and $\nu([s,1])^{1/\alpha}$ are concave functions of $s\in[0,1]$. Let $C,F\subset[0,1]$ be disjoint compact sets with $\nu(C)>0$ and
+\begin{equation}\label{eq:F}
+|F\cap[x,y]|\le\delta\,|x-y|\qquad\text{for all }x\in C,\ y\in[0,1].
+\end{equation}
+Then $\nu(F)\le1-M(\nu(C),1)$.
+\end{lemma}
+\begin{proof}
+(a) \emph{Let $J\subset[0,1]$ be an interval with an end point $x\in C$, and let $\theta\ge0$ be a function on $J$ that does not increase if one moves away from $x$. Then $\int_{F\cap J}\theta\le\delta\int_J\theta$.} Indeed, $\theta=\int_0^\infty\one_{\{\theta>h\}}\,dh$, and the sets $\{\theta>h\}$ are intervals with the end point $x$. So this follows from \eqref{eq:F}.
+
+(b) \emph{Let $c\in C$, $c\le b\le1$, $X=\nu([0,c])$ and $Y=\nu([0,b])$. Then}
+\begin{equation}\label{eq:one}
+\nu(F\cap[c,b])\ \le\ Y-M(X,Y).
+\end{equation}
+For $b=c$ both sides are $0$. Let $b>c$, and let $e'$ be a maximum point of $\psi$ on $[c,b]$. Then $\psi$ is nondecreasing on $[c,e']$ and nonincreasing on $[e',b]$. For $y\in[e',b]$ let $z(y)=\delta c+(1-\delta)y$. At $y=e'$ we have $\psi(z(y))\le\psi(y)$. Let $y$ be the first point of $[e',b]$ with $\psi(z(y))=\psi(y)$, and let $y=b$ if there is no such point. Let $z=z(y)$ and $\theta=\psi(z)$. Then $\theta\le\psi(y)$, with equality if $y<b$. Moreover $z\le e'$. Otherwise $z(y')=e'$ for some $y'\in[e',y)$, and then $\psi(z(y'))=\psi(e')\ge\psi(y')$, so there would be an earlier point with equality. Hence $\psi\le\theta$ on $[c,z]$, $\psi\ge\theta$ on $[z,y]$, and $\psi\le\theta$ on $(y,b]$.
+
+Let $\tilde\theta=\theta$ on $[c,y]$ and $\tilde\theta=\psi$ on $(y,b]$. This function does not increase on $[c,b]$. By (a),
+\[
+\int_{F\cap[c,b]}\tilde\theta\ \le\ \delta\,\theta\,(y-c)+\delta\,\nu([y,b]).
+\]
+We have $\psi-\tilde\theta\le0$ outside of $[z,y]$, $\psi-\tilde\theta=\psi-\theta\ge0$ on $[z,y]$, and $y-z=\delta(y-c)$. So
+\[
+\int_{F\cap[c,b]}(\psi-\tilde\theta)\ \le\ \int_z^y(\psi-\theta)=\nu([z,y])-\delta\,\theta\,(y-c).
+\]
+Let $Y'=\nu([0,y])$. The sum is
+\[
+\nu(F\cap[c,b])\ \le\ \nu([z,y])+\delta\,\nu([y,b])=Y'-\nu([0,z])+\delta(Y-Y').
+\]
+As $z=\delta c+(1-\delta)y$, concavity gives $\nu([0,z])\ge M(X,Y')$. By \eqref{eq:M} the function $Y'\mapsto Y'-M(X,Y')-\delta Y'$ is nondecreasing for $Y'\ge X$. So the right side is at most $Y-M(X,Y)$.
+
+(c) We call the components of $[0,1]\setminus C$ \emph{gaps}. Let $J$ be a gap that does not contain $e$. Its end point on the side of $e$ belongs to $C$, and $\psi$ does not increase if one moves away from this point. By (a), $\nu(F\cap J)\le\delta\,\nu(J)$. Suppose that $e$ lies in a gap $J_0$ with the end points $c<d$. Let $X_1=\nu([0,c])$, $X_2=\nu([d,1])$ and $X=X_1+X_2=1-\nu(J_0)$. Then $X\ge\nu(C)>0$. We claim that
+\begin{equation}\label{eq:J0}
+\nu(F\cap J_0)\ \le\ 1-M(X,1).
+\end{equation}
+If $d\notin C$, then $d=1$, $c\in C$ and $X_2=0$, and this is \eqref{eq:one} with $b=1$. If $c\notin C$, we use the mirror image of (b). Let $c,d\in C$. There is $b\in[c,d]$ with $\nu([0,b])=X_1/X$, because $X_1\le X_1/X\le1-X_2$. By \eqref{eq:one} on $[0,b]$, its mirror image on $[b,1]$, and the homogeneity of $M$,
+\[
+\nu(F\cap J_0)\ \le\ \sum_{i=1}^2\Bigl(\frac{X_i}X-M\Bigl(X_i,\frac{X_i}X\Bigr)\Bigr)=\sum_{i=1}^2\frac{X_i}X\,(1-M(X,1))=1-M(X,1).
+\]
+As $F\cap C=\emptyset$, summation over all gaps and \eqref{eq:M} give
+\[
+\nu(F)\ \le\ 1-M(X,1)+\delta\,(X-\nu(C))\ \le\ 1-M(\nu(C),1).
+\]
+If $e\in C$, then $\nu(F)\le\delta(1-\nu(C))\le1-M(\nu(C),1)$, again by \eqref{eq:M}.
+\end{proof}
+The estimate is sharp: for $\psi(s)=\alpha s^{\alpha-1}$, $C=[0,c]$ and $F=[\delta c+1-\delta,1]$ there is equality.
+
+\section{Reduction to segments}\label{s:needles}
+\begin{proposition}\label{prop:reduction}
+Let $\mu$ be a homogeneous measure of degree $\alpha$ on $\Gamma\subset\R^n$. If \eqref{eq:BM} holds for all convex bodies $U,V\subset\Gamma$ of positive measure, then \eqref{eq:S} holds for all $\delta\in(0,1)$.
+\end{proposition}
+\begin{proof}
+Suppose that \eqref{eq:S} is false for $K$, $A$ and $\delta$. This means $\mu(K\setminus A)/\mu(K)>1-M(\mu(A_\delta)/\mu(K),1)$. By regularity there are compact sets $C\subset A_\delta$ and $F\subset K\setminus A$ and a number $q$ such that
+\begin{equation}\label{eq:CF}
+\zeta:=\frac{\mu(C)}{\mu(K)}>0,\qquad\frac{\mu(F)}{\mu(K)}>q>1-M(\zeta,1),\qquad|F\cap[x,y]|\le\delta|x-y|\ \text{ for all }x\in C,\ y\in K.
+\end{equation}
+
+\emph{Step 1: bisection.} We construct convex bodies $K=K_1\supset K_2\supset\cdots$ with
+\begin{equation}\label{eq:Kj}
+\mu(K_j)>0,\qquad\mu(C\cap K_j)\ge\zeta\,\mu(K_j),\qquad\mu(F\cap K_j)>q\,\mu(K_j)
+\end{equation}
+such that $I=\bigcap_jK_j$ is a point or a segment. If $n=1$, let $K_j=K$ for all $j$. Let $n\ge2$, and let $E_1,E_2,\dots$ be an enumeration of all sets $\{x\in\R^n:x_i=r_1,\ x_k=r_2\}$ with $i<k$ and rational $r_1,r_2$. Suppose that $K_j$ is constructed. If $E_j$ does not meet the interior of $K_j$, let $K_{j+1}=K_j$. Otherwise turn a hyperplane around $E_j$. As $\mu$ has a density, the integral of $\one_C-\zeta$ over the part of $K_j$ on one side of it changes continuously, and after half a turn the two sides are exchanged. So for some hyperplane $H_j\supset E_j$ the number $\mu(C\cap K')-\zeta\mu(K')$ is the same for the two closed parts $K'$ of $K_j$; hence it is not negative. For at least one of the two parts $\mu(F\cap K')>q\mu(K')$. Let $K_{j+1}$ be this part. It has positive measure, so it is a convex body.
+
+Suppose that $I$ has dimension at least $2$. Then for some $i<k$ the projection $\pi(x)=(x_i,x_k)$ maps $I$ onto a set with interior points. Let $(r_1,r_2)$ be a rational interior point of $\pi(I)$ and let $E_j=\pi^{-1}(r_1,r_2)$. As $I\subset K_j$, $E_j$ meets the interior of $K_j$. The hyperplane $H_j$ is the preimage of a line through $(r_1,r_2)$, and $I\subset K_{j+1}$ lies on one side of it. So $\pi(I)$ lies on one side of a line through one of its interior points, a contradiction.
+
+\emph{Step 2: the limit.} The sets $C\cap K_j$ and $F\cap K_j$ are compact and not empty, so $C$ and $F$ meet $I$. As $C\cap F=\emptyset$, $I$ is a segment $[P,Q]$ with $P\ne Q$. Let $g$ be an affine function on $\R^n$ with $g(P)=0$ and $g(Q)=1$. Then $\sup_{x\in K_j}|x-P-g(x)(Q-P)|\to0$, because $\sup_{x\in K_j}\dist(x,I)\to0$. Let $\nu_j$ be the distribution of $g$ under $\mu|_{K_j}/\mu(K_j)$, and let $a_j<b_j$ and $\psi_j$ be as in Lemma~\ref{lem:marg}. We pass to a subsequence such that $a_j\to a$ and $b_j\to b$. As $[a_j,b_j]\subset g(K_j)$ and the compact sets $K_j$ decrease to $I$, we have $0\le a\le b\le1$.
+
+Let $a=b$. Then the measures $\mu|_{K_j}/\mu(K_j)$ converge weakly to the unit mass at the point $x=P+a(Q-P)$. As $C$ and $F$ are compact, \eqref{eq:Kj} implies that $x\in C$ and $x\in F$, a contradiction.
+
+Let $a<b$. By Lemma~\ref{lem:marg} the densities $\psi_j$ are bounded, and $\psi_j^{1/(\alpha-1)}$ is concave on $(a_j,b_j)$ if $\alpha>1$. So after passing to a subsequence $\psi_j$ converges, locally uniformly on $(a,b)$, to a function $\psi$ such that $\psi^{1/(\alpha-1)}$ is concave if $\alpha>1$, and $\psi$ is constant if $\alpha=1$. Let $\psi=0$ outside of $(a,b)$. By dominated convergence $\int|\psi_j-\psi|\,ds\to0$. So $\nu(ds)=\psi(s)ds$ is a probability measure, and $\mu|_{K_j}/\mu(K_j)$ converges weakly to the image of $\nu$ under $s\mapsto P+s(Q-P)$. The function $\psi$ extends continuously to $[a,b]$, it is nondecreasing up to some point and nonincreasing after it, and $\nu([a,s])^{1/\alpha}$ and $\nu([s,b])^{1/\alpha}$ are concave on $[a,b]$, as limits of concave functions. Let $C'$ and $F'$ be the sets of the $s\in[a,b]$ with $P+s(Q-P)\in C$ and $P+s(Q-P)\in F$. These sets are compact and disjoint, and \eqref{eq:Kj} gives $\nu(C')\ge\zeta$ and $\nu(F')\ge q$. By \eqref{eq:CF} we have $|F'\cap[s,s']|\le\delta|s-s'|$ for $s\in C'$, $s'\in[a,b]$. An affine change of the parameter carries $[a,b]$ to $[0,1]$. So Lemma~\ref{lem:needle} gives $q\le\nu(F')\le1-M(\nu(C'),1)\le1-M(\zeta,1)<q$, a contradiction.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $\mu=\Leb_n$ on $\Gamma=\R^n$ the measure $\mu_{k,m}$ is the volume on $\R^{kn+m}$. So \eqref{eq:hyp} contains \eqref{eq:Dstar} for caps. Proposition~\ref{prop:caps}, Proposition~\ref{prop:scale} and Proposition~\ref{prop:reduction} give \eqref{eq:mult}, \eqref{eq:BM} and \eqref{eq:S}, and \eqref{eq:S} with $\alpha=n$ is \eqref{eq:sharp}.
+\end{proof}
+These propositions also prove (ii) $\Rightarrow$ (vi), (iii) $\Rightarrow$ (vi) and (vi) $\Rightarrow$ (iv) in Theorem~\ref{thm:equiv}.
+
+\section{The converse}\label{s:converse}
+In this section we prove (v) $\Rightarrow$ (vii) in Theorem~\ref{thm:equiv}. Let $\mu=p\,dx$ be homogeneous of degree $\alpha$ on $\Gamma\subset\R^n$, and suppose that \eqref{eq:S} holds for one parameter $\delta$ and for caps.
+\begin{lemma}\label{lem:capsS}
+Let $L\subset\Gamma$ be a convex body, $g$ a non-constant affine function, $W(s)=\mu(L\cap\{g\le s\})$ and $s_0=\inf\{s:W(s)>0\}$. Then $W^{1/\alpha}$ is concave on $[s_0,\max_Lg]$.
+\end{lemma}
+\begin{proof}
+Let $s_0<\eta<\tau\le\max_Lg$. By Lemma~\ref{lem:cap} the cap $\{g\le\delta\eta+(1-\delta)\tau\}$ of $L\cap\{g\le\tau\}$ has the core $\{g\le\eta\}$, which has the measure $W(\eta)>0$. So \eqref{eq:S} gives $W^{1/\alpha}(\delta\eta+(1-\delta)\tau)\ge\delta W^{1/\alpha}(\eta)+(1-\delta)W^{1/\alpha}(\tau)$. As $W$ is continuous, this is also true for $\eta=s_0$, and Lemma~\ref{lem:comp} applies.
+\end{proof}
+
+\subsection{Smooth densities}\label{ss:smooth}
+\begin{proposition}\label{prop:smooth}
+Let $p$ be positive and twice differentiable on $\Gamma$. Then $p$ is log-concave.
+\end{proposition}
+\begin{proof}
+As $p$ is continuous, $p(rx)=r^{\alpha-n}p(x)$ for all $r>0$ and $x\in\Gamma$.
+
+\emph{Step 1: tubes.} Let $v,w\in\R^n$, $v\ne0$, let $E$ be a hyperplane through $0$ with $v\notin E$, let $0\le a<b$, and suppose that $w+uv\in\Gamma$ for $a\le u\le b$. For small $\rho>0$
+\[
+L_\rho=\{w+uv+\rho uy:\ a\le u\le b,\ y\in E,\ |y|\le1\}
+\]
+is a convex body in $\Gamma$, because $\{(u,Y):a\le u\le b,\ |Y|\le u\}$ is convex and $(u,Y)\mapsto w+uv+\rho Y$ is affine and injective. Here $u$ is an affine function on $L_\rho$. With a constant $c(\rho)>0$ we have $\mu(L_\rho\cap\{u\le\tau\})/c(\rho)\to\int_a^\tau u^{n-1}p(w+uv)\,du$ as $\rho\to0$. So by Lemma~\ref{lem:capsS} the function
+\begin{equation}\label{eq:h}
+h(\tau)=\Bigl(\int_a^\tau u^{n-1}p(w+uv)\,du\Bigr)^{1/\alpha}
+\end{equation}
+is concave on $[a,b]$.
+
+\emph{Step 2: $\alpha\ge n$, and the cases $\alpha=n$ and $n=1$.} Let $w\in\Gamma$ and $a=0$. Then $h(0)=0$, and as $h$ is concave, $h(\tau)/\tau$ is nonincreasing. For $\tau\to0$ we have $h(\tau)^\alpha=p(w)\tau^n/n+\partial_vp(w)\tau^{n+1}/(n+1)+o(\tau^{n+1})$. So $h(\tau)/\tau$ is asymptotically a positive multiple of $\tau^{n/\alpha-1}$, and hence $n\le\alpha$. If $\alpha=n$, then
+\[
+\frac{h(\tau)}\tau=\Bigl(\frac{p(w)}n\Bigr)^{1/n}\Bigl(1+\frac{\partial_vp(w)}{(n+1)\,p(w)}\,\tau+o(\tau)\Bigr),
+\]
+so $\partial_vp(w)\le0$ for all $w\in\Gamma$ and all $v\ne0$. Hence $p$ is constant. If $n=1$ and $\Gamma\ne\R$, then $p$ is a multiple of $|x|^{\alpha-1}$ on a half-line, and $\alpha\ge1$. If $\Gamma=\R$, then $p(0)>0$ implies $\alpha=1$, and $p$ is constant. In all these cases $p$ is log-concave.
+
+\emph{Step 3: $\alpha>n\ge2$.} Let $v\in\Gamma$ and $w\in\R^n$, and let $p(v+xw)=p_0+p_1x+\frac12p_2x^2+o(x^2)$ for $x\to0$. For large $a$ all points $w+uv=u(v+w/u)$, $u\ge a$, are in $\Gamma$, and $u^{n-1}p(w+uv)=u^{\alpha-1}p(v+w/u)$. As $\alpha>2$, for $\tau\to\infty$
+\[
+h(\tau)^\alpha=\int_a^\tau u^{\alpha-1}p\Bigl(v+\frac wu\Bigr)du=\frac{p_0}\alpha\,\tau^\alpha+\frac{p_1}{\alpha-1}\,\tau^{\alpha-1}+\frac{p_2}{2(\alpha-2)}\,\tau^{\alpha-2}+o(\tau^{\alpha-2}).
+\]
+Hence $h(\tau)=\sigma(\tau+\kappa+E_1/\tau+o(1/\tau))$ with $\sigma=(p_0/\alpha)^{1/\alpha}$ and
+\[
+\kappa=\frac{p_1}{(\alpha-1)\,p_0},\qquad E_1=\frac{p_2}{2(\alpha-2)\,p_0}-\frac{p_1^2}{2(\alpha-1)\,p_0^2}.
+\]
+By Step~1, $h$ is concave on $[a,\infty)$. So $h/\sigma-\tau$ is a concave function on a half-line with the finite limit $\kappa$ at infinity. Such a function is nondecreasing, so it is at most $\kappa$, and $E_1\le0$. This means
+\begin{equation}\label{eq:root}
+p_0\,p_2\ \le\ \frac{\alpha-2}{\alpha-1}\,p_1^2\ \le\ p_1^2,
+\end{equation}
+that is, the second derivative of $x\mapsto\log p(v+xw)$ at $x=0$ is at most $0$. As $v\in\Gamma$ and $w\in\R^n$ are arbitrary, $\log p$ is concave.
+\end{proof}
+
+\subsection{General densities}\label{ss:general}
+For a density that is only locally integrable we use tubes of a fixed width. The following lemma excludes convex kinks.
+\begin{lemma}\label{lem:kink}
+Let $D\ge1$, $\alpha=D+1$, let $J\subset\R$ be an open interval and $Q:J\to(0,\infty)$ a continuous function. Suppose that for every $x_0\in J$, for both signs and for every $a>0$ with $x_0\pm1/u\in J$ for all $u\ge a$ the function
+\[
+h(\tau)=\Bigl(\int_a^\tau\Bigl(u\,Q\Bigl(x_0\pm\frac1u\Bigr)\Bigr)^Ddu\Bigr)^{1/\alpha}
+\]
+is concave on $[a,\infty)$. Then $Q$ is concave.
+\end{lemma}
+\begin{proof}
+Suppose that $Q$ is not concave. Then there are $\beta_0<\beta_1$ in $J$ and an affine function $\ell$ with $Q=\ell$ at $\beta_0$ and $\beta_1$ and $Q<\ell$ at some point between them. For small $c>0$ the function $Q-\ell+c(x-\beta_0)(\beta_1-x)$ has a negative minimum over $[\beta_0,\beta_1]$, at an interior point $\hat x$. So with $Q_0=Q(\hat x)$ and a number $s$
+\begin{equation}\label{eq:parabola}
+Q(x)\ \ge\ Q_0+s(x-\hat x)+c(x-\hat x)^2\qquad(\beta_0\le x\le\beta_1).
+\end{equation}
+
+\emph{Step 1: $Q$ is differentiable at $\hat x$, and $Q'(\hat x)=s$.} By \eqref{eq:parabola} and by the symmetry $x\mapsto-x$ it is enough to show that $\limsup_{y\downarrow\hat x}(Q(y)-Q_0)/(y-\hat x)\le s$. Fix $a$ with $1/a<\hat x-\beta_0$ and $Q_0a>2|s|$. Let $U>a$ be large, and let $h$ be the function of the lemma for $x_0=\hat x+1/U$ and the sign $-$. As $h$ is concave and $h'(u)=(uQ(x_0-1/u))^D/(\alpha h(u)^D)$, the quotient $uQ(x_0-1/u)/h(u)$ is nonincreasing. For $u=U$ it is $UQ_0/h(U)$. Let $y=x_0-1/u$ with $u>U$. Then $y>\hat x$ and $u-U=uU(y-\hat x)$, and
+\[
+Q(y)\ \le\ Q_0\,\frac Uu\,\frac{h(u)}{h(U)}=Q_0\Bigl(1+(u-U)\Bigl(\frac{h'(U)}{h(U)}-\frac1U\Bigr)+o(u-U)\Bigr)\qquad(y\downarrow\hat x).
+\]
+So the upper limit is at most
+\[
+Q_0U^2\Bigl(\frac{h'(U)}{h(U)}-\frac1U\Bigr)=Q_0U\Bigl(\frac{U^\alpha Q_0^D}{\alpha\,h(U)^\alpha}-1\Bigr).
+\]
+Let $q=Q_0+s/U$. For $a\le u\le U$ we have $x_0-1/u=\hat x-(1/u-1/U)\in[\beta_0,\hat x]$, so \eqref{eq:parabola} gives $uQ(x_0-1/u)\ge qu-s>0$ for large $U$. As $qU-s=Q_0U$,
+\[
+\alpha\,h(U)^\alpha\ \ge\ \alpha\int_a^U(qu-s)^D\,du=\frac{(Q_0U)^\alpha-(qa-s)^\alpha}q .
+\]
+Hence the upper limit is at most $Q_0U\bigl(\frac q{Q_0}(1+O(U^{-\alpha}))-1\bigr)=s+O(U^{1-\alpha})$. It does not depend on $U$. Let $U\to\infty$.
+
+\emph{Step 2: a contradiction.} Now let $h$ be the function of the lemma for $x_0=\hat x$ and the sign $+$, with $1/a<\beta_1-\hat x$ and $Q_0a>2|s|$. By Step~1, $uQ(\hat x+1/u)=Q_0u+s+o(1)$ for $u\to\infty$. So $h(\tau)^\alpha=(Q_0\tau+s)^\alpha/(\alpha Q_0)+o(\tau^{\alpha-1})$, that is, $h(\tau)=\sigma(\tau+s/Q_0+o(1))$ with $\sigma=(Q_0^D/\alpha)^{1/\alpha}$. The function $h/\sigma-\tau$ is concave with a finite limit at infinity, so it is at most $s/Q_0$. Hence $h(\tau)^\alpha\le(Q_0\tau+s)^\alpha/(\alpha Q_0)$ for all $\tau\ge a$. On the other hand, by \eqref{eq:parabola} and $(X+Y)^D\ge X^D+DX^{D-1}Y$ for $X>0$, $Y\ge0$,
+\[
+h(\tau)^\alpha\ \ge\ \int_a^\tau\Bigl(Q_0u+s+\frac cu\Bigr)^Ddu\ \ge\ \frac{(Q_0\tau+s)^\alpha}{\alpha Q_0}-\mathrm{const}+c\,D\int_a^\tau(Q_0u+s)^{D-1}\,\frac{du}u .
+\]
+The last integral tends to infinity with $\tau$, because $D\ge1$. This is a contradiction.
+\end{proof}
+\begin{proposition}\label{prop:general}
+Let $\mu=p\,dx$ be homogeneous of degree $\alpha$ on $\Gamma$, $p\in L^1_\loc(\Gamma)$. If \eqref{eq:S} holds for one $\delta$ and for caps, then $p$ has a log-concave version.
+\end{proposition}
+\begin{proof}
+\emph{The version of $p$.} For fixed $r>0$ we have $p(rx)=r^{\alpha-n}p(x)$ for almost all $x$. By Fubini's theorem, on almost every ray the function $r\mapsto r^{n-\alpha}p(rx)$ is almost everywhere equal to a constant. So after a change on a null set $p(rx)=r^{\alpha-n}p(x)$ for all $r>0$ and all $x\in\Gamma$, $x\ne0$.
+
+\emph{Step 1: $\alpha\ge n$.} Let $w$ be a Lebesgue point of $p$ with $p(w)>0$, and let $L$ be a cone $\{w+uv+uy:0\le u\le b,\ y\in E,\ |y|\le\rho\}$ in $\Gamma$ as in the proof of Proposition~\ref{prop:smooth}. For $\tau\to0$ we have $\mu(L\cap\{u\le\tau\})=\mathrm{const}\cdot p(w)\,\tau^n(1+o(1))$. By Lemma~\ref{lem:capsS} the power $\frac1\alpha$ of this function is concave, and it is $0$ at $\tau=0$. So $n\le\alpha$ as before.
+
+\emph{Step 2: $n=1$.} Now $p=c_+x^{\alpha-1}$ for $x>0$ and $p=c_-|x|^{\alpha-1}$ for $x<0$, as far as these $x$ are in $\Gamma$, and $\alpha\ge1$. If $\Gamma$ is a half-line or one of the constants is $0$, then $p$ is log-concave. Let $\Gamma=\R$ and $c_+,c_->0$. By Lemma~\ref{lem:capsS} the function $h(\tau)=\mu([-1,\tau])^{1/\alpha}$ is concave on $[-1,1]$. If $\alpha>1$, then $h'(0)=0<h'(1/2)$, a contradiction. If $\alpha=1$, then $h'=p$ is nonincreasing, so $c_+\le c_-$, and $c_-\le c_+$ by symmetry. So $p$ is constant, up to the point $0$.
+
+\emph{Step 3: slices, $n\ge2$.} Let $D=\alpha-1\ge1$. Let $\xi\in\R^n$ be a vector such that $\Sigma=\{x\in\Gamma:\langle x,\xi\rangle=1\}$ is not empty. Let $B$ be the unit ball of the hyperplane $\xi^\perp$, $\rho>0$, $\Sigma_\rho=\{x\in\Sigma:x+\rho B\subset\Sigma\}$, a convex set that is open in the hyperplane $\{\langle x,\xi\rangle=1\}$, and
+\[
+P_\rho(x)=\frac1{|B|}\int_Bp(x+\rho y)\,dy\qquad(x\in\Sigma_\rho).
+\]
+Because of the homogeneity $p$ is locally integrable on $\Sigma$, so $P_\rho$ is finite and continuous. Let $x\in\Sigma_\rho$ and $w\in\xi^\perp$, and let $a$ be so large that $x+w/u\in\Sigma_\rho$ for $u\ge a$. The set $L=\{ux+w+\rho uy:a\le u\le b,\ y\in B\}$ is a convex body in $\Gamma$. Its section with $\{\langle\cdot,\xi\rangle=u\}$ is $u(x+w/u+\rho B)$, so
+\[
+\mu(L\cap\{\langle\cdot,\xi\rangle\le\tau\})=\mathrm{const}\cdot\int_a^\tau u^{n-1}u^{\alpha-n}P_\rho\Bigl(x+\frac wu\Bigr)du=\mathrm{const}\cdot\int_a^\tau u^DP_\rho\Bigl(x+\frac wu\Bigr)du .
+\]
+By Lemma~\ref{lem:capsS} the power $\frac1\alpha$ of this function of $\tau$ is concave where it is positive.
+
+Consider $P_\rho$ on a line, $P(s)=P_\rho(\bar x+s\bar w)$, on the open interval of all $s$ with $\bar x+s\bar w\in\Sigma_\rho$. \emph{The set $\{P>0\}$ is an interval.} Suppose that $s_1<s_2<s_3$, $P(s_1),P(s_3)>0$ and $P(s_2)=0$. Take $x=\bar x+s_1\bar w$, $w=\bar w$ and $1/a$ slightly larger than $s_3-s_1$. At $u=1/(s_2-s_1)$ the function $h(\tau)=(\int_a^\tau u^DP(s_1+1/u)du)^{1/\alpha}$ is positive and has the derivative $0$. As it is concave and nondecreasing, it is constant from there on. So $P(s_1+1/u)=0$ for all larger $u$, and $u\to\infty$ gives $P(s_1)=0$, a contradiction. On the open interval $J=\{P>0\}$ the function $Q=P^{1/D}$ satisfies the assumptions of Lemma~\ref{lem:kink}. So $P^{1/D}$ is concave on $J$, and $P$ is log-concave. Hence $P_\rho$ is log-concave on $\Sigma_\rho$. As $\rho\to0$, $P_\rho\to p$ almost everywhere on $\Sigma$. The lower limit $g_\xi$ of the functions $P_\rho$ for $\rho=1/j$, $j\to\infty$, satisfies $g_\xi((1-\lambda)x+\lambda y)\ge g_\xi(x)^{1-\lambda}g_\xi(y)^\lambda$ and is equal to $p$ almost everywhere on $\Sigma$. It is finite: if $g_\xi(x)=\infty$, then $g_\xi=\infty$ at $(x+y)/2$ for all $y$ with $g_\xi(y)>0$, and this is a set of positive measure or $p=0$ almost everywhere on $\Sigma$. In the second case we take $g_\xi=0$.
+
+\emph{Step 4: from the slices to $\Gamma$.} Let first $\Gamma\ne\R^n$. Then $0\notin\Gamma$, and if $x,y\in\Gamma$ are linearly dependent, they lie on one ray. Let $\Gamma_\xi=\{x\in\Gamma:\langle x,\xi\rangle>0\}$, and let $\Gamma'_\xi$ be the interior of the set of all $x\in\Gamma_\xi$ with $g_\xi(x/\langle x,\xi\rangle)>0$. This is an open convex cone or empty. Let $p_\xi(x)=\langle x,\xi\rangle^{\alpha-n}g_\xi(x/\langle x,\xi\rangle)$ on $\Gamma'_\xi$ and $p_\xi=0$ on $\Gamma_\xi\setminus\Gamma'_\xi$. Then $p_\xi=p$ almost everywhere on $\Gamma_\xi$, and $p_\xi$ is positive and continuous on $\Gamma'_\xi$. Let $x\in\Gamma'_\xi\cap\Gamma_{\xi'}$. Then $p>0$ almost everywhere near $x$, so $x$ is an interior point of the closure of the open convex set $\Gamma'_{\xi'}$. Hence $x\in\Gamma'_{\xi'}$, and $p_\xi(x)=p_{\xi'}(x)$ by continuity. So the functions $p_\xi$ define one function $\hat p$ on $\Gamma=\bigcup_\xi\Gamma_\xi$, and $\hat p=p$ almost everywhere. Let $\hat p(x),\hat p(y)>0$. If $x$ and $y$ are linearly independent, there is $\xi$ with $\langle x,\xi\rangle=\langle y,\xi\rangle=1$, and $\log\hat p=\log g_\xi$ is concave on $[x,y]$. If they lie on one ray, $\hat p$ is on this ray a multiple of $s^{\alpha-n}$, $\alpha\ge n$, where $s$ is the distance from $0$. So $\hat p$ is log-concave.
+
+Let $\Gamma=\R^n$. We apply this to the restrictions of $\mu$ to the open half-spaces $\{\langle x,\xi\rangle>0\}$. As before the results fit together. So $\hat p$ is defined on $\R^n\setminus\{0\}$, and it is log-concave on every segment that does not contain $0$. The set $\{\hat p>0\}\setminus\{0\}$ is open and $\hat p$ is continuous on it. Let $\hat p(0)=\limsup_{x\to0}\hat p(x)$. If $0\in[x,y]$, $x,y\ne0$ and $\hat p(x),\hat p(y)>0$, we approximate $x$ and $y$ by points $x',y'$ with $0\notin[x',y']$ (here $n\ge2$ is used) and get $\hat p((1-\lambda)x+\lambda y)\ge\hat p(x)^{1-\lambda}\hat p(y)^\lambda$ for all $\lambda\in(0,1)$ in the limit; for a point $(1-\lambda)x+\lambda y\ne0$ we choose $x',y'$ such that $(1-\lambda)x'+\lambda y'$ is the same point. As in Step~3, $\hat p(0)<\infty$. For $x=0$ or $y=0$ the inequality follows from the definition of $\hat p(0)$ by the same argument. So $\hat p$ is log-concave.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:equiv}}\label{ss:proofequiv}
+(i) $\Rightarrow$ (ii) and (iv) $\Rightarrow$ (v) are trivial. (ii) $\Rightarrow$ (vi) and (iii) $\Rightarrow$ (vi) follow from Propositions~\ref{prop:caps} and~\ref{prop:scale}, (vi) $\Rightarrow$ (iv) is Proposition~\ref{prop:reduction}, and (v) $\Rightarrow$ (vii) is Proposition~\ref{prop:general}. (vii) $\Rightarrow$ (i), (iii): if $p$ is log-concave, then $(x_1,\dots,x_k,y)\mapsto p(x_1)\cdots p(x_k)$ is a log-concave density of $\mu_{k,m}$, and \eqref{eq:lc} for the probability measure $\mu_{k,m}|_K/\mu_{k,m}(K)$ is \eqref{eq:D} and \eqref{eq:Dstar} with $\delta'=\delta_0=\delta$ and $c_N=1$, for every $\delta$. (If $\mu_{k,m}(K)=0$, there is nothing to prove.) \qed
+
+\section{Log-concave measures}\label{s:lc}
+\begin{proof}[Proof of Theorem~\ref{thm:char}]
+(i) $\Rightarrow$ (ii), (iv) follows from \eqref{eq:lc} as in Section~\ref{ss:proofequiv}, and (ii) $\Rightarrow$ (iii) is trivial. Let (iii) or (iv) hold. By Proposition~\ref{prop:caps}, \eqref{eq:mult} holds for all convex bodies in $\Omega$. For $x\in\Omega$ and small $r>0$ let $p_r(x)=r^{-n}\mu(x+[0,r]^n)$, and let $\hat p=\liminf_{r\to0}p_r$. For $U_0=x+[0,r]^n$ and $U_1=y+[0,r]^n$ we have $(1-t)U_0+tU_1=(1-t)x+ty+[0,r]^n$. So \eqref{eq:mult} gives $p_r((1-t)x+ty)\ge p_r(x)^{1-t}p_r(y)^t$ for small $r$, and hence $\hat p((1-t)x+ty)\ge\hat p(x)^{1-t}\hat p(y)^t$. By Lebesgue's theorem $\hat p=p$ almost everywhere. If $\hat p(x)=\infty$ for some $x$, then $\hat p=\infty$ at $(x+y)/2$ for all $y$ with $\hat p(y)>0$. These points form a set of positive measure, because $\mu\ne0$, and this is impossible as $p$ is locally integrable. So $\hat p$ is finite, and it is a log-concave version of $p$.
+\end{proof}
+\begin{remark}\label{rem:root}
+Let $\mu$ be homogeneous of degree $\alpha$ and satisfy the conditions of Theorem~\ref{thm:equiv}. By Lemma~\ref{lem:alpha}, $\alpha\ge n$. After a change on a null set, $\{p>0\}$ is an open convex cone, on which $p^{1/(\alpha-n)}$ is concave if $\alpha>n$ and $p$ is constant if $\alpha=n$. Indeed, let $p$ be log-concave, positive and continuous on an open convex cone and $0$ outside of it. We apply \eqref{eq:BMl} to the cubes $x+[0,hr]^n$ and $y+[0,h'r]^n$ and let $r\to0$. This gives
+\[
+\bigl((1-\lambda)h+\lambda h'\bigr)^{n/\alpha}p((1-\lambda)x+\lambda y)^{1/\alpha}\ \ge\ (1-\lambda)(h^np(x))^{1/\alpha}+\lambda(h'^np(y))^{1/\alpha},
+\]
+and for $\alpha>n$ one takes $h=p(x)^{1/(\alpha-n)}$ and $h'=p(y)^{1/(\alpha-n)}$. For $\alpha=n$ let $h'\to0$ or $h\to0$. This is known; compare \eqref{eq:root}. Since the products $\mu_m$ are homogeneous of degree $\alpha+m$ on $\Gamma\times\R^m$, Theorem~\ref{thm:equiv} also shows that \eqref{eq:S} for $\mu$ implies \eqref{eq:S} for all $\mu_m$, with the exponents $1/(\alpha+m)$.
+\end{remark}
+
+\section{Weaker hypotheses do not suffice}\label{s:weak}
+We prove Theorem~\ref{thm:weak}. Let $\Gamma_\eps$ and $\mu^\eps$ be as in \eqref{eq:mueps}.
+\begin{proof}[Proof of \textup{(a)}]
+On $\Gamma_\eps$ we have $(\cos\eps)^d|x|^d\le x_1^d\le|x|^d$. Let $\mu^0$ be the measure on $\Gamma_\eps^k\times\R^m$ with the density $\prod_{j\le k}(x^{(j)}_1)^d$. This function is log-concave. By \eqref{eq:lc} for $\mu^0$ on $K$ and with $q=(\cos\eps)^{dk}$
+\[
+\mu^\eps_{k,m}(A)\ge\mu^0(A)\ge\mu^0(A_\delta)^\delta\mu^0(K)^{1-\delta}\ge q\,\mu^\eps_{k,m}(A_\delta)^\delta\mu^\eps_{k,m}(K)^{1-\delta}.\qedhere
+\]
+\end{proof}
+\begin{proof}[Proof of \textup{(d)}, from \textup{(a)} and \textup{(c)}]
+Let $\tau\in(0,1)$ be such that $G(1-t)\le1-\delta t-10t^2$ for $0<t\le\tau$, and let $r=\mu^\eps_m(A_\delta)/\mu^\eps_m(K)$. If $r=1$, then $\mu^\eps_m(A)=\mu^\eps_m(K)$. If $1-\tau\le r<1$, we use (c). If $r<1-\tau$, then (a) with $k=1$ says that the quotient $\mu^\eps_m(A)/\mu^\eps_m(K)$ is at least $(\cos\eps)^dr^\delta$, and this is at least $G(r)$ if $\eps$ is so small that $(\cos\eps)^d\ge\sup\{G(r)r^{-\delta}:0<r\le1-\tau\}$. In the example $(1-t)^{\delta'}\le1-\delta't\le1-\delta t-10t^2$ for $0\le t\le(\delta'-\delta)/10$.
+\end{proof}
+\begin{proof}[Proof of \textup{(e)}]
+The density is log-concave, so \eqref{eq:D} follows from \eqref{eq:lc}. Let $0<r<\delta y<y<b$, $K=[r,b]$ and $A=[\delta y,b]$. For $x\in[y,b]$ and $x'\in[r,\delta y)$ the part of $[x',x]$ outside of $A$ has the relative length $(\delta y-x')/(x-x')\le\delta y/x\le\delta$. So $A_\delta\supset[y,b]$. For $r\to0$ and $b\to\infty$ \eqref{eq:S} would give $e^{-\delta y/\alpha}\ge\delta e^{-y/\alpha}+1-\delta$. This is false, because the exponential function is strictly convex.
+\end{proof}
+
+For (b) and (c) we need two lemmas on the unit interval. In both, $C,F\subset[0,1]$ are disjoint compact sets with \eqref{eq:F}, $\nu$ is a probability measure on $[0,1]$ with a continuous positive density $\psi$ on $(0,1)$, $\nu(C)>0$ and $t=1-\nu(C)$. The gaps are the components $J$ of $[0,1]\setminus C$. So $\nu(F)=\sum_J\nu(F\cap J)$ and $t=\sum_J\nu(J)$. Each gap has an end point in $C$, so $|F\cap J|\le\delta|J|$.
+\begin{lemma}\label{lem:U}
+Let $\log\psi$ be Lipschitz with a constant $\theta\le\frac1{10}$. Then $\nu(F)\le1-(1-t)^\delta$.
+\end{lemma}
+\begin{proof}
+Let $m_J$ and $M_J$ be the minimum and the maximum of $\psi$ on the closure of $J$. Then
+\begin{align*}
+\nu(F\cap J)&\le\delta|J|M_J\le\delta\nu(J)+\delta|J|(M_J-m_J),\\
+\nu(J\setminus F)&\ge(1-\delta)|J|m_J\ge(1-\delta)\nu(J)-(1-\delta)|J|(M_J-m_J).
+\end{align*}
+So $\nu(F\cap J)\le\delta\nu(J)+\min(\delta,1-\delta)|J|(M_J-m_J)$. Here $|J|(M_J-m_J)\le|J|m_J(e^{\theta|J|}-1)\le\nu(J)\,\theta e^\theta|J|$, and $|J|\le e^\theta\nu(J)$, because $\max\psi\ge1$ and so $\psi\ge e^{-\theta}$. Summation gives
+\[
+\nu(F)\le\delta t+\min(\delta,1-\delta)\,\theta e^{2\theta}t^2\le\delta t+\tfrac12\delta(1-\delta)t^2\le1-(1-t)^\delta .
+\]
+We have used $\min(\delta,1-\delta)\le2\delta(1-\delta)$ and $\theta e^{2\theta}\le\frac14$, and in the last step that all Taylor coefficients of $1-(1-t)^\delta$ are positive.
+\end{proof}
+\begin{lemma}\label{lem:W}
+Let $\psi=e^f$, where $f(s)-\theta s^2/2$ is concave for some $\theta\in[0,\frac1{10}]$. Then $\nu(F)\le\delta t+10t^2$.
+\end{lemma}
+\begin{proof}
+As $\nu(F)\le t$, we may assume that $t<\frac12$. Let $J$ be a gap with the end points $a<b$. As $\nu(J)<\frac12$, one of the two parts of $[0,1]\setminus J$ has at least the measure $\frac14$. By symmetry let $\nu([0,a])\ge\frac14$. Then $a>0$ and $a\in C$. We write $f'$ for the right derivative; $f'(s)-\theta s$ is nonincreasing. For $s\in J$ let $\bar\psi(s)=\sup_{[s,b)}\psi$. This function does not increase if one moves away from $a$. So by part (a) of the proof of Lemma~\ref{lem:needle}
+\[
+\nu(F\cap J)\le\int_{F\cap J}\bar\psi\le\delta\int_J\bar\psi=\delta\nu(J)+\delta\int_J(\bar\psi-\psi).
+\]
+Let $P=\{s\in J:\bar\psi(s)>\psi(s)\}$. If $P$ is empty, then $\nu(F\cap J)\le\delta\nu(J)$. Let $P\ne\emptyset$, $y_1=\sup P$ and $J_1=(a,y_1)$. For $s\in P$ there are points $s''\in(s,b)$ with $f'(s'')>0$; so $f'\ge-\theta$ on $(0,s)$. Hence $f'\ge-\theta$ on $(0,y_1)$. On $(y_1,b)$ the function $\psi$ is nonincreasing. So for $s\in J_1$ the supremum $\bar\psi(s)$ may be taken over $[s,y_1)$, and $\bar\psi(s)-\psi(s)\le\Lambda\,\nu(J_1)$ with $\Lambda=\sup_{J_1}\max(f',0)$. This number is finite, because $a>0$. So
+\[
+\int_J(\bar\psi-\psi)\le\Lambda\,|J_1|\,\nu(J_1).
+\]
+
+\emph{Case $\Lambda\le4\theta$.} We have $-\theta\le f'\le4\theta$ on $J_1$, $f'\ge-\theta$ on $(0,a)$ and $f'\le5\theta$ on $(y_1,1)$. So $f(v)\ge f(u)-5\theta$ for $v\in J_1$ and $u\in(0,1)$. As $\sup\psi\ge1$, $\psi\ge e^{-5\theta}$ on $J_1$. Hence $\Lambda|J_1|\le4\theta e^{5\theta}\nu(J_1)\le\nu(J_1)$.
+
+\emph{Case $\Lambda>4\theta$.} Let $s_0\in J_1$ with $f'(s_0)\ge\frac34\Lambda$. Then $f'\ge\frac34\Lambda-\theta\ge\frac12\Lambda$ on $(0,s_0)$. So $\frac14\le\nu([0,a])\le\psi(a)\int_0^\infty e^{-\Lambda u/2}du=2\psi(a)/\Lambda$, that is, $\psi(a)\ge\Lambda/8$. On $J_1$ we have $\psi\ge e^{-\theta}\psi(a)\ge e^{-\theta}\Lambda/8$. Hence $\Lambda|J_1|\le8e^\theta\nu(J_1)\le10\,\nu(J_1)$.
+
+In both cases $\nu(F\cap J)\le\delta\nu(J)+10\delta\nu(J)^2$. The sum over all gaps is at most $\delta t+10t^2$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:weak}\,\textup{(b)} and \textup{(c)}]
+\emph{Step 1: localization.} Let $K\subset\Gamma_\eps\times\R^m$, $N=n+m\ge2$, $\pi(x,y)=|x|^d$, and suppose that the inequality of (b) or (c) is false for $K$, $A$ and $\delta$. In case (b) let $\Psi(r)=r^\delta$ and in case (c) let $\Psi(r)=1-\delta(1-r)-10(1-r)^2$. In case (b) we may assume that $\mu^\eps_m(A_\delta)>0$. In case (c) this is true as well, because $\Psi(0)<0$. By regularity there are compact sets $C\subset A_\delta$ and $F\subset K\setminus A$ and a number $q$ with
+\[
+\zeta=\frac{\mu^\eps_m(C)}{\mu^\eps_m(K)}\in(0,1),\qquad\frac{\mu^\eps_m(F)}{\mu^\eps_m(K)}>q>1-\Psi(\zeta),\qquad q\ge0,
+\]
+and $|F\cap[X,Y]|\le\delta|X-Y|$ for $X\in C$, $Y\in K$. The uniform probability measure $\lambda$ on $K$ is $\frac1N$-concave, and it satisfies $\int(\one_C-\zeta)\pi\,d\lambda\ge0$ and $\int(\one_F-q)\pi\,d\lambda>0$. The two integrands are upper semicontinuous on $K$. By the localization theorem of Fradelizi and Gu\'edon \cite[Theorem~2]{FG}, with $s=\frac1N\le\frac12$, there is a measure $\lambda'$ with the same two properties that is a point mass or a probability measure on a segment $I\subset K$ with a density $\ell^{N-1}$, where $\ell\ge0$ is affine on $I$. A point mass would lie in $C\cap F=\emptyset$. So let $\nu$ be the probability measure on $I$ with the density $\psi=\mathrm{const}\cdot\pi\,\ell^{N-1}$. Then $\nu(C)\ge\zeta$ and $\nu(F)>q$. In Steps 2 and 3 we show that
+\begin{equation}\label{eq:seg}
+\nu(F)\le1-\nu(C)^\delta\ \text{ in case (b)},\qquad\nu(F)\le\delta t+10t^2,\ t=1-\nu(C),\ \text{ in case (c)}.
+\end{equation}
+This means $\nu(F)\le1-\Psi(\nu(C))\le1-\Psi(\zeta)<q$, a contradiction.
+
+\emph{Step 2: the weights.} The conditions and \eqref{eq:seg} are invariant under affine changes of the parameter on $I$. If the projection of $I$ to $\R^n$ is a point, then $\pi$ is constant on $I$ and $\log\psi$ is concave. Otherwise let $s$ be the length parameter on the line that contains this projection, such that $|x|^2=h^2+s^2$ on it, where $h$ is the distance of the line from $0$, and let $I'$ be the interval of the values of $s$. Then
+\begin{equation}\label{eq:pider}
+(\log\pi)'=\frac{d\,s}{h^2+s^2},\qquad(\log\pi)''=\frac{d\,(h^2-s^2)}{(h^2+s^2)^2}.
+\end{equation}
+If $h=0$, or if $|s|\ge h$ on $I'$, then $\log\pi$ is concave on $I'$, and so is $\log\psi$. Let $h>0$ and $|s_1|<h$ for some $s_1\in I'$. Two points of $\Gamma_\eps$ are seen from $0$ under an angle less than $2\eps\le0.32$. So $|\arctan(s/h)-\arctan(s_1/h)|<0.32$ and $|s|/h\le\tan(\pi/4+0.32)<2$ for $s\in I'$. The derivative of $\arctan(s/h)$ is $h/(h^2+s^2)\ge1/(5h)$ on $I'$. Hence $|I'|\le10\,\eps h$, and by \eqref{eq:pider}
+\begin{equation}\label{eq:small}
+(\log\pi)''\le\frac d{h^2}\le\frac{100\,d\,\eps^2}{|I'|^2},\qquad|(\log\pi)'|\le\frac d{2h}\le\frac{5\,d\,\eps}{|I'|}\qquad\text{on }I'.
+\end{equation}
+
+\emph{Step 3: proof of \eqref{eq:seg}.} \emph{Case \textup{(c)}.} Let the parameter run through $[0,1]$. As $(N-1)\log\ell$ is concave, Lemma~\ref{lem:W} applies with $\theta=100\,d\,\eps^2\le\frac1{10}$, or with $\theta=0$ if $\log\psi$ is concave.
+
+\emph{Case \textup{(b)}.} If $\log\psi$ is concave, then \eqref{eq:lc} on the segment $I$ gives $\nu(I\setminus F)\ge\nu(C)^\delta$, because by \eqref{eq:F} the points of $C\cap I$ belong to the core of $I\setminus F$ in $I$. Otherwise we have \eqref{eq:small}. Let $s_*$ be the zero of $\ell$, with $s_*=\infty$ if $\ell$ is constant. By \eqref{eq:pider}, $(\log\psi)''\le d/h^2-(N-1)/(s-s_*)^2$. As $\log\psi$ is not concave, there is $s_2\in I'$ with $|s_2-s_*|>h((N-1)/d)^{1/2}$. The condition on $\eps$ implies $20\,\eps\le d^{-1/2}\le((N-1)/d)^{1/2}$, so $|I'|\le10\,\eps h\le\frac h2((N-1)/d)^{1/2}$. Hence $|s-s_*|\ge\frac h2((N-1)/d)^{1/2}$ for all $s\in I'$, and
+\[
+|(\log\ell^{N-1})'|=\frac{N-1}{|s-s_*|}\le\frac{2(d(N-1))^{1/2}}h\le\frac{20\,\eps\,(d(N-1))^{1/2}}{|I'|}.
+\]
+Together with \eqref{eq:small} and $N\le M$ we get $|(\log\psi)'|\,|I'|\le5d\eps+20\eps(dM)^{1/2}\le0.02+0.04<\frac1{10}$. So Lemma~\ref{lem:U} gives $\nu(F)\le1-(1-t)^\delta=1-\nu(C)^\delta$.
+\end{proof}
+
+\section{The number of dimensions}\label{s:dim}
+\begin{proof}[Proof of Proposition~\ref{prop:dim}]
+If $N\le c_d\eps^{-2}$, then $\eps\le(250(1+d))^{-1}N^{-1/2}$, and Theorem~\ref{thm:weak}\,(b) with $M=N$ applies.
+
+Let $N\ge C_d\,\eps^{-2}\lambda^2$ with $\lambda=\log(1/\eps)\ge1$. Let $\beta=8\lambda/\eps$ and $a=\eps/2$. Then $N-1\ge256\lambda^2/(d\eps^2)=4\beta^2/d$. For $|u|\le a$ let
+\[
+\rho(u)=1+\frac{\beta u}{N-1},\qquad f(u)=\frac d2\log(1+u^2)+(N-1)\log\rho(u),\qquad Q(s)=\int_{-a}^se^{f(u)}\,du .
+\]
+Here $|\beta u|/(N-1)\le da/(4\beta)=d\eps^2/(64\lambda)$. We have $f(0)=0$, $f'(0)=\beta$ and
+\[
+f''(u)=\frac{d(1-u^2)}{(1+u^2)^2}-\frac{\beta^2}{(N-1)\rho(u)^2}\ge\frac{d(1-u^2)}{(1+u^2)^2}-\frac d{4\rho(u)^2}\ge\frac d2\qquad(|u|\le a),
+\]
+if $\eps$ is small. So $f(-r)\ge-\beta r+\frac d4r^2$ for $0\le r\le a$. As $\beta a=4\lambda$, $e^{-\beta a}=\eps^4$ and $\int_0^4v^2e^{-v}dv>1$,
+\[
+\beta\,Q(0)\ge\beta\int_0^ae^{-\beta r}\Bigl(1+\frac d4r^2\Bigr)dr=1-\eps^4+\frac d{4\beta^2}\int_0^{\beta a}v^2e^{-v}\,dv\ge1-\eps^4+\frac{d\,\eps^2}{256\,\lambda^2}>1,
+\]
+if $\eps$ is small. As $Q'(0)=1$ and $Q''(0)=\beta$, we get $Q(0)^2(\log Q)''(0)=\beta Q(0)-1>0$. So $\log Q$ is not concave on $(-a,a)$. By Lemma~\ref{lem:comp}, applied to $\log Q$ on compact subintervals of $(-a,a)$, for every $\delta\in(0,1)$ there are $\eta<T$ in $(-a,a)$ with
+\begin{equation}\label{eq:viol}
+Q(\delta\eta+(1-\delta)T)<Q(\eta)^\delta\,Q(T)^{1-\delta}.
+\end{equation}
+Let $e_1,e_2$ be the first two unit vectors of $\R^n$, let $E$ be the orthogonal complement of $e_2$ in $\R^{n+m}$, and for small $\rho_0>0$ let
+\[
+L=\{e_1+ue_2+\rho_0\,\rho(u)\,Y:\ -a\le u\le T,\ Y\in E,\ |Y|\le1\}.
+\]
+As $\rho$ is affine and positive, this is a convex body. It lies in $\Gamma_\eps\times\R^m$ for small $\rho_0$, because the points $e_1+ue_2$, $|u|\le\eps/2$, make an angle less than $\eps$ with $e_1$. As $\rho_0\to0$, the measure $\mu^\eps_m(L\cap\{u\le s\})$, divided by a constant that depends on $\rho_0$, tends to $\int_{-a}^s(1+u^2)^{d/2}\rho(u)^{N-1}du=Q(s)$. By Lemma~\ref{lem:cap} the cap $A=L\cap\{u\le\delta\eta+(1-\delta)T\}$ has the core $L\cap\{u\le\eta\}$. So by \eqref{eq:viol} the inequality $\mu^\eps_m(A)\ge\mu^\eps_m(A_\delta)^\delta\mu^\eps_m(L)^{1-\delta}$ is false for small $\rho_0$.
+\end{proof}
+\begin{remark}\label{rem:heur}
+The order $\eps^{-2}\log^2(1/\eps)$ can be seen in the proof of Proposition~\ref{prop:caps}. In the first case the factor $(1+ct/m)^m$ adds about $-c^2/m$ to $(\log S)''$, and the lower end of the integral contributes terms of the order $e^{-c\tau}$. So a defect $(\log S)''=\kappa>0$ is seen only if $c^2/m<\kappa$ and $c$ is at least of the order $\log(1/\kappa)$, that is, if $m$ is at least of the order $\kappa^{-1}\log^2(1/\kappa)$. For the measure $\mu^\eps$ one has $\kappa\sim\eps^2$. This is only a heuristic argument.
+\end{remark}
+
+\section{Remarks}\label{s:rem}
+\subsection*{What is not known}
+The following two points are wishes of ours; the source \cite{BN} does not ask for them. For $n\ge2$ we do not know a derivation of \eqref{eq:sharp} from \eqref{eq:df} that does not decompose $K$ into segments. In the proof of Theorem~\ref{thm:main} the exponent comes from a change of scale, but after it the proof is the known reduction to segments. We also do not know a derivation that applies \eqref{eq:df} to sets made from $A$ and gets more from it than the definition of the core. The derivation in \cite{Avg} applies \eqref{eq:df} to such sets, but there it gives an average of the definition. By the duality theorem of \cite{Avg} no other argument can give a bound for $|K\setminus A|$, for all $A$ with $C\subset A_\delta$, that is not an average of the definition together with $C\subset A$.
+
+\subsection*{The volume alone}
+We cannot say whether every derivation of \eqref{eq:sharp} from \eqref{eq:df} has to use \eqref{eq:df} in all dimensions, or has to pass through the Brunn--Minkowski inequality. As all these inequalities are true for the volume, we do not know a precise form of this question. For the class of homogeneous measures Theorems~\ref{thm:equiv} and~\ref{thm:weak} and Proposition~\ref{prop:dim} answer it.
+
+\subsection*{Two uses of the exponent \texorpdfstring{$\delta'$}{delta'}}
+For the products $\mu_m$ of $\mu$ and Lebesgue measures the exponent $\delta$ in \eqref{eq:D} cannot be replaced by a larger one (Theorem~\ref{thm:weak}\,(d)). For the powers $\mu^{\otimes k}$ every exponent $\delta'<1$ is enough. The proof of the second case of Proposition~\ref{prop:caps} shows more. If $\mu$ is not log-concave, then for every $\delta_0$ there are $\kappa>0$ and caps $A$ of convex bodies $K\subset\Omega^k\times\R^m$, in dimensions $N=kn+m\to\infty$, with
+\[
+\mu_{k,m}(A)\le e^{-\kappa N}\mu_{k,m}(K)\qquad\text{and}\qquad\mu_{k,m}(A\setminus A_{\delta_0})\le e^{-\kappa N}\mu_{k,m}(A).
+\]
+To see this, let $\log S$, $\ell$ and $D$ be as in that proof, let $\sigma>0$ be small, and let $t_1$ be the largest maximum point of $\sigma t-D(t)$ on $[0,1-\frac{\delta_0}2]$. As $D(t_1)\le\sigma t_1\le\sigma$, $t_1$ is close to $0$ for small $\sigma$, since $D$ is positive on $(0,1)$. In particular $t_1<\frac12$, and the maximum $\sigma t_1-D(t_1)$ is less than $\sigma$, the value at $t=1$. So for large $r$ the function $g_r$ is on $[\frac12,1-\frac{\delta_0}2]$ less than its maximum on $[0,\frac12]$, by a fixed amount, and its maximum on $[0,1-\frac{\delta_0}2]$ is less than $g_r(1)$ by a fixed amount. For the cap $\{t\le1-\frac{\delta_0}2\}$ of the body $K$ of that proof the core contains $\{t\le\frac12\}$, by Lemma~\ref{lem:cap}, and $k\to\infty$ gives the claim. So for a measure $\mu$ with a density there are only two possibilities: either $\mu$ is log-concave, or for the powers of $\mu$ nothing better than the trivial inequality $\mu_{k,m}(A)\ge\mu_{k,m}(A_{\delta_0})$ is true for small sets, on an exponential scale.
+
+\section*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{KLS}
+
+\bibitem[Avg]{Avg} Curated by Paata Ivanisvili, \emph{From the dimension-free dilation inequality to the sharp one: duality and averages over segments}, companion preprint, 2026.
+
+\bibitem[BL]{BL} H.~J.~Brascamp and E.~H.~Lieb, \emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation}, J. Funct. Anal. \textbf{22} (1976), no.~4, 366--389.
+
+\bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. in J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6, 826--839.
+
+\bibitem[Bor]{Bor} C.~Borell, \emph{Convex set functions in $d$-space}, Period. Math. Hungar. \textbf{6} (1975), no.~2, 111--136.
+
+\bibitem[CEK]{CEK} D.~Cordero-Erausquin and B.~Klartag, \emph{Interpolations, convexity and geometric inequalities}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2050}, Springer, 2012, 151--168; arXiv:1109.3652.
+
+\bibitem[CRS]{CRS} X.~Cabr\'e, X.~Ros-Oton and J.~Serra, \emph{Sharp isoperimetric inequalities via the ABP method}, J. Eur. Math. Soc. \textbf{18} (2016), no.~12, 2971--2998.
+
+\bibitem[DL]{DL} Curated by Paata Ivanisvili, \emph{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates}, companion preprint, 2026.
+
+\bibitem[FG]{FG} M.~Fradelizi and O.~Gu\'edon, \emph{The extreme points of subsets of $s$-concave probabilities and a geometric localization theorem}, Discrete Comput. Geom. \textbf{31} (2004), no.~2, 327--335.
+
+\bibitem[Fra]{Fra} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090; arXiv:0807.0080.
+
+\bibitem[KLS]{KLS} R.~Kannan, L.~Lov\'asz and M.~Simonovits, \emph{Isoperimetric problems for convex bodies and a localization lemma}, Discrete Comput. Geom. \textbf{13} (1995), no.~3--4, 541--559.
+
+\bibitem[LS]{LS} L.~Lov\'asz and M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm}, Random Structures Algorithms \textbf{4} (1993), no.~4, 359--412.
+
+\bibitem[MR]{MR} E.~Milman and L.~Rotem, \emph{Complemented Brunn--Minkowski inequalities and isoperimetry for homogeneous and non-homogeneous measures}, Adv. Math. \textbf{262} (2014), 867--908; corrigendum, Adv. Math. \textbf{307} (2017), 1378--1379.
+
+\bibitem[NSV]{NSV} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. in St.~Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366; arXiv:math/0108212.
+
+\bibitem[Obs]{Obs} Curated by Paata Ivanisvili, \emph{From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property}, companion preprint, 2026.
+
+\bibitem[Pre]{Pre} A.~Pr\'ekopa, \emph{On logarithmic concave measures and functions}, Acta Sci. Math. (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem[PW]{PW} L.~E.~Payne and H.~F.~Weinberger, \emph{An optimal Poincar\'e inequality for convex domains}, Arch. Rational Mech. Anal. \textbf{5} (1960), 286--292.
+
+\bibitem[Seg]{Seg} Curated by Paata Ivanisvili, \emph{On deriving the sharp dilation inequality from the dimension-free one: through affine maps, other bodies do not help unless they look like segments}, companion preprint, 2026.
+
+\end{thebibliography}
+
+\end{document}

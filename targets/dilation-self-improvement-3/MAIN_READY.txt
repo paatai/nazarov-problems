@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+
+dilation-self-improvement-3 (N104), constructor: text ready Wednesday 30 December 2026, 11:20 Pacific. All claims proved; not yet checked by a second reader.
+
+Claims (all proved in constructor.md; K convex body, A_delta the core of A in K, segments measured by length). Form (a) of the task: an abstract theorem in which (1.1) is a hypothesis.
+Theorem 1: let mu be a measure on an open convex cone in R^n, homogeneous of degree alpha. If (1.1) holds for mu x Leb_m, m = 0,1,2,..., for caps (half-space cuts of K) and one parameter, then mu(A)^(1/alpha) >= delta mu(A_delta)^(1/alpha) + (1-delta) mu(K)^(1/alpha) for all A and all delta. Volume: alpha = n, this is (1.3). With the powers mu^k x Leb_m it is enough that |A| >= c_N |A_d0|^d' |K|^(1-d') for caps, one pair d0, d' < 1, and c_N^(1/N) -> 1, N the dimension (d' = 1 is the trivial inequality A_d0 in A).
+Theorem 2: conversely, (1.3) for mu with exponent 1/alpha, for caps and one delta, in the given dimension n, implies (1.1) for mu in all dimensions. Short proof for twice differentiable densities; general case in the Appendix. So for homogeneous measures (1.1) in all dimensions and (1.3) are equivalent, and (1.1) cannot be left out.
+Theorem 3: weaker forms of (1.1) for mu x Leb_m are not enough: for |x|^d dx on narrow cones (1.3) is false, but (1.1) is true in all dimensions with a constant c < 1 near 1, or with an exponent d' > delta near delta, or to first order (1 - delta t - 10 t^2); and with constant 1 in all dimensions <= M. Homogeneity is needed, too (e^{-x} dx).
+Theorem 4: (1.1) in all dimensions, for caps and one parameter, characterizes log-concave measures (converse of (1.2)).
+Proposition 3: for |x|^d dx on the cone of half-angle eps, (1.1) with constant 1 is true for N <= c eps^-2 and false for N >= C eps^-2 log^2(1/eps).
+Quoted: (1.2) of Nazarov-Sodin-Volberg (Theorems 2-4 only), the localization theorem of Fradelizi-Guedon (Theorem 3(b),(c) only). Nothing is quoted in Theorem 1; the Brunn-Minkowski inequality is not used there, it is derived from (1.1).
+
+md5 constructor.md        819f63e610b14709c93263ee77160b27
+md5 blind_statements.md   dfad162a157b6d3f724854709194dfc0
