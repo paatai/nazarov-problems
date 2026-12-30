@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## Version 1.2 (15:27 PT, 29 December 2026): the mean densities at and near the level 0 (others); the paper stays FINAL
+
+A dated note after Theorem 1.4: by an unrefereed text of B. Chen (26 December 2026; proof read once by a reader of this project, no gap seen) the density ν is continuously differentiable also at the level 0; by an unrefereed preprint of Zh. Wang (29 December 2026, DOI 10.5281/zenodo.25744948; statement read) the exceptional levels of the level sets do not accumulate at 0. Two new references. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `ecae10fdefa2fb267811014e9741e137`, `main.pdf` md5 `009938c55170e8fa7da546b980748fa0`, 20 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `431c47690e964bc9f092a31d2717fddf`, `main.pdf` md5 `ae001d3b53522fb97c35a1924e62868a`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 - **Title:** The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics. **Version 1.1, pages:** 20, `amsart`, 32 references. **Date:** 22 December 2026, 04:32 PT.
 - **Problems:** N096 (Theorems 1.1 (a), 1.2, 1.3), N225 (Theorems 1.1 (b), 1.4), N088 (Theorem 1.3). **Targets:** `nodal-variance-cubic`, `nodal-large-components`, `nodal-small-components-clt`, `level-count-clt`, `nodal-variance-lower` (part C); all results are recorded there after two independent checks (a hostile audit and a blind reconstruction, or two independent proofs).
 - **Paper audits:** `AUDIT_paper_1.md` 93acb4da1fe2a7ff7638a5ffd433638a (ACCEPT WITH FIXES, 0 fatal, 0 major, 10 minor); `AUDIT_paper_2.md` b8b8934fc406930694a0a2369785f1de (ACCEPT WITH FIXES, 0 fatal, 0 major, 9 minor). Both read all of draft 1, `main.tex` 6b700d58831568fd246594c4b835825b, and found all proofs complete and correct.

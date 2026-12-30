@@ -45,7 +45,7 @@
 
 \title[Variance of component counts of random waves]{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 22 December 2026}
+\date{Version 1.2, 29 December 2026}
 
 \subjclass[2020]{Primary 60G60; Secondary 60G15, 60F05, 58J50, 33C55}
 \keywords{Random spherical harmonics, random plane wave, nodal domains, level sets, variance, Wiener chaos, central limit theorem}
@@ -131,7 +131,7 @@ Let $\star\in\{\LS,\ES\}$.
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{t:level} proves \cite[Conjecture~2.22]{BMM22} for the random plane wave, with the exceptional set $\{0\}\cup\{\nu_\star'=0\}$, up to two points: we do not show that this set is finite, and the constant depends on the shape of $\Omega$ and not only on its area. For the random plane wave it answers \cite[Question~2.24]{BMM22} (yes) and, outside the exceptional set, \cite[Question~2.25]{BMM22} (yes). In \cite[Question~2.23]{BMM22} it is asked whether exceptional levels exist and whether every level in $\{0\}\cup\{\nu_\star'=0\}$ is exceptional; for the random plane wave both answers are yes. By \cite[Proposition~2.20]{BMM20} the set $\{\nu_\star'=0\}$ is disjoint from $(-\infty,0)\cup(0,0.87]\cup[1,\infty)$ if $\star=\ES$ and from $\{|\ell|\ge1\}$ if $\star=\LS$. By (d) the fluctuations of order $R^{3/2}$ at all levels come from a single random variable, the energy $\int_{R\Omega}g^2$. The proof gives the bound $CR^{5/2}(\log R)^2$, $R\ge2$, for the expectation in (b) (Proposition~\ref{p:plane}) and for the error $|\Var N_\star(R,\ell)-\mathcal I(\Omega)\ell^2\nu_\star'(\ell)^2R^3|$, $\ell\ne0$ (Remark~\ref{r:rates}); at the exceptional levels this is a bound for the variance. On the sphere the same method gives $\Var N(f_n;\ell)=4\pi^2\ell^2\nu_\LS'(\ell)^2\,n^3+o(n^3)$ for the number $N(f_n;\ell)$ of components of $\{f_n=\ell\}$, $\ell\ne0$ (Proposition~\ref{p:levelsphere}).
+Theorem~\ref{t:level} proves \cite[Conjecture~2.22]{BMM22} for the random plane wave, with the exceptional set $\{0\}\cup\{\nu_\star'=0\}$, up to two points: we do not show that this set is finite, and the constant depends on the shape of $\Omega$ and not only on its area. For the random plane wave it answers \cite[Question~2.24]{BMM22} (yes) and, outside the exceptional set, \cite[Question~2.25]{BMM22} (yes). In \cite[Question~2.23]{BMM22} it is asked whether exceptional levels exist and whether every level in $\{0\}\cup\{\nu_\star'=0\}$ is exceptional; for the random plane wave both answers are yes. By \cite[Proposition~2.20]{BMM20} the set $\{\nu_\star'=0\}$ is disjoint from $(-\infty,0)\cup(0,0.87]\cup[1,\infty)$ if $\star=\ES$ and from $\{|\ell|\ge1\}$ if $\star=\LS$. (Note added in version~1.2, 29~December 2026: by an unrefereed text of B.~Chen \cite{Che26} of 26~December 2026 the function $\nu_\star$ is continuously differentiable also at $0$, with $\nu_\ES'(0)=\frac1{8\pi\sqrt{2\pi}}$ and $\nu_\LS'(0)=0$. By an unrefereed preprint of Zh.~Wang \cite[Theorem~1.2]{Wan26} of 29~December 2026 there are $k,d>0$ with $\nu_\LS'(\ell)\ge k\ell$ for $0<\ell<d$; so the zeros of $\nu_\LS'$ other than $0$ do not accumulate at $0$.) By (d) the fluctuations of order $R^{3/2}$ at all levels come from a single random variable, the energy $\int_{R\Omega}g^2$. The proof gives the bound $CR^{5/2}(\log R)^2$, $R\ge2$, for the expectation in (b) (Proposition~\ref{p:plane}) and for the error $|\Var N_\star(R,\ell)-\mathcal I(\Omega)\ell^2\nu_\star'(\ell)^2R^3|$, $\ell\ne0$ (Remark~\ref{r:rates}); at the exceptional levels this is a bound for the variance. On the sphere the same method gives $\Var N(f_n;\ell)=4\pi^2\ell^2\nu_\LS'(\ell)^2\,n^3+o(n^3)$ for the number $N(f_n;\ell)$ of components of $\{f_n=\ell\}$, $\ell\ne0$ (Proposition~\ref{p:levelsphere}).
 
 \subsection{Idea of the proofs}
 We measure lengths in the unit $1/n$. Let $N_L$ be the number of nodal components of diameter about $L$, $L=1,2,4,\dots$. It is the integral over the sphere of a local functional $\psi^L_x$, which depends only on $f_n$ in the disc of radius $3L$ about $x$.
@@ -856,6 +856,8 @@ In our proof only the components of diameter $n^{-1/2+o(1)}$ contribute the orde
 
 \bibitem[CW17]{CW17} V.~Cammarota and I.~Wigman, \emph{Fluctuations of the total number of critical points of random spherical harmonics}, Stochastic Process. Appl. \textbf{127} (2017), no.~12, 3825--3869; arXiv:1510.00339.
 
+\bibitem[Che26]{Che26} {\raggedright B.~Chen, \emph{Zero saddles and differentiability of component densities for the random plane wave}, unrefereed, 26~December 2026, \url{https://github.com/bochencs/pc1534-random-plane-wave-component-density-differentiability}, commit 0f580b33.\par}
+
 \bibitem[DST26]{DST} E.~Di Bernardino, R.~Shevchenko and A.~P.~Todino, \emph{On the Euler--Poincar\'e characteristic of the planar Berry's random wave: fluctuations and a perturbation study}, ALEA Lat. Am. J. Probab. Math. Stat. \textbf{23} (2026), 275--299; arXiv:2406.01725.
 
 \bibitem[Gas25]{Gas25} L.~Gass, \emph{Spectral criteria for the asymptotics of local functionals of Gaussian fields and their application to nodal volumes and critical points}, unrefereed preprint, arXiv:2501.07356 (2025).
@@ -899,6 +901,8 @@ In our proof only the components of diameter $n^{-1/2+o(1)}$ contribute the orde
 \bibitem[NS20]{NS20} F.~Nazarov and M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J. Math. Phys. \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730.
 
 \bibitem[Sz75]{Sz75} G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., American Mathematical Society Colloquium Publications, vol.~23, Providence, RI, 1975.
+
+\bibitem[Wan26]{Wan26} Zh.~Wang, \emph{A counterexample to the Nazarov--Sodin maximization conjecture on the unit disk}, unrefereed preprint, 29~December 2026, DOI 10.5281/zenodo.25744948.
 
 \bibitem[Wig10]{Wig10} I.~Wigman, \emph{Fluctuations of the nodal length of random spherical harmonics}, Comm. Math. Phys. \textbf{298} (2010), no.~3, 787--831; erratum, \textbf{309} (2012), no.~1, 293--294; arXiv:0907.1648.
 

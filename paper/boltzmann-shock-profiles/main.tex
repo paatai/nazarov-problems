@@ -170,7 +170,7 @@ Profiles of every amplitude were known for simpler models: for the Broadwell mod
 
 For large data the stationary Boltzmann equation has been solved in a bounded slab. Arkeryd, Cercignani and Illner \cite{ACI} found measure solutions. Arkeryd and Nouri \cite{AN1,AN2} proved the existence of $L^1$ solutions for Maxwellian, hard and soft forces, with given ingoing data or diffuse reflection and a prescribed weighted mass. In \cite{AN2} they use the space variable $y$ with $dy=\rho\,dx$, which Krook \cite{Kr} introduced into gas kinetics for the BGK equation and Cercignani \cite{Ce} used for the Boltzmann equation with Maxwellian forces, and since \cite{AN0} they obtain compactness from the entropy production. We use both of these tools. For a truncated collision operator they also studied a half-space problem \cite{AN3}. On the whole line there are no boundary data; the bounds have to be derived from the fluxes, and one has to exclude that the transition between the two states is lost in the limit.
 
-As far as we know, Theorems~\ref{thm:main}--\ref{thm:every} are new. For weak shocks and hard spheres M\'etivier and Zumbrun \cite[Theorem~1.1]{MZ} proved exponential convergence for the profile and all its derivatives in $x$, with a weight that is close to a Maxwellian. For cut-off kernels a possible singularity of the profile at $\xi=0$ is mentioned in \cite{DLZ}; for hard spheres there is none by Theorem~\ref{thm:smooth}.
+As far as we know, Theorems~\ref{thm:main}--\ref{thm:every} were new when they were recorded on 22~December 2026. (Note added on 29~December 2026: for hard spheres there are two later independent proofs that a profile exists at every Mach number. Jin \cite{Jin26}, public since 24~December, also uses finite systems and an index argument. Wynter \cite{Wyn26}, public since 28~December, continues the weak shocks by Fredholm theory and gives a formal proof; he also has, for Mach numbers close to $1$, uniqueness up to translation among all profiles that converge to $M_\pm$ in a weighted supremum norm. Both texts are not refereed, and we have not checked them.) For weak shocks and hard spheres M\'etivier and Zumbrun \cite[Theorem~1.1]{MZ} proved exponential convergence for the profile and all its derivatives in $x$, with a weight that is close to a Maxwellian. For cut-off kernels a possible singularity of the profile at $\xi=0$ is mentioned in \cite{DLZ}; for hard spheres there is none by Theorem~\ref{thm:smooth}.
 
 \subsection{Idea of the proof}\label{ss:idea}
 Theorem~\ref{thm:main} is proved in Sections~\ref{s:coll}--\ref{s:proof}, Theorem~\ref{thm:structure} in Section~\ref{s:structure}, Theorem~\ref{thm:smooth} in Section~\ref{s:smooth}, Theorem~\ref{thm:kernels} in Section~\ref{s:kernels} and Theorem~\ref{thm:every} in Appendix~\ref{s:every}. Section~\ref{s:remarks} contains remarks.
@@ -190,7 +190,7 @@ Theorem~\ref{thm:main} is proved in Sections~\ref{s:coll}--\ref{s:proof}, Theore
 \subsection{What is proved and what remains open}\label{ss:open}
 For hard spheres we prove that a profile exists at every Mach number $\mathcal M>1$, that it is smooth and has Gaussian tails, and that it converges exponentially. For the kernels \eqref{eq:kernel} we prove existence at every Mach number, with the properties stated in Theorem~\ref{thm:kernels}. Theorems~\ref{thm:structure}, \ref{thm:smooth} and~\ref{thm:every} are proved for hard spheres only. For the kernels \eqref{eq:kernel} other than hard spheres we do not prove a bound of the density that is uniform in $x$, convergence in $L^1(\R^3)$ for every $x\to\pm\infty$, Gaussian tails, smoothness or a rate of convergence. Kernels that are not of the product form \eqref{eq:kernel}, kernels with unbounded $b$, in particular kernels without angular cut-off, and soft potentials are not treated.
 
-We do not know whether the profile is unique up to translations, whether it is stable as a solution of the time dependent equation, whether $\rho$ and $u$ are monotone, whether the temperature exceeds $T_+$ inside the layer, which is asked in \cite[Problem~4.3]{AIMPL}, or how wide the layer is. For weak shocks we do not prove that our profile is the one constructed in \cite{CN}. Our proof gives no value for the rate $\delta$ in Theorem~\ref{thm:smooth}. We do not know whether the profile converges to $M_+$ in the weighted $L^2$ space that is used in \cite{PZ1,NZ}. At the other end the corresponding statement is false for $\mathcal M>1.94$: then the profile is not in $L^2(M_-^{-1}dv)$ at any position (Proposition~\ref{p:upstream}). The limit $\mathcal M\to\infty$ is not treated.
+We do not know whether the profile is unique up to translations (for Mach numbers close to $1$ see \cite{Wyn26} and the note in Section~\ref{ss:known}), whether it is stable as a solution of the time dependent equation, whether $\rho$ and $u$ are monotone, whether the temperature exceeds $T_+$ inside the layer, which is asked in \cite[Problem~4.3]{AIMPL}, or how wide the layer is. For weak shocks we do not prove that our profile is the one constructed in \cite{CN}. Our proof gives no value for the rate $\delta$ in Theorem~\ref{thm:smooth}. We do not know whether the profile converges to $M_+$ in the weighted $L^2$ space that is used in \cite{PZ1,NZ}. At the other end the corresponding statement is false for $\mathcal M>1.94$: then the profile is not in $L^2(M_-^{-1}dv)$ at any position (Proposition~\ref{p:upstream}). The limit $\mathcal M\to\infty$ is not treated.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -1638,6 +1638,9 @@ M.~P. Gualdani, S.~Mischler and C.~Mouhot, \emph{Factorization of non-symmetric 
 \bibitem{Ho}
 L.~H. Holway, \emph{Existence of kinetic theory solutions to the shock structure problem}, Phys. Fluids \textbf{7} (1964), no.~6, 911--913.
 
+\bibitem{Jin26}
+K.~Jin, \emph{Hard-sphere Boltzmann shock profiles at arbitrary Mach number}, unrefereed preprint, Hexagon 2612.07595v1, 25~December 2026.
+
 \bibitem{KP}
 B.~Ka\'zmierczak and K.~Piech\'or, \emph{Phase boundary solutions to model kinetic equations via the Conley index theory}, Part~I, Math. Comput. Modelling \textbf{31} (2000), no.~13, 77--92; Part~II, \textbf{36} (2002), no.~11--13, 1393--1408.
 
@@ -1706,6 +1709,9 @@ B.~Wennberg, \emph{Regularity in the Boltzmann equation and the Radon transform}
 
 \bibitem{Wy}
 D.~Wynter, \emph{Shock profiles for the non-cutoff Boltzmann equation with hard potentials}, preprint, 2024, arXiv:2411.00971.
+
+\bibitem{Wyn26}
+D.~Wynter, \emph{Large-amplitude shock profiles for the hard-sphere Boltzmann equation}, formal proof with a description, unrefereed, version~0.1.0, 29~December 2026, DOI 10.5281/zenodo.25736362.
 
 \end{thebibliography}
 

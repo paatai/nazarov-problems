@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## 29 December 2026, 15:25 PT: dead link marked
+
+The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The reference to it now says so; commit and date are kept. Nothing else changed. The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `89c753434d1b3295a5de9385e37c265c`, `main.pdf` md5 `788b3d74a4355a33656607e824120b9d`, 26 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `b99d7e27b87eba004a108906e74583ee`, `main.pdf` md5 `7bd9af64611b5f835227e836be4043db`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 - **Title:** A negative answer to Bonnesen's uniqueness question for maximal sections and projections. **Pages:** 26, 26 references, one figure, `amsart`. **Date:** 22 December 2026, 05:38 PT.
 - **Problem:** N109 (Bonnesen 1929; Problem 2 of the survey of Alfonseca, Nazarov, Ryabogin and Yaskin, 2023), disproved.
 - **Targets:** `targets/constant-sections-projections/` (Theorems 1 and 2), `targets/bonnesen-complements/` (Theorems 3–5, Corollary 2); see `AUDIT.md` in both.

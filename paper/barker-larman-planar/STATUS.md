@@ -1,3 +1,9 @@
+## Version 1.5 (15:19 PT, 29 December 2026): dead links marked; the paper stays FINAL
+
+The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The references to it now say so; commit and date are kept. Nothing else changed. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `4e10c532bf36f7256404b351786b3be9`, `main.pdf` md5 `16074034c713ebcb579c5d895119765d`, 15 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `8ad1e0d37737f441b01a6869fa586c8f`, `main.pdf` md5 `b6359ea2c85320c43063b4e8d565166b`; the md5 sums and page numbers further below belong to it or to older versions.
+
 ## Version 1.4 (19:35 PT, 22 December 2026): two open problems of Section 8 are answered; the paper stays FINAL
 
 Items (1) and (6) of Section 8 now have answers that follow from `paper/barker-larman-counterexample`, Theorem 3: there are different bodies with real-analytic boundaries and equal tangent chords near every disc of radius ≥ 1, and there is no stability estimate in classes that contain these bodies near √2·B. Version line changed. No new reference.

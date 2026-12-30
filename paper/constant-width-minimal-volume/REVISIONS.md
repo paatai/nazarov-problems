@@ -36,3 +36,84 @@ These are all changes. A1 = `AUDIT_paper_1.md`, A2 = `AUDIT_paper_2.md`, with th
 **Remark 6.5.** The two optional patches have the same proof: a small odd change of the support function on the normals with positive coordinates, where the boundary of M_n is a sphere of radius √2, and on the opposite ones, where it is a sphere of radius 2 − √2. The text follows audit 1; the sentence K_ε → M_n, the conclusion and the reference to Anciaux and Guilfoyle are from audit 2. One reference was added in the merge: Duan and Zhang, Theorem 4.2, the necessary condition for minimizers in all dimensions, next to Anciaux and Guilfoyle for n = 3. Both statements were compared with the sources.
 
 **Not used:** `code_audit2/optional_short_c.diff` (see `STATUS.md`).
+
+## 29 December 2026, 15:10 PT: a better lower bound for r_∞ by L. Eriksson; a credit to K. Bezdek; three references
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 5 (N122).
+
+1. date line (line 33 of the text before)
+   Old:
+```tex
+\date{22 December 2026}
+```
+   New:
+```tex
+\date{22 December 2026; notes added on 29 December 2026}
+```
+
+2. abstract (line 39 of the text before)
+   Old:
+```tex
+so the limit is larger than Schramm's lower bound $\sqrt3-1=0.7320\ldots$. The known upper bound
+```
+   New:
+```tex
+so the limit is larger than Schramm's lower bound $\sqrt3-1=0.7320\ldots$. (Note added on 29~December 2026: a later text of L.~Eriksson has $r_\infty>0.85607$.) The known upper bound
+```
+
+3. text after Theorem 1.2 (line 85 of the text before)
+   Old:
+```tex
+and we found no later improvement in high dimensions.
+```
+   New:
+```tex
+and we found no improvement in high dimensions that is older than this paper. (Note added on 29~December 2026: two later texts of L.~Eriksson, which are not refereed, have better bounds. The first one \cite{Er26a}, of 23~December 2026, has $|K|>\frac12\,0.8554^n\kappa_n$ for every body $K\subset\R^n$ of constant width $2$ and every $n$. The second one \cite[Theorem~1]{Er26b}, of 26~December 2026, has $r_\infty>0.85607$ and $|K|>2^{-1/2}r_\infty^n\kappa_n$. It also contains another proof of the existence of the limit and another formula for it.)
+```
+
+4. spherical bodies (line 112 of the text before)
+   Old:
+```tex
+as Bezdek had conjectured (see \cite[Section~1]{HPS26})
+```
+   New:
+```tex
+as Bezdek had conjectured \cite[Conjecture~1.6]{Bez12} (see also \cite[Section~1]{HPS26})
+```
+
+5. open questions, item (1) (line 670 of the text before)
+   Old:
+```tex
+We know $0.7919<r_\infty<0.8908$.
+```
+   New:
+```tex
+We know $0.7919<r_\infty<0.8908$ by the results above; the best lower bound now is $0.85607$ \cite{Er26b}.
+```
+
+6. new reference (line 695 of the text before)
+   Inserted before
+```tex
+\bibitem[Bla15]{Bla15}
+```
+   the text
+```tex
+\bibitem[Bez12]{Bez12}
+K.~Bezdek, \emph{Illuminating spindle convex bodies and minimizing the volume of spherical sets of constant width}, Discrete Comput. Geom. \textbf{47} (2012), no.~2, 275--287; arXiv:1102.1194.
+```
+
+7. new references (line 701 of the text before)
+   Inserted before
+```tex
+\bibitem[FM26]{FM26}
+```
+   the text
+```tex
+\bibitem[Er26a]{Er26a}
+L.~Eriksson, \emph{A volume lower bound for bodies of constant width in high dimensions}, unrefereed working paper, version~1, 23~December 2026, DOI 10.5281/zenodo.25660770.
+
+\bibitem[Er26b]{Er26b}
+L.~Eriksson, \emph{The limit of minimum effective radii for bodies of constant width}, unrefereed working paper ARR-2026-6ZP38XJ71V8SEVX8, version~1, 26~December 2026, \url{https://airr.science/papers/ARR-2026-6ZP38XJ71V8SEVX8/}.
+```
+
+md5 before: `main.tex` 4590d17ec94350ee048de1a861011461; after: `main.tex` 997d1a3c148f2d9945703951b908e26a, `main.pdf` 7694046dfb195f95c2cb124ac70eb335, 15 pages. Every old string occurred exactly once.

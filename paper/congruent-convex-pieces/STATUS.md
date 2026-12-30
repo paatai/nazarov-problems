@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## 29 December 2026, 15:19 PT: every multiple of 3 is possible with pieces that are not convex (others); two references
+
+Section 1.3, last paragraph: by unrefereed texts of others of 27 December 2026 every multiple of 3 is possible with pieces that are in general not connected. The results on convex pieces are not affected. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `e40304a8bb2955dd9e5a711d62b2ba86`, `main.pdf` md5 `f053d1b9e83817106387dc3250670211`, 27 pages (before: 26). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `0d33d6f98fb3823c10b1bc9fc89163ea`, `main.pdf` md5 `3e8fb1442ff3e969ce20100e1961de12`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 - **Title:** Dividing an equilateral triangle into congruent convex pieces. **Pages:** 26, 25 references, `amsart`. **Date:** 22 December 2026, 11:47 PT.
 - **Problem:** N230 (Nazarov's Problem 2), which stays partial, because the source allows pieces that are not convex or not connected. **Target:** `targets/congruent-pieces-small-n/`.
 - **Paper audits:** `AUDIT_paper_1.md` 1de247017ba9a71bf623dab0fae259d5 (0 fatal, 1 major, 6 minor); `AUDIT_paper_2.md` 15a6ddcaeba6653721fd570119f9d944 (0 fatal, 0 major, 2 minor). Both read draft 1 (26 pages, `main.tex` md5 3594244884de32b9406f15f6fdda5c44) line by line, independently. Both found no gap and no error; the major point is a missing credit to Laczkovich.

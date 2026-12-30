@@ -335,3 +335,49 @@ companion paper, version~2.3, 2026.
 
 \bibitem[Rus08]{Rus08}
 ```
+
+## 29 December 2026, 15:19 PT: a later preprint on bodies of revolution, a dead link
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 14 (N114).
+
+1. subsection on what remains open (line 107 of the text before)
+   Inserted after
+```tex
+the latter by a research draft that is not refereed and that we have not checked \cite{Vaz26}.
+```
+   the text
+```tex
+ (Note added on 29~December 2026: for convex bodies of revolution a later preprint of Zh.~Wang \cite[Theorem~1.1]{Wan26}, not refereed and not checked by us, proves more: two origin-symmetric convex bodies of revolution coincide if their central $k$-dimensional sections have equal surface areas, also if their axes are different.)
+```
+
+2. reference to the companion paper (line 643 of the text before)
+   Old:
+```tex
+companion paper, version~2.3, 2026.
+```
+   New:
+```tex
+companion paper, version~2.4, 2026.
+```
+
+3. reference: the public repository is no longer accessible (line 667 of the text before)
+   Old:
+```tex
+commit/b0d88d238d}.
+```
+   New:
+```tex
+commit/b0d88d238d} (no longer public on 29~December 2026).
+```
+
+4. new reference (line 669 of the text before)
+   Inserted before
+```tex
+\bibitem[Yas10]{Yas10}
+```
+   the text
+```tex
+\bibitem[Wan26]{Wan26} Zh.~Wang, \emph{Central section boundary areas: uniqueness for rough convex bodies of revolution and local Sobolev stability}, unrefereed preprint, 28~December 2026, DOI 10.5281/zenodo.25743614.
+```
+
+md5 before: `main.tex` 25541414b869de1a2749025308539a79; after: `main.tex` c0940d0145579c36db847e5ed6617306, `main.pdf` c1033adf01b0026c89443dfadc22f59d, 15 pages. Every old string occurred exactly once.

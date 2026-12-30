@@ -119,7 +119,12 @@ conjecture that ``$\{f = 0\}$ has no unbounded
 connected components'' for $D_4$-symmetric fields such as the random plane wave, and prove \cite[Section~4.2]{MRV23} that slabs contain no unbounded nodal line and that in half-planes and
 quarter-planes no unbounded nodal line meets the boundary (in half-planes also no unbounded component of $\{f\ge0\}$ or $\{f\le0\}$). A lattice analogue for half-planes, without positive
 association and without symmetry: Klausen and Kravitz for percolation on $\Z^2$ with finitely many infinite clusters
-(\cite[Theorem~1.2]{KK26}: no coexistence; \cite[Corollary~1.3]{KK26}: no infinite cluster if the law is ergodic and self-dual), Tim\'ar \cite{Tim26} for random planar maps.
+(\cite[Theorem~1.2]{KK26}: no coexistence; \cite[Corollary~1.3]{KK26}: no infinite cluster if the law is ergodic and self-dual), Tim\'ar \cite{Tim26} for random planar maps. For site percolation on $\Z^2$ in the whole plane Carstens \cite[Theorem~3]{Car11} describes, also without
+positive association, what coexistence of an infinite cluster and an infinite dual cluster would imply (infinitely many disjoint infinite paths of each kind). He assumes that the conditional probabilities of finite patterns are bounded below; this fails for the plane wave.
+\item \emph{Random plane wave at the level $0$: no infinite four-arm saddles (December 2026, unrefereed).} Let $F$ be the random plane wave, conditioned to have a saddle with the value $0$ at $0$ (Palm law, with the weight $|\det\nabla^2F(0)|$). B.~Chen \cite{Che26} (public text of 26~December 2026) proves that almost surely the two
+positive sectors at this saddle are joined in $\{F>0\}$, or the two negative ones in $\{F<0\}$. So the event that four nodal lines go from the saddle to infinity has probability $0$. Consequence: the mean numbers of components of $\{F\ge\ell\}$ and of $\{F=\ell\}$ per unit area are $C^1$ functions of $\ell$ also at $\ell=0$ (see problem N225). One reader of
+this project read the proof once and saw no gap; it is not audited. The theorem does not answer (a). It concerns saddles with the critical value $0$ and arms of infinite length, and it gives no bound for the probability $a_4(r,\tau r)$ of Section~\ref{sec:cond}, which concerns all annuli and finite scales. Two other texts of December 2026 on the same field and on random spherical harmonics,
+Zh.~Wang \cite{Wan26} (the density of the components of $\{F=\ell\}$ has a strict local minimum at $\ell=0$) and Marinucci--Stecconi \cite[Corollary~3.10]{MS26} (a lower bound for the variance of the number of components at levels $u\ne0$; no bound at $u=0$), concern densities and variances, not bounded components; details are on the sheet of problem N225.
 \item \emph{What remains open in the literature}: (a) for planar fields with a covariance that changes sign and tends to $0$ (in particular the
 random plane wave), and for the monochromatic wave in moderate dimensions $m\ge3$; (b) efficient tail estimates: the exact exponents for nonnegative
 planar covariances, and any estimate in the other cases. Section~\ref{sec:ours} contains a partial answer to (a) and (b).
@@ -519,7 +524,7 @@ has no independence of this kind: its values on any open set determine it everyw
 \begin{itemize}
 \item Part (a) in the whole plane for planar covariances that change sign and are covered neither by (1) nor by \cite{Mui22}, in particular for the random plane wave. By Theorem~A the question for
 the random plane wave is whether there are unbounded nodal domains in which every path to infinity winds around every point infinitely often in both directions. By (6) it would be enough to show
-$a_4(r,\tau r)\le1/(30\tau)$ for one $\tau>1$ and a sequence $r\to\infty$.
+$a_4(r,\tau r)\le1/(30\tau)$ for one $\tau>1$ and a sequence $r\to\infty$. The theorem of \cite{Che26} on infinite four-arm saddles does not give this.
 \item A bound $CR^{-c}$ in the second part of Theorem~B, and any rate in the plane cut along a ray.
 \item (a) for the monochromatic wave in moderate dimensions $m\ge3$.
 \item In (b): upper bounds for planar fields outside the classes of (2) and (4) and the known cases with nonnegative covariance, in particular any upper bound for the random
@@ -591,6 +596,11 @@ DOI 10.1007/BF01318906.
 Math.\ \textbf{280} (2015), 643--689; DOI 10.1016/j.aim.2014.09.029; arXiv:1306.2410.
 \bibitem{KK26} F.~R.~Klausen, N.~Kravitz, \emph{Half-plane non-coexistence without FKG}, arXiv:2602.12261, version~2 (August 2026).
 \bibitem{Tim26} \'A.~Tim\'ar, \emph{Parabolic-hyperbolic dichotomy through half-plane coexistence}, arXiv:2603.13642, version~2 (December 2026).
+\bibitem{Car11} S.~Carstens, \emph{Non-coexistence of infinite clusters in two-dimensional dependent site percolation}, J.\ Stat.\ Phys.\ \textbf{144} (2011), no.~6, 1223--1237; DOI 10.1007/s10955-011-0329-1; arXiv:1103.0901.
+\bibitem{Che26} B.~Chen, \emph{Zero saddles and differentiability of component densities for the random plane wave}, public repository \url{https://github.com/bochencs/pc1534-random-plane-wave-component-density-differentiability}, commit 0f580b33 of 26~December 2026 (05:40~UTC);
+not refereed, automated assistance disclosed.
+\bibitem{Wan26} Zh.~Wang, \emph{A counterexample to the Nazarov--Sodin maximization conjecture on the unit disk}, preprint, 29~December 2026, Zenodo, DOI 10.5281/zenodo.25744948; not refereed, automated assistance disclosed.
+\bibitem{MS26} D.~Marinucci, M.~Stecconi, \emph{Second-order Gaussian kinematic formulas for random eigenfunctions}, arXiv:2612.36792 (22~December 2026).
 \bibitem{BK91} R.~M.~Burton, M.~Keane, \emph{Topological and metric properties of infinite clusters in stationary two-dimensional site percolation}, Israel J.\ Math.\ \textbf{76} (1991),
 no.~3, 299--316; DOI 10.1007/BF02773867.
 \bibitem{HN01} C.~D.~Howard, C.~M.~Newman, \emph{Geodesics and spanning trees for Euclidean first-passage percolation}, Ann.\ Probab.\ \textbf{29} (2001), no.~2, 577--623;

@@ -131,3 +131,61 @@ weil-second-projection-body-smooth-factor-reduction.md}{commit 116bc1458} (not a
 ```
 
 Build: three pdflatex passes, no over- or underfull boxes; 17 pages (unchanged). `main.tex` md5 `0e1c2564e176a0de6c8ad55341d039da`, `main.pdf` md5 `93e4db0acba5f5cb623aefae0d7193d8`.
+
+## 29 December 2026, 15:10 PT: version 1.2.
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 4 (N108).
+
+1. version line (line 35 of the text before)
+   Old:
+```tex
+\date{Version 1.1, 28 December 2026}
+```
+   New:
+```tex
+\date{Version 1.2, 29 December 2026}
+```
+
+2. Section 1.3, a reduction in every dimension (line 146 of the text before)
+   Inserted after
+```tex
+We learned of this text after the present paper had been completed.
+```
+   the text
+```tex
+ (Note added on 29~December 2026: a later preprint of Abas \cite[Theorem~1, Corollary~2]{Aba26a}, of 27~December 2026 and not refereed, proves for every $d\ge3$ that each solution of \eqref{eq:P2} is a linear image of a cartesian product of segments, centrally symmetric planar bodies and solutions of dimension at least $3$ that are real-analytic with positive curvature. Two automated readers of this project have read the proof of Theorem~1 there and found no gap. For $d=3$ this contains Theorem~\ref{thm:main} and adds the analyticity and the curvature. A second preprint \cite[Corollary~2]{Aba26b}, not checked by us, proves for every $d\ge3$ that the solutions close to an ellipsoid are ellipsoids; for $d=3$ compare Theorem~\ref{thm:near}.)
+```
+
+3. Section 1.5, what stays open (line 164 of the text before)
+   Inserted after
+```tex
+by \cite{Vaz26} it remains to describe the smooth solutions whose generating measure has full support.
+```
+   the text
+```tex
+ By \cite{Aba26a} the question is, for every $d\ge3$, whether all real-analytic solutions with positive curvature are ellipsoids.
+```
+
+4. reference: the public repository is no longer accessible (line 758 of the text before)
+   Old:
+```tex
+ (not accessible on 28~December 2026)
+```
+   New:
+```tex
+ (no longer public on 29~December 2026)
+```
+
+5. new references (line 710 of the text before)
+   Inserted before
+```tex
+\bibitem[AIM]{AIM}
+```
+   the text
+```tex
+\bibitem[Aba26a]{Aba26a} O.~Abas, \emph{Fixed points of the second projection body operator are analytic or split}, unrefereed preprint, 27~December 2026, DOI 10.5281/zenodo.25693580.
+
+\bibitem[Aba26b]{Aba26b} O.~Abas, \emph{Iterated projection bodies near ellipsoids: sharp convergence rate without regularity assumptions}, unrefereed preprint, 27~December 2026, DOI 10.5281/zenodo.25693637.
+```
+
+md5 before: `main.tex` 0e1c2564e176a0de6c8ad55341d039da; after: `main.tex` 33d4b5bbe323cb51985baeca87a2e882, `main.pdf` 001c2191096e79bfcb70993e75af12d1, 17 pages. Every old string occurred exactly once.

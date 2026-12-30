@@ -436,3 +436,49 @@ For $n\ge4$ we have no analogue of Theorem~\ref{thm2} for the surface areas of t
 
 \bibitem[Rus08]{Rus08}
 ```
+
+## Version 2.4 (15:19 PT, 29 December 2026): a later preprint on bodies of revolution, a dead link; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Sections 14 and 15 (N114, N115).
+
+1. version line (line 52 of the text before)
+   Old:
+```tex
+\date{Version 2.3, 28 December 2026}
+```
+   New:
+```tex
+\date{Version 2.4, 29 December 2026}
+```
+
+2. Section 1.4, remark after Theorem B' (line 168 of the text before)
+   Old:
+```tex
+and found no gap.)
+```
+   New:
+```tex
+and found no gap. Note added on 29~December 2026: for two origin-symmetric \emph{convex} bodies of revolution in $\R^n$ neither smoothness nor a common axis is needed, by a later preprint of Zh.~Wang \cite[Theorem~1.1]{Wan26}, not refereed and not checked by us.)
+```
+
+3. reference: the public repository is no longer accessible (line 1134 of the text before)
+   Old:
+```tex
+ (not accessible on 28~December 2026)
+```
+   New:
+```tex
+ (no longer public on 29~December 2026)
+```
+
+4. new reference (line 1136 of the text before)
+   Inserted before
+```tex
+\bibitem[Yas10]{Yas10}
+```
+   the text
+```tex
+\bibitem[Wan26]{Wan26} Zh.~Wang, \emph{Central section boundary areas: uniqueness for rough convex bodies of revolution and local Sobolev stability}, unrefereed preprint, 28~December 2026, DOI 10.5281/zenodo.25743614.
+```
+
+md5 before: `main.tex` 4258e8d87e1b86674a9692bd98c5ec87; after: `main.tex` 4d7becc92f269c796af475fde103a008, `main.pdf` b20dc73fa198f767394f6075e0ea563b, 25 pages. Every old string occurred exactly once.

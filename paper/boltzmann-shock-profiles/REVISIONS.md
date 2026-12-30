@@ -2,6 +2,54 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/boltzmann-shock-profiles
 
+## 29 December 2026, 15:10 PT: note on two later independent proofs, two references
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 12 (N183).
+
+1. Section 1.3, what is new (line 173 of the text before)
+   Old:
+```tex
+As far as we know, Theorems~\ref{thm:main}--\ref{thm:every} are new.
+```
+   New:
+```tex
+As far as we know, Theorems~\ref{thm:main}--\ref{thm:every} were new when they were recorded on 22~December 2026. (Note added on 29~December 2026: for hard spheres there are two later independent proofs that a profile exists at every Mach number. Jin \cite{Jin26}, public since 24~December, also uses finite systems and an index argument. Wynter \cite{Wyn26}, public since 28~December, continues the weak shocks by Fredholm theory and gives a formal proof; he also has, for Mach numbers close to $1$, uniqueness up to translation among all profiles that converge to $M_\pm$ in a weighted supremum norm. Both texts are not refereed, and we have not checked them.)
+```
+
+2. Section 1.5, open questions (line 193 of the text before)
+   Old:
+```tex
+We do not know whether the profile is unique up to translations,
+```
+   New:
+```tex
+We do not know whether the profile is unique up to translations (for Mach numbers close to $1$ see \cite{Wyn26} and the note in Section~\ref{ss:known}),
+```
+
+3. new reference (line 1641 of the text before)
+   Inserted before
+```tex
+\bibitem{KP}
+```
+   the text
+```tex
+\bibitem{Jin26}
+K.~Jin, \emph{Hard-sphere Boltzmann shock profiles at arbitrary Mach number}, unrefereed preprint, Hexagon 2612.07595v1, 25~December 2026.
+```
+
+4. new reference (line 1710 of the text before)
+   Inserted before
+```tex
+\end{thebibliography}
+```
+   the text
+```tex
+\bibitem{Wyn26}
+D.~Wynter, \emph{Large-amplitude shock profiles for the hard-sphere Boltzmann equation}, formal proof with a description, unrefereed, version~0.1.0, 29~December 2026, DOI 10.5281/zenodo.25736362.
+```
+
+md5 before: `main.tex` 35ac5ed83a4d203fe4a6a0a50ecfb7c5; after: `main.tex` e8a5c0d160b06400d17c607d82567d73, `main.pdf` 7326f4bb24b5e2f8c53eda478889c653, 39 pages. Every old string occurred exactly once.
+
 ## Final version (22 December 2026, 10:16 PT)
 
 Basis: draft 3, `main.tex` md5 03a007e536143b4d3738753cb9642b74 (39 pages). Reason: the two paper audits of draft 3, both ACCEPT WITH FIXES, 0 fatal, 0 major, 3 minor. No theorem and no proof is changed; the numbers of all theorems, lemmas, propositions and formulas are those of draft 3. The bibliography has two new entries, [24] and [25]; the old [24]–[57] are now [26]–[59].

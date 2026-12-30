@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## Version 2.2 (15:26 PT, 29 December 2026): dead links marked; the paper stays FINAL
+
+The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The references to it now say so; commit and date are kept. Nothing else changed. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `63c90adc9136e9a62e74e82883ce31a3`, `main.pdf` md5 `2cd664993a536bfbb69c945843648040`, 28 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `2a3d90e48b47b0ecd69bfb213c89f9ef`, `main.pdf` md5 `5866104ac8073cb8d397cfc56db29bb4`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 **Version 2.1, Tuesday 22 December 2026, 17:15 PT: credits added.** The abstract and Section 1.1 say "also if the inner body is a disc", and Section 1.3 reports that Conjecture 2 of Barker and Larman was shown to be false for other inner bodies on 17 December 2026 (A. Vázquez Velasco, not refereed; we have checked only the planar example). Two references added. No theorem, proof or number changed; the new sentences were not read by the paper auditors. The file table below is that of version 2.1.
 
 **Credit line, Tuesday 22 December 2026, 17:34 PT (version number unchanged).** Section 1.3: the manuscript of 12 October 2026 on all dimensions n ≥ 4, until now mentioned only through [Che26], is cited directly as [EC26]; it is public since 14 October 2026 (not refereed, not checked by us). One reference added. No theorem, proof or number changed. See `REVISIONS.md`.

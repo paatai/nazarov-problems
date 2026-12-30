@@ -1,5 +1,11 @@
 # Status — paper/intersection-twisted
 
+## Version 1.3 (2026-12-29 15:19 PT; a later preprint, a dead link)
+
+§1.3 names a later preprint of Zh. Wang (29 December 2026, DOI 10.5281/zenodo.25741552, not refereed; statement read, not checked by us) with a uniform exponential rate for origin-symmetric convex bodies. The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The reference to it now says so; commit and date are kept. Nothing else changed. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `62bed01e667205fd50718cd148935e0d`, `main.pdf` md5 `c18d17b6694859327258c082f3063c2f`, 17 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `075f226ce4de34e7abb47ea16855ebe5`, `main.pdf` md5 `61ce8737e4b6033bb3d6623d6c94f173`; the md5 sums and page numbers further below belong to it or to older versions.
+
 ## Version 1.2 (2026-12-28 12:24 PT; source of an open question, and a later result)
 
 **Version 1.2 (one sentence each in §1.2, §1.3 and Problem 9.1, two bibliography entries).** The question whether the iterates of every star body converge to the ball (Problem 9.1) was asked by Fish, Nazarov, Ryabogin and Zvavitch in 2010 (slides of a talk of A. Zvavitch, [Zva10], slide 30); Theorem B answers it for origin-symmetric convex bodies. A later text of A. Vázquez Velasco ([Vaz26], 18 December 2026, not refereed; proof read by one automated reader, no gap found) proves convergence in fixed coordinates, with the exact rate, for these bodies. No theorem, proof or number changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`, section "Version 1.2". `main.tex` md5 `075f226ce4de34e7abb47ea16855ebe5`, `main.pdf` md5 `61ce8737e4b6033bb3d6623d6c94f173`, 17 pages; clean log. The paper stays FINAL.

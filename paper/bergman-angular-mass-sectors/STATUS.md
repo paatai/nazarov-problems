@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## Version 1.3 (15:25 PT, 29 December 2026): dead links marked; the paper stays FINAL
+
+The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The references to it now say so; commit and date are kept. Nothing else changed. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `c4f7efb161de9f3452ce6b7686f6c7b3`, `main.pdf` md5 `12938d92b1bb0c68a526f71712959650`, 10 pages (before: 9). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `a2c01203c7746c6d4a5d628254daf1bd`, `main.pdf` md5 `adc3799cb55f5da5ef9002668ea0fc10`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 **Version 1.2**, Tuesday 22 December 2026, 17:03 PT (version 1.1: 02:04 PT; version 1: 00:48 PT). Changes: `REVISIONS.md`.
 
 **Version 1.2 gives the credit for an earlier proof.** Theorem 1 (for integrable f), Theorem 2 and the conjecture of Ortel and Smith were first proved by A. Vázquez Velasco, in two public texts of 18 December 2026 (https://github.com/aadrianvv/kiwi-math-slopdrop, commits 28440f42b0 and c87e2f54e3; not refereed; read completely by two readers of this project: `catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`). Ours remain: the statement of Corollary 3 on the essential range, Remarks 4.1, 4.2 and 5.1, and the proof. Changed: abstract, Sections 1.1–1.3, two references. No statement, no proof and no number of a statement or formula changed. The new sentences were not read by the paper auditors.

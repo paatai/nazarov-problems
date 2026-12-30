@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## 29 December 2026, 15:19 PT: a later preprint on bodies of revolution, a dead link
+
+The subsection on what remains open names a later preprint of Zh. Wang (28 December 2026, DOI 10.5281/zenodo.25743614, not refereed; statement read, not checked by us) on two convex bodies of revolution with different axes. The reference to the companion paper now names version 2.4. The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The reference to it now says so; commit and date are kept. Nothing else changed. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `c0940d0145579c36db847e5ed6617306`, `main.pdf` md5 `c1033adf01b0026c89443dfadc22f59d`, 15 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `25541414b869de1a2749025308539a79`, `main.pdf` md5 `5d17f9963f7391f8aedc78e7ee3219af`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 - **Title:** *Origin-symmetric convex bodies with constant perimeters of central sections are balls*. 15 pages, 15 references, `amsart`. Merged 22 December 2026, 15:12 PT.
 - **Problem:** N114 (Gardner's Problem 7.6 in the case in which one of the two bodies is a ball), solved; since 28 December 2026 recorded as solved in the literature. **Target:** `targets/central-section-perimeters-3`, part 4 (`AUDIT.md`: Theorem 10 and Corollary 11 are verified).
 - **Results:** Theorem 1 = Theorem 10 of the target = Main Theorem of the sheet. Corollary 2 = Corollary 11 (sections by two-dimensional subspaces of ℝⁿ). Nothing else is claimed.

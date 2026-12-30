@@ -2,6 +2,42 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/bergman-angular-mass-sectors
 
+## Version 1.3 (15:25 PT, 29 December 2026): dead links marked; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 20.
+
+1. version line (line 34 of the text before)
+   Old:
+```tex
+\date{Version 1.2, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 1.3, 29 December 2026}
+```
+
+2. reference: the public repository is no longer accessible (line 477 of the text before)
+   Old:
+```tex
+file \nolinkurl{ortel-smith-bergman-angular-mass.md}.
+```
+   New:
+```tex
+file \nolinkurl{ortel-smith-bergman-angular-mass.md} (no longer public on 29~December 2026).
+```
+
+3. reference: the public repository is no longer accessible (line 480 of the text before)
+   Old:
+```tex
+file \nolinkurl{ortel-smith-bergman-sharp-weighted-angle.md}.
+```
+   New:
+```tex
+file \nolinkurl{ortel-smith-bergman-sharp-weighted-angle.md} (no longer public on 29~December 2026).
+```
+
+md5 before: `main.tex` a2c01203c7746c6d4a5d628254daf1bd; after: `main.tex` c4f7efb161de9f3452ce6b7686f6c7b3, `main.pdf` 12938d92b1bb0c68a526f71712959650, 10 pages. Every old string occurred exactly once.
+
 ## Version 1.2 (17:03 PT, 22 December 2026): credit for an earlier proof; the paper stays FINAL
 
 Reason: `catalog/recheck/sweep5_B.md`, Section 3.1; `catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`. Theorem 1 for integrable functions, Theorem 2 and the conjecture of Ortel and Smith are in two public texts of A. Vázquez Velasco of 18 December 2026, three days before our proof. No statement, no proof and no number of a statement or formula changed.

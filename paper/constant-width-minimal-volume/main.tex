@@ -30,13 +30,13 @@
 
 \title[The smallest volume of bodies of constant width]{The smallest volume of bodies of constant width\\ in high dimensions}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{22 December 2026}
+\date{22 December 2026; notes added on 29 December 2026}
 
 \subjclass[2020]{Primary 52A40; Secondary 52A20, 52A23, 52A38, 52A55}
 \keywords{Bodies of constant width, Blaschke--Lebesgue problem, effective radius, completion, Brunn--Minkowski inequality, spherical bodies of constant width, symmetries of a simplex}
 
 \begin{abstract}
-Let $r_n$ be the radius of the ball in $\R^n$ whose volume is the smallest volume of a body of constant width $2$. In 1988 Schramm asked to show that $\lim r_n$ exists and to compute it. We prove that the limit $r_\infty$ exists, and that $r_{kn}\le(6\sqrt n)^{1/n}r_n$ for all $k,n\ge1$. We also prove that $r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$, so the limit is larger than Schramm's lower bound $\sqrt3-1=0.7320\ldots$. The known upper bound is $0.89071\ldots$, by Arman, Bondarenko, Nazarov, Prymak and Radchenko. We give a formula for $r_\infty$ as an infimum over single bodies of constant width in all dimensions, and we show that the corresponding limit on the sphere exists for every width. Finally we prove that $0.89071\ldots$ is the exact value of the limit in two symmetric classes: for the bodies that are invariant under all permutations of the coordinates, or only under the permutations inside $o(n/\log n)$ blocks of coordinates, and for the bodies with the symmetries of a regular simplex. On the exponential scale this gives a positive answer to a question of Arman, Bondarenko, Prymak and Radchenko about the second class.
+Let $r_n$ be the radius of the ball in $\R^n$ whose volume is the smallest volume of a body of constant width $2$. In 1988 Schramm asked to show that $\lim r_n$ exists and to compute it. We prove that the limit $r_\infty$ exists, and that $r_{kn}\le(6\sqrt n)^{1/n}r_n$ for all $k,n\ge1$. We also prove that $r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$, so the limit is larger than Schramm's lower bound $\sqrt3-1=0.7320\ldots$. (Note added on 29~December 2026: a later text of L.~Eriksson has $r_\infty>0.85607$.) The known upper bound is $0.89071\ldots$, by Arman, Bondarenko, Nazarov, Prymak and Radchenko. We give a formula for $r_\infty$ as an infimum over single bodies of constant width in all dimensions, and we show that the corresponding limit on the sphere exists for every width. Finally we prove that $0.89071\ldots$ is the exact value of the limit in two symmetric classes: for the bodies that are invariant under all permutations of the coordinates, or only under the permutations inside $o(n/\log n)$ blocks of coordinates, and for the bodies with the symmetries of a regular simplex. On the exponential scale this gives a positive answer to a question of Arman, Bondarenko, Prymak and Radchenko about the second class.
 \end{abstract}
 
 \maketitle
@@ -82,7 +82,7 @@ So the smallest volume of a body of constant width $2$ in $\R^n$ is $(r_\infty+o
 $r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$
 \end{theorem}
 
-Together with \eqref{eq:upper} we have $0.7919<r_\infty<0.8908$. In particular $r_\infty>\sqrt3-1=0.7320\ldots$, so the lower bound in \eqref{eq:schramm} is not asymptotically sharp. In 2025 it was still the best known lower bound \cite[Section~6.3.1]{AF25}, and we found no later improvement in high dimensions.
+Together with \eqref{eq:upper} we have $0.7919<r_\infty<0.8908$. In particular $r_\infty>\sqrt3-1=0.7320\ldots$, so the lower bound in \eqref{eq:schramm} is not asymptotically sharp. In 2025 it was still the best known lower bound \cite[Section~6.3.1]{AF25}, and we found no improvement in high dimensions that is older than this paper. (Note added on 29~December 2026: two later texts of L.~Eriksson, which are not refereed, have better bounds. The first one \cite{Er26a}, of 23~December 2026, has $|K|>\frac12\,0.8554^n\kappa_n$ for every body $K\subset\R^n$ of constant width $2$ and every $n$. The second one \cite[Theorem~1]{Er26b}, of 26~December 2026, has $r_\infty>0.85607$ and $|K|>2^{-1/2}r_\infty^n\kappa_n$. It also contains another proof of the existence of the limit and another formula for it.)
 
 For a body $K\subset\R^n$ of constant width $2$ let
 \begin{equation}\label{eq:FK}
@@ -109,7 +109,7 @@ where $K$ runs over all spherical bodies of constant width $w$ in $\bS^n$; the d
 For every $w\in(0,\pi)$ the limit of $\sigma_n(w)$ as $n\to\infty$ exists.
 \end{theorem}
 
-For $w=\frac\pi2$ this follows from a stronger result: by the unrefereed preprint \cite{Rad26} of Radchenko the smallest measure of a spherical body of constant width $\frac\pi2$ is $2^{-n-1}\mu_n(\bS^n)$, and it is attained by the orthants, as Bezdek had conjectured (see \cite[Section~1]{HPS26}). So $\lim\sigma_n(\frac\pi2)=1/\sqrt2$.
+For $w=\frac\pi2$ this follows from a stronger result: by the unrefereed preprint \cite{Rad26} of Radchenko the smallest measure of a spherical body of constant width $\frac\pi2$ is $2^{-n-1}\mu_n(\bS^n)$, and it is attained by the orthants, as Bezdek had conjectured \cite[Conjecture~1.6]{Bez12} (see also \cite[Section~1]{HPS26}). So $\lim\sigma_n(\frac\pi2)=1/\sqrt2$.
 
 \subsection{Symmetric bodies}\label{ss:symintro}
 For $v\in\R^n$ let $v_+$ and $v_-$ be the vectors of the positive and of the negative parts of the coordinates, so $v=v_+-v_-$. The bodies in \eqref{eq:upper} are
@@ -667,7 +667,7 @@ Hence $|K_\eps|<|M_n|$ for small $\eps>0$. Similar perturbations give necessary 
 
 \section{Open problems}\label{s:open}
 
-(1) \emph{The value of $r_\infty$.} We know $0.7919<r_\infty<0.8908$. By Theorem~\ref{thm:formula} every body $K$ of constant width $2$ with $\Theta(K)<r_0$ would improve the upper bound. By Theorem~\ref{thm:sym} an example with a smaller rate must have fewer symmetries than $M_n$ and $U_n$.
+(1) \emph{The value of $r_\infty$.} We know $0.7919<r_\infty<0.8908$ by the results above; the best lower bound now is $0.85607$ \cite{Er26b}. By Theorem~\ref{thm:formula} every body $K$ of constant width $2$ with $\Theta(K)<r_0$ would improve the upper bound. By Theorem~\ref{thm:sym} an example with a smaller rate must have fewer symmetries than $M_n$ and $U_n$.
 
 (2) \emph{Monotonicity.} Is $r_{n+1}\le r_n$ for all $n$? This is Schramm's Problem~1.
 
@@ -692,11 +692,20 @@ S.~Artstein-Avidan and D.~I.~Florentin, \emph{An in-depth study of ball-bodies},
 \bibitem[AG11]{AG11}
 H.~Anciaux and B.~Guilfoyle, \emph{On the three-dimensional Blaschke--Lebesgue problem}, Proc. Amer. Math. Soc. \textbf{139} (2011), no.~5, 1831--1839.
 
+\bibitem[Bez12]{Bez12}
+K.~Bezdek, \emph{Illuminating spindle convex bodies and minimizing the volume of spherical sets of constant width}, Discrete Comput. Geom. \textbf{47} (2012), no.~2, 275--287; arXiv:1102.1194.
+
 \bibitem[Bla15]{Bla15}
 W.~Blaschke, \emph{Konvexe Bereiche gegebener konstanter Breite und kleinsten Inhalts}, Math. Ann. \textbf{76} (1915), no.~4, 504--513.
 
 \bibitem[DZ26]{DZ26}
 B.~Duan and D.~Zhang, \emph{On the $n$-dimensional Blaschke--Lebesgue problem}, arXiv:2610.38257v1 (2026).
+
+\bibitem[Er26a]{Er26a}
+L.~Eriksson, \emph{A volume lower bound for bodies of constant width in high dimensions}, unrefereed working paper, version~1, 23~December 2026, DOI 10.5281/zenodo.25660770.
+
+\bibitem[Er26b]{Er26b}
+L.~Eriksson, \emph{The limit of minimum effective radii for bodies of constant width}, unrefereed working paper ARR-2026-6ZP38XJ71V8SEVX8, version~1, 26~December 2026, \url{https://airr.science/papers/ARR-2026-6ZP38XJ71V8SEVX8/}.
 
 \bibitem[FM26]{FM26}
 J.~Falc\'o and S.~Myroshnychenko, \emph{Area minimization among group-invariant planar convex bodies of constant width}, arXiv:2608.05125v1 (2026).

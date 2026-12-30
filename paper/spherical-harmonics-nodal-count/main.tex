@@ -47,10 +47,11 @@
 \keywords{Spherical harmonics, nodal set, nodal domains, nodal length, Faber--Krahn inequality, isoperimetric inequality, Pleijel's theorem, Leydold's conjecture}
 
 \begin{abstract}
-Let $N(f)$ be the number of connected components of the nodal set of a real spherical harmonic $f\not\equiv0$ of degree $n$ on the two-dimensional sphere. Nazarov and Sodin noted that the sharp asymptotic upper bound for $N(f)$ is unknown. We prove that $N(f)\le n/\sin\theta_n$, where $\theta_n$ is the smallest zero of $\theta\mapsto P_n(\cos\theta)$. Hence $\kN=\limsup_{n\to\infty}n^{-2}\max_fN(f)$ is at most $1/\jz=0.4158\ldots$, where $\jz$ is the first zero of the Bessel function $J_0$, and we show that $\kN<1/\jz$. For large $n$ only the bound for the number of nodal domains was known, about $0.69\,n^2$. The proof compares the length of the nodal set with the length of one component. It follows that nodal components and nodal domains have different constants, since the constant for nodal domains is at least $\frac12$, and that a spherical harmonic of degree $n\ge2$ with the maximal number of nodal domains always has singular zeros. Similar bounds hold on spheres of higher dimension and on flat tori. We also give a short proof that $\kN>\frac14$, a result of a companion paper. For all large $n=2m$ divisible by $28$ there are nonsingular spherical harmonics of degree $n$ with more than $m^2+m+1$ nodal domains; this disproves a conjecture in Leydold's thesis of 1993. But all spherical harmonics in a neighbourhood of $P_n^m(\cos\theta)\cos m\varphi$ have at most $m(n-m+1)$ nodal components. The value of $\kN$ is still open.
+Let $N(f)$ be the number of connected components of the nodal set of a real spherical harmonic $f\not\equiv0$ of degree $n$ on the two-dimensional sphere. Nazarov and Sodin noted that the sharp asymptotic upper bound for $N(f)$ is unknown. We prove that $N(f)\le n/\sin\theta_n$, where $\theta_n$ is the smallest zero of $\theta\mapsto P_n(\cos\theta)$. Hence $\kN=\limsup_{n\to\infty}n^{-2}\max_fN(f)$ is at most $1/\jz=0.4158\ldots$, where $\jz$ is the first zero of the Bessel function $J_0$, and we show that $\kN<1/\jz$. For large $n$ only the bound for the number of nodal domains was known, about $0.69\,n^2$. The proof compares the length of the nodal set with the length of one component. It follows that nodal components and nodal domains have different constants, since the constant for nodal domains is at least $\frac12$, and that a spherical harmonic of degree $n\ge2$ with the maximal number of nodal domains always has singular zeros. Similar bounds hold on spheres of higher dimension and on flat tori. We also give a short proof that $\kN>\frac14$, a result of a companion paper. For all large $n=2m$ divisible by $28$ there are nonsingular spherical harmonics of degree $n$ with more than $m^2+m+1$ nodal domains; this disproves a conjecture in Leydold's thesis of 1993, which is false already in degree $10$. But all spherical harmonics in a neighbourhood of $P_n^m(\cos\theta)\cos m\varphi$ have at most $m(n-m+1)$ nodal components. The value of $\kN$ is still open.
 \end{abstract}
 
 \maketitle
+\enlargethispage{4pt}
 
 \section{Introduction}
 
@@ -155,7 +156,7 @@ In particular $\kN\ge\frac14+c_0>\frac14$. Numerically, $0.00108<c_0<0.00109$.
 For all sufficiently large $n=2m$ divisible by $28$ there is a nonsingular spherical harmonic of degree $n$ with more than $m^2+m+1$ nodal domains. So the conjecture in \cite[p.~66]{Ley93} is false for these degrees.
 \end{corollary}
 
-Theorem~\ref{t:lower}, Corollary~\ref{c:leydold} and Theorem~\ref{t:local} below are also contained in the companion paper \cite{SH}. There the construction is carried out with explicit constants, and $n\ge2128$ is sufficient in Corollary~\ref{c:leydold}. The proof of Theorem~\ref{t:lower} in the present paper is shorter, but it gives no explicit bound for $n$. The better known conjecture of Leydold \cite[p.~9]{Ley93}, \cite{Ley96}, that $\max_{\Hn}D=M_n$, concerns all spherical harmonics and is not affected.
+Theorem~\ref{t:lower}, Corollary~\ref{c:leydold} and Theorem~\ref{t:local} below are also contained in the companion paper \cite{SH}. There the construction is carried out with explicit constants, and $n\ge2128$ is sufficient in Corollary~\ref{c:leydold}. (Note added on 29~December 2026: the conjecture in \cite[p.~66]{Ley93} fails also for $n=10$. The icosahedral harmonic of degree $10$ has $32$ maxima \cite[Fig.~18(c)]{DXKRB17}, which lie in different nodal domains, so there is a nonsingular harmonic of degree $10$ with at least $33>31$ nodal domains; a short proof is in the introduction of \cite{SH}.) The proof of Theorem~\ref{t:lower} in the present paper is shorter, but it gives no explicit bound for $n$. The better known conjecture of Leydold \cite[p.~9]{Ley93}, \cite{Ley96}, that $\max_{\Hn}D=M_n$, concerns all spherical harmonics and is not affected.
 
 The harmonics in Theorem~\ref{t:lower} are perturbations of the separable harmonic $P_n^{n/2}(\cos\theta)\cos\frac n2\varphi$ at two very different scales. For even $n$, very small perturbations of separable harmonics cannot do better than the examples in \cite{Ley93}.
 
@@ -736,7 +737,7 @@ Finally, let $g\in U$ be arbitrary. By Proposition~\ref{p:nonsing}(i), (ii) ther
 
 (3) \emph{Nodal domains.} We know that $\frac12\le\kD\le4/\jz^2-\delta$ with a tiny $\delta>0$ \cite{Don14}. Leydold's conjecture $\max_{\Hn}D=M_n$ is open for $n\ge7$. By Theorem~\ref{t:domains}(b) only singular harmonics have to be considered.
 
-(4) \emph{Nonsingular harmonics of even degree.} The maximal number of nodal domains of nonsingular harmonics of degree $n=2m$ is $m^2+m+1$ for $n=2$ and $n=4$, by \cite[Corollary~1]{Ley93} or Theorem~\ref{t:domains}(c), and it is larger for all large multiples of $28$. We do not know it for any other even degree.
+(4) \emph{Nonsingular harmonics of even degree.} The maximal number of nodal domains of nonsingular harmonics of degree $n=2m$ is $m^2+m+1$ for $n=2$ and $n=4$, by \cite[Corollary~1]{Ley93} or Theorem~\ref{t:domains}(c), and it is larger for $n=10$ \cite{DXKRB17,SH} and for all large multiples of $28$. We do not know its value for any even $n\ge6$, nor whether it is $m^2+m+1$ for $n=6$ or $n=8$.
 
 (5) \emph{The neighbourhood in Theorem~\ref{t:local}.} How large can it be? By Remark~\ref{r:U} its radius in the maximum norm is less than $C/n$ if $n=2m$ is a large multiple of $28$ and $Y_{n,m}$ is normalized by $\max|Y_{n,m}|=1$.
 
@@ -775,6 +776,9 @@ J.~Br\"uning and D.~Gromes, \emph{\"Uber die L\"ange der Knotenlinien schwingend
 \bibitem[Che76]{Che76}
 S.~Y.~Cheng, \emph{Eigenfunctions and nodal sets}, Comment. Math. Helv. \textbf{51} (1976), 43--55.
 
+\bibitem[DXKRB17]{DXKRB17}
+S.~Dharmavaram, F.~Xie, W.~Klug, J.~Rudnick and R.~Bruinsma, \emph{Orientational phase transitions and the assembly of viral capsids}, Phys. Rev. E \textbf{95} (2017), 062402. DOI 10.1103/PhysRevE.95.062402; arXiv:1701.04452.
+
 \bibitem[Don14]{Don14}
 H.~Donnelly, \emph{Counting nodal domains in Riemannian manifolds}, Ann. Global Anal. Geom. \textbf{46} (2014), no.~1, 57--61.
 
@@ -791,7 +795,7 @@ V.~M.~Gichev, \emph{Some remarks on spherical harmonics}, St. Petersburg Math. J
 A.~Harnack, \emph{Ueber die Vieltheiligkeit der ebenen algebraischen Curven}, Math. Ann. \textbf{10} (1876), 189--198.
 
 \bibitem[Iva26]{SH}
-Curated by Paata Ivanisvili, \emph{Spherical harmonics with more than $n^2/4$ nodal components, and a conjecture of Leydold}, companion paper, version~1.1, 2026.
+Curated by Paata Ivanisvili, \emph{Spherical harmonics with more than $n^2/4$ nodal components, and a conjecture of Leydold}, companion paper, version~1.3, 2026.
 
 \bibitem[JM09]{JM09}
 D.~Jakobson and D.~Mangoubi, \emph{Tubular neighborhoods of nodal sets and Diophantine approximation}, Amer. J. Math. \textbf{131} (2009), no.~4, 1109--1135.

@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## 29 December 2026, 15:25 PT: Leydold's conjecture for nonsingular harmonics fails already in degree 10 (note, one reference)
+
+The abstract, the text after the corollary on Leydold's conjecture and open question (4) say that this conjecture fails also for n = 10 (icosahedral harmonic, Dharmavaram et al., Phys. Rev. E 95 (2017), 062402; short proof in version 1.3 of the companion paper `paper/spherical-harmonic-components`). The reference to the companion paper now names version 1.3. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `674b277d4a33e1646fd9d4cb9b1aeb90`, `main.pdf` md5 `ad917c34bcfc9ec467ca4fdd565a1ebc`, 18 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `180246b4c8db75133eeee8543ca8d595`, `main.pdf` md5 `e1d2d9954600081af8b498931e8e7755`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 Final version of 22 December 2026, 08:25 PT, 18 pages. Draft 1 (07:30 PT, `main.tex` md5 31c741f344743c1fb2e8bcf7eb45f934) is the version that both auditors read.
 
 - Title: *The number of nodal components of spherical harmonics*. Problem N089. 18 pages, `amsart`, 34 references, one figure.

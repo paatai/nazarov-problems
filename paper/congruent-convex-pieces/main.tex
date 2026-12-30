@@ -106,7 +106,7 @@ Let now $n$ be $p$ or $2p$ and let the pieces be quadrilaterals. Let $\chi$ be a
 The proof of Theorem~\ref{t:sides}, and with it the proof of Theorem~\ref{t:main}, uses one computation in exact rational arithmetic, described in the proof of Proposition~\ref{p:pent}. Section~\ref{s:special} contains two small tables that can be checked by hand; we checked them by exact computer algebra. The second proof for $n=7$ in Section~\ref{s:seven} is a longer computation. The programs and their outputs are in the directory \texttt{code} that accompanies this paper: \texttt{pentagon\_angles.py} for Proposition~\ref{p:pent}, \texttt{tables.py} for Section~\ref{s:special}, \texttt{types.cpp} and \texttt{search.cpp} for Section~\ref{s:seven}, and \texttt{check\_formulas.py}, a check of the closed formulas for side lengths and areas, which is not needed for the proofs. The computations of Proposition~\ref{p:pent} and of Section~\ref{s:seven} were repeated with independently written programs, with the same results.
 
 \subsection{What remains open}\label{ss:open}
-The original question allows pieces that are not convex or not connected. Then nothing is known to be impossible; $n=5$ is possible with disconnected pieces \cite{Pat}, and $n=7$ is open. For $n=7$ and pieces that are unions of cells of the triangular grid with $49$ cells, a computer search shows that there is no such dissection; see \cite{CPI}, and see there for an earlier computation by Ferudun for connected pieces. For convex pieces the smallest open cases are $n=15$ and $n=20$. For composite $n$ the equation $N_1N_{-1}=3n$ has other solutions, for example $5\cdot9=3\cdot15$, and our method does not exclude them.
+The original question allows pieces that are not convex or not connected. Then nothing is known to be impossible; $n=5$ is possible with disconnected pieces \cite{Pat}, and so is every multiple of $3$ by unrefereed texts of December 2026 \cite{Lib,DTQ} (note added on 29~December 2026); $n=7$ is open. For $n=7$ and pieces that are unions of cells of the triangular grid with $49$ cells, a computer search shows that there is no such dissection; see \cite{CPI}, and see there for an earlier computation by Ferudun for connected pieces. For convex pieces the smallest open cases are $n=15$ and $n=20$. For composite $n$ the equation $N_1N_{-1}=3n$ has other solutions, for example $5\cdot9=3\cdot15$, and our method does not exclude them.
 
 \section{Vertices, walls and rigidity}\label{s:walls}
 
@@ -1030,6 +1030,10 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{Wag} K.~Wagner, \emph{Bemerkungen zum Vierfarbenproblem}, Jahresber.\ Deutsch.\ Math.-Verein.\ \textbf{46} (1936), 26--32.
 
 \bibitem{YZZ} L.~Yuan, C.~T.~Zamfirescu and T.~I.~Zamfirescu, \emph{Dissecting the square into five congruent parts}, Discrete Math.\ \textbf{339} (2016), 288--298.
+
+\bibitem{Lib} yingqi-z20 (name of the account), \emph{Dividing an equilateral triangle into $3q$ congruent parts, and all multiples of $3$} and \emph{An equilateral triangle can be divided into $3$ times any positive integer of congruent parts} (in Chinese; titles translated), unrefereed manuscripts, 27~December 2026, \url{https://github.com/yingqi-z20/congruent-polygon-dissections}, commit 3aafb5bd.
+
+\bibitem{DTQ} dtq1997 (name of the account), \emph{Congruent dissections of polygons}, 27~December 2026, \url{https://github.com/dtq1997/polygon-dissection}, commit f634e4a2; the proof was checked by a proof assistant according to the author.
 
 \end{thebibliography}
 

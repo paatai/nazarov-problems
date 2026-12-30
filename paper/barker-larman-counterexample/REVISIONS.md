@@ -2,6 +2,42 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/barker-larman-counterexample
 
+## Version 2.2 (15:26 PT, 29 December 2026): dead links marked; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 20.
+
+1. version line (line 61 of the text before)
+   Old:
+```tex
+\date{Version 2.1, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 2.2, 29 December 2026}
+```
+
+2. reference: the public repository is no longer accessible (line 1289 of the text before)
+   Old:
+```tex
+barker-larman-ellipsoid-general-inner.md}.
+```
+   New:
+```tex
+barker-larman-ellipsoid-general-inner.md} (no longer public on 29~December 2026).
+```
+
+3. reference: the public repository is no longer accessible (line 1291 of the text before)
+   Old:
+```tex
+yaskin-zhang-many-nested-tangent-section-counterexamples.md}.
+```
+   New:
+```tex
+yaskin-zhang-many-nested-tangent-section-counterexamples.md} (no longer public on 29~December 2026).
+```
+
+md5 before: `main.tex` 2a3d90e48b47b0ecd69bfb213c89f9ef; after: `main.tex` 63c90adc9136e9a62e74e82883ce31a3, `main.pdf` 2cd664993a536bfbb69c945843648040, 28 pages. Every old string occurred exactly once.
+
 ## Credit line after version 2.1 (22 December 2026, 17:34 PT; version number unchanged)
 
 From `main.tex` md5 f2982065861e3481fae7e0c5c59632d5 to md5 1be77b3690800eae83bf6c2b2f1463c4; 28 pages as before. Reason: the manuscript of 12 October 2026 on dimensions n ≥ 4 is public (first public commit 14 October 2026, 06:28 UTC). Read by us: title, date, abstract and the statements of the theorems; not the proofs.

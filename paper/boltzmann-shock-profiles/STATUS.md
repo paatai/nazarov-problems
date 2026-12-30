@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## 29 December 2026, 15:10 PT: note on two later independent proofs, two references
+
+Section 1.3 now says that Theorems 1–5 were new when they were recorded (22 December 2026) and names two later independent proofs that a profile exists for hard spheres at every Mach number: K. Jin (Hexagon 2612.07595, public since 24 December 2026) and D. Wynter (formal proof, DOI 10.5281/zenodo.25736362, public since 28 December 2026). Both are not refereed; we read the statements, not the proofs. Section 1.5 refers to Wynter for uniqueness up to translation at Mach numbers close to 1. The numbers of the later references change. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `e8a5c0d160b06400d17c607d82567d73`, `main.pdf` md5 `7326f4bb24b5e2f8c53eda478889c653`, 39 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `35ac5ed83a4d203fe4a6a0a50ecfb7c5`, `main.pdf` md5 `dca65e9f43d64daa43bf38e51503456f`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 - Title: "Shock profiles of the Boltzmann equation at every Mach number". 39 pages, `amsart`. Final version of 22 December 2026, 10:16 PT.
 - Problem N183 (solved; sheet N183). Targets: `targets/boltzmann-shock-profiles` and `targets/boltzmann-shock-profiles-2`; records: the two files `AUDIT.md` there.
 - Theorem 5 (the statement on every profile): proved; hostile audit and two independent blind reconstructions passed (22 December 2026, entry of 17:21 PT; `audit_hostile_F.md`, of `main.tex` with the md5 below, and `blind_reconstruction_F1.md`, `blind_reconstruction_F2.md`, both of level 1, in `targets/boltzmann-shock-profiles`; record: `AUDIT.md` there, "Statement F"). Before that it had one proof and three line-by-line readings. The two reconstructions do not cover the assertions of Theorem 3 for f and those of Theorem 2(d), which A.5 deduces from them: these rest on Theorem 3 in the form of Remark 10.8(i), which has its own checks (A5). `main.tex` and `main.pdf` are unchanged: they contain no remark on the checks.

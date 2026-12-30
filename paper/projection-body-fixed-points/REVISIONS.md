@@ -2,6 +2,42 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/projection-body-fixed-points
 
+## Version 4.2 (15:10 PT, 29 December 2026): what is still open after a preprint of O. Abas; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 4 (N108).
+
+1. version line (line 64 of the text before)
+   Old:
+```tex
+\date{Version 4.1, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 4.2, 29 December 2026}
+```
+
+2. Section 8, what is still open (line 1330 of the text before)
+   Inserted after
+```tex
+In $\R^3$: whether every strictly convex solution is an ellipsoid. In $\R^d$, $d\ge4$: the classification of the solutions that are neither polytopes nor bodies of revolution.
+```
+   the text
+```tex
+ (Added in version~4.2: by an unrefereed preprint of Abas \cite[Corollary~2]{Aba26a} of 27~December 2026 every solution in $\R^d$, $d\ge3$, is a linear image of a product of segments, centrally symmetric planar bodies and solutions of dimension at least $3$ that are real-analytic with positive curvature. So one question is left for all $d\ge3$: is every solution of this last kind an ellipsoid?)
+```
+
+3. new reference (line 1399 of the text before)
+   Inserted before
+```tex
+\bibitem[BK68]{BK68}
+```
+   the text
+```tex
+\bibitem[Aba26a]{Aba26a} O.~Abas, \emph{Fixed points of the second projection body operator are analytic or split}, unrefereed preprint, 27~December 2026, DOI 10.5281/zenodo.25693580.
+```
+
+md5 before: `main.tex` 0dec41d61c5003ddd3bd109803881e84; after: `main.tex` 8bc70dcdb716eca445fcf4a9a3583670, `main.pdf` 23d862d58c7f7af68a3407899ae8ecc7, 41 pages. Every old string occurred exactly once.
+
 ## Version 4.1 (04:18 PT, 22 December 2026): what has been settled since version 4; the paper stays FINAL
 
 Reason: sheet N108, `targets/projection-body-fixed-points-3d/AUDIT.md`, `targets/busemann-petty-8-revolution/AUDIT.md`, and the final papers `paper/projection-body-fixed-points-3d` and `paper/busemann-petty-revolution`.

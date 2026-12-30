@@ -41,7 +41,8 @@ proof was checked independently twice by automated readers of this project). For
 Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, for large $n$ only. Let $r_n$ be the
 smallest effective radius of a body of constant width $2$ in $\R^n$ (defined below). Then $r_\infty=\lim_{n\to\infty}r_n$ exists; this is
-the first half of a problem of Schramm (1988). Moreover $0.7919<r_\infty<0.8908$, where the upper bound is known \cite{ABNPR25}.
+the first half of a problem of Schramm (1988). We prove $r_\infty>0.7919$; the best bounds now are $0.85607<r_\infty<0.8908$, where the lower bound is due to L.~Eriksson \cite{Er26b}
+(26~December 2026, unrefereed, later than our result) and the upper bound to \cite{ABNPR25}.
 Among the bodies with the symmetries of a regular simplex, and among the bodies that are invariant under all permutations of the
 coordinates, the exponential rate is exactly $0.89071\ldots$, that of the known examples.
 Nothing is proved here about the volume for a fixed $n\ge4$.
@@ -141,15 +142,22 @@ decreasing \cite[Problem~1]{Sch88} and wrote: ``Show that $\lim_{n\to\infty}r_n$
 \cite{ABNPR25}: for all sufficiently large $n$ there is a body of constant width $2$ with volume $<0.9^n\,\mathrm{Vol}(\mathbb
 B^n)$; more precisely $r_n\le\frac12(n+1)^{1/n}s$, where $\frac12s=0.89071\ldots$ is the least positive root of
 $8x^6-76x^4+54x^2+1=0$; consequently there is $\varepsilon>0$ with $r_n\le1-\varepsilon$ for all $n\ge2$, answering
-Schramm's question. We found no earlier improvement of Schramm's lower bound for large $n$.
+Schramm's question. We found no improvement of Schramm's lower bound for large $n$ that is older than ours of 22~December 2026 (Theorem~2 in Section~\ref{sec:our}: $r_\infty>0.7919$).
+\item \textbf{The best lower bound for large $n$.} L.~Eriksson \cite[Theorem~1]{Er26b} (26~December 2026, unrefereed): the limit $r_\infty$ exists, $0.85607<r_\infty<0.890712$, and
+\[
+\mathrm{Vol}(K)>\tfrac1{\sqrt2}\,r_\infty^n\,\mathrm{Vol}(\mathbb B^n)\quad\text{for every body $K\subset\R^n$ of constant width $2$ and every $n\ge1$.}
+\]
+He also proves a formula for $r_\infty$ in terms of Gaussian integrals of Legendre transforms (Theorem~6) and a criterion, in the form of one integral inequality, for $r_\infty=0.89071\ldots$, the rate of the known examples (Corollary~9). The value of $r_\infty$ and
+the monotonicity of $(r_n)$ are left open there. A reader of this project read the proof of the lower bound, recomputed the constants and found no gap. The existence of the limit was recorded here on 22~December. An earlier text of the
+same author \cite{Er26a} (23~December 2026) has the base $0.8554$: $\mathrm{Vol}(K)>\frac12\bigl(\frac{4277}{5000}\bigr)^n\,\mathrm{Vol}(\mathbb B^n)$ for every $n$ (statement read, proof not checked by us).
 \item \textbf{The sphere.} For $0<w<\pi$ let $\sigma_n(w)$ be the infimum of $(\mu_n(K)/\mu_n(B_n(w/2)))^{1/n}$ over all spherical bodies
 $K\subset S^n$ of constant width $w$; here $\mu_n$ is the rotation invariant measure on $S^n$ and $B_n(w/2)$ is a ball of radius $w/2$.
 Hall--Prymak--Sujsuntinukul \cite[Theorem~1.1]{HPS26} prove $0<\liminf\sigma_n(w)\le\limsup\sigma_n(w)<1$ for every $w$ and remark that the
 existence of the limit is not known. For $w=\frac\pi2$ the minimum of $\mu_n(K)/\mu_n(S^n)$ is $2^{-n-1}$, attained by orthants: Radchenko
-\cite{Rad26} (unrefereed; not checked by this project).
+\cite{Rad26} (unrefereed; not checked by this project). This was a conjecture of K.~Bezdek \cite[Conjecture~1.6]{Bez12}; F.~Nazarov had asked for the minimum in 2018, in the form of self-dual cones in $\R^n$ with large $n$, with the lower bound $(\sqrt2+1)^{-n}$ \cite{MO18}.
 \item \textbf{Dimension $4$.} An unrefereed, computer-assisted preprint \cite{Wan26} (December 2026; automated assistance disclosed;
 not checked by this project) states $0.206553<m_4(1)<0.221836$. The upper bound comes from a body with the symmetries of a regular
-simplex.
+simplex. L.~Eriksson \cite[Theorem~1]{Er26c} (24~December 2026, unrefereed, computer-assisted; statement read, not checked by us) has the better lower bound $m_4(1)>\frac{843}{1250}\cdot\frac{\pi^2}{32}=0.208001\ldots$
 \item \textbf{The simplex-symmetric bodies $U_n$ are not minimizers.} Let $U_n$ be the body of constant width with the symmetries of a regular $n$-simplex that was
 introduced in \cite{ABPR25}. Two older manuscripts of H.~Wang (October 2026, unrefereed, automated assistance disclosed, not checked by us) treat it. In \cite[Theorem~1.1]{Wan26a} the
 volumes of several explicit four-dimensional bodies are put in order by a certified computation, and that of $U_4$ is the smallest. By \cite[Theorem~1.1]{Wan26b} the
@@ -159,7 +167,7 @@ A.~Prymak which says the same for $U_n$ and every $n\ge4$ \cite[Theorem~A.1]{Wan
 
 \subsection*{What remains open}
 For every $n\ge4$: the value of $m_n(w)$ and the minimizers. For large $n$: the value of $r_\infty=\lim r_n$, which exists and
-satisfies $0.7919<r_\infty<0.8908$ (Section~\ref{sec:our}), and whether $(r_n)$ is decreasing. By Theorem~\ref{thm:sym} an example with a rate
+satisfies $0.85607<r_\infty<0.8908$ (\cite{Er26b,ABNPR25}; see also Section~\ref{sec:our}), and whether $(r_n)$ is decreasing. By Theorem~\ref{thm:sym} an example with a rate
 below $0.89071\ldots$ cannot have the symmetries used so far. The proof in \cite{Liu26} is three-dimensional, and nothing is
 claimed there for $n\ge4$.
 
@@ -189,7 +197,7 @@ $\displaystyle r_\infty=\inf_{n\ge1}\,\inf_K\,\Bigl(\frac n{2\pi e}\Bigr)^{1/2}\
 where $K$ runs over the bodies of constant width $2$ in $\R^n$.
 \end{thm}
 \noindent So the minimal volume is $(r_\infty+o(1))^n\kappa_n$ with $0.7919<r_\infty<0.8908$, and Schramm's lower bound
-$\sqrt3-1=0.7320\ldots$ is not the exponential rate. By Theorem~4 every single body in any dimension gives an upper bound for $r_\infty$.
+$\sqrt3-1=0.7320\ldots$ is not the exponential rate. (The later text \cite{Er26b} improves $0.7919$ to $0.85607$.) By Theorem~4 every single body in any dimension gives an upper bound for $r_\infty$.
 
 \smallskip
 \noindent\emph{Proof of Theorem 1.} Let $K\subset\R^n$ have constant width $2$ and volume $r_n^n\kappa_n$. Let $F=F_K$ and $R=\min F$. We may
@@ -294,7 +302,8 @@ cube of dimension $k_n$ and a simplex. For the lower bound one counts the points
 hyperplane $\{\sum x_i=0\}$ of $\R^{n+1}$. The gaps do not change if a multiple of $(1,\dots,1)$ is added, so the proof of (a) works there with the comparison body $M_{n+1}$.
 
 \smallskip
-\noindent\emph{Novelty.} All this is new as far as we can tell, except that for $w=\frac\pi2$ Theorem~3 is contained in \cite{Rad26}. The questions are
+\noindent\emph{Novelty.} All this was new as far as we can tell on 22~December 2026, except that for $w=\frac\pi2$ Theorem~3 is contained in \cite{Rad26}. Since then \cite{Er26b} (26~December 2026) has given another proof of the existence of the limit,
+also by products of bodies, another formula for $r_\infty$, and a better bound than Theorem~2. The questions are
 Schramm's and those of the authors of \cite{ABPR25}; the case $\beta=0$ of the proof of Theorem~2 is Schramm's, and the extremal bodies in Theorem~\ref{thm:sym} are those of \cite{ABNPR25} and \cite{ABPR25}.
 
 \smallskip
@@ -305,7 +314,7 @@ Schramm's and those of the authors of \cite{ABPR25}; the case $\beta=0$ of the p
 
 \smallskip
 \noindent Paper: Curated by Paata Ivanisvili, \emph{The smallest volume of bodies of constant width in high dimensions}
-(\texttt{paper/\allowbreak constant-width-minimal-volume/\allowbreak main.pdf}, 14~pp.; paper final, passed two independent paper audits). It contains complete
+(\texttt{paper/\allowbreak constant-width-minimal-volume/\allowbreak main.pdf}, 15~pp., with notes of 29~December; paper final, passed two independent paper audits). It contains complete
 proofs of all five theorems, Theorem~1 with the better factor $(6\sqrt n)^{1/n}$. In addition it shows that for every $n\ge2$ the body $M_n$ is not even a local minimizer of the
 volume among the bodies of constant width $2$ that are invariant under all permutations of the coordinates (Remark~6.5).
 
@@ -318,6 +327,8 @@ All checks of this project mentioned on this sheet were made by automated reader
 constant width}, Int. Math. Res. Not. IMRN \textbf{2025}, no.~4, rnaf020, DOI 10.1093/imrn/rnaf020; arXiv:2405.18501.
 \bibitem[ABPR25]{ABPR25} A.~Arman, A.~Bondarenko, A.~Prymak, D.~Radchenko, \emph{Small volume bodies of constant width with tetrahedral symmetries}, SIGMA
 \textbf{21} (2025), Paper No.~109, 8~pp., DOI 10.3842/SIGMA.2025.109.
+\bibitem[Bez12]{Bez12} K.~Bezdek, \emph{Illuminating spindle convex bodies and minimizing the volume of spherical sets of constant width}, Discrete Comput. Geom. \textbf{47}
+(2012), 275--287, DOI 10.1007/s00454-011-9369-1; arXiv:1102.1194.
 \bibitem[CFG91]{CFG91} H.~T.~Croft, K.~J.~Falconer, R.~K.~Guy, \emph{Unsolved Problems in Geometry}, Problem Books in
 Mathematics, Springer-Verlag, New York, 1991 (corrected reprint 1994).
 \bibitem[CG83]{CG83} G.~D.~Chakerian, H.~Groemer, \emph{Convex bodies of constant width}, in: Convexity and its
@@ -328,6 +339,12 @@ $0.4144$}, manuscript without an author line in the repository of Yimin Zhong (n
 \bibitem[Cha66]{Cha66} G.~D.~Chakerian, \emph{Sets of constant width}, Pacific J. Math. \textbf{19} (1966), 13--21, DOI
 10.2140/pjm.1966.19.13.
 \bibitem[DZ26]{DZ26} B.~Duan, D.~Zhang, \emph{On the $n$-dimensional Blaschke--Lebesgue problem}, arXiv:2610.38257 (2026).
+\bibitem[Er26a]{Er26a} L.~Eriksson, \emph{A volume lower bound for bodies of constant width in high dimensions}, working paper ARR-2026-7M1JYH0T5R8V1BC2, version~1, 23~December 2026
+(not refereed; automated assistance disclosed by the author), DOI 10.5281/zenodo.25660770, \url{https://airr.science/papers/ARR-2026-7M1JYH0T5R8V1BC2/}.
+\bibitem[Er26b]{Er26b} L.~Eriksson, \emph{The limit of minimum effective radii for bodies of constant width}, working paper ARR-2026-6ZP38XJ71V8SEVX8, version~1, 26~December 2026
+(not refereed; automated assistance disclosed by the author), \url{https://airr.science/papers/ARR-2026-6ZP38XJ71V8SEVX8/}.
+\bibitem[Er26c]{Er26c} L.~Eriksson, \emph{A volume bound above $0.208$ in the four-dimensional Blaschke--Lebesgue problem}, working paper ARR-2026-2THC504BNX8GHA1Q, version~1, 24~December 2026
+(not refereed; automated assistance disclosed by the author), \url{https://airr.science/papers/ARR-2026-2THC504BNX8GHA1Q/}.
 \bibitem[Gru07]{Gru07} P.~M.~Gruber, \emph{Convex and Discrete Geometry}, Grundlehren Math. Wiss. \textbf{336}, Springer,
 Berlin, 2007.
 \bibitem[HPS26]{HPS26} A.~Hall, A.~Prymak, C.~Sujsuntinukul, \emph{Exponential bounds for the spherical Blaschke--Lebesgue problem},
@@ -340,6 +357,8 @@ arXiv:2610.13964 (2026).
 (28~November 2026), 15~pp.; unrefereed.
 \bibitem[MMO19]{MMO19} H.~Martini, L.~Montejano, D.~Oliveros, \emph{Bodies of Constant Width. An Introduction to Convex
 Geometry with Applications}, Birkh\"auser/Springer, Cham, 2019.
+\bibitem[MO18]{MO18} F.~Nazarov (user fedja), \emph{What is the minimal volume of the intersection of a self-dual cone and the unit ball?}, MathOverflow, question 298653 (24~April 2018),
+\url{https://mathoverflow.net/questions/298653}.
 \bibitem[Nis27]{Nis27} A.~Nishioka, \emph{An improved lower bound for the three-dimensional Blaschke--Lebesgue problem from
 spectral and dual perspectives}, J. Math. Anal. Appl. \textbf{566} (2027), no.~1, 131038, DOI 10.1016/j.jmaa.2026.131038;
 arXiv:2606.01754.

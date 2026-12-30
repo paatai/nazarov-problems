@@ -37,7 +37,7 @@
 \textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~2
 (anchor \texttt{\#pr2}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q2.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); every multiple of $3$ is admissible (public manuscripts of others, 27~December 2026, unrefereed).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (1)~every square class is attained: for every
 $n\ge1$ all but finitely many of the numbers $nj^2$, $j=1,2,\dots$, are admissible, with convex pieces with at most four sides. This follows from
 a conjecture of M.~Reid (2007), which we prove: for every odd $m$, the trapezoid formed by $m$ unit triangles in a row tiles every large equilateral
@@ -87,6 +87,17 @@ all sufficiently large scaled copies of itself. Nothing of this was published.
 \cite{Kag}. We found no manuscript. The statement would imply that for every $n$ there is a $j$ with $nj^2\in S$. Reid's conjecture, which is proved in
 Section~\ref{sec:ours}, is stronger, and the proof there is independent of this report. Z.~He \cite{He} (December 2026, unrefereed) counts tilings of trapezoids by straight $m$-iamonds, and leaves the
 existence for general $m$ open.
+\item \emph{Every multiple of $3$ is admissible.} Two manuscripts published by the account yingqi-z20 \cite{Lib} (27~December 2026, 06:04~UTC, in Chinese, unrefereed, automated assistance
+disclosed) prove that for every $m\ge1$ the triangle can be divided into $3m$ congruent pieces. Each piece is a finite union of closed triangles, in general not connected, and reflections
+are used. The first text treats odd $m$, the second one all $m$. A second proof, which uses other arrays of triangles and credits \cite{Lib} with the general construction, was checked by a proof assistant
+(account dtq1997 \cite{DTQ}, 27~December 2026, 16:36~UTC; theorem \texttt{sides\_divide\_twice}: a regular $N$-gon can be divided into $k\ge2$ congruent pieces if $N$ divides $2k$).
+A reader of this project read both texts of \cite{Lib} line by line and found no error, and checked the finite certificate for even $m$ with an independent program; we did not run the proof
+assistant. New are for example $33,39,42,51,57,63,66,69,78$; the number $21$ is marked as possible, without a source, in a table of \cite{DTQ} of 26~December 2026.
+
+\emph{Idea.} Let $m=2h+1$ be odd. In the triangular lattice call a set of $m$ points a \emph{piece} if it consists of a point and two arms of $h$ points each, in opposite directions or
+in directions with the angle $60^\circ$. If the triangular arrays with $N$ and with $N-1$ points on a side can both be tiled by such pieces, then the same $3m$ isometries turn these two
+tilings into a division of $\Delta$ into $3m$ congruent pieces. The tilings come from a rewriting argument for the lengths of the rows modulo $m$, as in Section~\ref{sec:ours}. For $2m$ in
+place of $m$ the arms are paired by means of one fixed pattern in the triangle of side $48$.
 \end{itemize}
 \item \emph{Connected pieces made of grid cells.} A.~Ferudun \cite{OEIS} (29~September 2026) counted by computer the tilings of the triangle
 of side $n$ in the unit triangular grid by $n$ congruent polyiamonds, that is, connected unions of unit cells, moved by symmetries of the
@@ -132,14 +143,17 @@ solver to find solutions but no luck so far.'' The journal Kvant \cite{Kv} (2025
 pieces: whether an equilateral triangle can be cut ``into $7$ or, say, into $11$ equal parts, nobody knows!'' (our translation from the
 Russian). The latest answer in \cite{QA} (2 Aug 2025) only gives new $6$-piece
 dissections.
-\item \emph{Best known results now:} $S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2:\ k\ge1\}$ (and, by
+\item \emph{Best known results now:} $S$ contains all multiples of $3$ \cite{Lib,DTQ} and the numbers $k^2$, $2k^2$, $5k^2$ and $10k^2$, $k\ge1$ (known before were $3k^2$, $6k^2$, $15k^2$, $30k^2$ and, by
 Laczkovich's theorem, some multiples $sk^2$ for each squarefree $s$ listed above), and $7j^2$ for every $j\ge36$: public but unrefereed
 tilings by straight $7$-iamonds (T.~Sirgedas, answer in \cite{QA2}, 2021, a trapezium that stacks to a triangle; C.~Cain, November 2026, every
 triangle whose side is a multiple of $7$ and at least $252$, reported in \cite{Sic}) realize M.~Reid's claim. Cutting each of these
-trapezoids along its axis gives $14j^2\in S$ for $j\ge36$ as well. For all other square classes see the corollary in Section~\ref{sec:ours}. Among $n\le20$ the undecided values are
-$7,11,13,14,17,19$ (tabulation of the known constructions in this project's openness check). The known
-impossibility results concern special pieces only: triangles (primes $N>3$) \cite{Bee2}, five convex pieces \cite{He5}, convex pieces whose number is $p$ or $2p$ with a prime
-$p\ge5$ (Section~\ref{sec:ours}), and pieces made of grid cells (\cite{OEIS} and the finite results in Section~\ref{sec:ours}). No integer is known to lie outside $S$.
+trapezoids along its axis gives $14j^2\in S$ for $j\ge36$ as well. For all other square classes see the corollary in Section~\ref{sec:ours}. Among $n\le30$ the undecided values are
+$7,11,13,14,17,19,22,23,26,28,29$; none of them is a multiple of $3$. The known
+impossibility results concern special pieces or special motions only: triangles (primes $N>3$) \cite{Bee2}, five convex pieces \cite{He5}, convex pieces whose number is $p$ or $2p$ with a prime
+$p\ge5$ (Section~\ref{sec:ours}), and pieces made of grid cells (\cite{OEIS} and the finite results in Section~\ref{sec:ours}). Further drafts in the repository \cite{Lib}
+(27 and 29~December 2026, computer-assisted, unrefereed; statements read, proofs not checked by us) exclude $n=7$ if the pieces arise from one of them by rotations and translations only, if the
+linear parts of the relative motions preserve the set of the three directions of the sides of $\Delta$, or if these linear parts lie in one dihedral group of order six; the general case $n=7$ is called open there. No integer
+is known to lie outside $S$.
 \end{itemize}
 
 \section{Our progress}\label{sec:ours}
@@ -332,8 +346,9 @@ every class. For quadrilaterals this and the right angles of the rectangle leave
 combines it with the parity of the angles.
 
 \medskip
-\noindent\textbf{What remains open.} The set $S$ itself, in particular whether $7\in S$ (among $n\le20$ the undecided values are $7,11,13,14,17,19$), and explicit values of $j_0(n)$; for $n=7$ the
-cases $7j^2$ with $2\le j\le35$. No integer is known to lie outside $S$; the theorem on convex pieces does not decide $7\in S$, because pieces may be non-convex or disconnected
+\noindent\textbf{What remains open.} The set $S$ itself, in particular whether $7\in S$. All multiples of $3$ belong to $S$ \cite{Lib,DTQ}, so the question is open only for numbers that are
+not divisible by $3$; among $n\le30$ the undecided values are $7,11,13,14,17,19,22,23,26,28,29$. Open are also explicit values of $j_0(n)$ for these $n$; for $n=7$ the
+cases $7j^2$ with $2\le j\le35$, $3\nmid j$. No integer is known to lie outside $S$; the theorem on convex pieces does not decide $7\in S$, because pieces may be non-convex or disconnected
 (and $5,10\in S$, although $5$ and $10$ are impossible with convex pieces). For convex pieces the smallest undecided numbers are $15$ and $20$; for them the equation
 $N_1N_{-1}=3n$ above has admissible solutions, $45=5\cdot9$ and $60=6\cdot10$.
 
@@ -346,7 +361,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \texttt{targets/odd-congruent-rectangle/AUDIT.md} (rectangles, with complete proofs in the same folder).
 
 {\raggedright\noindent Paper on convex pieces: Curated by Paata Ivanisvili, \emph{Dividing an equilateral triangle into congruent convex pieces}
-(\texttt{paper/\allowbreak congruent-convex-pieces/\allowbreak main.pdf}, 26~pp.; paper final, passed two independent paper audits). It contains the complete proof of the theorem on congruent convex pieces.\par}
+(\texttt{paper/\allowbreak congruent-convex-pieces/\allowbreak main.pdf}, 27~pp.; paper final, passed two independent paper audits). It contains the complete proof of the theorem on congruent convex pieces.\par}
 
 \noindent Paper on the finite results: Curated by Paata Ivanisvili, \emph{Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces},
 10~pages,\\ \texttt{paper/triangle-dissection/main.pdf}.
@@ -405,5 +420,12 @@ DOI~10.1016/j.disc.2015.08.009.
 \bibitem{Mon} P.~Monsky, \emph{On dividing a square into triangles}, Amer.\ Math.\ Monthly \textbf{77} (1970), 161--164.
 \bibitem{OEIS} A.~Ferudun, sequence A397706 in the On-Line Encyclopedia of Integer Sequences (29 September 2026),
 \url{https://oeis.org/A397706}.
+\bibitem{Lib} yingqi-z20 (name of the account; ``Libra'' elsewhere), \emph{Dividing an equilateral triangle into $3q$ congruent parts, and all multiples of $3$}, and \emph{An equilateral triangle can be
+divided into $3$ times any positive integer of congruent parts} (in Chinese; titles translated by us), unrefereed manuscripts, public repository
+\url{https://github.com/yingqi-z20/congruent-polygon-dissections}, folders \texttt{triangle\_more/result} and \texttt{triangle\_more/result/double}, commit 3aafb5bd of 27~December 2026 (06:04~UTC),
+unchanged in commit 6268c958 of the same day. On $n=7$: files \texttt{triangle7/direct.md}, \texttt{triangle7/mixed.md} (commit 6268c958) and folder \texttt{triangle7/next} (commit ac8c6c51, 29~December 2026).
+\bibitem{DTQ} dtq1997 (name of the account), \emph{Congruent dissections of polygons}, public repository \url{https://github.com/dtq1997/polygon-dissection}, files
+\texttt{RegularPolygon/Positive.lean} and \texttt{RegularDissection/TriangleMultiple.lean}, commit f634e4a2 of 27~December 2026 (16:36~UTC), checked by a proof assistant; table of known cases:
+commit cca097a7 of 26~December 2026.
 \end{thebibliography}
 \end{document}

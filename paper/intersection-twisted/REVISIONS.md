@@ -110,3 +110,40 @@ Ann. Polon. Math. \textbf{113} (2015), no.~3, 243--253.
 ```
 
 Build: three pdflatex passes, no over- or underfull boxes; 17 pp. (unchanged). `main.tex` md5 075f226ce4de34e7abb47ea16855ebe5, `main.pdf` md5 61ce8737e4b6033bb3d6623d6c94f173.
+
+## Version 1.3 (2026-12-29 15:19 PT; a later preprint, a dead link)
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 13 (N107).
+
+1. Section 1.3, dated note (line 119 of the text before)
+   Old:
+```tex
+One automated reader of this project has read the proof and found no gap.)
+```
+   New:
+```tex
+One automated reader of this project has read the proof and found no gap. Note added on 29~December 2026: a preprint of Zh.~Wang \cite[Theorem~1.1]{Wan26} of this day, not refereed and not checked by us, has the same convergence and the bound $\dBM(I^jK,B_n)-1\le C_n\theta_n^{\,j}$ with $\theta_n<1$ and $C_n$ that do not depend on $K$.)
+```
+
+2. reference: the public repository is no longer accessible (line 764 of the text before)
+   Old:
+```tex
+ (not accessible on 28~December 2026)
+```
+   New:
+```tex
+ (no longer public on 29~December 2026)
+```
+
+3. new reference (line 766 of the text before)
+   Inserted before
+```tex
+\bibitem[WWL15]{WWL15}
+```
+   the text
+```tex
+\bibitem[Wan26]{Wan26}
+Zh.~Wang, \emph{Global convex intersection-body dynamics and fixed-frame polar limits}, unrefereed preprint, 29~December 2026, DOI 10.5281/zenodo.25741552.
+```
+
+md5 before: `main.tex` 075f226ce4de34e7abb47ea16855ebe5; after: `main.tex` 62bed01e667205fd50718cd148935e0d, `main.pdf` c18d17b6694859327258c082f3063c2f, 17 pages. Every old string occurred exactly once.

@@ -2,6 +2,72 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/triangle-dissection
 
+## Version 1.3 (15:10 PT, 29 December 2026): every multiple of 3 is admissible (others); the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 3 (N230).
+
+1. version line (line 43 of the text before)
+   Old:
+```tex
+\date{Version 1.2, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 1.3, 29 December 2026}
+```
+
+2. abstract (line 49 of the text before)
+   Old:
+```tex
+is known to contain $k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2$ for all $k\ge1$,
+```
+   New:
+```tex
+is known to contain $k^2,2k^2,5k^2,10k^2$ for all $k\ge1$, every multiple of $3$ (public texts of others of 27~December 2026, not refereed, one of them checked by a proof assistant),
+```
+
+3. Section 1.2, known elements of S (line 81 of the text before)
+   Old:
+```tex
+S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2:k\ge1\}\cup\{7j^2:j\ge36\},
+```
+   New:
+```tex
+S\supseteq\{k^2,2k^2,5k^2,10k^2,3k:k\ge1\}\cup\{7j^2:j\ge36\},
+```
+
+4. Section 1.2, known elements of S (line 83 of the text before)
+   Inserted after
+```tex
+together with Laczkovich's multiples.
+```
+   the text
+```tex
+ That $3k\in S$ for every $k$ was proved in December 2026, in two unrefereed manuscripts of the account yingqi-z20 \cite{Lib} and, with other arrays of triangles and checked by a proof assistant, by the account dtq1997 \cite{DTQ} (note added on 29~December 2026). The pieces are finite unions of triangles, in general not connected. So $21\in S$, although $\Fb(7,21)=\emptyset$ by Theorem~\ref{thmA}(d).
+```
+
+5. new reference (line 364 of the text before)
+   Inserted before
+```tex
+\bibitem[Fer26]{Fer}
+```
+   the text
+```tex
+\bibitem[DTQ26]{DTQ} dtq1997 (name of the account), \emph{Congruent dissections of polygons}, 27~December 2026, \url{https://github.com/dtq1997/polygon-dissection}, commit f634e4a2; the proof was checked by a proof assistant according to the author.
+```
+
+6. new reference (line 392 of the text before)
+   Inserted before
+```tex
+\end{thebibliography}
+```
+   the text
+```tex
+\bibitem[YZ26]{Lib} yingqi-z20 (name of the account), \emph{Dividing an equilateral triangle into $3q$ congruent parts, and all multiples of $3$} and \emph{An equilateral triangle can be divided into $3$ times any positive integer of congruent parts} (in Chinese; titles translated), unrefereed manuscripts, 27~December 2026, \url{https://github.com/yingqi-z20/congruent-polygon-dissections}, commit 3aafb5bd.
+```
+
+md5 before: `main.tex` 4c02451175831faf79ce2b1b25658430; after: `main.tex` 8272b3f61c3911aa26d5fa78b7bb3b46, `main.pdf` 1a408fe8d32f18be28f29094454b8598, 10 pages. Every old string occurred exactly once.
+
 ## Version 1.2 (03:09 PT, 22 December 2026): five congruent convex pieces are impossible (He); a withdrawn reference; the paper stays FINAL
 
 Reason: Z. He, *No equilateral triangle splits into five congruent convex pieces*, version 1.0, 10 December 2026, 7 pp. (unrefereed; DOI 10.5281/zenodo.25035492, record removed from the repository, text on the author's site). The finite computation in it was repeated by this project with an independent exact program (`catalog/recheck/sweep3_F.md`, Section 2.1; `catalog/recheck/code_N230_five/`). The old sentence "No impossibility result is known for polygonal or disconnected pieces" is no longer correct. The paper [Bee26] was withdrawn by its author on 24 September 2026 ("Lemma 9 is not correct as stated. The theorem has meantime been proved by Vico Bonfioli").

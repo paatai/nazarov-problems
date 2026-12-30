@@ -2,6 +2,22 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/bonnesen-counterexample
 
+## 29 December 2026, 15:25 PT: dead link marked
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 20.
+
+1. reference: the public repository is no longer accessible (line 1178 of the text before)
+   Old:
+```tex
+bonnesen-analytic-bodies-of-revolution-joint-rigidity.md}.
+```
+   New:
+```tex
+bonnesen-analytic-bodies-of-revolution-joint-rigidity.md} (no longer public on 29~December 2026).
+```
+
+md5 before: `main.tex` b99d7e27b87eba004a108906e74583ee; after: `main.tex` 89c753434d1b3295a5de9385e37c265c, `main.pdf` 788b3d74a4355a33656607e824120b9d, 26 pages. Every old string occurred exactly once.
+
 ## Credit added (22 December 2026, 16:48 PT)
 
 Before: `main.tex` md5 14e473a34598260af85bf7d28d8c3361, 25 references. After: `main.tex` md5 b99d7e27b87eba004a108906e74583ee, 26 pages, 26 references.

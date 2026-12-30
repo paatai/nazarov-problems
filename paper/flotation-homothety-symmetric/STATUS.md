@@ -1,5 +1,11 @@
 Curated by Paata Ivanisvili
 
+## Version 1.5 (15:27 PT, 29 December 2026): a later preprint, dead links; the paper stays FINAL
+
+Section 1.2 names a later preprint of Zh. Wang (29 December 2026, DOI 10.5281/zenodo.25742452, not refereed; statements read, not checked by us) on infinitely many densities. The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The references to it now say so; commit and date are kept. Nothing else changed. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `d1b5ff7bc6858e8d493388d8775e6b63`, `main.pdf` md5 `710ff98507a1fb6dbad95f0d604c95cd`, 17 pages (before: 16). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `d940f065f4e2e4e48f909cf9c099ea52`, `main.pdf` md5 `dd755ca470d2e2763bb8fae04420fa4a`; the md5 sums and page numbers further below belong to it or to older versions.
+
 ## Version 1.4 (19:35 PT, 22 December 2026): a second text of A. Vázquez Velasco has been checked once; the paper stays FINAL
 
 Section 1.2: "which we have not checked" is replaced by "we have checked it once" for the text on block symmetries of 14 December 2026. The reading is `catalog/recheck/deep_check_N123_BLOCKS.md` (no error found; one quoted lemma was replaced). Version line changed.

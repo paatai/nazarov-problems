@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## 29 December 2026, 15:19 PT: note on a later independent proof, one reference
+
+The paragraph on what is new names a later preprint of D. Goel (first version of 26 December 2026, 01:15 UTC, DOI 10.5281/zenodo.25643897; version 3: Hexagon 2612.09746; not refereed; statements read, proofs not checked by us), which proves the main statements for every d ≥ 3 under the same two hypotheses. Our results were recorded on 22 December 2026. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `23ac71ed984d6b4bc9c7e37b424e9173`, `main.pdf` md5 `38ca13969704c3b63fc707e284092b6f`, 24 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `94e6e5681304d82ee65661bd63ee0ffc`, `main.pdf` md5 `fe272566a63bc2f85ba6b2207a0b1d58`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 - **Title:** Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher. **Pages:** 24, `amsart`, 24 references. **Date:** 04:21 PT, 22 December 2026.
 - **Problems:** N157, N159, N160, N219 (Heo, Nazarov, Seeger, Acta Math. 206 (2011) and J. Geom. Anal. 21 (2011)). The paper answers all four for every d ≥ 3; for d = 2 the answers are in the literature (X. Lai, preprint; for the cone multipliers above the critical order Guth–Wang–Zhang with Mockenhaupt). **Target:** `targets/radial-multipliers-decoupling`, `AUDIT.md` e4ffc1b87bfd088376399125dc296ce6.
 - **Paper audits** of draft 1 (`main.tex` a697081fd1c329b58531625483691d0a, 23 pages): `AUDIT_paper_1.md` 0f4fe48deafbb3210e30925d1eafeabe (ACCEPT WITH FIXES, 0 fatal, 1 major, 8 minor); `AUDIT_paper_2.md` 86e32dabb76905b7fd4356bae36a1d93 (ACCEPT WITH FIXES, 0 fatal, 0 major, 9 minor; joins the major point of audit 1 after the comparison). The major point is the credit to X. Lai, not mathematics. Both auditors read every proof line by line, including d = 3, and found all of them complete and correct.

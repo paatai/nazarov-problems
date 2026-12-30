@@ -40,3 +40,29 @@ Draft 1 was complete, but the release of Section 6 waited for one more reconstru
 The remark of auditor 2 on the bound H¹ → L^{1,∞} for the global cone multiplier of order (d−1)/2. It is stated, without details, after Corollary 1.3 of Heo, Nazarov and Seeger (J. Geom. Anal.), as a consequence of Sph(p₁,d) for some p₁ > 1. The proof is not written out there, so it could not be checked completely.
 
 No theorem, proof or constant changed, except as listed.
+
+## 29 December 2026, 15:19 PT: note on a later independent proof, one reference
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 18 (N219).
+
+1. Section 1, what is new (line 176 of the text before)
+   Inserted after
+```tex
+and the fact that for $p<\pst$ decoupling suffices.
+```
+   the text
+```tex
+ (Note added on 29~December 2026: a later preprint of Goel \cite{Go2}, first version of 26~December 2026, 01:15~UTC, not refereed and not checked by us, proves $\mathrm{Sph}(p,d)$, \eqref{eq:char} and \eqref{eq:ls} for every $d\ge3$ in the whole ranges of the exponents, under $(\mathrm{LS})_d$ and $(\mathrm{RS})_d$. The results of this paper were recorded on 22~December 2026.)
+```
+
+2. new reference (line 1067 of the text before)
+   Inserted before
+```tex
+\bibitem{GOPSS}
+```
+   the text
+```tex
+\bibitem{Go2} D.~Goel, \emph{Sogge's local smoothing conjecture for waves proven with zero loss above the critical exponent in 3D and higher}, unrefereed preprint, version~1, 26~December 2026, DOI 10.5281/zenodo.25643897; version~3 with a new title: Hexagon 2612.09746v1, 28~December 2026.
+```
+
+md5 before: `main.tex` 94e6e5681304d82ee65661bd63ee0ffc; after: `main.tex` 23ac71ed984d6b4bc9c7e37b424e9173, `main.pdf` 38ca13969704c3b63fc707e284092b6f, 24 pages. Every old string occurred exactly once.

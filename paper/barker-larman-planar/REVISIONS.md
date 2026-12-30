@@ -495,3 +495,49 @@ No theorem, proof or number changed. md5: `main.tex` d1c136c4618aa0715fd1e4622f1
 ```
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `8ad1e0d37737f441b01a6869fa586c8f`, `main.pdf` md5 `b6359ea2c85320c43063b4e8d565166b`, 15 pages.
+
+## Version 1.5 (15:19 PT, 29 December 2026): dead links marked; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 20.
+
+1. version line (line 51 of the text before)
+   Old:
+```tex
+\date{Version 1.4, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 1.5, 29 December 2026}
+```
+
+2. reference: the public repository is no longer accessible (line 565 of the text before)
+   Old:
+```tex
+barker-larman-ellipsoid-general-inner.md}.
+```
+   New:
+```tex
+barker-larman-ellipsoid-general-inner.md} (no longer public on 29~December 2026).
+```
+
+3. reference: the public repository is no longer accessible (line 566 of the text before)
+   Old:
+```tex
+yaskin-zhang-many-nested-tangent-section-counterexamples.md}.
+```
+   New:
+```tex
+yaskin-zhang-many-nested-tangent-section-counterexamples.md} (no longer public on 29~December 2026).
+```
+
+4. reference: the public repository is no longer accessible (line 567 of the text before)
+   Old:
+```tex
+barker-larman-poncelet-parity.md}.
+```
+   New:
+```tex
+barker-larman-poncelet-parity.md} (no longer public on 29~December 2026).
+```
+
+md5 before: `main.tex` 8ad1e0d37737f441b01a6869fa586c8f; after: `main.tex` 4e10c532bf36f7256404b351786b3be9, `main.pdf` 16074034c713ebcb579c5d895119765d, 15 pages. Every old string occurred exactly once.

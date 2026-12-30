@@ -1,3 +1,40 @@
+## Note of 2026-12-29, 15:33 PT: a later preprint, a dead link
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 16 (N123).
+
+1. Section 1.1, known results (line 80 of the text before)
+   Old:
+```tex
+is an ellipse \cite[Theorem~5.2]{FRSY}. The two theorems of \cite{ANRSY} are:
+```
+   New:
+```tex
+is an ellipse \cite[Theorem~5.2]{FRSY}. (Note added on 29~December 2026: by a later preprint of Zh.~Wang \cite[Theorem~1]{Wan}, not refereed and not checked by us, it suffices that $K_\delta$ is homothetic to $K$ for infinitely many $\delta$.) The two theorems of \cite{ANRSY} are:
+```
+
+2. reference: the public repository is no longer accessible (line 1906 of the text before)
+   Old:
+```tex
+PLANAR-ALL.md}{commit af7a17066}.
+```
+   New:
+```tex
+PLANAR-ALL.md}{commit af7a17066} (no longer public on 29~December 2026).
+```
+
+3. new reference (line 1908 of the text before)
+   Inserted before
+```tex
+\bibitem[WY]{WY11}
+```
+   the text
+```tex
+\bibitem[Wa]{Wan}
+Zh. Wang, \emph{Accumulation of homothetic floating-body levels}, unrefereed preprint, 29~December 2026, DOI \mbox{10.5281/zenodo.25742452}.
+```
+
+md5 before: `main.tex` a281cfd8face4747680d06d5810d7238; after: `main.tex` 3ca642c5b1f3061fc5bb48b496a38014, `main.pdf` f7f064b1365916dad1aded267b3fac59, 46 pages. Every old string occurred exactly once.
+
 ## Note of 22 December 2026, 16:50 PT: credit to A. Vázquez (abstract, introduction, one reference)
 
 Reason: message of the coordinator of 22 December 2026; `catalog/recheck/sweep5_C.md`, Section 2. Every old text occurred exactly once.

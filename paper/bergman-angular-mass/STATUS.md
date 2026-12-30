@@ -1,3 +1,9 @@
+## Version 1.3 (15:19 PT, 29 December 2026): dead link marked; the paper stays FINAL
+
+The public repository github.com/aadrianvv/kiwi-math-slopdrop is no longer accessible (error 404 on 28 and 29 December 2026). The reference to it now says so; commit and date are kept. Nothing else changed. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `9d58e6148cee8576c48f1d730feacb55`, `main.pdf` md5 `8cd47ba69a03230051cb05c3a4cd63f7`, 12 pages (as before). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes, 2 cosmetic underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `db4fb55a0dc82b5713ed6b6c29ed3ded`, `main.pdf` md5 `5aebe9b3ebb7a92ff33d972513087706`; the md5 sums and page numbers further below belong to it or to older versions.
+
 ## Version 1.2 (17:03 PT, 22 December 2026): credit for the first answer to the Question; the paper stays FINAL
 
 The Question was first answered by A. Vázquez Velasco (public text of 18 December 2026, not refereed; https://github.com/aadrianvv/kiwi-math-slopdrop, commit 28440f42b0; read completely by two readers of this project: `catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`), three days before the proof in `bergman-angular-mass-sectors`. Changed: the last sentence of the abstract, one sentence after the Question, the dated note at the end of Section 7; reference [Vaz26] added. No theorem, proof or number of a statement changed. The results of this paper are of 9 December 2026 and are not contained in his text. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`.

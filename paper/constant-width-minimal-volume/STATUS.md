@@ -4,6 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+## 29 December 2026, 15:10 PT: a better lower bound for r_∞ by L. Eriksson; a credit to K. Bezdek; three references
+
+Dated notes in the abstract, after Theorem 1.2 and in the open question on the value of r_∞: two later texts of L. Eriksson (23 and 26 December 2026, not refereed) have better lower bounds, r_∞ > 0.85607 in place of 0.7919, and bounds for the volume in every dimension. A reader of this project read the proof of the bound 0.85607 and found no gap; the first text was not checked. The conjecture on spherical bodies of width π/2 is credited to K. Bezdek (Discrete Comput. Geom. 47 (2012), Conjecture 1.6). The date line says that notes were added. No theorem, proof or number of a statement changed. **The new sentences were not read by the paper auditors.** The paper stays FINAL. Exact old and new text: `REVISIONS.md`.
+`main.tex` md5 `997d1a3c148f2d9945703951b908e26a`, `main.pdf` md5 `7694046dfb195f95c2cb124ac70eb335`, 15 pages (before: 14). Build: three or more runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch folder; no errors, no undefined references, no overfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The text before: `main.tex` md5 `4590d17ec94350ee048de1a861011461`, `main.pdf` md5 `1599b7acffd3934bb8e484f61f840d4e`; the md5 sums and page numbers further below belong to it or to older versions.
+
+## Record of the text before
+
 Tuesday 22 December 2026, 05:37 PT.
 
 - **Title:** The smallest volume of bodies of constant width in high dimensions. 14 pages, `amsart`, 24 references.

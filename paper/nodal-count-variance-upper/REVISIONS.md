@@ -44,3 +44,49 @@ Statements about other papers that the new sentences contain were compared with 
 - `code/README.md`: one sentence on the normalization in `check_order4.out`.
 
 No theorem, constant or proof step changed. The numbers of all statements and formulas are those of draft 1.
+
+## Version 1.2 (15:27 PT, 29 December 2026): the mean densities at and near the level 0 (others); the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 7 (N225).
+
+1. version line (line 48 of the text before)
+   Old:
+```tex
+\date{Version 1.1, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 1.2, 29 December 2026}
+```
+
+2. text after Theorem 1.4 (line 134 of the text before)
+   Inserted after
+```tex
+and from $\{|\ell|\ge1\}$ if $\star=\LS$.
+```
+   the text
+```tex
+ (Note added in version~1.2, 29~December 2026: by an unrefereed text of B.~Chen \cite{Che26} of 26~December 2026 the function $\nu_\star$ is continuously differentiable also at $0$, with $\nu_\ES'(0)=\frac1{8\pi\sqrt{2\pi}}$ and $\nu_\LS'(0)=0$. By an unrefereed preprint of Zh.~Wang \cite[Theorem~1.2]{Wan26} of 29~December 2026 there are $k,d>0$ with $\nu_\LS'(\ell)\ge k\ell$ for $0<\ell<d$; so the zeros of $\nu_\LS'$ other than $0$ do not accumulate at $0$.)
+```
+
+3. new reference (line 859 of the text before)
+   Inserted before
+```tex
+\bibitem[DST26]{DST}
+```
+   the text
+```tex
+\bibitem[Che26]{Che26} {\raggedright B.~Chen, \emph{Zero saddles and differentiability of component densities for the random plane wave}, unrefereed, 26~December 2026, \url{https://github.com/bochencs/pc1534-random-plane-wave-component-density-differentiability}, commit 0f580b33.\par}
+```
+
+4. new reference (line 903 of the text before)
+   Inserted before
+```tex
+\bibitem[Wig10]{Wig10}
+```
+   the text
+```tex
+\bibitem[Wan26]{Wan26} Zh.~Wang, \emph{A counterexample to the Nazarov--Sodin maximization conjecture on the unit disk}, unrefereed preprint, 29~December 2026, DOI 10.5281/zenodo.25744948.
+```
+
+md5 before: `main.tex` 431c47690e964bc9f092a31d2717fddf; after: `main.tex` ecae10fdefa2fb267811014e9741e137, `main.pdf` 009938c55170e8fa7da546b980748fa0, 20 pages. Every old string occurred exactly once.

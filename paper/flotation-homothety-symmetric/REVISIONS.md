@@ -2,6 +2,73 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/flotation-homothety-symmetric
 
+## Version 1.5 (15:27 PT, 29 December 2026): a later preprint, dead links; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 16 (N123).
+
+1. version line (line 38 of the text before)
+   Old:
+```tex
+\date{Version 1.4, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 1.5, 29 December 2026}
+```
+
+2. Section 1.2, known results (line 124 of the text before)
+   Inserted after
+```tex
+and the interval has the form $(\delta_0,\frac12|K|)$.
+```
+   the text
+```tex
+ (Note added on 29~December 2026: by a later preprint of Zh.~Wang \cite{Wan}, not refereed and not checked by us, infinitely many $\delta$ suffice for $n=2$, without symmetry and with centres of homothety that may depend on $\delta$; for every $n\ge2$ a sequence of $\delta$ that tends to $\frac12|K|$ suffices.)
+```
+
+3. reference: the public repository is no longer accessible (line 753 of the text before)
+   Old:
+```tex
+PLANAR-ALL.md}{commit af7a17066}.
+```
+   New:
+```tex
+PLANAR-ALL.md}{commit af7a17066} (no longer public on 29~December 2026).
+```
+
+4. reference: the public repository is no longer accessible (line 756 of the text before)
+   Old:
+```tex
+BLOCKS.md}{commit 179835ddf}.
+```
+   New:
+```tex
+BLOCKS.md}{commit 179835ddf} (no longer public on 29~December 2026).
+```
+
+5. reference: the public repository is no longer accessible (line 759 of the text before)
+   Old:
+```tex
+UNIFORM.md}{commit 4fb16175f}.
+```
+   New:
+```tex
+UNIFORM.md}{commit 4fb16175f} (no longer public on 29~December 2026).
+```
+
+6. new reference (line 761 of the text before)
+   Inserted before
+```tex
+\bibitem[WY]{WY11}
+```
+   the text
+```tex
+\bibitem[Wa]{Wan}
+Zh. Wang, \emph{Accumulation of homothetic floating-body levels}, unrefereed preprint, 29~December 2026, DOI \mbox{10.5281/zenodo.25742452}.
+```
+
+md5 before: `main.tex` d940f065f4e2e4e48f909cf9c099ea52; after: `main.tex` d1b5ff7bc6858e8d493388d8775e6b63, `main.pdf` 710ff98507a1fb6dbad95f0d604c95cd, 17 pages. Every old string occurred exactly once.
+
 ## Version 1.4 (19:35 PT, 22 December 2026): a second text of A. Vázquez Velasco has been checked once; the paper stays FINAL
 
 1. `main.tex`, line 38

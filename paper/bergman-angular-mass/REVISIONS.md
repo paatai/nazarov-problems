@@ -2,6 +2,32 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/bergman-angular-mass
 
+## Version 1.3 (15:19 PT, 29 December 2026): dead link marked; the paper stays FINAL
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 20.
+
+1. version line (line 43 of the text before)
+   Old:
+```tex
+\date{Version 1.2, 22 December 2026}
+```
+   New:
+```tex
+\date{Version 1.3, 29 December 2026}
+```
+
+2. reference: the public repository is no longer accessible (line 444 of the text before)
+   Old:
+```tex
+file \nolinkurl{ortel-smith-bergman-angular-mass.md}.
+```
+   New:
+```tex
+file \nolinkurl{ortel-smith-bergman-angular-mass.md} (no longer public on 29~December 2026).
+```
+
+md5 before: `main.tex` db4fb55a0dc82b5713ed6b6c29ed3ded; after: `main.tex` 9d58e6148cee8576c48f1d730feacb55, `main.pdf` 8cd47ba69a03230051cb05c3a4cd63f7, 12 pages. Every old string occurred exactly once.
+
 ## Version 1.2 (17:03 PT, 22 December 2026): credit for the first answer to the Question; the paper stays FINAL
 
 Reason: `catalog/recheck/sweep5_B.md`, Section 3.1; `catalog/recheck/deep_check_N062_A.md`, `catalog/recheck/deep_check_N062_B.md`.

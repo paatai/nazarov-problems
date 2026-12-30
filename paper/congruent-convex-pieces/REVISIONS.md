@@ -37,3 +37,31 @@ Both audits (`code_audit1/optional.diff`, `code_audit2/optional.diff`) propose a
 ### Not in the paper
 
 `blind_reconstruction_B2.md`, 3.3 (e): the angles {30,45,120,165} do not occur for any n. With this the list in Theorem 1(b) would have three sets instead of four, and in Section 10.3 the two orders of these angles would not be needed. The proof (half a page, elementary) was read line by line during the merge and is correct. It is a new result and was not part of the order; so it stays out of this version.
+
+## 29 December 2026, 15:19 PT: every multiple of 3 is possible with pieces that are not convex (others); two references
+
+Reason: `catalog/recheck/sweep_2026_12_29/sheet_updates.md`, Section 3 (N230).
+
+1. Section 1.3, pieces that are not convex (line 109 of the text before)
+   Old:
+```tex
+$n=5$ is possible with disconnected pieces \cite{Pat}, and $n=7$ is open.
+```
+   New:
+```tex
+$n=5$ is possible with disconnected pieces \cite{Pat}, and so is every multiple of $3$ by unrefereed texts of December 2026 \cite{Lib,DTQ} (note added on 29~December 2026); $n=7$ is open.
+```
+
+2. new references (line 1034 of the text before)
+   Inserted before
+```tex
+\end{thebibliography}
+```
+   the text
+```tex
+\bibitem{Lib} yingqi-z20 (name of the account), \emph{Dividing an equilateral triangle into $3q$ congruent parts, and all multiples of $3$} and \emph{An equilateral triangle can be divided into $3$ times any positive integer of congruent parts} (in Chinese; titles translated), unrefereed manuscripts, 27~December 2026, \url{https://github.com/yingqi-z20/congruent-polygon-dissections}, commit 3aafb5bd.
+
+\bibitem{DTQ} dtq1997 (name of the account), \emph{Congruent dissections of polygons}, 27~December 2026, \url{https://github.com/dtq1997/polygon-dissection}, commit f634e4a2; the proof was checked by a proof assistant according to the author.
+```
+
+md5 before: `main.tex` 0d33d6f98fb3823c10b1bc9fc89163ea; after: `main.tex` e40304a8bb2955dd9e5a711d62b2ba86, `main.pdf` f053d1b9e83817106387dc3250670211, 27 pages. Every old string occurred exactly once.
