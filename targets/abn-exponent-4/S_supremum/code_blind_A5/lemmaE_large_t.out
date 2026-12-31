@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+S = [(0.0, 1.0), (1.021, 1.337)]  predicted limit for an interval 2m(S)/|S| = 0.8278
+c in (10, 16) one interval 0.8838 (/lim 1.0677) ; two 0.3440 (/lim 0.4156) ; two, small gap 0.5809 (/lim 0.7018) ; three 0.3051 (/lim 0.3685)
+c in (20, 30) one interval 0.8460 (/lim 1.0220) ; two 0.5896 (/lim 0.7123) ; two, small gap 0.4896 (/lim 0.5915) ; three 0.3428 (/lim 0.4142)
+c in (40, 55) one interval 0.7974 (/lim 0.9634) ; two 0.5574 (/lim 0.6734) ; two, small gap 0.5456 (/lim 0.6591) ; three 0.3431 (/lim 0.4145)
+c in (70, 90) one interval 0.8516 (/lim 1.0289) ; two 0.5112 (/lim 0.6176) ; two, small gap 0.5130 (/lim 0.6198) ; three 0.3934 (/lim 0.4752)
+c in (110, 140) one interval 0.8135 (/lim 0.9828) ; two 0.5505 (/lim 0.6650) ; two, small gap 0.5294 (/lim 0.6396) ; three 0.3975 (/lim 0.4803)

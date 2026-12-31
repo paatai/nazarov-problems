@@ -137,6 +137,9 @@ The hypotheses in both parts of this theorem are not proved. Admissible pairs ar
 The question whether $\kappa^*=\pi$, that is, whether two intervals are the worst case for the exponent among all pairs of sets of finite measure, is open. Only $\pi\le\kappa^*\le8\log2$ is known for all pairs. Two things are missing.
 \begin{enumerate}
 \item[(A)] \emph{Fixed shapes.} Is $\kappa(E,\Sigma)\le\pi|E||\Sigma|$ for all pairs of finite unions of intervals? By the theorems above this is open only if each of the two sets has at least three components, is not of one of the kinds (a) to (e), (g), (h), and has gaps so short that the bound (ii) in the theorem on the gaps is larger than $\pi|E||\Sigma|$. If a set has three components, this means in particular that one of them is shorter than a quarter of the set and that some gap is too short for (d). By the reduction to one set it is sufficient to study such sets one at a time.
+% BEGIN POINTER TO MODULE N131-FINITE-TOOLS
+Tools for this question that work for any number of components are in Section~\ref{ss:tools}.
+% END POINTER TO MODULE N131-FINITE-TOOLS
 \item[(B)] \emph{Uniformity.} A positive answer to (A) would give \eqref{eq:pi} for every measurable $E$ and all $\Sigma$ in at most $K$ intervals of length at most $K|\Sigma|$, with a constant that depends on $K$. For $\kappa^*=\pi$ one also needs constants that do not depend on $K$. This concerns pairs in which both sets are spread over many distant places.
 \end{enumerate}
 The exact inequality $\|P_\Sigma P_E\|\le\|P_IP_J\|$ for intervals with $|J|=|E|$, $|I|=|\Sigma|$ would be stronger. For two general sets it is open, too, and even for a union $\Sigma$ of two intervals of different lengths. We know no pair of sets for which it fails.
@@ -218,6 +221,65 @@ p_{2c-x}(v)\le e^{o(t)}p_x(v)\qquad\text{for all $x\le c$ and all $v\in\C^N$,}
 for a subsequence of $t\to\infty$ and slightly larger sets $E$. For the proof one considers $p_z$ for all $z\in\C$. The dual norms define a metric with semipositive curvature on a trivial vector bundle over $\C$. By the $L^2$ theorem for $\bar\partial$ (H\"ormander; Demailly \cite{Dem} for vector bundles) a local holomorphic section can be replaced by a function $F$ at the cost of a power of $t$. This is used for the function $\overline{F(2c-\bar z)}$ to the left of $c$. It is also used to show that complex conjugation changes the norms only by factors $e^{o(t)}$. The conditions in (h) say that every point outside $[a,b]$ can be mapped by such reflections to the point $x_0$ at which $p_x(1,\dots,1)$ is largest. At $x_0$ one considers the determinant $\det(F_j^{(i)}(x))$ of $N$ functions $F^{(i)}$. Its spectrum lies in $t\Sigma_1+\dots+t\Sigma_N$, and this is one interval of length $t|\Sigma|$, although $\Sigma$ has gaps. So the principle above gives $A(E,\Sigma)\le|\Sigma|m(E)\le\frac12|E||\Sigma|$.
 
 \smallskip\noindent\emph{The reductions.} For (i) one uses the reduction to finitely many intervals in Section~\ref{ss:earlier} twice, first for $E$ and then for $\Sigma$. After this both sets have boundedly many components, and the statement on fixed shapes applies. For (ii) let $|E|=|\Sigma|=1$, and suppose that both sets have admissible pairs as in the hypothesis. By symmetry let $\max u_E\le\max u_\Sigma$. If $(\alpha,\beta)$ is the pair of $\Sigma$, then $A(E,\Sigma)\le\alpha\max u_E+\beta\le\alpha\max u_\Sigma+\beta\le\frac12$. $\square$
+
+% ===== BEGIN MODULE N131-FINITE-TOOLS (30 December 2026). This block can be replaced as a whole. =====
+\subsection{Tools for the general finite case: an argument with the supremum over all pairs, closing of small gaps, noise of dust}\label{ss:tools}
+These results are made for question~(A) of Section~\ref{ss:open}. They do not answer it, but they work for any number of components. In this section $T$ and $T'$ are finite unions with $|T|=|T'|=1$, and $A(T,T')=\kappa(T,T')/(2\pi)$. The function $u_T$ and admissible pairs are as in the theorem on reductions. We say that a union $K$ of components of $T$ has the \emph{bound} $\beta\ge0$ if for every $T'$ and every $\varepsilon>0$ there is $C$ with
+\[
+|f(x)|^2\le Ce^{2\pi t(\beta+\varepsilon)}\int_{\R\setminus T}|f|^2\qquad\text{if $t\ge1$, $x\in K$, $f\in L^2(\R)$ and $\hat f=0$ outside $tT'$.}
+\]
+If all components of $T$ have the bound $\frac12$, then $\kappa(E,T)\le\pi|E|$ for all finite unions $E$.
+
+\begin{theorem*}[argument with the supremum over all pairs]
+Suppose that there is $c_0>0$ such that every $T$ has a \emph{formal} admissible pair $(\alpha,\beta)$ with $\alpha\max u_T+\beta\le\frac12$ and $\beta\le\frac12-c_0$. Then $\kappa(E,\Sigma)\le\pi|E||\Sigma|$ for all pairs of finite unions.
+\end{theorem*}
+Bounds and admissible pairs of $T$ are derived from the lengths and distances of its parts by a few rules: the theorem on the gaps and the theorem on dust below, for clusters in place of components; a larger set in place of $T$; the inequality with weights in Section~\ref{ss:earlier}; the removal of small pieces with a bound $b$, which adds $b$ to the other bounds. (The exact list is in Section~1 of the text on this theorem, see below.) One of these rules uses, as in (g), the exponent of a cluster $K$ of $T$ against all sets. A pair is called formal if $\kappa(E,K)\le\pi|E||K|$ is used there, although this is not proved.
+
+\smallskip\noindent\emph{Proof.} Let $\theta$ be the supremum of $2A(T,T')$ over all pairs; $1\le\theta<\infty$ by the first theorem of Section~\ref{ss:proved}. By the definition of $\theta$ we have $\kappa(E,K)\le\theta\pi|E||K|$ for every cluster $K$, and also for slightly larger sets. In every rule the new bound is a nondecreasing function of the bounds that are put in, and it grows at most by the factor $\theta$ if these are multiplied by $\theta$; the number $\alpha$ depends only on lengths of hulls. So if $(\alpha,\beta)$ is a formal pair, then $(\alpha,\theta\beta)$ is an admissible pair. Suppose that $\theta>1$, and let $T,T'$ be given. By symmetry let $\max u_{T'}\le\max u_T$, and let $(\alpha,\beta)$ be the formal pair of $T$. Then
+\[
+A(T,T')\le\alpha\max u_{T'}+\theta\beta\le(\alpha\max u_T+\beta)+(\theta-1)\beta\le\tfrac12+(\theta-1)(\tfrac12-c_0)=\tfrac\theta2-(\theta-1)c_0 .
+\]
+The right side is smaller than $\frac\theta2$ and does not depend on the pair. This contradicts the definition of $\theta$. $\square$
+
+\smallskip\noindent The hypothesis of this theorem is not proved. Its use: a single set $T$ may be tested as if the answer were already known for all its clusters. Instead of the condition on the pair, one of three similar conditions is sufficient; they use bounds for single components, the reflections behind (h), and the removal of small pieces.
+
+\begin{theorem*}[closing of gaps]
+Let $T''$ arise from $T$ by shortening or closing some gaps, and let $x''$ be the new position of $x\in T$. Then $u_T(x)\le u_{T''}(x'')$. In particular $\max u_T\le\max u_{T''}$.
+\end{theorem*}
+\noindent\emph{Proof.} $u_T(x)$ is the mean exit time of the Cauchy process from $T$, that is, the limit for $h\to0$ of
+\[
+h\sum_{n\ge0}\int_{T^n}k_h(x-x_1)k_h(x_1-x_2)\cdots k_h(x_{n-1}-x_n)\,dx_1\cdots dx_n,\qquad k_h(x)=\frac h{\pi(x^2+h^2)} .
+\]
+The map $x\mapsto x''$ preserves the measure and does not increase distances, and $k_h(x)$ decreases in $|x|$. So none of the integrals becomes smaller. $\square$ (Such comparisons of multiple integrals are a known method: R.~Ba\~nuelos, R.~Lata\l a, P.~J.~M\'endez-Hern\'andez, Proc.\ Amer.\ Math.\ Soc.\ \textbf{129} (2001), 2997--3008.) So an upper bound for $\max u_T$, as it is needed above, can be taken from a set with only one or two of the gaps of $T$.
+
+\begin{theorem*}[noise of dust]
+Let $T=K_1\cup\dots\cup K_P$, $P\ge2$, where the $K_i$ are unions of components with disjoint hulls of lengths $s_1\ge s_2\ge\dots\ge s_P$, and let $d(K_i,K_j)$ be the distance of the hulls of $K_i$ and $K_j$.
+\begin{enumerate}
+\item[(i)] Let $X=\min_{i\ge2}d(K_1,K_i)$, $0<\tau\le s_2$, $\tau\le\varrho X$, and $\min\{s_i,s_j,\tau\}\le\varrho\,d(K_i,K_j)$ for $2\le i<j$. Then all $K_i$ with $i\ge2$ and $s_i\le\tau$ have the bound $\frac12\sqrt{(X+s_1)/(X+s_2)}\,(\tau+\varrho s_2)$.
+\item[(ii)] Let $s_j\le r\,d(K_i,K_j)$ for all $i<j$, and let $\beta=\frac12\sqrt{s_2(1+r)(s_2+rs_1)}$. Then $K_2,\dots,K_P$ have the bound $\beta$, and $(s_1-s_2,\beta)$ is an admissible pair of $T$.
+\item[(iii)] Let $g>0$, $c\ge0$, $cg\le s_2$ and $2\le q\le P$. Let $K_1,\dots,K_q$ have mutual distances of at least $g$, and let $s_j\le c\min\{g,d(K_i,K_j)\}$ for all $j>q$ and $i<j$. Then the conclusion of \textup{(ii)} holds with $\beta=\frac12\sqrt{(g+s_1)(g+s_2)}\,\bigl[\log(1+\frac{s_2}g)+c-\log(1+c)\bigr]$.
+\end{enumerate}
+\end{theorem*}
+The number $P$ of pieces does not occur. In (iii) the dust $K_{q+1},\dots,K_P$ costs only $c-\log(1+c)\le\frac12c^2$. \emph{Idea of the proof.} One uses the balance of Section~\ref{ss:short}. At a point outside $T'$ where some of the parts $F_i$ are large, two of the largest ones compete, and in the balance this costs the distance between their clusters. One balance is used for pieces of all sizes. So there is no sum over the sizes.
+
+\smallskip\noindent\emph{Partners with small defect.} If $T$ has an admissible pair with $\alpha(1-\delta)+2\beta\le1$, then $\kappa(T',T)\le\pi$ for all $T'$ with $1-2\max u_{T'}\ge\delta$, because $\alpha\max u_{T'}+\beta\le\frac12$. So only sets $T'$ remain for which $\max u_{T'}$ is close to $\frac12$, as for an interval. For these sets there are better bounds than in the theorem on the gaps (part N, \texttt{DEFECT\_FINAL\_D.md}, Theorem~1$\delta$).
+
+\smallskip\noindent\emph{Sources and checks.} The complete proofs are in the parts S (\texttt{S\_supremum}), N (\texttt{N\_noise}) and L (\texttt{L\_local\_noise}) of \texttt{targets/abn-exponent-4}; record: \texttt{AUDIT.md} there. The words are used as in Section~\ref{ss:checks}.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{38mm}@{\ }>{\raggedright}p{50mm}@{\ }>{\raggedright}p{35mm}@{\ }>{\raggedright\arraybackslash}p{38mm}@{}}
+\hline
+Statement & Complete proof & Hostile audit & Blind reconstruction\\
+\hline
+supremum over all pairs & S, \texttt{SUP\_ARGUMENT\_FINAL\_A}, Theorem~R1 & valid; two conditions were added & proved, level~1, from the quoted rules\\
+closing of gaps & S, \texttt{CLOSING\_GAPS\_FINAL\_A}, Lemma~G & valid & proved, level~1\\
+dust, (i) & N, \texttt{NOISE\_FINAL\_D}, Theorem~1 & valid & proved, level~1\\
+dust, (ii) and (iii) & L, \texttt{LOCAL\_NOISE\_E}, Theorem~E1 & valid; some steps were completed & proved, level~1\\
+better bounds for sets with small defect & N, \texttt{DEFECT\_FINAL\_D}, Theorem~1$\delta$ & valid; two steps were completed & proved, level~1\\
+\hline
+\end{tabular}
+\end{center}
+The bounds (i) to (iii) are new as far as we can tell (short searches of 30~December 2026). The results of this section are not in a paper.
+% ===== END MODULE N131-FINITE-TOOLS =====
 
 \subsection{Earlier results}\label{ss:earlier}
 \begin{itemize}

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+noise.py:
+S = interval, 2500 random Sigma with 2 to 12 pieces: smallest bound/true value: Theorem 1 (all tau) 1.0708, Theorem 2 1.0023
+after a local search (gaps between .001 and 20, lengths >= 1e-5): 1.0075, 1.0000
+dust: 14 pieces of length 0.02, spacing 0.09999999999999999: nu = 0.05292, largest height of the dust = 0.01361, tau/2 = 0.01
+dust: 14 pieces of length 0.02, spacing 0.39999999999999997: nu = 0.02092, largest height of the dust = 0.01065, tau/2 = 0.01
+
+noise2.py:
+S = interval: (allowed excess over u_B)/(true excess over u_B) at 7 points of B: smallest value after 3000 random sets and a local search: 11.5171; hulls [0.9047, 0.005, 0.5636, 0.5518], gaps [0.2315, 0.2277, 0.2005], order [0, 2, 3, 1]

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+one interval of length 1: max u = 0.500000 (exact 0.5)
+two unit intervals at distance 1000: 0.500000 0.500000 (limit 0.5)
+i        tests  8164   largest quotient (must be <= 1): 0.9940
+ii       tests  3000   largest quotient (must be <= 1): 0.9940
+iipair   tests  3000   largest quotient (must be <= 1): 0.9982
+iii      tests  8632   largest quotient (must be <= 1): 0.9962
+iiipair  tests  8632   largest quotient (must be <= 1): 0.9977
+closing gaps: 1500 pairs, largest value of u_T(x)-u_T''(x'') (must be <= 0): 1.54e-15
