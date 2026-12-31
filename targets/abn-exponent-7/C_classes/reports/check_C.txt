@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+T = 4.0, class (a): 80100 pairs, largest E(S,Sigma)-E(interval,interval) = -0.0086 (E of intervals 9.768); S = [(0.0, 0.995), (0.997, 1.002)], Sigma: 1 pieces
+T = 4.0, class (b): 111550 pairs, largest E(S,Sigma)-E(interval,interval) = 0.0000 (E of intervals 9.768); S = [(0.0, 0.947), (0.947, 1.0)], Sigma: 1 pieces
+T = 7.0, class (a): 65350 pairs, largest E(S,Sigma)-E(interval,interval) = -0.0525 (E of intervals 18.876); S = [(0.0, 0.005), (0.007, 1.002)], Sigma: 1 pieces
+T = 7.0, class (b): 72500 pairs, largest E(S,Sigma)-E(interval,interval) = 0.0000 (E of intervals 18.876); S = [(-0.266, -0.0), (0.0, 0.734)], Sigma: 1 pieces
