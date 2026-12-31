@@ -86,3 +86,5 @@ Three readers were asked whether N054 is solved. They read the sources first, th
 
 1. Theorem 8 needs a blind reconstruction before it is called verified.
 2. Complex measures: target `cauchy-transform-zero-3` (hostile audit VALID, blind reconstruction PROVED).
+
+**Added on 2026-12-30, 22:55 PT.** N054 is solved since 30 December 2026, 22:17 PT, as an open-ended question, for all finite measures, positive or complex; the label with its limits and all votes are at the end of `targets/cauchy-transform-zero-12/AUDIT.md`. The statements on the label above describe the state at their time.

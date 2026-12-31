@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"Complex measures with vanishing Cauchy transform and planar flat surfaces". Version 1.0, 30 December 2026, 18:30 PT. Problem N054 (label "partial" because of the atoms; this paper does not change it). Target `targets/cauchy-transform-zero-8`. First of two papers; the second one is "Embeddings of planar flat surfaces, and when the surface determines the measure" (`paper/planar-flat-surface-embeddings`, cited as [II]).
+"Complex measures with vanishing Cauchy transform and planar flat surfaces". Version 1.0, 30 December 2026, 18:30 PT. Problem N054 (solved since 30 December 2026, 22:17 PT, as an open-ended question, for all finite measures, `targets/cauchy-transform-zero-12/AUDIT.md`; when this paper became final, the label was "partial" because of the atoms. The theorems on the atoms, Theorems 3 and 4 of the sheet, are not proved in this paper). Target `targets/cauchy-transform-zero-8`. First of two papers; the second one is "Embeddings of planar flat surfaces, and when the surface determines the measure" (`paper/planar-flat-surface-embeddings`, cited as [II]).
 
 | | |
 |---|---|
