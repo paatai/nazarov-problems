@@ -171,7 +171,7 @@ So the new range has two proofs with two independent certificates. The duality a
 | 2 (cosmetic) | the proofs are complete in the text | ledger |
 | 3 | which places on the sheets change, and which do not | 26 replacements on N037, N041, N045, N046, N050, N056, N058; item (ζ) on N041. On N041, N045 and N050 the further pairs are now listed exactly |
 
-**Integrator (third reader):** read the text and both reports; derived again Section 5 (all pairs from one kernel), Lemma 6 and the case distinction between |w| ≤ 20 and |w| ≥ 20; ran `verify15.py` again (all checks passed). No error found. There is no paper for this part: the paper `square-function-riesz-all-odd-kernels` has the complete proof for min(s,d−s) ≤ 14 and got a dated note.
+**Integrator (third reader):** read the text and both reports; derived again Section 5 (all pairs from one kernel), Lemma 6 and the case distinction between |w| ≤ 20 and |w| ≥ 20; ran `verify15.py` again (all checks passed). No error found. There is no paper for this part: the paper `square-function-riesz-all-odd-kernels` has the complete proof for min(s,d−s) ≤ 14; its dated note comes with the next package.
 
 ## Files of Part 3
 | File | Content |
@@ -184,4 +184,4 @@ So the new range has two proofs with two independent certificates. The duality a
 | `code_P15/` | certificate, verifier, two outputs, tests (`code_P1/` in the text) |
 
 ## Record of Part 3
-Published in commit {{COMMIT}}, entered at {{TIME}} PT: sheets N037, N041, N045, N046, N050, N056, N058; `problems.yaml` (the same problems); `catalog/openness/B_riesz.md`; dated notes in the papers that quote the old range.
+Published at 21:10 PT in commit 6cc54e208, with the sheets N037, N041, N045, N046, N050, N056, N058. Entered at 21:14 PT: `problems.yaml` (the same problems), `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The dated notes in the six papers that quote the old range are not entered yet; they come with the next package. No label and no count changed.

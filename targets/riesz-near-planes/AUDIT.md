@@ -409,6 +409,6 @@ Names in the text: [P] = `../riesz-null-forms-integer/constructor_P1_order15_v2.
 - The second paper is final since commit b318a611e (12:14 PT), the first one is version 1.1; entered at 12:20 PT: `problems.yaml` (N045, one sentence), `catalog/openness/B_riesz.md` (P053-Q1).
 - Parts 4 and 5: published in commit 9a627ee5e (13:28 PT), entered at 14:07 PT: `problems.yaml` (N045, N050, N052, one sentence each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P092-Q2).
 - Parts 6 and 7: published in commit 79cfd3340 (30 December 2026, 14:38 PT), entered at 14:47 PT: `problems.yaml` (N045, N050, N051, N052, one sentence or clause each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P091-Q1, P092-Q2).
-- Part 8: published in commit {{COMMIT}}, entered at {{TIME}} PT: `problems.yaml` (N041, N045, N050), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1).
+- Part 8: published at 21:10 PT in commit 6cc54e208, entered at 21:14 PT: `problems.yaml` (N041, N045, N050), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The three problems stay **partial**; no count changed.
 
 Each part has its entry in `catalog/recheck/LOG.md` and `PROGRESS.md` and a clause in `STATE.md`. N041, N045, N050 stay **partial**, literature status STILL OPEN; N051 and N052 stay **partial**, their literature status is not changed; no count changed.
