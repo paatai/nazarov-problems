@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target riesz-implications-2 (problem N058, all pairs 0 < s < d)
 
-State: 2026-12-29 23:37 PT. **Two hostile audits: VALID WITH FIXES (all fixes carried out). Two blind reconstructions, both at level 1: Theorems 1, 2 and Corollary 3 PROVED. So the target has passed both checks. Status panel of 29 December 2026: 3 of 3 for "solved in the sense of the source".**
+State: 2026-12-29 23:37 PT. **Two hostile audits: VALID WITH FIXES (all fixes carried out). Two blind reconstructions, both at level 1: Theorems 1, 2 and Corollary 3 PROVED. So the target has passed both checks. Status panel of 29 December 2026: 3 of 3 for "solved in the sense of the source"** (superseded: N058 is partial again since 31 December 2026, see the last line of this file)**.**
 
 ## What was claimed
 Audited file: `constructor_A.md`, md5 f3926023b2bca9d035a0153f7f3658e1. Notation: A_nu(x,t) is the supremum of the averages of nu over B(x,t) against normalized C^N functions with radial cancellation about x.
@@ -91,3 +91,5 @@ No explicit constants (compactness). No statement on the Riesz transform alone: 
 
 ## Literature (29 December 2026, PT)
 Constructor: keyword searches of arXiv, about 10 PM. Audit 1: two web searches. Audit 2: arXiv searches and two web searches, 10:35 PM. No proof of (iii) => (ii) or (ii) => (i) without (iv) for the open pairs was found. Looked up: the source (Sections 1.4, 2.7, 3, 4), [CPT16, Theorem 1.1].
+
+**Note, 31 December 2026, 05:33 PT: N058 is partial again** (from 29 December, 23:31 PT, to 31 December: solved in the sense of the source). Three new readers applied the stricter rule of 30 December: two for "partial" (`catalog/recheck/strict_1231_7.md`, `strict_1231_9.md`; 60:40 and 65:35), one for "solved" (`catalog/recheck/strict_1231_2.md`; 65:35). For s not an integer, s > 15, d-s > 15, d >= 63, there is only Theorem 1 of this target; its quantity is comparable to the Wolff energy, that is, to (iv), and it is bounded by the method of the source. The main objection of the panel was outvoted, not removed by a theorem. No theorem and no verdict of this file changed. Open: for these s a direct proof of the control of the averages with cancellation (Step 1 of Theorem 3 on the sheet); the positivity of the pair (s,d) would be enough.
