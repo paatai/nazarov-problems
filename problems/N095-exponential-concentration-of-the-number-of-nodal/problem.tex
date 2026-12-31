@@ -45,7 +45,8 @@ in part (a) no necessary and sufficient condition on the spectral measure is kno
 \]
 where $\nu_{BF}$ is the Nazarov--Sodin constant of the Bargmann--Fock field on $\R^m$, and the order $n^{m/2}$ is exact. For random trigonometric polynomials on $\mathbb T^m$ (frequencies in
 a cube or a ball of size $L$) the corresponding bound is $Ce^{-cL^m}$, and for the band-limited ensembles on $\mathbb T^m$ and on the round $\mathbb S^m$ (frequencies between
-$\alpha T$ and $T$, $0\le\alpha<1$) it is $Ce^{-cT^m}$.
+$\alpha T$ and $T$, $0\le\alpha<1$) it is $Ce^{-cT^m}$. For tame ensembles in general, the class for which Nazarov and Sodin prove the law of large numbers, such a bound is false, by an elementary example ((31)): if one adds to random
+trigonometric polynomials an independent random constant whose variance tends to $0$ slowly, then the law of large numbers stays the same, but the probability that there is no zero at all is much larger than $e^{-cL^m}$.
 \emph{Part (a).} Let $S$ be a bounded open convex set containing the origin, $N_S(R;F-\ell)$ the number of components of the level set $\{F=\ell\}$ contained in $RS$, and
 $\nu(\ell)$ the density of these components. Then
 \[
@@ -96,10 +97,11 @@ in $L^1$.
 \]
 For $m=1$ this is exponential concentration of the number of zeros of a stationary Gaussian process on $[-R,R]$.
 
-\noindent(b) Prove exponential concentration for the tame parametric ensembles of \cite{NS16} that do not consist of
-Laplace eigenfunctions, e.g.\ Kostlan's ensemble on $\mathbb S^m$ ($L=\sqrt n$; target
-$\P\{|N(f_n)/n^{m/2}-n_\infty|>\varepsilon\}\le Ce^{-c\,n^{m/2}}$) or random trigonometric polynomials on $\mathbb
-T^m$.
+\noindent(b) Prove exponential concentration for the other two ensembles considered in \cite{NS16} (\S2 there), which do not
+consist of Laplace eigenfunctions: Kostlan's ensemble on $\mathbb S^m$ ($L=\sqrt n$; target
+$\P\{|N(f_n)/n^{m/2}-n_\infty|>\varepsilon\}\le Ce^{-c\,n^{m/2}}$) and random trigonometric polynomials on $\mathbb T^m$
+(frequencies in a cube of size $L$; target $\P\{|N(f_L)/L^m-n_\infty|>\varepsilon\}\le Ce^{-cL^m}$). For tame ensembles in general
+\cite[\S1.2 and \S1.4]{NS16} it is false, by (31) in Section~\ref{sec:our}.
 \end{problem*}
 
 \section{Previous results}\label{sec:prev}
@@ -138,7 +140,7 @@ on $\mathbb S^m$ (speed $n^{m/2}$, which is exact), for the trigonometric ensemb
 $\mathbb T^m$ and on the round $\mathbb S^m$ (speed $T^m$). In part (a) it holds at the speed $R^m$ and at every level for the Bargmann--Fock field and all fields with a spectral density between two
 Gaussians, for the stationary band-limited fields of (28), for the kernels of the first part of (25), which are holomorphic in a strip, and for the fields of finite smoothness of (29), whose spectral density is bounded and comparable to $|\xi|^{-2s}$ at infinity,
 $s>\frac m2+2$ (that is, with $C^2$ paths). The upper tails are in (30) and (29), the lower tails in (8), (11), (13), (16), (17), (19) and (28).
-Under $(\rho1)$--$(\rho3)$ alone part (a) is false, by (18) and (23). The items below are numbered in the order in which they were proved; for the fields and ensembles just named, (30) or (29) replaces the slower
+Under $(\rho1)$--$(\rho3)$ alone part (a) is false, by (18) and (23), and for tame ensembles in general the bound in part (b) is false, by (31). The items below are numbered in the order in which they were proved; for the fields and ensembles just named, (30) or (29) replaces the slower
 upper tails in (5), (6), (9), (10), (12), (14) and (24)--(28).
 \emph{Lower tail, part (a).} In every dimension $m\ge2$ and at every level it holds at the speed $R^m$ for the
 white-noise fields $q*W$ with a $C^3$ kernel, $\partial^\alpha q\in L^2$ for $|\alpha|\le3$ and $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>m$ (a sharp condition); for long-range kernels,
@@ -664,6 +666,30 @@ No separation of the cells is needed; in particular the counts in unit cells hav
 
 (e) \emph{Kostlan polynomials with many components.} The zero set on $\mathbb S^m$ of a non-zero homogeneous polynomial of degree $n$ has at most $Cn^m$ components. For all $\ell\in\R$ and $\alpha>0$ there are $c,p>0$ and $n_0$ with
 $\P\{N(f_n-\ell)\ge\alpha n^m\}\le\exp\bigl(-c\,n^{m+1}(\log n)^{-p}\bigr)$ for $n\ge n_0$, and there are $\alpha_0,C>0$, depending on $m$, with $\P\{N(f_n)\ge\alpha_0n^m\}\ge e^{-Cn^{m+1}}$ for all large $n$.
+\item[(31)] \emph{For tame ensembles in general the bound of part (b) is false.} Let $m\ge1$ and $\mathbb T^m=\R^m/\Z^m$, and let $g_L$, $L\in\N$, be the trigonometric ensemble of \cite[\S2.1]{NS16}, the centred Gaussian trigonometric polynomial
+with frequencies in $\{-L,\dots,L\}^m$ and covariance
+$K_L(x,y)=\prod_{j=1}^m\frac{\sin(\pi(2L+1)(x_j-y_j))}{(2L+1)\sin(\pi(x_j-y_j))}$. Let $\xi$ be a standard Gaussian variable independent of $g_L$, let $0<v_L<1$ with $v_L\to0$, and put
+\[
+f_L=\sqrt{1-v_L}\,g_L+\sqrt{v_L}\,\xi .
+\]
+Then $(f_L)$ is a tame ensemble on $\mathbb T^m$ in the sense of \cite[Definitions~5 and~6]{NS16}, with the same local limits as $(g_L)$, and with a constant $C=C(m)$
+\[
+\P\{Z(f_L)=\emptyset\}\ge\tfrac12\exp\bigl(-C(\log L)/v_L\bigr)\qquad(L\ge3).
+\]
+Let $N(f)$ be the number of components of $Z(f)$ and $n_\infty$ the limit of $N(f_L)/L^m$ in mean \cite[Theorem~3]{NS16}; it is positive and the same as for $(g_L)$. If $v_LL^m/\log L\to\infty$, for example if $v_L=L^{-\varepsilon}$ for $L\ge2$, with $0<\varepsilon<m$, then
+for no $\delta\in(0,n_\infty)$ there are $c,C'>0$ with $\P\{|N(f_L)/L^m-n_\infty|>\delta\}\le C'e^{-cL^m}$ for all large $L$. For $(g_L)$ and $m\ge2$ this bound is true, by (30). So neither tameness nor the local limits decide whether the number of components
+concentrates at this speed.
+In fact no rate at all is true for all tame ensembles: for every sequence $\eta_L\to0$ one can choose $v_L\to0$ so slowly that $\P\{|N(f_L)/L^m-n_\infty|\ge\frac12n_\infty\}\ge\eta_L$ for all large $L$ (proof in \texttt{targets/n095-tame-counterexample/audit\_hostile.md}, Section~3).
+
+The bound $C'e^{-cL^m}$ also fails for the rescalings of one stationary field: if $m\ge2$, $0<\varepsilon<m$, $F$ is the field of (23)(c), divided by a constant so that $\E F^2=1$, and $U\subset\R^m$ is bounded, open and non-empty, then $f_L(x)=F(Lx)$, $x\in U$, $L\in\N$, is a tame ensemble on $U$, because its scaled
+kernels do not depend on $L$, and by (23)(c) $Z(f_L)$ has no compact component with probability at least $\exp(-CL^\varepsilon\log L)$ for large $L$ (details in \texttt{PROOF.md} in the same folder).
+
+\emph{Proof.} \emph{Tameness.} The covariance of $f_L$ is $(1-v_L)K_L+v_L$. It is $1$ on the diagonal and invariant under translations, so it is enough to check the conditions at one point, in one chart \cite[\S1.4.1]{NS16}. The scaled kernels of $g_L$ converge with
+all derivatives, locally uniformly, to $\prod_j\frac{\sin2\pi(u_j-v_j)}{2\pi(u_j-v_j)}$ \cite[\S2.1]{NS16}, and as $v_L\to0$, so do those of $f_L$. Hence the norms in \cite[Definition~4]{NS16}, which can be computed on the diagonal \cite[\S1.2.3]{NS16}, stay bounded, and the matrices in \cite[Definition~3]{NS16} converge to
+$\frac{4\pi^2}3$ times the identity. The limiting spectral measure is the normalized Lebesgue measure on $[-1,1]^m$. It has no atoms, and its support contains spheres around $0$; so $n_\infty>0$ \cite[Theorem~1 and \S1.1.2]{NS16}.
+\emph{The probability.} By Bernstein's inequality $|\partial_jg_L|\le2\pi L\sup|g_L|$. So $\sup|g_L|\le2\max_G|g_L|$ for a grid $G$ of at most $(7mL)^m$ points, and
+$\P\{\sup|g_L|>M\sqrt{\log L}\}\le2(7mL)^mL^{-M^2/8}\le\frac12$ for all $L\ge3$, if $M=M(m)\ge2$ is large enough. If $\sup|g_L|\le M\sqrt{\log L}$ and $\xi>M\sqrt{(\log L)/v_L}$, then $f_L>0$ on $\mathbb T^m$. These two events are independent, and
+$\P\{\xi>t\}\ge e^{-t^2}$ for $t\ge2$; this gives the bound with $C=M^2$. If $Z(f_L)=\emptyset$, then $N(f_L)=0$ and $|N(f_L)/L^m-n_\infty|=n_\infty>\delta$; and $(\log L)/v_L=o(L^m)$ if $v_LL^m/\log L\to\infty$.\hfill$\square$
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -1316,6 +1342,8 @@ theorem is the mechanism of \cite{DL22,Anc20}. The formula for the Lagrange func
 Hilbert functions. New, as far as we can tell, are the comparison of the singular values of an evaluation map at two degrees without any separation of the nodes, the construction of Lagrange functions from the field itself, and the sorting by heights. The lower bound in (c) is a
 standard shift argument.
 
+(31) is an elementary remark, and no novelty is claimed for it. The random constant puts spectral mass at the origin; this is the mechanism of (18)(a).
+
 \noindent\emph{Still open:} \emph{in general}, a necessary and sufficient condition on $\rho$ in part (a); \emph{in the plane}, the upper tail at speed $R^2$ for fields that are neither eigenfunction fields nor covered by (25), (26),
 (28) or (29), among them all finite-range fields with a $C^\infty$ kernel (for finite-range fields see (3)), fields of finite smoothness whose spectral density is not
 comparable to one power $|\xi|^{-2s}$ at infinity (for instance $q=(1-|x|^2)_+^\alpha$, whose Fourier transform has zeros at arbitrarily
@@ -1354,7 +1382,8 @@ All checks of this project mentioned on this sheet were made by automated reader
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
 item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}; item (19): \texttt{targets/bandlimited-lower-tail/AUDIT.md}; item (20): \texttt{targets/longrange-lower-tail/AUDIT.md}; item (21): \texttt{targets/potential-clusters/AUDIT.md}; item (22): \texttt{targets/algebraic-upper-tail/AUDIT.md}; item (23): \texttt{targets/spike-lower-tail/AUDIT.md}; item (24): \texttt{targets/bandlimited-upper-tail/AUDIT.md}; item (25): \texttt{targets/natural-upper-tail-tube/AUDIT.md}; item (26): \texttt{targets/natural-upper-tail-bf/AUDIT.md}; item (27): \texttt{targets/natural-upper-tail-kostlan/AUDIT.md}; item (28): \texttt{targets/natural-upper-tail-bandlimited/AUDIT.md}; item (29): \texttt{targets/upper-tail-finite-smoothness/AUDIT.md}; item (30): \texttt{targets/nodal-upper-tail-high-dimension/AUDIT.md} (in (a) the fields (C) at levels $\ell\ne0$ and for sets other than cubes, the last
-sentence of (c), and (d) and (e) have been checked by at least two readers besides the author of the proof, but have no blind reconstruction).\\
+sentence of (c), and (d) and (e) have been checked by at least two readers besides the author of the proof, but have no blind reconstruction); item (31): \texttt{targets/n095-tame-counterexample/} (\texttt{PROOF.md}, \texttt{audit\_hostile.md}, \texttt{blind\_reconstruction.md}; the blind reconstruction proves for all $m\ge1$ and $0<\varepsilon<m$ that there is a tame
+ensemble on $\mathbb T^m$ with these local limits and $\P\{Z(f_L)=\emptyset\}\ge\exp(-CL^\varepsilon\log L)$, by another example; the ensemble with the random constant and the sentence on $F(Lx)$ have the hostile audit only; the sentence that no rate is true is proved in Section~3 of the audit and was read by one more reader, and the blind reconstruction has the same conclusion for its own example).\\
 Papers (all final; each passed two independent paper audits): Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; items (1)--(4)); \emph{Exponential concentration of the number of nodal components of planar Gaussian fields}
 (\texttt{paper/nodal-upper-tail-plane/main.pdf}, 22~pp.; items (25), (26)); \emph{Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles}
