@@ -105,3 +105,5 @@ Object: `supplement_A.md`, Theorem 4 (main direction: every positive solution wi
 Credit to be added (Part E of the report): the case of the equilibrium measure of a full arc follows from Stahl's theorem on the S-property, see Christiansen, Eichinger and Rubin, Constr. Approx. 62 (2025), Section 2; it is on the sheet.
 
 **Added on 2026-12-30, 22:55 PT.** N054 is solved since 30 December 2026, 22:17 PT, as an open-ended question, for all finite measures, positive or complex; the label with its limits and all votes are at the end of `targets/cauchy-transform-zero-12/AUDIT.md`. The statements on the label above describe the state at their time.
+
+**Added on 2026-12-31, 06:30 PT.** N054 is partial again, see the end of `targets/cauchy-transform-zero-12/AUDIT.md`. No theorem has changed.

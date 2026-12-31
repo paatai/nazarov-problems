@@ -74,3 +74,5 @@ Short searches of the constructor, of the auditor and of the integrator on 30 De
 **Added on 2026-12-30, 22:55 PT.** N054 is solved since 30 December 2026, 22:17 PT, as an open-ended question, for all finite measures, positive or complex; the label with its limits and all votes are at the end of `targets/cauchy-transform-zero-12/AUDIT.md`. The statements on the label above describe the state at their time.
 
 **Added on 2026-12-31, 00:07 PT.** Explicit data of the kind that this file calls unknown are known now: the folded comb of a solution, up to a rotation and an additive constant. It is natural in the sense of Definition 1.6 of `paper/pv-cauchy-gluing` (proof: `NOTE_natural_comb.md` in that folder, checked by one more reader; commit 80ec0e5d4), and for a typical solution in 𝓢(B) it determines the measure up to maps z ↦ az+b (Theorem 1.3(b) of `paper/planar-flat-surface-embeddings`).
+
+**Added on 2026-12-31, 06:30 PT.** N054 is partial again, see the end of `targets/cauchy-transform-zero-12/AUDIT.md`. No theorem has changed.

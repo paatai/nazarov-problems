@@ -42,3 +42,5 @@ countably many rectifiable curves and are absolutely continuous with respect to 
 **Added on 2026-12-30, 15:27 PT.** The complex solutions, which this file lists as open, are described now: Theorem 2 of the sheet N054 (`targets/cauchy-transform-zero-8/AUDIT.md`, `targets/cauchy-transform-zero-9/AUDIT.md`; for measures with atoms the equation itself remains at every atom); their structure (a density on a rectifiable set and point masses) was completed in `targets/pv-cauchy-measures-2`.
 
 **Added on 2026-12-30, 22:55 PT.** N054 is solved since 30 December 2026, 22:17 PT, as an open-ended question, for all finite measures, positive or complex; the label with its limits and all votes are at the end of `targets/cauchy-transform-zero-12/AUDIT.md`. The statements on the label above describe the state at their time.
+
+**Added on 2026-12-31, 06:30 PT.** N054 is partial again, see the end of `targets/cauchy-transform-zero-12/AUDIT.md`. No theorem has changed.
