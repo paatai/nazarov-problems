@@ -4,11 +4,13 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-"Positive measures with vanishing Cauchy transform: gluing data, hidden continua and typical solutions". **Version 1.1**, 30 December 2026, 05:44 PT, 16 pages, amsart, 12 references. Target: `targets/cauchy-transform-zero-6`. It is part (M) of the sheet.
+"Positive measures with vanishing Cauchy transform: gluing data, hidden continua and typical solutions". **Version 1.1**, 30 December 2026, 05:44 PT, 16 pages, amsart, 14 references (12 before the dated notes). Target: `targets/cauchy-transform-zero-6`. It is part (M) of the sheet.
+
+**30 December 2026, 23:23 PT: notes on later papers.** Dated notes in Section 1.1 (the separate paper on all positive solutions is `paper/cauchy-combs` now) and in Section 1.8: explicit natural data that determine a typical solution are known now, the folded comb (`paper/planar-flat-surface-embeddings`, Theorem 1.3(b), final). The note gives only in short why the comb is natural in the sense of Definition 1.6; the proof with all steps is in `NOTE_natural_comb.md`, a new file in this folder, checked step by step by one more reader. Two references added, [CC] and [PE]. The version number stays 1.1. No theorem, no proof and no number of a statement changed; the paper stays final. The new sentences were not read by the paper auditors; one more reader compared them with the cited theorems. `main.tex` md5 68b577e19257a544d47df0bb61fc7123 (before: 1ff13e42b219255e31b7d608dcca551c), `main.pdf` md5 edd71b84059899b026bfeb7333f44d46, 16 pages.
 
 | file | md5 |
 |---|---|
-| `main.tex` | 1ff13e42b219255e31b7d608dcca551c (version 1: 2d98e1c10a2f93b3d4cc850bb43070a7) |
+| `main.tex` | 68b577e19257a544d47df0bb61fc7123 (version 1.1 before the dated notes: 1ff13e42b219255e31b7d608dcca551c; version 1: 2d98e1c10a2f93b3d4cc850bb43070a7) |
 | `AUDIT_paper_1.md` | 1547fbd8a4bae296710a25f276e1fb33; test in `code_audit1/` |
 | `AUDIT_paper_2.md` | 63599df5504715054096c6c5ba4ff3ef; test in `code_audit2/` |
 | `READER_merge.md` | fdb802b273bc339e9f05564b3fb72feb |
@@ -51,6 +53,6 @@ All data compared with the DOI registry or arXiv. Read in the original at the qu
 
 ## Known limits
 
-Theorem 1.2(c) shows that natural data in the abstract sense separate the typical solutions in S(B). We know no explicit natural data that do this (Section 1.8). For solutions without compact support the relation in Definition 1.6 is not defined.
+Theorem 1.2(c) shows that natural data in the abstract sense separate the typical solutions in S(B). When this version was written, we knew no explicit natural data that do this (Section 1.8); now the folded comb is known to be such data, see the dated note there. For solutions without compact support the relation in Definition 1.6 is not defined.
 
 Records of version 1 (points to attack, changes compared with the target): in the git history of this file, version of 30 December 2026, 04:27 PT.
