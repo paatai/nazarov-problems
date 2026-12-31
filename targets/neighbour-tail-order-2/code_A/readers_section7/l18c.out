@@ -1,0 +1,43 @@
+Curated by Paata Ivanisvili
+
+#1 F(s)=-1.45 F(s1)=3.40
+ base offset 1e-06: stop r=2.573 x=3.10e-02 rho=6.046  Im V_g'(t)=0.352647
+   th=5.6e-07 (=1e-01 e^{-2rho}): |t'-t|=1.1e-02 |rho'-rho|=3.8e-02  Im V'(t')-Im V(t)=2.51e-06   in units e^{-t-rho}: 1.39e-02
+   th=5.6e-08 (=1e-02 e^{-2rho}): |t'-t|=1.1e-03 |rho'-rho|=3.9e-03  Im V'(t')-Im V(t)=2.55e-07   in units e^{-t-rho}: 1.41e-03
+   th=5.6e-09 (=1e-03 e^{-2rho}): |t'-t|=1.1e-04 |rho'-rho|=3.9e-04  Im V'(t')-Im V(t)=2.55e-08   in units e^{-t-rho}: 1.41e-04
+ base offset 1e-08: stop r=3.240 x=5.99e-03 rho=8.358  Im V_g'(t)=0.352595
+   th=5.5e-09 (=1e-01 e^{-2rho}): |t'-t|=1.1e-02 |rho'-rho|=3.7e-02  Im V'(t')-Im V(t)=1.60e-07   in units e^{-t-rho}: 1.74e-02
+   th=5.5e-10 (=1e-02 e^{-2rho}): |t'-t|=1.1e-03 |rho'-rho|=3.8e-03  Im V'(t')-Im V(t)=1.62e-08   in units e^{-t-rho}: 1.76e-03
+   th=5.5e-11 (=1e-03 e^{-2rho}): |t'-t|=1.1e-04 |rho'-rho|=3.8e-04  Im V'(t')-Im V(t)=1.62e-09   in units e^{-t-rho}: 1.76e-04
+ base offset 1e-10: stop r=3.916 x=1.17e-03 rho=10.663  Im V_g'(t)=0.352591
+   th=5.5e-11 (=1e-01 e^{-2rho}): |t'-t|=1.1e-02 |rho'-rho|=3.7e-02  Im V'(t')-Im V(t)=8.57e-09   in units e^{-t-rho}: 1.84e-02
+   th=5.5e-12 (=1e-02 e^{-2rho}): |t'-t|=1.1e-03 |rho'-rho|=3.8e-03  Im V'(t')-Im V(t)=8.67e-10   in units e^{-t-rho}: 1.86e-03
+   th=5.5e-13 (=1e-03 e^{-2rho}): |t'-t|=1.1e-04 |rho'-rho|=3.8e-04  Im V'(t')-Im V(t)=8.68e-11   in units e^{-t-rho}: 1.86e-04
+
+#2 F(s)=-1.41 F(s1)=3.87
+ base offset 1e-06: stop r=2.857 x=1.76e-02 rho=6.894  Im V_g'(t)=0.115504
+   th=1.0e-07 (=1e-01 e^{-2rho}): |t'-t|=3.5e-02 |rho'-rho|=1.3e-01  Im V'(t')-Im V(t)=-3.23e-06   in units e^{-t-rho}: -5.55e-02
+   th=1.0e-08 (=1e-02 e^{-2rho}): |t'-t|=3.9e-03 |rho'-rho|=1.5e-02  Im V'(t')-Im V(t)=-3.39e-07   in units e^{-t-rho}: -5.82e-03
+   th=1.0e-09 (=1e-03 e^{-2rho}): |t'-t|=4.0e-04 |rho'-rho|=1.5e-03  Im V'(t')-Im V(t)=-3.41e-08   in units e^{-t-rho}: -5.85e-04
+ base offset 1e-08: stop r=3.451 x=3.19e-03 rho=9.198  Im V_g'(t)=0.115521
+   th=1.0e-09 (=1e-01 e^{-2rho}): |t'-t|=3.5e-02 |rho'-rho|=1.3e-01  Im V'(t')-Im V(t)=-1.82e-07   in units e^{-t-rho}: -5.68e-02
+   th=1.0e-10 (=1e-02 e^{-2rho}): |t'-t|=3.9e-03 |rho'-rho|=1.5e-02  Im V'(t')-Im V(t)=-1.91e-08   in units e^{-t-rho}: -5.95e-03
+   th=1.0e-11 (=1e-03 e^{-2rho}): |t'-t|=4.0e-04 |rho'-rho|=1.5e-03  Im V'(t')-Im V(t)=-1.92e-09   in units e^{-t-rho}: -5.98e-04
+ base offset 1e-10: stop r=4.046 x=5.79e-04 rho=11.500  Im V_g'(t)=0.115522
+   th=1.0e-11 (=1e-01 e^{-2rho}): |t'-t|=3.5e-02 |rho'-rho|=1.3e-01  Im V'(t')-Im V(t)=-1.01e-08   in units e^{-t-rho}: -5.71e-02
+   th=1.0e-12 (=1e-02 e^{-2rho}): |t'-t|=3.9e-03 |rho'-rho|=1.5e-02  Im V'(t')-Im V(t)=-1.06e-09   in units e^{-t-rho}: -5.98e-03
+   th=1.0e-13 (=1e-03 e^{-2rho}): |t'-t|=4.0e-04 |rho'-rho|=1.5e-03  Im V'(t')-Im V(t)=-1.06e-10   in units e^{-t-rho}: -6.01e-04
+
+#3 F(s)=-1.21 F(s1)=3.76
+ base offset 1e-06: stop r=2.713 x=3.76e-02 rho=5.992  Im V_g'(t)=-0.452543
+   th=6.2e-07 (=1e-01 e^{-2rho}): |t'-t|=4.3e-03 |rho'-rho|=1.6e-02  Im V'(t')-Im V(t)=1.25e-06   in units e^{-t-rho}: 7.57e-03
+   th=6.2e-08 (=1e-02 e^{-2rho}): |t'-t|=4.2e-04 |rho'-rho|=1.6e-03  Im V'(t')-Im V(t)=1.25e-07   in units e^{-t-rho}: 7.56e-04
+   th=6.2e-09 (=1e-03 e^{-2rho}): |t'-t|=4.2e-05 |rho'-rho|=1.6e-04  Im V'(t')-Im V(t)=1.25e-08   in units e^{-t-rho}: 7.55e-05
+ base offset 1e-08: stop r=3.327 x=6.97e-03 rho=8.293  Im V_g'(t)=-0.452532
+   th=6.3e-09 (=1e-01 e^{-2rho}): |t'-t|=4.3e-03 |rho'-rho|=1.6e-02  Im V'(t')-Im V(t)=2.75e-08   in units e^{-t-rho}: 3.06e-03
+   th=6.3e-10 (=1e-02 e^{-2rho}): |t'-t|=4.2e-04 |rho'-rho|=1.6e-03  Im V'(t')-Im V(t)=2.74e-09   in units e^{-t-rho}: 3.05e-04
+   th=6.3e-11 (=1e-03 e^{-2rho}): |t'-t|=4.2e-05 |rho'-rho|=1.6e-04  Im V'(t')-Im V(t)=2.74e-10   in units e^{-t-rho}: 3.05e-05
+ base offset 1e-10: stop r=3.939 x=1.29e-03 rho=10.595  Im V_g'(t)=-0.452531
+   th=6.3e-11 (=1e-01 e^{-2rho}): |t'-t|=4.3e-03 |rho'-rho|=1.6e-02  Im V'(t')-Im V(t)=1.09e-09   in units e^{-t-rho}: 2.24e-03
+   th=6.3e-12 (=1e-02 e^{-2rho}): |t'-t|=4.2e-04 |rho'-rho|=1.6e-03  Im V'(t')-Im V(t)=1.09e-10   in units e^{-t-rho}: 2.23e-04
+   th=6.3e-13 (=1e-03 e^{-2rho}): |t'-t|=4.2e-05 |rho'-rho|=1.6e-04  Im V'(t')-Im V(t)=1.10e-11   in units e^{-t-rho}: 2.26e-05

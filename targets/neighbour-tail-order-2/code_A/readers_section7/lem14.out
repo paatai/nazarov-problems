@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+functions 70, separatrices 728, points 87072, points with |F|<1 and x<.5: 1180
+(i)   max mu^2/(8 K3 x) = 0.1591   (must be <= 1)
+(ii)  stops with x<0.05: 1, largest c_R' at a stop = -7.531
+(iii) max int(1+c_R) after the stop until x=0.1: 0.000, of the positive part: 0.067
+smallest x (away from s): 2.96e-02
+
+real	0m42.589s
+user	0m14.869s
+sys	0m0.054s

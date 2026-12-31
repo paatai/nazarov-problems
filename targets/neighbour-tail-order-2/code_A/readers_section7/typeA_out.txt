@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+curves 159 tests 11 violations 0 mixed-sign sets 0
+L=    30 tests     0  worst |Q/Main-1| = 0.0000   worst |Q_jl|/sqrt(Main_j Main_l) = 0.0000
+L=   100 tests     2  worst |Q/Main-1| = 0.0003   worst |Q_jl|/sqrt(Main_j Main_l) = 0.7545
+L=   300 tests     1  worst |Q/Main-1| = 0.0001   worst |Q_jl|/sqrt(Main_j Main_l) = 0.0000
+L=  1000 tests     8  worst |Q/Main-1| = 0.0019   worst |Q_jl|/sqrt(Main_j Main_l) = 0.0372
+curves 158 tests 21 violations 0 mixed-sign sets 0
+L=    30 tests     0  worst |Q/Main-1| = 0.0000   worst |Q_jl|/sqrt(Main_j Main_l) = 0.0000
+L=   100 tests     1  worst |Q/Main-1| = 0.0002   worst |Q_jl|/sqrt(Main_j Main_l) = 0.0000
+L=   300 tests    11  worst |Q/Main-1| = 0.0001   worst |Q_jl|/sqrt(Main_j Main_l) = 0.6047
+L=  1000 tests     9  worst |Q/Main-1| = 0.0004   worst |Q_jl|/sqrt(Main_j Main_l) = 0.2664
+curves 136 tests 6 violations 0 mixed-sign sets 0
+L=    30 tests     0  worst |Q/Main-1| = 0.0000   worst |Q_jl|/sqrt(Main_j Main_l) = 0.0000
+L=   100 tests     0  worst |Q/Main-1| = 0.0000   worst |Q_jl|/sqrt(Main_j Main_l) = 0.0000
+L=   300 tests     4  worst |Q/Main-1| = 0.0000   worst |Q_jl|/sqrt(Main_j Main_l) = 0.4532
+L=  1000 tests     2  worst |Q/Main-1| = 0.0003   worst |Q_jl|/sqrt(Main_j Main_l) = 0.0000

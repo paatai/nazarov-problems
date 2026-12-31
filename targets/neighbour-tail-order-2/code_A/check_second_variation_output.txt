@@ -1,0 +1,35 @@
+Curated by Paata Ivanisvili
+seed 1 n=1 |F|=1.779 maxdist=0.729
+   h  flux X^xi =  5.15198722e-02   e^{2a} M_a =  5.15199284e-02
+   ih flux X^xi = -2.20710853e+00   e^{2a} M_a = -2.20710663e+00
+   Q by differences = -9.75474616e-02   integral + boundary = -9.77113085e-02   (integral  7.03894423e-02, boundary -1.68100751e-01)
+seed 1 n=4 |F|=1.779 maxdist=0.729
+   h  flux X^xi =  1.53398982e-02   e^{2a} M_a =  1.53399173e-02
+   ih flux X^xi =  4.23645975e-01   e^{2a} M_a =  4.23646060e-01
+   Q by differences =  2.48376342e-02   integral + boundary =  2.48375204e-02   (integral  5.00992508e-04, boundary  2.43365279e-02)
+seed 2 n=1 |F|=1.837 maxdist=0.735
+   h  flux X^xi =  8.22745457e-01   e^{2a} M_a =  8.22745456e-01
+   ih flux X^xi =  2.05006523e+00   e^{2a} M_a =  2.05006481e+00
+   Q by differences =  1.14566519e-01   integral + boundary =  1.14664166e-01   (integral -9.32270298e-02, boundary  2.07891195e-01)
+seed 2 n=4 |F|=1.837 maxdist=0.735
+   h  flux X^xi =  2.38431954e-01   e^{2a} M_a =  2.38431968e-01
+   ih flux X^xi =  6.45581996e-04   e^{2a} M_a =  6.45571546e-04
+   Q by differences = -2.72626151e-03   integral + boundary = -2.72624182e-03   (integral -1.98012536e-04, boundary -2.52822929e-03)
+seed 3 n=1 |F|=1.640 maxdist=0.490
+   h  flux X^xi =  2.66645273e-01   e^{2a} M_a =  2.66645297e-01
+   ih flux X^xi = -1.96270198e+00   e^{2a} M_a = -1.96270191e+00
+   Q by differences =  3.55407805e-02   integral + boundary =  3.61088407e-02   (integral -1.65629772e-01, boundary  2.01738613e-01)
+seed 3 n=4 |F|=1.640 maxdist=0.490
+   h  flux X^xi = -1.90337407e-02   e^{2a} M_a = -1.90337278e-02
+   ih flux X^xi =  1.03819507e-01   e^{2a} M_a =  1.03819519e-01
+   Q by differences =  2.14462597e-03   integral + boundary =  2.14440440e-03   (integral  1.09240102e-04, boundary  2.03516429e-03)
+seed 4 n=1 |F|=1.594 maxdist=0.690
+   h  flux X^xi =  2.27605096e+00   e^{2a} M_a =  2.27605193e+00
+   ih flux X^xi = -8.15124313e-02   e^{2a} M_a = -8.15137120e-02
+   Q by differences = -3.26511469e-01   integral + boundary = -3.28928963e-01   (integral  4.22982309e-01, boundary -7.51911272e-01)
+seed 4 n=4 |F|=1.594 maxdist=0.690
+   h  flux X^xi =  6.65675119e-02   e^{2a} M_a =  6.65674656e-02
+   ih flux X^xi =  2.04197152e-01   e^{2a} M_a =  2.04197236e-01
+   Q by differences =  8.26003931e-03   integral + boundary =  8.25958990e-03   (integral  2.00277605e-04, boundary  8.05931230e-03)
+seed 5 : no separatrix with life > a
+seed 5 : no separatrix with life > a

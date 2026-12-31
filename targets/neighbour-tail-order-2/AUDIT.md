@@ -72,13 +72,19 @@ New in the method: the rotation of (f,g) for an independent copy g together with
 ## 6. Corrections
 See FIXES.md: 22 corrections (3 were required: measurability in two texts, one wording). Both the audited and the corrected versions are kept.
 
+*(Added 31 December 2026, 13:35 PT.)* `FIXES_2.md`, written by the constructor on 30 December 2026, 10:14 AM PT, has seven more corrections, S1 to S7. All are cosmetic. They come from one more hostile reading of Sections 3 to 11 of the second text and of the third text, by a reader who did not know the earlier checks. His verdict: Theorem 4, Corollary 7, Theorem 6 and Corollary 9 are correct, and no step needs a new argument. The list was compared with the corrected texts today: every quoted passage is there, and the new wording is right. The corrected texts were not changed again; read them together with this list.
+At its end the list has two additions, (i) on the farthest saddle on the boundary of a basin and (ii) a consequence for N_z. They were read by their author only and are used nowhere.
+
 ## 7. Files
-`constructor_A.md`, `constructor_A2.md`, `constructor_A3.md` (audited versions); `constructor_A_v2.md`, `constructor_A2_v2.md`, `constructor_A3_v2.md` (corrected versions, to be cited); `apply_fixes.py`, `FIXES.md`; `audit_hostile_A.md`, `audit_hostile_A2.md`, `audit_hostile_A3.md`;
+`constructor_A.md`, `constructor_A2.md`, `constructor_A3.md` (audited versions); `constructor_A_v2.md`, `constructor_A2_v2.md`, `constructor_A3_v2.md` (corrected versions, to be cited); `apply_fixes.py`, `FIXES.md`, `FIXES_2.md`; `audit_hostile_A.md`, `audit_hostile_A2.md`, `audit_hostile_A3.md`;
 `blind_statements_A.md`, `blind_statements_A2.md`, `blind_statements_A3.md` (what the blind readers got at level 1); `blind_level2_A.md`, `blind_level2_A3.md` (lists of lemmas for level 2; the reader of the second text got the first text and Proposition 25 instead); `blind_level2_P25.md` (statement and lemmas of Proposition 25), `blind_reconstruction_P25.md`; `blind_reconstruction_A.md`, `blind_reconstruction_A2.md`, `blind_reconstruction_A3.md`;
 `code_audit_A`, `code_audit_A2`, `code_audit_A3`, `code_blind_A`, `code_blind_P25` (called `n066_P25_blind_code` in the report) (small programs of the readers; evidence only, no proof depends on them); `MAIN_READY.txt`, `MAIN_READY_A2.txt`, `MAIN_READY_A3.txt` (notes of the constructor). In the reports the texts are called T3 or [A], D2 or [A2], A3.
+`code_A` (programs of the constructor for Section 8 of the first text, with outputs, and in `code_A/readers_section7` the programs of the two readers of its Section 7; numerical tests, no proof depends on them; added on 31 December 2026).
 
 ## Recorded
 
 30 December 2026, 08:55 PT. Published in commit 84daa822d (08:53 PT). Entered: `problems.yaml` (N066; its target stays `neighbour-tail-lower`), `catalog/openness/C1_random_zeros.md` (P037-Q4), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `targets/neighbour-tail-order/NOTE.md`, `SKETCH.md` and `paper/near-saddle-connections/STATUS.md`. N066 stays **partial**, literature status STILL OPEN; no count changed.
 
 30 December 2026, 09:45 PT. The blind reconstruction of Proposition 25 is entered: sheet N066 ("State of the checks"), `problems.yaml` (N066), `catalog/openness/C1_random_zeros.md` (P037-Q4), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. No label and no count changed.
+
+31 December 2026, 13:35 PT. Added: `FIXES_2.md` and `code_A`. No theorem, no label and no count changed.

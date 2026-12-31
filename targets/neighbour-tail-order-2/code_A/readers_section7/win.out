@@ -1,0 +1,49 @@
+Curated by Paata Ivanisvili
+
+#1 F(s)=-1.45 F(s1)=3.40
+ base: stop at r=2.571 x=3.1e-02 rho=6.04, run to r=3.26;  Im V_ga(t1)=-0.088 Im V_gb(t1)=0.365
+  g in box  th=2.4e-04=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=4.281e-01   sup|e^{-2rho}omega-th ImV|/th^2=3.510e-01
+  g in box  th=2.4e-05=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=4.280e-01   sup|e^{-2rho}omega-th ImV|/th^2=3.439e-01
+  g in box  th=2.4e-06=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=4.279e-01   sup|e^{-2rho}omega-th ImV|/th^2=3.556e-01
+  generic g th=2.4e-04=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=1.354e+01   sup|e^{-2rho}omega-th ImV|/th^2=2.905e+02
+  generic g th=2.4e-05=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=2.303e+01   sup|e^{-2rho}omega-th ImV|/th^2=1.558e+03
+  generic g th=2.4e-06=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=3.369e+01   sup|e^{-2rho}omega-th ImV|/th^2=3.362e+03
+ base: stop at r=3.575 x=2.6e-03 rho=9.51, run to r=4.83;  Im V_ga(t1)=-0.087 Im V_gb(t1)=0.365
+  g in box  th=7.4e-06=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=4.278e-01   sup|e^{-2rho}omega-th ImV|/th^2=3.499e-01
+  g in box  th=7.4e-07=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=4.278e-01   sup|e^{-2rho}omega-th ImV|/th^2=3.837e-01
+  g in box  th=7.4e-08=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=4.278e-01   sup|e^{-2rho}omega-th ImV|/th^2=7.729e-01
+  generic g th=7.4e-06=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=2.956e+02   sup|e^{-2rho}omega-th ImV|/th^2=1.145e+04
+  generic g th=7.4e-07=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=3.200e+02   sup|e^{-2rho}omega-th ImV|/th^2=1.044e+05
+  generic g th=7.4e-08=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=5.604e+02   sup|e^{-2rho}omega-th ImV|/th^2=7.410e+05
+
+#2 F(s)=-1.41 F(s1)=3.87
+ base: stop at r=2.858 x=1.8e-02 rho=6.89, run to r=3.61;  Im V_ga(t1)=0.317 Im V_gb(t1)=0.121
+  g in box  th=1.0e-04=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=3.483e-01   sup|e^{-2rho}omega-th ImV|/th^2=2.944e-01
+  g in box  th=1.0e-05=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=3.485e-01   sup|e^{-2rho}omega-th ImV|/th^2=2.774e-01
+  g in box  th=1.0e-06=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=3.485e-01   sup|e^{-2rho}omega-th ImV|/th^2=1.740e-01
+  generic g th=1.0e-04=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=6.632e+01   sup|e^{-2rho}omega-th ImV|/th^2=2.919e+03
+  generic g th=1.0e-05=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=1.141e+02   sup|e^{-2rho}omega-th ImV|/th^2=2.406e+04
+  generic g th=1.0e-06=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=1.998e+02   sup|e^{-2rho}omega-th ImV|/th^2=1.245e+05
+ base: stop at r=3.749 x=1.4e-03 rho=10.35, run to r=5.03;  Im V_ga(t1)=0.317 Im V_gb(t1)=0.121
+  g in box  th=3.2e-06=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=3.486e-01   sup|e^{-2rho}omega-th ImV|/th^2=2.543e-01
+  g in box  th=3.2e-07=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=3.486e-01   sup|e^{-2rho}omega-th ImV|/th^2=1.920e-01
+  g in box  th=3.2e-08=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=3.486e-01   sup|e^{-2rho}omega-th ImV|/th^2=3.451e+00
+  generic g th=3.2e-06=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=1.573e+04   sup|e^{-2rho}omega-th ImV|/th^2=2.178e+06
+  generic g th=3.2e-07=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=1.547e+03   sup|e^{-2rho}omega-th ImV|/th^2=9.555e+05
+  generic g th=3.2e-08=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=2.712e+03   sup|e^{-2rho}omega-th ImV|/th^2=8.647e+06
+
+#3 F(s)=-1.21 F(s1)=3.76
+ base: stop at r=2.712 x=3.8e-02 rho=5.99, run to r=3.32;  Im V_ga(t1)=-0.033 Im V_gb(t1)=-0.599
+  g in box  th=2.5e-04=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=2.137e-01   sup|e^{-2rho}omega-th ImV|/th^2=2.224e+00
+  g in box  th=2.5e-05=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=1.805e-01   sup|e^{-2rho}omega-th ImV|/th^2=2.224e+00
+  g in box  th=2.5e-06=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=1.808e-01   sup|e^{-2rho}omega-th ImV|/th^2=2.021e+00
+  generic g th=2.5e-04=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=3.020e+02   sup|e^{-2rho}omega-th ImV|/th^2=2.078e+04
+  generic g th=2.5e-05=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=3.042e+01   sup|e^{-2rho}omega-th ImV|/th^2=1.813e+03
+  generic g th=2.5e-06=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=1.383e+01   sup|e^{-2rho}omega-th ImV|/th^2=5.668e+02
+ base: stop at r=3.632 x=3.0e-03 rho=9.44, run to r=4.77;  Im V_ga(t1)=-0.033 Im V_gb(t1)=-0.599
+  g in box  th=7.9e-06=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=2.059e-01   sup|e^{-2rho}omega-th ImV|/th^2=2.172e+00
+  g in box  th=7.9e-07=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=1.807e-01   sup|e^{-2rho}omega-th ImV|/th^2=1.524e+00
+  g in box  th=7.9e-08=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=1.807e-01   sup|e^{-2rho}omega-th ImV|/th^2=5.484e+00
+  generic g th=7.9e-06=1e-01 e^{-rho}: sup|omega|/(|th|e^rho)=2.485e+02   sup|e^{-2rho}omega-th ImV|/th^2=5.998e+03
+  generic g th=7.9e-07=1e-02 e^{-rho}: sup|omega|/(|th|e^rho)=4.880e+02   sup|e^{-2rho}omega-th ImV|/th^2=1.520e+05
+  generic g th=7.9e-08=1e-03 e^{-rho}: sup|omega|/(|th|e^rho)=9.183e+02   sup|e^{-2rho}omega-th ImV|/th^2=8.411e+05

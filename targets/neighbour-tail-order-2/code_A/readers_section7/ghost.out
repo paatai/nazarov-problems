@@ -1,0 +1,33 @@
+Curated by Paata Ivanisvili
+
+#1 F(s)=-2.30 channel: min x=0.012 at r=7.25; leg r_a=2.65 (|F|=1.919) ... r_2=11.85 (|F|=0.151), rho(r_2)=14.47
+  th=1e-04 phi= 1.22e-06 stop r=  3.13 x=0.059 |F|=1.734 rho=5.963 -.5log|phi|=6.807 | int(1+c_R) after stop=0.021, pos.part 0.109 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-06 phi= 1.23e-08 stop r=  4.70 x=0.026 |F|=1.350 rho=8.342 -.5log|phi|=9.108 | int(1+c_R) after stop=0.091, pos.part 0.181 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-08 phi= 1.23e-10 stop r=  6.67 x=0.018 |F|=1.073 rho=10.707 -.5log|phi|=11.411 | int(1+c_R) after stop=0.333, pos.part 0.351 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-10 phi= 1.23e-12 stop r=  9.39 x=0.024 |F|=0.717 rho=13.112 -.5log|phi|=13.713 | int(1+c_R) after stop=0.836, pos.part 0.836 | max mu=0.319 max mu^2/(8K3x)=0.039
+  th=1e-12 phi= 1.23e-14 stop r= 11.65 x=0.059 |F|=0.031 rho=14.483 -.5log|phi|=16.016 | int(1+c_R) after stop=0.501, pos.part 0.501 | max mu=0.970 max mu^2/(8K3x)=0.184
+  th=1e-14 phi= 1.23e-16 stop r= 11.65 x=0.059 |F|=0.006 rho=14.483 -.5log|phi|=18.318 | int(1+c_R) after stop=0.499, pos.part 0.499 | max mu=0.994 max mu^2/(8K3x)=0.190
+
+#2 F(s)=-1.03 channel: min x=0.012 at r=10.29; leg r_a=3.85 (|F|=1.720) ... r_2=16.73 (|F|=0.485), rho(r_2)=19.78
+  th=1e-04 phi=      nan stop r= -1.00 x=0.000 |F|=0.000 rho=inf -.5log|phi|=nan | int(1+c_R) after stop=0.000, pos.part 0.000 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-06 phi= 2.61e-06 stop r=  3.80 x=0.198 |F|=1.788 rho=5.423 -.5log|phi|=6.428 | int(1+c_R) after stop=-0.006, pos.part 0.000 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-08 phi= 2.17e-08 stop r=  4.95 x=0.046 |F|=1.458 rho=8.033 -.5log|phi|=8.822 | int(1+c_R) after stop=0.099, pos.part 0.152 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-10 phi= 2.17e-10 stop r=  6.72 x=0.026 |F|=1.239 rho=10.379 -.5log|phi|=11.125 | int(1+c_R) after stop=0.159, pos.part 0.200 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-12 phi= 2.17e-12 stop r=  8.73 x=0.019 |F|=1.091 rho=12.715 -.5log|phi|=13.428 | int(1+c_R) after stop=0.288, pos.part 0.289 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-14 phi= 2.17e-14 stop r= 11.01 x=0.018 |F|=0.959 rho=15.051 -.5log|phi|=15.730 | int(1+c_R) after stop=0.461, pos.part 0.461 | max mu=0.080 max mu^2/(8K3x)=0.003
+
+#3 F(s)=-2.61 channel: min x=0.012 at r=6.49; leg r_a=2.43 (|F|=2.076) ... r_2=10.55 (|F|=0.207), rho(r_2)=13.26
+  th=1e-04 phi=-4.87e-05 stop r=  2.39 x=0.194 |F|=2.280 rho=4.035 -.5log|phi|=4.965 | int(1+c_R) after stop=-0.012, pos.part 0.000 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-06 phi=-3.15e-07 stop r=  3.43 x=0.039 |F|=1.619 rho=6.669 -.5log|phi|=7.486 | int(1+c_R) after stop=-0.003, pos.part 0.126 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-08 phi=-3.15e-09 stop r=  5.14 x=0.020 |F|=1.221 rho=9.052 -.5log|phi|=9.788 | int(1+c_R) after stop=0.178, pos.part 0.243 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-10 phi=-3.15e-11 stop r=  7.48 x=0.019 |F|=0.852 rho=11.450 -.5log|phi|=12.091 | int(1+c_R) after stop=0.643, pos.part 0.652 | max mu=0.194 max mu^2/(8K3x)=0.012
+  th=1e-12 phi=-3.15e-13 stop r= 10.32 x=0.051 |F|=0.079 rho=13.288 -.5log|phi|=14.394 | int(1+c_R) after stop=0.485, pos.part 0.485 | max mu=0.927 max mu^2/(8K3x)=0.167
+  th=1e-14 phi=-3.15e-15 stop r= 10.29 x=0.050 |F|=0.006 rho=13.287 -.5log|phi|=16.696 | int(1+c_R) after stop=0.497, pos.part 0.497 | max mu=0.994 max mu^2/(8K3x)=0.182
+
+#4 F(s)=-1.57 channel: min x=0.012 at r=7.20; leg r_a=2.86 (|F|=1.998) ... r_2=11.54 (|F|=0.125), rho(r_2)=14.25
+  th=1e-04 phi=-5.79e-06 stop r=  2.83 x=0.098 |F|=2.044 rho=5.148 -.5log|phi|=6.029 | int(1+c_R) after stop=0.017, pos.part 0.045 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-06 phi=-5.63e-08 stop r=  4.18 x=0.034 |F|=1.507 rho=7.549 -.5log|phi|=8.346 | int(1+c_R) after stop=0.021, pos.part 0.138 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-08 phi=-5.63e-10 stop r=  5.98 x=0.019 |F|=1.172 rho=9.922 -.5log|phi|=10.649 | int(1+c_R) after stop=0.212, pos.part 0.257 | max mu=-9.000 max mu^2/(8K3x)=0.000
+  th=1e-10 phi=-5.63e-12 stop r=  8.36 x=0.019 |F|=0.844 rho=12.310 -.5log|phi|=12.951 | int(1+c_R) after stop=0.659, pos.part 0.661 | max mu=0.201 max mu^2/(8K3x)=0.015
+  th=1e-12 phi=-5.63e-14 stop r= 11.42 x=0.058 |F|=0.099 rho=14.259 -.5log|phi|=15.254 | int(1+c_R) after stop=0.484, pos.part 0.484 | max mu=0.912 max mu^2/(8K3x)=0.173
+  th=1e-14 phi=-5.63e-16 stop r= 11.38 x=0.056 |F|=0.011 rho=14.258 -.5log|phi|=17.557 | int(1+c_R) after stop=0.499, pos.part 0.499 | max mu=0.997 max mu^2/(8K3x)=0.192

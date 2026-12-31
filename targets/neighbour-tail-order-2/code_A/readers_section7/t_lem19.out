@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+seed 1 kind 0 T=1.31 V=0      phi(0)=1e-14  phi'(h)=-0.000000 ImV(r2)=0.000000 | phi'(ih)=0.000000 ReV=0.000000 | phi''sum=0.005551  q(h)=0.005551
+seed 1 kind 0 T=1.31 general  phi(0)=1e-14  phi'(h)=-0.159149 ImV(r2)=-0.159149 | phi'(ih)=-0.026198 ReV=-0.026198 | phi''sum=-0.020862  q(h)=0.153609
+seed 1 kind 1 T=1.31 V=0      phi(0)=1e-14  phi'(h)=0.000000 ImV(r2)=0.000000 | phi'(ih)=-0.000000 ReV=0.000000 | phi''sum=0.225073  q(h)=0.225073
+seed 1 kind 1 T=1.31 general  phi(0)=1e-14  phi'(h)=-0.685512 ImV(r2)=-0.685512 | phi'(ih)=0.793209 ReV=0.793209 | phi''sum=1.660221  q(h)=1.961736
+seed 2 kind 0 T=0.89 V=0      phi(0)=3e-15  phi'(h)=0.000000 ImV(r2)=0.000000 | phi'(ih)=-0.000000 ReV=0.000000 | phi''sum=-0.000980  q(h)=-0.000980
+seed 2 kind 0 T=0.89 general  phi(0)=3e-15  phi'(h)=0.049508 ImV(r2)=0.049508 | phi'(ih)=-0.055699 ReV=-0.055699 | phi''sum=0.007705  q(h)=-0.007994
+seed 2 kind 1 T=0.89 V=0      phi(0)=3e-15  phi'(h)=0.000000 ImV(r2)=0.000000 | phi'(ih)=-0.000000 ReV=0.000000 | phi''sum=-0.002316  q(h)=-0.002316
+seed 2 kind 1 T=0.89 general  phi(0)=3e-15  phi'(h)=0.004193 ImV(r2)=0.004193 | phi'(ih)=-0.047154 ReV=-0.047154 | phi''sum=0.006694  q(h)=-0.011374
+seed 3 kind 0 T=0.73 V=0      phi(0)=3e-14  phi'(h)=-0.000000 ImV(r2)=0.000000 | phi'(ih)=-0.000000 ReV=0.000000 | phi''sum=0.000701  q(h)=0.000701
+seed 3 kind 0 T=0.73 general  phi(0)=3e-14  phi'(h)=-0.052353 ImV(r2)=-0.052353 | phi'(ih)=-0.108882 ReV=-0.108882 | phi''sum=0.001905  q(h)=0.003614
+seed 3 kind 1 T=0.73 V=0      phi(0)=3e-14  phi'(h)=-0.000000 ImV(r2)=0.000000 | phi'(ih)=-0.000000 ReV=0.000000 | phi''sum=-0.000057  q(h)=-0.000057
+seed 3 kind 1 T=0.73 general  phi(0)=3e-14  phi'(h)=-0.053634 ImV(r2)=-0.053634 | phi'(ih)=-0.032271 ReV=-0.032271 | phi''sum=0.005790  q(h)=-0.002637
+seed 5 kind 0 T=0.94 V=0      phi(0)=4e-16  phi'(h)=0.000000 ImV(r2)=-0.000000 | phi'(ih)=-0.000000 ReV=0.000000 | phi''sum=0.000077  q(h)=0.000077
+seed 5 kind 0 T=0.94 general  phi(0)=4e-16  phi'(h)=0.035436 ImV(r2)=0.035436 | phi'(ih)=-0.090455 ReV=-0.090455 | phi''sum=0.004871  q(h)=-0.004232
+seed 5 kind 1 T=0.94 V=0      phi(0)=4e-16  phi'(h)=0.000000 ImV(r2)=-0.000000 | phi'(ih)=-0.000000 ReV=0.000000 | phi''sum=-0.001530  q(h)=-0.001530
+seed 5 kind 1 T=0.94 general  phi(0)=4e-16  phi'(h)=-0.014748 ImV(r2)=-0.014748 | phi'(ih)=-0.054006 ReV=-0.054006 | phi''sum=0.005881  q(h)=-0.008960
+seed 6 kind 0 T=0.83 V=0      phi(0)=2e-15  phi'(h)=-0.000000 ImV(r2)=0.000000 | phi'(ih)=-0.000000 ReV=0.000000 | phi''sum=-0.000196  q(h)=-0.000196
+seed 6 kind 0 T=0.83 general  phi(0)=2e-15  phi'(h)=0.020201 ImV(r2)=0.020201 | phi'(ih)=-0.068197 ReV=-0.068197 | phi''sum=-0.006107  q(h)=0.003564
+seed 6 kind 1 T=0.83 V=0      phi(0)=2e-15  phi'(h)=-0.000000 ImV(r2)=0.000000 | phi'(ih)=-0.000000 ReV=0.000000 | phi''sum=-0.004664  q(h)=-0.004664
+seed 6 kind 1 T=0.83 general  phi(0)=2e-15  phi'(h)=0.178815 ImV(r2)=0.178815 | phi'(ih)=-0.170028 ReV=-0.170028 | phi''sum=-0.102217  q(h)=0.058633
