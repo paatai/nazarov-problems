@@ -41,6 +41,8 @@ Curated by Paata Ivanisvili
 
 F1: n ≥ 2 in Theorems 1.1 and 1.4. F2: which branch of the logarithm. F3: hypothesis (i) in the last part of Theorem 2.1. F4: which measure in Corollary 3.2. F5: the exact interval theorem is used in Theorem Q as a crude bound. F6: three cosmetic points. F7: credits (Bernstein and Walsh; Yomdin; Friedland and Yomdin; Carnicer, Mainar and Peña). Nothing was changed in a proof apart from these additions.
 
+**A numerical remark in Section 4.4 (entered 31 December 2026, 14:51 PT).** The text says that for s = S|hull E|/m ≤ 2 the inequality (UB) failed in the tests only in the case (A) of 4.1. One run, m = 40 and s = 2, ended after the text was finished. In it (UB) fails also for two atoms with random zeros and SL/m = 2.55, with the quotient 1.72 for both λ. So the sentence is right for SL/m ≤ 2, not for S|hull E|/m ≤ 2. The other values of this run are (UB′) .846, (IR) −.363, (IR-2) −.039, in line with the text. (UB) is only a proposed inequality, which the same section shows to be false in general; no proof uses Section 4.
+
 ## What this means for N129
 
 No new class of lists is settled: small spread was known without a factor (Theorem S). New are the capacity in place of the measure, which covers sets of measure 0; a way to close gaps for lists that are not symmetric; and the relation between the range of S|I| and the zero count in discs. The range κm < S|I| < Km stays open for general lists. For larger spread the addendum says what would be sufficient.
