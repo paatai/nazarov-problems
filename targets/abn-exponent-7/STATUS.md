@@ -2,12 +2,12 @@ Curated by Paata Ivanisvili
 
 # STATUS: target `abn-exponent-7` (problem N131)
 
-State: 31 December 2026. Continuation of `targets/abn-exponent-4` to `targets/abn-exponent-6`. Record of the checks: `AUDIT.md`. N131 stays **partial**: the exponent π for all pairs of finite unions of intervals, question (A) of the sheet, is open.
+State: 31 December 2026. Continuation of `targets/abn-exponent-4` to `targets/abn-exponent-6`; continued in `targets/abn-exponent-8` (determinants; one interval). Record of the checks: `AUDIT.md`. N131 stays **partial**: the exponent π for all pairs of finite unions of intervals, question (A) of the sheet, is open.
 
 | Part | Text | Content | Checks |
 |---|---|---|---|
 | A | `A_all_sets/ALL_SETS_FINAL_C.md` | **the best exponent for all measurable sets is the best exponent for finite unions of intervals, with one constant C(ε)** (Theorem K); this answers question (B) of the older versions of the sheet | both |
-| A | `A_all_sets/ASSEMBLY_FINAL_B.md` | the part of the proof for sets without structure at scales below exp(−T^c): Theorems A, 9, 10 | hostile audits of all parts; blind reconstruction of Theorem 10 (level 1), Theorem 9 (level 2, from Theorem A, two statements quoted); for Theorem A it is not finished |
+| A | `A_all_sets/ASSEMBLY_FINAL_B.md` | the part of the proof for sets without structure at scales below exp(−T^c): Theorems A, 9, 10 | hostile audits of all parts; blind reconstruction of Theorem 10 (level 1), Theorem 9 (level 2, from Theorem A, two statements quoted), Theorem A (level 2, two readers; reports in `targets/abn-exponent-8`, part A) |
 | C | `C_classes/CLASSES_v2.md` | measurable sets with one constant: bounded hulls; one long interval and any small set against every set | both |
 | F | `F_folding/FOLDING_v2.md` | folding the line modulo L: a bound for sets in I+Lℤ that uses more about the second set than its measure; exact folding maps for one interval | both; Theorem B hostile audit |
 | S | `S_small_defects/ONE_SMALL_DEFECT_WITHOUT_H_v2.md` | **(A) is true for all pairs of finite unions in which one set is close to an interval, by an absolute amount** | hostile audit; second proof by the blind reader, with a hostile audit |

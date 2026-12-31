@@ -43,3 +43,7 @@ A remark in the working text, that the comb function u_T can take the place of u
 - kappa(E,Sigma) <= pi|E||Sigma| for all pairs of finite unions (question (A)); so kappa* = pi is not proved.
 - The step from the determinant to its largest factor.
 - The inequality 1-lambda_0(S,T) >= e^{-pi|S||T|} for two sets with gaps in general. (If one of them is a union of two intervals of equal length, it follows from the exact inequality of the paper `abn-two-intervals` and Theorem 2 for two intervals.)
+
+## Recorded
+
+31 December 2026, 03:48 PT, commit bced0092e. Entered: sheet N131 (tex and pdf), `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`, pointer in `targets/abn-exponent-7/STATUS.md`. N131 stays **partial**, literature status STILL OPEN; no count changed.
