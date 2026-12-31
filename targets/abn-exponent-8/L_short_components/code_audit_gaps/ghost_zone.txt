@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+g = 0.2: |Z|/(|S||T|/2g) in [0.320, 0.460]; A/bound(Thm 4) <= 0.312; A/(|S||T|/2) <= 0.546; max(q - U/2) on Z -3.7e-02; q at the window ends 0.0e+00  [21 s]
+g = 0.35: |Z|/(|S||T|/2g) in [0.298, 0.475]; A/bound(Thm 4) <= 0.436; A/(|S||T|/2) <= 0.529; max(q - U/2) on Z -2.8e-02; q at the window ends 0.0e+00  [29 s]
+g = 0.5: |Z|/(|S||T|/2g) in [0.288, 0.512]; A/bound(Thm 4) <= 0.521; A/(|S||T|/2) <= 0.521; max(q - U/2) on Z -2.1e-02; q at the window ends 0.0e+00  [35 s]
+g = 0.8: |Z|/(|S||T|/2g) in [0.280, 0.466]; A/bound(Thm 4) <= 0.632; A/(|S||T|/2) <= 0.513; max(q - U/2) on Z -2.6e-02; q at the window ends 0.0e+00  [40 s]
