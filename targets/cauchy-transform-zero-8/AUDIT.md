@@ -30,7 +30,7 @@ No fatal error was found in any round. *Level 1:* the reader had only the statem
 
 * 1a, 1b, 1c: only their statement files (1c declares that he had no earlier contact with the subject).
 * 2a: his own reconstruction of Theorem B1 (target -9), which he used. 2c: his own reconstruction of Theorem B2 (not used). 2b: only the statement file.
-* The statement files belong to version 1. Differences to the published text: (P) was printed with "for all l" in the files 1b, 1c and 2b, 2c and is to be read with "for almost every l" (on a flat torus "all l" is false); in 1a to 2c the flux part of (S3) has an older, stronger form; the sentence "no exceptional crossings" in (S2) was not there. See `errata_2.md`, Section 2, and `delta_check_B1.md`, Section 2. The surfaces of solutions satisfy both forms; for Theorem 1 and Theorem 5(a) the change of (S3) was checked by R1 (his Section 3).
+* The statement files belong to version 1. Differences to the published text: (P) was printed with "for all l" in the files 1b, 1c and 2b, 2c and is to be read with "for almost every l" (on a flat torus "all l" is false); in 1a to 2c the flux part of (S3) has an older, stronger form; the sentence "no exceptional crossings" in (S2) was not there. See `errata_2.md`, Section 2, and `delta_check_B1.md`, Section 2. The surfaces of solutions satisfy both forms; for Theorem 1 and Theorem 5(a) the change of (S3) was checked by R1 (his Section 3). (Added on 31 December 2026: "for all l" stands also in 1a and 2a, whose readers do not use (P). For Theorem 3 see the note on the statement files of B1 and B2 in `../cauchy-transform-zero-9/AUDIT.md`.)
 
 ## Corrections
 
