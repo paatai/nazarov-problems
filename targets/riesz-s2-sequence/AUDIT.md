@@ -28,6 +28,7 @@ Curated by Paata Ivanisvili
 | File | md5 | Content |
 |---|---|---|
 | `constructor_S2.md` | 5ae62542b3a670281adf2bc61db33be4 | the audited text, unchanged |
+| `constructor_S2_v2.md` | 61fa850065c6b47d7042b816f4455442 | second version, added 31 December 2026, 13:35 PT. The proof is the same. The status paragraph, the list of quoted results (Q1), (Q2), the order of the choices and the quotation of the convolution formula are different. `../riesz-growth-all-radii/constructor_G2.md` and `../riesz-growth-remaining-orders/constructor_R7.md` quote Steps 4 and 5 from this version; the hostile auditors of these two texts read them there |
 | `blind_statements_S2.md` | 4776c7aad609816aadaffc5ee88cca96 | statements given to the blind reader |
 | `audit_hostile_S2.md`, `code_audit_S2/` | 22124ee17dbe71e9844bf7eb03d5967d | hostile audit, two programs with outputs |
 | `blind_reconstruction_S2.md`, `code_blind_S2/` | fa1e6eb9be38c51a6f76c3971f185c69 | blind reconstruction, three programs; Addition B is near its end |
