@@ -5,6 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
+\usepackage{enumitem}
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
@@ -14,6 +15,21 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\bif}{\mathbf{bif}}
+\newcommand{\Pimax}[1]{\vec\Pi^{(#1)}_{\max}}
+\newcommand{\Set}{\mathrm{Set}}
+\newcommand{\Raiser}{\mathrm{Raise}}
+\newcommand{\Lowerr}{\mathrm{Lower}}
+\newcommand{\dist}{\mathrm{dist}}
+\newtheorem{atheorem}{Theorem}[section]
+\newtheorem{alemma}[atheorem]{Lemma}
+\newtheorem{aprop}[atheorem]{Proposition}
 
 \title{N211. Countable value sets and unbounded weights}
 \author{Curated by Paata Ivanisvili}
@@ -26,7 +42,7 @@
 \noindent\textbf{Area:} Probability, combinatorics (topic: directed last-passage percolation; number of maximal paths).\\
 \textbf{Source:} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777, DOI 10.1214/19-AOP1419 \cite{DKNPS}. Section~1 (Introduction), paragraph after the proof strategy, p.~2 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, exactly under an exponential upper tail: for purely atomic, non-degenerate laws with $\E|\omega_0|<\infty$ (e.g.\ every non-degenerate law with bounded countable $\Theta$), the conclusions of Theorems~1--2 of \cite{DKNPS} hold if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$, and the lower tail needs only integrability (second pass, verified); not covered: a non-integrable lower tail, laws with a continuous part, and the question whether there are still exponentially many maximal paths, without the exponential rate, under weaker upper moments; paper version~2 final (passed two independent paper audits). See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, exactly under an exponential upper tail. For \emph{every} non-degenerate law of the weights, the conclusions of Theorems~1--2 of \cite{DKNPS} hold \emph{if and only if the law has at least one atom and $\E e^{t\omega_0^+}<\infty$ for some $t>0$}. So countable value sets, bounded or not, are covered, and also laws with a continuous part, wherever their atoms lie, for example $\frac12\delta_0+\frac12\,\mathrm{Unif}[1,2]$. Nothing is needed for the lower tail, not even that $\E\omega_0^-$ is finite. Not covered: the question whether there are still exponentially many maximal paths, without the exponential rate, under weaker upper moments. The case of purely atomic laws with $\E|\omega_0|<\infty$ is in the paper (version~2, final); the proofs for all laws are in the appendices of this sheet. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,30 +70,370 @@ Do these conclusions remain true \textup{(a)} when $\omega_0$ takes values in a 
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- solved (two passes).
+verified (passed hostile audit and blind reconstruction) --- solved (three passes; the third one, of 31~December 2026, is items (F) and (G)).
 
 \begin{quote}
-\textbf{Answer: yes, exactly under an exponential upper tail.} For purely atomic, non-degenerate laws with $\E|\omega_0|<\infty$, each of the conclusions of Theorems~1 and~2 of \cite{DKNPS} holds if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$; the lower tail needs only integrability. Write (T1) and (T2) for the conclusions of Theorems~1 and~2 of \cite{DKNPS} displayed above (paths of length $n$, and paths from $0$ to $x\in C_\beta$), now for arbitrary i.i.d.\ real weights. The law of $\omega_0$ is \emph{purely atomic} if it is carried by the countable set $\Theta$ of its atoms, and \emph{non-degenerate} if it is not a point mass.
+\textbf{Answer: yes, exactly under an exponential upper tail, for every law with an atom.} For every non-degenerate law, each of the conclusions of Theorems~1 and~2 of \cite{DKNPS} holds if and only if the law has at least one atom and $\E e^{t\omega_0^+}<\infty$ for some $t>0$ (item (G)); for purely atomic laws this is an exponential upper tail alone. There is no condition on the lower tail. Write (T1) and (T2) for the conclusions of Theorems~1 and~2 of \cite{DKNPS} displayed above (paths of length $n$, and paths from $0$ to $x\in C_\beta$), now for arbitrary i.i.d.\ real weights. The law of $\omega_0$ is \emph{purely atomic} if it is carried by the countable set $\Theta$ of its atoms, and \emph{non-degenerate} if it is not a point mass.
 \begin{itemize}
 \item[(A)] (Theorem~A.) Let $d\ge2$ and let the weights be i.i.d.\ with a purely atomic, non-degenerate law such that $\E e^{t_0|\omega_0|}<\infty$ for some $t_0>0$. Then (T1) and (T2) hold. No assumption is made on the shape of $\Theta$: it may be unbounded, dense, or accumulate at its supremum. In particular (T1) and (T2) hold for every non-degenerate law with bounded countable $\Theta$, and for integer-valued laws with exponential tails, such as geometric or Poisson laws.
 \item[(B)] (Proposition~B.) Let $d\ge2$ and let the weights be i.i.d.\ with $\E|\omega_0|<\infty$ and $\E e^{t\omega_0^+}=\infty$ for every $t>0$; the law need not be atomic. Then for every $\delta>0$, $\P(|\vec\Pi^{(n)}_{\max}|=1)\ge e^{-\delta n}$ for infinitely many $n$; and for every $\beta\in(0,1-1/d)$ and every $\delta>0$ there are $x\in C_\beta$ with $\|x\|$ arbitrarily large and $\P(|\vec\Pi^{(x)}_{\max}|=1)\ge e^{-\delta\|x\|}$. So (T1) fails, and the conclusion of (T2) fails for every $\beta\in(0,1-1/d)$. For example, (T1) and (T2) fail for the law $\P(\omega_0\ge k)=e^{-\sqrt k}$, $k\in\Z_+$, which has finite moments of all orders: if the exponential rate is kept, the ``mild moment assumptions'' cannot be polynomial moments.
 \item[(C)] (Theorem~C of the paper; second pass, verified.) Let $d\ge2$ and let the weights be i.i.d.\ with a purely atomic, non-degenerate law such that $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-<\infty$. Then (T1) and (T2) hold. So the lower exponential moment in (A) is not needed.
 \item[(D)] (Theorem~1.1 of the paper; second pass, verified; immediate from (B) and (C).) Let $d\ge2$ and let the weights be i.i.d.\ with a purely atomic, non-degenerate law such that $\E|\omega_0|<\infty$. Then each of (T1) and (T2) holds if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$. Thus, for integrable weights and with the exponential rate kept, the ``mild moment assumptions'' of the quoted remark amount exactly to an exponential moment of the positive part.
 \item[(E)] (Theorems~9.11 and~9.13 of the paper; second pass, verified.) Let $d\ge2$, and let the law of $\omega_0$ be non-degenerate with $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-<\infty$; atoms are not needed. Then maximal paths have a positive density of turns: for every $\beta>0$ there is $\kappa>0$ such that $\P(\text{some }\pi\in\vec\Pi^{(x)}_{\max}\text{ has fewer than }\kappa\|x\|\text{ turns})\le e^{-\kappa\|x\|}$ for all $x\in C_\beta$ with $\|x\|$ large. And maximal paths of length $n$ end in a cone: there is $\beta\in(0,\frac18]$ such that $\P(\text{some }\pi\in\vec\Pi^{(n)}_{\max}\text{ ends outside }C_\beta)\le e^{-\beta n}$ for all large $n$. For purely atomic, non-degenerate laws the first property implies (T2) and both together imply (T1), with no moment assumption (Remark~7.2 of the paper); so (E) gives (C).
+\item[(F)] (Third pass, 31~December 2026, verified; proof: Appendix~\ref{app:atoms}.) \emph{Laws with atoms and a continuous part.} Let $d\ge2$ and let the weights be i.i.d.\ with a non-degenerate law such that $\E|\omega_0|<\infty$. Then each of (T1) and (T2) holds if and only if the law has at least one atom and $\E e^{t\omega_0^+}<\infty$ for some $t>0$. The atom may lie anywhere in the support, and its mass may be as small as one likes. For example, (T1) and (T2) hold for $\frac12\delta_0+\frac12\,\mathrm{Unif}[1,2]$. More precisely, every non-degenerate law with an atom that has the first property in (E) satisfies (T2), and if it has both, it satisfies (T1), too; no moment assumption is needed for this. This contains (A), (C) and (D). It answers Question~11.3 of the paper (version~2).
+\item[(G)] (Third pass, second part, 31~December 2026, verified; proof: Appendix~\ref{app:noint}.) \emph{No integrability.} Let $d\ge2$ and let the weights be i.i.d.\ with \emph{any} non-degenerate law. Then (T1), (T2) and the following condition are equivalent: the law has at least one atom, and $\E e^{t\omega_0^+}<\infty$ for some $t>0$. The two new steps are: the two properties in (E) hold also if $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-=\infty$; and the conclusions of (B), that (T1) fails and that (T2) fails for every $\beta\in(0,1-1/d)$, hold for every law with $\E e^{t\omega_0^+}=\infty$ for all $t>0$, even if $\E|\omega_0|=\infty$, together with the two statements in (B) on the probability that there is only one maximal path. So (G) and its proof contain (A) to (D) and (F). It answers Question~11.1 of the paper and the question in its Remark~8.1(2).
 \end{itemize}
-\emph{Still open:} a non-integrable lower tail, i.e.\ whether (T1) and (T2) hold for purely atomic, non-degenerate laws with $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-=\infty$ (Question~11.1 of the paper; it suffices to prove the two properties of (E) for such laws), and Proposition~B without $\E|\omega_0|<\infty$ (not claimed); whether, under moments of all orders, $\P(|\vec\Pi^{(x)}_{\max}|\le2^{\delta\|x\|})\to0$ for some $\delta>0$, without a rate (Question~11.2); and laws with a continuous part and atoms only lower in the support, such as $\frac12\delta_0+\frac12\,\mathrm{Unif}[1,2]$ (Question~11.3). Under the moment assumptions of (E), for instance for this example, (E) holds for such laws; what is missing is a substitute for the local surgery, which creates bifurcations with the help of atoms at or near the top of the support.
+\emph{Still open:} whether, for laws with an atom and moments of all orders, $\P(|\vec\Pi^{(x)}_{\max}|\le2^{\delta\|x\|})\to0$ for some $\delta>0$, without a rate (Question~11.2 of the paper).
 \end{quote}
 \noindent\emph{Proofs in brief.} Theorem~A follows the two steps of \cite{DKNPS} (many turns along every maximal path, then many bifurcations along some maximal path, created by local modifications and the multi-valued map principle on the countable space of local configurations), with Chernoff bounds replacing boundedness and the monotone operations $\min(\cdot,a)$, $\max(\cdot,b)$ at atoms $a,b$ replacing the use of $\min\Theta$ and $\max\Theta$; if $\sup\Theta$ is not an atom a single local surgery suffices, and if it is, a chain-counting bound replaces the gap between the two largest values of $\Theta$. In Proposition~B, one huge weight at the end of a straight path, or $d-1$ huge weights at the corners of a staircase path, force a unique maximal path, and without an exponential upper tail such weights are not exponentially unlikely along a sequence of scales. For (E), a path $\pi$ from $0$ to $x$ with few turns has linearly many long chords, that is, excursions of its profile $k\mapsto2(\pi_k)_i-k$ strictly above or strictly below some level between two visits of that level, where $x_i=\max_lx_l$. Along each chord, the corresponding portion of $\pi$ competes with a family of zigzag paths that avoid $\pi$ and choose the larger of two weights at every other site, so that the best of them has a mean advantage of order $\Delta=\frac12\E|\omega_0-\omega_0'|$ per site, where $\omega_0'$ is an independent copy of $\omega_0$; families attached to chords whose heights are congruent modulo $3$ are disjoint. Given the weights on $\pi$, each family beats a typical portion of $\pi$ with probability at least $1-e^{-1}$; beyond the finiteness of $\E\omega_0$ and $\Delta$, this uses the lower tail only through Markov's inequality for the deficits below a fixed level, and portions that are not typical are rare. Hence a fixed path with fewer than $\kappa\|x\|$ turns is maximal with probability at most $2e^{-c(\|x\|-1)}$, with $c$ independent of $\kappa$, and a union bound over these paths gives the first property; the second is proved by the same comparison.
 
-\noindent\emph{Credit.} The question and the two-step method are those of \cite{DKNPS}, and the proof of (A) adapts their arguments; the proofs of \cite[Lemmas~6 and~8]{DKNPS}, including the multi-valued map principle, go through verbatim on the countable space of local configurations. (A) and (B) are the first pass; (C)--(E) are the second pass. As far as we can tell, (A)--(E) are new: no written extension of \cite{DKNPS} to countable or unbounded weights was found, and no proof that maximal paths have a positive density of turns that avoids an absolute lower bound for the maximal weight. The closest result we know of is Nakajima's theorem for first-passage percolation \cite[Theorem~1]{Nak}: if the law of the passage times has an atom and is useful (it has a finite mean, and its mass at the bottom of the support is below a percolation threshold), the number of optimal paths from $0$ to $Ne_1$ grows exponentially in $N$, almost surely. There, as in (C), the tail that repels optimal paths is only assumed to be integrable, but the models and the methods differ, and \cite{Nak} gives no bound on the probability of the exceptional event, while (T1) and (T2) require an exponential rate.
+\noindent\emph{Idea of the proof of (F).} If the law has no atom, the maximal path is almost surely unique, so (T1) and (T2) fail; the upper tail is necessary by (B). For the other direction (E) gives many turns, and it remains to create many bifurcations by local changes of the weights. In the earlier proofs the two sites of a new bifurcation get a high value, an atom $b$ close to the top of the support, so that the path keeps its weight there. If the only atoms are low, this is impossible. Now they get the value of any atom $a$, and the path loses weight at the turn, but at most a fixed amount $D_0$. This loss is compensated: in a window of $R$ sites before the turn and in one after it, the weights of the path are raised to at least $b$, a level near the top of the support, and $R$ is so large that each window gains more than $D_0$; the weights near the turn that are not on the path are lowered to at most $a$. The new difficulty is that an excursion of a competing path may avoid the turn with its low weight. If it is long, it also misses a whole window with its gain; if it is short, it stays in the region where the weights off the path are at most $a$. Since $b$ need not be an atom and values between atoms occur, ``raise'' and ``lower'' are done by drawing new independent values from the law of $\omega_0$ above $b$ or below $a$; the multi-valued map principle is proved for such random changes, for arbitrary laws. If the top of the support is an atom, the old proof works with these random changes.
 
-\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+\noindent\emph{Idea of the proof of (G).} \emph{Many turns, if $\E\omega_0^-=\infty$.} Then $\E\omega_0=-\infty$, so for every $M$ a typical portion of a fixed path $\pi$ has a weight below $-M$ times its length. Call a site good if its weight is at least $-M$; for large $M$ almost all sites are good. If $\pi$ has few turns, it has linearly many long chords (portions between two visits of the same level of its profile). If $\pi$ is maximal, almost none of the corresponding portions can be bypassed by a directed path of good sites next to $\pi$, because this path would be better. In a planar picture that contains $\pi$, an injective image of $\Z_+^2$ in $\Z^d$, this means that each of these chords is separated from the other side by a contour along bad sites. The contours of different chords can be chosen without common vertices, and their total length is linear in the length of $\pi$. The probability of this is as small as we like if the density of the bad sites is small, by a union bound over the contours as in percolation. \emph{Failure without an exponential upper tail.} As in (B), a few huge weights force a unique maximal path. Here the lower tail is controlled by the event that no weight on one fixed path is below $-K$, which costs only a factor $e^{-\delta n/4}$; and if the upper tail is so heavy that the best weight of a path is not of order $n$, one shows with a bootstrap that (T2) would make the upper tail light.
+
+\noindent\emph{Credit.} The question and the two-step method are those of \cite{DKNPS}, and the proof of (A) adapts their arguments; the proofs of \cite[Lemmas~6 and~8]{DKNPS}, including the multi-valued map principle, go through verbatim on the countable space of local configurations. (A) and (B) are the first pass, (C)--(E) are the second pass, and (F), (G) are the third pass. As far as we can tell, (A)--(G) are new: no written extension of \cite{DKNPS} to countable or unbounded weights was found, and no proof that maximal paths have a positive density of turns that avoids an absolute lower bound for the maximal weight. The closest result we know of is Nakajima's theorem for first-passage percolation \cite[Theorem~1]{Nak}: if the law of the passage times has an atom and is useful (it has a finite mean, and its mass at the bottom of the support is below a percolation threshold), the number of optimal paths from $0$ to $Ne_1$ grows exponentially in $N$, almost surely. There, as in (C), the tail that repels optimal paths is only assumed to be integrable, but the models and the methods differ, and \cite{Nak} gives no bound on the probability of the exceptional event, while (T1) and (T2) require an exponential rate.
+
+\noindent\emph{Checks.} (A), (B): hostile audit and blind reconstruction; (C)--(E): a second hostile audit and a second blind reconstruction; all of them are in the paper, whose versions~1 and~2 passed two independent paper audits each. (F): hostile audit of 31~December 2026: valid with fixes, no fatal and no major point, one minor one (in the case that the top of the support is an atom, a set of configurations has to be restricted to weights that are at most the top) and four cosmetic ones; all are carried out in the proof in the appendix. Blind reconstruction of (F) from the statement alone (level~1): proved, with a similar surgery in which the value at the bifurcation can be any atom between the two levels, also the top. (G): hostile audit of 31~December 2026: valid; no fatal, major or minor point, six cosmetic ones (carried out). The auditor also tested the contours with a program, on 36,000 random paths and in all cases of two small sizes (446,411), without a failure. Blind reconstruction of (G) from the statement alone (level~1): proved, by another argument. The excursions of the profile of a path form a tree. Under each of them, except with a probability that is exponentially small in its height, percolation gives a detour of good sites; the detours of different excursions use disjoint sets of sites, and the heights have a linear sum. It proves the failure without an exponential upper tail in the explicit form of (B). (F) and (G) have not yet had a paper audit. Numerical evidence for $\frac12\delta_0+\frac12\,\mathrm{Unif}[1,2]$, $d=2$, $x=(\frac n2,\frac n2)$ (exact ties, 120 to 400 samples each): the mean of $\frac1n\log_2|\vec\Pi^{(x)}_{\max}|$ is $0.039$, $0.034$, $0.031$, $0.028$ for $n=50$, $100$, $200$, $400$. These values decrease with~$n$; that they stay above a positive number is a consequence of~(F) and not of the numbers.
+
+\smallskip\noindent The proofs in this section and in the appendix were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\smallskip\noindent Audit record: \texttt{targets/lpp-weights/AUDIT.md} (first pass, and ``Second pass''). Paper: Curated by Paata Ivanisvili, \emph{Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights} (\texttt{paper/lpp-weights/main.pdf}, version 2, 29~pp.; paper final, passed two independent paper audits, both for version 1 and for version 2).
+\smallskip\noindent Audit records: \texttt{targets/lpp-weights/AUDIT.md} (first pass, and ``Second pass''); \texttt{targets/lpp-weights-2/AUDIT.md} (third pass, items (F) and (G)). Paper: Curated by Paata Ivanisvili, \emph{Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights} (\texttt{paper/lpp-weights/main.pdf}, version 2, 29~pp.; paper final, passed two independent paper audits, both for version 1 and for version 2).
+
+
+\appendix
+\section{Proof of (F)}\label{app:atoms}
+\cite{P} is the paper named above, version~2. We prove Theorem~\ref{thm:atoms} below. It gives (F). \emph{Necessity.} The upper tail is necessary by (B). Let the law have no atom. For two different directed paths $\pi$, $\pi'$ with the same number of sites, $W_\pi-W_{\pi'}$ is a non-empty sum of independent variables without atoms, with signs; so it is $0$ with probability $0$. Hence the maximal path is almost surely unique, and (T1) and (T2) fail. \emph{Sufficiency.} If $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$, the two properties in (E) hold; they are called (M) and (M$'$) in \cite{P} and here, and Theorem~\ref{thm:atoms} applies.
+
+\subsection*{Notation}
+We use the notation of \cite{P}. A directed path from $0$ to $x$ is written $\pi=(\pi_0,\dots,\pi_n)$, $n=\|x\|$; then $\|\pi_i-\pi_j\|=|i-j|$. A \emph{turn} is an inner site $y=\pi_k$ at which the direction changes, and $y^*=\pi_{k-1}+\pi_{k+1}-\pi_k$ is its \emph{partner}; the only sites between $\pi_{k-1}$ and $\pi_{k+1}$ are $y$ and $y^*$. A \emph{bifurcation} of $\pi$ in $\omega$ is a turn with $\omega_y=\omega_{y^*}$; $\bif(\pi,\omega)$ is the set of these turns. $W_A$ and $W'_A$ are the sums of $\omega_z$ and of $\omega'_z$ over $z\in A$. $\pi[u,v]$ is the portion of $\pi$ from $u$ to $v$, and $\pi(u,v)=\pi[u,v]\setminus\{u,v\}$. An \emph{excursion} of $\pi'$ from $\pi$ is a non-empty portion $E=\pi'(z_0,z_1)$ without sites of $\pi$, where $z_0,z_1\in\pi$; it has as many sites as $\pi(z_0,z_1)$, and the two portions can be exchanged in both paths. For a set $S$ of turns of $\pi\in\Pimax{x}(\omega)$ and a configuration $\omega'$ we consider the conditions
+\begin{enumerate}[label=\textup{(L\arabic*)},leftmargin=3.2em]
+\item $\pi\in\Pimax{x}(\omega')$, and $\bif(\pi,\omega')$ is the union of $S$ and a subset of $\bif(\pi,\omega)$;
+\item for every $\pi'\in\Pimax{x}(\omega')$ and every excursion $E=\pi'(z_0,z_1)$ of $\pi'$ from $\pi$, either $W_E=W_{\pi(z_0,z_1)}$, or $E=\{y^*\}$ for some $y\in S$.
+\end{enumerate}
+
+\subsection*{Statement}
+Let $\nu$ be the law of $\omega_0$, now an arbitrary law on $\R$, and let $s^*=\sup\operatorname{supp}\nu\in(-\infty,+\infty]$.
+
+\begin{atheorem}\label{thm:atoms}
+Let $\nu$ be non-degenerate and have at least one atom. If $\nu$ satisfies~(M), then \textup{(T2)} holds. If it satisfies~(M) and~(M$'$), then \textup{(T1)} and \textup{(T2)} hold.
+\end{atheorem}
+
+No moment assumption is made here; by \cite[Theorem~9.11]{P} and \cite[Theorem~9.13]{P} both properties hold if $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-<\infty$. The surgery of \cite[Section~4]{P} creates bifurcations at an atom $b$ close to the top of the support. If the only atoms lie low, this is not possible. Below we create bifurcations at a low atom $a$ and pay for the loss at the turn by raising the weights of $\pi$ in two windows next to it.
+
+\subsection*{Three operations, and the map principle for arbitrary laws}
+Let $V\subset\Z^d$ be finite, let $\Prob=\nu^V$ be the law of $\omega|_V$ on $\R^V$, and let $\zeta$ be a random element that is independent of $\omega$ and supplies all auxiliary samples. We use three operations on the weight of a site.
+\begin{itemize}
+\item $\Set_v$, where $v$ is an atom: the weight is replaced by $v$.
+\item $\Raiser_b$, where $\nu([b,\infty))>0$: the weight is kept if it is at least $b$; otherwise it is replaced by an independent sample of $\nu(\,\cdot\mid[b,\infty))$.
+\item $\Lowerr_a$, where $\nu((-\infty,a])>0$: the weight is kept if it is at most $a$; otherwise it is replaced by an independent sample of $\nu(\,\cdot\mid(-\infty,a])$.
+\end{itemize}
+
+\begin{alemma}[cost]\label{lem:cost2}
+Let $M\subset V$, and let one of these operations be applied at every site of $M$, with independent samples. Let $p_*>0$ be a lower bound for the numbers $\nu(\{v\})$, $\nu([b,\infty))$, $\nu((-\infty,a])$ of the operations that are used. Then the law of the resulting configuration is at most $p_*^{-|M|}\,\Prob$.
+\end{alemma}
+
+\begin{proof}
+The coordinates stay independent, so it suffices to consider one site. The law of the result is $\delta_v\le\nu(\{v\})^{-1}\nu$ for $\Set_v$. For $\Raiser_b$ it is
+$\nu|_{[b,\infty)}+\nu((-\infty,b))\,\nu(\,\cdot\mid[b,\infty))=\nu(\,\cdot\mid[b,\infty))\le\nu([b,\infty))^{-1}\nu$, and $\Lowerr_a$ is treated in the same way.
+\end{proof}
+
+\begin{alemma}[map principle]\label{lem:principle2}
+Let $\cE\subset\R^V$ be a Borel set, let $\cF$ be a finite set, and for $\omega\in\cE$ let $\cS(\omega)\subset\cF$ with $|\cS(\omega)|\ge N\ge1$, such that $\{\omega\in\cE:F\in\cS(\omega)\}$ is a Borel set for every $F$. For $F\in\cF$ let $T_F(\omega,\zeta)$ be a random configuration that is measurable in $(\omega,\zeta)$, is defined for all $\omega\in\R^V$, and has a law at most $C\,\Prob$, and let $G_F\subset\R^V$ be a Borel set such that $T_F(\omega,\zeta)\in G_F$ almost surely in $\zeta$ whenever $\omega\in\cE$ and $F\in\cS(\omega)$. Then
+\[
+\Prob(\cE)\le\frac CN\ \sup_{\omega'}\#\{F\in\cF:\omega'\in G_F\}\ \Prob\Bigl(\bigcup_FG_F\Bigr).
+\]
+\end{alemma}
+
+\begin{proof}
+$N\,\Prob(\cE)\le\sum_F\Prob(\omega\in\cE,F\in\cS(\omega))\le\sum_F\Prob(T_F(\omega,\zeta)\in G_F)\le C\sum_F\Prob(G_F)=C\,\E\,\#\{F:\omega'\in G_F\}$, where $\omega'$ has the law $\Prob$.
+\end{proof}
+
+Below, $x\in\Z_+^d$ and $n=\|x\|$ are fixed, $V$ contains $[0,x]$, and $\cF$ is the set of the pairs $(\pi,S)$ with a directed path $\pi$ from $0$ to $x$ and $S\subset\pi$. All events are given by finitely many linear inequalities between the weights in $V$, so they are Borel sets.
+
+\begin{alemma}[counting]\label{lem:count2}
+Let $\delta>0$ and $|\Pimax{x}(\omega)|\le2^{\delta n}$, let $\pi\in\Pimax{x}(\omega)$, let $S$ be a set of turns of $\pi$ with $|S|\le\delta n$, and let $\omega'$ be a configuration for which (L1) and (L2) hold. Then $\omega'\in G_{(\pi,S)}$, where
+\[
+G_{(\pi,S)}=\bigl\{\omega':\ \pi\in\Pimax{x}(\omega'),\ |\Pimax{x}(\omega')|\le4^{\delta n},\ |\bif(\pi,\omega')|\le3\delta n,\ S\subset\bif(\pi,\omega')\bigr\},
+\]
+and for every $\omega'$ there are at most $2^{5\delta n}$ pairs $(\pi,S)$ with $\omega'\in G_{(\pi,S)}$.
+\end{alemma}
+
+\begin{proof}
+This is contained in the proof of \cite[Lemma~2.7]{P}: there $|\Pimax{x}(\omega')|\le2^{|S|}|\Pimax{x}(\omega)|\le4^{\delta n}$ and $|\bif(\pi,\omega')|\le|S|+2\delta n\le3\delta n$. For a given $\omega'$ there are at most $4^{\delta n}$ paths $\pi$, and for each of them at most $2^{3\delta n}$ subsets $S$ of $\bif(\pi,\omega')$.
+\end{proof}
+
+\subsection*{Bifurcations at a low atom}
+Let $a$ be an atom of $\nu$, and let $b>a$ be a real number with $\nu([b,\infty))>0$. Let $D_0\ge0$, let $R\ge1$ be an integer, and put
+\begin{gather*}
+p_*=\min\bigl(\nu(\{a\}),\nu([b,\infty))\bigr),\qquad L=4R+5,\\
+B(y)=\{z\in\Z^d:\|z-y\|\le2R+2\},\qquad V=\{z\in\Z^d:\dist_1(z,[0,x])\le2R+2\}.
+\end{gather*}
+We call a turn $y=\pi_k$ of $\pi\in\Pimax{x}(\omega)$ \emph{good} if
+\begin{enumerate}[label=\textup{(h\arabic*)},leftmargin=3.2em]
+\item\label{h1} $2R+3\le k\le n-2R-3$;
+\item\label{h2} $\omega_y-\omega_{y^*}\le D_0$ and $\omega_y-a\le D_0$;
+\item\label{h3} $\sum_{i=k-R}^{k-1}(b-\omega_{\pi_i})^+>D_0$ and $\sum_{i=k+1}^{k+R}(b-\omega_{\pi_i})^+>D_0$.
+\end{enumerate}
+
+\emph{The transformation.} Let $S$ be a set of good turns of $\pi$ with $\|y-y'\|\ge L$ for all distinct $y,y'\in S$, and let $S^*=\{y^*:y\in S\}$. Since $L>2(2R+2)$, the balls $B(y)$, $y\in S$, are pairwise disjoint. We have $y^*\in B(y)$, and $\pi\cap B(y)=\{\pi_i:|i-k|\le2R+2\}$ if $y=\pi_k$. Let $\omega'=T_{(\pi,S)}(\omega,\zeta)$ be obtained from $\omega$ by applying, for every $y\in S$,
+\begin{itemize}
+\item $\Set_a$ at $y$ and at $y^*$;
+\item $\Raiser_b$ at the sites of $(\pi\cap B(y))\setminus\{y\}$;
+\item $\Lowerr_a$ at the sites of $B(y)\setminus(\pi\cup\{y^*\})$.
+\end{itemize}
+Then, for every value of $\zeta$,
+\begin{enumerate}[label=\textup{(K\arabic*)},leftmargin=3.2em]
+\item\label{K1} $\omega'_z\le\omega_z$ for every $z\notin\pi\cup S^*$;
+\item\label{K2} $\omega'_z\ge\omega_z$ for every $z\in\pi\setminus S$, and $\omega'_y=a\ge\omega_y-D_0$ for every $y\in S$;
+\item\label{K3} if $y=\pi_k\in S$, then $\omega'_{\pi_i}\ge b$ and $\omega'_{\pi_i}-\omega_{\pi_i}\ge(b-\omega_{\pi_i})^+$ for $1\le|i-k|\le2R+2$, and $\omega'_z\le a$ for every $z\in B(y)\setminus\pi$.
+\end{enumerate}
+For $y=\pi_k\in S$ call $w^-(y)=\{\pi_{k-R},\dots,\pi_{k-1}\}$ and $w^+(y)=\{\pi_{k+1},\dots,\pi_{k+R}\}$ the \emph{windows} of $y$. The $2|S|$ windows are pairwise disjoint and contain no site of $S$. By \ref{h3} and \ref{K3} the weight of each window grows by more than $D_0$. With \ref{K2} this gives:
+\begin{equation}\label{eq:gain}
+\text{\parbox{.86\linewidth}{if a portion $P$ of $\pi$ contains $q$ sites of $S$ and at least $q'\ge1$ whole windows, then $W'_P>W_P+(q'-q)D_0$; if $P\cap S=\emptyset$, then $W'_P\ge W_P$.}}
+\end{equation}
+
+\begin{alemma}\label{lem:lowlocal}
+For every value of $\zeta$ the configuration $\omega'=T_{(\pi,S)}(\omega,\zeta)$ satisfies (L1) and (L2).
+\end{alemma}
+
+\begin{proof}
+Let $\pi'\in\Pimax{x}(\omega')$, let $E=\pi'(z_0,z_1)$ be an excursion of $\pi'$ from $\pi$, $z_0=\pi_s$, $z_1=\pi_t$, and let $P=\pi(z_0,z_1)$. We show that either (i) $E\cap S^*=\emptyset$, $W_E=W_P$ and $W'_E=W'_P$, or (ii) $E=\{y^*\}$ for some $y\in S$ and $W'_E=W'_P$. By the maximality of $\pi'$ in $\omega'$ we have $W'_E\ge W'_P$.
+
+\emph{Case A: $E\cap S^*=\emptyset$ and $P\cap S=\emptyset$.} By \ref{K1}, the maximality of $\pi$ in $\omega$, and \eqref{eq:gain}, $W'_E\le W_E\le W_P\le W'_P$. So all these numbers are equal, which is (i).
+
+\emph{Case B: $E\cap S^*=\emptyset$ and $q=|P\cap S|\ge1$.} This is impossible. If $P$ contains at least $q$ windows, then $W'_P>W_P\ge W_E\ge W'_E$ by \eqref{eq:gain} and \ref{K1}, a contradiction. If $q\ge2$ and $y_1,\dots,y_q$ are the sites of $S$ on $P$ in path order, then $P$ contains the $q$ windows $w^+(y_1),\dots,w^+(y_{q-1}),w^-(y_q)$. There remains the case that $q=1$, $P\cap S=\{y\}$, $y=\pi_k$, and $P$ contains neither window of $y$. Then $s\ge k-R$ and $t\le k+R$. The sites of $E$ and $y$ lie in the box $[\pi_s,\pi_t]$, so $\|u-y\|\le\|\pi_t-\pi_s\|=t-s\le2R$ for $u\in E$. Hence $E\subset B(y)\setminus\pi$, and $\omega'\le a$ on $E$ by \ref{K3}. Let $m=|E|=|P|$. If $m=1$, then $E$ consists of a site between $\pi_{k-1}$ and $\pi_{k+1}$ that is different from $y$, so $E=\{y^*\}$, against $E\cap S^*=\emptyset$. If $m\ge2$, then $P$ consists of $y$, where $\omega'=a$, and of $m-1$ sites $\pi_i$ with $1\le|i-k|<R$, where $\omega'\ge b$. So $W'_E\le ma<a+(m-1)b\le W'_P$, a contradiction.
+
+\emph{Case C: $E\cap S^*\ne\emptyset$.} Let $y_0^*$ be the first site of $S^*$ on $E$, let $y_0=\pi_k$, and $j=k-s\ge1$. Suppose that $j\ge2$. Let $E_0=\pi'(z_0,y_0^*)$ and $P_0=\{\pi_{s+1},\dots,\pi_{k-1}\}$. Both have $j-1\ge1$ sites, and $E_0$ contains no site of $\pi\cup S^*$. Since $\pi_{k-1}\to y_0^*$ is a unit step, replacing $E_0$ by $P_0$ in $\pi'$ gives a directed path from $0$ to $x$; so $W'_{E_0}\ge W'_{P_0}$. We derive a contradiction.
+\begin{itemize}
+\item Let $j\le R+1$. By \cite[Lemma~2.8(b)]{P}, $\|u-y_0\|\le j+1\le R+2$ for $u\in E_0$, so $\omega'\le a$ on $E_0$ by \ref{K3}. The sites of $P_0$ are $\pi_i$ with $1\le k-i\le R$, so $\omega'\ge b$ on $P_0$. Hence $W'_{E_0}\le(j-1)a<(j-1)b\le W'_{P_0}$.
+\item Let $j\ge R+2$. The path $\pi'[z_0,y_0^*]$ followed by $\pi_{k+1}$ is a directed path with the same end points as $\pi[\pi_s,\pi_{k+1}]$. The maximality of $\pi$ in $\omega$ gives $W_{E_0}+\omega_{y_0^*}\le W_{P_0}+\omega_{y_0}$, so $W'_{E_0}\le W_{E_0}\le W_{P_0}+D_0$ by \ref{K1} and \ref{h2}. If $P_0$ contains $q$ sites of $S$, it contains the $q+1$ windows $w^-(y_0)$ and $w^+(y)$, $y\in P_0\cap S$. So $W'_{P_0}>W_{P_0}+D_0$ by \eqref{eq:gain}.
+\end{itemize}
+Hence $j=1$, that is, $z_0=\pi_{k-1}$. By symmetry, if $y_1^*$ is the last site of $S^*$ on $E$ and $y_1=\pi_l$, then $z_1=\pi_{l+1}$.
+
+Suppose that $E$ contains two sites of $S^*$, and let $y_2^*$, $y_3^*$ be two of them that are consecutive along $E$, $y_2=\pi_k$, $y_3=\pi_l$, $l-k\ge L$. Let $E_2=\pi'(y_2^*,y_3^*)$ and $P_2=\{\pi_{k+1},\dots,\pi_{l-1}\}$. Both have $l-k-1$ sites, and $E_2$ contains no site of $\pi\cup S^*$. The steps $y_2^*\to\pi_{k+1}$ and $\pi_{l-1}\to y_3^*$ are unit steps, so replacing $E_2$ by $P_2$ in $\pi'$ gives a directed path, and $W'_{E_2}\ge W'_{P_2}$. The directed path $\pi_{k-1},y_2^*,E_2,y_3^*,\pi_{l+1}$ has the same end points as $\pi[\pi_{k-1},\pi_{l+1}]$. By the maximality of $\pi$ in $\omega$, \ref{K1} and \ref{h2}, $W'_{E_2}\le W_{E_2}\le W_{P_2}+2D_0$. If $P_2$ contains $q$ sites of $S$, it contains the $q+2$ windows $w^+(y_2)$, $w^-(y_3)$ and $w^+(y)$, $y\in P_2\cap S$. So $W'_{P_2}>W_{P_2}+2D_0$ by \eqref{eq:gain}, a contradiction.
+
+So $E$ contains exactly one site $y_0^*$ of $S^*$, $z_0=\pi_{k-1}$ and $z_1=\pi_{k+1}$. Hence $E=\{y_0^*\}$ and $W'_E=a=\omega'_{y_0}=W'_P$, which is (ii).
+
+\emph{Conclusion.} $W'_{\pi'}-W'_\pi$ is the sum of $W'_E-W'_P$ over all excursions of $\pi'$ from $\pi$, so it is $0$. Hence $\pi\in\Pimax{x}(\omega')$, and (i), (ii) give (L2). Every $y\in S$ is a bifurcation of $\pi$ in $\omega'$, since $\omega'_y=\omega'_{y^*}=a$. Let $z\notin S$ be another turn of $\pi$. If $z\in B(y)$ for some $y\in S$, then $z^*\in B(y)\setminus\pi$ by \cite[Lemma~2.8(a)]{P}, so $\omega'_{z^*}\le a<b\le\omega'_z$ by \ref{K3}, and $z$ is no bifurcation in $\omega'$. If $z$ lies in none of the balls, neither does $z^*$, and both weights are unchanged. This is (L1).
+\end{proof}
+
+\begin{alemma}\label{lem:lowsurgery}
+For every $\delta_3>0$ there is $\delta_4=\delta_4(\delta_3,R,d,p_*)>0$ such that for all $x\in\Z_+^d$ with $n=\|x\|$ large,
+\[
+\Prob\bigl(|\Pimax{x}|\le2^{\delta_4n}\text{ and some }\pi\in\Pimax{x}\text{ has at least }\delta_3n\text{ good turns}\bigr)\le e^{-\delta_4n}.
+\]
+\end{alemma}
+
+\begin{proof}
+Let $\delta=\delta_4=\delta_3p_*^{L^d}/(32e^2L)$ and $k_n=\lfloor\delta n\rfloor$. We apply Lemma~\ref{lem:principle2}, where $\cE$ is the event in the statement, $\cS(\omega)$ is the set of all $(\pi,S)$ such that $\pi\in\Pimax{x}(\omega)$ and $S$ is a set of $k_n$ good turns of $\pi$ with pairwise distances at least $L$, $T_F$ is the transformation above, and $G_F$ is as in Lemma~\ref{lem:count2}. In $\cF$ we admit only the pairs $(\pi,S)$ for which $S$ is a set of $k_n$ turns of $\pi$ with \ref{h1} and with pairwise distances at least $L$; for these $T_F(\omega,\zeta)$ is defined for every $\omega\in\R^V$. Every $L$-th good turn of a path with at least $\delta_3n$ good turns gives at least $\delta_3n/L$ good turns with pairwise distances at least $L$. So $|\cS(\omega)|\ge\binom{\lceil\delta_3n/L\rceil}{k_n}\ge(\delta_3/(L\delta))^{k_n}$. The operations depend only on $F$ and act on at most $k_n|B(0)|\le k_nL^d$ sites, and $\nu((-\infty,a])\ge\nu(\{a\})\ge p_*$; so $C=p_*^{-L^dk_n}$ is admissible by Lemma~\ref{lem:cost2}. By Lemmas~\ref{lem:lowlocal} and~\ref{lem:count2} the supremum in Lemma~\ref{lem:principle2} is at most $2^{5\delta n}\le32\cdot32^{k_n}$. Hence
+\[
+\Prob(\cE)\le32\Bigl[\frac{32\,L\,\delta}{p_*^{L^d}\,\delta_3}\Bigr]^{k_n}=32e^{-2k_n}\le32e^2e^{-2\delta n}\le e^{-\delta n}
+\]
+for $n$ large.
+\end{proof}
+
+\subsection*{The top of the support is not an atom}
+Let $\nu$ have an atom $a$ and satisfy~(M), and let $s^*$ not be an atom. Then $a<s^*$. Fix $\beta>0$, let $\kappa=\kappa(\beta)$ be given by~(M), and put $\varepsilon=\min(\kappa/20,1/(4d))$. Choose $K\ge0$ with $\Prob(\omega_0<-K)\le(\varepsilon/(2c_d))^d$, where $c_d$ is the constant of the chain bound \cite[Lemma~2.1]{P}. Then $s^*>-K$, since otherwise $\Prob(\omega_0<-K)\ge\Prob(\omega_0<s^*)=1$. Since $\Prob(\omega_0>s)\to0$ as $s\uparrow s^*$, there is $a_0\in[\max(a,-K),s^*)$ with $\Prob(\omega_0>a_0)\le(\varepsilon/c_d)^d$. Choose a real number $b\in(a_0,s^*)$; then $b>a$ and $\nu([b,\infty))>0$. Put
+\[
+D_0=\max(a_0+K,\,a_0-a)\ge0,\qquad m=\Bigl\lfloor\frac{D_0}{b-a_0}\Bigr\rfloor+1,\qquad R=2m,
+\]
+so that $m(b-a_0)>D_0$.
+
+\begin{alemma}\label{lem:lowgood}
+For all $x\in C_\beta$ with $n=\|x\|$ large,
+\[
+\Prob\bigl(\text{some }\pi\in\Pimax{x}\text{ has fewer than }\kappa n/2\text{ good turns}\bigr)\le e^{-\kappa n}+e^{-\varepsilon n}+e^{-\varepsilon n/2}.
+\]
+\end{alemma}
+
+\begin{proof}
+We argue as in the proof of \cite[Lemma~5.1]{P}. Outside of an event of this probability, every maximal path has at least $\kappa n$ turns, by~(M); every directed path from $0$ to $x$ has at most $\varepsilon n$ sites with $\omega>a_0$; and it has at most $\varepsilon n$ turns $y$ with $\omega_{y^*}<-K$. (For the last two statements see the events $G_2$, $G_3$ there, with $a_0$ in place of $a$.) Let $\pi$ be a maximal path and $A=\{i:\omega_{\pi_i}>a_0\}$, so $|A|\le\varepsilon n$. We discard the turns $y=\pi_k$ with $\omega_y>a_0$ (at most $\varepsilon n$), those with $\omega_{y^*}<-K$ (at most $\varepsilon n$), those that violate \ref{h1} (at most $4R+4$), those with $|A\cap[k-R,k-1]|>m$, and those with $|A\cap[k+1,k+R]|>m$ (at most $R|A|/m=2|A|\le2\varepsilon n$ in each case). A turn $y$ that remains satisfies $\omega_y-\omega_{y^*}\le a_0+K\le D_0$ and $\omega_y-a\le a_0-a\le D_0$, which is \ref{h2}. Each of its windows contains at least $R-m=m$ indices $i$ with $\omega_{\pi_i}\le a_0$, and each of them contributes at least $b-a_0$, so the window sums are at least $m(b-a_0)>D_0$, which is \ref{h3}. There remain at least $\kappa n-6\varepsilon n-4R-4\ge\kappa n/2$ turns for $n$ large.
+\end{proof}
+
+Let $\delta_4$ be given by Lemma~\ref{lem:lowsurgery} for $\delta_3=\kappa/2$, and put $\delta=\frac12\min(\delta_4,\varepsilon/4)$. For $x\in C_\beta$ with $n$ large, Lemmas~\ref{lem:lowsurgery} and~\ref{lem:lowgood} give $\Prob(|\Pimax{x}|\le2^{\delta n})\le e^{-\delta_4n}+e^{-\kappa n}+e^{-\varepsilon n}+e^{-\varepsilon n/2}\le4e^{-2\delta n}\le e^{-\delta n}$. This is (T2).
+
+\subsection*{The top of the support is an atom}
+Let $\nu$ satisfy~(M), and let $s^*$ be an atom. As in \cite[Section~6]{P} we may assume that $s^*=1$. So $\omega\le1$ almost surely, and $p_1=\nu(\{1\})\in(0,1)$. In every application of Lemma~\ref{lem:principle2} below we add the condition $\omega\le1$ on~$V$ to the event~$\cE$; this does not change its probability. There need not be another atom. We choose a real number $a<1$ with $\nu((-\infty,a])>0$ and put $p_*=\min(p_1,\nu((-\infty,a]))$. The proofs of \cite[Lemma~4.2, Claim~4.3]{P} and of \cite[Lemmas~6.1--6.3]{P}, for the pair $a<b=1$, hold with the following changes.
+\begin{itemize}
+\item The operation $\min(\omega_z,a)$ is replaced by $\Lowerr_a$. The operations $\Set_1$ and $\max(\cdot,1)$ both give the weight $1$ and stay as they are. A site that is a shield site of several $y\in S$ gets one operation $\Lowerr_a$.
+\item \cite[Lemmas~2.4, 2.5 and~2.7]{P} are replaced by Lemmas~\ref{lem:principle2}, \ref{lem:cost2} and~\ref{lem:count2}.
+\end{itemize}
+The deterministic parts use only the following facts, which hold for $\Lowerr_a$ and every value of $\zeta$, too. In \cite[Claim~4.3]{P}: $\omega'\le\omega$ off $\pi\cup S^*$, $\omega'\ge\omega$ on $\pi$, $\omega'=1$ at $y^*$ and on the part of $\pi$ in the balls, and $\omega'\le a$ at the other sites of the balls. In \cite[Lemma~6.1]{P}: $\omega'\le1$, $\omega'\le a<1$ at the shield sites, and $\omega'>\omega$ only at the partners $y^*$, $y\in S$.
+
+In part (ii) of the proof of \cite[Lemma~6.2]{P} only $\Set_1$ is used, on the set $S_\pi=\{z\in\pi:\omega_z<1\}$. There we apply Lemma~\ref{lem:principle2} with $N=1$, with the pairs $(\pi,S)$ with $|S|\le s_0n$, and with
+$G_{(\pi,S)}=\{\omega':\omega'\le1\text{ on }V,\ \omega'=1\text{ on }\pi,\ |\Pimax{x}(\omega')|\le2^{\delta n}\}$. If $\omega'\in G_{(\pi,S)}$, then $\pi\in\Pimax{x}(\omega')$, because $\omega'\le1$; so for every $\omega'$ there are at most $2^{\delta n}e^{(n+1)H(s_0)}$ such pairs. The transformed configuration lies in $G_{(\pi,S)}$ for every $\omega\in\cE$, since $\omega\le1$ on~$V$. The union of the sets $G_{(\pi,S)}$ is contained in the event $\cE'$ of that proof. So Lemma~\ref{lem:principle2} gives the same bound $\Prob(\cE)\le p_1^{-s_0n}2^{\delta n}e^{(n+1)H(s_0)}\,\Prob(\cE')$ as before. The other parts of the proofs of \cite[Lemma~6.2]{P} and \cite[Lemma~6.3]{P} use only~(M), $\omega\le1$, the independence of the weights, and that $\Prob(1-\eta<\omega_0<1)\to0$, $\Prob(\omega_0>1-\eta)\to p_1<1$ as $\eta\downarrow0$ and $\Prob(\omega_0<-K)\to0$ as $K\to\infty$; they do not use that $\nu$ is purely atomic. So (T2) follows as in the proof of \cite[Theorem~6.4]{P}.
+
+\subsection*{Proof of Theorem~\ref{thm:atoms}}
+We have proved (T2) in both cases. If $\nu$ satisfies~(M$'$), too, then (T1) follows by \cite[Remark~7.2(b)]{P}, where atoms are not used. \hfill$\square$
+
+\section{Proof of (G)}\label{app:noint}
+Here nothing is assumed about the integrability of $\omega_0$. $\nu$ is the law of $\omega_0$, and the notation is that of Appendix~\ref{app:atoms}.
+
+\begin{atheorem}\label{thm:all}
+Let $d\ge2$, and let the weights be i.i.d.\ with any non-degenerate law on $\R$. Then \textup{(T1)}, \textup{(T2)} and the following condition are equivalent: the law has at least one atom, and $\E e^{t\omega_0^+}<\infty$ for some $t>0$.
+\end{atheorem}
+
+The two missing steps are the following propositions.
+
+\begin{aprop}\label{prop:noint}
+Let $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-=\infty$. Then~(M) and~(M$'$) hold.
+\end{aprop}
+
+\begin{aprop}\label{prop:heavy}
+Let $\E e^{t\omega_0^+}=\infty$ for every $t>0$. Then \textup{(T1)} fails, and the conclusion of \textup{(T2)} fails for every $\beta\in(0,1-1/d)$. Nothing is assumed about $\omega_0^-$, and $\E\omega_0^+=\infty$ is allowed. More precisely, both statements in \textup{(B)} on the probability that there is only one maximal path hold for all these laws.
+\end{aprop}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Let the law have an atom, and let $\E e^{t\omega_0^+}<\infty$ for some $t>0$. Then~(M) and~(M$'$) hold, by \cite[Theorem~9.11]{P} and \cite[Theorem~9.13]{P} if $\E\omega_0^-<\infty$ and by Proposition~\ref{prop:noint} otherwise. Theorem~\ref{thm:atoms} gives (T1) and (T2). If the law has no atom, the maximal path is almost surely unique, as we have seen, and (T1) and (T2) fail. If $\E e^{t\omega_0^+}=\infty$ for every $t>0$, they fail by Proposition~\ref{prop:heavy}.
+\end{proof}
+
+\emph{Idea of the proof of Proposition~\ref{prop:noint}.} Since $\E\omega_0=-\infty$, a typical portion of a fixed path has a weight below $-M$ times its length, for every $M$. A path of \emph{good} sites, with weights at least $-M$, next to it would be better. So a maximal path with few turns has linearly many long chords that are not bypassed by good paths. Then there are contours of bad sites with a linear total length, and this has a probability as small as we like, because bad sites have a small density.
+
+\subsection*{Preparations}
+Let $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-=\infty$. For $M\ge0$ let $q_M=\Prob(\omega_0<-M)$, so $q_M\to0$ as $M\to\infty$. A site is \emph{good} if $\omega_z\ge-M$ and \emph{bad} otherwise. $H(s)=-s\ln s-(1-s)\ln(1-s)$.
+
+\emph{Sums.} For every $M$ there is $c_M>0$ such that $\Prob(\xi_1+\dots+\xi_k\ge-Mk)\le e^{-c_Mk}$ for all $k\ge1$ and independent copies $\xi_h$ of $\omega_0$. For let $Y=\omega_0+M$. As $t\downarrow0$, $(\E e^{tY}-1)/t\to\E Y=-\infty$, by monotone convergence on $\{Y<0\}$ and dominated convergence on $\{Y\ge0\}$. So $\E e^{tY}<1$ for some $t>0$, and Markov's inequality gives the claim.
+
+\emph{Atypical intervals.} Let $\xi_1,\dots,\xi_N$ be independent copies of $\omega_0$. We call a non-empty integer interval $I\subset\{1,\dots,N\}$ \emph{atypical} if $\sum_{h\in I}\xi_h\ge-M|I|$. Let $\varepsilon\in(0,1]$, let $m_1\ge2$ be an integer with $H(1/m_1)\le c_M\varepsilon/8$, and let $U$ be the union of all atypical intervals of length at least $m_1$. Then
+\begin{equation}\label{eq:sparse2}
+\Prob(|U|\ge\varepsilon N)\le e^{-c_M\varepsilon N/4}.
+\end{equation}
+The proof is that of \cite[Lemma~9.8]{P}. It uses only that disjoint intervals of total length $\ell$ are all atypical with probability at most $e^{-c\ell}$; here $c=c_M$.
+
+\emph{The planar picture.} Let $\pi=(\pi_0,\dots,\pi_N)$ be a directed path in $\Z^d$ with $\pi_0=0$, let $i$ be a direction, let $a$ be the number of its steps $e_i$ and $b=N-a$. Let $\gamma_1,\dots,\gamma_b$ be its other steps in their order, and let $\gamma_l=e_j$ for $l>b$, with a fixed $j\ne i$. The map $\Phi(p,r)=\gamma_1+\dots+\gamma_p+re_i$, $p,r\ge0$, is injective, since $r$ is the $i$th coordinate and $p$ the sum of the other ones. It maps directed paths in $\Z_+^2$ to directed paths, and $\pi=\Phi(\hat\pi)$ for a directed path $\hat\pi$ from $(0,0)$ to $(b,a)$. We give the site $(p,r)$ the weight of $\Phi(p,r)$; these weights are i.i.d. From now on we work in the plane.
+
+A site $v=(p,r)$ has the \emph{level} $|v|=p+r$ and the \emph{height} $\phi(v)=r-p$; their sum is even. The profile of $\pi$ is $g(h)=\phi(\hat\pi_h)$. A \emph{dual vertex} $(p+\frac12,r+\frac12)$ has the level $p+r+1$ and the height $r-p$; their sum is odd. A \emph{dual edge} joins two neighbouring dual vertices and separates two neighbouring sites; along it the level and the height change by $\pm1$.
+\begin{equation}\label{eq:sides}
+\text{\parbox{.86\linewidth}{If one walks along a dual edge with the site $v$ on the right-hand side and $v'$ on the left-hand side, then $v'\in\{v+(1,0),v+(0,1)\}$ if the step lowers the height (a step down or to the right), and $v'\in\{v-(1,0),v-(0,1)\}$ if it raises the height (a step up or to the left).}}
+\end{equation}
+Let $Q=\{0,\dots,b\}\times\{0,\dots,a\}$ (the \emph{rectangle}, for~(M)) or $Q=\{(p,r)\in\Z_+^2:p+r\le N\}$ (the \emph{triangle}, for~(M$'$)). Let $D=\{v\in Q:\phi(v)<g(|v|)\}$ be the set of the sites below $\hat\pi$, and $K=D\cup\hat\pi$.
+
+\subsection*{The contour of a reachable set}
+Let $0\le\sigma<N$ with $\hat\pi_{\sigma+1}=\hat\pi_\sigma+(0,1)$. Let $A=A_\sigma$ be the set of all $v\in D$ that can be reached from some $\hat\pi_h$, $h\le\sigma$, by a directed path whose sites after the first one, $v$ included, are good and in $D$. Let $F=\{\hat\pi_h:h\le\sigma\}\cup A$. Clearly
+\begin{equation}\label{eq:bad}
+\text{if }v\in F,\ v'\in\{v+(1,0),v+(0,1)\}\text{ and }v'\in D\setminus F,\text{ then }v'\text{ is bad.}
+\end{equation}
+Let $\partial$ be the set of the dual edges that separate a site of $F$ from a site of $K\setminus F$. The edge $e$ between $\hat\pi_\sigma$ and $\hat\pi_{\sigma+1}$ belongs to $\partial$, and it is the only edge of $\partial$ between two sites of $\hat\pi$. We start at the left end of $e$ and walk along $\partial$ with $F$ on the right-hand side; at a vertex with four edges of $\partial$ we turn right.
+
+\emph{Upper vertices.} We call $u=(p+\frac12,r+\frac12)$ \emph{upper} if $(p,r+1)\notin K$. Then all sites of $K$ around $u$ are on $\hat\pi$, or at most one site around $u$ is in $K$. In both cases no edge of $\partial$ ends at $u$, except possibly $e$. There is nothing to show if no site of $Q$ is around $u$, for example if $p\le-2$ or $r\le-2$, or if $p>b$ or $r>a$ for the rectangle. If $p=-1$, the sites of $K$ around $u$ are among $(0,r),(0,r+1)$. These have the largest height on their levels in $Q$, so they are on $\hat\pi$ if they are in $K$. If $(p,r+1)\notin Q$ and $p\ge0$, then for the rectangle $r=a$, and $(p,a)$, $(p+1,a)$ again have the largest heights on their levels; for the triangle $p+r\ge N$, and at most the site $(p,r)$ is in $K$. Finally let $(p,r+1)\in Q$ lie above $\hat\pi$, and put $l=p+r+1$, $\eta=r-p$. Then $\eta+1>g(l)$, so $g(l)\le\eta-1$ by parity, and $g(l\pm1)\le\eta$. The sites $(p+1,r)$, $(p,r)$, $(p+1,r+1)$ have the levels $l$, $l-1$, $l+1$ and the heights $\eta-1$, $\eta$, $\eta$. If one of them is in $K$, its height is at most $g$ of its level, so it is equal, and the site is on $\hat\pi$.
+
+The left end of $e$ is upper, since its upper left neighbour has the level $\sigma$ and the height $g(\sigma)+2$; its right end is not. So $e$ is the only edge of $\partial$ at the vertex where the walk starts, and after $e$ the walk never visits an upper vertex. At a vertex whose four sites are in $K$ the number of edges of $\partial$ is even, and the walk can go on. Its successor and its predecessor are unique, so no edge is used twice. So the walk ends at a vertex $u=(p+\frac12,r+\frac12)$ that is not upper and has a neighbouring site outside of $K$. Since $(p,r+1)\in K$, the sites $(p,r)$, $(p+1,r)$, $(p+1,r+1)$ have heights at most $g$ of their levels, so they are in $K$ if they are in $Q$. Hence $r=-1$ (the \emph{bottom line}), or $p=b$ for the rectangle (the \emph{right line}), or $p+r+1=N$ for the triangle. In the last case, if $r\ge0$, the site $(p,r)$ is on the level $N-1$, and the two other sites of $Q$ at $u$ are on the level $N$. If $F$ has no site on the level $N$, both edges at $u$ belong to $\partial$ or none, and the walk goes on. So:
+\begin{equation}\label{eq:end}
+\text{\parbox{.86\linewidth}{for the rectangle the walk ends on the bottom line or on the right line; for the triangle, if $F$ has no site on the level $N$, it ends on the bottom line.}}
+\end{equation}
+
+\emph{Contacts.} Consider a step after $e$ that lowers the height, with $v\in F$ on the right-hand side and $v'\in K\setminus F$ on the left-hand side. If $v'\in D$, it is bad by~\eqref{eq:sides} and~\eqref{eq:bad}. Otherwise $v'=\hat\pi_{h'}$ with $h'>\sigma$. Then $v\notin\hat\pi$, so $v\in A$, and $v'=v+(0,1)$, because $v+(1,0)$ has the height $\phi(v)-1<g(|v|)-1\le g(|v|+1)$. We call this a \emph{contact} at $h'$. It is a step to the right that ends at $\hat\pi_{h'}+(\frac12,-\frac12)$. The \emph{contour} $\Gamma_\sigma$ is the part of the walk after the last contact, or after $e$ if there is no contact. Then
+\begin{equation}\label{eq:gamma1}
+\text{\parbox{.86\linewidth}{every step of $\Gamma_\sigma$ that lowers the height has a bad site of $D$ on its left-hand side, and every edge of $\Gamma_\sigma$ has a site of $D$ on at least one side;}}
+\end{equation}
+\begin{equation}\label{eq:gamma2}
+\text{\parbox{.86\linewidth}{$\Gamma_\sigma$ starts at $\hat\pi_\sigma+(\frac12,\frac12)$, with the level $\sigma+1$ and the height $g(\sigma)$, or at $\hat\pi_{h'}+(\frac12,-\frac12)$, with the level $h'$ and the height $g(h')-1$, where $h'>\sigma$ is a contact. So there are at most $2(N+1)$ possible starting vertices for all $\sigma$ together.}}
+\end{equation}
+
+\subsection*{Contours and chords}
+We recall \cite[Definition~9.1]{P}: a \emph{lower chord} is a pair $c=(s,t)$ with $0\le s<t\le N$, $g(s)=g(t)=w$ and $g>w$ on $(s,t):=\{s+1,\dots,t-1\}$; $w=w(c)$ is its height and $t-s$ its length. The step after $s$ is up, and the step into $t$ is to the right. For upper chords $g<w$ on $(s,t)$. The intervals $(s,t)$ of two lower chords are disjoint or nested, and those of two lower chords of the same height are disjoint. If one lower chord is strictly contained in another, its height is larger. We say that a dual vertex \emph{belongs to} $c$ if it has the height $w(c)$ and a level in $(s,t)$; it belongs to at most one lower chord.
+\begin{equation}\label{eq:st}
+\text{\parbox{.86\linewidth}{A dual vertex with the level $s$ or $t$ and a height larger than $w$ has no neighbouring site in $D$. No dual vertex with the level $s$ or $t$ has the height $w$.}}
+\end{equation}
+For let $(p+\frac12,r+\frac12)$ have the level $s$ and the height $\eta\ge w+1$. Its sites have the levels and heights $(s-1,\eta)$, $(s+1,\eta)$, $(s,\eta-1)$, $(s,\eta+1)$, and $g(s\pm1)\le w+1\le\eta$, $g(s)=w\le\eta-1$. So none of them has a height below $g$. The same holds for $t$. The second statement is the parity.
+
+\begin{alemma}\label{lem:visit}
+Consider the rectangle. Let $c=(s,t)$ be a lower chord, $s\le\sigma<t$, and let all contacts of the walk for $\sigma$ be smaller than $t$. Then $\Gamma_\sigma$ starts at a level in $(s,t)$ with a height at least $w(c)$, and it visits a vertex that belongs to $c$. Until the first such visit its levels are in $(s,t)$ and its heights are at least $w(c)$. Every initial part of $\Gamma_\sigma$ that ends at a height at most $w(c)$ contains such a visit.
+\end{alemma}
+
+\begin{proof}
+Let $w=w(c)$. If $\Gamma_\sigma$ starts at the level $\sigma+1$, its height is $g(\sigma)\ge w$, and $\sigma+1<t$, since the step after $\sigma$ is up and the step into $t$ is not. Otherwise it starts at a level $h'\in(s,t)$ with the height $g(h')-1\ge w$. As long as the height is larger than $w$, the walk cannot reach the levels $s$ and $t$, by~\eqref{eq:st} and~\eqref{eq:gamma1}. A vertex $(p+\frac12,-\frac12)$ of the bottom line with the level $p>s$ has the height $-1-p<-s\le w$. A vertex $(b+\frac12,r+\frac12)$ of the right line with the level $b+r+1<t$ has the height $r-b<t-1-2b\le w$, because $w=g(t)\ge t-2b$. So by~\eqref{eq:end} the height has to become $w$ while the level is in $(s,t)$.
+\end{proof}
+
+\emph{Blocked chords.} We call a lower chord $(s,t)$ \emph{blocked} if there are no $s_1\le s$, $t_1\ge t$ and no directed path from $\hat\pi_{s_1}$ to $\hat\pi_{t_1}$ all of whose inner sites are good and in $D$. Then all contacts $h'$ of the walk for $\sigma=s$ satisfy $h'<t$. Otherwise a path of good sites in $D$ from some $\hat\pi_{s_1}$, $s_1\le s$, to $v$, followed by $\hat\pi_{h'}=v+(0,1)$, would be such a path.
+
+\begin{alemma}\label{lem:blocked}
+Consider the rectangle, and let $8q_M^{1/4}\le\frac12$. Let $\cC$ be a non-empty set of lower chords, and let $r_0$ be the number of its minimal elements with respect to the inclusion of the intervals. Then
+\[
+\Prob(\text{all chords of $\cC$ are blocked})\le2\cdot8^{N+1}\bigl(8q_M^{1/4}\bigr)^{|\cC|-r_0},
+\]
+and $r_0$ is at most the number of turns of $\pi$.
+\end{alemma}
+
+\begin{proof}
+The minimal chords $c^j=(s^j,t^j)$, $1\le j\le r_0$, have disjoint intervals. Each interval contains a strict local maximum of $g$, which is a turn; so $r_0$ is at most the number of turns. Suppose that all chords of $\cC$ are blocked, and let $\Gamma_j=\Gamma_{s^j}$. By Lemma~\ref{lem:visit}, $\Gamma_j$ visits every $c\in\cC$ with $c\supseteq c^j$, since its contacts are smaller than $t^j$.
+
+\emph{Selection.} For $j=1,2,\dots$ let $V_{j-1}$ be the set of the vertices of $\Gamma''_1,\dots,\Gamma''_{j-1}$, which are already chosen. We call a chord \emph{crossed} by a set of vertices if one of them belongs to it. Let $\mathcal D_j$ be the set of all $c\in\cC$ with $c\supseteq c^j$ that are not crossed by $V_{j-1}$; it is a chain of nested chords. If $\mathcal D_j=\emptyset$, let $\Gamma''_j$ be empty, and call $j$ not active. Otherwise let $b_j$ be the largest chord of $\mathcal D_j$, and let $\Gamma''_j$ be the initial part of $\Gamma_j$ up to the first vertex that belongs to $b_j$. By Lemma~\ref{lem:visit}, $\Gamma''_j$ visits all $c\in\cC$ with $c^j\subseteq c\subseteq b_j$, because it ends at the height $w(b_j)\le w(c)$. So at the end every chord of $\cC$ is crossed.
+
+\emph{The $\Gamma''_j$ have no common vertices.} Let $i<j$ be active, and let $u$ be a common vertex. Let $b_j=(s,t)$ and $w=w(b_j)$. By Lemma~\ref{lem:visit}, $u$ has a level in $(s,t)$ and a height at least $w$. If $b_j\supseteq c^i$, then $b_j\in\mathcal D_i$, because it is not crossed by $V_{j-1}\supseteq V_{i-1}$; so $c^i\subseteq b_j\subseteq b_i$, and $\Gamma''_i$ visits $b_j$, a contradiction. So the intervals of $b_j$ and of $c^i$ are disjoint, since $c^i$ is minimal. $\Gamma''_i$ starts at a level in $(s^i,t^i)$, which is not in $(s,t)$, and visits $u$. Let $u^*$ be its last vertex before $u$ whose level is not in $(s,t)$. This level is $s$ or $t$, so the height of $u^*$ is less than $w$, by~\eqref{eq:st} and~\eqref{eq:gamma1}. So between $u^*$ and $u$, at levels in $(s,t)$, $\Gamma''_i$ has the height $w$ somewhere, that is, it visits $b_j$, a contradiction.
+
+\emph{Counting.} Let $\lambda_j$ be the number of edges of $\Gamma''_j$, and $\Lambda=\sum_j\lambda_j$. The vertices that are visited belong to at least $|\cC|$ different chords, so $\sum(\lambda_j+1)\ge|\cC|$, the sum over the active $j$, and $\Lambda\ge|\cC|-r_0$. $\Gamma''_j$ starts at a height at least $w(c^j)\ge w(b_j)$, which is its final height. So at least half of its steps lower the height, and each of these has a bad site $v'\in D$ on its left-hand side. The edge of such a step is the left side of $v'$ or its lower side, so every $v'$ occurs at most twice. Hence there are at least $\Lambda/4$ different sites of $D$ on the left-hand sides that are bad.
+
+\emph{Union bound.} The starting vertices are different for different $j$, because their levels lie in disjoint intervals. By~\eqref{eq:gamma2} their set can be chosen in at most $4^{N+1}$ ways, the numbers $\lambda_j$ with the sum $\Lambda$ in at most $2^{\Lambda+N}$ ways (there are at most $r_0\le N$ of them), and the steps in at most $4^\Lambda$ ways. So the probability is at most
+\[
+\sum_{\Lambda\ge|\cC|-r_0}4^{N+1}\,2^{\Lambda+N}\,4^\Lambda\,q_M^{\Lambda/4}\le8^{N+1}\sum_{\Lambda\ge|\cC|-r_0}\bigl(8q_M^{1/4}\bigr)^\Lambda\le2\cdot8^{N+1}\bigl(8q_M^{1/4}\bigr)^{|\cC|-r_0}.\qedhere
+\]
+\end{proof}
+
+Upper chords are treated by the reflection $(p,r)\mapsto(r,p)$; then $D$ is replaced by the set of the sites above $\hat\pi$.
+
+\subsection*{Proof of Proposition~\ref{prop:noint}: property~(M)}
+Let $\beta>0$ and $\beta'=\min(\beta,1/d)$. We choose in this order: $M$ with $8q_M^{1/4}\le\frac12$ and $(8q_M^{1/4})^{\beta'/8}\le1/(8e)$; $c_M$ as above; $\varepsilon=\beta'/4$; an integer $m_1\ge2$ with $H(1/m_1)\le c_M\varepsilon/8$; $m=m_1+1$; $c_*=\min(1,c_M\varepsilon/4)$; and $\kappa\in(0,\frac12]$ with $\kappa\le\beta'/(2m)$, $\kappa\le\beta'/8$, $\kappa\le c_*/4$ and $H(\kappa)+\kappa\ln(d-1)\le c_*/2$.
+
+Let $x\in C_\beta$, $n=\|x\|$, and let $\pi$ be a directed path from $0$ to $x$ with fewer than $\kappa n$ turns. Let $N=n$, and let $x_i$ be the largest coordinate of $x$. Then $a=x_i\ge n/d$ and $b\ge\beta n$. By \cite[Lemmas~9.2(c) and~9.3]{P}, $\pi$ has at least $\beta'n$ chords, and at most $\frac m2\kappa n\le\beta'n/4$ of them have a length less than $m$. Let $\xi_h=\omega_{\pi_h}$ for $1\le h\le n-1$, let $U$ be as in~\eqref{eq:sparse2} with $n-1$ in place of $N$, and let $\cR=\{|U|<\varepsilon n\}$; then $\Prob(\cR^c)\le e^{-c_M\varepsilon(n-1)/4}$. Different chords have different right ends $t$, so on $\cR$ at most $\beta'n/4$ chords have $t-1\in U$. So at least $\beta'n/2$ chords have a length at least $m$ and $t-1\notin U$. Let $\cC$ be the set of the lower ones or of the upper ones among them, whichever is larger; $|\cC|\ge\beta'n/4$. $\cC$ and $\cR$ are determined by the weights on $\pi$.
+
+\emph{If $\pi$ is maximal and $\cR$ holds, all chords of $\cC$ are blocked.} Otherwise there are $(s,t)\in\cC$, $s_1\le s$, $t_1\ge t$ and a directed path from $\pi_{s_1}$ to $\pi_{t_1}$ with $t_1-s_1-1$ good inner sites. By the maximality of $\pi$, $\sum_{s_1<h<t_1}\omega_{\pi_h}\ge-M(t_1-s_1-1)$. So $\{s_1+1,\dots,t_1-1\}$ is an atypical interval of length at least $t-s-1\ge m_1$, and it contains $t-1$. Hence $t-1\in U$, a contradiction.
+
+Whether a chord is blocked depends only on weights off $\pi$. So we can apply Lemma~\ref{lem:blocked} for given weights on $\pi$, and with $r_0\le\kappa n\le\beta'n/8$ we get
+\begin{gather*}
+\Prob(\{\pi\in\Pimax{x}\}\cap\cR)\le2\cdot8^{n+1}\bigl(8q_M^{1/4}\bigr)^{\beta'n/8}\le16e^{-n},\\
+\Prob(\pi\in\Pimax{x})\le16e^{-n}+e^{-c_M\varepsilon(n-1)/4}\le17e^{-c_*(n-1)} .
+\end{gather*}
+There are at most $d(d-1)^{\kappa n}e^{nH(\kappa)}\le de^{c_*n/2}$ such paths $\pi$ (see \cite[proof of Theorem~9.11, Step~2]{P}). So some maximal path has fewer than $\kappa n$ turns with probability at most $17de^{c_*}e^{-c_*n/2}\le e^{-\kappa n}$ for $n$ large. This is~(M).
+
+\subsection*{Proof of Proposition~\ref{prop:noint}: property~(M$'$)}
+We choose $M$ with $4q_M^{1/4}\le e^{-4}$; $c_M$; an integer $m_1\ge2$ with $H(1/m_1)\le c_M/64$; $c_\sharp=\min(1,c_M/32)$; and $\beta\in(0,\frac18]$ with $\beta\le c_\sharp/4$ and $H(\beta)+\beta\ln(d-1)\le c_\sharp/2$. Let $N=n-1\ge8m_1$, and let $\pi=(\pi_0,\dots,\pi_N)$ be a directed path from $0$ with $x=\pi_N\notin C_\beta$, $x_i>(1-\beta)N$. Then $b=N-x_i<\beta N$ and $g(N)=N-2b>3N/4$. We consider the triangle. Let $\xi_h=\omega_{\pi_h}$, $1\le h\le N$, and $\cR=\{|U|<N/8\}$; by~\eqref{eq:sparse2} with $\varepsilon=\frac18$, $\Prob(\cR^c)\le e^{-c_MN/32}$.
+
+Let $w_1=\lfloor N/2\rfloor$ and $\sigma=\max\{h\le N:g(h)=w_1\}$. This exists, since $g(0)=0\le w_1<g(N)$, and $g>w_1$ after $\sigma$, so the step after $\sigma$ is up. For $h\ge7N/8$ we have $g(h)\ge g(N)-(N-h)>5N/8>w_1$, so $\sigma<7N/8$.
+
+Let $\pi\in\Pimax{n}$, and let $\cR$ hold. Then \emph{$A_\sigma$ has no site on the level $N$}. Otherwise a path with $N-h$ good sites leads from some $\hat\pi_h$, $h\le\sigma$, to the level $N$. Together with $\hat\pi_0,\dots,\hat\pi_h$ it gives a directed path with $n$ sites from $0$, and the maximality of $\pi$ gives $\sum_{h<l\le N}\omega_{\pi_l}\ge-M(N-h)$. So $\{h+1,\dots,N\}$ is atypical and has the length $N-h>N/8\ge m_1$; hence $|U|>N/8$, a contradiction.
+
+So by~\eqref{eq:end} $\Gamma_\sigma$ ends on the bottom line, at a height at most $-1$. By~\eqref{eq:gamma2} it starts at a height at least $w_1$. So it has $\lambda\ge w_1+1\ge N/2$ edges, at least half of them lower the height, and as in the proof of Lemma~\ref{lem:blocked} there are at least $\lambda/4$ different bad sites of $D$ on their left-hand sides. The union bound gives
+\[
+\Prob(\{\pi\in\Pimax{n}\}\cap\cR)\le2(N+1)\sum_{\lambda\ge N/2}4^\lambda q_M^{\lambda/4}\le4(N+1)e^{-2N}\le e^{-N}
+\]
+for $N$ large. There are at most $de^{N(H(\beta)+\beta\ln(d-1))}\le de^{c_\sharp N/2}$ such paths $\pi$ (see \cite[proof of Theorem~9.13, Step~2]{P}). So some $\pi\in\Pimax{n}$ ends outside of $C_\beta$ with probability at most $2de^{-c_\sharp N/2}\le e^{-\beta n}$ for $n$ large. This is~(M$'$), and Proposition~\ref{prop:noint} is proved. \hfill$\square$
+
+\subsection*{Proof of Proposition~\ref{prop:heavy}}
+Let $\E e^{t\omega_0^+}=\infty$ for every $t>0$, let $\bar F(s)=\Prob(\omega_0^+>s)$ and $I=\int_0^\infty\bar F(s)^{1/d}\,ds$. Suppose that there are $\beta\in(0,1-1/d)$ and $\delta\in(0,1)$ with $\Prob(|\Pimax{x}|=1)\le e^{-\delta\|x\|}$ for all $x\in C_\beta$ with $\|x\|$ large. This is so if the second statement in~(B) fails, and also if the conclusion of (T2) holds for some $\beta\in(0,1-1/d)$. We use \cite[Section~8, proof of Proposition~B(ii)]{P}. For $n$ large let $x=x_n\in C_\beta$ with $\|x\|=n$ be the balanced point used there, $L$ the staircase path from $0$ to $x$, $C$ the set of its $d-1$ corners, and
+\[
+A=\max_{\pi:0\to x}\ \sum_{z\in\pi\setminus C}\omega_z^++\sum_{z\in L\setminus C}\omega_z^- .
+\]
+It is shown there, for every law, that $L$ is the only maximal path if $\omega_c>A$ for all $c\in C$; and $A$ is independent of $(\omega_c)_{c\in C}$.
+
+\emph{The lower tail.} Choose $K\ge0$ with $q=\Prob(\omega_0<-K)\le\min(\frac12,\frac\delta8)$. The event $E_L$ that $\omega_z\ge-K$ for all $z\in L\setminus C$ has a probability at least $(1-q)^n\ge e^{-2qn}\ge e^{-\delta n/4}$. Given $E_L$, the weights $\omega_z$, $z\notin C$, are independent, with the law $\nu$ or $\nu(\,\cdot\mid[-K,\infty))$, so $\Prob(\omega_z^+>s\mid E_L)\le2\bar F(s)$. Let $X_z\ge0$ be i.i.d.\ variables with $\Prob(X_z>s)=\min(1,2\bar F(s))$, and let $G_n$ be the maximum of $\sum_{z\in\pi}X_z$ over all directed paths $\pi$ in $\Lambda_n=\{z\in\Z_+^d:\|z\|\le n\}$. Given $E_L$, the first term of $A$ is stochastically at most $G_n$, and the second one is at most $Kn$. So $\Prob(A\le y+Kn)\ge e^{-\delta n/4}\,\Prob(G_n\le y)$ for every $y\ge0$. Since $A$ is independent of $(\omega_c)_{c\in C}$, we get
+\begin{equation}\label{eq:unique2}
+\Prob(|\Pimax{x}|=1)\ge e^{-\delta n/4}\,\Prob(G_n\le y)\,\Prob(\omega_0>y+Kn)^{d-1}.
+\end{equation}
+
+\emph{Case $I<\infty$.} Then $\int_0^\infty\min(1,2\bar F(s))^{1/d}ds<\infty$, and \cite[Corollary~2.2]{P} gives $\E G_n\le C_1(n+1)$; so $\Prob(G_n\le2C_1(n+1))\ge\frac12$. Let $C_3=2C_1+K$. For every $c>0$ the bound $\Prob(\omega_0>s)\le e^{-cs}$ fails for arbitrarily large $s$. So there are $s_k\to\infty$ and $c_k\to0$ with $\Prob(\omega_0>s_k)\ge e^{-c_ks_k}$. With $n_k+1=\lfloor s_k/C_3\rfloor$ and $y=2C_1(n_k+1)$, \eqref{eq:unique2} gives $\Prob(|\Pimax{x}|=1)\ge\frac12e^{-\delta n_k/4}e^{-(d-1)c_kC_3(n_k+2)}>e^{-\delta n_k}$ for $k$ large, where $\|x\|=n_k$. This is a contradiction.
+
+\emph{Case $I=\infty$.} Let $u_n=\inf\{s\ge0:\bar F(s)\le1/(8(n+1)^d)\}$. Since $\bar F$ is right-continuous and $|\Lambda_n|\le(n+1)^d$, some $X_z$, $z\in\Lambda_n$, is larger than $u_n$ with probability at most $\frac14$. So $G_n\le(n+1)u_n$ with probability at least $\frac34$. Let $v_n=u_n+K+1$; this does not decrease in $n$. By~\eqref{eq:unique2} with $y=(n+1)u_n$ and by $\Prob(|\Pimax{x}|=1)\le e^{-\delta n}$ we have $\frac34e^{-\delta n/4}\bar F((n+1)v_n)^{d-1}\le e^{-\delta n}$. So there is $n_0$ such that, with $c=\delta/(2(d-1))$,
+\begin{equation}\label{eq:vn}
+\bar F((n+1)v_n)\le e^{-cn}\qquad\text{for all }n\ge n_0 .
+\end{equation}
+We show that~\eqref{eq:vn} implies $I<\infty$, a contradiction. Enlarge $n_0$ so that the numbers defined by $n_{k+1}+1=\lfloor(e^{cn_k}/8)^{1/d}\rfloor$, $k\ge0$, satisfy $n_{k+1}+2\ge(n_k+2)^2$; this is possible, because the right-hand side of the definition is exponential in $n_k$. By~\eqref{eq:vn}, $\bar F((n_k+1)v_{n_k})\le e^{-cn_k}\le1/(8(n_{k+1}+1)^d)$, so $u_{n_{k+1}}\le(n_k+1)v_{n_k}$ and $v_{n_{k+1}}\le(n_k+2)v_{n_k}$, since $v_{n_k}\ge K+1$. Hence $v_{n_k}\le v_{n_0}\prod_{i<k}(n_i+2)\le v_{n_0}(n_k+2)$, because $n_i+2\le(n_k+2)^{2^{-(k-i)}}$ and the exponents add up to at most $1$. Let $V_k=(n_k+2)v_{n_k}\le v_{n_0}(n_k+2)^2$. For $n_k\le n\le n_{k+1}$ we have $v_n\le v_{n_{k+1}}\le V_k$, so $\bar F((n+1)V_k)\le e^{-cn}$, that is,
+\[
+\bar F(s)\le e^{-c(s/V_k-2)}\qquad\text{for }(n_k+1)V_k\le s\le(n_{k+1}+1)V_k .
+\]
+For $(n_{k+1}+1)V_k\le s\le(n_{k+1}+1)V_{k+1}$ we use $\bar F(s)\le e^{-cn_{k+1}}$. So
+\[
+I\le(n_0+1)V_0+\sum_{k\ge0}\Bigl[\frac dc\,V_k\,e^{-c(n_k-1)/d}+(n_{k+1}+1)V_{k+1}e^{-cn_{k+1}/d}\Bigr]<\infty,
+\]
+since $V_k$ is at most quadratic in $n_k$ and $n_k$ grows at least quadratically. So there are no such $\beta$ and $\delta$. This is the second statement in~(B), and the conclusion of (T2) fails for every $\beta\in(0,1-1/d)$.
+
+\emph{The first statement in~(B), and the failure of (T1).} The same proof works with $C=\{(n-1)e_1\}$, the straight path $L$ with $n$ sites, and one factor $\Prob(\omega_0>\cdot)$ in place of $d-1$ factors, as in \cite[Section~8, proof of Proposition~B(i)]{P}. \hfill$\square$
+
 
 \begin{thebibliography}{99}
 \bibitem{DKNPS} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777.
 \bibitem{Nak} S.~Nakajima, \emph{On properties of optimal paths in first passage percolation}, J.\ Stat.\ Phys.\ \textbf{174} (2019), no.~2, 259--275; arXiv:1709.03647.
+\bibitem{P} Curated by Paata Ivanisvili, \emph{Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights}, version~2, 2026, \texttt{paper/lpp-weights/main.pdf}.
 \end{thebibliography}
 \end{document}

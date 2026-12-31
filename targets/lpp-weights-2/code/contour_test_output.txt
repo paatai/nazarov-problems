@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+Output of contour_test.py with the seeds 1 to 8 and 6000 runs each (31 December 2026, 06:20 PT): all assertions held.
+rectangle: runs 6000 chords used 10400 chords 44586 edges 10745
+triangle: contours 39531 of 86783
+rectangle: runs 6000 chords used 10303 chords 44697 edges 10754
+triangle: contours 40365 of 87201
+rectangle: runs 6000 chords used 10519 chords 44673 edges 10661
+triangle: contours 39510 of 86858
+rectangle: runs 6000 chords used 10771 chords 44611 edges 11047
+triangle: contours 40393 of 86712
+rectangle: runs 6000 chords used 10605 chords 45197 edges 10169
+triangle: contours 39982 of 87659
+rectangle: runs 6000 chords used 10352 chords 43879 edges 10329
+triangle: contours 39932 of 87221
+rectangle: runs 6000 chords used 10510 chords 45106 edges 10934
+triangle: contours 40102 of 87275
+rectangle: runs 6000 chords used 10636 chords 44772 edges 11010
+triangle: contours 39951 of 87336
