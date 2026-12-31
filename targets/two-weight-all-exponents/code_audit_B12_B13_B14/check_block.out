@@ -1,0 +1,9 @@
+(a) p=2.0: K=4: only 1_R 1.22, all tests 1.07; K=9: only 1_R 1.73, all tests 1.05; K=16: only 1_R 2.31, all tests 1.03; K=25: only 1_R 2.89, all tests 1.02
+(a) p=1.5: K=4: only 1_R 1.63, all tests 1.08; K=9: only 1_R 2.46, all tests 1.02; K=16: only 1_R 3.28, all tests 1.01
+(a) p=3.0: K=4: only 1_R 1.13, all tests 1.04; K=9: only 1_R 1.53, all tests 1.03; K=16: only 1_R 2.16, all tests 1.02
+(b) p=2.0, start K=4: full ratio after hill climbing 1.349 (24565 evaluations)
+(c) p=2.0, start two blocks: start 1.090, after hill climbing 1.261 (17337 evaluations)
+(b) p=1.5, start K=4: full ratio after hill climbing 1.229 (19764 evaluations)
+(c) p=1.5, start two blocks: start 1.003, after hill climbing 1.322 (7726 evaluations)
+(b) p=3.0, start K=4: full ratio after hill climbing 1.351 (20617 evaluations)
+(c) p=3.0, start two blocks: start 1.001, after hill climbing 1.221 (7741 evaluations)
