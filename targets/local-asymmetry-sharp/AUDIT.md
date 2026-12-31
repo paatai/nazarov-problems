@@ -50,4 +50,4 @@ r_i√λ_i is bounded; with the earlier passes both questions of N083 are answer
 - **E2**: VALID (F6: constants in the last step). Blind: B3 VALID. B4: nothing found in print; the counting lemma behind the square is known on the square grid (Balister et al., PNAS 2018, Theorem 4) and is now cited.
 
 **STATUS of both extensions: VERIFIED**, 15:36 PT. Sheets N081 and N083 changed with the auditor's diffs, plus the citation required by the blind reconstruction and Logunov's talk of 2022.
-The paper `paper/local-asymmetry-sharp/` contains both extensions; its two paper audits are running.
+The paper `paper/local-asymmetry-sharp/` contains both extensions; its two paper audits are running. *(Added on 31 December 2026: final since 21 December 2026, 16:22 PT, after two independent paper audits.)*

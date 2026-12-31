@@ -112,7 +112,7 @@ Everything from `large-spaces-3` is in version 1 (both paper audits passed) and 
 | `targets/large-spaces-4/constructor_A.md` (C) | d276c16303c727d5fe1ee88ef47ed539 |
 | `targets/large-spaces-4/audit_hostile_A.md` (H) | b0070dcd9b18bb193871c7898c609f29 |
 | `targets/large-spaces-4/blind_reconstruction_A.md` (B) | 6efc0a75df82b581cb6dd718f90f968e |
-| `targets/large-spaces-4/AUDIT.md` | ebee030353a7735928a05d6697e96ef3 |
+| `targets/large-spaces-4/AUDIT.md` (without the note added on 31 December 2026) | ebee030353a7735928a05d6697e96ef3 |
 | `problems/N141-…/problem.tex` (before the change of the paper line) | 20ce363a902ee3363ef467c455cb9270 |
 | `problems/N142-…/problem.tex` (before the change of the paper line) | f8a86a489a8f5d501d300c26901f1473 |
 

@@ -112,7 +112,7 @@ G. Halász (Studies in Pure Mathematics, Birkhäuser, 1983, 259–269) can be us
   which was wrong for equally spaced intervals (ρ = x/(1−x)).
 - P3 (frequencies on a lattice) still rests on Nazarov's theorem of 2000, whose proof was not checked here.
 - Not verified by a second person, therefore not on the sheet: the better rate (30n²)^m exp(6n√(m(m+1)x/(1−x))) for unions of at most m intervals
-  (same report, Section 8, improvement 1).
+  (same report, Section 8, improvement 1). *(Added on 31 December 2026: such a rate, (30n²)^m e^(12m√|E| n) if (m+2)|E| ≤ 1, is on the sheet N234 since 22 December 2026. A bound of this kind for all |E| ≤ 1/2, with the rate C(m|E|)^(1/2), is Proposition 4.4 of the final paper `turan-small-sets-2`; the third paper audit derived it again: correct.)*
 - Sheet N234: item (vi), md5 of `problem.tex` ba25c1c005abbbe0616a93e65bd4f212. **N234 stays PARTIAL.** The paper (version 2) is corrected separately.
 
 ## Later additions (01:41 PT, 22 December 2026)

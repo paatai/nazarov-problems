@@ -51,6 +51,8 @@ The hostile report (Section 3.5) remarks that M3 and M4 also hold with the exact
 2. **Theorem 1.4**: M3 for k ≤ c_1n^{1/3} different frequencies, with the exact constant 4. The first remark in Section 3.5 of the hostile report, written out by the integrator.
 3. An elementary estimate replaces the inequality of Montgomery and Vaughan (blind reader).
 
+*(Added on 31 December 2026: "one reader" in item 1 describes the draft. Both auditors of `paper/turan-constant-four-lists`, final since 30 December 2026, derived Theorems 1.2 and 1.4 again: valid.)*
+
 `code_integration/check_paper.py` tests the printed inequalities (Theorem 2.1, Lemma 3.1, Propositions 3.2 and 8.2) with 60 digits; largest quotients 0.99999999, 0.99999998, 0.04, 0.97. This is evidence only.
 
 ## Not used

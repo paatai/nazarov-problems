@@ -20,7 +20,7 @@ The auditors and the blind readers worked independently. Only automated readers 
 
 **Statements with fewer readers.**
 - *Quantitative forms 4⁺, 5⁺, 6⁺* (blind reader, Section 8: no windows; full rows need only X^{1−α/4} points). The integrator derived every step again (30 December): **valid**. So two readers, the finder included. They are the form in the paper; L4, L5, L6 are special cases.
-- *E1, E2 of the hostile auditor* (a window of scales; intermediate rows at most Λ times as many as the full ones, loss 1/Λ). The integrator checked both: valid. With the lemmas of the blind reader one gets E2 for a window of scales and with the loss 1/log(2Λ) instead of 1/Λ. This version is **new and has been read by nobody but the integrator**; it is a separate last section of the paper, nothing else depends on it, and it is not on the sheet.
+- *E1, E2 of the hostile auditor* (a window of scales; intermediate rows at most Λ times as many as the full ones, loss 1/Λ). The integrator checked both: valid. With the lemmas of the blind reader one gets E2 for a window of scales and with the loss 1/log(2Λ) instead of 1/Λ. This version is **new and has been read by nobody but the integrator**; it is a separate last section of the paper, nothing else depends on it, and it is not on the sheet. *(Added on 31 December 2026: these are Theorem 7.1 and Corollary 7.2 of `paper/lebesgue-definable-sparse-lines`, final since 30 December 2026. Both paper auditors derived them again: valid.)*
 
 ## Files
 

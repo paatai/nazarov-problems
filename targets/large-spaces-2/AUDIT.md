@@ -15,7 +15,7 @@ Curated by Paata Ivanisvili
 | `blind_reconstruction_A.md` | 5538f1d5acdcfc69cc50da1ffdf9b92b | further independent proofs; **not blind** (its author knew the statements and one proof) |
 | `blind_reconstruction_C.md` | 87f528a582f4fc5f105c10a3952e1426 | Theorem A: blind reconstruction, level 1 |
 | `audit_hostile_C.md` | eaa34d1ff933e4fa799440433be32aab | Theorem A: hostile audit; comparison with the theorem of `targets/coefficient-problem-u` |
-| `extension_predual_of_Hinfty.md` | 4aeecdce3381df055edeb2dc6f69fb24 | Theorem B; **not checked by a second person, not on a sheet** |
+| `extension_predual_of_Hinfty.md` | 4aeecdce3381df055edeb2dc6f69fb24 | Theorem B; **not checked by a second person, not on a sheet** (checked later by a second person, see item 4 of the remarks below) |
 | `code_audit_A/` | | numerical tests of Theorem 1, Theorem 1' and Lemma C (evidence only) |
 
 ## Verdict: VERIFIED (partial results; the general questions N141 and N142 stay open)
@@ -74,7 +74,7 @@ N139 has been answered completely in the meantime, by a different method: `targe
    (1/2π)∫u(z+ρe^{iτ})dτ ≥ (1/2π)∫|||g(0)+½ρe^{it}g'(0)|||²dt ≥ u(z)+(k/4)ρ²|||f'(z)|||².
    Hence Δu ≥ k|||f'|||² in the sense of distributions, and Green's formula for the discs |z| < r with the weight r²−|z|² gives k∫_𝔻(1−|z|²)|||f'(z)|||²dA ≤ 4π sup u. For f(z) = the class of (1−zζ̄)⁻¹, that is, the functional F ↦ F(z) on H^∞, we have ‖f(z)‖ = 1 and ‖f'(z)‖ = sup_{‖F‖_∞≤1}|F'(z)| = (1−|z|²)⁻¹, so the integral is infinite, a contradiction.
 3. *Theorem A is recorded now* (N141 (ix), N142 (vii)). It contains item (iv) of the sheet N141 except for the explicit constant, and Nazarov's theorems for L^p and C(T).
-4. *Not recorded: Theorem B.* `extension_predual_of_Hinfty.md` (author: the auditor; complete proof) answers Ball's question positively for Y = L¹/H¹₀, the predual of H^∞, that is, for the standard space of cotype 2 to which item (iv) of the sheet N141 does not apply. It uses Bourgain's theorem on 2-summing operators on the disc algebra and the method of `paper/hinf-large` with a suitable weight. It has not been read by a second person either.
+4. *Not recorded: Theorem B.* `extension_predual_of_Hinfty.md` (author: the auditor; complete proof) answers Ball's question positively for Y = L¹/H¹₀, the predual of H^∞, that is, for the standard space of cotype 2 to which item (iv) of the sheet N141 does not apply. It uses Bourgain's theorem on 2-summing operators on the disc algebra and the method of `paper/hinf-large` with a suitable weight. It has not been read by a second person either. *(Added on 31 December 2026: it has been read since then. `catalog/recheck/second_readings_small_A.md`, Section 6.1, 22 December 2026, 02:35 PT: all six steps derived again; valid, no correction. There is no blind reconstruction, so it is not on the sheet N141. Section 6.2 there has a proof for the dual of the disc algebra; no second reader of that proof is recorded.)*
 
 Recorded on the sheets N141, N142 and N139 (partial) at 00:17 PT, 22 December 2026, with the remark that the second check was not blind; final wording after the blind reconstruction B at 00:36 PT.
 Theorem A recorded on the sheets N141 and N142 at 01:33 PT, 22 December 2026, together with the changes that follow from the answer to N139 (prepared by the recorder of N139, checked by the recorder of this target).

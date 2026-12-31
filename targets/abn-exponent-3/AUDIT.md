@@ -58,7 +58,7 @@ Text: `constructor_A.md`, md5 204960d71172b278ae9ba6470fc83860. T = |S||Σ′|; 
 ## Third reading by the integrator (who was the hostile auditor)
 
 - The blind proofs that are printed (Theorem 1, Lemmas A and B) were checked line by line, with all constants: no error found. Of the other parts of the blind reconstruction, Corollaries 2, 3, 4(a), 4(e) and 5.5 were read and agree with the audit. Its Sections 4(b)–(d), 5.1–5.3 (harmonic measure, polynomial estimates, Lemmas D and E) are not used in the paper and were not checked line by line.
-- New text without a second reader: the assembly in Section 6 of the paper (Lemma 6.1 with new constants, Proposition 6.3), Lemma 5.1(b), Corollary 5.2 (a short proof of the exponent π if one set is an interval; known with better constants), and the general remark after the proof of Theorem 1.1. The paper auditors should attack these first.
+- New text without a second reader: the assembly in Section 6 of the paper (Lemma 6.1 with new constants, Proposition 6.3), Lemma 5.1(b), Corollary 5.2 (a short proof of the exponent π if one set is an interval; known with better constants), and the general remark after the proof of Theorem 1.1. The paper auditors should attack these first. *(Added on 31 December 2026: they did. Both auditors of `paper/abn-short-intervals`, final since 30 December 2026, derived all of this again: valid.)*
 - Numerical test of the open inequality by an own program (`paper/abn-short-intervals/code/pw_test.py`; 200 random pairs for each of |E||Σ| = 4, 6, 8): log K(x)/2π − |Σ|u_E(x) is at most 0.78, not more than for an interval Σ (0.87). Evidence only.
 
 ## Known and new
