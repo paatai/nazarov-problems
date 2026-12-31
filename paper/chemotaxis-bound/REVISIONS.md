@@ -214,3 +214,9 @@ Reason: the source believes that its bound (1.7) is "sharp", possibly up to a lo
    - New: "The failure of the belief that (1.7) is sharp for all data up to a logarithmic correction in $\gamma$ is Corollary~\ref{cor:S}."
 
 No theorem, proof or number changed. The new sentences were not read by the paper auditors. md5: `main.tex` 9aa8913fc4f62cbfeb6932487b727fc4, `main.pdf` d92abb39b05250f186afd60fecb1e3e2; 72 pages.
+
+## Note on later results (31 December 2026, 08:07 PT)
+
+1. Problem 12.5, added at the end: "(Added on 31 December 2026: yes, by a different argument; see the appendix of the problem sheet N179 of this project.)"
+
+No theorem, proof or number changed. The new sentences were not read by the paper auditors. `main.tex` md5 `de8f8b6093bd0138ccda8c1bf5455a0c` (before: `73ba0e805b33969fbee3d9d04b6390c6`), `main.pdf` md5 `38c356cbf7ff6ff7016e95adbff0d827` (before: `fd7582116b8742d8e49fc7f82a394204`).

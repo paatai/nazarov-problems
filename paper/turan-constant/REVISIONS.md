@@ -269,3 +269,12 @@ Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck
 No theorem and no proof changed. The only changed formula is the best known bound in the remark on a fixed ratio, which became smaller.
 
 md5: `main.tex` 9b0484d97b9c3f9f556adbac3721a044, `main.pdf` cff74cfa95dc53c7f36268048bafd736. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Note on later results (31 December 2026, 08:07 PT)
+
+1. Abstract, added at the end: "(Note added on 31 December 2026: it has been answered since, in the affirmative; see Section 8.)"
+2. Section 1, after "The main question, whether $A_\infty=4$, remains open.", added: "(Note added on 31 December 2026: the answer is yes, see the note at the beginning of Section 8; the rest of this paragraph describes the state before.)"
+3. Section 8, new first paragraph "Note added on 31 December 2026.": Questions 8.1 and 8.2 and the question on a fixed ratio are answered in the affirmative by [Iv2, Theorem 1.3 and Corollary 1.4(b)]; Questions 8.3 and 8.4 are not treated there; the text below describes the state before that paper.
+4. References: [Iv2] added.
+
+No theorem, proof or number changed. The new sentences were not read by the paper auditors. `main.tex` md5 `d929f2758d69ff518e79e930b5eab920` (before: `9b0484d97b9c3f9f556adbac3721a044`), `main.pdf` md5 `668363a06adba629e69664d63b49e257` (before: `cff74cfa95dc53c7f36268048bafd736`).

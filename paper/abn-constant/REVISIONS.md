@@ -178,3 +178,10 @@ Audits: `AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md` (both ACCEPT WITH FIXES). A
 9. **Proposition 6.6** (both audits; new, at the end of Section 6): ∫_F|p|² ≥ 2^(−9n(1−|F|))∫_0^1|p|² for polynomials with n terms and |F| ≥ 1/3. Both auditors found complete proofs, by the same splitting of the frequencies into even and odd ones and with different estimates. The text follows the shorter proof of audit 2 (own derivation, no. 4); auditor 1 checked it line by line during the merge. The proof of audit 1 is in its report, issue 1a.
 
 Not applied: the sentence of audit 1, no. 2, that the method with |E| = 1/2 cannot give an exponent below 4 log(1+√2) (optional; it had only one reader; the shorter text of audit 2 is used).
+
+## Note on later results (31 December 2026, 08:07 PT)
+
+1. Section 5, end of the parenthesis on unions of two intervals, added: "Added on 31 December 2026: it does hold for unions of two intervals; more generally, for every $\delta$ the bound holds if one of the sets is a union of at most two intervals, of any lengths and at any distance, and the other one is an arbitrary set of finite measure [Iv, Theorem 1.1]."
+2. References: [Iv] added.
+
+No theorem, proof or number changed. The new sentences were not read by the paper auditors. `main.tex` md5 `89cb92fde92bc0015e0a8219b048e3dd` (before: `453f3aafe3f16265f66a8b1a10b63707`), `main.pdf` md5 `8652d6641e0217201ae61ccbbe555f1f` (before: `ce7951be2b8087d52992f628f564e698`).

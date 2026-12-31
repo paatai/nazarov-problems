@@ -40,3 +40,8 @@ reconstruction (targets/cww-constant/AUDIT.md).
 - Current version: **1.2**, 18 pp., `main.tex` md5 b97f7b86744fec0be872114cbff38e83, `main.pdf` md5 5313725b8e79d76b949e5fa8b64cc92e.
 - Added: Section "Note added on 29 December 2026: the value of the constant" (L. Eriksson, working paper of 26 December 2026, determines c; reference [Er26]), the last sentences of the abstract, one sentence in the subsection on open problems, and two remarks in the list of questions (the first is answered by a characterization, the first part of the second is answered yes: c is the supremum of the chain values).
 - Results, proofs, computations and `code/` are those of version 1. The new sentences were not read by the auditors.
+
+## Note on a later result (31 December 2026, 08:07 PT)
+- The description of 𝔹 on (1,√3), which this paper called open, was found on 29 December 2026: `paper/cww-structure`, Theorem 1.1 (computer-assisted; sheet N034). Section 1.3, Section 1.6 and the third question of Section 8 now say so; one reference added.
+- No theorem, no proof and no number changed, and the version number and the date on the first page stay. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, last section.
+- 18 pages. `main.tex` md5 `a4e818c288bf650a572439145d6399a5` (before: `b97f7b86744fec0be872114cbff38e83`), `main.pdf` md5 `c2478187fd2493fbe66233feff2d10eb` (before: `5313725b8e79d76b949e5fa8b64cc92e`). Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes. The paper stays **FINAL**.

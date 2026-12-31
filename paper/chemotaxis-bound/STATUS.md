@@ -1,3 +1,7 @@
+Curated by Paata Ivanisvili
+
+**31 December 2026, 08:07 PT: note on a later result; the paper stays FINAL.** Problem 12.5 (does Theorem 6.2 of the source hold with the delay t₁ = C(1 + log σ⁻¹)?) is answered: yes, for all γ ≥ γ₀ with an absolute constant γ₀ and for all bounded real data (for smaller γ nothing has to be shown). The proof is in the appendix of the sheet N179 (`targets/chemotaxis-delay/AUDIT.md`). One sentence was added to the problem; the text after it describes the state of version 8. No theorem, no proof and no number changed, and the version number and the date on the first page stay. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, last section. 72 pages. `main.tex` md5 `de8f8b6093bd0138ccda8c1bf5455a0c` (before: `73ba0e805b33969fbee3d9d04b6390c6`), `main.pdf` md5 `38c356cbf7ff6ff7016e95adbff0d827` (before: `fd7582116b8742d8e49fc7f82a394204`). Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes.
+
 ## Version 8, revision 2 (22 December 2026, 09:16 PT): wording on the word "sharp"; no theorem changed. FINAL
 
 The source believes that its bound (1.7), τ_C ≲ L²/γ + log γ, is sharp, possibly up to a logarithmic correction in γ. The paper called this false without saying in which sense. It is false as a statement about all

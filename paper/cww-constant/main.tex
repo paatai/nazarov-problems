@@ -131,7 +131,7 @@ A working paper of L.~Eriksson~\cite{Er26}, dated 26~December 2026 (not refereed
 $F_{n+1}=Q$ on $[\sqrt3,\infty)$. By~\cite[Theorem~1]{Er26}, $0\le F_n-F\le16^{-n}(\sqrt3-a)^5$ for the limit $F$, and $c=1/(2\sqrt{2\pi}\,F(1))=1.286112477438938997772\ldots$; moreover $\BB\le\sqrt{2\pi}\,c\,F$ on $[1,\sqrt3]$, with equality at infinitely many explicit points, and~\cite[Theorem~6]{Er26} gives the exact order
 $(\sqrt3-x)^5$ of $c\,\Phi(x)-\BB(x)$ as $x\uparrow\sqrt3$. The identity $\BB=1-\cA^{-1}$ on $[0,1]$ is not used, so the upper bound for $c$ is unconditional. The proof was checked by two automated readers of this project, independently of each other, and no gap was found. The value agrees with Theorems~\ref{thmA} and~\ref{thmC} and with Section~\ref{sec:numerics}.
 In the notation of Lemma~\ref{lem:chain}, $2^{m-1}D_m$ is the value of $\sqrt{2\pi}\,F_{m-1}$ at $1$ if $y_2,\dots,y_m$ are minimizers; so $c$ is the supremum of the chain values, $c=c_{\mathrm{ch}}$, which answers the first part of the second question in Section~\ref{sec:questions}.
-Open remain a closed form of $c$ and a complete description of $\BB$ on $(1,\sqrt3)$. (This note was added in version~1.2; the results and proofs of this paper are those of version~1.)
+Open remains a closed form of $c$. A complete description of $\BB$ on $(1,\sqrt3)$ was found later~\cite[Theorem~1.1]{CWWs} (computer-assisted; this sentence was changed on 31 December 2026). (This note was added in version~1.2; the results and proofs of this paper are those of version~1.)
 
 \subsection{Results}
 Let $\Psi=\Phi^{-1}\colon(0,\sqrt{2\pi})\to\R$. For a function $B$ on $\R$ we write $V_B=B\circ\Psi$, that is, $B$ in
@@ -199,7 +199,7 @@ The proof (Section~\ref{sec:upper}) uses the hypothesis only through the $2^{13}
 $\BB(\cA(j2^{-14}))\le1-j2^{-14}$, $0\le j\le2^{13}$. Section~\ref{sec:upper} is not used elsewhere in the paper.
 
 \subsection{Numerical picture and open problems}
-A closed form of $c$, and a description of $\BB$ on $(1,\sqrt3)$, remain open (see the note in Section~\ref{sec:note}). In Section~\ref{sec:numerics} we
+A closed form of $c$ remains open; for a description of $\BB$ on $(1,\sqrt3)$, found later, see Section~\ref{sec:note}. In Section~\ref{sec:numerics} we
 report, as numerical evidence only, what the lower bound $W_*$ of Theorem~\ref{thmA} suggests. Its extremal splittings
 exhibit a few intervals on which the best splitting $(x_-,x_+)$ of $x$ jumps far (the largest: on $[1.4053,1.4077]$
 one has $x_-=1$ and $x_+\in[2.595,2.648]$), connected by cascades of kinks located, to the accuracy of the
@@ -1005,7 +1005,8 @@ splittings whose leaves lie in $\{1\}\cup[\sqrt3,\infty)$?
 \begin{question}
 Is $\BB(x)=\frac14+\frac c2\Phi(Y_1(x))$ on a nondegenerate interval around $1.406$? Is $\BB$ on $[1,q_1]$ given by a
 suspension-bridge construction from its values at $1$ and at $q_1$, as Table~\ref{tab:cascade} suggests? Is $\BB$
-non-differentiable at $x=1$?
+non-differentiable at $x=1$? (Added on 31 December 2026: yes for the first and the third part; the second holds in a
+modified form, in which the points of the bridge are replaced by intervals~\cite[Theorem~1.1]{CWWs}.)
 \end{question}
 \begin{question}
 Can Theorem~\ref{thmC} be proved without~\ref{N7}, for instance from a hand proof of the inequality
@@ -1026,6 +1027,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem{CWW} S.-Y. A. Chang, J. M. Wilson, T. H. Wolff, Some weighted norm inequalities concerning the Schr\"odinger
 operators, \emph{Comment.\ Math.\ Helv.} \textbf{60} (1985), no.~2, 217--246.
+
+\bibitem{CWWs} Curated by Paata Ivanisvili, The Bellman function of the Chang--Wilson--Wolff problem between $1$ and $\sqrt3$, companion paper, 2026.
 
 \bibitem{Er26} L. Eriksson, The sharp Gaussian comparison constant for dyadic martingales with bounded square function, working paper
 ARR-2026-2M2WDV9TGY8A4SVH, version~1, 26~December 2026, 15~pp.\ (not refereed), \url{https://airr.science/papers/ARR-2026-2M2WDV9TGY8A4SVH/}.

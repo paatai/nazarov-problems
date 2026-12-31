@@ -8,9 +8,9 @@ Curated by Paata Ivanisvili
 
 | | |
 |---|---|
-| Pages | 11 (audited draft of version 2.0: 10; version 1.2: 7), 19 references |
-| `main.tex` | md5 `453f3aafe3f16265f66a8b1a10b63707` (audited draft: `7e66beeb0cea82d342af5e05151f3e7d`) |
-| `main.pdf` | md5 `ce7951be2b8087d52992f628f564e698` (changes with every build) |
+| Pages | 11 (audited draft of version 2.0: 10; version 1.2: 7), 20 references |
+| `main.tex` | md5 `89cb92fde92bc0015e0a8219b048e3dd` (before the note of 31 December 2026: `453f3aafe3f16265f66a8b1a10b63707`; audited draft: `7e66beeb0cea82d342af5e05151f3e7d`) |
+| `main.pdf` | md5 `8652d6641e0217201ae61ccbbe555f1f` (before: `ce7951be2b8087d52992f628f564e698`; changes with every build) |
 | Audit 1 of version 2.0 | `AUDIT_paper_1_v2.md`, md5 `ead1b802d1e5fc1b08a5dbd3d77a33af`: ACCEPT WITH FIXES (0 fatal, 0 major, 1 minor, 4 cosmetic); programs in `code_audit1_v2/` |
 | Audit 2 of version 2.0 | `AUDIT_paper_2_v2.md`, md5 `98a3555f30f1de80634f7026d70fe193`: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 3 cosmetic); program in `code_audit2_v2/` |
 | Changes | `REVISIONS.md`, sections "Version 2.0" and "Version 2.0, final"; `code_audit1_v2/merged_fixes.diff` |
@@ -19,6 +19,8 @@ Version 2.0 adds Section 6, "Two general sets: the exponent is at most 8 log 2",
 In the reports the program folders are called `sidon_code_audit1/` and `sidon_code_audit2/`.
 
 Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory: no errors, no warnings, no undefined references, no overfull or underfull boxes.
+
+**31 December 2026, 08:07 PT: note on a later result.** Section 5 said that we do not know whether the conjecture (exponent π + δ for every δ > 0) holds when both sets are unions of two intervals. It does: it holds if one of the sets is a union of at most two intervals and the other one is an arbitrary set of finite measure (`paper/abn-exponent-two-intervals`, Theorem 1.1, computer-assisted in part; sheet N131). One sentence and one reference added. No theorem, no proof and no number changed, and the version number and the date on the first page stay. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, last section. Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes.
 
 ## Fixes of the two paper audits
 

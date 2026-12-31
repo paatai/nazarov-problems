@@ -181,3 +181,12 @@ d6f7827b034731367122892a8431c7b4  rf2f.npz
 | Table 6 | placement option only |
 | Acknowledgments | sentence replaced |
 | References | [BD15], [BGH], [Pin94] added |
+
+## Note on later results (31 December 2026, 08:07 PT)
+
+1. Section 1.3, last sentences. Old: "Open remain a closed form of $c$ and a complete description of $\BB$ on $(1,\sqrt3)$." New: "Open remains a closed form of $c$. A complete description of $\BB$ on $(1,\sqrt3)$ was found later [CWWs, Theorem 1.1] (computer-assisted; this sentence was changed on 31 December 2026)."
+2. Subsection "Numerical picture and open problems", first sentence. Old: "A closed form of $c$, and a description of $\BB$ on $(1,\sqrt3)$, remain open (see the note in Section 1.3)." New: "A closed form of $c$ remains open; for a description of $\BB$ on $(1,\sqrt3)$, found later, see Section 1.3."
+3. Section 8, third question, added at the end: "(Added on 31 December 2026: yes for the first and the third part; the second holds in a modified form, in which the points of the bridge are replaced by intervals [CWWs, Theorem 1.1].)"
+4. References: [CWWs] added.
+
+No theorem, proof or number changed. The new sentences were not read by the paper auditors. `main.tex` md5 `a4e818c288bf650a572439145d6399a5` (before: `b97f7b86744fec0be872114cbff38e83`), `main.pdf` md5 `c2478187fd2493fbe66233feff2d10eb` (before: `5313725b8e79d76b949e5fa8b64cc92e`).
