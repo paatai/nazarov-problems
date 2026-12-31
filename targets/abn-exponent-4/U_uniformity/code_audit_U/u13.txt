@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+E([0,1],[0,3]) = 6.805 ; with tails (q,N): {(3, 3): 6.94, (4, 4): 6.937, (6, 3): 6.911} ; pi|S||Sigma| = 37.7

@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+combs.py:
+(i) E(S,Sigma); pi*b*|Sigma| = pi rho N/2; lower bound of the text pi rho (N-1) - O(log N)
+  rho=0.5 N=4: q = 2, 4, 8, 14: [1.649, 3.771, 4.478, 4.48]; polynomials (q = infinity) 4.480; pi b|Sigma| = 3.142, pi rho(N-1) = 4.712, pi rho(N-1)-L = 0.233, log(2+N) = 1.79
+  rho=0.5 N=7: q = 2, 4, 8, 14: [1.705, 4.471, 9.175, 9.355]; polynomials (q = infinity) 9.355; pi b|Sigma| = 5.498, pi rho(N-1) = 9.425, pi rho(N-1)-L = 0.070, log(2+N) = 2.20
+  rho=0.3 N=7: q = 2, 4, 8, 14: [1.65, 3.753, 4.413, 4.415]; polynomials (q = infinity) 4.415; pi b|Sigma| = 3.299, pi rho(N-1) = 5.655, pi rho(N-1)-L = 1.240, log(2+N) = 2.20
+  rho=0.3 N=12: q = 2, 4, 8, 14: [1.705, 4.468, 8.814, 8.931]; polynomials (q = infinity) 8.931; pi b|Sigma| = 5.655, pi rho(N-1) = 10.367, pi rho(N-1)-L = 1.436, log(2+N) = 2.64
+  growth: (pi rho (N-1) - E_poly)/log(2+N) for rho = .1, N = 10, 30, 90: [0.52, 0.657, 0.626]
+(ii) S = Q pieces of length 1 with gaps 1 (tau = 1), Sigma = N pieces of length s with gaps G:
+  Q=3 N=3 s=0.4 gap=0.6: E = 0.693, T = 3.6, b|Sigma| = 1.2, E/(b|Sigma|+N log(2+N+b|Sigma|)) = 0.104
+  Q=6 N=3 s=0.4 gap=0.6: E = 0.693, T = 7.2, b|Sigma| = 1.2, E/(b|Sigma|+N log(2+N+b|Sigma|)) = 0.104
+  Q=10 N=3 s=0.4 gap=0.6: E = 0.693, T = 12.0, b|Sigma| = 1.2, E/(b|Sigma|+N log(2+N+b|Sigma|)) = 0.104
+  Q=4 N=4 s=0.4 gap=0.6: E = 0.693, T = 6.4, b|Sigma| = 1.6, E/(b|Sigma|+N log(2+N+b|Sigma|)) = 0.071
+  Q=4 N=8 s=0.4 gap=0.6: E = 0.693, T = 12.8, b|Sigma| = 3.2, E/(b|Sigma|+N log(2+N+b|Sigma|)) = 0.029
+  Q=4 N=12 s=0.4 gap=0.6: E = 0.691, T = 19.2, b|Sigma| = 4.8, E/(b|Sigma|+N log(2+N+b|Sigma|)) = 0.017
+  Q=8 N=8 s=0.4 gap=0.1: E = 11.034, T = 25.6, b|Sigma| = 3.2, E/(b|Sigma|+N log(2+N+b|Sigma|)) = 0.463
+  Q=8 N=8 s=0.2 gap=0.3: E = 7.920, T = 12.8, b|Sigma| = 1.6, E/(b|Sigma|+N log(2+N+b|Sigma|)) = 0.373
+
+cantor.py (finest pieces l, l*l = T_0, ratio m): ratio 3, T_0 = 4: T = 4, 16, 64: E = 9.768, 11.720, 12.630; ratio 4, T_0 = 2: T = 2, 8, 32: E = 3.966, 4.369, 4.396; ratio 3, T_0 = 2, T = 32: E = 5.358

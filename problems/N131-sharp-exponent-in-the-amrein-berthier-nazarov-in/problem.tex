@@ -27,7 +27,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Amrein--Berthier--Nazarov inequality, annihilating pairs).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~2, \S2.2 (``Strong annihilation of sets of finite measure''), remark right after the proof of Theorem~2.2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. The printed inequality (exponent $\pi/2$) is false, by the classical asymptotics for two intervals, whose exponent is $\pi$. The question is now whether $\pi$ is right for all pairs of sets of finite measure. For all pairs we have $\pi\le\kappa^*\le8\log2=5.545\ldots$ \emph{Proved (30~December 2026): the exponent is $\pi$ for every measurable set $E$ of finite measure} if $\Sigma$ is a union of at most two intervals, of any lengths and at any distance. This was the first open case; the proof is computer-assisted. The same is true if every component of $\Sigma$ has at least a quarter of the total length; for finitely many intervals of equal length with equal gaps; for $N$ intervals whose gaps are not too short in comparison with their lengths, with an explicit condition; for sets with any number of components that nearly fill an interval; and for some sets with clusters or with one long component. \emph{Open:} pairs in which both sets have at least three components, in general, and then uniform constants for sets that are spread over many distant intervals. The complete lists are in Sections~\ref{ss:proved} and~\ref{ss:open}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. The printed inequality (exponent $\pi/2$) is false, by the classical asymptotics for two intervals, whose exponent is $\pi$. The question is now whether $\pi$ is right for all pairs of sets of finite measure. For all pairs we have $\pi\le\kappa^*\le8\log2=5.545\ldots$ \emph{Proved (30~December 2026): the exponent is $\pi$ for every measurable set $E$ of finite measure} if $\Sigma$ is a union of at most two intervals, of any lengths and at any distance. This was the first open case; the proof is computer-assisted. The same is true if every component of $\Sigma$ has at least a quarter of the total length; for finitely many intervals of equal length with equal gaps; for $N$ intervals whose gaps are not too short in comparison with their lengths, with an explicit condition; for sets with any number of components that nearly fill an interval; and for some sets with clusters or with one long component. \emph{Open:} pairs in which both sets have at least three components, in general, and then uniform constants for sets that are spread over many distant intervals. The complete lists are in Sections~\ref{ss:proved} and~\ref{ss:open}; for uniform constants see Section~\ref{ss:uniform}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -141,6 +141,9 @@ The question whether $\kappa^*=\pi$, that is, whether two intervals are the wors
 Tools for this question that work for any number of components are in Section~\ref{ss:tools}.
 % END POINTER TO MODULE N131-FINITE-TOOLS
 \item[(B)] \emph{Uniformity.} A positive answer to (A) would give \eqref{eq:pi} for every measurable $E$ and all $\Sigma$ in at most $K$ intervals of length at most $K|\Sigma|$, with a constant that depends on $K$. For $\kappa^*=\pi$ one also needs constants that do not depend on $K$. This concerns pairs in which both sets are spread over many distant places.
+% BEGIN POINTER TO MODULE N131-UNIFORMITY
+What is known with constants that do not depend on $K$, and the list of what is missing for $\kappa^*=\pi$, is in Section~\ref{ss:uniform}.
+% END POINTER TO MODULE N131-UNIFORMITY
 \end{enumerate}
 The exact inequality $\|P_\Sigma P_E\|\le\|P_IP_J\|$ for intervals with $|J|=|E|$, $|I|=|\Sigma|$ would be stronger. For two general sets it is open, too, and even for a union $\Sigma$ of two intervals of different lengths. We know no pair of sets for which it fails.
 
@@ -223,7 +226,7 @@ for a subsequence of $t\to\infty$ and slightly larger sets $E$. For the proof on
 \smallskip\noindent\emph{The reductions.} For (i) one uses the reduction to finitely many intervals in Section~\ref{ss:earlier} twice, first for $E$ and then for $\Sigma$. After this both sets have boundedly many components, and the statement on fixed shapes applies. For (ii) let $|E|=|\Sigma|=1$, and suppose that both sets have admissible pairs as in the hypothesis. By symmetry let $\max u_E\le\max u_\Sigma$. If $(\alpha,\beta)$ is the pair of $\Sigma$, then $A(E,\Sigma)\le\alpha\max u_E+\beta\le\alpha\max u_\Sigma+\beta\le\frac12$. $\square$
 
 % ===== BEGIN MODULE N131-FINITE-TOOLS (30 December 2026). This block can be replaced as a whole. =====
-\subsection{Tools for the general finite case: an argument with the supremum over all pairs, closing of small gaps, noise of dust}\label{ss:tools}
+\subsection{Tools for the general finite case: supremum over all pairs, closing of gaps, noise of dust, reflections to one point, blocks, far groups}\label{ss:tools}
 These results are made for question~(A) of Section~\ref{ss:open}. They do not answer it, but they work for any number of components. In this section $T$ and $T'$ are finite unions with $|T|=|T'|=1$, and $A(T,T')=\kappa(T,T')/(2\pi)$. The function $u_T$ and admissible pairs are as in the theorem on reductions. We say that a union $K$ of components of $T$ has the \emph{bound} $\beta\ge0$ if for every $T'$ and every $\varepsilon>0$ there is $C$ with
 \[
 |f(x)|^2\le Ce^{2\pi t(\beta+\varepsilon)}\int_{\R\setminus T}|f|^2\qquad\text{if $t\ge1$, $x\in K$, $f\in L^2(\R)$ and $\hat f=0$ outside $tT'$.}
@@ -264,7 +267,21 @@ The number $P$ of pieces does not occur. In (iii) the dust $K_{q+1},\dots,K_P$ c
 
 \smallskip\noindent\emph{Partners with small defect.} If $T$ has an admissible pair with $\alpha(1-\delta)+2\beta\le1$, then $\kappa(T',T)\le\pi$ for all $T'$ with $1-2\max u_{T'}\ge\delta$, because $\alpha\max u_{T'}+\beta\le\frac12$. So only sets $T'$ remain for which $\max u_{T'}$ is close to $\frac12$, as for an interval. For these sets there are better bounds than in the theorem on the gaps (part N, \texttt{DEFECT\_FINAL\_D.md}, Theorem~1$\delta$).
 
-\smallskip\noindent\emph{Sources and checks.} The complete proofs are in the parts S (\texttt{S\_supremum}), N (\texttt{N\_noise}) and L (\texttt{L\_local\_noise}) of \texttt{targets/abn-exponent-4}; record: \texttt{AUDIT.md} there. The words are used as in Section~\ref{ss:checks}.
+\smallskip\noindent\emph{Reflection to one point.} Let $\lambda\ge0$ be a weight, that is, an upper semicontinuous step function on $\R\setminus T$ with bounded support; put $\lambda=+\infty$ on $T$, and let $\lambda_T$ be the bounded harmonic function in $\C\setminus(\R\setminus T)$ with the boundary values $\lambda$. A point $y\ge c$ may be reflected to $2c-y$ if $\lambda(2c-z)\ge\lambda(z)$ for all $z>c$, and a point $y\le c$ if this is true for all $z<c$. Let $x_1$ be an interior point of $T$ to which all points of $\R\setminus T$ can be carried by such steps (for the points of a bounded set the number of steps and the numbers $c$ have to be bounded). If $\hat f=0$ outside $tT'$ and $\int_{\R\setminus T}|f|^2e^{-2\pi t\lambda}\le1$, then for every $\varepsilon>0$
+\[
+|f(x_1)|^2\le C(\varepsilon)\,e^{2\pi t(u_T(x_1)+\lambda_T(x_1)+\varepsilon)} .
+\]
+So only one point has to be reached. It need not be a maximum point, as in the proof of (h), and the weight may depend on it. This gives explicit conditions for sets $T$ with one long component $I$, with \emph{any} other components within the distance $\frac13|I|$ of $I$, and with components farther away for which bounds are known.
+
+\smallskip\noindent\emph{Blocks.} In the same situation let $K$ be \emph{any} union of components of $T'$ and $f_K$ the part of $f$ with frequencies in $tK$. If $|f_K|^2\le C(\varepsilon)e^{2\pi t(\nu+\varepsilon)}$ on $\R\setminus T$ for all such $f$, with a weight $\nu$, then $|f_K(x_1)|^2\le C(\varepsilon)e^{2\pi t(|K|u_T(x_1)+\nu_T(x_1)+\varepsilon)}$. So at such a point $K$ acts like one interval of length $|K|$, wherever its components lie. Both statements follow from the reflection inequality behind (h) and a determinant as in Section~\ref{ss:short}; for blocks only the columns that belong to $K$ are used.
+
+\smallskip\noindent\emph{Far groups of components.} Let $\hat f=0$ outside $tT$, $\int_{\R\setminus T'}|f|^2\le1$ and $|f|^2\le e^{2\pi t(m+o(1))}$ with a bounded function $m\ge0$ of compact support. Let $K$ be a group of consecutive components of $T$ whose distance from the other components is at least $g$. Then $|f_K(x)|\le e^{o(t)}$ for all $x$ outside the support of $m$ with
+\[
+\frac2\pi\int_0^\infty\Bigl(\sup_{[x,x+y]}m+\sup_{[x-y,x]}m\Bigr)\frac{dy}{y^2}<g,
+\]
+uniformly on closed sets of such points on which the left side is at most $g'<g$. Let $Z$ be the set of the other points. If $\kappa(E,K^*)\le\pi|E||K^*|$ for all finite unions $E$ and all small neighbourhoods $K^*$ of $K$, then $|f_K|^2\le e^{2\pi t(\frac12|K||Z|+o(1))}$ everywhere. The hull of $K$, its inner gaps and the number of its components do not enter. For the proof $f$ is multiplied by an entire function that is small where $m$ is large (subharmonic functions and the $L^2$ theorem for $\bar\partial$, a standard method); the factor $\frac2\pi$ cannot be improved for one long obstacle. This bound depends on both sets, so it is not one of the rules in the first theorem of this section.
+
+\smallskip\noindent\emph{Sources and checks.} The complete proofs are in the parts S (\texttt{S\_supremum}), N (\texttt{N\_noise}), L (\texttt{L\_local\_noise}), P (\texttt{P\_point\_reflection}), Q (\texttt{Q\_blocks}) and F (\texttt{F\_far\_contents}) of \texttt{targets/abn-exponent-4}; record: \texttt{AUDIT.md} there. The words are used as in Section~\ref{ss:checks}.
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright}p{38mm}@{\ }>{\raggedright}p{50mm}@{\ }>{\raggedright}p{35mm}@{\ }>{\raggedright\arraybackslash}p{38mm}@{}}
 \hline
@@ -275,11 +292,82 @@ closing of gaps & S, \texttt{CLOSING\_GAPS\_FINAL\_A}, Lemma~G & valid & proved,
 dust, (i) & N, \texttt{NOISE\_FINAL\_D}, Theorem~1 & valid & proved, level~1\\
 dust, (ii) and (iii) & L, \texttt{LOCAL\_NOISE\_E}, Theorem~E1 & valid; some steps were completed & proved, level~1\\
 better bounds for sets with small defect & N, \texttt{DEFECT\_FINAL\_D}, Theorem~1$\delta$ & valid; two steps were completed & proved, level~1\\
+\end{tabular}
+
+\pagebreak[3]
+\begin{tabular}{@{}>{\raggedright}p{38mm}@{\ }>{\raggedright}p{50mm}@{\ }>{\raggedright}p{35mm}@{\ }>{\raggedright\arraybackslash}p{38mm}@{}}
+reflection to one point & P, \texttt{POINT\_REFLECTION\_v2}, Theorems~P, J$^+$ & valid; one step was completed & proved, level~1, from the reflection theorem\\
+blocks & Q, \texttt{BLOCKS\_v2}, Theorem~Q & valid; one line was completed & proved, level~1, from the reflection theorem\\
+far groups & F, \texttt{FAR\_CONTENTS\_v2}, Lemma~2, Theorem~3 & valid; two definitions were made precise & proved, level~1\\
 \hline
 \end{tabular}
 \end{center}
-The bounds (i) to (iii) are new as far as we can tell (short searches of 30~December 2026). The results of this section are not in a paper.
+The bounds (i) to (iii) and the last three tools are new as far as we can tell (short searches of 30~December 2026). The results of this section are not in a paper.
 % ===== END MODULE N131-FINITE-TOOLS =====
+
+% ===== BEGIN MODULE N131-UNIFORMITY (30 December 2026). This block can be replaced as a whole. =====
+\subsection{Uniformity: what is known for arbitrary measurable sets}\label{ss:uniform}
+This section is about question~(B) of Section~\ref{ss:open}. Let $E,\Sigma\subset\R$ be measurable sets of finite measure, $L=\log C(E,\Sigma)$ and $X+[0,a]=\{x+y:x\in X,\ 0\le y\le a\}$. In all statements the roles of $E$ and $\Sigma$ can be exchanged. A constant $C(\cdot)$ depends only on the numbers in the brackets, so not on numbers of components or on positions.
+
+\begin{theorem*}[localization]
+For every $\ell>0$ there is an interval $W$ of length $8\ell$ with
+\[
+C(E,\Sigma)\le4\,C\bigl(E+[0,a],\,\Sigma\cap W\bigr),\qquad a=\frac{L+1}\ell .
+\]
+\end{theorem*}
+\noindent\emph{Proof.} Let $\delta=1-\|P_\Sigma P_E\|^2$. Then $1/C(E,\Sigma)\le\delta\le2/C(E,\Sigma)$, and there is a function $f$ with $\|f\|_2=1$, $f=0$ outside $E$ and $\int_{\R\setminus\Sigma}|\hat f|^2=\delta$. A power of $\sin\xi/\xi$ gives a function $g$ with $\|g\|_2=1$, $g=0$ outside $[0,a]$ and $\int_{|\xi|>4\ell}|\hat g|^2\le e^{-L}$. For $\eta\in\R$ the function $\hat f(\xi)\hat g(\xi-\eta)$ is the Fourier transform of a function $f_\eta$ that vanishes outside $E+[0,a]$. Let $W_\eta=[\eta-4\ell,\eta+4\ell]$. By Fubini's theorem $\int_\R\|f_\eta\|_2^2\,d\eta=1$ and
+\[
+\int_\R\int_{\R\setminus(\Sigma\cap W_\eta)}|\hat f_\eta(\xi)|^2\,d\xi\,d\eta\le\int_{\R\setminus\Sigma}|\hat f|^2+\int_{|\xi|>4\ell}|\hat g|^2\le\delta+e^{-L}\le2\delta .
+\]
+So for some $\eta$ the inner integral is at most $2\delta\|f_\eta\|_2^2$ and $f_\eta\ne0$. Hence $1/C(E+[0,a],\Sigma\cap W_\eta)\le2\delta\le4/C(E,\Sigma)$. $\square$
+
+\begin{theorem*}[any number of pieces]
+\begin{enumerate}
+\item[(i)] \emph{Separated pieces.} Let $\Sigma$ be contained in a union of intervals of length at most $b$ with mutual distances of at least $\tau b$, and let $E$ be a union of $N$ intervals. If $\tau\ge C(\varepsilon)N$, then $C(E,\Sigma)\le C(\varepsilon)e^{(\pi+\varepsilon)b|E|}$. Here $C(\varepsilon)N$ cannot be replaced by $cN/\log N$ with a small constant $c$.
+\item[(ii)] \emph{One porous scale.} Let $\Sigma$ be as in \textup{(i)}, now with $0<\tau\le1$, and let $E$ be a union of $N$ intervals. Then $L\le C(\tau)\bigl(b|E|+N\log(2+N+b|E|)\bigr)$.
+\item[(iii)] \emph{Two porous sets.} Let $\Sigma$ be as in \textup{(ii)}. There are $\theta(\tau)>0$, $X_0(\tau)$ and $C=C(\tau)$ with the following property. If there is one number $X\ge X_0(\tau)$ such that $\bigl|(E\cap U)+[0,\frac Cb\log X]\bigr|\le\theta(\tau)|U|$ for all intervals $U$ of length $CX/b$, then $L\le X+1$, however large $|E||\Sigma|$ is.
+\item[(iv)] \emph{Few places in one set, few places in the other one.} Let $E$ be contained in $K$ intervals of length at most $K|E|$, and $|E||\Sigma|\ge1$. Then there is $\Sigma'\subset\Sigma$, contained in at most $C(\varepsilon)K^2$ intervals of length $|\Sigma|$, with $C(E,\Sigma)\le C(\varepsilon)e^{\varepsilon|E||\Sigma|}C(E,\Sigma')$.
+\end{enumerate}
+\end{theorem*}
+In (i) to (iii) the number of the pieces of $\Sigma$ is arbitrary, also infinite. \emph{Proof of the bound in \textup{(i)}.} Use the localization with $9\ell=\tau b$. The interval $W$ meets at most one of the pieces, and $|E+[0,a]|\le|E|+Na$. So the result for one interval gives $L\le(\pi+\varepsilon_1)b\bigl(|E|+\frac{9N(L+1)}{\tau b}\bigr)+C(\varepsilon_1)$, and for $\tau\ge C(\varepsilon)N$ the term with $L$ on the right side is at most $\varepsilon_1(L+1)$. $\square$ For (ii) and (iii) one uses the localization in both variables, and then the balance of Section~\ref{ss:short} in a form in which the number $m$ of the pieces enters only through $\log(m+1)$. For example, $L$ stays bounded for $n\to\infty$ if $E$ and $\Sigma$ are the $n$-th steps in the construction of Cantor's set, enlarged such that all components have the length~$1$; then $|E||\Sigma|=4^n$. For such sets, which are porous on all scales, this is known: J.~Bourgain, S.~Dyatlov, Ann.\ of Math.\ \textbf{187} (2018), 825--867, Proposition~3.3, and S.~Dyatlov, L.~Jin, Acta Math.\ \textbf{220} (2018), 297--339, Lemma~5.4. In (iii) only the scales between $\frac1b\log X$ and $\frac Xb$ matter.
+
+\begin{theorem*}[if the answer to question~\textup{(A)} is yes]
+Suppose that $\kappa(E,\Sigma)\le\pi|E||\Sigma|$ for all pairs of finite unions; \emph{this is not proved}. Let $0<\varepsilon\le1$ and $K\ge1$. There are $\theta>0$, $c>0$ and $C<\infty$, which depend only on $\varepsilon$ and $K$, such that $C(E,\Sigma)\le Ce^{(\pi+\varepsilon)|E||\Sigma|}$ in the following cases.
+\begin{enumerate}
+\item[(v)] \emph{Dust of small measure.} $\Sigma=\Sigma_1\cup\Sigma_2$, where $\Sigma_1$ is contained in $K$ intervals of length at most $K|\Sigma|$ and $|\Sigma_2|\le\theta|\Sigma|$. The sets $\Sigma_2$ and $E$ are arbitrary.
+\item[(vi)] \emph{Isolated pieces of any total measure in both sets.} $E=E_1\cup E_2$, where $E_1$ is contained in $K$ intervals of length at most $K|E|$, and $E_2$ in any number of intervals of length at most $c|E|$, whose distances from each other and from these $K$ intervals are at least $|E|/K$. The same is true for $\Sigma$.
+\item[(vii)] \emph{A pair in which both sets are spread out.} $E$ consists of $J$ intervals of length $|E|/J$ with gaps of at least $|E|$, and $\Sigma$ of $J$ intervals of length $|\Sigma|/J$ with gaps of at most $|\Sigma|$. The constant does not depend on~$J$.
+\end{enumerate}
+\end{theorem*}
+For (v) one uses random dilations and periodizations as in the proof for two arbitrary sets, in order to replace both sets by finite unions with a bounded number of components. In (vi) the isolated pieces are removed with the same form of the balance as in (ii).
+
+\smallskip\noindent\emph{What is still missing for $\kappa^*=\pi$.}
+\begin{enumerate}
+\item[(1)] The answer yes to question~(A).
+\item[(2)] The exclusion of pairs that are spread out in both variables. If (1) is given and $\kappa^*>\pi$, then by (v) there are $\varepsilon>0$ and pairs $E_n,\Sigma_n$ with $|E_n||\Sigma_n|\to\infty$ and $C(E_n,\Sigma_n)\ge e^{(\pi+\varepsilon)|E_n||\Sigma_n|}$ such that for every $K$ and all large $n$ \emph{each} of the two sets has a part of relative measure more than $\theta(\frac\varepsilon2,K)$ outside of any $K$ intervals of length at most $K$ times its measure. The statements (i) to (iii), (vi) and (vii) treat pairs with a simple structure at one scale. Not understood are mixtures of pieces of very different lengths and distances at many scales. No pair of this kind with an exponent larger than $\pi$ is known.
+\end{enumerate}
+For (2) it is sufficient to prove the following for every $\varepsilon$, with some $K=K(\varepsilon)$: every pair with $C(E,\Sigma)\ge e^{(\pi+\varepsilon)|E||\Sigma|}$ and $|E||\Sigma|\ge C(\varepsilon)$ can be replaced by a pair as in (v), with $\frac\varepsilon4$ in place of $\varepsilon$, at the cost of at most a factor $e^{\varepsilon|E||\Sigma|/4}$ in the constant and a factor $1+\frac\varepsilon{16}$ in $|E||\Sigma|$. There is also a way that needs neither (1) nor (2): a sharp form of Tur\'an's lemma for small sets. \emph{If for every $\varepsilon>0$ there are $\alpha>0$ and $C$ with}
+\[
+\int_0^1|p|^2\le Ce^{(\pi+\varepsilon)\alpha n}\int_{[0,1]\setminus G}|p|^2
+\]
+\emph{for all $n$, all trigonometric polynomials $p$ with $n$ terms and period~$1$, and all measurable $G\subset[0,1]$ with $|G|\le\alpha$, then $\kappa^*=\pi$.} This follows from the proof for two arbitrary sets in Section~\ref{ss:earlierproofs}, with $|E|=\alpha$. With $9\log2=6.23\ldots$ in place of $\pi+\varepsilon$ the inequality is known (Nazarov \cite{N00}; for the constant see the paper \texttt{abn-constant}).
+
+\smallskip\noindent\emph{Sources and checks.} The complete proofs are in part~U (\texttt{U\_uniformity}) of \texttt{targets/abn-exponent-4}, in the text \texttt{uniformity\_v2}; record: \texttt{AUDIT.md} there. The words are used as in Section~\ref{ss:checks}.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{46mm}@{\ }>{\raggedright}p{36mm}@{\ }>{\raggedright}p{28mm}@{\ }>{\raggedright\arraybackslash}p{51mm}@{}}
+\hline
+Statement & Complete proof & Hostile audit & Blind reconstruction\\
+\hline
+localization & Theorem~U7 & valid & proved, level~1, in the sharper form above\\
+(i) to (iv) & Theorems~U10, U12, U1 & valid & proved, level~1\\
+(v), if (A) is given & Theorem~U4 & valid & proved, level~1, by a different proof\\
+(vi), (vii), if (A) is given & examples to U13, U8 & valid & proved, level~1\\
+the two sufficient conditions & Section~6 & valid & not in the list of statements\\
+\hline
+\end{tabular}
+\end{center}
+Theorem~U7 has a factor $1+\varepsilon$ in front of the logarithm on the right side; the sharper form and its proof above are due to the blind reconstruction. Except for sets in (iii) that are porous on all scales, the results are new as far as we know; there was no systematic search for this section. They are not in a paper.
+% ===== END MODULE N131-UNIFORMITY =====
 
 \subsection{Earlier results}\label{ss:earlier}
 \begin{itemize}

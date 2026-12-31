@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+(1) largest difference of (3.2) and the integral: 2.2e-15
+(2) |E(g)| for h_0 = l' = 1, B_+ -> 0, g = 1/3, 1/2, 1, 3/2, 2, 3: [2.72, 2.09, 1.48, 1.28, 1.19, 1.11]
+(3) height at the obstacle 0.700000 (alpha = 0.700000); two formulas differ by <= 3.1e-08; max V - gamma|y| = 0.0e+00 (must be <= 0)
+(4) Corollary 4, 150 random configurations: largest |E(g)| - bound - (grid error) = -0.0175 (must be <= 0); largest quotient 0.999

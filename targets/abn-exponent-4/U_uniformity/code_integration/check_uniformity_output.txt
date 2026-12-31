@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+check: two unit intervals C(I,I): log C = 2.163530
+(1) 780 cases: smallest value of [max_W log C(E n W, S+[0,a]) + log 4 - log C(E,S)] = 1.8676 (must be >= 0); largest L - max_W = 0.0000
+(2) S = u[i,i+rho], i<q; Sigma = u[m,m+1/2], m<N: values of log(1/delta), limit bound pi rho(N-1)-log(4N), pi b|Sigma| = pi rho N/2
+   rho=0.5 N=7 q= 2  E=1.705  bound for q->inf 6.093  pi b|Sigma| 5.498
+   rho=0.5 N=7 q= 4  E=4.471  bound for q->inf 6.093  pi b|Sigma| 5.498
+   rho=0.5 N=7 q= 8  E=9.175  bound for q->inf 6.093  pi b|Sigma| 5.498
+   rho=0.5 N=7 q=14  E=9.355  bound for q->inf 6.093  pi b|Sigma| 5.498
+   rho=0.3 N=12 q= 4  E=4.468  bound for q->inf 6.496  pi b|Sigma| 5.655
+   rho=0.3 N=12 q= 8  E=8.814  bound for q->inf 6.496  pi b|Sigma| 5.655
+   rho=0.3 N=12 q=14  E=8.931  bound for q->inf 6.496  pi b|Sigma| 5.655
