@@ -58,7 +58,7 @@ General form of the mean value estimate (Proposition 5.6); one theorem for both 
 
 - The strong form mu(B(0,R)) >= c(mu)R^s for all large R. All exponents of the theorem are smaller than s.
 - For s = 2 and s = 4 the number eps is positive but not explicit. The exponents are not optimal; for s >= 7 the same proof gives larger ones (paper STATUS.md, option O1), which are not claimed.
-- Only at level 2 (the statements of the key lemmas were given) are the blind reconstructions of: s = 2; the first level of thinness in high dimensions (R4); S2 of H5, L2, S4-thin, L7 and S1 from L7 for the non-integer s in (5,d-3), d >= 20. One of the three readers of S4-thin had a hint for one lemma. The reader of F1, F1' for s = 3 had read Part I before.
+- Only at level 2 (the statements of the key lemmas were given) are the blind reconstructions of: s = 2; the first level of thinness in high dimensions (R4); S2 of H5, L2, S4-thin, L7 and S1 from L7 for the non-integer s in (5,d-3), d >= 20. One of the three readers of S4-thin had a hint for one lemma. The reader of F1, F1' for s = 3 had read Part I before. The author of blind_reconstruction_H5.md had by mistake printed short working notes of the blind readers of H3 and H4 (2 to 3 KB, no proofs; these readers had not opened the texts of the constructor). He says so at the beginning of his report, and two remarks from these notes are marked in his attempts at level 1; the proof of S2 that counts here follows the level 2 plan. He had opened neither the constructor's texts nor a hostile report. (This sentence was added on 31 December 2026.)
 - S2 of H5 has one blind proof only. Quoted theorems from the literature and from the other papers of this project were not proved again.
 
 ## 8. Programs and files
