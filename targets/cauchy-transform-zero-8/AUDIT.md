@@ -11,7 +11,7 @@ On the sheet these theorems are Theorem 2 (a) to (d), (e), and the first part of
 | claim | hostile audit of version 1 | independent reconstruction | second round on version 2 |
 |---|---|---|---|
 | Theorem 1 | R1: VALID WITH FIXES | 1a: PROVED, level 1 | R1: OK |
-| Theorem 2, existence | R2 (2.1 to 3.7), R3 (3.8 to 3.12): VALID WITH FIXES | 1b: PROVED, level 1 | R2: OK (one wrong reference); R3: FIX (two small gaps in 3.9, texts given; 3.13, 3.14, new in version 2: OK, one bracket) |
+| Theorem 2, existence | R2 (2.1 to 3.7), R3 (3.8 to 3.12): VALID WITH FIXES | 1b: PROVED, level 1 (without "almost no orbit is closed", see the note of 31 December below) | R2: OK (one wrong reference); R3: FIX (two small gaps in 3.9, texts given; 3.13, 3.14, new in version 2: OK, one bracket) |
 | Theorem 2, uniqueness | R3: VALID WITH FIXES | 1c: PROVED, **level 2**; and 2b, Lemma 4: PROVED, level 1 (see below) | R3: OK |
 | Theorem 3 | R4: VALID WITH FIXES (one gap, repaired) | B1 in target -9: PROVED, level 1 (same statement) | R4: FIX (one small gap in 4.1, text given) |
 | Theorem 4(a) | R3: VALID WITH FIXES | 1c: PROVED, **level 2** | R3: OK |
@@ -31,6 +31,7 @@ No fatal error was found in any round. *Level 1:* the reader had only the statem
 * 1a, 1b, 1c: only their statement files (1c declares that he had no earlier contact with the subject).
 * 2a: his own reconstruction of Theorem B1 (target -9), which he used. 2c: his own reconstruction of Theorem B2 (not used). 2b: only the statement file.
 * The statement files belong to version 1. Differences to the published text: (P) was printed with "for all l" in the files 1b, 1c and 2b, 2c and is to be read with "for almost every l" (on a flat torus "all l" is false); in 1a to 2c the flux part of (S3) has an older, stronger form; the sentence "no exceptional crossings" in (S2) was not there. See `errata_2.md`, Section 2, and `delta_check_B1.md`, Section 2. The surfaces of solutions satisfy both forms; for Theorem 1 and Theorem 5(a) the change of (S3) was checked by R1 (his Section 3). (Added on 31 December 2026: "for all l" stands also in 1a and 2a, whose readers do not use (P). For Theorem 3 see the note on the statement files of B1 and B2 in `../cauchy-transform-zero-9/AUDIT.md`.)
+* *Closed orbits* (note added on 31 December 2026). The files 1a, 1b and 1c do not have the condition in (P) that almost no orbit is closed, and the reader of 1b allows closed orbits (his 7.6, 8.5 and 9.7). So his reconstruction does not cover this part of Theorem 2. Its proof, 3.13 of `constructor_1.md`, is new in version 2. It was checked by R3 and, as Proposition 11.2 of `paper/cauchy-planar-flat-surfaces`, by the two auditors of that paper. The auditor of Theorem B1 has a different proof, which he wrote before he opened 3.13; he knew version 1 of `constructor_1.md` and uses lemmas from it, and no second reader of this proof is recorded (2.4 in Part 2 of `../cauchy-transform-zero-9/audit_hostile_B1.md`). The reader of 2b had the condition among the facts given to him.
 
 ## Corrections
 
