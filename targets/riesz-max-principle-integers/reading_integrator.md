@@ -25,6 +25,7 @@ Other proofs: constructor (n047_integers_text.md, Section 4) under (H), hostile 
 - C2 (kernel lemma): correct; I_1 and I_2 are treated by antisymmetrization; |R(y)-R(z)| <= Cq(1+log 1/q).
 - C3: correct; -(1/2) r (w-h)' = (a^2+a'/2) omega. C4, (C4), (C5): correct (the main terms cancel: w K(u).K(v) - h K(u).K(v) = (w-h)K(u).K(v)).
 - C5: correct. G enters only through differences, so only values in the (extended) window matter. For the terms with n_i one needs 2a_1 < d-s, which holds if a_1 < 1-l_0/2 (true after decreasing l_0). P_{m_i} = psi_i P recomputed.
+  **Added on 31 December 2026: this line is wrong for step (2) of C5.** Near the diagonal the kernel of the frozen weight w_i is not bounded by the weight w^, and the lemma in C5 is false for a_1 > 1/2. Both auditors of `paper/riesz-max-principle-integers` found this on 30 December 2026, independently of each other. Repair: the measures m_i are averaged over small dilations and rotations; see Section 4.5 of the paper (version 1.1) and the note in `AUDIT.md`.
 - C6: correct.
 - D0-D2: correct (sup theta attained; limit reflectionless with f_j = f - c_j f_0; Theorem T for s = n gives the contradiction).
 - D3: correct. Order of choices: C_* = i, T_i, j_i; delta_i, l^i, W_i; eps_i with eps_i^2 W_i <= 1; mu_i. (c): density theta(x,r)^2 cancels in the Chebyshev bound. (d): 2 b^i int q^{2b^i-2l^i} dq/q <= 2 because 2 l^i <= b^i.
@@ -35,4 +36,4 @@ Other proofs: constructor (n047_integers_text.md, Section 4) under (H), hostile 
 - P6: correct. Recomputed: J' formula, (P5) with tr((I-P)C_z), the factor 8/3, Step 3, limits of J.
 - E: correct.
 
-Result: the blind reconstruction is a complete proof of Theorems T, G, M and of (M1), (M2). It uses no text of this project and no unproved statement. The integrator is a third reader; he had no part in the constructor's text or in the blind report.
+Result (31 December 2026: for Theorem G, and with it for Theorem M, (M1) and (M2), this holds only with the repair of C5 named above; Theorem T, Part A, does not use C5): the blind reconstruction is a complete proof of Theorems T, G, M and of (M1), (M2). It uses no text of this project and no unproved statement. The integrator is a third reader; he had no part in the constructor's text or in the blind report.
