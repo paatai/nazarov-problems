@@ -1,0 +1,226 @@
+Curated by Paata Ivanisvili
+Audit test 4: intermediate estimates with the true multiplier
+n= 2 R-1=0.25     eta0=1.33      spacing 0.01 eta0/n          Q1=0.721 Q2=15.98 Q3=0.1284 Q4=1.665
+n= 2 R-1=0.25     eta0=1.33      spacing eta0/n               Q1=0.721 Q2=15.97 Q3=0.1375 Q4=1.523
+n= 2 R-1=0.25     eta0=1.33      random, scale 3 eta0         Q1=0.719 Q2=15.91 Q3=0.2371 Q4=0.8171
+n= 2 R-1=0.25     eta0=1.33      cluster eta0/100, a at eta0  Q1=0.720 Q2=15.95 Q3=0.1935 Q4=1.033
+n= 2 R-1=0.25     eta0=1.33      spacing 0.3                  Q1=0.721 Q2=15.98 Q3=0.13 Q4=1.637
+n= 2 R-1=0.25     eta0=1.33      random, scale n              Q1=0.720 Q2=15.95 Q3=0.1758 Q4=1.151
+n= 2 R-1=0.25     eta0=1.33      two clusters, distance n     Q1=0.718 Q2=15.91 Q3=0.2433 Q4=0.7939
+n= 2 R-1=0.25     eta0=1.33      far apart                    Q1=0.363 Q2=6.632 Q3=0.2633 Q4=0.7071
+n= 2 R-1=0.25     eta0=1.33      complex, scale eta0          Q1=0.693 Q2=15.15 Q3=0.1803 Q4=1.011
+n= 2 R-1=0.25     eta0=1.33      complex, scale n             Q1=0.668 Q2=14.53 Q3=0.2187 Q4=0.797
+n= 2 R-1=0.5      eta0=0.894     spacing 0.01 eta0/n          Q1=0.721 Q2=20.97 Q3=0.4119 Q4=1.665
+n= 2 R-1=0.5      eta0=0.894     spacing eta0/n               Q1=0.721 Q2=20.96 Q3=0.4239 Q4=1.602
+n= 2 R-1=0.5      eta0=0.894     random, scale 3 eta0         Q1=0.720 Q2=20.93 Q3=0.6051 Q4=1.052
+n= 2 R-1=0.5      eta0=0.894     cluster eta0/100, a at eta0  Q1=0.721 Q2=20.95 Q3=0.4736 Q4=1.396
+n= 2 R-1=0.5      eta0=0.894     spacing 0.3                  Q1=0.721 Q2=20.97 Q3=0.4171 Q4=1.637
+n= 2 R-1=0.5      eta0=0.894     random, scale n              Q1=0.721 Q2=20.96 Q3=0.4448 Q4=1.507
+n= 2 R-1=0.5      eta0=0.894     two clusters, distance n     Q1=0.718 Q2=20.88 Q3=0.7475 Q4=0.7939
+n= 2 R-1=0.5      eta0=0.894     far apart                    Q1=0.363 Q2=9.423 Q3=0.7309 Q4=0.7071
+n= 2 R-1=0.5      eta0=0.894     complex, scale eta0          Q1=0.684 Q2=19.58 Q3=0.5458 Q4=0.9352
+n= 2 R-1=0.5      eta0=0.894     complex, scale n             Q1=0.652 Q2=18.6 Q3=0.611 Q4=0.7952
+n= 2 R-1=1e+03    eta0=0.000999  spacing 0.01 eta0/n          Q1=0.721 Q2=2.375 Q3=0.5544 Q4=1.665
+n= 2 R-1=1e+03    eta0=0.000999  spacing eta0/n               Q1=0.721 Q2=2.375 Q3=0.5505 Q4=1.665
+n= 2 R-1=1e+03    eta0=0.000999  random, scale 3 eta0         Q1=0.721 Q2=2.375 Q3=0.5399 Q4=1.665
+n= 2 R-1=1e+03    eta0=0.000999  cluster eta0/100, a at eta0  Q1=0.721 Q2=2.375 Q3=0.5395 Q4=1.665
+n= 2 R-1=1e+03    eta0=0.000999  spacing 0.3                  Q1=0.721 Q2=2.375 Q3=0.02206 Q4=1.637
+n= 2 R-1=1e+03    eta0=0.000999  random, scale n              Q1=0.721 Q2=2.375 Q3=0.02246 Q4=1.641
+n= 2 R-1=1e+03    eta0=0.000999  two clusters, distance n     Q1=0.718 Q2=2.374 Q3=0.0382 Q4=0.7939
+n= 2 R-1=1e+03    eta0=0.000999  far apart                    Q1=0.363 Q2=2.276 Q3=0.005722 Q4=0.7071
+n= 2 R-1=1e+03    eta0=0.000999  complex, scale eta0          Q1=0.721 Q2=1.633 Q3=0.4435 Q4=1.663
+n= 2 R-1=1e+03    eta0=0.000999  complex, scale n             Q1=0.702 Q2=0.1999 Q3=0.007399 Q4=0.9868
+n= 2 R-1=1e+12    eta0=1e-12     spacing 0.01 eta0/n          Q1=0.721 Q2=2.183 Q3=0.5546 Q4=1.665
+n= 2 R-1=1e+12    eta0=1e-12     spacing eta0/n               Q1=0.721 Q2=2.183 Q3=0.5507 Q4=1.665
+n= 2 R-1=1e+12    eta0=1e-12     random, scale 3 eta0         Q1=0.721 Q2=2.183 Q3=0.5529 Q4=1.665
+n= 2 R-1=1e+12    eta0=1e-12     cluster eta0/100, a at eta0  Q1=0.721 Q2=2.183 Q3=0.5398 Q4=1.665
+n= 2 R-1=1e+12    eta0=1e-12     spacing 0.3                  Q1=0.721 Q2=2.183 Q3=9.56e-11 Q4=1.637
+n= 2 R-1=1e+12    eta0=1e-12     random, scale n              Q1=0.721 Q2=2.183 Q3=2.65e-11 Q4=1.498
+n= 2 R-1=1e+12    eta0=1e-12     two clusters, distance n     Q1=0.718 Q2=2.183 Q3=0.1144 Q4=0.7939
+n= 2 R-1=1e+12    eta0=1e-12     far apart                    Q1=0.363 Q2=2.183 Q3=2.081e-11 Q4=0.7071
+n= 2 R-1=1e+12    eta0=1e-12     complex, scale eta0          Q1=0.721 Q2=1.491 Q3=0.4529 Q4=1.665
+n= 2 R-1=1e+12    eta0=1e-12     complex, scale n             Q1=0.650 Q2=2.241e-10 Q3=2.759e-11 Q4=0.7931
+n= 3 R-1=0.11     eta0=4.13      spacing 0.01 eta0/n          Q1=0.558 Q2=30.2 Q3=0 Q4=2.19
+n= 3 R-1=0.11     eta0=4.13      spacing eta0/n               Q1=0.558 Q2=30.18 Q3=0 Q4=1.263
+n= 3 R-1=0.11     eta0=4.13      random, scale 3 eta0         Q1=0.558 Q2=30.17 Q3=0 Q4=1.046
+n= 3 R-1=0.11     eta0=4.13      cluster eta0/100, a at eta0  Q1=0.557 Q2=30.16 Q3=0 Q4=0.7304
+n= 3 R-1=0.11     eta0=4.13      spacing 0.3                  Q1=0.558 Q2=30.2 Q3=0 Q4=2.149
+n= 3 R-1=0.11     eta0=4.13      random, scale n              Q1=0.558 Q2=30.18 Q3=0 Q4=1.662
+n= 3 R-1=0.11     eta0=4.13      two clusters, distance n     Q1=0.558 Q2=30.17 Q3=0 Q4=1.038
+n= 3 R-1=0.11     eta0=4.13      far apart                    Q1=0.241 Q2=10.77 Q3=0 Q4=0.7071
+n= 3 R-1=0.11     eta0=4.13      complex, scale eta0          Q1=0.533 Q2=27.96 Q3=0 Q4=0.8177
+n= 3 R-1=0.11     eta0=4.13      complex, scale n             Q1=0.540 Q2=28.33 Q3=0 Q4=0.8629
+n= 3 R-1=0.5      eta0=1.79      spacing 0.01 eta0/n          Q1=0.558 Q2=34.65 Q3=0.002939 Q4=2.191
+n= 3 R-1=0.5      eta0=1.79      spacing eta0/n               Q1=0.558 Q2=34.64 Q3=0.002729 Q4=2.025
+n= 3 R-1=0.5      eta0=1.79      random, scale 3 eta0         Q1=0.557 Q2=34.42 Q3=0.003493 Q4=0.8333
+n= 3 R-1=0.5      eta0=1.79      cluster eta0/100, a at eta0  Q1=0.558 Q2=34.65 Q3=0.002588 Q4=1.666
+n= 3 R-1=0.5      eta0=1.79      spacing 0.3                  Q1=0.558 Q2=34.65 Q3=0.00287 Q4=2.149
+n= 3 R-1=0.5      eta0=1.79      random, scale n              Q1=0.558 Q2=34.64 Q3=0.002882 Q4=2.128
+n= 3 R-1=0.5      eta0=1.79      two clusters, distance n     Q1=0.558 Q2=34.52 Q3=0.003292 Q4=1.038
+n= 3 R-1=0.5      eta0=1.79      far apart                    Q1=0.241 Q2=13.77 Q3=0.004792 Q4=0.7071
+n= 3 R-1=0.5      eta0=1.79      complex, scale eta0          Q1=0.546 Q2=32.57 Q3=0.0003765 Q4=1.135
+n= 3 R-1=0.5      eta0=1.79      complex, scale n             Q1=0.549 Q2=32.79 Q3=0.0004248 Q4=0.8131
+n= 3 R-1=1e+03    eta0=0.002     spacing 0.01 eta0/n          Q1=0.558 Q2=1.416 Q3=0.3563 Q4=2.191
+n= 3 R-1=1e+03    eta0=0.002     spacing eta0/n               Q1=0.558 Q2=1.395 Q3=0.3479 Q4=2.191
+n= 3 R-1=1e+03    eta0=0.002     random, scale 3 eta0         Q1=0.558 Q2=1.131 Q3=0.3227 Q4=2.191
+n= 3 R-1=1e+03    eta0=0.002     cluster eta0/100, a at eta0  Q1=0.558 Q2=1.416 Q3=0.3327 Q4=2.191
+n= 3 R-1=1e+03    eta0=0.002     spacing 0.3                  Q1=0.558 Q2=0.0004822 Q3=0.0003101 Q4=2.149
+n= 3 R-1=1e+03    eta0=0.002     random, scale n              Q1=0.558 Q2=2.171e-05 Q3=0.0006611 Q4=1.191
+n= 3 R-1=1e+03    eta0=0.002     two clusters, distance n     Q1=0.558 Q2=2.17e-05 Q3=0.0006941 Q4=1.038
+n= 3 R-1=1e+03    eta0=0.002     far apart                    Q1=0.241 Q2=2.052e-05 Q3=8.984e-06 Q4=0.7071
+n= 3 R-1=1e+03    eta0=0.002     complex, scale eta0          Q1=0.558 Q2=0.4709 Q3=0.215 Q4=2.188
+n= 3 R-1=1e+03    eta0=0.002     complex, scale n             Q1=0.554 Q2=2.659e-06 Q3=2.505e-05 Q4=1.293
+n= 3 R-1=1e+12    eta0=2e-12     spacing 0.01 eta0/n          Q1=0.558 Q2=1.416 Q3=0.3563 Q4=2.191
+n= 3 R-1=1e+12    eta0=2e-12     spacing eta0/n               Q1=0.558 Q2=1.395 Q3=0.3479 Q4=2.191
+n= 3 R-1=1e+12    eta0=2e-12     random, scale 3 eta0         Q1=0.558 Q2=1.407 Q3=0.355 Q4=2.191
+n= 3 R-1=1e+12    eta0=2e-12     cluster eta0/100, a at eta0  Q1=0.558 Q2=1.416 Q3=0.3327 Q4=2.191
+n= 3 R-1=1e+12    eta0=2e-12     spacing 0.3                  Q1=0.558 Q2=4.813e-22 Q3=6.302e-22 Q4=2.149
+n= 3 R-1=1e+12    eta0=2e-12     random, scale n              Q1=0.558 Q2=1.606e-22 Q3=8.309e-23 Q4=1.589
+n= 3 R-1=1e+12    eta0=2e-12     two clusters, distance n     Q1=0.558 Q2=1.978e-23 Q3=4.843e-21 Q4=1.038
+n= 3 R-1=1e+12    eta0=2e-12     far apart                    Q1=0.241 Q2=1.978e-23 Q3=3.464e-23 Q4=0.7071
+n= 3 R-1=1e+12    eta0=2e-12     complex, scale eta0          Q1=0.558 Q2=0.6871 Q3=0.2559 Q4=2.191
+n= 3 R-1=1e+12    eta0=2e-12     complex, scale n             Q1=0.554 Q2=1.821e-33 Q3=2.18e-22 Q4=0.9507
+n= 5 R-1=0.04     eta0=14        spacing 0.01 eta0/n          Q1=0.434 Q2=80.82 Q3=0 Q4=2.968
+n= 5 R-1=0.04     eta0=14        spacing eta0/n               Q1=0.434 Q2=80.8 Q3=0 Q4=0.611
+n= 5 R-1=0.04     eta0=14        random, scale 3 eta0         Q1=0.433 Q2=80.68 Q3=0 Q4=0.7266
+n= 5 R-1=0.04     eta0=14        cluster eta0/100, a at eta0  Q1=0.434 Q2=80.83 Q3=0 Q4=0.7193
+n= 5 R-1=0.04     eta0=14        spacing 0.3                  Q1=0.434 Q2=80.82 Q3=0 Q4=2.894
+n= 5 R-1=0.04     eta0=14        random, scale n              Q1=0.434 Q2=80.81 Q3=0 Q4=1.333
+n= 5 R-1=0.04     eta0=14        two clusters, distance n     Q1=0.434 Q2=80.81 Q3=0 Q4=0.9714
+n= 5 R-1=0.04     eta0=14        far apart                    Q1=0.399 Q2=74.76 Q3=0 Q4=0.7071
+n= 5 R-1=0.04     eta0=14        complex, scale eta0          Q1=0.412 Q2=83.31 Q3=0 Q4=0.3635
+n= 5 R-1=0.04     eta0=14        complex, scale n             Q1=0.429 Q2=86.91 Q3=0 Q4=0.5726
+n= 5 R-1=0.5      eta0=3.58      spacing 0.01 eta0/n          Q1=0.434 Q2=33.48 Q3=0 Q4=2.969
+n= 5 R-1=0.5      eta0=3.58      spacing eta0/n               Q1=0.434 Q2=33.43 Q3=0 Q4=2.537
+n= 5 R-1=0.5      eta0=3.58      random, scale 3 eta0         Q1=0.434 Q2=33.46 Q3=0 Q4=0.7661
+n= 5 R-1=0.5      eta0=3.58      cluster eta0/100, a at eta0  Q1=0.434 Q2=33.48 Q3=0 Q4=2.023
+n= 5 R-1=0.5      eta0=3.58      spacing 0.3                  Q1=0.434 Q2=33.47 Q3=0 Q4=2.894
+n= 5 R-1=0.5      eta0=3.58      random, scale n              Q1=0.434 Q2=33.38 Q3=0 Q4=2.19
+n= 5 R-1=0.5      eta0=3.58      two clusters, distance n     Q1=0.434 Q2=33.15 Q3=0 Q4=0.9714
+n= 5 R-1=0.5      eta0=3.58      far apart                    Q1=0.399 Q2=30.56 Q3=0 Q4=0.7071
+n= 5 R-1=0.5      eta0=3.58      complex, scale eta0          Q1=0.430 Q2=37.1 Q3=0 Q4=0.8025
+n= 5 R-1=0.5      eta0=3.58      complex, scale n             Q1=0.422 Q2=36.14 Q3=0 Q4=0.3395
+n= 5 R-1=1e+03    eta0=0.004     spacing 0.01 eta0/n          Q1=0.434 Q2=1.171 Q3=0.2394 Q4=2.969
+n= 5 R-1=1e+03    eta0=0.004     spacing eta0/n               Q1=0.434 Q2=1.074 Q3=0.223 Q4=2.969
+n= 5 R-1=1e+03    eta0=0.004     random, scale 3 eta0         Q1=0.434 Q2=0.7289 Q3=0.1957 Q4=2.969
+n= 5 R-1=1e+03    eta0=0.004     cluster eta0/100, a at eta0  Q1=0.434 Q2=1.171 Q3=0.2097 Q4=2.969
+n= 5 R-1=1e+03    eta0=0.004     spacing 0.3                  Q1=0.434 Q2=5.011e-11 Q3=8.346e-08 Q4=2.894
+n= 5 R-1=1e+03    eta0=0.004     random, scale n              Q1=0.434 Q2=1.428e-11 Q3=4.946e-08 Q4=2.646
+n= 5 R-1=1e+03    eta0=0.004     two clusters, distance n     Q1=0.434 Q2=1.673e-11 Q3=4.841e-07 Q4=0.9714
+n= 5 R-1=1e+03    eta0=0.004     far apart                    Q1=0.399 Q2=4.606e-16 Q3=2.1e-11 Q4=0.7071
+n= 5 R-1=1e+03    eta0=0.004     complex, scale eta0          Q1=0.434 Q2=0.1171 Q3=0.08232 Q4=2.963
+n= 5 R-1=1e+03    eta0=0.004     complex, scale n             Q1=0.430 Q2=1.252e-16 Q3=3.907e-10 Q4=0.6338
+n= 5 R-1=1e+12    eta0=4e-12     spacing 0.01 eta0/n          Q1=0.434 Q2=1.171 Q3=0.2394 Q4=2.969
+n= 5 R-1=1e+12    eta0=4e-12     spacing eta0/n               Q1=0.434 Q2=1.074 Q3=0.223 Q4=2.969
+n= 5 R-1=1e+12    eta0=4e-12     random, scale 3 eta0         Q1=0.434 Q2=1.035 Q3=0.1868 Q4=2.969
+n= 5 R-1=1e+12    eta0=4e-12     cluster eta0/100, a at eta0  Q1=0.434 Q2=1.171 Q3=0.2097 Q4=2.969
+n= 5 R-1=1e+12    eta0=4e-12     spacing 0.3                  Q1=0.434 Q2=5.049e-65 Q3=8.316e-44 Q4=2.894
+n= 5 R-1=1e+12    eta0=4e-12     random, scale n              Q1=0.434 Q2=1.88e-68 Q3=1.614e-45 Q4=1.98
+n= 5 R-1=1e+12    eta0=4e-12     two clusters, distance n     Q1=0.434 Q2=3.466e-65 Q3=4.716e-42 Q4=0.9714
+n= 5 R-1=1e+12    eta0=4e-12     far apart                    Q1=0.399 Q2=4.002e-70 Q3=8.665e-47 Q4=0.7071
+n= 5 R-1=1e+12    eta0=4e-12     complex, scale eta0          Q1=0.434 Q2=0.4146 Q3=0.1464 Q4=2.969
+n= 5 R-1=1e+12    eta0=4e-12     complex, scale n             Q1=0.430 Q2=1.347e-79 Q3=2.71e-45 Q4=0.6797
+n= 8 R-1=0.016    eta0=39.4      spacing 0.01 eta0/n          Q1=0.361 Q2=226.8 Q3=0 Q4=3.846
+n= 8 R-1=0.016    eta0=39.4      spacing eta0/n               Q1=0.361 Q2=226.7 Q3=0 Q4=0.6082
+n= 8 R-1=0.016    eta0=39.4      random, scale 3 eta0         Q1=0.360 Q2=226.1 Q3=0 Q4=0.3088
+n= 8 R-1=0.016    eta0=39.4      cluster eta0/100, a at eta0  Q1=0.361 Q2=226.6 Q3=0 Q4=0.7131
+n= 8 R-1=0.016    eta0=39.4      spacing 0.3                  Q1=0.361 Q2=226.8 Q3=0 Q4=3.712
+n= 8 R-1=0.016    eta0=39.4      random, scale n              Q1=0.361 Q2=226.8 Q3=0 Q4=2.492
+n= 8 R-1=0.016    eta0=39.4      two clusters, distance n     Q1=0.361 Q2=226.8 Q3=0 Q4=0.7061
+n= 8 R-1=0.016    eta0=39.4      far apart                    Q1=0.356 Q2=220.4 Q3=0 Q4=0.7072
+n= 8 R-1=0.5      eta0=6.26      spacing 0.01 eta0/n          Q1=0.361 Q2=11.86 Q3=0 Q4=3.85
+n= 8 R-1=0.5      eta0=6.26      spacing eta0/n               Q1=0.361 Q2=11.71 Q3=0 Q4=2.93
+n= 8 R-1=0.5      eta0=6.26      random, scale 3 eta0         Q1=0.361 Q2=11.41 Q3=0 Q4=0.6786
+n= 8 R-1=0.5      eta0=6.26      cluster eta0/100, a at eta0  Q1=0.361 Q2=11.86 Q3=0 Q4=2.402
+n= 8 R-1=0.5      eta0=6.26      spacing 0.3                  Q1=0.361 Q2=11.84 Q3=0 Q4=3.712
+n= 8 R-1=0.5      eta0=6.26      random, scale n              Q1=0.361 Q2=11.71 Q3=0 Q4=2.653
+n= 8 R-1=0.5      eta0=6.26      two clusters, distance n     Q1=0.361 Q2=11.26 Q3=0 Q4=0.7061
+n= 8 R-1=0.5      eta0=6.26      far apart                    Q1=0.356 Q2=10.22 Q3=0 Q4=0.7072
+n= 8 R-1=1e+03    eta0=0.00699   spacing 0.01 eta0/n          Q1=0.361 Q2=1.073 Q3=0.1772 Q4=3.85
+n= 8 R-1=1e+03    eta0=0.00699   spacing eta0/n               Q1=0.361 Q2=0.8431 Q3=0.1516 Q4=3.85
+n= 8 R-1=1e+03    eta0=0.00699   random, scale 3 eta0         Q1=0.361 Q2=0.3059 Q3=0.09043 Q4=3.85
+n= 8 R-1=1e+03    eta0=0.00699   cluster eta0/100, a at eta0  Q1=0.361 Q2=1.073 Q3=0.1469 Q4=3.85
+n= 8 R-1=1e+03    eta0=0.00699   spacing 0.3                  Q1=0.361 Q2=2.223e-21 Q3=5.281e-13 Q4=3.712
+n= 8 R-1=1e+03    eta0=0.00699   random, scale n              Q1=0.361 Q2=1.415e-26 Q3=2.53e-15 Q4=3.053
+n= 8 R-1=1e+03    eta0=0.00699   two clusters, distance n     Q1=0.361 Q2=2.129e-18 Q3=7.569e-13 Q4=0.7061
+n= 8 R-1=1e+03    eta0=0.00699   far apart                    Q1=0.356 Q2=1.752e-32 Q3=7.035e-20 Q4=0.7072
+n= 8 R-1=1e+12    eta0=7e-12     spacing 0.01 eta0/n          Q1=0.361 Q2=1.073 Q3=0.1772 Q4=3.85
+n= 8 R-1=1e+12    eta0=7e-12     spacing eta0/n               Q1=0.361 Q2=0.8432 Q3=0.1516 Q4=3.85
+n= 8 R-1=1e+12    eta0=7e-12     random, scale 3 eta0         Q1=0.361 Q2=0.1155 Q3=0.06459 Q4=3.85
+n= 8 R-1=1e+12    eta0=7e-12     cluster eta0/100, a at eta0  Q1=0.361 Q2=1.077 Q3=0.1469 Q4=3.85
+n= 8 R-1=1e+12    eta0=7e-12     spacing 0.3                  Q1=0.361 Q2=2.261e-129 Q3=3.093e-76 Q4=3.712
+n= 8 R-1=1e+12    eta0=7e-12     random, scale n              Q1=0.361 Q2=2.473e-130 Q3=4.831e-76 Q4=3.468
+n= 8 R-1=1e+12    eta0=7e-12     two clusters, distance n     Q1=0.361 Q2=1.945e-125 Q3=1.081e-74 Q4=0.7061
+n= 8 R-1=1e+12    eta0=7e-12     far apart                    Q1=0.356 Q2=1.313e-140 Q3=3.094e-82 Q4=0.7072
+n=12 R-1=0.0069   eta0=93.2      spacing 0.01 eta0/n          Q1=0.315 Q2=555.5 Q3=0 Q4=4.761
+n=12 R-1=0.0069   eta0=93.2      spacing eta0/n               Q1=0.315 Q2=555.5 Q3=0 Q4=0.5992
+n=12 R-1=0.0069   eta0=93.2      random, scale 3 eta0         Q1=0.315 Q2=555.2 Q3=0 Q4=0.2139
+n=12 R-1=0.0069   eta0=93.2      cluster eta0/100, a at eta0  Q1=0.315 Q2=555.5 Q3=0 Q4=0.7096
+n=12 R-1=0.0069   eta0=93.2      spacing 0.3                  Q1=0.315 Q2=555.5 Q3=0 Q4=4.537
+n=12 R-1=0.0069   eta0=93.2      random, scale n              Q1=0.315 Q2=555.5 Q3=0 Q4=2.447
+n=12 R-1=0.0069   eta0=93.2      two clusters, distance n     Q1=0.315 Q2=555.5 Q3=0 Q4=0.4765
+n=12 R-1=0.0069   eta0=93.2      far apart                    Q1=0.314 Q2=554.1 Q3=0 Q4=0.7072
+n=12 R-1=0.5      eta0=9.84      spacing 0.01 eta0/n          Q1=0.315 Q2=2.142 Q3=0 Q4=4.778
+n=12 R-1=0.5      eta0=9.84      spacing eta0/n               Q1=0.315 Q2=1.852 Q3=0 Q4=3.118
+n=12 R-1=0.5      eta0=9.84      random, scale 3 eta0         Q1=0.315 Q2=1.154 Q3=0 Q4=0.2275
+n=12 R-1=0.5      eta0=9.84      cluster eta0/100, a at eta0  Q1=0.315 Q2=2.142 Q3=0 Q4=2.792
+n=12 R-1=0.5      eta0=9.84      spacing 0.3                  Q1=0.315 Q2=2.096 Q3=0 Q4=4.537
+n=12 R-1=0.5      eta0=9.84      random, scale n              Q1=0.315 Q2=1.765 Q3=0 Q4=2.642
+n=12 R-1=0.5      eta0=9.84      two clusters, distance n     Q1=0.315 Q2=1.299 Q3=0 Q4=0.4765
+n=12 R-1=0.5      eta0=9.84      far apart                    Q1=0.314 Q2=0.9466 Q3=0 Q4=0.7072
+n=12 R-1=1e+03    eta0=0.011     spacing 0.01 eta0/n          Q1=0.315 Q2=1.022 Q3=0.14 Q4=4.778
+n=12 R-1=1e+03    eta0=0.011     spacing eta0/n               Q1=0.315 Q2=0.6326 Q3=0.1058 Q4=4.778
+n=12 R-1=1e+03    eta0=0.011     random, scale 3 eta0         Q1=0.315 Q2=0.08109 Q3=0.04317 Q4=4.778
+n=12 R-1=1e+03    eta0=0.011     cluster eta0/100, a at eta0  Q1=0.315 Q2=1.022 Q3=0.1117 Q4=4.778
+n=12 R-1=1e+03    eta0=0.011     spacing 0.3                  Q1=0.315 Q2=3.826e-35 Q3=4.833e-20 Q4=4.537
+n=12 R-1=1e+03    eta0=0.011     random, scale n              Q1=0.315 Q2=4.441e-46 Q3=5.988e-25 Q4=2.422
+n=12 R-1=1e+03    eta0=0.011     two clusters, distance n     Q1=0.315 Q2=2e-30 Q3=5.661e-19 Q4=0.4765
+n=12 R-1=1e+03    eta0=0.011     far apart                    Q1=0.314 Q2=1.176e-54 Q3=3.321e-31 Q4=0.7072
+n=12 R-1=1e+12    eta0=1.1e-11   spacing 0.01 eta0/n          Q1=0.315 Q2=1.028 Q3=0.14 Q4=4.778
+n=12 R-1=1e+12    eta0=1.1e-11   spacing eta0/n               Q1=0.315 Q2=0.6346 Q3=0.1058 Q4=4.778
+n=12 R-1=1e+12    eta0=1.1e-11   random, scale 3 eta0         Q1=0.315 Q2=0.4435 Q3=0.07109 Q4=4.778
+n=12 R-1=1e+12    eta0=1.1e-11   cluster eta0/100, a at eta0  Q1=0.315 Q2=1.05 Q3=0.1117 Q4=4.778
+n=12 R-1=1e+12    eta0=1.1e-11   spacing 0.3                  Q1=0.315 Q2=3.949e-215 Q3=3.001e-119 Q4=4.537
+n=12 R-1=1e+12    eta0=1.1e-11   random, scale n              Q1=0.315 Q2=7.328e-222 Q3=5.907e-123 Q4=2.799
+n=12 R-1=1e+12    eta0=1.1e-11   two clusters, distance n     Q1=0.315 Q2=1.36e-208 Q3=8.671e-116 Q4=0.4765
+n=12 R-1=1e+12    eta0=1.1e-11   far apart                    Q1=0.314 Q2=7.088e-235 Q3=1.549e-129 Q4=0.7072
+n=16 R-1=0.0039   eta0=170       spacing 0.01 eta0/n          Q1=0.289 Q2=1080 Q3=0 Q4=5.507
+n=16 R-1=0.0039   eta0=170       spacing eta0/n               Q1=0.289 Q2=1080 Q3=0 Q4=0.5965
+n=16 R-1=0.0039   eta0=170       random, scale 3 eta0         Q1=0.288 Q2=1079 Q3=0 Q4=0.3208
+n=16 R-1=0.0039   eta0=170       cluster eta0/100, a at eta0  Q1=0.289 Q2=1080 Q3=0 Q4=0.7084
+n=16 R-1=0.0039   eta0=170       spacing 0.3                  Q1=0.289 Q2=1080 Q3=0 Q4=5.194
+n=16 R-1=0.0039   eta0=170       random, scale n              Q1=0.289 Q2=1080 Q3=0 Q4=1.978
+n=16 R-1=0.0039   eta0=170       two clusters, distance n     Q1=0.289 Q2=1080 Q3=0 Q4=0.3001
+n=16 R-1=0.0039   eta0=170       far apart                    Q1=0.288 Q2=1078 Q3=0 Q4=0.7072
+n=16 R-1=0.5      eta0=13.4      spacing 0.01 eta0/n          Q1=0.289 Q2=1.197 Q3=0 Q4=5.552
+n=16 R-1=0.5      eta0=13.4      spacing eta0/n               Q1=0.289 Q2=0.7807 Q3=0 Q4=3.108
+n=16 R-1=0.5      eta0=13.4      random, scale 3 eta0         Q1=0.289 Q2=0.1102 Q3=0 Q4=0.06972
+n=16 R-1=0.5      eta0=13.4      cluster eta0/100, a at eta0  Q1=0.289 Q2=1.197 Q3=0 Q4=3.115
+n=16 R-1=0.5      eta0=13.4      spacing 0.3                  Q1=0.289 Q2=1.128 Q3=0 Q4=5.194
+n=16 R-1=0.5      eta0=13.4      random, scale n              Q1=0.289 Q2=0.6492 Q3=0 Q4=2.845
+n=16 R-1=0.5      eta0=13.4      two clusters, distance n     Q1=0.289 Q2=0.2329 Q3=0 Q4=0.3001
+n=16 R-1=0.5      eta0=13.4      far apart                    Q1=0.288 Q2=0.05522 Q3=0 Q4=0.7072
+n=16 R-1=1e+03    eta0=0.015     spacing 0.01 eta0/n          Q1=0.289 Q2=0.9968 Q3=0.1194 Q4=5.552
+n=16 R-1=1e+03    eta0=0.015     spacing eta0/n               Q1=0.289 Q2=0.4773 Q3=0.07912 Q4=5.552
+n=16 R-1=1e+03    eta0=0.015     random, scale 3 eta0         Q1=0.289 Q2=0.002316 Q3=0.006654 Q4=5.552
+n=16 R-1=1e+03    eta0=0.015     cluster eta0/100, a at eta0  Q1=0.289 Q2=0.997 Q3=0.09329 Q4=5.552
+n=16 R-1=1e+03    eta0=0.015     spacing 0.3                  Q1=0.289 Q2=6.688e-49 Q3=2.349e-27 Q4=5.194
+n=16 R-1=1e+03    eta0=0.015     random, scale n              Q1=0.289 Q2=1.157e-60 Q3=6.282e-33 Q4=3.264
+n=16 R-1=1e+03    eta0=0.015     two clusters, distance n     Q1=0.289 Q2=1.738e-42 Q3=4.463e-25 Q4=0.3001
+n=16 R-1=1e+03    eta0=0.015     far apart                    Q1=0.288 Q2=5.787e-77 Q3=1.507e-42 Q4=0.7072
+n=16 R-1=1e+12    eta0=1.5e-11   spacing 0.01 eta0/n          Q1=0.289 Q2=1.023 Q3=0.1194 Q4=5.552
+n=16 R-1=1e+12    eta0=1.5e-11   spacing eta0/n               Q1=0.289 Q2=0.4854 Q3=0.07912 Q4=5.552
+n=16 R-1=1e+12    eta0=1.5e-11   random, scale 3 eta0         Q1=0.289 Q2=0.001723 Q3=0.006028 Q4=5.552
+n=16 R-1=1e+12    eta0=1.5e-11   cluster eta0/100, a at eta0  Q1=0.289 Q2=1.071 Q3=0.09329 Q4=5.552
+n=16 R-1=1e+12    eta0=1.5e-11   spacing 0.3                  Q1=0.289 Q2=7.026e-301 Q3=2.122e-162 Q4=5.194
+n=16 R-1=1e+12    eta0=1.5e-11   random, scale n              Q1=0.289 Q2=0 Q3=5.95e-168 Q4=2.397
+n=16 R-1=1e+12    eta0=1.5e-11   two clusters, distance n     Q1=0.289 Q2=9.726e-292 Q3=9.986e-158 Q4=0.3001
+n=16 R-1=1e+12    eta0=1.5e-11   far apart                    Q1=0.288 Q2=0 Q3=7.351e-177 Q4=0.7072
+max |k(lam_j)-1| over all sets: 7.8e-14
+maxima by n:
+   n= 2  Q1=0.721  Q2=20.97  Q3=0.7475  Q4=1.665   (exponents log Q/log n: Q2 4.39, Q3 -0.42, Q4 0.74)
+   n= 3  Q1=0.558  Q2=34.65  Q3=0.3563  Q4=2.191   (exponents log Q/log n: Q2 3.23, Q3 -0.94, Q4 0.71)
+   n= 5  Q1=0.434  Q2=86.91  Q3=0.2394  Q4=2.969   (exponents log Q/log n: Q2 2.77, Q3 -0.89, Q4 0.68)
+   n= 8  Q1=0.361  Q2=226.8  Q3=0.1772  Q4=3.85   (exponents log Q/log n: Q2 2.61, Q3 -0.83, Q4 0.65)
+   n=12  Q1=0.315  Q2=555.5  Q3=0.14  Q4=4.778   (exponents log Q/log n: Q2 2.54, Q3 -0.79, Q4 0.63)
+   n=16  Q1=0.289  Q2=1080  Q3=0.1194  Q4=5.552   (exponents log Q/log n: Q2 2.52, Q3 -0.77, Q4 0.62)

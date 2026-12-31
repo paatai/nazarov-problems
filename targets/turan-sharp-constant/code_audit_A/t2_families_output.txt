@@ -1,0 +1,114 @@
+Curated by Paata Ivanisvili
+Audit test 2: families of frequencies
+n= 2 R=1          near-confluent: q=1.0000000 (three clusters, L=0.03) | others: q=0.9916523 (equally spaced, L=1) | sqrt(Kpoly)/rho^(n-1)=1.414
+n= 2 R=1+0.01/n^2 near-confluent: q=1.0000000 (random uniform, L=0.0299) | others: q=0.9916321 (equally spaced, L=0.998) | sqrt(Kpoly)/rho^(n-1)=1.32
+n= 2 R=1+1/n^2    near-confluent: q=1.0000000 (three clusters, L=0.024) | others: q=0.9904075 (equally spaced, L=0.8) | sqrt(Kpoly)/rho^(n-1)=0.8432
+n= 2 R=1+10/n^2   near-confluent: q=1.0000000 (three clusters, L=0.00857) | others: q=0.9895863 (equally spaced, L=0.286) | sqrt(Kpoly)/rho^(n-1)=0.6339
+n= 2 R=1.1        near-confluent: q=1.0000000 (three clusters, L=0.1) | others: q=0.9909955 (equally spaced, L=0.909) | sqrt(Kpoly)/rho^(n-1)=0.9764
+n= 2 R=1.5        near-confluent: q=1.0000000 (three clusters, L=0.4) | others: q=0.9899423 (equally spaced, L=0.667) | sqrt(Kpoly)/rho^(n-1)=0.7519
+n= 2 R=2          near-confluent: q=1.0000000 (three clusters, L=0.3) | others: q=0.9896600 (equally spaced, L=0.5) | sqrt(Kpoly)/rho^(n-1)=0.6831
+n= 2 R=5          near-confluent: q=1.0000000 (three clusters, L=0.06) | others: q=0.9895957 (equally spaced, L=0.2) | sqrt(Kpoly)/rho^(n-1)=0.6227
+n= 2 R=100        near-confluent: q=1.0000000 (three clusters, L=0.03) | others: q=0.9896158 (equally spaced, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.6124
+n= 2 R=1e6        near-confluent: q=1.0000000 (three clusters, L=3e-08) | others: q=0.9896158 (equally spaced, L=1e-06) | sqrt(Kpoly)/rho^(n-1)=0.6124
+n= 2 R=1e30       near-confluent: q=1.0000000 (three clusters, L=3e-30) | others: q=0.9876441 (three clusters, L=1e-30) | sqrt(Kpoly)/rho^(n-1)=0.6124
+n= 3 R=1          near-confluent: q=1.0000000 (three clusters, L=0.03) | others: q=0.9965626 (equally spaced, L=0.9) | sqrt(Kpoly)/rho^(n-1)=2.121
+n= 3 R=1+0.01/n^2 near-confluent: q=1.0000000 (three clusters, L=0.999) | others: q=0.9965494 (equally spaced, L=0.899) | sqrt(Kpoly)/rho^(n-1)=1.935
+n= 3 R=1+1/n^2    near-confluent: q=0.9999982 (random uniform, L=0.027) | others: q=0.9964691 (random uniform, L=0.81) | sqrt(Kpoly)/rho^(n-1)=1.034
+n= 3 R=1+10/n^2   near-confluent: q=1.0000000 (three clusters, L=0.0142) | others: q=0.9941864 (random uniform, L=0.426) | sqrt(Kpoly)/rho^(n-1)=0.6433
+n= 3 R=1.1        near-confluent: q=1.0000000 (three clusters, L=0.1) | others: q=0.9955775 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=1.061
+n= 3 R=1.5        near-confluent: q=0.9999931 (equally spaced, L=0.02) | others: q=0.9955535 (random uniform, L=0.667) | sqrt(Kpoly)/rho^(n-1)=0.7227
+n= 3 R=2          near-confluent: q=1.0000000 (three clusters, L=0.1) | others: q=0.9931244 (equally spaced, L=0.45) | sqrt(Kpoly)/rho^(n-1)=0.6506
+n= 3 R=5          near-confluent: q=0.9999999 (three clusters, L=0.18) | others: q=0.9931492 (one outlier, L=0.1) | sqrt(Kpoly)/rho^(n-1)=0.6003
+n= 3 R=100        near-confluent: q=1.0000000 (three clusters, L=0.009) | others: q=0.9930350 (three clusters, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.5929
+n= 3 R=1e6        near-confluent: q=0.9999984 (random uniform, L=3e-08) | others: q=0.9925225 (equally spaced, L=9e-07) | sqrt(Kpoly)/rho^(n-1)=0.5929
+n= 3 R=1e30       near-confluent: q=0.9999938 (three clusters, L=3e-32) | others: q=0.9925225 (equally spaced, L=9e-31) | sqrt(Kpoly)/rho^(n-1)=0.5929
+n= 4 R=1          near-confluent: q=0.9999983 (random uniform, L=0.03) | others: q=0.9983922 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=2.828
+n= 4 R=1+0.01/n^2 near-confluent: q=0.9999982 (random uniform, L=0.03) | others: q=0.9975039 (equally spaced, L=0.999) | sqrt(Kpoly)/rho^(n-1)=2.55
+n= 4 R=1+1/n^2    near-confluent: q=0.9999982 (three clusters, L=0.0282) | others: q=0.9965546 (equally spaced, L=0.941) | sqrt(Kpoly)/rho^(n-1)=1.239
+n= 4 R=1+10/n^2   near-confluent: q=0.9999952 (three clusters, L=0.0185) | others: q=0.9965773 (random uniform, L=0.738) | sqrt(Kpoly)/rho^(n-1)=0.6758
+n= 4 R=1.1        near-confluent: q=0.9999984 (random uniform, L=0.0273) | others: q=0.9973845 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=1.073
+n= 4 R=1.5        near-confluent: q=0.9999984 (random uniform, L=0.02) | others: q=0.9958015 (random uniform, L=0.667) | sqrt(Kpoly)/rho^(n-1)=0.7017
+n= 4 R=2          near-confluent: q=0.9999937 (equally spaced, L=0.015) | others: q=0.9944879 (three clusters, L=0.5) | sqrt(Kpoly)/rho^(n-1)=0.6362
+n= 4 R=5          near-confluent: q=1.0000000 (three clusters, L=2.4) | others: q=0.9953939 (one outlier, L=0.1) | sqrt(Kpoly)/rho^(n-1)=0.5914
+n= 4 R=100        near-confluent: q=0.9999958 (three clusters, L=0.0003) | others: q=0.9937678 (three clusters, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.5847
+n= 4 R=1e6        near-confluent: q=0.9999930 (equally spaced, L=3e-08) | others: q=0.9956383 (random uniform, L=1.2e-06) | sqrt(Kpoly)/rho^(n-1)=0.5846
+n= 4 R=1e30       near-confluent: q=0.9999930 (equally spaced, L=3e-32) | others: q=0.9939391 (three clusters, L=1e-30) | sqrt(Kpoly)/rho^(n-1)=0.5846
+n= 5 R=1          near-confluent: q=1.0000000 (three clusters, L=1) | others: q=0.9991047 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=3.536
+n= 5 R=1+0.01/n^2 near-confluent: q=0.9999985 (equally spaced, L=0.03) | others: q=0.9986980 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=3.165
+n= 5 R=1+1/n^2    near-confluent: q=0.9999982 (random uniform, L=0.0288) | others: q=0.9990085 (random uniform, L=1.44) | sqrt(Kpoly)/rho^(n-1)=1.45
+n= 5 R=1+10/n^2   near-confluent: q=0.9999984 (random uniform, L=0.0214) | others: q=0.9962738 (three clusters, L=0.714) | sqrt(Kpoly)/rho^(n-1)=0.7195
+n= 5 R=1.1        near-confluent: q=0.9999981 (random uniform, L=0.0273) | others: q=0.9971424 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=1.061
+n= 5 R=1.5        near-confluent: q=0.9999965 (three clusters, L=0.02) | others: q=0.9973776 (three clusters, L=0.667) | sqrt(Kpoly)/rho^(n-1)=0.6902
+n= 5 R=2          near-confluent: q=1.0000000 (three clusters, L=1.5) | others: q=0.9940597 (equally spaced, L=0.5) | sqrt(Kpoly)/rho^(n-1)=0.6291
+n= 5 R=5          near-confluent: q=0.9999956 (random uniform, L=0.006) | others: q=0.9977281 (random uniform, L=0.2) | sqrt(Kpoly)/rho^(n-1)=0.5865
+n= 5 R=100        near-confluent: q=0.9999947 (random uniform, L=0.0003) | others: q=0.9933535 (equally spaced, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.5801
+n= 5 R=1e6        near-confluent: q=0.9999963 (random uniform, L=3e-08) | others: q=0.9933533 (equally spaced, L=1e-06) | sqrt(Kpoly)/rho^(n-1)=0.58
+n= 5 R=1e30       near-confluent: q=0.9999965 (random uniform, L=3e-32) | others: q=0.9942479 (random uniform, L=1e-30) | sqrt(Kpoly)/rho^(n-1)=0.58
+n= 6 R=1          near-confluent: q=0.9999990 (equally spaced, L=0.03) | others: q=0.9991411 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=4.243
+n= 6 R=1+0.01/n^2 near-confluent: q=0.9999996 (random uniform, L=0.03) | others: q=0.9995536 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=3.78
+n= 6 R=1+1/n^2    near-confluent: q=0.9999986 (random uniform, L=0.0292) | others: q=0.9983634 (equally spaced, L=0.973) | sqrt(Kpoly)/rho^(n-1)=1.664
+n= 6 R=1+10/n^2   near-confluent: q=0.9999998 (three clusters, L=2.35) | others: q=0.9966819 (random uniform, L=0.783) | sqrt(Kpoly)/rho^(n-1)=0.7698
+n= 6 R=1.1        near-confluent: q=0.9999976 (equally spaced, L=0.0273) | others: q=0.9983707 (random uniform, L=0.909) | sqrt(Kpoly)/rho^(n-1)=1.044
+n= 6 R=1.5        near-confluent: q=0.9999959 (equally spaced, L=0.02) | others: q=0.9954930 (equally spaced, L=0.667) | sqrt(Kpoly)/rho^(n-1)=0.6837
+n= 6 R=2          near-confluent: q=0.9999954 (equally spaced, L=0.015) | others: q=0.9975409 (random uniform, L=0.5) | sqrt(Kpoly)/rho^(n-1)=0.6249
+n= 6 R=5          near-confluent: q=0.9999973 (random uniform, L=0.006) | others: q=0.9976887 (one outlier, L=0.1) | sqrt(Kpoly)/rho^(n-1)=0.5835
+n= 6 R=100        near-confluent: q=0.9999974 (random uniform, L=0.0003) | others: q=0.9949603 (random uniform, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.5772
+n= 6 R=1e6        near-confluent: q=0.9999964 (three clusters, L=3e-08) | others: q=0.9975126 (three clusters, L=1e-06) | sqrt(Kpoly)/rho^(n-1)=0.5771
+n= 6 R=1e30       near-confluent: q=0.9999959 (random uniform, L=3e-32) | others: q=0.9975249 (three clusters, L=1e-30) | sqrt(Kpoly)/rho^(n-1)=0.5771
+n= 8 R=1          near-confluent: q=0.9999996 (random uniform, L=0.03) | others: q=0.9995274 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=5.657
+n= 8 R=1+0.01/n^2 near-confluent: q=0.9999995 (random uniform, L=0.03) | others: q=0.9993531 (equally spaced, L=1) | sqrt(Kpoly)/rho^(n-1)=5.011
+n= 8 R=1+1/n^2    near-confluent: q=0.9999994 (random uniform, L=0.0295) | others: q=0.9994361 (random uniform, L=0.985) | sqrt(Kpoly)/rho^(n-1)=2.098
+n= 8 R=1+10/n^2   near-confluent: q=0.9999985 (random uniform, L=0.0259) | others: q=0.9980916 (random uniform, L=0.865) | sqrt(Kpoly)/rho^(n-1)=0.8809
+n= 8 R=1.1        near-confluent: q=0.9999985 (random uniform, L=0.0273) | others: q=0.9980894 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=1.016
+n= 8 R=1.5        near-confluent: q=0.9999976 (random uniform, L=0.02) | others: q=0.9978458 (random uniform, L=0.667) | sqrt(Kpoly)/rho^(n-1)=0.6767
+n= 8 R=2          near-confluent: q=0.9999979 (three clusters, L=0.015) | others: q=0.9976684 (three clusters, L=0.5) | sqrt(Kpoly)/rho^(n-1)=0.6201
+n= 8 R=5          near-confluent: q=0.9999960 (equally spaced, L=0.006) | others: q=0.9985103 (one outlier, L=0.1) | sqrt(Kpoly)/rho^(n-1)=0.5798
+n= 8 R=100        near-confluent: q=0.9999959 (equally spaced, L=0.0003) | others: q=0.9954527 (equally spaced, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.5737
+n= 8 R=1e6        near-confluent: q=0.9999970 (random uniform, L=3e-08) | others: q=0.9954525 (equally spaced, L=1e-06) | sqrt(Kpoly)/rho^(n-1)=0.5737
+n= 8 R=1e30       near-confluent: q=0.9999959 (equally spaced, L=3e-32) | others: q=0.9975440 (random uniform, L=1e-30) | sqrt(Kpoly)/rho^(n-1)=0.5737
+n=10 R=1          near-confluent: q=0.9999996 (equally spaced, L=0.03) | others: q=0.9996698 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=7.071
+n=10 R=1+0.01/n^2 near-confluent: q=0.9999996 (equally spaced, L=0.03) | others: q=0.9996974 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=6.241
+n=10 R=1+1/n^2    near-confluent: q=0.9999995 (random uniform, L=0.0297) | others: q=0.9995480 (random uniform, L=0.99) | sqrt(Kpoly)/rho^(n-1)=2.534
+n=10 R=1+10/n^2   near-confluent: q=0.9999985 (equally spaced, L=0.0273) | others: q=0.9983568 (equally spaced, L=0.909) | sqrt(Kpoly)/rho^(n-1)=0.9997
+n=10 R=1.1        near-confluent: q=0.9999987 (random uniform, L=0.0273) | others: q=0.9988395 (random uniform, L=0.909) | sqrt(Kpoly)/rho^(n-1)=0.9997
+n=10 R=1.5        near-confluent: q=0.9999984 (random uniform, L=0.02) | others: q=0.9972006 (random uniform, L=0.667) | sqrt(Kpoly)/rho^(n-1)=0.673
+n=10 R=2          near-confluent: q=0.9999978 (random uniform, L=0.015) | others: q=0.9968355 (random uniform, L=0.5) | sqrt(Kpoly)/rho^(n-1)=0.6174
+n=10 R=5          near-confluent: q=0.9999986 (random uniform, L=0.006) | others: q=0.9989969 (one outlier, L=0.1) | sqrt(Kpoly)/rho^(n-1)=0.5777
+n=10 R=100        near-confluent: q=0.9999969 (random uniform, L=0.0003) | others: q=0.9962569 (equally spaced, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.5717
+n=10 R=1e6        near-confluent: q=0.9999971 (random uniform, L=3e-08) | others: q=0.9962567 (equally spaced, L=1e-06) | sqrt(Kpoly)/rho^(n-1)=0.5717
+n=10 R=1e30       near-confluent: q=0.9999966 (equally spaced, L=3e-32) | others: q=0.9962567 (equally spaced, L=1e-30) | sqrt(Kpoly)/rho^(n-1)=0.5717
+n=14 R=1          near-confluent: q=0.9999998 (one outlier, L=0.03) | others: q=0.9998463 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=9.899
+n=14 R=1+1/n^2    near-confluent: q=0.9999998 (one outlier, L=0.0298) | others: q=0.9997749 (random uniform, L=1) | sqrt(Kpoly)/rho^(n-1)=3.41
+n=14 R=1.1        near-confluent: q=0.9999991 (one outlier, L=0.0273) | others: q=0.9990420 (one outlier, L=0.909) | sqrt(Kpoly)/rho^(n-1)=0.9846
+n=14 R=2          near-confluent: q=0.9999983 (one outlier, L=0.015) | others: q=0.9980889 (one outlier, L=0.5) | sqrt(Kpoly)/rho^(n-1)=0.6145
+n=14 R=100        near-confluent: q=0.9999981 (random uniform, L=0.0003) | others: q=0.9977996 (one outlier, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.5695
+n=14 R=1e30       near-confluent: q=0.9999980 (one outlier, L=3e-32) | others: q=0.9977946 (one outlier, L=1e-30) | sqrt(Kpoly)/rho^(n-1)=0.5694
+n=20 R=1          near-confluent: q=0.9999949 (one outlier, L=0.3) | others: q=0.9999408 (one outlier, L=1) | sqrt(Kpoly)/rho^(n-1)=14.14
+n=20 R=1+1/n^2    near-confluent: q=0.9999921 (one outlier, L=0.299) | others: q=0.9999117 (one outlier, L=0.998) | sqrt(Kpoly)/rho^(n-1)=4.729
+n=20 R=1.1        near-confluent: q=0.9999567 (one outlier, L=0.273) | others: q=0.9995154 (one outlier, L=0.909) | sqrt(Kpoly)/rho^(n-1)=0.9757
+n=20 R=2          near-confluent: q=0.9999133 (one outlier, L=0.15) | others: q=0.9990171 (one outlier, L=0.5) | sqrt(Kpoly)/rho^(n-1)=0.6124
+n=20 R=100        near-confluent: q=0.9998983 (one outlier, L=0.003) | others: q=0.9988962 (one outlier, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.5678
+n=20 R=1e30       near-confluent: q=0.9998982 (one outlier, L=3e-31) | others: q=0.9988707 (one outlier, L=1e-30) | sqrt(Kpoly)/rho^(n-1)=0.5678
+n=30 R=1          near-confluent: q=0.9999984 (one outlier, L=0.3) | others: q=0.9999821 (one outlier, L=1) | sqrt(Kpoly)/rho^(n-1)=21.21
+n=30 R=1+1/n^2    near-confluent: q=0.9999977 (one outlier, L=0.3) | others: q=0.9999742 (one outlier, L=0.999) | sqrt(Kpoly)/rho^(n-1)=6.93
+n=30 R=1.1        near-confluent: q=0.9999801 (one outlier, L=0.273) | others: q=0.9997793 (one outlier, L=0.909) | sqrt(Kpoly)/rho^(n-1)=0.9697
+n=30 R=2          near-confluent: q=0.9999602 (one outlier, L=0.15) | others: q=0.9995598 (one outlier, L=0.5) | sqrt(Kpoly)/rho^(n-1)=0.6108
+n=30 R=100        near-confluent: q=0.9999533 (one outlier, L=0.003) | others: q=0.9994807 (one outlier, L=0.01) | sqrt(Kpoly)/rho^(n-1)=0.5666
+n=30 R=1e30       near-confluent: q=0.9999536 (one outlier, L=3e-31) | others: q=0.9994862 (one outlier, L=1e-30) | sqrt(Kpoly)/rho^(n-1)=0.5666
+number of certified evaluations: 16114
+cases where K < (1+1e-8) Kpoly is not certified: 0
+largest q by family:
+   equally spaced           0.999999809
+   arcsine                  0.999999713
+   random uniform           1.000000000
+   two clusters             0.999999847
+   one outlier              0.999999848
+   three clusters           1.000000000
+   lacunary                 0.999999828
+   random complex           0.999640861
+   imaginary axis           0.999005293
+   imaginary lacunary       0.999847000
+   small imaginary part     0.999999161
+   half circle              0.998640632
+   one real, rest near iL   0.998009326
+   one at iL, rest near 0   0.999847091

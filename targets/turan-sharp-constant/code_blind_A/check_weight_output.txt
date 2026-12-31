@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+1. max of U - |Im z| on random points of the lower half-plane: -4.762525119891424e-15
+2. max of U on (0,1): -2.9864335288586064e-14
+3. min of d/dx U for x>0 (should be > 0): 1.0246495317182056e-18
+   min of U(x+iy)-U(iy): -3.637978807091713e-12
+4. range of d/dy G in the lower half-plane (should be in [-1,0]): -0.9999999949955857 -5.000089973833386e-07
+5. max |finite difference - dyG|: 2.452138769815093e-10
+6. density from the jump vs (1/pi) sqrt(1-1/x^2): 3.1804767153253977e-13
+   sigma_0(2) * 2 pi = 1.7320508075688772 (should be >= 1)
+   int (1/pi - sigma_0) dx = 1.0000000000000393 (should be 1 = mass of the pole)
+7. R = 1             R eta - U(-i eta) = 0.000141421355   arccosh R = 0.000141421356
+7. R = 1.001         R eta - U(-i eta) = 0.044717633608   arccosh R = 0.044717633608
+7. R = 1.5           R eta - U(-i eta) = 0.962423650119   arccosh R = 0.962423650119
+7. R = 3             R eta - U(-i eta) = 1.762747174039   arccosh R = 1.762747174039
+7. R = 1000          R eta - U(-i eta) = 7.600902209542   arccosh R = 7.600902209542
+7. R = 1e+09         R eta - U(-i eta) = 21.416413017506   arccosh R = 21.416413017506
+8. sup |G(w)-G(0)|/|w|^2 on |w|<=3/4: 0.27206514231742096

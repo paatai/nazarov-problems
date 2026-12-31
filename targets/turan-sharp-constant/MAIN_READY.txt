@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Claims: Theorems 1, 2 and Corollaries 3, 4 of constructor_A.md (sharp constant 4 in Turan's lemma for two intervals, exact growth rate for every ratio). Ready for hostile audit and blind reconstruction.
+Tue Dec 29 10:20:08 AM PST 2026
+4852aee22f8672ac0a22bbf9bdcab0a1  constructor_A.md
+4ab2379b1821c2bbb516fba48f0a04a6  blind_statements_A.md

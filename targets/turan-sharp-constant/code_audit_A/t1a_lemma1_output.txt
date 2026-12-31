@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Audit test 1a: Lemma 1
+(a) sup |v(s)-v(t)|/|s-t| over 100000 pairs: 0.999999952006430  (claim <= 1);  v(0)-(1-log 2) = [+/- 1.56e-61]
+(a) jump of v across the slit, height 1e-40: 1e-40
+(c) sup of phi_0(s)-|Im s| over 100000 points: -4.78e-15  (claim <= 0)
+(d) sup of (phi_0(x1-i eta)-phi_0(x2-i eta))/(1+|phi_0|), 0<x1<x2, 60000 samples: -9.87e-48  (claim <= 0); formula at x=0, error 0
+(e) sup of lhs/min(1,rhs), 60000 samples: 1.000000000000  (claim <= 1)
+(f) max(|h(x_0)-E|, E-h(x)): 8.04e-115;  sup of h(x_0(1+th))-E-th^2/2 (normalised): -3.34e-19  (claims <= 0), R-1 from 1e-12 to 1e30
+(b) min over 1500 circles (centres on the slit, at +-1, near them, elsewhere) of (mean - centre)/radius: phi_0 -2e-13, v -1.11e-13  (claim >= 0 up to quadrature error)

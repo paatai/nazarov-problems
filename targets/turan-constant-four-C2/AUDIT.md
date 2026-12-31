@@ -99,6 +99,8 @@ Section 4.5 of `blind_reconstruction_C2b.md` contains a proof of the inequality 
 
 The third text of the constructor (`constructor_C3.md`: every base point, few changes of a list, runs of a progression, a smaller absolute constant for all ratios) was not checked when this record was written. **It has now its own checks and its own folder: `../turan-constant-four-C3`.** Its Theorem 4 is the improved form of Theorem E.
 
+*Name of the folder (added 31 December 2026, 13:33 PT).* Some texts name `targets/turan-measurable-all-ratios-2`. This was the working folder of the constructor. Its texts are in this folder and in `../turan-constant-four-C3`; its log is not stored.
+
 ## Recorded
 
 30 December 2026, 06:15 PT. Published in commit 5374beaf8 (05:54 PT). Entered: `problems.yaml` (N129; its target stays `turan-exact-l2`), `catalog/openness/E1_uncertainty.md` (P004-Q5), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N129 stays **partial**, literature status STILL OPEN; no count changed.

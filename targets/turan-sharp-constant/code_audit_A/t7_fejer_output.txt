@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Audit test 7: the polynomial Q_1 of Lemma 4 (i)
+min of 1/2-F on [pi/l,pi]: -1.11e-16;  min of (pi/(l th))^2-F: -2.6e-18;  min of (1-F)/(l^2 th^2/(4 pi^2)) on (0,pi/l]: 2.0000  (claims: >=0, >=0, >=1), l=2..1000
+l= 2  l*(-mean log T)=2.0197   zeros of Q: 1 outside, 1 at 1   l*log max|Q_1|=1.0098 (= half of it: 1.0098)   optimal polynomial of the same degree: 0.8630
+l= 3  l*(-mean log T)=1.8737   zeros of Q: 3 outside, 1 at 1   l*log max|Q_1|=0.9369 (= half of it: 0.9369)   optimal polynomial of the same degree: 0.7527
+l= 4  l*(-mean log T)=1.8278   zeros of Q: 5 outside, 1 at 1   l*log max|Q_1|=0.9139 (= half of it: 0.9139)   optimal polynomial of the same degree: 0.7110
+l= 6  l*(-mean log T)=1.7963   zeros of Q: 9 outside, 1 at 1   l*log max|Q_1|=0.8982 (= half of it: 0.8982)   optimal polynomial of the same degree: 0.6752
+l= 8  l*(-mean log T)=1.7856   zeros of Q: 13 outside, 1 at 1   l*log max|Q_1|=0.8928 (= half of it: 0.8928)   optimal polynomial of the same degree: 0.6592
+l=12  l*(-mean log T)=1.7779   zeros of Q: 21 outside, 1 at 1   l*log max|Q_1|=0.8890 (= half of it: 0.8890)   optimal polynomial of the same degree: 0.6442
+l=16  l*(-mean log T)=1.7753   zeros of Q: 29 outside, 1 at 1   l*log max|Q_1|=0.8876 (= half of it: 0.8876)   optimal polynomial of the same degree: 0.6370

@@ -1,0 +1,12 @@
+3 1.2 poly 3.0901456 best other/poly 1.0 at spread 8  (1/n)log: 0.56411 E0 0.62236
+3 2.0 poly 9.0622845 best other/poly 0.999999 at spread 16  (1/n)log: 1.1021 E0 1.317
+3 5.0 poly 58.826015 best other/poly 0.999971 at spread 0.5  (1/n)log: 2.0373 E0 2.2924
+3 20.0 poly 948.20943 best other/poly 0.998654 at spread 0.1  (1/n)log: 3.4266 E0 3.6883
+6 1.2 poly 18.821709 best other/poly 0.999992 at spread 0.1  (1/n)log: 0.587 E0 0.62236
+6 2.0 poly 452.39278 best other/poly 0.999959 at spread 0.5  (1/n)log: 1.2229 E0 1.317
+6 5.0 poly 55457.704 best other/poly 0.999876 at spread 1  (1/n)log: 2.1847 E0 2.2924
+6 20.0 poly 58953798.0 best other/poly 0.994118 at spread 0.1  (1/n)log: 3.5773 E0 3.6883
+10 1.2 poly 220.53322 best other/poly 0.999989 at spread 0.5  (1/n)log: 0.59956 E0 0.62236
+10 2.0 poly 86712.999 best other/poly 0.999953 at spread 0.5  (1/n)log: 1.2634 E0 1.317
+10 5.0 poly 5.2728386e+8 best other/poly 0.999658 at spread 0.1  (1/n)log: 2.2314 E0 2.2924
+10 20.0 poly 1.4911174e+14 best other/poly 0.99618 at spread 1  (1/n)log: 3.6258 E0 3.6883

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Audit test 1b: Lemmas 2 and 3
+quadrature check against mpmath: max error 3.3e-16
+Lemma 2, formulas of the proof against the definition, both half-planes, 30000 samples: max relative error 1.1e-14
+Lemma 2 (b): sup of (phi_beta(s)-|Im s|)/scale: -1e-11  (claim <= 0)
+Lemma 2 (c): sup of (phi_0(-i eta)-phi_beta(x-i eta))/scale: -1e-13  (claim <= 0)
+Lemma 2 (a): sup |v_beta(s)-v_beta(t)|/|s-t| over 20000 pairs: 0.998026154  (claim <= 1); min (circle mean - centre)/radius of phi_beta over 150 circles: -1.1e-14  (claim >= 0 up to quadrature error ~1e-4)
+Lemma 2 (c), Jensen part, exponent 1 and 2: sup of lhs/rhs over 3000 samples: 0.999998  (claim <= 1)
+Lemma 3 (a): sup |V(s)-V(t)|/|s-t|: 0.999817994 (claim <= 1);  |Phi - log|omega| - V|/scale: 2.4e-15
+Lemma 3 (b): sup of (Phi(s)-|Im s|)/scale over 1500 frequency sets (N<=25), 12000 points: -1.9e-11  (claim <= 0)
+Lemma 3 (c): sup of (N phi_0(-iy/N)-Phi(x-iy))/scale over 6000 points: -2.9e-13  (claim <= 0); smallest margin 2.9e-13

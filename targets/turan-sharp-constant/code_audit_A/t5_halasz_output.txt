@@ -1,0 +1,51 @@
+Curated by Paata Ivanisvili
+Audit test 5: Halasz's normalisation, value at 0 against [a,a+1]
+n=1 check: [0.301081944790 +/- 3.74e-13] 0.30108194479037365
+n= 2 a=1e-06     max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.9980  (Re=0 equally spaced, scale 0.02)
+n= 2 a=0.025     max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.7574  (Re=0 equally spaced, scale 0.02)
+n= 2 a=0.25      max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.5317  (Re=0 equally spaced, scale 0.02)
+n= 2 a=0.01      max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.8313  (Re=0, scale 0.02)
+n= 2 a=0.1       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.6189  (Re=0, scale 0.02)
+n= 2 a=0.3       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.5171  (Re=0 equally spaced, scale 0.02)
+n= 2 a=1         max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.4539  (Re=0, scale 0.02)
+n= 3 a=1e-06     max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.9960  (Re=0 equally spaced, scale 0.02)
+n= 3 a=0.0111    max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.6861  (Re=0 equally spaced, scale 0.02)
+n= 3 a=0.111     max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.4086  (Re=0 equally spaced, scale 0.02)
+n= 3 a=0.01      max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.6980  (Re=0 equally spaced, scale 0.02)
+n= 3 a=0.1       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.4196  (Re=0 equally spaced, scale 0.02)
+n= 3 a=0.3       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.3297  (Re=0 equally spaced, scale 0.02)
+n= 3 a=1         max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.2899  (Re=0, scale 0.02)
+n= 5 a=1e-06     max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.9920  (Re=0 equally spaced, scale 0.02)
+n= 5 a=0.004     max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.6327  (Re=0 equally spaced, scale 0.02)
+n= 5 a=0.04      max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.3239  (Re=0 equally spaced, scale 0.02)
+n= 5 a=0.01      max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.5069  (Re=0 equally spaced, scale 0.02)
+n= 5 a=0.1       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.2410  (Re=0 equally spaced, scale 0.02)
+n= 5 a=0.3       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.1895  (Re=0 equally spaced, scale 0.02)
+n= 5 a=1         max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.1695  (Re=0 equally spaced, scale 0.02)
+n= 8 a=1e-06     max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.9861  (Re=0 equally spaced, scale 0.02)
+n= 8 a=0.00156   max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.6041  (Re=0 equally spaced, scale 0.02)
+n= 8 a=0.0156    max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.2819  (Re=0 equally spaced, scale 0.02)
+n= 8 a=0.01      max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.3372  (Re=0 equally spaced, scale 0.02)
+n= 8 a=0.1       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.1453  (Re=0 equally spaced, scale 0.02)
+n= 8 a=0.3       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.1164  (Re=0 equally spaced, scale 0.02)
+n= 8 a=1         max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.1046  (Re=0 equally spaced, scale 0.02)
+n=12 a=1e-06     max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.9783  (Re=0 equally spaced, scale 0.02)
+n=12 a=0.000694  max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.5886  (Re=0 equally spaced, scale 0.02)
+n=12 a=0.00694   max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.2603  (Re=0 equally spaced, scale 0.02)
+n=12 a=0.01      max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.2211  (Re=0 equally spaced, scale 0.02)
+n=12 a=0.1       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.0955  (Re=0 equally spaced, scale 0.02)
+n=12 a=0.3       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.0769  (Re=0 equally spaced, scale 0.02)
+n=12 a=1         max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.0693  (Re=0 equally spaced, scale 0.02)
+n=20 a=1e-06     max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.9629  (Re=0 equally spaced, scale 0.02)
+n=20 a=0.00025   max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.5764  (Re=0 equally spaced, scale 0.02)
+n=20 a=0.0025    max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.2440  (Re=0 equally spaced, scale 0.02)
+n=20 a=0.01      max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.1269  (Re=0 equally spaced, scale 0.02)
+n=20 a=0.1       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.0567  (Re=0 equally spaced, scale 0.02)
+n=20 a=0.3       max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.0459  (Re=0 equally spaced, scale 0.02)
+n=20 a=1         max sqrt(H)/(n e^{2(n-1)arsinh sqrt a}) = 0.0414  (Re=0 equally spaced, scale 0.02)
+evaluations: 2688
+control: one exponent with Re mu = -B (not allowed), n=3, a=1:
+   B= 0  sqrt(H)/(n e^{2(n-1)arsinh 1}) = 0.1869
+   B= 5  sqrt(H)/(n e^{2(n-1)arsinh 1}) = 9.572
+   B=20  sqrt(H)/(n e^{2(n-1)arsinh 1}) = 3.549e+07
+   B=50  sqrt(H)/(n e^{2(n-1)arsinh 1}) = 5.42e+20

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+== continuation test, real : n = 3
+   R = 3      h = 1.06     rho^(n-1) = 3.397e+01  max |F| at the samples (Im z = -1.66): 2.577e+00   max_j |F(lambda_j) - exp(iR lambda_j)| = 1.44e-08
+   R = 6      h = 0.507    rho^(n-1) = 1.420e+02  max |F| at the samples (Im z = -1.11): 2.691e+00   max_j |F(lambda_j) - exp(iR lambda_j)| = 7.92e-09
+   R = 40     h = 0.075    rho^(n-1) = 6.398e+03  max |F| at the samples (Im z = -0.675): 1.084e+00   max_j |F(lambda_j) - exp(iR lambda_j)| = 8.74e-10
+== continuation test, real cluster : n = 4
+   R = 4      h = 1.03     rho^(n-1) = 4.880e+02  max |F| at the samples (Im z = -1.63): 5.384e+02   max_j |F(lambda_j) - exp(iR lambda_j)| = 4.32e-07
+   R = 40     h = 0.1      rho^(n-1) = 5.118e+05  max |F| at the samples (Im z = -0.7): 1.562e+03   max_j |F(lambda_j) - exp(iR lambda_j)| = 1.80e-07
+== continuation test, complex : n = 4
+   R = 4      h = 1.03     rho^(n-1) = 4.880e+02  max |F| at the samples (Im z = -1.63): 7.101e+00   max_j |F(lambda_j) - exp(iR lambda_j)| = 4.63e-07
+   R = 40     h = 0.1      rho^(n-1) = 5.118e+05  max |F| at the samples (Im z = -0.7): 2.703e+00   max_j |F(lambda_j) - exp(iR lambda_j)| = 1.88e-08

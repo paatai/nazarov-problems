@@ -85,3 +85,7 @@ The sources that were opened for the paper are listed in `paper/turan-exact-l2/S
 ## Status of N129
 
 Not decided by this record. The question is answered for two intervals (this is the part that the source calls unknown "even for the case of two intervals"); it is open for measurable sets and n ≥ 3. Measurable sets are treated in a separate target.
+
+## Earlier text
+
+*(Added 31 December 2026, 13:33 PT.)* `../turan-sharp-constant`, which `constructor_A.md` names, is in the repository now. It has an earlier, weaker form of Theorem 3 and Corollary 4, with a factor C n^C and two other proofs. Both checks are finished (`../turan-sharp-constant/AUDIT.md`). Nothing here depends on it.
