@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+(10.4) left  side: error 0.0018413667624700186   right side: error 0.006778863422042006
+(11.2) c=10: last term 0.39680 -> |m|=0.36056;  max ||h_c|-1| on |z|<=1.5: 0.1180
+(11.2) c=100: last term 0.36391 -> |m|=0.36056;  max ||h_c|-1| on |z|<=1.5: 0.0102
+(11.2) c=1000: last term 0.36089 -> |m|=0.36056;  max ||h_c|-1| on |z|<=1.5: 0.0010
+(9.1) sum of the two terms at 1/6: 0.43999999999999995 <= 1/2
+(8.2) 2 sqrt 2 + 3e = 2.97842712474619 ; 1.1 sqrt 2 + 5e = 1.8056349186104048 < 2; distance to 0 >= 0.75

@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+pairs (closed polygon, path): 4000  crossing number = winding number of the images: 4000  different: 0   with a number different from 0: 591

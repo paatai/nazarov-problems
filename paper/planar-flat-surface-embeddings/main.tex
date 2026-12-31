@@ -1,0 +1,1375 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Embeddings of planar flat surfaces, and when the surface determines the measure},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cH}{\mathcal{H}^1}
+\newcommand{\Sph}{\widehat{\mathbb C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\nb}{\bar n}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\st}{{*}}
+\newcommand{\sd}{\mathbin{\triangle}}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sgn}{sgn}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Embeddings of planar flat surfaces]{Embeddings of planar flat surfaces,\\ and when the surface determines the measure}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30F20, 30C35; Secondary 28D10, 30E20, 31A15, 46E35}
+\keywords{Cauchy transform, principal value, flat surface, measurable flow, Dirichlet integral, conformal map, removable set}
+
+\begin{abstract}
+A planar flat surface with a half-turn is a measure space with two measure preserving flows, whose orbits are straight and form plane graphs, and with an involution that reverses both flows. It need not contain any open set. In a companion paper such surfaces are used to describe the finite complex measures in the plane whose Cauchy transform, in the sense of principal values, vanishes almost everywhere with respect to the measure: a measure of this kind is given by a surface, a sign on it, and an embedding of the surface into the sphere that is conformal and injective in a weak sense. We prove that every connected planar flat surface with a half-turn has an embedding. The embedding is unique up to M\"obius maps if and only if every holomorphic function with a finite Dirichlet integral on the surface is constant, and otherwise there are uncountably many embeddings that are not related by M\"obius maps. For typical measures, in the sense of Baire, the embedding is unique up to M\"obius maps; so the surface and the sign determine the measure up to M\"obius maps. In the same sense a typical positive measure of this kind without atoms is determined by its folded comb up to maps $z\mapsto az+b$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{Background}\label{ss:background}
+For a finite complex Borel measure $\nu$ on $\C$ let
+\[
+\cC\nu(z)=\int\frac{d\nu(w)}{z-w},\qquad C(\nu)(x)=\lim_{r\to0}\int_{|x-w|>r}\frac{d\nu(w)}{x-w} .
+\]
+$\nu$ is a \emph{solution} if $C(\nu)(x)$ exists and equals $0$ for $|\nu|$-almost every $x$, and a \emph{solution off its atoms} if this is true for $|\nu|$-almost every $x$ with $\nu(\{x\})=0$. Such measures were studied by Melnikov, Poltoratski and Volberg \cite{MPV} and by Jaye and Nazarov \cite{JN}, who point out that a full characterization is not known. For positive measures there is a description by \emph{folded combs} \cite{C}. For complex measures the companion paper \cite{I} gives the following one. The function $F=\cC\nu$ changes its sign across the set that carries $\nu$. So $F^2$ does not see this set, and $\pm F\,dz$ is a differential on a surface $M$ that lies over the plane with two sheets. In general this surface has no open sets on which one could use charts; what remains are two flows $\phi$ and $\psi$ along the trajectories of the direction fields $1/F$ and $i/F$, the invariant measure $|F|^2dA$, and the exchange $\iota$ of the sheets, which reverses the flows. These objects can be defined without the plane. They form a \emph{flat surface with a half-turn}. It is called \emph{planar} if finite systems of orbits on $X=M/\iota$ form plane graphs. The exact definitions are given in Section~\ref{ss:definitions}. The measure can be recovered from the surface, from a sign $\eps$ on $M$ (the \emph{branch}), and from the map $Z:X\to\Sph$ that puts the surface into the sphere $\Sph=\C\cup\{\infty\}$. This map is an \emph{embedding}: it is absolutely continuous along almost all orbits and satisfies
+\begin{equation}\label{eq:introE}
+Z_\psi=iZ_\phi,\qquad\int_Mh(Z)|Z_\phi|^2\,d\mu\le2\int_{\Sph}h\,dA\quad(h\ge0),\qquad\mu\{Z=z\}=0\quad(z\in\Sph).
+\end{equation}
+So $Z$ is conformal and injective in a weak sense. The solutions off their atoms correspond to these triples (surface, branch, embedding); the atoms are ends of the surface. In this paper we study the embeddings of a given surface. Do they exist? How many are there? When does the surface with its branch determine the measure?
+
+\subsection{Results}\label{ss:results}
+A flat surface with a half-turn is \emph{connected} if every set that is invariant under $\phi$, $\psi$ and $\iota$ is a null set or has a null complement.
+
+\begin{theorem}\label{thm:E}
+Every connected planar flat surface with a half-turn has an embedding.
+\end{theorem}
+
+If $M$ is a Riemann surface with a holomorphic differential, this is the classical theorem that a planar surface is conformally equivalent to a domain in the sphere. Here nothing is known about $M$ except for the two flows and the plane graphs of finitely many orbits. Two embeddings $Z_1$, $Z_2$ are called \emph{equivalent} if $Z_2=L\circ Z_1$ almost everywhere with a M\"obius map $L$. The question of uniqueness is answered by functions on the surface. A \emph{Dirichlet function} is a real function $w$ on $X$ that is absolutely continuous along almost all orbits and for which
+\[
+D(w)=\int_X(w_\phi^2+w_\psi^2)<\infty .
+\]
+Let $\cW$ be the space of all Dirichlet functions, and for $v,w\in\cW$ let $[v,w]=\int_X(v_\phi w_\psi-v_\psi w_\phi)$, the integral of $dv\wedge dw$ over the surface. A \emph{holomorphic Dirichlet function} is a function $g=a+ib$ with $a,b\in\cW$ and $g_\psi=ig_\phi$.
+
+\begin{theorem}\label{thm:F}
+Let $(M,\iota)$ be a connected planar flat surface with a half-turn. The following statements are equivalent.
+\begin{enumerate}
+\item[(a)] All embeddings of $(M,\iota)$ are equivalent.
+\item[(b)] $[v,w]=0$ for all $v,w\in\cW$.
+\item[(c)] Every holomorphic Dirichlet function on $X=M/\iota$ is constant.
+\item[(d)] There is an embedding $Z$ for which the complement of the image has area $0$ and $\cW=\{W\circ Z:W\in W^{1,2}(\Sph)\}$.
+\end{enumerate}
+If they hold, \textup{(d)} is true for every embedding. If they do not hold, there are uncountably many embeddings no two of which are equivalent.
+\end{theorem}
+
+The statements (b) and (c) mention only the surface, and (b) is linear: a bilinear form on a function space vanishes, that is, Stokes' formula holds on $X$ without boundary terms. For plane domains Theorem~\ref{thm:F} is classical, see Section~\ref{ss:related}. By \cite[Theorem~1.2]{I} it says when the surface and the branch determine the measure up to M\"obius maps; see Section~\ref{ss:measures}.
+
+Our last theorem says that this is the typical case. Let $\cS$ be the space of all finite complex measures on $\C$ that are solutions off their atoms, with the distance $\|\nu-\nu'\|$ given by the total variation, let $\cS_{\mathrm c}\subset\cS$ be the set of the measures without atoms, and $\cS_0\subset\cS_{\mathrm c}$ the set of those with $\nu(\C)=0$. These are complete metric spaces (Lemma~\ref{lem:spaces}). For $\nu\in\cS$, $\nu\ne0$, and all $\theta\in[0,2\pi)$ outside of a countable set $\Theta(\nu)$ the measure $e^{i\theta}\nu$ belongs to exactly one surface $M(\nu,\theta)$ with a branch and an embedding, by \cite[Theorem~1.2]{I}. Let $\cS^+$ be the space of all positive solutions without atoms, except $0$. Here one has to allow small motions of the plane: $\nu_n\to\nu$ in $\cS^+$ means that $\|\nu_n-(S_n)_*\nu\|\to0$ for homeomorphisms $S_n$ of $\C$ such that the sup norm and the Lipschitz constant of $S_n-\mathrm{id}$ tend to $0$. This topology is given by a complete metric \cite{Glue}. For an open disc $B$ let $\cS^+(B)$ be the closure in $\cS^+$ of the set of all solutions that live on finitely many disjoint $C^1$ arcs in $B$ with a density that is different from $0$ almost everywhere on these arcs.
+
+\begin{theorem}\label{thm:G}
+\begin{enumerate}
+\item[(a)] Let $\cS'$ be one of the spaces $\cS$, $\cS_{\mathrm c}$, $\cS_0$. For all $\nu$ in a dense $G_\delta$ subset of $\cS'$ we have $\supp\nu=\C$ and $\cC\nu\ne0$ almost everywhere, and for every $\theta\notin\Theta(\nu)$ the surface $M(\nu,\theta)$ is connected and all its embeddings are equivalent.
+\item[(b)] For all $\nu$ in a dense $G_\delta$ subset of $\cS^+$ every embedding of the comb of $\nu$ is of the form $aZ_\nu+b$, where $Z_\nu$ is the embedding given by $\nu$. So the comb determines $\nu$ up to maps $z\mapsto az+b$. The same is true for all $\nu$ in a dense $G_\delta$ subset of $\cS^+(B)$, and for these measures the two canonical embeddings of the comb in \cite[Theorem~13.2]{C} agree.
+\end{enumerate}
+\end{theorem}
+
+Part (b) answers a question on typical solutions that was left open in \cite{C} and in earlier versions of the problem sheet \cite{N054}. It uses the definitions of combs and of their embeddings in \cite{C} and does not depend on \cite{I}, except for a lemma on potentials. In every neighbourhood of every $\nu\in\cS^+$ there are solutions whose combs have infinitely many essentially different embeddings \cite[Theorem~1.3]{Glue}; so the exceptional measures are dense in $\cS^+$, but they form a set of first category.
+
+\subsection{What is not described}\label{ss:not}
+If the embedding is not unique, we do not describe all embeddings. One cannot expect a simple list: if $X$ is a simply connected plane domain, up to a null set that the orbits avoid, the embeddings are all injective meromorphic functions on it. We have no geometric condition for (b) in Theorem~\ref{thm:F}, for instance in terms of the lengths of orbits, and no estimate that decides for a given measure whether it is typical in the sense of Theorem~\ref{thm:G}. For solutions with atoms one complex equation for the embedding remains at every atom, and we do not know which surfaces with two or more ends have an embedding that satisfies these equations, except if the embedding is unique (Remark~\ref{rem:balance}). Theorem~\ref{thm:F} does not apply directly to the combs of positive measures, see Remark~\ref{rem:theta}.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+\emph{Theorem~\ref{thm:E}.} If $Z$ is an embedding with $Z=0$ and $Z=\infty$ at two points, then $\log|Z|$ is the potential of these two points, and it is harmonic on $X$ outside of them. We construct it. Two short horizontal segments, the \emph{plates}, replace the points, and $u$ is the function with the values $0$ and $1$ on the plates that has the smallest Dirichlet integral. For planar surfaces every simple closed polygon that consists of pieces of orbits has two sides. This is used in the following form: the number of the signed crossings of a closed polygon with paths from a fixed point is a function that jumps across the polygon, and its average over a family of polygons is a Dirichlet function (Proposition~\ref{prop:averages}). These averages are our test functions. They show that the flux of $u$ through closed polygons is a multiple of one number. So $u$ has a conjugate function $v$ modulo a constant, and an exponential of $u+iv$ maps $X$ into a ring. In place of the argument principle two families of test functions show that this map is injective in the sense of area (Proposition~\ref{prop:injective}). In the limit the plates shrink to points. See Figure~\ref{fig:ideas}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.82,>=stealth,line cap=round]
+\begin{scope}
+ \draw[gray] (-2.5,-1)--(2.5,-1); \draw[gray] (-2.5,1)--(2.5,1);
+ \draw[gray] (-1.4,-1.9)--(-1.4,1.9); \draw[gray] (1.4,-1.9)--(1.4,1.9);
+ \draw[very thick] (-1.4,-1)--(1.4,-1)--(1.4,1)--(-1.4,1)--cycle;
+ \draw[very thick,->] (-.3,-1)--(.3,-1); \draw[very thick,->] (.3,1)--(-.3,1);
+ \draw[very thick,->] (1.4,-.3)--(1.4,.3); \draw[very thick,->] (-1.4,-.2)--(-1.4,-.6);
+ \fill (-2.2,.35) circle (1.7pt) node[above] {\small $y$};
+ \fill (.35,-.35) circle (1.7pt) node[right] {\small $y'$};
+ \draw[dashed,thick] (-2.2,.35)--(-.5,.35)--(-.5,-.35)--(.35,-.35);
+ \node at (.95,.65) {\small $\Lambda$};
+ \node at (0,-2.45) {\small $n_\Lambda(y,y')=1$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+ \draw[line width=2.4pt] (-1.7,-.2)--(-1,-.2); \node at (-1.35,.15) {\small $\sigma_1$};
+ \draw[line width=2.4pt] (1.2,.5)--(1.9,.5); \node at (1.55,.85) {\small $\sigma_2$};
+ \draw[thick] (-2.3,-1)--(.1,-1)--(.1,.2)--(-.4,.2)--(-.4,1)--(-2.3,1)--cycle;
+ \node at (.4,-.75) {\small $\Lambda$};
+ \node at (-1.35,-.6) {\scriptsize $u=0$}; \node at (1.55,.1) {\scriptsize $u=1$};
+ \node at (0,-2.45) {\small $\int_\Lambda{*\nabla}u=\pm c$};
+\end{scope}
+\draw[->] (9.6,0)--(10.7,0) node[midway,above] {\small $q$};
+\begin{scope}[xshift=13.1cm]
+ \draw[thick] (0,0) circle (.45); \draw[thick] (0,0) circle (1.75);
+ \foreach \w/\r/\s in {20/.8/1.3,75/1.0/1.5,140/.7/1.1,200/.95/1.45,250/.7/1.0,315/.9/1.5} \draw[thick] (\w:\r)--(\w:\s);
+ \node at (0,-2.45) {\small $|q|=e^{2\pi u/c}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a closed polygon $\Lambda$ made of pieces of four orbits, and a path from $y$ to $y'$ that crosses it once. Middle: the plates $\sigma_1$, $\sigma_2$ and a polygon that separates them; the flux of the minimizer $u$ through it is $\pm c$. Right: $q=e^{2\pi(u+iv)/c}$ maps the surface into a ring; the radial segments do not belong to the image.}\label{fig:ideas}
+\end{figure}
+
+
+\emph{Theorem~\ref{thm:F}.} The averages of crossing numbers also give a decomposition of the square integrable vector fields on $X$ (Lemma~\ref{lem:hodge}), from which the equivalence of (b) and (c) follows. The difficult part is to find many embeddings if (b) is false. For almost every pair of points $x_1,x_2$ the construction above gives an embedding. If it is $L\circ Z_0$ with a given embedding $Z_0$ and a M\"obius map $L$, then $L$ has its zero and its pole at $Z_0(x_1)$ and $Z_0(x_2)$ (Lemma~\ref{lem:pole}); for this we show that crossing numbers on the surface are winding numbers of the images in the sphere (Lemma~\ref{lem:winding}). If the embedding has full area, its logarithm is orthogonal to all Dirichlet functions that vanish near the two points. If there were only countably many classes of embeddings, one embedding would have this property for so many pairs of points that every Dirichlet function would be a Sobolev function on the sphere.
+
+\emph{Theorem~\ref{thm:G}.} Solutions that live on finitely many arcs satisfy the criterion. We show that near such a solution all embeddings are close to each other, up to M\"obius maps; then Baire's theorem applies. The main step is a compactness theorem for Dirichlet functions on the surfaces of a convergent sequence of measures (Proposition~\ref{prop:limits}). The functions may jump across the supports in a complicated way, and no orbit can be followed to the limit. But if $W$ is such a function in the plane and $F$ the Cauchy transform of the measure, then $WF$ is the Cauchy transform of an explicit measure, and on every arc the principal value of this transform is $0$ almost everywhere with respect to the measure. These two facts are linear, they pass to the limit, and for the limit they say that $W$ has no jump.
+
+\subsection{Related work}\label{ss:related}
+That planar Riemann surfaces are plane domains is due to Koebe; the proofs by Hilbert \cite{Hil} and Courant \cite{Cou} use Dirichlet's principle, and our proof of Theorem~\ref{thm:E} follows this scheme. Metric surfaces without charts were uniformized by Rajala \cite{Raj}, who also constructs an energy minimizer and a conjugate function; see the survey \cite{Nta}. There the topology of the surface is given. Here only a measure, two flows and the graphs of finitely many orbits are given. Spheres that are glued from a polygon by infinitely many identifications of its boundary are studied by de Carvalho and Hall \cite{CH1,CH2}, who give a condition for a unique conformal structure; the surfaces of the measures in question are close to these examples.
+
+For plane domains the equivalence of (a) and (c) in Theorem~\ref{thm:F} is due to Ahlfors and Beurling \cite{AB}; see also \cite{AS}, and \cite{VG} for (d). That a set of positive area is not removable for injective functions (Proposition~\ref{prop:omit}) is part of this classical theory. A similar alternative, one M\"obius class or continuum many, was recently announced for the Jordan curves with a given conformal welding \cite{HL}.
+
+\subsection{Organization}\label{ss:organization}
+Section~\ref{s:surfaces} contains the definitions and elementary facts on areas and crossings. Theorem~\ref{thm:E} is proved in Sections~\ref{s:polygons}--\ref{s:shrink}, Theorem~\ref{thm:F} in Sections~\ref{s:criterion}--\ref{s:many}, and Theorem~\ref{thm:G} in Sections~\ref{s:limits}--\ref{s:combs}. Section~\ref{ss:used} contains an example which shows that the conditions on the surface cannot be weakened too much.
+
+
+\section{Planar flat surfaces with a half-turn}\label{s:surfaces}
+
+\subsection{Definitions}\label{ss:definitions}
+We use the definitions of \cite[Section~2]{I}. The flows and the involution $\iota$ below are fixed at every point, that is, the group laws and $\iota\phi_s=\phi_{-s}\iota$, $\iota\psi_t=\psi_{-t}\iota$ hold everywhere, and the conditions (S) and (P) refer to this version. Functions and sets matter only up to null sets, and \emph{typical} means: outside of a null set. A function $f$ on $M$ with values in a Euclidean space is \emph{absolutely continuous along $\phi$} with the derivative $f_\phi$ if for almost every $x$ the function $s\mapsto f(\phi_sx)$ agrees almost everywhere with a locally absolutely continuous function whose derivative is $f_\phi(\phi_sx)$ for almost every $s$. On such an orbit $f(\phi_sx)$ always means the value of the continuous function. The same is used for $\psi$.
+
+\begin{definition}[{\cite[Definition~2.1]{I}}]\label{def:surface}
+Let $(M,\mu)$ be a $\sigma$-finite standard measure space without atoms, $\mu(M)>0$, let $\phi=(\phi_s)_{s\in\R}$ and $\psi=(\psi_t)_{t\in\R}$ be measurable flows on $M$ that preserve $\mu$, and let $\iota$ be a measure preserving involution of $M$ with $\iota\phi_s=\phi_{-s}\iota$ and $\iota\psi_t=\psi_{-t}\iota$ for all $s,t\in\R$. We call $(M,\iota)$ a \emph{flat surface with a half-turn} if the following condition \textup{(S)} holds.
+
+For almost every $x\in M$ and all $l,\omega>0$ there are $\delta=\delta(x,l)>0$ and $r_0=r_0(x,l,\omega)>0$ such that for every $r\in(0,r_0)$ there are Borel sets $T\subset(-r,r)$ and $\Sigma\subset(-l,l)$ with $|(-r,r)\setminus T|\le\omega r$, $|(-l,l)\setminus\Sigma|\le\omega r$ and with the properties \textup{(S1)} to \textup{(S3)}. For $t\in T$ let $h_t$ be the orbit piece $s\mapsto\phi_s\psi_tx$, $|s|<l$, for $s\in\Sigma$ let $k_s$ be the orbit piece $t\mapsto\psi_t\phi_sx$, $|t|<r$, and let $H$ and $P$ be the unions of the pieces $h_t$ and of the pieces $k_s$.
+\begin{enumerate}
+\item[\textup{(S1)}] (\emph{They cross.}) For $t\in T$ and all $s\in(-l,l)$ outside of a set of measure $\le\omega r$, and for $s\in\Sigma$ and all $t\in(-r,r)$ outside of a set of measure $\le\omega r$, there are $s',t'$ with $|s'-s|,|t'-t|\le\omega r$ and $\psi_{t'}\phi_sx=\phi_{s'}\psi_tx$.
+\item[\textup{(S2)}] (\emph{They are flat coordinates.}) For every interval $I\subset(-l,l)$ of length $\delta$ the maps $(s,t)\mapsto\phi_s\psi_tx$ on $I\times T$ and $(s,t)\mapsto\psi_t\phi_sx$ on $(I\cap\Sigma)\times(-r,r)$ are injective and preserve the measure.
+\item[\textup{(S3)}] (\emph{There is little else.}) For $s\in\Sigma$ and all $t\in(-r,r)$ outside of a set of measure $\le\omega r$ we have $k_s(t)=h_{t'}(s')$ with $|s'-s|,|t'-t|\le\omega r$; for $t\in T$ and all $s\in(-l,l)$ outside of a set of measure $\le\omega r$ we have $h_t(s)=k_{s'}(t')$ with $|s'-s|,|t'-t|\le\omega r$. Let $B^\phi$ be the set of all $v\in M$ for which $\{\phi_av:-1\le a\le0\}$ meets $k_s((-r,r))\setminus H$ for a set of $s\in\Sigma$ of positive measure, and $B^\psi$ the set of all $v\in M$ for which $\{\psi_av:-1\le a\le0\}$ meets $h_t((-l,l))\setminus P$ for a set of $t\in T$ of positive measure. Then $\mu(B^\phi)\le\omega r$ and $\mu(B^\psi)\le\omega r$.
+\end{enumerate}
+The same holds with the roles of $\phi$ and $\psi$ exchanged. Moreover:
+\begin{enumerate}
+\item[\textup{(S4)}] (\emph{Null sets of times carry no flux.}) For almost every $x\in M$ and every null set $A\subset\R$ the sets $\{\psi_t\phi_sx:s\in A,\ t\in\R\}$ and $\{\phi_s\psi_tx:t\in A,\ s\in\R\}$ are null sets of $M$.
+\end{enumerate}
+\end{definition}
+
+In words, (S) says that most neighbours of an orbit segment run parallel to it. We think of $\phi$ as moving to the east and of $\psi$ as moving to the north. A compact Riemann surface with a holomorphic differential $dW$ and an involution $\iota$ with $\iota^*dW=-dW$, without the fixed points of $\iota$ and the zeros of $dW$, is a flat surface with a half-turn, if $\phi$ and $\psi$ are the flows with $dW=ds$ and $dW=i\,dt$ (almost all orbits exist for all times; the first condition in (P) below holds after a rotation of $dW$). In general $M$ need not contain any open rectangle.
+
+\begin{definition}[{\cite[Definition~2.2]{I}}]\label{def:planar}
+Let $(M,\iota)$ be a flat surface with a half-turn and $X=M/\iota$. It is \emph{planar} if the following condition \textup{(P)} holds. For almost every $x\in M$ the maps $s\mapsto\phi_sx$ and $t\mapsto\psi_tx$ from $\R$ to $X$ are injective. For every $n\in\N$, for almost every $l>0$ and almost every $(x_1,\dots,x_n)\in M^n$ the images in $X$ of the segments $\{\phi_sx_i:|s|\le l\}$ and $\{\psi_tx_i:|t|\le l\}$ meet only in finitely many points, these are inner points of the segments, always of one $\phi$-segment and one $\psi$-segment, and the graph that the segments form, with the cyclic order east, north, west, south of the four directions at each of these points, can be drawn on the sphere.
+\end{definition}
+
+\begin{definition}[{\cite[Definition~2.4]{I}}]\label{def:embedding}
+An \emph{embedding} of $(M,\iota)$ is a measurable map $Z:M\to\Sph$ with $Z\circ\iota=Z$ and
+\begin{enumerate}
+\item[\textup{(E1)}] $Z$ is absolutely continuous along $\phi$ and along $\psi$, and $Z_\psi=iZ_\phi$ almost everywhere;
+\item[\textup{(E2)}] $\int_Mh(Z)|Z_\phi|^2\,d\mu\le2\int_{\Sph}h\,dA$ for all Borel functions $h\ge0$;
+\item[\textup{(E3)}] $\mu\{Z=z\}=0$ for every $z\in\Sph$.
+\end{enumerate}
+Here $i$ is the complex structure of $\Sph$, and length and area are the spherical ones; \textup{(E1)} and \textup{(E2)} are conformally invariant, and where $Z\in\C$ one can use the euclidean ones.
+\end{definition}
+\begin{definition}\label{def:connected}
+$(M,\iota)$ is \emph{connected} if every measurable set $A\subset M$ with $\mu(\phi_sA\sd A)=\mu(\psi_sA\sd A)=0$ for all $s\in\R$ and $\mu(\iota A\sd A)=0$ is a null set or has a null complement.
+\end{definition}
+
+Let $X=M/\iota$. A function on $X$ is a function $f$ on $M$ with $f\circ\iota=f$, and for such functions we write $\int_Xf=\frac12\int_Mf\,d\mu$. A \emph{vector field} on $X$ is a pair $g=(g_1,g_2)$ of functions on $M$ with $g_i\circ\iota=-g_i$. If a function $w$ on $X$ is absolutely continuous along $\phi$ and $\psi$, then $\nabla w=(w_\phi,w_\psi)$ is a vector field on $X$. For two vector fields $g,g'$ the function $g\cdot g'=g_1g_1'+g_2g_2'$ is a function on $X$. The images in $X$ of points of $M$ are denoted by the same letters. As $\iota$ is a half-turn, the cyclic order east, north, west, south at a point of $X$ does not depend on the point of $M$ that represents it; so $X$ is oriented by $(\phi,\psi)$.
+
+\subsection{Areas and crossings}\label{ss:areas}
+The following facts are contained in \cite[Lemma~2.7]{I}. We give the short proofs, because everything in Sections~\ref{s:polygons}--\ref{s:shrink} is based on them.
+
+\begin{lemma}\label{lem:areas}
+For almost every $y\in M$ the following holds.
+\begin{enumerate}
+\item[(a)] For every $l>0$ there are $\delta>0$ and measurable sets $S_1\subset S_2\subset\dots\subset(-l,l)$, whose union has full measure in $(-l,l)$, such that for every $j$ and every interval $I\subset(-l,l)$ of length $\delta$ the map $(s,t)\mapsto\psi_t\phi_sy$ is injective and preserves the measure on $(S_j\cap I)\times(-2^{-j},2^{-j})$.
+\item[(b)] For all bounded Borel sets $O\subset\R^2$ and all Borel functions $g\ge0$ on $M$
+\begin{equation}\label{eq:areas}
+\iint_Og(\psi_t\phi_sy)\,ds\,dt=\int_Mg(x)\,\#\{(s,t)\in O:\ \psi_t\phi_sy=x\}\,d\mu(x).
+\end{equation}
+\item[(c)] The preimage of a null set of $M$ under the map $(s,t)\mapsto\psi_t\phi_sy$ is a null set of $\R^2$.
+\end{enumerate}
+The same holds with $\phi$ and $\psi$ exchanged.
+\end{lemma}
+
+\begin{proof}
+(a) Let (S) hold at $y$. By (S2) with $\omega=1$ and $r=2^{-k}$, $k\ge k_0$, there are Borel sets $\Sigma_k\subset(-l,l)$ with $|(-l,l)\setminus\Sigma_k|\le2^{-k}$ such that the map is injective and preserves the measure on $(I\cap\Sigma_k)\times(-2^{-k},2^{-k})$ for all intervals $I\subset(-l,l)$ of length $\delta=\delta(y,l)$. Let $S_j=\bigcap_{k\ge j}\Sigma_k$ for $j\ge k_0$ and $S_j=\emptyset$ for $j<k_0$. Then $|(-l,l)\setminus S_j|\le2^{1-j}$ for $j\ge k_0$.
+
+(b) Let $O\subset(-l,l)\times\R$ and let $S$ be the union of the sets $S_j$ in (a). If the interval for $t$ is shifted by $t_0$, the map is composed with $\psi_{t_0}$. So $S\times\R$ is a countable disjoint union of Borel sets on each of which the map is injective and preserves the measure. This gives \eqref{eq:areas} if on both sides only the $(s,t)$ with $s\in S$ are counted. The other $s\in(-l,l)$ form a null set, and by (S4) the points $\psi_t\phi_sy$ with these $s$ form a null set of $M$. So \eqref{eq:areas} holds as it stands. (c) follows from (b) with $g=1_N$ for a null set $N$. The last statement is clear, because (S) is symmetric in $\phi$ and $\psi$.
+\end{proof}
+
+Since $\phi_sy=\psi_tx$ if and only if $y=\phi_{-s}\psi_tx$, Lemma~\ref{lem:areas}(b), with $\phi$ and $\psi$ exchanged, gives for almost every $x\in M$, all $a<b$, $t_1<t_2$ and all Borel functions $k\ge0$ on $M$
+\begin{equation}\label{eq:crossings}
+\int_Mk(y)\,\#\{(s,t)\in(a,b)\times(t_1,t_2):\ \phi_sy=\psi_tx\}\,d\mu(y)=\int_a^b\int_{t_1}^{t_2}k(\phi_{-s}\psi_tx)\,dt\,ds .
+\end{equation}
+With $k=1$ we see that the number of the common points of $\{\phi_sy:a<s<b\}$ and $\{\psi_tx:t_1<t<t_2\}$ has the integral $(b-a)(t_2-t_1)$ over $y\in M$. In particular it is finite for almost every $(x,y)$. The same holds with $\phi$ and $\psi$ exchanged. Every orbit of $\phi$ or $\psi$ is a null set: by (S4) with $A=\{0\}$ this is true for the orbits of almost all points, and an orbit of positive measure would contain such points.
+
+\begin{lemma}\label{lem:values}
+\begin{enumerate}
+\item[(a)] Let $N$ be a null set of $M$. For almost every $(y,z)\in M^2$, and for almost every $y\in M$ with $z=y$ and with $z=\iota y$, no common point of $\{\psi_ty:t\in\R\}$ and $\{\phi_sz:s\in\R\}$ lies in $N$.
+\item[(b)] Let $f$ be absolutely continuous along $\phi$ and $\psi$. For almost every $(y,z)\in M^2$, and for almost every $y\in M$ with $z=y$ and with $z=\iota y$, the continuous versions of $f$ on the orbit of $y$ under $\psi$ and on the orbit of $z$ under $\phi$ have the same value at every common point of the two orbits. If $\sigma\subset X$ is a finite union of segments of orbits of $\phi$ through points for which Lemma~\ref{lem:areas} holds, and if $f$ is absolutely continuous along $\phi$, but along $\psi$ only on the pieces of almost every orbit that do not meet $\sigma$, this is true for all common points outside of $\sigma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For almost every $y$ the set $A=\{t:\psi_ty\in N\}$ is a null set. By (S4) $\{\phi_s\psi_ty:t\in A,\ s\in\R\}$ is a null set, and almost every $z$ is not in it. This is the claim for $(y,z)$. For $z=y$ we show that $(\psi_by,\phi_ay)$ is a typical pair for almost every $(y,a,b)$; this is enough, because these points have the same orbits under $\psi$ and $\phi$, respectively, as $y$. Let $E\subset M^2$ be a null set and $x=\phi_ay$, so that $\psi_by=\psi_b\phi_{-a}x$. For almost every $x$ the section $\{x':(x',x)\in E\}$ is a null set; by Lemma~\ref{lem:areas}(c) $(\psi_b\phi_{-a}x,x)\notin E$ for almost every $(a,b)$. As $\mu$ is invariant, the claim follows. For $z=\iota y$ the proof is the same: with $x=\phi_{-a}y$ we have $\phi_a\iota y=\iota x$ and $\psi_by=\psi_b\phi_ax$, and $\iota$ preserves $\mu$. [This case is needed for the common points in $X$ of the two orbits through one point: $\phi_sx=\iota\psi_tx$ means that $\phi_sx=\psi_{-t}\iota x$.]
+
+(b) Let $N$ be the set of the points $p$ (outside of $\sigma$ in the second case) at which $f(p)$ is not equal to the values at $0$ of the continuous versions of $s\mapsto f(\phi_sp)$ and of $t\mapsto f(\psi_tp)$, which in the second case is defined near $t=0$ for almost every $p$, because by \eqref{eq:crossings}, with $\phi$ and $\psi$ exchanged, almost every orbit of $\psi$ has only finitely many common points with $\sigma$ in bounded times. By Fubini's theorem $N$ is a null set. Now apply (a).
+\end{proof}
+
+\begin{lemma}\label{lem:quadrangles}
+There are a number $l_0>0$ and a set of positive measure of points $(a,b,c,d)\in M^4$ such that each of the segments $\{\psi_tc:|t|\le l_0\}$ and $\{\psi_td:|t|\le l_0\}$ meets each of the segments $\{\phi_sa:|s|\le l_0\}$ and $\{\phi_sb:|s|\le l_0\}$.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be a point at which (S) holds, and let $T$ and $\Sigma$ belong to $x$, $l=1$, $\omega=1/100$ and a small number $r<1$. By (S1) for every $s_1\in\Sigma$ there are for all $t_1\in T$ outside of a set of measure $\le\omega r$ numbers $s',t'$ with $|s'|,|t'|\le2$ and $\psi_{t'}\phi_{s_1}x=\phi_{s'}\psi_{t_1}x$. Let $I\subset(-1,1)$ be an interval of length $\delta(x,1)$ with $|I\cap\Sigma|>0$. So there is a set of positive measure of $(s_1,s_2,t_1,t_2)\in(I\cap\Sigma)^2\times T^2$ for which the four intersections for the pairs $(s_i,t_j)$ exist. By (S2) the maps $(s,t_1)\mapsto a=\phi_s\psi_{t_1}x$ and $(s,t_2)\mapsto b=\phi_s\psi_{t_2}x$ on $I\times T$ and $(s_1,t)\mapsto c=\psi_t\phi_{s_1}x$ and $(s_2,t)\mapsto d=\psi_t\phi_{s_2}x$ on $(I\cap\Sigma)\times(-r,r)$ are injective and preserve the measure. So the points $(a,b,c,d)$ that belong to these $(s_1,s_2,t_1,t_2)$ form a set of positive measure, and they have the property in the lemma with $l_0=4$.
+\end{proof}
+
+\subsection{Weakly holomorphic maps into the sphere}\label{ss:weak}
+We regard $\Sph$ as the unit sphere in $\R^3$. At a point $p$ of the sphere the complex structure is $v\mapsto iv=\epsilon\,p\times v$ with a sign $\epsilon\in\{1,-1\}$ that depends only on the orientation.
+
+\begin{lemma}\label{lem:weak}
+Let $G\subset\C$ be open, and let $f\in W^{1,2}_{\mathrm{loc}}(G;\R^3)$ satisfy $|f|=1$ and $f_b=if_a=\epsilon f\times f_a$ almost everywhere, where $z=a+ib$. Then $f$ agrees almost everywhere with a holomorphic map $G\to\Sph$.
+\end{lemma}
+
+\begin{proof}
+As $f\cdot f_a=0$, we also have $f_a=-\epsilon f\times f_b$. Hence in the sense of distributions
+\[
+\Delta f=\partial_af_a+\partial_bf_b=-\epsilon\bigl(\partial_a(f\times f_b)-\partial_b(f\times f_a)\bigr)=-2\epsilon f_a\times f_b ;
+\]
+the last equation is clear for smooth functions, and it follows by approximation. Moreover $\epsilon f_a\times f_b=f_a\times(f\times f_a)=|f_a|^2f=\frac12|\nabla f|^2f$. So $\Delta f=-|\nabla f|^2f$, that is, $f$ is a weakly harmonic map into the unit sphere. By H\'elein's theorem \cite{Hel} $f$ is smooth. Then $f_b=if_a$ is the Cauchy--Riemann equation.
+\end{proof}
+
+
+\section{Polygons and crossing numbers}\label{s:polygons}
+In this section $(M,\iota)$ is a planar flat surface with a half-turn.
+
+\subsection{Graphs and polygons}\label{ss:graphs}
+By Fubini's theorem there are numbers $l_1<l_2<\cdots$ with $l_m\to\infty$ such that the second condition in (P) holds for $l=l_m$, for all $m$ and $n$ and almost all $(x_1,\dots,x_n)\in M^n$. We fix this sequence; in this section and in the following ones $l$ and $l'$ are numbers of this sequence. For $\bx=(x_1,\dots,x_n)\in M^n$ let $G^l(\bx)\subset X$ be the union of the images of the segments
+\[
+\{\phi_sx_i:|s|\le l\},\qquad\{\psi_tx_i:|t|\le l\}\qquad(i=1,\dots,n).
+\]
+For typical $\bx$ this is a finite graph; its vertices are the common points of the segments and the end points of the segments. The points $x_i$ are vertices. If we take more points or a larger $l$, the graph becomes larger. By (P) the graph can be drawn on the sphere in such a way that the orientation of $X$ is respected.
+
+A \emph{polygon} in $G^l(\bx)$ is a finite path along edges of the graph. Its \emph{sides} are the maximal parts that lie on one of the segments; so there are horizontal and vertical sides. A \emph{closed polygon} ends where it begins, and a \emph{Jordan polygon} is a closed polygon with at least one edge that passes through every vertex and along every edge at most once (the first vertex, which is also the last one, is counted once). The \emph{type} of a polygon consists of the numbers $n$ and $l$, of the combinatorial structure of the graph (the order of the vertices on each segment, and which vertices on two different segments are the same point), and of the list of its sides, where a side is described by the segment that contains it and by the numbers of its end points in the order of the vertices on this segment. There are only countably many types, and the type decides whether a polygon is closed and whether it is a Jordan polygon. For every type $\tau$ the set $\Pi_\tau\subset M^n$ of the typical points $\bx$ for which $G^l(\bx)$ contains a polygon of the type $\tau$ is measurable, and the parameters $s$ and $t$ of the end points of its sides are measurable functions of $\bx$.
+
+\begin{definition}\label{def:family}
+A \emph{family of closed polygons} $(\Pi,\Lambda)$ consists of a measurable set $\Pi\subset\Pi_\tau\cap B^n$, where $\tau$ is a type of closed polygons and $B\subset M$ is a set of finite measure, and of the polygons $\Lambda(\bx)$ of the type $\tau$ in $G^l(\bx)$, $\bx\in\Pi$. We write $|\Pi|=\mu^n(\Pi)$ and $d\bx$ for the integration with respect to $\mu^n$.
+\end{definition}
+
+Let $g=(g_1,g_2)$ be a vector field on $X$ with $g_1,g_2\in L^2(M)$, and let $\gamma$ be a polygon in $G^l(\bx)$. The \emph{flux} of $g$ through $\gamma$ is
+\begin{equation}\label{eq:flux}
+\int_\gamma\st g=\int_\gamma g_1\,dt-g_2\,ds .
+\end{equation}
+Here a vertical side that runs from $\psi_\alpha x_i$ to $\psi_\beta x_i$ contributes $\int_\alpha^\beta g_1(\psi_tx_i)\,dt$, and a horizontal side from $\phi_\alpha x_i$ to $\phi_\beta x_i$ contributes $-\int_\alpha^\beta g_2(\phi_sx_i)\,ds$. This does not change if $x_i$ is replaced by $\iota x_i$, because $g_i\circ\iota=-g_i$. For almost every $\bx$ these integrals are finite for all polygons in $G^l(\bx)$. In the plane \eqref{eq:flux} is the flux from the left side of $\gamma$ to the right side.
+
+\subsection{Crossings}\label{ss:crossings}
+Let $\gamma$ be a polygon in $G^l(\bx)$ and $\Lambda$ a polygon in $G^{l'}(\bx')$, where $(\bx,\bx')$ is typical. By (P), applied to all these points and to $\max(l,l')$, and by (S4), applied to the end points of the segments, every common point $p$ of $\gamma$ and $\Lambda$ lies on exactly one horizontal and one vertical segment, and one of these two segments belongs to $\bx$ and the other one to $\bx'$. So $p$ is neither a corner nor an end point of $\gamma$ or $\Lambda$; one of the polygons passes through $p$ horizontally and the other one vertically. We say that the crossing has the sign $+1$ if the pair (direction of $\gamma$, direction of $\Lambda$) is one of
+\[
+(\text{east},\text{south}),\quad(\text{north},\text{east}),\quad(\text{west},\text{north}),\quad(\text{south},\text{west}),
+\]
+that is, if $\Lambda$ passes from the left side of $\gamma$ to the right side, and that it has the sign $-1$ otherwise. Let $\gamma\cdot\Lambda$ be the sum of the signs of all crossings, counted with multiplicity.
+
+\begin{lemma}\label{lem:zero}
+If $\gamma$ and $\Lambda$ are closed, then $\gamma\cdot\Lambda=0$.
+\end{lemma}
+
+\begin{proof}
+Both polygons lie in the graph of the points $\bx,\bx'$ and of the number $\max(l,l')$. It can be drawn on the sphere. There $\gamma$ and $\Lambda$ become closed curves that cross transversally, and the sum of the signs of the crossings of two such curves on the sphere is $0$.
+\end{proof}
+
+\subsection{Joining points}\label{ss:joining}
+Let $\sigma\subset X$ be the empty set or a finite union of segments $\{\phi_sx:|s|\le\rho\}$ of orbits of $\phi$ through points $x$ for which Lemma~\ref{lem:areas} holds; so by \eqref{eq:crossings}, with $\phi$ and $\psi$ exchanged, almost every orbit of $\psi$ has only finitely many common points with $\sigma$ in bounded times. Let $z_1,z_2,\dots$ be independent random points of $M$ whose common law has a bounded positive density with respect to $\mu$, and let $\bz_n=(z_1,\dots,z_n)$. By Fubini's theorem a property of almost all points of $M^{n+k}$ holds almost surely for $(\by,\bz_n)$ for almost every $\by\in M^k$. We write $i\approx j$ if for some $n\ge\max(i,j)$ and some $l$ the points $z_i$ and $z_j$ are joined by a polygon in $G^l(\bz_n)$ that does not meet $\sigma$. This is an equivalence relation on $\N$. For $y\in M$ let $J(y)$ be the set of all $i$ for which $y$ and $z_i$ are joined by a polygon in $G^l(y,\bz_n)$, for some $n\ge i$ and some $l$, that does not meet $\sigma$.
+
+\begin{lemma}\label{lem:components}
+Almost surely the following statements hold.
+\begin{enumerate}
+\item[(a)] For almost every $y\in M$ the set $J(y)$ is not empty, and it is contained in one equivalence class.
+\item[(b)] For almost every $(y,s)\in M\times\R$ there are $i\in\N$ and $a\in\R$ such that $z_i$ lies on the orbit of $\phi_ay$ under $\psi$ and that $\sigma$ meets neither the orbit of $y$ under $\phi$ nor the piece of the orbit of $\psi$ between $\phi_ay$ and $z_i$. In particular $i\in J(y)\cap J(\phi_sy)$.
+\item[(c)] For almost every $(y,t)\in M\times\R$ for which $\sigma$ does not meet the piece of the orbit of $\psi$ between $y$ and $\psi_ty$ there are $i\in\N$ and a number $b$ between $0$ and $t$ such that $z_i$ lies on the orbit of $\psi_by$ under $\phi$ and that $\sigma$ does not meet this orbit. In particular $i\in J(y)\cap J(\psi_ty)$.
+\item[(d)] If $\sigma=\emptyset$ and $(M,\iota)$ is connected, there is one equivalence class that contains $J(y)$ for almost every $y$.
+\end{enumerate}
+\end{lemma}
+
+By (a) $M$ is, up to a null set, the union of countably many disjoint measurable sets, one for each equivalence class. We call them the \emph{components} of $X\setminus\sigma$.
+
+\begin{proof}
+(b) Let $y$ be typical. The orbits of $\phi$ that meet $\sigma$ form a null set; so the orbit of $y$ under $\phi$ does not meet $\sigma$. For almost every $a$ the orbit of $\phi_ay$ under $\psi$ has only finitely many common points with $\sigma$ in bounded times, by \eqref{eq:crossings}. So there is $t_0(a)\in(0,1)$ such that $\psi_t\phi_ay\notin\sigma$ for $|t|<t_0(a)$. By Lemma~\ref{lem:areas}(b) the set $Q(y)$ of the points $\psi_t\phi_ay$ with $a\in\R$, $|t|<t_0(a)$ has positive measure; so almost surely some $z_i$ lies in $Q(y)$. By Fubini's theorem this is true almost surely for almost every $y$. The pairs $(y,z_i)$ and $(\phi_sy,z_i)$ are typical for almost every $(y,s)$, and in $G^l(y,z_i)$, $G^l(\phi_sy,z_i)$, with a large $l$, there are the polygons from $y$ and from $\phi_sy$ along the orbit of $\phi$ to $\phi_ay$ and then along the orbit of $\psi$ to $z_i$. They do not meet $\sigma$.
+
+(c) is proved in the same way with the set of the points $\phi_a\psi_by$, $|a|<1$, $b$ between $0$ and $t$, for which the orbit under $\phi$ does not meet $\sigma$. It has positive measure.
+
+(a) By (b) $J(y)\ne\emptyset$ for almost every $y$. For $i,j\le n$ and $l$ let $B=B_{i,j,l}(\bz_n)$ be the set of all $y$ for which $z_i$ and $z_j$ are joined by a polygon in $G^l(y,\bz_n)$ that does not meet $\sigma$. If $\mu(B)>0$, then almost surely $z_k\in B$ for some $k>n$, because these points are independent of $\bz_n$; so $i\approx j$. Hence almost surely for all $i,j,n,l$ we have $i\approx j$ or $\mu(B)=0$. Let $y$ be in none of the sets $B$ of measure $0$. If $i,j\in J(y)$, then $y\in B_{i,j,l}(\bz_n)$ for large $n$ and $l$; so $i\approx j$.
+
+(d) Let $C$ be one of the components. By (b), (c) and Fubini's theorem $\mu(\phi_sC\sd C)=\mu(\psi_sC\sd C)=0$ for almost every $s$. The numbers $s$ with this property form a subgroup of $\R$; so they are all real numbers. The graphs depend only on the images of the points in $X$; so $\mu(\iota C\sd C)=0$. By Definition~\ref{def:connected} $C$ or $M\setminus C$ is a null set. As there are only countably many components, one of them has a null complement.
+\end{proof}
+
+\subsection{Crossing numbers}\label{ss:numbers}
+From now on $(M,\iota)$ is also connected. We apply Lemma~\ref{lem:components} with $\sigma=\emptyset$ and fix one sequence $z_1,z_2,\dots$ for which its statements hold and for which $(\by,\bz_n)$ is typical for all $k$, $n$ and almost all $\by\in M^k$; here only the null sets in (P) and in Lemma~\ref{lem:areas} matter. Then almost all $y,y'\in M$ are joined by a polygon in $G^l(y,y',\bz_n)$, if $n$ and $l$ are large. Let $(\Pi,\Lambda)$ be a family of closed polygons. For almost every $(\bx,y,y')\in\Pi\times M^2$ let
+\begin{equation}\label{eq:number}
+n_{\Lambda(\bx)}(y,y')=\gamma\cdot\Lambda(\bx),\qquad\gamma\text{ a polygon from }y\text{ to }y'\text{ in }G^l(y,y',\bz_n).
+\end{equation}
+By Lemma~\ref{lem:zero} this number does not depend on $\gamma$, $n$ and $l$: for two such polygons $\gamma,\gamma'$ the path $\gamma$ followed by the reversed $\gamma'$ is a closed polygon. It is a measurable function of $(\bx,y,y')$, since we can take the first $n$, $l$ and the first type for which there is a polygon. We call it the \emph{crossing number} of $\Lambda(\bx)$ between $y$ and $y'$.
+
+\begin{lemma}\label{lem:numbers}
+Let $(\Pi,\Lambda)$ be a family of closed polygons, and let $n=n_{\Lambda(\bx)}$.
+\begin{enumerate}
+\item[(a)] For typical $(\bx,y,y',y'')$ we have $n(y,y')+n(y',y'')=n(y,y'')$. If $(\bx,y,y',\bz)$ with $\bz\in M^k$ is typical and $\gamma$ is a polygon from $y$ to $y'$ in $G^l(y,y',\bz)$, then $n(y,y')=\gamma\cdot\Lambda(\bx)$.
+\item[(b)] For almost every $(\bx,y_0,y,s)\in\Pi\times M^2\times\R$ the difference $n(y_0,\phi_sy)-n(y_0,y)$ is equal to $\gamma\cdot\Lambda(\bx)$, where $\gamma$ is the piece of the orbit of $\phi$ from $y$ to $\phi_sy$. The same holds for $\psi$.
+\item[(c)] If the $\Lambda(\bx)$ are Jordan polygons, then for typical $(\bx,y,y',y'')$ the numbers $n(y,y')$ and $n(y,y'')$ belong to $\{0,1,-1\}$, and they are equal if none of them is $0$. If moreover $|\Pi|>0$, then $n(y,y')\ne0$ on a set of positive measure of $(\bx,y,y')\in\Pi\times M^2$.
+\end{enumerate}
+\end{lemma}
+
+The null sets in this lemma can be chosen for each type $\tau$ and for the whole set $\Pi_\tau$; so they do not depend on $\Pi$. As there are only countably many types, the statements are true for almost every fixed $y_0$ in (b), or $y$ in (a) and (c), and for all families $(\Pi,\Lambda)$ at the same time.
+
+\begin{proof}
+(a) Take polygons from $y$ to $y'$, from $y'$ to $y''$ and from $y''$ to $y$. Together they are a closed polygon in $G^l(y,y',y'',\bz_n)$, and the claim follows from Lemma~\ref{lem:zero}. In the same way one compares $\gamma$ with a polygon in $G^l(y,y',\bz_n)$; both lie in $G^l(y,y',\bz,\bz_n)$.
+
+(b) The pair $(y,\phi_sy)$ is not typical in $M^2$; so we use a third point $z=\psi_t\phi_ay$. By Lemma~\ref{lem:areas}(c) the points $(\bx,y_0,y,z)$ and $(\bx,y_0,\phi_sy,z)$ are typical, each for itself, for almost all $(\bx,y_0,y,s,a,t)$. For large $l$ there are the polygons $y\to\phi_ay\to z$ in $G^l(y,z)$ and $\phi_sy\to\phi_ay\to z$ in $G^l(\phi_sy,z)$ along the orbit of $y$ under $\phi$ and the orbit of $z$ under $\psi$. By (a) $n(y_0,\phi_sy)-n(y_0,y)=n(y,z)-n(\phi_sy,z)$. The crossings between $\phi_ay$ and $z$ cancel, and what remains are the crossings on the way from $y$ to $\phi_ay$ and from there to $\phi_sy$, that is, $\gamma\cdot\Lambda(\bx)$. The proof for $\psi$ is the same.
+
+(c) Let $(\bx,y,y',y'')$ be typical, and draw the graph of these points and of $\bz_n$ on the sphere. The complement of the Jordan curve $\Lambda(\bx)$ has two components, and $y,y',y''$ do not lie on the curve. A polygon passes at every crossing from one component to the other one; all crossings from the component of $y$ to the other one have the same sign $k$, and those in the opposite direction have the sign $-k$. So $n(y,y')$ is $0$ if $y,y'$ lie in the same component, and it is $k$ otherwise. The same is true for $y''$ with the same $k$. This is the first statement.
+
+Suppose that $n=0$ almost everywhere on $\Pi\times M^2$. A Jordan polygon has a vertical side, because a horizontal segment is an arc and two of them do not meet. Let $\{\psi_tx_i:\alpha<t<\beta\}$ be a vertical side of $\Lambda(\bx)$. By Lemma~\ref{lem:areas}(c) the point $(\bx,\phi_{-a}\psi_tx_i)$ is typical for almost every $(a,t)$. So by (P) for almost every $t\in(\alpha,\beta)$ the orbit of $\psi_tx_i$ under $\phi$ has only finitely many common points with $\Lambda(\bx)$ in bounded times. Hence there is $a_0(t)>0$ such that for $0<a,a'<a_0(t)$ the piece of this orbit from $y=\phi_{-a}\psi_tx_i$ to $\phi_{a+a'}y$ meets $\Lambda(\bx)$ only once, at $\psi_tx_i$. By Lemma~\ref{lem:areas}(b) these $(\bx,y,a+a')$ form a set of positive measure, and by (b) $n(y_0,\phi_{a+a'}y)-n(y_0,y)=\pm1$ there, a contradiction.
+\end{proof}
+
+\subsection{Averages of crossing numbers}\label{ss:averages}
+The functions $n_{\Lambda(\bx)}(y_0,\cdot)$ jump across $\Lambda(\bx)$. Their averages over $\bx$ are absolutely continuous, and they will be used as test functions.
+
+\begin{proposition}\label{prop:averages}
+For almost every $y_0\in M$ the following holds for all families $(\Pi,\Lambda)$ of closed polygons and all bounded measurable functions $\eta$ on $\Pi$. The integral
+\begin{equation}\label{eq:nbar}
+\nb(y)=\int_\Pi\eta(\bx)\,n_{\Lambda(\bx)}(y_0,y)\,d\bx
+\end{equation}
+converges absolutely for almost every $y$; $\nb$ is a function on $X$, it is absolutely continuous along $\phi$ and $\psi$, and $\nb_\phi$, $\nb_\psi$ are bounded and belong to $L^1(M)$. For every vector field $g=(g_1,g_2)$ on $X$ with $g_1,g_2\in L^2(M)$
+\begin{equation}\label{eq:averages}
+\int_Xg\cdot\nabla\nb=-\int_\Pi\eta(\bx)\Bigl(\int_{\Lambda(\bx)}\st g\Bigr)d\bx .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\Pi\subset B^n$ with $\mu(B)<\infty$, and let $l$ and the number $N$ of the sides belong to the type of the polygons. For typical $y_0,y$ let $\gamma$ be a polygon from $y_0$ to $y$ in $G^{l'}(y_0,y,\bz_m)$. The number $|n_{\Lambda(\bx)}(y_0,y)|$ is at most the number of the common points of $\gamma$ and $\Lambda(\bx)$, counted with multiplicity, and by \eqref{eq:crossings} with $k=1_B$ this number has a finite integral over $B^n$. So \eqref{eq:nbar} converges absolutely. Since $y$ and $\iota y$ are the same point of $X$, $\nb\circ\iota=\nb$.
+
+\emph{The derivative along $\phi$.} For bounded measurable functions $k$ on $M$ that vanish outside of a set of finite measure let
+\begin{equation}\label{eq:W}
+\Phi(k)=-\int_\Pi\eta(\bx)\sum\int_\alpha^\beta\bigl[k(\psi_tx_i)-k(\iota\psi_tx_i)\bigr]dt\,d\bx ,
+\end{equation}
+where the sum is over the vertical sides of $\Lambda(\bx)$, which run from $\psi_\alpha x_i$ to $\psi_\beta x_i$; here $i$, $\alpha$ and $\beta$ depend on the side, and $\int_\alpha^\beta=-\int_\beta^\alpha$ if $\beta<\alpha$. Since $\int_B\int_{-l}^l|k(\psi_tx)|\,dt\,d\mu(x)$ is at most $2l\int_M|k|\,d\mu$ and at most $2l\mu(B)\sup|k|$, there is a constant $C$ with $|\Phi(k)|\le C\int_M|k|\,d\mu$ and $|\Phi(k)|\le C\sup|k|$. So there is a function $w_1\in L^\infty(M)\cap L^1(M)$ with $\Phi(k)=\int_Mkw_1\,d\mu$.
+
+By Lemma~\ref{lem:numbers}(b) for almost every $s>0$ and almost every $(\bx,y)$ the difference $n_{\Lambda(\bx)}(y_0,\phi_sy)-n_{\Lambda(\bx)}(y_0,y)$ is the sum of the signs of the crossings $p=\phi_ay$, $0<a<s$, with the vertical sides of $\Lambda(\bx)$. Let $p=\psi_tx_i$ on a side with $\alpha<\beta$. The piece of the orbit of $y$ runs to the east and the side to the north, so the sign is $-1$. If $p=\iota\psi_tx_i$ on a side with $\alpha<\beta$, then $p$ moves in the direction $-\psi$ when $t$ increases, and the sign is $+1$. For $\beta<\alpha$ the signs are the opposite ones. We multiply by $k(y)$ and integrate over $y$. By \eqref{eq:crossings}, which holds for almost every $x_i$ and all intervals at the same time, the crossings with $\psi_tx_i$ on a side with $\alpha<\beta$ give $-\int_0^s\int_\alpha^\beta k(\phi_{-a}\psi_tx_i)\,dt\,da$, and those with $\iota\psi_tx_i=\psi_{-t}\iota x_i$ give $\int_0^s\int_\alpha^\beta k(\phi_{-a}\iota\psi_tx_i)\,dt\,da$. Hence
+\[
+\int_Mk(y)\bigl[\nb(\phi_sy)-\nb(y)\bigr]d\mu(y)=\int_0^s\Phi(k\circ\phi_{-a})\,da=\int_Mk(y)\int_0^sw_1(\phi_ay)\,da\,d\mu(y).
+\]
+So $\nb(\phi_sy)-\nb(y)=\int_0^sw_1(\phi_ay)\,da$ for almost every $(y,s)$. Thus $\nb$ is absolutely continuous along $\phi$, and $\nb_\phi=w_1$.
+
+\emph{The derivative along $\psi$.} A piece of an orbit of $\psi$ that runs to the north crosses a horizontal side that runs to the east with the sign $+1$. So in the same way $\nb_\psi=w_2$ with $\int_Mkw_2\,d\mu=\int_\Pi\eta(\bx)\sum\int_\alpha^\beta[k(\phi_sx_i)-k(\iota\phi_sx_i)]\,ds\,d\bx$, where the sum is over the horizontal sides from $\phi_\alpha x_i$ to $\phi_\beta x_i$.
+
+\emph{The formula.} By Cauchy's inequality $\int_B\int_{-l}^l|k(\psi_tx)|\,dt\,d\mu(x)\le2l\mu(B)^{1/2}\|k\|_{L^2(M)}$. So \eqref{eq:W} and the formula for $w_2$ hold for all $k\in L^2(M)$. For $k=g_1$ we have $k-k\circ\iota=2g_1$, and $\int_X=\frac12\int_M$ gives
+\[
+\int_Xg_1\nb_\phi=-\int_\Pi\eta(\bx)\int_{\Lambda(\bx)}g_1\,dt\,d\bx,\qquad\int_Xg_2\nb_\psi=\int_\Pi\eta(\bx)\int_{\Lambda(\bx)}g_2\,ds\,d\bx .
+\]
+The sum of these equations is \eqref{eq:averages}. The null set of the excluded points $y_0$ comes only from Lemma~\ref{lem:numbers}; so it does not depend on $(\Pi,\Lambda)$ and $\eta$.
+\end{proof}
+
+
+\section{The potential of two plates}\label{s:potential}
+In this section and in Sections~\ref{s:ring} and~\ref{s:shrink} $(M,\iota)$ is a connected planar flat surface with a half-turn.
+
+\subsection{Dirichlet functions}\label{ss:dirichlet}
+\begin{definition}\label{def:W}
+$\cW$ is the space of all real measurable functions $w$ on $X$ that are absolutely continuous along $\phi$ and $\psi$ with $w_\phi,w_\psi\in L^2(M)$. We call them \emph{Dirichlet functions} and write
+\[
+D(w)=\int_X|\nabla w|^2=\frac12\int_M(w_\phi^2+w_\psi^2)\,d\mu .
+\]
+\end{definition}
+
+The functions $\nb$ of Proposition~\ref{prop:averages} belong to $\cW$. If $w\in\cW$, then $\max(a,\min(b,w))\in\cW$ for real $a<b$, and truncation does not increase $D$. By Cauchy's inequality and the invariance of $\mu$
+\begin{equation}\label{eq:shift}
+\int_M|w(\phi_sx)-w(x)|^2\,d\mu(x)\le s^2\int_Mw_\phi^2\,d\mu,\qquad\int_M|w(\psi_tx)-w(x)|^2\,d\mu(x)\le t^2\int_Mw_\psi^2\,d\mu .
+\end{equation}
+So if $D(w)=0$, the sets $\{w<a\}$ are invariant under $\phi$, $\psi$ and $\iota$, and $w$ is constant, because $(M,\iota)$ is connected.
+
+\begin{lemma}\label{lem:convergence}
+Let $w_j\in\cW$, and let $\nabla w_j$ converge in $L^2(M)$.
+\begin{enumerate}
+\item[(a)] If $w_j$ converges in measure on a set $B_0$ with $0<\mu(B_0)<\infty$, then $w_j$ converges in measure on every set of finite measure. The limit $w$ belongs to $\cW$, and $\nabla w=\lim\nabla w_j$.
+\item[(b)] There are constants $c_j$ such that a subsequence of $w_j-c_j$ converges almost everywhere to a function $w\in\cW$ with $\nabla w=\lim\nabla w_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The class of the sets $B$ such that $w_j$ converges in measure on all subsets of finite measure of $B$ is closed under countable unions and contains $B_0$. So it has a largest element $B_1$, up to null sets. For fixed $s$ the functions $w_j\circ\phi_s-w_j$ converge in $L^2(M)$, by \eqref{eq:shift} for the differences $w_j-w_{j'}$. On $\phi_{-s}B_1$ the functions $w_j\circ\phi_s$ converge in measure on sets of finite measure, hence $w_j$ does so, too. So $\phi_{-s}B_1\subset B_1$ up to a null set, for every $s\in\R$. The same is true for $\psi$, and $\iota B_1=B_1$, because $w_j\circ\iota=w_j$. By connectedness $M\setminus B_1$ is a null set. For fixed $s$ we can pass to the limit in $w_j(\phi_sx)-w_j(x)=\int_0^s(w_j)_\phi(\phi_ax)\,da$ and in the same formula for $\psi$. This gives the last statement.
+
+(b) We take a subsequence with $\sum_j\|\nabla w_{j+1}-\nabla w_j\|_{L^2(M)}<\infty$. Let $a_j(y)=\bigl(\int_{-1}^1|(w_{j+1}-w_j)_\phi(\phi_sy)|^2ds\bigr)^{1/2}$. Then $\sum_j\|a_j\|_{L^2(M)}<\infty$; so $\sum_ja_j(y)<\infty$ for almost every $y$. We fix a typical $y$ with this property and put $c_j=w_j(y)$. Then $w_j(\phi_sy)-c_j$ converges uniformly for $|s|\le1$. Let $\delta$ and $S_i$ be as in Lemma~\ref{lem:areas}(a) for $y$ and $l=1$, and choose $i$ and an interval $I$ of length $\delta$ with $|S_i\cap I|>0$. For almost every $s\in S_i\cap I$ and $|t|<2^{-i}$
+\begin{equation}\label{eq:vertical}
+w_j(\psi_t\phi_sy)-c_j=\bigl(w_j(\phi_sy)-c_j\bigr)+\int_0^t(w_j)_\psi(\psi_b\phi_sy)\,db .
+\end{equation}
+The map $(s,t)\mapsto\psi_t\phi_sy$ is injective on $(S_i\cap I)\times(-2^{-i},2^{-i})$ and preserves the measure. So the integrals in \eqref{eq:vertical} converge in $L^2(ds\,dt)$, and $w_j-c_j$ converges in measure on the image $B_0$ of this set, which has positive measure. By (a) $w_j-c_j$ converges in measure on all sets of finite measure, and a further subsequence converges almost everywhere.
+\end{proof}
+
+\subsection{Plates and separated pairs}\label{ss:plates}
+For $x_1,x_2\in M$ and $\rho>0$ let $\sigma_i=\sigma_i(\rho)\subset X$ be the image of $\{\phi_sx_i:|s|\le\rho\}$. We call $\sigma_1$ and $\sigma_2$ \emph{plates}. Let $w\in\cW$, and let $x_i$ be typical. By Lemma~\ref{lem:areas}(c) for almost every $s\in(-\rho,\rho)$ the function $t\mapsto w(\psi_t\phi_sx_i)$ agrees almost everywhere with a locally absolutely continuous function with the derivative $w_\psi(\psi_t\phi_sx_i)$. Its value at $t=0$ is denoted by $w|_{\sigma_i}(s)$, and the function $w|_{\sigma_i}$ on $(-\rho,\rho)$ is called the \emph{trace} of $w$ on $\sigma_i$. So traces are defined for all $w\in\cW$ at the same typical points $x_1,x_2$, although a plate is a null set.
+
+\begin{lemma}\label{lem:traces}
+Let $w_j\in\cW$ have the trace $0$ on $\sigma_1$, and let $\nabla w_j$ converge in $L^2(M)$. Then $w_j$ converges in measure on every set of finite measure to a function $w\in\cW$ with $\nabla w=\lim\nabla w_j$, and $w_j|_{\sigma_i}\to w|_{\sigma_i}$ in measure on $(-\rho,\rho)$ for $i=1,2$. In particular $w$ has the trace $0$ on $\sigma_1$.
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{lem:areas}(a) for $y=x_i$ and $l=\rho$, with $\delta$, $S_m$ and an interval $I$ of length $\delta$. For almost every $s\in S_m\cap I$ and $|t|<2^{-m}$
+\begin{equation}\label{eq:trace}
+w_j(\psi_t\phi_sx_i)=w_j|_{\sigma_i}(s)+\int_0^t(w_j)_\psi(\psi_b\phi_sx_i)\,db ,
+\end{equation}
+and as in the proof of Lemma~\ref{lem:convergence} the integrals converge in $L^2(ds\,dt)$. For $i=1$ the first term on the right side is $0$; so $w_j$ converges in measure on a set of positive measure, and Lemma~\ref{lem:convergence}(a) gives the first statement. Now all terms in \eqref{eq:trace} except for the trace are known to converge in measure on $(S_m\cap I)\times(-2^{-m},2^{-m})$. So the trace converges in measure on $S_m\cap I$, and its limit is $w|_{\sigma_i}$. For large $m$ finitely many of the sets $S_m\cap I$ cover $(-\rho,\rho)$ up to a set of small measure.
+\end{proof}
+
+\begin{definition}\label{def:separated}
+A typical pair $(x_1,x_2)\in M^2$ is \emph{separated} if there are $k\in\{1,-1\}$ and a family $(\Pi,\Lambda)$ of Jordan polygons with $|\Pi|>0$ such that $n_{\Lambda(\bx)}(x_1,x_2)=k$ for almost every $\bx\in\Pi$.
+\end{definition}
+
+Here ``typical'' means that $x_1$ and $x_2$ do not belong to the countably many null sets that are excluded in Lemma~\ref{lem:areas}, in Lemma~\ref{lem:numbers} and in Proposition~\ref{prop:averages}, and that $(\bx,x_1,x_2)$ is typical for almost every $\bx\in M^n$, for all $n$. These null sets do not depend on the family $(\Pi,\Lambda)$, which is chosen after the pair.
+
+\begin{lemma}\label{lem:separated}
+The separated pairs form a set of positive measure in $M^2$. If $(x_1,x_2)$ is separated, one can choose the family $(\Pi,\Lambda)$ and a number $\rho_0>0$ such that moreover $\Lambda(\bx)\cap\bigl(\sigma_1(\rho_0)\cup\sigma_2(\rho_0)\bigr)=\emptyset$ for every $\bx\in\Pi$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:quadrangles} there is, for $l\ge l_0$, a set of positive measure of points $\bx=(a,b,c,d)$ for which the vertical segments of $c$ and $d$ meet the horizontal segments of $a$ and $b$. In $G^l(\bx)$ we go along the segment of $b$ from the segment of $c$ to that of $d$, then along the segment of $d$ to that of $a$, along the segment of $a$ back to that of $c$, and along the segment of $c$ to the first point. The four parts of this closed polygon lie on four different segments, and two different segments have only finitely many common points. So no edge is used twice, and the closed polygon contains a Jordan polygon. As there are only countably many types, there is a family $(\Pi,\Lambda)$ of Jordan polygons with $|\Pi|>0$. By Lemma~\ref{lem:numbers}(c) and Fubini's theorem there is a set of positive measure of pairs $(y,y')$ such that $n_{\Lambda(\bx)}(y,y')$ is $1$ on a subset of $\Pi$ of positive measure, or $-1$ on such a subset. These pairs are separated.
+
+For the second statement let $(\bx,x_1,x_2)$ be typical, $\bx\in\Pi$. By (P) the horizontal segments of $x_1$ and $x_2$ have only finitely many common points with $\Lambda(\bx)$, and $x_1,x_2\notin\Lambda(\bx)$. So the supremum $\rho(\bx)\in(0,\infty]$ of all $\rho$ for which $\Lambda(\bx)$ does not meet $\sigma_1(\rho)\cup\sigma_2(\rho)$ is positive. For small $\rho_0$ the set of the $\bx\in\Pi$ with $\rho(\bx)>\rho_0$ has positive measure, and we replace $\Pi$ by this set.
+\end{proof}
+
+\begin{lemma}\label{lem:nbartrace}
+Let $(x_1,x_2)$ be a typical pair and $\rho>0$. Let $(\Pi,\Lambda)$ be a family of closed polygons with $\Lambda(\bx)\cap(\sigma_1\cup\sigma_2)=\emptyset$ for all $\bx\in\Pi$, and let $\eta$ be a bounded measurable function on $\Pi$. The function $\nb$ in \eqref{eq:nbar} with $y_0=x_1$ belongs to $\cW$. Its trace on $\sigma_1$ is $0$, and its trace on $\sigma_2$ is the constant $\int_\Pi\eta(\bx)\,n_{\Lambda(\bx)}(x_1,x_2)\,d\bx$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:averages} $\nb\in\cW$. For almost every $(s,t)$ with $|s|<\rho$ and $z=\psi_t\phi_sx_1$ the pair $(x_1,z)$ is typical, and by Lemma~\ref{lem:numbers}(a) $n_{\Lambda(\bx)}(x_1,z)=\gamma\cdot\Lambda(\bx)$, where $\gamma$ is the polygon $x_1\to\phi_sx_1\to z$ along orbits of $\phi$ and $\psi$. Its first side lies on $\sigma_1$ and does not meet $\Lambda(\bx)$. By \eqref{eq:crossings}, applied to the point $\phi_sx_1$, the number of the common points of its second side and $\Lambda(\bx)$ has an integral $\le C|t|$ over $\bx\in\Pi$, with a constant $C$ that does not depend on $s$ and $t$. So $|\nb(\psi_t\phi_sx_1)|\le C|t|\sup|\eta|$ for almost every $(s,t)$, and the trace on $\sigma_1$ is $0$. If $z=\psi_t\phi_sx_2$, then $n_{\Lambda(\bx)}(x_1,z)=n_{\Lambda(\bx)}(x_1,x_2)+n_{\Lambda(\bx)}(x_2,z)$, and the same estimate for the second term gives the trace on $\sigma_2$.
+\end{proof}
+
+\subsection{The minimum}\label{ss:minimum}
+Let $(x_1,x_2)$ be a separated pair, and let $k$, $(\Pi,\Lambda)$ and $\rho_0$ be as in Definition~\ref{def:separated} and Lemma~\ref{lem:separated}. We keep these objects fixed until the end of Section~\ref{s:shrink}. Let
+\begin{equation}\label{eq:w0}
+w_0(y)=\frac1{k|\Pi|}\int_\Pi n_{\Lambda(\bx)}(x_1,y)\,d\bx .
+\end{equation}
+By Lemma~\ref{lem:nbartrace} $w_0\in\cW$, and for $0<\rho\le\rho_0$ it has the traces $0$ on $\sigma_1(\rho)$ and $1$ on $\sigma_2(\rho)$. As the $\Lambda(\bx)$ are Jordan polygons and $n_{\Lambda(\bx)}(x_1,x_2)=k$, Lemma~\ref{lem:numbers}(c) gives $n_{\Lambda(\bx)}(x_1,y)\in\{0,k\}$ for almost every $(\bx,y)$. So $0\le w_0\le1$.
+
+\begin{lemma}\label{lem:minimum}
+Let $0<\rho\le\rho_0$ and
+\[
+c=\inf\bigl\{D(w):\ w\in\cW,\ w|_{\sigma_1}=0,\ w|_{\sigma_2}=1\bigr\}.
+\]
+Then $0<c<\infty$, and the infimum is attained by exactly one function $u$. We have $0\le u\le1$, and for every $w\in\cW$ with constant traces $b_1$ on $\sigma_1$ and $b_2$ on $\sigma_2$
+\begin{equation}\label{eq:euler}
+\int_X\nabla u\cdot\nabla w=c\,(b_2-b_1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $w_0$ is admitted, so $c<\infty$. Let $D(w_j)\to c$ with admitted $w_j$. As $\frac12(w_i+w_j)$ is admitted, the parallelogram law gives $D(w_i-w_j)\le2D(w_i)+2D(w_j)-4c\to0$. So $\nabla w_j$ converges in $L^2(M)$, and by Lemma~\ref{lem:traces} the limit $u\in\cW$ of the functions $w_j$ is admitted and $D(u)=c$. The same law shows that $D(u-u')=0$ for two minimizers $u,u'$. So $u-u'$ is constant, and it is $0$, since it has the trace $0$. If $c$ were $0$, $u$ would be constant, but it has the traces $0$ and $1$. Truncation at $0$ and $1$ does not increase $D$ and does not change the traces; so $0\le u\le1$. If $w\in\cW$ has the traces $0$ on both plates, then $D(u+\eps w)\ge D(u)$ for all real $\eps$, and this is \eqref{eq:euler} for $w$. In general we apply this to $w-b_1-(b_2-b_1)u$.
+\end{proof}
+
+
+\section{The ring map}\label{s:ring}
+Let $0<\rho\le\rho_0$, and let $\sigma_i=\sigma_i(\rho)$, $c$ and $u$ be as in Lemma~\ref{lem:minimum}. We put
+\begin{equation}\label{eq:U}
+\mathfrak m=\frac{2\pi}c,\qquad U=\mathfrak m u,\qquad\text{so that}\quad 0\le U\le\mathfrak m,\quad D(U)=\mathfrak m^2c=2\pi\mathfrak m .
+\end{equation}
+
+\subsection{Fluxes and the conjugate function}\label{ss:conjugate}
+\begin{lemma}\label{lem:flux}
+For all $n$ and $l$ and almost every $\bx\in M^n$ every closed polygon $\Lambda$ in $G^l(\bx)$ that does not meet $\sigma_1\cup\sigma_2$ satisfies
+\begin{equation}\label{eq:fluxes}
+\int_\Lambda\st\nabla U=-2\pi\,n_\Lambda(x_1,x_2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+There are only countably many types. Let $\tau$ be a type of closed polygons, $\Lambda(\bx)$ the polygon of the type $\tau$ in $G^l(\bx)$, $B\subset M$ a set of finite measure, and $\Pi$ the set of all $\bx\in\Pi_\tau\cap B^n$ for which $\Lambda(\bx)$ does not meet $\sigma_1\cup\sigma_2$. Let $\eta$ be a bounded measurable function on $\Pi$. By Lemma~\ref{lem:nbartrace}, \eqref{eq:euler} and Proposition~\ref{prop:averages} with $g=\nabla u$
+\[
+c\int_\Pi\eta(\bx)\,n_{\Lambda(\bx)}(x_1,x_2)\,d\bx=\int_X\nabla u\cdot\nabla\nb=-\int_\Pi\eta(\bx)\Bigl(\int_{\Lambda(\bx)}\st\nabla u\Bigr)d\bx .
+\]
+As $\eta$ is arbitrary, $\int_{\Lambda(\bx)}\st\nabla u=-c\,n_{\Lambda(\bx)}(x_1,x_2)$ for almost every $\bx\in\Pi$. We multiply by $\mathfrak m$.
+\end{proof}
+
+This is the place where planarity is decisive: on a surface of higher genus the fluxes of $u$ through closed polygons are in general not multiples of one number.
+
+We apply Lemma~\ref{lem:components} with $\sigma=\sigma_1\cup\sigma_2$ to a random sequence $z_1,z_2,\dots$ and fix a sequence for which its statements hold and for which Lemma~\ref{lem:flux} is true for all polygons in the graphs $G^l(\bz_n)$ and, for almost every $y$, in the graphs $G^l(y,\bz_n)$. In every equivalence class we choose one number $i_0$. For almost every $y$ in the component that belongs to this class let
+\begin{equation}\label{eq:V}
+V(y)=\int_\gamma\st\nabla U\mod2\pi ,
+\end{equation}
+where $\gamma$ is a polygon from $z_{i_0}$ to $y$ in $G^l(y,\bz_n)$, for some $n$ and $l$, that does not meet $\sigma_1\cup\sigma_2$. There is such a polygon, because $y$ is joined with some $z_i$, $i\in J(y)$, and $i\approx i_0$. If $\gamma,\gamma'$ are two of them, then $\gamma$ followed by the reversed $\gamma'$ is a closed polygon, and by \eqref{eq:fluxes} the two integrals differ by a multiple of $2\pi$. So $V:M\to\R/2\pi\Z$ is well defined; it is measurable, as we can take the first $n$, $l$ and the first type that occur, and $V\circ\iota=V$.
+
+\begin{lemma}\label{lem:conjugate}
+$V$ is absolutely continuous along $\phi$, and along $\psi$ on the pieces of almost every orbit that do not meet $\sigma_1\cup\sigma_2$, and
+\begin{equation}\label{eq:CR}
+V_\phi=-U_\psi,\qquad V_\psi=U_\phi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For almost every $(y,s)$ let $i$ and $a$ be as in Lemma~\ref{lem:components}(b). Then $y$ and $\phi_sy$ belong to the same component, and there is a polygon $\gamma_0$ from $z_{i_0}$ to $z_i$ in a graph $G^l(\bz_n)$ that does not meet $\sigma_1\cup\sigma_2$. We can compute $V(y)$ with the polygon that consists of $\gamma_0$ and of the path $z_i\to\phi_ay\to y$, and $V(\phi_sy)$ with $\gamma_0$ and the path $z_i\to\phi_ay\to\phi_sy$. So $V(\phi_sy)-V(y)$ is the flux of $\nabla U$ through the piece of the orbit from $y$ to $\phi_sy$, that is, $-\int_0^sU_\psi(\phi_ay)\,da$ modulo $2\pi$. In the same way Lemma~\ref{lem:components}(c) gives $V(\psi_ty)-V(y)=\int_0^tU_\phi(\psi_by)\,db$ modulo $2\pi$ for almost every $(y,t)$ for which the piece of the orbit of $\psi$ between $y$ and $\psi_ty$ does not meet the plates.
+\end{proof}
+
+Let $\nabla V=(V_\phi,V_\psi)=(-U_\psi,U_\phi)$. Then $\nabla U\cdot\nabla V=0$ and $|\nabla V|=|\nabla U|$. Along a polygon that does not meet the plates $\st\nabla U$ is the differential of $V$, by \eqref{eq:flux} and \eqref{eq:CR}. The function
+\begin{equation}\label{eq:q}
+q=e^{U+iV}:M\to\C\setminus\{0\}
+\end{equation}
+satisfies $q\circ\iota=q$, $q_\phi=q(U_\phi-iU_\psi)$, $q_\psi=iq_\phi$ and $|q_\phi|^2=|q|^2|\nabla U|^2$.
+
+\subsection{Injectivity}\label{ss:injective}
+\begin{proposition}\label{prop:injective}
+For all Borel functions $h\ge0$ on $[0,\mathfrak m]\times\R/2\pi\Z$
+\begin{equation}\label{eq:injective}
+\int_Xh(U,V)\,|\nabla U|^2=\int_0^\mathfrak m\!\int_0^{2\pi}h(a,b)\,db\,da .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\kappa$ be the image of the measure $|\nabla U|^2$ on $X$ under $(U,V)$, that is, $\int h\,d\kappa$ is the left side of \eqref{eq:injective}. Its total mass is $D(U)=2\pi\mathfrak m$. We use two families of test functions in \eqref{eq:euler}.
+
+\emph{First test.} Let $f$ be a $C^1$ function with compact support in $(0,\mathfrak m)\times\R/2\pi\Z$, and let $w=f(U,V)$. For almost every orbit of $\psi$ the common points with the plates are locally finite, by \eqref{eq:crossings}, and at these points $U$ has the limit $0$ or $\mathfrak m$: this is true for the orbits through $\phi_sx_i$ for almost every $s\in(-\rho,\rho)$, and the orbits through the other points of the plates form a null set by (S4). So $w=0$ near these points, and the possible jumps of $V$ do no harm. Hence $w$ is absolutely continuous along $\phi$ and $\psi$, its derivatives $f_a(U,V)\nabla U+f_b(U,V)\nabla V$ are in $L^2(M)$, and its traces on both plates are $0$. By \eqref{eq:euler}
+\[
+0=\int_X\nabla U\cdot\nabla w=\int_X\bigl(f_a(U,V)|\nabla U|^2+f_b(U,V)\nabla U\cdot\nabla V\bigr)=\int f_a\,d\kappa .
+\]
+So on $(0,\mathfrak m)\times\R/2\pi\Z$ the measure $\kappa$ is invariant under translations in the first variable: there $\kappa=da\otimes\kappa_1$ with a finite measure $\kappa_1$ on $\R/2\pi\Z$.
+
+\emph{Second test.} Let $K$ be a $C^1$ function on $[0,\mathfrak m]$ with $K=0$ near $0$ and $K=1$ near $\mathfrak m$, let $h$ be a $C^1$ function on $\R/2\pi\Z$, let $w_0$ be the function \eqref{eq:w0}, and let
+\[
+w=(K(U)-w_0)\,h(V).
+\]
+The function $K(U)-w_0$ belongs to $\cW$, it is bounded, and it has the traces $0$ on both plates. The function $h(V)$ is bounded, and it is absolutely continuous along $\phi$, and along $\psi$ away from the plates, with derivatives in $L^2(M)$. At a common point of a typical orbit of $\psi$ and a plate the first factor tends to $0$ from both sides. So $w$ is absolutely continuous also along these orbits; it belongs to $\cW$ and has the traces $0$. Its gradient is $h(V)\bigl(K'(U)\nabla U-\nabla w_0\bigr)+(K(U)-w_0)h'(V)\nabla V$. Since $\nabla U\cdot\nabla V=0$, \eqref{eq:euler} gives
+\begin{equation}\label{eq:second}
+\int_XK'(U)h(V)|\nabla U|^2=\int_Xh(V)\,\nabla U\cdot\nabla w_0 .
+\end{equation}
+We compute the right side by Proposition~\ref{prop:averages} with the vector field $g=h(V)\nabla U$ and the constant function $\eta=1/(k|\Pi|)$; then $\nb=w_0$. It is equal to
+\[
+-\frac1{k|\Pi|}\int_\Pi\Bigl(\int_{\Lambda(\bx)}h(V)\,\st\nabla U\Bigr)d\bx .
+\]
+The polygon $\Lambda(\bx)$ does not meet the plates. So $\st\nabla U=dV$ along $\Lambda(\bx)$; by Lemma~\ref{lem:values}(b) for the function $e^{iV}$, $V$ is continuous at its corners, and by \eqref{eq:fluxes} the increment of $V$ along $\Lambda(\bx)$ is $-2\pi n_{\Lambda(\bx)}(x_1,x_2)=-2\pi k$. Hence the inner integral is $-k\int_0^{2\pi}h(b)\,db$, and \eqref{eq:second} says that
+\[
+\int K'(a)h(b)\,d\kappa(a,b)=\int_0^{2\pi}h(b)\,db .
+\]
+As $K'$ vanishes near $0$ and $\mathfrak m$ and $\int_0^\mathfrak m K'=1$, the left side is $\int h\,d\kappa_1$. So $\kappa_1$ is the Lebesgue measure on $\R/2\pi\Z$, and $\kappa=da\,db$ on $(0,\mathfrak m)\times\R/2\pi\Z$. The mass of this part is $2\pi\mathfrak m$, which is the total mass of $\kappa$. So nothing is left for $U=0$ and $U=\mathfrak m$.
+\end{proof}
+
+For a real number $a$ let $\mathcal R_a=\{z\in\C:e^{-a}<|z|<e^{\mathfrak m-a}\}$. By \eqref{eq:q} and \eqref{eq:injective}, for all Borel functions $h\ge0$ on $\Sph$,
+\begin{equation}\label{eq:ring}
+\int_Mh(e^{-a}q)\,|(e^{-a}q)_\phi|^2\,d\mu=2\int_{\mathcal R_a}h\,dA\le2\int_{\Sph}h\,dA .
+\end{equation}
+Here length and area are those of $\Sph$; since \eqref{eq:ring} is invariant under conformal changes of the metric, it is enough to check it for the metric $|dz|/|z|$. So $e^{-a}q$ satisfies (E2) and, except for possible jumps across the plates, (E1).
+
+
+\section{The plates shrink to points: existence of embeddings}\label{s:shrink}
+Let $\rho_n\in(0,\rho_0]$ with $\rho_n\to0$, and let $\sigma_i^n=\sigma_i(\rho_n)$, $\mathfrak m_n$, $U_n$, $V_n$ and $q_n=e^{U_n+iV_n}$ be the objects of Section~\ref{s:ring} for $\rho=\rho_n$; the separated pair $(x_1,x_2)$ and the family $(\Pi,\Lambda)$ do not depend on $n$. We fix a set $B\subset M$ with $0<\mu(B)<\infty$. Let $a_n$ be a median of $U_n$ on $B$, that is, each of the sets $B\cap\{U_n\le a_n\}$ and $B\cap\{U_n\ge a_n\}$ has at least half of the measure of $B$, and let
+\begin{equation}\label{eq:Zn}
+Z_n=e^{-a_n}q_n:M\to\C\subset\Sph .
+\end{equation}
+
+\begin{theorem}\label{thm:canonical}
+A subsequence of $Z_n$ converges almost everywhere to an embedding of $(M,\iota)$.
+\end{theorem}
+
+By Lemma~\ref{lem:separated} there are separated pairs. So Theorem~\ref{thm:canonical} implies that every connected planar flat surface with a half-turn has an embedding, which is Theorem~\ref{thm:E}.
+
+We regard $\Sph$ as the unit sphere in $\R^3$. By \eqref{eq:ring} with $h=1$ and by $(Z_n)_\psi=i(Z_n)_\phi$
+\begin{equation}\label{eq:energy}
+\int_M|(Z_n)_\phi|^2\,d\mu=\int_M|(Z_n)_\psi|^2\,d\mu\le8\pi .
+\end{equation}
+$Z_n$ is absolutely continuous along $\phi$, and along $\psi$ on the pieces of orbits that do not meet $\sigma_1^n\cup\sigma_2^n$. By \eqref{eq:crossings} for $l>0$ the set of all $y\in M$ for which $\{\psi_ty:|t|\le l\}$ meets $\sigma_1^n\cup\sigma_2^n$ has a measure $\le16l\rho_n$ [two plates, two points of $M$ over each point of $X$, and $2l\cdot2\rho_n$ for each of them].
+
+\subsection{A convergent subsequence}\label{ss:subsequence}
+\begin{lemma}\label{lem:subsequence}
+A subsequence of $Z_n$ converges almost everywhere on $M$.
+\end{lemma}
+
+\begin{proof}
+Let $y_1,y_2,\dots$ be independent random points of $M$ whose common law has a bounded positive density with respect to $\mu$. By \eqref{eq:energy} the expectations of
+\[
+\sum_{j,m\ge1}2^{-j-m}\int_{-m}^m|(Z_n)_\phi(\phi_sy_j)|^2\,ds
+\]
+are bounded. So by Fatou's lemma the lower limit of these sums for $n\to\infty$ is almost surely finite. We fix such a sequence of points and take a subsequence of the $n$ for which the sums are bounded. Then for each $j$ the functions $s\mapsto Z_n(\phi_sy_j)$ are uniformly H\"older continuous with the exponent $\frac12$ on every bounded interval, and for a further subsequence they converge for every $j$ uniformly on bounded intervals.
+
+Let $B'\subset M$ have finite measure, and let $d$ be one of the numbers $1/2,1/3,\dots$. For almost every $y$ the set of the points $\phi_s\psi_ty$ with $|s|,|t|<d$ has positive measure, by Lemma~\ref{lem:areas}(b). So we could choose the points $y_j$ such that for almost every $y$ and all these $d$ there is a $j$ with $y_j=\phi_s\psi_ty$, $|s|,|t|<d$, and such that $(y,y_j)$ is typical for all $j$. Hence there are a number $J$ and a set $B''\subset B'$ with $\mu(B'\setminus B'')<d$ such that for $y\in B''$ this is true with some $j\le J$. For such $y$ let $p=\psi_ty=\phi_{-s}y_j$. If $n$ and $n'$ are large, $|Z_n(p)-Z_{n'}(p)|<d$ for all these points $p$. If $\{\psi_by:|b|\le1\}$ does not meet $\sigma_1^n\cup\sigma_2^n$, then by Lemma~\ref{lem:values}(b) $Z_n$ has the same value at $p$ along the orbits of $y$ and of $y_j$, and
+\[
+|Z_n(y)-Z_n(p)|\le(d\,e_n(y))^{1/2},\qquad e_n(y)=\int_{-d}^d|(Z_n)_\psi(\psi_by)|^2\,db,\qquad\int_Me_n\,d\mu\le16\pi d .
+\]
+So $|Z_n-Z_{n'}|\le d+2d^{1/2}$ on $B''$ outside of the set where $e_n>1$ or $e_{n'}>1$, whose measure is at most $32\pi d$, and of a set whose measure tends to $0$ as $n,n'\to\infty$. As $d$ is arbitrary, the subsequence is a Cauchy sequence in measure on $B'$. So it converges in measure on all sets of finite measure, and a further subsequence converges almost everywhere.
+\end{proof}
+
+\subsection{The limit is an embedding}\label{ss:limit}
+\begin{proof}[Proof of Theorem~\ref{thm:canonical}]
+By Lemma~\ref{lem:subsequence} and \eqref{eq:energy} we can assume that $Z_n\to Z$ almost everywhere and that $(Z_n)_\phi$ and $(Z_n)_\psi$ converge weakly in $L^2(M;\R^3)$. Clearly $Z\circ\iota=Z$.
+
+\emph{(E1).} We multiply $Z_n(\phi_sx)-Z_n(x)=\int_0^s(Z_n)_\phi(\phi_ax)\,da$ by a bounded function $k(x)$ that vanishes outside of a set of finite measure, integrate over $x$ and let $n\to\infty$. This gives $Z(\phi_sx)-Z(x)=\int_0^sg_1(\phi_ax)\,da$ almost everywhere with the weak limit $g_1$ of $(Z_n)_\phi$. For $\psi$ the corresponding equation for $Z_n$ holds for all $x$ outside of the set where $\{\psi_bx:|b|\le|t|\}$ meets the plates; its measure is at most $16|t|\rho_n$, and by Cauchy's inequality this set does not matter in the limit. So $Z$ is absolutely continuous along $\phi$ and $\psi$, and $Z_\phi$, $Z_\psi$ are the weak limits. The equation $(Z_n)_\psi=i(Z_n)_\phi$ on the sphere means $(Z_n)_\psi=\pm Z_n\times(Z_n)_\phi$ in $\R^3$, with a sign that depends only on the orientation. As $Z_n\to Z$ almost everywhere and boundedly, the right side converges weakly to $\pm Z\times Z_\phi$. So $Z_\psi=iZ_\phi$.
+
+\emph{(E2).} Let $h\ge0$ be continuous on $\Sph$. Then $h(Z_n)^{1/2}(Z_n)_\phi\to h(Z)^{1/2}Z_\phi$ weakly in $L^2(M;\R^3)$, and by \eqref{eq:ring}
+\[
+\int_Mh(Z)|Z_\phi|^2\,d\mu\le\liminf_{n\to\infty}\int_Mh(Z_n)|(Z_n)_\phi|^2\,d\mu\le2\int_{\Sph}h\,dA .
+\]
+So the image of the measure $|Z_\phi|^2\mu$ under $Z$ is at most $2\,dA$ on continuous functions, hence on all Borel functions $h\ge0$.
+
+\emph{$Z$ is not constant.} Suppose that $Z=z_0$ almost everywhere. On $B$ we have $|Z_n|\le1$ on at least half of the measure and $|Z_n|\ge1$ on at least half of it. So $z_0\in\C$ and $|z_0|=1$. As in the proof of Proposition~\ref{prop:averages}, \eqref{eq:energy} shows that the integrals
+\[
+\int_\Pi\int_{\Lambda(\bx)}|dZ_n|^2\,d\bx
+\]
+are bounded, where the inner integral is the integral of the square of the derivative over the sides; and for almost every $\bx$ we have $Z_n\to z_0$ at almost every point of $\Lambda(\bx)$. By Fatou's lemma for almost every $\bx\in\Pi$ there is a subsequence for which the inner integrals are bounded, and then $Z_n\to z_0$ uniformly on $\Lambda(\bx)$. Hence for large $n$ in this subsequence the increment of $\arg Z_n=V_n$ along the closed polygon $\Lambda(\bx)$ is $0$. But by \eqref{eq:fluxes} it is $-2\pi k$, a contradiction.
+
+\emph{(E3).} Let $z\in\Sph$, $B_z=\{Z=z\}$, and let $r(y)=\frac1{10}|y-z|$ for $y\in\Sph$, $\beta(y)=1/(r(y)\log(1/r(y)))$. Then $\beta\in L^2(\Sph)$. We put $\beta(Z)|Z_\phi|=0$ on $B_z$; on almost every orbit of $\phi$ we have $Z_\phi=0$ at almost every time at which $Z=z$. By (E2) $\int_{-l}^l\beta(Z(\phi_sx))|Z_\phi(\phi_sx)|\,ds<\infty$ for all $l$ and almost every $x$. Since $\log\log(1/r)\to\infty$ at $z$, this integral is infinite if the curve $s\mapsto Z(\phi_sx)$, $|s|\le l$, contains $z$ and another point. So almost every orbit of $\phi$ either is contained in $B_z$, up to a null set of times, or $Z\ne z$ on the whole orbit. The same is true for $\psi$. So $B_z$ is invariant under $\phi$ and $\psi$, and $\iota B_z=B_z$. By connectedness $\mu(B_z)=0$ or $\mu(M\setminus B_z)=0$, and the second case has been excluded.
+\end{proof}
+
+\begin{remark}\label{rem:area}
+For every $n$ the image of $Z_n$ has full area in the ring $\mathcal R_{a_n}$. For the limit $Z$ we have only the inequality (E2). There are embeddings $Z$ for which $\Sph\setminus Z(M)$ has positive area; we do not know whether this can happen for the limits in Theorem~\ref{thm:canonical}.
+\end{remark}
+
+\subsection{What was used}\label{ss:used}
+In Sections~\ref{s:surfaces}--\ref{s:shrink} we have used of the condition (S) only (S1), in Lemma~\ref{lem:quadrangles}, and (S2) and (S4). The condition (S3) enters in this paper only through the results that we quote from \cite{I}. Of (P) we have used that almost all orbits are injective in $X$, that two closed polygons have the crossing number $0$, and that a Jordan polygon has two sides.
+
+The usual proof that a planar Riemann surface is a plane domain (Hilbert, Courant) also starts with the minimum of Dirichlet's integral, and there the map onto a slit domain is injective by the argument principle. Here there are no open sets on which one could count preimages. Proposition~\ref{prop:injective} replaces the argument principle: the first test says that the number of the preimages of $q$ does not depend on $|q|$, and the second test says that for almost every argument of $q$ the mean of this number over $|q|$, with respect to $d|q|/|q|$, is $1$.
+
+\begin{example}[interleaved half-planes]\label{ex:interleaved}
+\emph{\textup{(S1)}, \textup{(S2)}, \textup{(P)} and connectedness alone do not imply that there is an embedding.} Let $\varsigma:(0,\infty)\to(0,\infty)$ and $\tau:\R\to\R$ be increasing homeomorphisms whose derivatives are $0$ almost everywhere. Choose Borel sets $U_1\subset(0,\infty)$ and $V_0\subset\R$ of full Lebesgue measure with $|\varsigma(U_1)|=0$ and $|\tau(V_0)|=0$, and let $U_0=(0,\infty)\setminus U_1$, $V_1=\R\setminus V_0$. Let $X$ be the plane with the coordinates $(a,b)$. The flow $\phi$ moves along the lines $b=\mathrm{const}$ to the right, and $\psi$ along the lines $a=\mathrm{const}$ upwards, with the times
+\begin{align*}
+\phi:&\quad s=a\ \text{ for }a\le0;\qquad\text{for }a>0:\ s=\varsigma(a)\text{ if }b\in V_0,\quad s=a\text{ if }b\in V_1;\\
+\psi:&\quad t=b+\tau(b)\ \text{ for }a\le0;\qquad t=b\text{ if }a\in U_0;\qquad t=\tau(b)\text{ if }a\in U_1 .
+\end{align*}
+Let $\mu$ be $da\,(db+d\tau)$ on $\{a<0\}$, $d\varsigma\,db$ on $U_0\times V_0$, $da\,d\tau$ on $U_1\times V_1$, and $0$ on the rest. Note that $db$, $d\tau$, $d\varsigma$ and $da$ (on $(0,\infty)$) are carried by $V_0$, $V_1$, $U_0$ and $U_1$, respectively. $M$ consists of two copies of $X$ that are exchanged by $\iota$, and on the second copy the flows run backwards.
+
+\emph{The flows preserve $\mu$}, because $\mu$ is the product of the time and of a measure on the set of the lines: for $\phi$ of $db$ on $V_0$ and $d\tau$ on $V_1$; for $\psi$ of $da$ on $\{a<0\}\cup U_1$ and $d\varsigma$ on $U_0$.
+
+\emph{\textup{(S1)} and \textup{(S2)}.} Let $x=(a_0,b_0)$ with $a_0<0$, $b_0\in V_0$, $\tau'(b_0)=0$. For $t\in(-r,r)$ let $\psi_tx=(a_0,b)$, $T=\{t:b\in V_0\}$, and $\Sigma=\{s:\phi_sx\in\{a<0\}\cup(U_0\times V_0)\}$. Then $\Sigma$ has full measure, and $|(-r,r)\setminus T|\le|\tau(b_0+r)-\tau(b_0-r)|=o(r)$. The orbits $h_t$ and $k_s$ cross at $(a(s),b(t))$, at the same time $s$ and at times $t'$ with $|t'-t|\le|\tau(b)-\tau(b_0)|=o(r)$. The maps in (S2) are $(s,t)\mapsto(a(s),b)$; they are injective, and $ds\,dt$ becomes $\mu$. If $b_0\in V_1$, the same is true for $d\tau$-almost every $b_0$ with the roles of $db$ and $d\tau$ exchanged. In the remaining cases ($a_0>0$, or $\phi$ and $\psi$ exchanged) the proof is the same or simpler.
+
+\emph{\textup{(P)} and connectedness.} All orbits are horizontal and vertical lines of a plane, and all their intersections belong to $X$. An invariant set is trivial in $\{a<0\}$, where the flows are those of a half-plane, and every orbit of $\phi$ enters $\{a<0\}$.
+
+\emph{There is no embedding.} Let $Z$ be one. The coordinates
+\[
+W_0=a+i(b+\tau(b))\ \text{ on }\{a<0\},\qquad W_A=\varsigma(a)+ib\ \text{ on }U_0\times V_0,\qquad W_C=a+i\tau(b)\ \text{ on }U_1\times V_1
+\]
+map these sets, up to null sets, onto half-planes, $\mu$ to the area, and $\phi$, $\psi$ to the horizontal and vertical unit flows. By (E1) and (E2) $Z$ becomes in each of them a map $f_0$, $f_A$, $f_C$ into $\Sph\subset\R^3$ with square integrable derivatives that satisfies the assumptions of Lemma~\ref{lem:weak}; so these three maps are holomorphic. By (E2) and (E3) almost every value is taken at most once by the three maps together. So they are injective, and their images $G_0,G_A,G_C$ are disjoint open sets. By (E1) for almost every $b\in V_0$ the function $Z(\cdot,b)$ has the same limit $\alpha(b)$ from both sides of $a=0$, so $f_0$ and $f_A$ have the same boundary value there; for $d\tau$-almost every $b\in V_1$ the same is true for $f_0$ and $f_C$. As $\alpha(b)$ is a boundary point of $G_0$ and of $G_A$ or $G_C$, it lies in none of the three open sets. As $f_0$ omits the open set $G_A$, it is bounded after a M\"obius map, and by the theorem of F. and M.~Riesz every value of $\alpha$ is taken only on a null set for $db+d\tau$. Both $V_0$ and $V_1$ have positive measure (for $db$ and $d\tau$) in every interval. So there are $b_1<b_2<b_3<b_4$ with $b_1,b_3\in V_0$, $b_2,b_4\in V_1$ and four different values $\alpha(b_i)$.
+
+Join the ends of the lines $b_1$ and $b_3$ by a simple arc in the half-plane of $W_0$ and by one in the half-plane of $W_A$, which begin and end horizontally. The images of these arcs and the points $\alpha(b_1),\alpha(b_3)$ form a Jordan curve $\mathcal J$. The ends of the lines $b_2$ and $b_4$ in $\{a<0\}$ are on different sides of the first arc. Since $\mathcal J\cap G_0$ is only the image of this arc, they are mapped to different sides of $\mathcal J$, and $\alpha(b_2),\alpha(b_4)\notin\mathcal J$ lie in different components of $\Sph\setminus\mathcal J$. But both points belong to the closure of the connected set $G_C$, which does not meet $\mathcal J$. This is a contradiction. In this example (S4) and the last part of (S3) are violated: the times $s$ at which a line $b\in V_0$ meets the lines $a\in U_1$ form a null set, but these lines carry the flux $|U_1\cap(0,a)|>0$.
+\end{example}
+
+
+\section{Dirichlet functions on the surface and on the sphere}\label{s:criterion}
+In Sections~\ref{s:criterion}--\ref{s:many} we prove Theorem~\ref{thm:F}. Let $(M,\iota)$ be a connected planar flat surface with a half-turn.
+
+\subsection{Two results of the companion paper}\label{ss:quoted}
+We quote two results that hold for every embedding $Z$ of a flat surface with a half-turn. The first one says that $Z$ is asymptotically linear near the points of typical orbits. Let $Q_N=(-N,N)^2$, and let $B(z,r)$ be the closed disc.
+
+\begin{proposition}[windows, {\cite[Proposition~3.1]{I}}]\label{prop:windows}
+For every $z\in\Sph$ almost every orbit of $\phi$ and of $\psi$ avoids $z$, that is, the continuous function $s\mapsto Z(\phi_sx)$ or $t\mapsto Z(\psi_tx)$ does not take the value $z$. We have $Z_\phi\ne0$ almost everywhere. For almost every $x_0\in M$ and every $s_0\in\R$ the following holds. Let $z_0=Z(\phi_{s_0}x_0)\in\C$, $N\ge1$, $l>|s_0|+1$, and for small $r$ let $T$ and $\Sigma$ be the sets in \textup{(S)} for $x_0$, $l$, for $2Nr$ in the place of $r$ and for $\omega=\omega(r)$, where $\omega(r)\to0$ sufficiently slowly. There are numbers $b_r\in\C\setminus\{0\}$, independent of $N$, $l$, $T$, $\Sigma$, with $b_r\to0$ and $b_{\eta r}/b_r\to\eta$ uniformly for $\frac12\le\eta\le1$, such that for
+\[
+z^r(s,t)=\frac{Z(\phi_{s_0+rs}\psi_{rt}x_0)-z_0}{b_r},\qquad\tilde z^r(s,t)=\frac{Z(\psi_{rt}\phi_{s_0+rs}x_0)-z_0}{b_r}\qquad((s,t)\in Q_{2N}),
+\]
+$U_r=\{(s,t)\in Q_{2N}:rt\in T,\ |z^r(s,t)|<N\}$ and $\tilde U_r=\{(s,t)\in Q_{2N}:s_0+rs\in\Sigma,\ |\tilde z^r(s,t)|<N\}$ we have, as $r\to0$:
+\begin{enumerate}
+\item[(a)] $z^r\to s+it$ and $\tilde z^r\to s+it$ in measure on $Q_{2N}$;
+\item[(b)] $|U_r\sd B(0,N)|\to0$, $|\tilde U_r\sd B(0,N)|\to0$, $\iint_{U_r}|\partial_sz^r-1|^2\,ds\,dt\to0$ and $\iint_{\tilde U_r}|\partial_t\tilde z^r-i|^2\,ds\,dt\to0$;
+\item[(c)] for small $r$ the map $(s,t)\mapsto\phi_{s_0+rs}\psi_{rt}x_0$ is injective on $U_r$, and the image of $E\subset U_r$ has the measure $r^2|E|$; $z^r(U_r)$ covers $B(0,N)$ up to a set whose area tends to $0$. The same is true for $(s,t)\mapsto\psi_{rt}\phi_{s_0+rs}x_0$, $\tilde U_r$ and $\tilde z^r$.
+\end{enumerate}
+The same holds at $\psi_{t_0}x_0$ for every $t_0\in\R$, with $\phi_{rs}\psi_{t_0+rt}x_0$ and $\psi_{t_0+rt}\phi_{rs}x_0$ in the place of $\phi_{s_0+rs}\psi_{rt}x_0$ and $\psi_{rt}\phi_{s_0+rs}x_0$.
+\end{proposition}
+
+\begin{proposition}[injectivity, {\cite[Proposition~3.2]{I}}]\label{prop:injI}
+There is a null set $O\subset M$ such that $Z(x)=Z(y)$ for $x,y\in M\setminus O$ implies $y\in\{x,\iota x\}$. There is a set $Z(M)\subset\Sph$, unique up to area $0$, such that for all Borel functions $h\ge0$ on $\Sph$
+\begin{equation}\label{eq:image}
+\int_Xh(Z)|Z_\phi|^2=\int_{Z(M)}h\,dA .
+\end{equation}
+\end{proposition}
+
+\subsection{Transport}\label{ss:transport}
+Let $Z$ be an embedding of $(M,\iota)$. If $N\subset\Sph$ is a null set, then $Z^{-1}(N)$ is a null set, by \eqref{eq:image} and $Z_\phi\ne0$. So functions on $\Sph$ that are defined almost everywhere can be composed with $Z$. Conversely, since $Z$ is injective on $X$ up to a null set, every measurable function $w$ on $X$ is of the form $W\circ Z$ with a measurable function $W=w\circ Z^{-1}$ on $Z(M)$. For $w\in\cW$ there is exactly one measurable field $\beta_w$ of covectors on $Z(M)$ with
+\begin{equation}\label{eq:beta}
+w_\phi=\beta_w(Z_\phi),\qquad w_\psi=\beta_w(Z_\psi)
+\end{equation}
+at the point $Z(x)$, for almost every $x\in M$; it is well defined on $X$, because $w_\phi,w_\psi,Z_\phi,Z_\psi$ change their signs under $\iota$. We orient $\Sph$ such that $Z_\phi$, $Z_\psi=iZ_\phi$ is a positive basis. These two vectors are orthogonal and have the same length. So \eqref{eq:image} gives for $v,w\in\cW$
+\begin{equation}\label{eq:transport}
+\int_X\nabla v\cdot\nabla w=\int_{Z(M)}\langle\beta_v,\beta_w\rangle\,dA,\qquad[v,w]:=\int_X(v_\phi w_\psi-v_\psi w_\phi)=\int_{Z(M)}\beta_v\wedge\beta_w .
+\end{equation}
+
+\begin{lemma}[chain rule]\label{lem:chain}
+If $W\in W^{1,2}(\Sph)$, then $w=W\circ Z\in\cW$ and $\beta_w=dW$ almost everywhere on $Z(M)$. In particular $D(w)\le\int_{\Sph}|dW|^2\,dA$.
+\end{lemma}
+
+\begin{proof}
+For smooth $W$ this follows from (E1) and \eqref{eq:transport}. In general let $W_j$ be smooth functions with $W_j\to W$ in $W^{1,2}(\Sph)$ and almost everywhere. Then $W_j\circ Z\to W\circ Z$ almost everywhere, and by \eqref{eq:transport} the derivatives converge in $L^2(M)$ to $dW(Z_\phi)$ and $dW(Z_\psi)$. For fixed $s$ we can pass to the limit in $W_j(Z(\phi_sx))-W_j(Z(x))=\int_0^s(dW_j(Z_\phi))(\phi_ax)\,da$, and in the same formula for $\psi$.
+\end{proof}
+
+If we regard $\Sph$ as the unit sphere in $\R^3$, the three coordinates of an embedding belong to $\cW$, by (E1) and (E2). For $w\in\cW$ let $w_k=\max(-k,\min(k,w))$. Then $D(w-w_k)\to0$ as $k\to\infty$. If $v,w\in\cW$ are bounded, then $vw\in\cW$ and $\nabla(vw)=v\nabla w+w\nabla v$.
+
+\subsection{A decomposition}\label{ss:decomposition}
+Let $\cL$ be the Hilbert space of all vector fields $g=(g_1,g_2)$ on $X$ with $g_1,g_2\in L^2(M)$ and the scalar product $\langle g,g'\rangle=\int_Xg\cdot g'$. For $g\in\cL$ let
+\[
+\st g=(-g_2,g_1) .
+\]
+So $\st$ is an isometry of $\cL$, $\st\st g=-g$, and $\int_\gamma\st g$ in \eqref{eq:flux} is the line integral of $\st g$ along $\gamma$. For $v,w\in\cW$
+\begin{equation}\label{eq:bracket}
+[v,w]=-\langle\nabla v,\st\nabla w\rangle .
+\end{equation}
+The space $\cE=\{\nabla w:w\in\cW\}$ is a closed subspace of $\cL$, by Lemma~\ref{lem:convergence}(b).
+
+\begin{lemma}\label{lem:hodge}
+If $g\in\cL$ is orthogonal to $\cE$, then $g\in\st\cE$.
+\end{lemma}
+
+\begin{proof}
+Let $(\Pi,\Lambda)$ be a family of closed polygons, $\eta$ a bounded measurable function on $\Pi$, and $\nb$ the function \eqref{eq:nbar} for a typical point $y_0$. As $\nb\in\cW$, \eqref{eq:averages} gives
+\[
+0=\langle g,\nabla\nb\rangle=-\int_\Pi\eta(\bx)\Bigl(\int_{\Lambda(\bx)}\st g\Bigr)d\bx .
+\]
+Since $\eta$ is arbitrary and there are only countably many types, $\int_\Lambda\st g=0$ for all $n$ and $l$, almost every $\bx\in M^n$ and all closed polygons $\Lambda$ in $G^l(\bx)$. We take a random sequence as in Lemma~\ref{lem:components} with $\sigma=\emptyset$ and fix $z_1,z_2,\dots$ such that the statements of this lemma hold and that $\int_\Lambda\st g=0$ for all closed polygons in the graphs $G^l(\bz_n)$ and, for almost every $y$, in the graphs $G^l(y,\bz_n)$. By Lemma~\ref{lem:components}(d) there is $i_0$ such that for almost every $y$ there is a polygon $\gamma$ from $z_{i_0}$ to $y$ in some $G^l(y,\bz_n)$. Let $v(y)=\int_\gamma\st g$. This does not depend on $\gamma$, and as in the proof of Lemma~\ref{lem:conjugate}, with the parts (b) and (c) of Lemma~\ref{lem:components}, we see that $v$ is a measurable function on $X$ that is absolutely continuous along $\phi$ and $\psi$ with $v_\phi=-g_2$, $v_\psi=g_1$. So $v\in\cW$, $\nabla v=\st g$, and $g=-\st\nabla v\in\st\cE$.
+\end{proof}
+
+This lemma is the place where planarity enters into the criterion. On a surface of higher genus there are harmonic fields that are orthogonal to $\cE$ but not contained in $\st\cE$.
+
+\subsection{The easy parts of Theorem~\ref{thm:F}}\label{ss:easy}
+We show that (b), (c) and (d) are equivalent, that (d) can be stated for one embedding or for every embedding, and that they imply (a). The implication from (a) to (b) is the subject of Sections~\ref{s:canonical} and~\ref{s:many}.
+
+\begin{proof}[\textup{(b)} implies \textup{(c)}]
+Let $g=a+ib$ be a holomorphic Dirichlet function. The equation $g_\psi=ig_\phi$ means $a_\psi=-b_\phi$ and $b_\psi=a_\phi$. So $[a,b]=\int_X(a_\phi^2+a_\psi^2)=D(a)=D(b)$. By (b) this is $0$, and $a$ and $b$ are constant, as was remarked after \eqref{eq:shift}.
+\end{proof}
+
+\begin{proof}[\textup{(c)} implies \textup{(b)}]
+Suppose that (b) is false. By \eqref{eq:bracket} $\st\cE$ is not contained in the orthogonal complement $\cE^\perp$ of $\cE$ in $\cL$. By Lemma~\ref{lem:hodge} $\cE^\perp\subset\st\cE$, and both are closed subspaces. So $\st\cE$ is the orthogonal sum of $\cE^\perp$ and of the space of all elements of $\st\cE$ that are orthogonal to $\cE^\perp$, which is $\st\cE\cap\cE$; hence $\st\cE\cap\cE\ne\{0\}$. So there are $a,b\in\cW$ with $\nabla a=\st\nabla b\ne0$, that is, $a_\phi=-b_\psi$ and $a_\psi=b_\phi$. Then $g=a-ib$ satisfies $g_\psi=b_\phi+ia_\phi=ig_\phi$, and it is not constant.
+\end{proof}
+
+\begin{proof}[\textup{(d)} implies \textup{(b)}]
+For $V,W\in W^{1,2}(\Sph)$ we have $\int_{\Sph}dV\wedge dW=0$, because this is true for smooth functions. If $\Sph\setminus Z(M)$ has area $0$, then $[V\circ Z,W\circ Z]=\int_{\Sph}dV\wedge dW=0$ by \eqref{eq:transport} and Lemma~\ref{lem:chain}.
+\end{proof}
+
+\begin{proof}[\textup{(b)} implies \textup{(d)} for every embedding $Z$]
+There is an embedding by Theorem~\ref{thm:E}. \emph{Full area.} Every smooth $1$-form $\beta$ on $\Sph\subset\R^3$ is a finite sum of forms $f\,dh$ with smooth functions $f,h$. By \eqref{eq:transport} and (b) $\int_{Z(M)}df\wedge dh=[f\circ Z,h\circ Z]=0$. So $\int_{Z(M)}d\beta=0$ for all $\beta$. The forms $d\beta$ are all smooth $2$-forms with the integral $0$; hence the indicator function of $Z(M)$ is constant almost everywhere. By \eqref{eq:image} and $Z_\phi\ne0$ $Z(M)$ is not a null set. So $\Sph\setminus Z(M)$ has area $0$.
+
+\emph{All Dirichlet functions.} By Lemma~\ref{lem:chain} it is enough to show that every $w\in\cW$ is of the form $W\circ Z$ with $W\in W^{1,2}(\Sph)$. Let first $w$ be bounded, $W=w\circ Z^{-1}$. For smooth $f,h$ the function $(f\circ Z)w$ belongs to $\cW$, and by (b) and \eqref{eq:transport}
+\[
+0=[(f\circ Z)w,h\circ Z]=\int_{\Sph}(f\beta_w+W\,df)\wedge dh .
+\]
+Adding up such equations we get $\int_{\Sph}W\,d\beta=-\int_{\Sph}\beta_w\wedge\beta$ for all smooth $1$-forms $\beta$. So $dW=\beta_w$ in the sense of distributions, and as $\beta_w$ is square integrable, $W\in W^{1,2}(\Sph)$. If $w$ is not bounded, let $w_k=\max(-k,\min(k,w))$ and $W_k=\max(-k,\min(k,W))$. Then $\int_{\Sph}|dW_k|^2\,dA\le D(w)$, and $W_k\to W$ almost everywhere, where $W$ is finite almost everywhere. There is $R$ such that $\{|W|\le R\}$ has positive area; so by Poincar\'e's inequality the functions $W_k$ are bounded in $W^{1,2}(\Sph)$. Hence $W\in W^{1,2}(\Sph)$.
+\end{proof}
+
+\begin{proof}[\textup{(b)} implies \textup{(a)}]
+Let $Z_1$ and $Z_2$ be embeddings. The three coordinates of $Z_2$ belong to $\cW$. By (d) for $Z_1$ there is a map $f\in W^{1,2}(\Sph;\R^3)$ with $Z_2=f\circ Z_1$ almost everywhere, and $|f|=1$. By Lemma~\ref{lem:chain} $(Z_2)_\phi=df((Z_1)_\phi)$ and $(Z_2)_\psi=df(i(Z_1)_\phi)$. As $(Z_2)_\psi=i(Z_2)_\phi$ and $\Sph\setminus Z_1(M)$ has area $0$, $df\circ i=i\circ df$ almost everywhere on $\Sph$. So $f$ is a holomorphic map $\Sph\to\Sph$, by Lemma~\ref{lem:weak}. By (E3) it is not constant. If $f(Z_1(x))=f(Z_1(y))$ for typical $x,y$, then $Z_2(x)=Z_2(y)$, so $y\in\{x,\iota x\}$ by Proposition~\ref{prop:injI}, and $Z_1(x)=Z_1(y)$. So $f$ is injective on a set of full area. A rational map of degree $\ge2$ maps two disjoint small open sets onto the same disc, and it is not injective on a set of full area. Hence $f$ is a M\"obius map.
+\end{proof}
+
+So far we know that (b), (c) and (d) are equivalent, that in (d) ``one embedding'' can be replaced by ``every embedding'', and that (b) implies (a). It remains to show: \emph{if \textup{(b)} is false, there are uncountably many embeddings no two of which are equivalent.}
+
+
+\section{Canonical embeddings}\label{s:canonical}
+Let $(M,\iota)$ be a connected planar flat surface with a half-turn. In this section we show that the construction of Sections~\ref{s:potential}--\ref{s:shrink} can be carried out for almost every pair $(x_1,x_2)$, that the embedding obtained has its zero and its pole at the images of $x_1$ and $x_2$ in the sense of Lemma~\ref{lem:pole}, and that it satisfies an orthogonality relation if it has full area.
+
+\subsection{Winding numbers on the sphere}\label{ss:winding}
+For a closed rectifiable curve $\alpha$ in $\Sph$ and points $p,p'$ not on $\alpha$ let $\ind_\alpha(p,p')$ be $\frac1{2\pi}$ times the increment of $\arg\frac{z-p'}{z-p}$ along $\alpha$, with the obvious change if one of the points is $\infty$. This is an integer, and $\ind_\alpha(p,p')+\ind_\alpha(p',p'')=\ind_\alpha(p,p'')$. So $\ind_\alpha(p,p')=I_\alpha(p')-I_\alpha(p)$ with a function $I_\alpha$ on $\Sph\setminus\alpha$, which we normalize by $\int_{\Sph}I_\alpha\,dA=0$. Then for every smooth $1$-form $\beta$ on $\Sph$
+\begin{equation}\label{eq:stokes}
+\int_\alpha\beta=\int_{\Sph}I_\alpha\,d\beta,\qquad\|I_\alpha\|_{L^2(\Sph)}\le C\operatorname{length}(\alpha)
+\end{equation}
+with an absolute constant $C$. For curves that consist of finitely many arcs of circles the equation is Stokes' formula, since $I_\alpha$ is locally constant outside of $\alpha$ and jumps by $1$ across $\alpha$; the total variation of $I_\alpha$ is at most $\operatorname{length}(\alpha)$, and the estimate is the Sobolev--Poincar\'e inequality for functions of bounded variation. The general case follows by approximation of $\alpha$ by inscribed curves of this kind, because $\alpha$ has area $0$.
+
+\begin{lemma}\label{lem:winding}
+Let $Z$ be an embedding of $(M,\iota)$ and $(\Pi,\Lambda)$ a family of closed polygons. For almost every $(\bx,y,y')\in\Pi\times M^2$ the image $Z(\Lambda(\bx))$ is a closed rectifiable curve that does not contain $Z(y)$ and $Z(y')$, and
+\begin{equation}\label{eq:winding}
+n_{\Lambda(\bx)}(y,y')=\ind_{Z(\Lambda(\bx))}\bigl(Z(y),Z(y')\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:values}(b) $Z$ is continuous along $\Lambda(\bx)$, also at the corners. As $|Z_\phi|=|Z_\psi|\in L^2(M)$, the estimate at the end of the proof of Proposition~\ref{prop:averages} gives $\int_\Pi\operatorname{length}(Z(\Lambda(\bx)))\,d\bx<\infty$. So for almost every $\bx$ we have a rectifiable curve. It has area $0$, and its preimage under $Z$ is a null set; this is the first statement.
+
+Let $y_0$ be typical, $\eta$ a bounded measurable function on $\Pi$, $\nb$ the function \eqref{eq:nbar}, and
+\[
+J(z)=\int_\Pi\eta(\bx)\,I_{Z(\Lambda(\bx))}(z)\,d\bx .
+\]
+By \eqref{eq:stokes} $J\in L^2(\Sph)$. Let $\beta$ be a smooth $1$-form on $\Sph$, and let $g=(\beta(Z_\psi),-\beta(Z_\phi))$. This is a vector field on $X$ with components in $L^2(M)$, and $\int_{Z(\Lambda)}\beta=\int_\Lambda\beta(Z_\phi)\,ds+\beta(Z_\psi)\,dt=\int_\Lambda\st g$. So by \eqref{eq:stokes} and Proposition~\ref{prop:averages}
+\[
+\int_{\Sph}J\,d\beta=\int_\Pi\eta(\bx)\Bigl(\int_{\Lambda(\bx)}\st g\Bigr)d\bx=-\int_X\bigl(\nb_\phi\,\beta(Z_\psi)-\nb_\psi\,\beta(Z_\phi)\bigr)=-\int_{Z(M)}\beta_{\nb}\wedge\beta .
+\]
+Hence $dJ=1_{Z(M)}\beta_{\nb}$ in the sense of distributions. This is square integrable; so $J\in W^{1,2}(\Sph)$, and by Lemma~\ref{lem:chain} $\nabla(J\circ Z)=\nabla\nb$. As $(M,\iota)$ is connected, $\nb-J\circ Z$ is constant. So for almost every $(y,y')$
+\[
+\int_\Pi\eta(\bx)\,n_{\Lambda(\bx)}(y,y')\,d\bx=\nb(y')-\nb(y)=J(Z(y'))-J(Z(y))=\int_\Pi\eta(\bx)\ind_{Z(\Lambda(\bx))}(Z(y),Z(y'))\,d\bx .
+\]
+Let $\eta$ run through the indicator functions of a countable algebra of sets that generates the measurable subsets of $\Pi$ up to null sets. This gives \eqref{eq:winding}.
+\end{proof}
+
+As there are only countably many types, for almost every $(y,y')$ the equation \eqref{eq:winding} holds for all families $(\Pi,\Lambda)$ and almost every $\bx\in\Pi$ at the same time.
+
+\subsection{Small polygons}\label{ss:small}
+\begin{lemma}\label{lem:small}
+Let $Z$ be an embedding of $(M,\iota)$. For almost every $x_1\in M$ and every $d>0$ there is a family $(\Pi,\Lambda)$ of closed polygons with $|\Pi|>0$ such that for every $\bx\in\Pi$ the curve $Z(\Lambda(\bx))$ is contained in the disc $B=B(Z(x_1),d)$ and $\ind_{Z(\Lambda(\bx))}(p,Z(x_1))=1$ for all $p\in\Sph\setminus B$.
+\end{lemma}
+
+\begin{proof}
+Let $x_1$ be typical, $z_0=Z(x_1)\in\C$. We use Proposition~\ref{prop:windows} at $x_1$ with $s_0=0$, $N=10$ and $l=2$. Let $0<e<1/20$.
+
+\emph{Most lines.} For small $r$ and all $t\in(-2,2)$ outside of a set of measure $\le e$ the following is true by (a), (b) and Fubini's theorem: $rt\in T$, $|z^r(s_*,t)-(s_*+it)|\le e$ for some $s_*\in[-2,2]$, and the integral of $|\partial_sz^r(s,t)-1|^2$ over $\{s:(s,t)\in U_r\}$ is at most $e^2$. Let $J\subset[-2,2]$ be the largest interval that contains $s_*$ and on which $|z^r(\cdot,t)|<10$. On $J$ we have $(s,t)\in U_r$; so by Cauchy's inequality $|z^r(s,t)-(s+it)|\le e+2e$ there, hence $|z^r(s,t)|<4$, and $J=[-2,2]$. In the same way, for small $r$ and all $s\in(-2,2)$ outside of a set of measure $\le e$ we have $rs\in\Sigma$ and $|\tilde z^r(s,t)-(s+it)|\le3e$ for all $|t|\le2$.
+
+\emph{The polygons.} By (S1) and what has just been shown there is for small $r$ a set of positive measure of $(s_1,s_2,t_1,t_2)$ with $s_1,t_1\in(-1.1,-1)$ and $s_2,t_2\in(1,1.1)$ such that all these numbers are good in the sense above and that the orbit pieces
+\[
+h_j=\{\phi_{rs}\psi_{rt_j}x_1:|s|\le2\},\qquad k_i=\{\psi_{rt}\phi_{rs_i}x_1:|t|\le2\}
+\]
+have for all $i,j$ a common point $P_{ij}$, whose parameters on $h_j$ and $k_i$ differ from $s_i$ and $t_j$ by at most $e$. Let $\Lambda$ be the closed polygon $P_{11}\to P_{21}\to P_{22}\to P_{12}\to P_{11}$ along $h_1$, $k_2$, $h_2$, $k_1$. By the estimates for $z^r$ and $\tilde z^r$ the curve $(Z(\Lambda)-z_0)/b_r$ differs by at most $5e$ from the boundary of the rectangle with the corners $s_i+it_j$, run through counterclockwise with a suitable parameter. So it lies in $B(0,2)$ and has the winding number $1$ about $0$. For small $r$ we have $2|b_r|<d$. Then $Z(\Lambda)\subset B$, the increment of $\arg(z-z_0)$ along $Z(\Lambda)$ is $2\pi$, and that of $\arg(z-p)$ is $0$ for $p\notin B$.
+
+\emph{Positive measure.} We fix such an $r$. By (S2) the points $a=\phi_{s}\psi_{rt_1}x_1$, $b=\phi_{s'}\psi_{rt_2}x_1$, $c=\psi_t\phi_{rs_1}x_1$, $d'=\psi_{t'}\phi_{rs_2}x_1$ with $|s|,|s'|,|t|,|t'|<r$ and $(s_1,s_2,t_1,t_2)$ as above run through a set of positive measure of $\bx=(a,b,c,d')\in M^4$, as in the proof of Lemma~\ref{lem:quadrangles}, and $\Lambda$ is a polygon in $G^{l'}(\bx)$ for $l'\ge1$. As there are only countably many types, one of them occurs on a set $\Pi$ of positive measure.
+\end{proof}
+
+\subsection{The embedding of a pair of points}\label{ss:pair}
+\begin{lemma}\label{lem:allseparated}
+Almost every pair $(x_1,x_2)\in M^2$ is separated.
+\end{lemma}
+
+\begin{proof}
+Let $Z_*$ be an embedding of $(M,\iota)$, which exists by Theorem~\ref{thm:E}. For almost every $(x_1,x_2)$ we have $Z_*(x_1)\ne Z_*(x_2)$, by (E3). Take the family $(\Pi,\Lambda)$ of Lemma~\ref{lem:small} for $Z_*$, $x_1$ and some $d<|Z_*(x_1)-Z_*(x_2)|$. By Lemma~\ref{lem:winding} for almost every $\bx\in\Pi$
+\begin{equation}\label{eq:minusone}
+n_{\Lambda(\bx)}(x_1,x_2)=\ind_{Z_*(\Lambda(\bx))}\bigl(Z_*(x_1),Z_*(x_2)\bigr)=-1 .
+\end{equation}
+A closed polygon is, as a cycle of the graph, a sum of Jordan polygons that consist of edges of it (pairs of edges that are run through in both directions cancel), and crossing numbers are additive. So for almost every $\bx\in\Pi$ one of these Jordan polygons has a crossing number $1$ or $-1$ between $x_1$ and $x_2$. As there are only countably many types, one type of Jordan polygons and one of the numbers $k=1$, $k=-1$ occur on a set of positive measure.
+\end{proof}
+
+By Lemma~\ref{lem:allseparated} and Theorem~\ref{thm:canonical} we can choose for almost every pair $(x_1,x_2)$ the data of Sections~\ref{s:potential}--\ref{s:shrink} (the family of Jordan polygons, $\rho_0$, the numbers $\rho_n\to0$, the set $B$, the medians $a_n$ and the subsequence). The embedding that we obtain as the limit of the subsequence $Z_n=e^{U_n-a_n+iV_n}$ is denoted by $Z_{x_1x_2}$. No measurability with respect to $(x_1,x_2)$ will be needed. We keep three properties of the approximating maps in mind.
+\begin{enumerate}
+\item[(i)] For almost every $\bx$ and every closed polygon $\Lambda$ in $G^l(\bx)$ the increment of $\arg Z_n$ along $\Lambda$ is $-2\pi n_\Lambda(x_1,x_2)$ for all large $n$. This is \eqref{eq:fluxes}; for large $n$ the plates $\sigma_1^n$, $\sigma_2^n$ do not meet $\Lambda$, because $x_1,x_2\notin\Lambda$.
+\item[(ii)] $\int_X\nabla U_n\cdot\nabla w=0$ for all $w\in\cW$ with the traces $0$ on $\sigma_1^n$ and $\sigma_2^n$, by \eqref{eq:euler}.
+\item[(iii)] The image of $|\nabla U_n|^2$ under $(U_n,V_n)$ is $da\,db$ on $[0,\mathfrak m_n]\times\R/2\pi\Z$, by Proposition~\ref{prop:injective}.
+\end{enumerate}
+
+\begin{lemma}[zero and pole]\label{lem:pole}
+Let $Z_0$ be an embedding of $(M,\iota)$. For almost every $(x_1,x_2)$ the following holds: if $Z_{x_1x_2}=L\circ Z_0$ almost everywhere with a M\"obius map $L$, then $L$ maps the two points $Z_0(x_1)$ and $Z_0(x_2)$ to $0$ and $\infty$, in one of the two orders.
+\end{lemma}
+
+\begin{proof}
+Let $(x_1,x_2)$ be typical, $Z=Z_{x_1x_2}=L\circ Z_0$, $p=L^{-1}(0)$ and $p'=L^{-1}(\infty)$. Let $0<d<|Z_0(x_1)-Z_0(x_2)|$, and let $(\Pi,\Lambda)$ be the family of Lemma~\ref{lem:small} for $Z_0$, $x_1$ and $d$. As in \eqref{eq:minusone} $n_{\Lambda(\bx)}(x_1,x_2)=-1$ for almost every $\bx\in\Pi$. So by (i) the increment of $\arg Z_n$ along $\Lambda(\bx)$ is $2\pi$ for large $n$. As in the proof of Theorem~\ref{thm:canonical}, by \eqref{eq:energy} and Fatou's lemma, for almost every $\bx\in\Pi$ a subsequence of $Z_n$ converges to $Z$ uniformly on $\Lambda(\bx)$. By Proposition~\ref{prop:windows} $Z$ does not take the values $0$ and $\infty$ on $\Lambda(\bx)$. So $\arg Z$ has the increment $2\pi$ along $\Lambda(\bx)$. Since $\arg L(z)=\arg\frac{z-p}{z-p'}+\mathrm{const}$, this means that $\ind_\alpha(p',p)=1$ for the curve $\alpha=Z_0(\Lambda(\bx))$. This curve lies in the disc $B(Z_0(x_1),d)$. If $p$ and $p'$ were both outside of this disc, the number would be $0$. So for every small $d$ one of the points $p,p'$ is in $B(Z_0(x_1),d)$, that is, $Z_0(x_1)\in\{p,p'\}$. In the same way, with polygons about $x_2$ and $n_{\Lambda(\bx)}(x_1,x_2)=1$, we get $Z_0(x_2)\in\{p,p'\}$. As $Z_0(x_1)\ne Z_0(x_2)$, the lemma follows.
+\end{proof}
+
+\subsection{Orthogonality}\label{ss:orthogonal}
+\begin{lemma}\label{lem:orthogonal}
+Let $Z=Z_{x_1x_2}$ have full area, that is, $|\Sph\setminus Z(M)|=0$, and let $U=\log|Z|$. If $w\in\cW$ is bounded and $w=0$ almost everywhere on $\{|U|>R\}$ for some $R>0$, then
+\[
+\int_X\nabla U\cdot\nabla w=0 .
+\]
+\end{lemma}
+
+Here $\nabla U=(U_\phi,U_\psi)$, and $|\nabla U|^2=|Z_\phi/Z|^2$ with the euclidean derivative. By \eqref{eq:image}, which can be used with the metric $|dz|/|z|$, $\nabla U$ is square integrable on $\{|U|\le R\}$.
+
+\begin{proof}
+Let $U_n'=U_n-a_n=\log|Z_n|$, with values in $[-a_n,\mathfrak m_n-a_n]$.
+
+\emph{The rings exhaust the plane.} If $a_n\le C$ for infinitely many $n$, then $|Z_n|\ge e^{-C}$ for these $n$, hence $|Z|\ge e^{-C}$ almost everywhere, and $Z(M)$ does not have full area. So $a_n\to\infty$. In the same way $\mathfrak m_n-a_n\to\infty$.
+
+\emph{Strong convergence.} Let $\theta\ge0$ be a continuous function with compact support in $\R$. By (iii) for large $n$
+\[
+\int_X\theta(U_n')|\nabla U_n|^2=2\pi\int_{\R}\theta(a)\,da ,
+\]
+and by \eqref{eq:image} and because $Z$ has full area
+\[
+\int_X\theta(U)|\nabla U|^2=\int_{\C}\theta(\log|z|)\,|z|^{-2}\,dA(z)=2\pi\int_{\R}\theta(a)\,da .
+\]
+Let $\Theta'=\theta^{1/2}$. The vector fields $\theta(U_n')^{1/2}\nabla U_n$ are the gradients of the uniformly bounded functions $\Theta(U_n')\in\cW$, which converge to $\Theta(U)$ almost everywhere. They are bounded in $L^2(M)$; so they converge weakly to $\nabla\Theta(U)=\theta(U)^{1/2}\nabla U$, and since the norms converge to the norm of the limit, they converge strongly. Hence
+\begin{equation}\label{eq:strong}
+\theta(U_n')^{1/2}\nabla U_n\to\theta(U)^{1/2}\nabla U\ \text{ in }L^2(M),\qquad\theta(U_n')|\nabla U_n|^2\to\theta(U)|\nabla U|^2\ \text{ in }L^1(M).
+\end{equation}
+
+\emph{The test function.} Let $\chi$ be a $C^1$ function with compact support in $\R$, $0\le\chi\le1$ and $\chi=1$ on $[-R-1,R+1]$. For large $n$ the function $w\chi(U_n')$ belongs to $\cW$ and has the traces $0$ on $\sigma_1^n$ and $\sigma_2^n$, because $U_n'$ has there the traces $-a_n$ and $\mathfrak m_n-a_n$, and $\chi=0$ near these numbers. By (ii)
+\[
+0=\int_X\chi(U_n')\nabla U_n\cdot\nabla w+\int_Xw\,\chi'(U_n')|\nabla U_n|^2 .
+\]
+By \eqref{eq:strong} with $\theta=\chi^2$ the first integral converges to $\int_X\chi(U)\nabla U\cdot\nabla w$. This is $\int_X\nabla U\cdot\nabla w$, because $\nabla w=0$ almost everywhere on $\{w=0\}$ and $|U|\le R$ on $\{w\ne0\}$. Let $\theta\ge|\chi'|$ be continuous with compact support. The second integral is at most
+\[
+\sup|w|\int_{A_n}\theta(U_n')|\nabla U_n|^2,\qquad A_n=\{w\ne0,\ |U_n'|\ge R+1\}.
+\]
+On $\{w\ne0\}$ we have $|U|\le R$ and $U_n'\to U$ almost everywhere. So the indicator functions of $A_n$ tend to $0$ almost everywhere, and by \eqref{eq:strong} the second integral tends to $0$.
+\end{proof}
+
+
+\section{Many embeddings}\label{s:many}
+In this section we finish the proof of Theorem~\ref{thm:F}. Let $(M,\iota)$ be a connected planar flat surface with a half-turn. Two embeddings are called equivalent if they differ by a M\"obius map.
+
+\subsection{Embeddings that omit a set of positive area}\label{ss:omit}
+\begin{proposition}\label{prop:omit}
+If $|\Sph\setminus Z(M)|>0$ for some embedding $Z$, there are uncountably many embeddings no two of which are equivalent.
+\end{proposition}
+
+\begin{proof}
+After a M\"obius map there is a compact set $K\subset\C\setminus Z(M)$ with $|K|>0$. We can assume that $K$ is totally disconnected: we take away open strips about the lines of a countable dense set of horizontal and vertical lines, with a small total area. So $\Sph\setminus K$ is connected. For real $t$ with $|t|<1$ let $f_t:\Sph\to\Sph$ be the quasiconformal homeomorphism with
+\[
+\dbar f_t=t\,1_K\,\partial f_t,\qquad f_t(z)=z+O(1/z)\quad(z\to\infty),
+\]
+which exists by the measurable Riemann mapping theorem \cite{Ahl}. The map $f_t$ belongs to $W^{1,2}(\Sph;\R^3)$, it is holomorphic in $\Sph\setminus K$, and it satisfies the formula for the change of variables. So $Z_t=f_t\circ Z$ is an embedding: (E1) follows from Lemma~\ref{lem:chain}, because $\dbar f_t=0$ almost everywhere on $Z(M)$; by \eqref{eq:image}
+\[
+\int_Mh(Z_t)|(Z_t)_\phi|^2\,d\mu=2\int_{Z(M)}h(f_t)|f_t'|^2\,dA=2\int_{f_t(Z(M))}h\,dA ,
+\]
+which gives (E2); and (E3) holds because $f_t$ is injective.
+
+Suppose that $Z_t=L\circ Z_s$ almost everywhere with a M\"obius map $L$ and $s\ne t$, $|s|,|t|\le\frac16$. Then $f_t=L\circ f_s$ almost everywhere on $Z(M)$. This is a set of positive area in the connected open set $\Sph\setminus K$, where both sides are holomorphic; so $f_t=L\circ f_s$ on $\Sph\setminus K$. For $z\to\infty$ we get $L(w)=w+o(1)$, so $L$ is the identity, and $f_t=f_s$ on $\Sph\setminus K$. By Green's formula $\frac1\pi\int_K\dbar f_t\,dA$ is the coefficient of $1/z$ in the expansion of $f_t$ at $\infty$. Hence
+\begin{equation}\label{eq:equalK}
+\int_K\dbar f_t\,dA=\int_K\dbar f_s\,dA .
+\end{equation}
+Let $h_t=\dbar f_t$. Then $\partial f_t=1+Sh_t$ with the Beurling transform $S$, which is an isometry of $L^2(\C)$, and $h_t=t1_K(1+Sh_t)$. Let $k=|K|^{1/2}$. So $\|h_t\|\le|t|k/(1-|t|)$, and $v=h_t-h_s$ satisfies
+\[
+v-(t-s)1_K=(t-s)1_KSh_t+s1_KSv,\qquad\|v\|\le\frac{|t-s|\,k}{(1-|t|)(1-|s|)} .
+\]
+Hence for $|s|,|t|\le\frac16$
+\[
+\|v-(t-s)1_K\|\le|t-s|\,k\Bigl(\frac{|t|}{1-|t|}+\frac{|s|}{(1-|t|)(1-|s|)}\Bigr)\le\tfrac12|t-s|\,k ,
+\]
+and $\bigl|\int_Kv\,dA-(t-s)|K|\bigr|\le\frac12|t-s||K|$. So $\int_Kv\,dA\ne0$, in contradiction to \eqref{eq:equalK}. Therefore no two of the embeddings $Z_t$, $|t|\le\frac16$, are equivalent.
+\end{proof}
+
+\subsection{All embeddings have full area}\label{ss:full}
+\begin{proposition}\label{prop:countable}
+Suppose that $\Sph\setminus Z(M)$ has area $0$ for every embedding $Z$, and that there are only countably many classes of equivalent embeddings. Then $[v,w]=0$ for all $v,w\in\cW$.
+\end{proposition}
+
+\begin{proof}
+Let $Z_1,Z_2,\dots$ represent the classes. For almost every $(x_1,x_2)$ the embedding $Z_{x_1x_2}$ of Section~\ref{ss:pair} is equivalent to some $Z_j$. So there is a $j$ for which the set of these pairs is not a null set; it need not be measurable, but it has positive outer measure. We put $Z_0=Z_j$. Let $\mathcal A\subset\Sph\times\Sph$ be the set of the pairs $(p_1,p_2)=(Z_0(x_1),Z_0(x_2))$ of these $(x_1,x_2)$, where we leave out the null set of the pairs that are excluded in Lemmas~\ref{lem:pole} and~\ref{lem:orthogonal}. The preimage of a null set under $(x_1,x_2)\mapsto(Z_0(x_1),Z_0(x_2))$ is a null set, by Fubini's theorem and because this is true for $Z_0$. So $\mathcal A$ is not a null set. For $A=(p_1,p_2)\in\mathcal A$ let
+\[
+\ell_A(z)=\log\Bigl|\frac{z-p_1}{z-p_2}\Bigr| ,
+\]
+which is a harmonic function on $\Sph\setminus\{p_1,p_2\}$. By Lemma~\ref{lem:pole} $\log|Z_{x_1x_2}|$ is equal to $\ell_A\circ Z_0+\mathrm{const}$ or to $-\ell_A\circ Z_0+\mathrm{const}$.
+
+\emph{One direction.} Let $w\in\cW$ be bounded, $W=w\circ Z_0^{-1}$, and let $\beta_w$ be its covector field with respect to $Z_0$. Let $f$ be a smooth function on $\Sph$ that vanishes near $p_1$ and $p_2$. Then $(f\circ Z_0)w\in\cW$ satisfies the assumption of Lemma~\ref{lem:orthogonal} for $Z_{x_1x_2}$. By this lemma, by \eqref{eq:transport} and since $Z_0$ has full area,
+\begin{equation}\label{eq:onedirection}
+\int_{\Sph}\bigl(W\langle df,d\ell_A\rangle+f\langle\beta_w,d\ell_A\rangle\bigr)\,dA=0 .
+\end{equation}
+
+\emph{Two directions.} Let $z_0\in\Sph$. In a complex coordinate near $z_0$ the differential $d\ell_A$ at $z_0$ is the real part of $\bigl(\frac1{z_0-p_1}-\frac1{z_0-p_2}\bigr)dz$, and this is not $0$. For fixed $p_2'$ the points $p_1'$ for which $\frac1{z_0-p_1'}-\frac1{z_0-p_2'}$ is a real multiple of a given number lie on a circle. So for given $A\in\mathcal A$ with $z_0\notin A$ the set of all pairs $B=(p_1',p_2')$ with $z_0\in B$, or for which $d\ell_A$ and $d\ell_B$ are linearly dependent at $z_0$, is a null set. As $\mathcal A$ is not a null set, there are $A,B\in\mathcal A$ with $z_0\notin A\cup B$ such that $d\ell_A$ and $d\ell_B$ are linearly independent at $z_0$, and hence in a disc $\Delta$ about $z_0$. Every smooth vector field $\xi$ with compact support in $\Delta$ is of the form $\xi=f_A\nabla\ell_A+f_B\nabla\ell_B$ with smooth functions $f_A,f_B$ with compact support in $\Delta$, and $\operatorname{div}\xi=\langle df_A,d\ell_A\rangle+\langle df_B,d\ell_B\rangle$, because $\ell_A$ and $\ell_B$ are harmonic in $\Delta$. We add \eqref{eq:onedirection} for $(A,f_A)$ and $(B,f_B)$ and get
+\[
+\int_\Delta\bigl(W\operatorname{div}\xi+\beta_w(\xi)\bigr)\,dA=0 .
+\]
+So $dW=\beta_w$ in $\Delta$ in the sense of distributions. Since $z_0$ was arbitrary and $\beta_w$ is square integrable, $W\in W^{1,2}(\Sph)$ and $dW=\beta_w$ on $\Sph$.
+
+This holds for every bounded $w\in\cW$. So for bounded $v=V\circ Z_0$ and $w=W\circ Z_0$ in $\cW$ we have $[v,w]=\int_{\Sph}dV\wedge dW=0$ by \eqref{eq:transport}. For general $v,w\in\cW$ we approximate by truncations; see the remark after Lemma~\ref{lem:chain}.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:F}]
+Suppose that (b) is false. If some embedding omits a set of positive area, there are uncountably many embeddings no two of which are equivalent, by Proposition~\ref{prop:omit}. Otherwise all embeddings have full area, and by Proposition~\ref{prop:countable} the number of the classes is not countable. In both cases (a) is false, and the last statement of the theorem holds. Together with Section~\ref{ss:easy} this proves the theorem.
+\end{proof}
+
+\subsection{What Theorem~\ref{thm:F} says about measures}\label{ss:measures}
+We use the definitions of a branch, of an end, of the condition (N) and of an item in \cite[Section~2]{I}, and the notation $\widehat\nu=\nu-\nu(\C)\delta_\infty$. By \cite[Theorem~1.2]{I} every item $(M,\iota,\eps,Z)$ gives a measure $\nu$ that is a solution off its atoms, and for every such $\nu\ne0$ and all $\theta$ outside of a countable set $e^{i\theta}\nu$ is given by an item, which is unique up to isomorphism. The ends of $(M,\iota,\eps)$ correspond to the atoms of $\widehat\nu$. Theorem~\ref{thm:F} assumes nothing about ends and does not mention (N). If $(M,\iota)$ is connected, then (N) does not depend on the embedding, by \cite[Lemma~4.4]{I}, and every other embedding of the surface of such an item gives again an item with the same branch.
+
+\begin{corollary}\label{cor:measures}
+Let $(M,\iota,\eps,Z)$ be an item with a connected surface, and let $\nu$ be its measure.
+\begin{enumerate}
+\item[(a)] If every holomorphic Dirichlet function on $X=M/\iota$ is constant, then all measures $\nu'$ that are given by items $(M,\iota,\eps,Z')$ satisfy $\widehat{\nu'}=L_*\widehat\nu$ with M\"obius maps $L$.
+\item[(b)] Otherwise there are uncountably many embeddings $Z'$, no two of which are equivalent, and each of them gives a solution off its atoms with the same surface and the same branch.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \cite[Theorem~1.2]{I} $\widehat{\nu'}$ is the sum of the image under $Z'$ of the jumps of $\eps$ and of point masses at the end points of $Z'$ whose sizes depend only on $(M,\iota,\eps)$. So if $Z'=L\circ Z$, then $\widehat{\nu'}=L_*\widehat\nu$. Now both statements follow from Theorem~\ref{thm:F}.
+\end{proof}
+
+In (b) two of these measures could be images of each other under a M\"obius map, namely if $(M,\iota,\eps)$ has an automorphism. If $\nu$ has no atoms and $\nu(\C)\ne0$, there is one end, whose end point is $\infty$. In this case the measures $\nu'$ without atoms in (a) are the images of $\nu$ under maps $z\mapsto az+b$.
+
+\begin{example}\label{ex:criterion}
+(1) If $M$ is a compact Riemann surface without finitely many points, every holomorphic Dirichlet function is constant, because it can be extended to the missing points.
+
+(2) If $(M,\iota)$ is connected and $\supp\nu$ is contained in a closed connected set $\Gamma$ with $\cH(\Gamma\cap B(0,R))<\infty$ for all $R$, all embeddings are equivalent by \cite[Theorem~1.3(c)]{I}. So all statements of Theorem~\ref{thm:F} hold.
+
+(3) \emph{Hidden continua.} Let $K\subset\Sph$ be a continuum with more than one point such that for almost every $x\in M$ all points $Z(\phi_sx)$ and $Z(\psi_tx)$ belong to one component $G$ of $\Sph\setminus K$. Then (c) of Theorem~\ref{thm:F} is false: $G$ is simply connected, a conformal map $g$ of $G$ onto the unit disc has finite area, and $g\circ Z$ is a holomorphic Dirichlet function. It is not enough that $K\cap Z(M)$ has area $0$, because orbits can cross $K$.
+\end{example}
+
+\begin{remark}[positive measures]\label{rem:theta}
+The positive solutions are described by folded combs \cite{C}; the lines of steepest descent of the potential are the orbits of $\phi$ for the direction $\theta=0$. For this direction the orbits of $\psi$ are the level lines, and almost all of them are closed. So the surface of $\nu\ge0$ for $\theta=0$ does not satisfy (P), and Theorem~\ref{thm:F} speaks about the surfaces for the other directions. We do not prove that the embeddings of a comb are the same as the embeddings of these surfaces. For compact support the criterion for combs that corresponds to Theorem~\ref{thm:F} is \cite[Theorem~13.2]{C}; for typical combs see Section~\ref{s:combs}.
+\end{remark}
+
+\begin{remark}[the equations at the atoms]\label{rem:balance}
+A solution off its atoms is a solution if one complex equation holds at every atom $x_j\in\C$. By \cite[Theorem~1.4]{I} this can be expressed by the \emph{balance points} $a_j(Z)\in\Sph$ of the ends, which satisfy $a_j(L\circ Z)=L(a_j(Z))$: if $\nu$ is a solution, then $a_j(Z)=\infty$ for all ends with $x_j\ne\infty$, and if $L\circ Z$ gives a solution, then $a_j(Z)=L^{-1}(\infty)$ for all ends with $x_j\ne L^{-1}(\infty)$. Suppose that all embeddings of the surface are equivalent. Then the existence of a balanced embedding is a property of $(M,\iota,\eps)$, which can be read off from one embedding. Moreover, \emph{under this assumption, if $\nu$ is a solution with at least two atoms in $\C$, the surface and the branch determine $\nu$ up to maps $z\mapsto az+b$}: if $L\circ Z$ gives another solution, one of the two atoms is not $L^{-1}(\infty)$, so $L^{-1}(\infty)=a_j(Z)=\infty$. If there are embeddings that are not equivalent, the equations at the atoms choose among them, and we have no criterion.
+\end{remark}
+
+
+\section{Limits of Dirichlet functions}\label{s:limits}
+In this section we prove a compactness result: if solutions off their atoms converge in total variation to one that lives on finitely many arcs, then every bounded sequence of Dirichlet functions on their surfaces, regarded as functions in the plane, has a subsequence that converges to a function in $W^{1,2}(\Sph)$. It is the main step in the proof of Theorem~\ref{thm:G}(a). The surfaces of these measures need not be connected. Definition~\ref{def:W}, the results in Section~\ref{ss:quoted} and everything in Section~\ref{ss:transport} hold without this assumption, and only these facts will be used here.
+
+\subsection{Values at the jumps, and a product rule}\label{ss:product}
+Let $\nu\ne0$ be a solution off its atoms that is given by an item $(M,\iota,\eps,Z)$, $F=\cC\nu$ and $M_+=\{\eps=1\}$. Let $\nu_c$ be the part of $\nu$ without atoms. By \cite[Theorem~1.2]{I} $F(Z)=\eps/Z_\phi$, $Z(M)=\{F\ne0\}$ up to a null set, and
+\begin{equation}\label{eq:jumps}
+\int f\,d\nu_c=\frac1{2\pi}(D_\phi+iD_\psi)1_{M_+}(f\circ Z)\qquad(f\in C(\Sph)),
+\end{equation}
+where $D_\phi1_{M_+}(w)$ is the integral of $w$ over the jumps of $1_{M_+}$ along $\phi$, see \cite[Definition~2.3]{I}. On $M_+$ we have $Z_\phi=1/F(Z)$ and $Z_\psi=i/F(Z)$; so by \eqref{eq:image} for Borel functions $h\ge0$
+\begin{equation}\label{eq:sheet}
+\int_{M_+}h(Z)\,d\mu=\int_{\{F\ne0\}}h\,|F|^2\,dA .
+\end{equation}
+Moreover $\nu_c=g\,\cH|_E$ with a countably $1$-rectifiable set $E$ and $g\in L^1(\cH|_E)$, see \cite{S,Z} and \cite[Section~2]{I}. For a Dirichlet function $k$ on $X=M/\iota$ let $K=k\circ Z^{-1}$, and let $\beta_k$ be its covector field \eqref{eq:beta}; we put $K=0$ and $\beta_k=0$ where $F=0$. For a covector field $\beta=a\,dz+b\,d\bar z$ let $\beta^{0,1}=b$. We say that $K$ has the \emph{approximate limit} $a$ at $x$ if for every $d>0$ the area of the set of all $z\in B(x,r)$ with $F(z)=0$ or $|K(z)-a|>d$ is $o(r^2)$ as $r\to0$.
+
+\begin{lemma}\label{lem:jumpvalues}
+Let $k$ be a bounded Dirichlet function on $X$. For $|\nu_c|$-almost every $x$ the function $K$ has an approximate limit $K_*(x)$ at $x$, and at almost every jump $p$ of $\eps$ along $\phi$ or $\psi$ the value $k(p)$ of the continuous version of $k$ on the orbit is equal to $K_*(Z(p))$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:jumps} $|\nu_c|$-almost every $x$ is $Z(p)$ for a jump $p=\phi_{s_0}x_0$ or $p=\psi_{t_0}x_0$ with a typical point $x_0$. Let $p=\phi_{s_0}x_0$; the other case is the same. We use Proposition~\ref{prop:windows} at $p$ with some $N\ge1$ and the notation used there, and write $R_r(s,t)=\phi_{s_0+rs}\psi_{rt}x_0$. The map $y\mapsto k(\phi_\cdot y)$ into $C([-l,l])$ is approximately continuous at $x_0$ along $\psi$; so $k\circ R_r\to k(p)$ in measure on $Q_{2N}$ as $r\to0$. For $d>0$ let $Y_r=\{(s,t)\in U_r:|k(R_r(s,t))-k(p)|>d\}$. Then $|Y_r|\to0$. By (c) in Proposition~\ref{prop:windows} and \eqref{eq:image} the area of $Z(R_r(Y_r))$ is at most
+\[
+\int_{R_r(Y_r)}|Z_\phi|^2\,d\mu=|b_r|^2\iint_{Y_r}|\partial_sz^r|^2\,ds\,dt=o(|b_r|^2),
+\]
+because $\partial_sz^r-1\to0$ in $L^2(U_r)$, and $Z(R_r(U_r))$ covers $B(x,N|b_r|)$ up to an area $o(|b_r|^2)$. At almost all points of $Z(R_r(U_r\setminus Y_r))$ we have $F\ne0$ and $|K-k(p)|\le d$. Since $b_{\eta r}/b_r\to\eta$ uniformly for $\frac12\le\eta\le1$, all small radii are covered. So $K$ has the approximate limit $k(p)$ at $x=Z(p)$.
+\end{proof}
+
+\begin{lemma}[product rule]\label{lem:product}
+Let $k$ be a bounded Dirichlet function on $X$ such that $K$ has bounded support and $\int_{\{K\ne0\}}|F|^2\,dA<\infty$. Then
+\begin{equation}\label{eq:lambdak}
+\lambda_k=K_*\nu_c+\tfrac1\pi F\beta_k^{0,1}\,dA
+\end{equation}
+is a finite measure with bounded support, and $KF=\cC\lambda_k$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+On $\{K=0\}$ we have $\beta_k=0$ almost everywhere. So by Cauchy's inequality $F\beta_k^{0,1}$ and $KF$ are integrable. Let $h\in C^1_c(\C)$ and $k'=(h\circ Z)k$. By \eqref{eq:sheet} $1_{M_+}k'$, $1_{M_+}k'_\phi$ and $1_{M_+}k'_\psi$ are integrable over $M$; so by \cite[Lemma~2.9]{I} $\int_{M_+}k'_\phi\,d\mu=-D_\phi1_{M_+}(k')$, and the same holds for $\psi$. For $\beta=a\,dz+b\,d\bar z$ we have on $M_+$
+\[
+\beta(Z_\phi)+i\beta(Z_\psi)=\frac aF+\frac b{\overline F}+i\Bigl(\frac{ia}F-\frac{ib}{\overline F}\Bigr)=\frac{2b}{\overline F} .
+\]
+So by \eqref{eq:sheet}, \eqref{eq:jumps} and Lemma~\ref{lem:jumpvalues}
+\[
+2\int F\beta_{k'}^{0,1}\,dA=\int_{M_+}(k'_\phi+ik'_\psi)\,d\mu=-(D_\phi+iD_\psi)1_{M_+}(k')=-2\pi\int hK_*\,d\nu_c .
+\]
+Here $\beta_{k'}^{0,1}=(\dbar h)K+h\beta_k^{0,1}$. Hence $\int(\dbar h)KF\,dA=-\pi\int h\,d\lambda_k$ for all $h$, that is, $\dbar(KF)=\pi\lambda_k$ in the sense of distributions. So $KF-\cC\lambda_k$ is an entire function that tends to $0$ at $\infty$, and it is $0$.
+\end{proof}
+
+\subsection{One-sided limits, and no jump across an arc}\label{ss:onesided}
+Let $\Gamma$ be a finite union of disjoint arcs. In this section they are $C^1$ arcs; in Section~\ref{s:combs} we shall use Lipschitz arcs, that is, arcs that are near each of their points the graph of a Lipschitz function over a line. We use four classical facts for the principal value integral $C(\lambda)(x)=\lim_{r\to0}\int_{|x-w|>r}\frac{d\lambda(w)}{x-w}$ on such a set; see \cite{MM} for (T1), (T2) and \cite{CMM} for (T3).
+\begin{enumerate}
+\item[(T1)] For every finite complex measure $\lambda$ on $\C$ the limit $C(\lambda)(x)$ exists for $\cH$-almost every $x\in\Gamma$.
+\item[(T2)] $\cH\{x\in\Gamma:|C(\lambda)(x)|>t\}\le C_\Gamma\|\lambda\|/t$ for $t>0$.
+\item[(T3)] The operator $f\mapsto C(f\,\cH|_\Gamma)$ is bounded in $L^{3/2}(\cH|_\Gamma)$.
+\item[(T4)] $B\mapsto\cC(B\,dA)|_\Gamma$ is a compact operator from $L^{5/4}(B(0,R))$ to $L^1(\cH|_\Gamma)$, for every $R$, because $\cC$ maps $L^{5/4}(B(0,R))$ to $W^{1,5/4}_{\mathrm{loc}}(\C)$; here $\cC(B\,dA)(x)=C(B\,dA)(x)$ for $\cH$-almost every $x\in\Gamma$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:onesided}
+Let $\lambda$ be a finite complex measure, $\lambda=d_\lambda\,\cH|_\Gamma+\lambda'$ with $\lambda'$ singular to $\cH|_\Gamma$. For $\cH$-almost every $x\in\Gamma$, with the unit tangent $\tau_x$, we have as $r\to0$
+\begin{equation}\label{eq:onesided}
+\cC\lambda(x+ry)\to C(\lambda)(x)\mp\frac{\pi i\,d_\lambda(x)}{\tau_x}\qquad\text{in }L^1_{\mathrm{loc}}(\C,dA(y)),
+\end{equation}
+with the sign $-$ on the left side and $+$ on the right side of the line $\R\tau_x$.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be a point at which $C(\lambda)(x)$ exists, $\Gamma$ has a tangent, $d_\lambda$ has a Lebesgue point and $|\lambda'|(B(x,r))=o(r)$. So $|\lambda|(B(x,r))\le C_xr$. For $R\ge1$ and $|y|\le R/2$
+\[
+\cC\lambda(x+ry)-\int_{|x-w|>rR}\frac{d\lambda(w)}{x-w}=\int_{|w'|\le R}\frac{d\lambda_r(w')}{y-w'}+O(|y|/R),
+\]
+where $\lambda_r=r^{-1}\lambda(x+r\,\cdot)$; for $|w-x|>rR$ we have used $\bigl|\frac1{x+ry-w}-\frac1{x-w}\bigr|\le2r|y||w-x|^{-2}$. As $r\to0$, $\lambda_r$ converges weakly to $d_\lambda(x)\,\cH|_{\R\tau_x}$, with $|\lambda_r|(B(0,R))\le C_xR$; so the integral on the right side converges in $L^1_{\mathrm{loc}}(dA(y))$ to the integral of $d_\lambda(x)/(y-w')$ over the part of $\R\tau_x$ in $B(0,R)$. For $R\to\infty$ this tends to $\mp\pi id_\lambda(x)/\tau_x$ on the left and on the right side of $\R\tau_x$.
+\end{proof}
+
+\begin{lemma}[no jump across an arc]\label{lem:pvzero}
+Let $\nu$, $k$ and $\lambda_k$ be as in Lemma~\ref{lem:product}. Then $C(\lambda_k)(x)=0$ for $|\nu_c|$-almost every $x\in\Gamma$.
+\end{lemma}
+
+\begin{proof}
+Let $g$ be the density of $\nu_c$ on $\Gamma$. As $C(\nu)(x)=0$ for $|\nu_c|$-almost every $x\in\Gamma$, \eqref{eq:onesided} for $\nu$ shows that $F(x+ry)$ tends to $-q$ on the left and to $q$ on the right side, where $q=\pi ig(x)/\tau_x\ne0$. By Lemma~\ref{lem:jumpvalues} $K(x+ry)\to K_*(x)$ in measure. So $\cC\lambda_k(x+ry)=(KF)(x+ry)$ tends in measure to $-K_*(x)q$ and to $K_*(x)q$ on the two sides. By \eqref{eq:onesided} for $\lambda_k$ the sum of these two values is $2C(\lambda_k)(x)$.
+\end{proof}
+
+The equation $C(\lambda_k)=0$ is a linear condition, and it is stable under limits. It says that $K$ takes the same value on both sides of $\Gamma$, although no orbit has to be followed across $\Gamma$.
+
+\subsection{The limit theorem}\label{ss:limits}
+An \emph{algebraic solution off its atoms} is a measure $\nu_0$ with $\cC\nu_0=R_0/\rho_0$, where $\rho_0(z)=\prod_i((z-a_i)(z-b_i))^{1/2}$ is holomorphic outside of finitely many disjoint $C^1$ arcs with the end points $a_i,b_i$, and $R_0$ is a rational function with at most simple poles, none of them on the arcs, such that $R_0/\rho_0=O(1/z)$ at $\infty$; see \cite[Section~5]{I}. The poles are the atoms of $\nu_0$.
+
+For a solution $\nu\ne0$ off its atoms let $\Theta(\nu)$ be the set of all $\theta\in[0,2\pi)$ for which $e^{i\theta}\nu$ is not given by exactly one item, up to isomorphism. By \cite[Theorem~1.2]{I} $\Theta(\nu)$ is countable. For $\theta\notin\Theta(\nu)$ let $M(\nu,\theta)$ be the surface of this item and $Z_\nu$ its embedding.
+
+\begin{proposition}\label{prop:limits}
+Let $\nu_0\ne0$ be an algebraic solution off its atoms, and let $\nu_n$ be solutions off their atoms with $\|\nu_n-\nu_0\|\to0$. Let $\theta_n\notin\Theta(\nu_n)$, $M_n=M(\nu_n,\theta_n)$, $Z_n=Z_{\nu_n}$, and let $w_n$ be Dirichlet functions on $M_n/\iota$ with $|w_n|\le1$ and $D(w_n)\le C$. Let $W_n=w_n\circ Z_n^{-1}$, a function on $\{\cC\nu_n\ne0\}$. Then for a subsequence $W_n$ converges in measure on bounded sets to a function $W\in W^{1,2}(\Sph)$, and the covector fields $\beta_{w_n}$ $(=0$ where $\cC\nu_n=0)$ converge weakly in $L^2$ to $dW$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: preparations.} For a subsequence $\theta_n\to\theta$. We replace $\nu_n$ by $e^{i\theta_n}\nu_n$ and $\nu_0$ by $e^{i\theta}\nu_0$; so we can assume that $\theta_n=0$. Let $F_n=\cC\nu_n$, $F_0=\cC\nu_0$, $\sigma_n=\nu_n-\nu_0$ and $\beta_n=\beta_{w_n}$; by \eqref{eq:transport} $\int|\beta_n|^2\,dA\le C$. Let $\Gamma$ be the union of the arcs of $\nu_0$ and $p_1,\dots,p_m$ its atoms. Then $\nu_{0,c}=d_0\,\cH|_\Gamma$ with $d_0\ne0$ almost everywhere and $d_0\in L^{3/2}(\cH|_\Gamma)$, since $d_0$ has at most singularities of the order $-\frac12$, at the end points of the arcs. $F_0$ is holomorphic outside of $\Gamma\cup\{p_1,\dots,p_m\}$, it has only finitely many zeros there, and on the two sides of $\Gamma$ it has opposite boundary values, which are not $0$ almost everywhere. On compact subsets of $\C\setminus\{p_1,\dots,p_m\}$ $F_0$ is in $L^s$ for all $s<4$.
+
+Let $h$ be a smooth function with compact support in $\C\setminus\{p_1,\dots,p_m\}$ and $0\le h\le1$; it is fixed until the end of Step~4. Choose $R\ge1$ with $\supp h\subset B(0,2R)$. We use the cut-off functions of \cite[Lemma~6.1]{I} for $\sigma=\sigma_n$ and $L=\|\sigma_n\|^{-1/2}$: there are functions $\chi_n$ with $0\le\chi_n\le1$ such that, with an absolute constant $C_1$,
+\begin{equation}\label{eq:cut}
+\int_{B(0,2R)}|\nabla\chi_n|^2\,dA\le C_1\|\sigma_n\|^{3/2},\qquad\int_{B(0,2R)\cap\{\chi_n>0\}}|F_n-F_0|^2\,dA\le C_1\|\sigma_n\|^{1/2},
+\end{equation}
+and $\chi_n\to1$ in measure on $B(0,2R)$. [In the notation of this lemma $\chi_n=1$ on $\{u\ge-L\}$, and $|\{u<-L\}|\le L^{-1}\int_{B(0,2R)}|u|\,dA\to0$. If $\sigma_n=0$, let $\chi_n=1$.] Since $F_0\in L^2(\supp h)$, it follows that $h\chi_nF_n\to hF_0$ in $L^2$.
+
+The function $k_n=((h\chi_n)\circ Z_n)\,w_n$ is a bounded Dirichlet function, by Lemma~\ref{lem:chain}, and $K_n=h\chi_nW_n$ satisfies the assumptions of Lemma~\ref{lem:product}. So
+\begin{equation}\label{eq:lambdan}
+h\chi_nW_nF_n=\cC\lambda_n,\qquad\lambda_n=K_{n*}\nu_{n,c}+\tfrac1\pi F_n\bigl[(\dbar h)\chi_nW_n+hW_n\dbar\chi_n+h\chi_n\beta_n^{0,1}\bigr]dA .
+\end{equation}
+By \eqref{eq:cut} the norms $\|\lambda_n\|$ are bounded, and these measures live in $B(0,2R)$.
+
+\emph{Step 2: convergence.} The Cauchy transforms of measures of bounded mass in a fixed disc form a relatively compact set in $L^1_{\mathrm{loc}}(\C)$. So for a subsequence $h\chi_nW_nF_n$ converges in $L^1$, and so does $hW_nF_0=h\chi_nW_nF_n-W_n(h\chi_nF_n-hF_0)$. As $F_0\ne0$ almost everywhere, $W_n$ converges in measure on $\{h>0\}$. We take a sequence of functions $h$ for which the sets $\{h=1\}$ exhaust $\C\setminus\{p_1,\dots,p_m\}$ and a diagonal sequence; so for a subsequence $W_n\to W$ in measure on bounded sets, $|W|\le1$. Here $W_n$ is not defined on $\{F_n=0\}$; as $F_n\to F_0$ in measure on bounded sets, the area of this set in bounded sets tends to $0$. We can also assume that $\beta_n\to\beta$ weakly in $L^2(\C)$. We fix $h$ again. As $\chi_nF_n\to F_0$ in $L^2(\supp h)$, we have $\chi_nW_nF_n\to WF_0$ in $L^1(\supp h)$.
+
+\emph{Step 3: the limit of $\lambda_n$.} Let $\nu_{n,c}=D_n\nu_{0,c}+\nu_n^s$ with $\nu_n^s$ singular to $\nu_{0,c}$. As $\|\nu_{n,c}-\nu_{0,c}\|\le\|\sigma_n\|$, we have $\int|D_n-1|\,d|\nu_{0,c}|+\|\nu_n^s\|\le\|\sigma_n\|$. Let $\Gamma_n=\{x\in\Gamma:D_n(x)\ne0\}$. Then $\cH(\Gamma\setminus\Gamma_n)\to0$, because $d_0\ne0$ almost everywhere. Let $g_n=K_{n*}$ on $\Gamma_n$, where it is defined almost everywhere by Lemma~\ref{lem:jumpvalues}, and $g_n=0$ on $\Gamma\setminus\Gamma_n$. Then $|g_n|\le1$, and for a subsequence $g_n\to g$ weakly-$*$ in $L^\infty(\cH|_\Gamma)$. Moreover $\|K_{n*}\nu_{n,c}-g_n\nu_{0,c}\|\le\|\sigma_n\|$. Let
+\[
+B_n=(\dbar h)WF_0+hF_0\beta_n^{0,1} .
+\]
+The density of $\pi\lambda_n$ in \eqref{eq:lambdan} with respect to $dA$ differs from $B_n$ by the sum of
+\[
+(\dbar h)(\chi_nW_nF_n-WF_0),\qquad hW_n(\dbar\chi_n)F_n,\qquad h(\chi_nF_n-F_0)\beta_n^{0,1},
+\]
+which tend to $0$ in $L^1$: the first one by Step~2; the $L^1$ norm of the second one is at most the product of $\|\nabla\chi_n\|_{L^2(B(0,2R))}$ and of the norm of $F_n$ in $L^2(\supp h\cap\{\chi_n>0\})$, which is bounded by \eqref{eq:cut}; and for the third one we use Cauchy's inequality. So
+\begin{equation}\label{eq:threeparts}
+\lambda_n=g_n\nu_{0,c}+\tfrac1\pi B_n\,dA+\rho_n,\qquad\|\rho_n\|\to0 .
+\end{equation}
+$F_0$ belongs to $L^{10/3}(\supp h)$; hence $B_n$ is bounded in $L^{5/4}$ and converges weakly there to $B=(\dbar h)WF_0+hF_0\beta^{0,1}$. So $\lambda_n$ converges weakly to $\lambda=g\nu_{0,c}+\frac1\pi B\,dA$, and with Step~2
+\begin{equation}\label{eq:limitlambda}
+hWF_0=\cC\lambda .
+\end{equation}
+
+\emph{Step 4: no jump.} On the open set where $h=1$ and outside of $\Gamma$ \eqref{eq:limitlambda} gives $\dbar(WF_0)=F_0\beta^{0,1}$, and $F_0$ is holomorphic there. So $\dbar W=\beta^{0,1}$ outside of the zeros of $F_0$. Since $W$ and $\beta$ are real, $dW=\beta$ there.
+
+On $\Gamma$ we use (T2)--(T4). By Lemma~\ref{lem:pvzero} $C(\lambda_n)=0$ almost everywhere on $\Gamma_n$, that is,
+\begin{equation}\label{eq:gn}
+C(g_n\nu_{0,c})=-\tfrac1\pi\cC(B_n\,dA)-C(\rho_n)\qquad\text{almost everywhere on }\Gamma_n .
+\end{equation}
+By (T4) and (T2) the right side converges in measure on $\Gamma$ to $-\frac1\pi\cC(B\,dA)$. As $g_nd_0\to gd_0$ weakly in $L^{3/2}(\cH|_\Gamma)$, the left side converges weakly in $L^{3/2}(\cH|_\Gamma)$ to $C(g\nu_{0,c})$, by (T3). Both limits agree: for a subsequence $\sum_n\cH(\Gamma\setminus\Gamma_n)<\infty$, and the right side converges almost everywhere. By Egorov's theorem there are sets $\Gamma'\subset\Gamma$ with $\cH(\Gamma\setminus\Gamma')$ as small as we like that are contained in $\Gamma_n$ for all large $n$ and on which the right side converges uniformly; so there the uniform limit of the left side is its weak limit. Hence $C(\lambda)=0$ almost everywhere on $\Gamma$.
+
+By \eqref{eq:onesided} for $\lambda$ and by \eqref{eq:limitlambda} the limits of $h(x)W(x+ry)F_0(x+ry)$ on the two sides of $\Gamma$ have the sum $0$ for almost every $x\in\Gamma$, and those of $F_0(x+ry)$ are $q_0$ and $-q_0$ with $q_0\ne0$. So for almost every $x\in\Gamma$ with $h(x)=1$ $W$ has the same limit from both sides. Near an inner point of an arc of $\Gamma$ in the open set where $h=1$, except possibly for finitely many points, $W$ is bounded and belongs to $W^{1,2}$ on each side of $\Gamma$, and its traces from the two sides agree. Hence $dW=\beta$ also across $\Gamma$, up to a finite set. If $h$ runs through the sequence of Step~2, we see that $dW=\beta$ in $\C$ outside of a finite set. Finite sets and the point $\infty$ are removable for bounded functions with a square integrable differential. So $W\in W^{1,2}(\Sph)$ and $dW=\beta$.
+\end{proof}
+
+\section{Typical solutions}\label{s:typical}
+In this section we prove Theorem~\ref{thm:G}(a).
+
+\subsection{Embeddings and invariant sets near an algebraic solution}\label{ss:near}
+Let $\varpi$ be the probability measure on $\C$ with the density $\pi^{-1}(1+|z|^2)^{-2}$, that is, the normalized spherical area.
+
+\begin{lemma}\label{lem:near}
+Let $\nu_0$, $\nu_n$, $\theta_n$, $M_n$ and $Z_n$ be as in Proposition~\ref{prop:limits}.
+\begin{enumerate}
+\item[(a)] If $Z_n'$ is an embedding of $M_n$, then for a subsequence there are M\"obius maps $L_n$ such that $L_n\circ Z_n'\circ Z_n^{-1}$ converges to the identity in measure on bounded sets.
+\item[(b)] If $A_n\subset M_n$ is a measurable set that is invariant under $\phi$, $\psi$ and $\iota$, up to null sets, then for a subsequence the indicator functions of $Z_n(A_n)$ converge in measure on bounded sets to the constant $0$ or to the constant $1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) The indicator function $w_n$ of $A_n$ is a Dirichlet function with $D(w_n)=0$. By Proposition~\ref{prop:limits} the functions $w_n\circ Z_n^{-1}$ converge, for a subsequence, to a function $W\in W^{1,2}(\Sph)$ with $dW=0$, and $W$ has only the values $0$ and $1$.
+
+(a) As in Section~\ref{ss:limits} we can assume that $\theta_n=0$. Let $F_n=\cC\nu_n$ and $f_n=Z_n'\circ Z_n^{-1}$ on $\{F_n\ne0\}$. By (E3) for $Z_n'$ the image of $\varpi|_{\{F_n\ne0\}}$ under $f_n$ has no atoms. So by Hersch's lemma \cite{He} there is a M\"obius map $L_n$ such that
+\begin{equation}\label{eq:hersch}
+\int_{\{F_n\ne0\}}L_n\circ f_n\,d\varpi=0\in\R^3 .
+\end{equation}
+The three coordinates of $L_n\circ Z_n'$ are Dirichlet functions on $M_n/\iota$; they are bounded by $1$, and their Dirichlet integrals are at most $8\pi$ by (E2). By Proposition~\ref{prop:limits} for a subsequence $L_n\circ f_n$ converges in measure on bounded sets to a map $f\in W^{1,2}(\Sph;\R^3)$ with $|f|=1$, and the vector valued covector fields $\beta_n$ of $L_n\circ Z_n'$ converge weakly in $L^2$ to $df$. By \eqref{eq:hersch} $\int f\,d\varpi=0$, because $\varpi\{F_n=0\}\to0$; so $f$ is not constant.
+
+The equation $(L_n\circ Z_n')_\psi=i(L_n\circ Z_n')_\phi$ says that $\beta_n(iv)=\epsilon\,(L_n\circ f_n)\times\beta_n(v)$ for tangent vectors $v$ at the points of $\{F_n\ne0\}$, with the sign $\epsilon$ of Section~\ref{ss:weak}. As $L_n\circ f_n$ converges boundedly and in measure, and $\beta_n$ converges weakly, we get $df(iv)=\epsilon f\times df(v)$ in the limit. By Lemma~\ref{lem:weak} $f$ is a holomorphic map $\Sph\to\Sph$. By (E2) for $L_n\circ Z_n'$, by \eqref{eq:image} for $Z_n$ and by lower semicontinuity, as in the proof of (E2) in Section~\ref{ss:limit}, $\int_{\Sph}h(f)|f'|^2\,dA\le\int_{\Sph}h\,dA$ for all continuous functions $h\ge0$. So $f$ takes almost every value at most once; its degree is $1$, and $f$ is a M\"obius map. We replace $L_n$ by $f^{-1}\circ L_n$.
+\end{proof}
+
+\subsection{Three spaces of solutions}\label{ss:spaces}
+Let $\cS$ be the set of all finite complex measures on $\C$ that are solutions off their atoms, including $0$. Let $\cS_{\mathrm c}\subset\cS$ be the set of those without atoms, that is, of all solutions without atoms, and let $\cS_0\subset\cS_{\mathrm c}$ be the set of those with $\nu(\C)=0$. We use the distance $\|\nu-\nu'\|$ (total variation).
+
+\begin{lemma}\label{lem:spaces}
+\begin{enumerate}
+\item[(a)] $\cS$, $\cS_{\mathrm c}$ and $\cS_0$ are closed in the space of all finite complex measures. So they are complete metric spaces.
+\item[(b)] In each of these three spaces the algebraic solutions off their atoms that are not $0$ and belong to the space are dense, and so are those among them that charge a given open disc.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\nu_n\in\cS$ and $\|\nu_n-\nu\|\to0$. Off their atoms the measures $\nu_n$ have densities $g_n$ with respect to $\cH$ on one countably $1$-rectifiable set $E$, and so $\nu$ has off its atoms a density $g$ on $E$, with $g_n\to g$ in $L^1(\cH|_E)$. Almost all of $E$ lies on countably many $C^1$ arcs. By (T2) $C(\nu_n)\to C(\nu)$ in measure on each of them; so for a subsequence $g_n\to g$ and $C(\nu_n)\to C(\nu)$ almost everywhere on $E$. For almost every $x\in E$ with $g(x)\ne0$ we have $g_n(x)\ne0$ for large $n$, hence $C(\nu_n)(x)=0$ and $C(\nu)(x)=0$. So $\nu\in\cS$. The conditions ``no atoms'' and $\nu(\C)=0$ are preserved in the limit.
+
+(b) \emph{Density.} For $\cS$ and $\cS_{\mathrm c}$ this is \cite[Proposition~5.1]{I}: every $\nu\in\cS$ is a limit in total variation of algebraic solutions off their atoms whose atoms are atoms of $\nu$; for $\nu=0$ take small multiples of one algebraic solution. Let $\nu\in\cS_0$ and $0<d<1$. There is an algebraic solution $\nu'\ne0$ without atoms with $\|\nu'-\nu\|<d$. Its total mass $m$ satisfies $|m|<d$. Let $\cC\nu'=P/\rho$ with $N$ arcs, so that $P$ is a polynomial of degree $\le N-1$. For large $c>0$ let
+\[
+h_c(z)=-c\,\bigl((z-c)^2-1\bigr)^{-1/2},
+\]
+which is holomorphic outside of the segment $I=[c-1,c+1]$, with the branch for which $h_c\to1$ uniformly on compact sets as $c\to\infty$. The function $h_cP/\rho$ belongs to the $N+1$ arcs of $\nu'$ and $I$ and to the numerator $-cP$ of degree $\le N-1$. So it is the Cauchy transform of an algebraic solution $\nu''$ without atoms, and as it is $O(z^{-2})$ at $\infty$, $\nu''(\C)=0$. We have
+\[
+\|\nu''-\nu'\|\le\sup_{\supp\nu'}|h_c-1|\,\|\nu'\|+\frac1\pi\int_I\frac{|c\,\cC\nu'(x)|}{(1-(x-c)^2)^{1/2}}\,dx ,
+\]
+and the last term tends to $|m|$ as $c\to\infty$. So $\|\nu''-\nu\|<3d$ for large $c$.
+
+\emph{Charging a disc $B$.} Let $\nu'\ne0$ be an algebraic solution off its atoms in one of the spaces. Choose a point $c\in B$ that is not on the arcs and not a pole, with $\cC\nu'(c)\ne0$, and for small $s>0$ let $h(z)=(z-c)\bigl((z-c)^2-s^2\bigr)^{-1/2}$, which is holomorphic outside of $[c-s,c+s]\subset B$, with $h(\infty)=1$. As $s\to0$, $h\to1$ uniformly outside of every neighbourhood of $c$. So $h\,\cC\nu'$ is the Cauchy transform of an algebraic solution off its atoms that belongs to the same space, it charges $[c-s,c+s]$, and it tends to $\nu'$ in total variation as $s\to0$.
+\end{proof}
+
+\subsection{Baire's theorem}\label{ss:baire}
+Let $\nu\in\cS$, $\nu\ne0$, $\theta\notin\Theta(\nu)$ and $F=\cC\nu$. For an embedding $Z'$ of $M(\nu,\theta)$ and $f=Z'\circ Z_\nu^{-1}$ let
+\[
+e(Z')=\inf_L\int_\C\min\bigl(1,|L(f(z))-z|\bigr)\,d\varpi(z),
+\]
+where $L$ runs through the M\"obius maps, $|\cdot|$ is the distance on $\Sph\subset\R^3$, and the integrand is $1$ where $F=0$. For an invariant set $A\subset M(\nu,\theta)$ let $e(A)$ be the smaller one of the numbers $\varpi(Z_\nu(A))$ and $\varpi(\C\setminus Z_\nu(A))$. Let $d(\nu)$ be the supremum of all these numbers for all $\theta\notin\Theta(\nu)$, all $Z'$ and all $A$.
+
+\begin{lemma}\label{lem:ball}
+For every algebraic solution $\nu_0\ne0$ off its atoms and every $k\in\N$ there is $r=r(\nu_0,k)\in(0,\|\nu_0\|)$ such that $d(\nu)<1/k$ for all $\nu\in\cS$ with $\|\nu-\nu_0\|<r$.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are $\nu_n\in\cS$ with $\nu_n\to\nu_0$, $\theta_n\notin\Theta(\nu_n)$ and embeddings $Z_n'$ or invariant sets $A_n$ with $e(Z_n')\ge1/2k$ or $e(A_n)\ge1/2k$. As $\cC\nu_n\to\cC\nu_0$ in measure on bounded sets and $\cC\nu_0\ne0$ almost everywhere, $\varpi\{\cC\nu_n=0\}\to0$. This contradicts Lemma~\ref{lem:near}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:G}\textup{(a)}]
+Let $\cS'$ be one of the spaces $\cS$, $\cS_{\mathrm c}$, $\cS_0$. For $k\in\N$ let $\mathcal G_k$ be the union of the sets $\{\nu\in\cS':\|\nu-\nu_0\|<r(\nu_0,k)\}$ over all algebraic solutions $\nu_0\ne0$ off their atoms in $\cS'$. By Lemma~\ref{lem:spaces}(b) $\mathcal G_k$ is open and dense in $\cS'$, and it does not contain $0$. For an open disc $B$ the set $\mathcal U_B=\{\nu\in\cS':|\nu|(B)>0\}$ is open, and by the same lemma it is dense. By Baire's theorem the intersection $\mathcal G$ of all $\mathcal G_k$ and of all $\mathcal U_B$, where $B$ has a rational centre and a rational radius, is a dense $G_\delta$ subset of $\cS'$.
+
+Let $\nu\in\mathcal G$. Then $\supp\nu=\C$ and $d(\nu)=0$. Let $\theta\notin\Theta(\nu)$. By the definition of $e$ we have $e(Z_\nu)\ge\varpi\{\cC\nu=0\}$; so $\cC\nu\ne0$ almost everywhere. Every invariant set $A$ has $e(A)=0$; so $A$ or its complement is a null set, and $M(\nu,\theta)$ is connected. Let $Z'$ be an embedding and $f=Z'\circ Z_\nu^{-1}$. As $e(Z')=0$, there are M\"obius maps $L_j$ with $L_j(f(z))\to z$ for almost every $z$. By Proposition~\ref{prop:injI} $f$ is injective on a set of full measure. Choose three such points $z_1,z_2,z_3$ with three different values $f(z_i)$ and $L_j(f(z_i))\to z_i$. A M\"obius map is determined by its values at three points, and it depends continuously on them; so $L_j$ converges to a M\"obius map $L$, and $L(f(z))=z$ for almost every $z$. Hence $Z'=L^{-1}\circ Z_\nu$.
+\end{proof}
+
+So for the measures in $\mathcal G$ all statements of Theorem~\ref{thm:F} hold, and by Corollary~\ref{cor:measures}(a) the surface and the branch determine $\nu$ up to M\"obius maps, in the sense explained there.
+
+\begin{remark}\label{rem:typical}
+(1) Since $\supp\nu=\C$ for $\nu\in\mathcal G$, the uniqueness does not follow from Example~\ref{ex:criterion}(2). (2) The set $\mathcal G$ comes from a compactness argument; we have no estimate for the numbers $r(\nu_0,k)$. For a given measure the statements (b) and (c) of Theorem~\ref{thm:F} are a test. (3) A typical $\nu\in\cS$ has a dense set of atoms: to have an atom in a given open disc is an open condition, and one can add an atom near a given point with a small change, by multiplying $\cC\nu_0$ by $1+\kappa/(z-c)$ with small $\kappa$. At its atoms $\nu$ is only a solution off its atoms. We say nothing about typical \emph{solutions} with atoms.
+\end{remark}
+
+\section{Typical combs}\label{s:combs}
+In this section we prove Theorem~\ref{thm:G}(b). It rests on the papers \cite{C} and \cite{Glue} on positive measures, on Section~\ref{ss:onesided}, and on the proofs of Proposition~\ref{prop:limits} and of the results in Section~\ref{s:typical}. Of \cite{I} we use only Lemma~6.1, a statement on potentials.
+
+\subsection{Positive solutions and admissible functions}\label{ss:admissible}
+Let $\cS^+$ be the set of all positive solutions without atoms, except $0$. As in \cite{Glue} a \emph{motion of size} $s\in(0,\frac14)$ is a homeomorphism $S$ of $\C$ with $|S(z)-z|\le s$ and $|(S(z)-z)-(S(w)-w)|\le s|z-w|$, and $\nu_n\to\nu$ in $\cS^+$ means that there are motions $S_n$ whose sizes tend to $0$ with $\|\nu_n-(S_n)_*\nu\|\to0$. This topology is given by a complete metric \cite[Section~2]{Glue}. For an open disc $B$ let $\cS^+(B)$ be the closure in $\cS^+$ of the set of all solutions that fill finitely many disjoint $C^1$ arcs in $B$; a solution \emph{fills} a union of arcs if it is carried by it and if its density with respect to length is different from $0$ almost everywhere on it.
+
+Let $\nu\in\cS^+$, $m=\nu(\C)$, $\mathbb S=\R/2\pi m\Z$ and $F=\cC\nu$. We use the definitions of \cite[Section~1]{C}. Let $(H,\tau,J)$ be the comb of $\nu$, $\Omega=\{(u,v):v\in\mathbb S,\ u>H(v)\}$, $Z=Z_\nu:\Omega\to\C$ the embedding that is given by the lines of $\nu$, and $e(v)=\lim_{u\to H(v)}Z(u,v)$ the ends of the lines. Then
+\begin{equation}\label{eq:combfacts}
+Z_u=\frac1{F(Z)},\qquad Z_*(du\,dv)=|F|^2\,dA,\qquad e_*\Bigl(\frac{dv}{2\pi}\Bigr)=\nu ,
+\end{equation}
+and $Z$ is injective outside of a null set; see \cite[Definition~1.3, Theorem~1.4, Lemma~3.4 and Proposition~3.6]{C}. For almost every $u$ the set $\{H<u\}$ is the union of countably many classes $C$ of the level $u$, up to a null set.
+
+\begin{definition}\label{def:admissible}
+A bounded real measurable function $w$ on $\Omega$ is \emph{admissible} if the following holds.
+\begin{enumerate}
+\item[(i)] For almost every $v$ the function $w(\cdot,v)$ is locally absolutely continuous on $(H(v),\infty)$. Let $w_u$ be its derivative.
+\item[(ii)] There is a measurable function $w_v$ on $\Omega$ such that for almost every $u$ and every class $C$ of the level $u$ we have $\int_C|w_v(u,v)|\,dv<\infty$ and, for almost all $v_1,v_2\in C$,
+\[
+w(u,v_2)-w(u,v_1)=\int_{[v_1,v_2]\cap C}w_v(u,v)\,dv .
+\]
+\item[(iii)] $D(w)=\iint_\Omega(w_u^2+w_v^2)\,du\,dv<\infty$.
+\item[(iv)] There is a Borel function $w_*$ on $\C$ such that $\lim_{u\to H(v)}w(u,v)=w_*(e(v))$ for almost every $v$.
+\end{enumerate}
+\end{definition}
+
+The limits in (iv) exist by (i) and (iii). For an admissible function $w$ let $W=w\circ Z^{-1}$ and let $\beta_w$ be the covector field on $\{F\ne0\}$ with $\beta_w(Z_u)=w_u$ and $\beta_w(iZ_u)=w_v$; we put $W=0$ and $\beta_w=0$ where $F=0$. By \eqref{eq:combfacts} $\int|\beta_w|^2\,dA=D(w)$.
+
+\begin{lemma}\label{lem:admissible}
+\begin{enumerate}
+\item[(a)] If $Z'$ is an embedding of the comb of $\nu$ and $f$ is a smooth function on $\Sph$, then $f\circ Z'$ is admissible.
+\item[(b)] If $f\in W^{1,2}(\Sph)$ is bounded, then $f\circ Z$ is admissible, and its covector field is $df$.
+\item[(c)] The product of two admissible functions $w,w'$ is admissible, and $(ww')_*=w_*w'_*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For almost every $u$ and every class $C$ of the level $u$ the function $Z'(u,\cdot)$ is absolutely continuous on $C$ as a function of the length of $C$, by (E2) in \cite[Definition~1.2]{C}. So (ii) follows from the chain rule, and (iii) from (E3) there. (iv) By \cite[Theorem~1.5(b)]{C} the image of $dv/2\pi$ under the ends $e'$ of $Z'$ is a solution off its atoms, and up to a constant it has the same comb; so $e'=f_0\circ e$ almost everywhere with a Borel map $f_0$, by \cite[Theorem~1.6(c)]{C}. (c) is clear. (b) For smooth $f$ this is a special case of (a). In general let $f_j$ be smooth functions with $f_j\to f$ in $W^{1,2}(\Sph)$ and almost everywhere, with a common bound. By \eqref{eq:combfacts} the derivatives of $f_j\circ Z$ converge in $L^2(\Omega)$ to those that belong to $df$. For a subsequence, for almost every $v$ the functions $f_j(Z(\cdot,v))$ converge uniformly on $(H(v),u)$ for all $u$, and for almost every $u$ the functions $f_j(Z(u,\cdot))$ and their derivatives converge on every class of the level $u$. So (i)--(iv) pass to the limit.
+\end{proof}
+
+\subsection{Product rule and principal values for combs}\label{ss:combproduct}
+\begin{lemma}\label{lem:combproduct}
+Let $w$ be admissible such that $W$ has bounded support and $\int_{\{W\ne0\}}|F|^2\,dA<\infty$. Then $\lambda_w=w_*\nu+\frac1\pi F\beta_w^{0,1}\,dA$ is a finite measure with bounded support, and $WF=\cC\lambda_w$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+$F\beta_w^{0,1}$ and $WF$ are integrable by Cauchy's inequality. Let $h\in C^1_c(\C)$ and $k=(h\circ Z)w$; its real and imaginary parts are admissible by Lemma~\ref{lem:admissible}. By \eqref{eq:combfacts} $k$, $k_u$ and $k_v$ are integrable over $\Omega$. For almost every $u$ and every class $C$ of the level $u$ the sum of the formulas in (ii) for $(v_1,v_2)$ and for $(v_2,v_1)$ gives $\int_Ck_v(u,v)\,dv=0$. So $\iint_\Omega k_v\,du\,dv=0$. For almost every $v$ we have $k(u,v)=0$ for all large $u$, because $|Z(u,v)|\to\infty$ as $u\to\infty$ by (E5) in \cite[Definition~1.2]{C}; so $\int_{H(v)}^\infty k_u(u,v)\,du=-h(e(v))w_*(e(v))$, and
+\[
+\iint_\Omega(k_u+ik_v)\,du\,dv=-\int_{\mathbb S}h(e(v))w_*(e(v))\,dv=-2\pi\int hw_*\,d\nu .
+\]
+As in the proof of Lemma~\ref{lem:product}, $k_u+ik_v=2\beta_k^{0,1}/\overline F$ at the point $Z$, because $Z_u=1/F(Z)$; so by \eqref{eq:combfacts} the left side is $2\int F\beta_k^{0,1}\,dA$. The rest of the proof is the same as there.
+\end{proof}
+
+\begin{lemma}\label{lem:combpv}
+Let $w$ and $\lambda_w$ be as in Lemma~\ref{lem:combproduct}, and let $\Gamma$ be a finite union of disjoint Lipschitz arcs. Then $C(\lambda_w)(x)=0$ for $\nu$-almost every $x\in\Gamma$.
+\end{lemma}
+
+\begin{proof}
+The facts (T1)--(T4) and Lemma~\ref{lem:onesided} hold for Lipschitz arcs; their tangents exist almost everywhere. The function $w^2$ is admissible, $(w^2)_*=(w_*)^2$, and it satisfies the assumptions of Lemma~\ref{lem:combproduct}; let $\lambda_{w^2}$ be its measure. Let $g$ be the density of $\nu$ on $\Gamma$, and for $\nu$-almost every $x\in\Gamma$ let $q=\pi ig(x)/\tau_x\ne0$, $a=w_*(x)$, $c_1=C(\lambda_w)(x)$ and $c_2=C(\lambda_{w^2})(x)$. As $C(\nu)(x)=0$, \eqref{eq:onesided} shows that as $r\to0$ on the left and on the right side of the tangent
+\[
+F(x+ry)\to\mp q,\qquad(WF)(x+ry)\to c_1\mp aq,\qquad(W^2F)(x+ry)\to c_2\mp a^2q .
+\]
+So $W(x+ry)$ has the limits $a-c_1/q$ on the left and $a+c_1/q$ on the right side, and $W^2(x+ry)$ has the limits $a^2-c_2/q$ and $a^2+c_2/q$. Hence
+\[
+\Bigl(a-\frac{c_1}q\Bigr)^2+\Bigl(a+\frac{c_1}q\Bigr)^2=2a^2,
+\]
+that is, $c_1=0$.
+\end{proof}
+
+For complex measures we knew from Proposition~\ref{prop:windows} that $w_*(x)$ is the approximate limit of $W$ at $x$. For combs the function $w^2$ replaces this information.
+
+\subsection{The limit theorem for combs}\label{ss:comblimits}
+\begin{proposition}\label{prop:comblimits}
+Let $\nu_0\in\cS^+$ fill finitely many disjoint $C^1$ arcs, let $\nu_n\in\cS^+$ with $\nu_n\to\nu_0$ in $\cS^+$, and let $w_n$ be admissible functions for $\nu_n$ with $|w_n|\le1$ and $D(w_n)\le C$. Let $W_n=w_n\circ Z_{\nu_n}^{-1}$. Then for a subsequence $W_n$ converges in measure on bounded sets to a function $W\in W^{1,2}(\Sph)$, and $\beta_{w_n}$ converges weakly in $L^2$ to $dW$.
+\end{proposition}
+
+\begin{proof}
+By \cite[Theorem~1.1]{Arc} $\nu_0$ is an algebraic solution without atoms; let $\Gamma$, $d_0$ and $F_0$ be as in the proof of Proposition~\ref{prop:limits}. Let $S_n$ be motions of sizes $s_n\to0$ with $\|\nu_n-\widehat\nu_n\|\to0$, $\widehat\nu_n=(S_n)_*\nu_0$, and let $\sigma_n=\nu_n-\widehat\nu_n$ and $\Gamma^n=S_n(\Gamma)$. For large $n$ the set $\Gamma^n$ is a finite union of disjoint Lipschitz arcs, and it consists of a bounded number of graphs, over lines in suitable directions, of functions with bounded Lipschitz constants: short pieces of $\Gamma$ are graphs with a small Lipschitz constant, and the Lipschitz constant of $S_n-\mathrm{id}$ is at most $s_n$. We go through the proof of Proposition~\ref{prop:limits}, where now $h$ is any smooth function with compact support, and Lemmas~\ref{lem:admissible}, \ref{lem:combproduct} and~\ref{lem:combpv} replace Lemmas~\ref{lem:chain}, \ref{lem:product} and~\ref{lem:pvzero}.
+
+\emph{Steps 1 and 2.} We show that $\cC\widehat\nu_n\to F_0$ in $L^2(\C)$. The measure $\widehat\nu_n-\nu_0$ has the total mass $0$, so
+\[
+\int_\C|\cC(\widehat\nu_n-\nu_0)|^2\,dA=-2\pi\iint\log|z-w|\,d(\widehat\nu_n-\nu_0)(z)\,d(\widehat\nu_n-\nu_0)(w).
+\]
+The logarithmic potential of $\nu_0$ is continuous, and $\bigl|\log|S_n(z)-S_n(w)|-\log|z-w|\bigr|\le2s_n$. So the three energies $\iint\log|z-w|$ with respect to $\widehat\nu_n\otimes\widehat\nu_n$, $\widehat\nu_n\otimes\nu_0$ and $\nu_0\otimes\nu_0$ have the same limit, and the right side tends to $0$. With the cut-off functions $\chi_n$ for $\sigma_n$ we get again $\chi_nF_n\to F_0$ in $L^2(\supp h)$, $F_n=\cC\nu_n$. The rest of Steps~1 and~2 does not change.
+
+\emph{Step 3.} Let $\nu_n=D_n\widehat\nu_n+\nu_n^s$ with $\nu_n^s$ singular to $\widehat\nu_n$, let $g_n=K_{n*}$ on the part of $\Gamma^n$ where $D_n\ne0$ and $g_n=0$ on the rest of $\Gamma^n$, and let $\tilde g_n=g_n\circ S_n$ on $\Gamma$. For a subsequence $\tilde g_n\to g$ weakly-$*$ in $L^\infty(\cH|_\Gamma)$. Then $g_n\widehat\nu_n=(S_n)_*(\tilde g_n\nu_0)\to g\nu_0$ weakly, because $f\circ S_n\to f$ uniformly for continuous functions $f$ with compact support. So \eqref{eq:threeparts} with $g_n\widehat\nu_n$ in the place of $g_n\nu_{0,c}$ and \eqref{eq:limitlambda} hold.
+
+\emph{Step 4.} The first part, outside of $\Gamma$, does not change. The set of all $x\in\Gamma$ with $D_n(S_n(x))=0$ has a $\nu_0$-measure $\le\|\sigma_n\|$, so its length tends to $0$. For almost every other $x\in\Gamma$ Lemma~\ref{lem:combpv} for the Lipschitz arcs $\Gamma^n$ gives $C(\lambda_n)(S_n(x))=0$, that is,
+\begin{equation}\label{eq:moving}
+C(g_n\widehat\nu_n)(S_n(x))=-\tfrac1\pi\cC(B_n\,dA)(S_n(x))-C(\rho_n)(S_n(x)).
+\end{equation}
+We claim that
+\begin{enumerate}
+\item[($\alpha$)] $C(g_n\widehat\nu_n)\circ S_n-C(\tilde g_n\nu_0)\to0$ in $L^{3/2}(\cH|_\Gamma)$;
+\item[($\beta$)] $C(\rho_n)\circ S_n\to0$ in measure on $\Gamma$;
+\item[($\gamma$)] $\cC(B_n\,dA)\circ S_n-\cC(B_n\,dA)\to0$ in $L^1(\cH|_\Gamma)$.
+\end{enumerate}
+Then $C(\tilde g_n\nu_0)=-\frac1\pi\cC(B_n\,dA)-r_n$ on $\Gamma$ outside of a set whose length tends to $0$, with $r_n\to0$ in measure. This is \eqref{eq:gn} up to a small error, and the rest of Step~4 does not change.
+
+($\beta$) follows from (T2), whose constant can be chosen uniformly for the curves $\Gamma^n$, by the remark on $\Gamma^n$ at the beginning of the proof; the constant in \cite{MM} depends only on the Lipschitz constant of the graph.
+
+($\gamma$) The integral of the absolute value of this function over $\Gamma$ is at most $\int|B_n|\Phi_n\,dA$ with
+\[
+\Phi_n(z)=\int_\Gamma\Bigl|\frac1{S_n(x)-z}-\frac1{x-z}\Bigr|\,d\cH(x)\le C\Bigl(1+\log^+\frac1{\dist(z,\Gamma)}+\log^+\frac1{\dist(z,\Gamma^n)}\Bigr).
+\]
+$\Phi_n\to0$ outside of $\Gamma$, and $\Phi_n$ is bounded in $L^6(B(0,2R))$; so $\Phi_n\to0$ in $L^5(B(0,2R))$, and $B_n$ is bounded in $L^{5/4}$.
+
+($\alpha$) For $f\in L^{3/2}(\cH|_\Gamma)$ let $Tf=C(f\,\cH|_\Gamma)$ and $T_nf=C\bigl((S_n)_*(f\,\cH|_\Gamma)\bigr)\circ S_n$, functions on $\Gamma$. We show that $\|T_n-T\|\le Cs_n$ for the norm of operators in $L^{3/2}(\cH|_\Gamma)$; since $\tilde g_nd_0$ is bounded in this space, ($\alpha$) follows. For two different arcs of $\Gamma$ the kernels of $T_n$ converge uniformly to those of $T$, with an error $O(s_n)$. Let $a:[0,1]\to\Gamma$ be a $C^1$ parametrization of one arc with $a'\ne0$, and for $\zeta\in\C$ let
+\[
+a_\zeta=a+\zeta\,\frac{S_n\circ a-a}{s_n},\qquad T_\zeta^\kappa f(t)=\int_{|t-t'|>\kappa}\frac{f(t')\,dt'}{a_\zeta(t)-a_\zeta(t')} .
+\]
+The function $(S_n\circ a-a)/s_n$ is bounded by $1$, and its Lipschitz constant is at most that of $a$. So there is $c_0>0$, which does not depend on $n$, such that for $|\zeta|\le c_0$ on every small subinterval of a fixed length $a_\zeta$ is the sum of a linear function and of a function whose Lipschitz constant is small compared with the slope of the linear one. By \cite{CMM} the operators $T_\zeta^\kappa$ are bounded in $L^{3/2}(0,1)$ by a constant that does not depend on $\zeta$, $\kappa$ and $n$; for $|t-t'|$ not small the kernels are bounded. The operators $T_\zeta^\kappa$ depend holomorphically on $\zeta$. So by Cauchy's estimate $\|T_\zeta^\kappa-T_0^\kappa\|\le C|\zeta|$ for $|\zeta|\le c_0/2$. For $\zeta=s_n$ we have $a_\zeta=S_n\circ a$. We let $\kappa\to0$. At a point where the curve is differentiable, and which is a Lebesgue point of $f$, the truncation in the parameter gives the same principal value as the truncation in the plane. This proves the claim.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:G}\textup{(b)}}\label{ss:proofGb}
+Let $\nu_0$ and $\nu_n$ be as in Proposition~\ref{prop:comblimits}, and let $Z_n'$ be embeddings of the combs of $\nu_n$. For a M\"obius map $L$ the three coordinates of $L\circ Z_n'$ are admissible by Lemma~\ref{lem:admissible}(a), and the sum of their Dirichlet integrals is at most $8\pi$. Since $Z_n'$ and $Z_{\nu_n}$ are injective outside of null sets by \cite[Lemma~3.4 and Proposition~3.6]{C}, $f_n=Z_n'\circ Z_{\nu_n}^{-1}$ is injective on a set of full measure in $\{\cC\nu_n\ne0\}$, and the image of $\varpi$ under $f_n$ has no atoms. So the proof of Lemma~\ref{lem:near}(a) gives M\"obius maps $L_n$ such that for a subsequence $L_n\circ Z_n'\circ Z_{\nu_n}^{-1}$ converges to the identity in measure on bounded sets.
+
+For $\nu\in\cS^+$ let $d^+(\nu)$ be the supremum of the numbers $e(Z')$ of Section~\ref{ss:baire}, with $f=Z'\circ Z_\nu^{-1}$, over all embeddings $Z'$ of the comb of $\nu$. As in Lemma~\ref{lem:ball}, for every $k$ and every $\nu_0\in\cS^+$ that fills finitely many disjoint arcs there is a neighbourhood of $\nu_0$ in $\cS^+$ in which $d^+<1/k$. These measures $\nu_0$ are dense in $\cS^+$ by \cite[Lemma~2.1]{Glue}, and those with arcs in $B$ are dense in $\cS^+(B)$ by definition. So by Baire's theorem $d^+(\nu)=0$ for all $\nu$ in a dense $G_\delta$ subset of $\cS^+$, and of $\cS^+(B)$.
+
+Let $d^+(\nu)=0$, and let $Z'$ be an embedding of the comb of $\nu$. As in Section~\ref{ss:baire} there is a M\"obius map $L$ with $Z'=L\circ Z_\nu$ almost everywhere. By (E5) in \cite[Definition~1.2]{C} $Z'(u,v)$ and $Z_\nu(u,v)$ tend to $\infty$ as $u\to\infty$, for almost every $v$. So $L(\infty)=\infty$, and $Z'=aZ_\nu+b$. If $\nu\in\cS^+(B)$, the support of $\nu$ is compact and $J$ is bounded from above, by \cite[Proposition~1.8]{C}. The comb satisfies (T) by \cite[Theorem~1.4(b)]{C}, hence also (T0) of \cite[Section~3.1]{C}. So \cite[Theorem~13.2(c)]{C} applies, and $P=Q$ for the two canonical embeddings of the comb. By \cite[Theorem~1.6(a)]{C} every solution whose comb is equivalent to the comb of $\nu$ is the image of $\nu$ under a map $z\mapsto az+b$. This completes the proof of Theorem~\ref{thm:G}. \qed
+
+\begin{remark}\label{rem:dense}
+By \cite[Theorem~1.3(b)]{Glue} there are in every neighbourhood of every $\nu\in\cS^+$ solutions whose combs have infinitely many embeddings that are not related by maps $z\mapsto az+b$. So the exceptional solutions are dense in $\cS^+$, and one cannot expect more than a dense $G_\delta$ set in Theorem~\ref{thm:G}(b).
+\end{remark}
+
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{MPV}
+\bibitem[AB]{AB} L.~Ahlfors and A.~Beurling, \emph{Conformal invariants and function-theoretic null-sets}, Acta Math. \textbf{83} (1950), 101--129.
+\bibitem[Ahl]{Ahl} L.~V.~Ahlfors, \emph{Lectures on Quasiconformal Mappings}, 2nd ed., University Lecture Series \textbf{38}, American Mathematical Society, Providence, RI, 2006.
+\bibitem[Arc]{Arc} Curated by Paata Ivanisvili, \emph{Positive measures on finite unions of arcs with vanishing Cauchy transform}, companion preprint, version~2.1, 2026.
+\bibitem[AS]{AS} L.~V.~Ahlfors and L.~Sario, \emph{Riemann Surfaces}, Princeton Mathematical Series \textbf{26}, Princeton University Press, Princeton, NJ, 1960.
+\bibitem[C]{C} Curated by Paata Ivanisvili, \emph{Positive measures with vanishing Cauchy transform and folded combs}, companion preprint, version~1.2, 2026.
+\bibitem[CH1]{CH1} A.~de Carvalho and T.~Hall, \emph{Paper folding, Riemann surfaces and convergence of pseudo-Anosov sequences}, Geom. Topol. \textbf{16} (2012), no.~4, 1881--1966.
+\bibitem[CH2]{CH2} A.~de Carvalho and T.~Hall, \emph{Riemann surfaces out of paper}, Proc. Lond. Math. Soc. (3) \textbf{108} (2014), no.~3, 541--574; arXiv:1110.4011.
+\bibitem[CMM]{CMM} R.~R.~Coifman, A.~McIntosh and Y.~Meyer, \emph{L'int\'egrale de Cauchy d\'efinit un op\'erateur born\'e sur $L^2$ pour les courbes lipschitziennes}, Ann. of Math. (2) \textbf{116} (1982), no.~2, 361--387.
+\bibitem[Cou]{Cou} R.~Courant, \emph{\"Uber die Anwendung des Dirichletschen Prinzipes auf die Probleme der konformen Abbildung}, Math. Ann. \textbf{71} (1911), 145--183.
+\bibitem[Glue]{Glue} Curated by Paata Ivanisvili, \emph{Positive measures with vanishing Cauchy transform: gluing data, hidden continua and typical solutions}, companion preprint, version~1.1, 2026.
+\bibitem[He]{He} J.~Hersch, \emph{Quatre propri\'et\'es isop\'erim\'etriques de membranes sph\'eriques homog\`enes}, C. R. Acad. Sci. Paris S\'er. A--B \textbf{270} (1970), A1645--A1648.
+\bibitem[Hel]{Hel} F.~H\'elein, \emph{Harmonic Maps, Conservation Laws and Moving Frames}, 2nd ed., Cambridge Tracts in Mathematics \textbf{150}, Cambridge University Press, Cambridge, 2002.
+\bibitem[Hil]{Hil} D.~Hilbert, \emph{Zur Theorie der konformen Abbildung}, Nachr. Ges. Wiss. G\"ottingen, Math.-Phys. Kl. (1909), 314--323.
+\bibitem[HL]{HL} R.~Hu and H.~Liu, \emph{Conformal welding is injective exactly at conformally removable Jordan curves}, preprint, arXiv:2612.41680, 2026.
+\bibitem[I]{I} Curated by Paata Ivanisvili, \emph{Complex measures with vanishing Cauchy transform and planar flat surfaces}, companion preprint, 2026.
+\bibitem[JN]{JN} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem[MM]{MM} P.~Mattila and M.~S.~Melnikov, \emph{Existence and weak-type inequalities for Cauchy integrals of general measures on rectifiable curves and sets}, Proc. Amer. Math. Soc. \textbf{120} (1994), no.~1, 143--149.
+\bibitem[MPV]{MPV} M.~Melnikov, A.~Poltoratski and A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ. Mat. \textbf{52} (2008), no.~2, 289--314; arXiv:0704.0621.
+\bibitem[N054]{N054} Curated by Paata Ivanisvili, \emph{Measures in $\C$ whose principal-value Cauchy transform vanishes a.e.\ on the measure}, problem sheet N054 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem[Nta]{Nta} D.~Ntalampekos, \emph{Uniformization of metric surfaces: A survey}, preprint, arXiv:2505.02697, 2025.
+\bibitem[Raj]{Raj} K.~Rajala, \emph{Uniformization of two-dimensional metric surfaces}, Invent. Math. \textbf{207} (2017), no.~3, 1301--1375; arXiv:1412.3348.
+\bibitem[S]{S} Curated by Paata Ivanisvili, \emph{The structure of complex measures with vanishing principal-value Cauchy transform}, companion preprint, version~2, 2026.
+\bibitem[VG]{VG} S.~K.~Vodop$'$yanov and V.~M.~Gol$'$dshtein, \emph{Criteria for the removability of sets in spaces of $L^1_p$ quasiconformal and quasi-isometric mappings}, Siberian Math. J. \textbf{18} (1977), no.~1, 35--50.
+\bibitem[Z]{Z} Curated by Paata Ivanisvili, \emph{Measures in the plane with vanishing principal-value Cauchy transform}, companion preprint, 2026.
+\end{thebibliography}
+
+\end{document}
