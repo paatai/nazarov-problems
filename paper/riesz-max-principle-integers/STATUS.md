@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 19:47 PT: note on later results; this paper stays FINAL, `main.tex` and `main.pdf` are unchanged.** Question 1.2(a) of Jaye and Nazarov is now answered with yes in every dimension d ≥ 3 for all 1 < s ≤ 1.4012 and slightly beyond (`targets/riesz-reflectionless-all-dimensions/AUDIT.md`; sheet N052, Theorem VII), and for d = 3 for all 1 < s < 1.471 + ε₀, where ε₀ = 0.0005 is possible (`targets/riesz-reflectionless-middle-range/AUDIT.md`, Part III; Theorem VI). For s > 4/3 the proofs are computer-assisted; they have passed hostile audits and blind reconstructions, and they are not in a paper yet, except for d = 3 and s ≤ 7/5. So the maximum principle of Eiderman and Nazarov holds for these s (sheet N047). The list of the known cases in the introduction is longer by these ranges.
+
 **30 December 2026, 14:32 PT: note on a later paper; this paper stays FINAL, `main.tex` and `main.pdf` are unchanged.** For d = 3 Question 1.2(a) of Jaye and Nazarov is now answered with yes for all 1 < s < 7/5 + ε₀, with some ε₀ > 0 that is not explicit (computer-assisted; `paper/reflectionless-middle-range`, draft at that time, final since 15:50 PT; `targets/riesz-reflectionless-middle-range/AUDIT.md`, Part II; sheet N052, Theorem VI). So the maximum principle of Eiderman and Nazarov holds for d = 3 and 1 ≤ s < 7/5 + ε₀ (sheet N047, fifth Theorem). The list of the known cases in the introduction of this paper is longer by this interval.
 
 *The maximum principle for Riesz transforms of integer order*. Version 1.1, 30 December 2026, 07:05 PT. Problems N047 (stays partial) and N052, part (a) (one restriction).

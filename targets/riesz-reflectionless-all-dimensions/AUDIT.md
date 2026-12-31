@@ -232,3 +232,7 @@ Text H2 ready: 15:58. Hostile audit: 16:02 to 18:13. Blind reconstruction: 16:28
 ## Status
 
 N052 and N047: `partial`, unchanged. There is no paper for Parts I and II yet.
+
+## Recorded (Part II)
+
+30 December 2026, 19:47 PT. Published at 19:40 PT in commit 5bc465506. Entered: `problems.yaml` (N052, N047), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in the STATUS.md of six final papers. N052 and N047 stay **partial**; no count changed.

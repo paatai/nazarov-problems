@@ -2,6 +2,18 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/two-weight-polynomial-tests
 
+**Version 1.02 (final), 30 December 2026, 19:47 PT.** Dated note. `main.tex` md5 55e469c6a9efdcf67048fa11c25ad86b, 8 pages, 13 references. 1 change against version 1.01; every old text occurs exactly once there. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper. Source: `targets/two-weight-all-exponents/AUDIT.md`, texts B13, B14 (hostile audit and blind reconstruction).
+
+*Section 1.5, “Zeros that are not covered”.*
+Old:
+```latex
+for example for $\Omega(\theta)=\theta_1^2$ and $p=3$.
+```
+New:
+```latex
+for example for $\Omega(\theta)=\theta_1^2$ and $p=3$. (Note of 30~December 2026: if $\Omega$ does not change its sign and is comparable near each zero with a finite sum of powers of linear functions, then a characterization is known for all $1<p<\infty$ and all pairs of measures. It uses tests on $\one_Q$ and on such powers times $\one_Q$, one cube at a time, and one-sided zeros are allowed. So for $p=2$ tests on polynomials are sufficient for $\Omega(\theta)=1-\theta_1$. For functions $\Omega$ that change their sign these questions are still open. The proof is not contained in this paper.)
+```
+
 **Version 1.01 (final), 30 December 2026, 16:53 PT.** Dated note. `main.tex` md5 8ac5d24333b2eb8c6b5f669e1eea1100, 8 pages, 13 references. 1 change against version 1.0; every old text occurs exactly once there. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper. Source: `targets/two-weight-all-exponents/constructor_B10_v3.md`, Theorem B21 (hostile audit and blind reconstruction).
 
 *Section 1.5.*

@@ -1,16 +1,19 @@
 Curated by Paata Ivanisvili
 
-# STATUS: "Two-weight inequalities for Calderón–Zygmund operators: quadratic tests on indicators in all dimensions", version 1.0
+# STATUS: "Two-weight inequalities for Calderón–Zygmund operators: quadratic tests on indicators in all dimensions", version 1.01
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
-Version 1.0, 30 December 2026, 09:35 PT. Problem N017. Target: `two-weight-all-exponents` (texts A and B). All parts of the paper have a hostile audit and a blind reconstruction, except Proposition 12.4 (see the table).
+**30 December 2026, 19:47 PT: dated notes (version 1.01).** Section 1.7(1) and (2): (1) for symbols Ω ≥ 0 whose zeros are of finite order and comparable with finite sums of powers of linear functions there is a characterization for all 1 < p < ∞ now; for p ≠ 2 and symbols that change their sign it is not known. (2) Local tests are enough for every non-degenerate kernel with bounds for all derivatives. Source: `targets/two-weight-all-exponents/constructor_B13_v2.md` and `constructor_B14_v2.md`, sheet N017, Theorem 11, for (1); `constructor_B7_v2.md`, `constructor_B8_v2.md`, `constructor_B11_v3.md`, sheet N017, Theorem 10, for (2) (hostile audit and blind reconstruction). No theorem, no proof and no number of a statement or formula of this paper was changed. The notes were not read by the auditors of this paper. The md5 of `main.tex` of version 1.0 is `4f66cb81fddea3d53ff98f2f08ef0edd`.
+
+Version 1.01, 30 December 2026, 19:47 PT; version 1.0, the merge of both audits: 09:35 PT. Problem N017. Target: `two-weight-all-exponents` (texts A and B). All parts of the paper have a hostile audit and a blind reconstruction, except Proposition 12.4 (see the table).
 
 | | |
 |---|---|
 | Pages | 40, 33 references |
-| `main.tex` | md5 `4f66cb81fddea3d53ff98f2f08ef0edd` |
-| `main.pdf` | md5 `1a6f0c4e7a18cf2bb62cb7bbde2a4ce2` (contains a time stamp) |
+| `main.tex` | md5 `8cb07cd93d8a9f7d5bb94f07c7de4cac` |
+| `main.tex` of version 1.0 | md5 `4f66cb81fddea3d53ff98f2f08ef0edd` |
+| `main.pdf` | md5 `e1a093b8a169ea0485b949640f4f86ac` (contains a time stamp) |
 | `main.tex` of version 0.9, the object of both audits | md5 `1d5dcdbe2b0dca99206302be683cdf96` |
 | `AUDIT_paper_1.md` | md5 `05dafcc39a3cc581f7b2f9bf37c44fc7`; no fatal or major issue, 4 minor and 5 cosmetic issues, 5 optional items; its programs in `code_audit1/` |
 | `AUDIT_paper_2.md` | md5 `9667c0041a814e098e83a81825693370`; no fatal or major issue, 9 minor and 2 cosmetic issues, 6 optional items |

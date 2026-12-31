@@ -505,3 +505,7 @@ Prepared by the integrator, who took no part in the checks. For a compact set K 
 - For closed quasidiscs, and for quasicircles, a polynomial bound cannot have a uniform exponent; with the bound of the second proof the exponent is in the worst case at least of the order C_b^{1/2}. *Open:* whether the growth is polynomial for each single quasidisc.
 
 **Integrator (third reader):** read both texts and both reports completely; no error found beyond the completions. The proofs were not derived again line by line. Not in a paper yet.
+
+## Recorded (ninth part)
+
+30 December 2026, 19:47 PT. Published at 19:40 PT in commit 57845138a. Entered: `problems.yaml` (N162; its target stays `leja-general-2`, and its date stays the time of the solution), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, a dated note in `../leja-general-2/AUDIT_U.md`. N162 stays **solved**, the answer is no; no count changed.

@@ -68,7 +68,7 @@ Both auditors derived the parts that nobody but the author had read before versi
 [AFP], [AK], [CMM], [Fal], [Fe], [Fu], [GT1], [GT2], [He], [Hel], [MM], [MS], [ON], [Str], [To], [TV] by auditor 2; auditor 1 knew the statements that are used and compared the data of the journal papers with the Crossref data base. What is used is standard. One place should still be looked up in a library: Section 4 of [MS] (triangulation of a flat metric with cone points), used in the proof of Proposition 12.2; [Th, Proposition 3.1] has the same argument for positive curvature. The companion papers [S], [Z], [At], [Co] were compared with their final versions; their proofs were not checked here.
 
 ## Sheet N054
-Not changed. It says "Papers with the proofs of Theorem 2 are in work"; this is out of date as soon as both papers are in the repository (see `CHANGES.md` of the merge).
+Not changed. It says "Papers with the proofs of Theorem 2 are in work"; this is out of date as soon as both papers are in the repository (see `CHANGES.md` of the merge). *19:47 PT:* the sheet names both papers since 19:40 PT (commit c8250e3c6).
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no undefined references, no box that is more than 1.4 pt too large.
 

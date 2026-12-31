@@ -1,19 +1,22 @@
 Curated by Paata Ivanisvili
 
-# STATUS: "Two weights for Calderón–Zygmund operators: one doubling measure, and the condition of Cotlar and Sadosky", version 1.01
+# STATUS: "Two weights for Calderón–Zygmund operators: one doubling measure, and the condition of Cotlar and Sadosky", version 1.02
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 19:47 PT: dated note (version 1.02).** Section 1.4, “One doubling measure”: for symbols Ω ≥ 0 whose zeros are of finite order and comparable with finite sums of powers of linear functions, also for one-sided zeros, there is a characterization for all 1 < p < ∞ and two arbitrary measures. Source: `targets/two-weight-all-exponents/constructor_B13_v2.md` and `constructor_B14_v2.md`, sheet N017, Theorem 11 (hostile audit and blind reconstruction). No theorem, no proof and no number of a statement or formula of this paper was changed. The note was not read by the auditors of this paper. The md5 of `main.tex` of version 1.01 is `c62c71cb22de10cacdd928a3a7443620`.
+
 **30 December 2026, 12:48 PT: dated note (version 1.01).** Section 1.3 had said that certificates for one operator with further auxiliary operators are not excluded for n >= 3. A note after this sentence says now that they are not a criterion either, for any finite number of auxiliary operators whose symbols are smooth on an open dense set. Source: `paper/two-weight-no-finite-certificate`, Corollary 1.3 (final, version 1.0, two paper audits). One reference is new. The note was not read by the auditors of this paper as a part of it. No theorem, no proof and no number of a statement or equation has changed.
 
-Version 1.01, 30 December 2026, 12:48 PT; version 1.0, the merge of both audits: 11:32 PT. Problem N017. Target: `two-weight-all-exponents` (texts B2 and CS).
+Version 1.02, 30 December 2026, 19:47 PT; version 1.01: 12:48 PT; version 1.0, the merge of both audits: 11:32 PT. Problem N017. Target: `two-weight-all-exponents` (texts B2 and CS).
 
 | | |
 |---|---|
 | Pages | 15, 31 references |
-| `main.tex` | md5 `c62c71cb22de10cacdd928a3a7443620` |
+| `main.tex` | md5 `daf4aefa4129b7bcec022984ec56a3f9` |
+| `main.tex` of version 1.01 | md5 `c62c71cb22de10cacdd928a3a7443620` |
 | `main.tex` of version 1.0 | md5 `bf06eeb067d30c8f4dc5b5c2cb46be95` |
-| `main.pdf` | md5 `78916fc11a0aeeb572958b3a9db0ac90` (contains a time stamp) |
+| `main.pdf` | md5 `cab1258dc1b81600643057bfc5546717` (contains a time stamp) |
 | `main.tex` of version 0.96, the object of both audits | md5 `5b9741ac7294dff3ba3d0ab716eff352` |
 | `AUDIT_paper_1.md` | md5 `1e1735ca00389004b92de157e1c0fd9b`; no fatal or major issue, 4 minor and 8 cosmetic issues, 4 optional items; its programs in `code_audit1/` |
 | `AUDIT_paper_2.md` | md5 `34afcf53bf61c1d65d0348807a5038f4`; no fatal or major issue, 5 minor and 2 cosmetic issues, 6 optional items |

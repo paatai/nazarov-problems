@@ -2,6 +2,28 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/two-weight-indicator-tests
 
+**Version 1.01 (final), 30 December 2026, 19:47 PT.** Dated notes. `main.tex` md5 8cb07cd93d8a9f7d5bb94f07c7de4cac, 40 pages, 33 references. 2 changes against version 1.0; every old text occurs exactly once there. No number of a section, statement or equation has changed. The notes were not read by the auditors of this paper. Source: `targets/two-weight-all-exponents/AUDIT.md`, texts B13, B14 for (1), B7, B8, B11 for (2) (hostile audit and blind reconstruction).
+
+*Section 1.7(1).*
+Old:
+```latex
+For $p\ne2$ we have no characterization for any degenerate kernel except trivial ones.
+```
+New:
+```latex
+For $p\ne2$ we have no characterization for any degenerate kernel except trivial ones. (Note of 30~December 2026: for symbols $\Omega\ge0$ whose zeros are of finite order, comparable with finite sums of powers of linear functions, such a characterization is known now for all $1<p<\infty$, also for one-sided zeros, by tests on $\one_R$ and on such powers times $\one_R$. For $p\ne2$ and symbols that change their sign it is not known. The proof is not contained in this paper.)
+```
+
+*Section 1.7(2).*
+Old:
+```latex
+For $n\ge2$ and other kernels we do not prove it.
+```
+New:
+```latex
+For $n\ge2$ and other kernels we do not prove it. (Note of 30~December 2026: if bounds for all derivatives of the kernel are assumed, it is true for every non-degenerate kernel, all $n$, all $1<p<\infty$ and all pairs of measures. The proof is not contained in this paper.)
+```
+
 **Version 1.0 (final), 30 December 2026, 09:35 PT.** Merge of two independent paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`; both ACCEPT WITH FIXES, no fatal and no major issue). `main.tex` md5 4f66cb81fddea3d53ff98f2f08ef0edd, 40 pages. No theorem and no number of a section, statement or equation has changed. One sentence in a remark was false as printed and is corrected (Remark 12.5(c), change 23), and Remark 12.5(b) has a complete proof now.
 
 **Version 0.9 (draft), 30 December 2026, 08:24 PT.** First version, 39 pages, `main.tex` md5 1d5dcdbe2b0dca99206302be683cdf96. Object of both audits.

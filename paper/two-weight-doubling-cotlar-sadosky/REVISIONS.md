@@ -2,6 +2,18 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/two-weight-doubling-cotlar-sadosky
 
+**Version 1.02 (final), 30 December 2026, 19:47 PT.** Dated note. `main.tex` md5 daf4aefa4129b7bcec022984ec56a3f9, 15 pages, 31 references. 1 change against version 1.01; every old text occurs exactly once there. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper. Source: `targets/two-weight-all-exponents/AUDIT.md`, texts B13, B14 (hostile audit and blind reconstruction).
+
+*Section 1.4, “One doubling measure”.*
+Old:
+```latex
+or with zeros of infinite order, we know of no characterization for two arbitrary measures.
+```
+New:
+```latex
+or with zeros of infinite order, we know of no characterization for two arbitrary measures. (Note of 30~December 2026: if $\Omega\ge0$ and all its zeros are of finite order, comparable with finite sums of powers of linear functions, then boundedness is characterized for all $1<p<\infty$ and all pairs of measures by tests on $\one_R$ and on such powers times $\one_R$; one-sided zeros are allowed. The proof is not contained in this paper.)
+```
+
 **Version 1.01 (final), 30 December 2026, 12:48 PT.** Dated note. `main.tex` md5 c62c71cb22de10cacdd928a3a7443620, 15 pages, 31 references. Two changes against version 1.0; every old text occurs exactly once there. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper as a part of it; its source has two paper audits of its own.
 
 *Section 1.3, after Corollary 1.9.* Old:
