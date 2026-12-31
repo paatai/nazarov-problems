@@ -39,10 +39,10 @@ bounds for the volumes of nodal and positivity sets of harmonic functions}, arXi
 \textbf{Literature status:} PARTIALLY SOLVED (preprint; the proof was checked independently twice by automated readers of this project). Part~(a), the question on harmonic
 functions, is solved by Z.~Wang \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2 of 22~September 2026; unrefereed; automated assistance disclosed by the author):
 $\Phi_n(\beta)$ has the exact order $(\log\beta)^{1-n}$ for every $n\ge3$. Part~(b), on eigenfunctions, is not treated there; see Section~\ref{sec:prev}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- \textbf{solved, both parts of the printed passage.} (a)~\emph{Harmonic functions:} the optimal bound is $(\log\beta)^{1-n}$, up to constant factors, for every $n\ge3$. This is a theorem of
-Wang \cite{Wang}; our proof of it is later (Theorem~2). (b)~\emph{Eigenfunctions:} Theorem~1.4 of the source extends to real-analytic metrics, with the optimal order $(\log\lambda)^{1-n}$ (Theorem~1). To smooth metrics, for which it is stated on surfaces, it does not extend
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- \textbf{partial: in part~(b) the optimal bound for eigenfunctions on smooth manifolds of dimension $n\ge3$ is open.} Only a range for its exponent is known: it lies between a very small number $c(n)>0$ and $\frac{n-2}4$. (a)~\emph{Harmonic functions} (solved): the optimal bound is $(\log\beta)^{1-n}$, up to constant factors, for every $n\ge3$. This is a theorem of
+Wang \cite{Wang}; our proof of it is later (Theorem~2). (b)~\emph{Eigenfunctions} (solved for real-analytic metrics only): Theorem~1.4 of the source extends to real-analytic metrics, with the optimal order $(\log\lambda)^{1-n}$ (Theorem~1). To smooth metrics, for which it is stated on surfaces, it does not extend
 for any $n\ge3$: there are smooth metrics on $\mathbb S^n$ for which $\{f_\lambda>0\}$ fills at most the fraction $\lambda^{-c}$, $c=c(n)>0$, of a sequence of balls (Theorem~3); for every smooth metric it fills at least a fixed negative power of $\lambda$ (Mangoubi \cite{Man08}; a better power in Theorem~4).
-\emph{Not asked in print, and open:} the best exponent for smooth metrics. The label ``solved'' is a judgment of three new readers on the printed passage (3 of 3, 29~December 2026; see the end of Section~\ref{sec:summary}). Papers: \texttt{positivity-\allowbreak volume-\allowbreak analytic} (Theorems~1 and~2; final) and \texttt{positivity-\allowbreak volume-\allowbreak smooth} (Theorem~3; paper final, passed two independent paper audits). Theorem~4 passed a hostile audit and a blind
+\emph{Open:} the best exponent for smooth metrics. From 29 to 31~December 2026 the label was ``solved''; see the paragraph ``The label'' at the end of Section~\ref{sec:summary}. Papers: \texttt{positivity-\allowbreak volume-\allowbreak analytic} (Theorems~1 and~2; final) and \texttt{positivity-\allowbreak volume-\allowbreak smooth} (Theorem~3; paper final, passed two independent paper audits). Theorem~4 passed a hostile audit and a blind
 reconstruction with two longer proofs; Appendix~A of the second paper has a short proof.
 Section~\ref{sec:summary} says for each part what is asked, what is proved and what is not.
 
@@ -65,13 +65,15 @@ The precise form on this sheet (ours): find the best lower bound in terms of $\l
 \item \emph{Proved, smooth metrics (the generality of Theorem~1.4):} the theorem does \emph{not} extend. For every $n\ge3$ there are smooth metrics on $\mathbb S^n$, arbitrarily close to the round one, each with a sequence of eigenfunctions and balls for which the ratio is at most $\lambda^{-c}$, $c=c(n)>0$
 (Theorem~3). So for $n\ge3$ no bound $a(M,g)(\log\lambda)^{-C}$ holds for all smooth metrics, in particular not the bound $a(M,g)(\log\lambda)^{1-n}$ of Theorem~1, and no bound $a(M,g)\lambda^{-o(1)}$. On the other hand a power of $\lambda$ suffices for every smooth metric: the ratio is at least $a(M,g)(\log\lambda)^{-n-1}\lambda^{-(n-2)/4}$
 (Theorem~4; the best earlier power was $\lambda^{-(n-1)/2}$, Mangoubi \cite{Man08}).
-\item \emph{Not proved:} the optimal exponent for the class of all smooth metrics. With the number $\alpha_n$ defined after Theorem~3 it is known that $0<c(n)\le\alpha_n\le\frac{n-2}4$; the number $c(n)$ is extremely small and was not computed. Also open: what is true for an individual or a generic smooth metric, and on balls whose radius is large in comparison with $\lambda^{-1/2}$.
+\item \emph{Not proved:} the optimal exponent for the class of all smooth metrics. Because of this point the label is ``partial''. With the number $\alpha_n$ defined after Theorem~3 it is known that $0<c(n)\le\alpha_n\le\frac{n-2}4$; the number $c(n)$ is extremely small and was not computed. Also open: what is true for an individual or a generic smooth metric, and on balls whose radius is large in comparison with $\lambda^{-1/2}$.
 \end{itemize}
 
-\noindent\textbf{Why the printed passage counts as answered.} The only question in it is part~(a), and there the order is settled. In part~(b) the source wishes to extend Theorem~1.4. This is decided in both directions: the theorem extends to real-analytic metrics, and it does not extend to
+\noindent\textbf{How the printed passage can be read.} The only question in it is part~(a), and there the order is settled. In part~(b) the source wishes to extend Theorem~1.4. This is decided in both directions: the theorem extends to real-analytic metrics, and it does not extend to
 smooth metrics, the class for which it is stated on surfaces. The word ``optimal'' is printed in part~(a) only; in part~(b) it belongs to our precise form. The authors use this word when they want an optimum. One page earlier, on another question, they write: ``It would be interesting to explore
-what is the optimal (that is, the slowest) possible rate of decay of the $r_i$'s for which the inequality above is still valid'' \cite[\S7.2, p.~31]{NPS}. The strongest objection: the source calls part~(a) the ``counterpart'' of part~(b), and whoever therefore reads ``What is the optimal bound'' as a question
+what is the optimal (that is, the slowest) possible rate of decay of the $r_i$'s for which the inequality above is still valid'' \cite[\S7.2, p.~31]{NPS}. On the other hand, the source calls part~(a) the ``counterpart'' of part~(b), and whoever therefore reads ``What is the optimal bound'' as a question
 about eigenfunctions, too, will say that part~(b) is solved for real-analytic metrics and, for smooth metrics, only up to the value of the exponent $\alpha_n$.
+
+\medskip\noindent\textbf{The label.} On 29~December 2026 three readers of the printed passage voted ``solved'' (3 of 3, with odds of about 75:25, 80:20 and 80:20), and this sheet had the label ``solved'' from that day to 31~December 2026. On 31~December two new readers applied the stricter rule of 30~December: every class that the statement names must be covered, and an earlier objection must be removed by a theorem. Both voted ``partial'' (65:35 and 70:30; \texttt{catalog/\allowbreak recheck/\allowbreak strict\_1231\_4.md} and \texttt{strict\_1231\_6.md}). The reason: problem~(b) in Section~\ref{sec:statement} asks for the optimal lower bound on closed smooth manifolds, and for smooth metrics this bound is known only up to the value of its exponent~$\alpha_n$. The label would be ``solved'' again if $\alpha_n$ were determined for every $n\ge3$. Already for $n=3$ only $0<\alpha_3\le\frac14$ is known.
 
 \section{Statement}\label{sec:statement}
 \subsection*{Verbatim statement}
@@ -149,7 +151,7 @@ $\epsilon>0$; similarly \cite[\S3.1.2]{Muk}. For smooth metrics and $n\ge3$ this
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
-verified (passed hostile audit and blind reconstruction) --- solved, both parts of the printed passage (see the end of Section~\ref{sec:summary}). Part~(b): the optimal order for real-analytic metrics (Theorem~1); for smooth metrics two-sided bounds by negative powers of~$\lambda$, that is, a counterexample to
+verified (passed hostile audit and blind reconstruction) --- partial: the optimal bound for smooth metrics in part~(b) is open (see ``The label'' at the end of Section~\ref{sec:summary}). Part~(b): the optimal order for real-analytic metrics (Theorem~1); for smooth metrics two-sided bounds by negative powers of~$\lambda$, that is, a counterexample to
 the logarithmic bound in every dimension $n\ge3$ (Theorem~3) and a better lower bound than before (Theorem~4), with the exponent open; part~(a) is solved in \cite{Wang}, and a later proof of our own follows here.
 
 \begin{quote}
@@ -304,7 +306,7 @@ $\operatorname{Vol}\{f_\lambda>0\}\ge c\,\lambda^{-(n-1)/4}$. Theorem~4 is new a
 \texttt{positivity-\allowbreak volume-\allowbreak smooth}. A longer proof in the folder named below gives the power $n$ of the logarithm in place of $n+1$; this plays no role for the exponent.
 % ===== END: smooth metrics, Theorems 3 and 4 =====
 
-\noindent\emph{Still open:} (1)~the best exponent $\alpha_n$ for smooth metrics, $c(n)\le\alpha_n\le\frac{n-2}4$, for every $n\ge3$; (2)~what is true for a given or a generic smooth metric that is not real-analytic, for classes between real-analytic
+\noindent\emph{Still open:} (1)~the best exponent $\alpha_n$ for smooth metrics, $c(n)\le\alpha_n\le\frac{n-2}4$, for every $n\ge3$ (because of this point the label is ``partial''); (2)~what is true for a given or a generic smooth metric that is not real-analytic, for classes between real-analytic
 and smooth (Gevrey, quasi-analytic), and whether every closed manifold of dimension $n\ge3$ carries metrics as in Theorem~3 (they exist on $\mathbb S^n$ and on products of $\mathbb S^n$ with closed manifolds); (3)~balls whose radius is large compared
 with $\lambda^{-1/2}$, in particular whether for a smooth metric, $n\ge3$, and a fixed ball the ratio is bounded from below for large~$\lambda$; (4)~for real-analytic metrics, whether the power of the logarithm is
 necessary on each manifold, and on balls of radius comparable to $\lambda^{-1/2}$ (for surfaces see problem N083).
@@ -319,7 +321,7 @@ All checks of this project mentioned on this sheet were made by automated reader
 \texttt{targets/positivity-volume-smooth/AUDIT.md} (Theorem~3; the complete proof is in \texttt{paper/\allowbreak positivity-\allowbreak volume-\allowbreak smooth}, final, with two paper audits),\\
 \texttt{targets/centres-revolution-positivity/AUDIT.md}, Part~C (Theorem~4; short proof in Appendix~A of the same paper).
 
-\noindent Status panel of 29~December 2026: three new readers voted ``solved'' (3 of 3; \texttt{catalog/\allowbreak recheck/\allowbreak panel\_N084\_A.md}, \texttt{\_B.md}, \texttt{\_C.md}). A panel of 22~December 2026 had voted ``partial'' (3 of 3), because the case of smooth metrics was open then.
+\noindent Status panel of 29~December 2026: three new readers voted ``solved'' (3 of 3; \texttt{catalog/\allowbreak recheck/\allowbreak panel\_N084\_A.md}, \texttt{\_B.md}, \texttt{\_C.md}). A panel of 22~December 2026 had voted ``partial'' (3 of 3), because the case of smooth metrics was open then. On 31~December 2026 two readers with a stricter rule voted ``partial'' (\texttt{catalog/\allowbreak recheck/\allowbreak strict\_1231\_4.md}, \texttt{strict\_1231\_6.md}).
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},

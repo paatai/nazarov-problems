@@ -36,12 +36,10 @@ Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci
 826--839, DOI 10.1007/s10958-008-9100-9; no arXiv version. Location: \S1 (Introduction), p.~56 of the Zapiski version
 \cite{BN07}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved as printed; the answer is yes. The sharp inequality (1.5) follows from the density of $A$ on
-the initial pieces of the segments of one transference plan, which carries the normalized restriction of $\mu$ to $A_\delta$ onto $\mu$. In \emph{dimension one}, the case that the source names,
-this plan is the increasing map (Theorem~\ref{t:one}); the proof does not use localization, and it is new as far as we can tell. In every \emph{dimension} $n\ge2$ the plan is Monge's map for the
-cost $|x-y|$ (Theorem~\ref{t:three}). The transport rays of this map are the needles of Klartag, so for $n\ge2$ the proof is also a localization argument, and the reduction to dimension one was
-known. For the Knothe map and the Brenier map the same information does not suffice (Theorem~\ref{t:two}). Not asked in print, and open: a proof for $n\ge2$ that does not split $\mu$ into
-measures on segments. A criterion is known for the closed families of segments whose information suffices: they must carry a superposition of needles, which may cross, with a cost (``value'' below) that is small enough
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: yes in \emph{dimension one}, the case that the source names. \textbf{Open is a proof for $n\ge2$ by a transference plan that does not split $\mu$ into measures on segments}, that is, without localization.
+For $n=1$ the sharp inequality (1.5) follows from the density of $A$ on the initial pieces of the segments of one transference plan, which carries the normalized restriction of $\mu$ to $A_\delta$ onto $\mu$: the increasing map (Theorem~\ref{t:one}). The proof does not use localization, and
+it is new as far as we can tell. For every $n\ge2$ Monge's map for the cost $|x-y|$ gives (1.5) in the same way (Theorem~\ref{t:three}). But the transport rays of this map are the needles of Klartag, and the proof works on them. So it is a localization argument, the method that the source uses
+``instead'' of transference plans, and the reduction to dimension one was known. For the Knothe map and the Brenier map the same information does not suffice (Theorem~\ref{t:two}). A criterion is known for the closed families of segments whose information suffices: they must carry a superposition of needles, which may cross, with a cost (``value'' below) that is small enough
 (Theorem~\ref{t:dual}); in some strictly convex extremal cases the parts outside $C$ of the needles of the localization method are forced (Theorem~\ref{t:forced}). This is a statement about the information
 and not about proofs. See Section~\ref{sec:own}.
 
@@ -120,8 +118,7 @@ $L^1$ transport, and rearrangement); transport arguments without needles give on
 \end{itemize}
 
 \section{Our progress}\label{sec:own}
-verified (passed hostile audit and blind reconstruction) --- solved as printed; the answer is yes. The word ``solved'' refers to the printed sentence: it asks whether suitable transference plans give the sharp
-inequality, and the only case that it names is dimension one. Whoever reads it as a question about transport \emph{without} localization will say: solved for $n=1$, open for $n\ge2$; see the end of this section.
+verified (passed hostile audit and blind reconstruction) --- partial result: solved for $n=1$; for $n\ge2$ a transference plan gives the sharp inequality, but by a localization argument, and a proof without localization is open. See ``What remains open'' and ``The label'' at the end of this section.
 
 \subsection*{The question behind the theorems}
 Let $\mu$ be a $\kappa$-concave probability measure with a density and with supporting convex set $K\subset\R^n$. Let $C\subset K$ be relatively closed in $K$ with
@@ -283,9 +280,9 @@ segments is nondecreasing in time, then \eqref{e:I} for the boundary points alon
 Brenier maps of product measures; and the fact that for every increasing $C^2$ map $T$ with $T''\not\equiv0$ and every $\delta\in(0,1)$ the inclusion $T^{-1}(A_\delta)\subset(T^{-1}A)_\delta$ fails for some $A$.
 \end{itemize}
 
-\subsection*{A stronger question that remains open}
-Is there a proof of (1.5) for $n\ge2$ by a transference plan that does not split $\mu$ into measures on segments, for example by a map from a model measure to $\mu$ as in (a) of the further results? The source does not
-ask this in print. But it uses the localization lemma ``instead'' of transference plans, and for $n\ge2$ our proof is also a localization argument. So the stronger question is natural, and we cannot answer it.
+\subsection*{What remains open}
+\emph{The main point; because of this point the label is ``partial''.} Is there a proof of (1.5) for $n\ge2$ by a transference plan that does not split $\mu$ into measures on segments, for example by a map from a model measure to $\mu$ as in (a) of the further results? The source does not
+print the words ``without localization''. But it uses the localization lemma ``instead'' of transference plans, and for $n\ge2$ our proof is also a localization argument. We cannot answer the question.
 
 One could also ask for a theorem that excludes such a proof. This is not a definite statement as long as nobody has said which proofs count. The definite statements that we know are about plans, and they are settled: by
 Theorem~\ref{t:dual} the segments of every plan that suffices for closed sets $A$ carry, up to closure, needles that prove the bound (they may cross); and for the pairs in Theorem~\ref{t:forced} the support of such a plan
@@ -293,6 +290,12 @@ contains all extremal needles. This does not show that every proof has to use ne
 
 We do not know whether the Knothe map or the Brenier map suffices if one also uses the density of $A$ on other segments through the points of $C$; Theorem~\ref{t:dual} is a criterion for the
 enlarged family, but it does not say which segments have to be added.
+
+\subsection*{The label}
+On 22~December 2026 three readers voted for ``partial'', because for $n\ge2$ the proof is a localization argument. On 29~December three other readers voted 3 to 0 for ``solved'', with a confidence of about two thirds, 70 to 30 and 65 to 35 (\texttt{catalog/recheck/panel\_N105\_A.md}, \texttt{\_B.md}, \texttt{\_C.md}).
+This was a decision on the reading of the printed sentence; there was no new theorem. The sheet had the label ``solved as printed'' from 29~December, 19:09~PT, to 31~December 2026. Then two new readers applied the stricter rule of 30~December: every class that the statement names must be covered, and an
+earlier objection must be removed by a theorem. Both voted for ``partial'', with 65 to 35 and 70 to 30 (\texttt{catalog/recheck/strict\_1231\_3.md}, \texttt{strict\_1231\_8.md}). The reason: the source says ``even in dimension one'', so it means every dimension, and for $n\ge2$ the objection of
+22~December was outvoted, but no theorem has removed it. The label would be ``solved'' again with a proof of (1.5) for $n\ge2$ by a transference plan that does not split $\mu$ into measures on segments. No theorem on this sheet has changed.
 
 \medskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
