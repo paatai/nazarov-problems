@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**30 December 2026, 21:37 PT: a dated note on the range; the paper stays FINAL.** Dated note in the paragraph "Open" of Section 1.5: the orders between 14 and 15 are settled in every dimension (computer-assisted), and so are all d ≤ 62 (integers: d ≤ 64); the sheet N041 has the present list of pairs. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `adb6e632a42761516f7ff76e91217922` (before: `bccf262344f75fa17ff6b31ec819015c`), `main.pdf` md5 `9a82abec4554bdc44be3be845b86c155` (changes with every build), 34 pages. Source: `targets/riesz-null-forms-integer/AUDIT.md`, Part 3 and Part 4.
+
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
 # STATUS of the paper `riesz-comparable-balls`

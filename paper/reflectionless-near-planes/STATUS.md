@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**30 December 2026, 21:37 PT: a dated note on the range; the paper stays FINAL.** Dated note in Section 1.1: the orders between 14 and 15 are settled in every dimension (computer-assisted), and so are all d ≤ 62 (integers: d ≤ 64); the sheet N041 has the present list of pairs. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `68f37dcdd2279e458c2c9c77fdf60a1e` (before: `0102b1496c2032f22890f83f769fdfd4`), `main.pdf` md5 `9d074132cee74250fb13b2e94dbf8577` (changes with every build), 24 pages. Source: `targets/riesz-null-forms-integer/AUDIT.md`, Part 3 and Part 4.
+
 # STATUS: paper/reflectionless-near-planes
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**

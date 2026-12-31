@@ -1,0 +1,103 @@
+Curated by Paata Ivanisvili
+== 16_300
+Part 1: s=16, d=300: 239 coefficients; vertex sum = 30 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=35-1 nc=61 error 2.34e-11 lead 5.637e+248 Eg0 1.6e+82 Eg1 1.6e+95 E2 3.5e+82 time 5s
+Part 3: |z|>=1100: Phi>0 up to infinity (weight 7 at the corner; charts with 48, 375 rectangles; error/eps^7 4.6e+10; smallest centre values 1e+15, 0.0012). 14s
+Part 2: |z|<=1100, l=0,...,2202: Phi>0 (213638 intervals). 59s
+ALL CHECKS PASSED: (s,d)=(16,300)
+== 17_180
+Part 1: s=17, d=180: 247 coefficients; vertex sum = 32 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=36-1 nc=61 error 3.61e-13 lead 2.661e+123 Eg0 1.1e+74 Eg1 1.1e+87 E2 2.4e+74 time 4s
+Part 3: |z|>=700: Phi>0 up to infinity (weight 7 at the corner; charts with 112, 490 rectangles; error/eps^7 3.0e+07; smallest centre values 3.3e+13, 0.0087). 18s
+Part 2: |z|<=700, l=0,...,1402: Phi>0 (132932 intervals). 49s
+ALL CHECKS PASSED: (s,d)=(17,180)
+== 18_124
+Part 1: s=18, d=124: 260 coefficients; vertex sum = 34 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=37-1 nc=62 error 5.76e-12 lead 6.310e+70 Eg0 1.6e+68 Eg1 1.5e+81 E2 3.3e+68 time 4s
+Part 3: |z|>=480: Phi>0 up to infinity (weight 7 at the corner; charts with 140, 452 rectangles; error/eps^7 3.4e+07; smallest centre values 2.3e+12, 0.014). 18s
+Part 2: |z|<=480, l=0,...,962: Phi>0 (89630 intervals). 41s
+ALL CHECKS PASSED: (s,d)=(18,124)
+== 19_104
+Part 1: s=19, d=104: 268 coefficients; vertex sum = 36 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=38-1 nc=62 error 2.46e-13 lead 1.260e+52 Eg0 2.9e+65 Eg1 2.9e+78 E2 6.2e+65 time 4s
+Part 3: |z|>=420: Phi>0 up to infinity (weight 7 at the corner; charts with 140, 450 rectangles; error/eps^7 5.7e+05; smallest centre values 7.3e+11, 0.016). 18s
+Part 2: |z|<=420, l=0,...,842: Phi>0 (75749 intervals). 38s
+ALL CHECKS PASSED: (s,d)=(19,104)
+== 20_90
+Part 1: s=20, d=90: 275 coefficients; vertex sum = 38 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=39-1 nc=63 error 2.15e-12 lead 2.040e+39 Eg0 1.7e+63 Eg1 1.7e+76 E2 3.6e+63 time 4s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 7 at the corner; charts with 140, 394 rectangles; error/eps^7 3.5e+06; smallest centre values 2.8e+11, 0.039). 17s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (72334 intervals). 37s
+ALL CHECKS PASSED: (s,d)=(20,90)
+== 21_82
+Part 1: s=21, d=82: 290 coefficients; vertex sum = 40 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=40-1 nc=63 error 1.36e-14 lead 9.802e+31 Eg0 6.4e+61 Eg1 6.4e+74 E2 1.4e+62 time 5s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 7 at the corner; charts with 128, 413 rectangles; error/eps^7 2.2e+04; smallest centre values 1.2e+11, 0.0079). 18s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (75407 intervals). 39s
+ALL CHECKS PASSED: (s,d)=(21,82)
+== 22_77
+Part 1: s=22, d=77: 297 coefficients; vertex sum = 42 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=41-1 nc=64 error 3.49e-15 lead 3.569e+26 Eg0 7.1e+60 Eg1 7.0e+73 E2 1.5e+61 time 5s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 7 at the corner; charts with 112, 359 rectangles; error/eps^7 5.7e+03; smallest centre values 7.7e+10, 0.01). 16s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (77985 intervals). 38s
+ALL CHECKS PASSED: (s,d)=(22,77)
+== 23_73
+Part 1: s=23, d=73: 308 coefficients; vertex sum = 44 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=42-1 nc=64 error 1.19e-16 lead 3.274e+22 Eg0 1.1e+60 Eg1 1.1e+73 E2 2.3e+60 time 6s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 7 at the corner; charts with 118, 337 rectangles; error/eps^7 2.0e+02; smallest centre values 2.6e+10, 0.024). 17s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (80531 intervals). 40s
+ALL CHECKS PASSED: (s,d)=(23,73)
+== 24_70
+Part 1: s=24, d=70: 317 coefficients; vertex sum = 46 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=43-1 nc=65 error 7.51e-17 lead 3.048e+19 Eg0 2.6e+59 Eg1 2.6e+72 E2 5.4e+59 time 5s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 7 at the corner; charts with 114, 330 rectangles; error/eps^7 1.2e+02; smallest centre values 1.2e+10, 0.016). 16s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (82257 intervals). 39s
+ALL CHECKS PASSED: (s,d)=(24,70)
+== 25_68
+Part 1: s=25, d=68: 329 coefficients; vertex sum = 48 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=44-1 nc=65 error 9.81e-17 lead 7.992e+16 Eg0 9.5e+58 Eg1 9.4e+71 E2 2.0e+59 time 5s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 7 at the corner; charts with 122, 446 rectangles; error/eps^7 1.6e+02; smallest centre values 8.9e+09, 0.00017). 19s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (84620 intervals). 44s
+ALL CHECKS PASSED: (s,d)=(25,68)
+== 26_66
+Part 1: s=26, d=66: 338 coefficients; vertex sum = 50 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=45-1 nc=66 error 2.13e-16 lead 2.643e+14 Eg0 3.4e+58 Eg1 3.4e+71 E2 7.1e+58 time 6s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 7 at the corner; charts with 130, 313 rectangles; error/eps^7 3.5e+02; smallest centre values 9.4e+09, 0.17). 17s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (86883 intervals). 42s
+ALL CHECKS PASSED: (s,d)=(26,66)
+== 27_65
+Part 1: s=27, d=65: 351 coefficients; vertex sum = 52 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=46-1 nc=66 error 1.33e-17 lead 2.058e+12 Eg0 2.0e+58 Eg1 2.0e+71 E2 4.2e+58 time 6s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 7 at the corner; charts with 124, 338 rectangles; error/eps^7 2.2e+01; smallest centre values 6.1e+09, 0.038). 18s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (87945 intervals). 45s
+ALL CHECKS PASSED: (s,d)=(27,65)
+== 28_65
+Part 1: s=28, d=65: 417 coefficients; vertex sum = 54 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=53-1 nc=77 error 3.04e-21 lead 5.559e+11 Eg0 1.4e+68 Eg1 1.4e+83 E2 2.9e+68 time 13s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 9 at the corner; charts with 146, 423 rectangles; error/eps^9 8.0e+02; smallest centre values 9.7e+12, 0.0084). 34s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (100272 intervals). 67s
+ALL CHECKS PASSED: (s,d)=(28,65)
+== 29_64
+Part 1: s=29, d=64: 370 coefficients; vertex sum = 56 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=48-1 nc=67 error 2.55e-18 lead 3.702e+09 Eg0 1.2e+58 Eg1 1.2e+71 E2 2.5e+58 time 6s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 7 at the corner; charts with 162, 343 rectangles; error/eps^7 4.2e+00; smallest centre values 1.3e+09, 0.018). 20s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (90431 intervals). 47s
+ALL CHECKS PASSED: (s,d)=(29,64)
+== 30_64
+Part 1: s=30, d=64: 441 coefficients; vertex sum = 58 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=55-1 nc=77 error 3.59e-21 lead 9.576e+08 Eg0 7.8e+67 Eg1 7.5e+82 E2 1.6e+68 time 13s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 9 at the corner; charts with 144, 401 rectangles; error/eps^9 9.4e+02; smallest centre values 8.5e+12, 0.0079). 33s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (101374 intervals). 67s
+ALL CHECKS PASSED: (s,d)=(30,64)
+== 31_64
+Part 1: s=31, d=64: 456 coefficients; vertex sum = 60 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=56-1 nc=77 error 3.60e-21 lead 6.049e+07 Eg0 7.8e+67 Eg1 7.5e+82 E2 1.6e+68 time 13s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 9 at the corner; charts with 146, 432 rectangles; error/eps^9 9.4e+02; smallest centre values 7e+12, 0.0034). 34s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (101729 intervals). 69s
+ALL CHECKS PASSED: (s,d)=(31,64)
+== 32_64
+Part 1: s=32, d=64: 520 coefficients; vertex sum = 62 p_s; (E1), (E2) hold exactly.
+   Part 3 prepared: DEG=63-1 nc=87 error 1.65e-24 lead 1.334e+07 Eg0 6.9e+77 Eg1 6.5e+94 E2 1.4e+78 time 25s
+Part 3: |z|>=400: Phi>0 up to infinity (weight 11 at the corner; charts with 176, 429 rectangles; error/eps^11 6.9e+04; smallest centre values 1.7e+16, 0.07). 55s
+Part 2: |z|<=400, l=0,...,802: Phi>0 (107455 intervals). 101s
+ALL CHECKS PASSED: (s,d)=(32,64)

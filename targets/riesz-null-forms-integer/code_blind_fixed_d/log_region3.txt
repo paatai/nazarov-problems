@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+f16_300 region III OK, min lower bound 8.81e+240 | rho_a = 237.00, M=150, error bound 1.2e+233 (log10 series 233.1, Stirling nan), boxes 907, strips 54, 8s
+f17_180 region III OK, min lower bound 7.25e+116 | rho_a = 147.00, M=150, error bound 4.1e+100 (log10 series 100.6, Stirling nan), boxes 853, strips 52, 9s
+f18_124 region III OK, min lower bound 1.18e+64 | rho_a = 105.00, M=150, error bound 2.5e+45 (log10 series 45.4, Stirling nan), boxes 1066, strips 58, 10s
+f19_104 region III OK, min lower bound 3.72e+46 | rho_a = 90.00, M=150, error bound 3.9e+25 (log10 series 25.6, Stirling nan), boxes 838, strips 54, 9s
+f20_90 region III OK, min lower bound 2.49e+34 | rho_a = 106.00, M=110, error bound 3.9e+11 (log10 series 11.6, Stirling nan), boxes 723, strips 54, 4s
+f21_82 region III OK, min lower bound 1.33e+26 | rho_a = 98.00, M=110, error bound 1e+04 (log10 series 4.0, Stirling nan), boxes 1114, strips 60, 6s
+f22_77 region III OK, min lower bound 4.38e+19 | rho_a = 93.00, M=110, error bound 0.024 (log10 series -1.6, Stirling nan), boxes 763, strips 54, 6s
+f23_73 region III OK, min lower bound 1.07e+17 | rho_a = 89.00, M=110, error bound 1.2e-06 (log10 series -5.9, Stirling nan), boxes 730, strips 52, 6s
+f24_70 region III OK, min lower bound 8.13e+13 | rho_a = 86.00, M=110, error bound 1.1e-09 (log10 series -9.0, Stirling nan), boxes 717, strips 52, 6s
+f25_68 region III OK, min lower bound 2.82e+09 | rho_a = 84.00, M=110, error bound 2.1e-12 (log10 series -11.7, Stirling nan), boxes 1377, strips 68, 8s
+f26_66 region III OK, min lower bound 1.02e+09 | rho_a = 82.00, M=110, error bound 3.5e-15 (log10 series -14.5, Stirling -56.5), boxes 582, strips 48, 5s
+f27_65 region III OK, min lower bound 1.18e+06 | rho_a = 81.00, M=110, error bound 5.1e-17 (log10 series -16.3, Stirling -57.6), boxes 655, strips 50, 5s
+f28_65 region III OK, min lower bound 6.87e+05 | rho_a = 85.00, M=110, error bound 1.3e-16 (log10 series -15.9, Stirling nan), boxes 1227, strips 64, 7s
+f29_64 region III OK, min lower bound 2.97e+04 | rho_a = 80.00, M=110, error bound 8e-20 (log10 series -19.1, Stirling -59.4), boxes 1063, strips 54, 6s
+f30_64 region III OK, min lower bound 50.7 | rho_a = 84.00, M=110, error bound 2.6e-20 (log10 series -19.6, Stirling nan), boxes 927, strips 58, 7s
+f31_64 region III OK, min lower bound 0.971 | rho_a = 84.00, M=110, error bound 1.5e-21 (log10 series -20.8, Stirling nan), boxes 1196, strips 62, 9s
+f32_64 region III OK, min lower bound 0.54 | rho_a = 88.00, M=110, error bound 6.1e-21 (log10 series -20.2, Stirling nan), boxes 1539, strips 72, 9s
+FINISHED

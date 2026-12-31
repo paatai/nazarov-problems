@@ -66,3 +66,18 @@ Only these places differ from draft 1 (and two macros in the preamble, lines 35â
 ## Dated note, 2026-12-30, 00:56 PT
 
 Inserted at the end of Section 1.8 ("What stays open"): `\emph{Note added on 30 December 2026.} For all pairs $(s,d)$, $0<s<d$, a proof of (iii)$\Rightarrow$(i) and of (ii)$\Rightarrow$(iii)$\Rightarrow$(i) that does not use the energies is now given in the companion paper \emph{From a square function to singular integrals: averages with cancellation in place of energies}. It uses Sections~8 and~9 of this paper, and it bounds the averages with cancellation by a compactness argument. For the pairs that are not listed in Theorem~\ref{thm:range} the following stays open: a proof without compactness, and whether the Riesz transform alone suffices.` From `main.tex` md5 41fc56decfdd8865c67984d182c8848b to 4917a1c361754a19cbe83146ff157b43. Nothing else changed.
+
+## 30 December 2026, 21:37 PT: a dated note on the range (no change of version)
+
+From `main.tex` md5 `4917a1c361754a19cbe83146ff157b43` to `40eaec6813814506d17a528dc7f5c588`. The old text occurs exactly once in the old file; the new text is the old one with the note added at its end.
+
+Old:
+```latex
+For the pairs that are not listed in Theorem~\ref{thm:range} the following stays open: a proof without compactness, and whether the Riesz transform alone suffices.
+```
+New:
+```latex
+For the pairs that are not listed in Theorem~\ref{thm:range} the following stays open: a proof without compactness, and whether the Riesz transform alone suffices.
+
+\emph{Second note added on 30~December 2026.} There are more positive pairs. One explicit kernel of order $15$, with exponents in $\frac12\Z$, is positive in every dimension $d\ge16$; this is proved with a computer, in exact rational and ball arithmetic. With integration over additional variables and with the duality it follows that $(s,d)$ is positive for all real $s>1$ and integers $d>s$ with $\min(s,d-s)\le15$. Seventeen more kernels, each in a fixed dimension and verified in the same way, give all integers $1<s<d\le64$, all real $1<s<d\le62$, and further pairs. So Theorem~\ref{thm:conseq} holds for these pairs, too, and what is said above about the remaining pairs concerns only the others; the present list of pairs is on problem sheet N041 of the same collection.
+```

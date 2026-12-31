@@ -348,3 +348,15 @@ New:
 
 the number $K$ in the choice (7.1) of the constants and in the parts (b) to (g) -> the number $\varkappa$ (the kernel keeps the name $K$)
 
+## 30 December 2026, 21:37 PT: a dated note on the range (no change of version)
+
+From `main.tex` md5 `0102b1496c2032f22890f83f769fdfd4` to `68f37dcdd2279e458c2c9c77fdf60a1e`. The old text occurs exactly once in the old file; the new text is the old one with the note added at its end.
+
+Old:
+```latex
+with $\min(s,d-s)\le14$ or $d\le58$. For most of the other pairs $(s,d)$ both are open.
+```
+New:
+```latex
+with $\min(s,d-s)\le14$ or $d\le58$. For most of the other pairs $(s,d)$ both are open. (\emph{Note added on 30~December 2026.} Both are now known also for $14<\min(s,d-s)\le15$ and for $d\le62$, in part with the help of a computer; the present list of pairs is on problem sheet N041 of the same collection. So the condition $d\ge59$, $14<s<d-14$ in this paper can be replaced by $d\ge63$, $15<s<d-15$.)
+```

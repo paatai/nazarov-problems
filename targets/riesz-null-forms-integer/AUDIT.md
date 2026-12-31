@@ -4,7 +4,8 @@ Curated by Paata Ivanisvili
 
 Continuation of `riesz-square-function` ([I]). There ∫|R^sμ|²dμ is written as a sum of non-negative square functions for d ≤ 11 and for min(s,d−s) ≤ 3 (and slightly more). Here the same is done for many more pairs (s,d), by adding kernels that do not change the triple integral. It is also proved that this method cannot reach all pairs.
 
-**The range now (Part 3, 30 December 2026).** (s,d) is positive for all real s with min(s,d−s) ≤ 15 in every dimension, for all real 1 < s < d ≤ 58, for all integers 1 < s < d ≤ 59, and for some further pairs, which are listed in Part 3. The sheets show this range.
+**The range now (Part 4, 30 December 2026).** (s,d) is positive for all real s with min(s,d−s) ≤ 15 in every dimension, for all real 1 < s < d ≤ 62, for all integers 1 < s < d ≤ 64, and in strips for min(s,d−s) between 15 and 28, which are listed in Part 4. The sheets show this range.
+**The range after Part 3 (30 December 2026).** min(s,d−s) ≤ 15 in every dimension, all real s for d ≤ 58, all integers for d ≤ 59, and a few further pairs.
 **The range after Part 2 (22 December 2026, 09:30 PT).** (s,d) is positive for all real s with min(s,d−s) ≤ 14 in every dimension, for all real 1 < s < d ≤ 57, for all integers 1 < s < d ≤ 59, and for some further pairs.
 Part 1 (Theorems 1–6) is the record of 04:38 PT. Between the two parts the range was extended by a duality s ↔ d−s (06:50 PT: d−s ≤ 13, all real s for d ≤ 51, all integers for d ≤ 53; `targets/square-function-sio-direct/AUDIT.md`, Part 3).
 **N056 (22 December 2026, 09:05 PT)** is solved for all pairs, with all homogeneous odd kernels in place of the Riesz kernels alone: `targets/homogeneous-kernels-all-pairs/AUDIT.md`. This does not change the range of positive pairs.
@@ -171,7 +172,7 @@ So the new range has two proofs with two independent certificates. The duality a
 | 2 (cosmetic) | the proofs are complete in the text | ledger |
 | 3 | which places on the sheets change, and which do not | 26 replacements on N037, N041, N045, N046, N050, N056, N058; item (ζ) on N041. On N041, N045 and N050 the further pairs are now listed exactly |
 
-**Integrator (third reader):** read the text and both reports; derived again Section 5 (all pairs from one kernel), Lemma 6 and the case distinction between |w| ≤ 20 and |w| ≥ 20; ran `verify15.py` again (all checks passed). No error found. There is no paper for this part: the paper `square-function-riesz-all-odd-kernels` has the complete proof for min(s,d−s) ≤ 14; its dated note comes with the next package.
+**Integrator (third reader):** read the text and both reports; derived again Section 5 (all pairs from one kernel), Lemma 6 and the case distinction between |w| ≤ 20 and |w| ≥ 20; ran `verify15.py` again (all checks passed). No error found. There is no paper for this part: the paper `square-function-riesz-all-odd-kernels` has the complete proof for min(s,d−s) ≤ 14; it has a dated note, entered with Part 4.
 
 ## Files of Part 3
 | File | Content |
@@ -184,4 +185,69 @@ So the new range has two proofs with two independent certificates. The duality a
 | `code_P15/` | certificate, verifier, two outputs, tests (`code_P1/` in the text) |
 
 ## Record of Part 3
-Published at 21:10 PT in commit 6cc54e208, with the sheets N037, N041, N045, N046, N050, N056, N058. Entered at 21:14 PT: `problems.yaml` (the same problems), `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The dated notes in the six papers that quote the old range are not entered yet; they come with the next package. No label and no count changed.
+Published at 21:10 PT in commit 6cc54e208, with the sheets N037, N041, N045, N046, N050, N056, N058. Entered at 21:14 PT: `problems.yaml` (the same problems), `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. The dated notes in the six papers that quote the old range were entered with Part 4. No label and no count changed.
+
+# Part 4: fixed dimensions: all integers for d ≤ 64, all real s for d ≤ 62, long strips for the orders 16 to 28; computer-assisted (text of constructor P1, 17 forms; 30 December 2026)
+
+## Verdict: VERIFIED (hostile audit: VALID, five cosmetic additions, all carried out; blind reconstruction: PROVED at level 1, with own programs for the same 17 kernels)
+**Table of the forms** (order m, dimension d₁(m)):
+
+| m | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| d₁(m) | 300 | 180 | 124 | 104 | 90 | 82 | 77 | 73 | 70 | 68 | 66 | 65 | 65 | 64 | 64 | 64 | 64 |
+
+| Statement (`constructor_P1_fixed_d_v2.md`) | Hostile audit (20:12–21:14 PT) | Blind reconstruction (20:12–21:14 PT, level 1) |
+|---|---|---|
+| **Proposition 7**: for every column a kernel VL with 239 to 520 rational coefficients is positive in dimension d₁(m) | VALID: the given verifier run for all 17 forms; own rigorous program for (32,64), (27,65) and in part (16,300) | PROVED for all 17 forms with own programs: other expansion, other error bounds, other intervals |
+| **Theorem 1**: (m,d₁(m)) and (d₁(m)−m,d₁(m)) are positive | VALID | PROVED; the second pair by his own Lemma 4 |
+| **Theorem 2(i)**: (n,d) for integers with m = min(n,d−n) ≤ 15 or d ≤ d₁(m); all integers 1 < n < d ≤ 64 | VALID; every passage goes downwards in d | PROVED, given Theorem 3 of `constructor_A.md` and Part 3 |
+| **Theorem 2(ii)**: all real 1 < s < d ≤ 62 | VALID; every passage goes downwards in d | PROVED, given Theorem 3 of `constructor_A.md` and Part 3 |
+| **Theorem 2(iii)**: s ≤ m−1, d−s ≤ d₁(m)−m; or s ≤ d₁(m)−m−1, d−s ≤ m | VALID; every passage goes downwards in d | not among the blind statements |
+| Lemmas 3 to 6 (bounds, dual kernels, multipliers in dimension d, criterion) | VALID, derived again; the multiplier formula confirmed by direct integration of the kernels (32,64) and (27,65), 17 digits | own versions, PROVED |
+| **Corollary 3** (N041, N045, N050, N037) | VALID, given Theorem 2 of `constructor_A.md` | N050 for d ≤ 64 and N045 for d ≤ 62: PROVED, given the same theorem |
+
+**What the computer certifies**, for each of the 17 kernels (`code_fixed_d/verify_fd.py`, about 5 minutes each on one core). (1) *Exact rational arithmetic:* the sum over the three vertices is 2(m−1)p_m; the linear conditions (E1), (E2); the exact cancellation of the leading terms at infinity and at τ = 0. (2) *Exact polynomials and ball arithmetic (FLINT/Arb, 260 bits):* Φ_l(τ) > 0 for all l ≥ 0 and τ ≠ 0: for |z| ≥ R₁ (400 to 1100), z = (l−1)/2+iτ/2, on two compact charts that contain infinity, and for |z| ≤ R₁ for each l ≤ 2R₁+2 on 1.66 million intervals in total.
+
+| Who | What was run or written | Result |
+|---|---|---|
+| constructor | `verify_fd.py` for all 17 forms | all checks passed (`code_fixed_d/run_all_output.txt`) |
+| hostile auditor | `verify_fd.py` for all 17 forms. Own programs: the exact identities for all forms; `own.py` (in the appendix of his report), a rigorous check for \|z\| ≤ 60, η ≥ 1/8, of (32,64) and (27,65) for all l and of (16,300) for l = 0, 3, …, 120; signs of more than 300 multipliers of each form far out; the same coefficients in other dimensions | all passed, output identical with the constructor's; no negative multiplier; in larger dimensions negative ones appear, so the test can see them |
+| blind reader | own programs for all 17 forms (`code_blind_fixed_d/`): exact identities; ball arithmetic, 16 277 boxes for the outer region including infinity, 114 519 intervals for the finitely many remaining l | positive for all l and τ, no failure |
+| integrator | the programs of the blind reader again for all 17 forms; `verify_fd.py` again for 8 forms: (17,180), (19,104), (23,73), (25,68), (29,64), (30,64), (31,64), (32,64) | everything positive, all checks passed; the output of `verify_fd.py` is identical with the constructor's. In `region1.py` the number of intervals is another one for (17,180), (21,82), (23,73): the first form of a run has its coefficients with more digits; in both cases the enclosures are rigorous |
+
+## The range now
+Let κ = min(s,d−s) and, for s ∉ ℤ, M = ⌈κ⌉.
+| Pairs | Positive | Open |
+|---|---|---|
+| integers n (N050, N037) | d ≤ 64; κ ≤ 15; d ≤ d₁(κ) for 16 ≤ κ ≤ 28 | all other pairs; the first are d = 65, n = 29, …, 36 |
+| s ∉ ℤ (N041, N045) | d ≤ 62; κ ≤ 15; d ≤ d₁(M)−2, that is, 298, 178, 122, 102, 88, 80, 75, 71, 68, 66, 64, 63, 63 for M = 16, …, 28 | all other pairs; the first dimension is d = 63 |
+
+*Proof of the second line (integrator).* Let κ = d−s. Theorem 2(iii) with m = M needs s ≤ d₁−M−1; since ⌈s⌉ = d−M+1, this is d ≤ d₁(M)−2. Let κ = s < d−s, d ≥ 63, d ≤ d₁(M)−2. By the first case (d−s,d) is positive. If 2(d−s)−d = d−2s ≥ 1, Theorem 8(a) of `constructor_A4.md`, which holds for every kernel with (A1), (A2), gives (s,d). And d−2s < 1 is impossible: it gives d < 2M+1, so M ≥ 32 and d₁(M)−2 = 62 < d. This use of the duality is the one in Part 3 for s ≤ 15; the case s < d−s of this line has been read by nobody else. (Theorem 2(iii) alone gives d ≤ d₁(M+1)−2 there.) A program confirms that the rules give exactly these pairs (`code_integrator_C/ranges_C.py`, d ≤ 320).
+*Limits (numerical, not used):* in this class of kernels the method ends near s = d/2 at d = 64; for every order m ≥ 16 the best margin is negative in high dimension.
+**All labels stay as they are** (N041, N045, N050 partial).
+
+## The fixes of the hostile audit
+The audit found no fatal issue and none that touches a statement or a proof. Its five additions are marked [Add. 1] to [Add. 5] in `constructor_P1_fixed_d_v2.md`.
+| Addition | Content | Carried out |
+|---|---|---|
+| 1 | the exact checks in `verify_fd.py` are `assert` statements: do not start python with -O | note in Section 4; the program itself is the audited one, unchanged |
+| 2 | why one starts from ⌊s⌋+2 for non-integer s, and so needs d ≤ 62 | Section 5, (ii) |
+| 3 | the bound near t = 0 in the proof of (3.3) holds also with the factor θ | Section 3 |
+| 4 | sign of Stirling's remainder; the slightly larger constant in the program | Section 4, (4.1) |
+| 5 | the pole of Γ(w) at η = 0 for every odd l ≤ 2K+1 | Lemma 6 |
+
+**Integrator (third reader):** read the text and both reports; derived again the passage from the table to all pairs (Section 5), Lemma 4 and the case distinctions at |z| = R₁, c = 0 and τ = 0; read the two programs of the blind reader for (A3). No error found. Added by the integrator: the remark after the proof of Theorem 2, that is, the case s < d−s of the second line of the table above. **Common to both checks:** the 17 files of coefficients (the blind reader got them with the statements, but not the verifier), and the change of dimension and the duality of `constructor_A.md` and `constructor_A4.md`. **Not checked by anybody but the constructor:** the search programs and the numerical limits of the method, which are not used. There is no paper for this part; six papers that quote the old range have a dated note for Parts 3 and 4.
+
+## Files of Part 4
+| File | Content |
+|---|---|
+| `constructor_P1_fixed_d_v2.md` | the text with the five additions and the remark (md5 b5c50099ec8114af429a13058c27ff19): **use this one** |
+| `constructor_P1_fixed_d.md` | the audited text (md5 da94ff1fd7c764ed248aecbb43e45858) |
+| `audit_hostile_fixed_d.md` | hostile audit (md5 6421e7f1ffdbff70a99d359eb7dd58e7), with the program `own.py` as an appendix |
+| `blind_statements_fixed_d.md` | statements for the blind reader (md5 b785accafd18da1cc181c510c8445d39) |
+| `blind_reconstruction_fixed_d.md`, `code_blind_fixed_d/` | blind reconstruction (md5 f84909b34112d8201f0441073c1695b3), programs and outputs; the path in `forms.py` was made relative |
+| `code_fixed_d/` | 17 files of coefficients `f{m}_{d₁}.json`, verifier `verify_fd.py` (md5 8c432d4ba6ffc25b05676dc8cc77be78), `run_all.sh`, all outputs, tests (`code_P1/fixed_d/` in the text); needs python-flint |
+| `code_integrator_C/ranges_C.py` | which pairs follow from Theorem 2 and the duality (md5 c516cb47a694d2b1b2680d595606379b) |
+
+## Record of Part 4
+Entered on 30 December 2026, after Part 3, with the sheets N037, N041, N045, N046, N050, N056, N058, `problems.yaml` (the same problems), `catalog/openness/B_riesz.md`, and the dated notes in six papers, which name the ranges of Parts 3 and 4. Commit and time: `catalog/recheck/LOG.md`, entry “N041, N045, N050 stay partial: all dimensions d ≤ 62 for non-integer s, d ≤ 64 for integers”. No label and no count changed.

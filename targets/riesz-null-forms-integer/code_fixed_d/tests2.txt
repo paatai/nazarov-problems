@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+Gegenbauer connection formula: exact for 1107 cases (d,k,l)
+f16_300.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 2.38e-38
+f17_180.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 4.46e-39
+f18_124.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 3.05e-38
+f19_104.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 1.81e-38
+f20_90.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 5.43e-39
+f21_82.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 4.15e-38
+f22_77.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 5.59e-39
+f23_73.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 9.27e-39
+f24_70.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 2.59e-38
+f25_68.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 4.77e-38
+f26_66.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 1.14e-38
+f27_65.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 6.85e-38
+f28_65.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 2.4e-38
+f29_64.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 4.46e-39
+f30_64.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 1.21e-38
+f31_64.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 1.27e-37
+f32_64.json vertex sum / (2(s-1)p_s) - 1 at 6 random triangles: at most 1.07e-37

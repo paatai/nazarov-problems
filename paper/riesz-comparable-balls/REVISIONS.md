@@ -8,3 +8,16 @@ Curated by Paata Ivanisvili
 - The table of all changes is in `STATUS.md`.
 
 **Version 1.0, 30 December 2026 (draft).** First complete version, 33 pages (commit f9727f728).
+
+## 30 December 2026, 21:37 PT: a dated note on the range (no change of version)
+
+From `main.tex` md5 `bccf262344f75fa17ff6b31ec819015c` to `adb6e632a42761516f7ff76e91217922`. The old text occurs exactly once in the old file; the new text is the old one with the note added at its end.
+
+Old:
+```latex
+(the method of \cite{SQ} settles a few of these pairs, which are not listed there).
+```
+New:
+```latex
+(the method of \cite{SQ} settles a few of these pairs, which are not listed there). (\emph{Note added on 30~December 2026.} Both questions are now answered also for $14<\min(s,d-s)\le15$, the first one for all $d\le62$ and the second one for all $d\le64$, by the method of \cite{SQ} with more explicit kernels, whose positivity is proved with a computer in exact and ball arithmetic; the present list of pairs is on problem sheet N041 of the same collection.)
+```

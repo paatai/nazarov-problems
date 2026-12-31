@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**30 December 2026, 21:37 PT: a dated note on the range; the paper stays FINAL.** Dated note at the end of Section 1.8 ("What stays open"): the orders between 14 and 15 are settled in every dimension (computer-assisted), and so are all d ≤ 62 (integers: d ≤ 64); the sheet N041 has the present list of pairs. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Exact old and new text: `REVISIONS.md`. `main.tex` md5 `40eaec6813814506d17a528dc7f5c588` (before: `4917a1c361754a19cbe83146ff157b43`), `main.pdf` md5 `7562653343564b6d4211923b2ef8252a` (changes with every build), 30 pages. Source: `targets/riesz-null-forms-integer/AUDIT.md`, Part 3 and Part 4.
+
 # STATUS: paper/square-function-riesz-all-odd-kernels
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

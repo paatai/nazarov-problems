@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+f21_82 region I: l = 0..157, rho_a = 98.00: ALL POSITIVE | boxes 5131, l with a pole at eta=0 and lim eta F: [(1, '1.6e-50'), (3, '3.21e-56'), (5, '2.32e-57'), (7, '2.75e-57')], 60s
+f22_77 region I: l = 0..149, rho_a = 93.00: ALL POSITIVE | boxes 4779, l with a pole at eta=0 and lim eta F: [(1, '6.58e-46'), (3, '1.46e-52'), (5, '8.99e-54'), (7, '2.72e-52')], 59s
+f23_73 region I: l = 0..143, rho_a = 89.00: ALL POSITIVE | boxes 4454, l with a pole at eta=0 and lim eta F: [(1, '8.17e-43'), (3, '1.94e-49'), (5, '1.22e-50'), (7, '1.8e-49')], 53s
+f24_70 region I: l = 0..139, rho_a = 86.00: ALL POSITIVE | boxes 4750, l with a pole at eta=0 and lim eta F: [(1, '2.85e-40'), (3, '6.68e-47'), (5, '2.62e-48'), (7, '2.76e-46')], 60s
+f25_68 region I: l = 0..136, rho_a = 84.00: ALL POSITIVE | boxes 4095, l with a pole at eta=0 and lim eta F: [(1, '8.97e-39'), (3, '5.46e-45'), (5, '1.53e-46'), (7, '4.97e-45')], 55s
+f26_66 region I: l = 0..133, rho_a = 82.00: ALL POSITIVE | boxes 4259, l with a pole at eta=0 and lim eta F: [(1, '1.41e-37'), (3, '3.51e-43'), (5, '2.23e-44'), (7, '3.45e-44')], 54s
+f27_65 region I: l = 0..131, rho_a = 81.00: ALL POSITIVE | boxes 3994, l with a pole at eta=0 and lim eta F: [(1, '1.73e-36'), (3, '9.2e-43'), (5, '7.52e-43'), (7, '1.72e-42')], 53s
+f28_65 region I: l = 0..139, rho_a = 85.00: ALL POSITIVE | boxes 7538, l with a pole at eta=0 and lim eta F: [(1, '1.78e-36'), (3, '9.01e-43'), (5, '5.11e-44'), (7, '9.23e-42'), (9, '4.63e-46')], 114s
+f29_64 region I: l = 0..130, rho_a = 80.00: ALL POSITIVE | boxes 3935, l with a pole at eta=0 and lim eta F: [(1, '6.89e-36'), (3, '1.01e-41'), (5, '2.7e-42'), (7, '9.22e-42')], 55s
+f30_64 region I: l = 0..138, rho_a = 84.00: ALL POSITIVE | boxes 7209, l with a pole at eta=0 and lim eta F: [(1, '1.29e-35'), (3, '3.93e-42'), (5, '5.4e-43'), (7, '7.52e-41'), (9, '8.19e-45')], 112s
+f31_64 region I: l = 0..138, rho_a = 84.00: ALL POSITIVE | boxes 6907, l with a pole at eta=0 and lim eta F: [(1, '3.7e-36'), (3, '4.09e-42'), (5, '1.02e-42'), (7, '6.2e-41'), (9, '3.56e-45')], 106s
+f16_300 region I: l = 0..326, rho_a = 237.00: ALL POSITIVE | boxes 22241, l with a pole at eta=0 and lim eta F: [(1, '1.89e-265'), (3, '2.17e-270'), (5, '5.46e-273'), (7, '3.53e-275')], 215s
+f17_180 region I: l = 0..206, rho_a = 147.00: ALL POSITIVE | boxes 10121, l with a pole at eta=0 and lim eta F: [(1, '1.03e-138'), (3, '7.68e-146'), (5, '3.2e-148'), (7, '2.07e-149')], 106s
+f18_124 region I: l = 0..150, rho_a = 105.00: ALL POSITIVE | boxes 5226, l with a pole at eta=0 and lim eta F: [(1, '5.53e-88'), (3, '2.53e-92'), (5, '6.2e-94'), (7, '4.67e-94')], 57s
+f19_104 region I: l = 0..130, rho_a = 90.00: ALL POSITIVE | boxes 3902, l with a pole at eta=0 and lim eta F: [(1, '9.61e-69'), (3, '4.81e-74'), (5, '1.73e-76'), (7, '5.97e-76')], 44s
+f20_90 region I: l = 0..169, rho_a = 106.00: ALL POSITIVE | boxes 5870, l with a pole at eta=0 and lim eta F: [(1, '2.39e-57'), (3, '6.64e-62'), (5, '2.94e-64'), (7, '1.28e-63')], 70s
+f32_64 region I: l = 0..146, rho_a = 88.00: ALL POSITIVE | boxes 10108, l with a pole at eta=0 and lim eta F: [(1, '6.34e-36'), (3, '2.68e-42'), (5, '4.25e-43'), (7, '3.53e-42'), (9, '2.58e-45'), (11, '4.94e-43')], 189s
+FINISHED

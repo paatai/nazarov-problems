@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+f16_300.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 4.4e-18
+f17_180.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 9.8e-18
+f18_124.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 1.0e-17
+f19_104.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 3.8e-17
+f20_90.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 2.1e-17
+f21_82.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 2.1e-17
+f22_77.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 4.8e-17
+f23_73.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 3.6e-17
+f24_70.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 1.2e-17
+f25_68.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 3.2e-17
+f26_66.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 3.0e-17
+f27_65.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 3.4e-17
+f28_65.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 2.8e-20
+f29_64.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 1.3e-17
+f30_64.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 5.3e-20
+f31_64.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 4.8e-20
+f32_64.json: 250 random multipliers (|z| up to 3*10^4) all positive; smallest value / largest single term 2.6e-22

@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+f16_300.json (A1): c_B = 30 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 321  2v from -6  2u to 28  max 2(u+v) 23 monomials of B 732 0.1s
+f17_180.json (A1): c_B = 32 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 339  2v from -6  2u to 29  max 2(u+v) 24 monomials of B 771 0.1s
+f18_124.json (A1): c_B = 34 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 357  2v from -6  2u to 30  max 2(u+v) 25 monomials of B 810 0.1s
+f19_104.json (A1): c_B = 36 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 377  2v from -6  2u to 31  max 2(u+v) 26 monomials of B 852 0.1s
+f20_90.json (A1): c_B = 38 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 396  2v from -6  2u to 32  max 2(u+v) 27 monomials of B 891 0.0s
+f21_82.json (A1): c_B = 40 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 416  2v from -6  2u to 33  max 2(u+v) 28 monomials of B 936 0.0s
+f22_77.json (A1): c_B = 42 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 438  2v from -6  2u to 34  max 2(u+v) 29 monomials of B 981 0.0s
+f23_73.json (A1): c_B = 44 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 459  2v from -6  2u to 35  max 2(u+v) 30 monomials of B 1026 0.1s
+f24_70.json (A1): c_B = 46 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 480  2v from -6  2u to 36  max 2(u+v) 31 monomials of B 1071 0.1s
+f25_68.json (A1): c_B = 48 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 502  2v from -6  2u to 37  max 2(u+v) 32 monomials of B 1119 0.0s
+f26_66.json (A1): c_B = 50 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 526  2v from -6  2u to 38  max 2(u+v) 33 monomials of B 1167 0.0s
+f27_65.json (A1): c_B = 52 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 546  2v from -6  2u to 39  max 2(u+v) 34 monomials of B 1211 0.1s
+f28_65.json (A1): c_B = 54 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 726  2v from -8  2u to 44  max 2(u+v) 37 monomials of B 1587 0.1s
+f29_64.json (A1): c_B = 56 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 595  2v from -6  2u to 41  max 2(u+v) 36 monomials of B 1315 0.1s
+f30_64.json (A1): c_B = 58 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 779  2v from -8  2u to 46  max 2(u+v) 39 monomials of B 1699 0.1s
+f31_64.json (A1): c_B = 60 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 803  2v from -8  2u to 47  max 2(u+v) 40 monomials of B 1751 0.1s
+f32_64.json (A1): c_B = 62 = 2(s-1): True | (C1) True (C2) True | pairs (u,v) after expansion: 1016  2v from -10  2u to 52  max 2(u+v) 43 monomials of B 2191 0.1s

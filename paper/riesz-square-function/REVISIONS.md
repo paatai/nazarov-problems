@@ -75,3 +75,18 @@ X.~Tolsa, \emph{Riesz transforms and the BAUPP and BWGL criteria for uniform rec
 The sentence on Tolsa's note differs from the text proposed by audit 2: it says what the abstract of the note says.
 
 No theorem, proof or number of a statement changed. `main.tex` md5 `0c08345c2d1ef3632b267f2f24c9afcd`, `main.pdf` md5 `fa3b549642c25fc24421a5c4758a9a43`, 23 pages.
+
+## 30 December 2026, 21:37 PT: a dated note on the range (no change of version)
+
+From `main.tex` md5 `0c08345c2d1ef3632b267f2f24c9afcd` to `0e791f4372df45fb0f8e94df876532f3`. The old text occurs exactly once in the old file; the new text is the old one with the note added at its end.
+
+Old:
+```latex
+As far as we know, the other questions in the last paragraph are still open for the pairs that remain.
+```
+New:
+```latex
+As far as we know, the other questions in the last paragraph are still open for the pairs that remain.
+
+\emph{Note added on 30~December 2026.} Such kernels $B_x+N_x$ exist also for all pairs with $14<\min\{s,d-s\}\le15$, for all pairs with $d\le62$, and for all integers $s$ if $d\le64$. The proof is computer-assisted, in exact rational and ball arithmetic; the present list of pairs is in \cite{N041}.
+```

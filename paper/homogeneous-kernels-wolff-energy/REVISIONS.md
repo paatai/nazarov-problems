@@ -34,3 +34,16 @@ New entries in the bibliography: [DT26], [ENV14] (data from audit 1).
 ### Optional proposal that was not used
 
 Audit 1, `code_audit1/optional_s_le_3.diff`: a new section of two pages on the range 1 < s ≤ 3 with a second kernel, a proof of its positivity, D = 1 for 1 < s < 3 and Proposition 1.5 for all 1 < s < d. It repairs the same point as 2-M and proves more. The shorter repair was chosen because it needs no second kernel and because D = 1 for these s is already Theorem 1.4(b) of [RSF].
+
+## 30 December 2026, 21:37 PT: a dated note on the range (no change of version)
+
+From `main.tex` md5 `e367f35e7f4acf96effc3a43e8803701` to `f5bfb7e410c50cee935c4d075b7f3d0f`. The old text occurs exactly once in the old file; the new text is the old one with the note added at its end.
+
+Old:
+```latex
+(1) The Mateu--Prat--Verdera conjecture if $d\ge58$ and $14<s<d-14$, except for some of these pairs.
+```
+New:
+```latex
+(1) The Mateu--Prat--Verdera conjecture if $d\ge58$ and $14<s<d-14$, except for some of these pairs. (\emph{Note added on 30~December 2026.} The conjecture is now proved also for $d\le62$ and for $\min\{s,d-s\}\le15$, in part with the help of a computer, in exact and ball arithmetic; the present list of pairs is on problem sheet N041 of the same collection.)
+```
