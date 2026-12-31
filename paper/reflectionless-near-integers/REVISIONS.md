@@ -47,3 +47,9 @@ New: `that are covered neither by Theorem~\ref{thm:main} nor by \cite[Theorem~1]
 - A1 optional 2 and A2 optional 1 (second assertion of Lemma 5.2 for all l, or uniformly in κ): not needed after change 1.
 - A2 optional 5 (file of the "unpublished text" in Section 1.4): the text is not in the repository.
 - A2 optional 6 concerns `paper/reflectionless-cubic-identity`, Section 1: at its next revision.
+
+## Note on later results (31 December 2026, 08:25 PT)
+
+1. Section 1.5, at the end, added: "(\emph{Note added on 31 December 2026.} The answer is now known to be yes for all $1<s\le1.4012$ in every dimension $d\ge3$, and for $d=3$ also for $1.4012<s\le1.471$ (computer-assisted for $s>\frac43$); see the problem sheet N052 of this project.)"
+
+No theorem, proof or number changed. The new text was not read by the paper auditors. 9 pages. `main.tex` md5 `81fbbe3609b998e7ce8f5676572d43b6` (before: `8661d1da0a9efa13d38a8af491eec90d`), `main.pdf` md5 `c6b68ece04dc8c443820de881b682693` (before: `272594a7aa9e0244c476a1605e04f8a1`).

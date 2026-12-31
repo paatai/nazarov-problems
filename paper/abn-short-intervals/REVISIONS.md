@@ -363,3 +363,10 @@ New:
 ## Version 1.0 (30 December 2026, 01:37 PT)
 
 First version, commit 5e85821a6. Sources: `targets/abn-exponent-3/` (table "Which proof is printed" in `AUDIT.md`).
+
+## Note on later results (31 December 2026, 08:25 PT)
+
+1. Section 1.2, after "For the other ratios the question is open.", added: "(\emph{Note added on 31 December 2026:} for every $\eps>0$ the exponent $\pi+\eps$ is now proved for all ratios $a/b$; see the end of Section~\ref{s:open}.)"
+2. Section 1.3, at the end, added: "(\emph{Note added on 31 December 2026.} If one of the sets consists of at most two intervals, of any lengths and at any distance, the weaker statement is now proved, and the exponent is $\pi$ for every measurable set of finite measure in place of the other one; the proof is computer-assisted in part. The answer to Question~\ref{q:pw} is probably no; there is numerical evidence, but no proof. See the problem sheet N131 of this project.)"
+
+No theorem, proof or number changed. The new text was not read by the paper auditors. 13 pages. `main.tex` md5 `34ccbdecb437c0804425dd546858e9e9` (before: `e050b78308ead5c55a2c481b214df28e`), `main.pdf` md5 `390798fe00a7d2b980c98c82a3e335a9` (before: `7761ad96cd7e39ce5178db112c72beb5`).

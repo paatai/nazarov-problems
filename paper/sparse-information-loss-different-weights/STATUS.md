@@ -4,6 +4,10 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 1.1, 29 December 2026, 23:23 PT).
 
+**31 December 2026, 08:25 PT: note on later results; the paper stays FINAL.** Section 8, items 2 and 4, is treated in `paper/sparse-information-loss-different-weights-2`, Corollaries 2 and 4 (sheet N028). No theorem, no proof and no number changed; the version number and the date on the first page stay. **The new text was not read by the paper auditors.** Exact text: below. 37 pages. `main.tex` md5 `c019930f9a290518897f40172a0bf2eb` (before: `513f8e839c9961f21f94cf74cfc9e65b`), `main.pdf` md5 `9953f0a4b32f022b1b1b1c8b4cca7b74` (before: `c0ebb7b173299ee51c42829c1d2afdea`). Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes.
+
+1. Section 8, after the note of 30 December 2026, added: "(Note added on 31 December 2026. A second part of this paper treats items 2 and~4; see the problem sheet N028 of this project. It gives the best power of $N_2(\vw)$ for $m\ge3$, and for $m=2$ if $\pmin\le2$ or $n=1$ (computer-assisted for $m=2$, $n=1$, $\pmin>2$). It gives the best exponent in item~2 for $m\ge5$, and for $m=3$ and $m=4$ under conditions on the $p_i$.)"
+
 **Dated note added.** 30 December 2026, 03:07 PT: one note at the end of Section 8 ("What is not treated here") on bilinear operators on the line with one bounded function without weight, and one reference at the end of the list. No theorem, proof or number changed. Now `main.tex` md5 513f8e839c9961f21f94cf74cfc9e65b, `main.pdf` md5 c0ebb7b173299ee51c42829c1d2afdea (the values in the table below belong to the version before).
 
 "Multilinear sparse operators and multilinear Riesz transforms with different weights". 37 pages. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14). Record: `targets/sparse-information-loss-5B/AUDIT.md`.

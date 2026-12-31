@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**31 December 2026, 08:25 PT: note on later results; the paper stays FINAL.** Question 1.2(a) of Jaye and Nazarov has a positive answer, and the maximum principle of Eiderman and Nazarov holds, for 1 < s ≤ 1.4012 in every dimension d ≥ 3 (`paper/reflectionless-every-dimension`) and for d = 3 for 1 < s ≤ 1.471 (for s > 1.4012 only in `targets/riesz-reflectionless-middle-range`, not in a paper); computer-assisted for s > 4/3; sheets N047 and N052. Until now only this file said so. No theorem, no proof and no number changed; the version number and the date on the first page stay. **The new text was not read by the paper auditors.** Exact text: `REVISIONS.md`, last section. 14 pages. md5 values: table below. Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes.
+
 **30 December 2026, 19:47 PT: note on later results; this paper stays FINAL, `main.tex` and `main.pdf` are unchanged.** Question 1.2(a) of Jaye and Nazarov is now answered with yes in every dimension d ≥ 3 for all 1 < s ≤ 1.4012 and slightly beyond (`targets/riesz-reflectionless-all-dimensions/AUDIT.md`; sheet N052, Theorem VII), and for d = 3 for all 1 < s < 1.471 + ε₀, where ε₀ = 0.0005 is possible (`targets/riesz-reflectionless-middle-range/AUDIT.md`, Part III; Theorem VI). For s > 4/3 the proofs are computer-assisted; they have passed hostile audits and blind reconstructions, and they are not in a paper yet, except for d = 3 and s ≤ 7/5. (Added at 23:05 PT: the part s ≤ 1.4012, for every d ≥ 3, is in the final paper `reflectionless-every-dimension` now. Credit, found in the audit of that paper: Section 1.4 names Mateu, Prat and Verdera for the positivity of the symmetrization with 0 < s < 1; it was proved before by L. Prat, Potential theory of signed Riesz kernels: capacity and Hausdorff measure, Int. Math. Res. Not. 2004, no. 19, 937–981.) So the maximum principle of Eiderman and Nazarov holds for these s (sheet N047). The lists of the open s in Section 1.6 are shorter now: for d = 3 open is 1.471 + ε₀ ≤ s ≤ 2 − η(3); for d ≥ 4 the open non-integer s begin at 1.4012 + η′_d, with some η′_d > 0 that is not computed, in place of a number slightly larger than 4/3.
 
 "No reflectionless measures in the middle range: Riesz transforms of dimension 1 < s ≤ 7/5 in ℝ³". **Version 1.1**, built 30 December 2026, 15:32 PT (audited draft: draft 1, 30 December 2026, 13:44 PT). This file: 30 December 2026, 15:34 PT. Problems N052, part (a), and N047; **both stay partial.** Open for d = 3: 7/5 + ε₁ ≤ s ≤ 2 − η(3); for d ≥ 4 nothing new. Section 1.6 says so.
@@ -11,8 +13,8 @@ Curated by Paata Ivanisvili
 | | |
 |---|---|
 | Pages | 14, 20 references (draft: 13 pages, 18 references), `amsart` |
-| `main.tex` | md5 `c59423f84711670ea51cb2f2ca32b41c` (draft: `f735696bfdb7ccae0b642996da8e1246`) |
-| `main.pdf` | md5 `80ef4386f4d8270e83039dd7ccaeeb46` (changes with every build) |
+| `main.tex` | md5 `ea99ca754b882c4eccb15785a2664762` (before the note of 31 December 2026: `c59423f84711670ea51cb2f2ca32b41c`; draft: `f735696bfdb7ccae0b642996da8e1246`) |
+| `main.pdf` | md5 `7c27db54bb2484f8c8f4a77e4f09ee65` (before the note of 31 December 2026: `80ef4386f4d8270e83039dd7ccaeeb46`; changes with every build) |
 | `AUDIT_paper_1.md` | md5 `f431322d377d8091340307893eccecbb`; ACCEPT WITH FIXES (1 minor, 3 cosmetic, one of them on the sheet N052); programs in `code_audit1/` (in the report: `n047_AUDIT_paper_MR_1_code`) |
 | `AUDIT_paper_2.md` | md5 `82f3aa56da934c7f4380408fa1657802`; ACCEPT WITH FIXES (2 minor, 6 cosmetic, 3 corresponding places on the sheet N052); programs in `code_audit2/` (in the report: `n047_AUDIT_paper_MR_2_code`) |
 | Target | `targets/riesz-reflectionless-middle-range/`, texts R10 and R11, with their audits and blind reconstructions |

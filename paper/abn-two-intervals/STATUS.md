@@ -4,6 +4,10 @@ Curated by Paata Ivanisvili
 
 Status: **FINAL** (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**31 December 2026, 08:25 PT: note on later results; the paper stays FINAL.** Section 1.4 said that both questions are open for two intervals of different lengths against an arbitrary set. The one on the exponent is settled: it is π if one of the sets is a union of at most two intervals (`paper/abn-exponent-two-intervals`, Theorem 1.1; computer-assisted in part; sheet N131). No theorem, no proof and no number changed; the version number and the date on the first page stay. **The new text was not read by the paper auditors.** Exact text: below. 10 pages. md5 values: table below. Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes.
+
+1. Section 1.4, after the second sentence, added: "(\emph{Note added on 31 December 2026.} The second question is now settled if one of the sets is a union of at most two intervals, of any lengths and at any distance: the exponent is $\pi$ (the proof is computer-assisted in part). The first question is still open in this case. See the problem sheet N131 of this project.)"
+
 **Version 1.2**, 30 December 2026, 00:22 PT. "Two intervals of equal length against an arbitrary set in the uncertainty principle". 10 pages, 18 references, `amsart`. Target: `targets/abn-exponent-2/`. Version 1.1 was merged by paper auditor 1, version 1.2 by paper auditor 2.
 
 **Dated note (30 December 2026, 02:51 PT); the final text is not changed.** The introduction says that Nazarov "raised the question of the best exponent". The source says more: Nazarov (1993, § 2.2) calls his bound "very far from the conjectured inequality C ≤ A_δ e^((π/2+δ)μ(E)μ(Σ))", with every δ > 0 (quoted from the sheet N131). This inequality is false already for two intervals, where the exponent is π (classical asymptotics, see the sheet). No theorem of the paper is concerned.
@@ -12,8 +16,8 @@ Status: **FINAL** (two independent paper audits: ACCEPT WITH FIXES, all fixes ap
 
 | File | md5 |
 |---|---|
-| `main.tex` | 2c804df82011206d21a2953d39ff1450 |
-| `main.pdf` (contains a time stamp, changes with every build) | 8171d39e0302bd46c41a091a8afcaf13 |
+| `main.tex` | 6b9c08609cb09745fbcc4747465c94fd (before the note of 31 December 2026: 2c804df82011206d21a2953d39ff1450) |
+| `main.pdf` (contains a time stamp, changes with every build) | eae13e420da9010d4b545f8c157743ee (before the note of 31 December 2026: 8171d39e0302bd46c41a091a8afcaf13) |
 | `code/check_formulas.py` (evidence only), output in `check_formulas_output.txt` | 4559dd31e9406a0e7128fe90cea443d9 |
 | `AUDIT_paper_1.md` (independent, of version 1.0; programs in `code_audit1/`) | 0dd605cdb1576b0719763ff4fdfb2efd |
 | `AUDIT_paper_2.md` (independent, of version 1.1; programs in `code_audit2/`) | 78dadc4d3015e446eb1a237f32fc08ff |

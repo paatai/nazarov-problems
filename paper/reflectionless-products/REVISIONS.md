@@ -110,3 +110,11 @@ No number changed. Build: three runs of `TZ=America/Los_Angeles pdflatex -intera
 ## Dated notes (29 December 2026, 23:00 PT)
 
 29 December 2026, 23:00 PT: one dated note after the problem "Beyond products" and one reference: the measure on two orthogonal hyperplanes (`paper/reflectionless-all-dimensions`, Theorem 1.6(b)) answers two of the open questions there for s = d−1+0.42505…. No theorem and no proof changed. 161 pages. `main.tex` md5 4e33c81b0af091a42b4030821cf279ae.
+
+## Note on later results (31 December 2026, 08:25 PT)
+
+1. Section 1.12, first sentence, added: "(\emph{Note added on 31 December 2026:} for product measures it is now known; see the first paragraph of Section~\ref{sec:open}.)"
+2. Section 24, first paragraph, after the sentence that ends with "is partial", added: "(\emph{Note added on 31 December 2026.} All $k$-reflectionless measures on $\R$, and so all reflectionless product measures, are now described by their ordered masses; see item~(36) on the problem sheet N060 of this project. For measures that are not products the problem is still open.)"
+3. Section 24.1, after the note of 29 December 2026, added: "\emph{Note added on 31 December 2026.} The questions of this paragraph are now answered for every $s\in(d-1,d)$; see items (37), (38) and~(40) on the problem sheet N060 of this project. The rotation-invariant reflectionless measures are described by their ordered masses, and so are the products of such measures with Lebesgue measures, for instance measures on cylinders. There are reflectionless measures that are invariant under no nontrivial one-parameter group of rigid motions. For every $s$ there is a reflectionless measure on $L_1\cup L_2$ with $\gamma\in(d-1,d)$. A description of all reflectionless measures is still open."
+
+No theorem, proof or number changed. The new text was not read by the paper auditors. 161 pages. `main.tex` md5 `7386df9240b6fb7451fadf2473ffc4b1` (before: `4e33c81b0af091a42b4030821cf279ae`), `main.pdf` md5 `7aca9fcd7a80f36ced184916856b6f54` (before: `a025c0c05e8dc9a7a4612675bc3ac337`).

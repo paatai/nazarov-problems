@@ -4,6 +4,10 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**31 December 2026, 08:25 PT: note on later results; the paper stays FINAL.** The last question of Section 1.8 (unions of a lacunary sequence and a Sidon set) has a positive answer (`paper/zygmund-union-three-sums`, Theorem 1.1; sheet N132). Until now only this file said so. No theorem, no proof and no number changed; the version number and the date on the first page stay. **The new text was not read by the paper auditors.** Exact text: below. 18 pages. md5 values: list below. Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes.
+
+1. Section 1.8, at the end, added: "(\emph{Note added on 31 December 2026.} The answer to the last question is yes, with a bound that depends also on the ratio of the lacunary sequence; see the problem sheet N132 of this project.)"
+
 - **Title:** Zygmund's inequality for unions of spectra: large sets, and sums with few digits
 - **Pages:** 18 (20 references)
 - **Problem:** N132 (Nazarov 1993, Section 3.4). The question stays open for sets of measure at most 1/2; the paper says so in the abstract, in Sections 1.1 and 1.2, and in Section 1.8.
@@ -11,8 +15,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - **Merged:** 22 December 2026, 10:50 PT. History: draft 1 at 09:48 PT (18 pages, `main.tex` md5 4f13929eb173be7f6bd3c7a1c800023d).
 
 **md5**
-- `main.tex`: a78824a649550e8dedce1c52eb2d3e80
-- `main.pdf`: 45722f4e41d2c032cf6a6ae04a58164b
+- `main.tex`: c180d9efba2a310196c37ee122d546d7 (before the note of 31 December 2026: a78824a649550e8dedce1c52eb2d3e80)
+- `main.pdf`: 4799a0a6a946bcb2866a848df6e7df88 (before the note of 31 December 2026: 45722f4e41d2c032cf6a6ae04a58164b)
 - `AUDIT_paper_1.md`: 95d9fbd735169d82582d652669cc7084 (ACCEPT WITH FIXES; FATAL 0, MAJOR 1, a missing credit, MINOR 5); `code_audit1/fixes.diff`: 1543ceb45b1a8fe80b8bfd87a2554cc1
 - `AUDIT_paper_2.md`: 0846e990bb8dd82f2c5c02d0734c4625 (ACCEPT WITH FIXES; FATAL 0, MAJOR 0, MINOR 7); `code_audit2/fixes.diff`: 85f55516d99cc7b878d7314a3d13bc43
 

@@ -57,3 +57,9 @@ The notes of 29 December and the first two notes of 30 December 2026 in Section 
 The new paper uses Theorems 1 and 5, Proposition 7.3 and Lemma 2.2 of this paper; this paper uses nothing from it. The references [1] to [20] keep their numbers; Prat–Tolsa, Tolsa and Vihtilä are now [22], [23] and [24]. The numbers of theorems, lemmas, sections and equations are unchanged.
 
 `main.tex`: md5 0048a95ea418300841d9b03c01c4a32c (before: 1a0f88aef84fedc259a6aaa9bf21fc13). Three runs of pdflatex: 25 pages, no warnings.
+
+## Note on later results (31 December 2026, 08:25 PT)
+
+1. Section 1.6, after the third note, added: "(\emph{Fourth note, added on 31 December 2026.} Question~1.2(a) has a positive answer, and \eqref{eq:mp} holds, for $1<s\le1.4012$ in every dimension $d\ge3$, and for $d=3$ also for $1.4012<s\le1.471$; for $s>\frac43$ the proofs are computer-assisted. So the list of open cases in the third note is shorter now; see the problem sheets N047 and N052 of this project.)"
+
+No theorem, proof or number changed. The new text was not read by the paper auditors. 25 pages. `main.tex` md5 `7fd2e7c9cc01efdd04c29462c21bab52` (before: `0048a95ea418300841d9b03c01c4a32c`), `main.pdf` md5 `7e72be499e0326a92f0d13dfda461c7b` (before: `d4fc08e59ec6b5023c10d97515e32f4b`).

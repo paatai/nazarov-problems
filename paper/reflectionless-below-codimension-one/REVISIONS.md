@@ -196,3 +196,9 @@ The ten files `p1.tex` to `p10.tex`, fragments of an old draft, are to be delete
 ## Version 1 (30 December 2026, 02:12 PT)
 
 First complete text, from `targets/riesz-random-zoom/constructor_Z2.md`.
+
+## Note on later results (31 December 2026, 08:25 PT)
+
+1. Section 1.2, after the sentence on the open cases, added: "(\emph{Note added on 31 December 2026.} The answer is now known to be yes also for $1<s\le1.4012$ in every dimension $d\ge3$, and for $d=3$ for $1<s\le1.471$ (computer-assisted for $s>\frac43$); see the problem sheet N052 of this project.)"
+
+No theorem, proof or number changed. The new text was not read by the paper auditors. 11 pages. `main.tex` md5 `95b142fcdb84b15acca7fd8ed81296b3` (before: `8afdd3d8dd97cb975d194266fb279572`), `main.pdf` md5 `bb7f1a8d71121ec40089eefdba61b8d8` (before: `7cb1d5b80dcb10fcb9c99bd30168a466`).

@@ -274,3 +274,9 @@ S.~Eberhard, \emph{Lean formalization of strong and inverse Littlewood conjectur
 
 \bibitem{G}
 ```
+
+## Note on later results (31 December 2026, 08:25 PT)
+
+1. Section 1.5, item 3, at the end, added: "(\emph{Note added on 31 December 2026.} The conjecture is now proved for these sets, with a constant that depends only on $n$; see the problem sheet N223 of this project.)"
+
+No theorem, proof or number changed. The new text was not read by the paper auditors. 15 pages. `main.tex` md5 `812169d8697643ba4e1317f78bed6011` (before: `d1c525d4a7f8123fd0a451d06b4d30b6`), `main.pdf` md5 `7a81788eff89dcad5e92d26fd3e034c5` (before: `c8ef0e936339d03a1b058dd48bcd2a92`).

@@ -241,3 +241,9 @@ New:
 ```
 relative error about 10⁻⁴⁰. Command: `python3 check_identity.py cert_S_1333_1400.txt`. Output: `check_identity.out`.
 ```
+
+## Note on later results (31 December 2026, 08:25 PT)
+
+1. Section 1.6, at the end, added: "(\emph{Note added on 31 December 2026.} The answer to the question is yes, and the maximum principle holds, also for $\frac43<s\le1.4012$ in every dimension $d\ge4$, by another method, and for $d=3$ and $\frac75<s\le1.471$; both proofs are computer-assisted. See the problem sheets N047 and N052 of this project, also for what is still open.)"
+
+No theorem, proof or number changed. The new text was not read by the paper auditors. 14 pages. `main.tex` md5 `ea99ca754b882c4eccb15785a2664762` (before: `c59423f84711670ea51cb2f2ca32b41c`), `main.pdf` md5 `7c27db54bb2484f8c8f4a77e4f09ee65` (before: `80ef4386f4d8270e83039dd7ccaeeb46`).

@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**31 December 2026, 08:25 PT: one quotation corrected; the paper stays FINAL.** Section 1.6 quoted Alexander's Theorem 3.4 (bounded level lines for a nonnegative covariance that tends to 0) without a condition. The law of the field also has to be invariant under the reflections in two orthogonal axes: this is missing in the printed statement, too, but the printed proof is complete only with it (`paper/nodal-domains-bounded`, Section 1.1; `paper/nodal-domains-infinite-volume`; sheet N093). It is not known whether the theorem holds without it. No result of this paper depends on the quotation. No theorem, no proof and no number changed; the version number and the date on the first page stay. **The new sentences were not read by the paper auditors.** Exact text: `REVISIONS.md`, last section. 15 pages. md5 values: table below. Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes.
+
 - Title: "Lower bounds for large nodal components of random spherical harmonics". 15 pages, 35 references, `amsart`. Final version of 22 December 2026, 09:29 PT.
 - Problem N091 (Nazarov–Sodin 2010, Question 6.2), partial: lower bounds. Theorem 7 belongs to N093(a) (Nazarov–Sodin 2016, Section 1.1.3), a sufficient condition only.
 - Targets: `large-components-lower` (Theorems 1, 2, 4, 6, Corollary 3, Propositions 5, 8), `nodal-whole-plane` (Theorem 7: its Theorems A, B and the first half of D).
@@ -12,8 +14,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 | File | md5 |
 |---|---|
-| `main.tex` | 842b79e0049a7667cb505644540b30a8 |
-| `main.pdf` (15 pages) | 56d650a689a03b3ea06946d015e4516e |
+| `main.tex` | 01f906ea3c55f291fbcf6a06cf213a27 (before the note of 31 December 2026: 842b79e0049a7667cb505644540b30a8) |
+| `main.pdf` (15 pages) | b0311c5fda18eca59a6710e012bcc882 (before the note of 31 December 2026: 56d650a689a03b3ea06946d015e4516e) |
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, no warnings, no undefined references, no overfull or underfull boxes. The paper relies on no computation, so there is no `code/`.
 

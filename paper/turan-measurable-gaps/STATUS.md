@@ -4,12 +4,14 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**31 December 2026, 08:25 PT: note on later results; the paper stays FINAL.** Section 6 called the case of two groups of about n/2 frequencies at a distance comparable with n/|I| open. It is settled for short groups (`paper/turan-constant-four-lists`, Theorem 1.2, with δ₀ = 1/r); more later results are on the sheet N129. No theorem, no proof and no number changed; the version number and the date on the first page stay. **The new text was not read by the paper auditors.** Exact text: `REVISIONS.md`, first entry. 10 pages. md5 values: table below. Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes.
+
 "Turán's lemma for measurable sets: frequencies without large gaps". **Version 1.1**, 30 December 2026, 1:00 AM PT, 10 pages, amsart, 14 references. Target: `targets/turan-measurable-all-ratios`.
 
 | file | md5 |
 |---|---|
-| main.tex | f40a88bf20885836dae214f1cf9573ab (audited version 1: f8c1298b853955379442a32d41575718) |
-| main.pdf | 4487a4aa0abd013ea68d71bc02c42c1a (contains a time stamp, changes with every build) |
+| main.tex | f664f4ff7dcfc5335c607d658235e30b (before the note of 31 December 2026: f40a88bf20885836dae214f1cf9573ab; audited version 1: f8c1298b853955379442a32d41575718) |
+| main.pdf | 638890ab9938a7c263e87781c357b626 (before the note of 31 December 2026: 4487a4aa0abd013ea68d71bc02c42c1a; contains a time stamp, changes with every build) |
 | AUDIT_paper_1.md | 4c430a25d45cb8d229827545eab077b4: ACCEPT WITH FIXES (paper: 0 fatal, 0 major, 1 minor, 1 cosmetic; sheet: 1 minor, 1 cosmetic); programs with outputs in `code_audit1/` |
 | AUDIT_paper_2.md | 40f22d2e3ce60187a6763a2960560af9: ACCEPT WITH FIXES (paper: 0 fatal, 0 major, 1 minor, 3 cosmetic; sheet: 1 minor); programs in `code_audit2/`, outputs from runs of the merger |
 

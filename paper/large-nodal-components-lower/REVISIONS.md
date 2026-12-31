@@ -55,3 +55,11 @@ Proposition 8 is not used in the paper, and the paper says so; both audits: it c
 ## 30 December 2026
 
 Dated note on lower bounds without a hypothesis for alpha close to 1, `paper/nodal-four-arms-projective`; new reference FPP. No theorem, proof or number of a statement changed. md5 before: `main.tex` 29a3f76e4dca09c7f153162045bb2346; after: `main.tex` 842b79e0049a7667cb505644540b30a8, `main.pdf` 56d650a689a03b3ea06946d015e4516e.
+
+## Correction of a quotation (31 December 2026, 08:25 PT)
+
+1. Section 1.6, last sentence of the first paragraph.
+   - Old: "If the covariance of a planar field is nonnegative and tends to $0$, all level lines are bounded by a theorem of Alexander \cite[Theorem~3.4]{Ale96}."
+   - New: "If the covariance of a planar field is nonnegative and tends to $0$, and if its law is invariant under the reflections in two orthogonal axes, then all level lines are bounded by a theorem of Alexander \cite[Theorem~3.4]{Ale96}. (\emph{Corrected on 31 December 2026.} The condition on the reflections was missing here. It is also missing in the printed statement of the theorem, but the printed proof is complete only with it; see \cite[Section~1.1]{NDB}.)"
+
+No theorem, proof or number changed. The new text was not read by the paper auditors. 15 pages. `main.tex` md5 `01f906ea3c55f291fbcf6a06cf213a27` (before: `842b79e0049a7667cb505644540b30a8`), `main.pdf` md5 `b0311c5fda18eca59a6710e012bcc882` (before: `56d650a689a03b3ea06946d015e4516e`).

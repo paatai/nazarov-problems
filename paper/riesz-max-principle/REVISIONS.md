@@ -74,3 +74,9 @@ Before: `main.tex` md5 cec4b378bf8aadfec83c9de70b6df3ba (22 pages). After: `main
 5. Section 1.4. Old: "It is now proved (Corollary 9.22), and it is one of the two steps in the proof of Theorem F." New: "It is now proved (Corollary 9.22); in the form of Lemma 9.19 it is one of the two steps in the proof of Theorem F."
 
 No number changed. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode`, no warnings, no undefined references, no overfull boxes.
+
+## Note on later results (31 December 2026, 08:25 PT)
+
+1. Section 8, in the note of 30 December 2026, added: "(\emph{Added on 31 December 2026:} by now the maximum principle is proved also for $\frac43\le s\le1.4012$ in every dimension $d\ge3$, and for $d=3$ for $\frac43\le s\le1.471$, with the help of a computer; see the problem sheet N047 of this project.)"
+
+No theorem, proof or number changed. The new text was not read by the paper auditors. 23 pages. `main.tex` md5 `3c818f293362b98a0fcdc7961e332213` (before: `3e85f3d80c7cf183b9ec2f62d3f1b113`), `main.pdf` md5 `7f9a45585cabcb575e0a14e3f23d52aa` (before: `ec0c6c448dddcb567cd19d599385d63c`).

@@ -4,14 +4,16 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
+**31 December 2026, 08:25 PT: notes on later results; the paper stays FINAL.** Sections 1.2 and 1.3 called the exponent open for two intervals of comparable different lengths. It is π if one of the sets is a union of at most two intervals (`paper/abn-exponent-two-intervals`, Theorem 1.1; computer-assisted in part; sheet N131). The answer to Question 1.6 is probably no (numerical evidence only, same sheet). Until now only this file said so. No theorem, no proof and no number changed; the version number and the date on the first page stay. **The new sentences were not read by the paper auditors.** Exact text: `REVISIONS.md`, last section. 13 pages. md5 values: table below. Build: three runs of pdflatex; no errors, no undefined references, no overfull boxes.
+
 **Version 1.1, final**, 30 December 2026, 02:32 PT. "Short intervals and optimal shapes in the Amrein–Berthier–Nazarov uncertainty inequality". 13 pages, 17 references, `amsart`. Target: `targets/abn-exponent-3/`.
 
 **Dated note (30 December 2026, 14:47 PT); the final text is not changed.** (1) For two intervals of lengths a < b the exponent π is now proved for every ratio a/b (`targets/abn-exponent-4`); the paper calls the question open for the ratios that Theorem 1.1 does not cover, and says in Section 1.3 that the first step is open already if each set consists of two intervals of different lengths. (2) The answer to Question 1.6 is probably no: for E = (−1,1) ∪ (2,2.05), Σ = (−1,−0.1) ∪ (0.1,1) and x = 2.025 two independent programs find an excess that grows linearly in t. This is numerical evidence, no proof. The tests in the paper (four pairs of fixed shapes and 200 random pairs) did not contain such a pair. Corollary 1.7 is not concerned, but its hypothesis is probably false; for the exponent only the maximum over x ∈ E matters.
 
 | File | md5 |
 |---|---|
-| `main.tex` | e050b78308ead5c55a2c481b214df28e |
-| `main.pdf` (contains a time stamp, changes with every build) | 7761ad96cd7e39ce5178db112c72beb5 |
+| `main.tex` | 34ccbdecb437c0804425dd546858e9e9 (before the note of 31 December 2026: e050b78308ead5c55a2c481b214df28e) |
+| `main.pdf` (contains a time stamp, changes with every build) | 390798fe00a7d2b980c98c82a3e335a9 (before the note of 31 December 2026: 7761ad96cd7e39ce5178db112c72beb5) |
 | draft that both auditors read (version 1.0) | 7e258a00d847257efed752cfeba6f0ad |
 | `code/pw_test.py`, `pw_test_output.txt` (evidence only; changed) | 332d531656191212072ebfb6a9306141, 640b8eb0ed455f6136229f8cb4c7874c |
 | `code/pw_shapes.py`, `pw_shapes_output.txt` (evidence only; new, needs python-flint) | f3c153f98f5f20c49c669e58df16ad7a, 5941bf1b59e67a514ceb4128ca7b57d5 |
