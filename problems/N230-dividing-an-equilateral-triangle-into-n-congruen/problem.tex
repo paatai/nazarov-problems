@@ -108,6 +108,8 @@ congruent convex pieces; reflected copies are allowed, and the pieces need not m
 convex pieces are polygons, and had proved in an answer that no triangle is a union of five convex pentagons with disjoint interiors. Triangular pieces are excluded by \cite{BR26},
 and quadrilaterals by a finite computation in exact arithmetic. We repeated the computation with an independent program for pieces with $3$, $4$ and $5$ sides, with the same
 result. The number $5$ itself is admissible, because pieces may be disconnected. For all primes $p\ge5$, and for $2p$, see Section~\ref{sec:ours}.
+\item \emph{Five connected pieces are impossible.} A.~R.~Pullagurla \cite[Theorem~1]{Pul} (30~December 2026, unrefereed, computer-assisted): an equilateral triangle is not the union of the closures of five pairwise disjoint congruent connected open sets; reflected
+copies are allowed, and nothing is assumed about the boundaries. This answers a question of Patrakeev \cite{Pat}. We read the statement; the proof was not checked by us. The theorem does not concern other numbers of pieces.
 \item \emph{Convex pieces with five or more sides.} For $k\ge6$ no triangle is a union of convex $k$-gons with disjoint interiors, congruent or not (P.~Mahlo 1908; B.~Bernheim and
 Th.~Motzkin \cite[Thm.~5]{BM49}). For convex pentagons nine pieces are possible, but not fewer \cite{QA6}. P.~Majer asked in 2025 whether a triangle can be divided into
 \emph{congruent} $m$-gons with $m>4$; according to the reply, for convex pieces neither an example nor a proof of impossibility was known \cite{MO2}. For the equilateral triangle
@@ -149,7 +151,7 @@ tilings by straight $7$-iamonds (T.~Sirgedas, answer in \cite{QA2}, 2021, a trap
 triangle whose side is a multiple of $7$ and at least $252$, reported in \cite{Sic}) realize M.~Reid's claim. Cutting each of these
 trapezoids along its axis gives $14j^2\in S$ for $j\ge36$ as well. For all other square classes see the corollary in Section~\ref{sec:ours}. Among $n\le30$ the undecided values are
 $7,11,13,14,17,19,22,23,26,28,29$; none of them is a multiple of $3$. The known
-impossibility results concern special pieces or special motions only: triangles (primes $N>3$) \cite{Bee2}, five convex pieces \cite{He5}, convex pieces whose number is $p$ or $2p$ with a prime
+impossibility results concern special pieces or special motions only: triangles (primes $N>3$) \cite{Bee2}, five convex pieces \cite{He5}, five connected pieces \cite{Pul}, convex pieces whose number is $p$ or $2p$ with a prime
 $p\ge5$ (Section~\ref{sec:ours}), and pieces made of grid cells (\cite{OEIS} and the finite results in Section~\ref{sec:ours}). Further drafts in the repository \cite{Lib}
 (27 and 29~December 2026, computer-assisted, unrefereed; statements read, proofs not checked by us) exclude $n=7$ if the pieces arise from one of them by rotations and translations only, if the
 linear parts of the relative motions preserve the set of the three directions of the sides of $\Delta$, or if these linear parts lie in one dihedral group of order six; the general case $n=7$ is called open there. No integer
@@ -350,7 +352,8 @@ combines it with the parity of the angles.
 not divisible by $3$; among $n\le30$ the undecided values are $7,11,13,14,17,19,22,23,26,28,29$. Open are also explicit values of $j_0(n)$ for these $n$; for $n=7$ the
 cases $7j^2$ with $2\le j\le35$, $3\nmid j$. No integer is known to lie outside $S$; the theorem on convex pieces does not decide $7\in S$, because pieces may be non-convex or disconnected
 (and $5,10\in S$, although $5$ and $10$ are impossible with convex pieces). For convex pieces the smallest undecided numbers are $15$ and $20$; for them the equation
-$N_1N_{-1}=3n$ above has admissible solutions, $45=5\cdot9$ and $60=6\cdot10$.
+$N_1N_{-1}=3n$ above has admissible solutions, $45=5\cdot9$ and $60=6\cdot10$. The collection \cite{DTQ} conjectures (30~December 2026, without a proof) that for $k\ge5$ a regular $n$-gon can be divided into $k$ congruent pieces if and only if
+$\gcd(n,k!)>1$; for $n=3$ this would mean that every positive integer belongs to $S$.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
@@ -426,6 +429,7 @@ divided into $3$ times any positive integer of congruent parts} (in Chinese; tit
 unchanged in commit 6268c958 of the same day. On $n=7$: files \texttt{triangle7/direct.md}, \texttt{triangle7/mixed.md} (commit 6268c958) and folder \texttt{triangle7/next} (commit ac8c6c51, 29~December 2026).
 \bibitem{DTQ} dtq1997 (name of the account), \emph{Congruent dissections of polygons}, public repository \url{https://github.com/dtq1997/polygon-dissection}, files
 \texttt{RegularPolygon/Positive.lean} and \texttt{RegularDissection/TriangleMultiple.lean}, commit f634e4a2 of 27~December 2026 (16:36~UTC), checked by a proof assistant; table of known cases:
-commit cca097a7 of 26~December 2026.
+commit cca097a7 of 26~December 2026; conjecture for regular $n$-gons: \texttt{README.md}, commit 39956798 of 30~December 2026 (01:00~UTC).
+\bibitem{Pul} A.~R.~Pullagurla, \emph{An equilateral triangle cannot be divided into five congruent connected open sets (computer-assisted)}, version~1, 30~December 2026, DOI 10.5281/zenodo.25775709. Unrefereed.
 \end{thebibliography}
 \end{document}

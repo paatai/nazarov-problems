@@ -86,6 +86,11 @@ $y_j\in[(j-1)\pi,j\pi]$ for $j\ge1$; an integral representation of $F$ through a
 \item \emph{Comb functions.} Eremenko--Yuditskii \cite{EY} represent extremal functions of this kind through comb (MacLane-class) conformal maps; such maps in general have no simple closed form.
 \item \emph{Limit theorems.} Ganzburg \cite{Ga21} and Gorbachev \cite{Go26} prove limit and existence theorems of Bernstein type for related (weighted, complex-exponent) problems; these are not structure results.
 \item \emph{Most recent confirmation of openness.} Lubinsky's survey \cite{Lu17} poses ``Problem 2.2. Give an explicit description of the function $H^*_\alpha$'' (the extremal entire function), referring to the comb-function approach. No statement from 2023--2026 and no claim of a solution was found; no paper proves or refutes Conjecture~7.1 (searches of 6 and 21 December 2026).
+\item \emph{Later, independent proofs} (31~December 2026, UTC). Two unrefereed deposits of E.~Ercan contain the structure theorem of the next section: \cite[Theorem~I.4.1]{Erc1} for $p=1$, and \cite[Theorems~I.B and~8.1]{Erc2} for every $p>0$. Theorem~I.B is the representation
+of the error by the conformal map, with the equation $L\sin v\sinh u=x^p$ for $x>0$; Theorem~8.1 is the uniqueness of the map and of the constant $L$ among the symmetric maps with $\psi(z)=z+i\pi+O(1/z)$ at infinity. For $p=1$ both texts also state that $u$ is
+increasing, so that $\gamma$ is a graph over the $u$-axis (compare \emph{What remains} at the end of the next section). A third deposit, \cite[Theorem~I.A]{Erc3}: for every error from the minimal one on there is exactly one real entire function of exponential type at most~$1$ that satisfies the
+alternation conditions of \cite[Theorem~1.2(b)]{Lu07}. This contains statement~(b) on alternation points in the next section; that there is only one such function for each error is not stated on this sheet. The results of the next section were recorded here on 21~December 2026 (commit 3baaf633c). The deposits
+are later; they do not refer to this project and are independent of it. We read the statements; the proofs were read only in part, and they were not checked by us.
 \end{itemize}
 
 \section{Our progress}
@@ -147,10 +152,10 @@ with $v\to0$ and the polynomials used in part~3 give the same points $y_1/\pi,\d
 \smallskip\noindent\emph{Credit and novelty.} The statement is that of \cite{NPVY}; for polynomials and $a>0$ the representation by a conformal map, with the argument principle and Chebyshev's theorem, is
 \cite[Theorem~5.1]{NPVY}, and we follow that method. The existence of $\mu(p)$ is due to Bernstein \cite{Bern2}; the uniqueness of $F$ and the convergence of the scaled polynomials are due to Lubinsky
 \cite{Lu07} (our proof is different); the criterion in (c) is due to Akhiezer \cite{Akh65} (we prove the case that we need by Jensen's formula). The case $a=0$, the behaviour at infinity, the
-monotonicity of $v$, the uniqueness and the classification in parts 1--3, and the statements (a) and (b) on alternation points are new as far as we can tell.
+monotonicity of $v$, the uniqueness and the classification in parts 1--3, and the statements (a) and (b) on alternation points are new as far as we can tell (state of 21~December 2026; for the later deposits of E.~Ercan see Section~\ref{sec:prev}).
 
 \smallskip\noindent\emph{What remains.} An explicit solution of \eqref{eq}, i.e.\ a formula for $\psi$ or $\mu(p)$ (see also \cite[Problems 2.1 and 2.2]{Lu17}). Numerically $u$ is increasing, so that $\gamma$ is also a
-graph over the $u$-axis; we prove $u'>0$ only where $v\ge\pi/2$. We do not know whether \eqref{eq} has non-symmetric solutions for $L>L_0$.
+graph over the $u$-axis; we prove $u'>0$ only where $v\ge\pi/2$ (for $p=1$ the monotonicity of $u$ is stated in \cite[Theorem~I.4.1]{Erc1}, unrefereed, not checked by us). We do not know whether \eqref{eq} has non-symmetric solutions for $L>L_0$.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
@@ -169,6 +174,9 @@ from a linear Riemann--Hilbert argument for the difference of two solutions.
 \bibitem{Bern2} S.~N.~Bernstein, \emph{On the best approximation of $|x|^p$ by means of polynomials of very high degree} (Russian; French version on pp.~181--190), Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{2} (1938), no.~2, 169--190.
 \bibitem{PY06} F.~Peherstorfer, P.~Yuditskii, \emph{Uniform approximation of $\operatorname{sgn}(x)$ by rational functions with prescribed poles}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{3} (2007), no.~1, 95--108; arXiv:math/0608253 (Theorem~7.1 is quoted from the arXiv version).
 \bibitem{Akh65} N.~I.~Akhiezer, \emph{Extremal properties of entire functions of exponential type} (Russian), Teor.\ Funktsii Funktsional.\ Anal.\ i Prilozhen.\ \textbf{1} (1965), 111--135; English transl.\ in Amer.\ Math.\ Soc.\ Transl.\ (2) \textbf{86} (1970), 1--30.
+\bibitem{Erc1} E.~Ercan, \emph{The Varga--Carpenter conjecture and $370$ decimal places of Bernstein's constant}, deposit of 31~December 2026, doi:10.5281/zenodo.25819859; also Hexagon preprint 2612.12876. Unrefereed.
+\bibitem{Erc2} E.~Ercan, \emph{Bernstein approximation of powers, Borel singularities and algebraic independence of coefficient sequences}, deposit of 31~December 2026, doi:10.5281/zenodo.25819867; also Hexagon preprint 2612.12878. Unrefereed.
+\bibitem{Erc3} E.~Ercan, \emph{Lubinsky's alternation problem and the orders of improvement in entire approximation}, deposit of 31~December 2026, doi:10.5281/zenodo.25819895. Unrefereed.
 \bibitem{Lu07} D.~S.~Lubinsky, \emph{On the Bernstein constants of polynomial approximation}, Constr.\ Approx.\ \textbf{25} (2007), no.~3, 303--366.
 \bibitem{EY} A.~Eremenko, P.~Yuditskii, \emph{Comb functions}, Contemp.\ Math.\ \textbf{578} (2012), 99--118; arXiv:1109.1464.
 \bibitem{Ga21} M.~I.~Ganzburg, \emph{Asymptotic behaviour of the error of polynomial approximation of functions like $|x|^{\alpha+i\beta}$}, Comput.\ Methods Funct.\ Theory \textbf{21} (2021), 73--94; arXiv:2103.09376.

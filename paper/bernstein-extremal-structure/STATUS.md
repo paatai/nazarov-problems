@@ -4,6 +4,12 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL** (21 December 2026, 16:24 PT).
 
+**Dated note, 30 December 2026, 19:52 PT (the paper stays FINAL).** Three unrefereed deposits of E. Ercan (31 December 2026, 02:45 UTC; DOI 10.5281/zenodo.25819859, 10.5281/zenodo.25819867, 10.5281/zenodo.25819895) overlap with this paper. They are later and independent of it, and they do not refer to it.
+A new paragraph "Note added on 30 December 2026" at the end of Section 1.4 says so, with three new references [5], [6], [7]; the numbers of the references after [4] increase by 3 (the references [6] and [12] named below are now [9] and [15]). Overlap: Theorem 1.2 (representation by the conformal map), Theorem 1.3 (uniqueness, there for symmetric maps with a stronger normalization), Theorem 1.7.
+New there: for a given error above the minimal one the function with the alternation property is unique, and for p = 1 the function u is increasing (Question 2 of Section 10.3 for p = 1). The statements were read in the texts; the proofs were read only in part and not checked.
+No theorem, proof or number of a statement changed. The note was not read by the paper auditors. `main.tex` md5 `3f9deff541bf69bdbbd51897da04f12b` (before: `21f017d89147498db1ba82a7636f3c3d`), `main.pdf` md5 `fc27a2237fad05f8310ee1624f370053`, 18 pages. Build: three runs, no warnings, no undefined references, no overfull boxes.
+
+
 - Target: `targets/bernstein-extremal-structure` (problem N155, Conjecture 7.1 of Nazarov–Peherstorfer–Volberg–Yuditskii, arXiv:0903.3652).
 - Paper: "The structure of the extremal entire function in Bernstein's approximation problem for |x|^p", author line "Curated by Paata Ivanisvili", 18 pages.
 - Verification of the content: `targets/bernstein-extremal-structure/AUDIT.md` (hostile audit A: VALID WITH FIXES; blind reconstruction A, level 1: VALID;
