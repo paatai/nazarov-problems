@@ -22,6 +22,8 @@ Written by the integrator, 30 December 2026, 00:11 PT. He took part in none of t
 | Proposition M (moving zeros) | VALID | PROVED | Lemma 3.3 |
 | Lemma K (moving the poles) | VALID | not a claim for B | Lemma 5.1 |
 
+**Credit for Lemma Z and Corollary Z1** (added on 31 December 2026; found by auditor 1 of the paper on 30 December 2026). They are not new. Lemma Z is contained in Theorems 2 and 3 of M. Voorhoeve, *A generalization of Descartes' rule*, J. London Math. Soc. (2) 20 (1979), 446–456. The first bound in Corollary Z1 is due to Langer. The second one, at most n − 1 zeros if all gaps are at most π/l, is Corollary 3 of Voorhoeve, who states it for gaps smaller than π/l; the case of equality follows with smaller strips. The numbers are those of the preprint ZW 115/78, Mathematisch Centrum, Amsterdam, 1978. The paper gives this credit (Section 1.3 and Section 2, since version 1.1), and the sheet N129 gives it for the last bound, which it uses.
+
 **On the constant 21.** *A later text has the constant 9: `../turan-constant-four-C3` (30 December 2026).* The inequality with some explicit constant has two independent proofs. The number 21 has one proof, checked line by line by the hostile auditor and by the integrator, who also recomputed it in interval arithmetic (`code_integration/const21.py`: 20.9809; with the rounded values of the paper 20.9875).
 
 ## Fixes required by the hostile audit
