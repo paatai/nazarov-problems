@@ -162,6 +162,8 @@ The reader is the recorder, who also wrote the audit. **No gap and no error.**
 | 3.9, 3.10 | uniform convergence of the functionals; heights in L^2; form of the limit | correct |
 | 3.11–3.13 | equations (3.17), (3.18); constant density from degree 1, affine heights from degrees 1 and 3; contradiction | correct |
 
+**Added on 31 December 2026: one slip was overlooked.** The norm ‖f‖ of Section 3.3 is defined with the partial derivatives, so it is not invariant under rotations. The sentence in 3.4 that δ is "compatible with rotations", and the rotation of the measures λ_i in 3.6, need an invariant norm. Repair: use the norms of the multilinear forms D^j f, j ≤ 2. The two norms are comparable, so only constants change, and Theorem A2.1 stays true. In the paper, whose Section 10 is a condensed version of this proof, every other step was checked with the new norm and holds without change. Found by auditor 1 of `paper/reflectionless-cubic-identity` (issue M1); the paper has the invariant norm in Section 10.1. `blind_reconstruction_A2.md` is not changed.
+
 ## Files of part 2
 | File | md5 | Remarks |
 |---|---|---|
