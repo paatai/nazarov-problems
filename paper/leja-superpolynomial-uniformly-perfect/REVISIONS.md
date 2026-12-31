@@ -2,6 +2,10 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/leja-superpolynomial-uniformly-perfect
 
+## Dated notes, 30 December 2026, 16:25 PT (the paper stays FINAL, version 1.0)
+
+Section 9.2(a) and (b): later results on connected sets and on the largest possible growth (N162, sheet). No theorem, proof or number changed. `main.tex` md5 a1d267ee7e3687ff03786141a0a98fa1 (before: c8a7f15b51ada77816d9c255e4ed9f50).
+
 ## Two dated notes, 30 December 2026, 11:36 PT (the paper stays FINAL, version 1.0)
 
 Section 1.3, first paragraph, and Section 9.2(b): the upper bound exp(C log^4 n) for uniformly perfect sets has been improved to exp(C log^3 n loglog n) (N162, theorem on the upper bound on the sheet). No theorem, proof or number changed; 28 pages. `main.tex` md5 c8a7f15b51ada77816d9c255e4ed9f50 (before: 7c596c564904d9421037a6148e71b3f6).

@@ -456,3 +456,7 @@ The reference for John domains was cited from memory in the audited text. It is 
 If the Leja sequences of every continuum with a John complement have polynomial growth, which is open, then the exponent depends on the John constant and is in the worst case at least of the order C_b^{1/2}. For each set of the example the ratio of the loss and log n is bounded, so the example is consistent with polynomial growth for each single set. Nothing is said about quasicircles and quasidiscs.
 
 **Integrator (third reader):** read the text and the report completely; no error found. The proofs were not derived again line by line.
+
+## Recorded (sixth to eighth part)
+
+30 December 2026, 16:29 PT. Published at 16:25 PT in commit ec2a4efa1. Entered: `problems.yaml` (N162; its target stays `leja-general-2`, and its date stays the time of the solution), `catalog/openness/E2_approx_fourier.md` (P129-Q1, three lines), `catalog/recheck/LOG.md` and `PROGRESS.md` (three entries each), `STATE.md`, dated notes in `../leja-general-2/AUDIT_U.md`, `../leja-general-2/AUDIT.md`, in `STATUS.md` of four papers and in `REVISIONS.md` of two of them. N162 stays **solved**, the answer is no; no count changed.

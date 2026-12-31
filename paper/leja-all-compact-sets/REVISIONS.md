@@ -2,6 +2,10 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/leja-all-compact-sets
 
+## Dated notes, 30 December 2026, 16:25 PT (the paper stays FINAL, version 1.0)
+
+Section 7, questions 1 and 3: later results on connected sets and on the largest possible growth (N162, sheet). No theorem, proof or number changed. `main.tex` md5 1e6e48b7e78c3701a9f4c229e0f20df0 (before: cbe04c5205cef7f8c33bbe3e2949ac51).
+
 ## Version 1.0, 30 December 2026, 12:48 PT (FINAL)
 
 Base: version 0.9, `main.tex` md5 55bd4de6554bb777cc4ea5e9218ad6b5. New: md5 cbe04c5205cef7f8c33bbe3e2949ac51. Fixes of the two paper audits (`AUDIT_paper_1.md` = A1, `AUDIT_paper_2.md` = A2) and one optional item (No. 12). No error was found in a proof. No number of a theorem, lemma or formula changed. Each old text occurred exactly once, except for No. 11.

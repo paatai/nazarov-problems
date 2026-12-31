@@ -110,3 +110,5 @@ Known: Nazarov (1993) and Jaming (2007), exponential bounds with constants that 
 ## Recorded
 
 30 December 2026, 14:47 PT. This folder was published in commit fdc414e0a (14:39 PT). Entered: `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N131 stays **partial**, literature status STILL OPEN; no count changed.
+
+30 December 2026, 16:29 PT. The parts S, N, L were published at 16:24 PT in commit 73ea273ff. Entered: the same files as above, without the STATUS files of the papers. N131 stays **partial**, literature status STILL OPEN; no count changed.
