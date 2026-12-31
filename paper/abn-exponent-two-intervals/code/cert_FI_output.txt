@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of cert_FI.py
+part 0: True 10597 0.1
+part A: True True 104 0.1
+part B tau in (1.0, 3.0) D= 0.12 True 303 0.1
+part B tau in (3.0, 30.0) D= 0.1 True 386 0.1
+part B tau in (30.0, 1000.0) D= 0.03 True 425 0.1
+CERTIFIED

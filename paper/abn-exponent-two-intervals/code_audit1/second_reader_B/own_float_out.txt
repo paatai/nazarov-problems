@@ -1,0 +1,18 @@
+# Curated by Paata Ivanisvili
+paper: boxA (0.0, 0.5) True boxes 227 sec 0.0
+paper: boxA (0.5, 1.0) True boxes 113 sec 0.0
+paper: boxB (1.0, 3.0) True boxes 633 sec 0.9
+paper: boxB (3.0, 30.0) True boxes 207 sec 0.4
+paper: boxB (30.0, 1000.0) True boxes 239 sec 0.6
+paper: boxH (0.0, 1.0) True boxes 45011 sec 1.3
+paper: ALL TRUE
+fail boxA 0.10674285888671875 0.10674476623535156 0.4999961853027344 0.5
+control n' x 1.1: boxA (0.0, 0.5) False boxes 1486 sec 0.1
+fail boxA 0.10351371765136719 0.103515625 0.966033935546875 0.9660377502441406
+control n' x 1.1: boxA (0.5, 1.0) False boxes 271 sec 0.0
+control n' x 1.1: boxB (1.0, 3.0) True boxes 3537 sec 3.0
+control n' x 1.1: boxB (3.0, 30.0) True boxes 605 sec 0.6
+fail boxB 0.09999656677246094 0.09999847412109375 989.8020935058594 989.8094940185547
+control n' x 1.1: boxB (30.0, 1000.0) False boxes 4979 sec 7.9
+control n' x 1.1: boxH (0.0, 1.0) True boxes 45011 sec 0.7
+control n' x 1.1: NOT ALL TRUE

@@ -1,0 +1,34 @@
+# Curated by Paata Ivanisvili
+boxA (0.0, 0.5) 0.36 True boxes 233 sec 0.0
+boxA (0.5, 1.0) 0.2 True boxes 117 sec 0.0
+boxB (1.0, 3.0) 0.12 True boxes 619 sec 0.4
+boxB (3.0, 30.0) 0.1 True boxes 197 sec 0.2
+boxB (30.0, 1000.0) 0.03 True boxes 249 sec 0.3
+n' as in the paper: True
+boxA (0.0, 0.5) 0.36 True boxes 283 sec 0.0
+boxA (0.5, 1.0) 0.2 True boxes 123 sec 0.0
+boxB (1.0, 3.0) 0.12 True boxes 685 sec 0.4
+boxB (3.0, 30.0) 0.1 True boxes 213 sec 0.2
+boxB (30.0, 1000.0) 0.03 True boxes 267 sec 0.3
+control, n' times 1.01 : True
+boxA (0.0, 0.5) 0.36 True boxes 491 sec 0.0
+boxA (0.5, 1.0) 0.2 True boxes 167 sec 0.0
+boxB (1.0, 3.0) 0.12 True boxes 875 sec 0.5
+boxB (3.0, 30.0) 0.1 True boxes 259 sec 0.2
+boxB (30.0, 1000.0) 0.03 True boxes 345 sec 0.4
+control, n' times 1.03 : True
+fail boxA 0.1999969482421875 0.20000457763671875 0.4999847412109375 0.5 0.36 241
+boxA (0.0, 0.5) 0.36 False boxes 241 sec 0.0
+boxA (0.5, 1.0) 0.2 True boxes 223 sec 0.0
+boxB (1.0, 3.0) 0.12 True boxes 1181 sec 0.7
+boxB (3.0, 30.0) 0.1 True boxes 305 sec 0.3
+boxB (30.0, 1000.0) 0.03 True boxes 419 sec 0.5
+control, n' times 1.05 : False
+fail boxA 0.10668182373046875 0.106689453125 0.4999847412109375 0.5 0.36 1223
+boxA (0.0, 0.5) 0.36 False boxes 1223 sec 0.0
+fail boxA 0.10350799560546875 0.103515625 0.966033935546875 0.9660491943359375 0.2 273
+boxA (0.5, 1.0) 0.2 False boxes 273 sec 0.0
+boxB (1.0, 3.0) 0.12 True boxes 3145 sec 1.9
+boxB (3.0, 30.0) 0.1 True boxes 501 sec 0.4
+boxB (30.0, 1000.0) 0.03 True boxes 1291 sec 1.7
+control, n' times 1.1 : False

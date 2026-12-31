@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of check_FI.py (evidence only, not part of the proof)
+H_*/H_low - 1, minimum: 1.0381413992899269e-06
+(6.4): smallest relative margins of the five inequalities: [0.1077, 0.0873, 0.3772, 0.6318, 0.1425]
+Section 6.3: min of (1/2-b)/q = 0.08060431407632024 ; min of 1/2 - l = 0.08453493132826123

@@ -1,0 +1,11 @@
+# Curated by Paata Ivanisvili
+(i) d,L 0.1 0.3  total mass 0.9999999999999742   measure of [0,.37L]: density 0.6319781474830628  conformal 0.6319781474830628
+(i) d,L 2.0 0.5  total mass 1.0000000000000173   measure of [0,.37L]: density 0.45100409281819986  conformal 0.45100409281819986
+(i) d,L 0.7 40.0  total mass 1.0000000000000027   measure of [0,.37L]: density 0.892101652708355  conformal 0.8921016527083547
+(ii) min of (density for C\J)/(density for D_G) = 1.2977652981221355 (must be >= 1)
+(iii) rho 0.1  sup of averaged density 3.78022454378612 = 0.378/rho   control, one r only (unbounded near the end point): 65.86112301753708
+(iii) rho 0.02  sup of averaged density 20.069392414478276 = 0.401/rho   control, one r only (unbounded near the end point): 349.05093970318643
+(iv) sup of harmonic measure of the half-circle / (|z-x|/r) = 1.273157502966149
+(v) r 0.1  sup|H_{G_r}phi-H_G phi| on G: 0.16980307996706467
+(v) r 0.01  sup|H_{G_r}phi-H_G phi| on G: 0.044534416405231925
+(v) r 0.001  sup|H_{G_r}phi-H_G phi| on G: 0.009033682830449141

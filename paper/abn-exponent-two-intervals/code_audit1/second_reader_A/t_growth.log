@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+Lemma 4.6: min LHS/RHS over 4000000 random points: 1.000000000062447 at mu,pi0,g,f = 209.120085674329 0.0006072684546253012 6.499898132384547 0.49998888684950316
+  local minimisation: inf LHS/RHS = 0.9999999999999996 at log10 mu/pi0, log10 g/pi0, logit = [1.29355378e+00 7.85882565e+00 9.70008333e-09]  control: with 2a replaced by 2.0002a violated: True
+Prop 4.7: min (dL/deta)/(2a(g/L)) = 1.000000948557369  other components and gaps shrink: True
+Theorem 4.8: min slack = 3.245166249891268e-06 ([[0.0, 0.008849487195249368], [1.3149783155376165, 2.3061288283423673]], 1, [], [0])
+Theorem 4.8, r=2: inf slack/(short lengths) after optimisation = 2.1250064701443534e-06
+  Remark 4.9: p = 0.01  slack/p = 0.003163038994350234
+  Remark 4.9: p = 0.001  slack/p = 0.00032008287297871293
+  Remark 4.9: p = 0.0001  slack/p = 3.2046975042740976e-05

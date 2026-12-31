@@ -1,0 +1,8 @@
+# Curated by Paata Ivanisvili
+boxA accepted 20823 violations inside accepted boxes 0 ; rejected 9177 of them with a true violation 5796
+boxB accepted 9289 violations inside accepted boxes 0 ; rejected 2711 of them with a true violation 1804
+HN2 numerator: 0
+Hstar numerator: 0
+U(R/4)^2-U(R/2)^2: 0  a1R: 0
+U^2 centre form: 0  U(-k/2)^2-U*^2: 0  (1+k)^2/4-U*^2: 0
+rho^2: 0

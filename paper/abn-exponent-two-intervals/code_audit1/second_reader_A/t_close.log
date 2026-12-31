@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+kernel (4.4) for one interval, max rel. error 3.1205926731558975e-11
+Lemma 4.3: min rel. (u_Mc(Tx)-u_M(x)) = 0.003972671195418817   one step min rel. gain = 1.5278370107598733e-07   control (gap longer) min = -0.1903943827314386
+Lemma 4.5: min (xi_i-xi_i^0)/|M_i| = 3.234217894678355e-11  min of quotient-1 in (4.5) = 1.3624179562299332e-09
+  Step 2: min(-d_j) = 9.149031604583401e-07  min B_ii = 3.141592653589793  max B_ij, j!=i = -7.826947705172338e-07  min v = 0.006544642137140815  min Bv = 0.05561246165570319

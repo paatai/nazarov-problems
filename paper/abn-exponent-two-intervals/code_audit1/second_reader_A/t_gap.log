@@ -1,0 +1,13 @@
+# Curated by Paata Ivanisvili
+control interval/interval: slopes/(2pi) = [0.4874907100877423, 0.4905072321246551] (limit 0.5)
+convergence in n for the former outlier: n 20 slopes/(2pi) 0.369941732804412 0.3712224155876997 bound 0.39987851662404095
+convergence in n for the former outlier: n 28 slopes/(2pi) 0.3699417349949153 0.37122258335540825 bound 0.39987851662404095
+convergence in n for the former outlier: n 36 slopes/(2pi) 0.3699417349947201 0.37122258335602176 bound 0.39987851662404095
+k 1 E [(0, 1.0)] s2 0.343 g 1.599 slope/(2pi) 0.3206 bound 0.3822 trivial .5
+k 2 E [(0, 1.0)] s2 0.238 g 2.543 slope/(2pi) 0.3733 bound 0.4046 trivial .5
+k 9 E [(0, 1.0)] s2 0.202 g 2.289 slope/(2pi) 0.3908 bound 0.4209 trivial .5
+k 72 E [(0, 1.0)] s2 0.231 g 2.764 slope/(2pi) 0.3764 bound 0.4054 trivial .5
+k 109 E [(0, 1.0)] s2 0.155 g 2.224 slope/(2pi) 0.4146 bound 0.4399 trivial .5
+k 145 E [(0, 1.0)] s2 0.168 g 2.916 slope/(2pi) 0.4079 bound 0.4304 trivial .5
+k 400 E [(0, 1.0)] s2 0.163 g 2.986 slope/(2pi) 0.4106 bound 0.4321 trivial .5
+examples 534  max slope/bound = 0.9502531909492506

@@ -1,0 +1,20 @@
+# Curated by Paata Ivanisvili
+(1) b=-sum(p)/2 : 1.1657341758564144e-15  period-1: 6.661338147750939e-16
+(2) q=.4: tau, H_*, n, max(H_*,q)-n (negative => (FI) false for d=0 and every D>0)
+   1e+03 0.45267 0.34175 0.11092
+   3e+03 0.45272 0.35340 0.09932
+   1e+04 0.45274 0.36405 0.08869
+   3e+04 0.45274 0.37228 0.08046
+   1e+05 0.45274 0.38001 0.07273
+   1e+06 0.45274 0.39203 0.06071
+   1e+08 0.45274 0.40903 0.04371
+(3) largest error of the display formulas: 2.5479618415147343e-14
+(4) (HN2) on [3/32,1/2]x[0,1]: True boxes 53419
+    control beta=1-0.45q: False   control beta=1-0.35q: False
+    small q with beta=1-q on (0.001, 0.01) True 887459
+    small q with beta=1-q on (0.01, 0.1) True 13503
+    hand part, min of (right-left)/q on a grid: 0.5010331918715728
+(5) Lemma 6.3 violated: 0 of 200000
+(6) grouping violated: 0  max length(R)/l 0.9953281051077709  cases [all in I, y2 same side, y2 other side, no y2]: [26630, 11859, 8073, 13438]
+(7) Z/W identities violated: 0
+(8) density of Step 4 integrates to (2/pi)atan(rho y), error 2.1258396154522075e-09

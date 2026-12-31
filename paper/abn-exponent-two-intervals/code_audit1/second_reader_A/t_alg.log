@@ -1,0 +1,4 @@
+# Curated by Paata Ivanisvili
+point of the float optimiser: 1.0000000000000004988
+min ratio over 10000 random points (50 digits): 1.000000005495614331
+identities of the proof, max error: 7.0117e-44    min of Lambda-(1-w sin th)/cos th and F(r1): 6.7355e-11

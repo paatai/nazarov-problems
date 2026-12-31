@@ -1,0 +1,15 @@
+# Curated by Paata Ivanisvili
+period quotient (must be 1): 1.0000000000000002  u<=1/2: 0.4231013553324564 0.2874972310576374
+equal lengths symmetric: 0.0
+points 8604
+n1 min margin 0.00017748713833265484 at (q,tau)= (np.float64(0.0004704513805379568), np.float64(0.001))
+n2 min margin 7.238000955700485e-06 at (q,tau)= (np.float64(0.5), np.float64(1000.0))
+pt min margin 5.15003179024013e-09 at (q,tau)= (np.float64(0.5), np.float64(1000.0))
+om min margin 1.2792157334491974e-11 at (q,tau)= (np.float64(0.5), np.float64(1000.0))
+om2 min margin 5.1385057117528735e-09 at (q,tau)= (np.float64(0.5), np.float64(1000.0))
+H min margin 5.000038484581637e-06 at (q,tau)= (np.float64(1e-05), np.float64(86.59643233600653))
+FI1 min margin 0.011232548908828337 at (q,tau)= (np.float64(1e-05), np.float64(0.001))
+FI2 min margin 0.0016975543578693659 at (q,tau)= (np.float64(0.0004704513805379568), np.float64(0.001))
+FI1low min margin 0.011228907947721786 at (q,tau)= (np.float64(1e-05), np.float64(0.001))
+FI2low min margin 0.0016954489243100402 at (q,tau)= (np.float64(0.0004704513805379568), np.float64(0.001))
+three min margin 0.0004543938595366386 at (q,tau)= (np.float64(1e-05), np.float64(0.003651741272548377))

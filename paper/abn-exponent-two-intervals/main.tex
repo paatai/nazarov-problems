@@ -1,0 +1,733 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exponent in the Amrein-Berthier-Nazarov inequality for two intervals against an arbitrary set},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\PW}{\mathrm{PW}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+
+\begin{document}
+
+\title[Two intervals against an arbitrary set]{The exponent in the Amrein--Berthier--Nazarov inequality\\ for two intervals against an arbitrary set}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A38; Secondary 30C85, 31A15, 94A12, 65G30}
+\keywords{uncertainty principle, Amrein--Berthier--Nazarov inequality, unions of intervals, harmonic measure, slit domains, Phragm\'en--Lindel\"of principle, computer-assisted proof}
+
+\begin{abstract}
+For sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant $C$ in the inequality $\norm f_2^2\le C\bigl(\int_{\R\setminus E}\abs f^2+\int_{\R\setminus\Sigma}\abs{\hat f}^2\bigr)$. If $E$ and $\Sigma$ are intervals, then $C(E,\Sigma)$ grows like $e^{\pi\abs E\abs\Sigma}$, up to a power of $\abs E\abs\Sigma$. We prove that no pair in which one set consists of at most two intervals has a larger exponent: for every $\eps>0$ there is a constant $C_\eps$ with $C(E,\Sigma)\le C_\eps e^{(\pi+\eps)\abs E\abs\Sigma}$ for every measurable set $E$ of finite measure and every union $\Sigma$ of at most two intervals, of any lengths and at any distance. If the distance of the two intervals is large in comparison with their lengths, a short argument gives a smaller exponent. The proof uses a sharp inequality for harmonic functions in slit domains, which says that the measure of a finite union $E$ of intervals controls several maxima of its Martin function together, and it leads to an inequality between elementary functions of two variables. This inequality is proved with ball arithmetic if the shorter interval is at most $1000$ times as long as the gap; for shorter gaps a direct argument by hand takes its place.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The problem}\label{s:problem}
+Let $\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\,dx$. For measurable sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant $C$ in the Amrein--Berthier--Nazarov inequality \cite{AB,N93}
+\begin{equation}\label{abn}
+\norm f_2^2\le C\Bigl(\int_{\R\setminus E}\abs f^2+\int_{\R\setminus\Sigma}\abs{\hat f}^2\Bigr)\qquad(f\in L^2(\R)).
+\end{equation}
+Nazarov \cite[Theorem~2.2]{N93} proved $C(E,\Sigma)\le130\,e^{66\abs E\abs\Sigma}$, and he mentioned the conjectured inequality $C(E,\Sigma)\le C_\eps e^{(\frac\pi2+\eps)\abs E\abs\Sigma}$ for every $\eps>0$ \cite[\S2.2]{N93}; the passage is quoted in full in \cite{Iv}. This is false already if $E$ and $\Sigma$ are intervals; then the exponent is $\pi\abs E\abs\Sigma$ (\cite{Fuc}, \cite{Iv}). So the question is whether two intervals are the worst case: is it true that for every $\eps>0$ there is $C_\eps$ with
+\begin{equation}\label{pi}
+C(E,\Sigma)\le C_\eps\,e^{(\pi+\eps)\abs E\abs\Sigma}
+\end{equation}
+for all measurable sets $E,\Sigma$ of finite measure? For all pairs this is known with $8\log2=5.545\ldots$ in the place of $\pi$ \cite{Iv}. The bound \eqref{pi} was known if $\Sigma$ is an interval (\cite{AS}, \cite{Iv}, \cite{TI}) or the union of two intervals of equal length \cite{TI}, and, for a given $\eps$, if $\Sigma$ consists of two intervals such that the ratio of their lengths is close enough to $1$ or to $0$ \cite{TI,SI}, or such that their distance is large enough in comparison with their lengths \cite{PS}. In all cases $E$ is an arbitrary set of finite measure. For two intervals of other lengths the question is stated as open in \cite{TI,SI}. We answer it. (The result is also listed, with a sketch of the proof given here, in the current version of the problem sheet \cite{PS}.)
+
+\subsection{Results}\label{s:results}
+An \emph{interval} is a bounded interval of positive length.
+
+\begin{theorem}\label{t:main}
+For every $\eps\in(0,1]$ there is $C_\eps<\infty$ such that \eqref{pi} holds whenever $E$ and $\Sigma$ are measurable sets of finite measure and one of them is a union of at most two intervals.
+\end{theorem}
+
+The constant does not depend on the lengths and on the distance of the two intervals. It is not explicit, because the reduction to finite unions (Theorem~\ref{t:shape}) uses compactness. The number $\pi$ cannot be lowered, because both sets may be intervals. In the notation of \cite[Theorem~1.3]{SI} the theorem says $\kappa_{M,2}=\pi$ for all $M$. The proof has a small computer-assisted part, two inequalities between elementary functions of two variables (Lemma~\ref{l:HN} and Proposition~\ref{p:comp}).
+
+If the two intervals are far apart, the exponent is smaller. For finite unions $E,\Sigma$ of intervals let
+\[
+\kappa(E,\Sigma)=\limsup_{t\to\infty}\frac1t\log C(E,t\Sigma),\qquad t\Sigma=\{t\xi:\xi\in\Sigma\}.
+\]
+
+\begin{theorem}\label{t:gap}
+Let $\Sigma$ be the union of two intervals of lengths $\sigma_1\ge\sigma_2$ with the distance $g>0$. Then for every finite union $E$ of intervals
+\[
+\kappa(E,\Sigma)\le\pi\abs E\Bigl(\sigma_1+\sigma_2\,\frac{\sigma_1+\sigma_2}{2g}\Bigr).
+\]
+\end{theorem}
+
+This is at most $\pi\abs E\abs\Sigma$ if $g\ge\frac12(\sigma_1+\sigma_2)$, which is what we need for Theorem~\ref{t:main}, and as $g\to\infty$ it tends to $\pi\abs E\sigma_1$, the bound for the longer interval alone. The bound is not the best one. The problem sheet \cite{PS} contains a bound for any number of intervals; for two intervals it is
+\[
+\kappa(E,\Sigma)\le\Bigl[\pi(\sigma_1-\sigma_2)+2\sqrt{(g+\sigma_1)(g+\sigma_2)}\,\log\cot\frac{\pi g}{4(g+\sigma_2)}\Bigr]\abs E .
+\]
+This is better for all lengths and distances, because $\log\cot\frac\pi{4(1+x)}<\frac\pi2x$ for $x>0$ (we use it for $x=\sigma_2/g$) and $\sqrt{(g+\sigma_1)(g+\sigma_2)}\le g+\frac{\sigma_1+\sigma_2}2$. We include a short proof of the simpler bound. (For an interval $E$ and intervals of equal length with increasing distances compare \cite[Theorem~10]{DS1}.)
+
+The main new tool for small distances is an inequality for harmonic functions. For a finite union $E$ of compact intervals let $E^\circ$ be its interior and $D_E=\C\setminus(\R\setminus E^\circ)$. There is exactly one positive harmonic function $u_E$ in $D_E$ that tends to $0$ at $\R\setminus E^\circ$ and satisfies $u_E(z)=\abs{\im z}+O(1)$ as $\abs z\to\infty$. We call it the \emph{Martin function} of $E$. For an interval of length $l$ with the centre $c$ we have $u_E(x)=(\frac{l^2}4-(x-c)^2)^{1/2}$ on $E$. It is known that $u_E\le\frac12\abs E$ on $E$ \cite[Theorem~1.5(a)]{SI}. The following theorem says that several maxima of $u_E$ together are controlled by $\abs E$, if they are separated by gaps. Put
+\begin{equation}\label{a}
+a(D)=\frac{2\sqrt{D(1+D)}}{1+2D}=\Bigl(1-\frac1{(1+2D)^2}\Bigr)^{1/2}\qquad(D\ge0).
+\end{equation}
+
+\begin{theorem}\label{t:three}
+Let $E$ be a finite union of compact intervals with $\abs E=1$, let $D>0$, and let $x_0,y_1,y_2\in E$ be such that the gaps of $E$ between any two of these three points have a total length of at least $D$. Then
+\begin{equation}\label{three}
+2u_E(x_0)+2a(D)\bigl(u_E(y_1)+u_E(y_2)\bigr)\le1 .
+\end{equation}
+Similarly, $2u_E(x_0)+2a(D)u_E(y_1)\le1$ if the gaps of $E$ between $x_0$ and $y_1$ have a total length of at least $D$.
+\end{theorem}
+
+A more general inequality with any number of points is Theorem~\ref{t:many}. The function $a$ is the best possible one in the second inequality, in the limit in which the component of $y_1$ is short; see Remark~\ref{r:sharp}.
+
+\subsection{Idea of the proof}\label{s:idea}
+By a compactness theorem from \cite{SI} it suffices to show $\kappa(E,\Sigma)\le\pi$ for finite unions $E$ with $\abs E=1$ and for unions $\Sigma$ of two intervals with $\abs\Sigma=1$; the uniformity of the constants is automatic. For a function $f$ with spectrum in $t\Sigma$ we write $f=f_1+f_2$ according to the two intervals $\Sigma_1,\Sigma_2$. The trivial bound comes from the convex hull of $\Sigma$. It is sufficient if the gap $k$ of $\Sigma$ is short in comparison with $1-2\max u_E$. So let $E$ be close to an interval, in the sense that $2\max u_E$ is close to $1$.
+
+First, the function $\abs{f_1}^2-\abs{f_2}^2=\re\bigl(f\,\overline{(f_1-f_2)}\bigr)$ has its spectrum in an interval whose length is twice the length of the longer interval, and it is small outside of $E$ if $f_2$ is not too large. This reduces the problem to an upper bound for the part that belongs to the shorter interval $\Sigma_2$. Second, we exchange the roles of $E$ and $\Sigma$ and bound this part by splitting $E$ into a main part, which lies in an interval of length $1+2D$, and other groups of components. The same quadratic trick shows that only the two largest maxima of $u_E$ on these other groups count, with the factor $\frac12$. Now Theorem~\ref{t:three} says that these two maxima are small, because $2\max u_E$ is close to $1$. Third, an inequality with weights from \cite{SI} compares $E$ with an interval and shows how small the part of $\Sigma_2$ has to be. All conditions together form an inequality between elementary functions of the length $q$ of $\Sigma_2$, of $k$, and of $D$, which we may choose. For $q\le1000k$ it is verified by a short computation with ball arithmetic. For $q\ge1000k$ we do not use it (for example, for $q=\frac25$ it is false if $k$ is small enough); there the inequality with weights is applied in a different way, and this gives a direct argument.
+
+\subsection{What remains open}\label{s:open}
+For two general sets \eqref{pi} is open. In general it is open already for unions $\Sigma$ of three intervals and arbitrary sets $E$. The problem sheet \cite{PS} lists other classes of sets for which \eqref{pi} is known. It also states, with a sketch of the proof, that \eqref{pi} for all measurable sets would follow from the inequality $\kappa(E,\Sigma)\le\pi\abs E\abs\Sigma$ for all pairs of finite unions. We know no pair of sets with a larger exponent than two intervals. The inequality $\norm{P_\Sigma P_E}\le\norm{P_IP_J}$ for intervals $I,J$ with $\abs I=\abs\Sigma$, $\abs J=\abs E$, where $P_E$ is the multiplication by $\one_E$ and $P_\Sigma$ the Fourier multiplier with $\one_\Sigma$, would be stronger than \eqref{pi}. It is known if one set is an interval \cite{AS} or a union of two intervals of equal length \cite{TI}, and open for two intervals of different lengths. Our method gives only exponents.
+
+\subsection{Notation}
+We write $e(t)=e^{2\pi it}$. A \emph{finite union} is a finite union of disjoint compact intervals of positive length; these are its \emph{components}, and its \emph{gaps} are the bounded components of its complement. The \emph{hull} of a bounded set is the smallest interval that contains it. End points play no role for the inequality \eqref{abn}, so we may always assume that unions of intervals are finite unions in this sense. For $h>0$ let $E_h=E+[-h,h]$. We write $\PW_\Sigma=\{f\in L^2(\R):\hat f=0\text{ a.e.\ outside }\Sigma\}$, and $L^2(E)$ for the space of all functions in $L^2(\R)$ that vanish outside $E$. The letter $C$ denotes constants that may change from line to line.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Exponents}
+For measurable sets $E,\Sigma$ of finite positive measure let
+\begin{equation}\label{delta}
+\delta(E,\Sigma)=\min\Bigl\{\int_{\R\setminus E}\abs f^2:\ f\in\PW_\Sigma,\ \norm f_2=1\Bigr\}=\min\Bigl\{\int_{\R\setminus\Sigma}\abs{\hat f}^2:\ f\in L^2(E),\ \norm f_2=1\Bigr\}.
+\end{equation}
+Both minima are equal to $1-\norm{P_\Sigma P_E}^2$, and $1/C(E,\Sigma)\le\delta(E,\Sigma)\le2/C(E,\Sigma)$ \cite[Lemma~2.1]{SI}. The number $\delta(E,\Sigma)$ does not change under translations of $E$ or $\Sigma$, it does not increase if one of the sets is replaced by a larger one, $\delta(E,\Sigma)=\delta(\Sigma,-E)$, and $\delta(aE,a^{-1}\Sigma)=\delta(E,\Sigma)$ for $a>0$. By Nazarov's theorem \cite[Theorem~2.2]{N93} there are absolute constants $c_0,C_0>0$ with
+\begin{equation}\label{N}
+\delta(E,\Sigma)\ge c_0e^{-C_0\abs E\abs\Sigma}.
+\end{equation}
+For finite unions $E,\Sigma$ we put
+\begin{equation}\label{A}
+A(E,\Sigma)=\frac{\kappa(E,\Sigma)}{2\pi}=\limsup_{t\to\infty}\frac1{2\pi t}\log\frac1{\delta(E,t\Sigma)} .
+\end{equation}
+So $A(E,\Sigma)<\infty$, $A(E,\Sigma)=A(\Sigma,-E)=A(\Sigma,E)$ (for the second equality replace $f$ by $\bar f$), $A(aE,\Sigma)=A(E,a\Sigma)=aA(E,\Sigma)$ for $a>0$, and $A$ does not decrease if one of the sets is enlarged. We use two results of \cite{SI}.
+
+\begin{theorem}[{\cite[Theorem~1.3(c)]{SI}}]\label{t:shape}
+Let $N\ge1$ be such that $A(E,\Sigma)\le\frac12\abs E\abs\Sigma$ for all finite unions $E$ and all finite unions $\Sigma$ with at most $N$ components. Then for every $\eps>0$ there is $C=C(N,\eps)$ such that \eqref{pi} holds with $C_\eps=C$ for every measurable set $E$ of finite measure and every $\Sigma$ with at most $N$ components.
+\end{theorem}
+
+\begin{theorem}[{\cite[Theorem~1.4]{SI}}]\label{t:weight}
+Let $E$ be a finite union, let $J$ be an interval with $\abs J=\abs E$, let $\varrho\colon\R\to[0,\infty]$ be nondecreasing on $(0,\infty)$ and nonincreasing on $(-\infty,0)$, and let $K<\infty$. If $\abs{\hat g(0)}^2\le K\int_\R\abs{\hat g}^2\varrho$ for all $g\in L^2(J)$, then $\abs{\hat f(0)}^2\le K\int_\R\abs{\hat f}^2\varrho$ for all $f\in L^2(E)$.
+\end{theorem}
+
+\subsection{Martin functions and harmonic measure}
+Let $G$ be a finite union and $D_G=\C\setminus(\R\setminus G^\circ)$. All boundary points of $D_G$ are regular for the Dirichlet problem; see \cite[Chapters~3 and~4]{Ran} for this and for the maximum principles that we use. For a bounded Borel function $\varphi$ on $\R\setminus G^\circ$ let $H_G\varphi$ be the bounded harmonic function in $D_G$ with the boundary values $\varphi$, that is, $H_G\varphi(z)=\int\varphi\,d\omega_G(z,\cdot)$ with the harmonic measure $\omega_G$ of $D_G$. We put $u_G=0$ on $\R\setminus G^\circ$; then $u_G$ is continuous and subharmonic in $\C$. Let $P[\varphi]$ be the Poisson integral of a function $\varphi$ on $\R$, in both half-planes. We have $u_G(z)=\abs{\im z}+P[u_G](z)$ for $z\notin\R$, because the difference of both sides is bounded and harmonic in the half-planes and vanishes on $\R$. We need the following facts.
+
+(M1) $u_G\le\frac12\abs G$ on $\R$ \cite[Theorem~1.5(a)]{SI}, with equality at the centre if $G$ is an interval. If $G\subset G'$, then $u_G\le u_{G'}$ and
+\begin{equation}\label{split}
+u_{G'}=u_G+H_G[u_{G'}]\qquad\text{in }D_G ,
+\end{equation}
+because the difference is bounded and harmonic in $D_G$ and has the boundary values $0$.
+
+(M2) \emph{Phragm\'en--Lindel\"of principle.} Let $v$ be subharmonic in $\C$ and $v(z)\le C+\pi\sigma\abs{\im z}$ with some $C,\sigma\ge0$, and let $v\le\varphi$ on $\R\setminus G^\circ$ with a bounded continuous function $\varphi$. Then $v\le H_G\varphi+\pi\sigma u_G$ in $D_G$. Indeed, $v-H_G\varphi-\pi\sigma u_G$ is subharmonic and bounded above in $D_G$, since $u_G\ge\abs{\im z}$, and its upper limits at the finite boundary points are at most $0$. In the same way, if $v\le\varphi$ on $\R$, then $v\le P[\varphi]+\pi\sigma\abs{\im z}$ in both half-planes.
+
+(M3) $u_{G_h}\to u_G$ uniformly on $\R$ as $h\to0$. Indeed, these functions decrease to $u_G$ at every point (see \cite[Lemma~5.1(b)]{SI} and its proof), they are continuous, and for $h\le1$ they vanish outside of a compact set; so Dini's theorem applies.
+
+We put $m(G)=\max_{\R}u_G$.
+
+\begin{lemma}[one frequency interval]\label{l:hull}
+Let $E,\Sigma$ be finite unions and let $\Sigma$ be contained in an interval of length $B$. For every $\eps>0$ there is $C$ with
+\[
+\abs{f(x)}^2\le Ce^{2\pi t(Bu_E(x)+\eps)}\int_{\R\setminus E}\abs f^2\qquad(t\ge1,\ f\in\PW_{t\Sigma},\ x\in E^\circ).
+\]
+In particular $A(E,\Sigma)\le B\,m(E)$, and $A(E,\Sigma)\le\frac12\abs E\abs\Sigma$ if $\Sigma$ or $E$ is an interval.
+\end{lemma}
+\begin{proof}
+We may replace $\Sigma$ by the interval; then this is \cite[Theorem~1.5(b)]{SI}. The rest follows from (M1) and $A(E,\Sigma)=A(\Sigma,E)$.
+\end{proof}
+
+\subsection{Pointwise bounds near \texorpdfstring{$E$}{E}}
+\begin{lemma}\label{l:off}
+Let $E,\Sigma$ be finite unions. There is $C_1$ with the following property. Let $0<h\le\frac14$, $t\ge1$, $f\in\PW_{t\Sigma}$ and $\int_{\R\setminus E}\abs f^2\le1$. Then $\norm f_2\le C_1e^{C_1t}$, and $\abs f+\abs{f'}\le C_1h^{-4}e^{C_1ht}$ on $\R\setminus E_h$.
+\end{lemma}
+\begin{proof}
+The first bound is \eqref{N}. The function $f$ is entire. Let $n(z)=\bigl(\int_{-h/2}^{h/2}\abs{f(z+s)}^2ds\bigr)^{1/2}$. It is the norm of a holomorphic function with values in $L^2(-\frac h2,\frac h2)$; so $\log n$ is subharmonic, and $\log n(z)\le Ct(1+\abs{\im z})$ by Plancherel's theorem. Let $x\in\R\setminus E_h$. For real $x'$ with $\abs{x'-x}<\frac h2$ the interval $(x'-\frac h2,x'+\frac h2)$ does not meet $E$, so $n(x')\le1$. In the half-discs over $(x-\frac h2,x+\frac h2)$ the harmonic measure of the half-circle at $z$ is at most $C\abs{z-x}/h$. Hence $\log n(z)\le Cht$ for $\abs{z-x}\le h^2$. By the mean value property of $\abs f^2$ we get for $\abs{z-x}\le\frac12h^2$
+\[
+\abs{f(z)}^2\le\frac4{\pi h^4}\int_{\abs{w-x}<h^2}\abs{f(w)}^2dA(w)\le\frac4{\pi h^4}\int_{-h^2}^{h^2}n(x+iy)^2dy\le\frac{C}{h^{2}}e^{2Cht},
+\]
+because $h^2\le\frac h2$. Cauchy's estimate in the disc $\abs{z-x}<\frac12h^2$ gives the bound for $f'(x)$.
+\end{proof}
+
+\subsection{An averaged Phragm\'en--Lindel\"of principle}
+If only the $L^2$ norm of an entire function is controlled on $\R\setminus G$, one can average over slightly larger sets.
+
+\begin{lemma}\label{l:PL}
+Let $G$ be a finite union, $\ell>0$, and let $\varphi\ge0$ be a bounded continuous function on $\R\setminus G^\circ$; if $\varphi\ne0$, let $G$ be an interval. For every $\eps>0$ there is $C=C(G,\ell,\varphi,\eps)$ with the following property. Let $t\ge1$, $M>0$, let $V$ be an entire function with $\sup_z\abs{V(z)}e^{-2\pi t\ell\abs{\im z}}<\infty$, and suppose that
+\[
+\abs{V(x)}\le M(1+w(x))e^{2\pi t\varphi(x)}\quad\text{for almost all }x\in\R\setminus G,\qquad w\ge0,\quad\int_{\R\setminus G}w\le1 .
+\]
+Then $\abs{V(x)}\le CM\exp\bigl(2\pi t(\ell u_G(x)+H_G\varphi(x)+\eps)\bigr)$ for all $x\in G$.
+\end{lemma}
+\begin{proof}
+Let $\rho>0$ be so small that $G_{2\rho}$ has as many components as $G$ and that the gaps of $G_{2\rho}$ are longer than $\rho$. For $x\in G$ let $\bar\omega_x=\frac1\rho\int_\rho^{2\rho}\omega_{G_r}(x,\cdot)\,dr$. This is a probability measure on $\R\setminus G_\rho$.
+
+\emph{It has a density that is bounded by some $C(\rho)$, uniformly in $x\in G$.} Let $J=[p,p']$ be a component of $\R\setminus G_r^\circ$, $\rho\le r\le2\rho$, and let $d$ be the distance of $x$ from $J$, on the left of $p$, say. By the maximum principle $\omega_{G_r}(x,\cdot)$ is on $J$ at most the harmonic measure of $\C\setminus J$. The latter is explicit: at the point $p+s$ of $J$ its density for the starting point $p-d$ is
+\[
+\frac1\pi\,\frac{\sqrt{d(d+\abs J)}}{(s+d)\sqrt{s(\abs J-s)}},\qquad\text{and }\ \frac1\pi\,\frac{\sqrt d}{(s+d)\sqrt s}\ \text{ if }\abs J=\infty .
+\]
+Since $d\ge\rho$ and $\abs J\ge\rho$, the density is at most $C(\rho)(1+\operatorname{dist}(y,\{p,p'\})^{-1/2})$ at $y\in J$. The end points of $J$ move with speed $1$ if $r$ increases, so the average over $r$ is bounded.
+
+We apply (M2) for $G_r$ to $\max(\log\abs V,-k)$, average over $r$ and let $k\to\infty$. This gives
+\[
+\log\abs{V(x)}\le\int\log\abs V\,d\bar\omega_x+2\pi t\ell\,u_{G_{2\rho}}(x)\qquad(x\in G).
+\]
+By Jensen's inequality $\int\log(1+w)\,d\bar\omega_x\le\log(1+C(\rho))$. So
+\[
+\log\abs{V(x)}\le\log M+\log(1+C(\rho))+2\pi t\Bigl(\ell u_{G_{2\rho}}(x)+\sup_{\rho\le r\le2\rho}H_{G_r}\varphi(x)\Bigr).
+\]
+As $\rho\to0$, $u_{G_{2\rho}}\to u_G$ uniformly by (M3). If $\varphi=0$, we are done. Let $G=[p,q]$, and let $\varsigma_r$ be the affine map of $[p,q]$ onto $[p-r,q+r]$. Then $H_{G_r}\varphi\circ\varsigma_r=H_G[\varphi\circ\varsigma_r]$. As $r\to0$, the functions $\varphi\circ\varsigma_r$ are uniformly bounded and tend to $\varphi$ uniformly on bounded sets, and $\omega_G(x,\{\abs y>s\})\to0$ as $s\to\infty$, uniformly in $x\in[p,q]$. So $H_G[\varphi\circ\varsigma_r]\to H_G\varphi$ uniformly on $[p,q]$; moreover $H_G\varphi$ is continuous on $[p,q]$. Hence $H_{G_r}\varphi\to H_G\varphi$ uniformly on $G$. So we can choose $\rho$ such that the last bracket is at most $\ell u_G(x)+H_G\varphi(x)+\eps$ for all $x\in G$.
+\end{proof}
+
+\section{Separated intervals: proof of Theorem~\ref{t:gap}}\label{s:gap}
+
+Let $E$ be a finite union, and let $\Sigma=\Sigma_-\cup\Sigma_+$, where $\Sigma_-$ lies on the left of $\Sigma_+$ and $g$ is the distance of the two intervals. Their lengths are $\sigma_1\ge\sigma_2$ in some order. We fix small numbers $h,\rho,\theta\in(0,\frac14]$ and put $G=E_h$. Let $t\ge1$, $f\in\PW_{t\Sigma}$ and $\int_{\R\setminus E}\abs f^2\le1$. We write $f=f_-+f_+$ with $f_\pm\in\PW_{t\Sigma_\pm}$. In this section $C$ and $C_2\ge8$ depend on $E,\Sigma,h,\rho,\theta$, but not on $t$ and $f$. By Lemma~\ref{l:off}
+\begin{equation}\label{Mt}
+\abs f\le M_t:=C_1h^{-4}e^{C_1ht}\quad\text{on }\R\setminus G,\qquad\text{and we put}\quad N_t=C_2\,t\,M_t\,e^{\pi tg\rho}.
+\end{equation}
+
+The functions $f_\pm$ need not be small outside of $E$. We measure their size by
+\[
+b_\pm(x)=\frac1{\pi t}\log^+\frac{\abs{f_\pm(x)}}{N_t},\qquad y=b_-+b_+ .
+\]
+These functions are continuous on $\R$ and have compact supports, because $f_\pm(x)\to0$ as $\abs x\to\infty$. For a continuous function $\varphi$ with compact support let $K\varphi(x)$ be the mean value of $P[\varphi]$ over the disc $\abs{z-x}<\rho$. Then $\int_\R K\varphi=\int_\R\varphi$. Let $\lambda=\frac{4\rho}{3\pi}$; this is the mean value of $\abs{\im z}$ over this disc.
+
+\begin{lemma}\label{l:balance}
+There is $C_2$ such that for all $t$ and $f$ as above
+\begin{enumerate}
+\item[(a)] $Ky-y\ge-(\sigma_1+\sigma_2)\lambda$ on $\R$, and $Ky-y\ge0$ at all points at which $y=0$;
+\item[(b)] $Ky(x_0)-y(x_0)\ge2g\lambda-\frac1t$ if $x_0\in\R\setminus G_{2\rho}$ and $y(x_0)>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The second claim is clear, since $y\ge0$. Let $c_\pm$ be the centre and $s_\pm$ the length of $\Sigma_\pm$. The function $v_\pm(z)=\frac1{\pi t}\log^+\bigl(\abs{e(-tc_\pm z)f_\pm(z)}/N_t\bigr)$ is subharmonic in $\C$, it is equal to $b_\pm$ on $\R$, and $v_\pm\le P[b_\pm]+s_\pm\abs{\im z}$ by (M2). So its value at $x$ is at most $Kb_\pm(x)+s_\pm\lambda$, and we add both inequalities.
+
+(b) Let $x_0$ be as in (b), $I=(x_0-2\rho,x_0+2\rho)$ and $D=\{\abs{z-x_0}<\rho\}$. The interval $I$ does not meet $G$. Near $x_0$ the sum $f_-+f_+$ is small in comparison with its two parts. Let $\zeta$ be the centre of the gap between $t\Sigma_-$ and $t\Sigma_+$, and
+\[
+H(z)=\begin{cases}e(-\zeta z)f_+(z),&\im z>0,\\-e(-\zeta z)f_-(z),&\im z<0,\end{cases}\qquad\Phi(z)=\frac1{2\pi i}\int_I\frac{\psi(s)}{s-z}\,ds,\quad\psi(s)=e(-\zeta s)f(s).
+\]
+On $I$ both functions have the jump $\psi$, so $H-\Phi$ extends to a holomorphic function in $D$.
+
+\emph{Bound for $\Phi$.} On $I$ we have $\abs\psi\le M_t$. By Lemma~\ref{l:off} and Bernstein's inequality $\abs{\psi'}\le Ce^{Ct}$ on $\R$. For $z=x+iy'\in D$, $y'\ne0$, we write $\psi(s)=\psi(x)+(\psi(s)-\psi(x))$. The integral $\int_I\frac{ds}{s-z}$ is bounded. In the second integral we use $\abs{\psi(s)-\psi(x)}\le Ce^{Ct}\abs{s-x}$ if $\abs{s-x}\le e^{-Ct}$, and $2M_t$ otherwise. As $\abs{s-z}\ge\abs{s-x}$, this gives $\abs\Phi\le CtM_t$ in $D\setminus\R$, and the same bound for the boundary values on $\R$. We choose $C_2$ so large that $\abs\Phi\le\frac18C_2tM_t=\frac18N_te^{-\pi tg\rho}$.
+
+\emph{Upper bound.} We have $\zeta=tc_+-\frac t2(g+s_+)$, so $\abs{e(-\zeta z)f_+(z)}=\abs{e(-tc_+z)f_+(z)}\,e^{-\pi t(g+s_+)\im z}$. Hence the bound $v_+\le P[b_+]+s_+\abs{\im z}$ in the proof of (a) gives
+\[
+\frac1{\pi t}\log\frac{\abs{e(-\zeta z)f_+(z)}}{N_t}\le P[b_+](z)-g\abs{\im z}\qquad(\im z>0),
+\]
+and the same holds for $f_-$, $b_-$ and $\im z<0$. In $D$ the right side is at least $-g\rho$; so $\abs\Phi\le\frac18N_t\exp\bigl(\pi t(P[b_\pm]-g\abs{\im z})\bigr)$. For the subharmonic function $q=\frac1{\pi t}\log(\abs{H-\Phi}/N_t)$ in $D$ we get
+\[
+q\le P[b_\pm]-g\abs{\im z}+\frac{\log2}{\pi t}\qquad\text{in }D\cap\{\pm\im z>0\}.
+\]
+The mean value of $P[b_\pm]$ over a half of $D$ is its mean value over $D$, by symmetry. Therefore
+\[
+q(x_0)\le\tfrac12Kb_+(x_0)+\tfrac12Kb_-(x_0)-g\lambda+\frac{\log2}{\pi t}=\tfrac12Ky(x_0)-g\lambda+\frac{\log2}{\pi t}.
+\]
+
+\emph{Lower bound.} Let $\mu=\max(\abs{f_-(x_0)},\abs{f_+(x_0)})$. Since $y(x_0)>0$, we have $\mu>N_t\ge8M_t\ge8\abs{f(x_0)}$; so $\abs{f_+(x_0)}\ge\frac78\mu$, and $\abs{(H-\Phi)(x_0)}\ge\frac78\mu-\frac18N_t\ge\frac12\mu$. Moreover $b_\pm(x_0)\le\frac1{\pi t}\log(\mu/N_t)$. So $q(x_0)\ge\frac12y(x_0)-\frac{\log2}{\pi t}$. Together $Ky(x_0)-y(x_0)\ge2g\lambda-\frac{4\log2}{\pi t}$, and $\frac{4\log2}\pi<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:gap}}]
+Let $Z=\{x\in\R\setminus G_{2\rho}:y(x)>0\}$. We integrate $Ky-y$ over $\R$ and use Lemma~\ref{l:balance}. For $t>1/(g\lambda)$
+\begin{equation}\label{Z}
+0=\int_\R(Ky-y)\ge\Bigl(2g\lambda-\frac1t\Bigr)\abs Z-(\sigma_1+\sigma_2)\lambda\abs{G_{2\rho}},\qquad\text{so}\qquad\abs Z\le\Bigl(\frac{\sigma_1+\sigma_2}{2g}+\frac Ct\Bigr)\abs{G_{2\rho}} .
+\end{equation}
+The compact set $G_{2\rho}\cup\{y\ge\theta\}$ is contained in the open set $G_{3\rho}^\circ\cup\{y>0\}$. So there is a finite union $U$ between these two sets, and $\abs U\le\abs{G_{3\rho}}+\abs Z$. On $\R\setminus U$ we have $y<\theta$, hence $\abs{f_\pm}\le N_te^{\pi t\theta}$.
+
+Let $f_2$ be the one of the functions $f_\pm$ that belongs to the interval of length $\sigma_2$, and $f_1$ the other one. After a modulation (M2) for $U$ gives $\abs{f_2}\le N_te^{\pi t\theta}e^{\pi t\sigma_2u_U}$ on $\R$. Since $f_1=f-f_2$, we get $\abs{f_1}\le2N_te^{\pi t\theta}e^{\pi t\sigma_2u_U}$ on $\R\setminus G$. Now we use (M2) for the set $G\subset U$ and \eqref{split}:
+\[
+\log\frac{\abs{f_1}}{2N_te^{\pi t\theta}}\le\pi t\bigl(\sigma_2H_G[u_U]+\sigma_1u_G\bigr)=\pi t\bigl(\sigma_2u_U+(\sigma_1-\sigma_2)u_G\bigr)\qquad\text{on }G .
+\]
+By (M1) $\abs{f_1}+\abs{f_2}\le4N_te^{\pi t\theta}\exp\bigl(\frac{\pi t}2(\sigma_2\abs U+(\sigma_1-\sigma_2)\abs G)\bigr)$ on $\R$. We integrate the square over $E$; with \eqref{Z} it follows that
+\[
+A(E,\Sigma)\le\frac{C_1h}\pi+g\rho+\theta+\frac12\Bigl(\sigma_2\abs{G_{3\rho}}+\sigma_2\frac{\sigma_1+\sigma_2}{2g}\abs{G_{2\rho}}+(\sigma_1-\sigma_2)\abs G\Bigr).
+\]
+Here $C_1$ does not depend on $h,\rho,\theta$. Let $h,\rho,\theta\to0$. This gives $A(E,\Sigma)\le\frac12\abs E\bigl(\sigma_1+\sigma_2\frac{\sigma_1+\sigma_2}{2g}\bigr)$, which is the theorem, because $\kappa=2\pi A$.
+\end{proof}
+
+\section{Martin functions and slit domains: proof of Theorem~\ref{t:three}}\label{s:geo}
+
+Here $u_E$ is studied through a conformal map of the upper half-plane $\C_+$ onto a half-plane without some vertical slits (a \emph{comb domain}, see \cite{EY}). The heights of the slits are the maxima of $u_E$ on the components of $E$. In the spectral theory of periodic operators $E$ corresponds to the union of the gaps of the spectrum, in the momentum variable; there Kargaev and Korotyaev \cite{KK} compare the lengths of the components with the heights of the slits, for single slits and for sums, and show that the intervals between the components do not become longer if the slits grow at fixed positions \cite[Theorem~3.2]{KK}. We let one slit after the other grow and follow the length $\abs E$.
+
+\subsection{Comb domains}
+Let $E=\bigcup_{i=1}^N[a_i,b_i]$ with $a_1<b_1<a_2<\dots<b_N$, and let
+\begin{equation}\label{theta}
+\theta_E(z)=z-\frac1\pi\int_E\frac{u_E(s)}{z-s}\,ds\qquad(z\in\C_+).
+\end{equation}
+Then $\im\theta_E=\im z+P[u_E](z)=u_E(z)$ and $\theta_E(z)=z+O(1/\abs z)$ as $\abs z\to\infty$. On $\R\setminus E$ we have $u_E=0$, and on $E^\circ$ the derivative of $u_E$ in the direction of the imaginary axis is $0$, by symmetry. We write $u_E'$ for the derivative of $u_E$ along $\R$, and for $x\in\R\setminus E$
+\begin{equation}\label{X}
+X_E(x)=\theta_E'(x)=1+\frac1\pi\int_E\frac{u_E(s)}{(x-s)^2}\,ds>1 ;\qquad\theta_E'=iu_E'\ \text{ on }E^\circ .
+\end{equation}
+
+\begin{lemma}\label{l:comb}
+\begin{enumerate}
+\item[(a)] There are points $\xi_i\in(a_i,b_i)$ such that
+\[
+\theta_E'(z)=\prod_{i=1}^N(z-\xi_i)\Big/R_E(z)^{1/2},\qquad R_E(z)=\prod_{i=1}^N(z-a_i)(z-b_i),
+\]
+where $R_E^{1/2}$ is the branch in $\C_+$ with $R_E(z)^{1/2}/z^N\to1$ as $\abs z\to\infty$. The function $u_E$ increases on $[a_i,\xi_i]$ and decreases on $[\xi_i,b_i]$, and
+\[
+\kappa_i:=-u_E''(\xi_i)=\prod_{j\ne i}\abs{\xi_i-\xi_j}\Big/\abs{R_E(\xi_i)}^{1/2}>0 .
+\]
+\item[(b)] $\theta_E$ maps $\C_+$ conformally onto $\C_+\setminus\bigcup_i[p_i,p_i+ih_i]$, where $h_i=\max_{[a_i,b_i]}u_E$, $p_i=\theta_E(a_i)=\theta_E(b_i)$ and $p_1<\dots<p_N$. The two sides of the $i$-th slit correspond to $[a_i,b_i]$. Every domain of this form with $h_i>0$ belongs to exactly one finite union $E$.
+\item[(c)] The map that assigns $(p_i,h_i)_{i\le N}$ to the end points $(a_i,b_i)_{i\le N}$ is a real-analytic diffeomorphism between the open sets $\{a_1<b_1<a_2<\dots<b_N\}$ and $\{p_1<\dots<p_N,\ h_i>0\}$ in $\R^{2N}$.
+\item[(d)] Let $E''$ be the finite union that belongs to the domain in \textup{(b)} if some of the slits are omitted, but not all. Then $\abs{E''}\le\abs E$, and the total length of the gaps between two of the remaining components is in $E''$ not smaller than in $E$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{X} the function $(\theta_E')^2$ is real on $\R$ except at the end points of $E$. So by reflection it extends to a holomorphic function in $\C\setminus\{a_i,b_i\}$. Let $p$ be an end point. For $p=a_i$ let $z=p+w^2$, for $p=b_i$ let $z=p-w^2$, $\re w>0$. As a function of $w$, $u_E$ is harmonic near $w=0$ in this half-plane and vanishes for $\re w=0$; so it extends by reflection to a neighbourhood of $w=0$. Hence $\theta_E'(z)=O(\abs{z-p}^{-1/2})$, and the end points are at most simple poles. The limit at $\infty$ is $1$. Hence $(\theta_E')^2=Q/R_E$ with a monic polynomial $Q$ of degree $2N$. Since $u_E$ vanishes at $a_i$ and $b_i$, $u_E'$ has a zero $\xi_i\in(a_i,b_i)$, and since $(\theta_E')^2=-(u_E')^2\le0$ there, $Q$ has a zero of order at least $2$ at $\xi_i$. So $Q=\prod_i(z-\xi_i)^2$. The other statements follow, because $\theta_E''(\xi_i)=iu_E''(\xi_i)$.
+
+(b) On $\R\setminus E$ the function $\theta_E$ is real and increasing. On $[a_i,b_i]$ its real part is constant, and its imaginary part $u_E$ increases from $0$ to $h_i$ and then decreases to $0$. Together with the behaviour at $\infty$ the first claim follows from the argument principle. Conversely, let $\Omega$ be a domain of this form, and let $\theta\colon\C_+\to\Omega$ be the conformal map with $\theta(z)=z+o(1)$ at $\infty$. The slits correspond to disjoint compact intervals. Let $E$ be their union. The function $\im\theta$, extended by $\im\theta(\bar z)=\im\theta(z)$, is positive and harmonic in $D_E$ (on each component of $E^\circ$ the real part of $\theta$ is constant, so the normal derivative of $\im\theta$ is $0$ there), vanishes on $\R\setminus E^\circ$, and differs from $\abs{\im z}$ by a bounded function. So it is $u_E$, and $\theta=\theta_E$.
+
+(c) The coefficients of the polynomial $\prod_i(x-\xi_i)$ are determined by the linear equations $\int_{a_i}^{b_i}\prod_j(x-\xi_j)\abs{R_E(x)}^{-1/2}dx=0$, $1\le i\le N$. This system is nonsingular, since a nonzero polynomial of degree less than $N$ cannot have the integral $0$ with this weight over each of the $N$ intervals: it would have $N$ changes of sign. So the $\xi_i$, and then the $h_i$ and $p_i$, are real-analytic functions of the end points. The map is bijective by (b), and its differential is injective by Lemma~\ref{l:var} below: if all $\dot p_i$ and $\dot h_i$ are $0$, then no end point moves.
+
+(d) For a bounded Borel set $B\subset\R$ we have $\abs B=\lim_{y\to\infty}\pi y\,\omega(iy,B;\C_+)$, where $\omega(\cdot,B;\C_+)$ is the harmonic measure. By conformal invariance, $\theta_E(iy)=iy+O(1/y)$ and Harnack's inequality we may replace $\omega(iy,B;\C_+)$ by the harmonic measure of $\theta_E(B)$ at the point $iy$ in $\Omega=\theta_E(\C_+)$. Let $\Omega''\supset\Omega$ be the domain without the omitted slits. By the maximum principle in $\Omega$ the harmonic measure of the remaining slits in $\Omega''$ is at most the one of all slits in $\Omega$; so $\abs{E''}\le\abs E$. Let $p<p'$ be the abscissae of two of the remaining slits. The gaps of $E$ between the corresponding components are mapped onto $(p,p')$, up to finitely many points, and the same is true for $E''$. By the maximum principle the harmonic measure of $(p,p')$ in $\Omega''$ is at least the one in $\Omega$. This is the second claim.
+\end{proof}
+
+\begin{lemma}[variation of the slits]\label{l:var}
+Let the end points of $E=E(\eta)$ be differentiable functions of a real parameter $\eta$, and let dots denote derivatives with respect to $\eta$ at a fixed value $\eta_0$. If $\dot p_i=0$ for all $i$, then every end point $p$ of $E(\eta_0)$ moves with the velocity
+\begin{equation}\label{var}
+\dot p=\sum_{i=1}^N\frac{\dot h_i}{\kappa_i\,(p-\xi_i)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\theta=\theta_{E(\eta)}$ and $q=\dot\theta/\theta'$ in $\C_+$, at $\eta=\eta_0$. The derivative $\dot\theta$ exists, because the $\xi_i$ and the $p_i$ are real-analytic functions of the end points; this part of the proof of Lemma~\ref{l:comb}(c) does not use the present lemma. On $\R\setminus E$ both $\theta$ and $\theta'$ are real, so $q$ is real. On $(a_i,b_i)$ the real part of $\theta$ is $p_i$, and $\dot p_i=0$; so $\dot\theta$ is imaginary, $\theta'$ is imaginary, too, and $q$ is real. Near an end point $p$ of the $i$-th component $\theta(z)=p_i+(z-p)^{1/2}S(z)$, where $S$ is holomorphic near $p$, depends differentiably on $\eta$, and $S(p)\ne0$ by Lemma~\ref{l:comb}(a). Hence $q(z)\to-\dot p$ as $z\to p$. Near $\xi_i$ we have $\theta'(z)=-i\kappa_i(z-\xi_i)+O(\abs{z-\xi_i}^2)$, and $\dot\theta(\xi_i)=i\dot h_i$, because $h_i=u_E(\xi_i)$ and $u_E'(\xi_i)=0$. So $q$ has at most a simple pole at $\xi_i$, with the residue $-\dot h_i/\kappa_i$. Finally $q(z)\to0$ as $\abs z\to\infty$ by \eqref{theta}. By reflection $q$ extends to a rational function, and $q(z)=-\sum_i\dot h_i\kappa_i^{-1}(z-\xi_i)^{-1}$. Now let $z\to p$.
+\end{proof}
+
+\subsection{Closing gaps}
+\begin{lemma}\label{l:close}
+Let $M$ be a finite union, $b=\max M$ and $M_c=[b-\abs M,b]$, and let $Tx=b-\abs{M\cap[x,b]}$ be the map $M\to M_c$ that closes all gaps by shifts to the right. Then $u_M\le u_{M_c}\circ T$ on $M$.
+\end{lemma}
+\begin{proof}
+\emph{A formula for the harmonic measure.} Let $A$ be a finite union and let $g_A$ be the Green function of $D_A$. For $x\in A^\circ$ the harmonic measure $\omega_A(x,\cdot)$ has on $\R\setminus A$ the density
+\begin{equation}\label{kernel}
+p_A(x,y)=\frac1{\pi^2}\int_A\frac{g_A(x,s)}{(s-y)^2}\,ds .
+\end{equation}
+Indeed, let $\varphi$ be continuous with compact support in $\R\setminus A$. The function $P[\varphi]+\pi^{-2}\int_Ag_A(\cdot,s)\int\varphi(y)(s-y)^{-2}dy\,ds$ is bounded, it has the boundary values $\varphi$ on $\R\setminus A^\circ$, and it is harmonic in $D_A$: on $A^\circ$ the distributional Laplacian of $P[\varphi]$ is $\frac2\pi\int\varphi(y)(s-y)^{-2}dy\,ds$, and that of $g_A(\cdot,s)$ is $-2\pi$ times the point mass at $s$. So it is $H_A\varphi$.
+
+\emph{Shortening one gap.} Let $M=A\cup B$, where $A$ lies on the left of $B$, and let $0<\tau<\operatorname{dist}(A,B)$ and $M'=A\cup(B-\tau)$. We claim that $u_{M'}(x)\ge u_M(x)$ for $x\in A$ and $u_{M'}(y-\tau)\ge u_M(y)$ for $y\in B$. By \eqref{split} for $A\subset M$ and $B\subset M$ the pair $w=(u_M|_A,u_M|_B)$ satisfies
+\[
+w=(u_A,u_B)+\mathcal Kw,\qquad\mathcal K(w_1,w_2)=\Bigl(\int_Bp_A(\cdot,y)w_2(y)\,dy,\ \int_Ap_B(\cdot,x)w_1(x)\,dx\Bigr).
+\]
+Let $w'$ be the pair of the functions $u_{M'}(x)$, $x\in A$, and $u_{M'}(y-\tau)$, $y\in B$. It satisfies the same equation with $p_A(x,y-\tau)$ and $p_B(y,x+\tau)$ in place of $p_A(x,y)$ and $p_B(y,x)$. By \eqref{kernel} the new kernels are not smaller, because the points $y-\tau$ and $x+\tau$ are closer to $A$ and to $B$. So $w'\ge(u_A,u_B)+\mathcal Kw'$ and $w'-w\ge\mathcal K(w'-w)\ge\mathcal K^n(w'-w)$ for all $n$. The norm of $\mathcal K$ on bounded functions is less than $1$, because $\sup_{x\in A}\omega_A(x,B)<1$ and $\sup_{y\in B}\omega_B(y,A)<1$. Hence $w'\ge w$.
+
+\emph{Closing it.} Let $\tau_0=\operatorname{dist}(A,B)$, $M_0=A\cup(B-\tau_0)$ and $\tau<\tau_0$. Then $M'\subset(M_0)_{\tau_0-\tau}$, so $u_{M'}$ is at most the Martin function of $(M_0)_{\tau_0-\tau}$, which tends to $u_{M_0}$ uniformly as $\tau\to\tau_0$ by (M3). Hence the claim holds for $\tau=\tau_0$, too. By a translation we may as well shift $A$ to the right. We close all gaps of $M$ in this way, one after the other.
+\end{proof}
+
+\begin{remark}
+The number $u_M(x)$ is the expected exit time from $M$ of the symmetric Cauchy process on $\R$ with the generator $-\abs{\frac d{dx}}$ that starts at $x$. So Lemma~\ref{l:close} says that this time does not decrease if the gaps are closed. One can also prove this with multiple integrals over $M$, since $T$ preserves the measure and does not increase distances. For other isoperimetric inequalities that are proved with multiple integrals see \cite{BLM}.
+\end{remark}
+
+\subsection{An interval on the right moves the maxima to the right}
+\begin{lemma}\label{l:crit}
+Let $M$ be a finite union with the components $M_1,\dots,M_N$ from left to right, let $P$ be a compact interval on the right of $M$ with $P\cap M=\emptyset$, and $E=M\cup P$. Let $\xi_i^0$ and $\xi_i$ be the points of $M_i$ at which $u_M$ and $u_E$ have their maxima. Then $\xi_i>\xi_i^0$ for all $i$. Consequently
+\begin{equation}\label{crit}
+\prod_{i=1}^N(x-\xi_i)\le R_M(x)^{1/2}X_M(x)\qquad\text{for all }x\in P .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\Pi(y)=\prod_j(y-\xi_j^0)$, $\epsilon_i=(-1)^{N-i}$ and $dm=\abs{R_M}^{-1/2}dy$ on $M$. By Lemma~\ref{l:comb}(a) $u_M'=-\epsilon_i\Pi\abs{R_M}^{-1/2}$ on $M_i$.
+
+\emph{Step 1: harmonic measure.} Let $y_0\in P$ and let $W$ be the density of the harmonic measure of $D_M$ at $y_0$, that is, $W=p_M(\cdot,y_0)$ on $M$. In both half-planes $W(z)=\frac1\pi\abs{\im z}\abs{z-y_0}^{-2}+P[W|_M](z)$. So $W$ is the imaginary part of
+\[
+\Theta(z)=-\frac1{\pi(z-y_0)}-\frac1\pi\int_M\frac{W(s)}{z-s}\,ds .
+\]
+As in the proof of Lemma~\ref{l:comb}(a), $(\Theta')^2$ is a rational function. It has at most simple poles at the end points of $M$ and a pole of order $4$ at $y_0$, and at $\infty$ it is $c^2z^{-4}(1+O(1/z))$ with $c=\frac1\pi(1+\int_MW)>0$. Since $W$ is positive in the interior of $M_i$ and vanishes at its end points, $(\Theta')^2$ has a zero of order at least $2$ in the interior of every $M_i$. Counting zeros and poles we get
+\[
+W'=-\epsilon_i\,c\,\frac{Q(y)}{(y_0-y)^2}\,\abs{R_M(y)}^{-1/2}\quad\text{on }M_i,\qquad Q(y)=\prod_j(y-q_j),\quad q_j\in M_j .
+\]
+
+\emph{Step 2: $\epsilon_iQ(\xi_i^0)<0$ for all $i$.} The function $\epsilon_iQ(y)(y_0-y)^{-2}$ has the integral $0$ over $M_i$ with respect to $m$, and it is negative on the left of $q_i$ and positive on the right. The function $(y_0-y)^2$ is decreasing on $M$. Hence $\int_{M_i}\epsilon_iQ\,dm<0$. Let $\Delta=Q-\Pi$. This is a polynomial of degree less than $N$, and since $\int_{M_i}\Pi\,dm=0$ we have $r_i:=\int_{M_i}\epsilon_i\Delta\,dm<0$. By interpolation
+\[
+\Delta(y)=\sum_jd_j\frac{\Pi(y)}{y-\xi_j^0},\qquad d_j=\frac{\Delta(\xi_j^0)}{\Pi'(\xi_j^0)},\qquad\text{so}\quad r_i=\sum_jB_{ij}d_j,\quad B_{ij}=\int_{M_i}\frac{\epsilon_i\Pi(y)}{y-\xi_j^0}\,dm .
+\]
+Here $B_{ii}>0$. For $j\ne i$ we have $B_{ij}<0$, because $\epsilon_i\Pi$ has the integral $0$ over $M_i$ and changes its sign from $-$ to $+$, and $(y-\xi_j^0)^{-1}$ is decreasing on $M_i$. Let $c_i$ be a point in the gap between $M_i$ and $M_{i+1}$, and $p(y)=\prod_{i<N}(y-c_i)$. Then $\epsilon_ip>0$ on $M_i$, and $\Pi'(\xi_i^0)$ has the sign $\epsilon_i$. So the numbers $v_j=p(\xi_j^0)/\Pi'(\xi_j^0)$ are positive, and $\sum_jB_{ij}v_j=\int_{M_i}\epsilon_ip\,dm>0$. Let $s=\max_jd_j/v_j=d_i/v_i$. If $s\ge0$, then
+\[
+r_i=B_{ii}sv_i+\sum_{j\ne i}B_{ij}d_j\ge s\sum_jB_{ij}v_j\ge0,
+\]
+a contradiction. So all $d_j$ are negative, and $\epsilon_jQ(\xi_j^0)=\epsilon_j\Delta(\xi_j^0)<0$.
+
+\emph{Step 3.} By Step~2 $W'(\xi_i^0)>0$ for every $y_0\in P$. By \eqref{split} $u_E=u_M+\int_Pp_M(\cdot,y_0)u_E(y_0)\,dy_0$ on $M$, and $u_M'(\xi_i^0)=0$. So $u_E'(\xi_i^0)>0$, and $\xi_i>\xi_i^0$ by Lemma~\ref{l:comb}(a). For $x\in P$ it follows that $0<x-\xi_i<x-\xi_i^0$, and $\prod_i(x-\xi_i^0)=R_M(x)^{1/2}X_M(x)$ by \eqref{X} and Lemma~\ref{l:comb}(a).
+\end{proof}
+
+\subsection{Growth of the last slit}
+\begin{lemma}\label{l:algebra}
+Let $\mu,\pi_0,g>0$, $L=\mu+\pi_0$, $0<v<\pi_0$, $A_1=v(\pi_0-v)$, $\tau=g+v$ and $A_2=\tau(\tau+\mu)$. Then
+\[
+\frac1{\tau+\mu/2}\Bigl(\pi_0\sqrt{A_2/A_1}-\mu\sqrt{A_1/A_2}\Bigr)\ge2a(g/L).
+\]
+\end{lemma}
+\begin{proof}
+Let $\gamma=\frac\mu2$, $\beta=\frac{\pi_0}2$, $T=\tau+\gamma$ and $m_0=g+\frac L2$. Then $A_2=T^2-\gamma^2$, $A_1=\beta^2-(T-m_0)^2$, and by \eqref{a} $a(g/L)=(1-(\gamma+\beta)^2/m_0^2)^{1/2}$. We write $\gamma=T\sin\alpha$, $T-m_0=\beta\sin\delta$ with $\alpha\in(0,\frac\pi2)$, $\abs\delta<\frac\pi2$, and $r=\beta/T$. Half of the left side is
+\[
+\Lambda=\frac{\cos\alpha}{\cos\delta}-r\tan\alpha\cos\delta,\qquad\text{and}\qquad a(g/L)=(1-w^2)^{1/2},\quad w=\frac{\sin\alpha+r}{1-r\sin\delta}<1 .
+\]
+For every $\vartheta\in[0,\frac\pi2)$ we have $(1-w^2)^{1/2}\le(1-w\sin\vartheta)/\cos\vartheta$.
+
+\emph{Case $\delta\ge0$.} We take $\vartheta=\alpha$. As $w\ge(\sin\alpha+r)(1+r\sin\delta)$,
+\[
+\cos\alpha\,\Lambda-1+w\sin\alpha\ge\cos^2\alpha\Bigl(\frac1{\cos\delta}-1\Bigr)+r\sin\alpha(1-\cos\delta)+r\sin\alpha\sin\delta(\sin\alpha+r)\ge0 .
+\]
+
+\emph{Case $\delta<0$.} Let $\delta'=-\delta$, $s=\sin\delta'$, and choose $\vartheta$ by
+\[
+\tan\frac\vartheta2=\varpi:=\frac{\sin\frac{\alpha+\delta'}2}{\cos\frac{\alpha-\delta'}2}\in(0,1).
+\]
+We have to show that $F(r)=\cos\vartheta\,\Lambda+\sin\vartheta\,\frac{\sin\alpha+r}{1+rs}-1\ge0$ for $0\le r\le r_1:=\frac{1-\sin\alpha}{1-s}$; the upper bound for $r$ expresses $w\le1$. The function $F$ is concave in $r$, so only the end points matter. Let $\chi=\cos\alpha/\cos\delta'$. Then $(1+\varpi^2)F(0)=-\bigl((\chi+1)\varpi^2-2\varpi\sin\alpha-(\chi-1)\bigr)=0$, because the larger root of this quadratic polynomial is $\frac{\sin\alpha+\cos\alpha\tan\delta'}{\chi+1}=\frac{\sin(\alpha+\delta')}{\cos\alpha+\cos\delta'}=\varpi$. For $r=r_1$ we have $w=1$ and $\Lambda=\frac{(1-\sin\alpha)(1-s\sin\alpha)}{\cos\alpha\cos\delta'}$, and $F(r_1)\ge0$ is equivalent to
+\[
+\Lambda\ge\frac{1-\sin\vartheta}{\cos\vartheta}=\frac{1-\varpi}{1+\varpi}=\frac{\cos\frac{\alpha-\delta'}2-\sin\frac{\alpha+\delta'}2}{\cos\frac{\alpha-\delta'}2+\sin\frac{\alpha+\delta'}2}=\frac{1-\sin\alpha}{\cos\alpha}\cdot\frac{1-s}{\cos\delta'} .
+\]
+The last equality holds because numerator and denominator are the products $(\cos\frac\alpha2\mp\sin\frac\alpha2)(\cos\frac{\delta'}2\mp\sin\frac{\delta'}2)$. Since $1-s\sin\alpha\ge1-s$, the inequality is true.
+\end{proof}
+
+\begin{proposition}\label{p:growth}
+Let $E=M\cup P$ be a finite union, where $P$ is the last component on the right \textup{(}or on the left\textup{)} and $M\ne\emptyset$. Let the slit of $P$ grow, that is, let $h_P=\eta$ increase, while all $p_i$ and the other heights are fixed. Let $g$ be the distance of $P$ from $M$ and $L=\abs E$. Then all gaps and all components except for $P$ become shorter, and
+\[
+\frac{dL}{d\eta}\ge2a(g/L).
+\]
+\end{proposition}
+\begin{proof}
+By reflection we may assume that $P=[e_-,e_+]$ is on the right. Let $x$ be the point of $P$ at which $u_E$ has its maximum, and $\kappa=-u_E''(x)$. By Lemma~\ref{l:comb}(c) $E$ depends smoothly on $\eta$, and by \eqref{var} every end point moves with the velocity $\dot p=\frac1{\kappa(p-x)}$. For an interval $[p,p']$ with end points of this kind that does not contain $x$ this gives $\dot p'-\dot p=-\frac{p'-p}{\kappa(p-x)(p'-x)}<0$. This is the first claim. For $P$ it gives $\frac{d\abs P}{d\eta}=\frac{\abs P}{\kappa A_1}$ with $A_1=(x-e_-)(e_+-x)$. Hence
+\[
+\frac{dL}{d\eta}=\frac1\kappa\Bigl(\frac{\abs P}{A_1}-\int_M\frac{ds}{(x-s)^2}\Bigr).
+\]
+Let $\mu=\abs M$, $\tau=x-\max M$ and $A_2=\tau(\tau+\mu)$. We close the gaps of $M$ as in Lemma~\ref{l:close}. As $s\le Ts<x$, we get
+\[
+\int_M\frac{ds}{(x-s)^2}\le\int_{M_c}\frac{ds}{(x-s)^2}=\frac\mu{A_2},\qquad X_M(x)\le X_{M_c}(x)=\frac{\tau+\mu/2}{\sqrt{A_2}} .
+\]
+By Lemma~\ref{l:comb}(a) and \eqref{crit}, $\kappa=\prod_i(x-\xi_i)\,(A_1R_M(x))^{-1/2}\le X_M(x)A_1^{-1/2}$. So
+\[
+\frac{dL}{d\eta}\ge\frac{\sqrt{A_1A_2}}{\tau+\mu/2}\Bigl(\frac{\abs P}{A_1}-\frac\mu{A_2}\Bigr),
+\]
+because by Lemma~\ref{l:algebra} with $\pi_0=\abs P$ and $v=x-e_-$ the last bracket is positive. By the same lemma the right side is at least $2a(g/L)$.
+\end{proof}
+
+\subsection{Several maxima}
+\begin{theorem}\label{t:many}
+Let $E$ be a finite union, $L=\abs E$, and let $E_0$ be a component of $E$. Let $y_1,\dots,y_r\in E$ be points on the right and $y_1',\dots,y_s'\in E$ points on the left of $E_0$. Let $g_i$ and $g_j'$ be the total lengths of the gaps of $E$ between $E_0$ and $y_i$, respectively $y_j'$, and let $0=g_0<g_1<\dots<g_r$ and $0=g_0'<g_1'<\dots<g_s'$. Then
+\[
+L\ge2\max_{E_0}u_E+2\sum_{i=1}^ra\Bigl(\frac{g_i-g_{i-1}}L\Bigr)u_E(y_i)+2\sum_{j=1}^sa\Bigl(\frac{g_j'-g_{j-1}'}L\Bigr)u_E(y_j').
+\]
+\end{theorem}
+\begin{proof}
+The points lie in different components. We omit the slits of all components that contain neither $E_0$ nor one of the points. By Lemma~\ref{l:comb}(d) $L$ does not increase, and the gaps between consecutive remaining components are at least $g_i-g_{i-1}$ and $g_j'-g_{j-1}'$. Since $a$ is increasing, it suffices to prove the inequality for the remaining set, with the heights of the slits in the place of $u_E(y_i)$ and $u_E(y_j')$. We start with the slit of $E_0$ alone. Then $E$ is an interval, and $L=2\max u_E$. Now the other slits grow, one after the other, from the height $0$ to their final heights, in the order $y_1,\dots,y_r,y_1',\dots,y_s'$. So the growing slit is always the last one on its side. For the slits that are present let $h$ be the height and $g$ the gap to the neighbour on the side of $E_0$. Let
+\[
+\mathcal F=L-2h_{E_0}-2\sum a(g/L)\,h .
+\]
+When a new slit of height $\eta$ has appeared, the lengths of the components and gaps that were present before have changed at most by the length of the new component; indeed, the harmonic measure of an old slit, or of an old gap, in the old domain minus the one in the new domain is harmonic in the new domain and has boundary values in $[0,1]$ on the new slit and $0$ elsewhere; so it lies between $0$ and the harmonic measure of the new slit (compare the proof of Lemma~\ref{l:comb}(d)). The new slit lies in a half-disc of radius $\eta$, so its component has at most the length $4\eta$, the value for the half-disc. Hence $\mathcal F$ does not jump when a new slit begins to grow. While it grows, $L$ increases and all gaps decrease by Proposition~\ref{p:growth}; so all factors $a(g/L)$ decrease, and $\frac{dL}{d\eta}-2a(g/L)\ge0$ for the growing slit. Hence $\mathcal F$ increases, and $\mathcal F\ge0$ at the end.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:three}}]
+Let $E_0$ be the component of $x_0$. If $y_1,y_2$ lie on different sides of $x_0$, we use Theorem~\ref{t:many} with $r=s=1$; if they lie on the same side, with $r=2$, $s=0$ (after a reflection and an exchange of $y_1$ and $y_2$, if necessary). All differences of the $g_i$ and $g_j'$ are at least $D$, $L=1$, and $a$ is increasing. The last claim is the case of one point.
+\end{proof}
+
+\begin{remark}\label{r:sharp}
+Let $E$ consist of two intervals of lengths $1-p$ and $p$ at the distance $D$, and let $p\to0$. On the long interval $2\max u_E=1-p+O(p^2)$. On the short one $u_E$ is $(1+o(1))X$ times the Martin function of an interval of length $p$, where $X=\frac{1+2D}{2\sqrt{D(1+D)}}=\frac1{a(D)}$ is the value of \eqref{X} for an interval of length $1$ at the distance $D$. So $2a(D)\max u_E=p+o(p)$ there, and both sides of the second inequality in Theorem~\ref{t:three} are equal up to $o(p)$. In this sense $a$ is optimal.
+\end{remark}
+
+\section{Two intervals with a short gap: reduction to elementary functions}\label{s:red}
+
+In this section $E$ is a finite union with $\abs E=1$, and $\Sigma=\Sigma_1\cup\Sigma_2$ consists of two compact intervals of the lengths $\abs{\Sigma_1}=1-q$ and $\abs{\Sigma_2}=q$, where $0<q\le\frac12$. The gap between them has the length $k>0$, and we may assume that $\Sigma_2$ lies on the right of $\Sigma_1$. We put
+\begin{equation}\label{dn}
+d=1-2m(E)\in[0,1),\qquad n=\max_{\Sigma_2}u_\Sigma,\qquad \mathcal E_t(f)=\int_{\R\setminus t\Sigma}\abs{\hat f}^2\quad(f\in L^2(E)).
+\end{equation}
+Constants $C$ may depend on $E$, $\Sigma$ and $\eps$, but not on $t\ge1$ and $f$. Let $S\subset\Sigma$, and let $b\ge0$ be a bounded function on $S$. We say that the \emph{exponent on $S$ is at most $b$} if for every $\eps>0$ there is $C$ with
+\begin{equation}\label{expo}
+\abs{\hat f(t\eta)}^2\le Ce^{2\pi t(b(\eta)+\eps)}\mathcal E_t(f)\qquad\text{for all }\eta\in S,\ t\ge1,\ f\in L^2(E).
+\end{equation}
+Let $Y$ be the infimum of all numbers $b\ge0$ such that the exponent on $\Sigma_2$ is at most $b$; by \eqref{N} there are such numbers, and since $\eps$ is arbitrary in \eqref{expo}, the exponent on $\Sigma_2$ is at most $Y$. If the exponent on $\Sigma$ is at most a number $b$, then $\norm f_2^2\le(1+Cte^{2\pi t(b+\eps)})\mathcal E_t(f)$, and so $A(E,\Sigma)\le b$ by \eqref{delta}. Our aim is $A(E,\Sigma)\le\frac12$.
+
+\subsection{Splitting \texorpdfstring{$E$}{E}}
+\begin{lemma}\label{l:conc}
+Let $S\subset E$ be a Borel set and $\eps>0$. There is $C$ with $\int_S\abs f^2\le Ce^{2\pi t((1+k)\sup_Su_E+\eps)}\mathcal E_t(f)$ for all $t\ge1$ and $f\in L^2(E)$.
+\end{lemma}
+\begin{proof}
+Let $F$ be the orthogonal projection of $f$ to $\PW_{t\Sigma}$. Then $\norm{f-F}_2^2=\mathcal E_t(f)$. Since $f=0$ outside $E$, we have $\int_{\R\setminus E}\abs F^2\le \mathcal E_t(f)$. The hull of $\Sigma$ has the length $1+k$. So Lemma~\ref{l:hull} gives $\abs F^2\le Ce^{2\pi t((1+k)u_E+\eps)}\mathcal E_t(f)$ on $E^\circ$, and $\int_S\abs f^2\le2\int_S\abs F^2+2\mathcal E_t(f)$.
+\end{proof}
+
+\begin{proposition}\label{p:groups}
+Let $E$ be covered by disjoint intervals $I_0,\dots,I_K$ of lengths at most $\ell$ that all meet $E$, and let $\lambda_1\ge\lambda_2\ge\dots$ be the numbers $\sup_{E\cap I_i}u_E$, $i=1,\dots,K$, in decreasing order; put $\lambda_i=0$ for $i>K$. Then
+\begin{enumerate}
+\item[(a)] $Y\le\max\bigl\{(1+k)\lambda_1,\ \ell n+\frac12(1+k)(\lambda_1+\lambda_2)\bigr\}$, and $Y\le\ell n$ if $K=0$;
+\item[(b)] the exponent on $\Sigma$ is at most $\abs{I_0}u_\Sigma+(1+k)\lambda_1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $f\in L^2(E)$, $f\ne0$, $\mathcal E=\mathcal E_t(f)$ (which is positive by \eqref{N}), $f_i=f\one_{I_i}$, $g_i(\eta)=\hat f_i(t\eta)$ and $g(\eta)=\hat f(t\eta)$. By Lemma~\ref{l:conc} and the Cauchy--Schwarz inequality $\abs{g_i}^2\le Ce^{2\pi t((1+k)\lambda^{(i)}+\eps)}\mathcal E$ on $\R$ for $i\ge1$, where $\lambda^{(i)}=\sup_{E\cap I_i}u_E$. We put $h=\sum_{i\ge1}g_i$. As $g_0=g-h$,
+\begin{equation}\label{quad}
+Z:=\abs{g_0}^2-\sum_{i\ge1}\abs{g_i}^2=\abs g^2-2\re(g\bar h)+2\sum_{1\le i<j}\re(g_i\overline{g_j}) .
+\end{equation}
+The function $\abs{g_i}^2$ is the restriction of $g_i(z)\overline{g_i(\bar z)}$ to $\R$, which is an entire function of exponential type at most $2\pi t\abs{I_i}$. So $Z$ has the type at most $2\pi t\ell$. Outside of $\Sigma$ we have $\int_{\R\setminus\Sigma}\abs g^2\le\mathcal E$. So the three terms on the right side of \eqref{quad} are there bounded by
+\[
+\mathcal Ew,\qquad Ce^{\pi t((1+k)\lambda_1+\eps)}\mathcal E(1+w),\qquad Ce^{\pi t((1+k)(\lambda_1+\lambda_2)+2\eps)}\mathcal E ,
+\]
+where $w=\abs g^2/\mathcal E$ has an integral of at most $1$ over $\R\setminus\Sigma$. By Lemma~\ref{l:PL} with $G=\Sigma$ and $\varphi=0$
+\[
+\abs Z\le C\mathcal E\exp\Bigl(2\pi t\bigl(\ell u_\Sigma+\tfrac12(1+k)(\lambda_1+\lambda_2)+2\eps\bigr)\Bigr)\qquad\text{on }\Sigma .
+\]
+Now $\abs{g_0}^2=Z+\sum_{i\ge1}\abs{g_i}^2$ and $\abs g^2\le(K+1)\sum_{i\ge0}\abs{g_i}^2$. This proves the first bound in (a). If $K=0$, then $Z=\abs g^2$. For (b) we use $\abs{g_0}^2\le2\abs g^2+2\abs h^2\le Ce^{2\pi t((1+k)\lambda_1+\eps)}\mathcal E(1+w)$ on $\R\setminus\Sigma$ and Lemma~\ref{l:PL} with $\ell=\abs{I_0}$, and then $\abs g^2\le2\abs{g_0}^2+2\abs h^2$ on $\Sigma$.
+\end{proof}
+
+\subsection{From \texorpdfstring{$\Sigma_2$}{the shorter} to \texorpdfstring{$\Sigma_1$}{the longer interval}}
+\begin{proposition}\label{p:weight}
+Let $l\colon\R\setminus\Sigma_1^\circ\to[0,\infty)$ be a bounded continuous function that is nonincreasing on the right of $\Sigma_1$ and nondecreasing on the left. If the exponent on $\Sigma_2$ is at most $l$, then the exponent on $\Sigma_1$ is at most $u_{\Sigma_1}+H_{\Sigma_1}l$.
+\end{proposition}
+\begin{proof}
+Let $\eps>0$, and let $C_\eps\ge1$ be the constant in \eqref{expo} for $S=\Sigma_2$ and $b=l$. Let $\varrho=0$ on $t\Sigma_1^\circ$ and $\varrho(t\eta)=(C_\eps t)^{-1}e^{-2\pi t(l(\eta)+\eps)}\le1$ for $\eta\notin\Sigma_1^\circ$. For $f\in L^2(E)$ we have $\int_\R\abs{\hat f}^2\varrho\le \mathcal E_t(f)+\int_{t\Sigma_2}\abs{\hat f}^2\varrho\le2\mathcal E_t(f)$. Let $\xi\in\Sigma_1$. The function $\varrho(t\xi+\cdot)$ is nondecreasing on $(0,\infty)$ and nonincreasing on $(-\infty,0)$.
+
+Let $J$ be an interval of length $\abs E=1$, $g\in L^2(J)$ and $Q=\int_\R\abs{\hat g}^2\varrho$. The function $V(\eta)=\abs{\hat g(t\eta)}^2$ extends to an entire function of type at most $2\pi t$, and on $\R\setminus\Sigma_1$ we have
+\[
+V(\eta)=C_\eps t\,e^{2\pi t(l(\eta)+\eps)}\,Q\,w(\eta),\qquad\int_{\R\setminus\Sigma_1}w\le\frac1t\le1 .
+\]
+Lemma~\ref{l:PL} with $G=\Sigma_1$, $\ell=1$ and $\varphi=l$ gives $\abs{\hat g(t\xi)}^2\le C\exp\bigl(2\pi t(u_{\Sigma_1}(\xi)+H_{\Sigma_1}l(\xi)+3\eps)\bigr)Q$. The constant does not depend on $g$ and $\xi$. We apply this to the functions $g(x)e(t\xi x)$ in the place of $g$ and use Theorem~\ref{t:weight} for the weight $\varrho(t\xi+\cdot)$; so the same inequality holds for all $f\in L^2(E)$ in the place of $g$. Since $\int\abs{\hat f}^2\varrho\le2\mathcal E_t(f)$, this is the claim.
+\end{proof}
+
+\subsection{Bounds through the maximum of the two parts}
+\begin{proposition}\label{p:long}
+$A(E,\Sigma)\le\frac12Y+(1-q)\,m(E)$.
+\end{proposition}
+\begin{proof}
+Let $\sigma_1=1-q$, $\sigma_2=q$, let $\eps>0$, $F\in\PW_{t\Sigma}$, $\int_{\R\setminus E}\abs F^2\le1$, and $F=F_1+F_2$ with $F_i\in\PW_{t\Sigma_i}$. We apply \eqref{expo} to $f=F\one_E$. The function $r=F-f$ satisfies $\norm r_2\le1$, and $\hat f=-\hat r$ outside of $t\Sigma$; so $\mathcal E_t(f)\le1$. Hence $\norm{F_2}_2^2=\int_{t\Sigma_2}\abs{\hat F}^2\le2\int_{t\Sigma_2}\abs{\hat f}^2+2\le Cte^{2\pi t(Y+\eps)}$ and, with Bernstein's inequality,
+\begin{equation}\label{F2}
+\abs{F_2}+\abs{F_2'}\le Ce^{\pi t(Y+2\eps)}\qquad\text{on }\R .
+\end{equation}
+Let $h>0$ be so small that $C_1h\le\eps$ in Lemma~\ref{l:off} and $m(E_h)\le m(E)+\eps$. By this lemma $\abs F+\abs{F'}\le Ce^{\eps t}$ on $\R\setminus E_h$. Since $F_1=F-F_2$, the functions $F_1$ and $F_1'$ are there also bounded by the right side of \eqref{F2}, with $3\eps$ for $2\eps$.
+
+Let $\mathcal M=\sup_\R\max(\abs{F_1}^2,\abs{F_2}^2)=\abs{F_i(x_0)}^2$, and let $j$ be the other index. We consider two entire functions,
+\[
+Z=\abs{F_1}^2-\abs{F_2}^2=\re\bigl(F\,\overline{(F_1-F_2)}\bigr),\qquad W=F_iF_j'-F_i'F_j=F_iF'-F_i'F .
+\]
+The spectra of $\abs{F_1}^2$ and $\abs{F_2}^2$ lie in $[-t\sigma_1,t\sigma_1]$, and the one of $W$ in $t\Sigma_1+t\Sigma_2$, an interval of length $t(\sigma_1+\sigma_2)\le2t\sigma_1$. On $\R\setminus E_h$ every term of the last expressions has a factor $F$ or $F'$, so $\abs Z+\abs W\le Ce^{\pi t(Y+5\eps)}$ there. By (M2) for $G=E_h$, after a modulation of $W$,
+\begin{equation}\label{ZW}
+\abs Z+\abs W\le C\exp\bigl(2\pi t(\tfrac12Y+\sigma_1m(E)+4\eps)\bigr)\qquad\text{on }\R .
+\end{equation}
+
+Let $\vartheta\in(0,1)$ be such that $\sqrt\vartheta>\sigma_1/(\sigma_1+2k)$. If $\abs{F_j(x_0)}^2\le\vartheta\mathcal M$, then $\abs{Z(x_0)}\ge(1-\vartheta)\mathcal M$. Now let $\abs{F_j(x_0)}^2>\vartheta\mathcal M$. Let $c_1,c_2$ be the centres of $t\Sigma_1,t\Sigma_2$. By Bernstein's inequality $\abs{F_i'-2\pi\sqrt{-1}\,c_iF_i}\le\pi t\sigma_i\mathcal M^{1/2}$ on $\R$, and similarly for $j$. Hence
+\[
+\abs{W(x_0)}\ge2\pi\abs{c_1-c_2}\,\abs{F_iF_j}(x_0)-\pi t\sigma_i\mathcal M^{1/2}\abs{F_j(x_0)}-\pi t\sigma_j\mathcal M .
+\]
+As $2\abs{c_1-c_2}=t(2k+\sigma_1+\sigma_2)$ and $\abs{F_i(x_0)}=\mathcal M^{1/2}$, the right side is at least $\pi t\mathcal M\bigl((\sigma_j+2k)\sqrt\vartheta-\sigma_j\bigr)$, and the last bracket is positive, because $\sigma_j\le\sigma_1$. In both cases $\mathcal M\le C(\abs{Z(x_0)}+\abs{W(x_0)})$. So $\abs F^2\le4\mathcal M$ is bounded by the right side of \eqref{ZW}. We integrate over $E$ and use \eqref{delta}; then $\eps\to0$.
+\end{proof}
+
+\subsection{Three sufficient conditions}
+Let
+\begin{equation}\label{Hstar}
+\rho=\Bigl(\frac{q+k}{1+k}\Bigr)^{1/2},\qquad H_*=\inf_{y>0}\ \frac{\frac12-(1-q)\frac y{1+y^2}}{\frac2\pi\arctan(\rho y)} .
+\end{equation}
+
+\begin{proposition}\label{p:three}
+Each of the following conditions implies $A(E,\Sigma)\le\frac12$:
+\[
+\textup{(A)}\ \ d\ge\frac k{1+k},\qquad\textup{(B)}\ \ Y\le q+(1-q)d,\qquad\textup{(C)}\ \ Y\le H_* .
+\]
+\end{proposition}
+\begin{proof}
+(A) By Lemma~\ref{l:hull} $A(E,\Sigma)\le(1+k)m(E)=\frac12(1+k)(1-d)$. (B) By Proposition~\ref{p:long} $A(E,\Sigma)\le\frac12Y+\frac12(1-q)(1-d)$.
+
+(C) Let $\Sigma_1=[-a_0,a_0]$, $a_0=\frac{1-q}2$, and let $T$ be the interval $[a_0,a_0+k+q]$, the union of the gap and $\Sigma_2$. For $\varsigma>0$ let $l_\varsigma=Y$ on $T$, $l_\varsigma=0$ on the left of $\Sigma_1$ and at all points on the right of $T$ whose distance from $T$ is at least $\varsigma$, and let $l_\varsigma$ be linear in between. This is a continuous function on $\R\setminus\Sigma_1^\circ$. By Proposition~\ref{p:weight} the exponent on $\Sigma_1$ is at most $u_{\Sigma_1}+H_{\Sigma_1}l_\varsigma$. As $\varsigma\to0$ this tends to $u_{\Sigma_1}+Y\omega_{\Sigma_1}(\cdot,T)$, uniformly on $\Sigma_1$, because at the points whose distance from $\Sigma_1$ is at least $k+q$ the density of $\omega_{\Sigma_1}(\xi,\cdot)$ is bounded uniformly in $\xi\in\Sigma_1$. Let $\xi=a_0\cos\phi\in\Sigma_1^\circ$ and $y=\cot\frac\phi2$. Then $u_{\Sigma_1}(\xi)=a_0\sin\phi=(1-q)\frac y{1+y^2}$. The map $z\mapsto(\frac{a_0+z}{a_0-z})^{1/2}$ maps $D_{\Sigma_1}$ onto the right half-plane, $\xi$ to $y$, and $T$ to the part of the imaginary axis with $\abs{\im}\ge(\frac{2a_0+k+q}{k+q})^{1/2}=\frac1\rho$. Hence $\omega_{\Sigma_1}(\xi,T)=\frac2\pi\arctan(\rho y)$. So the exponent on $\Sigma_1$ is at most $\frac12$ if $Y\le H_*$; at the end points of $\Sigma_1$ this follows by continuity. The limit $y\to\infty$ in \eqref{Hstar} shows $H_*\le\frac12$; so the exponent on $\Sigma_2$ is at most $\frac12$, too.
+\end{proof}
+
+\subsection{The choice of the groups}
+\begin{proposition}\label{p:FI}
+For $0\le d<\frac k{1+k}$ let $\mathcal Z(d)=\max\{H_*,q+(1-q)d\}$. Suppose that for every such $d$ there is $D>0$ with
+\begin{equation}\label{FI}
+\mathcal Z(d)\ge(1+2D)n\qquad\text{and}\qquad a(D)\min\bigl\{2\mathcal Z(d),\,4\bigl(\mathcal Z(d)-(1+2D)n\bigr)\bigr\}\ge(1+k)d .
+\end{equation}
+Then $A(E,\Sigma)\le\frac12$ for every finite union $E$ with $\abs E=1$.
+\end{proposition}
+\begin{proof}
+Because of (A) we may assume that $d=1-2m(E)<\frac k{1+k}$. We take $D$ for this $d$ and put $\ell=1+2D$. By Proposition~\ref{p:three} it suffices to show $Y\le\mathcal Z(d)$.
+
+Let $x_0\in E$ be a point with $u_E(x_0)=m(E)$. For $x\in E$ let $\gamma(x)$ be the total length of the gaps of $E$ between $x_0$ and $x$; this function is constant on every component. Let $I$ be the hull of all components with $\gamma\le D$. Then $\abs I\le\abs{E\cap I}+2D\le\ell$. If $E\subset I$, then $Y\le\ell n\le\mathcal Z(d)$ by Proposition~\ref{p:groups}(a). Otherwise let $y_1$ be a point of $E\setminus I$ at which $u_E$ has its maximum over $E\setminus I$, and let $w=\ell-\abs{E\setminus I}\ge2D$. Let $R$ be the group of all components in $E\setminus I$ that lie on the same side of $x_0$ as $y_1$ and satisfy $\abs{\gamma-\gamma(y_1)}<\frac w2$. The length of the hull of $R$ is at most $\abs{E\setminus I}$ plus the variation of $\gamma$ on $R$, so it is less than $\ell$. The interval $I$, the hull of $R$ and all other components of $E\setminus I$ are disjoint intervals of lengths at most $\ell$, and they cover $E$. Let $\lambda=u_E(y_1)$ and let $\lambda'=u_E(y_2)$ be the maximum of $u_E$ over $E\setminus(I\cup R)$, or $\lambda'=0$ if this set is empty. In Proposition~\ref{p:groups} we then have $\lambda_1=\lambda$ and $\lambda_2\le\lambda'$.
+
+The gaps between $x_0$ and $y_1$, and between $x_0$ and $y_2$, have a total length of more than $D$. Between $y_1$ and $y_2$ it is at least $\frac w2\ge D$ if they lie on the same side of $x_0$, and more than $2D$ otherwise. So Theorem~\ref{t:three} gives $2m(E)+2a(D)(\lambda+\lambda')\le1$ (by its last statement if $\lambda'=0$), that is, $\lambda+\lambda'\le\frac d{2a(D)}$. By Proposition~\ref{p:groups}(a)
+\[
+Y\le\max\Bigl\{\frac{(1+k)d}{2a(D)},\ \ell n+\frac{(1+k)d}{4a(D)}\Bigr\}\le\mathcal Z(d),
+\]
+where the last inequality is \eqref{FI}.
+\end{proof}
+
+\section{The inequality between elementary functions}\label{s:elem}
+
+Let $0<q\le\frac12$ and $0<k<\frac12$. We verify the assumption of Proposition~\ref{p:FI} if $q\le1000k$; for $q\ge1000k$ we give a direct argument. We use the notation of Section~\ref{s:red}, $\tau=q/k$, $R=q+\frac k2$, and
+\begin{equation}\label{U}
+U(x)=\Bigl(\bigl(1-q+\tfrac k2+x\bigr)(R-x)\Bigr)^{1/2},\qquad U_*=\bigl(q(1-q+k)\bigr)^{1/2},\qquad\Lambda=2\arsinh\sqrt{2\tau+1}.
+\end{equation}
+If the origin is the centre of the gap, then $\Sigma_1=[-(1-q)-\frac k2,-\frac k2]$, $\Sigma_2=[\frac k2,R]$, and $U$ is the Martin function of the hull of $\Sigma$ on this hull. Since $U^2$ is concave and $q\le\frac12$, the minimum of $U$ on the gap is $U(\frac k2)=U_*$, and $U$ is decreasing on $[\frac k2,R]$.
+
+\subsection{Bounds for \texorpdfstring{$H_*$ and $n$}{H and n}}
+Let $\beta=1-q$ if $q\le\frac1{10}$, and $\beta=1-\frac q2$ if $q>\frac1{10}$. We put
+\begin{equation}\label{Hlow}
+\underline H=\frac\pi4\cdot\frac{\beta q}{\arctan\rho},\qquad n_1=\frac q{2a(k)},\qquad n_2=\max_{\frac1{2\tau+1}\le s\le1}\Bigl(U(sR)-\frac{U_*}\Lambda\arcosh\frac1s\Bigr).
+\end{equation}
+
+\begin{lemma}\label{l:HN}
+$H_*\ge\underline H$. For $\frac1{10}\le q\le\frac12$ the proof is computer-assisted.
+\end{lemma}
+\begin{proof}
+We put $y=\frac{1+s}{1-s}$ in \eqref{Hstar}, $-1<s<1$. Then $\frac12-(1-q)\frac y{1+y^2}=\frac q2+(1-q)\frac{s^2}{1+s^2}$. So the claim is
+\begin{equation}\label{HN2}
+\beta\,\frac{\arctan(\rho y)}{\arctan\rho}\le1+\frac{1-q}q\cdot\frac{2s^2}{1+s^2} .
+\end{equation}
+For $s\le0$ this is clear, because $y\le1$. Let $s>0$. The function $x\mapsto\frac x{(1+x^2)\arctan x}$ is decreasing on $(0,\infty)$: the derivative of its reciprocal $(x+\frac1x)\arctan x$ is $(1-\frac1{x^2})\arctan x+\frac1x>0$, since $\arctan x<x$. Therefore the logarithmic derivative of $\arctan(\rho y)/\arctan\rho$ with respect to $\rho$ is negative. As $\rho^2=\frac{q+k}{1+k}\ge q$, it suffices to prove \eqref{HN2} for $\rho=\sqrt q$.
+
+Let $q\le\frac1{10}$, $\beta=1-q$. If $s\le\frac12-q$, we use $\arctan(\rho y)\le y\arctan\rho$; the right side of \eqref{HN2} minus $(1-q)y$ is equal to
+\[
+\frac{(q-s)^2+s^2(1-2q-2s)+q^2s(1+s+s^2)}{q(1-s)(1+s^2)}\ge0 .
+\]
+If $\frac12-q\le s\le\frac34$, then $s\ge\frac25$, and $10s^2-9s+1\le0$ on $[\frac25,\frac34]$, that is, $1+s^2\le9s(1-s)$. So the left side of \eqref{HN2} is at most $y=1+\frac{2s}{1-s}\le1+\frac{18s^2}{1+s^2}$, which is at most the right side. If $s\ge\frac34$, then we use $\arctan\sqrt q\ge0.968\sqrt q$: the left side is at most $(1-q)\frac{1.63}{\sqrt q}$, the right side is at least $\frac{1-q}q\cdot\frac{18}{25}$, and $1.63\sqrt q\le0.52<\frac{18}{25}$.
+
+For $\frac1{10}\le q\le\frac12$, $\beta=1-\frac q2$ and $0\le s<1$ we have verified \eqref{HN2} with $\rho=\sqrt q$ by ball arithmetic; see Section~\ref{s:comp}.
+\end{proof}
+
+\begin{lemma}\label{l:n}
+$n\le n_1$. If $x\in[\frac k2,R]$, then $u_\Sigma(x)\le U(x)-\frac{U_*}\Lambda\arcosh\frac Rx$. In particular $n\le n_2$.
+\end{lemma}
+\begin{proof}
+The last statement of Theorem~\ref{t:three} for the set $\Sigma$ gives $2\max_{\Sigma_1}u_\Sigma+2a(k)n\le1$, and $\max_{\Sigma_1}u_\Sigma\ge\max u_{\Sigma_1}=\frac{1-q}2$ by (M1). This is the first bound.
+
+Let $T_0=[-\frac k2,\frac k2]$ be the gap. By \eqref{split} for $\Sigma$ and its hull $u_\Sigma=U-H_\Sigma[U]\le U-U_*\,\omega_\Sigma(\cdot,T_0)$ on $\Sigma$. Let $\Omega=\C\setminus((-\infty,-R]\cup[R,\infty))$. Since $1-q+\frac k2\ge R$, we have $\Omega\setminus T_0\subset D_\Sigma$. Let $G(\cdot,s)$ be the Green function of $\Omega$ with the pole $s\in(-R,R)$. The map $z\mapsto(\frac{R+z}{R-z})^{1/2}$ of $\Omega$ onto the right half-plane gives for real $x$
+\[
+G(x,s)=\log\frac{R^2-xs+\sqrt{(R^2-x^2)(R^2-s^2)}}{R\abs{x-s}}\le\log\frac{2R}{\abs{x-s}},
+\]
+because $\sqrt{(R^2-x^2)(R^2-s^2)}\le R^2-\abs{xs}$. Let $\nu$ be the equilibrium measure of $T_0$, and $V=\int G(\cdot,s)\,d\nu(s)$. The capacity of $T_0$ is $\frac k4$. So $V\le\log(2R)+\log\frac4k=\log(8\tau+4)$ on $T_0$. The function $V$ is bounded and harmonic in $\Omega\setminus T_0$ and tends to $0$ at $\partial\Omega$ and at $\infty$. By the maximum principle in $\Omega\setminus T_0$ we get $\omega_\Sigma(x,T_0)\ge V(x)/\log(8\tau+4)$ for $x\in[\frac k2,R]$. Moreover $\Lambda=2\log(\sqrt{2\tau+1}+\sqrt{2\tau+2})\ge\log(8\tau+4)$.
+
+It remains to show $V(x)\ge\arcosh\frac Rx$. The measure $\nu$ is symmetric, so $V(x)=\frac12\int(G(x,s)+G(x,-s))\,d\nu(s)$. The function $z\mapsto G(z,s)+G(z,-s)$ is the Green function of $\C\setminus[R^2,\infty)$ with the pole $s^2$ at the point $z^2$. For $\abs s<x$ this gives
+\[
+G(x,s)+G(x,-s)=\log\frac{\sqrt{R^2-s^2}+\sqrt{R^2-x^2}}{\sqrt{R^2-s^2}-\sqrt{R^2-x^2}}\ge\log\frac{R+\sqrt{R^2-x^2}}{R-\sqrt{R^2-x^2}}=2\arcosh\frac Rx .
+\]
+The last claim follows with $x=sR$, because $\frac k{2R}=\frac1{2\tau+1}$.
+\end{proof}
+
+\subsection{The case \texorpdfstring{$q\le1000k$}{q <= 1000k}}\label{s:comp}
+\begin{lemma}\label{l:four}
+Let $D>0$, $\ell=1+2D$, $a=a(D)$, $H'\le H_*$, $n'\ge n$, and
+\[
+Z_2=\max\{H',\rho^2\},\qquad m=\min\Bigl\{k,\ (1+k)\frac{\max\{H'-q,0\}}{1-q}\Bigr\} .
+\]
+If
+\begin{equation}\label{four}
+H'\ge\ell n',\quad2aZ_2\ge k,\quad4a(Z_2-\ell n')\ge k,\quad2aH'\ge m,\quad4a(H'-\ell n')\ge m ,
+\end{equation}
+then \eqref{FI} holds with this $D$ for all $d\in[0,\frac k{1+k})$.
+\end{lemma}
+\begin{proof}
+We have $\mathcal Z(d)\ge\mathcal Z'(d):=\max\{H',q+(1-q)d\}$. The first inequality in \eqref{FI} follows from $H'\ge\ell n'$. Let $d_0=m/(1+k)$. On $[0,d_0]$ we have $\mathcal Z'\ge H'$ and $(1+k)d\le m$, so the last two inequalities in \eqref{four} give the second part of \eqref{FI}. If $m=k$, then $d_0=\frac k{1+k}$ and we are done. Otherwise $\mathcal Z'(d)=q+(1-q)d$ is linear on $[d_0,\frac k{1+k}]$, so it suffices to consider the end points. The point $d_0$ is done, and for $d=\frac k{1+k}$ we have $(1+k)d=k$ and $\mathcal Z'(d)=\max\{H',\rho^2\}=Z_2$, because $q+(1-q)\frac k{1+k}=\rho^2$.
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{p:comp}
+Let $0<q\le\frac12$, $0<k<\frac12$ and $q\le1000k$. Then the assumption of Proposition~\textup{\ref{p:FI}} is satisfied.
+\end{proposition}
+\begin{proof}
+We verify \eqref{four} with $H'\le\underline H$ and with
+\[
+D=0.36\ (\tau\le\tfrac12),\quad0.2\ (\tfrac12\le\tau\le1),\quad0.12\ (1\le\tau\le3),\quad0.1\ (3\le\tau\le30),\quad0.03\ (30\le\tau\le1000).
+\]
+For $\tau\le1$ we take $n'=n_1$ and the variables $(k,\tau)\in[0,\frac12]\times[0,1]$, and we multiply all inequalities by $\rho/q$. For $\tau\ge1$ we take $n'=\min\{n_1,n_2\}$ and the variables $(q,\tau)\in[0,\frac12]\times[1,1000]$, and we multiply by $q^{-1/2}$. We have
+\begin{gather*}
+\frac\rho q\,\underline H=\frac{\pi\beta}4\cdot\frac\rho{\arctan\rho},\qquad\frac\rho q\,n_1=\frac{(1+2k)\sqrt{1+\tau}}{4(1+k)},\\
+\frac{\underline H}{\sqrt q}=\frac{\pi\beta}4\Bigl(\frac{\tau+q}{\tau+1}\Bigr)^{1/2}\frac\rho{\arctan\rho},\qquad\frac{n_1}{\sqrt q}=\frac{(1+2k)\sqrt\tau}{4\sqrt{1+k}},\\
+\frac{U(sR)}{\sqrt q}=\Bigl(\bigl(1-q(1-s)+\tfrac k2(1+s)\bigr)\bigl(1+\tfrac1{2\tau}\bigr)(1-s)\Bigr)^{1/2},\qquad\frac{U_*}{\sqrt q}=(1-q+k)^{1/2}.
+\end{gather*}
+For $\tau\le1$ the quantity $\frac\rho qk=\frac\rho\tau$ is not bounded. But $Z_2\ge\rho^2=k\frac{1+\tau}{1+k}$; so the second inequality in \eqref{four} follows from $2a(1+\tau)\ge1+k$, and the third one follows from the first one and
+\[
+4a(1+\tau)\Bigl(1-\frac{\ell n'}{H'}\Bigr)\ge1+k .
+\]
+The last inequality holds for small $k$, but not on the whole rectangle (for example, not for $k=\frac12$). On the other boxes we have $k>0$, and there we divide the third inequality in \eqref{four} by $k$ and verify
+\[
+4a\max\Bigl\{\frac{1+\tau}{1+k}-\frac{\ell n'}k,\ \frac{H'-\ell n'}k\Bigr\}\ge1,\qquad\text{where}\quad\frac1k=\frac\tau\rho\cdot\frac\rho q .
+\] In $m$ the first term is used only for $\tau>0$. After this all functions are continuous on the closed rectangles, also on the sides $k=0$ and $q=0$.
+
+The program \texttt{cert\_FI.py}, which accompanies this paper, divides the rectangles by bisection into boxes and proves the five inequalities on every box with ball arithmetic \cite{Joh} (in the library FLINT). On a box the multiplied quantity $H'$ is a constant, namely a lower bound of the multiplied $\underline H$. For $\tau\ge1$ the program first tries the stronger inequalities $H'\ge\ell n'$, $2aH'\ge k$ and $4a(H'-\ell n')\ge k$, which are sufficient because $Z_2\ge H'$ and $m\le k$. If this fails and $q_0>\frac1{100}$, where $q_0$ is the smallest $q$ in the box, then it verifies \eqref{four} without the factor $q^{-1/2}$; in this case $H'$ itself is a constant, namely $\sqrt{q_0}$ times the lower bound of $\underline H/\sqrt q$. The other functions are built from factors and summands that are monotone in each variable, and each of these is bounded by its value at a corner of the box. For the maximum in $n_2$ the interval $[0,1]$ is divided into about one hundred parts. The program needs $104$ boxes for $\tau\le1$ and $425$ boxes for $\tau\ge1$, including those that were divided. A first part of the program proves \eqref{HN2} for $\rho=\sqrt q$, $\beta=1-\frac q2$, $\frac3{32}\le q\le\frac12$, $0\le s<1$ with $10597$ boxes; it starts at $\frac3{32}<\frac1{10}$, because $\frac1{10}$ is not a binary number. The running time is less than one second.
+\end{proof}
+
+\subsection{The case \texorpdfstring{$q\ge1000k$}{q >= 1000k}}
+\begin{proposition}\label{p:short}
+Let $0<q\le\frac12$, $q\ge1000k$, and let $\Sigma$ be as in Section~\textup{\ref{s:red}}. Then $A(E,\Sigma)\le\frac12$ for every finite union $E$ with $\abs E=1$.
+\end{proposition}
+\begin{proof}
+By (A) in Proposition~\ref{p:three} we may assume $d<\frac k{1+k}$. Let
+\[
+c=\min\{0.09,\,1.3/\Lambda\},\qquad D=\frac c{10},\qquad e_0=\frac k{2a(D)} .
+\]
+
+\emph{Step 1: the exponent on $\Sigma$ is at most $(1+2D)u_\Sigma+e_0$.} Let $x_0$ and $I$ be as in the proof of Proposition~\ref{p:FI}, for this $D$. Then $\abs I\le1+2D$, and the last statement of Theorem~\ref{t:three} gives $u_E\le\frac d{2a(D)}\le\frac{e_0}{1+k}$ on $E\setminus I$. Proposition~\ref{p:groups}(b), with $I_0=I$ and the components of $E\setminus I$ as the other intervals, is the claim.
+
+Let $\hat u(x)=\max_{[x,R]}u_\Sigma$ for $x\in[-\frac k2,R]$. Let $l=(1+2D)\hat u+e_0$ on this interval, the union of the gap and $\Sigma_2$. By Step~1 the exponent on $\Sigma_2$ is at most $l$, and $l$ is nonincreasing. We continue $l$ on the right of $R$ by a linear function that decreases to $0$ on a short interval, and by $0$, and we put $l=0$ on the left of $\Sigma_1$, as in the proof of Proposition~\ref{p:three}. Then Proposition~\ref{p:weight} shows, together with $u_{\Sigma_1}=U-H_{\Sigma_1}[U]$, that the exponent on $\Sigma_1$ is at most
+\begin{equation}\label{b}
+b=U-H_{\Sigma_1}\bigl[(U-l)\one_{[-k/2,R]}\bigr].
+\end{equation}
+
+\emph{Step 2: $U-\hat u\ge cU_*$ on $[-\frac k2,\frac R4]$ and $U\ge\hat u$ on $[\frac R4,R]$.} The second claim is clear, since $U$ is decreasing on $[\frac k2,R]$. For the first one let $x\le\frac R4$. On the gap $\hat u=\hat u(\frac k2)$ and $U\ge U_*=U(\frac k2)$; so we may assume $x\ge\frac k2$. Let $x'\in[x,R]$. If $x'\le\frac R2$, then $u_\Sigma(x')\le U(x')-\frac{U_*}\Lambda\arcosh2\le U(x)-1.3\frac{U_*}\Lambda$ by Lemma~\ref{l:n}. If $x'\ge\frac R2$, then $u_\Sigma(x')\le U(\frac R2)\le U(x)-(U(\frac R4)-U(\frac R2))$. With $a_1=1-q+\frac k2\ge R$ we have
+\[
+U(\tfrac R4)^2-U(\tfrac R2)^2=\frac{a_1R}4-\frac{R^2}{16}\ge\frac3{16}a_1R,\qquad U(\tfrac R4)+U(\tfrac R2)\le\Bigl(\sqrt{\tfrac{15}{16}}+\sqrt{\tfrac34}\Bigr)\sqrt{a_1R},
+\]
+so $U(\frac R4)-U(\frac R2)\ge0.1\sqrt{a_1R}\ge0.1\,U_*$, because $a_1R=q(1-q)+\frac k2+\frac{k^2}4\ge U_*^2$.
+
+\emph{Step 3: $U-l\ge(c\one_{[-k/2,R/4]}-0.24c)\,U_*$ on $[-\frac k2,R]$.} By definition $U-l=(1+2D)(U-\hat u)-2DU-e_0$. On $[-\frac k2,R]$ we have $U\le1.001\,U_*$: if the maximum $\frac{1+k}2$ of $U$ is attained at a point $q-\frac12\le-\frac k2$, then $U^2\le U(-\frac k2)^2=U_*^2+k(1-2q)$, and $k(1-2q)\le\frac q{1000}(1-q)$; otherwise $0\le\frac12-q<\frac k2$ and $\frac{(1+k)^2}4-U_*^2=(\frac{1+k}2-q)^2\le k^2$. So $2DU\le0.2002\,cU_*$. Since $D\le0.009$, we have $a(D)\ge1.97\sqrt D$ and $e_0\le0.81\,k/\sqrt c$. As $U_*^2\ge\frac q2\ge q^2$, it follows that $e_0/U_*\le0.81/(\tau\sqrt c)$. Now $\tau c^{3/2}\ge27$: at $\tau=1000$ we have $\Lambda<9$ and $c=0.09$, and $\tau\Lambda^{-3/2}$ is increasing for $\tau\ge1000$, because $\Lambda>\frac32$ and $\frac{d\Lambda}{d\tau}=2\bigl((2\tau+1)(2\tau+2)\bigr)^{-1/2}<\frac1\tau$. Hence $e_0\le0.03\,cU_*$.
+
+\emph{Step 4: $b\le\frac12$ on $\Sigma_1$.} Let $\xi\in\Sigma_1^\circ$ and $\omega=\omega_{\Sigma_1}(\xi,[-\frac k2,R])$. On the right of $\Sigma_1$ the density of $\omega_{\Sigma_1}(\xi,\cdot)$ at the distance $s$ from $\Sigma_1$ is the product of $s^{-1/2}$ and a decreasing function of $s$ (see the proof of Lemma~\ref{l:PL}; here one has $\C$ without two half-lines, and the density is $\frac1\pi\frac{\sqrt{\delta(\abs{\Sigma_1}-\delta)}}{(s+\delta)\sqrt{s(s+\abs{\Sigma_1})}}$, where $\delta$ is the distance of $\xi$ from the right end point). So the first quarter of $[-\frac k2,R]$, which is contained in $[-\frac k2,\frac R4]$, has at least half of the measure $\omega$: for a decreasing function $\phi\ge0$ we have $\int_0^{r/4}s^{-1/2}\phi\,ds\ge\phi(\frac r4)\sqrt r\ge\int_{r/4}^rs^{-1/2}\phi\,ds$. By Step~3 and \eqref{b}
+\[
+b(\xi)\le U(\xi)-\bigl(\tfrac12-0.24\bigr)c\,\omega\,U_* .
+\]
+So $b(\xi)\le\frac12$ if $U(\xi)\le\frac12$. Let $U(\xi)>\frac12$. As $U(\xi)^2=\frac{(1+k)^2}4-(\xi-q+\frac12)^2$, we have $\abs{\xi-q+\frac12}\le\sqrt{\frac k2+\frac{k^2}4}\le0.0224\sqrt q$. The centre of $\Sigma_1$ is $q-\frac12-\frac{q+k}2$. So $\xi$ lies at most $0.0224\sqrt q-\frac q2\le0.0003$ on the left of the centre. In the notation of the proof of Proposition~\ref{p:three} this means $y\ge0.998$, and
+\[
+\omega=\frac2\pi\arctan(\rho y)\ge\frac2\pi\arctan(0.998\sqrt q)\ge0.55\sqrt q .
+\]
+With $U_*\ge\sqrt{q/2}$ we obtain $b(\xi)\le\frac{1+k}2-0.26\cdot0.55\cdot0.7\,cq\le\frac{1+k}2-0.1\,cq\le\frac12$, because $\tau c\ge5$. At the end points of $\Sigma_1$ the claim follows by continuity.
+
+\emph{Step 5: $l\le\frac12$ on $\Sigma_2$.} By Steps 2 and 3 $l(\frac k2)\le U_*-0.76\,cU_*\le\frac{1+k}2(1-0.76c)\le\frac12$, because $k\le\frac1{2\tau}\le0.76c$.
+
+So the exponent on $\Sigma$ is at most $\frac12$, and $A(E,\Sigma)\le\frac12$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main}}\label{s:proof}
+
+Let $E$ and $\Sigma$ be finite unions, and let $\Sigma$ have at most two components. We show $A(E,\Sigma)\le\frac12\abs E\abs\Sigma$. By the scaling rules in Section~\ref{s:prelim} we may assume $\abs E=\abs\Sigma=1$. If $\Sigma$ is an interval, then this is contained in Lemma~\ref{l:hull}. Otherwise let $1-q$ and $q\le\frac12$ be the lengths of the two components and $k>0$ their distance.
+
+If $k\ge\frac12$, then Theorem~\ref{t:gap} gives $A(E,\Sigma)=\frac1{2\pi}\kappa(E,\Sigma)\le\frac12\bigl(1-q+\frac q{2k}\bigr)\le\frac12$. If $k<\frac12$ and $q\le1000k$, then we use Propositions~\ref{p:comp} and~\ref{p:FI}. If $k<\frac12$ and $q\ge1000k$, then we use Proposition~\ref{p:short}.
+
+Now Theorem~\ref{t:shape} with $N=2$ gives \eqref{pi} for every measurable set $E$ of finite measure and every union $\Sigma$ of at most two intervals; the end points of the intervals play no role. If we put $\hat f$ in the place of $f$ in \eqref{abn}, we see that $C(E,\Sigma)=C(\Sigma,-E)$. So the same bound holds if $E$ is the union of at most two intervals and $\Sigma$ is arbitrary.\qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{AS} L.~D.~Abreu, M.~Speckbacher, \emph{Optimal concentration in the Paley--Wiener space}, preprint, arXiv:2607.19192 (2026).
+\bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), no.~3, 258--267, doi:10.1016/0022-1236(77)90056-8.
+\bibitem{BLM} R.~Ba\~nuelos, R.~Lata{\l}a, P.~J.~M\'endez-Hern\'andez, \emph{A Brascamp--Lieb--Luttinger-type inequality and applications to symmetric stable processes}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{129} (2001), no.~10, 2997--3008, doi:10.1090/S0002-9939-01-06137-8.
+\bibitem{DS1} D.~L.~Donoho, P.~B.~Stark, \emph{Uncertainty principles and signal recovery}, SIAM J.\ Appl.\ Math.\ \textbf{49} (1989), no.~3, 906--931, doi:10.1137/0149053.
+\bibitem{EY} A.~Eremenko, P.~Yuditskii, \emph{Comb functions}, in: Recent advances in orthogonal polynomials, special functions, and their applications, Contemp.\ Math.\ \textbf{578}, Amer.\ Math.\ Soc., Providence, RI, 2012, pp.~99--118, doi:10.1090/conm/578/11472, arXiv:1109.1464.
+\bibitem{Fuc} W.~H.~J.~Fuchs, \emph{On the eigenvalues of an integral equation arising in the theory of band-limited signals}, J.\ Math.\ Anal.\ Appl.\ \textbf{9} (1964), no.~3, 317--330, doi:10.1016/0022-247X(64)90017-4.
+\bibitem{Iv} Curated by Paata Ivanisvili, \emph{On the exponent in the Amrein--Berthier--Nazarov uncertainty inequality}, preprint, 2026.
+\bibitem{TI} Curated by Paata Ivanisvili, \emph{Two intervals of equal length against an arbitrary set in the uncertainty principle}, preprint, 2026.
+\bibitem{SI} Curated by Paata Ivanisvili, \emph{Short intervals and optimal shapes in the Amrein--Berthier--Nazarov uncertainty inequality}, preprint, 2026.
+\bibitem{Joh} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.\ Comput.\ \textbf{66} (2017), no.~8, 1281--1292, doi:10.1109/TC.2017.2690633, arXiv:1611.02831.
+\bibitem{KK} P.~Kargaev, E.~Korotyaev, \emph{Effective masses and conformal mappings}, Comm.\ Math.\ Phys.\ \textbf{169} (1995), no.~3, 597--625, doi:10.1007/BF02099314.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{PS} Curated by Paata Ivanisvili, problem sheet N131 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem{Ran} T.~Ransford, \emph{Potential theory in the complex plane}, London Mathematical Society Student Texts \textbf{28}, Cambridge University Press, Cambridge, 1995.
+\end{thebibliography}
+
+\end{document}
