@@ -1,0 +1,15 @@
+# Curated by Paata Ivanisvili
+1. formula (1.3): left side = int |F|^2, right side by (1.3); no input from the proof
+  N=1 b=1.0 |E|=1.2  left=0.444546865756  right=0.444546836319  diff=2.94e-8  (continuous part 0.405457)
+  N=2 b=1.7 |E|=1.15  left=7.39190042482  right=7.39190047107  diff=-4.63e-8  (continuous part 1.95939)
+  N=3 b=0.8 |E|=1.4  left=0.422070267192  right=0.422070008046  diff=2.59e-7  (continuous part 0.142849)
+  N=2 b=2.3 |E|=0.99  left=110.871095502  right=110.871094455  diff=1.05e-6  (continuous part 56.4015)
+2. formula (1.4), general F (only square integrable, c_j random, no extra decay)
+  b=1.0 a=1.0 left=14.2076227079 right=14.2076227059 diff=1.95e-9
+  b=3.0 a=0.25 left=14.5388608678 right=14.5388608621 diff=5.66e-9
+  b=0.5 a=0.3 left=0.545558594929 right=0.545558594867 diff=6.12e-11
+3. equality case (1.6): S(x)=sin(pi b sqrt(x^2-a^2))/sqrt(x^2-a^2), and the formula with I_0
+  b=1.0 a=1.0  int|S/pi|^2=15.5616574044  int coth |S/pi|^2=15.5616574044  diff=1.0e-14;  transform at 0.37: 3.16278698281 = 3.16278698281
+  b=2.5 a=0.7  int|S/pi|^2=1742.0298592604  int coth |S/pi|^2=1742.0298592604  diff=2.5e-14;  transform at 0.37: 28.4898147133 = 28.4898147133
+4. sign in x S(x) for x -> -inf: x S(x) - sin(pi b x) and x S(x) + sin(pi b x) at x = -1000.3, b=1, a=1
+   0.00092361 -1.6171

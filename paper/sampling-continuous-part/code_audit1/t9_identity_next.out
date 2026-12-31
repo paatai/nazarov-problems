@@ -1,0 +1,18 @@
+# Curated by Paata Ivanisvili
+identity: int_0^pi cosh(c sin s) cos(c t cos s) ds - pi I_0(c sqrt(1-t^2))
+   c = 0.7  t = 0.0   difference 0.0
+   c = 0.7  t = 0.4   difference 0.0
+   c = 0.7  t = 0.95   difference 0.0
+   c = 0.7  t = 1.0   difference 0.0
+   c = 3.0  t = 0.0   difference -2.068e-25
+   c = 3.0  t = 0.4   difference 4.136e-25
+   c = 3.0  t = 0.95   difference -5.17e-26
+   c = 3.0  t = 1.0   difference -5.17e-26
+   c = 9.0  t = 0.0   difference 0.0
+   c = 9.0  t = 0.4   difference 1.588e-22
+   c = 9.0  t = 0.95   difference 2.068e-25
+   c = 9.0  t = 1.0   difference -5.17e-26
+kernel K(x,y) = sin(c r)/r: (int K(x,y) psi(y) dy)/psi(x) at several x, and pi lambda_0 psi(0)/psi(1)
+   c = 1.0 ['2.12089440279578', '2.12089440279578', '2.12089440279578', '2.12089440279578']    2.12089440279578
+   c = 5.0 ['62.5039048834952', '62.5039048834952', '62.5039048834952', '62.5039048834952']    62.5039048834952
+crossing of the two upper bounds at c about 474.94

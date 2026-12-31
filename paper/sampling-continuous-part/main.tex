@@ -1,0 +1,432 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sampling formulas with a continuous part, and explicit Remez inequalities in L2},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{question}{Question}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\clo}[1]{\overline{#1}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[Sampling formulas with a continuous part]{Sampling formulas with a continuous part,\\ and explicit Remez inequalities in $L^2$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A38, 94A20; Secondary 30H10, 30J05, 41A17, 42A05, 94A12}
+\keywords{sampling theorem, time and band limiting, Remez inequality, uncertainty principle, model spaces, isometric measures, Kaiser--Bessel window, harmonic measure}
+
+\begin{abstract}
+Let $F\in L^2(\R)$ have its Fourier transform in an interval of length $b$, and let $E\subset\R$ be a finite union of intervals. We prove an exact formula: $\int_\R\abs F^2$ is equal to $\int_E\coth(\pi b\,v)\abs F^2$, where $0<v\le\frac12\abs E$ is an explicit function on $E$, plus a weighted sum of the numbers $\abs{F(x)}^2$ over an explicit countable set outside $E$. If $E$ is one interval that shrinks to a point, this becomes the classical sampling formula. For $E=(-a,a)$ we have $v(x)=\sqrt{a^2-x^2}$, and the inequality $\int_{-a}^a\coth(\pi b\sqrt{a^2-x^2})\abs{F(x)}^2dx\le\int_\R\abs F^2$ is sharp; the only extremal functions are the Fourier transforms of the Kaiser--Bessel window, $\sin(\pi b\sqrt{x^2-a^2})/\sqrt{x^2-a^2}$. The same formula shows that the largest eigenvalue $\lambda_0(c)$ of time and band limiting, with $c=\pi ab$, is a mean value of $\tanh(c\sqrt{1-x^2})$, $-1<x<1$. The general formula implies for all measurable sets $E$ that $\int_\R\abs F^2\le\frac12(1+e^{\pi b\abs E})\int_{\R\setminus E}\abs F^2$; the exponent is the best possible one. We also prove such formulas on the unit circle $\T$, for polynomials and for rational functions with prescribed poles outside the closed unit disc. For polynomials of degree less than $n$ and sets $A\subset\T$ of normalized measure $\gamma>0$ they give $\int_\T\abs P^2\le\frac12\bigl(1+\cot^{2n}\frac{\pi\gamma}4\bigr)\int_A\abs P^2$. The proofs are short: one only has to find a bounded analytic function with suitable boundary values.
+\end{abstract}
+
+\maketitle
+
+\section{Results}\label{s:intro}
+
+\subsection{Functions with bounded spectrum}\label{ss:line}
+Let $\hat F(\xi)=\int_\R F(x)e^{-2\pi ix\xi}\,dx$. We say that $F\in L^2(\R)$ has its spectrum in a set $\Sigma$ if $\hat F=0$ almost everywhere outside $\Sigma$. If $\Sigma$ is bounded, then $F$ is the restriction of an entire function to $\R$, and $F(x)$ denotes its values. For measurable $E\subset\R$ let $\abs E$ be the Lebesgue measure of $E$, and let $\clo E$ be the closure of $E$.
+
+Let $E=(a_1,b_1)\cup\dots\cup(a_N,b_N)$, $N\ge1$, be a union of bounded intervals with $a_1<b_1<a_2<b_2<\dots<a_N<b_N$, and let
+\begin{equation}\label{q}
+q(x)=\prod_{j=1}^N\frac{x-b_j}{x-a_j} .
+\end{equation}
+We have $q<0$ on $E$ and $q>0$ on $\R\setminus\clo E$, and outside $\clo E$ the function $q$ is increasing on every interval, because $\frac{q'}q=\sum_j\frac{b_j-a_j}{(x-a_j)(x-b_j)}$. Let
+\begin{equation}\label{vphi}
+v=\abs E\,\frac{\abs q^{1/2}}{1+\abs q}\quad\text{on }E,\qquad\varphi=\abs E\,\frac{q^{1/2}}{1-q}\quad\text{on }\{x\in\R\setminus\clo E:q(x)\ne1\} .
+\end{equation}
+So $0<v\le\frac12\abs E$, and $\varphi$ is increasing on every interval on which it is defined. The equation $q=1$ has exactly one solution in each bounded component of $\R\setminus\clo E$, and none in the unbounded ones. If $E=(-a,a)$, then $v(x)=\sqrt{a^2-x^2}$, and $\varphi(x)=\pm\sqrt{x^2-a^2}$ for $\pm x>a$.
+
+\begin{theorem}\label{t:line}
+Let $E$ be as above, and let $F\in L^2(\R)$ have its spectrum in an interval of length $b$. Then
+\begin{equation}\label{exact}
+\int_\R\abs F^2\,dx=\int_E\coth(\pi b\,v)\,\abs F^2\,dx+\sum_{x\in\Lambda}\frac{\abs{F(x)}^2}{b\,\varphi'(x)},
+\end{equation}
+where $\Lambda$ is the set of all $x\in\R\setminus\clo E$ with $q(x)\ne1$ and $b\,\varphi(x)\in\Z$. In particular, for $a>0$ and $x_k=\sqrt{a^2+k^2/b^2}$
+\begin{equation}\label{one}
+\int_\R\abs F^2\,dx=\int_{-a}^a\coth\bigl(\pi b\sqrt{a^2-x^2}\bigr)\abs{F(x)}^2\,dx+\frac1b\sum_{k=1}^\infty\frac k{\sqrt{k^2+a^2b^2}}\,\bigl(\abs{F(x_k)}^2+\abs{F(-x_k)}^2\bigr) .
+\end{equation}
+\end{theorem}
+
+For $a\to0$ the integral over $(-a,a)$ in \eqref{one} tends to $\frac1b\abs{F(0)}^2$, and \eqref{one} becomes the sampling formula $\int_\R\abs F^2=\frac1b\sum_{k\in\Z}\abs{F(\frac kb)}^2$. So in \eqref{one} one point of the lattice $\frac1b\Z$ is replaced by the interval $(-a,a)$, and the other points move outwards. For $N\ge2$ the points of $\Lambda$ accumulate at the $N-1$ points with $q=1$, from both sides, and the weights $1/(b\,\varphi')$ tend to $0$ there.
+
+\begin{corollary}\label{c:sharp}
+Let $E$ and $F$ be as in Theorem~\textup{\ref{t:line}}. Then
+\begin{equation}\label{sharp}
+\int_E\coth(\pi b\,v)\,\abs F^2\,dx\le\int_\R\abs F^2\,dx .
+\end{equation}
+If $F\ne0$, then equality holds if and only if $E=(x_0-a,x_0+a)$ is one interval and
+\begin{equation}\label{kaiser}
+F(x)=C\,e^{2\pi i\xi_0x}\,\frac{\sin\bigl(\pi b\sqrt{(x-x_0)^2-a^2}\bigr)}{\sqrt{(x-x_0)^2-a^2}},
+\end{equation}
+where $\xi_0$ is the centre of the interval of length $b$ that contains the spectrum, and $C\in\C$.
+\end{corollary}
+The function in \eqref{kaiser} for $x_0=\xi_0=0$ and $C=\frac1\pi$ is $\int_{-b/2}^{b/2}I_0\bigl(2\pi a\sqrt{b^2/4-\xi^2}\bigr)e^{2\pi ix\xi}\,d\xi$, where $I_0$ is the modified Bessel function. So it is the Fourier transform of the window of Kaiser \cite{Kai}, which is used in signal processing as a simple substitute for the first prolate spheroidal function, that is, for the Fourier transform of the function $F$ that maximizes $\int_{-a}^a\abs F^2/\int_\R\abs F^2$. By Corollary~\ref{c:sharp} the function \eqref{kaiser} is itself the exact solution of a similar problem, with a weight. (The same function is extremal in a problem of Logan \cite{Log71,Log} on a weighted norm in $L^1$: for $x_0=\xi_0=0$ it minimizes $\int_{\abs x>a}\abs{F(x)/x}\,dx$ among all $F$ with spectrum in $[-\frac b2,\frac b2]$ and $F(0)=1$.)
+
+\begin{theorem}\label{t:remez}
+Let $E\subset\R$ be a measurable set of finite measure, and let $F\in L^2(\R)$ have its spectrum in an interval of length $b$. Then
+\begin{equation}\label{remez}
+\int_E\abs F^2\le\tanh\Bigl(\frac{\pi b\abs E}2\Bigr)\int_\R\abs F^2,\qquad\text{equivalently}\qquad\int_\R\abs F^2\le\frac{1+e^{\pi b\abs E}}2\int_{\R\setminus E}\abs F^2 .
+\end{equation}
+\end{theorem}
+
+\subsection{Polynomials and rational functions}\label{ss:circle}
+On the unit circle $\T$ we use the normalized Lebesgue measure. For $z$ in the unit disc $\D$ and a measurable set $A\subset\T$ let $\omega(z,A)$ be the harmonic measure of $A$ at $z$, that is, the Poisson integral of $\mathbf1_A$. So $\omega(0,A)=\abs A$. Let $z_1,\dots,z_n\in\D$, where repetitions are allowed. We consider the space $\mathcal R$ of all rational functions
+\begin{equation}\label{R}
+R(w)=P(w)\prod_{j=1}^n(1-\bar z_jw)^{-1},\qquad P\text{ a polynomial of degree at most }n-1 .
+\end{equation}
+If $z_1=\dots=z_n=0$, then $\mathcal R$ consists of the polynomials of degree at most $n-1$.
+
+\begin{theorem}\label{t:circle}
+Let $A\subset\T$ be measurable with $\abs A>0$. For all $R\in\mathcal R$
+\begin{equation}\label{rational}
+\int_\T\abs R^2\le\frac12\Bigl(1+\prod_{j=1}^n\cot^2\frac{\pi\,\omega(z_j,A)}4\Bigr)\int_A\abs R^2 .
+\end{equation}
+In particular, for all polynomials $P$ of degree at most $n-1$ and $\gamma=\abs A$
+\begin{equation}\label{circle}
+\int_\T\abs P^2\le\frac12\Bigl(1+\cot^{2n}\frac{\pi\gamma}4\Bigr)\int_A\abs P^2 .
+\end{equation}
+\end{theorem}
+
+Exact formulas like \eqref{exact} are in Section~\ref{s:circle}. For polynomials and one arc the formula is as follows.
+
+\begin{theorem}\label{t:arc}
+Let $0<\alpha<\pi$, $y(\theta)\ge0$ and $\cosh y(\theta)=\cos\frac\theta2/\cos\frac\alpha2$ for $\abs\theta<\alpha$, and let $\theta_k\in(\alpha,2\pi-\alpha)$ with $\cos\frac{\theta_k}2=\cos\frac\alpha2\cos\frac{\pi k}n$ for $k=1,\dots,n-1$. Then for all polynomials $P$ of degree at most $n-1$
+\begin{equation}\label{arc}
+\int_\T\abs P^2=\int_{-\alpha}^\alpha\coth\bigl(n\,y(\theta)\bigr)\abs{P(e^{i\theta})}^2\,\frac{d\theta}{2\pi}+\frac1n\sum_{k=1}^{n-1}\frac{\cos\frac\alpha2\,\sin\frac{\pi k}n}{\sin\frac{\theta_k}2}\,\abs{P(e^{i\theta_k})}^2 .
+\end{equation}
+\end{theorem}
+So $\int_{-\alpha}^\alpha\coth(n\,y)\abs P^2\frac{d\theta}{2\pi}\le\int_\T\abs P^2$, and equality holds for the multiples of the polynomial $P$ with $e^{-i(n-1)\theta/2}P(e^{i\theta})=U_{n-1}\bigl(\cos\frac\theta2/\cos\frac\alpha2\bigr)$, and only for them; here $U_{n-1}$ is the Chebyshev polynomial of the second kind. For odd $n$ this is the frequency response of the window of Saram\"aki \cite{Sar}, which is the analogue of Kaiser's window for finite sequences.
+
+\subsection{Comparison with known results}\label{ss:known}
+(i) \emph{The rates are sharp.} For $E=(-a,a)$ the largest value of $\int_E\abs F^2/\int_\R\abs F^2$ in Theorem~\ref{t:remez} is the largest eigenvalue $\lambda_0(c)$ of the operator of time and band limiting, with $c=\pi ab=\frac\pi2b\abs E$. So \eqref{remez} for intervals says that $\lambda_0(c)\le\tanh c$, that is, $1-\lambda_0(c)\ge2/(1+e^{2c})$, for all $c>0$. It is known that $1-\lambda_0(c)\sim4\sqrt{\pi c}\,e^{-2c}$ as $c\to\infty$ (Fuchs \cite{Fuc}, Slepian \cite{Sle}). Hence the exponent in \eqref{remez} cannot be lowered. (For $b\abs E\le0.88$ the simple estimate $\int_E\abs F^2\le b\,\abs E\int_\R\abs F^2$, which follows from $\abs F^2\le b\int_\R\abs F^2$, is better than \eqref{remez}.) For one interval the bound $\lambda_0(c)<\tanh c$ is not new: it is stated in the abstract of a report of Bell Laboratories of 1985 \cite{BL}, together with a better bound, in which $1-\lambda_0(c)$ has the right order $\sqrt c\,e^{-2c}$. (We have only seen the abstract on a web page, where some signs are lost.) Proposition~\ref{p:prolate} contains a proof of both bounds and an exact formula that expresses $\lambda_0(c)$ by the first prolate spheroidal function. Weaker lower bounds for $1-\lambda_0(c)$ are in \cite[Proposition~1.1]{Iv} and in a recent preprint of Mori \cite{Mor}. In the other direction, an explicit upper bound of the order $c^{-1/2}e^{-c}$ is in \cite{BJK}, where such bounds are used for inequalities of Remez and of Tur\'an and Nazarov in $L^2$, and an upper bound of the right order $c^{1/2}e^{-2c}$, for $c\ge10\pi$, is in another preprint of Mori \cite{Mor1}; for large $c$ this is better than the second bound in \eqref{two}. In the same way Slepian's asymptotics in the discrete case \cite{Sle78} show that $\cot^2\frac{\pi\gamma}4$ in \eqref{circle} cannot be replaced by a smaller number, if $A$ is an arc.
+
+(ii) \emph{Extremal sets.} Donoho and Stark \cite{DS1} conjectured that among all sets $E$ of given measure the intervals have the largest value of $\int_E\abs F^2/\int_\R\abs F^2$, if the spectrum of $F$ lies in a given interval. Abreu and Speckbacher \cite{AS} have proved this, and also the corresponding statement for polynomials on the circle. Gorbachev and Tikhonov \cite{GT} proved for polynomials and all exponents $0\le p<\infty$ that arcs are the only extremal sets in $L^p$; they also have the asymptotics of the sharp constants for very small and for very large sets, and they announce the corresponding results on the line. (These are preprints of 2026.) With these theorems \eqref{remez} and \eqref{circle} are reduced to intervals and arcs; so \eqref{remez} also follows from \cite{AS} and \cite{BL}. Our proofs are direct, and they do not distinguish between intervals and other sets.
+
+(iii) \emph{The supremum norm.} Tikhonov and Yuditskii \cite{TY} found the sharp Remez inequality $\norm P_{L^\infty(\T)}\le T_{n-1}\bigl(1/\sin\frac{\pi\gamma}2\bigr)\norm P_{L^\infty(A)}$ for polynomials of degree at most $n-1$, where $T_N$ is the Chebyshev polynomial. Here $T_N(1/\sin2x)=\frac12(\cot^Nx+\tan^Nx)$. Corollary~\ref{c:even} below gives the same bound up to a factor of at most $2$, as a consequence of the inequality in $L^2$.
+
+(iv) \emph{Other spectra, and model spaces.} Nazarov \cite{N00} proved that there is an absolute constant $C$ with $\int_\T\abs p^2\le e^{Cn\abs{\T\setminus A}}\int_A\abs p^2$ for all trigonometric polynomials $p$ with $n$ terms and all $A$ with $\abs A\ge\frac13$. The frequencies are arbitrary there. If they are $n$ consecutive integers, then \eqref{circle} says that for small $\delta=\abs{\T\setminus A}$ one can take $C=\pi+O(\delta^2)$, because $2\log\cot\frac{\pi(1-\delta)}4=\pi\delta+O(\delta^3)$, and by (i) this is the best value. (Lower bounds for $C$ were found before with prolate functions by Bonami, Jaming and Karoui \cite{BJK}.) See also the question in Section~\ref{s:remarks}. For general model spaces, the sets $A$ with $\int_\T\abs R^2\le C\int_A\abs R^2$ for some $C$ were described by Volberg \cite{Vol} in terms of harmonic measure, and the constants were studied by Hartmann, Jaming and Kellay \cite{HJK}. Remez inequalities in $L^p$ for generalized polynomials are due to Erd\'elyi, M\'at\'e and Nevai \cite{EMN}.
+
+(v) \emph{Isometric measures.} The formulas \eqref{exact} and \eqref{arc} say that a certain measure $\mu$ satisfies $\int\abs F^2\,d\mu=\int\abs F^2$ for all functions of a model space. All measures with this property are known (de Branges \cite[Theorem~32]{dB}, Aleksandrov \cite{Al}, Baranov \cite[Theorem~1]{Bar}). They correspond to the analytic functions $M=\Theta M_1$ with $\abs{M_1}\le1$, where $\Theta$ is the inner function of the space (on the line one has to assume in addition that $\re\frac{1+M}{1-M}$ has no term $c\im z$ with $c>0$); the case of a constant $M_1$ of modulus $1$ is due to Clark \cite{Cl}. So the formulas are special cases of these theorems. What is done here is to choose $M$ such that $M>0$ on $E$ and $\abs M=1$ outside $E$, and to estimate $M$ on $E$ by the measure of $E$ alone. For completeness we prove what is needed from the general theory; this takes less than one page.
+
+\subsection{Consequences}\label{ss:cor}
+\begin{corollary}\label{c:even}
+\textup{(i)} Let $A$ and $P$ be as in \eqref{circle}. For every integer $k\ge1$
+\[
+\int_\T\abs P^{2k}\le\frac12\Bigl(1+\cot^{2k(n-1)+2}\frac{\pi\gamma}4\Bigr)\int_A\abs P^{2k},\qquad\text{and}\qquad\norm P_{L^\infty(\T)}\le\cot^{n-1}\Bigl(\frac{\pi\gamma}4\Bigr)\norm P_{L^\infty(A)} .
+\]
+\textup{(ii)} Let $E$ and $F$ be as in Theorem~\textup{\ref{t:remez}}. For every integer $k\ge1$
+\[
+\int_\R\abs F^{2k}\le\frac{1+e^{\pi kb\abs E}}2\int_{\R\setminus E}\abs F^{2k} .
+\]
+If $E$ is as in Theorem~\textup{\ref{t:line}}, then $\abs{F(x)}\le e^{\pi b\,v(x)}\norm F_{L^\infty(\R\setminus E)}$ for all $x\in E$.
+\end{corollary}
+
+For measurable sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant in the inequality of Amrein, Berthier and Nazarov \cite{AB,N93},
+\[
+\int_\R\abs f^2\le C\Bigl(\int_{\R\setminus E}\abs f^2+\int_{\R\setminus\Sigma}\abs{\hat f}^2\Bigr)\qquad(f\in L^2(\R)).
+\]
+Nazarov proved $C(E,\Sigma)\le130\,e^{66\abs E\abs\Sigma}$, and it is an open question whether the best exponent is $\pi$; see \cite{Iv}.
+
+\begin{corollary}\label{c:abn}
+If one of the sets $E$ and $\Sigma$ is a bounded interval, then $C(E,\Sigma)\le1+e^{\pi\abs E\abs\Sigma}$.
+\end{corollary}
+
+\begin{corollary}\label{c:slab}
+Let $F\in L^2(\R^d)$, let $\hat F=0$ outside the slab $\{\xi:c<\xi_1<c+b\}$, and let $E\subset\R^d$ be a measurable set such that for almost every $y\in\R^{d-1}$ the set $\{t:(t,y)\in E\}$ has measure at most $m$. Then $\int_{\R^d}\abs F^2\le\frac12(1+e^{\pi bm})\int_{\R^d\setminus E}\abs F^2$.
+\end{corollary}
+
+\begin{corollary}\label{c:periodic}
+Let $A\subset\R$ be a measurable set with $A+1=A$ and $\gamma=\abs{A\cap[0,1)}>0$, and let $F\in L^2(\R)$ have its spectrum in an interval of length $b$. Then $\int_\R\abs F^2\le\frac12\bigl(1+\cot^{2\lceil b\rceil}\frac{\pi\gamma}4\bigr)\int_A\abs F^2$.
+\end{corollary}
+In Corollary~\ref{c:slab} the set $E$ and the spectrum of $F$ may have infinite measure. Corollary~\ref{c:periodic} is an explicit form of the theorem of Logvinenko and Sereda for periodic sets; compare \cite{Kov,Rez}.
+
+\section{The principle}\label{s:principle}
+
+Let $X=\T$ or $X=\R$, and let $\Omega=\D$, respectively $\Omega=\C_+$, the upper half-plane. Let $H^p$, $1\le p\le\infty$, be the Hardy spaces of $\Omega$; we identify their elements with their boundary values on $X$. Let $\Theta$ be an inner function, that is, $\Theta\in H^\infty$ and $\abs\Theta=1$ almost everywhere on $X$, and let $K_\Theta=H^2\ominus\Theta H^2$ be its model space; see \cite{Nik}. If $\Theta(w)=\prod_{j=1}^n\frac{w-z_j}{1-\bar z_jw}$ on $\T$, then $K_\Theta=\mathcal R$. If $\Theta(z)=e^{2\pi ibz}$ on $\R$, then $K_\Theta$ consists of the functions with spectrum in $[0,b]$.
+
+\begin{lemma}\label{l:r}
+Let $\Theta$ be not constant, and let $M=\Theta M_1$ with $M_1\in H^\infty$, $\abs{M_1}\le1$. Let $0<r<1$ and $F\in K_\Theta$. Then
+\begin{equation}\label{r}
+\int_X\abs F^2\,\re\frac{1+rM}{1-rM}=\int_X\abs F^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $\frac{1+rM}{1-rM}=1+2\Theta k$ with $k=\frac{rM_1}{1-rM}\in H^\infty$. Since $F$ is orthogonal to $\Theta H^2$, the function $\Theta\bar F$ is orthogonal to all complex conjugates of functions in $H^2$. So $\Theta\bar F\in H^2$, and on the circle its mean value is $0$. Therefore $\abs F^2\Theta k=F\cdot(\Theta\bar F)\cdot k$ belongs to $H^1$ and has the integral $0$.
+\end{proof}
+
+\begin{proposition}\label{p:ineq}
+Let $M$ be as in Lemma~\textup{\ref{l:r}}, let $E\subset X$ be measurable, and let $M\ge0$ almost everywhere on $E$. Then
+\begin{equation}\label{ineq}
+\int_E\frac{1+M}{1-M}\,\abs F^2\le\int_X\abs F^2\qquad\text{for all }F\in K_\Theta .
+\end{equation}
+In particular, if $0<\kappa\le1$ and $M\ge\kappa$ almost everywhere on $E$, then
+\begin{equation}\label{kappa}
+\int_X\abs F^2\le\frac{1+\kappa^{-1}}2\int_{X\setminus E}\abs F^2\qquad\text{for all }F\in K_\Theta .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We have $\re\frac{1+rM}{1-rM}=\frac{1-r^2\abs M^2}{\abs{1-rM}^2}\ge0$ on $X$, and on $E$ this tends to $\frac{1+M}{1-M}$ (to $\infty$, where $M=1$) as $r\to1$. So \eqref{ineq} follows from \eqref{r} and Fatou's lemma. If $M\ge\kappa$ on $E$, then $\int_E\abs F^2\le\frac{1-\kappa}{1+\kappa}\int_X\abs F^2$, so $\int_{X\setminus E}\abs F^2\ge\frac{2\kappa}{1+\kappa}\int_X\abs F^2$.
+\end{proof}
+
+A positive harmonic function in $\Omega$ is the Poisson integral of a positive measure on $X$; for $X=\R$ there is an additional term $c\im z$ with $c\ge0$. We normalize the Poisson integral such that the measure that is used for the integrals over $X$ in \eqref{r} has the Poisson integral $1$. Since $\Theta$ is not constant, we have $\abs M\le\abs\Theta<1$ in $\Omega$. Let $\mu$ be the measure that belongs to $\re\frac{1+M}{1-M}$. On every open part of $X$ on which $\re\frac{1+M}{1-M}$ is continuous up to the boundary, $\mu$ has the density $\re\frac{1+M}{1-M}$.
+
+\begin{proposition}\label{p:exact}
+Let $M$ be as in Lemma~\textup{\ref{l:r}}, and for $X=\R$ let $M(iy)\to0$ as $y\to\infty$. Then
+\begin{equation}\label{mu}
+\int_X\abs F^2\,d\mu=\int_X\abs F^2
+\end{equation}
+for all $F\in K_\Theta$ that are continuous on $X$ and, if $X=\R$, satisfy $x^2\abs{F(x)}^2\to0$ as $\abs x\to\infty$.
+\end{proposition}
+This is a special case of the theorems in \cite{Al,Bar,dB}.
+
+\begin{proof}
+For $0<r<1$ let $\mu_r$ be the measure with the density $\re\frac{1+rM}{1-rM}$. For $X=\R$ the constant $c$ is the limit of the quotient of the harmonic function and $y$ along the points $iy$, so $c=0$ for $M$ and for all $rM$. As $r\to1$, the Poisson integrals of $\mu_r$ converge to the Poisson integral of $\mu$ at every point of $\Omega$. The values at $0$, respectively at $i$, show that the total masses of $\mu_r$, respectively of $(1+x^2)^{-1}\mu_r$, are bounded. Linear combinations of the Poisson kernels are dense in the space of continuous functions on $\T$, and linear combinations of the functions $(1+x^2)\im\frac1{x-z}$, $z\in\C_+$, are dense in the space of continuous functions on $\R\cup\{\infty\}$. So $\mu_r\to\mu$ weakly on $\T$, respectively $(1+x^2)^{-1}\mu_r\to(1+x^2)^{-1}\mu$ weakly on $\R\cup\{\infty\}$, where $\infty$ has no mass. By the assumptions on $F$ we may let $r\to1$ in \eqref{r}.
+\end{proof}
+
+\section{Functions with bounded spectrum: proofs}\label{s:line}
+
+By a translation of $\hat F$, which does not change $\abs F$, we may assume that the spectrum of $F$ lies in $[0,b]$. So $F\in K_\Theta$ with $\Theta(z)=e^{2\pi ibz}$.
+
+Let $E$ be as in Theorem~\ref{t:line}, and let $q(z)=\prod_j\frac{z-b_j}{z-a_j}$ for $z\in\C_+$. The number $\arg\frac{z-b_j}{z-a_j}\in(0,\pi)$ is the angle under which $(a_j,b_j)$ is seen from $z$, and the sum of these angles is less than $\pi$. So $0<\arg q<\pi$ in $\C_+$. Let $q^{1/2}$ be the root with $0<\arg q^{1/2}<\frac\pi2$ in $\C_+$, and let
+\begin{equation}\label{H}
+H=\frac{\abs E}{q^{-1/2}-q^{1/2}}=\abs E\,\frac{q^{1/2}}{1-q} .
+\end{equation}
+If $q^{1/2}=\varrho e^{i\phi}$ with $0<\phi<\frac\pi2$, then $\im(q^{-1/2}-q^{1/2})=-(\varrho^{-1}+\varrho)\sin\phi<0$. So $H$ is analytic in $\C_+$ with $\im H>0$. We have $q(z)=1-\frac{\abs E}z+O(z^{-2})$ and therefore $H(z)=z+O(1)$ as $z\to\infty$. The positive harmonic function $\im H$ is the sum of $cy$, $y=\im z$, and the Poisson integral of a positive measure, and $c=\lim_{y\to\infty}\frac1y\im H(iy)=1$. Hence
+\begin{equation}\label{imH}
+\im H(z)\ge\im z\qquad(z\in\C_+).
+\end{equation}
+On $E$ we have $q^{1/2}=i\abs q^{1/2}$ and on $\R\setminus\clo E$ we have $q^{1/2}>0$, so
+\begin{equation}\label{Hv}
+H=iv\quad\text{on }E,\qquad H=\varphi\quad\text{on }\R\setminus\clo E .
+\end{equation}
+Let $M=e^{2\pi ibH}$. By \eqref{imH} $\abs M\le\abs\Theta$ in $\C_+$, so $M=\Theta M_1$ with $M_1\in H^\infty$, $\abs{M_1}\le1$. On $E$
+\begin{equation}\label{ME}
+M=e^{-2\pi b\,v}\ge e^{-\pi b\abs E},\qquad\frac{1+M}{1-M}=\coth(\pi b\,v) .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:remez}]
+Let first $E$ be as above. By \eqref{ME} we may use Proposition~\ref{p:ineq} with $\kappa=e^{-\pi b\abs E}$. This gives the second inequality in \eqref{remez}. The first one is equivalent, because $\frac{1-\kappa}{1+\kappa}=\tanh\frac{\pi b\abs E}2$. If $E$ is any measurable set with $0<\abs E<\infty$, then there are sets $E_i$ of the kind above with $\abs{E\triangle E_i}\to0$. The function $F$ is bounded, because $\hat F\in L^2(\R)$ has bounded support. So $\int_{E_i}\abs F^2\to\int_E\abs F^2$, and the claim for $E_i$ gives the claim for $E$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:line}]
+By \eqref{imH} $\abs{M(iy)}\le e^{-2\pi by}\to0$. Let $\mu$ be the measure of Proposition~\ref{p:exact}, and let
+\[
+G=\frac{1+M}{1-M}=i\cot(\pi bH) .
+\]
+On $E$ the function $G$ is continuous up to the boundary, with the values $\coth(\pi b\,v)$. So this is the density of $\mu$ on $E$. The function $H$ is real and analytic on $\R\setminus\clo E$ except for the points with $q=1$, where it has simple poles. If $x\in\R\setminus\clo E$, $q(x)\ne1$ and $b\varphi(x)\notin\Z$, then $G$ is analytic near $x$ and purely imaginary on $\R$ near $x$, so $\mu$ vanishes near $x$. If $x\in\Lambda$, then $G(z)=\frac i{\pi b\varphi'(x)(z-x)}+O(1)$ near $x$. So $\mu$ has at $x$ the mass
+\[
+\mu(\{x\})=\lim_{y\to0}\pi y\,\re G(x+iy)=\frac1{b\,\varphi'(x)} .
+\]
+There remain finitely many points. At an end point $e$ of $E$ the function $H(z)$ is a constant times $(z-e)^{1/2}(1+O(z-e))$, so $yG(e+iy)\to0$. At a point $p$ with $q(p)=1$ we have $\im H(p+iy)\to\infty$ as $y\to0$, so $G(p+iy)\to1$. Hence $\mu$ has no mass at these points. So the right side of \eqref{exact} is $\int_\R\abs F^2\,d\mu$.
+
+If $\hat F$ is a smooth function with compact support in $(0,b)$, then \eqref{exact} is \eqref{mu}. For a general $F$ let $F_i$ be such functions with $F_i\to F$ in $L^2(\R)$. Then $\abs{F_i(x)-F(x)}\le\sqrt b\,\norm{F_i-F}_{L^2(\R)}$, so $F_i\to F$ uniformly. By \eqref{mu} for the differences $F_i-F_j$ the $F_i$ are a Cauchy sequence in $L^2(\mu)$; so they converge to $F$ in $L^2(\mu)$ as well, and \eqref{exact} follows.
+
+For $E=(-a,a)$ we have $q(x)=\frac{x-a}{x+a}$, $\abs E=2a$, and \eqref{vphi} gives $v(x)=\sqrt{a^2-x^2}$ and $\varphi(x)=\pm\sqrt{x^2-a^2}$. So $\Lambda$ consists of the points $\pm x_k$, $k\ge1$, and $b\,\abs{\varphi'(x_k)}=\frac{bx_k}{k/b}=\frac{b\sqrt{k^2+a^2b^2}}k$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:sharp}]
+The inequality is clear, and equality holds if and only if $F=0$ on $\Lambda$. If $N\ge2$, then there is a point $p$ between $b_1$ and $a_2$ with $q(p)=1$, and $\varphi(x)\to\infty$ as $x$ tends to $p$ from the left. So $p$ is an accumulation point of $\Lambda$, and the entire function $F$ vanishes identically if it vanishes on $\Lambda$. Let $N=1$. We may assume that $E=(-a,a)$ and that the spectrum of $F$ lies in $[-\frac b2,\frac b2]$. The function $S(z)=\sin(\pi b\sqrt{z^2-a^2})/\sqrt{z^2-a^2}$ is entire, its zeros are simple, and they are the points of $\Lambda$. So $S$ gives equality; that $S\in L^2(\R)$ has its spectrum in $[-\frac b2,\frac b2]$ is clear from the formula after the corollary, or from the theorem of Paley and Wiener. Let $F$ vanish on $\Lambda$. Then $F/S$ is entire. We have $\abs{F(z)}\le\sqrt b\,\norm F_{L^2(\R)}\,e^{\pi b\abs{\im z}}$. With some $c>0$ we have $\abs{S(z)}\ge c\,e^{\pi b\abs{\im z}}/(1+\abs z)$ in two cases: if $\abs{\im z}\ge1$, by \eqref{imH} for $H=\sqrt{z^2-a^2}$ and $\abs{\sin\zeta}\ge\sinh\abs{\im\zeta}$, and if $\abs{\im z}\le1$ and $\re z=\pm t$, where $t$ is large and $b\sqrt{t^2-a^2}-\frac12\in\Z$. So $\abs{F/S}\le C(1+\abs z)$ on these sets, and by the maximum principle in rectangles this is true in $\C$, with another constant $C$. So $F(z)=(\alpha+\beta z)S(z)$ with constants $\alpha$, $\beta$. Since $xS(x)=\sin(\pi bx)+O(\frac1{\abs x})$ for $x\to\pm\infty$ is not in $L^2(\R)$, we have $\beta=0$.
+\end{proof}
+
+For $E=(-1,1)$ and $c=\pi b$ the formula \eqref{one} gives an exact expression for the largest eigenvalue $\lambda_0(c)$ of time and band limiting. Let $u(x)=\sqrt{1-x^2}$, and let $\psi$ be the first prolate spheroidal function, that is,
+\begin{equation}\label{psi}
+\int_{-1}^1\frac{\sin c(x-y)}{\pi(x-y)}\,\psi(y)\,dy=\lambda_0(c)\,\psi(x)\qquad(x\in\R),
+\end{equation}
+which is even, and positive on $[-1,1]$ \cite{SP}.
+
+\begin{proposition}\label{p:prolate}
+For every $c>0$
+\begin{equation}\label{lam}
+\lambda_0(c)=\int_{-1}^1\psi\,\frac{\sinh cu}u\,dx\Big/\int_{-1}^1\psi\,\frac{\cosh cu}u\,dx ,
+\end{equation}
+\begin{equation}\label{two}
+\frac{1+\frac2\pi\int_0^1e^{-2cx}(1-x^2)^{-1/2}\,dx}{1+I_0(2c)}<1-\lambda_0(c)\le\int_0^{\pi/2}\frac{1-e^{-2c\sin t}}{\sin t}\,dt\Big/\int_0^{\pi/2}\frac{\sinh(2c\sin t)}{\sin t}\,dt .
+\end{equation}
+\end{proposition}
+So $\lambda_0(c)$ is a mean value of the function $\tanh cu$, and again $\lambda_0(c)<\tanh c$. The two integrals in \eqref{lam} are equal to $\pi\lambda_0(c)\,\psi(0)^2/\psi(1)$ and $\pi\psi(0)^2/\psi(1)$. For the first one this is classical: the function $\int_{-1}^1\frac{\sin cr}r\,\psi(y)\,dy$ of $x$, where $r^2=x^2+y^2-1$, is a multiple of $\psi$ (compare \cite[Chapter~5]{Fla}); it is $\pi\lambda_0(c)\,\psi(0)$ at $x=1$ by \eqref{psi}, and at $x=0$ it is the first integral in \eqref{lam}. The value of the second integral follows from this and \eqref{lam}. So \eqref{lam} is close to known formulas. We have not found it in the literature, but it may be contained in the report \cite{BL}: the first bound in \eqref{two} is the better bound in \cite{BL}, and it is what one gets from \eqref{lam} if $\psi$ is replaced by $\cosh cu$. As $c\to\infty$ this bound is $(2+o(1))\sqrt{\pi c}\,e^{-2c}$, one half of the true value. The second bound is larger than the true value by the factor $(\frac1\pi+o(1))\log c$.
+
+\begin{proof}
+The function $S$ in the proof of Corollary~\ref{c:sharp} with $a=1$ vanishes on $\Lambda$ and is equal to $\frac{\sinh cu}u$ on $E$. So the polarized form of \eqref{one} gives
+\[
+\int_\R FS\,dx=\int_{-1}^1F\,\frac{\cosh cu}u\,dx
+\]
+for all $F\in L^2(\R)$ with spectrum in $[-\frac b2,\frac b2]$. By \eqref{psi} $\psi$ is $\lambda_0(c)^{-1}$ times the projection of $\psi\mathbf1_E$ onto the space of these functions, and $S$ belongs to this space. So for $F=\psi$ the left side is $\lambda_0(c)^{-1}\int_{-1}^1\psi S\,dx$, and this is \eqref{lam}.
+
+Let $g=\cosh cu$. We have $((1-x^2)\psi')'=(c^2x^2-\chi)\psi$ with a constant $\chi$ \cite{SP}, and $((1-x^2)g')'=(c^2x^2-Q)g$ with $Q=c\,(2u-u^{-1})\tanh cu$. Here $Q$ is an increasing function of $u$, because
+\[
+\frac{u^2\cosh^2cu}c\cdot\frac{dQ}{du}=cu(2u^2-1)+(2u^2+1)\sinh cu\,\cosh cu>4cu^3 .
+\]
+So $Q-\chi$ is decreasing for $0<x<1$. The function $(1-x^2)(\psi'g-\psi g')$ has the derivative $(Q-\chi)\psi g$ and vanishes for $x=0$ and for $x=1$. As $\psi g>0$, the derivative changes its sign once, from $+$ to $-$. Hence the function is positive on $(0,1)$, and $\psi/g$ is increasing there. The weight of $\tanh cu$ in \eqref{lam} is $\psi\,\frac{\cosh cu}u=\frac\psi g\cdot\frac{g^2}u$, and $\tanh cu$ is decreasing for $0<x<1$. By Chebyshev's inequality for the monotone functions $\tanh cu$ and $\psi/g$ and the measure $g^2\,\frac{dx}u$ on $(0,1)$, and with $x=\cos t$,
+\[
+\lambda_0(c)<\frac{\int_0^1\tanh(cu)\,g^2\,\frac{dx}u}{\int_0^1g^2\,\frac{dx}u}=\frac{\int_0^{\pi/2}\sinh(2c\sin t)\,dt}{\int_0^{\pi/2}(1+\cosh(2c\sin t))\,dt}=1-\frac{\frac\pi2+\int_0^{\pi/2}e^{-2c\sin t}\,dt}{\frac\pi2\,(1+I_0(2c))} .
+\]
+This is the first inequality in \eqref{two}. The second one follows from $\lambda_0(c)\ge\int_{-1}^1S^2/\int_\R S^2$, because $\int_\R S^2=\int_{-1}^1\coth(cu)S^2\,dx$ by \eqref{one}, and $S^2=u^{-2}\sinh^2cu$ on $E$.
+\end{proof}
+
+\section{Rational functions: proofs and exact formulas}\label{s:circle}
+
+Let $E\subset\T$, $\abs E<1$, be the union of $N\ge1$ open arcs with disjoint closures. Let the $j$-th arc begin at $\alpha_j$ and end at $\beta_j$, in the positive direction, and let
+\[
+q(w)=e^{-i\pi\abs E}\prod_{j=1}^N\frac{w-\beta_j}{w-\alpha_j} .
+\]
+If the $j$-th arc has the normalized measure $\ell_j$, then a continuous branch of $\arg\frac{w-\beta_j}{w-\alpha_j}$ in $\D$ has the boundary values $\pi\ell_j+\pi$ on this arc and $\pi\ell_j$ on the rest of $\T$ (inscribed angles). Since $\sum_j\ell_j=\abs E$, it follows that
+\begin{equation}\label{argq}
+\arg q(w)=\pi\,\omega(w,E)\in(0,\pi)\qquad(w\in\D),
+\end{equation}
+that $q<0$ on $E$, and that $q>0$ on $\T\setminus\clo E$. At the points $\beta_j$ we have $q=0$, and at the points $\alpha_j$ there are simple poles.
+
+\begin{lemma}\label{l:m}
+Let $z\in\D$ and $s=\sin\frac{\pi\omega(z,E)}2$. Let $\zeta$ be the square root of $q/\abs{q(z)}$ with $0<\arg\zeta<\frac\pi2$ in $\D$, and let
+\begin{equation}\label{m}
+\eta=\frac{\zeta-\zeta^{-1}}{2i},\qquad m=\frac{\eta-s}{\eta+s} .
+\end{equation}
+Then $m$ is analytic in $\D$ and continuous on the closed disc, $\abs m<1$ in $\D$, and $m(z)=0$. We have
+\[
+\tan^2\frac{\pi\omega(z,\T\setminus E)}4\le m<1\quad\text{on }E,\qquad\abs m=1\quad\text{on }\T\setminus E,
+\]
+and $m=1$ at the end points of $E$. On every component of $\T\setminus\clo E$ the argument of $m$ is increasing, and it increases by $2\pi$.
+\end{lemma}
+
+\begin{proof}
+If $\zeta=\varrho e^{i\phi}$, then $\re\eta=\frac12(\varrho+\varrho^{-1})\sin\phi>0$ in $\D$. So $\abs m<1$. Since $\zeta(z)=e^{i\pi\omega(z,E)/2}$, we have $\eta(z)=s$ and $m(z)=0$. On $E$ we have $\zeta=iy$ with $y>0$, so $\eta=\frac12(y+y^{-1})\ge1$, and $1>m\ge\frac{1-s}{1+s}$. Here $s=\cos\frac{\pi\omega(z,\T\setminus E)}2$, and $\frac{1-\cos x}{1+\cos x}=\tan^2\frac x2$. At the end points of $E$ we have $\eta=\infty$ and $m=1$. On $\T\setminus\clo E$ we have $0<\zeta<\infty$, so $\eta$ is purely imaginary and finite, $\abs m=1$ and $m\ne1$. As $\abs m<1$ in $\D$, the argument of $m$ is increasing on the components of $\T\setminus\clo E$. At both ends of such a component $m=1$, and $m\ne1$ between them. So the argument increases by $2\pi$.
+\end{proof}
+
+For $z_1,\dots,z_n\in\D$ let $m_1,\dots,m_n$ be the functions of the lemma for $z=z_1,\dots,z_n$, and let
+\begin{equation}\label{Mcircle}
+M=m_1m_2\cdots m_n,\qquad\Theta(w)=\prod_{j=1}^n\frac{w-z_j}{1-\bar z_jw} .
+\end{equation}
+Since $m_j(z_j)=0$ and $\abs{m_j}\le1$, we have $M=\Theta M_1$ with $M_1\in H^\infty$, $\abs{M_1}\le1$. On $E$
+\begin{equation}\label{MEc}
+1>M\ge\kappa:=\prod_{j=1}^n\tan^2\frac{\pi\omega(z_j,\T\setminus E)}4 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:circle}]
+If $E=\T\setminus A$ is a union of finitely many open arcs with disjoint closures, up to a null set, then \eqref{rational} is \eqref{kappa} with the number $\kappa$ in \eqref{MEc}. For $\abs A=1$ there is nothing to prove. For every other measurable set $A$ with $\abs A>0$ there are such unions $E_i\ne\emptyset$ with $\abs{E_i\triangle(\T\setminus A)}\to0$ and $\abs{E_i}<1$. Then $\omega(z_j,\T\setminus E_i)\to\omega(z_j,A)$ for every $j$, and $\int_{\T\setminus E_i}\abs R^2\to\int_A\abs R^2$, because $R$ is bounded on $\T$. So the claim for $\T\setminus E_i$ gives the claim for $A$. For $z_1=\dots=z_n=0$ this is \eqref{circle}.
+\end{proof}
+
+\begin{theorem}\label{t:exactc}
+Let $E\subset\T$, $\abs E<1$, be the union of $N\ge1$ open arcs with disjoint closures, let $z_1,\dots,z_n\in\D$, and let $M$ be the function in \eqref{Mcircle}. There are exactly $N(n-1)$ points $w\in\T\setminus\clo E$ with $M(w)=1$, and for all $R\in\mathcal R$
+\begin{equation}\label{exactc}
+\int_\T\abs R^2=\int_E\frac{1+M}{1-M}\,\abs R^2+\sum_{w\in\T\setminus\clo E,\ M(w)=1}\frac{\abs{R(w)}^2}{\abs{M'(w)}} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{l:m} the argument of $M$ increases by $2\pi n$ on each of the $N$ components of $\T\setminus\clo E$, from $M=1$ to $M=1$. So $M=1$ at exactly $n-1$ points of each component. Let $\mu$ be the measure of Proposition~\ref{p:exact}, and $G=\frac{1+M}{1-M}$. On $E$ the function $G$ is continuous up to the boundary and positive; so it is the density of $\mu$ there. On $\T\setminus\clo E$ the function $M$ is analytic with $\abs M=1$, so $G$ is purely imaginary, except for the points $w$ with $M(w)=1$. There $M'(w)\ne0$, because $\abs M<1$ in $\D$, and $1-M(\varrho w)=(1-\varrho)\abs{M'(w)}+O((1-\varrho)^2)$ for $\varrho\to1-$. The Poisson integral of a unit mass at $w$ has the value $\frac{1+\varrho}{1-\varrho}$ at $\varrho w$. So the mass of $\mu$ at $w$ is $\lim_{\varrho\to1}\frac{1-\varrho}{1+\varrho}\re G(\varrho w)=\abs{M'(w)}^{-1}$. Let $e$ be an end point of $E$. Near $e$ the functions $\eta_j$ in \eqref{m}, for $z=z_1,\dots,z_n$, are equal to $C_j(w-e)^{-1/2}(1+O(\abs{w-e}))$, where the quotients of the numbers $C_j$ are positive. So $1-M=\sum_j\frac{2s_j}{\eta_j}+O(\abs{w-e})$ is a number different from $0$ times $(w-e)^{1/2}$, up to $O(\abs{w-e})$, and $(1-\varrho)G(\varrho e)\to0$. So $\mu$ has no mass at the end points of $E$. Hence the right side of \eqref{exactc} is $\int_\T\abs R^2\,d\mu$, and \eqref{exactc} is \eqref{mu}.
+\end{proof}
+
+For $n=1$ there are no points, and \eqref{exactc} says that $\int_\T\abs{1-\bar z_1w}^{-2}=\frac1{s}\int_E\eta\,\abs{1-\bar z_1w}^{-2}$. In general the sum in \eqref{exactc} is $0$ for a function $R\ne0$ if and only if $R$ vanishes at all points $w$; as $R$ has at most $n-1$ zeros, this is possible only for $n=1$ or $N=1$, and for $N=1$ there is exactly one such function up to constant factors.
+
+\begin{proof}[Proof of Theorem~\ref{t:arc}]
+Let $E=\{e^{i\theta}:\abs\theta<\alpha\}$ and $z_1=\dots=z_n=0$, so $\abs{q(0)}=1$, $s=\sin\frac\alpha2$ and $M=m^n$. For $w=e^{i\theta}$ we have $q(w)=\sin\frac{\theta-\alpha}2/\sin\frac{\theta+\alpha}2$. For $\abs\theta<\alpha$ this gives
+\[
+\eta=\frac{\abs q^{1/2}+\abs q^{-1/2}}2=\frac{\sin\frac{\alpha-\theta}2+\sin\frac{\alpha+\theta}2}{2\sqrt{\sin\frac{\alpha-\theta}2\sin\frac{\alpha+\theta}2}}=\frac{\sin\frac\alpha2\cos\frac\theta2}{\sqrt{\sin^2\frac\alpha2-\sin^2\frac\theta2}} .
+\]
+With $\cosh y=\cos\frac\theta2/\cos\frac\alpha2$ we have $\cos^2\frac\alpha2\sinh^2y=\cos^2\frac\theta2-\cos^2\frac\alpha2=\sin^2\frac\alpha2-\sin^2\frac\theta2$. So $\eta=\sin\frac\alpha2\coth y$, $m=\frac{\coth y-1}{\coth y+1}=e^{-2y}$ and $\frac{1+M}{1-M}=\coth(ny)$. By analytic continuation $m=e^{\pm2i\psi}$ for $\alpha<\theta<2\pi-\alpha$, where $\cos\psi=\cos\frac\theta2/\cos\frac\alpha2$ and $0<\psi<\pi$, with the same sign for all $\theta$. So $M=1$ if and only if $\psi=\frac{\pi k}n$, $1\le k\le n-1$. Finally $\abs{M'}=2n\frac{d\psi}{d\theta}$ and $\sin\psi\,\frac{d\psi}{d\theta}=\frac{\sin(\theta/2)}{2\cos(\alpha/2)}$. Hence $\abs{M'(e^{i\theta_k})}^{-1}=\frac{\cos\frac\alpha2\sin\frac{\pi k}n}{n\sin\frac{\theta_k}2}$, and \eqref{exactc} is \eqref{arc}.
+
+The function $U_{n-1}(\cos\psi)=\frac{\sin n\psi}{\sin\psi}$ vanishes for $\psi=\frac{\pi k}n$, $1\le k\le n-1$. So the polynomial with $e^{-i(n-1)\theta/2}P(e^{i\theta})=U_{n-1}(\cos\frac\theta2/\cos\frac\alpha2)$ has the $n-1$ zeros $e^{i\theta_k}$.
+\end{proof}
+
+\section{Proofs of the corollaries}\label{s:cor}
+
+\begin{proof}[Proof of Corollary~\ref{c:even}]
+(i) $P^k$ is a polynomial of degree at most $k(n-1)$. So \eqref{circle} with $k(n-1)+1$ in the place of $n$ is the first inequality. The second one follows if we take the root of order $2k$ and let $k\to\infty$.
+
+(ii) $F$ is bounded and $F\in L^2(\R)$, so $F^k\in L^2(\R)$, and $F^k$ has its spectrum in an interval of length $kb$. So \eqref{remez} for $F^k$ is the first claim. Let $E$ be as in Theorem~\ref{t:line}. Since $\coth t-1\ge2e^{-2t}$ for $t>0$, \eqref{sharp} for $F^k$ gives
+\[
+2\int_E\abs F^{2k}e^{-2\pi kb\,v}\le\int_{\R\setminus E}\abs F^{2k}\le\norm F_{L^\infty(\R\setminus E)}^{2k-2}\int_\R\abs F^2 .
+\]
+We take the root of order $2k$ and let $k\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:abn}]
+Since $C(E,\Sigma)=C(\Sigma,-E)$, we may assume that $\Sigma$ is an interval. Let $P_E$ be the multiplication by $\mathbf1_E$ and $P_\Sigma$ the projection onto the functions with spectrum in $\Sigma$. By \eqref{remez} $\norm{P_EP_\Sigma}^2\le t:=\tanh\bigl(\frac\pi2\abs E\abs\Sigma\bigr)$. By \cite[\S2.2]{N93} $C(E,\Sigma)=1/(1-\norm{P_\Sigma P_E})$, and $1-\sqrt t\ge\frac{1-t}2=(1+e^{\pi\abs E\abs\Sigma})^{-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:slab}]
+For almost every $y\in\R^{d-1}$ the function $F(\cdot,y)$ belongs to $L^2(\R)$ and has its spectrum in $[c,c+b]$. We use \eqref{remez} for these functions and integrate over $y$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:periodic}]
+Let $\Sigma$ be the interval. For almost every $\xi\in[0,1)$ and almost every $x$ we have
+\[
+\sum_{j\in\Z}F(x+j)e^{-2\pi ij\xi}=\sum_{k\in\Z}\hat F(\xi+k)e^{2\pi i(\xi+k)x} ,
+\]
+by Poisson's formula, where the series on the left side converges in $L^2([0,1))$ as a function of $\xi$. At most $\lceil b\rceil$ integers $k$ satisfy $\xi+k\in\Sigma$, if we omit the end points of $\Sigma$, and they are consecutive. So the absolute value of the right side is that of a polynomial of degree at most $\lceil b\rceil-1$ in $e^{2\pi ix}$, and \eqref{circle} can be used for the set $\{e^{2\pi ix}:x\in A\}$. The integral over $\xi\in[0,1)$ of the square of the left side is $\sum_j\abs{F(x+j)}^2$. So integration over $\xi$ gives the claim.
+\end{proof}
+
+\section{Remarks}\label{s:remarks}
+
+(a) \emph{The weight.} Let $E$ be as in Theorem~\ref{t:line}, and let $u_E$ be the harmonic function in $\C\setminus(\R\setminus E)$ that vanishes on $\R\setminus E$ and behaves like $\abs{\im z}$ at infinity. Then $u_E\le v$ on $E$, because $\im H$ is a positive harmonic function in this domain, too, if we continue it symmetrically, and $u_E$ is the smallest one that is at least $\abs{\im z}$. For one interval $u_E=v$. If $F$ has its spectrum in an interval of length $b$, then we may assume that the centre of this interval is $0$. Then the subharmonic function $\log\abs F-\pi b\,u_E$ is bounded from above, and the maximum principle gives $\abs{F(x)}\le e^{\pi b\,u_E(x)}\norm F_{L^\infty(\R\setminus E)}$ for $x\in E$; this is classical, and for $N\ge2$ it is better than the last statement of Corollary~\ref{c:even}. The number $2\pi b\,u_E(x)$ is the exact exponential rate of $\sup\abs{F(x)}^2$ for functions with spectrum in an interval of length $b\to\infty$ and $\int_{\R\setminus E}\abs F^2\le1$. But for $N\ge2$ intervals one cannot always put $u_E$ in the place of $v$ in \eqref{sharp}. Let $H_E$ be the analytic function in $\C_+$ with the imaginary part $u_E$. Its real part has constant values $\vartheta_1,\dots,\vartheta_N$ on the components of $E$. If all numbers $b(\vartheta_i-\vartheta_j)$ are integers, then a constant multiple of $e^{2\pi ibH_E}$ is positive on $E$, and the inequality is true with $u_E$ in the place of $v$. In general it is false. For example, let $b=1$, $E=(-0.54,-0.04)\cup(0.04,0.54)$ and $F(x)=\frac{\sin\pi x}{\pi x}$. Then $\int_\R\abs F^2=1$, but numerically $\int_E\coth(\pi u_E)\abs F^2=1.351\ldots$, while $\int_E\coth(\pi v)\abs F^2=0.917\ldots$
+
+(b) \emph{Two sets with gaps.} The proofs use that the space of functions is a model space, so the spectrum has to be an interval. If the spectrum lies in a finite union $\Sigma$ of intervals and $E$ is a finite union, it is not known whether $\int_\R\abs F^2\le Ce^{(\pi+\eps)\abs E\abs\Sigma}\int_{\R\setminus E}\abs F^2$ is true with constants $C=C(\eps)$. This is the open question on the exponent in the inequality of Amrein, Berthier and Nazarov.
+
+(c) \emph{A question.} By \cite{N00} there is a form of \eqref{circle} with an absolute constant for arbitrary frequencies.
+\begin{question}
+Let $p$ be a trigonometric polynomial with $n$ terms, $p(w)=\sum_{k\in\Lambda}c_kw^k$, $\Lambda\subset\Z$, $\abs\Lambda=n$. Is it true that $\int_\T\abs p^2\le\frac12\bigl(1+\cot^{2n}\frac{\pi\gamma}4\bigr)\int_A\abs p^2$ for every measurable $A\subset\T$ with $\abs A=\gamma>0$?
+\end{question}
+If $\Lambda$ is an arithmetic progression, for example for $n\le2$, then the answer is yes. Indeed, let $d$ be the difference. Then $\abs{p(w)}=\abs{P(w^d)}$ with a polynomial $P$ of degree less than $n$, and $\int_A\abs p^2=\int_\T\abs P^2\varrho$ with $0\le\varrho\le1$ and $\int_\T\varrho=\gamma$. For given $P$ this is smallest if $\varrho$ is the indicator function of a set of measure $\gamma$ of the form $\{\abs P\le s\}$ (if $\abs P$ is constant, all $\varrho$ give the same value), and for this set we can use \eqref{circle}. The answer is also yes if $n(1-\gamma)\le0.88$, because $\int_{\T\setminus A}\abs p^2\le n(1-\gamma)\int_\T\abs p^2$ by the Cauchy--Schwarz inequality, and $n(1-\gamma)\le\tanh\frac{\pi n(1-\gamma)}2\le\tanh\bigl(n\log\cot\frac{\pi\gamma}4\bigr)=\frac{1-\kappa}{1+\kappa}$ with $\kappa=\tan^{2n}\frac{\pi\gamma}4$; as in \eqref{kappa} this is the inequality of the question. If $\Lambda$ is not an arithmetic progression, then the space of these polynomials is not of the kind considered in Section~\ref{s:principle}. The following weaker form is also open: for every $\eps>0$ there are $\alpha>0$ and $C$, depending only on $\eps$, with $\int_\T\abs p^2\le Ce^{(\pi+\eps)n\abs{\T\setminus A}}\int_A\abs p^2$ for all $n$, all such $p$ and all $A$ with $\abs{\T\setminus A}\le\alpha$. This weaker form would imply that the best exponent in the inequality of Amrein, Berthier and Nazarov is $\pi$ for all pairs of sets of finite measure; see also \cite[Section~3.6]{PS}. Indeed, let $\hat F=0$ outside a finite union $\Sigma$ of intervals, and let $\abs E<\infty$. One uses it for the functions $\sum_jF(x+jT)e^{-2\pi ij\xi}$, $0\le\xi<1$. Up to a factor of modulus $1$ they are trigonometric polynomials of period $T$ with at most $T\abs\Sigma+O(1)$ terms, and the image of $E$ on the circle of length $T$ has the normalized measure at most $\abs E/T$. One integrates over $\xi$ and lets $T\to\infty$; this gives $\int_\R\abs F^2\le Ce^{(\pi+\eps)\abs E\abs\Sigma}\int_{\R\setminus E}\abs F^2$. A general set $\Sigma$ of finite measure is approximated by finite unions $\Sigma'$ of intervals; in the notation of the proof of Corollary~\ref{c:abn} we have $\norm{P_E(P_\Sigma-P_{\Sigma'})}^2\le\abs E\,\abs{\Sigma\triangle\Sigma'}$. As in that proof it follows that $C(E,\Sigma)\le2C\,e^{(\pi+\eps)\abs E\abs\Sigma}$. We computed the best constants for $n\le5$ and many sets $\Lambda$ and $A$, where $\T\setminus A$ had at most four components, with a local search in all variables. In all cases with $n\ge2$ the largest constant was the one for $n$ consecutive integers and an arc (the map $w\mapsto w^d$ gives further examples with the same constant), and the answer to the question was yes. A second program finds for given $\Lambda$ and $\gamma$ a set $A$ by alternating minimization, without a bound for the number of arcs. For $3\le n\le8$ and about $66000$ pairs $(\Lambda,\gamma)$ it found no smaller value of $\int_A\abs p^2/\int_\T\abs p^2$ than the one for $n$ consecutive integers and an arc. This is numerical evidence only.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{AS} L.~D.~Abreu, M.~Speckbacher, \emph{Optimal concentration in the Paley--Wiener space}, preprint, arXiv:2607.19192 (2026).
+\bibitem{Al} A.~B.~Aleksandrov, \emph{Isometric embeddings of coinvariant subspaces of the shift operator}, Zap.\ Nauchn.\ Sem.\ S.-Peterburg.\ Otdel.\ Mat.\ Inst.\ Steklov.\ (POMI) \textbf{232} (1996), 5--15 (Russian); English transl.\ J.\ Math.\ Sci.\ (New York) \textbf{92} (1998), no.~1, 3543--3549, doi:10.1007/BF02440138.
+\bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), no.~3, 258--267, doi:10.1016/0022-1236(77)90056-8.
+\bibitem{Bar} A.~D.~Baranov, \emph{Isometric embeddings of the spaces $K_\Theta$ in the upper half-plane}, J.\ Math.\ Sci.\ (New York) \textbf{105} (2001), no.~5, 2319--2329, doi:10.1023/A:1011309128229.
+\bibitem{BJK} A.~Bonami, Ph.~Jaming, A.~Karoui, \emph{Non-asymptotic behavior of the spectrum of the sinc-kernel operator and related applications}, J.\ Math.\ Phys.\ \textbf{62} (2021), no.~3, 033511, doi:10.1063/1.5140496.
+\bibitem{BL} \emph{Upper bounds for the concentration of bandlimited functions in $L_2(-T,T)$}, Bell Laboratories, 27~December 1985, abstract at \url{https://www.nokia.com/bell-labs/publications-and-media/publications/upper-bounds-for-the-concentration-of-bandlimited-functions-in-l2-tt/}.
+\bibitem{dB} L.~de Branges, \emph{Hilbert spaces of entire functions}, Prentice-Hall, Englewood Cliffs, NJ, 1968.
+\bibitem{Cl} D.~N.~Clark, \emph{One dimensional perturbations of restricted shifts}, J.\ Analyse Math.\ \textbf{25} (1972), 169--191, doi:10.1007/BF02790036.
+\bibitem{DS1} D.~L.~Donoho, P.~B.~Stark, \emph{Uncertainty principles and signal recovery}, SIAM J.\ Appl.\ Math.\ \textbf{49} (1989), no.~3, 906--931, doi:10.1137/0149053.
+\bibitem{EMN} T.~Erd\'elyi, A.~M\'at\'e, P.~Nevai, \emph{Inequalities for generalized nonnegative polynomials}, Constr.\ Approx.\ \textbf{8} (1992), no.~2, 241--255, doi:10.1007/BF01238273.
+\bibitem{Fla} C.~Flammer, \emph{Spheroidal wave functions}, Stanford Univ.\ Press, Stanford, CA, 1957.
+\bibitem{Fuc} W.~H.~J.~Fuchs, \emph{On the eigenvalues of an integral equation arising in the theory of band-limited signals}, J.\ Math.\ Anal.\ Appl.\ \textbf{9} (1964), no.~3, 317--330, doi:10.1016/0022-247X(64)90017-4.
+\bibitem{GT} D.~V.~Gorbachev, S.~Yu.~Tikhonov, \emph{Remez inequality in $L^p$}, preprint, version~1, 29~December 2026, \url{https://hexagonmath.org/2612.11544v1}.
+\bibitem{HJK} A.~Hartmann, Ph.~Jaming, K.~Kellay, \emph{Quantitative estimates of sampling constants in model spaces}, Amer.\ J.\ Math.\ \textbf{142} (2020), no.~4, 1301--1326, doi:10.1353/ajm.2020.0029, arXiv:1707.07880.
+\bibitem{Iv} Curated by Paata Ivanisvili, \emph{On the exponent in the Amrein--Berthier--Nazarov uncertainty inequality}, preprint, 2026.
+\bibitem{Kai} J.~F.~Kaiser, \emph{Nonrecursive digital filter design using the $I_0$-sinh window function}, in: Proc.\ 1974 IEEE Int.\ Symp.\ on Circuits and Systems, San Francisco, 1974, pp.~20--23.
+\bibitem{Kov} O.~Kovrijkine, \emph{Some results related to the Logvinenko--Sereda theorem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{129} (2001), no.~10, 3037--3047, doi:10.1090/S0002-9939-01-05926-3.
+\bibitem{Log71} B.~F.~Logan, \emph{Optimal truncation of the Hilbert transform kernel for bounded high-pass functions}, in: Proc.\ Fifth Annual Princeton Conf.\ on Information Sciences and Systems, Princeton, NJ, 1971, pp.~10--12.
+\bibitem{Log} B.~F.~Logan, \emph{Bounds for the tails of sharp-cutoff filter kernels}, SIAM J.\ Math.\ Anal.\ \textbf{19} (1988), no.~2, 372--376, doi:10.1137/0519027.
+\bibitem{Mor} R.~Mori, \emph{Weil positivity on the window of width $\log12$, and a lower bound for the prolate eigenvalue defect}, preprint, 2026, doi:10.5281/zenodo.23261743.
+\bibitem{Mor1} R.~Mori, \emph{A non-asymptotic bound with the sharp power of $c$ for the eigenvalue defect $1-\lambda_n(c)$ of time and frequency limiting}, preprint, 2026, doi:10.5281/zenodo.23092453.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{N00} F.~L.~Nazarov, \emph{Complete version of Tur\'an's lemma for trigonometric polynomials on the unit circumference}, in: Complex analysis, operators, and related topics, Oper.\ Theory Adv.\ Appl.\ \textbf{113}, Birkh\"auser, Basel, 2000, pp.~239--246, doi:10.1007/978-3-0348-8378-8\_20.
+\bibitem{Nik} N.~K.~Nikolski, \emph{Operators, functions, and systems: an easy reading. Vol.~1: Hardy, Hankel, and Toeplitz}, Mathematical Surveys and Monographs \textbf{92}, Amer.\ Math.\ Soc., Providence, RI, 2002.
+\bibitem{PS} Curated by Paata Ivanisvili, problem sheet N131 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem{Rez} A.~Reznikov, \emph{Sharp constants in the Paneyah--Logvinenko--Sereda theorem}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{348} (2010), no.~3--4, 141--144, doi:10.1016/j.crma.2009.10.029.
+\bibitem{Sar} T.~Saram\"aki, \emph{A class of window functions with nearly minimum sidelobe energy for designing FIR filters}, in: Proc.\ 1989 IEEE Int.\ Symp.\ on Circuits and Systems, Portland, OR, 1989, pp.~359--362, doi:10.1109/ISCAS.1989.100365.
+\bibitem{Sle} D.~Slepian, \emph{Some asymptotic expansions for prolate spheroidal wave functions}, J.\ Math.\ and Phys.\ \textbf{44} (1965), 99--140, doi:10.1002/sapm196544199.
+\bibitem{Sle78} D.~Slepian, \emph{Prolate spheroidal wave functions, Fourier analysis, and uncertainty. V: The discrete case}, Bell System Tech.\ J.\ \textbf{57} (1978), no.~5, 1371--1430, doi:10.1002/j.1538-7305.1978.tb02104.x.
+\bibitem{SP} D.~Slepian, H.~O.~Pollak, \emph{Prolate spheroidal wave functions, Fourier analysis and uncertainty. I}, Bell System Tech.\ J.\ \textbf{40} (1961), no.~1, 43--63, doi:10.1002/j.1538-7305.1961.tb03976.x.
+\bibitem{TY} S.~Tikhonov, P.~Yuditskii, \emph{Sharp Remez inequality}, Constr.\ Approx.\ \textbf{52} (2020), no.~2, 233--246, doi:10.1007/s00365-019-09473-2.
+\bibitem{Vol} A.~L.~Vol'berg, \emph{Thin and thick families of rational fractions}, in: Complex analysis and spectral theory (Leningrad, 1979/1980), Lecture Notes in Math.\ \textbf{864}, Springer, Berlin--New York, 1981, pp.~440--480, doi:10.1007/BFb0097004.
+\end{thebibliography}
+
+\end{document}

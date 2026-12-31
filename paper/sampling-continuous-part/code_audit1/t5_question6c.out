@@ -1,0 +1,38 @@
+# Curated by Paata Ivanisvili
+columns: n, gamma, smallest quotient for n consecutive integers and an arc; smallest quotient found over all other Lam and all A (Lam);
+         ratio (other)/(arc) (a value < 1 would contradict the statement that the search ends at consecutive integers);
+         largest value of (best constant)/(bound of the question)
+3 0.05  arc 4.518390e-07  others 1.746651e-06 (0, 1, 3)  ratio 3.8656  constant/bound: arc 0.0163 others 0.0042
+3 0.20  arc 4.753249e-04  others 1.882686e-03 (0, 1, 3)  ratio 3.9608  constant/bound: arc 0.0664 others 0.0168
+3 0.40  arc 1.610122e-02  others 6.130264e-02 (0, 1, 3)  ratio 3.8073  constant/bound: arc 0.1460 others 0.0383
+3 0.60  arc 1.225526e-01  others 2.343390e-01 (0, 1, 3)  ratio 1.9122  constant/bound: arc 0.2807 others 0.1468
+3 0.75  arc 3.423151e-01  others 4.316862e-01 (0, 1, 4)  ratio 1.2611  constant/bound: arc 0.4775 others 0.3786
+3 0.90  arc 7.064659e-01  others 7.147381e-01 (0, 1, 3)  ratio 1.0117  constant/bound: arc 0.7916 others 0.7824
+4 0.05  arc 8.612937e-10  others 2.513081e-09 (0, 1, 2, 4)  ratio 2.9178  constant/bound: arc 0.0132 others 0.0045
+4 0.20  arc 1.480683e-05  others 4.513088e-05 (0, 1, 2, 4)  ratio 3.0480  constant/bound: arc 0.0535 others 0.0175
+4 0.40  arc 2.183228e-03  others 7.339885e-03 (0, 1, 2, 4)  ratio 3.3619  constant/bound: arc 0.1138 others 0.0338
+4 0.60  arc 4.351381e-02  others 1.023174e-01 (0, 1, 3, 4)  ratio 2.3514  constant/bound: arc 0.2079 others 0.0884
+4 0.75  arc 2.084549e-01  others 2.999235e-01 (0, 1, 2, 4)  ratio 1.4388  constant/bound: arc 0.3666 others 0.2548
+4 0.90  arc 6.158851e-01  others 6.269200e-01 (0, 1, 2, 4)  ratio 1.0179  constant/bound: arc 0.7166 others 0.7039
+5 0.05  arc 1.544805e-12  others 3.653290e-12 (0, 1, 2, 3, 5)  ratio 2.3649  constant/bound: arc 0.0113 others 0.0048
+5 0.20  arc 4.320834e-07  others 1.064692e-06 (0, 1, 2, 3, 5)  ratio 2.4641  constant/bound: arc 0.0460 others 0.0187
+5 0.40  arc 2.714469e-04  others 7.599054e-04 (0, 1, 2, 3, 5)  ratio 2.7995  constant/bound: arc 0.0966 others 0.0345
+5 0.60  arc 1.394762e-02  others 3.893940e-02 (0, 1, 2, 3, 6)  ratio 2.7918  constant/bound: arc 0.1689 others 0.0605
+5 0.75  arc 1.192647e-01  others 1.920240e-01 (0, 1, 2, 3, 5)  ratio 1.6101  constant/bound: arc 0.2923 others 0.1815
+5 0.90  arc 5.310731e-01  others 5.442532e-01 (0, 1, 2, 3, 5)  ratio 1.0248  constant/bound: arc 0.6447 others 0.6290
+6 0.05  arc 2.684935e-15  others 5.476664e-15 (0, 1, 2, 3, 4, 6)  ratio nan  constant/bound: arc 0.0101 others 0.0049
+6 0.20  arc 1.217645e-08  others 2.577822e-08 (0, 1, 2, 3, 4, 6)  ratio 2.1171  constant/bound: arc 0.0409 others 0.0193
+6 0.40  arc 3.236737e-05  others 7.749492e-05 (0, 1, 2, 3, 4, 6)  ratio 2.3942  constant/bound: arc 0.0856 others 0.0357
+6 0.60  arc 4.201207e-03  others 1.135428e-02 (0, 1, 2, 3, 4, 6)  ratio 2.7026  constant/bound: arc 0.1457 others 0.0539
+6 0.75  arc 6.470697e-02  others 1.126165e-01 (0, 1, 2, 3, 4, 8)  ratio 1.7404  constant/bound: arc 0.2429 others 0.1395
+6 0.90  arc 4.529429e-01  others 4.676545e-01 (0, 1, 2, 3, 4, 6)  ratio 1.0325  constant/bound: arc 0.5781 others 0.5599
+control: Lam = consecutive integers, all A: the search must give back the arc (ratio 1); Lam = 2*(0,...,n-1): the same constant
+  n = 3 gamma = 0.40  ratio 1.000000   dilated: ratio 0.999984, components of the complement of A: 2
+  n = 3 gamma = 0.75  ratio 1.000000   dilated: ratio 0.999990, components of the complement of A: 2
+  n = 3 gamma = 0.90  ratio 1.000000   dilated: ratio 1.000000, components of the complement of A: 2
+  n = 4 gamma = 0.40  ratio 1.000000   dilated: ratio 0.999953, components of the complement of A: 2
+  n = 4 gamma = 0.75  ratio 1.000000   dilated: ratio 0.999972, components of the complement of A: 2
+  n = 4 gamma = 0.90  ratio 1.000000   dilated: ratio 0.999999, components of the complement of A: 2
+  n = 5 gamma = 0.40  ratio 1.000000   dilated: ratio 0.999893, components of the complement of A: 2
+  n = 5 gamma = 0.75  ratio 1.000000   dilated: ratio 0.999936, components of the complement of A: 2
+  n = 5 gamma = 0.90  ratio 1.000000   dilated: ratio 0.999997, components of the complement of A: 2

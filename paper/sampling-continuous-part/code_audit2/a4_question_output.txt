@@ -1,0 +1,18 @@
+# Curated by Paata Ivanisvili
+1. n = 2: |int_A w^k| <= sin(pi gamma)/pi, 20000 random sets A with at most 4 arcs, k <= 9
+   max of the quotient: 1.000000
+2. the same constant for Lambda = {0,k,...,(n-1)k} and the preimage of an arc under w -> w^k (so consecutive integers and an arc are not the only maximizers)
+   n=2 k=3: 0.633616185303 0.633616185303
+   n=3 k=2: 0.820607301146 0.820607301146
+   n=4 k=3: 0.922354641475 0.922354641475
+3. search: sup of int_B|p|^2/int|p|^2 for |B|=delta, compared with one arc and consecutive integers (value v1), and with the bound of the question
+   n delta  v1(arc, consecutive)  largest value found, its Lambda (consecutive and progressions left out) | 1/(1-v) / bound of the question
+   3 0.15  0.4286476057  0.4027352689 (0, 2, 3) arcs=3 | 0.64819 (consecutive: 0.67758), number of sets Lambda: 18
+   3 0.40  0.8774478829  0.7656605257 (0, 1, 3) arcs=3 | 0.14677 (consecutive: 0.28065), number of sets Lambda: 18
+   3 0.70  0.9962837480  0.9852011222 (0, 2, 3) arcs=1 | 0.02587 (consecutive: 0.10303), number of sets Lambda: 18
+   4 0.15  0.5486424981  0.5163489787 (0, 1, 2, 4) arcs=2 | 0.53679 (consecutive: 0.57520), number of sets Lambda: 33
+   4 0.40  0.9564866521  0.8976821373 (0, 1, 3, 4) arcs=3 | 0.08840 (consecutive: 0.20786), number of sets Lambda: 33
+   4 0.70  0.9997308734  0.9991363167 (0, 2, 3, 4) arcs=1 | 0.02556 (consecutive: 0.08202), number of sets Lambda: 33
+   5 0.15  0.6521421258  0.6168646288 (0, 1, 2, 3, 5) arcs=2 | 0.44288 (consecutive: 0.48780), number of sets Lambda: 34
+   5 0.40  0.9860527171  0.9610610961 (0, 1, 2, 3, 6) arcs=1 | 0.06051 (consecutive: 0.16892), number of sets Lambda: 34
+   5 0.70  0.9999818876  0.9999528329 (0, 1, 2, 3, 5) arcs=1 | 0.02697 (consecutive: 0.07024), number of sets Lambda: 34

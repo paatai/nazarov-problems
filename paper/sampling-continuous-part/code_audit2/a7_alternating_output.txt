@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+pairs (Lambda, gamma): 3480, n = 3,...,8, Lambda in an interval of length at most 3n+4
+smallest quotient (value for Lambda)/(value for n consecutive integers): 0.99993561; number of pairs below 1-1e-6: 26
+of these pairs, progressions (same value up to the grid error of the end points): 26; smallest quotient for sets that are not progressions: 1.011708
+smallest quotient (value for Lambda)/(bound of the question): 1.26329 (must be >= 1 if the answer is yes)

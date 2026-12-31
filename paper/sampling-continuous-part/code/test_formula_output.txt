@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of test_formula.py, 31 December 2026 (in the sums on the line about 10^4 points near the poles are used; the rest is missing)
+line   N = 1: continuous 0.468461993 + discrete 0.456599016 (778 points) = 0.925061009, int |F|^2 = 0.925061009
+line   N = 2: continuous 0.418586683 + discrete 0.506445130 (8779 points) = 0.925031812, int |F|^2 = 0.925061009
+line   N = 3: continuous 0.354304194 + discrete 0.570751648 (16779 points) = 0.925055842, int |F|^2 = 0.925061009
+circle N = 1, n = 4: continuous 10.057744105 + discrete 7.897936198 (3 points) = 17.955680302, int |R|^2 = 17.955680299
+circle N = 2, n = 3: continuous 1.724253052 + discrete 2.064485377 (4 points) = 3.788738429, int |R|^2 = 3.788738428
+circle N = 3, n = 5: continuous 85.200688035 + discrete 18.766827138 (12 points) = 103.967515173, int |R|^2 = 103.967515108

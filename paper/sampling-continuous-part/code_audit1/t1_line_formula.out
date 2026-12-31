@@ -1,0 +1,29 @@
+# Curated by Paata Ivanisvili
+E = [(-0.7, 0.7)]  b = 1.0
+  int |F|^2          = 7.76916047528392146
+  right side of (1.3)= 7.76916047528245132  continuous part 0.8612268579  point part 6.907933617  points used 118
+  relative error     = 1.8923e-13
+E = [(-0.3, 0.9)]  b = 2.3
+  int |F|^2          = 3.60773025352297653
+  right side of (1.3)= 3.60773025352297651  continuous part 0.4113030077  point part 3.196427246  points used 272
+  relative error     = 3.6188e-18
+E = [(-0.9, -0.2), (0.1, 0.8)]  b = 1.0
+  int |F|^2          = 9.98412817030541111
+  right side of (1.3)= 9.98412817030567292  continuous part 4.472821063  point part 5.511307107  points used 196
+  relative error     = 2.6223e-14
+E = [(-0.54, -0.04), (0.04, 0.54)]  b = 1.0
+  int |F|^2          = 34.8687453514539821
+  right side of (1.3)= 34.868745351454076  continuous part 6.487445811  point part 28.38129954  points used 196
+  relative error     = 2.6936e-15
+E = [(-1.2, -0.5), (0.0, 0.15), (0.6, 1.4)]  b = 1.0
+  int |F|^2          = 2.50934231983778348
+  right side of (1.3)= 2.509342319838927  continuous part 0.6283978024  point part 1.880944517  points used 274
+  relative error     = 4.5571e-13
+E = [(-1.2, -0.5), (0.0, 0.15), (0.6, 1.4)]  b = 1.7
+  int |F|^2          = 4.53598018651879952
+  right side of (1.3)= 4.53598018651830493  continuous part 2.391415858  point part 2.144564329  points used 356
+  relative error     = 1.0904e-13
+E = [(-2.0, -1.9), (-0.3, 0.45), (1.0, 1.2)]  b = 2.6
+  int |F|^2          = 16.421910779572114
+  right side of (1.3)= 16.421910779569548  continuous part 3.523074745  point part 12.89883603  points used 466
+  relative error     = 1.5625e-13

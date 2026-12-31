@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+a, b = 0.7 1.0  F = sinc^2, centre 0   left/F(0) = 0.445437300341   2 log coth(pi a b/2) = 0.445437300051
+a, b = 0.7 1.0  F = sinc^2, centre 0.3   left/F(0) = 0.445437301051   2 log coth(pi a b/2) = 0.445437300051
+a, b = 0.7 1.0  F = sinc, centre -0.8   left/F(0) = 0.445437300033   2 log coth(pi a b/2) = 0.445437300051
+a, b = 0.7 1.0  F = S   left/F(0) = 0.445437300049   2 log coth(pi a b/2) = 0.445437300051
+a, b = 0.4 2.0  F = sinc^2, centre 0   left/F(0) = 0.3247218276   2 log coth(pi a b/2) = 0.324721827679
+a, b = 0.4 2.0  F = sinc^2, centre 0.3   left/F(0) = 0.324721830131   2 log coth(pi a b/2) = 0.324721827679
+a, b = 0.4 2.0  F = sinc, centre -0.8   left/F(0) = 0.324721827751   2 log coth(pi a b/2) = 0.324721827679
+a, b = 0.4 2.0  F = S   left/F(0) = 0.324721827677   2 log coth(pi a b/2) = 0.324721827679

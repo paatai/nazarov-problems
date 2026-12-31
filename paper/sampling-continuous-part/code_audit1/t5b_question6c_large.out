@@ -1,0 +1,37 @@
+# Curated by Paata Ivanisvili
+seed 1  pairs (Lam, gamma) tested: 15538
+  n = 7  smallest quotient/(quotient for consecutive integers and an arc) = 1.0039 ('progression, term 6 moved', 0.95) ; largest constant/bound = 0.7521 ('progression, term 6 moved', 0.95)
+  n = 8  smallest quotient/(quotient for consecutive integers and an arc) = 1.0047 ('progression, term 7 moved', 0.95) ; largest constant/bound = 0.7146 ('progression, term 7 moved', 0.95)
+  n = 9  smallest quotient/(quotient for consecutive integers and an arc) = 1.0055 ('progression, term 8 moved', 0.95) ; largest constant/bound = 0.6778 ('progression, term 8 moved', 0.95)
+  n = 10  smallest quotient/(quotient for consecutive integers and an arc) = 1.0063 ('progression, term 9 moved', 0.95) ; largest constant/bound = 0.6422 ('progression, term 9 moved', 0.95)
+  n = 12  smallest quotient/(quotient for consecutive integers and an arc) = 1.0082 ('progression, term 11 moved', 0.95) ; largest constant/bound = 0.5752 ('progression, term 11 moved', 0.95)
+seed 2  pairs (Lam, gamma) tested: 15212
+  n = 7  smallest quotient/(quotient for consecutive integers and an arc) = 1.0039 ('progression, term 6 moved', 0.95) ; largest constant/bound = 0.7521 ('progression, term 6 moved', 0.95)
+  n = 8  smallest quotient/(quotient for consecutive integers and an arc) = 1.0047 ('random', 0.95) ; largest constant/bound = 0.7146 ('random', 0.95)
+  n = 9  smallest quotient/(quotient for consecutive integers and an arc) = 1.0055 ('progression, term 8 moved', 0.95) ; largest constant/bound = 0.6778 ('progression, term 8 moved', 0.95)
+  n = 10  smallest quotient/(quotient for consecutive integers and an arc) = 1.0063 ('progression, term 9 moved', 0.95) ; largest constant/bound = 0.6422 ('progression, term 9 moved', 0.95)
+  n = 12  smallest quotient/(quotient for consecutive integers and an arc) = 1.0082 ('progression, term 11 moved', 0.95) ; largest constant/bound = 0.5752 ('progression, term 11 moved', 0.95)
+seed 3  pairs (Lam, gamma) tested: 15482
+  n = 7  smallest quotient/(quotient for consecutive integers and an arc) = 1.0039 ('random', 0.95) ; largest constant/bound = 0.7521 ('random', 0.95)
+  n = 8  smallest quotient/(quotient for consecutive integers and an arc) = 1.0047 ('progression, term 7 moved', 0.95) ; largest constant/bound = 0.7146 ('progression, term 7 moved', 0.95)
+  n = 9  smallest quotient/(quotient for consecutive integers and an arc) = 1.0055 ('progression, term 8 moved', 0.95) ; largest constant/bound = 0.6778 ('progression, term 8 moved', 0.95)
+  n = 10  smallest quotient/(quotient for consecutive integers and an arc) = 1.0063 ('progression, term 9 moved', 0.95) ; largest constant/bound = 0.6422 ('progression, term 9 moved', 0.95)
+  n = 12  smallest quotient/(quotient for consecutive integers and an arc) = 1.0082 ('progression, term 11 moved', 0.95) ; largest constant/bound = 0.5752 ('progression, term 11 moved', 0.95)
+seed 4  pairs (Lam, gamma) tested: 15585
+  n = 7  smallest quotient/(quotient for consecutive integers and an arc) = 1.0039 ('progression, term 6 moved', 0.95) ; largest constant/bound = 0.7521 ('progression, term 6 moved', 0.95)
+  n = 8  smallest quotient/(quotient for consecutive integers and an arc) = 1.0047 ('progression, term 7 moved', 0.95) ; largest constant/bound = 0.7146 ('random', 0.95)
+  n = 9  smallest quotient/(quotient for consecutive integers and an arc) = 1.0055 ('progression, term 8 moved', 0.95) ; largest constant/bound = 0.6778 ('progression, term 8 moved', 0.95)
+  n = 10  smallest quotient/(quotient for consecutive integers and an arc) = 1.0063 ('progression, term 9 moved', 0.95) ; largest constant/bound = 0.6422 ('progression, term 9 moved', 0.95)
+  n = 12  smallest quotient/(quotient for consecutive integers and an arc) = 1.0082 ('progression, term 11 moved', 0.95) ; largest constant/bound = 0.5752 ('progression, term 11 moved', 0.95)
+seed 5  pairs (Lam, gamma) tested: 15805
+  n = 7  smallest quotient/(quotient for consecutive integers and an arc) = 1.0039 ('progression, term 6 moved', 0.95) ; largest constant/bound = 0.7521 ('progression, term 6 moved', 0.95)
+  n = 8  smallest quotient/(quotient for consecutive integers and an arc) = 1.0047 ('progression, term 7 moved', 0.95) ; largest constant/bound = 0.7146 ('random', 0.95)
+  n = 9  smallest quotient/(quotient for consecutive integers and an arc) = 1.0055 ('progression, term 8 moved', 0.95) ; largest constant/bound = 0.6778 ('progression, term 8 moved', 0.95)
+  n = 10  smallest quotient/(quotient for consecutive integers and an arc) = 1.0063 ('progression, term 9 moved', 0.95) ; largest constant/bound = 0.6422 ('progression, term 9 moved', 0.95)
+  n = 12  smallest quotient/(quotient for consecutive integers and an arc) = 1.0082 ('progression, term 11 moved', 0.95) ; largest constant/bound = 0.5752 ('progression, term 11 moved', 0.95)
+seed 6  pairs (Lam, gamma) tested: 15540
+  n = 7  smallest quotient/(quotient for consecutive integers and an arc) = 1.0039 ('progression, term 6 moved', 0.95) ; largest constant/bound = 0.7521 ('progression, term 6 moved', 0.95)
+  n = 8  smallest quotient/(quotient for consecutive integers and an arc) = 1.0047 ('progression, term 7 moved', 0.95) ; largest constant/bound = 0.7146 ('random', 0.95)
+  n = 9  smallest quotient/(quotient for consecutive integers and an arc) = 1.0055 ('progression, term 8 moved', 0.95) ; largest constant/bound = 0.6778 ('progression, term 8 moved', 0.95)
+  n = 10  smallest quotient/(quotient for consecutive integers and an arc) = 1.0063 ('progression, term 9 moved', 0.95) ; largest constant/bound = 0.6422 ('progression, term 9 moved', 0.95)
+  n = 12  smallest quotient/(quotient for consecutive integers and an arc) = 1.0082 ('progression, term 11 moved', 0.95) ; largest constant/bound = 0.5752 ('progression, term 11 moved', 0.95)

@@ -1,0 +1,48 @@
+# Curated by Paata Ivanisvili
+c = 0.1  1-lambda_0 = 0.936408686042361   (3.6): relative error of 1-lambda_0 = 0.0
+    closed forms: numerator/(pi lam psi(0)^2/psi(1)) - 1 = -1.336e-51   denominator/(pi psi(0)^2/psi(1)) - 1 = 2.673e-51
+    (3.7): lower/true value = 0.99996248   upper/true value = 1.0   (log(4c)+gamma)/pi = -0.107931   lower/(2 sqrt(pi c) e^{-2c}) = 1.02024
+    errors of the two differential equations: 1.04e-53 4.16e-53   error of the formula for dQ/du: 8.35e-53
+    Q increasing in u: True   psi/g increasing in x: True   sign changes of Q-chi on (0,1): 1  first sign 1
+c = 0.5  1-lambda_0 = 0.690310434290729   (3.6): relative error of 1-lambda_0 = 0.0
+    closed forms: numerator/(pi lam psi(0)^2/psi(1)) - 1 = 2.673e-51   denominator/(pi psi(0)^2/psi(1)) - 1 = 0.0
+    (3.7): lower/true value = 0.99458781   upper/true value = 1.0000155   (log(4c)+gamma)/pi = 0.404369   lower/(2 sqrt(pi c) e^{-2c}) = 0.744547
+    errors of the two differential equations: 8.35e-53 8.44e-52   error of the formula for dQ/du: 1.67e-52
+    Q increasing in u: True   psi/g increasing in x: True   sign changes of Q-chi on (0,1): 1  first sign 1
+c = 1.0  1-lambda_0 = 0.427418219362105   (3.6): relative error of 1-lambda_0 = 0.0
+    closed forms: numerator/(pi lam psi(0)^2/psi(1)) - 1 = 2.673e-51   denominator/(pi psi(0)^2/psi(1)) - 1 = 2.673e-51
+    (3.7): lower/true value = 0.95747974   upper/true value = 1.0005316   (log(4c)+gamma)/pi = 0.625005   lower/(2 sqrt(pi c) e^{-2c}) = 0.853035
+    errors of the two differential equations: 1.0e-51 2.77e-51   error of the formula for dQ/du: 6.68e-52
+    Q increasing in u: True   psi/g increasing in x: True   sign changes of Q-chi on (0,1): 1  first sign 1
+c = 2.0  1-lambda_0 = 0.119440077682691   (3.6): relative error of 1-lambda_0 = 0.0
+    closed forms: numerator/(pi lam psi(0)^2/psi(1)) - 1 = 2.673e-51   denominator/(pi psi(0)^2/psi(1)) - 1 = -2.673e-51
+    (3.7): lower/true value = 0.79686781   upper/true value = 1.0131161   (log(4c)+gamma)/pi = 0.84564   lower/(2 sqrt(pi c) e^{-2c}) = 1.03656
+    errors of the two differential equations: 2.67e-51 7.29e-51   error of the formula for dQ/du: 0.0
+    Q increasing in u: True   psi/g increasing in x: True   sign changes of Q-chi on (0,1): 1  first sign 1
+c = 4.0  1-lambda_0 = 0.00411450957033266   (3.6): relative error of 1-lambda_0 = 0.0
+    closed forms: numerator/(pi lam psi(0)^2/psi(1)) - 1 = -2.673e-51   denominator/(pi psi(0)^2/psi(1)) - 1 = -5.346e-51
+    (3.7): lower/true value = 0.61309018   upper/true value = 1.1135834   (log(4c)+gamma)/pi = 1.06628   lower/(2 sqrt(pi c) e^{-2c}) = 1.06063
+    errors of the two differential equations: 2.14e-50 1.21e-50   error of the formula for dQ/du: 1.07e-50
+    Q increasing in u: True   psi/g increasing in x: True   sign changes of Q-chi on (0,1): 1  first sign 1
+c = 8.0  1-lambda_0 = 2.12500279418303e-6   (3.6): relative error of 1-lambda_0 = 2.516e-45
+    closed forms: numerator/(pi lam psi(0)^2/psi(1)) - 1 = -5.479e-50   denominator/(pi psi(0)^2/psi(1)) - 1 = -5.88e-50
+    (3.7): lower/true value = 0.54775227   upper/true value = 1.3086108   (log(4c)+gamma)/pi = 1.28691   lower/(2 sqrt(pi c) e^{-2c}) = 1.03159
+    errors of the two differential equations: 5.61e-50 5.49e-50   error of the formula for dQ/du: 3.42e-49
+    Q increasing in u: True   psi/g increasing in x: True   sign changes of Q-chi on (0,1): 1  first sign 1
+c = 15.0  1-lambda_0 = 2.49222643766414e-12   (3.6): relative error of 1-lambda_0 = 3.217e-39
+    closed forms: numerator/(pi lam psi(0)^2/psi(1)) - 1 = 4.279e-47   denominator/(pi psi(0)^2/psi(1)) - 1 = 4.278e-47
+    (3.7): lower/true value = 0.52422473   upper/true value = 1.4998273   (log(4c)+gamma)/pi = 1.487   lower/(2 sqrt(pi c) e^{-2c}) = 1.01692
+    errors of the two differential equations: 1.92e-49 5.07e-49   error of the formula for dQ/du: -8.76e-47
+    Q increasing in u: True   psi/g increasing in x: True   sign changes of Q-chi on (0,1): 1  first sign 1
+c = 30.0  1-lambda_0 = 3.35006964572641e-25   (3.6): relative error of 1-lambda_0 = 1.995e-26
+    closed forms: numerator/(pi lam psi(0)^2/psi(1)) - 1 = -4.419e-40   denominator/(pi psi(0)^2/psi(1)) - 1 = -4.419e-40
+    (3.7): lower/true value = 0.51181777   upper/true value = 1.7148708   (log(4c)+gamma)/pi = 1.70764   lower/(2 sqrt(pi c) e^{-2c}) = 1.00849
+    errors of the two differential equations: 7.75e-49 6.01e-48   error of the formula for dQ/du: -2.87e-42
+    Q increasing in u: True   psi/g increasing in x: True   sign changes of Q-chi on (0,1): 1  first sign 1
+asymptotic factor of the upper bound: c, upper/(4 sqrt(pi c) e^{-2c}), (log(4c)+gamma)/pi
+    10.0 1.3126838 1.3579403
+    100.0 2.0843052 2.0908759
+    1000.0 2.8229285 2.8238114
+    10000.0 3.5566359 3.556747
+Section 6 (c): s - tanh(pi s/2) at s = 0.88, 0.882, 0.883: ['-0.0014654', '-0.00016412', '0.00048798']
+   violations of n(1-gamma) <= (1-kappa)/(1+kappa) for n < 40 and n(1-gamma) <= 0.88: 0

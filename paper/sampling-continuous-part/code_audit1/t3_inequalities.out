@@ -1,0 +1,22 @@
+# Curated by Paata Ivanisvili
+== (1.7): largest value of lambda/tanh(pi b |E|/2) for random unions of intervals
+   N = 1  max ratio 0.999997446912681
+   N = 2  max ratio 0.9999968454658414
+   N = 3  max ratio 0.9999863941761198
+   N = 5  max ratio 0.9999764406405576
+== 1-lambda_0(c), tanh bound, asymptotics 4 sqrt(pi c) e^{-2c}, abstract of 1985
+   c = 0.5  1-lam0 = 0.6903104343  /tanh-bound 1.28338  /asympt. 0.374299  /(1985 bound) 1.00544
+   c = 1  1-lam0 = 0.4274182194  /tanh-bound 1.79282  /asympt. 0.445458  /(1985 bound) 1.04441
+   c = 2  1-lam0 = 0.1194400777  /tanh-bound 3.32032  /asympt. 0.650396  /(1985 bound) 1.25491
+   c = 4  1-lam0 = 0.00411450957  /tanh-bound 6.13465  /asympt. 0.864986  /(1985 bound) 1.63108
+   c = 8  1-lam0 = 2.125002794e-6  /tanh-bound 9.44151  /asympt. 0.941654  /(1985 bound) 1.82564
+   c = 12  1-lam0 = 8.920092652e-10  /tanh-bound 11.8143  /asympt. 0.96208  /(1985 bound) 1.88436
+   c = 16  1-lam0 = 3.490440776e-13  /tanh-bound 13.7808  /asympt. 0.971871  /(1985 bound) 1.91337
+== (1.9) and (1.10): largest value of (best constant)/(bound)
+   n = 1  arcs 1  poles: 0.9828458479287983   polynomials: 0.9245577980123575
+   n = 2  arcs 1  poles: 0.9151285789935297   polynomials: 0.8306949828842282
+   n = 3  arcs 1  poles: 0.9540736174291592   polynomials: 0.8116403906073258
+   n = 3  arcs 2  poles: 0.9505761971316843   polynomials: 0.8567210586496051
+   n = 5  arcs 2  poles: 0.6562413787294735   polynomials: 0.46963132467333923
+   n = 5  arcs 3  poles: 0.6282045243329799   polynomials: 0.6739372742314002
+   n = 7  arcs 3  poles: 0.1875182723693165   polynomials: 0.15024392781929413

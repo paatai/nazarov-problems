@@ -1,0 +1,11 @@
+# Curated by Paata Ivanisvili
+k = 0.0737262451340586  (zero of H_E' inside E at x = 0.271525772504 )
+int_E coth(pi u_E)|F|^2 = 1.35104287003
+int_E coth(pi v)  |F|^2 = 0.917123676295
+max of u_E - v on a grid of E (must be <= 0): -0.023678
+u_E(iY) - Y for Y -> infinity (must be 0): 7.1140548e-14
+theta_2 - theta_1 = 0.424848279845 (not an integer, b = 1)
+u_E(0.05): 0.0925185908302  second method: 0.092518590830   v: 0.32260812141
+u_E(0.10): 0.204395787762  second method: 0.204395787762   v: 0.486357892914
+u_E(0.30): 0.287176289982  second method: 0.287176289982   v: 0.444989887526
+u_E(0.50): 0.150140086263  second method: 0.150140086263   v: 0.203307058412

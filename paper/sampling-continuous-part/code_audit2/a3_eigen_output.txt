@@ -1,0 +1,16 @@
+# Curated by Paata Ivanisvili
+1. lambda_0(c), bound tanh c of Theorem 1.3, the second bound of the 1985 report, and 4 sqrt(pi c) e^{-2c}
+   c      1-lambda_0     1-tanh c      report bound   ratio to 4sqrt(pi c)e^{-2c}   Mori's bound
+   0.05   0.96817785     0.95004163    0.96817344     0.674939                     0.0071991
+   0.5    0.69031043     0.53788284    0.68657434     0.374299                     0.001844
+   1.0    0.42741822     0.23840584    0.40924429     0.445458                     0.00045789
+   2.0    0.11944008     0.03597242    0.095177953    0.650396                     3.4427e-5
+   5.0    0.00064759477  9.0795737e-5  0.00037787937  0.899763                     2.8445e-8
+   10.0   4.4088081e-8   4.1223072e-9  2.3690385e-8   0.95406                      4.5284e-13
+   20.0   1.3168845e-16  8.4967085e-18 6.8206838e-17  0.977636                     2.8519e-22
+2. Theorem 1.4 (1.10): 20000 random sets, n<=8: max of (bound for the smallest eigenvalue)/(smallest eigenvalue) = 0.999417 (must be <= 1)
+3. arc with |A|=gamma=0.8 and 0.3: (1/n) log 1/lambda_min compared with 2 log cot(pi gamma/4)
+   gamma=0.8: limit 0.63891652; n=4: 0.288954, 1/lambda / cot^{2n} = 0.24663, n=8: 0.370657, 1/lambda / cot^{2n} = 0.11694, n=16: 0.47027, 1/lambda / cot^{2n} = 0.067317, n=32: 0.541877, 1/lambda / cot^{2n} = 0.044813
+   gamma=0.3: limit 2.8535765; n=4: 2.05508, 1/lambda / cot^{2n} = 0.041008, n=8: 2.39822, 1/lambda / cot^{2n} = 0.026178, n=16: 2.60142, 1/lambda / cot^{2n} = 0.017694, n=32: 2.71599, 1/lambda / cot^{2n} = 0.012245
+4. example 6(a): critical point c = 0.27152577, int coth(pi u_E)|F|^2 = 1.351042869, int coth(pi v)|F|^2 = 0.9171236759
+   max u_E/v on E = 0.74743194 (must be <= 1); theta_2-theta_1 = 0.42484828

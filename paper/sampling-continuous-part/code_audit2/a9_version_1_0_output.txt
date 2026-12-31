@@ -1,0 +1,20 @@
+# Curated by Paata Ivanisvili
+1. Logan: int_{|x|>a} F(x) sgn S(x)/|x| dx = 2 log coth(pi a b/2) F(0) for F with spectrum in [-b/2,b/2];
+   so int_{|x|>a}|F/x| >= 2 log coth(pi a b/2) if F(0)=1, with equality for S/S(0)
+   a=1.0 b=1.0 F=K: 0.172963393135 = 0.172963393134
+   a=1.0 b=1.0 F=shifted: 0.0655998974587 = 0.0655998974596
+   S/S(0): int|S/x|/S(0) = 0.172963398, 2 log coth = 0.172963393
+   a=0.4 b=1.7 F=K: 0.474586368602 = 0.474586368602
+   a=0.4 b=1.7 F=shifted: 0.0140089833104 = 0.014008983312
+   S/S(0): int|S/x|/S(0) = 0.474586374, 2 log coth = 0.474586369
+2. Saramaki: 1 + 2 sum_{k<=m} T_k(g cos t + g - 1) = U_{2m}(cos(t/2)/cos(alpha/2)), g = 1/cos(alpha/2)^2
+   largest relative error: 1.12e-24
+3. |F(x)| <= e^{pi b u_E(x)} sup_{R\E}|F| for E = (-0.54,-0.04) u (0.04,0.54), spectrum in [-b/2,b/2];
+   and the function log|F(z)| - pi b u_E(z) for spectrum in [0,b] is not bounded in the lower half-plane
+   300 functions F, largest quotient: 1.00000 (must be <= 1)
+   spectrum [0,1], z=-1i: log|F| - pi|Im z| = 1.302
+   spectrum [0,1], z=-3i: log|F| - pi|Im z| = 6.488
+   spectrum [0,1], z=-6i: log|F| - pi|Im z| = 15.220
+4. periodization of Section 6(c): Sigma = (0,0.8) u (1.5,2.1), E = (-0.3,0.2) u (0.7,1.0), T = 7: number of terms and Parseval
+   largest number of terms 11 <= T|Sigma| + N = 11.8
+   int over xi of |sum_j F(x+jT)e^{-2 pi i j xi}|^2 and sum_j |F(x+jT)|^2: [0.460913 0.00181 ] [0.460912 0.00181 ]
