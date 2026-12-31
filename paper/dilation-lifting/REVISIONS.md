@@ -86,3 +86,16 @@ New:
 ```latex
 \bibitem[Hom]{Hom} Curated by Paata Ivanisvili, \emph{The sharp dilation inequality from the dimension-free one: homogeneous measures and a converse}, companion preprint, 2026.
 ```
+
+## Correction of 31 December 2026, 14:12 PT: numbers in six references to [DT]
+
+`paper/dilation-transport` was revised after this paper had quoted it, and its numbers changed. `main.tex` md5 81912fff2cec102adc65945d8fa348f5, before f74aea12afb18da0757f68fd4f6f874c. No other change.
+
+| Place | Old | New |
+|---|---|---|
+| after Theorem A | `\cite[Proposition~8.1]{DT}` | `\cite[Proposition~10.1]{DT}` |
+| Section 1.6 | `\cite[Proposition~8.1, Step~1]{DT}` | `\cite[Proposition~10.1, Step~1]{DT}` |
+| proof of Lemma 2.2 | `\cite[Proposition~8.1, Step~2]{DT}` | `\cite[Proposition~10.1, Step~2]{DT}` |
+| proof of Proposition 3.5 | `\cite{DT} (Theorem~1.2 there)` | `\cite{DT} (Theorem~1.9 there)` |
+| after Lemma 4.1 | `\cite[Proposition~8.1, Step~1]{DT}` | `\cite[Proposition~10.1, Step~1]{DT}` |
+| Remark 4.3 | `\cite[Proposition~8.2]{DT}` | `\cite[Proposition~10.2]{DT}` |
