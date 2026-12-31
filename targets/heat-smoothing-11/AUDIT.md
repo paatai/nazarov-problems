@@ -66,3 +66,5 @@ All checks were made by automated readers, not by human referees.
 
 ## Recorded
 31 December 2026, 01:05 PT. Published at 01:00 PT in commit 49509fc91, with the sheet N213 (tex and pdf, 31 pages). Entered: `problems.yaml` (N213), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; the literature status stays PARTIALLY SOLVED; no count changed.
+
+**Added on 2026-12-31, 03:14 PT.** Paper: `paper/heat-smoothing-reversible-chains`, version 1.0 (final, two paper audits); it contains the claims of the sheet items (xix), (xx), (xxi)(a), (b) and (xxii), except for the parts named on the sheet. The sharper form of Theorem 6 (constant p−1 in Gauss space) is Theorem 7.4 there and has been read by both paper auditors. Published at 02:59 PT in commit 2d69dc26a. The lower bound for L levels is better there, too (exponent ω = (2/π)·arcsin(1−2/p) < 1−2/p, Theorem 1.3), and has been read by both paper auditors.
