@@ -57,4 +57,4 @@ Deviations from the audited text R2; both paper audits checked all of them and f
 
 The author of version 1 had also written the hostile audit of R2; so these deviations had no independent check before the two paper audits.
 
-If theorem numbers of [RP] change, Sections 1, 2, 5, 6, 9 and Remark 10.1 have to be compared again. `paper/reflectionless-undulated-layers` ([UL], a draft at the time of this merge) is cited only in Section 1.1 and Remark 10.3, without theorem numbers.
+If theorem numbers of [RP] change, Sections 1, 2, 5, 6, 9 and Remark 10.1 have to be compared again. `paper/reflectionless-undulated-layers` ([UL], a draft at the time of this merge) is cited only in Section 1.1 and Remark 10.3, without theorem numbers. (Added on 31 December 2026: [RP] is still version 18, and all quoted numbers are the same; [UL] is final.)
