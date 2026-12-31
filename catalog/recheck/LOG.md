@@ -2942,3 +2942,5 @@ Some sheets and records said that a side statement has one check only, although 
   *Proof in the appendix of the sheet* (Appendix C, in full), and in the target. The paper (version 2) is unchanged.
   *On the sheet:* item (H), page 1, and the list of what is open.
   *Not settled:* laws for which the integral is infinite. This is a further question of ours, not of the source.
+
+- 2026-12-31, 07:00 PT: **N033 (stays solved in the literature): the source has a second version.** L. Eriksson posted version 2 of ARR-2026-2M2WDV9TGY8A4SVH on 30 December 2026, 19:11 PT. Same constant, same 45 decimals, same line of proof; new are a better contraction factor, uniqueness of the minimizers, the exact rate of the iteration and an upper bound for the deficit near √3. Compared with version 1, not read completely; our two complete readings are of version 1 (note in `sweep_2026_12_29/check_N033.md`). The description of 𝔹 between the contact points, N034, is called open there. The arXiv preprints behind N112, N113 and N114 are unchanged (version 1 each). No label and no count changed.
