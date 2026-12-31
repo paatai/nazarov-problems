@@ -116,3 +116,7 @@ Text H ready: 14:20. Hostile audit: 14:43 to 15:50. Blind reconstruction: finish
 ## Status
 
 N052 and N047: `partial`, unchanged. The full range 1 < s < d − 1 is open; see the table at the beginning. There is no paper for this text yet.
+
+## Recorded
+
+30 December 2026, 18:23 PT. Published at 16:29 PT in commit e88dbf5b8; the runs of the integrator were added in commit 3280fa74d (18:12 PT). Entered at 16:33 PT: `problems.yaml` (N052, N047), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N052 and N047 stay **partial**; no count changed.

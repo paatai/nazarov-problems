@@ -100,3 +100,5 @@ The value of Δ_d for any d ≥ 4; that g−o is orthogonal to the contact point
 30 December 2026, 12:08 PT. Parts 2 and 3, version 5 of the sheet: published in commit ca58843e7 (12:05 PT). Entered: `problems.yaml` (N121, `our_status`), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N121 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
 
 30 December 2026, 14:47 PT. Part 4, version 6 of the sheet: published in commit 6ce7610bb (14:38 PT). Entered: `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`; no change of `problems.yaml`. Theorem 19 has a hostile audit only and does not count as verified. N121 stays **partial**; no count changed.
+
+30 December 2026, 18:23 PT. Part 4, version 7 of the sheet: published in commit 71fdccb5f (17:57 PT). Entered: `problems.yaml` (N121, `our_status`), `catalog/openness/D_convex.md` (P139-Q3), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. Theorem 19 has both checks and counts as verified. N121 stays **partial**, literature status PARTIALLY SOLVED; no count changed.

@@ -276,3 +276,7 @@ The tools are standard: completing squares, Bessel's inequality for the eigenfun
 ## Status
 
 N052 and N047: `partial`, unchanged. The paper `reflectionless-middle-range` (final) contains the range s ≤ 7/5 and slightly beyond; Part III is not in a paper yet.
+
+## Recorded (Part III)
+
+30 December 2026, 18:23 PT. Published at 16:29 PT in commit e88dbf5b8; the runs of the integrator were added in commit 3280fa74d (18:12 PT). Entered at 16:33 PT: `problems.yaml` (N052, N047), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N052 and N047 stay **partial**; no count changed.

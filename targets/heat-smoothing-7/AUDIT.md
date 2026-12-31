@@ -102,4 +102,4 @@ So the inequality of the conjecture holds with the constant 1/(24p) for all leve
 
 All checks were made by automated readers, not by human referees.
 
-**Recorded, part LARGEP:** (to be filled in by the coordinator: time, commit, files)
+**Recorded, part LARGEP:** 30 December 2026, 18:23 PT. Published at 17:57 PT in commit ae7bef682. Entered: `problems.yaml` (N213), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; no count changed.

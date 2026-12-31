@@ -61,4 +61,4 @@ The blind reader knew his own earlier reports on N213, in particular the four-po
 All checks were made by automated readers, not by human referees.
 
 ## Recorded
-(to be filled in by the coordinator: time, commit, files)
+30 December 2026, 18:23 PT. Published at 17:57 PT in commit ae7bef682. Entered: `problems.yaml` (N213), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; no count changed.
