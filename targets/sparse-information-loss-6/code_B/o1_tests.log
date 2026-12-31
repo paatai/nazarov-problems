@@ -1,0 +1,45 @@
+# Curated by Paata Ivanisvili
+# Output of the runs quoted in constructor_B3.md, Section 5 (n = 2; club_test.py: n = 1), 30 December 2026
+== ratio_test2.py 7
+A abs min bottom/inner = 1.8675 [ 0.22 -0.03 -0.08 -0.36 -0.18  0.24  0.06  0.52 -0.16 -0.05  0.16  0.16
+  0.07 -1.12] 62s
+A one min bottom/inner = 1.3869 [ 0.72  0.16 -0.88  0.11  0.08 -0.19  0.03 -0.45 -0.22 -0.11  0.36  0.46
+ -1.42 -0.95] 130s
+A flow min bottom/inner = 1.7848 [ 0.17 -0.06  0.26 -0.42 -0.01 -0.34  0.32  0.07  0.01 -0.09 -0.06 -0.32
+ -1.3   0.44] 370s
+M abs min bottom/inner = 1.6105 [-0.22 -0.22 -0.09 -0.29 -0.16 -0.04  0.31 -0.06  0.08  0.   -0.17 -0.13
+ -0.67  0.37] 438s
+M one min bottom/inner = 1.1968 [-1.09 -0.06  0.01 -1.25 -0.49  0.09  0.4  -0.21 -0.38  0.23  0.03 -0.05
+ -0.36  0.94] 473s
+M flow min bottom/inner = 1.7541 [ 0.36 -0.22 -0.02 -0.25 -0.35 -0.09 -0.04 -0.12  0.12  0.13  0.09 -0.09
+  1.06  0.81] 583s
+== minpot_chk.py
+found 1.0759389152260592 [ 0.3017 -0.0192 -0.2354  0.4021  0.1239 -0.6955  0.0335  0.9195  0.9012  1.2656 -0.673  -4.4989 -0.0693 -0.2387  0.2641  0.3712]
+N 20 ns 56 f(x_min) 1.0759 at (3.455751918948772, 5.340707511102648) W min -1.55153, max 560.71512, var f 15.5922, min f 0.000
+    linear potential: f at its minimum 0.0367  f at min W: check second smallest W gap 1.32e-02
+N 40 ns 56 f(x_min) 0.2641 at (2.670353755551324, 5.340707511102648) W min -1.52987, max 611.08899, var f 15.3442, min f 0.000
+    linear potential: f at its minimum 0.0096  f at min W: check second smallest W gap 2.58e-03
+N 40 ns 160 f(x_min) 0.2641 at (2.670353755551324, 5.340707511102648) W min -1.52835, max 606.92370, var f 15.3442, min f 0.000
+    linear potential: f at its minimum 0.0096  f at min W: check second smallest W gap 2.67e-03
+N 64 ns 160 f(x_min) 0.2264 at (2.650718801466388, 5.301437602932776) W min -1.53169, max 593.47664, var f 15.3442, min f 0.000
+    linear potential: f at its minimum 0.0150  f at min W: check second smallest W gap 1.79e-03
+== minpot_n2.py 3
+n = 2 A Var >= 0.02 max f(x_min) = 0.6112 155s
+n = 2 A Var >= 0.2 max f(x_min) = 0.6856 329s
+n = 2 A Var >= 1.0 max f(x_min) = 0.5931 497s
+n = 2 M Var >= 0.02 max f(x_min) = 0.7257 578s
+n = 2 M Var >= 0.2 max f(x_min) = 0.6000 641s
+n = 2 M Var >= 1.0 max f(x_min) = 0.4117 686s
+== club_test.py 1
+M Var>= 0.05 one-sided min sup ratio 1.5049 c 3.061 var 0.050 min f 0.7688
+M Var>= 0.05 two-sided min sup ratio 1.3544 c 3.295 var 0.050 min f 0.8184
+M Var>= 0.3 one-sided min sup ratio 2.3631 c 1.272 var 0.301 min f 0.4305
+M Var>= 0.3 two-sided min sup ratio 2.0726 c 3.084 var 0.301 min f 0.5861
+M Var>= 1.0 one-sided min sup ratio 4.1219 c 2.100 var 1.000 min f 0.3007
+M Var>= 1.0 two-sided min sup ratio 4.0225 c 9.573 var 1.000 min f 0.4513
+M Var>= 3.0 one-sided min sup ratio 9.0000 c 9.573 var 1.000 min f 0.4513
+M Var>= 3.0 two-sided min sup ratio 9.0000 c 9.573 var 1.000 min f 0.4513
+A Var>= 0.05 one-sided min sup ratio 1.3427 c 3.296 var 0.050 min f 0.8169
+A Var>= 0.05 two-sided min sup ratio 1.4014 c 3100322960348498944.000 var 0.051 min f 0.8447
+A Var>= 0.3 one-sided min sup ratio 2.1701 c 1.319 var 0.300 min f 0.4720
+A Var>= 0.3 two-sided min sup ratio 2.5900 c 2.073 var 0.300 min f 0.4728
