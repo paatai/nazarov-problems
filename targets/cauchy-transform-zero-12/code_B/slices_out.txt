@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+p2 (-0.5+0j) kappa_1 0.0 : points 8  centre (1.9769+0.0027j)  radius 0.6809  |z-c|/r in [0.9835,1.0079]
+p2 (-0.5+0j) kappa_1 0.6 : points 8  centre (1.9992+0.0014j)  radius 0.6160  |z-c|/r in [0.9658,1.0351]
+p2 (-0.5+0j) kappa_1 0.6j : points 8  centre (2.001-0.0319j)  radius 0.6429  |z-c|/r in [0.9889,1.0116]
+p2 (0.6+0j) kappa_1 0.0 : points 8  centre (-1.6356-0.0006j)  radius 0.2688  |z-c|/r in [0.9958,1.0031]
+p2 (0.6+0j) kappa_1 0.6 : points 8  centre (-1.0599+0.0008j)  radius 0.2042  |z-c|/r in [0.9567,1.0462]
+p2 (0.6+0j) kappa_1 0.6j : points 8  centre (-1.6505+0.5597j)  radius 0.2005  |z-c|/r in [0.9566,1.0394]

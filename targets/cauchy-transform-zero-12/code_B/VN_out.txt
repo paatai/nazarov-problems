@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+1 left -3.387425886672217 right -1.2792407799436563
+2 left -2.6925923621115464 right -1.2853367144411192
+3 left None right -1.2967942397609873
+4 left None right None
+exact V: left -2.666667 right -1.285438

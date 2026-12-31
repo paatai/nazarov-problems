@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+c = 0.0  exact 1.0  N = 1..5: [np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+c = 0.5  exact 0.75  N = 1..5: [np.float64(1.0), np.float64(0.75709), np.float64(0.75), np.float64(0.75), np.float64(0.75)]
+c = 1.0  exact 0.5  N = 1..5: [np.float64(1.0), np.float64(0.55777), np.float64(0.50856), np.float64(0.50744), np.float64(0.50249)]
+c = 1.5  exact 0.25  N = 1..5: [np.float64(1.0), np.float64(0.42086), np.float64(0.29199), np.float64(0.26015), np.float64(0.25598)]
+c = 1.9  exact 0.050000000000000044  N = 1..5: [np.float64(1.0), np.float64(0.34657), np.float64(0.05), np.float64(0.11912), np.float64(0.08817)]
+c = 2.2  exact 0  N = 1..5: [np.float64(1.0), np.float64(0.30479), np.float64(0.0475), np.float64(0.045), np.float64(0.03755)]
+c = 3.0  exact 0  N = 1..5: [np.float64(1.0), np.float64(0.22912), np.float64(0.0425), np.float64(0.02249), np.float64(0.00765)]

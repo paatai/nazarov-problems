@@ -2,50 +2,46 @@ Curated by Paata Ivanisvili
 
 # Panel member I (member C of round 4), fifth round: N054
 
-30 December 2026, 18:55 to 19:00 PT. Read: the task, the neutral sheet (md5 9b75967e…), the votes A4, B4, C4, the catalogue, the statements in the texts C1, C2, C3, C4 and on combs, the verdicts of all their checks. First opinion, before the texts: green, 60 to 40. Other reports of this round and the prepared versions with labels were not opened. Proofs not checked.
+30 December 2026, 18:55 to 19:06 PT. Read: task; neutral sheet (pdf md5 9b75967e…); A4, B4, C4; statements of the new theorems and verdicts of their checks; catalogue at 84e226069. Proofs of Theorem 3 not checked. First opinion, saved before the texts: green, about 60 to 40. *Disclosure:* (1) Theorem 3 is of the kind that I asked for in round 4. (2) A text search that was too wide showed me one sentence of G's report of this round (readers 5, 6 on (E)(a)), not the vote. I did not open the file; my text saved at 19:00 already had this objection.
 
-## Vote: GREEN, solved as an open-ended question. About 62 to 38
+## Vote: GREEN, solved as an open-ended question. About 60 to 40
 
-**Status sentence.** "Solved, as an open-ended question, for all finite measures, positive or complex. Without atoms there is an exact list: the measures given by a planar flat surface with a half-turn and at most one end, a sign of finite variation on it, and a conformal embedding; for positive measures also folded combs with one condition. With atoms the list is the same, with one equation left at every atom: the field of the other charges vanishes there. Which surfaces, or combs, have an embedding that satisfies all these equations cannot be decided by any Borel condition on them. Not known: a criterion for finitely many or for isolated atoms, and the positions of positive point charges."
+**Status sentence.** "Solved, as an open-ended question, for all finite measures, positive or complex. Without atoms there is an exact list: planar flat surfaces with a half-turn and at most one end, a sign of finite variation, a conformal embedding; for positive measures also folded combs with one condition. With atoms the list is the same, with one equation left at every atom: the field of all other charges vanishes there. No Borel condition on the surface and the sign, or on the comb, decides whether such an embedding exists; the proof uses infinitely many atoms. Not known: a criterion for finitely many or isolated atoms, and the positions of infinitely many positive point charges."
 
-## What I had named as missing (round 4)
+## 1. What was named as missing
 
-| Point | Now |
+| Point | Removed by a theorem? |
 |---|---|
-| (i) a condition on surface and sign, without an embedding | Not given. In general it cannot be a Borel condition, Theorem 3(a); for combs of positive measures 3(b) |
-| (i) "which countable sets are their sets of atoms?" | Answered in the negative for real and complex charges, 3(c). Positive charges: open |
-| (ii) "or a proof that there is no such condition in a precise class, for example … not Borel" | **Removed by a theorem,** for complex measures 3(a) and positive ones 3(b) |
+| A4, B4, C4 (i): a condition on surface and sign (comb) without an embedding | No. Known for exactly one end, or if the embedding is unique |
+| A4, B4, C4 (ii): or a proof that there is none, not Borel | **Yes:** 3(a) complex measures, 3(b) positive ones (combs, also with compact support) |
+| C4: which countable sets are the atoms of a purely atomic solution? | **Yes,** in the negative, for real or complex charges, 3(c). Positive: no |
+| B4, "what would change my vote": isolated ends | **No** |
+| Reader 5 (N054_2 and reader 6 alike): at the atoms a condition "that is not the equation itself" | For the whole class yes, in the negative. For positive point charges alone no |
+| Review: only positive measures | Yes, Theorem 2 |
 
-I had written "one of two theorems". The second one is there, for both classes that the sheet names. To ask now for the case of finitely many atoms would be a weaker reason in place of a removed one (rule 4).
+*Own remark on isolated ends (checked by nobody):* there "no Borel condition" should be false, not only unproved. On a connected surface every sequence of embeddings, normalized by Möbius maps, has a subsequence that converges to an embedding (from `constructor_B1.md`, target -9, 5.1, 5.2, 5.4), and at isolated ends the balance points depend continuously on the embedding. So a balanced one exists if and only if for every n a normalized one is balanced up to 1/n at the first n ends. (Borel sets with compact sections have Borel projections; measurability not written out.) Then 3(a) needs atoms that are not isolated, and for isolated ends one should look for an explicit condition.
 
-**A4** named the same two ways: removed. **B4:** "or a proof that no Borel condition does this": removed; his "condition for all surfaces with isolated ends" is not given. **Older readers** (N054_2, 5, 6: a condition "that is not the equation itself"): on the level of the list removed in the negative. For a *given* measure the equation at an atom is one number; nothing shorter can be expected there. Left over is "already for purely atomic ν" for positive ν. **Review:** removed since Theorem 2.
+## 2. Is "no Borel condition" an answer?
 
-## Is "no Borel condition" an answer?
+*For:* the question is open-ended ("The full characterization of them is still unknown"), the description says "there is an embedding", and Theorem 3 proves that no Borel condition can replace these words. The catalogue names "a proof that there is no such condition" as one of two ways. Precedent on the sheet: the closed sets of uniqueness (Kaufman, Solovay). In round 4 I accepted (E)(a) in this sense.
+*Against:* Section 4; and Bishop, also on the sheet, writes that such a theorem "partially" explains the difficulty.
 
-*Yes:* "characterize" asks for a criterion, and "not Borel" is the usual precise form of "there is none"; I accepted (E)(a) in this sense for the sets that carry solutions. The description itself stays complete: "has a balanced embedding" is a condition of the same form as Tolsa's for removable sets ("carries a measure with …").
-*No:* see the strongest objection.
+## 3. Classes
 
-*Own remark, checked by nobody:* if all ends of a connected surface are isolated, "there is a balanced embedding" should itself be a Borel condition. The embeddings, up to Möbius maps, form a compact set (a set {Z = z} is invariant under the flows, so no part of a connected surface can collapse in a limit), the balance points of isolated ends depend continuously on the embedding, and projections along compact sections keep Borel sets. So the atoms that are limits of others are necessary in the proof of 3(a), and for isolated atoms the answer has already the best form.
+The statement of the problem names finite measures, positive or complex, atoms not excluded: all covered. The sheet's list "What is open" names subclasses that are not: finitely many atoms with a density, isolated atoms, surfaces of real and of purely atomic measures, positions of positive point charges. I apply rule 8 to the statement, not to this list. Who applies it to the list must vote half.
 
-## Classes named on the sheet or in the catalogue
+## 4. Strongest objection against my vote
 
-All are covered: positive and complex, with and without atoms, any support. The catalogue lists as open such a condition "or a proof that there is no such condition". Subclasses without an own answer, named nowhere in the problem: finitely many atoms with a density, isolated atoms, positive point charges, surfaces of real measures.
+Theorem 3 is about our coordinates. The solutions form a Borel set, other lists are not excluded (box (v)), and the first case that a specialist will ask, two atoms with a density, is neither solved nor hopeless. *My reply:* I had asked for one of two theorems, and one is there for both classes. To ask now for isolated atoms or positive point charges would put a weaker reason in the place of a removed one (rule 4). For finitely many atoms finitely many numbers must vanish; that can stand next to a green label. The objection is serious; therefore only 60.
 
-## Strongest objection against my vote
+**If the majority votes half, this is missing:** for connected surfaces with a sign and finitely many ends, all isolated, an explicit condition for a balanced embedding; first case, to be proved or refuted: B4's claim for two ends (closed disc given by two slit maps).
 
-The source asks for the measures. The solutions form a Borel set, and Theorem 3 is about our own coordinates: it shows that surfaces and combs are bad coordinates at the atoms, not that no good list exists; the sheet says so itself. Readers 5 and 6 rejected (E)(a) with this argument. And the first case that a specialist will ask, one or two atoms with a density, is neither solved nor shown to be hopeless.
-*My reply:* the list with atoms is complete, and with finitely many atoms it leaves finitely many numbers that must be 0. That the words "there is an embedding" cannot be removed in general is proved. I would defend this; the doubt is in the 38.
+**Limits next to a green label:** a parametrization, not a test; the embedding contains the measure; which surfaces have a sign is not known; Theorem 3 is of today, without a paper. An error in 3(a) or 3(b) brings my vote back to half.
 
-## If the majority votes half: exactly what is missing
+## 5. Sentences of the neutral sheet
 
-A criterion for connected surfaces with a sign and finitely many ends; first case, to be proved or refuted: B4's claim on two isolated ends. And: is the set of the sequences of points that carry *positive* charges in equilibrium a Borel set?
-
-## Limits to be printed next to a green label
-
-A parametrization, not a test; the embedding contains the measure and is not described if there are several; 3(a) and (b) need infinitely many atoms and speak only of Borel conditions on these data. Theorem 3 is some hours old and has no paper audit. If an error is found in 3(a) or 3(b), my vote is half again.
-
-## Sentences of the neutral sheet
-
-1. **Box (iv) is right for complex measures only,** and so is the same sentence in "When does the equation force ν = 0?". For positive measures, the class of the source, both halves are false: no arc of a circle carries a positive solution without atoms, and three points carry no positive one. Add "complex", and: "for positive measures no Borel condition on compact sets decides it, (E)(a)".
-2. "With atoms the general question has the negative answer of Theorem 3": add "for Borel conditions".
-3. "Every part … a blind reconstruction": for 3(b) at level 2, two readers with five claims each or similar. Say "level 2" on page 1.
+1. **Box (iv)** and "When does the equation force ν = 0?": true for complex measures, false for positive ones, the class of the source. No arc of a circle carries a positive solution without atoms; no finite set carries a positive one with more than one atom. Add "complex", and (E)(a) for positive measures.
+2. Box (v), "the balance points of all ends have to agree": the exception (an end at this point) and the existence of the limits are left out.
+3. "With atoms the general question has the negative answer of Theorem 3": add "for Borel conditions". First lines of Theorem 3: for positive measures only combs are treated, not surfaces.
+4. Page 1, "every part … a blind reconstruction": say there that 3(b) has level 2.
+5. Catalogue: "or a proof that there is no such condition" is still listed as open.
