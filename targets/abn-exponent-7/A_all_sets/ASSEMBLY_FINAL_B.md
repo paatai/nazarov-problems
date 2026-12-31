@@ -55,7 +55,7 @@ h > 0, A = A(h), N = A/h ≥ C, J = ⌈2log₂N⌉, s_j = 2^jh. The levels 1,…
  *Sum.* The bad runs make ≤ Σ(4ℓ+4K_1+4) ≤ (4K_1+8)ηJ levels not clean; the last 4K_1 levels are ≤ 1/8 of a stretch. So Σ_{k_0≤k≤n}t̃_k ≥ (7/8)Θ_0−θ((4K_1+8)ηJ+k_0+n_1), k_0 ≤ ηJ+C. For n ≥ J/8 Θ_0 ≥ 2^{−K_1}θn ≥ 2^{−K_1−3}θJ, and θ(4K_1+9)ηJ ≤ Θ_0(4K_1+9)2^{−K_1−7} ≤ Θ_0/4. The bounded terms are ≤ Θ_0/8 for J ≥ C. ∎
 
 ## 6. The flux count [C; proof: Appendix C, checked line by line by B]
-**Theorem 11.** Let S lie in finitely many intervals ("blocks") of lengths ≤ β with mutual distances ≥ h; s_k = 2^kh, β < s_{n+1}; γ_k = t_ks_k (1 ≤ k ≤ n), h ≤ γ_k ≤ s_k, nondecreasing, such that two blocks of length ≥ s_k have distance ≥ γ_k; t̃_k, k_0 as in Lemma 5, Θ = Σ_{k_0≤k≤n}t̃_k; Σ a finite union, f ∈ L²(S), ℓ = log t (t bounds the numbers of pieces, the ratios of lengths, log‖f‖² for leak 1). Then for every block I
+**Theorem 11.** Let S lie in finitely many intervals ("blocks") of lengths ≤ β with mutual distances ≥ h; s_k = 2^kh, β < s_{n+1} [ADDED 31 December 2026, after the audit: n ≥ 1 is the SMALLEST number with this property; reason: Setting of Appendix C]; γ_k = t_ks_k (1 ≤ k ≤ n), h ≤ γ_k ≤ s_k, nondecreasing, such that two blocks of length ≥ s_k have distance ≥ γ_k; t̃_k, k_0 as in Lemma 5, Θ = Σ_{k_0≤k≤n}t̃_k; Σ a finite union, f ∈ L²(S), ℓ = log t (t bounds the numbers of pieces, the ratios of lengths, log‖f‖² for leak 1). Then for every block I
  (6.1) log(∫_I|f|²/∫_{ℝ∖Σ}|f^|²) ≤ C_0|S∩I|·|Σ+(−a,a)|·{1+Ce^{−c_6Θ}(1+β/h)}+Cℓ⁴/t_min, a = Cℓ⁶/(t_minh).
 **Corollary 6.** Let N = A(h)/h ≥ C. For all h-clusters K of S with hull ≤ 20h, except some of total length ≤ 4A(h)N^{−η},
  (6.2) content(K) ≤ C|S∩K|·|Σ+(−a,a)|·N^{1−c_7}+C(log T)⁴N^{3η}, a = C(log T)⁶N^{3η}/h, with an absolute c_7 ∈ (0,½). The same with S, Σ exchanged. (All quantities ≤ T^C.)
@@ -214,7 +214,7 @@ Let f in L^2(S), ||f|| = 1, int_{R-Sigma}|F|^2 <= 2 delta, F = f^, delta = delta
 # Appendix C (line C: the exponential flux count, Theorem 11; verbatim)
 
 ## 5. Blocks of all lengths at once: a gain that is exponential in the sum of the relative gaps [proved; written 21:00–21:40 PT]
-**Setting.** S ⊂ ∪I, the I ("blocks") finitely many disjoint bounded intervals of lengths ≤ β with mutual distances ≥ h > 0. s_k = 2^kh; n ≥ 1 with β < s_{n+1}. γ_0 = h; for 1 ≤ k ≤ n let γ_k = t_ks_k be such that any two different blocks of lengths ≥ s_k have distance ≥ γ_k; we may assume h ≤ γ_k ≤ s_k, γ_k nondecreasing in k, so t_k ≥ 2^{−k}. t_min = min t_k.
+**Setting.** S ⊂ ∪I, the I ("blocks") finitely many disjoint bounded intervals of lengths ≤ β with mutual distances ≥ h > 0. s_k = 2^kh; n ≥ 1 with β < s_{n+1} [ADDED 31 December 2026, after the audit: and n is the SMALLEST such number. If n were larger, the levels k with s_k > β would be empty, t_k = 1 would be allowed there, and Θ could be made as large as one likes. The proof uses this in Step 6 ("n minimal"), and Lemma 5 and Corollary 6 take this n]. γ_0 = h; for 1 ≤ k ≤ n let γ_k = t_ks_k be such that any two different blocks of lengths ≥ s_k have distance ≥ γ_k; we may assume h ≤ γ_k ≤ s_k, γ_k nondecreasing in k, so t_k ≥ 2^{−k}. t_min = min t_k.
  Σ = finite union of bounded intervals, f ∈ L²(S), ∫_{ℝ∖Σ}|f^|² = 1, ‖f‖² ≤ e^{2H_0}. ℓ = log t, t ≥ 2 so large that t bounds: H_0, the number of blocks, β/h, h/β, H/h if S ⊂ [−H,H], h|Σ|, the number of components of Σ. Then n ≤ 2ℓ, 1/t_min ≤ t. A, C, c: absolute constants.
 **Theorem 11.** Let t̃_k = min_{i≥k}2^{(i−k)/4}t_i (1 ≤ k ≤ n), k_0 = ⌈log_2(1/t_min)⌉, Θ = Σ_{k_0≤k≤n}t̃_k, a = Aℓ^6t_min^{−1}/h. Then for every block I
  log∫_I|f|² ≤ C_0|S∩I|·|Σ+(−a,a)|·{1+Ce^{−c_6Θ}(1+β/h)}+Cℓ^4/t_min.
@@ -374,4 +374,4 @@ because κA_4/(rh) ≤ πη if A(q,η,τ) is large. This is (18). ∫_ℝΛV = 0
 | G8 | Appendix D, last line of the proof of Lemma T11 | reference to a text that is not in the file replaced (the report writes D; here D′, because D is the threshold of the lemma) |
 | H1 | Part III, proof of Theorem 10, the set S'' | where and in which order the cut components are enlarged |
 
-No lemma, theorem or number of a statement has changed, except that π as an exponent is κ_0. Text without this list, i.e. the output of awk '/^# Differences against/{exit} {print}' ASSEMBLY_FINAL_B.md: md5 0ab8911035c563dc0100f9792914e758.
+No lemma, theorem or number of a statement has changed, except that π as an exponent is κ_0. Text without this list, i.e. the output of awk '/^# Differences against/{exit} {print}' ASSEMBLY_FINAL_B.md: md5 0ab8911035c563dc0100f9792914e758. [31 December 2026: with the two marked additions to the statement of Theorem 11 (n is the smallest number with β < s_{n+1}) this md5 is 66a7a8235758f84948e3af9787ada90a; see `../AUDIT.md`, Part A.]
