@@ -7489,12 +7489,12 @@ problems:
   year: 2020
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: the γ-free bound ‖ρ(·,t)‖_∞ ≤ C‖ρ₀‖₁ for t ≥ 1, which the source expects, is false. The exact order of the loss is γ^{1/2} log γ for general data and γ^{1/4} for radial data (supremum over t ≥ 1). For general data and 1 ≤ T ≤ γ^{1/2} the loss at time T is at least cγ^{1/2}T^{−1} log γ. Open: whether the log γ in the delay of the source''s estimate for the convergence to equilibrium, which the source calls “likely not optimal” and which the γ-free bound would have removed, can be removed by another argument. In the half-time bound of N178 the additive log γ is not needed (known in substance from Theorem 7.3 of the source). Paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: part (a) of the question, the γ-free bound ‖ρ(·,t)‖_∞ ≤ C‖ρ₀‖₁ for t ≥ 1, which the source expects, is false. The exact order of the loss is γ^{1/2} log γ for general data and γ^{1/4} for radial data (supremum over t ≥ 1). For general data and 1 ≤ T ≤ γ^{1/2} the loss at time T is at least cγ^{1/2}T^{−1} log γ. Part (b), the delay, is a theorem since 31 December 2026: in the source''s estimate for the convergence to equilibrium (Theorem 6.2, with the delay C(1 + log σ^{−1} + log γ)) the delay C(1 + log σ^{−1}) suffices, without log γ, for all bounded data, all σ in (0,1) and all large γ, with absolute constants. So the source is right to call the log γ “likely not optimal”. Its Theorems 6.4 and 6.7 improve in the same way. The false bound is not needed for this, because the smoothing is used only for paths that have already arrived near the plateau; there Wang’s Harnack inequality and the spectral gap of Payne and Weinberger work without a loss in γ. In the half-time bound of N178 the additive log γ is not needed, either (known in substance from Theorem 7.3 of the source). So both parts of the question are settled. Paper final for part (a); the complete proof for the delay is an appendix of the sheet'
   openness_file: catalog/openness/F_operators_pde.md
   target: chemotaxis-bound
   progress: full
   result: disproved
-  short_title: 'The γ-free L¹ → L^∞ bound for the flat-top logarithmic Fokker–Planck flow is false: loss of order γ^{1/2} log γ, for radial data γ^{1/4} (open: the log γ in the delay of convergence to equilibrium)'
+  short_title: 'The γ-free L¹ → L^∞ bound for the flat-top logarithmic Fokker–Planck flow is false: loss of order γ^{1/2} log γ, for radial data γ^{1/4}; but the convergence to equilibrium needs no log γ in the delay (theorem)'
   keywords:
   - Fokker–Planck equation
   - logarithmic potential

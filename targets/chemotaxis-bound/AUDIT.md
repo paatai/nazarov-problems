@@ -325,3 +325,5 @@ L¹→L∞ problem; the delay of the convergence estimate (N179(b)). Paper versi
 Note (2026-12-11 00:40 UTC; found by paper v8 audit 1, O3): `audit_hostile_H.md` line 305 describes the audit's initial datum as a Gaussian ring of width 0.3 at
 |x| = L − 1 also for L = 16; in its scheme (computational disk {|x| ≤ 12} with a no-flux boundary) the datum for L = 16 sits at the outer boundary. The quoted minima come
 from the L = 8 runs and are unaffected; the paper (v8, item (i) of §11) states this.
+
+31 December 2026, 06:18 PT (commit c3e6be721): the delay of the convergence estimate, N179(b), which the entries above call open (Problem 12.5 of the paper), is settled. Theorem 6.2 of the source holds with t₁ = C(1 + log σ⁻¹), without log γ. Statement, proof and checks: `targets/chemotaxis-delay/` (AUDIT.md there); the complete proof is also the appendix of the sheet N179. The paper `paper/chemotaxis-bound` was not changed.

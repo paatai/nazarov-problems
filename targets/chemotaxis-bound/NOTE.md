@@ -1,3 +1,5 @@
+STATUS (2026-12-31 06:18 PT): the delay (N179(b)) is no longer open: Theorem 6.2 of the source holds with t₁ = C(1 + log σ⁻¹). See `targets/chemotaxis-delay/AUDIT.md`.
+
 STATUS (2026-12-10 14:52 PT): eighth pass VERIFIED (hostile H + blind H, clean access): Lemma T proved; τ_C ≍ L²/max{γ, log min{εM₀L², M₀/θ}} for radial data under
 (1.6) (two-sided, all regimes); the source's formula L²/max{γ, log(εM₀)} fails in the gap regime. **N178 ANSWERED for radial data (progress full; result disproved).**
 Open beyond the question: non-radial data; the 1/log γ loss in unit windows; T > 2 in the L¹→L∞ problem; the delay (N179(b)). See AUDIT.md.
