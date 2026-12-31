@@ -1,0 +1,30 @@
+Curated by Paata Ivanisvili
+output of: python3 code/lemmas.py all 77 79
+L1 w'_{k+2i}/w'_k <= [s^i](1-3s/4)(1-s)^{-5/2}=:b_i for ALL i>=0, w'_j=j^2 C(j,j/2)/2^j, k=8,10,12,14
+   k=8: N(i)=(-4)*x^2 + 44*x + 264, limit of the quotient 0.6857
+   k=10: N(i)=8*x^2 + 140*x + 516
+   k=12: N(i)=20*x^2 + 260*x + 840
+   k=14: N(i)=32*x^2 + 404*x + 1236
+L1 PROVED
+L2 scalar inequalities for the radial variable; c=3/(n+2), w_j(t)=t^{j+1}(1+c(t-1))^{-n-j}
+   (a)-(d): True  E'=(t-1)*(2*x^2 + (-4)*x + 2)/(2t(2t+1)^2)
+   (a)-(f): True
+   (g)-(i) for n=77..79: True
+L2 PROVED
+L3 c/A<CC for every nonellipsoidal solution (SYSTEM.md, Section 2.5), CC=1.32 for n>=66, 1.35 for n=60..65
+   pairs (xi,lam): (1,79/50) (24/25,143/100) (23/25,129/100) (22/25,29/25) (21/25,103/100) (4/5,91/100) (3/4,77/100) (7/10,67/100)
+   largest value of the right side of (2.4) at C=CC: 77:0.98378 78:0.98247 79:0.98119
+L3 PROVED
+L4 the tenth-order kernel of main.tex l. 2908-2929 (N0=126)
+   multipliers in degrees 0,2,4,6,8 (relative): 178.805 1.000 22.107 1.000 7.111
+L4 PROVED
+L5 Z>16/9 and the two signs of the interior position (l=.45, h=1.81 for n>=90, h printed for n<90); a_n<.18934n for n>=90
+L5 PROVED
+L6 the lines V<=alpha Delta+beta n of the mean position (SYSTEM.md 3.4), data/vlines.json
+   V<=2.248888 Delta+0.01164 n: proved (842 intervals)
+   V<=1.4593433 Delta+0.049138 n: proved (1655 intervals)
+   V<=1.1307598 Delta+0.074723 n: proved (1033 intervals)
+   V<=0.6137284 Delta+0.12409 n: proved (1016 intervals)
+L6 PROVED
+L7 th=5/(n+4), U_j=t^{j+1}(1+th(t-1))^{-n-j}, Ubar_j=U_j-1-U_j'(1)(t^3-t)/2, j=0,2, on [.67,3.2]: Ubar_0>=0, 0<=Ubar_2<=Ubar_0/2; Ubar_0<=6.6V on [.75,3.2], <=2 on [.67,.75]; below .67: |Ubar_0|<=20, |Ubar_2|<=3; U_2<=2; n<90
+L7 PROVED

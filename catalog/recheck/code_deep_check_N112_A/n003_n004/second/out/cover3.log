@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+cover n = 3: COMPLETE - boxes cover [10/13, 997/1000]
+OK   (F6) coefficients of the text
+OK   (F6) 1.69 J_2 - I_2 > 0 on [0,1]
+OK   (F7) 0.997^-3 < 1.0091 < 1.02
+OK   1.5 (1-d) K_0^2 > K_0 + d
+OK   1.5 final: left 0.17271 > right 0.11856

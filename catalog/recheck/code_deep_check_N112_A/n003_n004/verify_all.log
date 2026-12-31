@@ -1,0 +1,63 @@
+Curated by Paata Ivanisvili
+--- n = 3
+(1) H/L < 1.3 for all k in [0,1]: True
+(2) local estimate: 0.172710 > 0.118565 : True
+(3) .997^-3 = 1.009054 <= 1.02 : True
+information only:
+   small3 (0.88,1.19): K_0 ok True, left 0.071215 right 25.939327, contradiction False; V<=5e-7 gives [0.992403,1.015428]
+   small3 (0.992,1.0165): K_0 ok True, left 0.175359 right 0.309063, contradiction False; V<=5e-7 gives [0.995896,1.008275]
+   small3 (0.9957,1.0086): K_0 ok True, left 0.181114 right 0.153382, contradiction True; V<=5e-7 gives [0.996014,1.008037]
+   H/L < 1.285 for k in [.381966,.44924]: True ; numerical maximum of the quotient 1.29961 at k = 0.55
+   (k, l, H0): (0.22, 0.826642, 0.961006)  (0.381966, 0.881656, 1.109400)  (0.44924, 0.910575, 1.169170)  (0.62, 1.007027, 1.300459)
+PASS cert_n3/A769.json  L in [0.769,0.8], H*=1.04001; cells (E) 26, (D) 4/4/6/8; sum t_j 0.0574, tail 0.0328, last pivot of (C) 0.0101
+PASS cert_n3/A800.json  L in [0.8,0.825], H*=1.07251; cells (E) 24, (D) 4/4/4/4; sum t_j 0.0976, tail 0.0427, last pivot of (C) 0.0102
+PASS cert_n3/A825.json  L in [0.825,0.85], H*=1.10501; cells (E) 44, (D) 6/4/4/8; sum t_j 0.2067, tail 0.0817, last pivot of (C) 0.0104
+PASS cert_n3/A850.json  L in [0.85,0.865], H*=1.12451; cells (E) 48, (D) 8/8/4/8; sum t_j 0.4204, tail 0.1149, last pivot of (C) 0.0130
+PASS cert_n3/A865.json  L in [0.865,0.88], H*=1.14401; cells (E) 72, (D) 8/8/4/8; sum t_j 1.2937, tail 0.1582, last pivot of (C) 0.0324
+PASS cert_n3/C940.json  L in [0.94,0.95], H*=1.13174; cells (E) 40, (D) 6/8/4/8; sum t_j 1.8584, tail 0.0385, last pivot of (C) 0.0876
+PASS cert_n3/C950.json  L in [0.95,0.96], H*=1.10804; cells (E) 26, (D) 8/6/4/8; sum t_j 0.3744, tail 0.0068, last pivot of (C) 0.0560
+PASS cert_n3/C960.json  L in [0.96,0.97], H*=1.08507; cells (E) 22, (D) 6/6/4/8; sum t_j 0.1052, tail 0.0025, last pivot of (C) 0.0161
+PASS cert_n3/C970.json  L in [0.97,0.98], H*=1.06282; cells (E) 18, (D) 6/4/4/6; sum t_j 0.0706, tail 0.0047, last pivot of (C) 0.0123
+PASS cert_n3/C980.json  L in [0.98,0.987], H*=1.04124; cells (E) 14, (D) 6/4/4/6; sum t_j 0.0520, tail 0.0055, last pivot of (C) 0.0113
+PASS cert_n3/C987.json  L in [0.987,0.991], H*=1.02652; cells (E) 12, (D) 4/6/4/6; sum t_j 0.0401, tail 0.0058, last pivot of (C) 0.0104
+PASS cert_n3/C991.json  L in [0.991,0.994], H*=1.01825; cells (E) 16, (D) 6/6/4/6; sum t_j 0.0449, tail 0.0090, last pivot of (C) 0.0101
+PASS cert_n3/C994.json  L in [0.994,0.997], H*=1.01211; cells (E) 16, (D) 6/6/4/6; sum t_j 0.0782, tail 0.0222, last pivot of (C) 0.0101
+PASS cert_n3/N880.json  L in [0.88,0.89], H*=1.15701; cells (E) 66, (D) 10/10/6/16; sum t_j 1.2520, tail 0.1123, last pivot of (C) 0.0376
+PASS cert_n3/N890.json  L in [0.89,0.9], H*=1.17001; cells (E) 52, (D) 10/10/6/20; sum t_j 3.1040, tail 0.1242, last pivot of (C) 0.0494
+PASS cert_n3/N900.json  L in [0.9,0.905], H*=1.17651; cells (E) 70, (D) 10/8/8/8; sum t_j 4.2959, tail 0.1292, last pivot of (C) 0.0608
+PASS cert_n3/N905.json  L in [0.905,0.91], H*=1.18301; cells (E) 96, (D) 10/8/8/10; sum t_j 7.4607, tail 0.2036, last pivot of (C) 0.0740
+PASS cert_n3/N910.json  L in [0.91,0.915], H*=1.18951; cells (E) 142, (D) 10/10/8/10; sum t_j 13.5518, tail 0.3288, last pivot of (C) 0.0887
+PASS cert_n3/N915.json  L in [0.915,0.92], H*=1.19443; cells (E) 140, (D) 6/8/8/10; sum t_j 29.7878, tail 0.7085, last pivot of (C) 0.1181
+PASS cert_n3/N920.json  L in [0.92,0.925], H*=1.18148; cells (E) 88, (D) 6/8/6/12; sum t_j 15.0012, tail 0.3316, last pivot of (C) 0.1342
+PASS cert_n3/N925.json  L in [0.925,0.93], H*=1.16874; cells (E) 62, (D) 14/8/6/6; sum t_j 7.5227, tail 0.1918, last pivot of (C) 0.1265
+PASS cert_n3/N930.json  L in [0.93,0.935], H*=1.15621; cells (E) 58, (D) 8/8/4/6; sum t_j 3.7980, tail 0.0988, last pivot of (C) 0.1163
+PASS cert_n3/N935.json  L in [0.935,0.94], H*=1.14388; cells (E) 40, (D) 6/8/4/8; sum t_j 1.9591, tail 0.0477, last pivot of (C) 0.0976
+files 23 failed 0
+n = 3: boxes 23 , needed 23 , closed pieces checked 23 : COVER COMPLETE
+THEOREM n = 3: OK
+cpu time so far (line 1: shell, line 2: programs; user system)
+0m0.000s 0m0.003s
+0m26.271s 0m0.202s
+--- n = 4
+(1) H/L < 1.412 for all k in [0,1] (degree 9): True
+(2) K_1 = 14.5052, Gam = 0.143523, Gam + H^2 J K_1^2/(4 l) = 0.205384 < A_0 = 0.320981 : True
+(3) .9954^-4 = 1.018614 < 1.019 : True
+PASS cert_n4/w708.json  L in [0.708,0.75], H*=1.05901; cells (E) 40, (D) 6/4/4/4/6/8; sum t_j 0.0133, tail 0.0060, last pivot of (C) 0.0100
+PASS cert_n4/w750.json  L in [0.75,0.8], H*=1.12961; cells (E) 36, (D) 8/4/4/4/4/8; sum t_j 0.0525, tail 0.0162, last pivot of (C) 0.0103
+PASS cert_n4/w880.json  L in [0.88,0.9], H*=1.27081; cells (E) 88, (D) 4/4/6/8/4/6; sum t_j 0.1361, tail 0.0204, last pivot of (C) 0.0193
+PASS cert_n4/w900.json  L in [0.9,0.92], H*=1.29905; cells (E) 94, (D) 4/4/4/8/4/6; sum t_j 0.2700, tail 0.0383, last pivot of (C) 0.0403
+PASS cert_n4/w920.json  L in [0.92,0.94], H*=1.28422; cells (E) 44, (D) 4/4/6/8/4/8; sum t_j 0.5085, tail 0.0248, last pivot of (C) 0.0554
+PASS cert_n4/w960.json  L in [0.96,0.975], H*=1.13029; cells (E) 38, (D) 8/4/4/8/8/6; sum t_j 0.0357, tail 0.0029, last pivot of (C) 0.0114
+PASS cert_n4/w975.json  L in [0.975,0.985], H*=1.07892; cells (E) 34, (D) 8/4/4/8/8/6; sum t_j 0.0272, tail 0.0022, last pivot of (C) 0.0101
+PASS cert_n4/w985.json  L in [0.985,0.991], H*=1.04639; cells (E) 38, (D) 8/6/6/6/8/6; sum t_j 0.0362, tail 0.0157, last pivot of (C) 0.0101
+PASS cert_n4/w991.json  L in [0.991,0.9954], H*=1.0275; cells (E) 28, (D) 8/6/6/8/6/6; sum t_j 0.0791, tail 0.0316, last pivot of (C) 0.0104
+PASS cert_n4/x800.json  L in [0.8,0.85], H*=1.20021; cells (E) 52, (D) 12/12/10/16/4/20; sum t_j 0.1522, tail 0.0393, last pivot of (C) 0.0157
+PASS cert_n4/x850.json  L in [0.85,0.88], H*=1.24257; cells (E) 42, (D) 6/6/8/8/6/6; sum t_j 0.1934, tail 0.0236, last pivot of (C) 0.0195
+PASS cert_n4/x950.json  L in [0.95,0.96], H*=1.16636; cells (E) 60, (D) 8/4/4/8/10/6; sum t_j 0.0353, tail 0.0032, last pivot of (C) 0.0148
+PASS cert_n4/y940.json  L in [0.94,0.95], H*=1.20398; cells (E) 52, (D) 4/4/4/8/6/6; sum t_j 0.0624, tail 0.0059, last pivot of (C) 0.0235
+files 13 failed 0
+n = 4: boxes 13 : COVER COMPLETE
+THEOREM n = 4: OK
+cpu time so far (line 1: shell, line 2: programs; user system)
+0m0.000s 0m0.005s
+0m38.708s 0m0.316s

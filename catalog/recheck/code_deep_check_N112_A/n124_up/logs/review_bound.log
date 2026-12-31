@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+  n=123 a in [0,0.5]: p/a<=0.545477, score<=0.808670 <1   (vol)
+  n=123 a in [0.5,3]: p/a<=0.535780, score<=0.794022 <1   (vol)
+  n=123 a in [3,8]: p/a<=0.547292, score<=0.809674 <1   (vol)
+  n=123 a in [8,13]: p/a<=0.524904, score<=0.774088 <1   (vol)
+  n=123 a in [13,21.302]: p/a<=0.531731, score<=0.781576 <1   (vol)
+n=123 VERIFIED: 5 closed intervals, 5 multiplier vectors, cover of (0,21.302], a_n=21.30078, worst score 0.809674, 7 CPU s
+calls 5, largest difference between the two evaluations 1.5e-13, most negative eigenvalue of a stored multiplier / largest -0.38

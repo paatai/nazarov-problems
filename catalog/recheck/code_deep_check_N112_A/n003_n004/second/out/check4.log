@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+PASS w708.json [0.708, 0.75] H* 1.05901 sum tau_j 0.0133 tail 0.0060 reserve in (C) 0.0100; cells (D) 127/170/284/86/84/389; cells (E) 500 3 s
+PASS w750.json [0.75, 0.8] H* 1.12961 sum tau_j 0.0525 tail 0.0162 reserve in (C) 0.0103; cells (D) 166/242/325/113/158/1099; cells (E) 519 3 s
+PASS w880.json [0.88, 0.9] H* 1.27081 sum tau_j 0.1361 tail 0.0205 reserve in (C) 0.0193; cells (D) 359/364/705/196/454/612; cells (E) 906 5 s
+PASS w900.json [0.9, 0.92] H* 1.29905 sum tau_j 0.2700 tail 0.0383 reserve in (C) 0.0403; cells (D) 1509/1027/979/245/195/390; cells (E) 837 6 s
+PASS w920.json [0.92, 0.94] H* 1.28422 sum tau_j 0.5085 tail 0.0248 reserve in (C) 0.0554; cells (D) 1248/1097/855/308/195/521; cells (E) 690 5 s
+PASS w960.json [0.96, 0.975] H* 1.13029 sum tau_j 0.0357 tail 0.0029 reserve in (C) 0.0114; cells (D) 346/864/2055/315/445/902; cells (E) 593 5 s
+PASS w975.json [0.975, 0.985] H* 1.07892 sum tau_j 0.0272 tail 0.0022 reserve in (C) 0.0101; cells (D) 391/619/2089/224/223/877; cells (E) 387 3 s
+PASS w985.json [0.985, 0.991] H* 1.04639 sum tau_j 0.0362 tail 0.0158 reserve in (C) 0.0101; cells (D) 331/376/1583/242/318/980; cells (E) 442 4 s
+PASS w991.json [0.991, 0.9954] H* 1.0275 sum tau_j 0.0791 tail 0.0316 reserve in (C) 0.0104; cells (D) 472/688/845/219/272/1716; cells (E) 424 3 s
+PASS x800.json [0.8, 0.85] H* 1.20021 sum tau_j 0.1522 tail 0.0394 reserve in (C) 0.0157; cells (D) 162/163/199/120/472/301; cells (E) 757 4 s
+PASS x850.json [0.85, 0.88] H* 1.24257 sum tau_j 0.1934 tail 0.0237 reserve in (C) 0.0195; cells (D) 301/368/427/150/445/327; cells (E) 710 4 s
+PASS x950.json [0.95, 0.96] H* 1.16636 sum tau_j 0.0353 tail 0.0032 reserve in (C) 0.0148; cells (D) 108/866/2338/226/241/814; cells (E) 755 5 s
+PASS y940.json [0.94, 0.95] H* 1.20398 sum tau_j 0.0624 tail 0.0059 reserve in (C) 0.0235; cells (D) 380/1085/1808/569/243/696; cells (E) 677 5 s
+ALL 13 PASS
+
+real	0m57.146s
+user	0m56.140s
+sys	0m0.036s

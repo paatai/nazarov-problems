@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+S = x at the corresponding point: max error 2.2e-16
+n = 3: Jacobian x det A / R^n: max error 7.0e-16, total mass - 1 = 0.0e+00
+   parts 4.181247 0.314130 -4.495376   sum -8.9e-16
+   parts 1.555400 3.771153 -5.326553   sum 8.9e-16
+   parts 0.141462 -0.524490 0.383029   sum 5.6e-17
+n = 4: Jacobian x det A / R^n: max error 6.6e-16, total mass - 1 = -1.1e-16
+   parts 9.863976 -4.086367 -5.777608   sum 0.0e+00
+   parts 5.956892 5.439045 -11.395936   sum -1.8e-15
+   parts 0.082861 1.812257 -1.895118   sum 0.0e+00
+OK  n = 3: C_*, J_1, J_2 of the checker satisfy the integral identity, relative error 1e-10
+OK  n = 4: C_*, J_1, J_2 of the checker satisfy the integral identity, relative error 1e-10
+OK  Sigma of the checkers = Sigma of the text, 36 certificates, 20 random points each, largest relative difference 4e-07
+OK  single functions C_*, S_*: 170; lowered by 1.01 min: 170 refused; lowered by 0.5 min: 170 accepted
+
+real	8m6.079s
+user	2m29.656s
+sys	0m0.395s
+FINISHED

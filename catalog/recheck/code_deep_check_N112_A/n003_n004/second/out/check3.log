@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+PASS A769.json [0.769, 0.8] H* 1.04001 sum t_j 0.0574 tail 0.0328 reserve in (C) 0.0101; cells (D) 146/108/120/147; cells (E) 268 2 s
+PASS A800.json [0.8, 0.825] H* 1.07251 sum t_j 0.0976 tail 0.0428 reserve in (C) 0.0101; cells (D) 128/121/108/89; cells (E) 263 1 s
+PASS A825.json [0.825, 0.85] H* 1.10501 sum t_j 0.2067 tail 0.0818 reserve in (C) 0.0103; cells (D) 144/137/150/112; cells (E) 493 3 s
+PASS A850.json [0.85, 0.865] H* 1.12451 sum t_j 0.4204 tail 0.1151 reserve in (C) 0.0128; cells (D) 118/153/194/133; cells (E) 457 3 s
+PASS A865.json [0.865, 0.88] H* 1.14401 sum t_j 1.2937 tail 0.1583 reserve in (C) 0.0322; cells (D) 123/147/186/118; cells (E) 757 4 s
+PASS C940.json [0.94, 0.95] H* 1.13174 sum t_j 1.8584 tail 0.0385 reserve in (C) 0.0876; cells (D) 76/605/280/192; cells (E) 398 2 s
+PASS C950.json [0.95, 0.96] H* 1.10804 sum t_j 0.3744 tail 0.0069 reserve in (C) 0.0560; cells (D) 90/501/192/163; cells (E) 350 2 s
+PASS C960.json [0.96, 0.97] H* 1.08507 sum t_j 0.1052 tail 0.0025 reserve in (C) 0.0161; cells (D) 135/1037/551/331; cells (E) 196 2 s
+PASS C970.json [0.97, 0.98] H* 1.06282 sum t_j 0.0706 tail 0.0047 reserve in (C) 0.0123; cells (D) 218/901/574/548; cells (E) 184 2 s
+PASS C980.json [0.98, 0.987] H* 1.04124 sum t_j 0.0520 tail 0.0055 reserve in (C) 0.0113; cells (D) 123/1137/718/750; cells (E) 162 2 s
+PASS C987.json [0.987, 0.991] H* 1.02652 sum t_j 0.0401 tail 0.0058 reserve in (C) 0.0104; cells (D) 197/1534/796/906; cells (E) 182 2 s
+PASS C991.json [0.991, 0.994] H* 1.01825 sum t_j 0.0449 tail 0.0090 reserve in (C) 0.0101; cells (D) 454/1713/906/958; cells (E) 172 2 s
+PASS C994.json [0.994, 0.997] H* 1.01211 sum t_j 0.0782 tail 0.0222 reserve in (C) 0.0101; cells (D) 344/2044/1016/1237; cells (E) 170 3 s
+PASS N880.json [0.88, 0.89] H* 1.15701 sum t_j 1.2520 tail 0.1124 reserve in (C) 0.0375; cells (D) 139/189/198/281; cells (E) 808 4 s
+PASS N890.json [0.89, 0.9] H* 1.17001 sum t_j 3.1040 tail 0.1243 reserve in (C) 0.0493; cells (D) 130/203/213/298; cells (E) 925 5 s
+PASS N900.json [0.9, 0.905] H* 1.17651 sum t_j 4.2959 tail 0.1294 reserve in (C) 0.0607; cells (D) 169/275/201/175; cells (E) 906 5 s
+PASS N905.json [0.905, 0.91] H* 1.18301 sum t_j 7.4607 tail 0.2038 reserve in (C) 0.0738; cells (D) 174/300/220/172; cells (E) 944 5 s
+PASS N910.json [0.91, 0.915] H* 1.18951 sum t_j 13.5518 tail 0.3291 reserve in (C) 0.0884; cells (D) 165/298/341/179; cells (E) 1243 6 s
+PASS N915.json [0.915, 0.92] H* 1.19443 sum t_j 29.7878 tail 0.7092 reserve in (C) 0.1174; cells (D) 142/202/361/366; cells (E) 1287 7 s
+PASS N920.json [0.92, 0.925] H* 1.18148 sum t_j 15.0012 tail 0.3319 reserve in (C) 0.1339; cells (D) 147/229/270/444; cells (E) 944 5 s
+PASS N925.json [0.925, 0.93] H* 1.16874 sum t_j 7.5227 tail 0.1920 reserve in (C) 0.1263; cells (D) 193/361/204/258; cells (E) 589 3 s
+PASS N930.json [0.93, 0.935] H* 1.15621 sum t_j 3.7980 tail 0.0989 reserve in (C) 0.1162; cells (D) 100/570/265/232; cells (E) 507 3 s
+PASS N935.json [0.935, 0.94] H* 1.14388 sum t_j 1.9591 tail 0.0477 reserve in (C) 0.0975; cells (D) 92/580/311/273; cells (E) 463 3 s
+ALL 23 PASS
+
+real	1m15.112s
+user	1m14.808s
+sys	0m0.016s
