@@ -139,7 +139,7 @@ A first version of the text B6 (md5 d698b2ec52551a4292dade40ff495d97, with a sec
 B5: Sections 6.2 to 6.4 (attempts for quasicircles; nested rings in a reduced model), 7, 8, 11, and the programs that belong to them (well4.c, well6.c, anneal_k.c). B6: Section 8, items 2 and 3 (disconnected sets in a reduced model; how crowds could be controlled), Section 10, and two_comp.c, two_crowd.c. These parts are sketches and heuristics. Do not quote them. Exact Leja sequences of two circles do not show the effect of the reduced model in B6 (hostile report on B6, Section 4).
 The version of B5, Theorem 1, for C^4 arcs (circle with a gap) was checked less carefully and has no blind reconstruction.
 
-*Log of the constructor (added 31 December 2026, 13:46 PT).* `log_B.md` (md5 0ab4bebac47b54972da8fad56d74d1d1) is his working log in the state of 30 December 2026, 04:19 PT, items 1 to 129. Its ideas, heuristics and sketches were not audited, and no proof uses them. The items 157 to 171, which `constructor_B5.md` names in 6.2, belong to a later state that is not stored; the text says itself that they are not to be used as proved.
+*Log of the constructor (added 31 December 2026, 13:46 PT).* `log_B.md` (md5 0ab4bebac47b54972da8fad56d74d1d1) is his working log in the state of 30 December 2026, 04:19 PT, items 1 to 129. It contains ideas, heuristics and sketches. The log itself was not audited, and no proof refers to it. The items 157 to 171, which `constructor_B5.md` names in 6.2, belong to a later state that is not stored; the text says itself that they are not to be used as proved.
 
 ## 12. What the second part says about the problem
 
