@@ -63,7 +63,7 @@ To publish the sheet copy `problems/` and `targets/`. The folder `paper/` is a d
 | File | md5 | |
 |---|---|---|
 | `constructor_A.md` | `4e0b47828af73574977476dee73b75b1` | version A and the reduction |
-| `constructor_A_errata.md` | `47ab4f6fb4f0771fc1c3367c03109cd5` | errata E1–E4 |
+| `constructor_A_errata.md` | `47ab4f6fb4f0771fc1c3367c03109cd5` | errata E1–E4. (Added on 31 December 2026: since 29 December, 22:28 PT, the file also has E5 to E7, md5 419eb1f508f08d3d446595ee31aae3bd. E5: small points. E6: a credit, Borwein and Erdélyi 2000; it is on the sheet and in `paper/zygmund-exponent-one`. E7: a shorter form of one step; its author says that nobody has checked it) |
 | `constructor_B.md` | `c22bf452c2376e770783eab0077e0033` | version B, earlier parts |
 | `theorem_LF1_B.md` | `6e2da70ab1c2a480a858d8fbad333236` | version B, local theorem |
 | `constructor_C.md` | `cddc212a03cb68c66367a80b14098de6` | version C |
