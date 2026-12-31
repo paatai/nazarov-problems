@@ -1,0 +1,9 @@
+Theorem 7.4, p =  2.0: min of log(left/right): first -1.42e-14, second -1.42e-14 | smallest slack of the exponent p-1 per s I: -0.000
+Theorem 7.4, p =  2.5: min of log(left/right): first 4.50e-10, second 4.83e-10 | smallest slack of the exponent p-1 per s I: 0.485
+Theorem 7.4, p =  3.0: min of log(left/right): first 7.98e-07, second 8.20e-07 | smallest slack of the exponent p-1 per s I: 0.966
+Theorem 7.4, p =  4.0: min of log(left/right): first 3.35e-08, second 3.41e-08 | smallest slack of the exponent p-1 per s I: 1.958
+Theorem 7.4, p =  6.0: min of log(left/right): first 6.08e-07, second 7.25e-07 | smallest slack of the exponent p-1 per s I: 3.866
+Theorem 7.4, p = 10.0: min of log(left/right): first 6.48e-07, second 7.21e-07 | smallest slack of the exponent p-1 per s I: 7.675
+inequality for polynomials, p = 2.5: smallest quotient 1.000000 | control 1.15 u: 0.0393
+inequality for polynomials, p = 4.0: smallest quotient 1.000000 | control 1.15 u: 0.0095
+inequality for polynomials, p = 8.0: smallest quotient 1.000001 | control 1.15 u: 0.0543

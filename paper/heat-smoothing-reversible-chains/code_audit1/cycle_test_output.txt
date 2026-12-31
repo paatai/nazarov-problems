@@ -1,0 +1,3 @@
+eigenfunctions (2.2) and the even ones: largest residual 1.5e-14
+Remark 2.2(b), smallest I_4(f)/d found: ['M = 24: 0.5763', 'M = 48: 0.4859', 'M = 96: 0.4421', 'M = 160: 0.4167']
+limit value of the test functions b^{-x/p}: (1+b-b^{1-1/p}-b^{1/p})/d = 0.3923; lower bound of (a): 0.1500

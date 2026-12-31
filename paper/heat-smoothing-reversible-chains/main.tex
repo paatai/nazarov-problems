@@ -1,0 +1,635 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Heat smoothing on spectral subspaces of reversible Markov chains},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cube}{\{-1,1\}^n}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\linspan}{span}
+
+\begin{document}
+\title{Heat smoothing on spectral subspaces of reversible Markov chains}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 47D07, 60J27; Secondary 42C10, 60J60, 46B20}
+\keywords{heat smoothing conjecture, tail spaces, reversible Markov chains, spectral subspaces, Bakry--\'Emery curvature, Hamming cube}
+\begin{abstract}
+Let $N$ be the generator of a symmetric Markov semigroup and let $f$ be a function whose spectrum with respect to $N$ lies in $[d,\infty)$. For $p=2$ we have $\|e^{-tN}f\|_p\le e^{-dt}\|f\|_p$. The heat smoothing conjecture of Mendel and Naor asks, on the Hamming cube, for the rate $c_pd$ in $L^p$. For $1<p<2$ it is false, and for $p>2$ it is open. We show that for $p>2$ no such statement is true for all reversible Markov chains, with any constant $c_p>0$: nearest neighbour walks on cycles are counterexamples, even if the spectrum of $f$ lies in a narrow band $[d,(1+\delta)d]$. Intervals of Gauss space, which have Bakry--\'Emery curvature at least $1$, are counterexamples as well. If $f$ has at most $L$ different eigenvalues, the best constant for all chains lies between $a_pL^{-\omega_p}$, $\omega_p=\frac2\pi\arcsin(1-\frac2p)$, and $A_p(\log(eL))^{-2}$. We prove a duality theorem which says that an inequality of this kind for all chains is equivalent to the existence of a certain vector field on $\R^L$, and a transfer principle between the exponents $p$ and $p/(p-1)$. Finally we collect what the cube has in addition. The conjecture is equivalent to the same statement for arbitrary speeds of the coordinates, and to a statement without tail spaces; for sums of measure preserving involutions which do not commute it is false. The conjecture on the cube for $p>2$ stays open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}
+A \emph{finite reversible chain} is a finite set $X$ with weights $\pi(x)>0$ and $w(x,y)=w(y,x)\ge0$; its generator is
+\begin{equation}\label{eq:gen}
+Nu(x)=\frac1{\pi(x)}\sum_yw(x,y)\bigl(u(x)-u(y)\bigr),\qquad \E u=\sum_x\pi(x)u(x),\qquad P_t=e^{-tN}.
+\end{equation}
+The measure $\pi$ need not be normalized; all our inequalities are homogeneous in $\pi$. We write $\|u\|_p=(\E|u|^p)^{1/p}$, $\ip uv=\E u\bar v$, $f_p=|f|^{p-2}f$, and for $f\ne0$
+\[
+I_p(f)=\frac{\re\E\,\overline{f_p}\,Nf}{\E|f|^p}=-\frac{d}{dt}\Big|_{t=0}\log\|P_tf\|_p .
+\]
+For $d>0$ let $\cT_d(N)$ be the span of the eigenfunctions of $N$ with eigenvalues in $[d,\infty)$. If $c>0$ is a number, then the inequality
+\begin{equation}\label{eq:rate}
+\|P_tf\|_p\le e^{-cdt}\|f\|_p\quad(t\ge0,\ f\in\cT_d(N))\qquad\text{is equivalent to}\qquad I_p(f)\ge c\,d\quad(0\ne f\in\cT_d(N)),
+\end{equation}
+because $P_t$ maps $\cT_d(N)$ into itself. We call this the \emph{linear rate with the constant $c$}. For $p=2$ it holds with $c=1$.
+
+On the Hamming cube $\cube$, with the uniform measure and $N=\sum_iE_i$, $E_if(x)=\frac12(f(x)-f(x^{(i)}))$, where $x^{(i)}$ is $x$ with the $i$-th sign changed, the eigenfunctions are the Walsh functions $x^S=\prod_{i\in S}x_i$, with eigenvalues $|S|$. Mendel and Naor \cite[Remark~5.5]{MN14} asked for $p\ge2$ whether on all cubes the linear rate holds with a constant $c_p>0$ that does not depend on $n$ and $d$; in \cite[Conjecture~1.1]{HMO17} this is stated for $1<p<\infty$. For $1<p<2$ it is false, by a theorem of Heilman and Ivanisvili \cite{HI26}. \emph{For $p>2$ the question on the cube is open, and this paper does not answer it.}
+
+Many arguments in this circle of ideas use only that $P_t$ is a symmetric Markov semigroup, that $f$ is a sum of eigenfunctions with large eigenvalues, and perhaps some general functional inequality or a curvature bound. So we ask whether for $p>2$ the linear rate is a general fact on reversible chains. It is not.
+
+\subsection{Results}
+\begin{theorem}\label{thm:chains}
+Let $p>2$, $c>0$, $\delta>0$ and $C\ge0$. There are a finite reversible chain, a number $d>0$ and a real function $f\ne0$ in the span of the eigenfunctions of its generator $N$ with eigenvalues in $[d,(1+\delta)d]$, such that
+\[
+\E f_pNf+C\,\E|f|^{p/2}N|f|^{p/2}<c\,d\,\E|f|^p .
+\]
+The chain can be chosen as a nearest neighbour walk on a cycle.
+\end{theorem}
+
+So \eqref{eq:rate} fails for every $c>0$, already for functions with spectrum in a narrow band. A finite irreducible chain satisfies $\|P_{t_0}\|_{2\to4}\le1$ for $t_0=\frac12\log3$, as the cube does, after a change of time $N\to aN$, if $\pi$ is normalized; the quotient $I_p(f)/d$ does not change. So hypercontractivity does not help. Curvature does not help either.
+
+\begin{theorem}\label{thm:curv}
+For every $p>2$ there is $C_p$, and for every $D\ge1$ there is $X_{p,D}$, such that the following holds for all $R\ge X_{p,D}$. Let $N=-\partial_x^2+x\partial_x$ on $[0,R]$ with reflecting ends, which is symmetric for the Gaussian weight $e^{-x^2/2}dx$. There is a finite real sum $f\ne0$ of eigenfunctions of $N$ with eigenvalues at least $d:=DR^2$ and $I_p(f)\le\frac{C_p}D\,d$.
+\end{theorem}
+
+Here $I_p(f)$ is defined as for finite chains, with the integral over $[0,R]$ with the weight $e^{-x^2/2}$ in place of $\E$; in Gauss space we use it in the same way. With this weight $[0,R]$ is an interval of one-dimensional Gauss space. It has Bakry--\'Emery curvature at least $1$ and convex boundary, so it satisfies the logarithmic Sobolev inequality, hypercontractivity and the gradient bound $|\nabla P_tf|\le e^{-t}P_t|\nabla f|$ with the constants of Gauss space \cite{BGL14}. In Gauss space itself, in every dimension, the linear rate holds for all $p\ge2$ with the best constant $\frac2p$ \cite{GS}.
+
+The effect needs many eigenvalues. For $L\ge1$ let $c_p(L)$ be the largest $c$ such that $I_p(f)\ge c\,\lambda_1$ for every finite reversible chain and every real $f\ne0$ which is a sum of eigenfunctions with at most $L$ different eigenvalues, all of them positive, the least of which is $\lambda_1$.
+
+\begin{theorem}\label{thm:levels}
+\begin{enumerate}
+\item[(a)] For every $p>2$ there are $a_p,A_p>0$ such that for all $L\ge1$
+\[
+a_p\,L^{-\omega_p}\ \le\ c_p(L)\ \le\ A_p\,(\log(eL))^{-2},\qquad\omega_p=\frac2\pi\arcsin\Bigl(1-\frac2p\Bigr)<1-\frac2p .
+\]
+\item[(b)] Let $f$ be a sum of $L$ eigenfunctions of a finite reversible chain with eigenvalues at least $d>0$. Then $\|P_{5L/d}f\|_r\le\frac12\|f\|_r$ for all $1\le r\le\infty$.
+\end{enumerate}
+\end{theorem}
+
+Part (b) is true, with the same proof, for functions with values in any Banach space. It implies $\|Nf\|_r\ge\frac d{10L}\|f\|_r$, because $f-P_tf=\int_0^tP_sNf\,ds$. On the cube, for functions with spectrum in $[d,d+m]$, $m\ge1$, a bound $\|Nf\|_r\ge c\,\frac dm\,\|f\|_r$ is due to Eskenazis and Ivanisvili \cite[Theorem~10]{EI20}, for $1<r<\infty$ and values in $K$-convex Banach spaces; there $c>0$ depends on $r$ and on the space.
+
+The next theorem explains why we consider all chains at once. A natural way to prove a lower bound for the energy is to test the equations $Nf_\lambda=\lambda f_\lambda$ with functions $g_\lambda$ which depend only on the values of the components $f_\lambda$ at the same point. By duality this method is complete for the class of all chains.
+
+\begin{theorem}\label{thm:dual}
+Let $p>2$, $C\ge0$, $c,d>0$, let $d\le\lambda_1<\dots<\lambda_L$, $\Lambda=\operatorname{diag}(\lambda_i)$, and put $s(z)=z_1+\dots+z_L$ and $\Phi(a,b)=(a-b)(a_p-b_p)+C(|a|^{p/2}-|b|^{p/2})^2$ for $a,b\in\R$, where $a_p=|a|^{p-2}a$. The following are equivalent.
+\begin{enumerate}
+\item[(U)] $\E f_pNf+C\,\E|f|^{p/2}N|f|^{p/2}\ge c\,d\,\E|f|^p$ for every finite reversible chain and all $f=\sum_if_i$ with real $f_i$, $Nf_i=\lambda_if_i$.
+\item[(F)] There is $g:\R^L\to\R^L$ with
+\begin{align}
+\ip{z-z'}{g(z)-g(z')}&\le\Phi(s(z),s(z'))&&(z,z'\in\R^L),\label{eq:F1}\\
+\ip{\Lambda z}{g(z)}&\ge c\,d\,|s(z)|^p&&(z\in\R^L).\label{eq:F2}
+\end{align}
+\end{enumerate}
+In \textup{(F)} one can take $g$ odd and homogeneous of degree $p-1$.
+\end{theorem}
+
+The step from \textup{(F)} to \textup{(U)} uses a known device: an inequality for two points gives an inequality for all symmetric Markov semigroups; see Carbonaro and Dragi\v{c}evi\'c \cite[Section~7]{CD17}, who use it with a Bellman function. The converse is the main point of the theorem.
+
+\begin{corollary}\label{cor:nofield}
+Let $p>2$, $C\ge0$, $c>0$. There is a finite set of positive integers $\lambda_1<\dots<\lambda_L$, with $\lambda_L/\lambda_1$ as close to $1$ as we like, for which no field $g$ with \eqref{eq:F1} and \eqref{eq:F2}, $d=\lambda_1$, exists.
+\end{corollary}
+
+Finally, for the class of all reversible chains the exponents $p$ and $p/(p-1)$ are not very different.
+
+\begin{theorem}\label{thm:transfer}
+Let $p>2$ and $q=\frac p{p-1}$. Let $0\ne u\in\cT_d(N)$ be a real function on a finite irreducible reversible chain $X$, and $a=\|Nu\|_q/\|u\|_q$. There are a finite reversible chain on $X\times\{1,-1\}$ with generator $\hat N$ and a function $0\ne f\in\cT_{d+a}(\hat N)$ with $I_p(f)\le2^{1+p-q}a$. Likewise, if $a=\|Nu\|_p/\|u\|_p$, there are such a chain and $0\ne f\in\cT_{d+a}(\hat N)$ with $I_q(f)\le2^{1+p-q}a$.
+\end{theorem}
+
+Heilman and Ivanisvili \cite[Theorem~1.1]{HI26} found, for every $1<q<2$ and $\eps>0$, functions $u\in\cT_d$ on cubes with $\|Nu\|_q<\eps d\|u\|_q$. With Theorem~\ref{thm:transfer} their theorem gives another proof that the linear rate for all reversible chains is false for every $p>2$. The chains obtained in this way are not cubes, so nothing follows for the cube with $p>2$.
+
+\subsection{What remains for the cube}
+By Theorems~\ref{thm:chains} and~\ref{thm:curv} a proof of the conjecture on the cube for $p>2$ has to use more than reversibility, the spectrum, hypercontractivity and curvature. In Section~\ref{sec:cube} we collect some properties which the cube has in addition. The conjecture is equivalent to the same statement for sums $\sum_ia_iE_i$ with arbitrary speeds $a_i\ge0$ (Theorem~\ref{thm:speeds}), and it is equivalent to a statement on all functions, without tail spaces (Theorem~\ref{thm:notail}). In Gauss space the corresponding statement is true for all functions (Theorem~\ref{thm:gaussenergy}). If the two atoms $\pm1$ of the coordinates are smoothed by a fixed amount, then the linear rate is true (Theorem~\ref{thm:smooth}). On the other hand, two properties of the cube are not enough: the rule that the product of Walsh functions of degrees $a$ and $b$ has only degrees between $|a-b|$ and $a+b$, if it is used only for the components of $f$ (Proposition~\ref{prop:rule}), and the form $N=\sum_iE_i$ with $E_i=\frac12(1-\sigma_i)$ and measure preserving involutions $\sigma_i$, if these do not commute (Proposition~\ref{prop:inv} and Remark~\ref{rem:tree}).
+
+\subsection{What was known}
+\emph{All symmetric Markov semigroups.} Heilman, Mossel and Oleszkiewicz proved two general positive results. For functions with mean zero and $1<p<\infty$ they have, on every chain with spectral gap $\lambda$,
+\begin{equation}\label{eq:gap}
+I_p(f)\ge\frac{2p-2}{p^2-2p+2}\,\lambda\qquad(\E f=0),
+\end{equation}
+see \cite[Theorem~1.18]{HMO17}, and Theorem~1.17 and Proposition~5.5 there for the equivalent bound for $\|P_tf\|_p$; so the linear rate holds if $d$ is the spectral gap. And the linear rate holds at every level $d$ for functions with values in $\{-1,0,1\}$ \cite[Theorem~1.3 and the remark after it]{HMO17}. By Theorem~\ref{thm:chains} the first result has no analogue for higher levels. An earlier bound like \eqref{eq:gap}, with another constant, for diffusions and $p>2$, is due to Cattiaux, Guillin and Roberto \cite[Theorem~1.4]{CGR10}.
+
+\emph{The cube, $p>2$.} Following Meyer \cite{Mey84}, Mendel and Naor proved \eqref{eq:rate} with $\min\{t,t^2\}$ in place of $t$ \cite[Lemma~5.4]{MN14}. For $2<p<4+2\sqrt2$ better exponents of $t$ follow from complex hypercontractivity, see Eskenazis and Ivanisvili \cite[Theorem~11]{EI20} and Ivanisvili and Nazarov \cite[Corollary~1.1]{IN22}. Cortooms \cite[Theorem~1]{Cort26} obtained the rate $\frac{p-1}{256p^2}\,d\,(1+\lfloor\log_2d\rfloor)^{-2}$ for all $p\ge2$, and for $2\le p\le4$ the rate $\frac1{75}\,d/\log(ed)$ is proved in \cite{OL}. No constant larger than $\frac2p$ is possible for all $d$ together \cite[Theorem~5]{Cort26}. For $1<p<2$ see \cite{HI26}.
+
+\emph{The mechanism.} The chains and diffusions below are close to the radial part of the Laplace operator of a hyperbolic space or of a tree. On these spaces the $L^p$ spectrum depends on $p$, see Davies, Simon and Taylor \cite{DST88} for hyperbolic spaces and Cowling, Meda and Setti \cite{CMS00} for trees, and the Fourier transform of a function in $L^q$, $q<2$, is holomorphic in a strip; this goes back to Clerc and Stein \cite{CS74}, see also Strichartz \cite[Section~6]{Str83} and Mohanty, Ray, Sarkar and Sitaram \cite[Theorem~3.4]{MRSS04}. So the transform of such a function, if it is not $0$, cannot vanish on an interval, as Strichartz notes for symmetric spaces. By duality the functions with spectrum in $[d,\infty)$ are dense in $L^p$ for $p>2$ (on trees, if $d$ is less than the top of the spectrum). We did not find this consequence for heat smoothing in the literature, but we searched only briefly.
+
+\subsection{Conventions}
+We always write $p'=\frac p{p-1}$. For real $a,b$ and $1<p<\infty$ put $\psi_p(a)=|a|^{\frac p2-1}a$. Then
+\begin{equation}\label{eq:two}
+\tfrac{4(p-1)}{p^2}\bigl(\psi_p(a)-\psi_p(b)\bigr)^2\le(a-b)(a_p-b_p)\le2\bigl(\psi_p(a)-\psi_p(b)\bigr)^2 .
+\end{equation}
+For the first inequality let $a>b$ and write $\psi_p(a)-\psi_p(b)=\frac p2\int_b^a|t|^{\frac p2-1}dt$; then use the Cauchy--Schwarz inequality. In the second one the factor $1$ suffices if $ab\ge0$, by the inequality between the arithmetic and the geometric mean; if $a>0>b$, the left side is $|a|^p+|b|^p+|a||b|^{p-1}+|a|^{p-1}|b|\le2(|a|^p+|b|^p)$. By \eqref{eq:gen} we have
+\begin{equation}\label{eq:form}
+\ip{Nu}{v}=\frac12\sum_{x,y}w(x,y)\bigl(u(x)-u(y)\bigr)\overline{\bigl(v(x)-v(y)\bigr)},
+\end{equation}
+and therefore, since $||a|^{p/2}-|b|^{p/2}|\le|\psi_p(a)-\psi_p(b)|$,
+\begin{equation}\label{eq:absf}
+\E|f|^{p/2}N|f|^{p/2}\le\E\psi_p(f)N\psi_p(f)\le\tfrac{p^2}{4(p-1)}\,\E f_pNf\qquad(f\text{ real}).
+\end{equation}
+
+\section{Walks on cycles: proof of Theorem~\ref{thm:chains}}\label{sec:walk}
+\subsection{The chain}
+Let $\beta>1$ and $M\ge2$. On $X_M=\{\pm1,\dots,\pm M\}$ let $\pi(x)=\beta^{|x|}$ and
+\[
+w(x,x+1)=w(-x,-x-1)=\beta^{x+1}\ (1\le x<M),\qquad w(1,-1)=\tfrac12\beta,\qquad w(M,-M)=\tfrac12\beta^{M+1};
+\]
+all other weights are $0$. This is a walk on a cycle with $2M$ points. The generator maps odd functions to odd functions. If $f$ is odd and we put $f(0)=f(M+1)=0$, then
+\begin{equation}\label{eq:odd}
+Nf(x)=(1+\beta)f(x)-\beta f(x+1)-f(x-1)\qquad(1\le x\le M).
+\end{equation}
+For $1<x<M$ this is the definition; the edge $\{1,-1\}$ contributes $f(1)$ at $x=1$, and the edge $\{M,-M\}$ contributes $\beta f(M)$ at $x=M$. Hence the odd functions $e_j$ with
+\begin{equation}\label{eq:ej}
+e_j(x)=\beta^{-x/2}\sin(x\theta_j)\quad(1\le x\le M),\qquad\theta_j=\frac{j\pi}{M+1},\quad1\le j\le M,
+\end{equation}
+satisfy $Ne_j=\lambda(\theta_j)e_j$ with $\lambda(\theta)=1+\beta-2\sqrt\beta\cos\theta$. The function $\lambda$ increases on $[0,\pi]$ from $\ell_-$ to $\ell_+$, where $\ell_\pm=(\sqrt\beta\pm1)^2$. We also note the eigenvalues for even functions: they are $0$ and $\lambda(\varphi_j)$, $\varphi_j=\frac{j\pi}M$, $1\le j\le M-1$, with the eigenfunctions $\beta^{-x/2}(\sqrt\beta\sin(x\varphi_j)-\sin((x-1)\varphi_j))$, $1\le x\le M$. Indeed for even $f$ equation \eqref{eq:odd} is true with $f(0)=f(1)$ and $f(M+1)=f(M)$. So all eigenvalues of $N$ except $0$ lie in $(\ell_-,\ell_+)$.
+
+\subsection{Density}
+Let $p>2$ and let $\ell^p(\pi)$ be the real space of sequences $f$ on $\{1,2,\dots\}$ with the norm $(\sum_x\beta^x|f(x)|^p)^{1/p}$. For a nonempty open interval $J\subset(0,\pi)$ and a real $G\in C_c(J)$ put
+\[
+f_G(x)=\beta^{-x/2}\,\frac2\pi\int_JG(\theta)\sin(x\theta)\,d\theta\qquad(x\ge1).
+\]
+\begin{lemma}\label{lem:dense}
+The functions $f_G$, $G\in C_c(J)$, form a dense linear subspace of $\ell^p(\pi)$.
+\end{lemma}
+\begin{proof}
+We have $|f_G(x)|\le C\beta^{-x/2}$ and $p>2$, so $f_G\in\ell^p(\pi)$. If the subspace is not dense, there is $0\ne k\in\ell^{p'}(\pi)$ with $\sum_x\beta^xk(x)f_G(x)=0$ for all $G$. Put $s(x)=\beta^{x/2}k(x)$. Since $|k(x)|\le C\beta^{-x/p'}$, we have $|s(x)|\le C\beta^{-\kappa x}$ with $\kappa=\frac1{p'}-\frac12>0$. So $S(\theta)=\sum_xs(x)\sin(x\theta)$ is analytic in the strip $|\im\theta|<\kappa\log\beta$, and $\int_JGS\,d\theta=0$ for all $G$. Hence $S=0$ on $J$, therefore $S=0$ on $\R$, and all its sine coefficients $s(x)$ vanish. This is a contradiction.
+\end{proof}
+
+\subsection{End of the proof}
+Let $p>2$, $c,\delta>0$, $C\ge0$ and $c'=c\,(1+\frac{Cp^2}{4(p-1)})^{-1}$. By \eqref{eq:absf} it is enough to find a chain, $d$ and a real $f\ne0$ in the span of the eigenfunctions with eigenvalues in $[d,(1+\delta)d]$ with $\E f_pNf<c'd\,\E|f|^p$. We take $d=1$ and $\beta=1+\min\{1,\frac{c'}4\}$. Since $\ell_-<1<4<\ell_+$, the set $J=\{\theta\in(0,\pi):1<\lambda(\theta)<1+\min\{\delta,1\}\}$ is a nonempty open interval.
+
+Let $A$ be the operator on $\ell^p(\pi)$ defined by the right side of \eqref{eq:odd} for all $x\ge1$, with $f(0)=0$. It is bounded, and $f\mapsto f_p$ is continuous from $\ell^p(\pi)$ to $\ell^{p'}(\pi)$. So the quotient
+\[
+\Theta(f)=\frac{\sum_x\beta^xf_p(x)\,Af(x)}{\sum_x\beta^x|f(x)|^p}
+\]
+is continuous on $\ell^p(\pi)\setminus\{0\}$. For $g=\mathbf 1_{\{1,\dots,m\}}$ with $\beta^m\ge3$ we have $Ag(x)=(1+\beta)-\beta\mathbf 1_{\{x<m\}}-\mathbf 1_{\{x>1\}}$ for $x\le m$, so
+\begin{equation}\label{eq:indicator}
+\Theta(g)=\frac{\beta^{m+1}+\beta}{\beta(\beta^m-1)/(\beta-1)}=(\beta-1)\,\frac{\beta^m+1}{\beta^m-1}\le2(\beta-1)\le\frac{c'}2 .
+\end{equation}
+By Lemma~\ref{lem:dense} there is $G\in C_c(J)$ with $f_G\ne0$ and $\Theta(f_G)<\frac34c'$. For $M\ge2$ let $f_{G,M}$ be the odd function on $X_M$ with
+\[
+f_{G,M}(x)=\beta^{-x/2}\,\frac2{M+1}\sum_{j=1}^MG(\theta_j)\sin(x\theta_j)\qquad(1\le x\le M).
+\]
+It is a combination of functions $e_j$ with $\theta_j\in J$, that is of eigenfunctions with eigenvalues in $(1,1+\delta)$. Put $f_{G,M}(x)=0$ for $x>M$. For $M\to\infty$ we have $f_{G,M}(x)\to f_G(x)$ for every $x$, as Riemann sums, and $|f_{G,M}(x)|\le2\max|G|\,\beta^{-x/2}$. By dominated convergence $f_{G,M}\to f_G$ in $\ell^p(\pi)$. By \eqref{eq:odd} and since $f=f_{G,M}$ is odd, $\E f_pNf/\E|f|^p=\Theta(f_{G,M})$. For large $M$ this number is less than $c'$. \qed
+
+\begin{remark}\label{rem:slow}
+(a) For a fixed $\beta$ the quotients $I_p(f)/d$ do not tend to $0$ as $M\to\infty$. By \eqref{eq:gap} they are at least $\frac{2p-2}{p^2-2p+2}\cdot\frac{\ell_-}{\ell_+}$. One has to let $\beta\to1$ and $M\to\infty$ together. If $\beta$ is an integer, the even functions on $X_M$ are the radial functions on a finite rooted tree in which every vertex, except the leaves, has $\beta$ children, and $N$ is the generator of the walk with rate $1$ along each edge. So on trees of a fixed degree the quotients of radial functions stay bounded below, too. (b) The effect needs long cycles; compare Section~\ref{sec:levels}. Numerical values (not used in this paper): for $p=4$, $\beta=9$ and $d=7.83$ the minimum of $I_4(f)/d$ over the odd functions in $\cT_d(N)$ is about $0.58,\ 0.49,\ 0.44,\ 0.42$ for $M=24,\ 48,\ 96,\ 160$; the limit is at most $0.393$. (c) By the Hahn--Banach theorem the norm of $P_t$ on $\cT_d(N)\subset L^p$ is $\sup\{\dist_q(P_tg,\mathcal L_{<d}):\|g\|_q\le1\}$, where $q=p'$, $\mathcal L_{<d}$ is the span of the eigenfunctions with eigenvalues less than $d$ and $\dist_q$ is the distance in $L^q$. So for $1<q<2$ and $c>0$ the inequality $\dist_q(P_tg,\mathcal L_{<d})\le e^{-cdt}\|g\|_q$ is not true for all chains, $d$, $t$ and $g$.
+\end{remark}
+
+\section{Curvature: proof of Theorem~\ref{thm:curv}}\label{sec:curv}
+Let $p>2$ and $D\ge1$. Near the right end of $[0,R]$ the weight $e^{-x^2/2}$ grows exponentially towards the left, with rate about $R$. After scaling we have almost constant drift.
+
+\subsection{Scaling and duality}
+Let $R\ge1$. Put $x=R-\frac sR$, $0\le s\le R^2$, and $v(s)=s-\frac{s^2}{2R^2}$. Then $e^{-x^2/2}=e^{-R^2/2}e^{v(s)}$ and
+\[
+-\partial_x^2+x\partial_x=R^2T,\qquad Tu=-u''-v'u'=-e^{-v}(e^vu')',\qquad0\le v'=1-\tfrac s{R^2}\le1 .
+\]
+Let $1=e_0,e_1,e_2,\dots$ be the eigenfunctions of $T$ on $[0,R^2]$ with $u'=0$ at both ends, with the eigenvalues $0=\nu_0<\nu_1<\nu_2<\dots$. An eigenvalue $R^2\nu_j$ of $N$ is at least $d=DR^2$ if and only if $\nu_j\ge D$. All norms in this section are those of $L^r(e^vds)$ on $[0,R^2]$. We fix a smooth function $g\ge0$, $g\ne0$, with support in $[1,2]$. Let
+\[
+Y=\linspan\{e_j':1\le j,\ \nu_j<D\},\qquad Z=\linspan\{e_j':\nu_j\ge D\}
+\]
+(finite sums with real coefficients).
+\begin{lemma}\label{lem:far}
+There is $X=X_{p,D}$ such that for all $R\ge X$ we have $\|g-y\|_{p'}\ge\frac12\|g\|_{p'}$ for all $y\in Y$.
+\end{lemma}
+\emph{Lemma~\ref{lem:far} implies Theorem~\ref{thm:curv}.} The functions $e_j'$, $j\ge1$, are orthogonal in $L^2(e^vds)$, because $\int e_j'e_k'e^vds=\nu_j\int e_je_ke^vds$. We claim that $Y$ is the annihilator of $Z$ in $L^{p'}$. Let $y\in L^{p'}$ annihilate $Z$. We subtract an element of $Y$ and obtain $y_*\in L^{p'}$ which annihilates all $e_j'$. If $u$ is smooth and $u'\in C_c^\infty(0,R^2)$, then the coefficients of $u=\sum u_je_j$ decrease faster than every power of $\nu_j$, so $u'=\sum u_je_j'$ uniformly and $\int y_*u'e^vds=0$. Hence $y_*=0$, and $y\in Y$. By the Hahn--Banach theorem and Lemma~\ref{lem:far}
+\[
+\sup\Bigl\{\int zg\,e^vds:\ z\in Z,\ \|z\|_p\le1\Bigr\}=\inf_{y\in Y}\|g-y\|_{p'}\ge\tfrac12\|g\|_{p'} .
+\]
+So there is a finite real sum $f=\sum_{\nu_j\ge D}c_je_j$ with $\|f'\|_p\le1$ and
+\[
+\tfrac14\|g\|_{p'}\le\int f'g\,e^vds=-\int f\,(g'+v'g)\,e^vds\le\|f\|_p\bigl(\|g'\|_{p'}+\|g\|_{p'}\bigr).
+\]
+Since $1\le e^v\le e^2$ on $[1,2]$, this gives $\|f\|_p\ge\alpha_p$ with a number $\alpha_p>0$ that depends only on $p$ and $g$. Hence $\|f'\|_p\le\alpha_p^{-1}\|f\|_p$. Integration by parts and H\"older's inequality give
+\begin{equation}\label{eq:parts}
+\int f_p\,Tf\,e^vds=(p-1)\int|f|^{p-2}|f'|^2e^vds\le(p-1)\|f\|_p^{p-2}\|f'\|_p^2\le\frac{p-1}{\alpha_p^2}\,\|f\|_p^p .
+\end{equation}
+In the variable $x$ the function $f$ is a sum of eigenfunctions of $N=R^2T$ with eigenvalues at least $DR^2=d$, and $I_p(f)\le C_pR^2=\frac{C_p}Dd$ with $C_p=(p-1)\alpha_p^{-2}$. \qed
+
+\subsection{Proof of Lemma~\ref{lem:far}}
+\emph{A uniform bound.} The function $y=e_j'$ satisfies $-y''-v'y'-v''y=\nu_jy$ and $y=0$ at both ends. So $K_j=e^{v/2}e_j'$ is an eigenfunction of $S=-\partial_s^2+W$ with Dirichlet conditions,
+\[
+SK_j=\nu_jK_j,\qquad W=\tfrac14(v')^2-\tfrac12v''=\tfrac14\bigl(1-\tfrac s{R^2}\bigr)^2+\tfrac1{2R^2}\in[0,1] .
+\]
+The $K_j$ are orthogonal in $L^2(ds)$. Let $y\in Y$ and $K=e^{v/2}y$. Then $\|K'\|_{L^2}^2\le\ip{SK}K\le D\|K\|_{L^2}^2$, where $L^2=L^2(ds)$, and since $K(0)=0$,
+\[
+\sup|K|^2\le2\|K\|_{L^2}\|K'\|_{L^2}\le2\sqrt D\,\|K\|_{L^2}^2 .
+\]
+As $v\ge0$ and $p'<2$,
+\begin{equation}\label{eq:lower}
+\|y\|_{p'}^{p'}=\int|K|^{p'}e^{(1-p'/2)v}ds\ge\int|K|^{p'}ds\ge\|K\|_{L^2}^2(\sup|K|)^{p'-2}\ge(2\sqrt D)^{-(2-p')/2}\,\|K\|_{L^2}^{p'} .
+\end{equation}
+
+\emph{Compactness.} Suppose that the lemma is false. Then there are $R\to\infty$, along a sequence, and $y\in Y$ with $\|g-y\|_{p'}<\frac12\|g\|_{p'}$. The norms $\|y\|_{p'}$ are bounded, and by \eqref{eq:lower} $\|K\|_{L^2}\le C$, where $C$ does not depend on $R$. For $m=0,1,2,\dots$ let $u_m=S^mK$. This is a combination of the same eigenfunctions, so $u_m(0)=0$, $\|u_m\|_{L^2}\le CD^m$ and $\|u_m'\|_{L^2}\le CD^{m+\frac12}$. For a subsequence $u_m\to k_m$ locally uniformly on $[0,\infty)$ for every $m$. Since $W\to\frac14$ locally uniformly and $u_m''=Wu_m-u_{m+1}$, the limits are in $C^2$ and
+\[
+-k_m''+\tfrac14k_m=k_{m+1},\qquad k_m(0)=0,\qquad\int_0^\infty k_m^2\,ds\le C^2D^{2m} .
+\]
+So also $k_m''(0)=0$, and the odd extensions $\tilde k_m$ of $k_m$ to $\R$ are in $C^2$ with $-\tilde k_m''+\frac14\tilde k_m=\tilde k_{m+1}$. For the Fourier transform $F$ of $\tilde k_0$ this means $\int(t^2+\frac14)^{2m}|F(t)|^2dt\le C'D^{2m}$ for all $m$. Hence $F(t)=0$ for $t^2+\frac14>D$.
+
+On the other hand $v(s)\to s$ as $R\to\infty$, so by Fatou's lemma $\int_0^\infty|k_0|^{p'}e^{(1-p'/2)s}ds\le\liminf\|y\|_{p'}^{p'}<\infty$. By H\"older's inequality $\int_\R|\tilde k_0(s)|e^{b|s|}ds<\infty$ for some $b>0$, and $F$ is analytic in the strip $|\im t|<b$. It vanishes on an interval, so $F=0$ and $k_0=0$. Therefore $K\to0$ and $y=e^{-v/2}K\to0$ uniformly on $[0,2]$, and
+\[
+\liminf\|g-y\|_{p'}\ge\lim\|g\|_{p'}>0 .
+\]
+This contradicts $\|g-y\|_{p'}<\frac12\|g\|_{p'}$. \qed
+
+\section{Finitely many eigenvalues: proof of Theorem~\ref{thm:levels}}\label{sec:levels}
+\subsection{Exponential sums}
+The following lemma is a form of Tur\'an's first main theorem \cite{Tur84}.
+\begin{lemma}\label{lem:turan}
+Let $u(t)=\sum_{i=1}^Lc_ie^{-m_it}$ with complex $c_i,m_i$ and $\re m_i\ge\gamma>0$. Then for all $t\ge0$
+\[
+|u(t)|\le8^L\exp\Bigl(-\frac{L+1}{2L}\,\gamma t\Bigr)\max_{[0,t]}|u| .
+\]
+\end{lemma}
+\begin{proof}
+Let $h=\frac t{2L}$ and $w_i=e^{-(m_i-\gamma)h}$, so $|w_i|\le1$. Let $A(z)=\prod_i(1-w_iz)$, and let $B$ be the Taylor polynomial of degree $L$ of $1/A$ at $0$. Then $1-A(z)B(z)=\sum_{k=L+1}^{2L}b_kz^k$, and this polynomial has the value $1$ at $z=1/w_i$. The absolute values of the coefficients of $A$ and $B$ are at most the coefficients of $(1+z)^L$ and $(1-z)^{-L}$. So $\sum|b_k|\le2^L\sum_{j\le L}\binom{L-1+j}j=2^L\binom{2L}L\le8^L$. Since $\sum_kb_ke^{(m_i-\gamma)hk}=1$ for all $i$,
+\[
+u(t)=\sum_ic_ie^{-m_it}\sum_kb_ke^{(m_i-\gamma)hk}=\sum_{k=L+1}^{2L}b_ke^{-\gamma hk}\,u(t-hk),
+\]
+and $hk\ge\frac{L+1}{2L}t$, $0\le t-hk\le t$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:levels}\textup{(b)}.} Let $\frac1r+\frac1{r'}=1$, $\|k\|_{r'}\le1$ and $u(t)=\E\bar kP_tf$. This is an exponential sum with at most $L$ terms and exponents at least $d$, and $|u|\le\|f\|_r$ on $[0,\infty)$, because $P_t$ is a contraction. By Lemma~\ref{lem:turan} $|u(\frac{5L}d)|\le8^Le^{-\frac52(L+1)}\|f\|_r=e^{-5/2}(8e^{-5/2})^L\|f\|_r<\frac12\|f\|_r$. Take the supremum over $k$. \qed
+
+\subsection{A sector of contractivity}
+Let $p>2$ and $\theta_p=\arccos(1-\frac2p)\in(0,\frac\pi2)$. The next lemma is due to Liskevich and Perelmuter \cite{LP95}, for all symmetric sub-Markovian semigroups. For finite chains the proof is short.
+\begin{lemma}\label{lem:sector}
+For a finite reversible chain, $\|P_zf\|_p\le\|f\|_p$ for all complex $f$ and all $z\in\C$ with $|\arg z|\le\theta_p$.
+\end{lemma}
+\begin{proof}
+Let $a,b\in\C$, $h=a-b$ and $w_t=b+th$. Differentiation of $|w|^{p-2}w$ gives
+\[
+\overline{(a_p-b_p)}\,(a-b)=\int_0^1|w_t|^{p-2}|h|^2\Bigl(\frac p2+\frac{p-2}2\,e^{i\alpha_t}\Bigr)dt
+\]
+with real $\alpha_t$. The numbers $\frac p2+\frac{p-2}2e^{i\alpha}$ lie in the convex cone $\{|\arg\zeta|\le\arcsin\frac{p-2}p\}$, and $\arcsin(1-\frac2p)=\frac\pi2-\theta_p$. So the left side lies in this cone, and by \eqref{eq:form} also $\E\overline{g_p}\,Ng$ for every function $g$. For $|\phi|\le\theta_p$ and $g=P_{\varrho e^{i\phi}}f$, $\varrho\ge0$, it follows that $\frac d{d\varrho}\E|g|^p=-p\,\re\bigl(e^{i\phi}\E\overline{g_p}\,Ng\bigr)\le0$.
+\end{proof}
+
+\subsection{The lower bound}
+\begin{lemma}\label{lem:wedge}
+Let $0<\theta<\frac\pi2$ and $U(z)=\sum_{i=1}^Lc_ie^{-\lambda_iz}$ with real $\lambda_i\ge\lambda_1>0$, and let $|U|\le1$ in the sector $|\arg z|\le\theta$. Then $|U(T)|\le\frac12$ for all $T\ge\frac{9L^{1-2\theta/\pi}}{\lambda_1\cos\theta}$.
+\end{lemma}
+\begin{proof}
+Let $\gamma=\lambda_1\cos\theta$ and $\varrho_0=\frac{4L\log8}\gamma$. By Lemma~\ref{lem:turan} on the rays $z=\varrho e^{\pm i\theta}$, with $m_i=\lambda_ie^{\pm i\theta}$, we have $|U|\le8^Le^{-\gamma\varrho/2}\le8^{-L}$ there for $\varrho\ge\varrho_0$. The function $\log|U|$ is subharmonic and at most $0$ in the sector. So $\log|U(T)|\le-(L\log8)\,\omega(T)$ for $T>0$, where $\omega(T)$ is the harmonic measure, seen from $T$, of the part $\{|z|\ge\varrho_0\}$ of the two rays. The map $z\mapsto z^{\pi/(2\theta)}$ takes the sector to the right half-plane, and therefore
+\[
+\omega(T)=\tfrac2\pi\arctan\bigl((T/\varrho_0)^{\pi/(2\theta)}\bigr)\ge\tfrac12\min\bigl\{1,(T/\varrho_0)^{\pi/(2\theta)}\bigr\} .
+\]
+Since $\log8=3\log2$, we get $|U(T)|\le\frac12$ as soon as $(T/\varrho_0)^{\pi/(2\theta)}\ge\frac2{3L}$, that is for $T\ge\varrho_0(\frac2{3L})^{2\theta/\pi}$. This number is at most $\frac{4\log8}\gamma L^{1-2\theta/\pi}$, and $4\log8<9$.
+\end{proof}
+
+\emph{Proof of the lower bound in Theorem~\ref{thm:levels}\textup{(a)}.} Let $f\ne0$ be real with at most $L$ eigenvalues, all of them at least $\lambda_1>0$, and $\|k\|_{p'}\le1$. By Lemma~\ref{lem:sector} the function $U(z)=\E\bar kP_zf$ satisfies $|U|\le\|f\|_p$ for $|\arg z|\le\theta_p$. We have $1-\frac{2\theta_p}\pi=\frac2\pi\arcsin(1-\frac2p)=\omega_p$ and $\cos\theta_p=1-\frac2p$. Lemma~\ref{lem:wedge} gives $\|P_Tf\|_p\le\frac12\|f\|_p$ for $T=\frac{9p}{p-2}\,L^{\omega_p}\lambda_1^{-1}$. The operator $I-P_T$ is the generator of a reversible chain with the weights $\pi(x)P_T(x,y)$. By \eqref{eq:two} for this chain, the inequality $1-e^{-T\lambda}\le T\lambda$ and \eqref{eq:absf},
+\begin{equation}\label{eq:half}
+\tfrac12\|f\|_p^p\le\E f_p(f-P_Tf)\le2\,\E\psi_p(f)(I-P_T)\psi_p(f)\le2T\,\E\psi_p(f)N\psi_p(f)\le\frac{p^2T}{2(p-1)}\,\E f_pNf .
+\end{equation}
+So $I_p(f)\ge\frac{p-1}{p^2T}=a_pL^{-\omega_p}\lambda_1$ with $a_p=\frac{(p-1)(p-2)}{9p^3}$. Finally $\arcsin t<\frac\pi2t$ for $0<t<1$, so $\omega_p<1-\frac2p$. \qed
+
+\subsection{The upper bound: an explicit function}\label{ssec:upper}
+We use a diffusion with constant drift, the limit of the walks of Section~\ref{sec:walk} for small steps. Let $\ell>0$ be large and
+\[
+N=-\partial_s^2-\partial_s\ \text{ on }[0,\ell]\text{ with reflecting ends, symmetric for the measure }e^sds .
+\]
+Norms are those of $L^r(e^sds)$ on $[0,\ell]$. For $j\ge1$ let $x_j=\frac{\pi j}\ell$, $k_j=x_j+\frac1{4x_j}$ and
+\begin{equation}\label{eq:drift}
+e_j(s)=e^{-s/2}\Bigl(\cos x_js+\frac{\sin x_js}{2x_j}\Bigr),\qquad e_j'(s)=-k_je^{-s/2}\sin x_js,\qquad Ne_j=\bigl(x_j^2+\tfrac14\bigr)e_j .
+\end{equation}
+
+\emph{An analytic function.} Let $h=\frac{p-2}{4p}\in(0,\frac14)$ and, for $|w|\le1$,
+\[
+H(w)=\frac{h\ell}\pi\Bigl(\frac\pi2-\frac4\pi\sum_{m\text{ odd}}\frac{w^m}{m^2}\Bigr),\qquad wH'(w)=-\frac{2h\ell}{\pi^2}\log\frac{1+w}{1-w}\quad(|w|<1),
+\]
+where $m$ runs through the positive odd numbers. By the Fourier series of $|\theta|$ on $[-\pi,\pi]$ we have $\re H(e^{i\pi s/\ell})=h|s|$ for $|s|\le\ell$. For real $s$ put $w(s)=e^{i\pi(s+i)/\ell}$ and $\Gamma(s)=H(w(s))$. Then
+\begin{equation}\label{eq:Gp}
+\Gamma'(s)=\frac{i\pi}\ell\,w H'(w)=-\frac{2ih}\pi\log\frac{1+w}{1-w},\qquad w=w(s).
+\end{equation}
+Let $j_0\ge1$ be an integer for which $V=\frac{\pi j_0}\ell$ satisfies $|V-\frac{2h}\pi\log\frac{2\ell}\pi|\le\frac\pi\ell$, and put $\Psi(s)=\exp\bigl(iVs+\Gamma(s)-\Gamma(0)\bigr)$.
+
+(a) \emph{Growth.} We have $\Psi(0)=1$ and $(\log|\Psi|)'=\re\Gamma'=\frac{2h}\pi\arg\frac{1+w}{1-w}\in(-h,h)$, because $\frac{1+w}{1-w}$ has a positive real part. So $|\Psi(s)|\le e^{h|s|}$.
+
+(b) \emph{Frequencies.} The Taylor coefficients of $H$ are real. So $e^{H(w)}=\sum_{m\ge0}c_mw^m$ with real $c_m$, and $|c_m|\le\max_{|w|=1}|e^H|=e^{h\ell}$. The number $\Gamma(0)=H(e^{-\pi/\ell})$ is a mean of the values $h|s|$, so it is nonnegative. Hence
+\begin{equation}\label{eq:O}
+O(s):=\im\Psi(s)=\sum_{j\ge j_0}b_j\sin x_js\qquad\text{with real }b_j,\quad|b_j|\le e^{h\ell-\pi(j-j_0)/\ell} .
+\end{equation}
+
+(c) \emph{The shape near $0$.} We have $\frac{1+w}{1-w}=i\cot\frac{\pi(s+i)}{2\ell}=\frac{2\ell}\pi\,\frac{1+O(\ell^{-2})}{1-is}$ uniformly for $0\le s\le2$. By \eqref{eq:Gp} and the choice of $V$,
+\[
+iV+\Gamma'(s)=\frac{2ih}\pi\log(1-is)+O(\ell^{-1})=\frac{2h}\pi\arctan s+\frac{ih}\pi\log(1+s^2)+O(\ell^{-1}).
+\]
+So as $\ell\to\infty$, uniformly on $[0,2]$,
+\[
+O(s)\to O_\infty(s)=\exp\Bigl(\frac{2h}\pi\int_0^s\arctan x\,dx\Bigr)\sin\Bigl(\frac h\pi\int_0^s\log(1+x^2)\,dx\Bigr),
+\]
+and $O_\infty>0$ on $(0,2]$, because the argument of the sine is in $(0,\frac h2)$ there.
+
+\emph{The function $f$.} Let $n$ be an integer with $n\ge\ell^2$, $O_n(s)=\sum_{j_0\le j\le n}b_j\sin x_js$ and
+\begin{equation}\label{eq:explicit}
+f=-\sum_{j_0\le j\le n}\frac{b_j}{k_j}\,e_j,\qquad\text{so that}\qquad f'=e^{-s/2}O_n .
+\end{equation}
+By \eqref{eq:O} $|O-O_n|\le\sum_{j>n}|b_j|\le\frac\ell\pi e^{V+h\ell-\pi\ell}=:\delta_\ell\to0$, because $h<\frac14$ and $V=O(\log\ell)$. By (a), for large $\ell$,
+\[
+\|f'\|_p^p=\int_0^\ell|O_n|^pe^{(1-\frac p2)s}ds\le2^p\int_0^\infty(e^{phs}+\delta_\ell^p)e^{(1-\frac p2)s}ds\le C_p ,
+\]
+because $ph+1-\frac p2=-\frac{p-2}4<0$. For the lower bound of $f$ let $g\ge0$, $g\ne0$, be a fixed smooth function with support in $[1,2]$. Then
+\[
+-\int f\,(g'+g)\,e^sds=\int f'g\,e^sds=\int O_n\,g\,e^{s/2}ds\ \longrightarrow\ \int O_\infty\,g\,e^{s/2}ds>0\qquad(\ell\to\infty),
+\]
+so $\|f\|_p\ge\alpha_p$ for large $\ell$ with some $\alpha_p>0$, by H\"older's inequality. As in \eqref{eq:parts}, $\int f_pNf\,e^sds\le(p-1)\|f\|_p^{p-2}\|f'\|_p^2\le C_p'\|f\|_p^p$. All eigenvalues of $f$ are at least $V^2\ge(\frac h\pi\log\ell)^2$ for large $\ell$, and there are at most $n$ of them. Given a large $L$ we take $\ell=\sqrt L$ and $n=L$. Then $f$ has at most $L$ eigenvalues, the least of which is $\lambda_1\ge(\frac h{2\pi}\log L)^2$, and $I_p(f)\le C_p'\le C_p''(\log L)^{-2}\lambda_1$.
+
+\emph{Finite chains.} For $M\ge1$ and $\rho=\frac\ell{M+1}$ consider the walk on $\{0,\dots,M\}$ with the rates $\rho^{-2}e^\rho$ to the right and $\rho^{-2}$ to the left, and $\pi(k)=e^{\rho k}$. By the formula for even functions in Section~\ref{sec:walk}, its eigenfunctions are $1$ and
+\[
+k\mapsto e^{-\rho k/2}\,\frac{e^{\rho/2}\sin((k+1)\rho x_j)-\sin(k\rho x_j)}{\rho\,x_j},\qquad1\le j\le M,
+\]
+with the eigenvalues $\rho^{-2}(1+e^\rho-2e^{\rho/2}\cos\rho x_j)$. For fixed $j$ and $M\to\infty$ they converge to $e_j(s)$, $s=k\rho$, uniformly in $s$, and to $x_j^2+\frac14$. If we replace the finitely many functions $e_j$ in \eqref{eq:explicit} by these eigenfunctions, the energy quotient and the least eigenvalue converge to those of $f$. So $c_p(L)\le2C_p''(\log L)^{-2}$ for all $L\ge L_p$. For $L<L_p$ we use $c_p(L)\le c_p(1)=1$. \qed
+
+\section{Duality: proof of Theorem~\ref{thm:dual}}\label{sec:dual}
+By \eqref{eq:form}, for every finite reversible chain and real $f$
+\begin{equation}\label{eq:U}
+\E f_pNf+C\,\E|f|^{p/2}N|f|^{p/2}=\frac12\sum_{x,y}w(x,y)\,\Phi(f(x),f(y)).
+\end{equation}
+
+\emph{\textup{(F)} implies \textup{(U)}.} Let $z(x)=(f_1(x),\dots,f_L(x))$. Then $s(z(x))=f(x)$, and by \eqref{eq:U}, \eqref{eq:F1}, \eqref{eq:form} and \eqref{eq:F2} the left side of \eqref{eq:U} is at least
+\[
+\frac12\sum_{x,y}w(x,y)\ip{z(x)-z(y)}{g(z(x))-g(z(y))}=\sum_i\E g_i(z)\,Nf_i=\E\ip{\Lambda z}{g(z)}\ge c\,d\,\E|f|^p .
+\]
+
+\emph{\textup{(U)} implies \textup{(F)}.} Let $A\subset\R$ be finite, $A=-A$, $0\in A\ne\{0\}$, and $Z=A^L$. Let $\cK_A$ be the set of all $g:Z\to\R^L$ which satisfy \eqref{eq:F1} and \eqref{eq:F2} for $z,z'\in Z$.
+
+\emph{Step 1: a chain with all jumps.} Let $\pi^1$ be the uniform probability measure on $Z$, $\E$ its mean, $\E_i$ the mean over the $i$-th coordinate, $0<r<\lambda_1$ and $N^1=r(I-\E)+\sum_i(\lambda_i-r)(I-\E_i)$. This is the generator of a reversible chain on $Z$ with weights $w^1(z,z')>0$ for all $z\ne z'$. Since $A$ has mean $0$, the coordinate functions satisfy $N^1z_i=rz_i+(\lambda_i-r)z_i=\lambda_iz_i$, that is
+\begin{equation}\label{eq:all}
+\sum_{z'}w^1(z,z')(z-z')=\pi^1(z)\Lambda z\qquad(z\in Z).
+\end{equation}
+
+\emph{Step 2: $\cK_A$ is not empty.} The conditions are a finite system of linear inequalities for $g$. If it has no solution, then by the lemma of Farkas there are $w(z,z')=w(z',z)\ge0$ and $\varpi(z)\ge0$ with
+\begin{gather*}
+\frac12\sum_{z,z'}w(z,z')\ip{z-z'}{g(z)-g(z')}-\sum_z\varpi(z)\ip{\Lambda z}{g(z)}=0\quad\text{for all }g:Z\to\R^L,\\
+\frac12\sum_{z,z'}w(z,z')\,\Phi(s(z),s(z'))-c\,d\sum_z\varpi(z)|s(z)|^p<0 .
+\end{gather*}
+The first line means $\sum_{z'}w(z,z')(z-z')=\varpi(z)\Lambda z$ for all $z\in Z$. By \eqref{eq:all} both lines remain true for $w+\tau w^1$ and $\varpi+\tau\pi^1$ with a small $\tau>0$. Now $\varpi+\tau\pi^1>0$, so we have a finite reversible chain on $Z$. Its coordinate functions $f_i(z)=z_i$ satisfy $Nf_i=\lambda_if_i$, and by \eqref{eq:U} the second line contradicts (U).
+
+\emph{Step 3: $\cK_A$ is compact.} It is closed. For $g\in\cK_A$, \eqref{eq:all} gives
+\begin{multline*}
+\frac12\sum_{z,z'}w^1(z,z')\bigl[\Phi(s(z),s(z'))-\ip{z-z'}{g(z)-g(z')}\bigr]+\sum_z\pi^1(z)\bigl[\ip{\Lambda z}{g(z)}-c\,d\,|s(z)|^p\bigr]\\
+=\frac12\sum_{z,z'}w^1(z,z')\,\Phi(s(z),s(z'))-c\,d\sum_z\pi^1(z)|s(z)|^p .
+\end{multline*}
+All brackets are nonnegative, the weights for $z\ne z'$ are positive, and the right side does not depend on $g$. So the linear forms $\ip{z-z'}{g(z)-g(z')}$ and $\ip{\Lambda z}{g(z)}$ are bounded on $\cK_A$. It remains to show that $g=0$ if all these forms vanish at $g$. Put $\tilde g=g-g(0)$. With $z'=0$ we get $\ip z{\tilde g(z)}=0$, and then $\ip z{\tilde g(z')}=-\ip{z'}{\tilde g(z)}$ for all $z,z'\in Z$. Let $0<a\in A$ and let $\mathbf e_i$ be the unit vectors. With $z=a\mathbf e_i$ we see that the $i$-th coordinate of $\tilde g(z')$ is $-\frac1a\ip{z'}{\tilde g(a\mathbf e_i)}$. So $\tilde g(z)=Bz$ with a matrix $B$, and $\ip z{Bz}=0$ for $z=a\mathbf e_i$ and $z=a(\mathbf e_i+\mathbf e_j)$ shows that $B$ is antisymmetric. Since $z,-z\in Z$, $\ip{\Lambda z}{g(0)+Bz}=0$ gives $\ip{\Lambda z}{g(0)}=0$ and $\ip{\Lambda z}{Bz}=0$. For $z=a\mathbf e_i$ the first equation gives $g(0)=0$, because $\lambda_i>0$. For $z=a(\mathbf e_i+\mathbf e_j)$ the second one gives $(\lambda_i-\lambda_j)B_{ij}=0$, so $B=0$, because the $\lambda_i$ are different.
+
+\emph{Step 4: all points.} If $A\subset A'$, then restriction to $A^L$ maps $\cK_{A'}$ to $\cK_A$. The sets $A$ are directed by inclusion, and the $\cK_A$ are nonempty and compact. By Tychonoff's theorem there is a compatible family $g_A\in\cK_A$. It defines $g$ on $\bigcup A^L=\R^L$, and $g$ satisfies \eqref{eq:F1} and \eqref{eq:F2}, because each of these inequalities involves at most two points.
+
+\emph{Step 5: homogeneity.} The set of all solutions $g:\R^L\to\R^L$ is convex, and it is compact for pointwise convergence, because the values at each point are bounded by Step 3. Since $\Phi$ is even and homogeneous of degree $p$, the maps $g\mapsto t^{1-p}g(t\,\cdot)$, $t>0$, and $g\mapsto-g(-\,\cdot)$ preserve this set. They are affine and continuous and commute with each other. By the Markov--Kakutani theorem they have a common fixed point. \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:nofield}]
+Let $N$, $f$ and $d$ be as in Theorem~\ref{thm:chains}, and let $\lambda_1<\dots<\lambda_L$ be the eigenvalues of $f$. Since $\lambda_1\ge d$, \textup{(U)} fails for this set with $\lambda_1$ in place of $d$. So \textup{(F)} fails. To obtain integers, normalize $\pi$. For $\eps>0$ the operator $N+\eps(I-\E)$ is the generator of a reversible chain with the same eigenfunctions and with positive rates between any two states, and its positive eigenvalues are those of $N$ plus $\eps$. If we replace these eigenvalues by sufficiently close rational numbers and keep the eigenfunctions, the rates remain positive. Finally we multiply by a common denominator. For small changes the strict inequality of Theorem~\ref{thm:chains} remains true.
+\end{proof}
+
+\begin{remark}
+On the cube, the values of the components of $f$ at the two ends of an edge can be prescribed arbitrarily. Let a field $g$ depend only on $z(x)=(f_\lambda(x))_\lambda$, and suppose that \eqref{eq:F1} is true for all pairs $z(x)$, $z(x^{(i)})$ and \eqref{eq:F2}, with $d=\lambda_1$, for all values $z(x)$ which occur on cubes. Then $g$ is a field as in \textup{(F)}. By Corollary~\ref{cor:nofield} there is no $c>0$ for which such fields exist for all finite sets of positive integers. So pointwise estimates of this kind cannot give the linear rate for the cube. The first sentence is seen as follows: if $z,z'\in\R^L$ and $1\le\lambda_1<\dots<\lambda_L$ are integers, let $f_\lambda=\frac{z_\lambda+z'_\lambda}2A_\lambda+\frac{z_\lambda-z'_\lambda}2x_1B_\lambda$, where $A_\lambda$ and $B_\lambda$ are Walsh functions of degree $\lambda$ and $\lambda-1$ in the other variables. At the points $(\pm1,1,\dots,1)$ we have the values $z$ and $z'$.
+\end{remark}
+
+\section{From \texorpdfstring{$p/(p-1)$ to $p$}{p/(p-1) to p}: proof of Theorem~\ref{thm:transfer}}\label{sec:transfer}
+Let $p>2$ and $q=\frac p{p-1}$, so $pq=p+q$ and
+\begin{equation}\label{eq:pq}
+p-q=q(p-2)=p(2-q).
+\end{equation}
+Let $(r,s)=(q,p)$ for the first claim and $(r,s)=(p,q)$ for the second one. So $a=\|Nu\|_r/\|u\|_r$; since $u\in\cT_d(N)$, $u\ne0$ and $d>0$, we have $a>0$. We look for $f$ with $I_s(f)\le2^{1+p-q}a$.
+
+\emph{A positive function.} Let $h=(N+a)u$. Then $h\ne0$ and $\|h\|_r\le2a\|u\|_r$. The operator $K=a(N+a)^{-1}=\int_0^\infty ae^{-at}P_t\,dt$ has a positive kernel, because $X$ is irreducible, and $K1=1$ and $\E Kv=\E v$. Put $\eta=K(|h/a|^r)>0$. As $u=K(h/a)$, Jensen's inequality gives $|u|^r\le\eta$. So
+\begin{equation}\label{eq:eta}
+(N+a)\eta=a\,|h/a|^r\ge0,\qquad\eta\ge|u|^r,\qquad\E\eta=a^{-r}\|h\|_r^r\le2^r\|u\|_r^r .
+\end{equation}
+
+\emph{The new chain.} On $X\times\{1,-1\}$ let $\hat\pi(x,\sigma)=\pi(x)\eta(x)^2$, and let the weights be
+\[
+\hat w\bigl((x,\sigma),(y,\sigma)\bigr)=w(x,y)\,\eta(x)\eta(y)\ (x\ne y),\qquad\hat w\bigl((x,1),(x,-1)\bigr)=\tfrac12\pi(x)\,\eta(x)\,(N+a)\eta(x),
+\]
+and $0$ otherwise. For $v:X\to\R$ let $\hat v(x,\sigma)=\sigma v(x)/\eta(x)$. Then $\hat N\hat v=((N+a)v)\hat{\ }$. Indeed, at $(x,1)$ the function $\hat\pi\hat N\hat v$ is
+\[
+\sum_yw(x,y)\bigl(\eta(y)v(x)-\eta(x)v(y)\bigr)+\pi v(N+a)\eta=\pi(\eta Nv-vN\eta)+\pi(vN\eta+av\eta)=\pi\eta\,(N+a)v .
+\]
+So $Nv=\lambda v$ implies $\hat N\hat v=(\lambda+a)\hat v$, and $f=\hat u$ lies in $\cT_{d+a}(\hat N)$. With respect to $\hat\pi$ we have
+\begin{equation}\label{eq:hat}
+\E|f|^s=2\,\E\eta^{2-s}|u|^s,\qquad\E f_s\hat Nf=2\,\E\eta^{2-s}u_sh,
+\end{equation}
+where the right sides are taken with respect to $\pi$.
+
+\emph{First claim, $(r,s)=(q,p)$.} Where $u\ne0$ we have $\eta^{2-p}\le|u|^{q(2-p)}$, and $q(2-p)+p-1=q-1$. So by H\"older's inequality $\E f_p\hat Nf\le2\,\E|u|^{q-1}|h|\le2\|u\|_q^{q-1}\|h\|_q\le4a\|u\|_q^q$. H\"older's inequality with the exponents $\frac pq$ and $\frac p{p-q}$, together with \eqref{eq:pq} and \eqref{eq:eta}, gives
+\[
+\|u\|_q^q=\E\bigl(\eta^{2-p}|u|^p\bigr)^{q/p}\eta^{(p-q)/p}\le\bigl(\E\eta^{2-p}|u|^p\bigr)^{q/p}(\E\eta)^{(p-q)/p},\qquad\text{so}\qquad\E\eta^{2-p}|u|^p\ge2^{-(p-q)}\|u\|_q^q .
+\]
+
+\emph{Second claim, $(r,s)=(p,q)$.} By \eqref{eq:eta} and \eqref{eq:pq} $\E\eta^{2-q}|u|^q\ge\E|u|^{p(2-q)+q}=\|u\|_p^p$. H\"older's inequality with the exponents $\frac1{2-q}$, $\frac p{q-1}$ and $p$, whose reciprocals have the sum $2-q+\frac qp=1$, gives
+\[
+\E f_q\hat Nf\le2\,(\E\eta)^{2-q}\,\|u\|_p^{q-1}\,\|h\|_p\le2\cdot2^{p(2-q)}\cdot2a\,\|u\|_p^p=4a\,2^{p-q}\,\|u\|_p^p .
+\]
+In both cases $I_s(f)\le2^{1+p-q}a$. \qed
+
+\section{What the cube has in addition}\label{sec:cube}
+In this section, if nothing else is said, $N=\sum_iE_i$ is the generator on $\cube$ with the uniform measure, $\cT_d$ is the space of all $f$ with $\hat f(S)=0$ for $|S|<d$, and $p>2$. We say that \emph{the linear rate holds on all cubes with the constant $c$} if \eqref{eq:rate} is true for all $n,d\ge1$ and all real $f\in\cT_d$. Whether this is so for some $c>0$ is the open question.
+
+\subsection{Arbitrary speeds}
+\begin{theorem}\label{thm:speeds}
+Let $c>0$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] The linear rate holds on all cubes with the constant $c$.
+\item[(ii)] For all $n$, all $a\in[0,\infty)^n$ and all real $f\ne0$ on $\cube$, with $a(S)=\sum_{i\in S}a_i$,
+\[
+\sum_ia_i\,\E f_pE_if\ \ge\ c\,\min\{a(S):\hat f(S)\ne0\}\,\E|f|^p .
+\]
+\item[(iii)] For all $n$ and all real $f\ne0$ on $\cube$ there is a probability measure $b$ on $\supp\hat f$ with
+\[
+c\,b\{S:i\in S\}\ \le\ \frac{\E f_pE_if}{\E|f|^p}\qquad(i=1,\dots,n).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(ii) with $a=(1,\dots,1)$ gives $I_p(f)\ge cd$ on $\cT_d$, which is (i). Let (i) be true, and let $a_i=m_i$ be positive integers. Let $y_{i,l}$, $1\le l\le m_i$, be independent signs, $x_i=\prod_ly_{i,l}$ and $F(y)=f(x(y))$. The $x_i$ are independent signs, and $x^S$ is a Walsh function of degree $a(S)$ in the variables $y$. So $F\in\cT_{d'}$ with $d'=\min\{a(S):\hat f(S)\ne0\}$, and the generator of the large cube maps $F$ to $(\sum_ia_iE_if)(x(y))$. Hence (i) for $F$ is (ii) for $f$ (if $d'=0$, then (ii) is trivial). By homogeneity (ii) follows for positive rational $a$, and by continuity for all $a\in[0,\infty)^n$. Finally, (iii) says that the vector $v=(\E f_pE_if/\E|f|^p)_i$ lies in the closed convex set $c\,\conv\{\mathbf 1_S:\hat f(S)\ne0\}+[0,\infty)^n$. If this is not so, a linear functional $a$ separates $v$ from the set; then $a\ge0$, and $\sum_ia_iv_i<c\min a(S)$, in contradiction to (ii). Conversely (iii) implies (ii) at once.
+\end{proof}
+
+In (iii) no number $d$ occurs. For $p=2$ and $c=1$ one can take $b(S)=|\hat f(S)|^2/\|f\|_2^2$.
+
+\subsection{The conjecture without tail spaces}
+\begin{theorem}\label{thm:notail}
+Let $p>2$ and $\kappa=\frac12\log(p-1)$.
+\begin{enumerate}
+\item[(a)] If the linear rate holds on all cubes with the constant $c$, then for all $n$, all real $f\ne0$ on $\cube$ and all $t\ge0$
+\[
+\|P_tf\|_p\ge\exp\Bigl(-\frac{t+\kappa}c\,I_p(f)\Bigr)\|f\|_p .
+\]
+\item[(b)] The linear rate holds on all cubes with some constant $c>0$ if and only if there is a constant $C>0$ such that $\|P_1f\|_p\ge e^{-CI_p(f)}\|f\|_p$ for all $n$ and all real $f\ne0$ on $\cube$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Let $f$ be not constant, $I=I_p(f)>0$, and suppose that $\|P_tf\|_p\le\exp(-\frac{t+\kappa}cI-2\delta)\|f\|_p$ for some $t\ge0$ and $\delta>0$. Let $g=f^{\otimes m}$ on $\{-1,1\}^{nm}$. Then $I_p(g)=mI$ and $\|P_tg\|_p=\|P_tf\|_p^m$. Choose $\eps>0$ with $\frac{t+\kappa}c\eps I\le\delta$ and put $k_0=(1+\eps)\frac{mI}c$. Let $\Pi_k$ be the projection to the Walsh functions of degree $k$. By hypercontractivity $\|\Pi_ku\|_p\le(p-1)^{k/2}\|\Pi_ku\|_2\le e^{k\kappa}\|u\|_p$. So for $k<k_0$
+\[
+\|\Pi_kg\|_p=e^{kt}\|\Pi_kP_tg\|_p\le e^{k_0(t+\kappa)}\|P_tg\|_p\le e^{-\delta m}\|g\|_p .
+\]
+Let $h=g-\sum_{k<k_0}\Pi_kg$. Then $\hat h(S)=0$ for $|S|<k_0$ and $\|h-g\|_p\le(nm+1)e^{-\delta m}\|g\|_p$. We have $\|N\|_{p\to p}\le nm$ on this cube, and $\|h_p-g_p\|_{p'}\le(p-1)(\|h\|_p+\|g\|_p)^{p-2}\|h-g\|_p$. Hence $I_p(h)=I_p(g)+o(1)=mI+o(1)$ for $m\to\infty$. But by assumption $I_p(h)\ge ck_0=(1+\eps)mI$, a contradiction.
+
+(b) One direction is (a) with $t=1$. For the other one let $0\ne f\in\cT_d$ and $q_1=1+e^2(p-1)$. By hypercontractivity $\|P_1f\|_{q_1}\le\|f\|_p$, and $\|P_1f\|_2\le e^{-d}\|f\|_2\le e^{-d}\|f\|_p$. Let $\theta\in(0,1)$ with $\frac1p=\frac{1-\theta}2+\frac\theta{q_1}$. Then $\|P_1f\|_p\le e^{-(1-\theta)d}\|f\|_p$ by H\"older's inequality. So $CI_p(f)\ge(1-\theta)d$.
+\end{proof}
+
+So the conjecture says that for \emph{all} functions on cubes the energy at time $0$ controls the decay up to time $1$, with a constant which does not depend on the dimension. For all chains together no statement of this kind is true: after a change of time $N\to aN$ it would give $\|P_tf\|_p\ge e^{-CtI_p(f)}\|f\|_p$ for all $t$, and for $t\to\infty$ we would get $I_p(f)\ge\frac{\lambda_1}C$ for the least eigenvalue $\lambda_1$ of $f$. But for functions without change of sign, and in Gauss space for all functions, it is true.
+
+\begin{proposition}\label{prop:positive}
+Let $1<p<\infty$. For every finite reversible chain, every function $f\ge0$, $f\ne0$, and every $t\ge0$ we have $\|P_tf\|_p\ge\exp\bigl(-\frac{p^2}{4(p-1)}\,t\,I_p(f)\bigr)\|f\|_p$.
+\end{proposition}
+\begin{proof}
+Let $r=f^{p/2}$, so $\E r^2=\|f\|_p^p$. The operator $P_t$ is symmetric with a nonnegative kernel, and $\frac12(a^{p-1}b+ab^{p-1})\ge(ab)^{p/2}$ for $a,b\ge0$. So
+\[
+\|f\|_p^{p-1}\|P_tf\|_p\ge\E f^{p-1}P_tf\ge\E rP_tr\ge\exp\Bigl(-t\,\frac{\E rNr}{\E r^2}\Bigr)\E r^2\ge\exp\Bigl(-\frac{p^2}{4(p-1)}\,t\,I_p(f)\Bigr)\|f\|_p^p,
+\]
+by Jensen's inequality for the spectral measure of $r$, \eqref{eq:form} and the first inequality in \eqref{eq:two}.
+\end{proof}
+
+\begin{theorem}\label{thm:gaussenergy}
+Let $p\ge2$, let $N$ be the Ornstein--Uhlenbeck operator of the standard Gaussian measure $\gamma$ on $\R^n$, $P_t=e^{-tN}$, and let $f\ne0$ be a polynomial with complex coefficients. Then for all $t\ge0$
+\[
+\|P_tf\|_p\ \ge\ \Bigl(1+\tfrac{2(p-1)}p(e^{2t}-1)\Bigr)^{-\frac p4I_p(f)}\,\|f\|_p\ \ge\ e^{-(p-1)\,t\,I_p(f)}\,\|f\|_p .
+\]
+\end{theorem}
+For $t\to\infty$ the first inequality contains the bound $I_p(f)\ge\frac{2d}p$ for polynomials without Hermite components of degree less than $d$, which is \cite[Theorem~1.1]{GS}. The number $\frac2p$ is best possible there, so in the second inequality the factor $p-1$ cannot be replaced by a number less than $\frac p2$. The polynomials are dense in $L^p(\gamma)$ and invariant under $P_t$, so they are a core of the generator $N$ in $L^p(\gamma)$. Hence both inequalities hold for all $f\ne0$ in the domain of $N$ in $L^p(\gamma)$.
+\begin{proof}
+The second inequality is $1+b(x-1)\le x^b$ for $b=\frac{2(p-1)}p\ge1$ and $x=e^{2t}$. For $p=2$ the claim is Jensen's inequality for the spectral measure of $f$. Let $p>2$ and $r=p'$. We use the notation of \cite[Section~1.5]{GS}: for $\tau>0$ let $w_\tau$ be the density of the Gaussian vector $\zeta=y+i\eta\in\C^n$ with independent coordinates of mean $0$ and variances $A=\frac12(e^{2\tau}+1)$ for the $y_j$ and $B=\frac12(e^{2\tau}-1)$ for the $\eta_j$, let $\cN_\tau(K)=(\int|K|^rw_\tau)^{1/r}$ for entire $K$, and $\cN^*_\tau(f)=\sup\{|\int fK\,d\gamma|:\cN_\tau(K)\le1\}$. By \cite[Theorem~1.4]{GS} the function $F(\tau)=\log\cN_\tau^*(f)$ is convex on $(0,\infty)$, and by \cite[Lemmas~3.1 and~3.3]{GS} $\log\|P_{p\tau/2}f\|_p\le F(\tau)\le\log\|f\|_p$. For $\tau\to0$ the left side is $\log\|f\|_p-\frac p2\tau I_p(f)+o(\tau)$. By convexity
+\begin{equation}\label{eq:Flow}
+F(\tau)\ge\log\|f\|_p-\tfrac p2\,\tau\,I_p(f)\qquad\text{for all }\tau>0 .
+\end{equation}
+Let $u(\tau)=\frac12\log\bigl(1+\frac r2(e^{2\tau}-1)\bigr)$. We show that $\cN^*_\tau(f)\le\|P_{u(\tau)}f\|_p$. Then \eqref{eq:Flow} for the number $\tau$ with $u(\tau)=t$, that is $e^{2\tau}=1+\frac2r(e^{2t}-1)$, is the claim.
+
+\emph{Polynomials: $\|e^{u(\tau)N}K\|_{L^r(\gamma)}\le\cN_\tau(K)$.} Let $G$ be a polynomial, $\eps>0$, $K=e^{-u(\tau)N}G$, $Q=|K|^2+\eps$ and $J(\tau)=\int Q^{r/2}w_\tau$. We write $x=e^{2\tau}$, $\partial_j=\partial/\partial\zeta_j$ and $D_j=\partial_j+x\,\bar\partial_j$. Then $\partial_\tau w_\tau=2x\sum_j\partial_j\bar\partial_jw_\tau$ and $D_jw_\tau=-\zeta_jw_\tau$, so $\int(NK)\,\Phi\,w_\tau=\sum_j\int\partial_jK\,(D_j\Phi)\,w_\tau$ for smooth $\Phi$ of polynomial growth. With $\Phi=Q^{\frac r2-1}\bar K$ we get
+\[
+J'(\tau)=r\sum_j\int Q^{\frac r2-2}\Bigl\{(1-u')\,x\,\bigl(\tfrac r2|K|^2+\eps\bigr)|\partial_jK|^2+u'\bigl(1-\tfrac r2\bigr)\re(\bar K\partial_jK)^2\Bigr\}w_\tau\ \ge\ 0,
+\]
+because $u'=\frac{rx}{rx+2-r}\in(0,1)$ satisfies $(1-u')\,x\,\frac r2=u'(1-\frac r2)$. For $\tau\to0$ this gives $\int(|G|^2+\eps)^{r/2}d\gamma\le J(\tau)$. Let $\eps\to0$.
+
+\emph{Conclusion.} For polynomials $K$ we get $|\int fK\,d\gamma|=|\int(P_uf)(e^{uN}K)\,d\gamma|\le\|P_uf\|_p\,\cN_\tau(K)$, $u=u(\tau)$. Let $K$ be entire, $\cN_\tau(K)<\infty$, $0<\sigma<1$ and $K_\sigma(\zeta)=K(\sigma\zeta)$. Then $\cN_\tau(K_\sigma)\le\sigma^{-2n/r}\cN_\tau(K)$. Let $\varphi=\frac{|y|^2}{2A}+\frac{|\eta|^2}{2B}$. By the mean value property $|K(\zeta)|^r\le C\sup_{|\xi-\zeta|\le1}e^{\varphi(\xi)}$. So $K_\sigma\in L^2(e^{-\lambda\varphi})$ for some $\lambda<\frac2r$. The polynomials are dense in the space of entire functions in $L^2(e^{-\lambda\varphi})$: by a dilation we may take $\lambda=1$, and by \cite[(3.1)]{GS} an entire function in $L^2(w_\tau)$ which is orthogonal to all Hermite polynomials $H_\alpha(\zeta)$ is orthogonal to them in $L^2(\gamma)$, so it is $0$. By H\"older's inequality convergence in $L^2(e^{-\lambda\varphi})$ implies convergence for $\cN_\tau$, and $|\int fK\,d\gamma|\le\|f\|_p\,\cN_\tau(K)$. Hence $|\int fK_\sigma\,d\gamma|\le\|P_uf\|_p\,\sigma^{-2n/r}\cN_\tau(K)$. Let $\sigma\to1$; on $\R^n$ we have $|K_\sigma(y)|\le C\exp\frac{(|y|+1)^2}{2rA}$ with a constant $C$ that does not depend on $\sigma$, and $rA>1$.
+\end{proof}
+
+\subsection{Smoothed coordinates}
+\begin{theorem}\label{thm:smooth}
+Let $\psi:\R\to[-1,1]$ be odd and nonnegative on $(0,\infty)$, not identically $0$, and suppose that there is $C>0$ with $e^{-tN}\psi\ge e^{-Ct}\psi$ on $(0,\infty)$ for all $t>0$, where $N$ is the Ornstein--Uhlenbeck operator on $\R$. Let $\mu$ be the law of $\psi(G)$, $G$ standard Gaussian. Let $f(y)=\sum_{|S|\ge d}\hat f(S)y^S$ on $[-1,1]^n$. Then for $p\ge2$ and $s\ge0$
+\[
+\|f(e^{-s}\,\cdot)\|_{L^p(\mu^{\otimes n})}\le e^{-\frac{2ds}{Cp}}\,\|f\|_{L^p(\mu^{\otimes n})}.
+\]
+\end{theorem}
+\begin{proof}
+Let $F(g)=f(\psi(g_1),\dots,\psi(g_n))$, $g\in\R^n$. As $\psi$ is odd, its Hermite expansion has only odd degrees, so $F$ has only Hermite components of degree at least $d$. By \cite[Theorem~1.1]{GS} $\|e^{-tN}F\|_p\le e^{-2dt/p}\|F\|_p$, where $N$ is now the operator on $\R^n$. We have $e^{-tN}F(g)=f(\psi_t(g_1),\dots,\psi_t(g_n))$ with $\psi_t=e^{-tN}\psi$, which is odd and at least $e^{-Ct}\psi\ge0$ on $(0,\infty)$. Let $\eta_i$ be independent signs, independent of $g$ given $|g_1|,\dots,|g_n|$, with mean $e^{-Ct}|\psi(g_i)|/|\psi_t(g_i)|\in[0,1]$ (and $0$ if the denominator vanishes). Since $f$ is affine in each variable, $f(e^{-Ct}\psi(g_1),\dots)=\E_\eta f(\eta_1\psi_t(g_1),\dots)$. The signs of the $g_i$ are independent of $|g_1|,\dots,|g_n|$ and of $\eta$, so $(\eta_i\psi_t(g_i))_i$ has the same law as $(\psi_t(g_i))_i$. By Jensen's inequality $\|f(e^{-Ct}\psi(g))\|_p\le\|f(\psi_t(g))\|_p\le e^{-2dt/p}\|F\|_p$. Put $s=Ct$.
+\end{proof}
+
+The hypothesis holds if $\psi'$ is Lipschitz with compact support and $N\psi=-\psi''+g\psi'\le C\psi$ on $(0,\infty)$. Indeed $\frac d{dt}(e^{Ct}e^{-tN}\psi)=e^{Ct}e^{-tN}(C\psi-N\psi)$, and $e^{-tN}$ preserves the class of odd functions which are nonnegative on $(0,\infty)$. For instance, for $0<w\le1$ let $\psi(g)=\sin(\frac{\pi g}{2w})$ on $[0,w]$ and $\psi=1$ on $[w,\infty)$. Since $x\cos x\le\sin x$ on $[0,\frac\pi2]$, we can take $C=\frac{\pi^2}{4w^2}+1\le\frac4{w^2}$. Then $\mu$ has the mass $1-O(w)$ at the points $\pm1$, and the rest is spread over $(-1,1)$. So for every fixed $w\in(0,1]$ the linear rate holds with the constant $\frac{w^2}{2p}$. The cube is the limit $w\to0$, and there the constant is lost.
+
+\subsection{Commuting involutions}
+On the cube $N=\sum_iE_i$ with $E_i=\frac12(1-\sigma_i)$, where the $\sigma_i$ are commuting measure preserving involutions. If the involutions do not commute, there is no linear rate in general.
+\begin{proposition}\label{prop:inv}
+Let $p>2$ and $c,\delta>0$. There are a finite set $Y$ with the counting measure, involutions $\sigma_1,\dots,\sigma_m$ of $Y$, a number $d>0$ and a real $f\ne0$ in the span of the eigenfunctions of $N=\frac12\sum_i(1-\sigma_i)$ with eigenvalues in $[d,(1+\delta)d]$, such that $I_p(f)<c\,d$.
+\end{proposition}
+\begin{proof}
+In the proof of Theorem~\ref{thm:chains} we can take any rational $\beta\in(1,1+\min\{1,\frac{c'}4\}]$. Then we have a chain $(X,\pi,w)$ with rational $\pi$ and $w$, with a generator $N_X$ and a function $f_X$ with the properties claimed for $N$ and $f$. Let $k$ and $l$ be positive integers for which all numbers $m_x=k\,\pi(x)$ and $r_{xx'}=l\,\frac{w(x,x')}{\pi(x)\pi(x')}$ are integers. Let $Y$ be the disjoint union of sets $Y_x$, $x\in X$, with $m_x$ points. For every unordered pair $\{y,y'\}$ with $y\in Y_x$, $y'\in Y_{x'}$ and $x\ne x'$ we take the transposition of $y$ and $y'$, repeated $r_{xx'}$ times. These are our involutions. If $f=f_X(x)$ on $Y_x$, then for $y\in Y_x$
+\[
+Nf(y)=\frac12\sum_{x'}m_{x'}\,r_{xx'}\bigl(f_X(x)-f_X(x')\bigr)=\frac{kl}2\,N_Xf_X(x).
+\]
+This is true for all functions $f_X$ on $X$. So eigenfunctions of $N_X$ give eigenfunctions of $N$, all eigenvalues are multiplied by $\frac{kl}2$, and $I_p(f)=\frac{kl}2I_p(f_X)$.
+\end{proof}
+
+If the $\sigma_i$ do commute, then for $f$ in the span of the eigenfunctions of $N$ with eigenvalues at least $d$ and for $y\in Y$, the function $x\mapsto f\bigl(\prod_{x_i=-1}\sigma_i\,y\bigr)$ on $\{-1,1\}^m$ lies in $\cT_d$. We take the mean over $y$ and see that the linear rate on all cubes with the constant $c$ implies $I_p(f)\ge cd$. So the question of Mendel and Naor is the question on commuting involutions.
+
+\begin{remark}[Three involutions]\label{rem:tree}
+The number $m$ in Proposition~\ref{prop:inv} is large. With three involutions the constant for $p=4$ is still at most $0.023$. Let $\Gamma$ be the free product of three groups of order $2$ with generators $s_1,s_2,s_3$, with the counting measure, and $\sigma_iu(x)=u(xs_i)$. Then $2N=3-A$ with the adjacency operator $A$ of the $3$-regular tree, whose spectrum in $\ell^2(\Gamma)$ is $[-2\sqrt2,2\sqrt2]$ \cite{Kes59}. Let $p>2$ and $d<d^*=\frac{3+2\sqrt2}2$, and let $\cT\subset\ell^2(\Gamma)\subset\ell^p(\Gamma)$ be the span of the functions $u(N)\delta_x$ with $x\in\Gamma$ and real $u\in C_c((d,\infty))$.
+
+\emph{$\cT$ is dense in $\ell^p(\Gamma)$.} Let $g\in\ell^{p'}(\Gamma)\subset\ell^2(\Gamma)$ annihilate $\cT$, that is, $u(N)g=0$ for all these $u$. As a function of the distance $k$ to $x$, $\varphi_\theta(k)=2^{-k/2}\bigl(\cos k\theta+\frac{\cos\theta\sin k\theta}{3\sin\theta}\bigr)$ is the eigenfunction of $A$ with the eigenvalue $2\sqrt2\cos\theta$ and the value $1$ at $x$. The mean of $\delta_y$ over the sphere of radius $k$ about $x$ is $q_k(A)\delta_x$ with the polynomial $q_k(2\sqrt2\cos\theta)=\varphi_\theta(k)$. So if $\mu$ is the spectral measure of $A$ at $\delta_x$, then $(u(N)g)(x)=\int u\bigl(\frac{3-\lambda}2\bigr)G_x\,d\mu(\lambda)$ with $\lambda=2\sqrt2\cos\theta$ and $G_x=\sum_yg(y)\varphi_\theta(\operatorname{dist}(x,y))$, first for finite sums $g$ and then by continuity. Indeed for $|\im\theta|\le\kappa<(\frac12-\frac1p)\log2$ we have $|\varphi_\theta(k)|\le C_\kappa(k+1)2^{-k/2}e^{\kappa k}$, and this function is in $\ell^p(\Gamma)$. For the same reason $G_x$ is analytic in $\theta$ in this strip. The support of $\mu$ is the whole spectrum, since $\Gamma$ acts transitively. So $G_x=0$ if $\frac{3-\lambda}2\in(d,d^*)$, hence $G_x=0$ for all $\theta$, and $g(x)=0$.
+
+\emph{Conclusion.} Let $f(y)=2^{-k/p}$ for $k=\operatorname{dist}(x,y)\le r$ and $f=0$ elsewhere. Then $I_p(f)\to\frac12(3-2^{1/p}-2^{1/p'})$ for $r\to\infty$. This is less than $0.0646$ for $p=4$, and $d^*>2.914$. So for $d$ close to $d^*$ there is a finite sum $v=\sum_xu_x(N)\delta_x\in\cT$ with $I_4(v)<0.023\,d$. As a free product of finite groups $\Gamma$ is residually finite. So it has finite quotients $\Gamma_j$ in which the ball of radius $j$ is embedded. For $v_j=\sum_xu_x(N)\delta_x$ on $\Gamma_j$ we have $I_4(v_j)\to I_4(v)$: approximate the $u_x$ uniformly on $[0,3]$ by polynomials, and use $\|\cdot\|_4\le\|\cdot\|_2$.
+\end{remark}
+
+\subsection{The product rule for the components of \texorpdfstring{$f$}{f}}
+On the cube the product of functions of degrees $a$ and $b$ has only components of degrees $j$ with $|a-b|\le j\le a+b$. For $p=4$ one can try to write $\E f^3Nf-c\,d\,\E f^4$ as a sum of squares, for all $f\in\cT_d$ at once, with the help of this rule for the products $f_af_b$ of the components of $f$ and of the identities
+\begin{equation}\label{eq:gamma}
+\E f_af_b\Gamma(f_{a'},f_{b'})=\sum_j\frac{a'+b'-j}2\,\bigl\langle(f_af_b)^{(j)},(f_{a'}f_{b'})^{(j)}\bigr\rangle,\qquad\Gamma(u,v)=\tfrac12(uNv+vNu-N(uv)),
+\end{equation}
+where $h^{(j)}$ is the component of $h$ in the eigenspace of $N$ with the eigenvalue $j$. These identities hold for every reversible chain.
+
+\begin{proposition}\label{prop:rule}
+In Theorem~\ref{thm:chains} one can choose the chain and $f=\sum_\lambda f_\lambda$ such that in addition, for all eigenvalues $a,b$ of $f$, every eigenvalue $j$ with $(f_af_b)^{(j)}\ne0$ satisfies $|a-b|\le j\le a+b$, and $j=0$ occurs only for $a=b$.
+\end{proposition}
+\begin{proof}
+In the proof of Theorem~\ref{thm:chains} we have $1<\beta\le2$. There we can take $d=4\sqrt\beta=\ell_+-\ell_-$ in place of $d=1$, and $J=\{\theta\in(0,\pi):d<\lambda(\theta)<(1+\delta)d\}$, because $\ell_-<d<\ell_+$ and the bound \eqref{eq:indicator} for $\Theta(g)$ does not depend on $d\ge1$. All eigenvalues of $N$ except $0$ lie in $(\ell_-,\ell_+)$. If $a,b\in(d,\ell_+)$, then $|a-b|<\ell_+-d=\ell_-$, and $a+b>8\sqrt\beta>\ell_+$, because $6\sqrt\beta>\beta+1$. Finally $(f_af_b)^{(0)}\ne0$ means $\E f_af_b\ne0$, so $a=b$.
+\end{proof}
+
+In Proposition~\ref{prop:rule} all eigenvalues of $N$ can also be even integers, but the chain which we get is no longer a walk on a cycle. Indeed, for $j\ne0$ the proof gives the strict inequalities $|a-b|<j<a+b$. The inequality of Theorem~\ref{thm:chains} is also strict, and the eigenvalues of $f$ lie in the open interval $(d,(1+\delta)d)$. So all this remains true if we replace $N$ by $N+\eps(I-\E)$ with a small $\eps>0$ and then each positive eigenvalue by a sufficiently close rational number, as in the proof of Corollary~\ref{cor:nofield}. Finally we multiply the generator and $d$ by twice a common denominator. The eigenfunctions do not change, so $j=0$ still occurs only for $a=b$. Now $j\equiv a+b$ modulo $2$, as on the cube.
+
+Hence a certificate for $p=4$ that uses only the eigenvalues of $f$, the identities \eqref{eq:gamma}, the exchange $\ip{f_af_b}{f_{a'}f_{b'}}=\ip{f_af_{a'}}{f_bf_{b'}}$, the positivity of squares and the product rule for pairs of components of $f$ cannot give a constant that is uniform in the set of eigenvalues. What the walks violate is the product rule for \emph{low} eigenvalues. Let $e_1$ be the function \eqref{eq:ej} with the least eigenvalue $\lambda(\theta_1)$. If $e_1^2$ had only eigenvalues $j\le2\lambda(\theta_1)$, then $\|N^2e_1^2\|_2\le4\lambda(\theta_1)^2\|e_1^2\|_2$. We divide by $\theta_1^2$ and let $M\to\infty$. Then $\theta_1^{-2}e_1^2\to H$, $H(x)=x^2\beta^{-x}$, and $\lambda(\theta_1)\to\ell_-$. From \eqref{eq:odd} with $f(0)=f(1)$ we get $(NH)(1)=1-\frac4\beta$, $(NH)(2)=\frac{3\beta-5}{\beta^2}$ and $(N^2H)(1)=\beta-7+\frac5\beta$, which tends to $-1$ for $\beta\to1$. On the other hand $\ell_-^4\sum_x\beta^xH(x)^2$ is of the order $(\beta-1)^8(\beta-1)^{-5}\to0$. So for $\beta$ close to $1$ and large $M$ the function $e_1^2$ has eigenvalues larger than $2\lambda(\theta_1)$.
+
+\section{Open questions}\label{sec:open}
+1. \emph{The cube.} Is there for some, or for every, $p>2$ a constant $c_p>0$ with \eqref{eq:rate} for all $n$, $d$ and $f\in\cT_d$ on $\cube$? This is the question of Mendel and Naor. Nothing in this paper decides it.
+
+2. What is the order of $c_p(L)$ in Theorem~\ref{thm:levels}? The upper bound is a power of $\log L$, the lower bound a power of $L$.
+
+3. Suppose that for \emph{all} $a,b\ge0$ the product of two functions with spectra in $[0,a]$ and $[0,b]$ has its spectrum in $[0,a+b]$. This is true on the cube and in Gauss space, and by the end of Section~\ref{sec:cube} it is false for the walks in Section~\ref{sec:walk} with large $M$, if $\beta$ is close to $1$. Does it imply the linear rate for $p>2$, with a constant that depends only on $p$?
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{MRSS04}
+
+\bibitem[BGL14]{BGL14} D.~Bakry, I.~Gentil, M.~Ledoux, \emph{Analysis and geometry of Markov diffusion operators}, Grundlehren der mathematischen Wissenschaften \textbf{348}, Springer, Cham, 2014.
+
+\bibitem[CD17]{CD17} A.~Carbonaro, O.~Dragi\v{c}evi\'c, \emph{Functional calculus for generators of symmetric contraction semigroups}, Duke Math.\ J.\ \textbf{166} (2017), no.~5, 937--974; arXiv:1308.1338 (numbers of the arXiv version).
+
+\bibitem[CGR10]{CGR10} P.~Cattiaux, A.~Guillin, C.~Roberto, \emph{Poincar\'e inequality and the $L^p$ convergence of semi-groups}, Electron.\ Commun.\ Probab.\ \textbf{15} (2010), 270--280; arXiv:1003.0784 (numbers of the arXiv version).
+
+\bibitem[CS74]{CS74} J.-L.~Clerc, E.~M.~Stein, \emph{$L^p$-multipliers for noncompact symmetric spaces}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{71} (1974), no.~10, 3911--3912.
+
+\bibitem[Cort26]{Cort26} B.~Cortooms, \emph{Almost linear heat smoothing on the Hamming cube for exponents at least two}, unrefereed preprint, version~2, 17~December 2026, \url{https://hexagonmath.org/2612.03357v2}.
+
+\bibitem[CMS00]{CMS00} M.~Cowling, S.~Meda, A.~G.~Setti, \emph{Estimates for functions of the Laplace operator on homogeneous trees}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{352} (2000), no.~9, 4271--4293.
+
+\bibitem[DST88]{DST88} E.~B.~Davies, B.~Simon, M.~Taylor, \emph{$L^p$ spectral theory of Kleinian groups}, J.\ Funct.\ Anal.\ \textbf{78} (1988), no.~1, 116--136.
+
+\bibitem[EI20]{EI20} A.~Eskenazis, P.~Ivanisvili, \emph{Polynomial inequalities on the Hamming cube}, Probab.\ Theory Related Fields \textbf{178} (2020), no.~1--2, 235--287; arXiv:1902.02406 (numbers of the arXiv version).
+
+\bibitem[GS]{GS} Curated by Paata Ivanisvili, \emph{The heat smoothing conjecture in Gauss space for exponents at least two}, companion preprint, version~1.0, 2026.
+
+\bibitem[HI26]{HI26} S.~Heilman, P.~Ivanisvili, \emph{A counterexample to Mendel--Naor heat smoothing for $1<p<2$}, unrefereed preprint, 22~December 2026, arXiv:2612.36345.
+
+\bibitem[HMO17]{HMO17} S.~Heilman, E.~Mossel, K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{369} (2017), no.~7, 4843--4863; arXiv:1406.7855 (numbers of the arXiv version).
+
+\bibitem[IN22]{IN22} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022}, no.~9, 6991--7020; arXiv:1907.11359 (numbers of the arXiv version).
+
+\bibitem[Kes59]{Kes59} H.~Kesten, \emph{Symmetric random walks on groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{92} (1959), 336--354.
+
+\bibitem[LP95]{LP95} V.~A.~Liskevich, M.~A.~Perelmuter, \emph{Analyticity of submarkovian semigroups}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{123} (1995), no.~4, 1097--1104.
+
+\bibitem[Mey84]{Mey84} P.-A.~Meyer, \emph{Transformations de Riesz pour les lois gaussiennes}, in: S\'eminaire de Probabilit\'es XVIII, Lecture Notes in Math.\ \textbf{1059}, Springer, Berlin, 1984, 179--193.
+
+\bibitem[MN14]{MN14} M.~Mendel, A.~Naor, \emph{Nonlinear spectral calculus and super-expanders}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{119} (2014), 1--95; arXiv:1207.4705 (numbers of the arXiv version).
+
+\bibitem[MRSS04]{MRSS04} P.~Mohanty, S.~K.~Ray, R.~P.~Sarkar, A.~Sitaram, \emph{The Helgason--Fourier transform for symmetric spaces II}, J.\ Lie Theory \textbf{14} (2004), 227--242.
+
+\bibitem[OL]{OL} Curated by Paata Ivanisvili, \emph{Heat smoothing on the Hamming cube for exponents between two and four}, companion preprint, version~1.1, 2026.
+
+\bibitem[Str83]{Str83} R.~S.~Strichartz, \emph{Improved Sobolev inequalities}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{279} (1983), 397--409.
+
+\bibitem[Tur84]{Tur84} P.~Tur\'an, \emph{On a new method of analysis and its applications}, Pure and Applied Mathematics, John Wiley \& Sons, New York, 1984.
+
+\end{thebibliography}
+\end{document}

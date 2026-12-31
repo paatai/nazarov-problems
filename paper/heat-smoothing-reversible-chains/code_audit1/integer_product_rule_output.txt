@@ -1,0 +1,3 @@
+beta=2.0 M=20 (4 eigenvalues of f): different eigenvalues 40 of 40; largest off-diagonal entry of the new generator -1.98e+01 (< 0); product rule True, parity True; I_4/d: walk 0.9951, integers 0.9951
+beta=2.0 M=24 (4 eigenvalues of f): different eigenvalues 48 of 48; largest off-diagonal entry of the new generator -1.99e+01 (< 0); product rule True, parity True; I_4/d: walk 1.0029, integers 1.0029
+beta=1.6 M=40 (6 eigenvalues of f): different eigenvalues 80 of 80; largest off-diagonal entry of the new generator -1.19e+01 (< 0); product rule True, parity True; I_4/d: walk 0.9912, integers 0.9912

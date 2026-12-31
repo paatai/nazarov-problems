@@ -1,0 +1,10 @@
+1. Prop. 7.6, exact: N f = (kl/2) N_X f_X in 6 of 6 random rational chains
+2. Lemma 4.2, p = 2.5: max ||P_z f||/||f|| - 1 at arg z = theta_p: -1.2e-08 | control theta_p+0.12: 2.5e-02
+2. Lemma 4.2, p = 3.0: max ||P_z f||/||f|| - 1 at arg z = theta_p: -8.1e-11 | control theta_p+0.12: 7.4e-03
+2. Lemma 4.2, p = 4.0: max ||P_z f||/||f|| - 1 at arg z = theta_p: -2.6e-08 | control theta_p+0.12: 3.0e-03
+2. Lemma 4.2, p = 8.0: max ||P_z f||/||f|| - 1 at arg z = theta_p: -3.1e-06 | control theta_p+0.12: 1.3e-04
+3. Theorem 1.6, p = 2.3: largest I_s(f)/(2^{1+p-q} a) = 0.696, 0.695; identity N^ u^ = ((N+a)u)^: error 4.5e-15
+3. Theorem 1.6, p = 3.0: largest I_s(f)/(2^{1+p-q} a) = 0.365, 0.364; identity N^ u^ = ((N+a)u)^: error 2.0e-15
+3. Theorem 1.6, p = 4.0: largest I_s(f)/(2^{1+p-q} a) = 0.173, 0.167; identity N^ u^ = ((N+a)u)^: error 6.9e-15
+3. Theorem 1.6, p = 7.0: largest I_s(f)/(2^{1+p-q} a) = 0.024, 0.022; identity N^ u^ = ((N+a)u)^: error 4.3e-15
+4. minima: Prop. 7.3 2.21e-11, (1.6) left 1.0e-12, right 5.4e-10, (1.5) quotient to the bound 1.000

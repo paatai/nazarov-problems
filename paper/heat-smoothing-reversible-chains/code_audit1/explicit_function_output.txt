@@ -1,0 +1,13 @@
+p=3 l= 20 j0= 1 G0=0.19>=0 | max|Psi|e^{-hs}=1.0000 max|b_j|/bound=0.360 max|O-O_inf| on [0,2]=0.048 | ||f'||_p=0.616 ||f||_p=1.677 | I_p=0.2475 (by parts 0.2475) lambda_1=0.275 I_p/lambda_1=0.901
+p=3 l= 40 j0= 2 G0=0.22>=0 | max|Psi|e^{-hs}=0.9999 max|b_j|/bound=0.204 max|O-O_inf| on [0,2]=0.032 | ||f'||_p=0.498 ||f||_p=1.396 | I_p=0.2391 (by parts 0.2391) lambda_1=0.275 I_p/lambda_1=0.871
+p=3 l= 80 j0= 5 G0=0.26>=0 | max|Psi|e^{-hs}=0.9999 max|b_j|/bound=0.100 max|O-O_inf| on [0,2]=0.026 | ||f'||_p=0.507 ||f||_p=1.427 | I_p=0.2386 (by parts 0.2386) lambda_1=0.289 I_p/lambda_1=0.827
+p=4 l= 20 j0= 1 G0=0.28>=0 | max|Psi|e^{-hs}=0.9999 max|b_j|/bound=0.219 max|O-O_inf| on [0,2]=0.101 | ||f'||_p=0.237 ||f||_p=0.791 | I_p=0.2194 (by parts 0.2194) lambda_1=0.275 I_p/lambda_1=0.799
+p=4 l= 40 j0= 3 G0=0.34>=0 | max|Psi|e^{-hs}=0.9999 max|b_j|/bound=0.120 max|O-O_inf| on [0,2]=0.049 | ||f'||_p=0.284 ||f||_p=0.961 | I_p=0.2168 (by parts 0.2168) lambda_1=0.306 I_p/lambda_1=0.710
+p=4 l= 80 j0= 8 G0=0.39>=0 | max|Psi|e^{-hs}=0.9998 max|b_j|/bound=0.059 max|O-O_inf| on [0,2]=0.003 | ||f'||_p=0.331 ||f||_p=1.107 | I_p=0.2198 (by parts 0.2198) lambda_1=0.349 I_p/lambda_1=0.630
+p=6 l= 10 j0= 1 G0=0.30>=0 | max|Psi|e^{-hs}=1.0000 max|b_j|/bound=0.321 max|O-O_inf| on [0,2]=0.267 | ||f'||_p=0.346 ||f||_p=1.155 | I_p=0.2361 (by parts 0.2361) lambda_1=0.349 I_p/lambda_1=0.677
+p=6 l= 20 j0= 2 G0=0.38>=0 | max|Psi|e^{-hs}=0.9999 max|b_j|/bound=0.175 max|O-O_inf| on [0,2]=0.102 | ||f'||_p=0.272 ||f||_p=1.025 | I_p=0.1997 (by parts 0.1997) lambda_1=0.349 I_p/lambda_1=0.573
+p=6 l= 40 j0= 4 G0=0.45>=0 | max|Psi|e^{-hs}=0.9999 max|b_j|/bound=0.083 max|O-O_inf| on [0,2]=0.068 | ||f'||_p=0.181 ||f||_p=0.747 | I_p=0.1809 (by parts 0.1809) lambda_1=0.349 I_p/lambda_1=0.519
+p=6 l= 80 j0=11 G0=0.52>=0 | max|Psi|e^{-hs}=0.9997 max|b_j|/bound=0.039 max|O-O_inf| on [0,2]=0.034 | ||f'||_p=0.237 ||f||_p=0.940 | I_p=0.1885 (by parts 0.1885) lambda_1=0.437 I_p/lambda_1=0.432
+finite chain, j=1: residual 1.7e-10, eigenvalue 0.5281 (limit 0.5242), distance to e_j 0.007
+finite chain, j=2: residual 1.4e-10, eigenvalue 1.3567 (limit 1.3466), distance to e_j 0.007
+finite chain, j=5: residual 1.9e-10, eigenvalue 7.1564 (limit 7.1039), distance to e_j 0.014
