@@ -1,6 +1,19 @@
 # STATE (resume point for a follow-up run)
 
-## THIRD RUN (24 hours from Mon 2026-12-21 19:00 PT) - current section
+## FOURTH RUN (48 hours, Tue 2026-12-29 07:20 PT to Thu 2026-12-31 07:20 PT) - final state, read this first
+Written on 31 December 2026, 06:35 PT. The details are in the paragraph “FOURTH RUN” of the next section, in PROGRESS.md (section "Fourth run") and in `catalog/recheck/LOG.md`.
+
+- **Counts** (237 problems; solved here / partial / solved in the literature / open). Start of the run (858442b31): 96 / 62 / 79 / 0. After pull request #9 (8abd88bf7, merged by the owner on 30 December, 15:32 PT): 114 / 41 / 82 / 0. Now, on branch `cursor/nazarov-48h-hunt-3ca5`, pull request #10 (https://github.com/paatai/nazarov-problems/pull/10): 108 (91 solved, 17 disproved) / 47 / 82 / 0.
+- **Disks changed since the start (15).** Solved here: N019, N034, N053, N055, N082, N104, N133, N134, N162 (answer no), N233, N234. Disproved here: N138. Solved in the literature: N033, N112, N113. N013, N028, N058, N084, N105 and N149 are solved in #9 and partial again in #10. N054 is partial: for some hours it was solved on the branch; the owner's side set it back twice (30 December, 10:21 PT, and 31 December, 06:28 PT).
+- **Rule for a green disk** (reviews of 30 and 31 December): everything that the sheet and the catalogue name must be covered; an earlier objection must be removed by a theorem, not outvoted; a label that itself lists an open case is partial; the theorems should be in an audited paper; in doubt partial. New votes of readers do not replace a theorem.
+- **Added to solved problems on the last morning, no label changed:** N179, part (b): the log γ in the delay can be removed. N211: for every non-degenerate law of the weights the theorems hold if and only if the law has an atom and an exponential upper moment. N095: for tame ensembles in general exponential concentration is false; the two ensembles of the source are settled as before. The proofs are on the sheets and in `targets/`, not in a paper.
+- **Papers that are missing:** Theorem 3 of the sheet N054 (`targets/cauchy-transform-zero-10`, `-11`) and a part of Theorem 4 (g) (`-12`, `constructor_B_components.md`); the additions to N179, N095 and N211.
+- **Decisions that wait for the owner:** N104 (Brunn–Minkowski could replace the hypothesis in one step of the proof); the older green disks N029, N031, N127 and N214, for which two readers lean to partial (list of all 96: `catalog/recheck/strict_1231_older_disks.md`).
+- **Nearest to a full solution.** N054: one case with atoms (at least two ends, some, but only finitely many, not isolated). N131: all measurable sets are reduced to finite unions of intervals; for two unions with at least three components each one inequality for the largest eigenvalue is missing (sheet N131, `targets/abn-exponent-7` and `-8`). N213: the cube for fixed p > 2, which is the same question as for all product spaces. N041, N045, N050: dimensions from 63 on (integer orders: from 65 on). N047, N052: s > 1.4012.
+- **Nothing is running.** Do not start new work on N132, N189, N190, N191 and N203 without a decision of the owner (reason: final report of 31 December).
+- **Papers:** 313, all final; `paper.pdf` was built at 05:31 PT on 31 December and contains all of them.
+
+## THIRD RUN (24 hours from Mon 2026-12-21 19:00 PT)
 Owner directive (2026-12-21 19:00 PT): keep working on the hunt for the next 24 hours, until about 19:00 PT on Tuesday, December 22, 2026; same rules as before; continue from pull request #3 on branch
 `cursor/nazarov-hunt-final-6ceb`; do not merge; intermediate progress stays private, one final report at the end with the updated counts and what changed since the report of 2026-12-21 19:00 PT
 (baseline: 57 solved here (45 solved, 12 disproved), 85 partial, 46 solved in the literature, 49 open; commit 9538e028).
