@@ -1,0 +1,101 @@
+Curated by Paata Ivanisvili
+
+Paper audit def_1 of N027: outputs of my own programs (30 December 2026). All times are wall-clock times on 8 threads.
+
+== 1. Value of P for the majorant Phi (h64.bin), b = 7/4
+g++ -O2 -march=native -o lp lp.cpp; ./lp h64.bin 1.75 Rrho 2 2 [1: F in place of Phi]
+lp.cpp (value of P for the majorant Phi, b=7/4), Rrho=64:
+t=6.10352e-05 steps 1787 G_0=0.2115237036  6G_0=1.26914222
+b=1.75 Rrho=64 refEta=2 steps/cell=2 mode 0: P = 6 G_0(2^-14) = 1.26914222
+Rrho=128:
+b=1.75 Rrho=128 refEta=2 steps/cell=2 mode 0: P = 6 G_0(2^-14) = 1.26913876
+Rrho=256:
+b=1.75 Rrho=256 refEta=2 steps/cell=2 mode 0: P = 6 G_0(2^-14) = 1.26913789
+the same with F in place of Phi (mode 1):
+b=1.75 Rrho=128 refEta=2 steps/cell=2 mode 1: P = 6 G_0(2^-14) = 1.26933808
+
+lpv.cpp: V(t) = FV 2^(-q-3) as in the input file of the blind reader (FV=0: V of the paper), EPS1 = admixture; ./lpv h64.bin 1.75 128 2 2
+FV=0 EPS1=5e-6: b=1.75 Rrho=128 refEta=2 steps/cell=2 mode 0: P = 6 G_0(2^-14) = 1.26913876
+FV=1 EPS1=5e-6: b=1.75 Rrho=128 refEta=2 steps/cell=2 mode 0: P = 6 G_0(2^-14) = 1.26912037
+FV=1 EPS1=0: b=1.75 Rrho=128 refEta=2 steps/cell=2 mode 0: P = 6 G_0(2^-14) = 1.26911057
+FV=2 EPS1=0: b=1.75 Rrho=128 refEta=2 steps/cell=2 mode 0: P = 6 G_0(2^-14) = 1.26909315
+FV=4 EPS1=0: b=1.75 Rrho=128 refEta=2 steps/cell=2 mode 0: P = 6 G_0(2^-14) = 1.26907574
+
+Second solver (python, coarse), 6 K_0 at t = 0.001 (lp.cpp has there 1.26906):
+lpnaive2.py 0 Nrho Neta Nt:
+kind 0 Nrho 600 Neta 1200 Nt 1500 : 6 K_0(1e-3) = 1.2689815
+kind 0 Nrho 1200 Neta 2400 Nt 1500 : 6 K_0(1e-3) = 1.2689913
+kind 0 Nrho 1200 Neta 4800 Nt 3000 : 6 K_0(1e-3) = 1.2690413
+kind 0 Nrho 2400 Neta 4800 Nt 3000 : 6 K_0(1e-3) = 1.2690171
+
+== 2. Own crude values of P from own approximations of h (hsolve.cpp, lph.cpp), 64 points per octave
+b=1 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2690282
+b=1.0625 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2691193
+b=1.125 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2691886
+b=1.1875 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2692179
+b=1.25 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2692057
+b=1.3125 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2691638
+b=1.375 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2691155
+b=1.5 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2690092
+b=1.625 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2689228
+b=1.6875 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2689015
+b=1.75 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2688953
+b=1.8125 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2689083
+b=1.875 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2689394
+b=1.9375 Rrho=256 n=11: P = 6 K_0(2.48e-04) = 1.2689813
+h16.bin b=1.25 Rrho=256 n=11: P = 6 K_0(2.59e-04) = 1.2691000
+h16.bin b=1.75 Rrho=256 n=11: P = 6 K_0(2.59e-04) = 1.2687928
+h32.bin b=1.25 Rrho=256 n=11: P = 6 K_0(2.52e-04) = 1.2691834
+h32.bin b=1.75 Rrho=256 n=11: P = 6 K_0(2.52e-04) = 1.2688736
+
+== 3. The function of the program against the function of the text
+PHIBIN=phi.bin ./cmpB h64.bin 1 1 1 1 1
+nodes 1610 (file 1611), 2588881 entries of B compared: largest difference / (y_i y_j) = 1.295e-17 at (3.1665e-08,0.00689697); values V on the cells: largest difference 0.0e+00; t*=0.0078735382079315221
+./excheck h64.bin 1 1 1 1 1 0 < exc.txt
+92 lines: largest |Phi-F|/(uv) at the points z concerned: 1.718e-18
+./cmpH phi.bin h256.bin
+9437184 lattice points: (Phi - lower bound of h)/(uv(1-u)(1-v)): smallest 2.624e-05 at (0.000459671,0.0727539), mean 1.198e-02, largest 1.238e-01, negative: 0
+
+== 4. Direct test of (6.1) at random jumps (last lines; the smallest value is a rounding error)
+mode 0: 599795446 jumps on 400 levels, smallest D/p = -5.443e-18
+mode 1: 179934689 jumps on 120 levels, smallest D/p = -5.234e-18
+
+== 5. Evaluation errors of g, g', mu (113 bits against 80 bits), levels 0-2, 100-102, 330-332, 560-562, 700-702, 735-738
+EVALUATION ERRORS (113 bits against 80 bits, 40 random conditions): g, g' at most 2.66e-21 p, mu at most 2.18e-21 p; largest B(y_i,v+)/p 0.000
+EVALUATION ERRORS (113 bits against 80 bits, 1329 random conditions): g, g' at most 9.76e-20 p, mu at most 1.04e-19 p; largest B(y_i,v+)/p 1.223
+EVALUATION ERRORS (113 bits against 80 bits, 9490 random conditions): g, g' at most 7.82e-19 p, mu at most 6.82e-19 p; largest B(y_i,v+)/p 7.628
+EVALUATION ERRORS (113 bits against 80 bits, 15050 random conditions): g, g' at most 1.55e-18 p, mu at most 1.72e-18 p; largest B(y_i,v+)/p 14.907
+EVALUATION ERRORS (113 bits against 80 bits, 14789 random conditions): g, g' at most 1.99e-18 p, mu at most 2.14e-18 p; largest B(y_i,v+)/p 19.359
+EVALUATION ERRORS (113 bits against 80 bits, 8148 random conditions): g, g' at most 2.05e-18 p, mu at most 1.81e-18 p; largest B(y_i,v+)/p 20.454
+
+== 6. Strict complete run for Phi (upper_outer_safe.cpp), 17:27-18:00 PT
+(The number -4.383e-09 below is the smallest value over all evaluations, also the first trials in (E) and the 50 exceptional pairs that are left to F; the count of violations is what matters.)
+row u=1 raised by at most 2.052e-06 v
+N=1611, eps=5.0e-06, t*=0.007873538208, function Phi
+exact growth: largest error 6.9e-33 uv
+(A) smallest (drop-required)/(A(u) dv/v): 4.062e-12 at u=1.000000 v=7.934570e-03; at identity nodes: largest violation 1.3e-28; growth function: smallest drop above s -1.23e-32
+(V4) smallest (E*-F)/(uv): 0.02561
+last node without contact: smallest u v-/p 0.5038; first node with contact: largest u v-/p 1.0000
+SAFE TEST: smallest (q^2-m)/4/p with errors 2e-17 p subtracted before the roots: -4.383e-09; contact index not monotone: 0 of 711079; close pairs: certificate computed again 34 times, smallest margin 2.438e-17, at inserted nodes -8.086e-18
+levels 0..738 of 0..738; sweeps 29740; largest slope defect (with rounding bound) 7.3e-17 p; largest eta 2.36e-11; corner edge: largest slope change x v/p -3.760e-05 (must be <0)
+contact certificate: smallest slope margin x h/(p(1-u)): 1.49e-16 (k=589 fam=0 u=6.34766e-03 v=1.51396e-05 ct 880 j 576), inserted nodes -9.2e-18; band: 2.16e-03, between the nodes 2.80e-03
+pairs with p_b closer than 1e-5 to a level node: 34 (smallest distance 1.62e-06; the certificate margin is then smaller by distance/1e-5)
+cases evaluated 1220346125; pure contact 1117786; exact identities at v-=0 418707; pairs without correction term, left to the function F: 83; curved rectangles 517212554 (with J0: 720036)
+with W at the last node without contact: 1117786 cases, smallest slack/p 3.400e-15 (u=9.960938e-01 v+=0.015625 v-=0.015381 fam=0 j-l=2 g/p 7.77e-08 3.40e-15 m/p -0.00e+00); left to the function F: 9; smallest p of all exceptions 1.0896e-05
+smallest slack/p, v-=0: 3.562e-13 (u=1.538086e-02 v+=0.001038 fam=0)
+                  v->0: 3.400e-15 (u=9.960938e-01 v+=0.015625 v-=0.015381 fam=0 g/p 1.83e-07 3.40e-15 m/p 1.33e-22); below 1e-12: 650
+                  curved: 1.231e-06 (J0: u=4.005432e-05 v+ above 0.010864 v- above 0.010620)
+total number of violations (required slack 2e-17 p): 0; 1983 s
+
+== 7. Small tests of lemmas (lemmas.py)
+Lemma 2.2: min vertical 3.80e-13, horizontal with the gain (2.9) 4.84e-14
+Lemma 5.5: min of the difference / (1+x) 7.58e-08 over 1229445 triples; largest xi/x at the bound
+(5.2) eps=0.05: max of G_nunu-(2-eps)(1-u) 4.40e-07, of G_uu-(4/eps)1_{u<u*} 1.73e-07; min G 0.0e+00
+(5.2) eps=0.01: max of G_nunu-(2-eps)(1-u) 3.93e-07, of G_uu-(4/eps)1_{u<u*} 1.39e-07; min G 0.0e+00
+(5.9): min of L - bound, relative to delta z + z^2: -4.84e-10
+Lemma 5.11, p=0, Lambda=20, u=0.3: error Lambda/(kappa delta A(u)) for k=3(1-t): 5.25; for k=3A(t): 0.473
+Lemma 5.11, p=0, Lambda=20, u=0.01: error Lambda/(kappa delta A(u)) for k=3(1-t): 223; for k=3A(t): 0.0223
+Lemma 5.11, p=0, Lambda=20, u=0.0001: error Lambda/(kappa delta A(u)) for k=3(1-t): 2.25e+04; for k=3A(t): 0.000249
+Lemma 5.11, p=0, Lambda=40, u=0.3: error Lambda/(kappa delta A(u)) for k=3(1-t): 5.25; for k=3A(t): 0.473
+Lemma 5.11, p=0, Lambda=40, u=0.01: error Lambda/(kappa delta A(u)) for k=3(1-t): 223; for k=3A(t): 0.0223
+Lemma 5.11, p=0, Lambda=40, u=0.0001: error Lambda/(kappa delta A(u)) for k=3(1-t): 2.25e+04; for k=3A(t): 0.000225

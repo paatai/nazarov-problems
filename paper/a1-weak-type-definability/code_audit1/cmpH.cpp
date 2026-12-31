@@ -1,0 +1,8 @@
+// Curated by Paata Ivanisvili
+// Is Phi >= the rigorous lower bounds of h (file of lower_outer, lattice with 256 points per octave)? Phi from the dump phi.bin, evaluated by (6.4) at all lattice points, also between the nodes. Also the lower bound against own approximation is reported.
+#include <bits/stdc++.h>
+using namespace std; typedef long double LD; typedef double D; static LD L(LD V,LD v){ if(V<=0||v>=V||v<=0)return 0; LD add=0,f=1; while(2*v<=V){add+=v*f;v*=2;f/=2;} return add+f*(V-v); }
+int main(int ac,char**av){ FILE*g=fopen(av[1],"rb"); int N; size_t z=fread(&N,4,1,g); vector<LD> y(N),B((size_t)N*N),V(N); z+=fread(y.data(),16,N,g)+fread(B.data(),16,B.size(),g)+fread(V.data(),16,N,g); fclose(g); FILE*f=fopen(av[2],"rb"); int n,M; z+=fread(&n,4,1,f)+fread(&M,4,1,f); vector<D> x(n),h((size_t)n*n); z+=fread(x.data(),8,n,f)+fread(h.data(),8,h.size(),f); fclose(f);
+  auto cell=[&](LD u){return min(int(upper_bound(y.begin(),y.end(),u)-y.begin())-1,N-2);}; vector<int> c(n); vector<LD> w(n),d(n); for(int i=0;i<n;i++){c[i]=cell(x[i]);w[i]=(x[i]-y[c[i]])/(y[c[i]+1]-y[c[i]]);d[i]=(y[c[i]+1]-x[i])*(x[i]-y[c[i]]);}
+  LD mn=1e9,mx=-1e9,sum=0; long cnt=0,neg=0; LD mu=0,mv=0; for(int i=1;i<n-1;i++)for(int j=1;j<n-1;j++){ const LD*r=&B[(size_t)c[i]*N+c[j]],*s=r+N; LD F=(1-w[i])*((1-w[j])*r[0]+w[j]*r[1])+w[i]*((1-w[j])*s[0]+w[j]*s[1])+d[i]*L(V[c[i]],x[j])+d[j]*L(V[c[j]],x[i]); LD q=(F-h[(size_t)i*n+j])/((LD)x[i]*x[j]*(1-x[i])*(1-x[j])); cnt++; sum+=q; if(q<0)neg++; if(q<mn){mn=q;mu=x[i];mv=x[j];} mx=max(mx,q); }
+  printf("%ld lattice points: (Phi - lower bound of h)/(uv(1-u)(1-v)): smallest %.3Le at (%.6Lg,%.6Lg), mean %.3Le, largest %.3Le, negative: %ld\n",cnt,mn,mu,mv,sum/cnt,mx,neg); }

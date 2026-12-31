@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+n=3074 doubling jumps closed, h(1/2,1/2)>=0.130361753162  21 s
+round 0 largest change 9.024e-05  h(1/2,1/2)>=0.130390224595  183 s
+round 1 largest change 2.728e-05  h(1/2,1/2)>=0.130399715066  343 s
+round 2 largest change 2.663e-05  h(1/2,1/2)>=0.130402440859  516 s
+round 3 largest change 2.381e-05  h(1/2,1/2)>=0.130406360289  672 s
+round 7 largest change 2.979e-13  h(1/2,1/2)>=0.130409246422  1271 s

@@ -1,0 +1,109 @@
+Curated by Paata Ivanisvili
+SHOW=1 DUMP=phi.bin ./upper_outer h64.bin 5e-6 32 25 8     (upper_outer_v2.cpp md5 d1c2cdcd2be3f8115955c03d7d0d21ef, h64.bin md5 c7f3a75c7dc212f9317d0b0333cb4030; 30 December 2026, 18:03-18:36 PT)
+row u=1 raised by at most 2.052e-06 v
+N=1611, eps=5.0e-06, t*=0.007873538208, function Phi
+exact growth: largest error 6.9e-33 uv
+(A) smallest (drop-required)/(A(u) dv/v): 4.062e-12 at u=1.000000 v=7.934570e-03; at identity nodes: largest violation 1.3e-28; growth function: smallest drop above s -1.23e-32
+(V4) smallest (E*-F)/(uv): 0.02561
+exception u=0.00114441 v+=0.00952148 v-=0.00927734 p=1.0896e-05 cm-j=-1
+exception u=0.00114441 v+=0.00952148 v-=0.00927734 p=1.0896e-05 cm-j=-1
+exception u=0.00115967 v+=0.00939941 v-=0.00915527 p=1.0900e-05 cm-j=-1
+exception u=0.00115967 v+=0.00939941 v-=0.00915527 p=1.0900e-05 cm-j=-1
+exception u=0.00117493 v+=0.00927734 v-=0.00903320 p=1.0900e-05 cm-j=-1
+exception u=0.00117493 v+=0.00927734 v-=0.00903320 p=1.0900e-05 cm-j=-1
+exception u=0.00915527 v+=0.00119019 v-=0.00115967 p=1.0896e-05 cm-j=-1
+exception u=0.00915527 v+=0.00119019 v-=0.00115967 p=1.0896e-05 cm-j=-1
+exception u=0.00927734 v+=0.00117493 v-=0.00114441 p=1.0900e-05 cm-j=-1
+exception u=0.00927734 v+=0.00117493 v-=0.00114441 p=1.0900e-05 cm-j=-1
+exception u=0.00939941 v+=0.00115967 v-=0.00112915 p=1.0900e-05 cm-j=-1
+exception u=0.00939941 v+=0.00115967 v-=0.00112915 p=1.0900e-05 cm-j=-1
+exception u=0.00119019 v+=0.00939941 v-=0.00915527 p=1.1187e-05 cm-j=-1
+exception u=0.00119019 v+=0.00939941 v-=0.00915527 p=1.1187e-05 cm-j=-1
+exception u=0.00927734 v+=0.00120544 v-=0.00117493 p=1.1183e-05 cm-j=-1
+exception u=0.00927734 v+=0.00120544 v-=0.00117493 p=1.1183e-05 cm-j=-1
+exception u=0.00119019 v+=0.00976562 v-=0.00952148 p=1.1623e-05 cm-j=-1
+exception u=0.00119019 v+=0.00976562 v-=0.00952148 p=1.1623e-05 cm-j=-1
+exception u=0.00120544 v+=0.00964355 v-=0.00939941 p=1.1625e-05 cm-j=-1
+exception u=0.00120544 v+=0.00964355 v-=0.00939941 p=1.1625e-05 cm-j=-1
+exception u=0.00952148 v+=0.00122070 v-=0.00119019 p=1.1623e-05 cm-j=-1
+exception u=0.00952148 v+=0.00122070 v-=0.00119019 p=1.1623e-05 cm-j=-1
+exception u=0.00964355 v+=0.00120544 v-=0.00117493 p=1.1625e-05 cm-j=-1
+exception u=0.00964355 v+=0.00120544 v-=0.00117493 p=1.1625e-05 cm-j=-1
+exception u=0.00119019 v+=0.01000977 v-=0.00976562 p=1.1913e-05 cm-j=-1
+exception u=0.00119019 v+=0.01000977 v-=0.00976562 p=1.1913e-05 cm-j=-1
+exception u=0.00988770 v+=0.00120544 v-=0.00117493 p=1.1919e-05 cm-j=-1
+exception u=0.00988770 v+=0.00120544 v-=0.00117493 p=1.1919e-05 cm-j=-1
+exception u=0.00135803 v+=0.00915527 v-=0.00891113 p=1.2433e-05 cm-j=-1
+exception u=0.00135803 v+=0.00915527 v-=0.00891113 p=1.2433e-05 cm-j=-1
+exception u=0.00903320 v+=0.00137329 v-=0.00134277 p=1.2405e-05 cm-j=-1
+exception u=0.00903320 v+=0.00137329 v-=0.00134277 p=1.2405e-05 cm-j=-1
+exception u=0.00137329 v+=0.00927734 v-=0.00903320 p=1.2740e-05 cm-j=-1
+exception u=0.00137329 v+=0.00927734 v-=0.00903320 p=1.2740e-05 cm-j=-1
+exception u=0.00915527 v+=0.00138855 v-=0.00135803 p=1.2713e-05 cm-j=-1
+exception u=0.00915527 v+=0.00138855 v-=0.00135803 p=1.2713e-05 cm-j=-1
+exception u=0.00123596 v+=0.01049805 v-=0.01025391 p=1.2975e-05 cm-j=-1
+exception u=0.00123596 v+=0.01049805 v-=0.01025391 p=1.2975e-05 cm-j=-1
+exception u=0.00126648 v+=0.01025391 v-=0.01000977 p=1.2986e-05 cm-j=-1
+exception u=0.00126648 v+=0.01025391 v-=0.01000977 p=1.2986e-05 cm-j=-1
+exception u=0.01013184 v+=0.00128174 v-=0.00125122 p=1.2986e-05 cm-j=-1
+exception u=0.01013184 v+=0.00128174 v-=0.00125122 p=1.2986e-05 cm-j=-1
+exception u=0.01037598 v+=0.00125122 v-=0.00122070 p=1.2983e-05 cm-j=-1
+exception u=0.01037598 v+=0.00125122 v-=0.00122070 p=1.2983e-05 cm-j=-1
+exception u=0.00122070 v+=0.01086426 v-=0.01062012 p=1.3262e-05 cm-j=-1
+exception u=0.00122070 v+=0.01086426 v-=0.01062012 p=1.3262e-05 cm-j=-1
+exception u=0.01074219 v+=0.00123596 v-=0.00120544 p=1.3277e-05 cm-j=-1
+exception u=0.01074219 v+=0.00123596 v-=0.00120544 p=1.3277e-05 cm-j=-1
+exception u=0.00126648 v+=0.01074219 v-=0.01049805 p=1.3605e-05 cm-j=-1
+exception u=0.00126648 v+=0.01074219 v-=0.01049805 p=1.3605e-05 cm-j=-1
+exception u=0.00137329 v+=0.00988770 v-=0.00964355 p=1.3579e-05 cm-j=-1
+exception u=0.00137329 v+=0.00988770 v-=0.00964355 p=1.3579e-05 cm-j=-1
+exception u=0.00976562 v+=0.00138855 v-=0.00135803 p=1.3560e-05 cm-j=-1
+exception u=0.00976562 v+=0.00138855 v-=0.00135803 p=1.3560e-05 cm-j=-1
+exception u=0.01062012 v+=0.00128174 v-=0.00125122 p=1.3612e-05 cm-j=-1
+exception u=0.01062012 v+=0.00128174 v-=0.00125122 p=1.3612e-05 cm-j=-1
+exception u=0.00148010 v+=0.01000977 v-=0.00976562 p=1.4815e-05 cm-j=-1
+exception u=0.00148010 v+=0.01000977 v-=0.00976562 p=1.4815e-05 cm-j=-1
+exception u=0.00988770 v+=0.00149536 v-=0.00146484 p=1.4786e-05 cm-j=-1
+exception u=0.00988770 v+=0.00149536 v-=0.00146484 p=1.4786e-05 cm-j=-1
+exception u=0.00138855 v+=0.01000977 v-=0.00976562 p=1.3899e-05 cm-j=-1
+exception u=0.00138855 v+=0.01000977 v-=0.00976562 p=1.3899e-05 cm-j=-1
+exception u=0.00988770 v+=0.00140381 v-=0.00137329 p=1.3880e-05 cm-j=-1
+exception u=0.00988770 v+=0.00140381 v-=0.00137329 p=1.3880e-05 cm-j=-1
+exception u=0.00149536 v+=0.01013184 v-=0.00988770 p=1.5151e-05 cm-j=-1
+exception u=0.00149536 v+=0.01013184 v-=0.00988770 p=1.5151e-05 cm-j=-1
+exception u=0.01000977 v+=0.00151062 v-=0.00148010 p=1.5121e-05 cm-j=-1
+exception u=0.01000977 v+=0.00151062 v-=0.00148010 p=1.5121e-05 cm-j=-1
+exception u=0.00132751 v+=0.01074219 v-=0.01049805 p=1.4260e-05 cm-j=-1
+exception u=0.00132751 v+=0.01074219 v-=0.01049805 p=1.4260e-05 cm-j=-1
+exception u=0.00141907 v+=0.01000977 v-=0.00976562 p=1.4205e-05 cm-j=-1
+exception u=0.00141907 v+=0.01000977 v-=0.00976562 p=1.4205e-05 cm-j=-1
+exception u=0.00988770 v+=0.00143433 v-=0.00140381 p=1.4182e-05 cm-j=-1
+exception u=0.00988770 v+=0.00143433 v-=0.00140381 p=1.4182e-05 cm-j=-1
+exception u=0.01062012 v+=0.00134277 v-=0.00131226 p=1.4260e-05 cm-j=-1
+exception u=0.01062012 v+=0.00134277 v-=0.00131226 p=1.4260e-05 cm-j=-1
+exception u=0.00146484 v+=0.00988770 v-=0.00964355 p=1.4484e-05 cm-j=-1
+exception u=0.00146484 v+=0.00988770 v-=0.00964355 p=1.4484e-05 cm-j=-1
+exception u=0.00976562 v+=0.00148010 v-=0.00144958 p=1.4454e-05 cm-j=-1
+exception u=0.00976562 v+=0.00148010 v-=0.00144958 p=1.4454e-05 cm-j=-1
+exception u=0.00381470 v+=0.00811768 v-=0.00793457 p=3.0966e-05 cm-j=-2
+exception u=0.00396729 v+=0.00811768 v-=0.00793457 p=3.2205e-05 cm-j=-2
+exception u=0.00762939 v+=0.00811768 v-=0.00793457 p=6.1933e-05 cm-j=-2
+exception u=0.13867188 v+=0.15722656 v-=0.15429688 p=2.1803e-02 cm-j=-2
+exception u=0.13281250 v+=0.15722656 v-=0.15429688 p=2.0882e-02 cm-j=-2
+exception u=0.27734375 v+=0.31445312 v-=0.30859375 p=8.7212e-02 cm-j=-2
+exception u=0.26562500 v+=0.31445312 v-=0.30859375 p=8.3527e-02 cm-j=-2
+exception u=0.51562500 v+=0.58203125 v-=0.57031250 p=3.0011e-01 cm-j=-2
+exception u=0.53906250 v+=0.58203125 v-=0.57031250 p=3.1375e-01 cm-j=-2
+exception u=0.99609375 v+=1.00000000 v-=0.99218750 p=9.9609e-01 cm-j=-1
+exception u=0.99609375 v+=1.00000000 v-=0.98437500 p=9.9609e-01 cm-j=-1
+exception u=0.99609375 v+=1.00000000 v-=0.99218750 p=9.9609e-01 cm-j=-1
+inserted nodes without contact: W raised by at most 2.10e-17 p (1e-17 p of it for the evaluation errors); close pairs: smallest slope margin 2.080e-17, W raised by at most 1.68e-17 p
+levels 0..738 of 0..738; sweeps 29740; largest slope defect (with rounding bound) 7.3e-17 p; largest eta 2.36e-11; corner edge: largest slope change x v/p -3.760e-05 (must be <0)
+contact certificate: smallest slope margin x h/(p(1-u)): 1.49e-16 (k=589 fam=0 u=6.34766e-03 v=1.51396e-05 ct 880 j 576), inserted nodes -7.7e-18; band: 2.16e-03, between the nodes 2.80e-03
+pairs with p_b closer than 1e-5 to a level node: 34 (smallest distance 1.62e-06; the certificate margin is then smaller by distance/1e-5)
+cases evaluated 1220346125; pure contact 1117786; exact identities at v-=0 418707; pairs without correction term, left to the function F: 83; curved rectangles 517212554 (with J0: 720036)
+with W at the last node without contact: 1117786 cases, smallest slack/p 3.400e-15 (u=9.960938e-01 v+=0.015625 v-=0.015381 fam=0 j-l=2 g/p 7.77e-08 3.40e-15 m/p -0.00e+00); left to the function F: 9; smallest p of all exceptions 1.0896e-05
+smallest slack/p, v-=0: 3.562e-13 (u=1.538086e-02 v+=0.001038 fam=0)
+                  v->0: 3.400e-15 (u=9.960938e-01 v+=0.015625 v-=0.015381 fam=0 g/p 1.83e-07 3.40e-15 m/p 1.33e-22); below 1e-12: 650
+                  curved: 1.231e-06 (J0: u=4.005432e-05 v+ above 0.010864 v- above 0.010620)
+total number of violations (required slack 2e-17 p): 0; 1967 s

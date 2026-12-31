@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+t=2^-1 steps 1044 (repeated evaluations 1266): G_0 >= 0.0641227952; 6 G_0-log2 b >= 0.06280867  1 s
+t=2^-2 steps 1876 (repeated evaluations 2455): G_0 >= 0.1614247150; 6 G_0-log2 b >= 0.64662019  3 s
+t=2^-3 steps 2708 (repeated evaluations 3654): G_0 >= 0.2221366653; 6 G_0-log2 b >= 1.01089189  5 s
+t=2^-4 steps 3540 (repeated evaluations 4695): G_0 >= 0.2495190320; 6 G_0-log2 b >= 1.17518609  7 s
+t=2^-5 steps 4372 (repeated evaluations 5732): G_0 >= 0.2599451140; 6 G_0-log2 b >= 1.23774258  8 s
+t=2^-6 steps 5204 (repeated evaluations 6772): G_0 >= 0.2635307010; 6 G_0-log2 b >= 1.25925611  10 s
+t=2^-7 steps 6036 (repeated evaluations 7812): G_0 >= 0.2646845817; 6 G_0-log2 b >= 1.26617939  12 s
+t=2^-8 steps 6868 (repeated evaluations 8852): G_0 >= 0.2650392904; 6 G_0-log2 b >= 1.26830764  14 s
+t=2^-9 steps 7700 (repeated evaluations 9892): G_0 >= 0.2651447953; 6 G_0-log2 b >= 1.26894067  16 s
+t=2^-10 steps 8532 (repeated evaluations 10932): G_0 >= 0.2651754162; 6 G_0-log2 b >= 1.26912440  18 s
+t=2^-11 steps 9364 (repeated evaluations 11972): G_0 >= 0.2651841379; 6 G_0-log2 b >= 1.26917673  20 s
+t=2^-12 steps 10196 (repeated evaluations 13011): G_0 >= 0.2651865855; 6 G_0-log2 b >= 1.26919141  22 s

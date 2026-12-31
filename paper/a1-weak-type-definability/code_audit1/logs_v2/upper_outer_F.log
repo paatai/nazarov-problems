@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+PLAIN=1 ./upper_outer h64.bin 5e-6 32 25 8 1 739     (upper_outer_v2.cpp md5 d1c2cdcd2be3f8115955c03d7d0d21ef, h64.bin md5 c7f3a75c7dc212f9317d0b0333cb4030; 30 December 2026, 18:37-18:47 PT)
+row u=1 raised by at most 2.052e-06 v
+N=1602, eps=5.0e-06, t*=0.007873538208, function F (V=0)
+exact growth: largest error 5.6e-33 uv
+(A) smallest (drop-required)/(A(u) dv/v): 2.031e-12 at u=1.000000 v=7.934570e-03; at identity nodes: largest violation 0.0e+00; growth function: smallest drop above s -1.23e-32
+(V4) smallest (E*-F)/(uv): 0.02561
+inserted nodes without contact: W raised by at most 0.00e+00 p (1e-17 p of it for the evaluation errors); close pairs: smallest slope margin 2.426e-17, W raised by at most 0.00e+00 p
+levels 1..738 of 0..738; sweeps 57331; largest slope defect (with rounding bound) 2.2e-17 p; largest eta 7.39e-12; corner edge: largest slope change x v/p -3.942e-05 (must be <0)
+contact certificate: smallest slope margin x h/(p(1-u)): 1.48e-16 (k=424 fam=0 u=4.42505e-04 v=7.75146e-03 ct 1441 j 1152), inserted nodes 1.0e+300; band: 2.16e-03, between the nodes 1.00e+300
+pairs with p_b closer than 1e-5 to a level node: 18 (smallest distance 1.62e-06; the certificate margin is then smaller by distance/1e-5)
+cases evaluated 1189431269; pure contact 1095419; exact identities at v-=0 50204; pairs without correction term, left to the function F: 0; curved rectangles 0 (with J0: 0)
+with W at the last node without contact: 0 cases, smallest slack/p 1.000e+300 (); left to the function F: 0; smallest p of all exceptions 1.0000e+300
+smallest slack/p, v-=0: 1.211e-11 (u=1.538086e-02 v+=0.015015 fam=0)
+                  v->0: 3.414e-15 (u=9.921875e-01 v+=0.015625 v-=0.015381 fam=0 g/p 3.68e-07 3.41e-15 m/p -7.20e-22); below 1e-12: 643
+                  curved: 1.000e+300 ()
+total number of violations (required slack 2e-17 p): 0; 599 s
