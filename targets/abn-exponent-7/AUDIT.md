@@ -84,3 +84,5 @@ The two proofs of Theorem U have in common the lemma on sequences, by which the 
 ## Recorded, version 7b
 
 31 December 2026, 02:51 PT, commit 0289da8c7. Entered: sheet N131 (tex and pdf), `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`. N131 stays **partial**, literature status STILL OPEN; no count changed.
+
+**Paper (31 December 2026, 11:12 PT, commit 231f1b205).** The theorem that (A) is true if one set is close to an interval (part S) is in `paper/abn-exponent-near-interval`, version 1.0, final after two paper audits. The printed proof is a shorter form of `SECOND_PROOF_v2`: all components are treated in one main estimate, far components are removed outside of confocal ellipses, and the case of different defects has no logarithm. New in the paper: Theorem 1.3 (quantitative inequality for two sets with long components).
