@@ -8,12 +8,14 @@ Curated by Paata Ivanisvili
 
 | | |
 |---|---|
-| Pages | 51, 31 references, three figures, `amsart` |
-| `main.tex` | md5 `4c799aa8a90cb043bebbae57d1cc0cd2` (version 0.9: `4ddee485b9c42e20d076bf1998c74278`) |
-| `main.pdf` | md5 `32f80769117b21babd9e6f3c2bb96432` (contains a time stamp, changes with every build) |
+| Pages | 51, 32 references, three figures, `amsart` |
+| `main.tex` | md5 `2c505ed8818be2f5af2be570b3312522` (version 1.0 before the dated notes of 31 December 2026: `4c799aa8a90cb043bebbae57d1cc0cd2`; version 0.9: `4ddee485b9c42e20d076bf1998c74278`) |
+| `main.pdf` | md5 `23d6a6560d59bcc9c1f037265493446c` (contains a time stamp, changes with every build) |
 | `AUDIT_paper_1.md` | md5 `87540cecadf615e71077d02739936548`; fatal 0, major 0, minor 8, cosmetic 9 (programs: `code_audit1/`) |
 | `AUDIT_paper_2.md` | md5 `bee5a44fa97abbb9fcb033e61bc43962`; fatal 0, major 0, minor 10, cosmetic 7 |
 | Sources | version 2 of the two constructor texts with their corrections (`constructor_1.md`, `constructor_2.md` in the target folder), and Sections 3 to 5 of `targets/pv-cauchy-measures-3/constructor_A.md`; hostile audits and independent reconstructions: `AUDIT.md` in the target folder |
+
+**31 December 2026, 00:07 PT: dated notes on a later result.** Places: Section 1.4 ("What is not given"), the last paragraph of Section 13, and the list of references ([III]). The paper left open which surfaces with ends have a balanced embedding. If all ends are isolated, with the branch constant near them, this is answered in the third paper, "Point masses in Nazarov's question on vanishing Cauchy transforms: isolated atoms" (`paper/cauchy-isolated-atoms`, version 1.0, FINAL); for several components in general see Theorem 4(g) of the sheet N054. The paragraph "Added on 2026-12-30, 22:17 PT" at the end of this file says that the paper is not changed; this was true until these notes. Nothing else is changed: no statement, no proof, no number (all 178 labels compared), still 51 pages. The two paper audits were made before these notes; the paper stays FINAL. Exact texts: `REVISIONS.md`.
 
 Both auditors derived all proofs again. They found no fatal and no major point; the minor gaps in proofs are closed (table below). No number of a theorem, lemma, remark, equation or section has changed (all 178 labels compared), and the list of references is the same. The merger is auditor 1. Exact texts of all changes: `REVISIONS.md`.
 

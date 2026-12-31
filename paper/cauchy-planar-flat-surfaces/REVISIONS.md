@@ -2,6 +2,41 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/cauchy-planar-flat-surfaces
 
+## Dated notes (31 December 2026, 00:07 PT); the version number stays 1.0
+
+Base: `main.tex` md5 4c799aa8a90cb043bebbae57d1cc0cd2. New `main.tex`: md5 2c505ed8818be2f5af2be570b3312522, 51 pages. 3 replacements; each old text occurs exactly once; no number has changed. Reason: `STATUS.md`.
+
+**N1.** Section 1.4, What is not given.
+OLD:
+```latex
+We do not decide which surfaces with ends have an embedding with \eqref{eq:balance}.
+```
+NEW:
+```latex
+We do not decide which surfaces with ends have an embedding with \eqref{eq:balance}. (\emph{Note added on 31 December 2026.} If all ends are isolated, with the branch constant near them, there is a criterion now: see the third paper \cite{III}, and for several components also Theorem~4(g) of the problem sheet \cite{N054}. In general no Borel condition on the surface and the branch decides it, Theorem~3(a) of \cite{N054}.)
+```
+
+**N2.** Section 13, last paragraph.
+OLD:
+```latex
+and we do not know which surfaces with ends have a balanced embedding.
+```
+NEW:
+```latex
+and we do not know which surfaces with ends have a balanced embedding. (See the note added in Section~\ref{ss:scope}.)
+```
+
+**N3.** bibliography.
+OLD:
+```latex
+\bibitem[JN]{JN}
+```
+NEW:
+```latex
+\bibitem[III]{III} Curated by Paata Ivanisvili, \emph{Point masses in Nazarov's question on vanishing Cauchy transforms: isolated atoms}, companion preprint, version~1.0, 2026.
+\bibitem[JN]{JN}
+```
+
 ## Version 1.0 (30 December 2026, 18:30 PT): both paper audits merged, FINAL
 
 Base: version 0.9, `main.tex` md5 4ddee485b9c42e20d076bf1998c74278 (50 pages), the text that both auditors read. New `main.tex`: md5 4c799aa8a90cb043bebbae57d1cc0cd2, 51 pages. 45 replacements; each old text occurs exactly once. No number of a theorem, lemma, remark, equation or section has changed (all 178 labels compared), and the list of references is the same. "Audit 1" is `AUDIT_paper_1.md`, "audit 2" is `AUDIT_paper_2.md`. Reasons, and the items that were not applied: `STATUS.md`.

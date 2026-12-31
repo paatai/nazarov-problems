@@ -8,12 +8,14 @@ Curated by Paata Ivanisvili
 
 | | |
 |---|---|
-| Pages | 33, 24 references, one figure, `amsart` |
-| `main.tex` | md5 `94f0c1fc5d130a3ec63845fc047c216a` (version 0.9: `a30441a485c0dd813080bf3e1c716a7c`) |
-| `main.pdf` | md5 `00a87f28c9af310c340a5810db34d322` (contains a time stamp, changes with every build) |
+| Pages | 33, 25 references, one figure, `amsart` |
+| `main.tex` | md5 `b14299f4e5af4272b6c818579605ffd6` (version 1.0 before the dated notes of 31 December 2026: `94f0c1fc5d130a3ec63845fc047c216a`; version 0.9: `a30441a485c0dd813080bf3e1c716a7c`) |
+| `main.pdf` | md5 `f5cd006f6e8b90020913223b60bfded3` (contains a time stamp, changes with every build) |
 | `AUDIT_paper_1.md` | md5 `d256aab016f20d08bb7a51927d159de3`; fatal 0, major 0, minor 7, cosmetic 8 (programs: `code_audit1/`) |
 | `AUDIT_paper_2.md` | md5 `92859662f1e7518e5086afd492a6b81a`; fatal 0, major 0, minor 5, cosmetic 12 |
 | Sources | `constructor_B1.md`, `constructor_B2.md`, `constructor_B3.md` in the target folder; their hostile audits and independent reconstructions: `AUDIT.md` there |
+
+**31 December 2026, 00:07 PT: dated notes on a later result.** Places: Section 1.3 ("What is not described"), Remark 9.6, and the list of references ([III]). The paper says that it is not known which surfaces with two or more ends have a balanced embedding, except if the embedding is unique. If all ends are isolated, with the branch constant near them, this is answered in the third paper, "Point masses in Nazarov's question on vanishing Cauchy transforms: isolated atoms" (`paper/cauchy-isolated-atoms`, version 1.0, FINAL). Nothing else is changed: no statement, no proof, no number (all 161 labels compared), still 33 pages. The two paper audits were made before these notes; the paper stays FINAL. Exact texts: `REVISIONS.md`.
 
 Both auditors derived all proofs again, first the parts that nobody else had read (Lemmas 2.8 and 3.3, the short proof in 7.4, the joint treatment of three spaces in Sections 10 and 11, Section 1.4, Figure 1). They found no gap in the chain. The merger is auditor 1. Exact texts of all changes: `REVISIONS.md`.
 

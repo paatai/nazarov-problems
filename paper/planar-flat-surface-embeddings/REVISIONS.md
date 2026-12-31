@@ -2,6 +2,41 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/planar-flat-surface-embeddings
 
+## Dated notes (31 December 2026, 00:07 PT); the version number stays 1.0
+
+Base: `main.tex` md5 94f0c1fc5d130a3ec63845fc047c216a. New `main.tex`: md5 b14299f4e5af4272b6c818579605ffd6, 33 pages. 3 replacements; each old text occurs exactly once; no number has changed. Reason: `STATUS.md`.
+
+**N1.** Section 1.3, What is not described.
+OLD:
+```latex
+except if the embedding is unique (Remark~\ref{rem:balance}).
+```
+NEW:
+```latex
+except if the embedding is unique (Remark~\ref{rem:balance}). (\emph{Note added on 31 December 2026.} If all ends are isolated, with the branch constant near them, there is a criterion now, see the third paper \cite{III}. In general no Borel condition on the surface and the branch decides it, Theorem~3(a) of the problem sheet \cite{N054}.)
+```
+
+**N2.** Remark 9.6.
+OLD:
+```latex
+the equations at the atoms choose among them, and we have no criterion.
+```
+NEW:
+```latex
+the equations at the atoms choose among them, and we have no criterion. (See the note added in Section~\ref{ss:not}.)
+```
+
+**N3.** bibliography.
+OLD:
+```latex
+\bibitem[JN]{JN}
+```
+NEW:
+```latex
+\bibitem[III]{III} Curated by Paata Ivanisvili, \emph{Point masses in Nazarov's question on vanishing Cauchy transforms: isolated atoms}, companion preprint, version~1.0, 2026.
+\bibitem[JN]{JN}
+```
+
 ## Version 1.0 (30 December 2026, 18:23 PT): both paper audits merged, FINAL
 
 Base: version 0.9, `main.tex` md5 a30441a485c0dd813080bf3e1c716a7c (33 pages), the text that both auditors read. New `main.tex`: md5 94f0c1fc5d130a3ec63845fc047c216a, 33 pages. 40 replacements. No number of a theorem, lemma, remark, equation or section has changed (all 161 labels compared), and the list of references is the same. "1 F5" means issue F5 of `AUDIT_paper_1.md`, "2 issue 3" means issue 3 of `AUDIT_paper_2.md`.
