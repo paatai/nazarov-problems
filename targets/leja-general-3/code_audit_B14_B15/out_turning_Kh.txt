@@ -1,0 +1,18 @@
+comb alone (straight, 40 teeth, a=1, th0=0.1): constant 5.09
+dendrite 0, del=0.20: constant of the boundary of K_0 1.26 | of K_h: N=150, m=12 (m/N=0.080): 5.09  N=300, m=16 (m/N=0.053): 5.06  N=600, m=22 (m/N=0.037): 5.04
+dendrite 0, del=0.10: constant of the boundary of K_0 1.66 | of K_h: N=150, m=12 (m/N=0.080): 5.12  N=300, m=16 (m/N=0.053): 5.08  N=600, m=22 (m/N=0.037): 5.06
+dendrite 1, del=0.20: constant of the boundary of K_0 1.26 | of K_h: N=150, m=12 (m/N=0.080): 5.09  N=300, m=16 (m/N=0.053): 5.06  N=600, m=22 (m/N=0.037): 5.04
+dendrite 1, del=0.10: constant of the boundary of K_0 1.50 | of K_h: N=150, m=12 (m/N=0.080): 5.12  N=300, m=16 (m/N=0.053): 5.08  N=600, m=22 (m/N=0.037): 5.06
+dendrite 2, del=0.20: constant of the boundary of K_0 1.15 | of K_h: N=150, m=12 (m/N=0.080): 5.08  N=300, m=16 (m/N=0.053): 5.06  N=600, m=22 (m/N=0.037): 5.04
+dendrite 2, del=0.10: constant of the boundary of K_0 1.30 | of K_h: N=150, m=12 (m/N=0.080): 5.12  N=300, m=16 (m/N=0.053): 5.08  N=600, m=22 (m/N=0.037): 5.06
+dendrite 3, del=0.20: constant of the boundary of K_0 1.32 | of K_h: N=150, m=12 (m/N=0.080): 5.08  N=300, m=16 (m/N=0.053): 5.06  N=600, m=22 (m/N=0.037): 5.04
+dendrite 3, del=0.10: constant of the boundary of K_0 1.62 | of K_h: N=150, m=12 (m/N=0.080): 5.12  N=300, m=16 (m/N=0.053): 5.08  N=600, m=22 (m/N=0.037): 5.06
+narrow bodies, th0=0.3 (comb constant 1.80): the boundary of K_0 dominates
+dendrite 0, del=0.040: constant of the boundary of K_0 5.21 | of K_h (m=6): N=250 (m/N=0.024): 3.56  N=500 (m/N=0.012): 4.22  N=1000 (m/N=0.006): 4.66
+dendrite 0, del=0.015: constant of the boundary of K_0 13.63 | of K_h (m=6): N=250 (m/N=0.024): 5.93  N=500 (m/N=0.012): 8.23  N=1000 (m/N=0.006): 10.25
+dendrite 1, del=0.040: constant of the boundary of K_0 8.30 | of K_h (m=6): N=250 (m/N=0.024): 5.66  N=500 (m/N=0.012): 6.71  N=1000 (m/N=0.006): 7.42
+dendrite 1, del=0.015: constant of the boundary of K_0 21.71 | of K_h (m=6): N=250 (m/N=0.024): 9.44  N=500 (m/N=0.012): 13.11  N=1000 (m/N=0.006): 16.33
+dendrite 2, del=0.040: constant of the boundary of K_0 7.01 | of K_h (m=6): N=250 (m/N=0.024): 4.73  N=500 (m/N=0.012): 5.64  N=1000 (m/N=0.006): 6.25
+dendrite 2, del=0.015: constant of the boundary of K_0 18.50 | of K_h (m=6): N=250 (m/N=0.024): 8.00  N=500 (m/N=0.012): 11.14  N=1000 (m/N=0.006): 13.90
+dendrite 3, del=0.040: constant of the boundary of K_0 5.18 | of K_h (m=6): N=250 (m/N=0.024): 3.51  N=500 (m/N=0.012): 4.18  N=1000 (m/N=0.006): 4.62
+dendrite 3, del=0.015: constant of the boundary of K_0 13.65 | of K_h (m=6): N=250 (m/N=0.024): 5.91  N=500 (m/N=0.012): 8.22  N=1000 (m/N=0.006): 10.26

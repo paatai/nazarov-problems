@@ -1,0 +1,43 @@
+=== set 3_1.7_2_4_120000_1.0_5_0.15_0.01 mode 0
+second visit  0 at t=119995: layer 0 (expected 0) site 1, inner side, distance 0.0100|c|, second nodes at this site before: 0, unvisited zeros 5, lowest index 2.24
+second visit  1 at t=119997: layer 0 (expected 0) site 3, inner side, distance 0.0101|c|, second nodes at this site before: 0, unvisited zeros 4, lowest index 2.24
+second visit  2 at t=120000: layer 0 (expected 0) site 0, outer side, distance 0.0101|c|, second nodes at this site before: 0, unvisited zeros 2, lowest index 2.24
+second visit  3 at t=120002: layer 1 (expected 0) site 2, inner side, distance 0.0100|c|, second nodes at this site before: 0, unvisited zeros 1, lowest index 2.24
+second visit  4 at t=120004: layer 1 (expected 1) site 0, inner side, distance 0.0101|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  5 at t=120005: layer 1 (expected 1) site 3, inner side, distance 0.0106|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  6 at t=120006: layer 1 (expected 1) site 1, outer side, distance 0.0101|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  7 at t=120007: layer 0 (expected 1) site 2, outer side, distance 0.0101|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  8 at t=120008: layer 1 (expected 1) site 0, outer side, distance 0.1311|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+second visit  9 at t=120009: layer 1 (expected 1) site 3, outer side, distance 0.0503|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+second visit 10 at t=120010: layer 1 (expected 1) site 2, outer side, distance 3.0600|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+second visit 11 at t=120011: layer 1 (expected 1) site 1, outer side, distance 5.2508|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+SUMMARY first 8 second visits: repeated sites 0, wrong layer 2, unvisited zeros with index < lambda+3/4 present 0, largest distance from a site 0.0106|c|; sites visited 8 of 8
+=== set 3_1.7_2_4_120000_1.0_5_0.15_0.01 mode 1
+second visit  0 at t=119996: layer 0 (expected 0) site 2, inner side, distance 0.0100|c|, second nodes at this site before: 0, unvisited zeros 4, lowest index 2.61
+second visit  1 at t=119999: layer 0 (expected 0) site 0, inner side, distance 0.0100|c|, second nodes at this site before: 0, unvisited zeros 2, lowest index 2.61
+second visit  2 at t=120001: layer 0 (expected 0) site 3, outer side, distance 0.0106|c|, second nodes at this site before: 0, unvisited zeros 1, lowest index 2.76
+second visit  3 at t=120003: layer 1 (expected 0) site 1, inner side, distance 0.0101|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  4 at t=120004: layer 1 (expected 1) site 3, inner side, distance 0.0100|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  5 at t=120005: layer 1 (expected 1) site 0, inner side, distance 0.0105|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  6 at t=120006: layer 1 (expected 1) site 2, outer side, distance 0.0101|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  7 at t=120007: layer 0 (expected 1) site 1, outer side, distance 0.0103|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  8 at t=120008: layer 1 (expected 1) site 0, outer side, distance 0.1311|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+second visit  9 at t=120009: layer 1 (expected 1) site 3, outer side, distance 0.0503|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+second visit 10 at t=120010: layer 1 (expected 1) site 2, outer side, distance 3.0600|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+second visit 11 at t=120011: layer 1 (expected 1) site 1, outer side, distance 5.2508|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+SUMMARY first 8 second visits: repeated sites 0, wrong layer 2, unvisited zeros with index < lambda+3/4 present 0, largest distance from a site 0.0106|c|; sites visited 8 of 8
+=== set 3_1.7_2_4_120000_1.0_5_0.15_0.02 mode 0
+second visit  0 at t=119994: layer 0 (expected 0) site 2, inner side, distance 0.0198|c|, second nodes at this site before: 0, unvisited zeros 6, lowest index 2.47
+second visit  1 at t=119998: layer 0 (expected 0) site 0, inner side, distance 0.0198|c|, second nodes at this site before: 0, unvisited zeros 3, lowest index 2.47
+second visit  2 at t=120001: layer 0 (expected 0) site 3, outer side, distance 0.0203|c|, second nodes at this site before: 0, unvisited zeros 1, lowest index 2.69
+second visit  3 at t=120003: layer 1 (expected 0) site 1, inner side, distance 0.0198|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  4 at t=120004: layer 1 (expected 1) site 3, inner side, distance 0.0199|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  5 at t=120005: layer 1 (expected 1) site 0, inner side, distance 0.0199|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  6 at t=120006: layer 1 (expected 1) site 2, outer side, distance 0.0202|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  7 at t=120007: layer 0 (expected 1) site 1, outer side, distance 0.0202|c|, second nodes at this site before: 0, unvisited zeros 0, lowest index 99.00
+second visit  8 at t=120008: layer 1 (expected 1) site 0, outer side, distance 0.0383|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+second visit  9 at t=120009: layer 1 (expected 1) site 3, outer side, distance 0.0382|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+second visit 10 at t=120010: layer 1 (expected 1) site 2, outer side, distance 3.0478|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+second visit 11 at t=120011: layer 1 (expected 1) site 1, outer side, distance 0.0290|c|, second nodes at this site before: 1, unvisited zeros 0, lowest index 99.00
+SUMMARY first 8 second visits: repeated sites 0, wrong layer 2, unvisited zeros with index < lambda+3/4 present 0, largest distance from a site 0.0203|c|; sites visited 8 of 8
+=== set 3_1.7_2_4_120000_1.0_5_0.15_0.02 mode 1

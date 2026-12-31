@@ -375,7 +375,7 @@ Prepared by the integrator, who took no part in the checks.
 
 **Connected sets, exactly** (this replaces the first and the third point of the list in Section 23).
 - *False, for every tau in (0,1]:* polynomial growth for all tau-quasi Leja sequences of all continua. For tau = 1: one continuum and one first point; every Leja sequence with this first point is bad. For tau <= e^{-6} also closed Jordan domains with analytic boundary, without teeth, and a finite sequence (B9, Theorem 1; not contained in B10).
-- *Not proved:* anything for other first points of the same set. For the totally disconnected set of the Main Theorem every first point is bad.
+- *Not proved:* anything for other first points of the same set. For the totally disconnected set of the Main Theorem every first point is bad. (Note of 30 December 2026: there is such a set for all first points of largest modulus and for most first points on the boundary, ninth part.)
 - *True for every tau:* as in Section 23. The outer boundary of each single set in Theorem 1 of B10 is a finite plane graph with analytic edges and without cusps; so for this set the growth is polynomial (`constructor_B2_curved.md`; paper `leja-graphs-cantor`, Theorem 1), with constants that depend on the set.
 - *Open:* a continuum for which every first point is bad; every quasicircle, closed quasidisc, Lipschitz graph, curve with cusps, for every tau; a rate from below.
 
@@ -460,3 +460,48 @@ If the Leja sequences of every continuum with a John complement have polynomial 
 ## Recorded (sixth to eighth part)
 
 30 December 2026, 16:29 PT. Published at 16:25 PT in commit ec2a4efa1. Entered: `problems.yaml` (N162; its target stays `leja-general-2`, and its date stays the time of the solution), `catalog/openness/E2_approx_fourier.md` (P129-Q1, three lines), `catalog/recheck/LOG.md` and `PROGRESS.md` (three entries each), `STATE.md`, dated notes in `../leja-general-2/AUDIT_U.md`, `../leja-general-2/AUDIT.md`, in `STATUS.md` of four papers and in `REVISIONS.md` of two of them. N162 stays **solved**, the answer is no; no count changed.
+
+---
+
+# Ninth part (30 December 2026, PT): the texts B14 (first points) and B15 (closed quasidiscs) of constructor B
+
+Prepared by the integrator, who took no part in the checks. For a compact set K let F(K) be the set of all x in K for which there is a complex number R with |x-R| = max_{z in K} |z-R| (farthest points, for every position of the origin).
+
+## 33. Which statement has which check (B14, B15)
+
+| Statement | Hostile audit (15:54 to 16:38 PT) | Blind reconstruction (15:54 to 16:39 PT) | Sheet |
+|---|---|---|---|
+| B14, Theorem: a continuum K with connected complement and a set S in the boundary of K that contains F(K) and a dense G_delta subset of the boundary, such that every Leja sequence (tau = 1) of K with a first point in S has min_{k<n} \|w_n'(x_k)\| <= exp(-c (log n)^{5/4} (loglog n)^{-1/2})‖w_n‖_K for infinitely many n | **VALID** | PROVED, **level 1**, by another construction | "Connected sets", "First points" |
+| B14, Supplement: the same with n^{-A} for a continuum of bounded turning with a constant <= A^2/c | **VALID** | PROVED, level 1, with the set of B15 | contained in "Closed quasidiscs" with the second bound for C(A) |
+| B15, Theorem: for every A >= 1 a closed quasidisc K, whose boundary curve has a constant C(A) depending only on A, and a set S as above, such that every Leja sequence of K with a first point in S has min_{k<n} \|w_n'(x_k)\| <= n^{-A}‖w_n‖_K for infinitely many n | **VALID** | PROVED, **level 1**, by another construction, with C(A) = C A^2, C absolute | "Closed quasidiscs" |
+| C(A) <= exp(C A^4) in the proof of B15 | own derivation of the auditor (completion 7) | - | "Closed quasidiscs" |
+| Lemma 1 of B14 (farthest points are tips); Sections 1 to 3 of B15 | VALID, seven completions | own versions (Lemmas 8.1, 9.1, Proposition 4.1 there) | idea of the proof |
+| Supplement to B15: the condition "no crowds" of B6 fails for some quasidiscs | **not part of the task**; the auditor read it once and found no error, "which is not an audit" | - | **not used**, not in this folder |
+
+**What the blind reader knew.** His own reports on B9 and B10 (`blind_reconstruction_B9.md`, `blind_reconstruction_B10.md`), and his report on B7. The proof is a continuation of these two reports and is only as good as they are. New in it: a lemma on unvisited tips in a large annulus ("visibility"), which takes the place of the lemma on logarithmic sinks of B11 and gives the exponent 5/4 again; so for the rate there are now three proofs.
+
+**What depends on the computer.** The proof of the constructor uses the inequality (F2) of B10, certified with ball arithmetic (Section 24). The proof of the blind reader uses Claim 4 of his report on B10, whose positivity rests on some constants computed in floating point arithmetic, with margins of at least 4 per cent. The proof without a computer in `blind_reconstruction_B12.md` covers the rate and bounded turning for every tip as first point; it does not treat farthest points and quasidiscs.
+
+**No contradiction.** For fixed A the number p is the same at all stages, and the loss divided by log n is bounded for each set. So the example is consistent with polynomial growth for each single quasidisc.
+
+## 34. Files of the ninth part
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B14.md`, `constructor_B15.md` | 931eadec0d35ca42e85baa380c953e0d, 27b75b61ca0262a171aed22cadcf3b2b | audited texts, unchanged |
+| `constructor_B14_v2.md`, `constructor_B15_v2.md` | c9fb3ccd360edfd26a52386619b06f64, 790c1b00c85c8f8c107cf54d75e4a60a | versions 2 with the completions |
+| `blind_statements_B14.md`, `blind_statements_B15.md` | d24e0076f801668acfec0e16cf360f8d, e8eaf5345c24c5c4d1cd3adccd2c0b82 | what the blind reader received |
+| `audit_hostile_B14_B15.md` | 77fa9bbf9b6e6057a19a550cc3d48485 | hostile audit |
+| `blind_reconstruction_B14_B15.md` | 38d6283d038bea114fd3978ad5f58ac1 | blind reconstruction |
+| `CHANGES.md` | - | the seven completions and where they are carried out |
+| `code_audit_B14_B15/` | - | programs and output of the hostile auditor (evidence only) |
+| `code_B/` (farthest_tip, comb_wedge, comb_defect) | - | programs of the constructor (evidence only) |
+
+**Numerical tests of the auditor** (evidence only): 18 000 random centres and directions, the farthest point is a tip in every trial; the constant of the whole boundary curve does not grow after the first two steps; the domination principle for wedges, all visited sets with n <= 11; Leja sequences on a thick body with wedges, up to 12 000 teeth; a small labyrinth with thick arcs, 80 000 zeros, four runs with the predicted order.
+
+## 35. What the ninth part says
+
+- The examples on connected sets do not depend on an artificial first point: every Leja sequence with |x_0| = max_K |z| is covered, for every position of the origin, and a residual set of first points in the boundary. *Open:* whether S can be all of K.
+- For closed quasidiscs, and for quasicircles, a polynomial bound cannot have a uniform exponent; with the bound of the second proof the exponent is in the worst case at least of the order C_b^{1/2}. *Open:* whether the growth is polynomial for each single quasidisc.
+
+**Integrator (third reader):** read both texts and both reports completely; no error found beyond the completions. The proofs were not derived again line by line. Not in a paper yet.

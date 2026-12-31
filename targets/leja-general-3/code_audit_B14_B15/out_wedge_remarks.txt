@@ -1,0 +1,30 @@
+(A) first point not a tip (B14, Remark 1)
+  first point is NOT a tip: 𝓏-offset (-0.10,0.01) from tip 1919
+  second visit  0 at t=2862: body, distance to site 1: 0.033, side -, unvisited tips 139, nearest one 17 spacings away
+  summary: smallest distance of a non-tip maximum from an unvisited tip 17 spacings; second visits farther than the well width from a site: 2
+  first point is NOT a tip: 𝓏-offset (-1.00,-0.10) from tip 1919
+  second visit  0 at t=2834: body, distance to site 1: 0.033, side +, unvisited tips 167, nearest one 17 spacings away
+  summary: smallest distance of a non-tip maximum from an unvisited tip 17 spacings; second visits farther than the well width from a site: 2
+  first point is NOT a tip: 𝓏-offset (-3.00,2.19) from tip 1919
+  second visit  0 at t=2861: body, distance to site 1: 0.033, side +, unvisited tips 140, nearest one 23 spacings away
+  summary: smallest distance of a non-tip maximum from an unvisited tip 22 spacings; second visits farther than the well width from a site: 2
+  first point is NOT a tip: 𝓏-offset (-3.00,4.09) from tip 1919
+  second visit  0 at t=2869: body, distance to site 1: 0.033, side -, unvisited tips 132, nearest one 21 spacings away
+  summary: smallest distance of a non-tip maximum from an unvisited tip 21 spacings; second visits farther than the well width from a site: 2
+(B) no wells (B15, Remark 1)
+N=600 a=3 m=40 del=0.020 (half thickness of K_h 0.143, width of the wells 0.08) th0=0.00: residual 5e-13, oscillation of -log|w|-(Re H-log|q-1|) on K_h: 5.5e-12
+  second visit  0 at t=600: body, distance to site 2: 0.704, side -, unvisited tips 0, nearest one -1 spacings away
+N=2400 a=3 m=40 del=0.020 (half thickness of K_h 0.066, width of the wells 0.08) th0=0.00: residual 2e-12, oscillation of -log|w|-(Re H-log|q-1|) on K_h: 9.5e-11
+  second visit  0 at t=2400: body, distance to site 2: 0.700, side +, unvisited tips 0, nearest one -1 spacings away
+N=600 a=3 m=40 del=0.020 (half thickness of K_h 0.143, width of the wells 0.08) th0=0.05: residual 5e-13, oscillation of -log|w|-(Re H-log|q-1|) on K_h: 3.8e-11
+  second visit  0 at t=600: body, distance to site 2: 0.704, side -, unvisited tips 0, nearest one -1 spacings away
+N=2400 a=3 m=40 del=0.020 (half thickness of K_h 0.066, width of the wells 0.08) th0=0.05: residual 2e-12, oscillation of -log|w|-(Re H-log|q-1|) on K_h: 3.9e-10
+  second visit  0 at t=2400: body, distance to site 2: 0.700, side +, unvisited tips 0, nearest one -1 spacings away
+N=600 a=3 m=40 del=0.020 (half thickness of K_h 0.143, width of the wells 0.08) th0=0.30: residual 5e-13, oscillation of -log|w|-(Re H-log|q-1|) on K_h: 5.8e-11
+  second visit  0 at t=600: body, distance to site 2: 0.704, side -, unvisited tips 0, nearest one -1 spacings away
+N=2400 a=3 m=40 del=0.020 (half thickness of K_h 0.066, width of the wells 0.08) th0=0.30: residual 2e-12, oscillation of -log|w|-(Re H-log|q-1|) on K_h: 3.2e-10
+  second visit  0 at t=2400: body, distance to site 2: 0.700, side +, unvisited tips 0, nearest one -1 spacings away
+N=600 a=3 m=40 del=0.020 (half thickness of K_h 0.143, width of the wells 0.08) th0=1.00: residual 5e-13, oscillation of -log|w|-(Re H-log|q-1|) on K_h: 1.7e-11
+  second visit  0 at t=600: wedge side, distance to site 2: 0.704, side -, unvisited tips 0, nearest one -1 spacings away
+N=2400 a=3 m=40 del=0.020 (half thickness of K_h 0.066, width of the wells 0.08) th0=1.00: residual 2e-12, oscillation of -log|w|-(Re H-log|q-1|) on K_h: 8.0e-11
+  second visit  0 at t=2400: wedge side, distance to site 2: 0.700, side +, unvisited tips 0, nearest one -1 spacings away

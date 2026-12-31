@@ -1,0 +1,23 @@
+(1) one gadget on the disc: dependence on M and rho1   (th0=0.1)
+  rho1=0.08 M=1 n= 1392  constant    13.24   constant*rho1 = 1.059   attained at distance 1.00e-01
+  rho1=0.08 M=2 n= 1740  constant    13.24   constant*rho1 = 1.059   attained at distance 1.00e-01
+  rho1=0.08 M=4 n= 2436  constant    13.24   constant*rho1 = 1.059   attained at distance 1.00e-01
+  rho1=0.08 M=8 n= 3828  constant    13.24   constant*rho1 = 1.059   attained at distance 1.00e-01
+  rho1=0.04 M=1 n= 1404  constant    25.81   constant*rho1 = 1.032   attained at distance 5.20e-02
+  rho1=0.04 M=2 n= 1752  constant    25.81   constant*rho1 = 1.032   attained at distance 5.20e-02
+  rho1=0.04 M=4 n= 2448  constant    25.81   constant*rho1 = 1.032   attained at distance 5.20e-02
+  rho1=0.04 M=8 n= 3840  constant    25.81   constant*rho1 = 1.032   attained at distance 5.20e-02
+  rho1=0.02 M=1 n= 1412  constant    51.64   constant*rho1 = 1.033   attained at distance 2.55e-02
+  rho1=0.02 M=2 n= 1760  constant    51.64   constant*rho1 = 1.033   attained at distance 2.55e-02
+  rho1=0.02 M=4 n= 2456  constant    51.64   constant*rho1 = 1.033   attained at distance 2.55e-02
+  rho1=0.02 M=8 n= 3848  constant    51.64   constant*rho1 = 1.033   attained at distance 2.55e-02
+(2) nested gadgets (M=2): constant C_j of the stage j
+  rho1=0.08 th0=0.10 scale ratio 0.100: C_1=1.00  C_2=13.24  C_3=189.90  C_4=190.82  C_5=190.82    2/(th0*rho1)=250
+  rho1=0.08 th0=0.10 scale ratio 0.010: C_1=1.00  C_2=13.24  C_3=221.98  C_4=222.09  C_5=222.09    2/(th0*rho1)=250
+  rho1=0.08 th0=0.10 scale ratio 0.001: C_1=1.00  C_2=13.24  C_3=197.45  C_4=197.46  C_5=197.46    2/(th0*rho1)=250
+  rho1=0.04 th0=0.10 scale ratio 0.100: C_1=1.00  C_2=25.81  C_3=426.83  C_4=428.93  C_5=428.94    2/(th0*rho1)=500
+  rho1=0.04 th0=0.10 scale ratio 0.010: C_1=1.00  C_2=25.81  C_3=379.67  C_4=379.86  C_5=379.86    2/(th0*rho1)=500
+  rho1=0.04 th0=0.10 scale ratio 0.001: C_1=1.00  C_2=25.81  C_3=443.82  C_4=443.84  C_5=443.84    2/(th0*rho1)=500
+  rho1=0.04 th0=0.05 scale ratio 0.100: C_1=1.00  C_2=25.81  C_3=853.66  C_4=857.86  C_5=857.89    2/(th0*rho1)=1000
+  rho1=0.04 th0=0.05 scale ratio 0.010: C_1=1.00  C_2=25.81  C_3=759.34  C_4=759.72  C_5=759.72    2/(th0*rho1)=1000
+  rho1=0.04 th0=0.05 scale ratio 0.001: C_1=1.00  C_2=25.81  C_3=887.63  C_4=887.68  C_5=887.68    2/(th0*rho1)=1000

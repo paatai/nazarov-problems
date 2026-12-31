@@ -179,3 +179,16 @@ Record: `AUDIT.md`, Sections 28 to 30. No label and no count changes. Sheet N162
 # Eighth part: the text B13 (continua of bounded turning) (30 December 2026, PT)
 
 Record: `AUDIT.md`, Sections 31 and 32. No label and no count changes. Sheet N162: five replacements (open list, new paragraph "Bounded turning", open question 1, audit records, one reference). `problems.yaml`: two passages in `our_status`, two keywords. One line in `catalog/openness/E2_approx_fourier.md`, one entry each in `catalog/recheck/LOG.md` and `PROGRESS.md`, `STATE.md`. Blind reconstruction: level 1.
+
+---
+
+# Ninth part: the texts B14 (first points) and B15 (closed quasidiscs) (30 December 2026, PT)
+
+Record: `AUDIT.md`, Sections 33 to 35; completions: `CHANGES.md`. No label and no count changes. N162 stays solved, the answer is no.
+
+- Sheet N162: ten replacements: head, text after the theorem on connected sets, list of open points, two new paragraphs "First points" and "Closed quasidiscs", one sentence in "Bounded turning", open questions 1 and 2, audit records.
+- `problems.yaml`, N162: `short_title`, one keyword and three passages in `our_status`. `target`, `papers`, `progress`, `result`, `literature_status` do not change.
+- `catalog/openness/E2_approx_fourier.md`, block P129-Q1: one new last line. `catalog/recheck/LOG.md`, `PROGRESS.md`: one entry each. `STATE.md`: the paragraph N162. `../leja-general-2/AUDIT_U.md`, "What stays open", no. 1: a dated note.
+- Not taken over: the supplement of the constructor on the condition "no crowds" for quasidiscs (no audit).
+
+Open points: all first points of one continuum; polynomial growth for each single quasidisc; a paper on connected sets.

@@ -1,0 +1,14 @@
+== X alpha M p N D C2 s rho1 = 4 1.5 2 4 80000 0.5 5 0.15 0.01
+well depths 5.00 to 5.38; log(1/(2 rho1)) = 3.91 (closing of the other side)
+edges 19, panels 7680, largest gap between consecutive edges 1.1e-16
+N=80000 log N=11.29; negative part of the charge 0.007; smallest charge per panel on arcs -0.003; charge per edge: [ 4805  7091   752  1975    94  1071   201   677   525   525   677   201
+  1071    94  1975   752  7091  4805 45621]
+residual -log|w|+log 2-B-const at the midpoints: quantiles 1,5,95,99%: [-0.06 -0.05  0.05  0.1 ]  extreme -0.93 4.45
+largest distance of consecutive zeros on the arcs: [0.01002 0.03156]  thickness 2*rho1*r: [0.00125 0.005  ]
+== X alpha M p N D C2 s rho1 = 4 1.5 2 4 80000 0.5 5 0.15 0.02
+well depths 5.00 to 5.38; log(1/(2 rho1)) = 3.22 (closing of the other side)
+edges 19, panels 7680, largest gap between consecutive edges 1.2e-16
+N=80000 log N=11.29; negative part of the charge 0.058; smallest charge per panel on arcs -0.028; charge per edge: [ 4864  7011  1061  1829    87  1019   279   631   508   508   631   279
+  1019    87  1829  1061  7011  4864 45420]
+residual -log|w|+log 2-B-const at the midpoints: quantiles 1,5,95,99%: [-0.08 -0.07  0.19  0.27]  extreme -1.04 4.79
+largest distance of consecutive zeros on the arcs: [0.0093  0.04267]  thickness 2*rho1*r: [0.0025 0.01  ]
