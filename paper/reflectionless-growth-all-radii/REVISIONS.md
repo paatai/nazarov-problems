@@ -38,3 +38,7 @@ Version 2.0 contains only results that have passed a hostile audit *and* a blind
 2. the non-integer s ∈ (4,d−3) in dimensions d ≥ 12 in Theorem 1.1, in Theorem 6.3(ii) and in Table 1.
 
 New text of the integrator because of this: the conditions (i), (ii) in Theorem 1.1 and in Theorem 6.3(ii), the abstract, Section 1.3, the paragraph after Corollary 6.2, Remarks 10.1 and 10.2. No proof was changed. The density theorem (Theorem 4.1) and Proposition 6.1 are printed as in the draft, also for those s that are not used in this version.
+
+## 4. Correction of 31 December 2026, 14:12 PT
+
+Section 1.3, two references. Old: `\cite[Theorem~1.1]{BC}`, `\cite[Theorem~1.1]{NI}`. New: `\cite[Theorem~1]{BC}`, `\cite[Theorem~1]{NI}`. Both papers number their main theorems without the number of the section. No other change.
