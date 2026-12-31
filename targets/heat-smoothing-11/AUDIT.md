@@ -65,4 +65,4 @@ S. Heilman, E. Mossel, K. Oleszkiewicz (all symmetric Markov semigroups with a s
 All checks were made by automated readers, not by human referees.
 
 ## Recorded
-(to be filled in by the coordinator: time, commit, files)
+31 December 2026, 01:05 PT. Published at 01:00 PT in commit 49509fc91, with the sheet N213 (tex and pdf, 31 pages). Entered: `problems.yaml` (N213), `catalog/openness/G_prob_comb.md` (P125-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N213 stays **partial**; the literature status stays PARTIALLY SOLVED; no count changed.
