@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Output of code_audit/hull12_iv.c (interval arithmetic), run by the integrator on another machine, 30 December 2026, 21:50 PT.
+
+(Q0) 0.000324026367663 <= 0.000324026383644 ok
+(Q1),(Q2): k = 1..241, 25038 cells in c, 148179 cells in x, smallest quotient in (Q1) 1.01873 at k=239; evaluations 404258; 4.3 s
+(N2) 383 cells in [1e-14,.0275]: smallest quotient 1.01478 at e=2.74182e-02 (m=0.0408, g=0.00236) ok; 12.6 s
+(N3) level 0.963743 ok
+(N4) losses 0.17882 0.17057 0.18004 0.17431 0.25825 > 1/6 ok
+(N5) 78 values of e_1 in [0.0275,0.0661], Xi from 0.10666 to 0.20066; 14.4 s
+(N5) 3497 boxes (1471 verified, 2528 evaluations): smallest margin 0.000002 at x [0.01501,0.03001] z1 [0.18000,0.18250] z2 [0.16876,0.17282] e1 >= 0.0621 ok; 14.4 s
+ALL CLAIMS VERIFIED; evaluations 1068324

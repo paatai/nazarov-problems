@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Output of run_own_check.sh (own programs of the integrator for the computer part of the blind proof), 30 December 2026, 22:50 PT, 56 seconds on one core.
+
+(X1) 0.79204 < 0.83334 ok
+(X2) 0.69750 < 0.83334 ok
+(X3) 0.66413 < 0.83334 ok
+(X4) 0.67830 < 0.83334 ok
+(X5) 0.96719 < 0.97088 ok
+(X6) 0.50198 < 0.97088 ok
+ALL SIX VERIFIED
+table identical with phi_own.txt
+ALL CELLS CLOSED: 390 boxes, 2355088 levels
+
+Controls (both must fail): Phi multiplied by 1.3: not closed at D = .198 (e.g. R(0) = .155, L(0) = .043); hull bound 1.3 in the place of 1.2: not closed at D = .106.

@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+T = 3.0: E(interval,interval) = 6.8054 (pi T = 9.425); 56280 pairs; largest E(S,Sigma)-E(interval,interval) = -0.0058 at ([0.0065, 0.9935], [0.0013], [0.0136, 0.9864], [0.0006])
+T = 5.0: E(interval,interval) = 12.7802 (pi T = 15.708); 41820 pairs; largest E(S,Sigma)-E(interval,interval) = -0.0326 at ([0.0012, 0.9988], [0.2], [0.0011, 0.9989], [0.2])
+T = 7.0: E(interval,interval) = 18.8762 (pi T = 21.991); 30600 pairs; largest E(S,Sigma)-E(interval,interval) = -0.0757 at ([0.0022, 0.9978], [0.0038], [0.9979, 0.0021], [0.1154])

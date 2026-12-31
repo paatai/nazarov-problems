@@ -1,0 +1,191 @@
+Curated by Paata Ivanisvili
+== jt1.py
+(python3 jt1.py 7 1500)
+Theorem J*                                                 configurations 1500, conditions 220486003, violated 0, points not carried to x1 0, bad configurations 0
+Corollary 5                                                configurations 1500, conditions 199715914, violated 0, points not carried to x1 0, bad configurations 0
+MUTATION no B_R in r                                       configurations 150, conditions 21834413, violated 1530757, points not carried to x1 0, bad configurations 87
+MUTATION no B_L in lambda                                  configurations 150, conditions 21912765, violated 1452859, points not carried to x1 0, bad configurations 80
+MUTATION s+1 instead of max(s,s0)+1                        configurations 150, conditions 22060238, violated 0, points not carried to x1 0, bad configurations 0
+MUTATION u+1 instead of u+1+s0                             configurations 150, conditions 21830332, violated 3273, points not carried to x1 0, bad configurations 14
+MUTATION A+A1 too large                                    configurations 150, conditions 18000951, violated 0, points not carried to x1 4252, bad configurations 150
+MUTATION no majorant                                       configurations 150, conditions 19617389, violated 3, points not carried to x1 0, bad configurations 1
+MUTATION A<s0                                              configurations 150, conditions 25636362, violated 0, points not carried to x1 0, bad configurations 0
+== jt2.py
+Theorem J*          configurations 12000  largest (A_x - bound) over covered x, N and the complement of T_0: -3.40e-03   configurations with a violation: 0 ; x in K not covered: largest difference 0.330   (15 s)
+Corollary 5         configurations 12000  largest (A_x - bound) over covered x, N and the complement of T_0: -2.97e-03   configurations with a violation: 0 ; x in K not covered: largest difference 0.330   (15 s)
+Theorem J*   r1     configurations  6000  largest (A_x - bound) over covered x, N and the complement of T_0: 1.46e-01   configurations with a violation: 10 ; x in K not covered: largest difference 0.336   (7 s)
+Theorem J*   r2     configurations  6000  largest (A_x - bound) over covered x, N and the complement of T_0: 1.61e+00   configurations with a violation: 1462 ; x in K not covered: largest difference 1.343   (7 s)
+Theorem J*   r3     configurations  6000  largest (A_x - bound) over covered x, N and the complement of T_0: 1.24e+00   configurations with a violation: 770 ; x in K not covered: largest difference 1.175   (7 s)
+Theorem J*   l1     configurations  6000  largest (A_x - bound) over covered x, N and the complement of T_0: -3.41e-03   configurations with a violation: 0 ; x in K not covered: largest difference 0.330   (7 s)
+Theorem J*   l2     configurations  6000  largest (A_x - bound) over covered x, N and the complement of T_0: 4.52e-01   configurations with a violation: 542 ; x in K not covered: largest difference 0.330   (7 s)
+Theorem J*   l3     configurations  6000  largest (A_x - bound) over covered x, N and the complement of T_0: 3.31e-01   configurations with a violation: 220 ; x in K not covered: largest difference 0.330   (7 s)
+Corollary 5  maj    configurations  6000  largest (A_x - bound) over covered x, N and the complement of T_0: 7.81e-02   configurations with a violation: 2 ; x in K not covered: largest difference 0.333   (7 s)
+
+real	1m18.060s
+user	1m18.025s
+sys	0m0.024s
+== jt2b.py
+Theorem J* starts 122 evaluations 119544 largest relative difference (A_x-bound)/bound: -0.0019 (0, 1, 4, 1, [], [], [(66, 86, np.float64(0.616075153036697)), (45, 48, 1.6492882421180668), (41, 44, np.float64(1.717879174646414)), (33, 39, np.float64(1.8113079085601218)), (50, 57, 1.4362203733311545), (3, 5, 1.8975724261869709)], [(33, 35, 1.8672171210595954), (61, 64, np.float64(1.2695298796499839)), (37, 41, 1.7890463241062524), (66, 74, np.float64(1.040352200263458)), (2, 6, np.float64(1.5430072835074542)), (43, 51, np.float64(1.5204488285480022)), (28, 29, np.float64(1.1282779363127087)), (19, 24, 1.0026148422426862), (11, 16, 1.087767262435436)])
+Corollary 5 starts 107 evaluations 120642 largest relative difference (A_x-bound)/bound: -0.0018 (0, 0, 1, 1, [], [], [(43, 51, np.float64(1.5177277064177042)), (75, 81, np.float64(0.5654845995721897)), (65, 67, 1.1608568365362535), (32, 38, 1.667712444637977), (27, 28, 1.7603692868584848), (71, 74, 0.7241001752202998), (59, 60, 1.2479627080234716), (13, 18, np.float64(0.34138798608174536)), (23, 24, 1.4690829370566933)], [(24, 30, 1.7413246425302118), (71, 73, np.float64(0.9443353884786873)), (54, 56, np.float64(1.439998262416248)), (35, 45, 1.6261198987442158), (18, 22, 1.7888131239721763), (51, 53, 1.4625329304057157), (46, 48, 1.0921526812821536), (4, 10, 1.3644716474917993), (57, 62, 1.0392881769619795)])
+
+real	4m0.098s
+user	4m0.047s
+sys	0m0.020s
+== jt3.py
+F right [.6,1.0]; T' = two halves, gap .3  beta: [0.13] []
+   x         [-0.47, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.47]
+   A_x slope [0.117 0.172 0.218 0.25  0.264 0.279 0.274 0.249 0.222 0.165 0.118]
+   A_x t=20  [0.123 0.17  0.216 0.243 0.255 0.263 0.258 0.243 0.222 0.172 0.126]
+   bound J*  [np.float64(0.282), np.float64(0.395), np.float64(0.46), np.float64(0.506), np.float64(0.534), np.float64(0.549), np.float64(0.53), np.float64(0.489), np.float64(0.422), np.float64(0.39), np.float64(0.284)]
+   smallest bound-A_x: 0.165   (2 s)
+F right [.6,1.0]; T' interval (check: u_T)  beta: [0.218] []
+   x         [-0.47, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.47]
+   A_x slope [0.172 0.303 0.405 0.465 0.497 0.508 0.499 0.467 0.408 0.307 0.174]
+   A_x t=20  [0.175 0.297 0.394 0.451 0.482 0.493 0.484 0.453 0.397 0.3   0.177]
+   bound J*  [np.float64(0.357), np.float64(0.458), np.float64(0.478), np.float64(0.529), np.float64(0.562), np.float64(0.582), np.float64(0.557), np.float64(0.511), np.float64(0.438), np.float64(0.45), np.float64(0.361)]
+   smallest bound-A_x: 0.029   (1 s)
+F right [.3,1.1] long; T' = .6+.2+.2  beta: [0.282] []
+   x         [-0.47, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.47]
+   A_x slope [0.119 0.205 0.271 0.31  0.332 0.341 0.338 0.323 0.291 0.23  0.14 ]
+   A_x t=16  [0.129 0.203 0.262 0.299 0.32  0.329 0.327 0.313 0.283 0.228 0.146]
+   bound J*  [np.float64(0.427), np.float64(0.535), np.float64(0.616), np.float64(0.655), np.float64(0.671), np.float64(0.683), np.float64(0.667), np.float64(0.655), np.float64(0.624), np.float64(0.541), np.float64(0.431)]
+   smallest bound-A_x: 0.291   (4 s)
+F right [.7,.9], left [.5,1.1]; T' = .7+.3, gap .15  beta: [0.086] [0.256]
+   x         [-0.47, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.47]
+   A_x slope [0.152 0.258 0.331 0.371 0.391 0.396 0.386 0.361 0.316 0.24  0.14 ]
+   A_x t=16  [0.153 0.246 0.313 0.351 0.37  0.376 0.367 0.344 0.304 0.236 0.146]
+   bound J*  [np.float64(0.406), np.float64(0.512), np.float64(0.578), np.float64(0.619), np.float64(0.653), np.float64(0.667), np.float64(0.662), np.float64(0.637), np.float64(0.589), np.float64(0.514), np.float64(0.406)]
+   smallest bound-A_x: 0.248   (3 s)
+
+real	0m10.533s
+user	0m10.248s
+sys	0m0.284s
+== jt4.py
+K, N=[.6,.7], F=[1.2,1.5]; T' interval  beta=0.162
+   A_x on K  [0.302 0.463 0.506 0.467 0.311]  bounds  [0.484, 0.545, 0.564, 0.568, 0.443]
+   A_x on N  [0.068 0.079 0.059]  smallest bound over all schemes 0.385   (1s)
+same T; T' = .6+.4 gap .2  beta=0.129
+   A_x on K  [0.202 0.3   0.327 0.305 0.21 ]  bounds  [0.458, 0.528, 0.552, 0.547, 0.416]
+   A_x on N  [0.064 0.078 0.061]  smallest bound over all schemes 0.356   (2s)
+K, N=[-.75,-.6], F=[1.3,1.5]; T' = .5+.5 gap .1  beta=0.077
+   A_x on K  [0.208 0.279 0.286 0.267 0.208]  bounds  [0.376, 0.523, 0.535, 0.479, 0.422]
+   A_x on N  [0.08  0.104 0.086]  smallest bound over all schemes 0.348   (2s)
+
+real	0m6.060s
+user	0m5.922s
+sys	0m0.116s
+== tt1.py
+formula checks: u of (0,2) at .3: -3.574e-10  flux (-.7,0): -7.217e-10
+integral of X_T-1 over a large interval / |T| = 0.99998
+Theorem 1: 1500 random (T,p,delta), 1..6 components: largest ratio of the two sides of (1.1) 0.967844 ; (1.3): max (M(p)^2+J^2)/delta-1 = -7.20e-10 ; (1.4): min J^2/m = 1.00000000, max M(p)^2/s = 1.00000000   (1 s)
+/tmp/js/tt1.py:87: RuntimeWarning: invalid value encountered in scalar divide
+  k+=1; w1=max(w1,v*ln/(d/2*I)); w2=max(w2,v*ln/(d/2*(ln+T)));
+Theorem 2: 1500 random (T,v,delta), 1..7 components: largest v|N|/((delta/2) int_N X_T) = 0.98370, largest v|N|/((delta/2)(|N|+|T|)) = 0.58944, largest |P+[-delta,delta]|/bound = 0.95121   (49 s)
+
+real	0m50.267s
+user	0m50.232s
+sys	0m0.028s
+== tt2.py
+(1.1): u(p)(m/s)^{1/2}/int_E X_T  evaluations 131183
+   n=1  largest value 0.999997 ([(np.float64(0.0), np.float64(8103.0839))], 0, np.float64(0.0069), np.float64(0.0069))
+   n=2  largest value 1.000000 ([(np.float64(0.0), np.float64(149.6662)), (np.float64(149.6663), np.float64(8252.7503))], 0, np.float64(0.0), np.float64(0.0))
+   n=3  largest value 1.000000 ([(np.float64(0.0), np.float64(205.9194)), (np.float64(205.9195), np.float64(8309.0035)), (np.float64(8309.0036), np.float64(16412.0875))], 0, np.float64(0.0), np.float64(0.0))
+   n=4  largest value 1.000000 ([(np.float64(0.0), np.float64(241.2586)), (np.float64(241.2588), np.float64(8344.3427)), (np.float64(8344.3428), np.float64(16447.4267)), (np.float64(16447.4269), np.float64(24550.5108))], 0, np.float64(0.0001), np.float64(0.0002))
+   n=5  largest value 1.000000 ([(np.float64(0.0), np.float64(265.049)), (np.float64(265.0491), np.float64(8368.133)), (np.float64(8368.1332), np.float64(16471.2171)), (np.float64(16471.2172), np.float64(24574.3011)), (np.float64(24574.3013), np.float64(32677.3852))], 0, np.float64(0.0), np.float64(0.0))
+claim of 1.2: u(p)J_M/(M(p) int_E X_T)  evaluations 114235
+   n=1  largest value 0.999997 ([(np.float64(0.0), np.float64(8103.0839))], 0, np.float64(0.0002), np.float64(0.0002))
+   n=2  largest value 1.000000 ([(np.float64(0.0), np.float64(149.6734)), (np.float64(149.6735), np.float64(8252.7574))], 0, np.float64(0.0), np.float64(0.0))
+   n=3  largest value 1.000000 ([(np.float64(0.0), np.float64(205.917)), (np.float64(205.9171), np.float64(8309.0011)), (np.float64(8309.0012), np.float64(16412.0851))], 0, np.float64(0.0), np.float64(0.0))
+   n=4  largest value 1.000000 ([(np.float64(0.0), np.float64(241.2665)), (np.float64(241.2666), np.float64(8344.3505)), (np.float64(8344.3506), np.float64(16447.4346)), (np.float64(16447.4347), np.float64(24550.5186))], 0, np.float64(0.0), np.float64(0.0))
+   n=5  largest value 1.000000 ([(np.float64(0.0), np.float64(265.084)), (np.float64(265.0841), np.float64(8368.168)), (np.float64(8368.1682), np.float64(16471.2521)), (np.float64(16471.2522), np.float64(24574.3361)), (np.float64(24574.3363), np.float64(32677.4202))], 0, np.float64(0.0), np.float64(0.0))
+comb, 31 periods, period 60, w=0.300: v/(delta) at the middle gap * |N|/|T| = 0.3296 ; formula (2/pi) w arccosh(1/w) = 0.3579
+comb, 31 periods, period 60, w=0.552: v/(delta) at the middle gap * |N|/|T| = 0.3955 ; formula (2/pi) w arccosh(1/w) = 0.4219
+comb, 31 periods, period 60, w=0.800: v/(delta) at the middle gap * |N|/|T| = 0.3356 ; formula (2/pi) w arccosh(1/w) = 0.3530
+maximum of the formula: 0.4219 at w=0.552
+
+real	2m13.802s
+user	2m13.768s
+sys	0m0.020s
+== tt3.py
+C=[1,1.1], T interval : beta=0.0615, H=1.60
+   x [-0.4, -0.2, 0.0, 0.2, 0.4]
+   A_x(S,T) slope [0.3   0.459 0.501 0.459 0.301]
+   (3.1)          [0.562, 0.563, 0.566, 0.568, 0.572]  gamma [0.0032, 0.0032, 0.0032, 0.0032, 0.0032]
+   v=0.0167, max u_T on the components of T: [0.5]    4s
+      gamma=0.500: (3.1) - A_x = [0.883, 0.646, 0.583, 0.645, 0.883]  v=0.323 P not empty
+      gamma=0.999: (3.1) - A_x = [1.195, 0.878, 0.795, 0.878, 1.194]  v=0.529 P empty
+      gamma=1.996: (3.1) - A_x = [1.664, 1.189, 1.064, 1.189, 1.663]  v=0.894 P empty
+C=[.6,.65], T=.5+.5 gap .1 : beta=0.0482, H=1.15
+   x [-0.4, -0.2, 0.0, 0.2, 0.4]
+   A_x(S,T) slope [0.193 0.258 0.256 0.258 0.194]
+   (3.1)          [0.546, 0.548, 0.55, 0.553, 0.559]  gamma [0.0022, 0.0022, 0.0022, 0.0022, 0.0022]
+   v=0.0160, max u_T on the components of T: [0.284 0.284]    6s
+      gamma=0.500: (3.1) - A_x = [0.837, 0.694, 0.677, 0.696, 0.84]  v=0.358 P empty
+      gamma=0.999: (3.1) - A_x = [1.053, 0.831, 0.792, 0.833, 1.055]  v=0.579 P empty
+      gamma=1.999: (3.1) - A_x = [1.355, 0.974, 0.894, 0.976, 1.357]  v=0.966 P empty
+C=[.8,.82], T=.4+.3+.2+.1 : beta=0.0356, H=1.32
+   x [-0.4, -0.2, 0.0, 0.2, 0.4]
+   A_x(S,T) slope [0.136 0.201 0.216 0.201 0.136]
+   (3.1)          [0.536, 0.537, 0.538, 0.54, 0.542]  gamma [0.0014, 0.0014, 0.0014, 0.0014, 0.0014]
+   v=0.0118, max u_T on the components of T: [0.218 0.176 0.111 0.052]    8s
+      gamma=0.500: (3.1) - A_x = [0.953, 0.81, 0.773, 0.81, 0.953]  v=0.342 P empty
+      gamma=1.001: (3.1) - A_x = [1.207, 0.984, 0.927, 0.984, 1.207]  v=0.558 P empty
+      gamma=2.003: (3.1) - A_x = [1.574, 1.192, 1.093, 1.192, 1.574]  v=0.936 P empty
+C=[.7,.75], T=8 pieces of 1/8, gaps .35 (P empty) : beta=0.0515, H=1.25
+   x [-0.4, -0.2, 0.0, 0.2, 0.4]
+   A_x(S,T) slope [0.042 0.067 0.058 0.067 0.042]
+   (3.1)          [0.548, 0.55, 0.552, 0.555, 0.56]  gamma [0.0024, 0.0024, 0.0024, 0.0024, 0.0024]
+   v=0.0159, max u_T on the components of T: [0.063 0.064 0.064 0.064 0.064 0.064 0.064 0.063]    30s
+      gamma=0.500: (3.1) - A_x = [1.024, 0.92, 0.909, 0.921, 1.025]  v=0.349 P empty
+      gamma=1.000: (3.1) - A_x = [1.261, 1.079, 1.046, 1.08, 1.263]  v=0.566 P empty
+      gamma=2.000: (3.1) - A_x = [1.601, 1.26, 1.186, 1.261, 1.603]  v=0.947 P empty
+comb, 31 periods, period/delta 60, w=.552: 0.3955
+comb, 61 periods, period/delta 400, w=.552: 0.4003
+comb, 61 periods, period/delta 4000, w=.552: 0.3924
+
+real	0m50.730s
+user	0m50.370s
+sys	0m0.352s
+== jbound.py
+q=1  x1=0: 0.336 ; max over 0<=x1<=.16: 0.336 ; x1=1/6: 0.220 ; x1=-1/6: 0.467
+[.6,1.06]  x1=0: 0.539 ; max over 0<=x1<=.16: 0.539 ; x1=1/6: 0.486 ; x1=-1/6: 0.617
+[.6,.8]  x1=0: 0.310 ; max over 0<=x1<=.16: 0.310 ; x1=1/6: 0.178 ; x1=-1/6: 0.449
+[.7,1.3]  x1=0: 0.707 ; max over 0<=x1<=.16: 0.707 ; x1=1/6: 0.694 ; x1=-1/6: 0.746
+q=1.5  x1=0: 0.401 ; max over 0<=x1<=.16: 0.537 ; x1=1/6: 0.543 ; x1=-1/6: 0.645
+q=2  x1=0: 0.757 ; max over 0<=x1<=.16: 0.766 ; x1=1/6: 0.767 ; x1=-1/6: 0.799
+== nums.py
+length 0.040: Cor 1 scheme at 1/6: 0.2196 at -1/6: 0.4672 ; J++ at 1/6: 0.6628, at -1/6: 0.6835
+length 0.010: Cor 1 scheme at 1/6: 0.2171 at -1/6: 0.4652 ; J++ at 1/6: 0.6603, at -1/6: 0.6815
+length 0.001: Cor 1 scheme at 1/6: 0.2164 at -1/6: 0.4646 ; J++ at 1/6: 0.6596, at -1/6: 0.6810
+q=1.5 x1=0.00: Cor 1 scheme 0.4012, J++ 0.4012 0.4012
+q=1.5 x1=0.04: Cor 1 scheme 0.4355, J++ 0.6249 0.6145
+q=1.5 x1=0.08: Cor 1 scheme 0.4731, J++ 0.7022 0.6950
+q=1.5 x1=0.12: Cor 1 scheme 0.5150, J++ 0.7534 0.7526
+q=1.5 x1=0.16: Cor 1 scheme 0.5636, J++ 0.7887 0.7939
+q=1 J++ at .16: 0.657, at -.16: 0.678 ; Cor 1 scheme, max over 0..16: 0.336
+[.6,1.06] J++ at .16: 0.729, at -.16: 0.735 ; Cor 1 scheme, max over 0..16: 0.539
+[.6,.8] J++ at .16: 0.543, at -.16: 0.590 ; Cor 1 scheme, max over 0..16: 0.310
+[.7,1.3] J++ at .16: 0.800, at -.16: 0.798 ; Cor 1 scheme, max over 0..16: 0.707
+q=1.5 J++ at .16: 0.789, at -.16: 0.794 ; Cor 1 scheme, max over 0..16: 0.564
+q=2 J++ at .16: 0.845, at -.16: 0.847 ; Cor 1 scheme, max over 0..16: 0.766
+== comb.py
+max over w of v|N|/(delta(|N|+|T|)) for the periodic comb, period a: [(2.5, np.float64(0.338)), (4.0, np.float64(0.3907)), (8.0, np.float64(0.4143)), (20.0, np.float64(0.4207)), (60.0, np.float64(0.4218)), (1000.0, np.float64(0.4219))]
+K=31: u at the middle 21.8025, periodic formula 22.9229
+K=81: u at the middle 22.5037, periodic formula 22.9229
+== hull.py
+A_{-.3}(T,T')=u_T(-.3)=0.2153 ; A_0(T,T')=0 (0 lies in the gap (-.1,.1) of T): the literal statement fails for x'=0
+also with both points in T: x=.3, x'=.12: u_T(-.3)=0.2153 > u_T(.12)=0.0975
+weighted version (T_0=J u N, weights beta_i on F, 0 elsewhere), 3000 random configurations: largest A_{-x}-min A_{x'} = -3.41e-03 (must be <= 0)
+== directed.py
+r of the theorem : pairs 0<t<s<s_0 with t+s<=s_0 and r(t)<r(s): []
+with s+1 instead of max{s,s_0}+1 : pairs 0<t<s<s_0 with t+s<=s_0 and r(t)<r(s): [(1, 6), (2, 6), (3, 6), (4, 6), (5, 6), (1, 7)]
+== c3.py
+x=0.6  M=0.231302  x^{1/2}-M=0.543294
+x=1  M=0.682640  x^{1/2}-M=0.317360
+x=3  M=1.573339  x^{1/2}-M=0.158712
+x=30  M=5.429453  x^{1/2}-M=0.047773
+x=3000  M=54.767502  x^{1/2}-M=0.004753
+x=300000  M=547.722082  x^{1/2}-M=0.000476
+x=1 harmonic measure integral 0.317360
+x=3 harmonic measure integral 0.158712
+x=30 harmonic measure integral 0.047773

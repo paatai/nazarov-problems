@@ -1,0 +1,61 @@
+Curated by Paata Ivanisvili
+t=25.0 p=0.3 f=0.2 T=K' n=127;  J_a: a=0.1405;  content at y: log K/(2 pi t) = 0.12001, (f/2)|J_a| = 0.12810
+  xi=0.00  log|h^|/(pi t) =  0.10860   f u_Ja = 0.12810
+  xi=0.30  log|h^|/(pi t) =  0.09404   f u_Ja = 0.11318
+  xi=0.45  log|h^|/(pi t) =  0.07234   f u_Ja = 0.09116
+  xi=0.50  log|h^|/(pi t) =  0.06125   f u_Ja = 0.08006
+  xi=0.53  log|h^|/(pi t) =  0.05308   f u_Ja = 0.07193
+  xi=0.56  log|h^|/(pi t) =  0.04340   f u_Ja = 0.06218
+  xi=0.60  log|h^|/(pi t) =  0.02881   f u_Ja = 0.04484
+  xi=0.65  log|h^|/(pi t) =  0.01785   f u_Ja = 0.00000
+  xi=0.70  log|h^|/(pi t) =  0.00183   f u_Ja = 0.00000
+  xi=0.80  log|h^|/(pi t) = -0.00131   f u_Ja = 0.00000
+  xi=0.90  log|h^|/(pi t) = -0.00272   f u_Ja = 0.00000
+  xi=1.00  log|h^|/(pi t) = -0.02710   f u_Ja = 0.00000
+  xi=1.20  log|h^|/(pi t) = -0.01225   f u_Ja = 0.00000
+  xi=1.50  log|h^|/(pi t) = -0.02716   f u_Ja = 0.00000
+t=50.0 p=0.3 f=0.2 T=K' n=205;  J_a: a=0.1405;  content at y: log K/(2 pi t) = 0.11986, (f/2)|J_a| = 0.12810
+  xi=0.00  log|h^|/(pi t) =  0.11421   f u_Ja = 0.12810
+  xi=0.30  log|h^|/(pi t) =  0.09882   f u_Ja = 0.11318
+  xi=0.45  log|h^|/(pi t) =  0.07557   f u_Ja = 0.09116
+  xi=0.50  log|h^|/(pi t) =  0.06360   f u_Ja = 0.08006
+  xi=0.53  log|h^|/(pi t) =  0.05490   f u_Ja = 0.07193
+  xi=0.56  log|h^|/(pi t) =  0.04529   f u_Ja = 0.06218
+  xi=0.60  log|h^|/(pi t) =  0.03274   f u_Ja = 0.04484
+  xi=0.65  log|h^|/(pi t) =  0.01926   f u_Ja = 0.00000
+  xi=0.70  log|h^|/(pi t) =  0.00938   f u_Ja = 0.00000
+  xi=0.80  log|h^|/(pi t) = -0.00005   f u_Ja = 0.00000
+  xi=0.90  log|h^|/(pi t) = -0.00289   f u_Ja = 0.00000
+  xi=1.00  log|h^|/(pi t) = -0.01337   f u_Ja = 0.00000
+  xi=1.20  log|h^|/(pi t) = -0.00377   f u_Ja = 0.00000
+  xi=1.50  log|h^|/(pi t) = -0.00822   f u_Ja = 0.00000
+t=40.0 p=0.3 f=0.2 T=K' u F' n=214;  J_a: a=0.1405;  content at y: log K/(2 pi t) = 0.12081, (f/2)|J_a| = 0.12810
+  xi=0.00  log|h^|/(pi t) =  0.11369   f u_Ja = 0.12810
+  xi=0.30  log|h^|/(pi t) =  0.09880   f u_Ja = 0.11318
+  xi=0.45  log|h^|/(pi t) =  0.07621   f u_Ja = 0.09116
+  xi=0.50  log|h^|/(pi t) =  0.06460   f u_Ja = 0.08006
+  xi=0.53  log|h^|/(pi t) =  0.05613   f u_Ja = 0.07193
+  xi=0.56  log|h^|/(pi t) =  0.04656   f u_Ja = 0.06218
+  xi=0.60  log|h^|/(pi t) =  0.03396   f u_Ja = 0.04484
+  xi=0.65  log|h^|/(pi t) =  0.02006   f u_Ja = 0.00000
+  xi=0.70  log|h^|/(pi t) =  0.00819   f u_Ja = 0.00000
+  xi=0.80  log|h^|/(pi t) =  0.00038   f u_Ja = 0.00000
+  xi=0.90  log|h^|/(pi t) =  0.00598   f u_Ja = 0.00000
+  xi=1.00  log|h^|/(pi t) = -0.00669   f u_Ja = 0.00000
+  xi=1.20  log|h^|/(pi t) = -0.00721   f u_Ja = 0.00000
+  xi=1.50  log|h^|/(pi t) = -0.02455   f u_Ja = 0.00000
+t=80.0 p=0.3 f=0.1 T=K' n=298;  J_a: a=0.1405;  content at y: log K/(2 pi t) = 0.06288, (f/2)|J_a| = 0.06405
+  xi=0.00  log|h^|/(pi t) =  0.05788   f u_Ja = 0.06405
+  xi=0.30  log|h^|/(pi t) =  0.05052   f u_Ja = 0.05659
+  xi=0.45  log|h^|/(pi t) =  0.03958   f u_Ja = 0.04558
+  xi=0.50  log|h^|/(pi t) =  0.03402   f u_Ja = 0.04003
+  xi=0.53  log|h^|/(pi t) =  0.02994   f u_Ja = 0.03597
+  xi=0.56  log|h^|/(pi t) =  0.02507   f u_Ja = 0.03109
+  xi=0.60  log|h^|/(pi t) =  0.01737   f u_Ja = 0.02242
+  xi=0.65  log|h^|/(pi t) =  0.00807   f u_Ja = 0.00000
+  xi=0.70  log|h^|/(pi t) =  0.00243   f u_Ja = 0.00000
+  xi=0.80  log|h^|/(pi t) = -0.00259   f u_Ja = 0.00000
+  xi=0.90  log|h^|/(pi t) = -0.00134   f u_Ja = 0.00000
+  xi=1.00  log|h^|/(pi t) = -0.00166   f u_Ja = 0.00000
+  xi=1.20  log|h^|/(pi t) = -0.00313   f u_Ja = 0.00000
+  xi=1.50  log|h^|/(pi t) = -0.01455   f u_Ja = 0.00000

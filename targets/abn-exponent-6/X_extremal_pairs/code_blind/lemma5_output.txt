@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+sup e c+ on [.5,1.5] <= 0.69837462 near p = 0.948
+sup e(c+ + z) on [1.5,4] <= 1.9304664 near p = 1.74
+tail p>=4: e(1+z) <= 1.6292267
+Lemma 5 certified
+(1+2r) X_{J_r}(1/2+s) <= 1.4662919 < 1.478

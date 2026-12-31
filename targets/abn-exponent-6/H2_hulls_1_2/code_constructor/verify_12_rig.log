@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+$ ./verify_12_rig rig_6944.txt .013 .003 .0275
+lambda0=0.694400 <= 1/1.44, masses up to 0.1274
+(N2) 349 cells in [1e-14,0.0275]: smallest quotient 1.01480 at e=2.7349e-02 ok
+(N3) level of the long block in [0.9060|0.00075|.12] = 0.96374 ok
+(N4) losses 0.17881 0.17056 0.18004 0.17430 0.25824 > 1/6 ok
+(N5) 18 cells in e1, the last one is [0.0640,oo)
+(N5) 1831464 cells: smallest difference 0.00077 at x=0.030 e1=0.0640 z1=0.170 z2=0.170 ok
+ALL CLAIMS HOLD, evaluations 11454055
+real 5m41.893s
