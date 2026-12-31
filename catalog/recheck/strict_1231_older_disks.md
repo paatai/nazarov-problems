@@ -10,7 +10,7 @@ After the review of pull request #9 every new vote follows a stricter rule: a di
 
 - N095: the doubt came from our own wording: it named all tame ensembles, the source names two, and for both the bound is proved on the sheet; for tame ensembles in general the bound is false, which is proved now (06:21 PT; hostile audit and blind reconstruction passed; `targets/n095-tame-counterexample`).
 - N179: the open part of the question, whether the log γ in the delay can be removed, is answered: it can (06:18 PT; hostile audit and blind reconstruction passed; `targets/chemotaxis-delay`).
-- N211: for every non-degenerate law of the weights, also with a continuous part and without any integrability, the theorems hold if and only if the law has an atom and an exponential upper moment; the classes that the reader missed are covered (06:35 PT; hostile audit and blind reconstruction passed; `targets/lpp-weights-2`).
+- N211: for every non-degenerate law of the weights, also with a continuous part and without any integrability, the theorems hold if and only if the law has an atom and an exponential upper moment; the classes that the reader missed are covered (06:35 PT; hostile audit and blind reconstruction passed; `targets/lpp-weights-2`). Since 06:54 PT also without the exponential rate, under a weaker upper moment (part C there, same checks).
 
 ## The eight problems with a second reader
 

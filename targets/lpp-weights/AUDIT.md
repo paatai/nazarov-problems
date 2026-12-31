@@ -55,3 +55,5 @@ non-integrable lower tail (E ω⁻ = ∞) and laws with a continuous part (for w
 of `paper/lpp-weights/` (v1 = commit 724d6d11).
 
 **Addendum (2026-12-31, 06:35 PT).** The two refinements named above (E ω⁻ = ∞; laws with a continuous part) are settled in `targets/lpp-weights-2`, for every non-degenerate law. Proofs in the appendix of the sheet N211. Nothing above is changed.
+
+**Addendum (2026-12-31, 06:54 PT).** Without the exponential rate: with probability tending to 1 there are exponentially many maximal paths for every law with an atom and ∫₀^∞ P(ω₀ > s)^{1/d} ds < ∞ (`targets/lpp-weights-2`, part C). Proof in the appendix of the sheet N211.
