@@ -41,7 +41,7 @@ formula (or even a decent estimate)''. \emph{Asymptotic formula:} $\operatorname
 kernels are bounded in $C^{4,4}$ and uniformly non-degenerate, the spectral density is bounded (in the form of a Bessel inequality), the correlations are uniformly square integrable at large distances, and almost all local
 limits have a spectral measure that is bounded below on some open set (exact hypotheses in Theorem~2 below). This includes both examples of Nazarov and Sodin, trigonometric polynomials with frequencies in a cube and Kostlan's ensemble,
 and also random real algebraic hypersurfaces and random band-limited functions on every closed manifold. \emph{Estimates:} for kernels bounded in $C^{3,3}$ in the scale $1/L$ and uniformly non-degenerate, $\operatorname{Var}N(f_L)\le C\,B_L\,L^m$ with the Bessel constant $B_L$ of the ensemble,
-and for the class of all tame ensembles nothing better than $o(L^{2m})$ is true. \emph{Not settled:} the exact order for ensembles with a concentrated spectrum (random spherical harmonics, problem N096; monochromatic waves), for
+and for the class of all tame ensembles $\operatorname{Var}N(f_L)=o(L^{2m})$ if the kernels are smooth enough, and nothing better is true; without this smoothness the variance can be infinite if $m\ge4$ (Theorem~4). \emph{Not settled:} the exact order for ensembles with a concentrated spectrum (random spherical harmonics, problem N096; monochromatic waves), for
 which we have $c\,T^{m-1}\le\operatorname{Var}N\le C\,T^{m+1}$ at the frequency $T$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -233,8 +233,8 @@ $f_T=\sum_{T-w_T\le\lambda_j\le T}\xi_j\varphi_j$ with $w_*\le w_T\le T/2$ and $
 c\,w_T\,T^{m-1}\ \le\ \operatorname{Var}N(f_T)\ \le\ C\,T^{m+1}/w_T .
 \]
 For the monochromatic windows $w_T=w_*$ these bounds are $c\,T^{m-1}$ and $C\,T^{m+1}$.
-\item[(b)] \emph{Random spherical harmonics} $f_n$ of degree $n$ on $\mathbb S^m$ (independent $\mathcal N(0,1)$ coefficients in an orthonormal basis): $c\,n^{m-1}\le\operatorname{Var}N(f_n)\le C\,n^{m+1}$ for $n\ge n_0$. (For $m=2$ problem N096 has the same lower and the better
-upper bound $C\,n^{5/2}$.)
+\item[(b)] \emph{Random spherical harmonics} $f_n$ of degree $n$ on $\mathbb S^m$ (independent $\mathcal N(0,1)$ coefficients in an orthonormal basis): $c\,n^{m-1}\le\operatorname{Var}N(f_n)\le C\,n^{m+1}$ for $n\ge n_0$. (For $m=2$ problem N096 has better bounds:
+$c\,n^{1+\kappa}$ with some $\kappa>0$, not explicit and very small, and $C\,n^{5/2}$.)
 \item[(c)] \emph{Arithmetic random waves.} Let $m\ge5$ and $f_n(x)=\sum_{k\in\Z^m,\,|k|^2=n}c_ke^{ik\cdot x}$ on $\mathbb T^m$, with standard complex Gaussian $c_k$, independent up to $c_{-k}=\bar c_k$. Then $\operatorname{Var}N(f_n)\le C\,T^{m+2}$,
 $T=\sqrt n$, for $n\ge n_0$.
 \end{itemize}
