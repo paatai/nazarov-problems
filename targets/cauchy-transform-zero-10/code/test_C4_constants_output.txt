@@ -1,0 +1,8 @@
+[(), (1,), (2,), (1, 1)] branch (1, 1) : digits 8929; Lemma 1 worst ||m||/d_o = 2.0000 (<=4); (3.3) ratio 7.14e-05 (<=1); th ratio 0.333 (<=1); sum g = 1.0010 (<=2)
+[(), (1,), (2,), (3,)] branch (2,) : digits 8929; Lemma 1 worst ||m||/d_o = 2.0000 (<=4); (3.3) ratio 7.14e-05 (<=1); th ratio 0.4 (<=1); sum g = 1.0010 (<=2)
+[(), (1,), (2,), (3,)] branch (3,) : digits 8929; Lemma 1 worst ||m||/d_o = 2.0000 (<=4); (3.3) ratio 9.52e-05 (<=1); th ratio 0.444 (<=1); sum g = 1.0010 (<=2)
+[(), (1,), (2,), (3,)] branch (1,) : digits 8929; Lemma 1 worst ||m||/d_o = 2.0000 (<=4); (3.3) ratio 7.14e-05 (<=1); th ratio 0.333 (<=1); sum g = 1.0010 (<=2)
+[(), (1,), (2,), (1, 1)] branch (2,) : digits 8929; Lemma 1 worst ||m||/d_o = 2.0000 (<=4); (3.3) ratio 7.14e-05 (<=1); th ratio 0.4 (<=1); sum g = 1.0010 (<=2)
+[(), (1,), (1, 1), (1, 1, 1)] branch (1, 1, 1) : digits 8929; Lemma 1 worst ||m||/d_o = 2.0000 (<=4); (3.3) ratio 4.76e-05 (<=1); th ratio 0.333 (<=1); sum g = 1.0010 (<=2)
+[(), (1,), (2,), (2, 1)] branch (1,) : digits 8929; Lemma 1 worst ||m||/d_o = 2.0000 (<=4); (3.3) ratio 7.14e-05 (<=1); th ratio 0.333 (<=1); sum g = 1.0010 (<=2)
+[(), (1,), (2,), (1, 1), (1, 2)] branch (2,) : digits 71164; Lemma 1 worst ||m||/d_o = 2.0000 (<=4); (3.3) ratio 7.14e-05 (<=1); th ratio 0.4 (<=1); sum g = 1.0010 (<=2)

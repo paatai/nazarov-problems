@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+# N054, blind file NB, level 2 (key steps, no proofs)
+*Open this file only after your own attempt at level 1 is written down (rule in your order).*
+
+1. *Where the freedom comes from.* Take a measure nu that lives on countably many disjoint arcs and atoms, such that F^2, F = Cc nu, is meromorphic outside of a compact set E on the real line which consists of countably many segments ("holes") H_c and of limit points, with |F| so small near E (infinitely many short cuts around each hole) that almost no orbit meets E although E does not carry any mass. Then all embeddings of the surface are f o Z with f injective and holomorphic on S^2\E. At each hole f has essentially one free parameter, the coefficient of 1/(z-h_c); for a map that opens the segment H_c this is a number between 0 and a maximum.
+2. *Coding of a tree.* One atom z_v and one hole for every node v; the holes of the children of v shrink to z_v; the hole of v itself is near z_v. Let F(z) = m_v(1/(z-z_v)+b_v+...) at z_v. The equation at the atom for f is, in the case of finitely many children, f''(z_v)/2f'(z_v) = b_v. With suitable sizes of the holes (every child of v has the same influence L_v at z_v, its own hole the influence -L_v, L_v growing very fast along the branches) and normalized parameters y_v the equations are, up to small relative errors with a small total sum,
+ y_v = sum of the y_c over the children c of v,  and 1 = sum of the y_c over the children at a root.
+3. *No infinite branch:* induction over the well-founded tree shows that all y_v are small; contradiction at the root. (Take care of embeddings that send one of the points to oo: use two copies of the tree.)
+4. *An infinite branch:* y = 1 along the branch, y = 0 elsewhere solves the equations up to the errors; correct it by a fixed point argument, and check the equation (the limit over all radii) at atoms with infinitely many children.
+5. *Continuity and measurability:* the influence of the nodes with a large number in an enumeration is small in total variation, so T -> nu_T is continuous; for Claim 3 represent the surface of e^{i theta}nu_T on M_0 with its straight flows and use a quantifier "for theta in a set of positive length".

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+A digits 1078 all charges > 0: True  max |charge/B - 1| = 1e-18  max pair mass/(eps B) = 1e-24
+B digits 1296 all charges > 0: True  max |charge/B - 1| = 1e-18  max pair mass/(eps B) = 1e-24
+C digits 1296 all charges > 0: True  max |charge/B - 1| = 0.111  max pair mass/(eps B) = 1e-24
+    {'()': -0.0, '(1,)': -0.0, '(2,)': 0.1111, '(3,)': -0.1111, '(2, 1)': 0.1111, '(2, 2)': 0.1111, '(1, 1)': 0.0, '(2, 3)': 0.1111}

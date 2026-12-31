@@ -1,0 +1,4 @@
+digits: 48907
+Test 1: sum|m|/d_root = 0.6125292 (bound 4)
+Test 2: max |sg m/g - 1| = 0.00049988
+   force at a_0 (not imposed): 7.0691e-48912 ; sum|m| = 1.001
