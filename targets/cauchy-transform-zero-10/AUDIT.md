@@ -20,7 +20,7 @@ On the sheet: Theorem 3(a) (C1, C2 and the Corollary), the remark after (e) (C3)
 
 No fatal error and no gap was found. *Level 1:* the reader had only the statements and the facts that may be used (`blind_statements_C1_C2.md`, `blind_statements_C4.md`, `blind_statements_C5_C6.md`). For C1, C2 there was a file with key steps; it was opened after the proof was complete (Section 11 of the report). For C4, C5, C6 there was none; the reader of C5, C6 had written the reconstruction of C4 before.
 
-*The statement file for C1, C2* has the definition of the surfaces from version 1 of target -8; for the surfaces of solutions both versions are fulfilled (see AUDIT.md there).
+*The statement file for C1, C2* has the definition of the surfaces from version 1 of target -8; for the surfaces of solutions both versions are fulfilled (see AUDIT.md there). (Added on 31 December 2026: (P) is printed there "for all n and l > 0" and is to be read "for almost every l > 0". Apart from the facts quoted from target -8 the reader uses of (P) only that almost all orbits are injective, in his 9.2 (i).)
 
 ## What is excluded, and what is not
 
