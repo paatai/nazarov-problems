@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+I_2 box B = pi^2 B, multipliers n=0,1,4,9, eta in ('0.05', '0.7', '3', '9') : largest relative deviation 3.99e-9
+I_4 box^2 B = pi^4 B: largest relative deviation 3.7e-8
+s=16.5: multipliers m_n[I_{2.5}B_2] that are negative (n<26): 14 [(0, '9'), (2, '0.7'), (3, '0.05'), (3, '0.7'), (4, '0.05'), (4, '0.7')]
+(s,d)=(16.5,31), l=0: bhat_l > 0 for eta=.05,1,6 ; value at eta=6: 0.000152247
+(s,d)=(16.5,31), l=1: bhat_l > 0 for eta=.05,1,6 ; value at eta=6: 9.5685e-5
+(s,d)=(16.5,31), l=2: bhat_l > 0 for eta=.05,1,6 ; value at eta=6: 6.2463e-5
+(s,d)=(16.5,31), l=3: bhat_l > 0 for eta=.05,1,6 ; value at eta=6: 4.16607e-5
+(s,d)=(16.5,31), l=6: bhat_l > 0 for eta=.05,1,6 ; value at eta=6: 1.22101e-5
+s=14.5: all multipliers m_n[I_{2.5}B_1] > 0 (n<30, 45, 80): True -> (14.5,d) positive for every d in this test

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+weighted degrees (X weight 1, e weight 2) of A, C, B1, B2: [13, 12, 13, 12]
+(i) against (3.1): largest relative difference in 60 random cases: 5.98e-46
+n=0 tau=3: quadrature 0.289429346686, formula 0.289429329355, rel. diff. 5.99e-8
+n=1 tau=1: quadrature 13.4580485364, formula 13.4580502841, rel. diff. 1.3e-7
+n=2 tau=5: quadrature 0.00232641627711, formula 0.00232640453334, rel. diff. 5.05e-6
+n=3 tau=2: quadrature 0.000847560859047, formula 0.000847555753828, rel. diff. 6.02e-6
+n=4 tau=1: quadrature 0.0036733362928, formula 0.00367332085179, rel. diff. 4.2e-6
+n=5 tau=4: quadrature 0.0312244541465, formula 0.03122429012, rel. diff. 5.25e-6
+n=8 tau=7: quadrature 424.971854968, formula 424.971845561, rel. diff. 2.21e-8
+n=12 tau=3: quadrature 2343704.98003, formula 2343704.97775, rel. diff. 9.71e-10

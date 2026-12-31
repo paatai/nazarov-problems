@@ -1,10 +1,11 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `riesz-null-forms-integer` (N037, N041, N045, N050, N056, N058; also N046; 22 December 2026, PT)
+# AUDIT — target `riesz-null-forms-integer` (N037, N041, N045, N050, N056, N058; also N046; 22 and 30 December 2026, PT)
 
 Continuation of `riesz-square-function` ([I]). There ∫|R^sμ|²dμ is written as a sum of non-negative square functions for d ≤ 11 and for min(s,d−s) ≤ 3 (and slightly more). Here the same is done for many more pairs (s,d), by adding kernels that do not change the triple integral. It is also proved that this method cannot reach all pairs.
 
-**The range now (Part 2, 22 December 2026, 09:30 PT).** (s,d) is positive for all real s with min(s,d−s) ≤ 14 in every dimension, for all real 1 < s < d ≤ 57, for all integers 1 < s < d ≤ 59, and for some further pairs. The sheets show this range.
+**The range now (Part 3, 30 December 2026).** (s,d) is positive for all real s with min(s,d−s) ≤ 15 in every dimension, for all real 1 < s < d ≤ 58, for all integers 1 < s < d ≤ 59, and for some further pairs, which are listed in Part 3. The sheets show this range.
+**The range after Part 2 (22 December 2026, 09:30 PT).** (s,d) is positive for all real s with min(s,d−s) ≤ 14 in every dimension, for all real 1 < s < d ≤ 57, for all integers 1 < s < d ≤ 59, and for some further pairs.
 Part 1 (Theorems 1–6) is the record of 04:38 PT. Between the two parts the range was extended by a duality s ↔ d−s (06:50 PT: d−s ≤ 13, all real s for d ≤ 51, all integers for d ≤ 53; `targets/square-function-sio-direct/AUDIT.md`, Part 3).
 **N056 (22 December 2026, 09:05 PT)** is solved for all pairs, with all homogeneous odd kernels in place of the Riesz kernels alone: `targets/homogeneous-kernels-all-pairs/AUDIT.md`. This does not change the range of positive pairs.
 
@@ -132,3 +133,55 @@ New as far as we can tell: Theorems 12 and 13 and their consequences for the pai
 ## Record of Part 2
 Recorded on 22 December 2026, 09:30 PT, by the auditor: sheets N037, N041, N045, N046, N050, N058; one line in each of the six blocks of `catalog/openness/B_riesz.md`. On N041 the description of the kernels is shorter now: the eight forms (49,65), (s₁,60) replace the 14 pairs of Theorem 1(d), which are contained in the new range.
 Outdated descriptions in papers (no theorem changes): `paper/riesz-square-function/main.tex`, l. 250–252 (final paper); `paper/square-function-riesz-all-odd-kernels/main.tex` and `paper/homogeneous-kernels-wolff-energy/main.tex`, l. 158 (smaller range, correct). *(Done on 22 December 2026, 19:35 PT: dated note at the end of Section 1.8 of that paper.)*
+
+# Part 3: orders and codimensions between 14 and 15, in every dimension; computer-assisted (text P15 of constructor P1; 30 December 2026)
+
+## Verdict: VERIFIED (hostile audit: all statements VALID, text with fixes, all carried out; blind reconstruction: PROVED at level 1, with another certificate)
+| Statement (`constructor_P1_order15_v2.md`) | Hostile audit (15:14–15:49 PT) | Blind reconstruction (15:14–20:22 PT, level 1) |
+|---|---|---|
+| **Theorem 1.** (s,d) is positive for all real s > 1 and integers d > s with s ≤ 15 or d−s ≤ 15 | VALID, given Theorem 3 of `constructor_A.md` and Theorem 8(a) of `constructor_A4.md` | PROVED from his own Proposition 4 |
+| **Proposition 7** (blind statements: Proposition 4): one kernel of order 15 that is positive in every dimension d ≥ 16 | VALID; the finite computation was repeated completely with own programs, from the definition of the kernel | PROVED with **another kernel**: 308 terms with complex exponents, own programs |
+| Lemmas 3 to 6 (bounds, dual kernels, multipliers, criterion) | VALID, derived again | own versions, PROVED |
+| **Corollary 2** (N041, N045 for s ∉ ℤ; N037, N050 for integers) | VALID, given Theorem 2 of `constructor_A.md` | PROVED from Theorem 1 |
+
+So the new range has two proofs with two independent certificates. The duality and the change of dimension (`constructor_A4.md`, `constructor_A.md`) are common to both.
+
+**What the computer certifies.** The kernel is B = VL with 153 rational numbers β_k(u,v), exponents in ½ℤ (`code_P15/form15.json`). (1) *Exact rational arithmetic:* the sum of B over the three vertices is 28p₁₅, and the linear conditions (E1), (E2) hold. (2) *Exact polynomials and ball arithmetic (FLINT/Arb, 220 bits):* a function Φ_n(τ) is positive for all n ≥ 0 and all τ ≠ 0. For |w| ≥ 20, w = (n−5)/2+iτ/2, this is an expansion in |w|^{−1/2} with a proved remainder on two compact charts that contain |w| = ∞; for |w| ≤ 20 one has n ≤ 45, and finitely many intervals are treated. The dimension d does not enter: if all multipliers are positive, the kernel is positive in every d ≥ 16.
+
+| Program | Whose | Content | Result |
+|---|---|---|---|
+| `code_P15/verify15.py 20 123` | constructor | (1) and (2) | all checks passed (constructor, auditor, integrator; less than a minute) |
+| `code_audit_P15/kernel.py`, `region_a_poly.py`, `region_a.py`, `region_b.py` | hostile auditor | (1) and (2) from the definition, other remainder, other intervals | positive: 968 rectangles, 22 111 intervals |
+| `code_audit_P15/other_orders.py` | hostile auditor | kernels of the orders 5, 7, 9, 11, 13 from scratch, exact | confirms the method and the range up to 13 |
+| `code_blind_P15/verify_all.py certificate.json 1` | blind reader | his kernel: exact conditions, ball arithmetic (one part in double precision with an error allowance) | verified, about 18 minutes |
+
+## The range now
+(s,d) is positive for all real s with min(s,d−s) ≤ 15 in every dimension, for all real 1 < s < d ≤ 58, for all integers 1 < s < d ≤ 59, and for these further pairs: s ≤ 48, d−s ≤ 16 (s real); s = 16, d ≤ 65; s = 49, d = 65; d = 60 and s odd. (d = 58 for all real s: `paper/square-function-riesz-all-odd-kernels`, Theorem 1.2.)
+| Problem | Answered | Open |
+|---|---|---|
+| N041, N045 (s ∉ ℤ) | d ≤ 58; s ≤ 15; d−s ≤ 15; d−s ≤ 16 with s ≤ 48 | all other s ∉ ℤ with d ≥ 59 |
+| N050, N037 (integers n; for N037 (m,n) in place of (n,d)) | d ≤ 59; n ≤ 15; d−n ≤ 15; n = 16, d ≤ 65; d−n = 16, n ≤ 49; d = 60, n odd | all other n with d ≥ 60; the first are d = 60, n = 18, 20, …, 42; there only sets whose lower density vanishes almost everywhere (by N046) |
+| N058 (direct proofs without compactness), N056 (the Riesz transform alone), N046 (second proof) | the same ranges | as before, for the smaller open range |
+**All labels stay as they are** (N041, N045, N050 partial). The theorem is no evidence for order 16: in this class of kernels the best margin at order 16 is negative (numerical).
+
+## The fixes of the hostile audit
+| Issue | Content | Carried out |
+|---|---|---|
+| 1 (completeness) | proof of the constants of Stirling's remainder, which were only quoted | `constructor_P1_order15_v2.md`, Section 4, Part 2 |
+| 2 (cosmetic) | the proofs are complete in the text | ledger |
+| 3 | which places on the sheets change, and which do not | 26 replacements on N037, N041, N045, N046, N050, N056, N058; item (ζ) on N041. On N041, N045 and N050 the further pairs are now listed exactly |
+
+**Integrator (third reader):** read the text and both reports; derived again Section 5 (all pairs from one kernel), Lemma 6 and the case distinction between |w| ≤ 20 and |w| ≥ 20; ran `verify15.py` again (all checks passed). No error found. There is no paper for this part: the paper `square-function-riesz-all-odd-kernels` has the complete proof for min(s,d−s) ≤ 14 and got a dated note.
+
+## Files of Part 3
+| File | Content |
+|---|---|
+| `constructor_P1_order15_v2.md` | the text with the fixes (md5 049d20da091990384e2a785250976829): **use this one** |
+| `constructor_P1_order15.md` | the audited text (md5 10f0d437a996449b88e790420acb85dc) |
+| `audit_hostile_P15.md`, `code_audit_P15/` | hostile audit (md5 01f770fcd06a997e387269a38c65c87f), programs and outputs |
+| `blind_statements_P15.md` | statements for the blind reader (md5 6791c58fb0ff01ab78f7525231a95fcc) |
+| `blind_reconstruction_P15.md`, `code_blind_P15/` | blind reconstruction (md5 0f44e5c071c112adb3a51ec50dacf4ce), certificate (md5 cf83580b9f7bc6d09cc3e6ea2f21fda4), programs, output |
+| `code_P15/` | certificate, verifier, two outputs, tests (`code_P1/` in the text) |
+
+## Record of Part 3
+Published in commit {{COMMIT}}, entered at {{TIME}} PT: sheets N037, N041, N045, N046, N050, N056, N058; `problems.yaml` (the same problems); `catalog/openness/B_riesz.md`; dated notes in the papers that quote the old range.

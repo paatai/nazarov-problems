@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+j= 1 (s,d)=(17,32) vertex sum of B_j exact: True; l=0 tau=1: bhat[B_j] = 0.01364706884, rel. deviation from (D) 2.85e-14
+j= 1 (s,d)=(17,32) vertex sum of B_j exact: True; l=1 tau=0.4: bhat[B_j] = 7.420403515e-5, rel. deviation from (D) 8.0e-13
+j= 1 (s,d)=(17,32) vertex sum of B_j exact: True; l=2 tau=6: bhat[B_j] = 1.96169299e-5, rel. deviation from (D) 6.27e-10
+j= 1 (s,d)=(17,32) vertex sum of B_j exact: True; l=5 tau=3: bhat[B_j] = 1.329674682e-6, rel. deviation from (D) 2.04e-9
+j= 2 (s,d)=(19,34) vertex sum of B_j exact: True; l=0 tau=1: bhat[B_j] = 0.1939084031, rel. deviation from (D) 6.3e-14
+j= 2 (s,d)=(19,34) vertex sum of B_j exact: True; l=1 tau=0.4: bhat[B_j] = 0.001108106023, rel. deviation from (D) 1.69e-12
+j= 2 (s,d)=(19,34) vertex sum of B_j exact: True; l=2 tau=6: bhat[B_j] = 0.0002529207597, rel. deviation from (D) 1.54e-9
+j= 2 (s,d)=(19,34) vertex sum of B_j exact: True; l=5 tau=3: bhat[B_j] = 1.856732256e-5, rel. deviation from (D) 4.63e-9
+j= 5 (s,d)=(25,40) vertex sum of B_j exact: True; l=0 tau=1: bhat[B_j] = 1365.255321, rel. deviation from (D) 4.42e-13
+j= 5 (s,d)=(25,40) vertex sum of B_j exact: True; l=1 tau=0.4: bhat[B_j] = 8.717332103, rel. deviation from (D) 1.05e-11
+j= 5 (s,d)=(25,40) vertex sum of B_j exact: True; l=2 tau=6: bhat[B_j] = 1.32341946, rel. deviation from (D) 1.44e-8
+j= 5 (s,d)=(25,40) vertex sum of B_j exact: True; l=5 tau=3: bhat[B_j] = 0.1260162321, rel. deviation from (D) 3.3e-8
+j=15 (s,d)=(45,60) vertex sum of B_j exact: True; l=0 tau=1: bhat[B_j] = 5.361401808e+18, rel. deviation from (D) 4.4e-12
+j=15 (s,d)=(45,60) vertex sum of B_j exact: True; l=1 tau=0.4: bhat[B_j] = 4.107825484e+16, rel. deviation from (D) 8.74e-11
+j=15 (s,d)=(45,60) vertex sum of B_j exact: True; l=2 tau=6: bhat[B_j] = 2.279914897e+15, rel. deviation from (D) 3.27e-7
+j=15 (s,d)=(45,60) vertex sum of B_j exact: True; l=5 tau=3: bhat[B_j] = 5.156074492e+14, rel. deviation from (D) 3.14e-7
+direct quadrature over R x S^31, l=2, tau=6: 1.958900415e-5 ; relative deviation from the series 0.00142

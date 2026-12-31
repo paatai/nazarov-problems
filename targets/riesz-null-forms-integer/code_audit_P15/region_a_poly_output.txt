@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+rho_0..rho_4: [Fraction(1, 1), Fraction(-1, 8), Fraction(1, 128), Fraction(5, 1024), Fraction(-21, 32768)]
+max e: 116  max degree in h: 71
+P_0: lowest powers of (1-h) with nonzero coefficient: [2, 3, 4]
+P_1: lowest powers of (1-h) with nonzero coefficient: [2, 3, 4]
+P_2: lowest powers of (1-h) with nonzero coefficient: [1, 2, 3]
+P_3: lowest powers of (1-h) with nonzero coefficient: [1, 2, 3]
+P_4: lowest powers of (1-h) with nonzero coefficient: [0, 1, 2]
+weight e+2j >= 4 for all nonzero coefficients: True
+CE, CI for r>=20, cos phi>=-1/8: [2.6698e+7 +/- 3.75e+2] [1.2605e+9 +/- 8.07e+3]
+r=20 phi=1.2: 2h r^-13 Phi = 0.00219690060396, series - value = -1.55e-27, value/weight = 0.0720115
+r=20 phi=1.69: 2h r^-13 Phi = 0.0124071915174, series - value = 5.65e-29, value/weight = 0.109724
+r=50 phi=0.01: 2h r^-13 Phi = 3.83141373883e-5, series - value = -1.3e-37, value/weight = 0.0957853
+r=1000 phi=0.3: 2h r^-13 Phi = 2.97551205957e-5, series - value = 8.81e-63, value/weight = 0.235986
+r=35 phi=0.4: 2h r^-13 Phi = 1.91699542791e-5, series - value = -6.7e-34, value/weight = 0.0234832

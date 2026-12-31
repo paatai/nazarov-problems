@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+r0=20; sums of |coefficients| of A,C,B1,B2: ['2.07e+10', '1.69e+10', '5.35e+10', '2.69e+10']; CE=2.670e+7 CI=1.261e+9; error/weight <= 4.576e-10
+chart 1: 37 rectangles tested, all kept ones have lower bound > [1.005e-7 +/- 4.25e-11]; smallest value at a centre 0.0016664 at (0.9688,0.2166)
+chart 2: 931 rectangles tested, all kept ones have lower bound > [1.005e-7 +/- 4.25e-11]; smallest value at a centre 0.00016642 at (0.5664,0.0171)
+PART (a) PROVED for r0=20

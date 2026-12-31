@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target `riesz-near-planes` (problems N041, N045, N050, N052 in Parts 4, 6 and 7, N051 in Part 6; 30 December 2026, PT)
 
-**Subject.** Let 1 < s < d, s not an integer, m = ⌊s⌋, k = ⌈s⌉. A measure ν ≥ 0 is *reflectionless* if its s-Riesz transform is constant on ν in the weak sense of Jaye and Nazarov, and *nice* if ν(B(x,r)) ≤ Λr^s for all balls. A nonzero nice reflectionless measure exists if N045 fails for (s,d); nobody knows whether there is one for the open pairs. This target describes such measures near planes and at places where they are light. (In Parts 4 to 7 the number s may be an integer.)
+**Subject.** Let 1 < s < d, s not an integer, m = ⌊s⌋, k = ⌈s⌉. A measure ν ≥ 0 is *reflectionless* if its s-Riesz transform is constant on ν in the weak sense of Jaye and Nazarov, and *nice* if ν(B(x,r)) ≤ Λr^s for all balls. A nonzero nice reflectionless measure exists if N045 fails for (s,d); nobody knows whether there is one for the open pairs. This target describes such measures near planes and at places where they are light. (In Parts 4 to 8 the number s may be an integer. Part 8 is about all measures with a bounded transform, not only about reflectionless ones.)
 
 **State of the labels: N041, N045, N050, N051, N052 stay PARTIAL. No new pair (s,d) or (n,d) is settled.** What stays open is said at the end of each part.
 
@@ -362,6 +362,45 @@ Let ν ≥ 0, ν(B(x,r)) ≤ Cr^s, Θ(z,t) = (2πt)^{−s/2}∫e^{−|x−z|²/2
 | `code_X/` | programs of the constructor (in the second one the name of an imported module was corrected) |
 | `code_integrator_X/` | program of the integrator |
 
+# Part 8: measures near m-planes, m ≤ s+15, in every dimension d; sets on submanifolds of dimension ≤ n+15 (text of constructor P1; 30 December 2026)
+
+## Verdict: VERIFIED (hostile audit: Theorem 1 VALID, Theorem 3 VALID WITH FIXES, Corollary 2 only with a new proof, all carried out; blind reconstruction: all three statements PROVED at level 1, by other proofs)
+A finite measure μ on ℝ^d, θ(x,r) = μ(B(x,r))/r^s. A pair (x,r) is *ε-planar* if all but the part ε of the mass of B(x,r) lies within εr of an m-plane through x; N_ε is the set of the other pairs.
+
+| Statement (`constructor_P1_manifolds_v2.md`) | Hostile audit (20:11–20:25 PT) | Blind reconstruction (20:12–20:40 PT) |
+|---|---|---|
+| **Theorem 1.** s ∉ ℤ, (s,m) positive (for example s < m ≤ s+15), d ≥ m: ∬θ²(dr/r)dμ ≤ C(liminf∫\|R^s_δμ\|²dμ + Λ²μ(ℝ^d) + ∬_{N_ε}θ²(dr/r)dμ), with ε, C depending only on s, m, d | VALID (F3–F5 cosmetic) | S1 PROVED: mollified form, projection, compactness |
+| **Corollary 2(a).** R^s_μ bounded on L²(μ), ℋ^s(supp μ) < ∞: for μ-almost every x the integral of θ(x,r)²dr/r over the r < 1 with (x,r) ∈ N_{ε₁} is infinite | the first proof had a false step (density of a set in itself; counterexample in the report). **New proof by the auditor (F1)**, with a smaller number ε₁(s,m,d) in place of ε/2 | S2 PROVED, even with ε/2 for every ε that is admissible in Theorem 1: μ is smoothed at the scale of the distance to the exceptional set, and a lemma on jumps of μ(B(x,r)) |
+| **Corollary 2(b).** Such a μ gives no mass to C¹ submanifolds of dimension ≤ s+15 and to m-dimensional Lipschitz graphs with constant < ε | VALID WITH FIXES: a direct proof (F1) | PROVED for C¹ submanifolds |
+| **Theorem 3.** n ≥ 2 an integer, 0 < ℋⁿ(E) < ∞, Rⁿ bounded on L²(ℋⁿ\|_E), ℋⁿ-almost all of E on countably many C^{1,α} submanifolds of dimension ≤ n+15: E is n-rectifiable | VALID WITH FIXES (F2: the last step is quoted correctly now) | S3 PROVED, with the theorem of Mayboroda and Volberg as the last step |
+
+**What it means.** *N045 (and N041), every d:* a counterexample is, at almost every point and at infinitely many small scales, not close to any plane of dimension ≤ s+15; it gives no mass to C¹ submanifolds of this dimension. *N050, every d:* the answer is yes for sets on C^{1,α} submanifolds of dimension ≤ n+15. **No new pair (s,d) or (n,d) is settled; the labels stay partial.**
+**What it does not give.** For integers there is no version of Theorem 1: the energy of an n-plane is infinite, so errors cannot be absorbed; they are summed over the scales, and this needs a modulus of continuity ω of the tangent planes with ∫₀¹ω(r)²dr/r < ∞. C¹ submanifolds without such a condition stay open for integers.
+**What is by hand and what is not.** The three theorems are proved by hand. They use that the pairs (s,m), m−s ≤ 15, are positive: `targets/riesz-null-forms-integer`, Parts 1 to 3, partly computer-assisted. The numbers m ≤ 62 and m ≤ 64 in the text come from `constructor_P1_fixed_d.md`; they are not used on the sheets as long as the checks of that text are not complete.
+
+## The fixes of the hostile audit
+| Fix | Content | Carried out in `constructor_P1_manifolds_v2.md` |
+|---|---|---|
+| **F1** (essential) | Corollary 2: statement with ε₁, two new proofs | Sections 1 and 4 |
+| F2a, F2b | last step of Theorem 3: Edelen, Naber and Valtorta for the lower density, then Theorem 1.1 of Azzam and Tolsa; list of the theorems used (with the Cotlar inequality of Nazarov, Treil and Volberg) | Section 5, head |
+| F3, F4, F5a, F5b (cosmetic) | N_ε is a Borel set; "bad" for almost all r′; A′ ≥ 2; measurability in Step 4 | Sections 1 and 3 |
+
+**Readers of F1:** the auditor's proof has been read by the integrator, step by step (growth of the smoothed measure, its Riesz transform, the scales that are not planar, absorption); no gap found. The blind reader's proof of the same statement is independent of it.
+
+**Integrator (third reader):** read the text, both reports and all fixes. The two ways to Corollary 2(a) use the same idea, smoothing at the scale of the distance to a good set, with different treatments of the scales at which the ball masses jump.
+
+**Credit.** Tools: the square functions and the last steps for integers are those of Jaye–Nazarov–Tolsa, Mayboroda–Volberg, Azzam–Tolsa and Edelen–Naber–Valtorta; the smoothing is standard for non-doubling measures (suppressed kernels of Nazarov, Treil and Volberg). The auditor found neither statement in a short search. Known: codimension one (Nazarov–Tolsa–Volberg; Jaye–Nazarov–Reguera–Tolsa for d−1 < s < d).
+
+## Files of Part 8
+| File | Content |
+|---|---|
+| `constructor_P1_manifolds_v2.md` | final version with all fixes and a dated note (md5 ce82af64a045c1aa477ddb65a11839ba): **use this one** |
+| `constructor_P1_manifolds.md` | the audited text (md5 f99c95bb06ccc847d198442d82db072d) |
+| `audit_hostile_manifolds.md` | hostile audit (md5 cf8615e35b1f1fa8626cd89236d201a1) |
+| `blind_statements_manifolds.md`, `blind_reconstruction_manifolds.md` | statements (md5 41f04e13eec4a3aa84ae6c54ca8c49c1), blind reconstruction (md5 7fe85b1912473918de96f891264e2758) |
+
+Names in the text: [P] = `../riesz-null-forms-integer/constructor_P1_order15_v2.md`; [A], [A4] = `constructor_A.md`, `constructor_A4.md` there; [I] = `../riesz-square-function/constructor_A.md`. There is no paper for this part.
+
 # Recorded
 
 - Part 1: published in commit 10264144f (30 December 2026, 10:39 PT), entered at 10:59 PT: `problems.yaml` (N041, N045), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1).
@@ -370,5 +409,6 @@ Let ν ≥ 0, ν(B(x,r)) ≤ Cr^s, Θ(z,t) = (2πt)^{−s/2}∫e^{−|x−z|²/2
 - The second paper is final since commit b318a611e (12:14 PT), the first one is version 1.1; entered at 12:20 PT: `problems.yaml` (N045, one sentence), `catalog/openness/B_riesz.md` (P053-Q1).
 - Parts 4 and 5: published in commit 9a627ee5e (13:28 PT), entered at 14:07 PT: `problems.yaml` (N045, N050, N052, one sentence each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P092-Q2).
 - Parts 6 and 7: published in commit 79cfd3340 (30 December 2026, 14:38 PT), entered at 14:47 PT: `problems.yaml` (N045, N050, N051, N052, one sentence or clause each), `catalog/openness/B_riesz.md` (P075-Q1, P086-Q1, P091-Q1, P092-Q2).
+- Part 8: published in commit {{COMMIT}}, entered at {{TIME}} PT: `problems.yaml` (N041, N045, N050), `catalog/openness/B_riesz.md` (P053-Q1, P075-Q1, P086-Q1).
 
 Each part has its entry in `catalog/recheck/LOG.md` and `PROGRESS.md` and a clause in `STATE.md`. N041, N045, N050 stay **partial**, literature status STILL OPEN; N051 and N052 stay **partial**, their literature status is not changed; no count changed.

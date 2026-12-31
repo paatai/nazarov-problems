@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+number of beta: 153  max|beta| = 1.029e+08  distinct pairs: 153
+u>v>=0: True  u+v<=8+k: True  max u: 9.5  k: [0, 1, 2]
+lcm of denominators has the prime factors only 2,5,7? True
+k=0: (E1) sum beta(u,0) = 0 ; (E2) beta(1/2,0)-sum beta(u,1/2) = 0
+k=1: (E1) sum beta(u,0) = 0 ; (E2) beta(1/2,0)-sum beta(u,1/2) = 0
+k=2: (E1) sum beta(u,0) = 0 ; (E2) beta(1/2,0)-sum beta(u,1/2) = 0
+monomials of B: 486  degree -15: True  symmetric in P,Q: True
+smallest exponents of P and R in B: -10.0 -10.0
+(E0) B(P,Q,R)+B(P,R,Q)+B(Q,R,P)-28 p_15 = 0

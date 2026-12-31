@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+vertex sum / (28 p_15) - 1, random triangles: max 4.0e-78
+(A2): |B| M^16 mu^14 for mu -> 0:
+  mu=0.1  short side yz: max 1675.2   short side xy: max 215.025
+  mu=0.01  short side yz: max 271.32   short side xy: max 1137.48
+  mu=0.001  short side yz: max 476.191   short side xy: max 3928.77
+  mu=0.0001  short side yz: max 409.373   short side xy: max 4092.11
+m_0(tau=1.0): quadrature 1.5533123928736  formula (2.1) 1.5533123928736
+m_0(tau=4.0): quadrature 0.00033095014623226  formula (2.1) 0.00033095014623226
+m_1(tau=2.0): quadrature 0.21556029623269  formula (2.1) 0.21556029623269
+m_2(tau=1.0): quadrature 0.0039039287218566  formula (2.1) 0.0039039287218566
+points 20000 all positive; smallest n! m_n |z|^9/(eta^2 |Gamma(z)|^2) = 9.91e-06 at n=17, eta=12.216 (check_random.py, seed 1)

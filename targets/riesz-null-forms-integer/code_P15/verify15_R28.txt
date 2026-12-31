@@ -1,0 +1,69 @@
+Curated by Paata Ivanisvili
+Part 1: 153 coefficients, |beta|<=1.03e+08; vertex sum of VL = 28 p_15 (identity between 9 monomials); all linear conditions hold exactly. 0s
+   n=0: 136 intervals, value at eta=0 33.9
+   n=1: 144 intervals, value at eta=0 0.232
+   n=2: 130 intervals, value at eta=0 0.00695
+   n=3: 126 intervals, value at eta=0 0.000166
+   n=4: 136 intervals, value at eta=0 0.112
+   n=5: 132 intervals, value at eta=0 2.8
+   n=6: 124 intervals, value at eta=0 2.19e+04
+   n=7: 114 intervals, value at eta=0 2.48e+04
+   n=8: 102 intervals, value at eta=0 4.92e+06
+   n=9: 112 intervals, value at eta=0 3.46e+07
+   n=10: 104 intervals, value at eta=0 1.67e+08
+   n=11: 98 intervals, value at eta=0 9.77e+08
+   n=12: 90 intervals, value at eta=0 6.4e+09
+   n=13: 82 intervals, value at eta=0 3.8e+10
+   n=14: 80 intervals, value at eta=0 1.94e+11
+   n=15: 80 intervals, value at eta=0 8.59e+11
+   n=16: 77 intervals, value at eta=0 3.37e+12
+   n=17: 75 intervals, value at eta=0 1.19e+13
+   n=18: 73 intervals, value at eta=0 3.85e+13
+   n=19: 73 intervals, value at eta=0 1.15e+14
+   n=20: 73 intervals, value at eta=0 3.22e+14
+   n=21: 71 intervals, value at eta=0 8.46e+14
+   n=22: 71 intervals, value at eta=0 2.11e+15
+   n=23: 67 intervals, value at eta=0 5.03e+15
+   n=24: 69 intervals, value at eta=0 1.15e+16
+   n=25: 65 intervals, value at eta=0 2.52e+16
+   n=26: 63 intervals, value at eta=0 5.34e+16
+   n=27: 59 intervals, value at eta=0 1.1e+17
+   n=28: 57 intervals, value at eta=0 2.19e+17
+   n=29: 59 intervals, value at eta=0 4.25e+17
+   n=30: 55 intervals, value at eta=0 8.04e+17
+   n=31: 55 intervals, value at eta=0 1.49e+18
+   n=32: 53 intervals, value at eta=0 2.69e+18
+   n=33: 52 intervals, value at eta=0 4.78e+18
+   n=34: 50 intervals, value at eta=0 8.32e+18
+   n=35: 46 intervals, value at eta=0 1.42e+19
+   n=36: 42 intervals, value at eta=0 2.39e+19
+   n=37: 46 intervals, value at eta=0 3.97e+19
+   n=38: 44 intervals, value at eta=0 6.47e+19
+   n=39: 42 intervals, value at eta=0 1.04e+20
+   n=40: 42 intervals, value at eta=0 1.65e+20
+   n=41: 37 intervals, value at eta=0 2.59e+20
+   n=42: 37 intervals, value at eta=0 4.02e+20
+   n=43: 35 intervals, value at eta=0 6.17e+20
+   n=44: 37 intervals, value at eta=0 9.35e+20
+   n=45: 39 intervals, value at eta=0 1.4e+21
+   n=46: 36 intervals, value at eta=0 2.09e+21
+   n=47: 34 intervals, value at eta=0 3.07e+21
+   n=48: 34 intervals, value at eta=0 4.49e+21
+   n=49: 32 intervals, value at eta=0 6.5e+21
+   n=50: 29 intervals, value at eta=0 9.34e+21
+   n=51: 27 intervals, value at eta=0 1.33e+22
+   n=52: 26 intervals, value at eta=0 1.88e+22
+   n=53: 26 intervals, value at eta=0 2.65e+22
+   n=54: 25 intervals, value at eta=0 3.69e+22
+   n=55: 25 intervals, value at eta=0 5.12e+22
+   n=56: 24 intervals, value at eta=0 7.05e+22
+   n=57: 23 intervals, value at eta=0 9.66e+22
+   n=58: 22 intervals, value at eta=0 1.32e+23
+   n=59: 20 intervals, value at eta=0 1.78e+23
+   n=60: 17 intervals, value at eta=0 2.4e+23
+Part 3: n=0,...,61, |w|<=28: Phi>0 (3854 intervals; smallest normalized value at a midpoint 1.09e-06 at (n,eta)=(9, 4.777437311131507)). 6s
+   error (Stirling remainder and terms eps^e, e>30) divided by eps^4: 2.07e-11
+   chart 1 (1-h=kappa*eps^2): 64 rectangles, smallest centre value 0.00862. 8s
+   chart 2 (eps=mu*sigma, 1-h=sigma^2): 486 rectangles, smallest centre value 0.000137. 15s
+Part 2: r>=28, Re w>=-5/2: 2h r^(-13) Phi >= 1e-7 max(eps^2,1-h)^2. 15s
+ALL REQUESTED CHECKS PASSED

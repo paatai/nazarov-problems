@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Part 1: 153 coefficients, |beta|<=1.03e+08; vertex sum of VL = 28 p_15 (identity between 9 monomials); all linear conditions hold exactly. 0s
+Part 3: n=0,...,45, |w|<=20: Phi>0 (2625 intervals; smallest normalized value at a midpoint 1.09e-06 at (n,eta)=(9, 4.777437311131507)). 4s
+ALL REQUESTED CHECKS PASSED
+   error (Stirling remainder and terms eps^e, e>30) divided by eps^4: 9.04e-09
+   chart 1 (1-h=kappa*eps^2): 68 rectangles, smallest centre value 0.00167. 2s
+   chart 2 (eps=mu*sigma, 1-h=sigma^2): 562 rectangles, smallest centre value 0.000145. 11s
+Part 2: r>=20, Re w>=-5/2: 2h r^(-13) Phi >= 1e-7 max(eps^2,1-h)^2. 11s
+ALL REQUESTED CHECKS PASSED

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+terms 308; exact check of (E1),(E2),(E3): OK (152 unordered triples of exponents, side conditions at exponents ['8', '15/2+1i', '15/2', '15/2-1i'])
+region (i): E_n(eta) >= 4.0e-07 eta^2/|z| for n=0..44, |z|<=30, and E_1(0)>0: VERIFIED (493s)
+n=0, 29<=eta<=exp(10.1): G >= 6.0e-07: VERIFIED, smallest certified G-e0 2.36e-06, 169 intervals (10s)
+region (ii): G >= 6.0e-07 sin(theta) for 3.40<=log|z|<=100.0, y>=8 (all theta<=pi/2 for log|z|>=10): VERIFIED; smallest certified G-e0 = 3.62e-06, cells 24139 (567s)
+region (iii): omega(exp(t1-2pi/k0)) = 7.48e-09, need 2 omega <= E0/2 = 2.0e-07 : VERIFIED

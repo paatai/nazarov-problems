@@ -1,0 +1,90 @@
+Curated by Paata Ivanisvili
+
+# Every dimension d: a counterexample to N041/N045 is more than (s+15)-dimensional at infinitely many scales; N050 for sets on submanifolds of dimension <= n+15
+
+Constructor P1, 30/31 December 2026. **Status: PROVED (by hand), not yet audited**; it uses the positive pairs of [P] = `constructor_P1_order15.md` (computer-assisted). [A], [A4] = `constructor_A.md`, `constructor_A4.md` in `targets/riesz-null-forms-integer/`; [I] = `constructor_A.md` in `targets/riesz-square-function/`. Published theorems used (only for integers): [JNT18, Theorem 3.2], [AT15, Theorem 7.1], in the form quoted in [I], 8.2, 8.3.
+
+*Idea.* The quadratic form of the three-point kernel B of a positive pair (s,m) is non-negative at a point x if all differences y-x lie in ONE m-plane. The kernel depends only on distances, so it can be used in R^d for every d>=m. At the scales where mu near x is close to an m-plane one projects to this plane; the errors are small multiples of the Wolff energy (s not an integer) or summable (smooth manifolds).
+
+## 1. Statements
+1<s<m<=d; R^s, growth, B_x, M, mu_min (largest, smallest distance; mu_min is called mu in [A]) as in [I], [A]. mu is a finite measure on R^d with growth Lambda, theta(x,r)=mu(B(x,r))/r^s, W(mu)=int int_0^oo theta(x,r)^2(dr/r)dmu(x).
+**Definition.** Let 0<eps<1. (x,r), x in supp mu, is *eps-planar* (for mu and m) if there is an m-dimensional linear subspace T with mu({y in B(x,r): dist(y,x+T)>eps r})<=eps mu(B(x,r)). N_eps is the set of all pairs that are not eps-planar. (It is universally measurable, being the complement of an analytic set.)
+
+> **Theorem 1.** Let s be not an integer and (s,m) a positive pair, for example s<m<=s+15, or m<=62. Let d>=m. There are eps in (0,1) and C, depending only on s, m, d, such that for every finite measure mu on R^d with growth Lambda
+> W(mu)<=C(liminf_{delta->0}int|R^s_delta mu|^2dmu+Lambda^2mu(R^d)+int int_{N_eps}theta(x,r)^2(dr/r)dmu(x)).
+>
+> **Corollary 2 (N045, every d).** Let s>1 be not an integer, mu a finite measure on R^d with growth, R^s_mu bounded on L^2(mu), H^s(supp mu)<oo, m and eps as in Theorem 1. Then for mu-almost every x
+> int_0^1 1{(x,r) in N_{eps/2}}theta(x,r)^2dr/r=oo.
+> In particular mu(F)=0 for every Borel set F such that every x in F has an m-plane T_x through x with limsup_{y->x, y in F}dist(y,T_x)/|y-x|<eps/2; for example for every C^1 submanifold F of dimension <=s+15 and for every m-dimensional Lipschitz graph F with constant <eps/2.
+>
+> **Theorem 3 (integers).** Let n>=2 be an integer, d>n, E in R^d, 0<H^n(E)<oo, R^n bounded on L^2(H^n|_E). Suppose that H^n-almost all of E is covered by countably many C^{1,alpha} submanifolds of R^d (alpha>0 may depend on the submanifold) of dimension at most n+15 (or at most 64). Then E is n-rectifiable.
+> More precisely: let (s,m) be stably positive (Definition in Section 5), s an integer or not, Gamma an embedded m-dimensional C^{1,alpha} submanifold, K a compact subset of Gamma. There is C with
+> int int_0^oo|r^{-s}int psi((y-x)/r)dmu(y)|^2(dr/r)dmu(x)<=C(liminf_{delta->0}int|R^s_delta mu|^2dmu+Lambda^2mu(K)), psi(u)=u phi_0(|u|), phi_0 smooth on [0,oo) with bounded support,
+> for all finite mu with growth Lambda and mu(R^d\K)=0; if s=n is an integer, the same bound holds for int int_0^oo beta_{mu,2}(x,r)^2(mu(B(x,r))/r^n)(dr/r)dmu(x) ([I], Theorem 5(c)).
+
+"Positive for s<m<=s+15": [P], Theorem 1; "m<=62", "m<=64": `constructor_P1_fixed_d.md`, Theorem 2.
+
+## 2. Tools
+B is a kernel of the positive pair (s,m), normalized so that its vertex sum is 2(s-1)p_s. p=|x-y|, q=|x-z|, r=|y-z|, k(x,y,z)=M^{-s-1}mu_min^{1-s}; |B|<=Ck by (A2). W_delta=int int_delta^oo theta^2(dr/r)dmu; it is finite, since theta(x,r)<=min(Lambda,mu(R^d)r^{-s}). In Sections 2-4 Lambda=1 (all terms are homogeneous of degree 3 in mu, N_eps does not change). ||mu||=mu(R^d).
+**(2.1)** By [I], 5.2 ([A], Section 7, items 2, 3; only (A1), (A2) are used, and they do not involve the dimension) |int Q_{x,delta}dmu(x)-2(s-1)int|R^s_delta mu|^2dmu|<=C||mu||, Q_{x,delta}=int int_{p,q>delta}B_x(y,z)dmu(y)dmu(z).
+**(2.2)** By [I], 6.4, up to its last display (this part uses only 1<s<d, s not an integer, and growth) there are finitely many admissible functions psi_1,...,psi_N on R^d (admissible: [I], Theorem 3, without the exceptional case), depending only on s and d, with W_delta<=C(sum_jint int_delta^oo|V^{psi_j}_rmu(x)|^2(dr/r)dmu(x)+||mu||), V^psi_rmu(x)=r^{-s}int psi((y-x)/r)dmu(y). Let all psi_j have their support in {a_1<=|u|<=b_1}, 0<a_1<=1<=b_1.
+**(2.3)** Let T be an m-dimensional subspace of R^d and nu a measure on T with a bounded density and compact support in T\{0}. Then int int B_0dnu dnu>=c_0 sum_{j<=N}int_0^oo|r^{-s}int psi_j(v/r)dnu(v)|^2dr/r, c_0>0 depends only on s, m, d.
+*Proof of (2.3).* Write psi_j=phi(|u|)Y(u/|u|), Y of degree l. The restriction of Y to the unit sphere of T is a sum of spherical harmonics of T of degrees l'<=l, with norms bounded independently of T. If l != 1, int phi(t)t^{s-1}dt=0, and this is all that is needed for each l'; if l=1 the restriction has degree 1. So psi_j|_T is a finite sum of admissible functions on R^m. By (A3) and Plancherel's formula ([I], (5.5); [A], Section 7, item 5) the square function of each of them is bounded by int int B_0dnu dnu. []
+
+**Lemma 4.** *For A>=0 and delta>0, int int int 1{p,q>delta, mu_min<=2^{-A}M} k (1+log^2(p/q)) dmu^3 <= C(1+A)^2 2^{-A}(W_delta+||mu||).*
+*Proof.* Let v be a vertex of the smallest side, its other end at a distance in [2^i,2^{i+1}) from v, the third point at a distance in [2^k,2^{k+1}) from v; so i<=k-A+2. Then k(x,y,z)<=C2^{-k(s+1)+i(1-s)} and |log(p/q)|<=C(1+k-i). Put theta_i=2^{-is}mu(B(v,2^{i+1})).
+*Terms with 2^{i+1}>delta:* the integral over the two other points is at most C sum_{n>=A-2}2^{-n}(1+n)^2sum_{2^{i+1}>delta}theta_itheta_{i+n}<=C(1+A)^22^{-A}sum_{2^{i+1}>delta}theta_i^2<=C(1+A)^22^{-A}int_delta^oo theta(v,r)^2dr/r.
+*Terms with 2^{i+1}<=delta:* then the smallest side is r, so p/q is in [1/2,2] and 2^{k+1}>delta. With theta<=C they are at most C sum_{2^{k+1}>delta}min(delta 2^{-k},2^{-A})<=C(1+A)2^{-A}. Integrate over v. []
+
+## 3. Proof of Theorem 1
+Constants C do not depend on the parameters L>=1, A>=1, A'>=1, eps, which are chosen in this order at the end; C_L, C_{A,L} may depend on the indicated ones. delta>0 is fixed.
+**Step 1 (localization in log|y-x|).** Let chi in C_c^oo((-1/2,1/2)), int chi^2=1, chi_u(y)=L^{-1/2}chi((log|y-x|-u)/L), u in R. Then int chi_u(y)chi_u(z)du=g(L^{-1}log(p/q)) with |1-g(v)|<=Cv^2. Let sigma_u=chi_u 1{|y-x|>delta}mu and q_u(x)=int int B_xdsigma_udsigma_u. By Lemma 4 (A=0)
+(3.1) Q_{x,delta}=int_R q_u(x)du+e_1(x), int|e_1|dmu<=CL^{-2}(W_delta+||mu||).
+Let rho=e^{u+L}. sigma_u lives in {e^{-3L/2}rho<|y-x|<e^{-L/2}rho}. Call u *bad* (for x) if (x,r') is in N_eps for all r' in [e^2rho,e^3rho], and *good* otherwise. Let a_u=theta(x,e^2rho), b_u=theta(x,e^3rho). If u is bad, a_u^2<=e^{2s}int_{e^2rho}^{e^3rho}1_{N_eps}theta(x,r)^2dr/r; so int_{bad}a_u^2du<=C int_0^oo 1_{N_eps}theta(x,r)^2dr/r. And the integral of b_u^2 over the u with sigma_u != 0 is at most int_delta^oo theta(x,r)^2dr/r. Call a pair (y,z) *fat* if mu_min>2^{-A}M. For fat pairs |B|<=C_AM^{-2s}, and M>=e^{-3L/2}rho on the support of sigma_u x sigma_u. Let n_u(x)=int int_{not fat}k d|sigma_u|d|sigma_u|; by Lemma 4, int int n_u(x)du dmu(x)<=C(1+A)^22^{-A}(W_delta+||mu||).
+**Step 2 (bad u).** |q_u(x)|<=C_{A,L}a_u^2+C n_u(x).
+**Step 3 (good u).** There are rho' in [e^2rho,e^3rho] and T with mu(B(x,rho')\G)<=eps mu(B(x,rho')), G={y in B(x,rho'): dist(y,x+T)<=eps rho'}. Let h=e^{-2L}2^{-A'}rho and suppose
+(3.2) 2e^3 eps rho<=h, that is eps<=2^{-A'-1}e^{-2L-3}.
+Let nu be the image of sigma_u|_G under y->P_T(y-x), convolved with a mollifier phi_h>=0 on T with support in {|v|<=h}. Then int int B_0dnu dnu=int int_{GxG}B^h(y,z)dsigma_udsigma_u, where B^h(y,z) is the mean of B_0(P_T(y-x)+v,P_T(z-x)+w) with the weight phi_h(v)phi_h(w). For y in G the point P_T(y-x)+v differs from y-x by at most eps rho'+h<=2h, and 2h<=2^{-A'+1}|y-x| on the support of sigma_u.
+(a) *Fat pairs in G x G.* After division by M the three sides lie in [2^{-A},1] and change by at most 4h/M<=4*2^{-A'}. B is continuous, hence uniformly continuous on the compact set of the triples in question; so |B-B^h|<=eta M^{-2s} with eta=eta(A,A')->0 as A'->oo. These pairs contribute at most C_L eta b_u^2 to q_u-int int B_0dnu dnu.
+(b) *Fat pairs not in G x G* contribute at most C_{A,L}eps b_u^2.
+(c) *Pairs that are not fat.* |B|<=Ck. For y,z in G: |P_T(y-x)+v|>=p/2, |P_T(z-x)+w|>=q/2, and the mean of |P_T(y-z)+v-w|^{1-s} is at most C max(|P_T(y-z)|,h)^{1-s}, because s-1<m; since |y-z|<=|P_T(y-z)|+2eps rho'<=|P_T(y-z)|+h, it is at most C r^{1-s}. By (A2) |B^h(y,z)|<=CM^{-s-1}(p^{1-s}+q^{1-s}+r^{1-s})<=3Ck. So these pairs contribute at most C n_u(x).
+Hence, with (2.3) and psi=psi_j,
+(3.3) q_u(x)>=c_0sum_jint_0^oo|V^j_r|^2dr/r-(C_L eta+C_{A,L}eps)b_u^2-C n_u(x), V^j_r=r^{-s}int psi_j(v/r)dnu(v).
+**Step 4 (comparison of the square functions).** Let r>=C'delta, C'=2/a_1. Only points with a_1r/2<=|y-x|<=2b_1r contribute to V^j_r and to V^{psi_j}_rmu(x); in particular |y-x|>delta. V^j_r=0 unless r is in J_u=[e^{-3L/2}rho/(2b_1),2e^{-L/2}rho/a_1]; let L be so large that 2b_1r<=rho for r in J_u. For these y, |chi_u(y)-L^{-1/2}chi((log r-u)/L)|<=CL^{-3/2}. The points outside G have mass <=eps mu(B(x,rho')), and |psi_j((P_T(y-x)+v)/r)-psi_j((y-x)/r)|<=C2h/r<=C2^{-A'}. So for r in J_u
+|V^j_r-L^{-1/2}chi((log r-u)/L)V^{psi_j}_rmu(x)|<=CL^{-3/2}theta(x,2b_1r)+C_L(eps+2^{-A'})b_u.
+Use |a|^2>=|b|^2/2-|a-b|^2, and integrate over r>=C'delta and over the good u. For the bad u, int L^{-1}chi((log r-u)/L)^2|V^{psi_j}_rmu(x)|^2dr/r<=C_La_u^2, as |V^{psi_j}_rmu(x)|<=C theta(x,2b_1r). Since int L^{-1}chi((log r-u)/L)^2du=1,
+int_{good}int_0^oo|V^j_r|^2(dr/r)du>=(1/2)int_{C'delta}^oo|V^{psi_j}_rmu(x)|^2dr/r-C_Lint_{bad}a_u^2du-[CL^{-2}+C_L(eps+2^{-A'})^2]int_delta^oo theta(x,r)^2dr/r.
+**Step 5 (conclusion).** Integrate Steps 1-4 over x. With W_N=int int_{N_eps}theta^2(dr/r)dmu and (2.1)
+(c_0/2)sum_jint int_{C'delta}^oo|V^{psi_j}_rmu|^2(dr/r)dmu<=2(s-1)int|R^s_delta mu|^2dmu+C||mu||+C_{A,L}W_N+E(W_delta+||mu||),
+E=CL^{-2}+C(1+A)^22^{-A}+C_L eta(A,A')+C_{A,L}eps+C_L(eps+2^{-A'})^2. The scales delta<=r<=C'delta contribute at most C||mu|| to the left side. By (2.2) W_delta<=C_1[int|R^s_delta mu|^2dmu+||mu||+C_{A,L}W_N+E W_delta], where C_1 depends only on s, m, d. Choose L, then A, then A', then eps with (3.2) such that C_1E<=1/2, and absorb the last term (W_delta<oo). Let delta->0 along a sequence that realizes the lower limit. []
+
+## 4. Proof of Corollary 2
+Let F_0 be the set of x for which the integral is finite, and suppose mu(F_0)>0. By the density theorem and Egorov's theorem there are a compact F' in F_0, mu(F')>0, and numbers r_0, k_0 such that for x in F': int_0^1 1_{N_{eps/2}}theta^2dr/r<=k_0, and mu(B(x,r)\F')<=(eps/4)mu(B(x,r)) for r<r_0. Let mu'=mu|_{F'}. If x in F', r<r_0 and (x,r) is (eps/2)-planar for mu, then it is eps-planar for mu', because (eps/2)mu(B(x,r))<=(eps/2)(1-eps/4)^{-1}mu'(B(x,r))<=eps mu'(B(x,r)). So the last integral in Theorem 1 for mu' is at most k_0mu(F')+mu(R^d)^3int_{r_0}^oo r^{-2s-1}dr<oo. R^s_{mu'} is bounded on L^2(mu'). By Theorem 1 W(mu')<oo, so mu'(B(x,r))=o(r^s) for mu'-almost every x, and mu'=0 by the density theorem since H^s(supp mu')<oo ([I], 6.7). Contradiction.
+*Last statement.* mu|_F satisfies the hypotheses of the Corollary. For x in F there is r_x>0 with dist(y,T_x)<=(eps/2)r for all y in F cap B(x,r), r<r_x; so (x,r) is (eps/2)-planar for mu|_F, r<r_x, and the integral of the Corollary for mu|_F is finite at every x in F. Hence mu(F)=0. A C^1 submanifold of dimension m_1, s<m_1<=s+15, satisfies the condition for m=m_1 with limsup=0; if m_1<s, then mu(F)=0 by growth. []
+
+## 5. Proof of Theorem 3
+**Definition.** B is *stable* if there are kappa_0 in (0,1/4], C with
+(A4) |B(P-a,Q-b,R-c)-B(P,Q,R)|<=C kappa M^{-s-1}mu_min^{1-s}
+for all triples (P,Q,R), (P-a,Q-b,R-c) of squared distances and 0<kappa<=kappa_0 with |a|<=kappa P, |b|<=kappa Q, |c|<=kappa R, |a-b|<=kappa M R^{1/2}, |a-c|<=kappa M Q^{1/2}, |b-c|<=kappa M P^{1/2}. (s,m) is *stably positive* if it is positive with a stable kernel.
+**Lemma 5.** *All pairs (s,m) with s>1 and s<=15 or m-s<=15, and all pairs of Theorem 2 of constructor_P1_fixed_d.md are stably positive.*
+*Proof.* (i) *Explicit kernels:* B=VL as in (2.1) of [P] (any H>1 in (1/2)Z, with (E1)), or box^iB of such a kernel. Let M=1. If mu_min>=1/4, B is smooth near the compact set in question. If mu_min=R^{1/2}<1/4, B is a finite sum of terms (P-Q)^jR^bg(P,Q,R), j>=0 an integer, g smooth, b+j/2>=1-H ([P], Lemma 3; for box^iB with H+i and the order s+2i). R^b and g change by O(kappa) (relatively, absolutely); |P-Q|<=2R^{1/2} and |a-b|<=kappa R^{1/2}, so (P-Q)^j changes by at most C kappa R^{j/2}. The total change is <=C kappa R^{1-H}=C kappa mu_min^{1-s}. If mu_min=P^{1/2}: finite sums of (Q-R)^jP^bg, and |b-c|<=kappa P^{1/2}. If mu_min=Q^{1/2}: symmetry. (ii) *Integration over fibres:* I_jB'(P,Q,R) is the integral of B' at (P,Q,R)+w against a positive measure in w>=0 ([A], (3.1)). The conditions on (a,b,c) for (P,Q,R) imply those for (P,Q,R)+w; so the difference is at most C kappa I_j[M^{-s'-1}mu_min^{1-s'}]<=C kappa M^{-s-1}mu_min^{1-s} ([A], Lemma 3.2), s=s'-j. (iii) All pairs named are positive with kernels obtained from kernels as in (i) by restriction to a smaller dimension (the kernel does not change) and by operators I_j, j>=1 ([P], Section 5; constructor_P1_fixed_d, Sections 2 and 5; [A4], Theorem 8(a)). []
+
+**Lemma 6.** *Let T be an m-dimensional subspace, N_T the projection to its orthogonal complement, t=max(p,q), 0<omega<=omega_0 (small), and |N_T(y-x)|<=omega p, |N_T(z-x)|<=omega q, |N_T(y-z)|<=omega r. Let B^T_x(y,z) be the value of B at the squared distances of the projections to T. Then |B_x(y,z)-B^T_x(y,z)|<=C omega^2k(x,y,z).*
+*Proof.* With n_y=N_T(y-x), n_z=N_T(z-x) the squared distances change by a=|n_y|^2<=omega^2P, b=|n_z|^2<=omega^2Q, c=|n_y-n_z|^2<=omega^2R; |a-b|<=|n_y-n_z|(|n_y|+|n_z|)<=2omega^2rM; |a-c|<=|n_z|(2|n_y|+|n_z|)<=3omega^2qM; |b-c|<=|n_y|(2|n_z|+|n_y|)<=3omega^2pM. Use (A4) with kappa=3omega^2. []
+
+*The estimate on K.* Constants may depend on K, Gamma, s, m, d, psi. For x in K let T=T_xGamma. As K is compact and Gamma is embedded and C^{1,alpha}, there is rho in (0,1) such that for x in K the set K cap B(x,rho) lies in the graph of a function over x+T with gradient at most omega(u)=C_Ku^alpha at distance <=u from x, omega(rho)<=omega_0. So Lemma 6 applies to y,z in K, p,q<rho, with omega=omega(t). Also mu(K)<=C Lambda.
+*Far pairs:* if t>=rho, then M>=rho, and int int_{t>=rho}|B_x|dmu dmu<=C int int(|y-z|^{1-s}+|x-y|^{1-s})dmu dmu<=C Lambda^2.
+*Near pairs:* int int int_{p,q<rho}|B_x-B^T_x|dmu^3<=C int int int_{p,q<rho}t^{2alpha}k dmu^3<=C Lambda^2mu(K), since the sum in the proof of Lemma 4 gets the factor 2^{2alpha k}, 2^k<=2rho.
+Let nu_x be the image of mu restricted to {delta<|y-x|<rho} under y->P_T(y-x), and Q^T_x=int int B_0dnu_xdnu_x=int int_{delta<p,q<rho}B^T_xdmu dmu. With (2.1) (for growth Lambda)
+int Q^T_xdmu(x)<=2(s-1)int|R^s_delta mu|^2dmu+C Lambda^2mu(K).
+nu_x is a finite measure on T with growth C Lambda (if P_T(y-x), P_T(y'-x) lie in a ball of radius u, then |y-y'|<=3u), and it vanishes in {|v|<delta/2}. By [I], 5.3 and (5.5), which hold for every positive pair ([A], Section 7), Q^T_x>=0 and int_0^oo|r^{-s}int psi(v/r)dnu_x(v)|^2dr/r<=C Q^T_x for psi(u)=u phi_0(|u|) (on T this is the function of the same type).
+Let phi_0(t)=0 for t>=b. For delta<=r<=rho/(2b) the vectors V^psi_rmu(x) and r^{-s}int psi(v/r)dnu_x differ by at most C Lambda(omega(2br)+(delta/r)^{s+1}) (first term: |psi(u)-psi(P_Tu)|<=C|N_Tu|; second term: the points with |y-x|<=delta), and the square of this has integral <=C Lambda^2 with respect to dr/r. For r>=rho/(2b) |V^psi_rmu(x)|<=C r^{-s}mu(K), and the integral of the square is <=C Lambda^2. So int int_delta^oo|V^psi_rmu|^2(dr/r)dmu<=C(int|R^s_delta mu|^2dmu+Lambda^2mu(K)). Let delta->0. If s=n is an integer, take the bump phi_0 of [JNT18]; [JNT18, Theorem 3.2] holds for every measure with growth on R^d and gives the bound for beta_{mu,2}, exactly as in [I], 8.2. (Only int_0^1omega(u)^2du/u<oo was used.)
+*Rectifiability.* We may assume that E is a Borel set. Let K be a compact subset of one of the submanifolds, of dimension m_1. If m_1<=n nothing is to be shown. Otherwise n<m_1<=n+15 (or m_1<=64) and (n,m_1) is stably positive. Let mu=H^n|_{E cap K}. R^n is bounded on L^2(mu), so mu has growth ([I], 6.5) and int|R^n_delta mu|^2dmu<=||R^n||^2mu(K). So int_0^1beta_{mu,2}(x,r)^2(mu(B(x,r))/r^n)dr/r<oo for mu-almost every x, and by [AT15, Theorem 7.1] E cap K is n-rectifiable, as in [I], 8.3. Countably many K cover almost all of E. []
+
+## 6. What an auditor should attack first
+(i) Step 3(c): the bound |B^h|<=Ck for pairs in G that are close to each other (this is why the projected measure is mollified at the scale h and why eps rho' <= h). (ii) Lemma 4, the terms with 2^i<delta, and that n_u is integrated over u and x, not estimated pointwise. (iii) The order of the choice of L, A, A', eps, and that C_1, c_0 do not depend on them. (iv) (2.2): that [I], 6.4, gives it for all measures with growth, and that N and psi_j depend only on s, d. (v) (2.3): restriction of harmonics of degree l != 1 that contain degree 1. (vi) Lemma 6: the three differences. (vii) Corollary 2, last statement.
+
+## 7. Remarks
+1. Every new positive pair (s,m) improves the number s+15 in Theorem 1 and Corollary 2 for this s, in every dimension.
+2. For integers the localization error L^{-2}W_delta in (3.1) cannot be absorbed, because the density of a flat measure does not tend to 0. I do not have Theorem 1 for integers; Theorem 3 is what remains. I do not know whether Theorem 3 holds for C^1 submanifolds without a Dini condition.
+3. No literature search was made for this text.

@@ -1,0 +1,52 @@
+Curated by Paata Ivanisvili
+R0 = 20  n = 0,...,45
+n=0: exact values at eta=0 that must be 0: (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+n=2: exact values at eta=0 that must be 0: (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+n=4: exact values at eta=0 that must be 0: (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+n= 0 intervals  770 first [0,1/64] leading coefficient at 0: 33.9323
+n= 1 intervals  733 first [0,1/32] leading coefficient at 0: 0.231637
+n= 2 intervals  758 first [0,1/64] leading coefficient at 0: 0.00694807
+n= 3 intervals  741 first [0,1/32] leading coefficient at 0: 0.000166489
+n= 4 intervals  726 first [0,1/64] leading coefficient at 0: 0.111794
+n= 5 intervals  692 first [0,1/32] leading coefficient at 0: 2.79513
+n= 6 intervals  670 first [0,1/32] leading coefficient at 0: 21926.2
+n= 7 intervals  655 first [0,1/32] leading coefficient at 0: 24811.8
+n= 8 intervals  630 first [0,1/32] leading coefficient at 0: 4.91968e+6
+n= 9 intervals  620 first [0,1/32] leading coefficient at 0: 3.46305e+7
+n=10 intervals  618 first [0,1/16] leading coefficient at 0: 1.66991e+8
+n=11 intervals  608 first [0,1/16] leading coefficient at 0: 9.76662e+8
+n=12 intervals  592 first [0,1/16] leading coefficient at 0: 6.39688e+9
+n=13 intervals  585 first [0,1/16] leading coefficient at 0: 3.79598e+10
+n=14 intervals  573 first [0,1/16] leading coefficient at 0: 1.93787e+11
+n=15 intervals  566 first [0,1/16] leading coefficient at 0: 8.59360e+11
+n=16 intervals  564 first [0,1/16] leading coefficient at 0: 3.37334e+12
+n=17 intervals  555 first [0,1/16] leading coefficient at 0: 1.19266e+13
+n=18 intervals  550 first [0,1/16] leading coefficient at 0: 3.85377e+13
+n=19 intervals  543 first [0,1/16] leading coefficient at 0: 1.15187e+14
+n=20 intervals  534 first [0,1/16] leading coefficient at 0: 3.21666e+14
+n=21 intervals  534 first [0,1/16] leading coefficient at 0: 8.46194e+14
+n=22 intervals  521 first [0,1/16] leading coefficient at 0: 2.11139e+15
+n=23 intervals  507 first [0,1/16] leading coefficient at 0: 5.02553e+15
+n=24 intervals  502 first [0,1/16] leading coefficient at 0: 1.14654e+16
+n=25 intervals  491 first [0,1/16] leading coefficient at 0: 2.51742e+16
+n=26 intervals  483 first [0,1/16] leading coefficient at 0: 5.33804e+16
+n=27 intervals  474 first [0,1/16] leading coefficient at 0: 1.09640e+17
+n=28 intervals  456 first [0,1/16] leading coefficient at 0: 2.18694e+17
+n=29 intervals  444 first [0,1/16] leading coefficient at 0: 4.24599e+17
+n=30 intervals  431 first [0,1/16] leading coefficient at 0: 8.04015e+17
+n=31 intervals  417 first [0,1/16] leading coefficient at 0: 1.48753e+18
+n=32 intervals  401 first [0,1/16] leading coefficient at 0: 2.69326e+18
+n=33 intervals  388 first [0,1/16] leading coefficient at 0: 4.77885e+18
+n=34 intervals  369 first [0,1/16] leading coefficient at 0: 8.32080e+18
+n=35 intervals  352 first [0,1/16] leading coefficient at 0: 1.42336e+19
+n=36 intervals  334 first [0,1/16] leading coefficient at 0: 2.39460e+19
+n=37 intervals  312 first [0,1/16] leading coefficient at 0: 3.96599e+19
+n=38 intervals  287 first [0,1/16] leading coefficient at 0: 6.47227e+19
+n=39 intervals  261 first [0,1/16] leading coefficient at 0: 1.04161e+20
+n=40 intervals  234 first [0,1/16] leading coefficient at 0: 1.65437e+20
+n=41 intervals  209 first [0,1/16] leading coefficient at 0: 2.59500e+20
+n=42 intervals  174 first [0,1/16] leading coefficient at 0: 4.02256e+20
+n=43 intervals  144 first [0,1/16] leading coefficient at 0: 6.16584e+20
+n=44 intervals  100 first [0,1/16] leading coefficient at 0: 9.35073e+20
+n=45 intervals    3 first [0,1/16] leading coefficient at 0: 1.40375e+21
+ALL POSITIVE; total number of intervals: 22111
