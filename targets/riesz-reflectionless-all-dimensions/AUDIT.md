@@ -1,6 +1,8 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `riesz-reflectionless-all-dimensions` (problems N052(a), N047; every dimension d ≥ 3; text H; 30 December 2026, PT)
+# AUDIT — target `riesz-reflectionless-all-dimensions` (problems N052(a), N047; every dimension d ≥ 3; Part I: text H, Part II: text H2; 30 December 2026, PT)
+
+Part I is unchanged except for the title and this line. **Its table of the settled and of the open s is replaced by the one in Part II.**
 
 **Subject.** Question 1.2(a) of Jaye and Nazarov (J. Eur. Math. Soc. 2019): let s be not an integer, and let μ ≥ 0 be a measure on ℝ^d with μ(B(x,r)) ≤ r^s for all balls that is reflectionless for the s-Riesz transform. Is μ = 0? Known in this project before this target: yes for 1 < s < 4/3 + η_d in every dimension d ≥ 3 (η_d > 0 not explicit), for s slightly larger than an integer n under a condition on (n,d), for s slightly smaller than d − 1, and, for d = 3 only, for all 1 < s ≤ 7/5 and slightly beyond (`targets/riesz-reflectionless-middle-range`).
 
@@ -120,3 +122,113 @@ N052 and N047: `partial`, unchanged. The full range 1 < s < d − 1 is open; see
 ## Recorded
 
 30 December 2026, 18:23 PT. Published at 16:29 PT in commit e88dbf5b8; the runs of the integrator were added in commit 3280fa74d (18:12 PT). Entered at 16:33 PT: `problems.yaml` (N052, N047), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N052 and N047 stay **partial**; no count changed.
+
+---
+
+# Part II: text H2, all 1 < s ≤ 1.4012 in every dimension d ≥ 3 (30 December 2026, PT)
+
+## Verdict (30 December 2026): VERIFIED (hostile audit and blind reconstruction passed); computer-assisted. N047 and N052 stay PARTIAL.
+
+> **Theorem H2.** Let d ≥ 3 and 4/3 ≤ s ≤ 1.4012 (in particular s = 7/5). Then the only reflectionless measure μ ≥ 0 on ℝ^d for the s-Riesz transform with μ(B(x,r)) ≤ r^s for all x and r is μ = 0.
+> **Corollary 3.** In every dimension d ≥ 3 the same is true for all 1 < s ≤ 1.4012, and for 1 < s < 1.4012 + η′_d with some η′_d > 0 that is not explicit. For these s and d the maximum principle of Eiderman and Nazarov holds.
+
+**Which part comes from where.** 1 < s < 4/3: `paper/reflectionless-cubic-identity`. 4/3 ≤ s ≤ 1.3712: Part I. 1.3712 ≤ s ≤ 1.4012: text H2, two intervals of s, [1.3712, 1.3912] and [1.3912, 1.4012], with four certificates each.
+
+**What holds for which d now** (non-integer s with 1 < s < d − 1; this replaces the table of Part I):
+
+| Dimension | Settled: μ = 0 | Open |
+|---|---|---|
+| every d ≥ 3 | 1 < s < 1.4012 + η′_d (Parts I and II; for s < 4/3 `paper/reflectionless-cubic-identity`); d − 1 − η(d) < s < d − 1 | see the next lines |
+| d = 3 | in addition 1.4012 ≤ s < 1.471 + ε₀, and ε₀ = 0.0005 is possible (`targets/riesz-reflectionless-middle-range`, Part III) | exactly 1.471 + ε₀ ≤ s ≤ 2 − η(3) |
+| d ≥ 4 | in addition n < s < n + η(n,d) for integers 2 ≤ n ≤ d − 2 with the condition on (n,d); for d ≤ 11 all these n | all other non-integer s with 1.4012 + η′_d ≤ s ≤ d − 1 − η(d) |
+
+So for d ≥ 4 the interval from 1.3712 to 1.4012 is new. For d = 3 nothing new is settled; there the text is a second proof for s ≤ 1.4012 by another method.
+
+**What is new against Part I.** The term with the function H is replaced by a potential of another degree, |y|^{1−s}|z|^{1−s}|y−z|^{−2(2−s)}. The quadratic form then contains two numbers, c = u(x) and c′ = ∫|z|^{1−s}|z−x|^{−2(2−s)}dm(z). For four values of the quotient c′/c there is a test charge as in Part I, and three symmetric 2×2 matrices have to be positive on pairs of nonnegative numbers (Proposition B). Lemma 7 checks condition (M) of Theorem R for the new potential.
+
+**The computer-assisted part.** For each of the two intervals: four inequalities S_j(y₁,|y_⊥|;s) > 0 with their limits at the three singular places, and three 2×2 matrices that are strictly copositive. The dimension does not occur. Verified with interval arithmetic for *all* s of the interval.
+
+## Claims and verdicts
+
+| Part | Statement | Hostile audit | Blind reconstruction |
+|---|---|---|---|
+| form (1.2), (1.4) | the new form is ≥ 0 in ℝ^N for every N | VALID | PROVED (K1) |
+| Lemma 7 | the new potential is admissible in Theorem R, every d ≥ 3 | VALID (issues 2, 5 cosmetic); also tested numerically | PROVED (K2), own proof, also tested numerically |
+| Proposition B | two constants, copositive 2×2 matrices | VALID (issue 6 cosmetic) | PROVED (K3) |
+| Section 3, Lemma 8 | limits at x, 0, ∞; passage to admissible exponents | VALID (issues 3, 4 cosmetic) | PROVED (K3), own proof |
+| certificates for s in [1.3912, 1.4012] | S_j > 0 with the limits, three matrices | VALID | PROVED (K4), own certified program |
+| certificates for s in [1.3712, 1.3912] | the same | VALID; one correction for reproducibility (issue 1) | PROVED (K4), own certified program |
+| Theorem H2 | | VALID, given [CI] and Part I | PROVED (K5), from (K1) to (K4) and four allowed facts (Theorem R, admissibility of the terms of Part I, Lemmas 1 and 2 of Part I, the range s ≤ 1.3712) |
+| Corollary 3 | openness in s; maximum principle | VALID, as in Part I | not given to the reader |
+
+## Who ran what completely
+
+| Program | [1.3712, 1.3912] (files B2) | [1.3912, 1.4012] (files B3) |
+|---|---|---|
+| `code_H2/verify_B.cpp` with `endsB.h`, `iv.h` (constructor), run by the constructor | 255 tasks with `runB.sh`: 252 verified, 3 failed; these three were repeated with four parts of s, 12 tasks, all verified (`log_B2_extra.txt`) | 215 of 215 tasks verified |
+| the same program, **run completely by the hostile auditor** | **264 of 264 tasks verified** with his task list `runB2.sh`, no failure; all 348 result lines identical with the two logs of the constructor (`code_audit_H2/my_log_B2.txt`). He did not repeat the run of `runB.sh` in which three tasks fail | **215 of 215 tasks verified**, no failure; all 287 result lines identical (`code_audit_H2/my_log_B3.txt`) |
+| own rigorous programs of the auditor, `code_audit_H2/tight.py` and `matT.py` (ball arithmetic), only for the matrices and for the constants at the three ends, not for S_j > 0 at all points | verified for all four files and all three matrices | verified for all four files and all three matrices |
+| `code_blind_H2/verify2.cpp`, `limits2.cpp` (blind reader; own program for everything) | no failure, 8 parts of s | no failure, 4 parts of s; both intervals together 9,501,652 boxes |
+
+**Run of the integrator** (18:23 to 18:44 PT): the blind reader's program was run completely for both intervals, with no failure in 9,501,652 boxes. All 144 result lines, the 288 lines for one period near 0 (132,192 boxes) and the 98 lines with the matrices and the limits are the same as in the logs of the blind reader, apart from the running times. So for both intervals there are two independent complete verifications, by the constructor's and by the blind reader's program, and each of the two programs has been run completely by two readers.
+
+## Corrections, and where they were carried out
+
+| Issue of the audit | Content | Where |
+|---|---|---|
+| 1 (reproducibility) | `runB.sh` does not reproduce the verification for the files B2, because three tasks need four parts of s; the list of the tasks that were really verified is added | `constructor_H2_v2.md`, Section 6; script `code_H2/runB2.sh` of the auditor |
+| 2 (cosmetic) | the exponent e₀ = max(s, 2Q) in Lemma 7 | `constructor_H2_v2.md`, Section 1 |
+| 3 (cosmetic) | the other relative errors at infinity | Section 3 |
+| 4 (cosmetic) | how close (s′,e) has to be to the limit values depends on s and on the certificate | Section 4 |
+| 5 (cosmetic) | the reduction is used in the form of `theorem_R_prime_all_d.md`; how it is applied to the sum of the terms | Section 1 |
+| 6 (cosmetic) | the critical quotient c′/c is about 1.4 to 1.5 | Section 2 |
+| credit | several potentials with own constants were proposed before by constructor G | Section 7 |
+
+The blind reader has no correction. He notes that s ≥ 4/3 is used in his proof of Lemma 7 (2Q = 4 − 2s ≤ s); the constructor and the auditor use max(s, 2Q) instead.
+
+## Files of Part II
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_H2_v2.md` | 150432340298b018c82fc6f700a3052c | text H2, version 2: the audited text with the corrections of the hostile audit; list of the changes in its Section 7 |
+| `constructor_H2_audited.md` | bbc3e420c2e0704dfaeed7fa471200eb | text H2, audited version, unchanged |
+| `MAIN_READY_H2.txt` | 90300633f27f66023e337f6b150fe889 | delivery note of the constructor |
+| `blind_statements_H2.md` | 685de88403f3801d8c24225721dbd4df | statements (K1) to (K5) and the four allowed facts, as given to the blind reader |
+| `audit_hostile_H2.md` | dd7360b232a8529ecba294ebebf19601 | hostile audit; programs and complete logs `code_audit_H2/` |
+| `blind_reconstruction_H2.md` | 40a31cd099fc26bc606b1f256de420be | blind reconstruction; programs and logs `code_blind_H2/` |
+| `code_H2/B2_0.txt` | 3d7b6dec5276925ef2b09a1a0b2053e6 | **certificate**, s in [1.3712, 1.3912], test charge for (g₀, g₁) = (1, 0) |
+| `code_H2/B2_a.txt` | 6f53b7347e65317fdccf8741c3e1a70e | **certificate**, s in [1.3712, 1.3912], test charge for (g₀, g₁) = (1, 0.9) |
+| `code_H2/B2_b.txt` | 24f866eaea665b8b7acd5037c5da4e52 | **certificate**, s in [1.3712, 1.3912], test charge for (g₀, g₁) = (1, 2) |
+| `code_H2/B2_i.txt` | 363e5049bdd91acd406915a66bba637f | **certificate**, s in [1.3712, 1.3912], test charge for (g₀, g₁) = (0, 1) |
+| `code_H2/B3_0.txt` | dd04174185b5484335735b6c923c5ca6 | **certificate**, s in [1.3912, 1.4012], test charge for (g₀, g₁) = (1, 0) |
+| `code_H2/B3_a.txt` | bc7d4a44b7a93efe71cd9833d90dc26c | **certificate**, s in [1.3912, 1.4012], test charge for (g₀, g₁) = (1, 0.9) |
+| `code_H2/B3_b.txt` | f062695496a1ae90089f25adb948cdae | **certificate**, s in [1.3912, 1.4012], test charge for (g₀, g₁) = (1, 2) |
+| `code_H2/B3_i.txt` | c00fb6eb1bb426df2e76fe3a05443dc5 | **certificate**, s in [1.3912, 1.4012], test charge for (g₀, g₁) = (0, 1) |
+| `code_H2/verify_B.cpp` | 80d13fae1efa865898b9fed54f5671e0 | program of the constructor (with `endsB.h`, `iv.h`) |
+| `code_H2/endsB.h` | d8b1ecabf77abd71b21a59630cb35e63 | the three ends and the matrices |
+| `code_H2/runB.sh` | 01a91e62b733726012def19e1cac7c5e | task list of the constructor (reproduces B3; for B2 use the next file) |
+| `code_H2/runB2.sh` | 2462991d7b6c9072cc6b5eed0bdab965 | complete task list for B2, written by the hostile auditor |
+| `code_audit_H2/my_log_B2.txt` | de769c0e5af261d86b3575a275dba6d3 | complete log of the hostile auditor, 264 tasks |
+| `code_audit_H2/my_log_B3.txt` | 06feec5630e3dc855f97d10f5d5f3a4f | complete log of the hostile auditor, 215 tasks |
+| `code_audit_H2/matT.py` | 2e0bedd72585001901eb559c93d97173 | own rigorous program of the auditor for the matrices; `tight.py` for the constants at the ends |
+| `code_blind_H2/verify2.cpp` | dbe47460aff132ca9bc3ce2a279b3da4 | program of the blind reader (with `ball.h`, `jet.h`, `model2.h`, `eval2.h`) |
+| `code_blind_H2/limits2.cpp` | 7f2b47924aa18d446563b5d881ef1e9a | matrices and limits, blind reader |
+| `code_blind_H2/log_K4.txt` | e313fdc96916170a936d6dc26bac9857 | complete log of the blind reader |
+
+In the helper programs only the first line ("Curated by …") was added; the files listed in `MAIN_READY_H2.txt` are unchanged. The programs that produced the certificates (`mkB.py`, `two.py`, `pair.py`, `lam.py`) are search programs; no proof depends on them, and nobody has checked them.
+
+## Not checked by anybody else
+
+- The numerical remark at the end of the text, that this class of forms ends at about s = 1.415.
+- The two sentences of the integrator in Section 1 of `constructor_H2_v2.md` on the sum of the terms (they repeat Step 1 of the hostile audit).
+- The written version of Theorem R′ in `theorem_R_prime_all_d.md` still has no second reader. The blind reader of H2 used the admissibility of its terms as an allowed fact; the hostile auditor of Parts I and II is the author of the estimates in it.
+
+## Times (PT, 30 December 2026)
+
+Text H2 ready: 15:58. Hostile audit: 16:02 to 18:13. Blind reconstruction: 16:28 to 16:55. Integration: from 18:21.
+
+**Independence.** Constructor, hostile auditor and blind reader are those of Part I. The blind reader saw the statements, the data files, four allowed facts and his own report on Part I. All checks were made by automated readers.
+
+## Status
+
+N052 and N047: `partial`, unchanged. There is no paper for Parts I and II yet.

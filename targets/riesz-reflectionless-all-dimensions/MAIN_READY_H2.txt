@@ -1,0 +1,27 @@
+Curated by Paata Ivanisvili
+MAIN READY 2 (constructor H, 30 December 2026, 15:58 PT)
+
+THEOREM H2. Let d >= 3 and 4/3 <= s <= 1.4012 (in particular s = 7/5). Then every nice reflectionless measure for the s-Riesz transform in R^d is zero.
+(N052(a), hence N047, for these s in EVERY dimension d >= 3; with the known range: 1 < s <= 1.4012.)
+
+s <= 1.3712: MAIN_READY_H.txt, constructor_H_all_d.md. 1.3712 <= s <= 1.4012: constructor_H_all_d_2.md (complete proof), code_H_all_d_2/ (certificates, verifier, logs). All inequalities are certified by interval arithmetic for all s in the intervals.
+New in the second part: a potential |y-z|^(-2(2-s)) with weights |y|^(1-s)|z|^(1-s) (Lemma 7: condition (M) of Theorem R), two constants c, c' and a copositive 2x2 matrix (Proposition B).
+Status: complete, not audited by others.
+
+md5:
+e60be8c2382ed6544cd4f7d493f52754  constructor_H_all_d.md
+bbc3e420c2e0704dfaeed7fa471200eb  constructor_H_all_d_2.md
+80d13fae1efa865898b9fed54f5671e0  code_H_all_d_2/verify_B.cpp
+d8b1ecabf77abd71b21a59630cb35e63  code_H_all_d_2/endsB.h
+330ff0e06e37d12c902b5aed5ff525a5  code_H_all_d_2/iv.h
+37211a376a1d98a61c1f36f4923bb5b0  code_H_all_d_2/log_B2.txt
+30fc9d22d4fb342c57994e4e8171a68b  code_H_all_d_2/log_B3.txt
+52312e4ac77dd67023447cb08bde54ab  code_H_all_d_2/log_B2_extra.txt
+3d7b6dec5276925ef2b09a1a0b2053e6  code_H_all_d_2/B2_0.txt
+6f53b7347e65317fdccf8741c3e1a70e  code_H_all_d_2/B2_a.txt
+24f866eaea665b8b7acd5037c5da4e52  code_H_all_d_2/B2_b.txt
+363e5049bdd91acd406915a66bba637f  code_H_all_d_2/B2_i.txt
+dd04174185b5484335735b6c923c5ca6  code_H_all_d_2/B3_0.txt
+bc7d4a44b7a93efe71cd9833d90dc26c  code_H_all_d_2/B3_a.txt
+f062695496a1ae90089f25adb948cdae  code_H_all_d_2/B3_b.txt
+c00fb6eb1bb426df2e76fe3a05443dc5  code_H_all_d_2/B3_i.txt

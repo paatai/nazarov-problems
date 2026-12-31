@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+B2_0.txt: X^qS on |y-x|=2^-34: 0.584745, 2^-40: 0.586622; normalized S on |y| about 2^-40: 3.038328; W^qS on |y|=2^27: 1.617300
+B2_a.txt: X^qS on |y-x|=2^-34: 0.003223, 2^-40: 0.003228; normalized S on |y| about 2^-40: 0.002048; W^qS on |y|=2^27: 0.014512
+B2_b.txt: X^qS on |y-x|=2^-34: 0.014974, 2^-40: 0.015262; normalized S on |y| about 2^-40: 0.030481; W^qS on |y|=2^27: 0.021264
+B2_i.txt: X^qS on |y-x|=2^-34: 5.510915, 2^-40: 5.513525; normalized S on |y| about 2^-40: 0.720475; W^qS on |y|=2^27: 0.804500
+B3_0.txt: X^qS on |y-x|=2^-34: 0.605637, 2^-40: 0.608841; normalized S on |y| about 2^-40: 3.206185; W^qS on |y|=2^27: 1.668176
+B3_a.txt: X^qS on |y-x|=2^-34: 0.040970, 2^-40: 0.042308; normalized S on |y| about 2^-40: 0.003177; W^qS on |y|=2^27: 0.015620
+B3_b.txt: X^qS on |y-x|=2^-34: 0.005280, 2^-40: 0.005292; normalized S on |y| about 2^-40: 0.041584; W^qS on |y|=2^27: 0.023317
+B3_i.txt: X^qS on |y-x|=2^-34: 5.097673, 2^-40: 5.102816; normalized S on |y| about 2^-40: 0.736352; W^qS on |y|=2^27: 0.805684

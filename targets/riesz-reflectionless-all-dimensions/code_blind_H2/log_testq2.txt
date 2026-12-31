@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+B2_0 (1) 150 points: outside 0, max(S-S^-) = 2.45e-12, max negative deviation/radius = 0.026 | (2) 1080 points in boxes, violations 0
+B2_a (1) 150 points: outside 0, max(S-S^-) = 2.79e-14, max negative deviation/radius = 0.032 | (2) 1080 points in boxes, violations 0
+B2_b (1) 150 points: outside 0, max(S-S^-) = 2.57e-14, max negative deviation/radius = 0.026 | (2) 1080 points in boxes, violations 0
+B2_i (1) 150 points: outside 0, max(S-S^-) = 0.00e+00, max negative deviation/radius = 0.018 | (2) 1080 points in boxes, violations 0
+B3_0 (1) 150 points: outside 0, max(S-S^-) = 2.59e-12, max negative deviation/radius = 0.017 | (2) 1080 points in boxes, violations 0
+B3_a (1) 150 points: outside 0, max(S-S^-) = 4.28e-14, max negative deviation/radius = 0.030 | (2) 1080 points in boxes, violations 0
+B3_b (1) 150 points: outside 0, max(S-S^-) = 3.42e-14, max negative deviation/radius = 0.022 | (2) 1080 points in boxes, violations 0
+B3_i (1) 150 points: outside 0, max(S-S^-) = 0.00e+00, max negative deviation/radius = 0.025 | (2) 1080 points in boxes, violations 0

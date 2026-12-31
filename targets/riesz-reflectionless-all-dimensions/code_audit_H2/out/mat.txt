@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+B2 s=1.371200 eta=0e+00: tail self energy K0/w^2 2.3996282139 (e_0(q)=2.3996282139)
+   M(0,1) = [0.01000001 0.00010000; 0.00072145]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00072145 0.00128270; 0.00300362]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00300362 0.03036800; 0.33763167]  strictly copositive: 1  positive definite: 1
+B2 s=1.381200 eta=0e+00: tail self energy K0/w^2 2.3255198115 (e_0(q)=2.3255198115)
+   M(0,1) = [0.12452970 0.00329994; 0.00099663]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00099663 0.00129516; 0.00219342]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00219342 0.01561761; 0.17798614]  strictly copositive: 1  positive definite: 1
+B2 s=1.391200 eta=0e+00: tail self energy K0/w^2 2.2549778811 (e_0(q)=2.2549778811)
+   M(0,1) = [0.23310316 0.00637729; 0.00121628]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00121628 0.00121628; 0.00121628]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00121628 0.00009998; 0.01000000]  strictly copositive: 1  positive definite: 1
+B3 s=1.391200 eta=0e+00: tail self energy K0/w^2 2.2549778811 (e_0(q)=2.2549778811)
+   M(0,1) = [0.01000000 0.00010000; 0.00072986]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00072986 0.00111571; 0.00210052]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00210052 0.01610079; 0.16908287]  strictly copositive: 1  positive definite: 1
+B3 s=1.396200 eta=0e+00: tail self energy K0/w^2 2.2209585753 (e_0(q)=2.2209585753)
+   M(0,1) = [0.06846385 0.00203727; 0.00082306]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00082306 0.00102035; 0.00152208]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00152208 0.00820761; 0.09055827]  strictly copositive: 1  positive definite: 1
+B3 s=1.401200 eta=0e+00: tail self energy K0/w^2 2.1877313733 (e_0(q)=2.1877313733)
+   M(0,1) = [0.12544244 0.00394119; 0.00090153]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00090153 0.00090153; 0.00090153]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00090153 0.00010000; 0.01000000]  strictly copositive: 1  positive definite: 1

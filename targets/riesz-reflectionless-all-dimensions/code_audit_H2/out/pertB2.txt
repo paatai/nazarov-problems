@@ -1,0 +1,65 @@
+Curated by Paata Ivanisvili
+B2 s=1.371200 eta=1e-04: tail self energy K0/w^2 2.3978780091 (e_0(q)=2.3988685145)
+   M(0,1) = [0.01154932 0.00022067; 0.00071497]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00071497 0.00127249; 0.00299133]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00299133 0.03044027; 0.33864358]  strictly copositive: 1  positive definite: 1
+B2_a.txt s=1.371200 eta=1e-04: points 952, not positive 0; min near x 2.2384e-03 (-2.0,3.14); near 0 1.9791e-03 (-6.0,2.75); middle 2.0022e-03 (-4.0,2.36); far 2.4882e-03 (8.0,0.39); limits x 0.005597, 0 0.002019, inf 0.014592
+B2_b.txt s=1.371200 eta=1e-04: points 952, not positive 0; min near x 1.7812e-03 (-4.0,3.14); near 0 1.9383e-03 (-6.0,0.39); middle 1.9526e-03 (-4.0,1.96); far 2.7617e-03 (6.0,3.14); limits x 0.022081, 0 0.030429, inf 0.021435
+B2_0.txt s=1.371200 eta=1e-04: points 952, not positive 0; min near x 4.9292e-01 (-16.0,0.00); near 0 2.3453e+00 (-10.0,0.00); middle 5.1568e-01 (2.0,0.00); far 1.5340e+00 (6.0,0.00); limits x 0.586334, 0 3.038981, inf 1.644238
+B2_i.txt s=1.371200 eta=1e-04: points 952, not positive 0; min near x 6.1112e-01 (-2.0,3.14); near 0 6.0829e-01 (-10.0,0.00); middle 6.0792e-01 (2.0,2.75); far 7.0818e-01 (6.0,3.14); limits x 5.515337, 0 0.720511, inf 0.804915
+B2 s=1.391200 eta=1e-04: tail self energy K0/w^2 2.2533466516 (e_0(q)=2.2542895323)
+   M(0,1) = [0.23451140 0.00648940; 0.00120930]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00120930 0.00120543; 0.00120328]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00120328 0.00018227; 0.01111019]  strictly copositive: 1  positive definite: 1
+B2_a.txt s=1.391200 eta=1e-04: points 952, not positive 0; min near x 1.8914e-03 (-12.0,0.00); near 0 4.9792e-03 (-10.0,0.00); middle 1.9936e-03 (2.0,0.79); far 2.0108e-03 (6.0,1.18); limits x 0.003087, 0 0.006989, inf 0.014672
+B2_b.txt s=1.391200 eta=1e-04: points 952, not positive 0; min near x 1.8923e-03 (-12.0,3.14); near 0 7.5337e-03 (-6.0,0.39); middle 2.0035e-03 (4.0,0.39); far 2.0275e-03 (6.0,2.36); limits x 0.015261, 0 0.043328, inf 0.022144
+B2_0.txt s=1.391200 eta=1e-04: points 952, not positive 0; min near x 4.9219e-01 (-2.0,1.57); near 0 2.4567e+00 (-10.0,0.00); middle 4.9204e-01 (2.0,0.00); far 1.5093e+00 (6.0,0.00); limits x 0.716086, 0 3.052768, inf 1.617129
+B2_i.txt s=1.391200 eta=1e-04: points 952, not positive 0; min near x 6.6580e-01 (-2.0,3.14); near 0 6.0039e-01 (-8.0,2.75); middle 6.0778e-01 (-4.0,2.36); far 7.9389e-01 (6.0,3.14); limits x 5.561226, 0 0.777383, inf 0.889917
+B3 s=1.400000 eta=1e-04: tail self energy K0/w^2 2.1940522335 (e_0(q)=2.1949749356)
+   M(0,1) = [0.11336387 0.00361604; 0.00087741]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00087741 0.00092152; 0.00104058]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00104058 0.00214422; 0.03054798]  strictly copositive: 1  positive definite: 1
+B3_a.txt s=1.400000 eta=1e-04: points 952, not positive 0; min near x 1.6280e-03 (-6.0,0.39); near 0 2.6451e-03 (-10.0,0.00); middle 1.4213e-03 (0.0,3.14); far 1.3662e-03 (8.0,0.00); limits x 0.043150, 0 0.005370, inf 0.015751
+B3_b.txt s=1.400000 eta=1e-04: points 952, not positive 0; min near x 1.5802e-03 (-4.0,0.79); near 0 4.0195e-03 (-6.0,0.39); middle 1.5567e-03 (4.0,2.36); far 1.3892e-03 (6.0,0.39); limits x 0.005479, 0 0.047570, inf 0.023827
+B3_0.txt s=1.400000 eta=1e-04: points 952, not positive 0; min near x 5.0208e-01 (-6.0,1.96); near 0 2.6278e+00 (-10.0,0.00); middle 5.0540e-01 (2.0,0.00); far 1.5566e+00 (6.0,0.00); limits x 0.666309, 0 3.212942, inf 1.669739
+B3_i.txt s=1.400000 eta=1e-04: points 952, not positive 0; min near x 6.1375e-01 (-2.0,3.14); near 0 5.8270e-01 (-8.0,2.75); middle 5.8995e-01 (-4.0,2.36); far 7.6142e-01 (6.0,3.14); limits x 5.124544, 0 0.762017, inf 0.841212
+B3 s=1.401200 eta=1e-04: tail self energy K0/w^2 2.1861547152 (e_0(q)=2.1870747015)
+   M(0,1) = [0.12689797 0.00406954; 0.00089488]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00089488 0.00089082; 0.00088773]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00088773 0.00017891; 0.01103123]  strictly copositive: 1  positive definite: 1
+B3_a.txt s=1.401200 eta=1e-04: points 952, not positive 0; min near x 1.2873e-03 (-6.0,0.39); near 0 2.8335e-03 (-10.0,0.00); middle 1.2971e-03 (2.0,0.79); far 1.3132e-03 (6.0,0.79); limits x 0.043195, 0 0.005677, inf 0.015756
+B3_b.txt s=1.401200 eta=1e-04: points 952, not positive 0; min near x 1.2597e-03 (-4.0,0.00); near 0 4.3926e-03 (-6.0,0.39); middle 1.2948e-03 (4.0,0.00); far 1.3487e-03 (6.0,0.39); limits x 0.005106, 0 0.048402, inf 0.023869
+B3_0.txt s=1.401200 eta=1e-04: points 952, not positive 0; min near x 4.9929e-01 (-2.0,1.57); near 0 2.6339e+00 (-10.0,0.00); middle 5.0368e-01 (2.0,0.00); far 1.5549e+00 (6.0,0.00); limits x 0.674250, 0 3.213777, inf 1.667993
+B3_i.txt s=1.401200 eta=1e-04: points 952, not positive 0; min near x 6.1665e-01 (-2.0,3.14); near 0 5.8169e-01 (-8.0,2.75); middle 5.8820e-01 (-4.0,2.36); far 7.6621e-01 (6.0,3.14); limits x 5.126997, 0 0.765541, inf 0.846039
+B2 s=1.371200 eta=1e-05: tail self energy K0/w^2 2.3994531341 (e_0(q)=2.3995522266)
+   M(0,1) = [0.01015500 0.00011207; 0.00072080]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00072080 0.00128168; 0.00300239]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00300239 0.03037522; 0.33773290]  strictly copositive: 1  positive definite: 1
+B2_a.txt s=1.371200 eta=1e-05: points 952, not positive 0; min near x 2.2159e-03 (-2.0,3.14); near 0 2.0030e-03 (-6.0,2.75); middle 1.9917e-03 (-2.0,2.75); far 2.4787e-03 (8.0,0.39); limits x 0.005715, 0 0.002034, inf 0.014582
+B2_b.txt s=1.371200 eta=1e-05: points 952, not positive 0; min near x 1.7812e-03 (-4.0,3.14); near 0 2.0025e-03 (-6.0,0.39); middle 1.9639e-03 (-2.0,1.18); far 2.7402e-03 (6.0,3.14); limits x 0.022241, 0 0.030467, inf 0.021419
+B2_0.txt s=1.371200 eta=1e-05: points 952, not positive 0; min near x 4.9399e-01 (-16.0,0.00); near 0 2.3451e+00 (-10.0,0.00); middle 5.1567e-01 (2.0,0.00); far 1.5342e+00 (6.0,0.00); limits x 0.587585, 0 3.038593, inf 1.644390
+B2_i.txt s=1.371200 eta=1e-05: points 952, not positive 0; min near x 6.1120e-01 (-2.0,3.14); near 0 6.0883e-01 (-10.0,0.00); middle 6.0748e-01 (2.0,2.75); far 7.0786e-01 (6.0,3.14); limits x 5.514779, 0 0.720676, inf 0.804610
+B2 s=1.391200 eta=1e-05: tail self energy K0/w^2 2.2548147034 (e_0(q)=2.2549090314)
+   M(0,1) = [0.23324404 0.00638851; 0.00121558]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00121558 0.00121519; 0.00121498]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00121498 0.00010821; 0.01011107]  strictly copositive: 1  positive definite: 1
+B2_a.txt s=1.391200 eta=1e-05: points 952, not positive 0; min near x 1.9956e-03 (-12.0,0.00); near 0 5.0271e-03 (-10.0,0.00); middle 1.9992e-03 (2.0,0.79); far 2.0009e-03 (6.0,1.18); limits x 0.003216, 0 0.007005, inf 0.014662
+B2_b.txt s=1.391200 eta=1e-05: points 952, not positive 0; min near x 1.9983e-03 (-4.0,0.00); near 0 7.6006e-03 (-6.0,0.39); middle 1.9868e-03 (4.0,0.39); far 2.0057e-03 (6.0,2.36); limits x 0.015436, 0 0.043370, inf 0.022127
+B2_0.txt s=1.391200 eta=1e-05: points 952, not positive 0; min near x 4.9188e-01 (-2.0,1.57); near 0 2.4565e+00 (-10.0,0.00); middle 4.9204e-01 (2.0,0.00); far 1.5095e+00 (6.0,0.00); limits x 0.717462, 0 3.052389, inf 1.617284
+B2_i.txt s=1.391200 eta=1e-05: points 952, not positive 0; min near x 6.6588e-01 (-2.0,3.14); near 0 6.0089e-01 (-8.0,2.75); middle 6.0767e-01 (-4.0,2.36); far 7.9357e-01 (6.0,3.14); limits x 5.560632, 0 0.777564, inf 0.889605
+B3 s=1.400000 eta=1e-05: tail self energy K0/w^2 2.1954769237 (e_0(q)=2.1955692329)
+   M(0,1) = [0.11204666 0.00350004; 0.00088337]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00088337 0.00093112; 0.00105296]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00105296 0.00207370; 0.02962531]  strictly copositive: 1  positive definite: 1
+B3_a.txt s=1.400000 eta=1e-05: points 952, not positive 0; min near x 1.6692e-03 (-6.0,0.39); near 0 2.6910e-03 (-10.0,0.00); middle 1.4082e-03 (0.0,3.14); far 1.3569e-03 (8.0,0.00); limits x 0.043294, 0 0.005386, inf 0.015741
+B3_b.txt s=1.400000 eta=1e-05: points 952, not positive 0; min near x 1.6037e-03 (-4.0,0.79); near 0 4.0845e-03 (-6.0,0.39); middle 1.5387e-03 (4.0,2.36); far 1.3692e-03 (6.0,0.39); limits x 0.005652, 0 0.047612, inf 0.023812
+B3_0.txt s=1.400000 eta=1e-05: points 952, not positive 0; min near x 5.0193e-01 (-6.0,1.96); near 0 2.6275e+00 (-10.0,0.00); middle 5.0542e-01 (2.0,0.00); far 1.5567e+00 (6.0,0.00); limits x 0.667837, 0 3.212548, inf 1.669904
+B3_i.txt s=1.400000 eta=1e-05: points 952, not positive 0; min near x 6.1382e-01 (-2.0,3.14); near 0 5.8319e-01 (-8.0,2.75); middle 5.8988e-01 (-4.0,2.36); far 7.6112e-01 (6.0,3.14); limits x 5.124004, 0 0.762198, inf 0.840923
+B3 s=1.401200 eta=1e-05: tail self energy K0/w^2 2.1875736549 (e_0(q)=2.1876656924)
+   M(0,1) = [0.12558805 0.00395403; 0.00090086]  strictly copositive: 1  positive definite: 1
+   M(1,2) = [0.00090086 0.00090046; 0.00090015]  strictly copositive: 1  positive definite: 1
+   M(2,3) = [0.00090015 0.00010789; 0.01010316]  strictly copositive: 1  positive definite: 1
+B3_a.txt s=1.401200 eta=1e-05: points 952, not positive 0; min near x 1.3110e-03 (-2.0,0.79); near 0 2.8795e-03 (-10.0,0.00); middle 1.2992e-03 (4.0,1.18); far 1.3031e-03 (6.0,0.79); limits x 0.043340, 0 0.005693, inf 0.015746
+B3_b.txt s=1.401200 eta=1e-05: points 952, not positive 0; min near x 1.2896e-03 (-4.0,0.00); near 0 4.4577e-03 (-6.0,0.39); middle 1.2794e-03 (4.0,0.00); far 1.3286e-03 (6.0,0.39); limits x 0.005281, 0 0.048444, inf 0.023854
+B3_0.txt s=1.401200 eta=1e-05: points 952, not positive 0; min near x 4.9897e-01 (-2.0,1.57); near 0 2.6337e+00 (-10.0,0.00); middle 5.0369e-01 (2.0,0.00); far 1.5551e+00 (6.0,0.00); limits x 0.675787, 0 3.213383, inf 1.668159
+B3_i.txt s=1.401200 eta=1e-05: points 952, not positive 0; min near x 6.1672e-01 (-2.0,3.14); near 0 5.8218e-01 (-8.0,2.75); middle 5.8813e-01 (-4.0,2.36); far 7.6591e-01 (6.0,3.14); limits x 5.126455, 0 0.765722, inf 0.845749
