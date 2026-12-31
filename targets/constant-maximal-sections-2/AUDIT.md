@@ -252,6 +252,8 @@ E = space of the Hermitian 4×4 matrices with trace 0 (dimension 15), SU(4) acts
 | A14, Theorem 52 (b); A15, Theorem 55, Corollary 57 | local uniqueness of the ball for these groups | contained in Theorem 58 and Corollary 62; their own proofs were not checked |
 | A15, Lemma 56 | a bound for one slice | not used by A16 |
 
+[Note of 31 December 2026, for a later reader of A14, Theorem 52 (a): one sentence is missing in Section 3 of `constructor_A14.md`, as its author remarked on 30 December. The step from m ∈ H^{13/2} to m² ∈ H^{13/2} uses that m is bounded (φ is Lipschitz) and that the bounded functions in H^s, s > 0, form an algebra.]
+
 **Checked by one more reader only (the integrator):**
 
 1. *Second version of A16.* The audited file is `constructor_A16_v1_audited.md`. In `constructor_A16.md` Step 4 of Lemma 59 has a new direct proof (the functional ℓ₀ of u ↦ ∫abs⟨x,gu⟩dg is 24√2(3a+4b+3c), linear on the chamber); further differences: two path names, the degree n − 2 in Remark 3, the list of points to attack. All claims are the same. The new Step 4 was derived again: correct. Issue 1 concerns a passage that this version does not use any more.
