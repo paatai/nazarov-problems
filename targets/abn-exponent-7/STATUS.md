@@ -10,6 +10,8 @@ State: 31 December 2026. Continuation of `targets/abn-exponent-4` to `targets/ab
 | A | `A_all_sets/ASSEMBLY_FINAL_B.md` | the part of the proof for sets without structure at scales below exp(−T^c): Theorems A, 9, 10 | hostile audits of all parts; blind reconstruction of Theorem 10 (level 1), Theorem 9 (level 2, from Theorem A, two statements quoted); for Theorem A it is not finished |
 | C | `C_classes/CLASSES_v2.md` | measurable sets with one constant: bounded hulls; one long interval and any small set against every set | both |
 | F | `F_folding/FOLDING_v2.md` | folding the line modulo L: a bound for sets in I+Lℤ that uses more about the second set than its measure; exact folding maps for one interval | both; Theorem B hostile audit |
+| S | `S_small_defects/ONE_SMALL_DEFECT_WITHOUT_H_v2.md` | **(A) is true for all pairs of finite unions in which one set is close to an interval, by an absolute amount** | hostile audit; second proof by the blind reader, with a hostile audit |
+| K | `K_short_clusters/SHORT_CLUSTERS_v2.md` | contents of short clusters between long ones | hostile audit only |
 
 **Order of reading.** `ALL_SETS_FINAL_C.md`, Part 0 (results and order of the proof), Parts 3 to 5, then Parts 1, 2; for the quoted Theorem 10: `ASSEMBLY_FINAL_B.md`, Parts III, II, I. The blind reports in `A_all_sets/reports/` contain second proofs of Theorems 4, 5, 12, Lemma G, the block lemma and the last step. Part C can be read alone.
 

@@ -15,7 +15,7 @@ Texts: `ALL_SETS_FINAL_C.md` (md5 e9557da6cd1491254f7a3fc0f0c74550) and `ASSEMBL
 | exact maximizers, Theorems 4, 5 | ALL_SETS, Part 3 | auditor 2: VALID WITH FIXES (F1, one line: cells below the mesh) | part 1: PROVED, level 1, with better constants |
 | block lemma | ALL_SETS, Part 4 | auditor 2: VALID WITH FIXES (F2 to F4) | part 3: PROVED, level 1 |
 | from the block lemma to all sets | ALL_SETS, Part 5 | auditor 2: VALID | part 1: PROVED, level 1 |
-| Theorem A (scales in [T^{-2/5},T^{2/5}]) | ASSEMBLY, Part I | VALID after three repairs | not proved at level 1 (reduced there to one statement on removal); the reading at level 2 was not finished when this file was written |
+| Theorem A (scales in [T^{-2/5},T^{2/5}]) | ASSEMBLY, Part I | VALID after three repairs | not proved at level 1 (reduced there to one statement on removal); at level 2 PROVED except for one inequality ((I1) in reports/assembly3_thmA_blind_reconstruction.md), for which the reader has no proof (state of 31 December, 01:31 PT) |
 | Theorem 9 (scales in [e^{-R},e^R], R <= T^c) | ASSEMBLY, Part II | VALID WITH FIXES | PROVED, level 2, with Theorem A given; quoted without proof: the flux count (Theorem 11; its stronger form, Theorem 12, was proved by the reader of part 2) and Lemma 11 for one kind of windows (Section 5.6 of the report) |
 | Theorem 10, Corollaries 11, 12 | ASSEMBLY, Part III | VALID WITH FIXES (one clause) | PROVED, level 1 |
 | kappa_fin in the place of pi (Theorem K) | ALL_SETS; table in C_classes/CLASSES_v2.md, Section 2 | auditor 2: yes; auditor of part C: the table is complete, the numbers are right | - |
@@ -48,12 +48,34 @@ Text: `FOLDING_v2.md` = folding_C.md (audited, md5 060ccde0e48e4d2efdec9404406d0
 
 **R2 (remark of the integrator): what is new in Theorem F.** With h = L-b the second bound in (2.1) is the number kappa(b,h) of the theorem on the gaps, part (i) (sheet, Section 3.1; `targets/abn-exponent-4`, part B): 2L log tan(pi/4+pi b/(4L)) = kappa(b,L-b) (checked at 100,000 points, relative error 3e-14). A finite union in I+LZ lies in finitely many intervals of length b with distances >= L-b, so this bound and Corollary F1 are contained in that theorem. New are the first bound, which uses more about the other set than its measure, the part R with bound c_R, and the proof. The sheet says so.
 
+## Part S (S_small_defects): one set close to an interval is enough [version 7b]
+Notation: d(S) = |S|-2 max u_S (the defect); on the sheet d is the quotient d(S)/|S|. (H): the inequality for all pairs with fewer components together. Main text: `ONE_SMALL_DEFECT_WITHOUT_H_v2.md`.
+
+| Statement | Place | Hostile audit | Blind reconstruction |
+|---|---|---|---|
+| **Theorem U: there is an absolute d_* > 0 with A(S,T) <= (1/2)|S||T| for all finite unions with d(S) <= d_*|S| or d(T) <= d_*|T|** (no hypothesis (H)) | first proof: ONE_SMALL_DEFECT_WITHOUT_H_v2.md | VALID; five remarks of form, carried out (reports/smalldefect_withoutH_audit.md) | see the second proof |
+| the same theorem | second proof: SECOND_PROOF_v2.md (Part B of reports/smalldefect_blind_reconstruction.md with the additions of its three readers) | VALID WITH FIXES; all of them are carried out (three readers: reports/smalldefect_partB_audit_1.md, _2.md, _3.md) | this is the proof of the blind reader, level 2. He was given the theorem with the hypothesis (H), and found that (H) is not needed |
+| Theorem 7 (light parts have small contents, for every partner) | ONE_SMALL_DEFECT_v2.md | VALID | PROVED, level 2, in a stronger form |
+| Theorem 8 (different defects; no hypothesis (H)) | the same | VALID | PROVED, level 2, with d(S) <= c d(T)^3 in the place of c d(T)^3/log(2/d(T)) |
+| Theorem 5 (two small defects, with (H)), Corollary 9 (one small defect, with (H)); now contained in Theorem U | SMALL_DEFECTS_ABSOLUTE_v2.md, ONE_SMALL_DEFECT_v2.md | VALID | PROVED, level 2 |
+
+The two proofs of Theorem U have in common the lemma on sequences, by which the number of the components does not matter, and the case of very different defects. The central inequality (one long component in each set, small parts in boundedly many places) is proved in two different ways: Proposition M of `NEAR_PAIRS_WITHOUT_H_v2.md` (`abn-exponent-6`, part X; also without (H)), and Sections B3, B4 of the second proof.
+*Consequence for measurable sets.* A finite union G with d(G) < d_*|G| is good in the sense of the sheet (Remark 2 of the main text); so the first statement of the theorem on fixed shapes holds for G. On the sheet: items (ii) and (iii) of the theorem on special pairs, and a sentence after the theorem on fixed shapes. The constants are not explicit. No computer.
+*Names of quoted texts.* The older files of this part use the names of the working versions. Published are: DECOUPLING_FINAL_D = `DECOUPLING_v2.md`, SMALL_PARTS_FINAL_D = `SMALL_PARTS_v2.md`, NEAR_PAIRS_FINAL_A = `NEAR_PAIRS_v2.md` (all in `abn-exponent-6/X_extremal_pairs/`), HULLS_12_E = `abn-exponent-6/H2_hulls_1_2/HULLS_12_v2.md`, near_intervals.md in `abn-exponent-4/E_two_intervals/`, CLUSTER_GAPS and MINIMAL_PAIR_REDUCTION in `abn-exponent-6/M_minimal_pairs/`. Theorems 2 and 3 of SMALL_DEFECTS_FINAL_A.md are not used and were not audited; Theorem 3 quotes a text (ONE_SHORT_HULL) that is not published.
+*Literature.* Short searches of 31 December 2026 (integrator, two queries): no result on the exponent if no set is an interval. Related: L. D. Abreu, M. Speckbacher, arXiv:2607.19192, and D. Zelent, arXiv:2610.01299 (one set is an interval: extremal property and stability for a fixed product of the measures).
+
+## Part K (K_short_clusters): contents of short clusters between long ones [hostile audit only, not on the sheet]
+`SHORT_CLUSTERS_v2.md`: a bound for the short clusters of a set in which the numbers of long and short clusters do not enter, and the length of the long clusters only together with the density of the short ones. Hostile audit: VALID WITH FIXES (S1, S2, S5; carried out). No blind reconstruction.
+
 ## Not proved
 - kappa_fin = pi, that is, kappa(E,Sigma) <= pi|E||Sigma| for all pairs of finite unions (question (A) on the sheet). So kappa* = pi is not proved.
 
 ## Changes on the sheet (version 7)
 - New: theorem "finite unions are enough" (Section 3.1), last statement on (h), consequences of the gap theorem and folding, new Section 3.6. Section 3.2 has only question (A).
 - The statements of version 6 that are special cases of the new theorem are named in Section 3.6 with their sources, but no longer printed: sets in at most K intervals of length at most K times the measure; dust of small measure; isolated pieces; two regular families; the implication from (MS).
+
+## Changes in version 7b of the sheet
+- New: items (ii) and (iii) of the theorem on special pairs in the new form, item (i) in Section 3.8, ideas of the proofs, rows of the tables.
 
 ## Recorded
 
