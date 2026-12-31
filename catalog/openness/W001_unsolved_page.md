@@ -9,7 +9,7 @@
   - UNCLEAR 2 (Q1, Q3).
   - Q1 is claimed solved in an unrefereed, AI-assisted 2026 preprint. Q3 is refuted as literally stated by an elementary construction given here (not in the literature); its natural bounded version is open.
   - 2026-12-22: Q1 is now SOLVED (preprint); see the last line of its block. Changes before that: Q4 is SOLVED (2026-12-06, later the same day: Bonami–Révész 2009), Q6 is PARTIALLY SOLVED (re-check of 2026-12-20), and Q3 is counted as STILL OPEN in its natural form. The counts above are those of the check of 6 December; now: SOLVED 3 (Q1, Q4, Q8), PARTIALLY SOLVED 1 (Q6), STILL OPEN 7, UNCLEAR 0.
-  - 2026-12-29: Q6 is now solved by this project (the answer is yes); its literature status is unchanged (PARTIALLY SOLVED), so the counts, which are counts of the literature status, do not change. See the last line of its block.
+  - 2026-12-29: Q5 and Q6 are now solved by this project (the answer is yes in both cases); their literature status is unchanged (Q5 STILL OPEN, Q6 PARTIALLY SOLVED), so the counts, which are counts of the literature status, do not change. See the last lines of their blocks.
 - Tools:
   - OpenAlex API (full-text search, relevance search, citing works);
   - arXiv API and arXiv web search;
@@ -192,7 +192,7 @@
 
 ### W001-Q5: Uniform Zygmund-type inequality for random sparse spectra, |A| = n^p, 1/2<p<1
 - Statement: For $\frac12<p<1$ and a uniformly random $A_n\subset\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements, is there $F>0$ independent of $n$ with the following property? With probability at least $0.99$, $\int_E|P|^2\ge F(|E|)\int_0^{2\pi}|P|^2$ for every trigonometric polynomial $P$ with spectrum in $A_n$ and every measurable $E\subset[0,2\pi]$.
-- Status: STILL OPEN
+- Status: STILL OPEN in the literature; solved by this project (the answer is yes), since 2026-12-29; see the last line of this block.
 - Evidence:
   - No work on this random model was found (searches below).
   - Case $p<\frac12$ (my remark): with high probability every nonzero difference of $A_n$ has at most $R(p)$ representations. Nazarov's Theorem 3.6 (P005: $C(E,\Lambda)=\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$) then gives a positive answer. Kovrizhkin (arXiv:math/0212129): "Moreover, Nazarov showed [9] that actually C(E,Λ) can be replaced with C(|E|,R)".

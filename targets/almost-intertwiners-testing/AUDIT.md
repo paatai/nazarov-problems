@@ -71,3 +71,5 @@ Remarks of the members and where they were carried out: the words "open-ended qu
 ## What stays open
 
 Compact commutators of infinite rank (the tests are not sufficient there, not even for trace class); the best dependence on r, between log r and r^(11/2). Parts B and C of the sheet are not touched.
+
+31 December 2026, 05:50 PT: **the label of N013 goes back from "solved" to "partial"** (commit 1c5ada82e). Two readers who applied the stricter rule of 30 December voted for partial, 60:40 and 70:30 (`catalog/recheck/strict_1231_1.md`, `strict_1231_5.md`): the source defines "almost" by a compact operator, and the criterion of this target covers finite rank only. Then a theorem on compact commutators of any rank was added (`targets/almost-intertwiners-compact/AUDIT.md`, Part E of the sheet); with it two of three readers voted for solved (70:30, 65:35), one for partial (60:40; `catalog/recheck/panel_N013_E_1.md`, `_4.md`, `_5.md`); three of three were asked for. The theorems of this target, their checks and the paper do not change. Open: which compact commutators of infinite rank occur, already for trace class.
