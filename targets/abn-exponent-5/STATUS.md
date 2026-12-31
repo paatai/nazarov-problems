@@ -20,4 +20,4 @@ State: 30 December 2026, 20:05 PT. Continuation of `targets/abn-exponent-4`. **V
 
 **Programs.** Only part H needs a computer: `H_short_hulls/code_audit_E3/verify.sh` (interval arithmetic, about 5 minutes; Python with numpy and python-flint, g++) or `H_short_hulls/code_blind_E3/verify_ball.py` and `final_ball.py` (ball arithmetic, about 12 minutes). The outputs of the integrator are in `code_integration/`. The other programs are numerical tests.
 
-**Open:** (A) κ(E,Σ) ≤ π|E||Σ| for all pairs of finite unions with at least three components each; (B) constants that are uniform in the numbers of components: (MS) or the weaker (MS*) would settle all pairs with a moderate range of scales, if (A) is given; pairs with a very large range of scales are not covered. The exact statements are in Sections 3.2 and 3.6 of the sheet.
+**Open:** (A) κ(E,Σ) ≤ π|E||Σ| for all pairs of finite unions with at least three components each; (B) constants that are uniform in the numbers of components: answered on 31 December 2026 in `targets/abn-exponent-7`, for all ranges of scales. (MS) and (MS*) are not proved, but no longer needed. Question (A) is in Section 3.2 of the sheet.

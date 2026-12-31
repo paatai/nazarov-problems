@@ -54,3 +54,7 @@ Text: `FOLDING_v2.md` = folding_C.md (audited, md5 060ccde0e48e4d2efdec9404406d0
 ## Changes on the sheet (version 7)
 - New: theorem "finite unions are enough" (Section 3.1), last statement on (h), consequences of the gap theorem and folding, new Section 3.6. Section 3.2 has only question (A).
 - The statements of version 6 that are special cases of the new theorem are named in Section 3.6 with their sources, but no longer printed: sets in at most K intervals of length at most K times the measure; dust of small measure; isolated pieces; two regular families; the implication from (MS).
+
+## Recorded
+
+31 December 2026, 01:40 PT, commit 531985507. Entered: sheet N131 (tex and pdf), `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`, pointers in the STATUS files of `targets/abn-exponent-4`, `-5`, `-6`. N131 stays **partial**, literature status STILL OPEN; no count changed.
