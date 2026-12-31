@@ -53,3 +53,5 @@ needs only integrability (sub-question (C) of NOTE answered: the lower exponenti
 exactly under an exponential upper tail, for integrable weights; necessity from the first pass's Proposition B). Refinements not covered: a
 non-integrable lower tail (E ω⁻ = ∞) and laws with a continuous part (for which ties, hence bifurcations, may have probability zero). Next: version 2
 of `paper/lpp-weights/` (v1 = commit 724d6d11).
+
+**Addendum (2026-12-31, 06:35 PT).** The two refinements named above (E ω⁻ = ∞; laws with a continuous part) are settled in `targets/lpp-weights-2`, for every non-degenerate law. Proofs in the appendix of the sheet N211. Nothing above is changed.

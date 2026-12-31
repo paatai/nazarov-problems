@@ -4,7 +4,13 @@ Curated by Paata Ivanisvili
 
 After the review of pull request #9 every new vote follows a stricter rule: a disk is green only if every class that the statement on the sheet or in the catalogue names is covered, and if earlier objections are removed by a theorem; in doubt half. On 31 December 2026, between 05:30 and 05:45 PT, sixteen automated readers applied this rule to the 96 problems that were solved here before 28 December (six problems each). They read the source, the sheet, the entries and earlier votes; they did not check proofs again. For the eight problems for which the first reader gave at least 60:40 for "back to half" a second reader looked at the sheet without seeing the first report.
 
-**Result: 66 PASS, 30 DOUBT, no error. No label was changed; Paata Ivanisvili decides.** DOUBT means that a specialist could object to the green disk, not that a proof is in doubt. The odds are "back to half : stays green".
+**Result of the reading: 66 PASS, 30 DOUBT, no error. No label was changed; Paata Ivanisvili decides.** DOUBT means that a specialist could object to the green disk, not that a proof is in doubt. The odds are "back to half : stays green".
+
+**Afterwards, on the same morning, three of the 30 doubts were removed by theorems, so 27 are left:**
+
+- N095: the doubt came from our own wording: it named all tame ensembles, the source names two, and for both the bound is proved on the sheet; for tame ensembles in general the bound is false, which is proved now (06:21 PT; hostile audit and blind reconstruction passed; `targets/n095-tame-counterexample`).
+- N179: the open part of the question, whether the log γ in the delay can be removed, is answered: it can (06:18 PT; hostile audit and blind reconstruction passed; `targets/chemotaxis-delay`).
+- N211: for every non-degenerate law of the weights, also with a continuous part and without any integrability, the theorems hold if and only if the law has an atom and an exponential upper moment; the classes that the reader missed are covered (06:35 PT; hostile audit and blind reconstruction passed; `targets/lpp-weights-2`).
 
 ## The eight problems with a second reader
 
@@ -13,13 +19,13 @@ After the review of pull request #9 every new vote follows a stricter rule: a di
 | N029 | half (60:40) | half as the sheet is worded (60:40); green (75:25) if the question is only the dependence on the dimension, which is all that the source asks |
 | N031 | half (60:40) | half (55:45) |
 | N092 | half (70:30) | green (60:40) |
-| N095 | half (60:40) | green (70:30) |
+| N095 | half (60:40) | green (70:30); the doubt was removed afterwards, see above |
 | N127 | half (60:40) | half (60:40) |
-| N179 | half (65:35) | half (60:40) |
+| N179 | half (65:35) | half (60:40); the doubt was removed afterwards, see above |
 | N188 | half (60:40) | green (65:35) |
 | N214 | half (65:35) | half as the sheet is worded (60:40); a narrower wording, which the source supports, would remove the doubt |
 
-For five of the eight (N029, N031, N127, N179, N214) both readers lean to half.
+Both readers lean to half for N029, N031, N127 and N214 (and did so for N179 before the new theorem). For N092 and N188 they disagree.
 
 ## All 96 problems
 
@@ -58,7 +64,7 @@ For five of the eight (N029, N031, N127, N179, N214) both readers lean to half.
 | N087 | Reduce the exponent 15 of ε in the concentration of N(f_n)/n² | PASS | - (optimal exponent p_* = 1 with matching lower bound) |
 | N092 | Do eigenfunctions on a perturbed sphere follow the random count (Theorem 5.7)? | DOUBT | back to half 70:30; "The statement is vague (``randomly chosen''); two readings are natural"; reading (i): "the upper tail remains open"; reading (ii): "Generic metrics outside 𝒲" |
 | N094 | Asymptotic formula, or decent estimate, for the variance of nodal components | DOUBT | back to half 55:45. "Not settled: the exact order for ensembles with a concentrated spectrum (random spherical harmonics, problem N096; monochromatic waves)" |
-| N095 | Exponential concentration of the number of nodal components for non-eigenfunction ensembles | DOUBT | 60:40 for "back to half"; restatement (b): "for the tame parametric ensembles of [NS16] that do not consist of Laplace eigenfunctions" |
+| N095 | Exponential concentration of the number of nodal components for non-eigenfunction ensembles | DOUBT, removed afterwards | 60:40 for "back to half"; restatement (b): "for the tame parametric ensembles of [NS16] that do not consist of Laplace eigenfunctions" |
 | N099 | Is the boundary doubling index bounded in Lipschitz domains? | PASS | decided for every d (no for d ≥ 3, also for small constant and C¹; yes for d = 2) |
 | N107 | Other fixed or periodic points of the intersection body operator, d ≥ 3? | PASS | (answer no: every period and every T in GL(d), star bodies) |
 | N109 | Do M_K and P_K determine a convex body in odd dimensions? | DOUBT | 55:45. Restatement: "Stronger version […]: can one in addition have A_{K₁} ≡ A_{K₂}?" |
@@ -96,7 +102,7 @@ For five of the eight (N029, N031, N127, N179, N214) both readers lean to half.
 | N171 | Does u(t) → u₀ in H^r, 0 < r < 1/2, for critical fractal Burgers? | PASS | (yes, on the circle, the setting of the source) |
 | N174 | Does the upper bound (1.10) have a probabilistic proof? | DOUBT | 30:70. "The answer is yes, if a proof by a supermartingale is accepted as probabilistic." |
 | N178 | Is the half-time bound L²/γ+log γ sharp (radial data)? | PASS | (Both meanings of "sharp" are decided for radial data, the setting of the source.) |
-| N179 | Is ‖ρ(t)‖_∞ ≤ C‖ρ₀‖₁ true without γ? Is the log γ removable? | DOUBT | 65:35 for half. Restatement (b): "Can the log γ in the delay t₁ … of the convergence-to-equilibrium estimate … be removed": open |
+| N179 | Is ‖ρ(t)‖_∞ ≤ C‖ρ₀‖₁ true without γ? Is the log γ removable? | DOUBT, removed afterwards | 65:35 for half. Restatement (b): "Can the log γ in the delay t₁ … of the convergence-to-equilibrium estimate … be removed": open |
 | N180 | Construct bounded decaying solutions of (1.1) not small in H¹ | DOUBT | 30:70. "Solutions of the bilinear model that are large in L^∞ are not covered, and for them the criterion fails" |
 | N181 | Must bounded solutions of (1.1) that agree for large t agree always? | PASS | no: counterexample with C^infinity G satisfying (1.2) and a compact injective positive A |
 | N182 | Can backward uniqueness fail for Lipschitz 𝒢 with small constant? | PASS | yes, for every Lipschitz bound γ > 0, with solutions as small as one likes |
@@ -110,7 +116,7 @@ For five of the eight (N029, N031, N127, N179, N214) both readers lean to half.
 | N205 | Is s_p′ the sharp constant in the L^p Poincaré inequality on the cube? | DOUBT | back to half 25:75. The printed question is decided (no, for every p in (1,2)); uncovered is only the wording of the catalogue: "For 1 < p < 2, what is the best constant κ_p", open for 1 < p < 4/3 |
 | N209 | Is the two-point Bellman condition necessary for gradient inequalities on the cube? | PASS | (answer no; the extremal problem that the source asks for is identified, too) |
 | N210 | Exponentially many maximal self-avoiding paths of length n? | DOUBT | 25:75. Only our catalogue: "(and similarly point to point)" |
-| N211 | Do the DKNPS theorems extend to countable or unbounded weights? | DOUBT | 40:60. Label: "Not covered: a non-integrable lower tail, laws with a continuous part" |
+| N211 | Do the DKNPS theorems extend to countable or unbounded weights? | DOUBT, removed afterwards | 40:60. Label: "Not covered: a non-integrable lower tail, laws with a continuous part" |
 | N214 | Unique global solution for each velocity, random Hamilton–Jacobi equation, weak disorder? | DOUBT | 65:35 for "back to half". "For forcing that is correlated in time the question is open; forcing that is white in time with correlations of infinite range in space is not treated." |
 | N215 | Does the factorization formula hold in the fully continuous case? | DOUBT | 45:55 for half. "a stationary random field whose correlations decay sufficiently fast" (restatement): three classes only, "open for general mixing fields" (short title) |
 | N216 | Tails of the density of Φ = −ln Z; growth of the moments | DOUBT | 40:60. "Open: densities, and the rest of weak disorder" |
