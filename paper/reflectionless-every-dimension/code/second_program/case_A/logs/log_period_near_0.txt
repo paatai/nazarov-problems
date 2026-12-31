@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+cert_a.txt reg 1 u[-27.6875,-27.125] s-int 0/4 [1.3333333,1.3358000]: boxes 459 skipped 0 fail 0  min centre value 0.00307771  min certified 0.00178  depth 0  0.0s
+cert_a.txt reg 1 u[-27.6875,-27.125] s-int 1/4 [1.3358000,1.3382667]: boxes 459 skipped 0 fail 0  min centre value 0.00306007  min certified 0.00175  depth 0  0.0s
+cert_a.txt reg 1 u[-27.6875,-27.125] s-int 2/4 [1.3382666,1.3407333]: boxes 459 skipped 0 fail 0  min centre value 0.00304278  min certified 0.00173  depth 0  0.0s
+cert_a.txt reg 1 u[-27.6875,-27.125] s-int 3/4 [1.3407333,1.3432000]: boxes 459 skipped 0 fail 0  min centre value 0.00302583  min certified 0.0017  depth 0  0.0s
+ALL OK
+cert_b.txt reg 1 u[-27.6875,-27.125] s-int 0/4 [1.3432000,1.3457000]: boxes 459 skipped 0 fail 0  min centre value 0.00208894  min certified 0.000825  depth 0  0.0s
+cert_b.txt reg 1 u[-27.6875,-27.125] s-int 1/4 [1.3457000,1.3482000]: boxes 459 skipped 0 fail 0  min centre value 0.00206797  min certified 0.000798  depth 0  0.0s
+cert_b.txt reg 1 u[-27.6875,-27.125] s-int 2/4 [1.3482000,1.3507000]: boxes 459 skipped 0 fail 0  min centre value 0.00204735  min certified 0.000771  depth 0  0.0s
+cert_b.txt reg 1 u[-27.6875,-27.125] s-int 3/4 [1.3507000,1.3532000]: boxes 459 skipped 0 fail 0  min centre value 0.00202707  min certified 0.000744  depth 0  0.0s
+ALL OK
+cert_c.txt reg 1 u[-27.6875,-27.125] s-int 0/4 [1.3532000,1.3557000]: boxes 513 skipped 0 fail 0  min centre value 0.00159093  min certified 0.000568  depth 1  0.0s
+cert_c.txt reg 1 u[-27.6875,-27.125] s-int 1/4 [1.3557000,1.3582000]: boxes 513 skipped 0 fail 0  min centre value 0.00156931  min certified 0.000541  depth 1  0.0s
+cert_c.txt reg 1 u[-27.6875,-27.125] s-int 2/4 [1.3582000,1.3607000]: boxes 513 skipped 0 fail 0  min centre value 0.00154805  min certified 0.000514  depth 1  0.0s
+cert_c.txt reg 1 u[-27.6875,-27.125] s-int 3/4 [1.3607000,1.3632000]: boxes 527 skipped 0 fail 0  min centre value 0.00152715  min certified 0.000502  depth 1  0.0s
+ALL OK
+cert_d.txt reg 1 u[-27.6875,-27.125] s-int 0/4 [1.3632000,1.3652000]: boxes 657 skipped 0 fail 0  min centre value 0.000729469  min certified 0.000502  depth 2  0.0s
+cert_d.txt reg 1 u[-27.6875,-27.125] s-int 1/4 [1.3652000,1.3672000]: boxes 673 skipped 0 fail 0  min centre value 0.000720319  min certified 0.000501  depth 2  0.0s
+cert_d.txt reg 1 u[-27.6875,-27.125] s-int 2/4 [1.3672000,1.3692000]: boxes 675 skipped 0 fail 0  min centre value 0.000711334  min certified 0.000529  depth 2  0.0s
+cert_d.txt reg 1 u[-27.6875,-27.125] s-int 3/4 [1.3692000,1.3712000]: boxes 675 skipped 0 fail 0  min centre value 0.000702514  min certified 0.000519  depth 2  0.0s
+ALL OK

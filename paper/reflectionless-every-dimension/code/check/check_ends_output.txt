@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+largest quotient (left side)/(bound), 3000 random points for each: infinity 0.42131, zeroA 0.094384, zeroB 0.34981, kB 0.49189
+cert_a: |B(e_1)| <= 2.15e-61, |B|/t for t = 1e-20 at most 0.0051331, omitted rings change N S by at most 8.36e-15 (240 points)
+cert_b: |B(e_1)| <= 4.73e-62, |B|/t for t = 1e-20 at most 0.0076588, omitted rings change N S by at most 1.26e-14 (240 points)
+cert_c: |B(e_1)| <= 4.51e-62, |B|/t for t = 1e-20 at most 0.0086868, omitted rings change N S by at most 1.89e-14 (240 points)
+cert_d: |B(e_1)| <= 1.91e-61, |B|/t for t = 1e-20 at most 0.005314, omitted rings change N S by at most 4.21e-14 (240 points)
+B2_0: |B(e_1)| <= 1.34e-60, |B|/t for t = 1e-20 at most 1.5624
+B2_a: |B(e_1)| <= 5.7e-62, |B|/t for t = 1e-20 at most 0.01296, omitted rings change N S by at most 5.86e-16 (240 points)
+B2_b: |B(e_1)| <= 1.21e-61, |B|/t for t = 1e-20 at most 0.11433, omitted rings change N S by at most 1.81e-15 (240 points)
+B2_i: |B(e_1)| <= 1.11e-61, |B|/t for t = 1e-20 at most 1.276, omitted rings change N S by at most 1.08e-14 (240 points)
+B3_0: |B(e_1)| <= 1.38e-60, |B|/t for t = 1e-20 at most 1.0013
+B3_a: |B(e_1)| <= 3.38e-62, |B|/t for t = 1e-20 at most 0.25712, omitted rings change N S by at most 1.06e-15 (240 points)
+B3_b: |B(e_1)| <= 4.63e-62, |B|/t for t = 1e-20 at most 0.009925, omitted rings change N S by at most 1.72e-15 (240 points)
+B3_i: |B(e_1)| <= 5.41e-62, |B|/t for t = 1e-20 at most 1.3455, omitted rings change N S by at most 1.27e-14 (240 points)

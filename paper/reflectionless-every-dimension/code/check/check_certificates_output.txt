@@ -1,0 +1,35 @@
+Curated by Paata Ivanisvili
+cert_a s=1.335  L_1 0.00470906  L_inf 0.00672923  at 0 0.00305447 | S at 1e-12, 1e12, 1e-12: 0.00470932 0.00672923 0.0629797 | min of N S at random points {'near e1': '0.004105', 'near 0': '0.008871', 'large': '0.003405'}
+      L(y) at the same point near 0: 0.062979708 against 0.062979709
+   M_00 = 0.0037069707
+cert_d s=1.3712  L_1 0.00149775  L_inf 0.00630304  at 0 0.000698089 | S at 1e-12, 1e12, 1e-12: 0.00149664 0.00630304 0.0517016 | min of N S at random points {'near e1': '0.0009883', 'near 0': '0.004148', 'large': '0.0007013'}
+      L(y) at the same point near 0: 0.051701621 against 0.051701624
+   M_00 = 0.0014142592
+B2_0 s=1.3712  L_1 0.587724  L_inf 1.64441  at 0 3.03855 | S at 1e-12, 1e12, 1e-12: 0.587103 1.64441 3.03832 | min of N S at random points {'near e1': '0.5874', 'near 0': '2.935', 'large': '1.325'}
+B2_a s=1.3712  L_1 0.00572849  L_inf 0.0145812  at 0 0.00203523 | S at 1e-12, 1e12, 1e-12: 0.00573379 0.0145771 0.00206344 | min of N S at random points {'near e1': '0.004102', 'near 0': '0.001466', 'large': '0.009817'}
+      L(y) at the same point near 0: 0.0020352269 against 0.0020634412
+B2_b s=1.3712  L_1 0.022259  L_inf 0.0214171  at 0 0.0304708 | S at 1e-12, 1e12, 1e-12: 0.0223125 0.0214079 0.0305178 | min of N S at random points {'near e1': '0.01855', 'near 0': '0.03054', 'large': '0.01048'}
+      L(y) at the same point near 0: 0.030470785 against 0.030517818
+B2_i s=1.3712  L_1 5.51472  L_inf 0.804576  at 0 0.720694 | S at 1e-12, 1e12, 1e-12: 5.51515 0.804572 0.720607 | min of N S at random points {'near e1': '3.481', 'near 0': '0.7205', 'large': '0.8003'}
+      L(y) at the same point near 0: 0.72069387 against 0.72060675
+   M_00 = 0.010000007
+   M_01 = 0.00010000051
+   M_11 = 0.00072145125
+   M_12 = 0.0012826978
+   M_22 = 0.0030036213
+   M_23 = 0.030367996
+   M_33 = 0.33763167
+B3_0 s=1.4012  L_1 0.675961  L_inf 1.66818  at 0 3.21334 | S at 1e-12, 1e12, 1e-12: 0.673597 1.66818 3.21324 | min of N S at random points {'near e1': '0.6205', 'near 0': '2.771', 'large': '1.444'}
+B3_a s=1.4012  L_1 0.0433568  L_inf 0.0157454  at 0 0.0056943 | S at 1e-12, 1e12, 1e-12: 0.0427155 0.0157388 0.00568222 | min of N S at random points {'near e1': '0.004191', 'near 0': '0.005693', 'large': '0.001587'}
+      L(y) at the same point near 0: 0.0056942962 against 0.0056822154
+B3_b s=1.4012  L_1 0.00529999  L_inf 0.0238527  at 0 0.0484492 | S at 1e-12, 1e12, 1e-12: 0.00529491 0.0238381 0.0483694 | min of N S at random points {'near e1': '0.004816', 'near 0': '0.006693', 'large': '0.001332'}
+      L(y) at the same point near 0: 0.048449151 against 0.048369357
+B3_i s=1.4012  L_1 5.12639  L_inf 0.845717  at 0 0.765742 | S at 1e-12, 1e12, 1e-12: 5.12972 0.845709 0.765036 | min of N S at random points {'near e1': '4.103', 'near 0': '0.4151', 'large': '0.741'}
+      L(y) at the same point near 0: 0.7657422 against 0.76503576
+   M_00 = 0.12544244
+   M_01 = 0.0039411946
+   M_11 = 0.00090152649
+   M_12 = 0.0009015265
+   M_22 = 0.00090152656
+   M_23 = 9.9998112e-5
+   M_33 = 0.0099999954

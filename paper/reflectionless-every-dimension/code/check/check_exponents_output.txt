@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+cert_a s=1.3333333333 eps=1e-4: near e_1 (distance 1e-14, 1e-26) 0.00464185, 0.004712673, L_1 0.004712673 | far 0.006734001, L_inf 0.006734001 | near 0 0.06280509, L(y) 0.06280509 | smallest of N S at 12 random points 0.004240524
+cert_d s=1.3712 eps=1e-4: near e_1 (distance 1e-14, 1e-26) 0.001339722, 0.001385782, L_1 0.001385783 | far 0.006309682, L_inf 0.006309682 | near 0 0.0517147, L(y) 0.0517147 | smallest of N S at 12 random points 0.0008261488
+B2_a s=1.3712 eps=1e-4: near e_1 (distance 1e-14, 1e-26) 0.005553113, 0.0055973, L_1 0.005597298 | far 0.01459114, L_inf 0.01459211 | near 0 0.002023097, L(y) 0.002019257 | smallest of N S at 12 random points 0.00208864
+B3_0 s=1.4012 eps=1e-4: near e_1 (distance 1e-14, 1e-26) 0.6556164, 0.6742484, L_1 0.6742526 | far 1.667993, L_inf 1.667993 | near 0 3.213761, L_0 3.213777 | smallest of N S at 12 random points 0.6608862
+B3_a s=1.4012 eps=1e-4: near e_1 (distance 1e-14, 1e-26) 0.04151349, 0.04319492, L_1 0.04319602 | far 0.01575444, L_inf 0.01575609 | near 0 0.005671509, L(y) 0.005676751 | smallest of N S at 12 random points 0.001329911
+B3_b s=1.4012 eps=1e-4: near e_1 (distance 1e-14, 1e-26) 0.003474359, 0.005106446, L_1 0.005106453 | far 0.02386575, L_inf 0.02386942 | near 0 0.04837557, L(y) 0.04840158 | smallest of N S at 12 random points 0.001344672
+B3_i s=1.4012 eps=1e-4: near e_1 (distance 1e-14, 1e-26) 5.131369, 5.127, L_1 5.126994 | far 0.8460373, L_inf 0.8460391 | near 0 0.7653378, L(y) 0.7655407 | smallest of N S at 12 random points 0.6885217
