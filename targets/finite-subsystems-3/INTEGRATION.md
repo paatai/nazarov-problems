@@ -62,6 +62,8 @@ New md5 of all files, and all base md5: `DONE.txt`.
 
 ## (g) Proposed dated notes in final papers (not carried out; no theorem changes)
 
+*Added on 31 December 2026: all three notes were carried out on 30 December 2026, 06:21 PT (commit f804dd44f).*
+
 1. `paper/large-spaces` (md5 0a53a1ed89705ba7784e039bd3d14de2), after the proof of Theorem 5.3, where it says "We do not know whether it suffices to assume that the sections of 𝒦 by the initial intervals {1,…,q} are uniformly large": add `(Note added on 30 December 2026: it suffices, even for infinitely many $q$ only; see the companion preprint "Finite subsystems and large Banach spaces in the coefficient problem", Theorem 4(a).)` Corollary 5.4 then holds with the projections for infinitely many q.
 2. `paper/coefficient-problem-reduction` (md5 966c8229b2be512d222864a747692dc4), Section 1.6: add that for the second question two formally weaker finite-dimensional statements are enough (Theorems 2 and 3 of the new paper).
 3. `paper/coefficient-problem-banach` (md5 3e6e5e26a1d84cc8346894cb712eda07), Remark 8.2: add that two index sets A and B which do not depend on the numbers a_j are enough, with one element for each of them; then both norms can be of the size C|a|, while Proposition 8.1 gives ‖F′‖ ≤ ε (Theorem 1(a) of the new paper).
@@ -72,5 +74,5 @@ New md5 of all files, and all base md5: `DONE.txt`.
 2. Seen by the integrator only: Theorem 7 for every non-summable sequence (both checks were for one sequence; the proof is the same), Remarks 8.1 and 8.2, the case C = 1 in Section 10 (1), the wording of Sections 1 and 10, the program `check_constants.py`. The yaml, openness and log texts above use only the checked form of Theorem 7.
 3. Two remarks of the text F3 were not checked by the auditor (the numerical remark in its Section 9, item 4, and the remark on Kalton–Peck spaces). Neither the sheets nor the paper use them as statements.
 4. Literature: one short search by the hostile auditor. The integrator compared bibliographic data with Crossref, but made no search. Two references were not opened, see `STATUS.md`.
-5. The notes in (g) are proposals; the older papers were not changed.
+5. The notes in (g) are proposals; the older papers were not changed. (Later they were carried out, see (g).)
 6. A correction to the older sheet N142: its item (iv) had the constants 8M and 16M₁C. The final paper `large-spaces` already had every M′ > M and 2M₁C. The new item (iv) gives every M′ > M and every M′ > M₁C, under weaker hypotheses.
