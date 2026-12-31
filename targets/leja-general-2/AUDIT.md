@@ -25,7 +25,7 @@ Notation: Γ is a finite union of disjoint piecewise C^{1,1} Jordan curves and J
 | `blind_statements_A.md` | 11e45ccb3faabb8f7eacb646219ddc6e | statements given to the blind reader |
 | `audit_hostile_A.md` | 7616c76472c67f5f564e8b222a219c31 | hostile audit, final version (two passes); contains a second, constructive proof of the existence of the far references (Section 5.2) |
 | `blind_reconstruction_A.md` | d8389e455380c002ce6e8310528c0463 | own complete proofs, level 1 |
-| `constructor_A2.md` | 51c21c0f55b3832a33b27663664c7f89 | unfinished work on another question; not audited, not used, nothing from it is on the sheet or in the paper |
+| `constructor_A2.md` | 51c21c0f55b3832a33b27663664c7f89 | unfinished work on another question; not audited, not used, nothing from it is on the sheet or in the paper; the file is not stored here |
 | `code_A/`, `audit_code_A/`, `blind_code_A/`, `code_integrator/` | – | numerical tests; evidence only, no proof depends on them |
 
 ## Checks, claim by claim
