@@ -21,7 +21,7 @@ Audited file: `constructor_A.md`, md5 f3926023b2bca9d035a0153f7f3658e1. Notation
 | Corollary 3 | VALID (T1 theorem quoted) | VALID (T1 theorem quoted) | PROVED (T1 theorem quoted) | PROVED (T1 theorem quoted) |
 | Condition (iv) used? | no | no | no | no |
 
-Files: `audit_hostile_1.md` (n058_audit_hostile_1.md) md5 d31a80eb238f88612d3a5c4dc434a652; `audit_hostile_2.md` (n058_audit_hostile_2.md) md5 95c7dec1027dc7a728a54d48cc70e6e6; `blind_reconstruction_1.md` (n058_blind_reconstruction_1.md) md5 8207a2534161a77c8dfb6bb91eff64a3; `blind_reconstruction_2.md` (n058_blind_reconstruction_2.md) md5 42e6563d7378c065c4f5a289804d8074.
+Files: `audit_hostile_1.md` (n058_audit_hostile_1.md) md5 d31a80eb238f88612d3a5c4dc434a652; `audit_hostile_2.md` (n058_audit_hostile_2.md) md5 95c7dec1027dc7a728a54d48cc70e6e6; `blind_reconstruction_1.md` (n058_blind_reconstruction_1.md) md5 8207a2534161a77c8dfb6bb91eff64a3; `blind_reconstruction_2.md` (n058_blind_reconstruction_2.md) md5 beacfaf69e5c2c6cdcd522b9d3c072f6 (final version, 29 December, 23:37 PT; until 31 December 2026 the state before the last saving was here, md5 42e6563d7378c065c4f5a289804d8074: same verdicts; one sentence on what should fail outside of the hypotheses is now marked as expected, not proved, and the dependence of δ is written out).
 All four readers worked independently; the blind readers saw only the statements, the sheet and the older audited texts for s <= 1 and for positive pairs.
 
 ## The proofs of Theorem 1

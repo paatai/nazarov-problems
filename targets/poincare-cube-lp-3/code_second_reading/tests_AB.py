@@ -14,6 +14,7 @@ for p in np.concatenate([np.linspace(1.012,1.2,40),np.linspace(1.21,1.995,60)]):
     if not lo<=l*(1+1e-9)<=up*(1+2e-9): bad+=1
     r.append((p,lo,l,up))
 print("(B) violations of lower <= Lam <= upper on 100 values of p in [1.012,1.995]:",bad)
+z=[(l/M(p)-1)/(p-1)**2 for p,lo,l,up in r]; print("    range of (Lam/M-1)/(p-1)^2 on these p:",round(min(z),4),"..",round(max(z),4),"at p =",round(r[int(np.argmax(z))][0],3))
 for p in (1.012,1.05,1.09,1.15,1.2,1.5,1.9):
     e=p-1; l=lam1(0.,p); print(f"    p={p}: {(2-p)**e*M(p):.6f} <= {l:.6f} <= "+(f"{M(p)/(1-2*e*e-e**3):.6f}" if p<=1.5 else "-")+f"   (Lam/M-1)/e^2={(l/M(p)-1)/e**2:.4f}")
 mp.mp.dps=40; R=lambda x: mp.sqrt(mp.pi/2)*mp.erfc(x/mp.sqrt(2))*mp.exp(x*x/2)

@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Verdict: ACCEPT WITH FIXES.** Theorem A.1 is proved as stated: for every closed connected smooth (M,g), n >= 3, the fraction is at least a(log lambda)^{-n-1} lambda^{-(n-2)/4}. No fatal and no major issue. Two minor and two cosmetic additions of half a sentence each; no formula changes.
 
-Read: main.tex md5 ad581c7565ade3fb949efa194c9976ae, Appendix A (pages 31-34), and the passages outside it that refer to it. Reader: paper auditor 1. 29 December 2026, 20:27 to 20:41 PT. Every step was derived again; the longer audited proofs were not needed (only their statement, C2 in targets/centres-revolution-positivity/AUDIT.md, was compared).
+Read: main.tex md5 ad581c7565ade3fb949efa194c9976ae, Appendix A (pages 31-34), and the passages outside it that refer to it. Reader: paper auditor 1. 29 December 2026, 20:27 to 20:51 PT. Every step was derived again; the longer audited proofs were not needed (only their statement, C2 in targets/centres-revolution-positivity/AUDIT.md, was compared).
 
 | Step | What I checked | Result |
 |---|---|---|
@@ -72,7 +72,7 @@ so $F(x(\omega))$ is bounded from below by a positive number that does not depen
 
 ## Tests
 
-Own program, flat metric, n = 3, 60 random solutions with kappa in (0.001, 0.05): the first formula of (A.2) is exact there; error of the second one <= 0.66 kappa s(1+m); error of (A.3) <= 0.34 kappa(H + s abs(I)); the variance of the degree about m is at most s^2 v + 1 + abs(m) in the nine printed cases. Of the three programs in code_audit2 I ran appendix_A_frequency.py and appendix_A_pairs.py (as described); appendix_A_double_counting.py did not finish within my limit of 90 seconds, so I do not confirm its numbers. No proof uses them.
+Own program, flat metric, n = 3, 60 random solutions with kappa in (0.001, 0.05): the first formula of (A.2) is exact there; error of the second one <= 0.66 kappa s(1+m); error of (A.3) <= 0.34 kappa(H + s abs(I)); the variance of the degree about m is at most s^2 v + 1 + abs(m) in the nine printed cases. The three programs of code_audit2 for the appendix were run again: appendix_A_frequency.py and appendix_A_pairs.py give what is described; appendix_A_double_counting.py reproduces the recorded values for N = 20, 40, 80 (10.89, 8.42, 9.80); the run for N = 160 was not finished here. No proof uses these numbers.
 
 ## The corrected copy
 

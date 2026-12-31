@@ -27,7 +27,7 @@ Third reading by the integrator (17:05 to 17:50 PT): every line of both proofs o
 |---|---|---|
 | `constructor_A.md` | 9caeda4cb7d8e2bb286d7161f1771861 | the audited text (final version, 16:01 PT) |
 | `blind_statements_A.md` | 02574dcd19a35e633eb6e520b88ef1a9 | statements given to the blind reader |
-| `audit_hostile_A.md` | c45aa64d419145aeec75debdd994d7a7 | hostile audit (16:06 to about 16:53 PT): all claims VALID, no fatal issue, issues I1–I5 |
+| `audit_hostile_A.md` | eee2c9af959d8a6fba2ae6c218d6a873 | hostile audit (16:06 to about 16:53 PT, report finished 17:45 PT): all claims VALID, no fatal issue, issues I1–I5 |
 | `blind_reconstruction_A.md` | ea4101009672fa100f249eae2d82c730 | blind reconstruction, level 1 (finished 17:12 PT) |
 
 ## Which proof is printed

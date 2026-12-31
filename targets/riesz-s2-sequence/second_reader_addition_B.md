@@ -39,3 +39,4 @@ Notation as in the text: M(R) = mu(B(0,R)), nu = chi_R mu, m = nu(R^d), alpha = 
 
 ## Log
 22:37 start; 23:11 B1 to B5 done; then Section 3 of the text (Proposition 3) line by line.
+23:12 verdict. Part (2) of the task (improvement) is in `targets/riesz-growth-all-radii/constructor_H.md`. No numerical test was made. Automated reader.

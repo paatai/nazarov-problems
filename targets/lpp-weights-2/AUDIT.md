@@ -10,7 +10,7 @@ Curated by Paata Ivanisvili
 
 Question 11.3 of the paper is answered: yes. The theorem contains Theorems A, C and 1.1 of the paper; it uses Proposition B, Theorems 9.11 and 9.13 and parts of Sections 2 to 7 there.
 
-## Verdict, part B (31 December 2026): VERIFIED (hostile audit, 06:24 PT: valid; blind reconstruction from the statement alone, level 1, 06:32 PT: proved)
+## Verdict, part B (31 December 2026): VERIFIED (hostile audit, 06:24 PT: valid; blind reconstruction from the statement alone, level 1, 06:36 PT: proved)
 
 **Theorem.** Let d ≥ 2 and let ν be ANY non-degenerate law on ℝ. Then (T1) ⟺ (T2) ⟺ ν has at least one atom and E e^{tω₀⁺} < ∞ for some t > 0.
 
@@ -33,7 +33,7 @@ So Question 11.2 of the paper (purely atomic laws with all moments) is answered:
 | `constructor_B.md` | c872e1d90fc5ba970817185602ddf74b | part B: statement and complete proof, version 2, with the points of the audit; version 1, which was audited: 613098489d485d256366652f0b0c903f (06:18 PT) |
 | `blind_statements_B.md` | 4273db7f14e07ea23661865b2be0cfbf | statements B1, B2 given to the blind reader |
 | `audit_hostile_B.md` | 4d91b5137fdbe144b742d63a99bf470c | hostile audit B |
-| `blind_reconstruction_B.md` | 363bf8a0b279261ecc9318738a08ae06 | blind reconstruction B |
+| `blind_reconstruction_B.md` | 15a3b2edc2a0fd3bae6338dc75df3b38 | blind reconstruction B (final version, 06:36 PT; until 11:51 PT the state of 06:32 PT was here, md5 363bf8a0b279261ecc9318738a08ae06: same proofs, some steps are written out now) |
 | `constructor_C.md` | 8cd3fc7f410b891f729ba13e6975a263 | part C: statement and complete proof, with the seven text changes of the audit (06:45 PT); the version that was audited: e0cc66d867f0bbab3b2ab207020bfec5 (06:41 PT) |
 | `blind_statements_C.md` | f254b541e5e938feeda2e1c410860e9f | statement given to the blind reader |
 | `audit_hostile_C.md` | 1c2d8071c33324ac64b88fb4d116acbc | hostile audit C |
@@ -62,7 +62,7 @@ The surgery of part A has its own exponential bound for every law; the upper tai
 - **Hostile audit A** (06:02 to 06:12 PT): theorem and all six lemmas correct; fatal 0, major 0, minor 1, cosmetic 4. Tests with exact integer weights, d = 2 and 3: about 280,000 random surgeries and 10,280 critical configurations without a failure; controls with smaller balls do fail.
 - **Blind reconstruction A** (06:02 to 06:09 PT, from the statement and the paper, no hints): PROVED, level 1, for (T1) and (T2), both directions. Its surgery is a common form of both cases: the value at the bifurcation is any atom θ with a ≤ θ ≤ b. All steps of Section 6 of the paper are written out for general laws.
 - **Part B, hostile audit:** (06:18 to 06:24 PT): valid; fatal 0, major 0, minor 0, cosmetic 6. Every step was derived again. Tests of Sections 2 and 3 with a program that builds the walk from the text: 36,000 random paths (about 430,000 walks), and all paths with all sets of bad sites for N = 7 and N = 8 (446,411 cases); no failure. Two controls, in which one condition is left out, do fail.
-- **Part B, blind reconstruction:** (06:18 to 06:32 PT, from the statement and the paper, no hints): PROVED, level 1, for B1 and B2, by another argument (tree of the lower chords of the profile, percolation with contours under every chord, restarts; for the upper tail a growth argument for the quantile function if the integral in the lattice-animal bound is infinite). It proves B2 in the explicit form of Proposition B of the paper. The coordinator derived its steps again and found no gap.
+- **Part B, blind reconstruction:** (06:18 to 06:36 PT, from the statement and the paper, no hints): PROVED, level 1, for B1 and B2, by another argument (tree of the lower chords of the profile, percolation with contours under every chord, restarts; for the upper tail a growth argument for the quantile function if the integral in the lattice-animal bound is infinite). It proves B2 in the explicit form of Proposition B of the paper. The coordinator derived its steps again and found no gap.
 - **Part B, program of the author** (`code/contour_test.py`, seeds 1 to 8): 48,000 random paths in the rectangle and 48,000 in the triangle; all assertions held. Seed 1 was run again for this record, with the same output.
 - **The text on the sheet** was written from `constructor_A.md` and `constructor_B.md`; for part A one more reader compared it with the constructor's text, went through Sections 4 and 6 of the paper again and found no other place that uses a purely atomic law; his corrections (three formal ones in the appendix) are entered.
 - **Part B on the sheet:** the same reader derived every step of the appendix again and found no error. Two places were not complete as printed (upper vertices of the triangle; in (6.1) the independence of A and the weights at the corners has to be used first); they are corrected. His own programs, written from the appendix: 313,536 walks and 86,273 sets of blocked chords, no failure.

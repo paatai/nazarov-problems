@@ -119,3 +119,191 @@ T(40,60) at a=0.43: -0.0018407, step 0.05: -0.0018407
 (60,75) a 0.344 b 1.8728 F0 1.00607 T -0.00558 | sup F found 1.006071 at z=[0. 0. 0. 0. 0.] log t=-0.000
 (60,75) a 0.342 b 1.8767 F0 1.01834 T -0.00287 | sup F found 1.018340 at z=[ 0.  0. -0. -0. -0.] log t=0.000
 (60,75) a 0.340 b 1.8805 F0 1.03072 T -0.00061 | sup F found 1.030715 at z=[0. 0. 0. 0. 0.] log t=0.000
+
+=== noninteger2.py
+n2 22 d 88 s=43.98:T=-0.0232(a=0.305) s=43.75:T=-0.0118(a=0.310) s=43.50:T=-0.0050(a=0.315) s=43.25:T=-0.0005(a=0.315) s=43.00:--
+n2 24 d 96 s=47.98:T=-0.0223(a=0.305) s=47.75:T=-0.0120(a=0.310) s=47.50:T=-0.0058(a=0.315) s=47.25:T=-0.0015(a=0.315) s=47.00:T=-0.0001(a=0.320)
+
+=== dim1_test.py (symmetric, 10 starts)
+theta 0.2 sym 1 admissible runs 10 smallest S 0.21163  S of |x|^(th-1): 0.21366  quantiles [0.2116 0.2118 0.2118]
+theta 0.35 sym 1 admissible runs 10 smallest S 0.31022  S of |x|^(th-1): 0.31710  quantiles [0.3102 0.3131 0.3132]
+theta 0.5 sym 1 admissible runs 10 smallest S 0.35987  S of |x|^(th-1): 0.37244  quantiles [0.3599 0.3609 0.3623]
+theta 0.65 sym 1 admissible runs 10 smallest S 0.35899  S of |x|^(th-1): 0.37726  quantiles [0.359  0.3594 0.3606]
+theta 0.8 sym 1 admissible runs 10 smallest S 0.30395  S of |x|^(th-1): 0.32817  quantiles [0.304  0.3042 0.3043]
+theta 0.95 sym 1 admissible runs 10 smallest S 0.19287  S of |x|^(th-1): 0.21875  quantiles [0.1929 0.1929 0.1929]
+=== dim1_test.py (no symmetry, 3 starts)
+theta 0.3 sym 0 admissible runs 3 smallest S 0.28080  S of |x|^(th-1): nan  quantiles [0.2808 0.2814 0.282 ]
+theta 0.5 sym 0 admissible runs 3 smallest S 0.35638  S of |x|^(th-1): nan  quantiles [0.3564 0.3573 0.3583]
+theta 0.7 sym 0 admissible runs 3 smallest S 0.34741  S of |x|^(th-1): nan  quantiles [0.3474 0.3475 0.3475]
+theta 0.9 sym 0 admissible runs 3 smallest S 0.23274  S of |x|^(th-1): nan  quantiles [0.2327 0.2328 0.2328]
+
+=== heur.py (mean field, heuristic)
+s 15 d 60 angle 40 a 1.37 b 7.18 J -0.621 +- 0.009 MF 0.801 T 0.180 pieces 3.7e+03
+s 15 d 60 angle 40 a 2.07 b 6.03 J -0.427 +- 0.009 MF 0.442 T 0.015 pieces 3.7e+03
+s 15 d 60 angle 50 a 1.37 b 7.18 J -0.652 +- 0.009 MF 0.801 T 0.148 pieces 2.8e+02
+s 15 d 60 angle 50 a 2.07 b 6.03 J -0.334 +- 0.009 MF 0.442 T 0.108 pieces 2.8e+02
+s 17 d 60 angle 40 a 1.62 b 7.35 J -0.606 +- 0.010 MF 0.621 T 0.014 pieces 9.5e+03
+s 17 d 60 angle 40 a 2.32 b 6.25 J -0.402 +- 0.010 MF 0.331 T -0.071 pieces 9.6e+03
+s 17 d 60 angle 50 a 1.62 b 7.35 J -0.627 +- 0.010 MF 0.621 T -0.007 pieces 5e+02
+s 17 d 60 angle 50 a 2.32 b 6.25 J -0.306 +- 0.010 MF 0.331 T 0.025 pieces 5e+02
+s 20 d 60 angle 40 a 1.97 b 7.61 J -0.558 +- 0.011 MF 0.432 T -0.126 pieces 3.9e+04
+s 20 d 60 angle 40 a 2.67 b 6.56 J -0.383 +- 0.011 MF 0.219 T -0.164 pieces 3.9e+04
+s 20 d 60 angle 50 a 1.97 b 7.61 J -0.588 +- 0.011 MF 0.432 T -0.156 pieces 1.2e+03
+s 20 d 60 angle 50 a 2.67 b 6.56 J -0.285 +- 0.011 MF 0.219 T -0.066 pieces 1.2e+03
+s 24 d 60 angle 40 a 2.40 b 7.96 J -0.496 +- 0.012 MF 0.280 T -0.216 pieces 2.5e+05
+s 24 d 60 angle 40 a 3.10 b 6.96 J -0.363 +- 0.012 MF 0.134 T -0.230 pieces 2.5e+05
+s 24 d 60 angle 50 a 2.40 b 7.96 J -0.551 +- 0.012 MF 0.280 T -0.271 pieces 3.8e+03
+s 24 d 60 angle 50 a 3.10 b 6.96 J -0.264 +- 0.012 MF 0.134 T -0.130 pieces 3.8e+03
+
+=== mf_check.py (first part)
+s 4 d 8 closed form 3.1044 MF 3.1027; s 6 d 20: 4.6498, 4.6453; s 10 d 20: 5.0990, 5.0936
+
+=== scan_d.py 60
+d 60 s 18 e 42 T 0.0476 k 18 m1 60 n2 1 parity 0 sub a 0.851 b 1.157
+d 60 s 19 e 41 T 0.0384 k 19 m1 60 n2 1 parity 0 sub a 0.842 b 1.167
+d 60 s 20 e 40 T 0.0311 k 20 m1 60 n2 1 parity 0 sub a 0.833 b 1.177
+d 60 s 21 e 39 T 0.0254 k 21 m1 60 n2 1 parity 0 sub a 0.824 b 1.187
+d 60 s 22 e 38 T 0.0208 k 22 m1 60 n2 1 parity 0 sub a 0.814 b 1.198
+d 60 s 23 e 37 T 0.0172 k 23 m1 60 n2 1 parity 1 sub a 0.799 b 1.216
+d 60 s 24 e 36 T 0.0137 k 4 m1 10 n2 6 parity 1 sub a 0.690 b 1.347
+d 60 s 25 e 35 T 0.0112 k 5 m1 12 n2 5 parity 1 sub a 0.699 b 1.335
+d 60 s 26 e 34 T 0.0097 k 13 m1 30 n2 2 parity 1 sub a 0.748 b 1.275
+d 60 s 27 e 33 T 0.0079 k 9 m1 20 n2 3 parity 1 sub a 0.718 b 1.312
+d 60 s 28 e 32 T -0.0004 k 2 m1 4 n2 14 parity 0 orth a 0.307 b 1.946
+d 60 s 29 e 31 T 0.0020 k 1 m1 2 n2 29 parity 0 sub a 0.509 b 1.595
+d 60 s 30 e 30 T -0.0116 k 2 m1 4 n2 15 parity 0 orth a 0.307 b 1.946
+d 60 s 31 e 29 T 0.0041 k 31 m1 60 n2 1 parity 1 sub a 0.713 b 1.318
+d 60 s 32 e 28 T 0.0015 k 4 m1 7 n2 8 parity 1 sub a 0.520 b 1.579
+d 60 s 33 e 27 T 0.0019 k 11 m1 20 n2 3 parity 1 sub a 0.647 b 1.402
+d 60 s 34 e 26 T 0.0019 k 17 m1 30 n2 2 parity 1 sub a 0.655 b 1.392
+d 60 s 35 e 25 T -0.0006 k 7 m1 12 n2 5 parity 1 sub a 0.581 b 1.491
+d 60 s 36 e 24 T -0.0031 k 3 m1 5 n2 12 parity 1 sub a 0.427 b 1.725
+d 60 s 37 e 23 T 0.0014 k 37 m1 60 n2 1 parity 1 sub a 0.636 b 1.416
+d 60 s 38 e 22 T -0.0022 k 2 m1 3 n2 19 parity 0 sub a 0.434 b 1.713
+d 60 s 39 e 21 T -0.0004 k 13 m1 20 n2 3 parity 1 sub a 0.563 b 1.516
+d 60 s 40 e 20 T -0.0058 k 2 m1 3 n2 20 parity 0 sub a 0.434 b 1.713
+d 60 s 41 e 19 T 0.0019 k 41 m1 60 n2 1 parity 1 sub a 0.576 b 1.498
+d 60 s 42 e 18 T -0.0030 k 7 m1 10 n2 6 parity 1 sub a 0.454 b 1.681
+d 60 s 43 e 17 T 0.0043 k 43 m1 60 n2 1 parity 1 sub a 0.542 b 1.545
+d 60 s 44 e 16 T 0.0017 k 11 m1 15 n2 4 parity 1 sub a 0.458 b 1.673
+d 60 s 45 e 15 T 0.0015 k 3 m1 4 n2 15 parity 0 sub a 0.383 b 1.801
+
+=== scan_d.py 80
+d 80 s 18 e 62 T 0.0374 k 18 m1 80 n2 1 parity 0 sub a 0.892 b 1.112
+d 80 s 19 e 61 T 0.0292 k 19 m1 80 n2 1 parity 0 sub a 0.886 b 1.118
+d 80 s 20 e 60 T 0.0094 k 4 m1 16 n2 5 parity 1 orth a 0.172 b 2.280
+d 80 s 21 e 59 T 0.0180 k 21 m1 80 n2 1 parity 0 sub a 0.874 b 1.132
+d 80 s 22 e 58 T 0.0135 k 2 m1 6 n2 11 parity 0 orth a 0.434 b 1.713
+d 80 s 23 e 57 T 0.0112 k 23 m1 80 n2 1 parity 1 sub a 0.857 b 1.150
+d 80 s 24 e 56 T -0.0205 k 4 m1 12 n2 6 parity 1 orth a 0.106 b 2.518
+d 80 s 25 e 55 T -0.0286 k 5 m1 15 n2 5 parity 1 orth a 0.086 b 2.612
+d 80 s 26 e 54 T -0.0077 k 2 m1 6 n2 13 parity 0 orth a 0.434 b 1.713
+d 80 s 27 e 53 T 0.0038 k 3 m1 8 n2 9 parity 1 sub a 0.673 b 1.368
+d 80 s 28 e 52 T -0.0004 k 2 m1 4 n2 14 parity 0 orth a 0.307 b 1.946
+d 80 s 29 e 51 T 0.0020 k 1 m1 2 n2 29 parity 0 sub a 0.509 b 1.595
+d 80 s 30 e 50 T -0.0116 k 2 m1 4 n2 15 parity 0 orth a 0.307 b 1.946
+d 80 s 31 e 49 T -0.0027 k 1 m1 2 n2 31 parity 0 sub a 0.509 b 1.595
+d 80 s 32 e 48 T -0.0189 k 2 m1 4 n2 16 parity 0 orth a 0.307 b 1.946
+d 80 s 33 e 47 T -0.0234 k 3 m1 6 n2 11 parity 0 orth a 0.220 b 2.145
+d 80 s 34 e 46 T -0.0236 k 2 m1 4 n2 17 parity 0 orth a 0.307 b 1.946
+d 80 s 35 e 45 T -0.0073 k 1 m1 2 n2 35 parity 0 sub a 0.509 b 1.595
+d 80 s 36 e 44 T -0.0333 k 3 m1 6 n2 12 parity 0 orth a 0.220 b 2.145
+d 80 s 37 e 43 T -0.0083 k 1 m1 2 n2 37 parity 0 sub a 0.509 b 1.595
+d 80 s 38 e 42 T -0.0281 k 2 m1 4 n2 19 parity 0 orth a 0.307 b 1.946
+d 80 s 39 e 41 T -0.0385 k 3 m1 6 n2 13 parity 0 orth a 0.220 b 2.145
+d 80 s 40 e 40 T -0.0394 k 4 m1 8 n2 10 parity 0 orth a 0.172 b 2.280
+d 80 s 41 e 39 T -0.0014 k 41 m1 70 n2 1 parity 1 sub a 0.665 b 1.379
+d 80 s 42 e 38 T -0.0112 k 3 m1 5 n2 14 parity 1 sub a 0.427 b 1.725
+d 80 s 43 e 37 T -0.0019 k 43 m1 70 n2 1 parity 1 sub a 0.642 b 1.409
+d 80 s 44 e 36 T -0.0107 k 4 m1 6 n2 11 parity 1 sub a 0.408 b 1.757
+d 80 s 45 e 35 T -0.0125 k 3 m1 5 n2 15 parity 1 sub a 0.427 b 1.725
+d 80 s 46 e 34 T -0.0109 k 2 m1 3 n2 23 parity 0 sub a 0.434 b 1.713
+d 80 s 47 e 33 T -0.0028 k 47 m1 71 n2 1 parity 1 sub a 0.600 b 1.465
+d 80 s 48 e 32 T -0.0130 k 3 m1 5 n2 16 parity 1 sub a 0.427 b 1.725
+d 80 s 49 e 31 T -0.0088 k 7 m1 10 n2 7 parity 1 sub a 0.454 b 1.681
+d 80 s 50 e 30 T -0.0122 k 5 m1 7 n2 10 parity 1 sub a 0.388 b 1.792
+d 80 s 51 e 29 T -0.0085 k 3 m1 4 n2 17 parity 0 sub a 0.383 b 1.801
+d 80 s 52 e 28 T -0.0136 k 4 m1 6 n2 13 parity 1 sub a 0.408 b 1.757
+d 80 s 53 e 27 T -0.0039 k 53 m1 76 n2 1 parity 1 sub a 0.567 b 1.510
+d 80 s 54 e 26 T -0.0119 k 6 m1 8 n2 9 parity 1 sub a 0.369 b 1.826
+d 80 s 55 e 25 T -0.0139 k 5 m1 7 n2 11 parity 1 sub a 0.388 b 1.792
+d 80 s 56 e 24 T -0.0101 k 8 m1 11 n2 7 parity 1 sub a 0.435 b 1.710
+d 80 s 57 e 23 T -0.0123 k 3 m1 4 n2 19 parity 0 sub a 0.383 b 1.801
+d 80 s 58 e 22 T -0.0055 k 29 m1 40 n2 2 parity 1 sub a 0.522 b 1.576
+d 80 s 59 e 21 T -0.0047 k 59 m1 80 n2 1 parity 1 sub a 0.526 b 1.569
+d 80 s 60 e 20 T -0.0141 k 6 m1 8 n2 10 parity 1 sub a 0.369 b 1.826
+d 80 s 61 e 19 T -0.0041 k 61 m1 80 n2 1 parity 1 sub a 0.498 b 1.611
+d 80 s 62 e 18 T -0.0048 k 31 m1 40 n2 2 parity 1 sub a 0.464 b 1.664
+d 80 s 63 e 17 T -0.0057 k 9 m1 11 n2 7 parity 1 sub a 0.322 b 1.916
+d 80 s 64 e 16 T -0.0116 k 8 m1 10 n2 8 parity 1 sub a 0.336 b 1.888
+d 80 s 65 e 15 T -0.0056 k 13 m1 16 n2 5 parity 1 sub a 0.365 b 1.833
+
+=== scan_d.py 100
+d 100 s 18 e 82 T 0.0328 k 18 m1 100 n2 1 parity 0 sub a 0.916 b 1.087
+d 100 s 19 e 81 T 0.0252 k 19 m1 100 n2 1 parity 0 sub a 0.911 b 1.092
+d 100 s 20 e 80 T -0.0078 k 5 m1 25 n2 4 parity 1 orth a 0.181 b 2.254
+d 100 s 21 e 79 T 0.0051 k 3 m1 12 n2 7 parity 1 orth a 0.220 b 2.145
+d 100 s 22 e 78 T 0.0069 k 2 m1 8 n2 11 parity 0 orth a 0.509 b 1.595
+d 100 s 23 e 77 T 0.0089 k 23 m1 100 n2 1 parity 1 sub a 0.889 b 1.116
+d 100 s 24 e 76 T -0.0424 k 4 m1 16 n2 6 parity 1 orth a 0.172 b 2.280
+d 100 s 25 e 75 T -0.0542 k 5 m1 20 n2 5 parity 1 orth a 0.141 b 2.382
+d 100 s 26 e 74 T -0.0077 k 2 m1 6 n2 13 parity 0 orth a 0.434 b 1.713
+d 100 s 27 e 73 T -0.0402 k 3 m1 9 n2 9 parity 1 orth a 0.138 b 2.393
+d 100 s 28 e 72 T -0.0604 k 4 m1 12 n2 7 parity 1 orth a 0.106 b 2.518
+d 100 s 29 e 71 T -0.0001 k 1 m1 3 n2 29 parity 0 sub a 0.669 b 1.373
+d 100 s 30 e 70 T -0.0720 k 5 m1 15 n2 6 parity 1 orth a 0.086 b 2.612
+d 100 s 31 e 69 T -0.0027 k 1 m1 2 n2 31 parity 0 sub a 0.509 b 1.595
+d 100 s 32 e 68 T -0.0772 k 4 m1 12 n2 8 parity 1 orth a 0.106 b 2.518
+d 100 s 33 e 67 T -0.0666 k 3 m1 9 n2 11 parity 1 orth a 0.138 b 2.393
+d 100 s 34 e 66 T -0.0236 k 2 m1 4 n2 17 parity 0 orth a 0.307 b 1.946
+d 100 s 35 e 65 T -0.0073 k 1 m1 2 n2 35 parity 0 sub a 0.509 b 1.595
+d 100 s 36 e 64 T -0.0333 k 3 m1 6 n2 12 parity 0 orth a 0.220 b 2.145
+d 100 s 37 e 63 T -0.0083 k 1 m1 2 n2 37 parity 0 sub a 0.509 b 1.595
+d 100 s 38 e 62 T -0.0281 k 2 m1 4 n2 19 parity 0 orth a 0.307 b 1.946
+d 100 s 39 e 61 T -0.0385 k 3 m1 6 n2 13 parity 0 orth a 0.220 b 2.145
+d 100 s 40 e 60 T -0.0394 k 4 m1 8 n2 10 parity 0 orth a 0.172 b 2.280
+d 100 s 41 e 59 T -0.0089 k 1 m1 2 n2 41 parity 0 sub a 0.509 b 1.595
+d 100 s 42 e 58 T -0.0408 k 3 m1 6 n2 14 parity 0 orth a 0.220 b 2.145
+d 100 s 43 e 57 T -0.0090 k 1 m1 2 n2 43 parity 0 sub a 0.509 b 1.595
+d 100 s 44 e 56 T -0.0451 k 4 m1 8 n2 11 parity 0 orth a 0.172 b 2.280
+d 100 s 45 e 55 T -0.0424 k 5 m1 10 n2 9 parity 0 orth a 0.141 b 2.382
+d 100 s 46 e 54 T -0.0284 k 2 m1 4 n2 23 parity 0 orth a 0.307 b 1.946
+d 100 s 47 e 53 T -0.0087 k 1 m1 2 n2 47 parity 0 sub a 0.509 b 1.595
+d 100 s 48 e 52 T -0.0471 k 4 m1 8 n2 12 parity 0 orth a 0.172 b 2.280
+d 100 s 49 e 51 T -0.0277 k 7 m1 14 n2 7 parity 0 orth a 0.104 b 2.528
+d 100 s 50 e 50 T -0.0478 k 5 m1 10 n2 10 parity 0 orth a 0.141 b 2.382
+d 100 s 51 e 49 T -0.0131 k 3 m1 5 n2 17 parity 1 sub a 0.427 b 1.725
+d 100 s 52 e 48 T -0.0136 k 4 m1 6 n2 13 parity 1 sub a 0.408 b 1.757
+d 100 s 53 e 47 T -0.0039 k 53 m1 76 n2 1 parity 1 sub a 0.567 b 1.510
+d 100 s 54 e 46 T -0.0128 k 3 m1 5 n2 18 parity 1 sub a 0.427 b 1.725
+d 100 s 55 e 45 T -0.0139 k 5 m1 7 n2 11 parity 1 sub a 0.388 b 1.792
+d 100 s 56 e 44 T -0.0136 k 4 m1 6 n2 14 parity 1 sub a 0.408 b 1.757
+d 100 s 57 e 43 T -0.0125 k 3 m1 5 n2 19 parity 1 sub a 0.427 b 1.725
+d 100 s 58 e 42 T -0.0116 k 2 m1 3 n2 29 parity 0 sub a 0.434 b 1.713
+d 100 s 59 e 41 T -0.0047 k 59 m1 81 n2 1 parity 1 sub a 0.537 b 1.554
+d 100 s 60 e 40 T -0.0141 k 5 m1 7 n2 12 parity 1 sub a 0.388 b 1.792
+d 100 s 61 e 39 T -0.0049 k 61 m1 83 n2 1 parity 1 sub a 0.530 b 1.564
+d 100 s 62 e 38 T -0.0112 k 2 m1 3 n2 31 parity 0 sub a 0.434 b 1.713
+d 100 s 63 e 37 T -0.0136 k 7 m1 9 n2 9 parity 1 sub a 0.352 b 1.858
+d 100 s 64 e 36 T -0.0127 k 4 m1 6 n2 16 parity 1 sub a 0.408 b 1.757
+d 100 s 65 e 35 T -0.0138 k 5 m1 7 n2 13 parity 1 sub a 0.388 b 1.792
+d 100 s 66 e 34 T -0.0144 k 6 m1 8 n2 11 parity 1 sub a 0.369 b 1.826
+d 100 s 67 e 33 T -0.0055 k 67 m1 89 n2 1 parity 1 sub a 0.511 b 1.591
+d 100 s 68 e 32 T -0.0147 k 4 m1 5 n2 17 parity 1 sub a 0.219 b 2.149
+d 100 s 69 e 31 T -0.0176 k 3 m1 4 n2 23 parity 1 sub a 0.220 b 2.145
+d 100 s 70 e 30 T -0.0146 k 7 m1 9 n2 10 parity 1 sub a 0.352 b 1.858
+d 100 s 71 e 29 T -0.0057 k 71 m1 93 n2 1 parity 1 sub a 0.500 b 1.609
+d 100 s 72 e 28 T -0.0198 k 3 m1 4 n2 24 parity 1 sub a 0.220 b 2.145
+d 100 s 73 e 27 T -0.0058 k 73 m1 95 n2 1 parity 1 sub a 0.494 b 1.617
+d 100 s 74 e 26 T -0.0068 k 37 m1 47 n2 2 parity 1 sub a 0.454 b 1.680
+d 100 s 75 e 25 T -0.0214 k 3 m1 4 n2 25 parity 1 sub a 0.220 b 2.145
+d 100 s 76 e 24 T -0.0208 k 4 m1 5 n2 19 parity 1 sub a 0.219 b 2.149
+d 100 s 77 e 23 T -0.0143 k 7 m1 9 n2 11 parity 1 sub a 0.352 b 1.858
+d 100 s 78 e 22 T -0.0111 k 13 m1 16 n2 6 parity 1 sub a 0.365 b 1.833
+d 100 s 79 e 21 T -0.0061 k 79 m1 100 n2 1 parity 1 sub a 0.468 b 1.657
+d 100 s 80 e 20 T -0.0222 k 4 m1 5 n2 20 parity 1 sub a 0.219 b 2.149
+d 100 s 81 e 19 T -0.0144 k 9 m1 11 n2 9 parity 1 sub a 0.322 b 1.916
+d 100 s 82 e 18 T -0.0059 k 41 m1 50 n2 2 parity 1 sub a 0.412 b 1.749
+d 100 s 83 e 17 T -0.0015 k 83 m1 100 n2 1 parity 1 sub a 0.414 b 1.747
+d 100 s 84 e 16 T -0.0155 k 6 m1 7 n2 14 parity 1 sub a 0.202 b 2.193
+d 100 s 85 e 15 T -0.0070 k 17 m1 20 n2 5 parity 1 sub a 0.326 b 1.909

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N207 (poincare-cube-lp-3): second reading of Lemma A and of the supplements 3.1–3.4 of the hostile audit A
 
-Read: `n207_A_audit_hostile.md` (md5 e3d628ec2a91c9e4e63a1914a8192e8f), Sections 3.1–3.4, and for the definitions `targets/poincare-cube-lp-3/constructor_A.md` (md5 4d6fc94962720fbcf6cbe87ea599ddc3). Started 14:09, finished 14:22 Pacific time, 30 December 2026.
+Read: `n207_A_audit_hostile.md` (md5 e3d628ec2a91c9e4e63a1914a8192e8f), Sections 3.1–3.4, and for the definitions `targets/poincare-cube-lp-3/constructor_A.md` (md5 4d6fc94962720fbcf6cbe87ea599ddc3). Started 14:09, finished 14:29 Pacific time, 30 December 2026.
 Not read: `n207_A_blind_reconstruction.md`. Theorems 1 and 5 of constructor A are used as given (they are not part of this reading).
 
 ## Verdict table (final)
@@ -10,7 +10,7 @@ Not read: `n207_A_blind_reconstruction.md`. Theorems 1 and 5 of constructor A ar
 | Statement | Verdict | What has to be added |
 |---|---|---|
 | 3.1 Lemma A: exactly one p* in (1,2) with Lam(p*) = 1; Lam < 1 on [1,p*), > 1 on (p*,2); 1.09 < p* < 1.15 | **VALID** | two lines on strictness and end points (Fix 1, cosmetic) |
-| 3.1 Consequences (i), (ii), (iii) | **VALID** | – ; (iii) both certificates re-run, same result, program logic read |
+| 3.1 Consequences (i), (ii), (iii) | **VALID** | nothing; for (iii) both certificates were re-run (same result) |
 | 3.1 Consequence (iv): {G'_p >= 1}, {G_p >= 1} are intervals [p_1,2] | **VALID WITH FIXES** | the operators are not positive: real and complex norms; closedness (Fix 2) |
 | 3.2 Proposition B and the expansion of Lam(p) at p = 1 | **VALID** | – |
 | 3.3 (a) P, Z not empty; (b) Lam in P | **VALID WITH FIXES** | p = 2 needs one extra line (Fix 3); (b) is complete |
@@ -64,9 +64,9 @@ int_0^inf R^(q-1) <= (pi/2) int R^(q-3)(-R') = R(0)^2 R(0)^(q-2)/(q-2) = R(0)^q/
  G'_p >= sqrt(2/pi) exp((p-1)[log(1/(p-1))-4.2]) for 1 < p <= 3/2 (log 53+(1/2)log(pi/2) = 4.196)."
 (The integral of k^(q-1) needs q > 2; "exponentially small" is right, but it uses k < 1 off v = 1/2 *and* the decay k <= c/x.)
 
-*Remark.* T is the adjoint of B, so sup q|kB|_q^q/D = q(2/pi)^(q/2) (G'_p)^(-(q-1)): the claim is equivalent to the Proposition. With Lam(p) in place of G'_p this is 1.2114, 1.1559, 1.0751, 1.0459 for q = 3, 5, 12, 20 and tends to 1; this explains the numbers 1.15 (q = 5) and 1.00 (q = 300) in the audit.
+*Remark.* T is the adjoint of the operator h -> phi-int phi dgamma of 3.1 (iv) (there also called B), so sup q|kB|_q^q/D = q(2/pi)^(q/2) (G'_p)^(-(q-1)): the claim is equivalent to the Proposition. With Lam(p) in place of G'_p this is 1.2114, 1.1559, 1.0751, 1.0459 for q = 3, 5, 12, 20 and tends to 1; this explains the numbers 1.15 (q = 5) and 1.00 (q = 300) in the audit.
 
-## 5. Numerical tests (own programs, folder `n207_LemmaA_second_reading_code/`)
+## 5. Numerical tests (own programs with `outputs.txt`, folder `n207_LemmaA_second_reading_code/`)
 | Test | Result |
 |---|---|
 | Lam(p), inverse iteration in x = e^tau (other method than both earlier ones), 12 exponents | agrees with the table of constructor A to all printed digits (max. difference 5*10^(-9)) |

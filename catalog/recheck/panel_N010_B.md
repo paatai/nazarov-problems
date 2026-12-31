@@ -45,3 +45,5 @@ A negative theorem would do as well: for every fixed number of iterates such tes
 A solution of the bidisc case alone would not be enough, but every answer must contain one.
 
 I noticed no error on the sheet.
+
+**Correction, 29 December 2026, 20:34 PT.** The first lines say that I wrote my first opinion before I read about N013. This is not exact: at 18:22 PT I had read panels 1 to 3 completely for N105, and they contain paragraphs on N013. The reports on N054 and the records of N010 I had not seen. Vote and reasons are unchanged.

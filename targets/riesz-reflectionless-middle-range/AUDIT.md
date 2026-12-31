@@ -33,7 +33,7 @@ Part I is unchanged except for the title and this line. **Its lists of the settl
 | `code_audit_R10/indep_verify.cpp` (auditor, written from formula (4.3) only) | Taylor models with rounding to nearest and an error account; other coordinates for the quotients, other partition; floating point Cholesky with a safety term | 6,653 cells, 839,993 rectangles | 0 |
 | `code_blind_R10/cert.cpp` (blind reader, who did not know the proof) | exact expansion of the scaled matrix into 4,561 monomials; own elementary functions; degree 7 in three charts; Gershgorin after a congruence | 9,286 boxes and 24 limit strips | 0 |
 
-The first program was run by the constructor, by a second member of the group and by the auditor, with the same numbers. The integrator ran the third program again (same numbers, 1.8 minutes on one processor), and the second one (same numbers). The smallest eigenvalue of the scaled matrix is about 5·10⁻⁵ (not rigorous); the test is not vacuous (changed data are rejected). All programs assume IEEE arithmetic with correct rounding; the third one uses no functions of the standard library in the enclosures.
+The first program was run by the constructor, by a second member of the group and by the auditor, with the same numbers. The auditor also ran a hardened variant (another compiler in strict floating point mode, the allowance for exp, log, sqrt, sin, cos enlarged from 2^(−50) to 2^(−44), and 10^(−6) subtracted in every positivity test): verified, 25,494 cells, 1,274,234 rectangles, 0 failures (Step 14 of his report, 11:43 PT). So effects of the compiler or of the library cannot matter. The integrator ran the third program again (same numbers, 1.8 minutes on one processor), and the second one (same numbers). The smallest eigenvalue of the scaled matrix is about 5·10⁻⁵ (not rigorous); the test is not vacuous (changed data are rejected). All programs assume IEEE arithmetic with correct rounding; the third one uses no functions of the standard library in the enclosures.
 
 ## Fixes, and where they were carried out
 
@@ -57,7 +57,7 @@ The first program was run by the constructor, by a second member of the group an
 | `MAIN_READY_R10.txt` | 634a254ee97793d2ae3f1513decdf031 | delivery note of the constructor |
 | `blind_statements_R10.md` | d9dc4f2a3281521db02a9d248ad42653 | statements (B1) to (B4) as given to the blind reader |
 | `blind_statement_theoremR.md` | 2480ee7fb6cece42719a830f1bdf6eec | Theorem R as given to the second blind reader |
-| `audit_hostile_R10.md` | 7be544d937d28680e6a01ffb470a2759 | hostile audit; programs `code_audit_R10/` |
+| `audit_hostile_R10.md` | 7fcd8b21f3d82b00261c6e7e76be5940 | hostile audit, final version of 11:43 PT (until 31 December 2026 the state of 11:20 PT was here, md5 7be544d937d28680e6a01ffb470a2759, in which the hardened run was announced but not finished); programs `code_audit_R10/` |
 | `blind_reconstruction_R10.md` | 98374d30822625e126a9b0bf22fea676 | blind reconstruction of (B1) to (B4); programs `code_blind_R10/` |
 | `blind_reconstruction_theoremR.md` | e81f579030e4a1e1fab8795ebed48489 | blind reconstruction of Theorem R |
 | `constructor_H_check_R10.md` | e083dcd3aef46481f365555edb607c50 | derivation of the main formulas and run of the program by another member of the group; `code_H_check_R10/` |
@@ -81,7 +81,7 @@ Theorem R uses two facts of the final paper `paper/reflectionless-cubic-identity
 
 ## Times (PT, 30 December 2026)
 
-Text R10 ready: 10:20. Hostile audit: 10:37 to 11:20. Blind reconstruction of Theorem R: 10:37 to 10:43. Blind reconstruction of (B1) to (B4): 10:38 to 11:13. Integration: from 11:24.
+Text R10 ready: 10:20. Hostile audit: 10:37 to 11:20 (verdicts), last tests 11:43. Blind reconstruction of Theorem R: 10:37 to 10:43. Blind reconstruction of (B1) to (B4): 10:38 to 11:13. Integration: from 11:24.
 
 **Independence.** Constructor (R, with parts by S3, G, H), hostile auditor, two blind readers and integrator are different readers. The blind readers saw the statements and the data only. All checks were made by automated readers.
 

@@ -11,13 +11,20 @@ Only the statements file and published literature are used.
 |---|---|---|
 | S4 dyadic model | PROVED (Steps 2, 3) | 1 |
 | S3 p = 2 | PROVED (Steps 6 to 9) | 1 |
-| S2 general kernel, all p | NOT DONE | 1 |
-| S1 lower bound on kernel | NOT DONE | 1 |
+| S2 general kernel, all p | PROVED (Steps 11, 12) | 1 |
+| S1 lower bound on kernel | PROVED (Step 13) | 1 |
 
-## Log
+## Where the proofs are
 
-- 2026-12-30 07:29 PT skeleton saved.
+- **S4**: Steps 2 and 3. **S3**: Steps 6 (Theorem A), 7 and 8 (Theorem C), 9 (reduction). **S2**: Steps 11 and 12. **S1**: Step 13. Order of the constants, sources, self-check: Step 14.
+- Steps 1, 4, 5, 10 are the working log (plans, heuristics). From them only the notation of Step 1 and formula (1.1) are used.
+- S4 itself is not used as a black box in S1 to S3: there the coefficients depend on the leaf and on the child, so its proof is repeated in a stronger form (Theorem C).
 
+## Main ideas
+
+1. *S4:* induction on D. For one component the ratio V(P)/σ(P) is compared with a slowly varying maximal function of V⁻(R)/σ(R). Inside a corona the component is bounded alone (level sets are σ-Carleson); the stopping cubes are v-sparse. An operator L = I + small, which subtracts the v^D-average over the parent corona, kills the component between coronas.
+2. *S3:* the same with functionals λ_J = ⟨·,h_J⟩ on smooth functions; L kills one monomial after the other. When all polynomials of degree < n+2 are killed, the A₂ ratio ρ_P separates "shallow" and "deep" cubes and two Carleson embeddings finish.
+3. *S2:* Maurey factorisation and Rubio de Francia weights turn the quadratic L^p conditions into weighted L² conditions; the L² proof survives.
 
 ## Step 1 (2026-12-30 08:43 PT): S4, notation and the exact reduction (PROVED part)
 
@@ -40,7 +47,7 @@ So S4 is equivalent to the bound of the error term  ‖Σ_P Δf_P u_P‖ ≤ C�
 Σ{σ(P): P ∈ 𝒫_r^i, P ⊂ P_0, d(P,P_0)=g} ≤ 2^{−r}ΣV^i(P) ≤ 2^{−r}2^{−g}V^i(P_0) ≤ 2^{1−g}σ(P_0). So every 𝒫_r^i is a σ-Carleson family, constant 3.
 Hence for each fixed r the part P ∈ 𝒫_r^i of the operator is bounded; the open point is the sum over r.
 
-**Exact point that is open now:** (E) for m ≠ 0 and D ≥ 2. For D = 1, h = 0 I have a stopping time argument (to be written next).
+**Point that was open at this time (solved in Steps 2 and 3):** (E) for m ≠ 0 and D ≥ 2. For D = 1, h = 0 I have a stopping time argument (to be written next).
 
 ## Step 2 (2026-12-30 08:59 PT): S4 PROVED (level 1), by induction over D. Part 1 of the proof: set-up and stopping lemma
 
@@ -110,7 +117,7 @@ Leaves = good Haar cubes J of w; λ_J(s) = ⟨s,h_J⟩_w is a functional that ki
  The weights 2^{±θd} absorb the losses 2^{γd} of the good-cube condition.
 2. **Last stage: all polynomials of degree < m are killed**; then |λ_ℓ(s_P)| has decay 2^{−md(ℓ,P)}. With ρ_P = σ(P)w(P)/ℓ(P)^{2n} call P *deep* for ℓ if 2^{−d(ℓ,P)} ≤ ρ_P^{1/(4n)}, *shallow* otherwise. Because ρ_{P'} ≤ 2^{2n}ρ_P:
  for shallow P all a_ℓ(R), R ⊂ P, are equal up to a summable error; for deep P all a_ℓ(R), R ⊃ P, are equal up to a summable error. Two Carleson embeddings then finish.
-Remark (found on the way): S4 is false if μ_P may depend on the child P' of P (chain with N_j = tower-type lengths gives blow-up √k), so the tail/child dependence must be treated with the A₂ ratio as in 2.
+Remark (sketch only, not used anywhere): if μ_P in S4 may depend on the child P' of P, S4 seems to be false (chains G_j ⊃ R_1 ⊃ R_2 ⊃ …, where each R_i has one very light child G_{j+1} that alone gets μ = 2^{−j/2}; the lengths must grow like a tower; loss √k after k levels). So in S3 the child dependence of the gradient has to be paid by the A₂ ratio, see 2.
 
 ## Step 6 (2026-12-30 10:19 PT): Theorem A (last stage: strong decay) — PROVED
 
@@ -215,3 +222,96 @@ For fixed P*, a, b sum over I, J: Cauchy–Schwarz and σ(P_2)w(P_1) ≤ ℓ(P_1
 In w-Haar coefficients of g this is Σ_{J,h_J}\overline{⟨g,h_J⟩}·Tf(J,h_J) with the operator and data of Step 7. Its hypotheses: (A2') is (A2'') for siblings (P∖P' = 2^n−1 cubes); (b) is the test. Theorem C gives ≤ C‖f1_Q‖‖g1_Q‖. ∎
 
 **S3 is PROVED**, with a kernel smoothness m = n+2 only and with (A2'') instead of the one-tailed conditions.
+
+## Step 10 (2026-12-30 10:32 PT): S2 and S1, outline (details in the next steps)
+
+1. By duality p > 2. Fix the grid and g. The quadratic conditions are equivalent (Maurey, minimax) to weighted L² conditions: for each u ∈ L^q(w), q = (p/2)', there is U ∈ L^q(σ) with ∫|T1_R|²u dw ≤ C𝒯_p²∫_R U dσ and ∫|T*1_R|²U^{−1}dσ ≤ C𝒯*²_{p'}∫_R u^{−1}dw for all cubes R of the grid; same for 𝒜.
+2. Rubio de Francia's algorithm (for the dyadic maximal functions of w and of σ, applied to powers u^{1+η}, U^{1+η}) makes u, U dyadic A_1 weights with a reverse Hölder inequality and keeps these conditions, since both improve when U grows.
+3. Then S2 is the weighted L² bound L²(Uσ) → L²(uw), and Steps 6 to 9 go through with f_P still σ-averages, σ(P) in (b) replaced by ∫_P U dσ, w by uw, and with martingale transforms in L²(Uσ) (Thiele–Treil–Volberg, Adv. Math. 285 (2015): A_2 with respect to an arbitrary reference measure suffices).
+4. S1: "≳" is the Marcinkiewicz–Zygmund ℓ²-extension. "≲": the lower bound of k gives the A-condition for disjoint neighbours from the tests (Whitney pairs), and then S2.
+
+## Step 11 (2026-12-30 10:33 PT): Weights (for p > 2) — PROVED
+
+Fix a grid 𝒟, finitely many top cubes and a finest generation; all measures live on the top cubes. q := (p/2)' = p/(p−2).
+For a measure μ let 𝒲(μ) = 𝒲(μ;K,η) be the set of weights W > 0 with, for all P ∈ 𝒟 and E ⊂ P (⟨·⟩_P = μ-average):
+ (W1) ⟨W⟩_P⟨W^{−1}⟩_P ≤ K; (W2) ∫_E W^{±1}dμ ≤ K(μ(E)/μ(P))^η ∫_P W^{±1}dμ (both signs). Clearly W ∈ 𝒲 iff W^{−1} ∈ 𝒲.
+
+**Lemma 11.1.** For q > 1 there are K, η, C (depending on q only) such that each 0 ≤ U_0 ∈ L^q(μ), not 0 on the top cubes, has a majorant U ≥ U_0, U ∈ 𝒲(μ;K,η), ‖U‖_q ≤ C‖U_0‖_q.
+*Proof (Rubio de Francia).* Let 1+η_0 < q, s = q/(1+η_0), M the dyadic maximal function of μ, ‖M‖_{L^s} ≤ s'. W := Σ_{k≥0}(2s')^{−k}M^k(U_0^{1+η_0}), U := W^{1/(1+η_0)}. Then MW ≤ 2s'W, i.e. ⟨U^{1+η_0}⟩_P ≤ 2s'·inf_P U^{1+η_0}. So ⟨U⟩_P ≤ 2s' inf_P U: (W1). Hölder: ∫_E U ≤ (∫_P U^{1+η_0})^{1/(1+η_0)}μ(E)^{η_0/(1+η_0)} ≤ 2s'(μ(E)/μ(P))^{η_0/(1+η_0)}∫_P U; and ∫_E U^{−1} ≤ μ(E)/inf_P U ≤ 2s'μ(E)/⟨U⟩_P ≤ 2s'(μ(E)/μ(P))∫_P U^{−1}. ∎
+
+**Lemma 11.2 (Maurey).** Let i run through a finite set, Ψ_i, Φ_i, Ψ*_i, Φ*_i ≥ 0.
+(1) If ‖Σa_iΨ_i‖_{L^{p/2}(w)} ≤ A‖Σa_iΦ_i‖_{L^{p/2}(σ)} for all a_i ≥ 0, then for each 0 ≤ u, ‖u‖_{L^q(w)} ≤ 1 there is 0 ≤ U, ‖U‖_{L^q(σ)} ≤ 1 with ∫Ψ_i u dw ≤ A∫Φ_i U dσ for all i.
+(2) If ‖Σa_iΨ*_i‖_{L^{p'/2}(σ)} ≤ A‖Σa_iΦ*_i‖_{L^{p'/2}(w)} for all a_i ≥ 0, then for each u > 0, ‖u‖_{L^q(w)} ≤ 1 there is U > 0, ‖U‖_{L^q(σ)} ≤ 1 with ∫Ψ*_i U^{−1}dσ ≤ A∫Φ*_i u^{−1}dw for all i.
+*Proof.* a ranges over the simplex, U over B = {U ≥ 0, ‖U‖_q ≤ 1}, convex and weakly compact. (1) G(a,U) = Σa_i(∫Ψ_iu dw − A∫Φ_iU dσ) is affine and continuous in each variable; min_U G = ∫Σa_iΨ_iu dw − A‖Σa_iΦ_i‖_{p/2} ≤ 0. By the minimax theorem min_U max_a G ≤ 0.
+(2) Let ϱ = p'/2 < 1; q = ϱ/(1−ϱ). For h ≥ 0, ‖h‖_{L^ϱ} = min_{U∈B}∫hU^{−1} (Hölder). G*(a,U) = Σa_i(∫Ψ*_iU^{−1}dσ − A∫Φ*_iu^{−1}dw) is affine in a, convex and weakly lower semicontinuous in U, and min_U G* = ‖Σa_iΨ*_i‖_ϱ − A∫Σa_iΦ*_iu^{−1}dw ≤ 0. Sion's minimax theorem. ∎
+
+**𝒜_0:** least constant with ‖(Σ|a_i|²(σ(P''_i)ℓ_i^{−n})²1_{P'_i})^{1/2}‖_{L^p(w)} ≤ 𝒜_0‖(Σ|a_i|²1_{P''_i})^{1/2}‖_{L^p(σ)} for finite families of pairs of disjoint cubes P'_i, P''_i of side ℓ_i inside a cube of side 2ℓ_i. Clearly 𝒜_0 ≤ C_n𝒜 (x ∈ P'_i is not in P''_i, |x − c_{P''_i}| ≤ C_nℓ_i).
+
+**Corollary 11.3.** Let p > 2, 𝒜_0 + 𝒯_p(T) + 𝒯*_{p'}(T) ≤ 1, 0 ≠ g bounded on the top cubes. There are u ∈ 𝒲(w;K,η), U ∈ 𝒲(σ;K,η), K, η, C depending on p, n only, with
+ (a) ∫|g|²u^{−1}dw ≤ 2‖g‖²_{L^{p'}(w)}, ∫|f|²U dσ ≤ C‖f‖²_{L^p(σ)} for all f;
+ (b) ∫|T1_P|²u dw ≤ C∫_P U dσ, ∫|T*1_P|²U^{−1}dσ ≤ C∫_P u^{−1}dw for all P of the finite tree;
+ (c) (σ(P'')ℓ(P)^{−n})²∫_{P'}u dw ≤ C∫_{P''}U dσ for children P' ≠ P'' of P. By (W1), (c) is equivalent (constants) to ∫_{P''}U^{−1}dσ·∫_{P'}u dw ≤ Cℓ(P)^{2n}.
+*Proof.* u_0 := (|g|/‖g‖_{p'})^{2−p'} + (small constant): ‖u_0‖_q ≤ 2, ∫|g|²u_0^{−1}dw ≤ ‖g‖²_{p'}. u := majorant of u_0 (Lemma 11.1), so (a) for g. Apply Lemma 11.2 to u/‖u‖_q: (1) to the squares in 𝒯_p and in 𝒜_0 (one family), (2) to those in 𝒯*_{p'}. This gives U_1, U_2. U := majorant of U_1 + U_2 + small constant. The inequalities stay true since the right sides of (1) grow and the left sides of (2) decrease. (a) for f is Hölder's inequality. ∎
+
+**Weighted facts,** W ∈ 𝒲(μ), norms in L²(Wμ), martingale differences and averages with respect to μ, constants C(K):
+ (Fa) ‖Σ_Sε_SΔ_Sf‖ ≤ C‖f‖ for |ε_S| ≤ 1 (Thiele, Treil, Volberg, Weighted martingale multipliers in the non-homogeneous setting and outer measure spaces, Adv. Math. 285 (2015), 1155–1188, Theorem 3.1: for an arbitrary reference measure μ, ‖T_ε‖_{L²(Wμ)} ≤ C sup_P⟨W⟩_P⟨W^{−1}⟩_P for all martingale *multipliers* T_ε = Σε_SΔ_S, |ε_S| ≤ 1, one scalar per cube; only such multipliers are used here). So Σ_S‖Δ_Sf‖² ≤ C‖f‖² (random signs), and by duality (W^{−1}) ‖Σ_SΔ_Sf‖² ≤ CΣ_S‖Δ_Sf‖².
+ (Fb) M^𝒟_μ is bounded: M f ≤ K M_{Wμ}(W^{−1}M_{W^{−1}μ}(fW)) (Lerner's argument, any measure). So Σc_P|f_P|² ≤ CA‖f‖² if Σ_{P⊂S}c_P ≤ A∫_S W dμ for all S.
+ (Fc) *Adapted Haar functions.* Let J_1,…,J_s be the children of J with w(J_i) > 0, w(J_1) ≤ … ≤ w(J_s), E_i = J_{i+1}∪…∪J_s, h_i = (w(J_i)w(E_i)/w(J_i∪E_i))^{1/2}(1_{J_i}/w(J_i) − 1_{E_i}/w(E_i)), i < s: an orthonormal basis of the Haar space of J. For ℓ = (J,i) let K_ℓ = J_i, u_ℓ = ⟨u⟩_{K_ℓ}. Then ∫|h_ℓ|dw ≤ 2w(K_ℓ)^{1/2} and
+ Σ_ℓu_ℓ|⟨φ,h_ℓ⟩_w|² ≤ C∫|φ|²u dw, Σ_ℓu_ℓ^{−1}|⟨g,h_ℓ⟩_w|² ≤ C∫|g|²u^{−1}dw.
+ *Proof.* w(E_i) ≥ 2^{−n}w(J), so |⟨φ,h_ℓ⟩| ≤ C w(K_ℓ)^{1/2}(⟨|Δ_Jφ|⟩_{K_ℓ} + ⟨|Δ_Jφ|⟩_J). For Q = K_ℓ, J: ⟨|Δ_Jφ|⟩_Q² ≤ ⟨|Δ_Jφ|²u⟩_Q⟨u^{−1}⟩_Q and u_ℓw(K_ℓ) = ∫_{K_ℓ}u dw ≤ w(Q)⟨u⟩_Q; so by (W1) each term is ≤ C∫_J|Δ_Jφ|²u dw; sum by (Fa). The second inequality is the first one for u^{−1}, as u_ℓ^{−1} ≤ ⟨u^{−1}⟩_{K_ℓ}. ∎
+
+## Step 12 (2026-12-30 10:34 PT): S2 PROVED (level 1)
+
+**Reduction.** The hypotheses and the claim for (T,σ,w,p) and (T*,w,σ,p') are the same, p = 2 is S3 (quadratic conditions with p = 2 are the single-cube conditions). So let p > 2, normalise 𝒜_0+𝒯_p+𝒯*_{p'} ≤ 1 (replace w by tw; then ‖T‖, 𝒜_0, 𝒯_p, 𝒯*_{p'} are multiplied by t^{1/p}). f, g bounded with compact support. The random grid identity of Step 9 holds verbatim. So for a fixed grid and L, N we must show |U_β| + |V_β| ≤ C‖f‖_{L^p(σ)}‖g‖_{L^{p'}(w)}. Take u, U from Corollary 11.3. It suffices to prove
+ (12.1) |U_β| + |V_β| ≤ C‖f‖_{L²(Uσ)}‖g‖_{L²(u^{−1}w)}.
+The assumptions (b), (c) of 11.3 and (12.1) are symmetric under (T,σ,U,w,u) → (T*,w,u^{−1},σ,U^{−1}). So only U_β is treated. Write
+σ_U = Uσ, σ^♮ = U^{−1}σ, w_u = uw; by (W1) (12.2) σ(P)² ≤ σ_U(P)σ^♮(P) ≤ Kσ(P)²; by 11.3(c) (12.3) σ^♮(P'')w_u(P') ≤ Cℓ(P)^{2n}, (σ(P∖P')ℓ(P)^{−n})²w_u(P') ≤ Cσ_U(P).
+f_P, Δ_If are formed with σ, Δ_Jg with w. Norms: f in L²(σ_U), g in L²(u^{−1}w).
+
+**Steps (i)–(iii) of Step 9.** (E_{−L}-terms) |f_Q|·‖T1_Q‖_{L²(w_u)}‖Σ_{J good}Δ_Jg‖ ≤ C|f_Q|σ_U(Q)^{1/2}‖g‖ ≤ C‖f‖‖g‖ by (b), (Fa), (Fb); the same for f_QT1_Q against E_{−L}g. (i) |⟨T1_{I'},1_{J'}⟩| ≤ ‖T1_{I'}‖_{L²(w_u)}(u^{−1}w)(J')^{1/2} ≤ Cσ_U(I')^{1/2}(u^{−1}w)(J')^{1/2}, then (Fa). (ii) as before with ‖Δ_If‖_{L¹(σ)} ≤ σ^♮(I)^{1/2}‖Δ_If‖, ‖Δ_Jg‖_{L¹(w)} ≤ w_u(J)^{1/2}‖Δ_Jg‖, and (12.3) for σ^♮(P_2)w_u(P_1). (iii) leads to the core Σ_ℓ Tf(ℓ)G_ℓ with
+λ_ℓ(s) = u_ℓ^{1/2}∫s h_ℓ dw, a_ℓ(P) = u_ℓ^{1/2}⟨T1_P,h_ℓ⟩_w, G_ℓ = u_ℓ^{−1/2}\overline{⟨g,h_ℓ⟩}, ℓ = (J,i), h_ℓ as in (Fc). By (Fc), Σ|G_ℓ|² ≤ C‖g‖², (b_U): Σ_{Q(ℓ)⊂P}|a_ℓ(P)|² ≤ C∫|T1_P|²u dw ≤ Cσ_U(P), and (X2) holds with w_u in place of w: |λ_ℓ(s)| ≤ u_ℓ^{1/2}2w(K_ℓ)^{1/2}sup_J|s−s(c_J)|, u_ℓw(K_ℓ) = w_u(K_ℓ).
+
+**Core.** Steps 7, 8 are used with w → w_u, with (b) and (P2'), f̃^S, Carleson conditions in terms of σ_U, and (A2') → (12.3). The kernel integrals (F1) and μ*_{P'} = σ(P∖P')ℓ(P)^{−n−k} keep σ. We list every place where something changes.
+1. (Fa), (Fb) replace: Σ|Δf_P|²σ(P) ≤ ‖f‖² (now Σ|Δf_P|²σ_U(P) = Σ_S‖Δ_Sf‖² ≤ C‖f‖²), the Carleson embedding, and Σ_S‖f̃^S‖² ≤ C‖f‖² (f̃^S = Δf_S1_S + sum of Δ_Pf, P ∈ C(S)).
+2. (8.1): (μ*_{P'})²V(P') ≤ C(σ(P∖P')ℓ(P)^{−n})²w_u(P') ≤ Cσ_U(P).
+3. Lemma 1': Λ_P, s_{P'}, β_{P'}, types I, II are defined with σ_U. (P1'), the gain and type II are unchanged. *Type I*, σ_U(P∖P') ≥ ½σ_U(P): in a class (s,q) the number (μ*_{P'})²Λ_P is constant up to a factor 4 (β_{P'} = (μ*_{P'})²V(P')/σ_U(P), V(P') ~ 2^sσ_U(P)Λ_P). So for P ⊂ P_0 in the class, g = d(P,P_0): μ*_{P'} ≤ C2^{θg/4}μ*_{P_0'}, i.e. σ(P∖P') ≤ C2^{−(n+k−θ/4)g}σ(P_0).
+ Let E be the union of these P∖P' (g fixed): σ(E) ≤ C2^{−(k−θ/4)g}σ(P_0), and by (W2) Σσ_U(P) ≤ 2^{n+1}σ_U(E) ≤ C2^{−η(k−θ/4)g}σ_U(P_0). So the P's form a σ_U-Carleson family.
+4. Lemma 2', the operator L, the terms 1–4 of "End": unchanged with σ_U ((8.2): Σσ_U(S'^1) ≤ 2^nσ_U(R)).
+5. *Theorem A.* Take ρ_P := σ^♮(P)w_u(P)ℓ(P)^{−2n}; still ρ_P ≤ 2^{2nd(P,S)}ρ_S for P ⊂ S. In (c) assume the decay 2^{−2m_0(e+d(S,P))} with 2m_0 ≥ max(2n+2, K_1+1), K_1 := (4n+2)/η; this holds if all monomials of degree < m, 2m−1 ≥ 2m_0, are killed (m depends on n, p; all C_j are available).
+ Claim 2: (σ(P)ℓ(P)^{−n})²w_u(P) ≤ ρ_Pσ_U(P) by (12.2); rest unchanged.
+ (In Step 6 the exponent K = 2n+1 defines "deep"; below K is the constant of 𝒲 and the exponent is written out.)
+ Claim 1: let S be deep for ℓ, ρ_S ≥ 2^{−(2n+1)e}, S = S_0 ⊂ S_1 ⊂ … ⊂ S_d = P the chain of ancestors. By (12.3), σ^♮(S_{i+1}∖S_i) ≤ Cℓ(S_{i+1})^{2n}/w_u(S) = C2^{2n(i+1)}σ^♮(S)/ρ_S, so σ^♮(P) ≤ C2^{2nd+(2n+1)e}σ^♮(S). By (W2) for U^{−1}: σ(S)/σ(P) ≥ c2^{−(2n+1)(d+e)/η}; by (12.2) (σ(S)/σ(P))² ≤ Kσ_U(S)/σ_U(P). So σ_U(P) ≤ C2^{K_1(d+e)}σ_U(S), and by (c), (12.3)
+ Σ|δ_ℓ^P|² ≤ C2^{−2m_0(e+d)}σ_U(P) ≤ C2^{−(e+d)}σ_U(S).
+ Decomposition, Y-term, X-term: unchanged with σ_U, using (Fa), (Fb) (‖M^𝒟_σD_Gf‖ ≤ C‖D_Gf‖).
+So Σ_ℓ|Tf(ℓ)|² ≤ C‖f‖²_{L²(σ_U)}, which gives (12.1). By 11.3(a), |U_β|+|V_β| ≤ C‖f‖_{L^p(σ)}‖g‖_{L^{p'}(w)}. ∎
+
+**S2 is PROVED**, even with the smaller constant 𝒜_0 in place of 𝒜 (for p > 2; for p < 2 the dual 𝒜_0; for p = 2 (A2'')).
+
+## Step 13 (2026-12-30 10:35 PT): S1 PROVED (level 1)
+
+Let 𝒯 := sup_{a,b}(𝒯_p(T_{a,b}) + 𝒯*_{p'}(T_{a,b})). The kernels k_{a,b} are bounded, have bounded range and satisfy |D^j_xk_{a,b}|+|D^j_yk_{a,b}| ≤ C'_j|x−y|^{−n−j} with C'_j depending on n, C_0,…,C_j (and χ) only: derivatives of χ(|x−y|/a) live on a ≤ |x−y| ≤ 2a and are O(a^{−i}); the same for χ(b/|x−y|).
+
+**"≳".** For a bounded linear T: L^p(σ) → L^p(w): ‖(Σ|Tf_i|²)^{1/2}‖_p ≤ ‖T‖‖(Σ|f_i|²)^{1/2}‖_p (Marcinkiewicz–Zygmund: integrate |T(Σγ_if_i)|^p over independent complex Gaussians γ_i). With f_i = a_i1_{R_i}: 𝒯_p(T_{a,b}) ≤ ‖T_{a,b}‖; the same for the adjoint.
+
+**"≲".** By S2 in the form of Step 12 it suffices to show 𝒜_0 ≤ C𝒯 for the exponent p (T) and the dual statement (same proof for T*); for p = 2 a single pair in 𝒜_0 gives σ(P'')w(P') ≤ 𝒜_0²ℓ^{2n}, i.e. (A2'').
+*Choice of A.* If R, R' are cubes of side ϱ with dist(R,R') ≥ Aϱ, then for x, x_0 ∈ R', y, y_0 ∈ R: |k(x,y) − k(x_0,y_0)| ≤ 2√nϱC_1 dist(R,R')^{−n−1} ≤ ½c_0|x_0−y_0|^{−n}, if A = A(n,c_0,C_1) is large (|x_0−y_0| ≤ (1+2√n)dist(R,R')). Hence |∫_R k(x,y)dσ(y)| ≥ ½c_0|x_0−y_0|^{−n}σ(R) for x ∈ R'.
+*Whitney pairs.* Let P', P'' be disjoint (half-open) cubes of side ℓ in a cube of side 2ℓ. For x ∈ P', y ∈ P'' let j ≥ 1 be minimal such that the dyadic subcubes R' ∋ x of P', R ∋ y of P'' of side 2^{−j}ℓ have dist(R,R') ≥ A2^{−j}ℓ (exists since x ≠ y). These pairs form families 𝒲_j; the products R'×R partition P'×P''; for (R',R) ∈ 𝒲_j: A2^{−j}ℓ ≤ |x−y| ≤ C_A2^{−j}ℓ on R'×R, and each R (each R') occurs in at most C_A pairs of 𝒲_j. So
+ σ(P'')ℓ^{−n}1_{P'} = Σ_j2^{−jn}Σ_{(R',R)∈𝒲_j}(2^{−j}ℓ)^{−n}σ(R)1_{R'}.
+Take a finite family of pairs (P'_i,P''_i), numbers a_i, and j ≤ j_max. Choose a so small and b so large that k_{a,b} = k on all R'×R that occur. Then (2^{−j}ℓ_i)^{−n}σ(R)1_{R'} ≤ C|T_{a,b}1_R|, and by Minkowski's inequality in L^p(w;ℓ²), the bounded number of terms per point and j, and the test for the finite family {R}:
+‖(Σ_i|a_i|²(Σ_{j≤j_max}2^{−jn}Σ_{𝒲_j(i)}(2^{−j}ℓ_i)^{−n}σ(R)1_{R'})²)^{1/2}‖_{L^p(w)} ≤ CΣ_j2^{−jn}‖(Σ_i|a_i|²Σ_{𝒲_j(i)}|T_{a,b}1_R|²)^{1/2}‖_{L^p(w)}
+ ≤ CΣ_j2^{−jn}𝒯‖(Σ_i|a_i|²Σ_{𝒲_j(i)}1_R)^{1/2}‖_{L^p(σ)} ≤ C𝒯‖(Σ_i|a_i|²1_{P''_i})^{1/2}‖_{L^p(σ)}.
+j_max → ∞ (monotone convergence): 𝒜_0 ≤ C𝒯. ∎
+
+**S1 is PROVED.** The constants depend on n, p, c_0 and C_0,…,C_m, m = m(n,p) (m = n+2 for p = 2).
+
+## Step 14 (2026-12-30 10:38 PT): order of constants, sources, self-check
+
+**Order of the constants.** n, p → K, η (Lemma 11.1; for p = 2 not needed) → K_1, m_0 → m (number of derivatives; n+2 for p = 2) → M = number of monomials of degree < m → θ_j = 4^{−j}, κ_j = 2^jκ_0 with 4κ_j ≤ θ_j for j ≤ M → γ = κ_0/(2(n+m)), also γ(n+1) ≤ ½ → r = r(γ,n) with π ≥ ½ → ε in Lemma 1' (depends on θ_j, n), chosen at each of the M steps. None depends on σ, w, the grid, the depth or the truncation of T.
+
+**Black boxes (published).** Dyadic Carleson embedding; Doob's maximal inequality; minimax theorem (Ky Fan, Sion); Maurey factorisation (proof included); Rubio de Francia algorithm (proof included); Marcinkiewicz–Zygmund ℓ²-extension; Thiele–Treil–Volberg, Theorem 3.1 (Step 11, (Fa)); random grids with independent position and goodness (Nazarov–Treil–Volberg; Hytönen), the identity used is proved in Step 9. No unrefereed preprint is used.
+
+**What was corrected during the work.** The first version of Lemma 1' (Step 8) claimed that the edge classes are σ-Carleson by the argument of Step 2. That was a gap, because V(P') does not see the other children of P. The text now has the split into edges of type I and II.
+
+**Stronger than asked.** S3 needs only the A₂ condition for neighbouring disjoint cubes (A2'') and n+2 derivatives; tails and in-cube holes are not needed, because the tests are global. S2 needs only 𝒜_0.
+
+**Self-check.** Steps 7 and 8 were re-read line by line after writing, the others once. A random search on binary trees (depth ≤ 5, D = 1, 2) for S4 gave ratios ‖T‖²/max(constants in (a), (b)) between 1.6 and 2.4 without growth in the depth; this is only a plausibility test. Not checked independently by anybody else; the points I would audit first are Lemma 1' (P2'), the X-term of Theorem A, and item 5 (Claim 1 with weights) in Step 12.

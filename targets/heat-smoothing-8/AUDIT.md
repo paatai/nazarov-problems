@@ -47,7 +47,7 @@ So for 4 < p ≤ 8 the power of the logarithm is the same as in the last bound, 
 | `constructor_P4_v2.md` | 916635e6f9f7a266fe5a70d828eeaf45 | P4 with the fixes |
 | `constructor_P4b.md` | 68959c69f19d87ee4908e03cb875bb7f | P4b, audited version |
 | `constructor_P4b_v2.md` | bc2ecc45148be24909ad5263407ae455 | P4b with the fixes |
-| `audit_hostile_P4.md` | a7e35a42e83927426f552ee9cbe08723 | hostile audit of both texts (this record uses its Sections 0 to 5) |
+| `audit_hostile_P4.md` | f8d7c12228951c039cd3fb0896c10ed8 | hostile audit of both texts, final version of 18:01 PT (this record uses its Sections 0 to 5; for Section 6 see the note below) |
 | `blind_reconstruction_P4.md` | 31845ae82c8fa74e249fd5f047b14238 | blind reconstruction of both texts |
 | `blind_statements_P4.md` | 700ed6a41dce58ccd04f6ae149dc8b4d | input of the blind reader, P4 |
 | `blind_statements_P4b.md` | fb0b0e66f07f5b1060560554763dac66 | input of the blind reader, P4b |
@@ -56,6 +56,8 @@ So for 4 < p ≤ 8 the power of the logarithm is the same as in the last bound, 
 | `code_integrator/formal_check_smallTimeBound.md` | – | record of the check of the formal proof of Cortooms' bound for small times |
 
 The programs `code_P4/` that the texts name were not in the audited folder and are not available here. No proof uses them.
+
+**Section 6 of the audit (added on 31 December 2026).** Until then this folder had the state of 16:12 PT of the audit (md5 a7e35a42e83927426f552ee9cbe08723), in which Section 6 on the last logarithm was empty. The auditor did not remove the last logarithm. He states two inequalities on the cube and proves what they would imply. (III): the logarithm of a certain iterated average is convex along the heat flow, with constants that do not depend on n; this would give the linear rate, that is, the conjecture of Mendel and Naor, for every p > 2. (I): a convexity statement with an arbitrary function in the place of the time derivative; this would give one logarithm for every p > 2. Both inequalities are only tested numerically (`code_audit_P4/`: small n, symmetric functions, Gauss space; a control with wrong parameters does find failures). In the tests of (III) the smallest admissible slope grows slowly with n; a growth like log n, with which (III) would be false, is not excluded. The integrator derived the first implication again on 31 December 2026 (a few lines: Jensen, and a convex function that is bounded above does not increase); the second one was read by nobody else. No verdict changes.
 The blind reader knew his own earlier reports on N213, in particular the four-point formula in `heat-smoothing-7V`; he repeats its proof.
 
 All checks were made by automated readers, not by human referees.

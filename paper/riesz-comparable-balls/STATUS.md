@@ -63,7 +63,7 @@ Curated by Paata Ivanisvili
 |---|---|
 | D (s not an integer), constructor / blind report / hostile audit | 7c08f44964dbf8061d12b28e6c381050 / 9b39e108fd276dc68b9bf80bbe5246d0 / 1342e651dea3842f79d5bb0515137f5f |
 | D2 (s = n with (L)), constructor / blind report / hostile audit | 0d10ebc386c87b3f55457e4f242b2dd5 / 52ee4d617792d1a35826d4999d36f739 / 9f3e646c1c362db2cb1c9e0fb9ffed60 |
-| D3 (s = n without (L)), constructor / blind report / hostile audit | f540c1c5dab9e4a0c4333381aa7f780e / 3d7064526af1ee2a37ff234a001b12d0 / 32e9c748b3a81dcb8641488418ecdcb7 |
+| D3 (s = n without (L)), constructor / blind report / hostile audit | f540c1c5dab9e4a0c4333381aa7f780e / 43ddfdb0c653a139bb4c7a6bdb5c9d93 (final version, 05:01 PT; the paper was written from the state of 04:55 PT, md5 3d7064526af1ee2a37ff234a001b12d0, with the same statements and steps) / 32e9c748b3a81dcb8641488418ecdcb7 |
 
 **Where the proofs come from, and what was new in the paper**
 

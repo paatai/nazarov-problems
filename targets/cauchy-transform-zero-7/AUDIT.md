@@ -15,7 +15,7 @@ Curated by Paata Ivanisvili
 | blind_reconstruction_A2.md, _B2.md, _D.md | 44db21c73b85747bdda75ca58e2b3397, 633513bfddcd9a20375e930294afd178, 4539c2b411a1742c90151a6e44809afd | level 1 (from the statements alone); A2 04:52 to 05:22 PT, B2 finished 04:54 PT, D 05:02 to 05:10 PT |
 | constructor_U.md | 2db7f37428c0de86423eee2b5e29aeee | proof of Theorem U, as audited (n054_7U_audit_version.md) |
 | blind_statements_U.md | 66a61ca8a89bd527c381fdf12e4cfcc2 | input of the blind reader |
-| audit_hostile_U.md, blind_reconstruction_U.md | 595246f9892ba8b6c96ac6e4dbbdc8a3, 0f632f4f97b461a94ed6637789bd7a1d | hostile audit 06:06 to 06:32 PT, 30 December 2026, programs in code_audit_U/; blind reconstruction 06:06 to 06:17 PT, level 1 (from the statements alone) |
+| audit_hostile_U.md, blind_reconstruction_U.md | 1678f09ed19fd3451ed1253e7a680585, 0f632f4f97b461a94ed6637789bd7a1d | hostile audit 06:06 to 06:41 PT, 30 December 2026 (final version, see the note at the end), programs in code_audit_U/; blind reconstruction 06:06 to 06:17 PT, level 1 (from the statements alone) |
 | code_B/, code_U/ | | test programs of the constructor |
 
 Every one of A′, B′ (with E, F), D and U has one hostile audit and one blind reconstruction, without a fatal error. The corrections below do not change Theorem 1 of the sheet. No reader had seen the other report on the same theorem.
@@ -44,7 +44,7 @@ Every one of A′, B′ (with E, F), D and U has one hostile audit and one blind
 | Theorem U(a), canonical embeddings | VALID | PROVED |
 | Theorem U(b), extremal property | VALID | PROVED |
 | Theorem U(c), (d), uniqueness; uncountably many measures if the span is positive | VALID ((d) given Theorems A′ and B′) | PROVED |
-| Theorem U(e), sufficient condition for unbounded J | VALID; one quotation completed (U-1) | PROVED |
+| Theorem U(e), sufficient condition for unbounded J | VALID WITH FIXES (U-1): the statement and the argument are right; one lemma was quoted outside of its hypotheses and is replaced by a short proof | PROVED |
 
 No fatal error was found. The mutual use of A′ and B′ is not a circle: A′ uses from B′ only Lemma 13′, whose proof uses from A′ only Lemmas 0(a), 1′ and B (checked by the auditors of A′, B′ and D). The blind proof of Theorem A′ does not use Lemma 13′.
 
@@ -107,6 +107,8 @@ No earlier statement of the theorems was found by the constructor and by the aud
 30 December 2026, 06:26 PT. Published in commit 8e4e75001 (06:16 PT); the paper `cauchy-combs` (version 1, at that time a draft of 40 pages; final now, version 1.2) in commit e59b43d0e. Entered: `problems.yaml` (N054; its target is this folder now), `catalog/openness/B_riesz.md` (P097-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N054 stays **partial** until three readers vote; literature status STILL OPEN; no count changed.
 
 **Added later on 30 December 2026.** Theorem U is in this folder now, with its two reports and the list of corrections. The paper `cauchy-combs` is final (version 1.2, with Theorem U as Section 13). After the vote described above the label of N054 is **solved**, as an open-ended question, for finite positive measures; the literature status stays STILL OPEN.
+
+**Added on 31 December 2026.** (1) *Label.* N054 is **partial** again, see `catalog/recheck/LOG.md`. (2) *Report on Theorem U.* `audit_hostile_U.md` is now the final version (06:41 PT). Until this day the folder had its state of 06:32 PT (md5 595246f9892ba8b6c96ac6e4dbbdc8a3); there part (e) was called VALID with the same correction U-1, now it is called VALID WITH FIXES. The texts of the corrections 4 and 5 are longer now, and `FIXES_U.md` is taken from the final version. (3) *By-product, one author, read by nobody else (Section 9 of the report):* for H = J = 0 and τ = the reflections of a sequence of intervals with the lengths ck^(−p), p > 1, that shrink to one point, the span is positive, although the set of the end points is countable. It is not on the sheet and not in the paper; the paper has another example with capacity zero and a complete proof (Proposition 13.9). (4) *Programs.* `code_audit_U/countable_test.py` is replaced by `winding_test.py`: the auditor withdrew the numerical test for countable sets, because it does not resolve the scales that matter there.
 
 30 December 2026, 07:11 PT. The solved version of the sheet, Theorem U and its reports were published in commit 492070458 (07:09 PT), the final paper in commit dde6479ab (06:56 PT). Entered: `problems.yaml` (N054), `catalog/openness/B_riesz.md` (P097-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `targets/cauchy-transform-zero-4`, `-5`, `-6` and `paper/pv-cauchy-structure/STATUS.md`. N054: **partial → solved** for finite positive measures. Counts: 113 solved here (96 solved, 17 disproved), 42 partial, 82 solved in the literature, 0 open.
 

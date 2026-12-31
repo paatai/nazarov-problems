@@ -27,12 +27,12 @@ Checked by the hostile audit only: Proposition 7 (growth of solutions), Corollar
 | `constructor_A.md` | 75437e1d10c08623625aa26ba4c185ac | d = 3; Propositions 7, 10, Corollary 8 |
 | `blind_statements_A2.md` | 00320b99eb31a296b19c3f20637de985 | statements for the blind reader |
 | `audit_hostile_A.md` | 8986d780306c55a17a2bfcbbe70e1420 | hostile audit of both texts (in the shared folder: `n110_audit_hostile_A.md`), programs `n110_audit_code/` |
-| `blind_reconstruction_A.md` | 20983b514dcb19dce8979752bf59cf94 (final version, 20:14 PT) | blind reconstruction, level 1 (in the shared folder: `n110_blind_reconstruction.md`), programs `n110_blind_code/` |
+| `blind_reconstruction_A.md` | 81beaf4724d5139e2985155232d37c0a (final version, 20:27 PT) | blind reconstruction, level 1 (in the shared folder: `n110_blind_reconstruction.md`), programs `n110_blind_code/` |
 
 ## Checks
 
 - **Hostile audit** (19:12 to 19:42 PT): Theorems 1 to 3, Corollary 4, all lemmas, Remarks 1 and 3 VALID; also Theorems A, B, C, Propositions 7, 10 and Corollary 8 of `constructor_A.md`. Every step was derived again; the order of the constants is written out. Eleven test programs, among them: the second-order identity at real and complex directions for d = 3, 4, 5; the Laplace estimates for d = 3, 4, 5 with non-Gaussian profiles; exact formulas for ellipsoids (all d) and cubic harmonics (all d, Cartan's cubics included); the analytic continuation of the true maximum M_K for a body that is not a ball.
-- **Blind reconstruction** (level 1, statements only; 19:12 to 20:14 PT): all four statements PROVED, no hypothesis added, by a different method: weighted supremum norms on Q_ρ and compactness; for Theorem 1 a quadratic functional of holomorphic functions on the disc; for Theorem 3 a blow-up at the boundary of Q_ρ. A second reader of that report found one formal gap (Section 12), which was repaired there. Theorem 1 holds also for complex-valued functions (both checks).
+- **Blind reconstruction** (level 1, statements only; 19:12 to 20:27 PT): all four statements PROVED, no hypothesis added, by a different method: weighted supremum norms on Q_ρ and compactness; for Theorem 1 a quadratic functional of holomorphic functions on the disc; for Theorem 3 a blow-up at the boundary of Q_ρ. A second reader of that report found one formal gap (Section 12), which was repaired there. Theorem 1 holds also for complex-valued functions (both checks).
 - Tests are evidence only; no proof depends on them. All checks were made by automated readers.
 
 ## Fixes of the audit, and where they were carried out
@@ -275,7 +275,7 @@ E = space of the Hermitian 4×4 matrices with trace 0 (dimension 15), SU(4) acts
 | `blind_statements_A14.md` | 2332dc4157be5df469b1a8647eb71bd5 | statements (not used for a blind reconstruction) |
 | `blind_statements_A15.md` | 8aaa8496672015c0dfacfe8e9440f206 | statements (not used for a blind reconstruction) |
 | `blind_statements_A16.md` | 419cb86c795811c1ea5318a2a38f19c2 | statements for the blind reader |
-| `audit_hostile_A16.md` | 349e8d4b06440d580d2fbbd607caa074 | hostile audit of A12, A13, A16 and of parts of A14, A15; programs `code_audit_A16/` (in the report: `n110_A16_code/`) |
+| `audit_hostile_A16.md` | 554f7b2f75ce7da29f10f36ff0155a50 (final version, 10:20 PT) | hostile audit of A12, A13, A16 and of parts of A14, A15; programs `code_audit_A16/` (in the report: `n110_A16_code/`) |
 | `blind_reconstruction_A16.md` | fa0b75d8d3bf54003bf189f7a95b756e | blind reconstruction of A12, A13, A16; programs `code_blind_A16/` (in the report: `n110_A16_blind_code/`) |
 | `log_A.md` | 625f4292ec399ddbcaf6e61b49e8e1e9 | log of the constructor, continued |
 | `code_A/su4_relation.py` | a98c708aef57719e0f53f670fcf071f8 | exact coefficients of the relation (used by A16) |
@@ -285,11 +285,13 @@ E = space of the Hermitian 4×4 matrices with trace 0 (dimension 15), SU(4) acts
 | `code_blind_A16/concave_certificate.py` | 3dfcc6aa70906b28a549570fc6c8e07d | exact proof of the concavity of g; printed polynomials `certificate_polynomials.txt` |
 | `code_integrator_A16/hand_concavity.py` | eaf63f00a023d461fdc0813f7be953fc | exact check of the decomposition of X − g |
 
-Exploratory programs of the constructor and of the blind reader (searches, plots, numerical tests that no text quotes as a proof) were left in the working folder. In `code_A/su4_global_test.py` and `code_blind_A16/sanity_check.py` only spaces around the sign for the matrix product were added.
+Exploratory programs of the constructor and of the blind reader (searches, plots, numerical tests that no text quotes as a proof) were left in the working folder; those of the auditor are in `code_audit_A16/explore/`. In `code_A/su4_global_test.py` and `code_blind_A16/sanity_check.py` only spaces around the sign for the matrix product were added.
 
 ## Times (PT, 30 December 2026)
 
-Texts: A12 2:27, A13 2:37, A14 3:20, A15 7:05, A16 8:30 (second version later). Hostile audit: 8:33 to 9:19. Blind reconstruction: 8:33 to 9:20, at the same time and without contact. Integration: from 9:40.
+Texts: A12 2:27, A13 2:37, A14 3:20, A15 7:05, A16 8:30 (second version later). Hostile audit: 8:33 to 9:19 (all verdicts), report complete at 10:20. Blind reconstruction: 8:33 to 9:20, at the same time and without contact. Integration: from 9:40.
+
+*Versions.* Until 31 December 2026 this folder had earlier states of two reports. `audit_hostile_A16.md` (state of 9:19 PT, md5 349e8d4b06440d580d2fbbd607caa074, still headed as a skeleton): in the final version all verdicts and issue 1 are the same; new are the filled table, Section 4 and Section 5. Section 5 is the auditor's own work on the main question and has been read by nobody else: a short lemma with proof in (b), numerical evidence in (a) and (d), a plan in (c). `blind_reconstruction_A.md` (md5 d4230810d09ada51f19fd4bccdeb0a45): in the final version the number 0.0387 of a numerical test is called a lower bound, and one more test program is named.
 
 ## Issues of the hostile audit, and where they were carried out
 

@@ -22,7 +22,7 @@ For f in L²(ℝ) let α_f(a) be the infimum of ∫|f|² over ℝ₋ minus a set
 | Check | File, md5 | Theorem R | Theorem U | Corollary V |
 |---|---|---|---|---|
 | Hostile audit | `audit_hostile_U.md` (`n130_U_audit_hostile.md`), md5 `c703987e8c00f3f03f82fb8cb9eda980`, final 22:42 | **VALID** | **VALID**, also the quantitative form | **VALID** |
-| Blind reconstruction, level 1 | `blind_reconstruction_U.md` (`n130_U_blind_reconstruction.md`), md5 `d6027d0065b4cc975ff23cc4fca4fcb2`, final 22:59 | **PROVED** as stated (with C₂ = 17) | **PROVED** as stated | **PROVED** as stated |
+| Blind reconstruction, level 1 | `blind_reconstruction_U.md` (`n130_U_blind_reconstruction.md`), md5 `049a2c2b7ab398f4d3bd975a79a9221b`, proofs finished 22:59, final version 23:48 (see Section 8) | **PROVED** as stated (with C₂ = 17) | **PROVED** as stated | **PROVED** as stated |
 | Third reader (integrator) | this file, Section 4 | no gap in either proof | no gap | no gap |
 
 The auditor did not open the reconstruction, and the blind reader saw only the statements, the sheets N130 and N134 and older targets. The only quoted result that is not a textbook fact is the corona theorem for infinitely many functions with a bound that is a power of 1/δ. The auditor opened Trent's paper (Theorem A). The blind reader quotes Treil and Wick, arXiv:1208.3410, (1.1); I opened this text, and the statement is there with the bound Cδ^{−2} log(1/δ).
@@ -69,3 +69,7 @@ Searches of the auditor on 29 December 2026 found no quantitative theorem with e
 Proposed: **partial** (strong partial result). The auditor recommends the same. Reasons for and against are in `SHEET_READY.txt` of the integration folder. A second header ("solved") is prepared.
 
 Written by the integrator, 29 December 2026, 23:28 PT.
+
+## 8. Added on 31 December 2026
+
+Until this day the folder had the state of 22:59 PT of the blind reconstruction (md5 `d6027d0065b4cc975ff23cc4fca4fcb2`), which this record describes. The final version (23:48 PT, after one more reading by its author) has the same proofs. It adds what was not opened (Nazarov's paper of 1993 was known to him only from a summary in this repository, and nothing rests on it; the proofs of the corona theorem were not derived again) and Section 7 with four remarks: a bound exp(C/δ) in the corona theorem would not be enough, every power of 1/δ is; the size of the constants; the double exponential comes from the O(1+ab) portions alone; Theorem R is symmetric in f and f̂. The test programs that the hostile audit names are in `code_audit_U/`.

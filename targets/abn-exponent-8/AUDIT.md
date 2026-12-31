@@ -9,8 +9,10 @@ Theorem A (scales in [T^{-2/5},T^{2/5}]) is a step in the proof of kappa* = kapp
 
 | Report | Result |
 |---|---|
-| assembly3_thmA_blind_reconstruction.md (first reader; Parts 1, 2: 30 and 31 December, Part 3: 31 December, 03:40 PT) | Theorem A PROVED, level 2, under (FC): own reductions (Part 2), own proof of the accounting step (Part 3: Theorem B, Proposition 4) |
+| assembly3_thmA_blind_reconstruction.md (first reader; Parts 1, 2: 30 and 31 December, Part 3: 31 December, 03:39 PT, corrected 03:46 PT; Part 4: 03:50 PT) | Theorem A PROVED, level 2, under (FC): own reductions (Part 2), own proof of the accounting step (Part 3: Theorem B, Proposition 4); Part 4: the proof of the second reader read line by line, correct, no gap |
 | thmA_I1_blind_second_reader.md (second reader, 31 December, 03:40 PT) | Theorem A PROVED, level 2, under (FC): the reductions of the first reader checked (one small correction in the iteration), an own proof of the accounting step (Theorem 1, Proposition 2) |
+
+*Version.* From the first publication until 11:51 PT on 31 December 2026 this folder had the state of 03:40 PT of the first report. There the last iteration still had the choice e_j = εR_j^(−1/2), which does not work with this proof; the second reader had found this ("one small correction", above). The final version takes e_j = ε/log R_j, has the final table at the beginning, and has the cross-check of the other proof as Part 4.
 
 Both proofs of the accounting step give a weaker statement than S4 of the text; it is sufficient. Both readers quote Nazarov's theorem and the published theorem "reductions", (i), and have the hypothesis (FC) with pi; the version with kappa_fin (Theorem K) has two hostile audits and no blind reconstruction.
 

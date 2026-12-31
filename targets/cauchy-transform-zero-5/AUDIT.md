@@ -12,7 +12,7 @@ Curated by Paata Ivanisvili
 | constructor_A.md, constructor_B_existence.md, constructor_C.md | 73be0e1db2160ad8b851812629c71072, 8fd53d502bbcc51ab45acafc0bf2a7d9, 2a08fe22dfa526ca3a605d8668a44e79 | proofs. A as audited has the md5 ddae63bf7067d5c3c1f43934db78ed23; two sentences were made exact after that (3.2: arcwise connected sets; 4.4: the curve surrounds B(0,2R₀)). B and C are as audited |
 | blind_statements_A.md, _B.md, _C.md | eddef524d2c5a033132808c805f3d5ee, 55381d1ea21e60104ea072f0811ed9bb, 59ba4a2ab60ca040cf9b2aada825841f | input of the blind readers |
 | audit_hostile_A.md, _B.md, _C.md | 6c7c81ee05a487e87940b5bf0e8f29a8, 11ad8b5c8e9977fc89bee886bb9f741b, 8d916c35d5c160c01196f06cc62e750f | 03:54 to 04:16 PT, 30 December 2026; programs in code_audit_A/, _B/, _C/ |
-| blind_reconstruction_A.md, _B.md, _C.md | ea195bc00c2822422c0fe742fd5d2afc, 7dc6aabe711b1c50d370ccc892713b65, 5170eb5334d35d747c231bc68f039f1a | from 03:55 PT, level 1 (from the statements alone); B finished 04:24 PT, C 04:16 PT, A 04:32 PT |
+| blind_reconstruction_A.md, _B.md, _C.md | dc4263a07327060484d226b9a61b3f00, 7dc6aabe711b1c50d370ccc892713b65, 5170eb5334d35d747c231bc68f039f1a | from 03:55 PT, level 1 (from the statements alone); B finished 04:24 PT, C 04:16 PT, A 04:33 PT. Until 31 December 2026 the folder had the state of A before the last saving (md5 ea195bc00c2822422c0fe742fd5d2afc); in the final version Step D of the uniqueness proof is written out, and Section 12 lists the points that decide the validity |
 | LITERATURE.md, code_A/, code_B/ | | searches and test programs of the constructors |
 
 Every one of A, B, C has one hostile audit and one blind reconstruction. No reader had seen the other report on the same theorem.

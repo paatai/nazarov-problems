@@ -42,7 +42,7 @@ After the fixes every changed place was read again in the compiled PDF (pages 1,
 
 | Paper | Name on the sheet | Proof taken from |
 |---|---|---|
-| Theorem 1.4 (removal), Sections 3 to 5 | Theorem R | the blind reconstruction (`blind_reconstruction_U.md`, md5 d6027d0065b4cc975ff23cc4fca4fcb2), Sections 1 to 4; it is shorter than the constructor's proof |
+| Theorem 1.4 (removal), Sections 3 to 5 | Theorem R | the blind reconstruction (`blind_reconstruction_U.md`, md5 049a2c2b7ab398f4d3bd975a79a9221b; the paper was written from its state of 22:59 PT, with the same proofs), Sections 1 to 4; it is shorter than the constructor's proof |
 | Theorem 1.2 (quantitative form), Section 6 | second part of Theorem U | `constructor_A.md` (md5 fe362b783ddf4223a02c07bb01090f82), Section 5, and the remark at the end of its Section 6; confirmed by the hostile audit (issue I1) |
 | Theorem 1.1 (uniqueness) | Theorem U | deduced from Theorem 1.2 |
 | Corollary 1.3 | Corollary V | (a) `constructor_A.md`, Section 6; (b) issue I2 of the audit, in the form that is invariant under dilations |

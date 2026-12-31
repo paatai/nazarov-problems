@@ -7,7 +7,7 @@ Curated by Paata Ivanisvili
 ## Status: VERIFIED as listed below. N207 stays PARTIAL, no label and no count changes
 **No value of c_p or T_p for 1 < p < 4/3 is determined.** New: T_p ≤ Λ(p), and Λ(p) is the first eigenvalue of a nonlinear problem in one variable; so T_p < 1 for every p below one threshold p_* = 1.11557…; the behaviour of Λ(p) near p = 1.
 
-| Statement | Hostile audit (12:45–13:07 PT) | Blind reconstruction (12:49–12:56 PT), level 1 | Second reading (14:09–14:22 PT) | Sheet N207 |
+| Statement | Hostile audit (12:45–13:07 PT) | Blind reconstruction (12:49–12:56 PT), level 1 | Second reading (14:09–14:29 PT) | Sheet N207 |
 |---|---|---|---|---|
 | Theorem 1 (transfer from Gauss space, corners allowed) | VALID | PROVED | used as given | (4)(a) |
 | Theorems 2, 2' (T_p < 1 for p ≤ 1.1155, 1.115575; computer-assisted) | VALID, programs re-run, own certificate | PROVED, own certificate (one interval in p) | – | (4)(b) |
@@ -85,14 +85,14 @@ The integrator read the constructor's text and all reports line by line, and der
 | `code_second_reading/constants_C.py` | 66423db2cb2209b475c7fde76cf4ca9f |
 | `code_second_reading/lam.py` | 85d2babcd47e0ed26dd94814cad737a5 |
 | `code_second_reading/refine.py` | d1aab108abff2b91f240a2f5fddd0c10 |
-| `code_second_reading/tests_AB.py` | 1bfbda5f796191cf8ff148416bc1cbbc |
+| `code_second_reading/tests_AB.py` | 7a563e5e93f0c0c5d756ea581ea7d1a5 |
 | `code_second_reading/tests_C.py` | 7e20d00415a053350cf4be5db5e9ae39 |
 | `code_second_reading/tests_D.py` | aff106aeeb081fe5d00cda19257d37af |
 | `constructor_A.md` | 4d6fc94962720fbcf6cbe87ea599ddc3 |
 | `constructor_A_v2.md` | af9cc5d4830e424219e34b50ca43b077 |
 | `INTEGRATION.md` | 42386ef373bb43de2c8c6162a02a318d |
 | `log.md` | e57f13aba45dd26d266feaf20bcfc564 |
-| `second_reading_supplements.md` | 71ea0ba473cf83e3dd68f9fa1253bde5 |
+| `second_reading_supplements.md` (final version, 14:29 PT; outputs of its programs in `code_second_reading/outputs.txt`) | 8010a8e9b1ec0f191ce9e11af2b0c14c |
 
 ## Recorded
 

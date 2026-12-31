@@ -12,7 +12,7 @@ disc of radius rho with N equal radial hairs, capacity 1, the arcs of the circle
   N =  4, om = 0.0100: computed s = 0.03138, exact 0.03141
   N =  8, om = 0.0100: computed s = 0.25061, exact 0.25066
   N = 16, om = 0.0100: computed s = 0.70797, exact 0.70804
-  N = 16, om = 0.0001: computed s = 0.22299, exact 0.22390
+  N = 16, om = 0.0001: computed s = 0.22316, exact 0.22390
 Cantor set, ratio 0.25 : energy constant of the Cantor measure 1.69126
   level 2 (  3 intervals): lower bound s >= 0.1550 [Re a_1(P) 0.7842, Re a_1(Q) 0.6293];  left-over arcs free: s <= 0.3256 [0.8553, 0.5298]
   level 3 (  7 intervals): lower bound s >= 0.2208 [Re a_1(P) 0.7991, Re a_1(Q) 0.5783];  left-over arcs free: s <= 0.2736 [0.8244, 0.5508]
@@ -35,7 +35,13 @@ b = 0.30, M =  20: Re a_1(P) = 0.59452, Re a_1(Q) = 0.59456, exact a_1(Z) = 0.59
 b = 0.30, M =  40: Re a_1(P) = 0.59453, Re a_1(Q) = 0.59454, exact a_1(Z) = 0.59454, s = -7.5e-06
 b = 0.60, M =  10: Re a_1(P) = 0.78543, Re a_1(Q) = 0.78558, exact a_1(Z) = 0.78550, s = -1.4e-04
 b = 0.60, M =  20: Re a_1(P) = 0.78549, Re a_1(Q) = 0.78551, exact a_1(Z) = 0.78550, s = -2.3e-05
-b = 0.60, M =  40: Re a_1(P) = 0.78550, Re a_1(Q) = 0.78550, exact a_1(Z) = 0.78550, s = -4.2e-06
+b = 0.60, M =  40: Re a_1(P) = 0.78550, Re a_1(Q) = 0.78550, exact a_1(Z) = 0.78550, s = -4.1e-06
 b = 0.90, M =  10: Re a_1(P) = 0.97757, Re a_1(Q) = 0.97769, exact a_1(Z) = 0.97768, s = -1.1e-04
 b = 0.90, M =  20: Re a_1(P) = 0.97765, Re a_1(Q) = 0.97768, exact a_1(Z) = 0.97768, s = -2.6e-05
 b = 0.90, M =  40: Re a_1(P) = 0.97767, Re a_1(Q) = 0.97768, exact a_1(Z) = 0.97768, s = -6.1e-06
+
+# Output of winding_test.py
+Cantor comb, ratio 0.4: a_1(P) = 0.8378+4.4e-15i, a_1(Q) = -0.5797+4.6e-15i, sum n|a_n|^2 (exact 1, area 0): 1.0006, 1.0006; (1/2pi)D(P-Q) = 1.4172
+  t = 0.00: winding numbers of P^t(0.01,.) at 3000 random points: {0: 2949, 1: 51}  box of the curve: 3.788 x 1.005
+  t = 0.79: winding numbers of P^t(0.01,.) at 3000 random points: {0: 2928, 1: 72}  box of the curve: 2.886 x 2.470
+  t = 1.57: winding numbers of P^t(0.01,.) at 3000 random points: {0: 2929, 1: 71}  box of the curve: 1.444 x 3.422

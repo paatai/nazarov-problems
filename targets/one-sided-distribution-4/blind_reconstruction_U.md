@@ -2,15 +2,17 @@ Curated by Paata Ivanisvili
 
 # N130, Theorem U, Corollary V, Theorem R: blind reconstruction
 
-Start time: Tue Dec 29 10:33:26 PM PST 2026. Level: 1 (read: the statements sheet, the sheets N130 and N134, the older targets one-sided-distribution, -3, -uncertainty; nothing else on the problem).
+Start time: Tue Dec 29 10:33:26 PM PST 2026. Level: 1 (read: the statements sheet, the sheets N130 and N134, the older targets one-sided-distribution, -3, -uncertainty; nothing else on the problem). Nazarov's 1993 paper itself was not opened: its section 2.5 was read only through the summary in the NOTE of one-sided-distribution-uncertainty. Nothing rests on that summary, the multiplier argument is proved in full in Section 3. The bound in (1.4) was checked in the text of arXiv:1208.3410, formula (1.1); the proofs of the corona theorem were not re-derived.
 
-## Status table (updated 22:56 PT)
+## Status table (updated 23:48 PT; text re-read line by line once after writing)
 
 | claim | status | level | where |
 |---|---|---|---|
 | Theorem R | PROVED (as stated; C_2 = 17), uses the corona theorem for countably many functions as a quoted result | 1 | Sections 1-4 |
 | Theorem U | PROVED (as stated), from Theorem R | 1 | Section 5 |
 | Corollary V | PROVED (as stated), from Theorem U | 1 | Section 6 |
+
+No extra hypothesis was needed. Only quoted deep result: the corona theorem for countably many functions with a polynomial bound in 1/delta (see (1.4)). No level 2 hints were used. Not obtained: any function of ab better than exp(exp(C ab)).
 
 ## Plan (written 22:53 PT, strategy A was carried out)
 
@@ -59,7 +61,7 @@ iR_+ converges absolutely, by |A(iy)| <= P_{iy}[|A|], the same for G, and (1.2).
 
 **(1.4) Corona theorem for countably many functions (quoted).** Let F = (F_j)_{j>=1} be a sequence in H^infinity(C_+) with delta^2 <= sum_j |F_j(z)|^2 <= 1 for all z in C_+, 0 < delta <= 1/2. Then there are G_j in
 H^infinity(C_+) with sum_j F_j G_j = 1 in C_+ and sup_z (sum_j |G_j(z)|^2)^{1/2} <= C_0 delta^{-3}.
-*References:* M. Rosenblum, Integral Equations Operator Theory 3 (1980), 125-137; V. A. Tolokonnikov, Zap. Nauchn. Sem. LOMI 113 (1981), 178-198 (English: J. Soviet Math. 22 (1983), 1814-1828), with the bound
+*References:* M. Rosenblum, Integral Equations Operator Theory 3 (1980), 125-137; V. A. Tolokonnikov, Zap. Nauchn. Sem. LOMI 113 (1981), 178-198 (there is an English translation in J. Soviet Math.; its page data were not checked), with the bound
 C delta^{-2} (log 1/delta)^{3/2}; A. Uchiyama (preprint 1980), with C delta^{-2} log(1/delta); proofs with this last bound: T. T. Trent, J. Funct. Anal. 189 (2002), 267-282 (Theorems A and B with n = 1, m = infinity);
 the statement in this form is (1.1) in S. Treil, B. D. Wick, arXiv:1208.3410. (These are for the disc; use a conformal map.)
 We use it for functions with values in 𝓗 = L^2([1,2],dL): if F: C_+ -> 𝓗 is analytic and delta <= ||F(z)|| <= 1, expand F(z) in an orthonormal basis of real functions of 𝓗. We get an analytic G: C_+ -> 𝓗, z -> (g_L(z))_L, with
@@ -239,4 +241,13 @@ int_{R_- \ E}|f|^2 = int_a^infinity (f*)^2; so alpha_f(a) <= int_a^infinity Phi^
   int_a^infinity Phi^2 <= C int_a^infinity exp(-2 e^{eps t^p}) dt <= exp(-e^{eps a^p}),   int_b^infinity Psi^2 <= exp(-e^{eps b^q}) = exp(-e^{eps a^p})   for large a.
 
 But ab = a^{1+p/q} = a^{p theta} with theta = 1/p+1/q < 1. So exp(C_* ab) - e^{eps a^p} -> -infinity, the hypothesis of Theorem U is satisfied, and f = 0. []
+
+## 7. Remarks
+
+1. *What is used.* Classical facts on H^2 of a half-plane, Nazarov's one-sided multiplier (1993, section 2.5), the rising sun argument (4.1), and one deep quoted theorem: the corona theorem for countably many functions with a bound that is
+   polynomial in 1/delta. (A bound exp(C/delta) would not suffice, since delta = eps^gamma; every bound C delta^{-K} suffices, if c_5 is chosen small depending on K.) The solution of N134 is not used.
+2. *Constants.* Every C_* > C_1 is admissible in Theorem U; C_1 comes from 14^{N}, N <= 1 + 4800 ab. No attempt was made to make it small. In Theorem R one can take X <= 17a.
+3. *Where the double exponential comes from.* Each of the N = O(1+ab) portions costs a factor in the exponent M (two constants theorem and corona estimate). There is no loss that depends on the number of scales or of pieces of E or Sigma.
+   In particular for ab <= c the theorem holds with M' = cM. So the "chains through very many scales" of the older report (one-sided-distribution-3, Section 9, H2) do not exist when ab is small.
+4. *Symmetric form.* If g = conj(f^), then g^ = conj(f). So Theorem R also holds with (f,E,a) and (f^,Sigma,b) exchanged.
 

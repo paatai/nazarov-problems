@@ -12,7 +12,7 @@ STATUS: complete (30 December 2026, Pacific time).
 |---|---|---|---|
 | S3 | PROVED AT LEVEL 2 | Sections 1–3 | C = C(n, C₀,…,C_{n+1}); all smooth kernels, all n, all σ, w, common atoms allowed |
 | S2 | PROVED AT LEVEL 2 | Section 4 | 1 < p < ∞; C = C(n,p,C₀,…,C_{N+1}), N = N(n,p) |
-| S1 | PROVED AT LEVEL 2 | Section 5 | from S2; 𝒜 ≤ C·(tests) is shown directly from |k| ≥ c₀|x−y|^{−n} |
+| S1 | PROVED AT LEVEL 2 | Section 5 | from S2; 𝒜 ≤ C·(tests) is shown directly from the lower bound of the kernel |
 | L6 | PROVED | 2.4, 2.5; 4.2, 4.9(iv) | with a smooth cut-off near the atoms |
 | L7 | PROVED | 2.9; 4.11 | |
 | L8 | PROVED | 3.3; 3.6, 3.9, 3.12; 4.12 | polynomials fixed, only functionals change |
@@ -24,7 +24,7 @@ STATUS: complete (30 December 2026, Pacific time).
 | L14 | PROVED | 4.9–4.13 | one more trivial inequality is needed at the atoms |
 | L15 | PROVED | 4.4 | |
 
-L1–L5 are proved for the larger class in 3.7–3.12. No lemma is false. S4 is not used.
+L1–L5 are proved for the larger class in 3.7–3.12 (in the form needed there). No lemma of the sheet was found false; the small changes of form are listed in Section 6. S4 is not used.
 
 **Answers to the special questions.** *"Bounded and with bounded range"*: |k| ≤ M < ∞, k(x,y) = 0 for |x−y| ≥ b, k(x,x) = 0 (1.1). *"One-tailed A₂ conditions with holes"*: (A), (A*) in 1.2, i.e. the constant 𝒜² of S2 for p = 2. *Passage from good grids to all functions*: 2.6–2.8, 4.4 and the remark in Section 6.
 
@@ -516,3 +516,7 @@ The test for the family of all pairs (Q,a_i), Q ∈ 𝒟_m(R_i), gives ‖g_m‖
 **The passage from good grids to all functions.** It is made once, for one fixed pair f, g that nearly attains the finite norm of T̃: there is one ω for which both bad parts are small (Chebyshev). The point masses enter through the nodes: the scale s_t depends only on σ, w, 𝒜, not on ω, so for a cube J of level j the function Δ_Jf depends only on ω_i, i > j, and is independent of the event "J is bad", which depends only on ω_i, i ≤ j. All nodes are cubes with at most one hole; on them the full A₂ condition (2.6), (4.13) and the tests hold.
 
 **Quoted results** (used in the standard form): Doob's maximal inequality and Burkholder's inequality for martingale transforms with predictable multipliers bounded by 1 (σ-finite measures), the Riesz–Thorin theorem, the Marcinkiewicz–Zygmund inequality (short proof in 4.1), Markov's inequality for polynomials, weak compactness of balls in L^e, separation of convex sets in ℝ^k. No result about two-weight inequalities is quoted.
+
+**The points that decide the validity** (for an auditor). (1) 3.7 and Lemma 3.8: a node P at which the coefficient of the removed monomial is large (ρ_P ~ c₁) must have a fixed part of its a-mass near its top; every leaf is counted once, so such nodes are sparse with respect to the measure a, and between two stops the removed part is bounded by Cauchy–Schwarz alone. (2) 3.12: with respect to the measure a the increment of z^S = y^S/g is constant in the removed monomial, and the remaining operator is again a system of the same class; for this one needs only the ℓ²-inequalities (V), (R) on each node (Lemma 3.6). (3) 3.4: the class 𝒞₀ is bounded because on a light node (3.5) A₂ holds with a gain, and on a heavy node the whole sum of the later increments is controlled by the node itself (3.8).
+
+**What was not done.** No search for priority or novelty. No numerical experiments except one test of the algebraic identities (3.14) and of the rearrangement in 3.11 on a random tree (agreement to 14 digits). For kernels that are not bounded with bounded range the statements S2, S3 are to be read for the truncations, as in S1.

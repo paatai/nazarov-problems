@@ -3,9 +3,9 @@ Curated by Paata Ivanisvili
 # Hostile audit of R10: no reflectionless measures for d = 3, s near 7/5 (N047, N052(a))
 
 Frozen files: EX/n047_R10_audit_version/ (constructor_R_NR1.md md5 f92344fa..., reduction_R9_S3.md md5 197fe3ea..., certificate cert_s1400.txt md5 d51d7a58..., verify_M.cpp md5 bb9112cb...).
-Started 2026-12-30 10:37 PST. No blind report on this target was opened.
+Started 2026-12-30 10:37 PST, finished 11:43 PST. No blind report on this target was opened.
 
-## 0. Verdict table (final, 11:20 PST)
+## 0. Verdict table (final, 11:43 PST)
 
 **The claim stands: for d = 3 there is eps_0 > 0 such that for |s-7/5| < eps_0 the only reflectionless mu >= 0 with mu(B(x,r)) <= r^s is 0. No gap found.** One fix is needed in the reduction (the known border slip); the rest is cosmetic.
 
@@ -65,7 +65,7 @@ n047_R10_audit_code/matrix_from_43.py: 160 digits, first order jets in the four 
 
 * **Run of verify_M (unchanged, options as given), one processor, 19.6 minutes:** last line "VERIFIED : cells 25494 (with splits 46086), subcells 1212214, depth 9, failures 0". Region counts 8242/8242/8242/768 cells and 11175/80317/42133/1078589 rectangles, identical with the table in 6.4.
 * **Taylor models against own values** (cells_driver.cpp, check_cells.py): 60 random cells, 9 of them last cells z in [0,e^{-80}] (tested with z = e^{-80} to e^{-200}, 400 digits), 4 points per cell, 11 functions: 2640 values from my own matrix program, all inside polynomial +- remainder bound; largest ratio error/bound 0.17.
-* A hardened variant is running (other compiler with strict floating point, error allowance of exp, log, sin, cos enlarged from 2^{-50} to 2^{-44}, extra margin 1e-6 in every positivity test, floating point flags printed). Result below.
+* A hardened variant is running (other compiler with strict floating point, error allowance of exp, log, sin, cos enlarged from 2^{-50} to 2^{-44}, extra margin 1e-6 in every positivity test, floating point flags printed). Result in Step 14.
 
 ### Step 8 (11:00 PST). Reading of verify_M.cpp, line by line
 
@@ -92,7 +92,7 @@ Smallest eigenvalue of the scaled matrix on grids of 0.25 to 1.2 million points 
 
 ### Step 12 (11:20 PST). A second rigorous program, written from (4.3) alone: also VERIFIED
 
-indep_verify.cpp (own, 116 lines; no line taken from verify_M.cpp). Differences in method: Taylor model arithmetic (polynomial of degree 8 on the cell plus one remainder number) instead of derivatives on boxes; rounding to nearest, all rounding errors estimated and added to the remainder, so no use of the rounding mode; own formulas for the four coordinate systems; the quotients ((1+t)^a-1)/t by a power series with remainder; floating point Cholesky with a safety term instead of interval Cholesky; another partition: discs of radius e^{-7/8} = 0.417 about x and 0, |p| >= e^{3/4} = 2.117, and the cells of [-2.25,2.25] x [0,2.25].
+indep_verify.cpp (own, 119 lines; no line taken from verify_M.cpp). Differences in method: Taylor model arithmetic (polynomial of degree 8 on the cell plus one remainder number) instead of derivatives on boxes; rounding to nearest, all rounding errors estimated and added to the remainder, so no use of the rounding mode; own formulas for the four coordinate systems; the quotients ((1+t)^a-1)/t by a power series with remainder; floating point Cholesky with a safety term instead of interval Cholesky; another partition: discs of radius e^{-7/8} = 0.417 about x and 0, |p| >= e^{3/4} = 2.117, and the cells of [-2.25,2.25] x [0,2.25].
 
 | region | cells | cells after splitting | rectangles | failures | time |
 |---|---|---|---|---|---|
@@ -101,7 +101,15 @@ indep_verify.cpp (own, 116 lines; no line taken from verify_M.cpp). Differences 
 | \|p\| >= 2.117 | 2067 | 10425 | 59530 | 0 | 44 s |
 | the rest | 452 | 14288 | 685273 | 0 | 87 s |
 
-Checks of this program: its values agree with matrix_from_43.py at 32 points (2e-12); its Taylor models contain the 400-digit values at 240 points of 60 random cells (2640 tests), 12 of the cells being last cells z in [0,e^{-79}]. Options: g++ -O3 -march=native -ffp-contract=off -std=c++17 ; ./indep_verify cert_s1400.txt all
+Checks of this program: its values agree with matrix_from_43.py at 32 points (2e-12); its Taylor models contain the 400-digit values at 240 points of 60 random cells (2640 tests), 9 of the cells being last cells z in [0,e^{-79}]. Options: g++ -O3 -march=native -ffp-contract=off -std=c++17 ; ./indep_verify cert_s1400.txt all
+
+### Step 13 (11:28 PST). Stress test of condition (M)
+
+majorant_test.py: 1.2 million random triples for each of four ranges of scales (moduli and close pairs with ratios up to e^3, e^7, e^14, e^28 = 10^12), corrected regions, one set of exponents (eta = 0.405, e_0 = 1.59, theta = 1.65, tau = 0.86). sup |G_2|/MM = 1.1, 5.0, 0.2 and sup |G_5|/MM = 0.6, 3.0, 0.2 in (I), (IIa), (IIb); no growth with the separation. So Lemma 2.1 is confirmed, also numerically.
+
+### Step 14 (11:43 PST). Hardened run of verify_M.cpp: VERIFIED
+
+Other compiler (clang 18, -O2 -ffp-model=strict, which respects changes of the rounding mode), allowance for exp, log, sqrt, sin, cos 2^{-44} in place of 2^{-50}, and 1e-6 subtracted in every positivity test (matrix and H). Result: "VERIFIED : cells 25494 (with splits 46086), subcells 1274234, depth 10, failures 0"; floating point flags: no invalid operation, no division by zero, no overflow; rounding mode still "upward" at the end. So M' >= 1e-6 I in the four regions of the text, and effects of the compiler or of the library cannot matter.
 
 ## 2. Fixes (exact text)
 
@@ -113,7 +121,7 @@ In the proof of (2.1), (2.2), region (IIa), replace "one has modulus R_1 < R/8" 
 
 **Fix 3 (cosmetic, 6.4).** Replace the last sentence by: "The smallest eigenvalues (not rigorous, fine grid) are 2.2e-4 in the x-end, 5.2e-5 in the 0-end (at |p| = 1/e), 9.3e-5 at infinity (at |p| = e), and 2.2e-6 for the unscaled matrix M in the middle region (at |p| = 2.75); the limit matrices at 0 and at infinity have 1.8e-4 and 1.5e-4."
 
-**Fix 4 (addition, end of 6.5).** "The compiler must not move floating point operations across a change of the rounding mode. To exclude an influence, the program was compiled a second time with another compiler in strict floating point mode, with the allowance for exp, log, sin, cos enlarged to 2^{-44} and with 1e-6 subtracted in every positivity test; the result is the same." (See Step 13; the second program of Step 12 does not use the rounding mode at all.)
+**Fix 4 (addition, end of 6.5).** "The compiler must not move floating point operations across a change of the rounding mode. To exclude an influence, the program was compiled a second time with another compiler in strict floating point mode, with the allowance for exp, log, sin, cos enlarged to 2^{-44} and with 1e-6 subtracted in every positivity test; the result is the same." (See Step 14; the second program of Step 12 does not use the rounding mode at all.)
 
 ## 3. The points that decide the validity (own derivations)
 

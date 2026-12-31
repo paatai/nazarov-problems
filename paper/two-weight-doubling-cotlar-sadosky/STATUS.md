@@ -21,7 +21,7 @@ Version 1.03, 30 December 2026, 20:09 PT; version 1.02: 19:47 PT; version 1.01: 
 | `main.pdf` | md5 `39179173bf6f3d3e6ff9c0b496d87354` (contains a time stamp) |
 | `main.tex` of version 0.96, the object of both audits | md5 `5b9741ac7294dff3ba3d0ab716eff352` |
 | `AUDIT_paper_1.md` | md5 `1e1735ca00389004b92de157e1c0fd9b`; no fatal or major issue, 4 minor and 8 cosmetic issues, 4 optional items; its programs in `code_audit1/` |
-| `AUDIT_paper_2.md` | md5 `34afcf53bf61c1d65d0348807a5038f4`; no fatal or major issue, 5 minor and 2 cosmetic issues, 6 optional items |
+| `AUDIT_paper_2.md` | md5 `4d6a1dad7518879406abcddf22e9b203` (final version, 11:36 PT; version 1.0 was made from its state of 11:10 PT, md5 `34afcf53bf61c1d65d0348807a5038f4`, which was here until 31 December 2026: same issues and optional items; the final version prints every old and new text and has a numerical test for p ≠ 2); no fatal or major issue, 5 minor and 2 cosmetic issues, 6 optional items |
 | Build | three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no errors, no undefined references, no overfull boxes |
 
 Both auditors derived every step of every proof again. No number of a statement or equation has changed. All changes with old and new text, and the places where the two reports differ, are in `REVISIONS.md`.

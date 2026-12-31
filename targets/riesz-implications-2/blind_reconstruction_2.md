@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N058: blind reconstruction no. 2 (averages with cancellation and the square function, all pairs (s,d))
 
-Started 29 December 2026, 22:23 Pacific time. Level 1. Input: `blind_inputs/n058_blind_statements.md` (md5 4343b20e8d7f50423ffa7e624af6b310), `briefs/CHECK_BRIEF.md`, and (allowed by the input) the sheet of N058 and the audited texts in `targets/square-function-sio-direct/`.
+Started 29 December 2026, 22:23; finished 29 December 2026, 23:37 (Pacific time). Level 1; no hints were requested. Input: `blind_inputs/n058_blind_statements.md` (md5 4343b20e8d7f50423ffa7e624af6b310), `briefs/CHECK_BRIEF.md`, and (allowed by the input) the sheet of N058 and the audited texts in `targets/square-function-sio-direct/`.
 
 | claim | verdict | level |
 |---|---|---|
@@ -15,7 +15,7 @@ Started 29 December 2026, 22:23 Pacific time. Level 1. Input: `blind_inputs/n058
 ## 0. Plan (saved 29 December, about 23:30 Pacific)
 
 *Strategy 1 (chosen).* A local inequality at one point and one scale, A(x,t)² ≤ M·(averages of |R_τ|² near (x,t)) + η·(weighted averages of A² near (x,t)), for every η>0 with M=M(η), for ALL measures; then integration over x and t and absorption; the ends of the range of t give Λ²ν(ℝ^d). The local inequality is proved by compactness: bounded density (the limit is a measure with R_τ=0 on its support and slow growth, hence a plane) and unbounded density (linearisation near a plane, harmonic functions, Liouville).
-*Strategy 2 (kept in reserve).* Positive quadratic forms over triples (squares of the averages with cancellation, degree one free); it should fail for large s and d-s, since the integrality of the dimension is not visible in triples.
+*Strategy 2 (kept in reserve).* Positive quadratic forms over triples (squares of the averages with cancellation, degree one free); I expect (not proved) that it fails for large s and d-s, since the integrality of the dimension is not visible in triples.
 
 ## 1. Reduction of Theorem 1 to a local inequality
 
@@ -68,7 +68,7 @@ N_a(y) is symmetric, ≥0, DΨ_a(y)=Φ_y(a)(N_a(y)-Id), and tr N_a(y)=-2a∂_a l
 Now let m<s-κ; I show that E_m={y∈E: dim T_y=m} is a μ-null set. For y∈E_m there is r_y>0 with |P^⊥_{T_y}(z-y)|≤⅛|z-y| for z∈supp μ∩B(y,r_y) (otherwise D_y would contain a direction outside T_y). Let T run through a countable dense set of m-planes, i∈ℕ, q∈ℚ^d; the sets {y∈E_m∩B(q,1/(2i)): r_y≥1/i, ||P_{T_y}-P_T||≤⅛} cover E_m, and for two points y,z of one of them |P_T^⊥(z-y)|≤¼|z-y|. So each is contained in a Lipschitz graph G over a bounded part of T (a point if m=0), H^m(G)<∞. By (ii) lim_{τ→0}τ^{-m}μ(B(y,τ))=0 for y∈E_m. It remains to recall: if H^m(G)<∞ and Z={y∈G: τ^{-m}μ(B(y,τ))→0}, then μ(Z)=0. (For ε,δ>0 let Z_δ={y∈Z: μ(B(y,2τ))≤ετ^m for τ≤δ}; cover Z_δ by sets of diameters d_i<δ that meet Z_δ, Σd_i^m≤C(H^m(G)+1); then μ(Z_δ)≤CεΣd_i^m. For m=0 it is trivial.)
 So s-κ≤dim T_y≤s+κ for μ-a.e. y. By the choice of κ, s is an integer and dim T_y=s for μ-a.e. y; in particular s≥1, and s<d.
 
-**(d) supp μ lies in an s-plane.** Fix y_0∈E with dim T_{y_0}=s, write Φ=Φ_{y_0}, and let V be the affine hull of supp μ, n=dim V, x_1,…,x_n∈supp μ with x_i-y_0 linearly independent. By Taylor's formula and Ψ_a(x_i)=Ψ_a(y_0)=0, |DΨ_a(y_0)(x_i-y_0)|≤C sup|D²Ψ_a| over a bounded set. There, for a≤1, |D²Ψ_a|≤C√a∫e^{-θ_2a|z-y_0|²}dμ, with any θ_2<θ_0. Choose λ<1 with e^{-θ_2v}≤CΓ(λv). So, by Φ(λa)≤Ca^{-(s+κ)/2} and Φ(a)≥ca^{-s/2} (a≤1),
+**(d) supp μ lies in an s-plane.** Fix y_0∈E with dim T_{y_0}=s, write Φ=Φ_{y_0}, and let V be the affine hull of supp μ, n=dim V, x_1,…,x_n∈supp μ with x_i-y_0 linearly independent. By Taylor's formula and Ψ_a(x_i)=Ψ_a(y_0)=0, |DΨ_a(y_0)(x_i-y_0)|≤C sup|D²Ψ_a| over a bounded set. On this set, for a≤1, |D²Ψ_a|≤C√a∫e^{-θ_2a|z-y_0|²}dμ, with any θ_2<θ_0. Choose λ<1 with e^{-θ_2v}≤CΓ(λv). So, by Φ(λa)≤Ca^{-(s+κ)/2} and Φ(a)≥ca^{-s/2} (a≤1),
 |(N_a(y_0)-Id)(x_i-y_0)|≤C√a Φ(λa)/Φ(a)≤Ca^{(1-κ)/2}→0 as a→0.
 As N_a(y_0) vanishes on the orthogonal complement of V-y_0, tr N_a(y_0)→n, so Φ(a)≥c_εa^{-(n-ε)/2} for a≤1, and n≤s+κ, n≤s. Since T_{y_0}⊂V-y_0, n=s and T_{y_0}=V-y_0.
 
@@ -108,7 +108,7 @@ Pass to a subsequence with ν̃_j→ν̃ weakly. A_{ν̃_j}(0,τ)=A_j(0,τ)/w_j�
 (4.2) |∫y·∇B dμ_j|≤C_ηR^{s+κ}(1+𝒜_j(y)) for y∈supp μ_j∩B(0,2R), B R-normalized.
 This is the main tool: *a difference of two centres is a derivative in the direction of a chord of the support.*
 
-**4.2. The planes V_{j,R}.** Let δ=δ(d,χ)>0 be small, R=2^i, i=0,1,2,…, j≥j(R). By weak convergence μ_j(B(Re_l,δR))≥c_δR^sw_j, and by (1.5), (4.1) ∫_{B(0,2R)}𝒜_j²dμ_j≤C_ηR^{2κ+s}w_j. So there are y_l=y_l^{j,R}∈supp μ_j∩B(Re_l,δR), l=1,…,s, with 𝒜_j(y_l)≤C_ηR^κ. Let V_{j,R}=span(y_1,…,y_s). Then ||P_{V_{j,R}}-P_V||≤C_dδ, and every v∈V_{j,R} with |v|≤2R is Σc_ly_l with |c_l|≤4. By (4.2)
+**4.2. The planes V_{j,R}.** Let δ=δ(s,d,χ,ψ)>0 be small (ψ is the cut-off in 4.3), R=2^i, i=0,1,2,…, j≥j(R). By weak convergence μ_j(B(Re_l,δR))≥c_δR^sw_j, and by (1.5), (4.1) ∫_{B(0,2R)}𝒜_j²dμ_j≤C_ηR^{2κ+s}w_j. So there are y_l=y_l^{j,R}∈supp μ_j∩B(Re_l,δR), l=1,…,s, with 𝒜_j(y_l)≤C_ηR^κ. Let V_{j,R}=span(y_1,…,y_s). Then ||P_{V_{j,R}}-P_V||≤C_dδ, and every v∈V_{j,R} with |v|≤2R is Σc_ly_l with |c_l|≤4. By (4.2)
 (4.3) |∫v·∇B dμ_j|≤C_ηR^{s+2κ} for v∈V_{j,R}, |v|≤2R, B R-normalized.
 
 **4.3. Distance to the planes.** *For R=2^i, j≥j(R) and all y∈supp μ_j∩B(0,2R)*
@@ -154,7 +154,7 @@ because ∫_{ℝ^s}k(z'/τ,0)dz'=0 (polar coordinates). The error is O(C(τ)/w_j
 
 **6.3. End of the proof, given Lemma 4.** The functions k(·,0), k∈𝒦_0, are supported in the unit ball of ℝ^s and relatively compact in C^1. G_j→0 on C_c^∞ by 5.2, and by Lemma 4 G_j→0 uniformly on this set (approximate it up to ε in C^1 by finitely many ϕ∈C_c^∞ with support in {|x|≤2}). So all terms of (6.1) with τ=1 tend to 0 uniformly in k∈𝒦_0, that is A_j(0,1)→0. This contradicts (1.3). ∎ (Proposition 1, Theorem 1)
 
-**6.4. Proof of Lemma 4: decomposition.** Let w=w_j, μ=μ_j, ||ϕ||_{C^1}=1; by mollification (G_j is a finite measure on bounded sets) we may assume ϕ∈C_c^∞, |x|<3 on supp ϕ. All constants are ≤C_η. Let R_1=R_1(d) be a large power of 2. We know for j≥j_0:
+**6.4. Proof of Lemma 4: decomposition.** Let w=w_j, μ=μ_j, ||ϕ||_{C^1}=1; by mollification (G_j is a finite measure on bounded sets) we may assume ϕ∈C_c^∞, |x|<3 on supp ϕ. All constants are ≤C_η. Let R_1=R_1(d) be a large power of 2 (R_1≥16√d+64 is enough). We know for j≥j_0:
 (6.2) ∫_{B(0,R_1)}(1+𝒜_j)²dμ≤Cw, ∫_{B(0,R_1)}|z''|²dμ≤C/w, |W_j(y,τ)-w|≤C(1+𝒜_j(y))τ^{-κ} for y∈supp μ∩B(0,R_1), 0<τ≤1 (and for 1≤τ≤R_1, without the factor τ^{-κ}).
 For the last one: W_j(y,1)-W_j(0,1)=-∫_0^1∫y·∇χ(z-θy)dμ(z)dθ=O(1+𝒜_j(y)) by (4.2), and (3.1).
 Let ρ∈C_c^∞(B^s(0,1)) be radial, ρ≥0, ∫ρ=1, ρ_τ=τ^{-s}ρ(·/τ). As ∂_τρ_τ=-div(q_τ), q_τ(x)=τ^{-1}xρ_τ(x), with τ_0=1/w
@@ -212,6 +212,8 @@ So no absorption argument for the Riesz transform is needed any more, and no con
 ## 8. Remarks
 
 **8.1. Condition (iv).** The proof of Theorem 1 uses neither the Wolff energy nor the Jones energy, and no other result of the source; Theorem 2 and Corollary 3 use in addition only the audited texts (none of which uses (iv) in the parts quoted) and the T1 theorem. For full disclosure: (a) the proof of Proposition 1 is by contradiction and compactness at one point and one scale, so the constant C in Theorem 1 is not explicit; (b) planes do occur: as the limits in Sections 3, 4 and as approximating planes at one scale in Section 4. The quantity ∫|z''|²dμ_j in (4.6) is a β-number of the measure μ_j at one scale; such numbers are only used to pass to the limit, they are never summed over scales and points, and no estimate for their sum is proved or used.
+
+*Consequence for the question of the source.* (iii)⇒(i) holds for all 0<s<d by Corollary 3, (i)⇒(ii) is trivial, and (ii)⇒(iii) is the known argument with random signs; so (i), (ii), (iii) are equivalent without passing through (iv). Whether a proof by compactness counts as the direct proof that the authors have in mind is a matter of taste; I state it openly.
 
 **8.2. What is used of the hypotheses.** Only N≥2 is needed (relative compactness of {k(·,0)} in C^1, Taylor's formula with a quadratic remainder). Proposition 1 holds for all locally finite measures; the growth of ν enters only through the ends of the range of t. In Theorem 1 the averages A_ν can be replaced by the weighted averages 𝐀[ν] of Section 1.
 

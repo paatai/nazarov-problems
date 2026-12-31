@@ -64,7 +64,7 @@ Optional items:
 | `targets/riesz-s2-sequence/blind_reconstruction_S2.md` | fa1e6eb9be38c51a6f76c3971f185c69 | Sections 2 to 5 |
 | `targets/riesz-s2-sequence/constructor_S2.md` | 5ae62542b3a670281adf2bc61db33be4 | idea of Lemma 4.2, Remark 6.2 |
 | hostile audit of the constructor's text | 22124ee17dbe71e9844bf7eb03d5967d | VALID; its fixes are in Section 1.3 and Theorem 1.1 |
-| second reader of Theorem 1.2, `n055_additionB_second_reader.md` | f466526cf98a4e695accee6a1f935964 | VALID; remarks carried out in Lemma 5.1, Sections 5.3 and 1.3 |
+| second reader of Theorem 1.2, `n055_additionB_second_reader.md` | a3557e5f6dd931fe126a480100e47e1d | VALID; remarks carried out in Lemma 5.1, Sections 5.3 and 1.3 |
 
 Three passages were new in the paper and had no earlier check: the short proof of Lemma 4.2, Remark 6.1, and the form of the argument in Section 3.2. Both paper auditors derived them again: VALID. Remark 6.2 quotes a second proof without giving it, and it is not used; both auditors call it plausible.
 

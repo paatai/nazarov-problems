@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+verify9.py (cells with analytic m, square lattice; residual = weighted least squares residual at the cut-offs K=7,9,11,13,15,17; last column: largest Fourier coefficient of (d_u g-m(u))^2 over all xi != 0, own FFT check at K=17; mean |grad g|^2=1):
+ degree of m  9 (9 pairs of zeros),  seed 2 , sup|m| 7050: 2.2e-03 8.0e-05 1.8e-06 2.2e-07 6.3e-09 2.6e-10 | 3.4e-07
+ degree of m  9 (9 pairs of zeros),  seed 6 , sup|m| 26.5: 2.1e-03 2.1e-04 3.2e-05 6.4e-06 1.1e-06 1.9e-07 | 9.9e-06
+ degree of m 13 (13 pairs of zeros), seed 14, sup|m| 91.3: 6.5e-04 2.7e-05 4.1e-06 5.2e-07 2.8e-08 6.2e-09 | 2.1e-06
+nwave.py, nw7.py, nw5.py (limit of small amplitude: N rays with free detunings; K = cut-off):
+ N=3: best residual 2.0e-01 at K=14 (21 sets of rays);  N=5: best 2.4e-03 at K=32, decay slower than K^-1.5 (715 sets on the square, 70 on the hexagonal lattice)
+ N=7, square lattice, rays (0,1),(1,0),(1,-1),(1,-2),(2,-1),(1,-3),(3,-1): 8.7e-05 2.4e-06 4.1e-09 1.3e-10 2.1e-13 at K=8,12,16,20,26 (exponential decay; FFT check nw7_check.out)

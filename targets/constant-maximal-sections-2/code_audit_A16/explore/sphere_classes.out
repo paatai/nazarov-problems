@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of sph.py (sigma = 2, V normalised to mean 1, f_2 = sum_{n>=2} (n(n+1))^2 |V_n|^2 in L^2 of the normalised measure), best of 12 random starts:
+C3, L=15: f_2=124.6 (gradient energy 97% in degree 3)          [the constructor's value for the same class and degree: 124.6]
+T,  L=21: f_2=404.4 (98% in degree 3)
+O,  L=31: f_2=7784  (97% in degree 9)
+I,  L=31, 45, 61: f_2=41370, 37450, 36750 (96-98% in degree 15)

@@ -31,7 +31,7 @@ Curated by Paata Ivanisvili
 | `blind_statements_S2.md` | 4776c7aad609816aadaffc5ee88cca96 | statements given to the blind reader |
 | `audit_hostile_S2.md`, `code_audit_S2/` | 22124ee17dbe71e9844bf7eb03d5967d | hostile audit, two programs with outputs |
 | `blind_reconstruction_S2.md`, `code_blind_S2/` | fa1e6eb9be38c51a6f76c3971f185c69 | blind reconstruction, three programs; Addition B is near its end |
-| `second_reader_addition_B.md` | f466526cf98a4e695accee6a1f935964 | second reading of Addition B |
+| `second_reader_addition_B.md` | a3557e5f6dd931fe126a480100e47e1d | second reading of Addition B (final version; it has one closing line more than the state f466526cf98a4e695accee6a1f935964 that was here until 31 December 2026) |
 
 In the exchange folder the last two reports have the names `n055_s2_audit_hostile.md` and `n055_s2_blind_reconstruction.md`.
 

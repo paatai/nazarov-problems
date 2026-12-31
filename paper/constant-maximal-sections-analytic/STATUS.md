@@ -57,7 +57,7 @@ Both paper auditors derived every proof of the paper again. Audit 2: all stateme
 
 The integrator was the hostile auditor of the target. The merger was paper auditor 1.
 
-**Sources (md5):** `constructor_A2.md` ef82d5b1f1b9dacd9549f57eb3e56340 (main text), `constructor_A.md` 75437e1d10c08623625aa26ba4c185ac; hostile audit 8986d780306c55a17a2bfcbbe70e1420; blind reconstruction 20983b514dcb19dce8979752bf59cf94.
+**Sources (md5):** `constructor_A2.md` ef82d5b1f1b9dacd9549f57eb3e56340 (main text), `constructor_A.md` 75437e1d10c08623625aa26ba4c185ac; hostile audit 8986d780306c55a17a2bfcbbe70e1420; blind reconstruction 20983b514dcb19dce8979752bf59cf94 (state of 20:14 PT; its final version, 20:27 PT, has the md5 81beaf4724d5139e2985155232d37c0a).
 
 **References not opened by the two paper auditors:** [Sch14], [Gro96], [Gar06], [Hay74], [Mac38], [MM96], [Bon26]. The integrator had checked [Hay74] and [Mac38] in the source or in the registry.
 

@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Audited files (folder `n213_P4_audit_version/`): `constructor_P4.md`, md5 b2bec6f896cb95a85d9e4f438d151c37 (p = 4); `constructor_P4b.md`, md5 68959c69f19d87ee4908e03cb875bb7f (all p > 2). Audit started 30 December 2026, 15:52 PT.
 Independence: I audited the earlier claims W, W2, SC and STAR of N213. No blind report and no other report on P4 or P4b was opened.
 
-## 0. Verdict table (16:12 PT)
+## 0. Verdict table (final, 18:01 PT)
 
 | Claim | Verdict | Remarks |
 |---|---|---|
@@ -18,6 +18,7 @@ Independence: I audited the earlier claims W, W2, SC and STAR of N213. No blind 
 | P4b, Theorem 1 (ε̂ = κ(ϱ), Jensen, total time (1+A)^kτ) | **VALID** | |
 | P4b, Theorem 2 (all constants) | **VALID** | |
 | "New result" | **VALID WITH FIXES** | **no new rate for any p**: P4, and P4b for p ≤ 4, is item (ix) of the sheet, with the same inequalities; for p > 4 the rate is not better than that of Cortooms, for p > 8 it is weaker. Exact text: Section 2, Fix 1 and Fix 2 |
+| Section 6: removal of the last logarithm | **NOT PROVED** | one missing inequality (III); it would give the linear rate for every p > 2; it passed all tests |
 
 ## 1. Step table (first complete reading, 16:05 PT; every line derived again by hand)
 
@@ -98,6 +99,57 @@ Sources: sheet N213 of 30 December 2026, items (ix), (x), (xii) and the entry on
 **Text for the sheet (item (ix), at the end):**
 > *Addition.* The method can be iterated on the cube. Let 2^k < p ≤ 2^(k+1), k ≥ 1. For all tail functions f of level d, also with values in a Hilbert space, ‖e^(−tΔ)f‖_p ≤ exp(−d t/(4[e(2+log(1/t))]^k))‖f‖_p for 0 < t ≤ 1. The proof studies E M_k^(p/2^k), where M_1 = e^(−ρ_1Δ)|e^(−sΔ)f|² and M_(i+1) = e^(−ρ_(i+1)Δ)(M_i²). For p ≤ 4 this is the bound above. For 4 < p ≤ 8 it has two logarithms, like the bound of Cortooms, and for p > 8 it is weaker than that bound. So this is another proof, without hypercontractivity and random restrictions, but not a better rate. For p = 4 the first bound of (ix) holds in the form exp(−(3/20) d t/(2+log(1/t))).
 
-## 6. The last logarithm
+## 6. The last logarithm (state 18:01 PT)
+**Status.** I have NO proof that the last logarithm can be removed. I have one inequality, (III) below, that would remove it for **every** p > 2 (proved implication), and that passed all my tests. The tests are limited: small n, symmetric functions, and Gauss space.
 
-(to be filled)
+### 6.1 Where the logarithm is lost, and the missing inequality
+In P4 (and in the paper on (ix)) the loss 2κ(r)M comes from Cauchy–Schwarz at a fixed point x. For q = p/2 < 2 the paper on (ix) and P4b also throw away a positive term, â²·(left side of Lemma 4 of P4b), â = 1+slope. For q = 2, the case of P4, this term is zero. For q < 2 it seems to have the same size as the loss. Example with one coordinate: E[K^(q−2)(P_ρΓ(h))²]−E[K^(q−1)P_ρΓ_2(h)] ≤ C·(left side of Lemma 4), K = P_ρh², h > 0, holds numerically with C → 1/(4(q−1)) for ρ → 0, so **no factor 1/ρ**. Hence a slope that depends only on q may be enough, in place of the slope log(1/t). For p ≥ 4 one has to use several powers r ≤ 3/2 instead of squares.
+
+**Inequality (III).** Let p > 2, k ≥ 1, r = (p/2)^(1/k) ≤ 3/2. There are numbers c, λ that depend only on r and k such that for all n, all ρ > 0 and all f (real or complex) the following holds. Let M_1 = P_(ρ+cs)|P_sf|², M_(i+1) = P_(ρ_i(s))(M_i^r), ρ_i(s) = λ^i((1+c)/c)(ρ+cs), i = 1, …, k−1. Then (log E M_k^r)″ ≥ 0 at s = 0.
+
+**Proved: (III) implies the conjecture of Mendel and Naor for this p, with a linear rate.** (III) for P_sf and ρ+cs in place of f and ρ shows that log J, J(s) = E M_k^r, is convex on [0,∞). By Jensen J(s) ≤ E|P_sf|^p ≤ C_fe^(−pds) for f ∈ T_d. So log J(s)+pds is convex and bounded above, hence non-increasing, and J(s) ≤ e^(−pds)J(0) ≤ e^(−pds)E|f|^p. By Jensen J(s) ≥ E|P_Sf|^p, S = s+(ρ+cs)+Σρ_i(s). Let ρ → 0: S = C_ps with C_p = (1+c)(1+λ+…+λ^(k−1)). So **‖P_tf‖_p ≤ e^(−dt/C_p)‖f‖_p for all t ≥ 0.** ∎
+
+**Tests for k = 1** (`first.py`, `firstn2.py`, `herm.py`, `gauss1.py`): largest slope c* found for which convexity can fail below c*.
+
+| p = 2q | cube, all f (complex for n ≤ 3, real for n = 4) | cube, n = 5 / 30 / 70, symmetric, ρ = 0.001 | Gauss space, degrees ≤ 40 | complex Gaussians f = exp(−αx²/2+bx), exact, ρ → 0 |
+|---|---|---|---|---|
+| 2.5 | 0 | 0.43 / 0.54 / 0.61 | 0.63 | 1.18 |
+| 3 | 0 | 1.13 / 1.63 / 1.92 | 1.05 | 2.36 |
+| 3.5 / 3.8 / 3.94 | 0 (p = 3.5) | – | – | 5.7 / 14.7 / 52.8 |
+
+So c* seems finite for p < 4 and grows like 1.5/(2−q) for q → 2. **Warning:** c* grows slowly with n on the cube. The numbers stay below the value for Gaussians, but they do not exclude a growth like log n.
+
+**Tests for the complete chain** (`full3.py`): p = 2.5 (k = 1, c = 1.5), p = 3 (k = 1, c = 3), p = 4.5 (k = 2, c = 3, λ = 3), p = 6.64 (k = 4, r = 1.35, c = 3, λ = 3), ρ = 0.002 and 0.05, complex f, n = 4 (all functions), n = 12 and 40 (symmetric), with local minimisation. The smallest value of (log J)″, divided by its natural size, was −2·10^(−9), which is roundoff near characters (there it is exactly 0). No violation. *Control* (`ctrl.py`): with slopes that are too small (p = 3, c = 0.5 or 0.8; p = 2.5, c = 0.2; p = 4.5, c = 0.3, λ = 1; p = 6.64, c = 0.1, λ = 1) the same search finds clearly negative values (−240 to −9900) at once. So the test can detect a failure.
+
+**What a proof needs.** (a) Do not use Cauchy–Schwarz at fixed x; keep the variance in x and the term of Lemma 4. (b) A version of the integration by parts of item (x) without the chain rule. (c) First test case: k = 1, p = 3, Gauss space, then the cube.
+
+### 6.2 A weaker statement: one logarithm for all p > 2
+**Inequality (I).** Let 1 < r ≤ 3/2 and k ≥ 1. There is λ_0 = λ_0(r,k), independent of n, such that for λ ≥ λ_0, ρ > 0, every M > 0 and **every real function V** on the cube the following holds. Let M_1 = M, M_1′ = −V, M_1″ = −N²M+2NV+(V−NM)²/M, and M_(i+1) = P_(ρ_i)(M_i^r), where ρ_i has the value ρλ^(i−1) and the slope λ^i (i = 1, …, k−1). Then the second derivative of J = E M_k^r is ≥ 0.
+
+*Meaning.* M_1″ is the equality case of (F2) with a = 1, ε = 0, V = NM+2G. V is arbitrary, so (I) also contains J″J ≥ J′² (replace V by V−θM). In Gauss space the analogue for heat flows is known (iterated averages, item (x)); on the cube it was open because the chain rule is missing.
+
+**Proved: (I) implies one logarithm.** Let 2r^k = p.
+(1) Let (M_1,G) be the (a,ε)-flow of P4b, Lemma 2: M_1 = P_ϱ|P_τf|², a = 1+A, ε = κ(ϱ), ϱ = ρ_0+Aτ. Let ρ_i = λ^i(a/A)ϱ, i = 1, …, k−1, so ρ_i has the slope λ^i·a and the value λ^(i−1)ρ with ρ = λ(a/A)ϱ. By (I), scaled by a, J″J−J′² ≥ −4εJ·E[α_1G], where α_1 ≥ 0 is the derivative of J with respect to M_1.
+(2) −J′ ≥ 2E[α_1G], because a heat flow at any level only decreases J (Jensen). So R = −J′/J satisfies R′ ≤ 2κ(ϱ)R, **with κ(ϱ) of the first level only**.
+(3) Sections 4.2–4.4 of P4b then give ‖P_(Λ(1+A)τ)f‖_p ≤ exp(−d∫_0^τ(1−e^(−2As))^(1/A)ds)‖f‖_p, Λ = 1+λ+…+λ^(k−1). With A = 1+log(1/t): ‖P_tf‖_p ≤ exp(−c_p d t/(2+log(1/t)))‖f‖_p for 0 < t ≤ 1. ∎
+
+**Why the loss in Lemma 3 of P4b should disappear.** The term a²κ(ρ)P_ρΓ(M) comes from Cauchy–Schwarz at a fixed point x. If one conditions on the inner point y instead, G drops out completely, and Var(N_μM/M | y) = κ(ρ)Γ(M)/M² exactly when K^(q−1) is constant (for one coordinate: E[t] = 1, E[t²] = 4/σ−3 for the ratio t of the kernel, σ = 1−e^(−2ρ)). So the factor 1/ρ cancels; what remains is of the order of the variation of log K and competes with the positive term of Lemma 4, which P4b does not use.
+
+**Tests** (`crit.py`, `hard2.py`; exact minimisation over V by linear algebra). For two averages let c* be the smallest slope for which J″ ≥ 0 for all M, V.
+
+| r, q (p = 2rq) | ρ | n = 1 | n = 4, all functions | n = 15, symmetric | n = 40, symmetric |
+|---|---|---|---|---|---|
+| 1.5, 1.5 (4.5) | 0.003 | 1.1313 | 1.1313 | 1.1313 | 1.1313 |
+| 1.5, 1.5 (4.5) | 0.1 | 0.6289 | 0.6289 | 0.6288 | 0.6288 |
+| 1.3, 1.7 (4.42) | 0.003 | 1.4953 | 1.4953 | 1.4953 | 1.4953 |
+
+In these tests c* does not depend on n. Product functions seem to be extremal, and (I) should follow from the case n = 1 by a tensorisation that I do not have. For r = q = 1.8, c* grows for ρ → 0 (7.0 at ρ = 0.01, 18.8 at 0.0001), so powers near 2 should be avoided. With 3 and 4 powers (r = 1.5: p = 6.75 and 10.1; r = 1.3: p = 5.7), λ = 3 and 6, ρ = 0.001 and 0.05, n = 1, 2, 3 (all functions) and n = 12, 30 (symmetric) the minimum of J″ was positive in all cases.
+In Gauss space, for Gaussian M and quadratic V/M, everything can be computed exactly (`gaussI.py`): the largest c* on a grid is 1.150 for r = q = 1.5 (the value for one coordinate on the cube with ρ → 0 is also 1.15), 0 for r = q = 1.2, and 707 (still growing with α) for r = 2, q = 1.5. This suggests that the squares in P4b cannot be kept and that one needs powers below 2.
+
+### 6.3 A way that does not work
+The proof of the theorem in Gauss space (item (xii)) uses norms of holomorphic functions with a path of weights. I tried paths of weights on a planar domain that start at the two-point measure. For atomic weights the needed convexity fails by an amount that grows like n (tested up to n = 14). For smooth weights the Green potential of two poles must have a saddle point, and there the sufficient condition that I derived fails (this calculation is not written down here and not checked by anybody). So I do not see how to carry this proof over to the cube.
+
+## 7. Final statements (CHECK_BRIEF)
+1. *Does the theorem answer the question of the sheet?* No. The question is the linear rate c_p d t for p > 2 on the cube; P4 and P4b have logarithms. Both texts say so correctly.
+2. *Novelty and credit.* No new rate. P4, and P4b for p ≤ 4: the project's own theorem, item (ix). For p > 4: the bounds of Cortooms (preprint 2612.03357v2, Theorem 1, and the version with log(1/t) in his formal proofs, which we have not checked) have two logarithms, P4b has k ≥ 2. The comparison of quadratic forms used in (ix) for the form d/log(ed) is also due to Cortooms. I did not search for papers that cite these sources.
+3. *Proved in this report:* the remark in Fix 3 (Section 3 (c), with the theorem on the torus), and the two implications in 6.1 and 6.2. *Only numerical:* the inequalities (III) and (I). *False:* nothing in P4 or P4b.

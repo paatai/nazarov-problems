@@ -6,7 +6,7 @@ Auditor on an own machine. Started Wednesday 30 December 2026, 8:33 AM PT. Files
 A16 f70abe1e5d8e0b578bc2fd0c6b1b4651, A12 da2e5d716b0a9f5e40ff2f68d0dccaba, A13 832b736c541c3004ac3aeb916c6a9781, A14 6c0aea653fafcccf83c690c511c05bf0, A15 44cc7a93d985e3d95581b637f0b08d6c.
 No other report on these files was read (a blind reconstruction runs at the same time; I did not open it). Own programs: `n110_A16_code/`.
 
-**State of this report: SKELETON, work in progress.** Sections are filled in one after the other.
+**State of this report: COMPLETE** (Wednesday 30 December 2026, 10:20 AM PT). No constants have to be chosen in A16: the only parameter is $\tau=\tau(K)$, which is fixed in Lemma 59 before Lemmas 60 and 61 are used.
 
 ## 0. Verdicts
 
@@ -21,7 +21,24 @@ No other report on these files was read (a blind reconstruction runs at the same
 
 ## 1. Table: step - what I checked - result
 
-(table: at the end)
+| step | what I checked | result |
+|---|---|---|
+| A14 (1.1), Prop. 51 | Harish-Chandra, constant $12$, $\Psi\in C^k$, order of the operator | correct |
+| A14 Lemma 53 (a) | singular positions (null set), singular normals (positive measure), bounds uniform in $\varrho$ | correct for every invariant body |
+| A14 (2.1), (2.2) | six coefficients by an own program; exact independent test with $\varphi=\operatorname{tr}x^3$ | correct |
+| A14 (2.3) | symbolic | correct |
+| A15 (2.1), relation for slices | Fubini, dominated convergence, Lipschitz property | correct, one sentence missing (issue 1) |
+| A16 Step 1 | Radon transform $L^2(B_R)\to H^7$, five variables, $C^4$ | correct |
+| A16 (2.2) | proof by hand; exact test on the density matrices and on the ball, all powers of $\tau$ | correct |
+| A16 Step 3, (2.3) | uniqueness of the maximum, parity, order $6$ | correct |
+| A16 Step 4, (2.1) | constants $\frac{95}{16}$, $120\sqrt2$ | correct |
+| A16 Lemma 60 | divisibility by $abc$, walls, exact test on four bodies with singular normals | correct |
+| A16 Lemma 61 | $\mathcal Y,\mathcal T$ derived anew, certificate checked with an own program, numerical attack | correct |
+| A16 Section 5, Corollary 62 | $\tau=0$, then $\mathcal A=0$; types and multiplicities | correct |
+| A12 Theorem 49 | all steps of (a), all symmetries of (b) | correct; sharp constant found |
+| A13 Corollary 50 | Dadok (source read), Weyl groups without $-1$, rank one, $A_2$ | correct; one sentence to be fixed (issue 2) |
+
+Details follow.
 
 ### Step 1 (8:39 AM PT): the algebra behind (2.1), (2.2), (2.3) - done, own program `own_identities.py` (exact, sympy)
 
@@ -104,5 +121,29 @@ No fatal issue was found.
 ## 3. The points that decide the validity
 
 (1) *The relation $\ell_0(P_K-A_K(\cdot,0))=0$ for a body that is not smooth.* It survives because it is a limit of exact identities for the smooth measures $\chi_\varrho$ (Lemma 53, true for every invariant body), and it is evaluated only for $w=c_2-A_K(\cdot,0)$, which has $7\frac12$ derivatives in $L^2$. See Step 4, points 2 and 3.
-(2) *The replacement of $t(u)$ by $\tau s$.* $A_K(u,\tau s)=c_1+O(|\xi|^6)$, because $t(u)-\tau s=O(|\xi|^3)$ because $-u$ is conjugate to the point with the coordinates $(\varrho,-s,y)$ (so $t$ is odd in $s$), and because the maximum is a critical point; the relation sees only the order $4$. So one unknown number $\tau$ is the only trace of the position of the largest sections, and the identity (2.1) is exact, not asymptotic. This is the new idea compared with A14, and it is correct.
+(2) *The replacement of $t(u)$ by $\tau s$.* $A_K(u,\tau s)=c_1+O(|\xi|^6)$, because $t(u)-\tau s=O(|\xi|^3)$ ($-u$ is conjugate to the point with the coordinates $(\varrho,-s,y)$ so $t$ is odd in $s$) and because the maximum is a critical point; the relation sees only the order $4$. So one unknown number $\tau$ is the only trace of the position of the largest sections, and the identity (2.1) is exact, not asymptotic. This is the new idea compared with A14, and it is correct.
 (3) *Positivity.* Lemma 60 adds a null Lagrangian (the field $\frac{h}{12}x$), and Lemma 61 is a statement about two explicit polynomials with integer coefficients; verified with an own program from the definition of $I_\tau$, see Step 2. At the end $\tau^2\int\int\langle x,\mathsf N\rangle/D\le0$ forces $\tau=0$, and then $\frac{95}{16}\mathcal A=0$.
+
+## 4. New for the sheet, open points, novelty
+
+**(1) What it gives and what stays open.** Theorem 58 does not answer the question of the source; it removes one more class of possible counterexamples, for all $d\ge15$, without smoothness and far from the ball. Proposed text for (ix), stronger than Section 8 of A16 and proved by (S1): *"or $E$ is the space of the Hermitian complex $4\times4$ matrices with trace zero and $G=SU(4)$, and $P_K-M_K$ is constant in a neighbourhood of the orbit of $\operatorname{diag}(1,0,0,-1)/\sqrt2$ in $S(E)$"* as a further case of (2) (computer-assisted: two polynomial inequalities with integer coefficients). Then (ix') = Corollary 62, with "$d\ge3$" and "non-trivial". A12: the sentence of its Section 5 with the sharp condition of (S2), $\limsup k(\sup|g_k/r|)^{1/k}<\frac e2j_{0,1}$.
+Open among the polar groups: every irreducible factor of type $A_3$ with $m=1$ ($\mathbb R^9$) or $m=4$ ($\mathbb R^{27}$), $A_r$ ($r\ge4$), $D_{2j+1}$ ($j\ge2$), $E_6$. For $m=4$ the orbital integrals are elementary, so the method of A16 can be tried next; for $m=1$ they are not. The question of the source for general bodies, also near the ball, stays open.
+
+**(2) Novelty and credit** (short search, 30 December 2026). I found no earlier result on $M_K$, $P_K$ for $SU(n)$-invariant bodies, $n\ge4$. The tools are known and should be quoted: Harish-Chandra's formula and the derivative principle (issue 5), Dadok (Prop. 6 and Theorem 4 of his paper; Theorem 4 gives the splitting into factors directly), Bernstein's theorem in A12. New as far as I can tell: hyperplanes through a shifted point that turn the relation into an exact identity, and the null Lagrangian; in A12 the remark that for functions odd in $\langle x,v\rangle$ $V_\varphi$ is a variance of real functions also for certain complex directions.
+
+## 5. The main question (Lemma V for smooth functions; $\kappa_L\ge cL^{-C}$): a warning, a small lemma and a suggestion
+
+*Status: (b) is proved; (a), (d) are numerical; (c) is a plan.*
+
+**(a) A proof of the polynomial lower bound by a purely local one-scale blow-up is not to be expected [numerical evidence, not a proof].** If the bound fails with every power of $L$, one would blow up at a frequency scale $\Lambda$. Over a low-frequency background $\varphi_0$ the limit equation at $\theta$ is the flat cell equation of `log_A.md`, item 6: $[(\partial_ug-m(u))^2]^\wedge(\xi)=0$ for all $\xi\ne0$, $u=\xi/|\xi|$, with $m(u)=m_\theta(u)=s(u)-\partial_u\varphi_0(\theta)$, $s(u)$ = mean of $\partial_u\varphi_0$ over $C_u$. This $m$ is **smooth**. Known were real-analytic cells with irregular $m$ (Prop. 10 of `constructor_A.md`) and, for smooth $m$, residuals down to $3\cdot10^{-4}$. I continued the search to higher resolution ($d=3$, `explore/`):
+- $m$ = trigonometric polynomial of degree 9 (9 pairs of zeros): the residual decays exponentially, $2\cdot10^{-3}\to3\cdot10^{-10}$ for cut-offs $|\xi|\le7,\dots,17$; own FFT check: all Fourier coefficients in question are below $4\cdot10^{-7}$, while $\overline{|\nabla g|^2}=1$ (here $\sup|m|$ is about $7000$, so the amplitude is small; for another solution with $\sup|m|=26$ the numbers are $2\cdot10^{-7}$ and $10^{-5}$, also with exponential decay). The same for degree 13 and on the hexagonal lattice. For degree 7 the decay was only like a power in most runs.
+- Limit of small amplitude ($N$ rays with free detunings, item 9 of the log): $N=7$ is enough (rays $(0,1),(1,0),(1,-1),(1,-2),(2,-1),(1,-3),(3,-1)$ of $\mathbb Z^2$; residual $2\cdot10^{-13}$ at $|\xi|\le26$). For $N=3$ and $N=5$ (all sets that contain $(0,1)$ among the 8 and 14 shortest directions) no smooth solution was found.
+
+So, if the numerics is right, the local limit equation has analytic solutions as soon as $m_\theta$ has about 7 to 9 pairs of zeros. This does not give approximate solutions on the sphere (the patterns would have to fit together globally), and it does not contradict $\kappa_L\ge cL^{-C}$; but a proof has to use the relation between $s$ and $\varphi_0$.
+
+**(b) Lemma (where $m_\theta$ has only one pair of zeros).** *Let $d=3$, $s\in C^1$, $p\in\mathbb R^3$, $\tilde s(u)=s(u)-\langle p,u\rangle$, and let $'$ be the derivative along $C_\theta$. If $A:=|\nabla\varphi_0(\theta)-p^T|>\max_{C_\theta}(\tilde s^2+\tilde s'^2)^{1/2}$ ($p^T$ = projection to $\theta^\perp$), then $m_\theta$ has exactly one pair of zeros on $C_\theta$.* Proof: $m_\theta=\tilde s-A\cos\psi$ for a suitable angle $\psi$. At a zero $|A\sin\psi|=(A^2-\tilde s^2)^{1/2}>|\tilde s'|$, so $m_\theta'=\tilde s'+A\sin\psi$ has the sign of $\sin\psi$. So all zeros with $\sin\psi>0$ are simple with positive derivative: at most one. As $m_\theta<0$ at $\psi=0$ and $>0$ at $\psi=\pi$, there is one; the other half circle follows because $m_\theta$ is odd. $\square$
+If $m_\theta$ is linear, there are no patterns [proved]: with $g-p\cdot y$ in place of $g$ and $X=\Delta g$ the equation is $2\nabla g\cdot\nabla X+X^2+|\nabla^2g|^2=0$; along $y_j$ with $X(y_j)\to\sup X$ (all derivatives bounded) it gives $\sup X=0$, in the same way $\inf X=0$, so $\nabla^2g=0$.
+
+**(c) Suggestion.** Patterns of the next scale can live only over the set $\mathcal C$ of those $\theta$ where $|\nabla\varphi_0(\theta)-p^T|$ is not larger than the $C^1$ size of $\tilde s$ on $C_\theta$. As $s$ is smoother than $\nabla\varphi_0$ by $\frac{d-2}2$ derivatives, $\mathcal C$ should be small if $\varphi_0$ has high frequency. So: (i) prove that the cell equation has no smooth solution if $m$ has one pair (then: at most five pairs) of zeros; (ii) prove an energy inequality "energy of scale $j+1$ $\le C\int_{\mathcal C}\sup_{C_\theta}(\tilde s^2+\tilde s'^2)$" and sum over the scales; (iii) treat the finitely many first scales by the certificates of item 20 of the log. Step (i) for one pair is a clean first problem.
+
+**(d) Classes with many symmetries [numerical].** Own program `explore/sph.py`, $f_2=\sum_n(n(n+1))^2\|V_n\|^2/\bar V^2$. $C_3$, $L=15$: $124.6$ (the constructor's value); tetrahedral, $L=21$: $404$; octahedral, $L=31$: $7784$; icosahedral, $L=31,45,61$: $41370,37450,36750$. In every class the minimizer is dominated by the lowest possible degree ($3,3,9,15$). No trace of a smooth solution.

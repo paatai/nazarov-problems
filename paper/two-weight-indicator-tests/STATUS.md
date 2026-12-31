@@ -26,8 +26,8 @@ Both auditors derived every step of every proof again. No theorem and no number 
 ## How often the statements were checked
 | Statement | Source (md5) | Hostile audit | Blind reconstruction | Two paper audits |
 |---|---|---|---|---|
-| Theorem 1.1 (non-degenerate kernels, all n and p) | constructor_A, Theorem 2 (b27c3016fc2c19a5d4e824c12681b69d) | VALID | PROVED, level 2 (reader 2) | VALID, VALID |
-| Theorem 1.2 (all smooth kernels) | constructor_A, Theorem 1 | VALID | PROVED, level 2 (reader 2; for smooth kernels, without the count of the derivatives) | VALID, VALID |
+| Theorem 1.1 (non-degenerate kernels, all n and p) | constructor_A, Theorem 2 (b27c3016fc2c19a5d4e824c12681b69d) | VALID | PROVED, level 1 (reader 1; entered on 31 December 2026) and level 2 (reader 2) | VALID, VALID |
+| Theorem 1.2 (all smooth kernels) | constructor_A, Theorem 1 | VALID | PROVED, level 1 (reader 1; entered on 31 December 2026) and level 2 (reader 2), for smooth kernels, without the count of the derivatives | VALID, VALID |
 | Corollary 1.3 (p = 2) | constructor_A, Section 10 | VALID | PROVED, level 1 (reader 1) and level 2 (reader 2) | VALID, VALID |
 | Theorem 6.4 (core) | constructor_A, Theorem 3 | VALID | not among the statements | VALID, VALID |
 | Proposition 6.1 (dyadic model) | constructor_A, Section 5.0 | VALID | PROVED, level 1 (reader 1) | VALID, VALID |

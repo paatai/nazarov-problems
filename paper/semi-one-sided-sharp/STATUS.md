@@ -69,7 +69,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | File | md5 |
 |---|---|
 | `constructor_A.md` | `9caeda4cb7d8e2bb286d7161f1771861` |
-| `audit_hostile_A.md` (all claims VALID; I1–I5) | `c45aa64d419145aeec75debdd994d7a7` |
+| `audit_hostile_A.md` (all claims VALID; I1–I5) | `eee2c9af959d8a6fba2ae6c218d6a873` (final version, 17:45 PT) |
 | `blind_reconstruction_A.md` (all claims proved, level 1) | `ea4101009672fa100f249eae2d82c730` |
 | `blind_statements_A.md` | `02574dcd19a35e633eb6e520b88ef1a9` |
 

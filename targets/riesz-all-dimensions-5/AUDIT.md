@@ -111,12 +111,14 @@ Both proofs of Theorem 5 use two published theorems: Edelen, Naber and Valtorta 
 | `constructor_D3.md` | f540c1c5dab9e4a0c4333381aa7f780e | the audited text |
 | `blind_statements_D3.md` | 64ca7dedb1b162fcfa0d46bc108dde07 | statements given to the blind reader |
 | `audit_hostile_D3.md` | 32e9c748b3a81dcb8641488418ecdcb7 | hostile audit, 30 December, 04:25–04:41 PT |
-| `blind_reconstruction_D3.md` | 3d7064526af1ee2a37ff234a001b12d0 | blind reconstruction, 30 December, 04:25–04:55 PT |
+| `blind_reconstruction_D3.md` | 43ddfdb0c653a139bb4c7a6bdb5c9d93 | blind reconstruction, 30 December, 04:25–05:01 PT (final version; see the note below) |
 | `code_audit_D3/` | | two programs of the auditor with outputs (evidence only, no proof depends on them); in one line blanks were added around the matrix product |
 
 **Points of the audit (Section 6 of the report).** C1: one line on the smallest scales is missing in the proof of Lemma 5.1; its text is in the report. C2, C3 (one half-sentence each in 1.3 and Lemma 4.2), C4 (wording), C5 (notation) are cosmetic. C6: the case n = 1 follows from n = 2 by a product with a line; not used here, for sets it is the theorem of Léger. C7: it is enough that μ has growth and liminf ∫|R_εμ|²dμ < ∞. C8: credit to Ambrosio and Soner (matrix-valued stationary measures) and, for the choice of a place with almost constant density, to Naber and Valtorta.
 
 **AD-regular sets: nothing new is claimed** (see Part 2). New as far as we can tell: Theorems 7, 6*, 5* for densities with dips of any kind.
+
+**Version of the blind report.** Until 31 December 2026 this folder had the state of 04:55 PT (md5 3d7064526af1ee2a37ff234a001b12d0). The final version corrects one normalization in Section 4.1 (p_j is the old p_j divided by G_j, so that the quantity ê_j does not change), and the remark that Lemma 1.1 is sharp, which no proof uses, has now a computation for all n. Statements, steps and verdicts are the same.
 
 **What is left of N050.** Sets E for which light and heavy balls of the same radius occur in every unrectifiable part: Theorem 5* can be applied to every measurable subset E′ of E with ℋ^n(E′) > 0, because boundedness passes to subsets. So if E is a counterexample, then no subset of positive measure of its purely unrectifiable part has comparable balls up to some radius. The same remark holds for N045. For general sets N050 stays open if d ≥ 60 and min(n, d−n) ≥ 15 (some of these pairs are settled). The auditor's example E4 shows where the method needs comparable balls: a light sheet that splits off is not seen.
 
