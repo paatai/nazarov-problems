@@ -130,3 +130,7 @@ For pairs of finite unions the exponent π is now also known if both sets nearly
 ## Names in the texts
 
 "Line A, B, C, D, E, M, T" are the names of the constructors in the working notes. File names in the texts: see the first paragraph ("Version 2") of each text. Folder names such as `../energy/`, `../one_set_D/`, `code_D/` belong to the working notes and do not exist here.
+
+## Recorded
+
+30 December 2026, 20:37 PT. Published at 20:10 PT in commit d98966856, with the sheet N131 (tex and pdf). Entered: `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`, a pointer in `targets/abn-exponent-4/STATUS.md`. N131 stays **partial**, literature status STILL OPEN; no count changed.

@@ -175,6 +175,7 @@
   - zbMATH `ti:"Bernstein constant"`: 4 (Gal 2015, Lubinsky 2004, Ganzburg 2002, Bojanić–Elkins 1975).
   - WebSearch ×2 (paraphrased: "Bernstein extremal entire function |x| exponential type explicit"; "Bernstein constant closed form 2026").
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=the nonlinear Hilbert-transform equation L sin ρ sinh(ρ̃ + x) = x has an unknown constant L; suggested angle=prove the structural form without an explicit solution, by combining the Eremenko–Yuditskii comb representation with the alternation structure of the error.
+- 2026-12-30 (20:32 PT): solved by this project on 21 December 2026 (sheet N155, paper `bernstein-extremal-structure`). **Later and independent:** E. Ercan, three deposits of 31 December 2026, 02:45 UTC (unrefereed; statements read, proofs read only in part and not checked by us): DOI 10.5281/zenodo.25819859, Theorem I.4.1, for p = 1; DOI 10.5281/zenodo.25819867, Theorems I.B and 8.1, for every p > 0 (uniqueness among symmetric maps); DOI 10.5281/zenodo.25819895, Theorem I.A: for every error from the minimal one on exactly one real entire function satisfies the alternation conditions of Lubinsky (our sheet has the existence, not this uniqueness). For p = 1 the first two also state that u is increasing, an open point on our sheet. Report: `catalog/recheck/literature_2026_12_31.md`.
 
 ### P057-Q2: Closed form of the Bernstein constant μ(p)
 - Statement: Determine in closed form μ(p) = lim n^p E_n(|x|^p; [−1, 1]), in particular β = μ(1).
@@ -188,6 +189,7 @@
 - Best known results now: the 50-digit numerical value (Varga–Carpenter) and a certified enclosure of β to 10 digits (Yang 2026).
 - Searches done: the same as for P057-Q1.
 - Attack assessment: precision=semi ("closed form" is undefined); tractability in a 2-day intense effort=low; key difficulty=there is no structural handle; suggested angle=high-precision computation followed by integer-relation (PSLQ) searches against candidate constants (unlikely to succeed).
+- 2026-12-30 (20:32 PT): status unchanged (STILL OPEN). E. Ercan, DOI 10.5281/zenodo.25819859 and 10.5281/zenodo.25819867 (31 December 2026, 02:45 UTC; unrefereed; statements read, proofs not checked by us): 2nE_{2n}(|x|) has an expansion in powers of 1/n² with alternating signs, the conjecture of Varga and Carpenter of 1985 (first deposit, Theorem I.A); 370 digits of β (Theorem I.F); such an expansion without the signs for every p > 0 (second deposit, Theorem I.A). No closed form. Theorem I.K of the second deposit is part (3) of our theorem of 21 December 2026 (sheet N156), with another proof; it is later and independent. Report: `catalog/recheck/literature_2026_12_31.md`.
 
 ### P062-Q1: Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1)
 - Statement: For all d ≥ 2 and 1 < p < 2d/(d+1), is ‖T_m‖_{L^p(ℝ^d)→L^p} ≍ sup_{t>0} t^{d/p} ‖T_m[η(t·)]‖_{L^p} for every radial m, with η a fixed nonzero Schwartz function (the equivalence (1.1) of HNS, Theorem 1.1)? (For m supported in an annulus this says: T_m is bounded ⇔ \hat m ∈ L^p.)

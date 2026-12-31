@@ -253,3 +253,5 @@ Added at 15:55 PT: the texts B6, B7, B8 and B11 (local tests, Theorem 10 of the 
 Added at 18:23 PT: the texts B12, B13 and B14 (Theorems 11 and 12 of the sheet, new list of open cases) were published at 17:57 PT in commit e457ba50a. Entered: `problems.yaml` (N017), `catalog/openness/A1_bellman.md` (P043-Q1, P077-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N017 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
 
 Added at 18:23 PT: the text B10 (Theorem 9(v) of the sheet) was published at 18:12 PT in commit ca6bf39ab. Entered: `problems.yaml` (N017), `catalog/openness/A1_bellman.md` (P043-Q1, P077-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N017 stays **partial**, literature status PARTIALLY SOLVED; no count changed.
+
+Added at 20:37 PT: the texts B3 and B9 (Theorem 6(iv) of the sheet) and the paper `one-riesz-transform-two-functions` were published at 20:10 PT in commit 803f4f8a3. Entered: `problems.yaml` (N017), `catalog/openness/A1_bellman.md` (P043-Q1, P077-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N017 stays **partial**, literature status PARTIALLY SOLVED; no count of problems changed.
