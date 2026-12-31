@@ -1,0 +1,10 @@
+symmetric: True
+x0 x0 2.43e-8 2.43e-11 order about 3.0
+x0 a 3.25e-8 3.23e-11 order about 3.0
+x0 b 1.13e-7 1.13e-10 order about 3.0
+a x0 8.3e-9 8.25e-12 order about 3.0
+a a 1.05e-8 1.06e-11 order about 3.0
+a b 6.85e-10 6.82e-13 order about 3.0
+b x0 1.89e-8 1.86e-11 order about 3.01
+b a 1.13e-9 1.13e-12 order about 3.0
+b b 1.67e-6 1.69e-9 order about 2.99

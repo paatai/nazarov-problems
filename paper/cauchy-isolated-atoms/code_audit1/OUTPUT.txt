@@ -1,0 +1,61 @@
+Curated by Paata Ivanisvili
+Output of the programs of paper auditor 1 (code_audit1), 31 December 2026
+== area_test.py
+r=0.3 e=-1  LHS 1.90034841  RHS 1.90034846  diff -4.4e-08
+r=0.3 e=1j  LHS 1.11983134  RHS 1.11983137  diff -2.4e-08
+r=0.3 e=(0.765+0.644j)  LHS 0.30498789  RHS 0.30498789  diff -6.2e-09
+r=0.3 e=0.5  LHS 0.54224601  RHS 0.54224602  diff -3.2e-09
+r=0.3 e=(-0.4+0.3j)  LHS 1.40644184  RHS 1.40644187  diff -2.4e-08
+r=0.3 e=0.0  LHS 1.03568989  RHS 1.03568990  diff -1.2e-08
+r=0.5 e=-1  LHS 3.35103216  RHS 3.35103217  diff -6.6e-09
+r=0.5 e=1j  LHS 2.46399424  RHS 2.46399425  diff -8.2e-09
+r=0.5 e=(0.765+0.644j)  LHS 0.90525042  RHS 0.90525042  diff -4.2e-09
+r=0.5 e=0.5  LHS 1.19679720  RHS 1.19679720  diff -1.9e-09
+r=0.5 e=(-0.4+0.3j)  LHS 2.69202455  RHS 2.69202456  diff -6.4e-09
+r=0.5 e=0.0  LHS 2.09439510  RHS 2.09439511  diff -4.7e-09
+r=0.7 e=-1  LHS 5.78790593  RHS 5.78790610  diff -1.7e-07
+r=0.7 e=1j  LHS 5.18092491  RHS 5.18092503  diff -1.2e-07
+r=0.7 e=(0.765+0.644j)  LHS 3.07989574  RHS 3.07989579  diff -5.2e-08
+r=0.7 e=0.5  LHS 2.85562246  RHS 2.85562249  diff -2.5e-08
+r=0.7 e=(-0.4+0.3j)  LHS 5.10332444  RHS 5.10332455  diff -1.1e-07
+r=0.7 e=0.0  LHS 4.31198992  RHS 4.31198998  diff -6.8e-08
+== GN_test.py
+r= 0.3 univalent: max norm {1: np.float64(1.0), 2: np.float64(1.0), 4: np.float64(1.0), 6: np.float64(1.0202)}  1/z+1.1z: {1: np.float64(1.1), 2: np.float64(1.21), 4: np.float64(1.464), 6: np.float64(1.772)}  1/z+.3z+.45z^2 (not univalent): {1: np.float64(0.703), 2: np.float64(0.896), 4: np.float64(1.161), 6: np.float64(1.45)}
+r= 0.6 univalent: max norm {1: np.float64(1.0), 2: np.float64(1.0), 4: np.float64(1.0), 6: np.float64(1.0)}  1/z+1.1z: {1: np.float64(1.1), 2: np.float64(1.21), 4: np.float64(1.464), 6: np.float64(1.772)}  1/z+.3z+.45z^2 (not univalent): {1: np.float64(0.697), 2: np.float64(0.89), 4: np.float64(1.161), 6: np.float64(1.45)}
+== GN_mp.py
+double precision worst 1.020200426256833 number of maps 6 rho [0.365, 0.684, 0.645, 0.965, 0.039, 0.624]
+50 digits: largest singular value 0.999999999804214
+== goluzin_test.py
+r= 0.2 I1-4K= 0.0  I3-formula= 0.0  interval ['-5.2083333', '-4.7895406']
+r= 0.5 I1-4K= 0.0  I3-formula= 6.2e-25  interval ['-2.6666667', '-1.2854379']
+r= 0.8 I1-4K= 1.03e-25  I3-formula= 2.48e-24  interval ['-3.4722222', '1.5322594']
+r=0.3 interval [-3.663004, -2.995891]; random: max |c-centre|/radius = 1.00000, max Re c = -3.00732, min Re c = -3.66300, max|Im c| = 0.32664 (radius 0.33356); after ascent max Re c = -2.996195
+r=0.5 interval [-2.666667, -1.285438]; random: max |c-centre|/radius = 1.00000, max Re c = -1.32960, min Re c = -2.66667, max|Im c| = 0.65343 (radius 0.69061); after ascent max Re c = -1.286779
+r=0.8 interval [-3.472222, 1.532259]; random: max |c-centre|/radius = 1.00000, max Re c = 0.98248, min Re c = -3.47221, max|Im c| = 2.19967 (radius 2.50224); after ascent max Re c = 1.506289
+== grunsky_big.py
+0.2 0.41 [np.float64(0.973), np.float64(1.0933), np.float64(1.2224), np.float64(1.3744)]
+0.2 0.4 [np.float64(0.9143), np.float64(0.9542), np.float64(0.9686), np.float64(0.9761)]
+0.3 0.35 [np.float64(0.9215), np.float64(0.9582), np.float64(0.9714), np.float64(0.9782)]
+== kernel_test.py
+t=z+1/2/z+0/z^2: symmetric 0.0e+00, largest singular value (N=10) 0.50000, two points with equal values: False
+t=z+3/10/z+1/5/z^2: symmetric 5.6e-17, largest singular value (N=10) 0.52367, two points with equal values: False
+t=z+3/10/z+7/20/z^2: symmetric 1.1e-16, largest singular value (N=10) 0.92154, two points with equal values: False
+t=z+1/5/z+2/5/z^2: symmetric 1.1e-16, largest singular value (N=10) 0.91427, two points with equal values: False
+t=z+1/5/z+41/100/z^2: symmetric 1.1e-16, largest singular value (N=10) 0.97301, two points with equal values: True
+t=z+11/10/z+0/z^2: symmetric 0.0e+00, largest singular value (N=10) 2.59374, two points with equal values: True
+== loewner.py
+Re(a3-mu a2^2)= 1.0000907998595249697  1+2e^-10= 1.0000907998595249697
+== omitted_test.py
+r= 0.2  |oint x dy|= 0.657838138650392  pi R= 0.657838138650392  period of Q -1.57e-25  sign of y on (0,pi): {-1}
+r= 0.5  |oint x dy|= 2.16962907459841  pi R= 2.16962907459841  period of Q -2.75e-25  sign of y on (0,pi): {-1}
+r= 0.8  |oint x dy|= 7.86102131274446  pi R= 7.86102131274446  period of Q -2.42e-25  sign of y on (0,pi): {-1}
+== twoatoms_test.py 0.5
+r= 0.5
+theta=0*pi/8: h=2.22222 h(opp)=-0.37441 width=1.84781
+theta=1*pi/8: h=2.13106 h(opp)=-0.23653 width=1.89453
+theta=2*pi/8: h=1.87033 h(opp)=0.08228 width=1.95262
+theta=3*pi/8: h=1.47612 h(opp)=0.51608 width=1.99220
+theta=4*pi/8: h=1.00304 h(opp)=1.00304 width=2.00608
+theta=5*pi/8: h=0.51604 h(opp)=1.47615 width=1.99219
+theta=6*pi/8: h=0.08228 h(opp)=1.87033 width=1.95261
+theta=7*pi/8: h=-0.23650 h(opp)=2.13107 width=1.89456

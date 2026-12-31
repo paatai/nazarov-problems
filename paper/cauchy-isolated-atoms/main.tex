@@ -1,0 +1,1247 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Point masses in Nazarov's question on vanishing Cauchy transforms: isolated atoms},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\Sph}{\widehat{\mathbb C}}
+\newcommand{\hM}{\widehat M}
+\newcommand{\hX}{\widehat X}
+\newcommand{\Xo}{X^{\circ}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pair}[2]{(#1\,|\,#2)}
+\newcommand{\cf}[2]{[#1]_{#2}}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\length}{length}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\begin{document}
+
+\title[Isolated atoms]{Point masses in Nazarov's question on vanishing Cauchy transforms:\\ isolated atoms}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30E20; Secondary 30C35, 30C55, 30F30, 31A15}
+\keywords{Cauchy transform, principal value, point mass, flat surface, slit map, univalent function, Grunsky inequalities}
+
+\begin{abstract}
+Finite complex measures in the plane whose Cauchy transform vanishes almost everywhere with respect to the measure, in the sense of principal values, are given by a planar flat surface with a half-turn, a sign on it, and a weakly conformal embedding of the surface into the sphere. If the measure has point masses, one equation for the embedding remains at every point mass: the force on it is zero. We ask which surfaces have an embedding that satisfies these equations, and we give an answer for connected surfaces if the point masses are isolated points of the support. For one point mass and total mass different from zero the possible forces on it fill a closed disc, as in theorems of Gr\"otzsch and Goluzin on plane domains; its centre and radius are given by two linear boundary value problems on a double cover of the surface, and there is such an embedding if and only if two complex numbers $p,p'$ satisfy $|p+p'|\le p-p'$. For any number of point masses, if the support is compact and has area zero, there is such an embedding if and only if certain finite systems of polynomial equations and inequalities, one for every $N$, all have solutions; their coefficients belong to the surface. For compact supports of any area the existence of such an embedding is a Borel condition; if infinitely many point masses are not isolated, this is not true in general. For positive measures the conditions are conditions on the folded comb. We also show that these criteria cannot be simplified in certain ways.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The question}\label{ss:question}
+For a finite complex Borel measure $\nu$ on $\C$ let
+\[
+\cC\nu(z)=\int\frac{d\nu(w)}{z-w},\qquad C(\nu)(x)=\lim_{r\to0}\int_{|w-x|>r}\frac{d\nu(w)}{x-w}.
+\]
+We call $\nu$ a \emph{solution} if $C(\nu)(x)$ exists and equals $0$ for $|\nu|$-almost every $x$, and a \emph{solution off its atoms} if this holds for $|\nu|$-almost every $x$ with $\nu(\{x\})=0$. ``The full characterization of them is still unknown'', write Jaye and Nazarov about the non-negative solutions \cite[Section~1.2]{JN}; atoms are not excluded there. For complex measures without atoms Melnikov, Poltoratski and Volberg write that ``[a] full description \dots\ remains an open problem'' \cite[Section~1]{MPV}. This question is discussed in the problem sheet \cite{N054}.
+
+The companion papers \cite{I} and \cite{II} describe all solutions without atoms. The square of $\cC\nu$ defines a surface: a measure space $(M,\mu)$ with two measure preserving flows $\phi$, $\psi$, whose orbits are straight, and with an involution $\iota$ that reverses them. The sign of $\cC\nu$ is a function $\eps:M\to\{1,-1\}$, the \emph{branch}, and the measure is recovered from the surface, the branch and an \emph{embedding}, a map $Z$ of $X=M/\iota$ into the sphere $\Sph=\C\cup\{\infty\}$ that is conformal and injective in a weak sense. Without atoms no equation remains. An atom of $\nu$ corresponds to an \emph{end} of the surface, a half-infinite cylinder whose circumference and direction give the mass. With atoms the same data give exactly the solutions off their atoms, and $\nu$ is a solution if and only if
+\begin{equation}\label{eq:forces}
+C(\nu)(x_j)=0\qquad\text{for every atom }x_j .
+\end{equation}
+If we think of $\nu$ as a system of charges, this means that there is no force on the point charge at $x_j$. In contrast to all other conditions \eqref{eq:forces} is a condition on the embedding. If the surface has only one embedding up to M\"obius maps, it can be checked; but in general there are uncountably many embeddings that are not equivalent \cite[Theorem~1.2]{II}, and the forces depend on them. \emph{Which surfaces with ends have an embedding with \eqref{eq:forces}?} We call such an embedding \emph{balanced}. This question was left open in \cite{I} and \cite{II}. It has no simple answer in general: by \cite[Theorem~3]{N054} there is no Borel condition, in the topology of the convergence in measure, that decides for all connected surfaces with a branch whether there is a balanced embedding. In the examples infinitely many atoms are limits of other charges.
+
+In this paper we answer the question for \emph{isolated} atoms, that is, for atoms that are isolated points of the support of $\nu$; if $\nu(\C)\ne0$, the point $\infty$ is a further end, and we also say when it has to be isolated. Near an isolated end the surface is a cylinder with a natural coordinate $q$, which is unique up to a constant factor, and an embedding is a power series in $q$. The force vanishes if and only if the second coefficient of this series is zero. So the question becomes a question on the second coefficients of conformal maps of the surface. Such questions belong to the theory of univalent functions, and we use its methods; but $X$ need not contain any open set.
+
+The exact definitions are in \cite[Section~2]{I}; the facts that we use are collected in Section~\ref{s:ends}. Two embeddings are \emph{equivalent} if they differ by a M\"obius map. We denote the ends by $x_0,x_1,\dots$, as if they were points of $X$, and $Z(x_j)$ is the end point of $x_j$ in $\Sph$. If $x_0$ is an end, we say that $Z$ \emph{sends $x_0$ to $\infty$} if $Z(x_0)=\infty$; in this case $x_0$ is not an atom of the measure, and $\nu(\C)\ne0$.
+
+\subsection{One isolated atom}\label{ss:introone}
+Let $(M,\iota)$ be a connected planar flat surface with a half-turn, let $x_1$ be an isolated end of it with the natural coordinate $q$, and let $x_0$ be another end, isolated or not. Every embedding is equivalent to exactly one element of the class $\cE$ of all embeddings with
+\[
+Z(x_1)=0,\qquad Z(x_0)=\infty,\qquad Z=q+c(Z)q^2+O(q^3)\ \text{ at }x_1 .
+\]
+Let $\hX$ be the double cover of $X$ that is branched at $x_1$ and $x_0$ (Section~\ref{ss:cover}), and let $\tau=q^{1/2}$ be the coordinate of $\hX$ at $x_1$. A function on $\hX$ is \emph{odd} if it changes its sign when the sheets are exchanged. The gradient $\nabla$ is taken along the two flows.
+
+\begin{theorem}[the disc]\label{thm:disc}
+\begin{enumerate}
+\item[(a)] The numbers $c(Z)$, $Z\in\cE$, fill a closed disc $\{|c-c_*|\le R\}$ with $R\ge0$.
+\item[(b)] There is exactly one pair of odd functions $P$, $Q$ on $\hX$, holomorphic except for $x_1$ and with finite Dirichlet integral off every neighbourhood of $x_1$, such that
+\begin{equation}\label{eq:PQ}
+P=\frac1\tau+p\,\tau+O(\tau^3),\qquad Q=\frac1\tau+p'\,\tau+O(\tau^3)\qquad\text{at }x_1
+\end{equation}
+and $\int_{\hX}\nabla\Re P\cdot\nabla w=0=\int_{\hX}\nabla\Im Q\cdot\nabla w$ for all odd Dirichlet functions $w$ that vanish near $x_1$. The number $p-p'$ is real and $\ge0$, and
+\[
+c_*=-(p+p'),\qquad R=p-p' .
+\]
+\item[(c)] For $|\lambda|\le1$ the map $Z_\lambda=\bigl(\frac12(P+Q)+\frac12\lambda(P-Q)\bigr)^{-2}$ belongs to $\cE$, and $c(Z_\lambda)=c_*-\lambda R$. If $c$ is on the boundary of the disc, there is exactly one $Z\in\cE$ with $c(Z)=c$.
+\item[(d)] $R=0$ if and only if $P=Q$, if and only if all embeddings of $(M,\iota)$ are equivalent.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line cap=round]
+\begin{scope}
+ \node at (0,1.95) {\footnotesize $X$};
+ \fill[gray!25] (0.95,0.35) circle (0.48); \draw (0.95,0.35) circle (0.48);
+ \fill (0,0) circle (0.05) node[below left=-1pt] {\scriptsize $x_1$};
+ \draw[gray] (0,0) circle (0.18); \draw[gray] (0,0) circle (0.32);
+ \draw[->,gray] (-0.55,-0.55)--(-1.35,-1.35); \node[left] at (-1.3,-1.25) {\scriptsize $x_0=\infty$};
+ \draw[densely dotted] (0,0)--(-1.25,1.25);
+\end{scope}
+\begin{scope}[xshift=4.1cm]
+ \node at (0,1.95) {\footnotesize $P(\hX)$};
+ \draw[very thick] (0.58,-0.19)--(1.65,-0.19); \draw[very thick] (-0.58,0.19)--(-1.65,0.19);
+ \fill (0,0) circle (0.05) node[below right=-1pt] {\scriptsize $x_0$};
+ \draw[gray,->] (0.35,1.05)--(0.6,1.5); \node[right] at (0.55,1.45) {\scriptsize $x_1=\infty$};
+\end{scope}
+\begin{scope}[xshift=7.7cm]
+ \node at (0,1.95) {\footnotesize $Q(\hX)$};
+ \draw[very thick] (1.04,-0.75)--(1.04,0.35); \draw[very thick] (-1.04,0.75)--(-1.04,-0.35);
+ \fill (0,0) circle (0.05) node[below right=-1pt] {\scriptsize $x_0$};
+\end{scope}
+\begin{scope}[xshift=11.6cm]
+ \node at (0,1.95) {\footnotesize $\{c(Z):Z\in\cE\}$};
+ \fill[gray!15] (0,0) circle (1.2); \draw (0,0) circle (1.2);
+ \draw[densely dotted] (-1.2,0)--(1.2,0);
+ \fill (0,0) circle (0.04) node[below] {\scriptsize $c_*$};
+ \fill (-1.2,0) circle (0.05) node[left] {\scriptsize $-2p$}; \fill (1.2,0) circle (0.05) node[right] {\scriptsize $-2p'$};
+ \fill (0.35,0.6) circle (0.05) node[right] {\scriptsize $0$};
+ \node[below] at (0,-1.2) {\scriptsize radius $R=p-p'$};
+\end{scope}
+\end{tikzpicture}
+\caption{A surface with one hole and the ends $x_1$ and $x_0$; the images of its double cover under the slit maps $P$ and $Q$, which are invariant under $\zeta\mapsto-\zeta$; and the disc of the second coefficients. The maps $P^{-2}$ and $Q^{-2}$ give the ends of the horizontal diameter. There is a balanced embedding that sends $x_0$ to $\infty$ if and only if $0$ lies in the disc.}\label{fig:disc}
+\end{figure}
+
+For a plane domain $P$ and $Q$ are the maps of the double cover onto the complements of horizontal and of vertical segments, see Figure~\ref{fig:disc}, and for domains of finite connectivity the theorem is due to Gr\"otzsch \cite{Gro}, with another proof by Goluzin \cite{Go1}; see Section~\ref{ss:literature}.
+
+\begin{theorem}[one isolated atom, $\nu(\C)\ne0$]\label{thm:oneatom}
+Let $\eps$ be a branch of $(M,\iota)$ with \textup{(N)}. Suppose that there are exactly two ends $x_1$ and $x_0$, that $x_1$ is isolated and that $\eps$ is constant near $x_1$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] There is a balanced embedding that sends $x_0$ to $\infty$; that is, the surface with this branch carries a solution whose only atom is $x_1$.
+\item[(ii)] $|p+p'|\le p-p'$.
+\item[(iii)] $\Re(p\overline{p'})\le0$.
+\end{enumerate}
+In the case of equality in \textup{(ii)} the balanced embedding that sends $x_0$ to $\infty$ is unique up to maps $z\mapsto az+b$. If the inequality is strict, there are uncountably many of them, no two of which are equivalent.
+\end{theorem}
+
+If (ii) holds, one solution is explicit: it is given by the embedding $Z_\lambda$ in Theorem~\ref{thm:disc}(c) with $\lambda=-(p+p')/(p-p')$, and by $P^{-2}$ if $p=p'$. Only the surface, its two ends and the natural coordinate of $x_1$ occur in (ii). If $q$ is replaced by $\lambda q$, then the disc is multiplied by $1/\lambda$; so (ii), which says that $0$ lies in the disc, does not change. In terms of a measure the theorem says that all possible forces on the atom fill a disc (Remark~\ref{rem:force}).
+
+\subsection{Any number of isolated atoms}\label{ss:introany}
+\begin{theorem}[finitely many ends at a time]\label{thm:finite}
+Let $(M,\iota)$ be a connected planar flat surface with a half-turn.
+\begin{enumerate}
+\item[(a)] Let $x_1$ be an isolated end and $x_0$ another end, isolated or not. Every sequence in the class $\cE$ of $(x_1,x_0)$ has a subsequence that converges almost everywhere to an element of $\cE$. Near every isolated end the convergence is locally uniform in the natural coordinate.
+\end{enumerate}
+Let $\eps$ be a branch with \textup{(N)} and with at least two ends $x_j$, $j\in J$; there may be infinitely many.
+\begin{enumerate}
+\item[(b)] Let all ends except possibly $x_0$ be isolated, with $\eps$ constant near them. There is a balanced embedding that sends $x_0$ to $\infty$ if and only if for every finite set $I$ of ends different from $x_0$ there is an embedding that sends $x_0$ to $\infty$ and is balanced at all ends in $I$.
+\item[(c)] Let all ends be isolated, with $\eps$ constant near them. There is a balanced embedding for which $\infty$ is not an end point if and only if for every finite set $I$ of ends there are an embedding $Z$ and a point $a\in\Sph$ such that the balance points $a_j(Z)$ of all ends $x_j\in I$ are equal to $a$.
+\end{enumerate}
+\end{theorem}
+
+The balance point $a_j(Z)$ of \cite[Theorem~1.4]{I} is the point which must be sent to $\infty$ by a M\"obius map to make the force at $x_j$ equal to $0$; see \eqref{eq:balancepoint}. A balanced embedding is one as in (b), for one of the ends $x_0$, or one as in (c), and in the latter case $\nu(\C)=0$.
+
+Now we want to test the conditions on the surface. We say that $(M,\iota)$ is \emph{almost everywhere open} if almost every point of $X$ has a flat disc as a neighbourhood (Section~\ref{ss:open}). This is the case if $\supp\nu$ has area $0$ for one of the measures of the surface. Then the union $\Xo$ of these discs and of the isolated ends is a Riemann surface; it need not be connected.
+
+\begin{theorem}[finite systems]\label{thm:systems}
+Let $(M,\iota)$ be a connected planar flat surface with a half-turn that is almost everywhere open, let $\eps$ be a branch with \textup{(N)}, let all ends be isolated, with $\eps$ constant near them, and let $x_0$ be one of them. For every $N$ let $(G_N)$ be the finite system of polynomial inequalities in Section~\ref{ss:systems} for the first coefficients of an embedding at finitely many points; its coefficients are taken from the surface and its ends, and they are given by finitely many linear boundary value problems.
+\begin{enumerate}
+\item[(a)] There is a balanced embedding that sends $x_0$ to $\infty$ if and only if for every $N$ the system $(G_N)$ has a solution for which the coefficients of the second order at the first $N$ ends besides $x_0$ are $0$ \textup{(}the equations \eqref{eq:Binf}\textup{)}.
+\item[(b)] There is a balanced embedding for which $\infty$ is not an end point if and only if for every $N$ $(G_N)$ has a solution with $b_0b_2=b_1^2$ for the coefficients at the first $N$ ends besides $x_0$ \textup{(}the equations \eqref{eq:B}\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+The inequalities $(G_N)$ are generalized Grunsky inequalities on the surface. If $x_0$ is to be sent to $\infty$, the assumption that $x_0$ is isolated, with $\eps$ constant near it, says that the support of the measure is bounded. If one of the systems has no solution, there is no balanced embedding of this kind; this is true for every connected surface, almost everywhere open or not (Proposition~\ref{prop:necessary}).
+
+For surfaces that contain no open pieces we have a weaker statement. Let $\cA$ be the Hilbert space of the holomorphic functions on $X$ with finite Dirichlet integral, modulo constants. For an isolated end $x_0$ let $S+K$ and $S-K$ be the principal functions with the polar part $1/q_0$ at $x_0$ that correspond to $P$ and $Q$ on $X$ itself (Section~\ref{ss:principal}); so $K\in\cA$. Let $f_1,f_2,\dots$ be a sequence in $\cA$ whose linear span is dense, and let $\chi_1=1,\chi_2,\dots$ be a sequence that is dense in the set of the continuous functions $\ge0$ on $\Sph$.
+
+\begin{theorem}[all connected surfaces]\label{thm:all}
+Let $(M,\iota)$ be a connected planar flat surface with a half-turn, $x_0$ an isolated end and $I$ a finite set of other isolated ends. The following are equivalent.
+\begin{enumerate}
+\item[(i)] There is an embedding $t$ with $t=1/q_0+O(q_0)$ at $x_0$ whose coefficients at the ends in $I$ satisfy \eqref{eq:Binf}, or \eqref{eq:B}, respectively.
+\item[(ii)] For every $n$ there is a finite linear combination $k$ of the functions $f_i$ with $\|k\|\le\|K\|$ such that $t=S+k$, with the constant term $0$ at $x_0$, satisfies the equations \eqref{eq:Binf}, or \eqref{eq:B}, at the ends in $I$ up to an error $\le1/n$, and
+\begin{equation}\label{eq:tests}
+\int_X\chi_l(t)|t_\phi|^2\le\int_{\Sph}\chi_l\,dA+\frac1n\qquad(1\le l\le n).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Together with Theorem~\ref{thm:finite} this gives a criterion by countably many tests for every connected surface whose ends are all isolated. It is close to the definition of an embedding, but it is useful for the following statement. Let $\cS$ be the space of all pairs of flows and of a density on $\C\times\{1,-1\}$ that are related by the half-turn $(z,\delta)\mapsto(z,-\delta)$, with the convergence in measure (Section~\ref{ss:space}). Every flat surface with a half-turn and a branch is isomorphic to an element of $\cS$ with the branch $\eps(z,\delta)=\delta$.
+
+\begin{theorem}[a Borel condition]\label{thm:Borel}
+There is a Borel set $\cB\subset\cS$ with the following property. If $\sigma\in\cS$ is a connected planar flat surface with a half-turn for which $\eps$ is a branch with \textup{(N)}, all ends are isolated and $\eps$ is constant near them, then $\sigma\in\cB$ if and only if $\sigma$ has a balanced embedding.
+\end{theorem}
+
+So for isolated ends there is a Borel condition, and for infinitely many ends that are not isolated there is in general none. The case between is open: we do not know whether there is a Borel condition if at least two ends are present and finitely many of them are not isolated. If $x_0$ is the only end that is not isolated, Theorem~\ref{thm:finite}(b) decides whether there is a balanced embedding that sends $x_0$ to $\infty$, but not whether there is another one.
+
+\subsection{Positive measures}\label{ss:intropositive}
+The positive solutions are described by \emph{folded combs} $c=(H,\tau,J)$, see \cite{Co}. The lines of steepest descent of the potential of $\nu$ form a comb, $\tau$ tells which lines have the same end, and $J(v,w)$ is the level at which the lines $v$ and $w$ become connected. A comb with the condition (T) of \cite{Co} belongs to a positive solution if and only if it has a balanced embedding; without atoms this is always true. An atom of the comb is \emph{isolated} if $J$ is bounded from below between its lines and the other lines. Every comb with (T) has a double $M_c$, a flat surface with a half-turn whose ends are the atoms and one end $x_0$ at $\infty$ (Section~\ref{ss:double}). It is not planar in the sense of \cite{I}, because one of the flows has closed orbits, but Theorems~\ref{thm:disc} to~\ref{thm:all} hold for it.
+
+\begin{theorem}[positive measures]\label{thm:combs}
+Let $c$ be a folded comb that satisfies \textup{(T)} and has at least one atom, and let all its atoms be isolated.
+\begin{enumerate}
+\item[(a)] Let $c$ have exactly one atom, and let $p,p'$ be the numbers of Theorem~\textup{\ref{thm:disc}} for the ends $x_1$, the atom, and $x_0$ of $M_c$. The comb $c$ is the comb of a positive solution if and only if $|p+p'|\le p-p'$.
+\item[(b)] $c$ is the comb of a positive solution if and only if for every finite set of atoms it has an embedding that is balanced at these atoms. If $J$ is bounded from above and $M_c$ is almost everywhere open, this holds if and only if for every $N$ the system $(G_N)$ of $M_c$ with \eqref{eq:Binf} has a solution. If $J$ is bounded from above, it holds if and only if \textup{(ii)} in Theorem~\textup{\ref{thm:all}} with \eqref{eq:Binf} is true for all finite sets of atoms.
+\item[(c)] In the space of the triples $(H,\tau,J)$ of mass $1$ with the convergence in measure the combs with \textup{(T)}, all of whose atoms are isolated, that belong to positive solutions up to an additive constant for $H$ and $J$ form a Borel set.
+\end{enumerate}
+\end{theorem}
+
+In (a) and in the first statement of (b) the support need not be compact. For the finite tests in this case see Section~\ref{ss:unbounded}. In (a) and (b) no additive constant is needed (Lemma~\ref{lem:constant}).
+
+\subsection{Why there is no simpler criterion}\label{ss:introsimple}
+For one atom and $x_0$ the second coefficients fill a disc, and one inequality is enough. One may ask for similar criteria for more atoms, for instance by the support function of the set of all vectors of second coefficients, or for a bound for the number $N$ in Theorem~\ref{thm:systems}. Both are not possible in general.
+
+\begin{theorem}\label{thm:simpler}
+\begin{enumerate}
+\item[(a)] Let $p_1,p_2,p_3$ be different points with $|p_j|>1$, and for $0<h<1$ let $\cV_h\subset\C^3$ be the compact set of the vectors $\bigl(\frac{f''(p_j)}{2f'(p_j)}\bigr)_{j=1,2,3}$ of all functions $f$ that are injective and holomorphic in $\{|z|>h\}$ with $f(\infty)=\infty$. For all sufficiently small $h$ the set $\cV_h$ is not convex. For every $c^*\in\C^3$ there is a surface as in Theorem~\textup{\ref{thm:systems}} with exactly four ends $x_0,\dots,x_3$, for which $\Xo$ is conformally equivalent to $\{|z|>h\}\cup\{\infty\}$, up to isolated points, with $x_0$ at $\infty$ and $x_j$ at $p_j$, and which has a balanced embedding that sends $x_0$ to $\infty$ if and only if $c^*\in\cV_h$. So for three atoms and $x_0$ there is no criterion of the form ``$\Re\sum_j\lambda_jc_j^*\le H(\lambda)$ for all $\lambda\in\C^3$'' with a function $H$ that depends only on the Riemann surface $\Xo$ and its ends.
+\item[(b)] Let $(G_N)$ be formed with $Y=\{x_0\}$ \textup{(}Section~\textup{\ref{ss:jets})}. For no $N$ the solvability of the one system $(G_N)$ with \eqref{eq:Binf} implies for all surfaces as in Theorem~\textup{\ref{thm:systems}} with exactly two ends and with a connected open part $\Xo$ that there is a balanced embedding that sends $x_0$ to $\infty$. More generally there is no finite system of polynomial equations and inequalities in the coefficients of $(G_N)$ that is satisfied for a surface of this kind if and only if there is such an embedding.
+\end{enumerate}
+\end{theorem}
+
+Part (b) concerns the case in which Theorem~\ref{thm:oneatom} gives one inequality. The reason is that the numbers $p$ and $p'$ belong to a double cover and are not algebraic functions of the coefficients of $(G_N)$; for the unit disc they contain the quotient of the complete elliptic integrals.
+
+\subsection{Several components}\label{ss:introcomponents}
+If the surface is not connected, the images of its components have to be disjoint. For almost everywhere open surfaces with finitely many ends on every component the components do not influence each other: there is a balanced embedding if and only if every component has a balanced embedding whose image leaves a disc free, and all components but at most one have balanced embeddings whose images lie in a disc of the plane (Theorem~\ref{thm:components}). If the open part of a component is connected, these conditions can be tested by finite systems for this component alone (Proposition~\ref{prop:freedisc}).
+
+\subsection{What is given, and what is not}\label{ss:scope}
+\emph{What is given.} For isolated atoms the condition ``there is a balanced embedding'' is replaced by conditions on the surface, its branch and its ends. They are explicit for one atom and $\nu(\C)\ne0$, and semi-explicit, by a sequence of finite systems, for almost everywhere open surfaces. If one of these systems has no solution, this is a finite proof that there is no balanced embedding of the corresponding kind. If a balanced embedding exists, the systems do not prove it in finitely many steps, and we have no bound for the $N$ that are needed. For two atoms with $\nu(\C)=0$ we have only the systems and the equation in Proposition~\ref{prop:twoatoms}.
+
+\emph{What is not given.} We say nothing about atoms that are limits of other charges, except that one such end can be sent to $\infty$. For surfaces with several components, whose images have to be disjoint, we have results only if all components are almost everywhere open, and a complete one only if at most one of them has infinitely many ends. We do not describe all balanced embeddings, we do not say which surfaces have a branch, and we do not answer the question which sets carry solutions with atoms. We do not know whether for two atoms and $x_0$ the set of the second coefficients is convex.
+
+\subsection{On the proofs}\label{ss:ideas}
+\emph{Theorems~\ref{thm:disc} and~\ref{thm:oneatom}} (Sections~\ref{s:cover}, \ref{s:disc}). For $Z\in\cE$ the function $\zeta=Z^{-1/2}$ is odd and injective on the double cover, with a simple pole over $x_1$, and $c(Z)$ is, up to the factor $-2$, the first coefficient of $\zeta$ after the pole. So the problem becomes the classical problem of the first coefficient of a univalent function with a simple pole, whose solution is a disc with the parallel slit maps on the boundary, see \cite{dP} and \cite[Section~8]{Go1}. We solve the extremal problem by Dirichlet's principle in the space of odd functions. This space contains no constants; so no normalization is needed, and nothing has to be assumed about the end $x_0$. The conjugate functions exist, because the surface has at least one embedding. The slit maps $P_\theta$ have full area because the image of the area under $P_\theta$ is invariant under the translations in one direction. That every point of the disc is attained means that $\frac12(P+Q)+\frac12\lambda(P-Q)$ is injective for $|\lambda|<1$. On an open surface this is easy: for a fixed point $y$ the quotient of the differences $(P-Q)(x)-(P-Q)(y)$ and $(P+Q)(x)-(P+Q)(y)$ is a continuous function of $x\ne y$ on a connected surface, with values in $\Sph$; it vanishes at $x_1$, and it has no values of modulus $1$, because the slit maps are injective. Here there is no topology on $X$, and we show that no orbit can cross the set where the two differences have the same modulus; the proof uses that embeddings are asymptotically linear at almost every point \cite[Proposition~3.1]{I}.
+
+\emph{Theorem~\ref{thm:finite}} (Section~\ref{s:compact}) follows from the compactness of the class $\cE$; at the end $x_0$, which need not be isolated, we use the winding numbers of small loops.
+
+\emph{Theorem~\ref{thm:systems}} (Sections~\ref{s:poles}, \ref{s:systems}). If $t$ is an embedding and $r$ a rational function, then the area of the image under $r$ of what $t$ omits is not negative. This gives the inequalities $(G_N)$. Conversely, from solutions of all systems we get in the limit a function $f$ on $X$ and a contraction $\cT$ of the space $\cA$. With the principal functions of the surface $\cT$ gives a symmetric kernel $\Gam$, and we show that
+\[
+\Gam(x,y)\bigl(f(x)-f(y)\bigr)^2=-f'(x)f'(y),
+\]
+first for power series at the ends and then, by analytic continuation, on the whole open part of the surface. This identity implies that $f$ is injective, and it does not matter whether the open part is connected. For plane domains of finite connectivity this way of proof is due to Bergman and Schiffer \cite[Section~9]{BeS}.
+
+\emph{Theorems~\ref{thm:all} and~\ref{thm:Borel}} (Section~\ref{s:all}). The conditions (S) and (P) in the definition of the surface refer to points, while the elements of $\cS$ are classes of flows modulo null sets. We avoid this difficulty: we construct two disjoint analytic sets that contain the surfaces with and without a balanced embedding, and use Lusin's separation theorem. For the surfaces without a balanced embedding the certificate consists of the ends, a sequence that is dense in $\cA$, and the numbers $n$ in Theorem~\ref{thm:all} for which all candidates fail.
+
+\emph{Theorem~\ref{thm:combs}} (Section~\ref{s:combs}). We show that the double $M_c$ of a comb is a flat surface and that planarity can be replaced by the existence of one embedding.
+
+\emph{Theorem~\ref{thm:simpler}} (Section~\ref{s:limits}). In (a) the set $\cV_h$ is, after a linear change of the coordinates, close to the set of the triples $(b_1,b_2,6b_3+b_1^2)$ in the class $\Sigma$, and this set is not convex by the theorem of Fekete and Szeg\H o. In (b) we compute the disc for $\D$ and two points and use the monodromy of the elliptic integrals.
+
+\subsection{Comparison with the literature}\label{ss:literature}
+\emph{Vanishing Cauchy transform.} For the history of the question see \cite{I} and \cite{N054}. If $\nu$ consists of finitely many point masses, \eqref{eq:forces} is the equilibrium of point vortices, see \cite{ON}. The balance point was introduced in \cite{I}. For combs with finitely many intervals the embedding is unique, and the balance consists of one complex equation for every atom \cite[Section~12]{Co}. For the pole at $\infty$ of a comb a disc like that in Theorem~\ref{thm:disc} was found in \cite[Proposition~13.8]{Co}, with another proof.
+
+\emph{Univalent functions.} For plane domains of finite connectivity Theorem~\ref{thm:disc} is classical. Let $X$ be such a domain that contains $\infty$, let $x_1=\infty$ with $q=1/z$, and let $x_0=z_1$ be another point of $X$. Then $Z\mapsto w=1/Z+c(Z)$ is a bijection of $\cE$ onto the set of the univalent functions $w=z+a_1/z+\dots$ on $X$, and $c(Z)=w(z_1)$. So the theorem says that the values $w(z_1)$ of these functions fill a closed disc. This is the ``Verschiebungssatz'' of Gr\"otzsch \cite{Gro} from 1931. According to the review JFM~57.0402.01 he also shows that every boundary point of the disc belongs to exactly one function, which maps $X$ onto the complement of slits on parabolas with the common focus $w(z_1)$ and a common axis; he obtains these maps from the parallel slit theorem by means of a rational function of degree two with the branch points $z_1$ and $\infty$, proves the theorem by the strip method, and indicates an extension to domains of infinite connectivity. Goluzin \cite[Sections~7--9]{Go1} proves the theorem by an area estimate for the parallel slit maps of the double cover, and he has the corresponding disc for the values $f''(z)/f'(z)$ of the univalent functions $f$ with $f(\infty)=\infty$, that is, for $x_1=z$ and $x_0=\infty$. For $\{|z|>1\}$ he computes it by elliptic integrals; so Proposition~\ref{prop:goluzin} is due to him, see also \cite{Go2}. That every point of the disc is attained he shows by a continuous deformation of the domain, which is not available on the surfaces in this paper. Area theorems on branched covers were developed by Shimorin \cite{Sh} and by Abuzyarova and Hedenmalm \cite{AH}. The inequalities $(G_N)$ have their origin in the work of Grunsky \cite{Gr} and of Bergman and Schiffer \cite{BeS}, see Remark~\ref{rem:classical}. New are here, as far as we know, the application to measures with atoms, the treatment of surfaces without any open part and of ends that are not isolated, and Theorems~\ref{thm:finite}, \ref{thm:Borel} and~\ref{thm:simpler}. Our searches were short.
+
+\subsection{Plan of the paper}\label{ss:plan}
+Section~\ref{s:ends} contains the quoted facts and the balance at isolated ends. In Section~\ref{s:cover} we construct the double cover and the slit maps, and in Section~\ref{s:disc} we prove Theorems~\ref{thm:disc} and~\ref{thm:oneatom}. Section~\ref{s:compact} contains the proof of Theorem~\ref{thm:finite}. In Section~\ref{s:poles} we construct functions with given poles, and in Section~\ref{s:systems} the systems $(G_N)$, and we prove Theorem~\ref{thm:systems}. Section~\ref{s:all} is about all connected surfaces and contains the proofs of Theorems~\ref{thm:all} and~\ref{thm:Borel}. Positive measures are the subject of Section~\ref{s:combs}. Theorem~\ref{thm:simpler} is proved in Section~\ref{s:limits}. Section~\ref{s:components} is about surfaces with several components.
+
+\section{Quoted facts, and isolated ends}\label{s:ends}
+
+\subsection{Conventions}\label{ss:conventions}
+We use the definitions of \cite[Section~2]{I}. So $(M,\mu)$ is a measure space with two measure preserving flows $\phi$ (to the east) and $\psi$ (to the north) and with a measure preserving involution $\iota$ that reverses both of them; it is a \emph{flat surface with a half-turn} if the condition (S) holds, and it is \emph{planar} if (P) holds. Branches $\eps$, embeddings $Z:M\to\Sph$ with the properties (E1), (E2), (E3), ends, residues, the condition (N) and items are those of \cite[Definitions~2.3--2.6]{I}. \emph{Typical} means: outside of a null set. In Sections~\ref{s:ends} to~\ref{s:all} $(M,\iota)$ is always a connected planar flat surface with a half-turn.
+
+Let $X=M/\iota$. A function on $X$ is a function $f$ on $M$ with $f\circ\iota=f$; for such functions $\int_Xf=\frac12\int_Mf\,d\mu$. Points of $M$ and their images in $X$ are denoted by the same letters. A function is always understood to be continuous along almost every orbit, if it is absolutely continuous along the flows; $f_\phi$ and $f_\psi$ are the derivatives, $\nabla f=(f_\phi,f_\psi)$, and for functions $f,g$ on $X$ the products $f_\phi g_\phi$, $f_\psi g_\psi$ and $\nabla f\cdot\nabla g$ are functions on $X$. A function $g$ on $X$, or on a part of $X$, with values in $\C$ or $\Sph$ is called \emph{holomorphic} if it is absolutely continuous along $\phi$ and $\psi$ and $g_\psi=ig_\phi$. For holomorphic $g,h$ with values in $\C$ we have
+\begin{equation}\label{eq:CR}
+\Re(g_\phi\overline{h_\phi})=\nabla\Re g\cdot\nabla\Re h=\nabla\Im g\cdot\nabla\Im h .
+\end{equation}
+Two embeddings are \emph{equivalent} if they differ by a M\"obius map. $B(z,r)$ is the closed disc, and $|E|$ or $\area(E)$ is the area of $E$.
+
+\subsection{Quoted facts}\label{ss:facts}
+\begin{enumerate}
+\item[(F1)] \emph{Existence.} $(M,\iota)$ has an embedding \cite[Theorem~1.1]{II}.
+\item[(F2)] \emph{Injectivity and areas.} Let $Z$ be an embedding. For every $z\in\Sph$ almost every orbit of $\phi$ and of $\psi$ avoids $z$, that is, $s\mapsto Z(\phi_sx)$ and $t\mapsto Z(\psi_tx)$ do not take the value $z$. We have $Z_\phi\ne0$ almost everywhere, $Z$ is injective on $X$ outside of a null set, and there is a set $Z(M)\subset\Sph$ with
+\begin{equation}\label{eq:area}
+\int_Xh(Z)|Z_\phi|^2=\int_{Z(M)}h\,dA\qquad\text{for all Borel functions }h\ge0
+\end{equation}
+\cite[Propositions~3.1, 3.2]{I}. So the preimage of a null set is a null set. If $W\in W^{1,2}(\Sph)$, then $W\circ Z$ is absolutely continuous along the flows, and the chain rule holds \cite[Lemma~7.3]{II}.
+\item[(F3)] \emph{Constants.} A map $Z:M\to\Sph$ with $Z\circ\iota=Z$ that satisfies (E1) and (E2) and is not constant is an embedding. In the proof of (E3) in \cite[Section~6.2]{II} only (E1), (E2) and connectedness are used.
+\item[(F4)] \emph{Compactness.} Let $Z_n:M\to\Sph$ satisfy $Z_n\circ\iota=Z_n$ and (E1), and suppose that for every continuous $h\ge0$ on $\Sph$
+\begin{equation}\label{eq:almost}
+\int_Xh(Z_n)|(Z_n)_\phi|^2\le\int_{\Sph}h\,dA+o(1)\qquad(n\to\infty),
+\end{equation}
+with spherical length and area. Then a subsequence converges almost everywhere to a map that satisfies (E1) and (E2). If $(\Pi,\Lambda)$ is a family of closed polygons, then for almost every $\bx\in\Pi$ a further subsequence, which may depend on $\bx$, converges uniformly on $\Lambda(\bx)$ \cite[Lemma~6.2 and Section~6.2]{II}. There $Z_n$ is a special sequence, but the proof uses only (E1) and \eqref{eq:almost}.
+\item[(F5)] \emph{Dirichlet functions.} Let $\cW$ be the space of all real functions $w$ on $X$ that are absolutely continuous along the flows, with $D(w)=\int_X|\nabla w|^2<\infty$. If $w_j\in\cW$ and the gradients $\nabla w_j$ converge in $L^2(M)$, then there are constants $c_j$ such that a subsequence of $w_j-c_j$ converges almost everywhere to a function $w\in\cW$ with $\nabla w=\lim\nabla w_j$. If moreover $w_j$ converges in measure on one set of positive finite measure, then $w_j$ converges in measure on all sets of finite measure, and one can take $c_j=0$ \cite[Lemma~4.2]{II}. If $D(w)=0$, then $w$ is constant.
+\item[(F6)] \emph{Polygons.} Closed polygons $\Lambda$ in the graph of finitely many typical orbits, families $(\Pi,\Lambda)$ of closed polygons, and the crossing number $n_\Lambda(y,y')\in\Z$ of $\Lambda$ between two typical points $y,y'$ are defined in \cite[Sections~3.1--3.4]{II}; they belong to the surface. For every embedding $Z$ and typical $\Lambda,y,y'$
+\begin{equation}\label{eq:winding}
+n_\Lambda(y,y')=\ind_{Z(\Lambda)}\bigl(Z(y),Z(y')\bigr),
+\end{equation}
+where the right side is $\frac1{2\pi}$ times the increment of $\arg\frac{z-Z(y')}{z-Z(y)}$ along the closed curve $Z(\Lambda)$ \cite[Lemma~8.1]{II}. Almost every point can be joined with a fixed typical point by a polygon, and at the corners the values of a function along the two orbits agree \cite[Lemmas~2.6, 3.3]{II}.
+\item[(F7)] \emph{Ends.} For every embedding $Z$ an end has an \emph{end point} in $\Sph$, the limit of $Z$ along almost all half-orbits of the end, and disjoint ends have different end points \cite[Lemma~4.1]{I}. \emph{Small loops:} for every neighbourhood $V$ of the end point there is a set of positive measure of points $x$ with a closed polygon $c(x)$ without self-intersections, which consists of one piece of the orbit of $x$ under $\psi$ and one piece of its orbit under $\phi$, such that $Z(c(x))$ is a Jordan curve in $V$ that separates the end point from $\Sph\setminus V$. For finitely many embeddings one can take the same points $x$, because the statement holds for most points that lie far out in the end \cite[Section~4.1]{I}.
+\item[(F8)] \emph{Measures.} Let $\eps$ be a branch of $(M,\iota)$ for which (N) holds. As $(M,\iota)$ is connected, (N) does not depend on the embedding \cite[Lemma~4.4]{I}. For every embedding $Z$ the function that is equal to $\eps(x)/Z_\phi(x)$ at $Z(x)$ and to $0$ off $Z(M)$ is the Cauchy transform of a finite measure $\nu_Z$, a solution off its atoms. Its atoms are the end points in $\C$ with the residues as masses, and $\nu_Z(\C)\ne0$ if and only if $\infty$ is an end point. All solutions off their atoms whose surface is connected arise in this way, up to a factor $e^{i\theta}$ \cite[Theorem~1.2]{I}. So $\nu_Z$ is a solution if and only if
+\begin{equation}\label{eq:pv}
+\lim_{r\to0}\int_{|w-x|>r}\frac{d\nu_Z(w)}{x-w}=0\qquad\text{for every end point }x\in\C .
+\end{equation}
+In this case we call $Z$ \emph{balanced}, and we say that $Z$ is balanced at an end if \eqref{eq:pv} holds for its end point $x\in\C$.
+\end{enumerate}
+
+We denote ends by $x_0,x_1,\dots$, as if they were points of $X$, and write $Z(x_j)$ for the end point of $x_j$ under $Z$. In Sections~\ref{s:cover} and~\ref{s:disc} no branch is given. By an \emph{end of $(M,\iota)$} we mean an end in the sense of \cite[Definition~2.5]{I} for some measurable function $\eps_0:M\to\{1,-1\}$ with $\eps_0\circ\iota=-\eps_0$. In the proofs of (F7) the branch is used only to know that the half-orbits and the loops of an end do not meet their images under $\iota$; so (F7) holds for ends of this kind.
+
+\subsection{Isolated ends}\label{ss:isolated}
+\begin{definition}\label{def:isolated}
+An \emph{isolated end} of $(M,\iota)$ with the \emph{residue} $m\in\C\setminus\{0\}$ is a set $V=V_+\cup\iota V_+\subset M$, where $V_+$ and $\iota V_+$ are disjoint, together with a map $q:V\to\{0<|q|<\rho\}$ with $q\circ\iota=q$ that maps $V_+$ bijectively up to null sets and carries $\mu$ on $V_+$ to $|m|^2|q|^{-2}dA$, such that
+\begin{equation}\label{eq:q}
+q(\phi_sx)=q(x)e^{s/m},\qquad q(\psi_tx)=q(x)e^{it/m}\qquad(x\in V_+)
+\end{equation}
+as long as the right sides stay in $\{|q|<\rho\}$. The function $q$ is the \emph{natural coordinate} of the end.
+\end{definition}
+
+So $V$ is a half-infinite cylinder with the differential $m\,dq/q$. The natural coordinate is unique up to a constant factor. We add the centre $q=0$ to $X$ and denote it by the same letter as the end. By (P) almost no orbit is closed; so $\Re m\ne0\ne\Im m$, and the half-orbits of $\phi$ in $V_+$ that run to $q=0$ form an end in the sense of \cite[Definition~2.5]{I}, if $\eps_0=1$ on $V_+$. A function that is absolutely continuous along the flows on $V$, with square integrable derivatives, belongs to $W^{1,2}$ as a function of $q$, and its Dirichlet integral over $V/\iota$ is the one in the $q$-plane, because the orbits are, in the coordinate $m\log q$, the lines of two orthogonal directions. In particular, by Weyl's lemma, holomorphic functions on $V/\iota$ are holomorphic functions of $q$.
+
+\begin{lemma}\label{lem:isolated}
+Let $x_1$ be an isolated end with the natural coordinate $q$ on $\{|q|<\rho\}$.
+\begin{enumerate}
+\item[(a)] Every embedding is of the form $Z=g\circ q$ on $V$ with an injective holomorphic map $g:\{|q|<\rho\}\to\Sph$, and $g(0)=Z(x_1)$.
+\item[(b)] Let $\eps$ be a branch with \textup{(N)} and $\eps=1$ on $V_+$, and let $Z$ be an embedding with $Z(x_1)=z_1\in\C$ and
+\begin{equation}\label{eq:expansion}
+Z=z_1+\alpha\bigl(q+cq^2+O(q^3)\bigr),\qquad\alpha\ne0 .
+\end{equation}
+Then $\nu_Z=m\delta_{z_1}$ near $z_1$, and the integral in \eqref{eq:pv} at $x=z_1$ is equal to $-mc/\alpha$ for small $r$. So $Z$ is balanced at $x_1$ if and only if $c=0$.
+\item[(c)] Let $\nu$ be a solution off its atoms that is given by an item $(M,\iota,\eps,Z)$ as in \textup{(F8)}, and let $z_1\in\C$ be an atom of mass $m$ that is an isolated point of $\supp\nu$. Then the part of $M$ over a small disc about $z_1$ is an isolated end with the residue $m$, $\eps$ has no jumps on it, and $\exp\bigl(\frac1m\int\cC\nu\,dz\bigr)$ is a natural coordinate.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By (E1), (E2) and \eqref{eq:q} $g=Z\circ(q|_{V_+})^{-1}$ belongs to $W^{1,2}_{\mathrm{loc}}$ on $\{0<|q|<\rho\}$, as a map into the unit sphere of $\R^3$, and it satisfies the Cauchy--Riemann equations. So it is holomorphic \cite[Lemma~2.8]{II}. It is injective by (F2), hence it has no essential singularity at $0$.
+
+(b) By (F8) and \eqref{eq:q} $F=\cC\nu_Z$ satisfies $F\,dz=m\,dq/q$ near $z_1$. With $y=(z-z_1)/\alpha$ we have $q=y-cy^2+O(y^3)$; so
+\[
+F(z)=m\frac{d\log q}{dz}=\frac m{z-z_1}-\frac{mc}\alpha+O(z-z_1).
+\]
+Hence $F$ is holomorphic in a punctured disc about $z_1$, $\nu_Z=\frac1\pi\dbar F=m\delta_{z_1}$ in the disc, and the integral in \eqref{eq:pv} is for small $r$ the value of $\cC(\nu_Z-m\delta_{z_1})$ at $z_1$.
+
+(c) Near $z_1$ the function $F=\cC\nu$ is holomorphic except for a simple pole with the residue $m$ at $z_1$; so $F\ne0$ in a small punctured disc, and $q=\exp(\frac1m\int F\,dz)$ is a coordinate there. Along almost every orbit $dZ/ds=\eps/F(Z)$ for $\phi$ and $dZ/dt=i\eps/F(Z)$ for $\psi$. If $\eps$ had a jump on an orbit at a time $s_0$ at which $Z$ is in the punctured disc, the orbit would run back on the same curve after $s_0$: $Z(\phi_{s_0+a}x)=Z(\phi_{s_0-a}x)$ for small $a$. By (F2) this is impossible for typical $x$, because the orbit of $x$ is injective and does not contain $\iota x$ \cite[Lemma~2.8]{I}. So $\eps$ is constant along the orbits over the punctured disc, and with $V_+=\{\eps=1\}$ over it we get \eqref{eq:q}.
+\end{proof}
+
+\emph{The balance point.} Let $x_j$ be an isolated end with the natural coordinate $q_j$ and $Z$ an embedding. If $Z(x_j)=z_j\in\C$, $Z=z_j+\alpha_j(q_j+c_jq_j^2+\dots)$, let $a_j(Z)=z_j-\alpha_j/c_j$, and $a_j(Z)=\infty$ if $c_j=0$. If $Z(x_j)=\infty$, $1/Z=\kappa_j(q_j+c_jq_j^2+\dots)$, let $a_j(Z)=-c_j/\kappa_j$. So $a_j(Z)\ne Z(x_j)$. For a M\"obius map $L$ with $L(Z(x_j))\ne\infty$ the coefficient of $q_j^2$ in $L\circ Z$ is $0$ if and only if $L^{-1}(\infty)=a_j(Z)$: for affine $L$ this is clear, and for $L(z)=1/(z-a)$ we have
+\[
+L\circ Z=L(z_j)+L'(z_j)\alpha_j\Bigl(q_j+\Bigl(c_j-\frac{\alpha_j}{z_j-a}\Bigr)q_j^2+\dots\Bigr)\quad\text{or}\quad L\circ Z=\kappa_j\bigl(q_j+(c_j+a\kappa_j)q_j^2+\dots\bigr)
+\]
+in the two cases. Hence, under the assumptions of Lemma~\ref{lem:isolated}(b),
+\begin{equation}\label{eq:balancepoint}
+L\circ Z\text{ is balanced at }x_j\quad\Longleftrightarrow\quad L^{-1}(\infty)=a_j(Z).
+\end{equation}
+This is the point $a_j(Z)$ of \cite[Theorem~1.4]{I}. A balanced embedding exists if and only if there are an embedding $Z$ and a point $a\in\Sph$ such that $a_j(Z)=a$ for all ends with $Z(x_j)\ne a$, if all ends are isolated and $\eps$ is constant near them.
+
+\section{The double cover, and slit maps}\label{s:cover}
+In this section and in the next one $x_1$ is an isolated end of $(M,\iota)$ with the natural coordinate $q$ on $\{|q|<\rho\}$, and $x_0$ is a second end that is disjoint from $V$. It need not be isolated, and there may be further ends. By (F1), (F7) and Lemma~\ref{lem:isolated}(a) every embedding is equivalent to exactly one element of
+\[
+\cE=\{\text{embeddings }Z\text{ with }Z(x_1)=0,\ Z(x_0)=\infty,\ Z=q+c(Z)q^2+O(q^3)\text{ at }x_1\}.
+\]
+
+\subsection{The cover}\label{ss:cover}
+Let $Z\in\cE$. By (F2) almost every orbit avoids the points with $Z=0$ and $Z=\infty$. So on the set $M_Z=\{(x,\zeta):x\in M,\ \zeta^{-2}=Z(x)\}$ the flows and $\iota$ can be lifted: along an orbit $\zeta$ is a continuous branch of $Z^{-1/2}$. The lifted flows preserve the lifted measure, and they commute with $j(x,\zeta)=(x,-\zeta)$.
+
+\begin{lemma}\label{lem:onecover}
+For $Z,Z'\in\cE$ there is a measurable function $\sigma$ on $X$, continuous along almost every orbit, with $\sigma^2=Z/Z'$. So $(x,\zeta)\mapsto(x,\sigma(x)\zeta)$ is an isomorphism of $M_Z$ and $M_{Z'}$ that respects the flows, $\iota$ and $j$.
+\end{lemma}
+\begin{proof}
+Let $\Lambda$ be a typical closed polygon; so $Z(\Lambda)$ and $Z'(\Lambda)$ avoid $0$ and $\infty$. We choose typical points $y$ near $x_1$ and $y'$ far out in the end $x_0$ such that $Z(y)$ and $Z'(y)$ are close to $0$ and $Z(y')$ and $Z'(y')$ are close to $\infty$. By \eqref{eq:winding} the index of $(0,\infty)$ with respect to $Z(\Lambda)$ and with respect to $Z'(\Lambda)$ is $n_\Lambda(y,y')$. So $\arg Z$ and $\arg Z'$ have the same increment along $\Lambda$, and a continuous branch of $(Z/Z')^{1/2}$ along $\Lambda$ returns to its initial value. We fix a typical point $y_0$ and a value $\sigma(y_0)$ and continue the root along polygons from $y_0$ to almost every point $y$, see (F6). Two such polygons form a closed polygon; so $\sigma(y)$ does not depend on the choice. As in the proof of \cite[Lemma~5.2]{II} $\sigma$ is measurable, $\sigma\circ\iota=\sigma$, and $\sigma$ is continuous along almost every orbit.
+\end{proof}
+
+So there is one double cover $\hM$ of $M$ for all $Z\in\cE$, and $\hX=\hM/\iota$ is a double cover of $X$, \emph{branched at $x_1$ and $x_0$}. By the proof a closed polygon $\Lambda$ lifts to a closed polygon if and only if $n_\Lambda(y,y')$ is even for $y$ near $x_1$ and $y'$ far out in $x_0$; so the cover belongs to the surface with its two ends. Over the end $x_1$ $\hX$ is a disc with the coordinate $\tau=q^{1/2}$, $|\tau|<\rho^{1/2}$, for which we fix one of the two choices, and we add its centre to $\hX$. The lifted flows are the translations of $2m\log\tau$ there. We use the conventions of Section~\ref{ss:conventions} also for $\hX$; in particular $\int_{\hX}=\frac12\int_{\hM}$, and for a function $f$ on $X$ we have $\int_{\hX}f=2\int_Xf$. A function on $\hX$ is \emph{odd} if it changes its sign under $j$. For $Z\in\cE$ we write $Z^{-1/2}$ for the odd holomorphic function $\zeta$ on $\hX$ with
+\begin{equation}\label{eq:root}
+Z^{-1/2}=\frac1\tau-\frac{c(Z)}2\tau+O(\tau^3)\qquad\text{at }x_1 .
+\end{equation}
+
+\begin{lemma}\label{lem:cover}
+\begin{enumerate}
+\item[(a)] $\hM$ is connected.
+\item[(b)] For $Z\in\cE$ the function $\zeta=Z^{-1/2}$ is injective on $\hX$ outside of a null set, and there is a set $\zeta(\hX)=-\zeta(\hX)\subset\C$ with $\int_{\hX}h(\zeta)|\zeta_\phi|^2=\int_{\zeta(\hX)}h\,dA$ for all Borel functions $h\ge0$. If $f\in W^{1,2}(\C)$ has compact support, then $f\circ\zeta$ is absolutely continuous along the flows, the chain rule holds, $\int_{\hX}|\nabla(f\circ\zeta)|^2<\infty$, and $f\circ\zeta=0$ near $x_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $B\subset\hM$ be invariant under the lifted flows and $\iota$. Then $B\cup jB$ and $B\cap jB$ are the preimages of invariant sets of $M$; so each of them is a null set or has a null complement. If $B$ is neither a null set nor of full measure, then $B\cap jB$ is a null set and $B\cup jB$ has full measure. Over $V_+$ the space $\hM$ is the disc $0<|\tau|<\rho^{1/2}$, and the invariant sets in it are trivial. So one of the sets $B$, $jB$ has full measure over $V_+$ and the other one is a null set there; but the part of $\hM$ over $V_+$ is invariant under $j$, a contradiction.
+
+(b) If $\zeta(a)=\zeta(b)$, then $Z(a)=Z(b)$; so by (F2) $b\in\{a,ja\}$ for typical points, and $\zeta(ja)=-\zeta(a)\ne\zeta(a)$. The formula follows from \eqref{eq:area} by the change of variables $z=\zeta^{-2}$, and the chain rule from (F2), because $\zeta$ is locally a conformal function of $Z$, and because $\zeta\to\infty$ at $x_1$.
+\end{proof}
+
+\emph{Images of sets.} For a measurable set $Y\subset\hX$ and a function $g=Z^{-1/2}$, $Z\in\cE$, we write $g(Y)$ for the set, unique up to a null set, with $\int_Yh(g)|g_\phi|^2=\int_{g(Y)}h\,dA$ for all Borel functions $h\ge0$; such a set exists, because $g$ is injective outside of a null set, and it is the image of $Y$ without a suitable null set. So null sets of $\hX$ do not contribute to $g(Y)$, $\area(g(Y))=\int_Y|g_\phi|^2$, and disjoint sets have images that are disjoint up to null sets. In \cite[Proposition~3.1(c)]{I} ``covers'' has the same meaning. Only for a piece $\gamma$ of an orbit, which is a null set, $g(\gamma)$ denotes the curve itself.
+
+\subsection{Odd Dirichlet functions}\label{ss:odd}
+Let $\cO$ be the space of all real odd functions $w$ on $\hX$ that are absolutely continuous along the flows with $D(w)=\int_{\hX}|\nabla w|^2<\infty$.
+
+\begin{lemma}\label{lem:odd}
+$\cO$ is a Hilbert space with the norm $D(w)^{1/2}$. For $0<r<\rho^{1/2}$ we have $\int_{|\tau|<r}w^2\,dA(\tau)\le Cr^2D(w)$. The functions in $\cO$ that vanish near $x_1$ are dense in $\cO$.
+\end{lemma}
+\begin{proof}
+The inequality is Poincar\'e's inequality, since an odd function has the mean value $0$ on the disc. Let $(w_i)$ be a Cauchy sequence in $\cO$. By this inequality it converges in $L^2$ on the disc. The second statement of (F5) and its proof hold for $\hM$, because the proof of \cite[Lemma~4.2(a)]{II} uses only that the flows preserve the measure, that $w_i\circ\iota=w_i$, and that the space is connected. So $w_i$ converges in measure on all sets of finite measure to a function $w$, which is odd, and $D(w_i-w)\to0$. If $D(w)=0$, then $w$ is constant and odd, so $w=0$.
+
+\emph{Density.} Let $w\in\cO$ and $w_k=\max(-k,\min(k,w))$. Then $D(w-w_k)\to0$ as $k\to\infty$. Let $\chi_n=0$ for $|\tau|\le n^{-2}$, $\chi_n=1$ for $|\tau|\ge n^{-1}$, and let $\chi_n$ be linear in $\log|\tau|$ between. Then $D(\chi_n)\to0$ and $D(\chi_nw_k-w_k)\to0$ as $n\to\infty$.
+\end{proof}
+
+Let $u$ be a real odd function on $\hX$, absolutely continuous along the flows, with finite Dirichlet integral off every neighbourhood of $x_1$. We say that $u$ \emph{satisfies the Neumann condition} if
+\begin{equation}\label{eq:neumann}
+\int_{\hX}\nabla u\cdot\nabla w=0
+\end{equation}
+for all $w\in\cO$ that vanish near $x_1$. Then \eqref{eq:neumann} holds for all real functions $w$ on $\hX$, odd or not, that are absolutely continuous along the flows, vanish near $x_1$ and have a finite Dirichlet integral: we write $w$ as the sum of an odd and of an even function; for even $w$ the integrand in \eqref{eq:neumann} is odd.
+
+\begin{lemma}[conjugate function]\label{lem:conjugate}
+Let $u$ be odd and satisfy the Neumann condition. There is exactly one odd function $v$ on $\hX$, absolutely continuous along the flows, with $v_\phi=-u_\psi$ and $v_\psi=u_\phi$. So $u+iv$ is holomorphic on $\hX$ off $x_1$.
+\end{lemma}
+\begin{proof}
+Let $Z_0\in\cE$ and $\zeta_0=Z_0^{-1/2}$. By Lemma~\ref{lem:cover}(b) there is a function $k$ on $\C$, unique up to null sets, with $k(\zeta_0)=(u_\phi+iu_\psi)/\overline{(\zeta_0)_\phi}$ on $\zeta_0(\hX)$ and $k=0$ elsewhere. A disc $\{|\zeta|<r\}$ has a preimage off a neighbourhood of $x_1$; so $k\in L^2_{\mathrm{loc}}(\C)$. As $u$ and $\zeta_0$ are odd, $k(-\zeta)=k(\zeta)$. We regard $k$ and gradients in $\C$ as complex numbers and write $a\cdot b=\Re(a\bar b)$. For real $f\in C_c^\infty(\C)$ the chain rule gives
+\[
+\bigl(k\cdot\nabla f\bigr)(\zeta_0)\,|(\zeta_0)_\phi|^2=\nabla f(\zeta_0)\cdot(u_\phi+iu_\psi)(\zeta_0)_\phi=u_\phi(f\circ\zeta_0)_\phi+u_\psi(f\circ\zeta_0)_\psi .
+\]
+So $\int_\C k\cdot\nabla f\,dA=\int_{\hX}\nabla u\cdot\nabla(f\circ\zeta_0)=0$, by the Neumann condition for $w=f\circ\zeta_0$. Hence the field $k$ has the divergence $0$, $ik$ has the curl $0$, and $ik=\nabla\Phi$ with a real function $\Phi\in W^{1,2}_{\mathrm{loc}}(\C)$. Since $\nabla(\Phi(\zeta)+\Phi(-\zeta))=0$, we can choose $\Phi$ odd. Then $v=\Phi\circ\zeta_0$ is odd and absolutely continuous along the flows, $v_\phi=ik(\zeta_0)\cdot(\zeta_0)_\phi=\Re(i(u_\phi+iu_\psi))=-u_\psi$ and $v_\psi=ik(\zeta_0)\cdot i(\zeta_0)_\phi=u_\phi$. The difference of two such functions has the gradient $0$; so it is constant by Lemma~\ref{lem:cover}(a), and odd.
+\end{proof}
+
+\subsection{Slit maps}\label{ss:slits}
+\begin{proposition}\label{prop:slits}
+For every $A\in\C\setminus\{0\}$ there is exactly one odd function $P_A$ on $\hX$, holomorphic off $x_1$, with finite Dirichlet integral off every neighbourhood of $x_1$, such that $P_A=A/\tau+O(\tau)$ at $x_1$ and $\Re P_A$ satisfies the Neumann condition. The map $A\mapsto P_A$ is real-linear.
+\end{proposition}
+\begin{proof}
+Let $0<2r<\rho^{1/2}$, let $\chi$ be a smooth function of $|\tau|$ with $\chi=1$ for $|\tau|\le r$ and $\chi=0$ for $|\tau|\ge2r$, let $\xi_A=\chi\Re(A/\tau)$, and let $\Delta_A$ be the Laplacian of $\xi_A$ in the coordinate $\tau$. This is a smooth odd function that vanishes for $|\tau|<r$ and for $|\tau|>2r$. By Lemma~\ref{lem:odd} $w\mapsto\int w\,\Delta_A\,dA(\tau)$ is a bounded functional on $\cO$. So there is exactly one $w_A\in\cO$ with
+\begin{equation}\label{eq:wA}
+\int_{\hX}\nabla w_A\cdot\nabla w=\int w\,\Delta_A\,dA(\tau)\qquad\text{for all }w\in\cO .
+\end{equation}
+Let $u=\xi_A+w_A$. If $w\in\cO$ vanishes near $x_1$, then $\int_{\hX}\nabla\xi_A\cdot\nabla w=-\int w\,\Delta_A\,dA$; so $u$ satisfies the Neumann condition. By Weyl's lemma $u$ is harmonic for $0<|\tau|<\rho^{1/2}$, and $w_A$ is harmonic for $0<|\tau|<r$; as its Dirichlet integral is finite, it is harmonic at $\tau=0$, too. Let $v$ be the function of Lemma~\ref{lem:conjugate} and $P_A=u+iv$. Near $x_1$ the function $P_A-A/\tau$ is holomorphic for $\tau\ne0$ and odd, and its real part is $w_A$. So it is holomorphic at $0$ and vanishes there.
+
+\emph{Uniqueness.} If $P'$ is another function of this kind, then $w'=\Re P'-\xi_A\in\cO$, and $\int_{\hX}\nabla(w'-w_A)\cdot\nabla w=0$ for all $w\in\cO$ that vanish near $x_1$, hence for all $w\in\cO$ by Lemma~\ref{lem:odd}. So $w'=w_A$, $\Re P'=\Re P_A$, and $P'=P_A$ by Lemma~\ref{lem:conjugate}. By the uniqueness $A\mapsto P_A$ is real-linear.
+\end{proof}
+
+We write $P_A=A/\tau+\beta(A)\tau+O(\tau^3)$, and for real $\theta$
+\begin{equation}\label{eq:Ptheta}
+P_\theta=e^{i\theta}P_{e^{-i\theta}}=\frac1\tau+b(\theta)\tau+O(\tau^3),\qquad P=P_0,\quad Q=P_{\pi/2},\quad p=b(0),\quad p'=b(\pi/2).
+\end{equation}
+So $\Re(e^{-i\theta}P_\theta)$ satisfies the Neumann condition; for $\theta=\pi/2$ this is $\Im Q$. By the real linearity $P_{e^{-i\theta}}=\cos\theta\,P_1-\sin\theta\,P_i$, and $Q=iP_{-i}=-iP_i$. Hence
+\begin{equation}\label{eq:family}
+P_\theta=e^{i\theta}(\cos\theta\,P-i\sin\theta\,Q)=\tfrac12(P+Q)+\tfrac12e^{2i\theta}(P-Q),\qquad b(\theta)=\tfrac12(p+p')+\tfrac12e^{2i\theta}(p-p').
+\end{equation}
+If $X$ is a plane domain with smooth boundary, then $P$ maps $\hX$ onto the complement of horizontal segments, and $Q$ onto the complement of vertical segments. The following proposition is the corresponding statement for all surfaces.
+
+\begin{proposition}\label{prop:full}
+For every $\theta$ and every Borel function $h\ge0$ on $\C$
+\begin{equation}\label{eq:full}
+\int_{\hX}h(P_\theta)|(P_\theta)_\phi|^2=\int_\C h\,dA .
+\end{equation}
+$Z_\theta=P_\theta^{-2}$ belongs to $\cE$, $c(Z_\theta)=-2b(\theta)$, and $\Sph\setminus Z_\theta(M)$ has area $0$.
+\end{proposition}
+\begin{proof}
+\emph{Full area.} Let $P_*=e^{-i\theta}P_\theta=u+iv$; it is enough to prove \eqref{eq:full} for $P_*$. Let $\varkappa$ be the image of the measure $|(P_*)_\phi|^2$ on $\hX$ under $P_*$. A neighbourhood $U$ of $x_1$ is mapped conformally onto $\{|\zeta|>R\}$ for some $R$, and $|(P_*)_\phi|^2$ is integrable over $\hX\setminus U$. So $\varkappa-dA$ is a finite signed measure on $\C$. Let $f\in C_c^\infty(\C)$ be real and $w=f(P_*)$. This function is absolutely continuous along the flows, it vanishes near $x_1$, and $D(w)<\infty$. So \eqref{eq:neumann} holds for $u$ and $w$. By the Cauchy--Riemann equations $|\nabla u|^2=|(P_*)_\phi|^2$ and $\nabla u\cdot\nabla v=0$; so with $\zeta=a+ib$
+\[
+0=\int_{\hX}\nabla u\cdot\nabla f(P_*)=\int_{\hX}(\partial_af)(P_*)|(P_*)_\phi|^2=\int_\C\partial_af\,d\varkappa .
+\]
+Hence $\varkappa$ is invariant under horizontal translations, and so is the finite signed measure $\varkappa-dA$. Therefore $\varkappa=dA$.
+
+\emph{$Z_\theta$ is an embedding.} $P_\theta^2$ is an even function; so $Z_\theta$ is a function on $X$, and (E1) is clear. By \eqref{eq:full} and the change of variables $z=\zeta^{-2}$, which maps $\C\setminus\{0\}$ two-to-one onto $\C\setminus\{0\}$,
+\[
+\int_Xh(Z_\theta)|(Z_\theta)_\phi|^2=\frac12\int_{\hX}h(P_\theta^{-2})\,4|P_\theta|^{-6}|(P_\theta)_\phi|^2=\frac12\int_\C h(\zeta^{-2})\,4|\zeta|^{-6}dA(\zeta)=\int_\C h\,dA .
+\]
+This is (E2) with equality, and (E3) follows by (F3). At $x_1$ we have $Z_\theta=\tau^2(1+b(\theta)\tau^2+\dots)^{-2}=q-2b(\theta)q^2+\dots$.
+
+\emph{$Z_\theta(x_0)=\infty$.} Suppose that the end point $z_0=Z_\theta(x_0)$ is not $\infty$. It is not $Z_\theta(x_1)=0$, by (F7). Let $V_0$ be a disc about $z_0$ whose closure contains neither $0$ nor $\infty$, and let $Z\in\cE$. By (F7) there is a loop $c$ of the end $x_0$ with $Z_\theta(c)\subset V_0$ for which $Z(c)$ is a Jordan curve that separates $0$ from $\infty$. By the second property $Z^{-1/2}$ changes its sign along $c$; so the lift of $c$ to $\hM$ runs from a point $a$ to $ja$. By the first property $P_\theta$, which is a continuous branch of $Z_\theta^{-1/2}$ along this lift, has the same value at $a$ and at $ja$. But $P_\theta$ is odd and different from $0$ at $a$, a contradiction.
+\end{proof}
+
+\section{The disc}\label{s:disc}
+The notation is that of Section~\ref{s:cover}. We write $S=\frac12(P+Q)$, $K=\frac12(P-Q)$ and $\zeta_\lambda=S+\lambda K$ for $\lambda\in\C$. So $S=1/\tau+\frac12(p+p')\tau+O(\tau^3)$, the function $K=\frac12(p-p')\tau+O(\tau^3)$ is holomorphic on $\hX$, also at $x_1$, and $\zeta_\lambda=P_\theta$ for $\lambda=e^{2i\theta}$ by \eqref{eq:family}.
+
+\subsection{All second coefficients lie in the disc}\label{ss:inside}
+\begin{proposition}[area identity]\label{prop:identity}
+Let $Z\in\cE$, $\zeta=Z^{-1/2}=1/\tau+b_Z\tau+O(\tau^3)$, and let $\mathfrak a(Z)$ be the area of $\C\setminus\zeta(\hX)$. For every $\theta$
+\begin{equation}\label{eq:identity}
+2\pi\Re\bigl(e^{-2i\theta}(b(\theta)-b_Z)\bigr)=\int_{\hX}|(\zeta-P_\theta)_\phi|^2+\mathfrak a(Z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\hX_e=\hX\setminus\{|\tau|<e\}$ for small $e>0$. \emph{(i)} $\zeta$ maps $\{|\tau|<e\}$ onto the outside of the Jordan curve $\zeta(\{|\tau|=e\})$. By Lemma~\ref{lem:cover}(b) $\int_{\hX_e}|\zeta_\phi|^2$ is the area inside of this curve minus $\mathfrak a(Z)$, and by Green's formula the area inside is $\pi e^{-2}+O(e^2)$. For $P_\theta$ the omitted area is $0$. So
+\[
+\int_{\hX_e}|\zeta_\phi|^2=\pi e^{-2}-\mathfrak a(Z)+o(1),\qquad\int_{\hX_e}|(P_\theta)_\phi|^2=\pi e^{-2}+o(1).
+\]
+\emph{(ii)} Let $A=e^{-i\theta}$, $x=\Re(A\zeta)$, $u=\Re(AP_\theta)$. By \eqref{eq:CR} the integral of $\Re(\zeta_\phi\overline{(P_\theta)_\phi})$ over $\hX_e$ is $\int_{\hX_e}\nabla x\cdot\nabla u$. Let $k$ be a smooth function of $|\tau|$ on $\hX$ with $k=1$ on $\hX_e$ and $k=0$ near $x_1$. By \eqref{eq:neumann} $\int_{\hX}\nabla(kx)\cdot\nabla u=0$, and $u$ is harmonic for $0<|\tau|<e$; so with $\tau=re^{ia}$
+\begin{align*}
+\int_{\hX_e}\nabla x\cdot\nabla u&=-\int_{|\tau|<e}\nabla(kx)\cdot\nabla u=-e\int_0^{2\pi}x\,\partial_ru\,\big|_{r=e}\,da\\
+&=\int_0^{2\pi}\Bigl[\frac{\Re(Ae^{-ia})}e+e\Re(Ab_Ze^{ia})\Bigr]\Bigl[\frac{\Re(Ae^{-ia})}e-e\Re(Ab(\theta)e^{ia})\Bigr]da+o(1)\\
+&=\pi e^{-2}+\pi\Re\bigl(A^2(b_Z-b(\theta))\bigr)+o(1),
+\end{align*}
+since $\int_0^{2\pi}\Re(Ae^{-ia})\Re(Be^{ia})\,da=\pi\Re(AB)$. \emph{(iii)} We expand $|(\zeta-P_\theta)_\phi|^2$, integrate over $\hX_e$ and let $e\to0$.
+\end{proof}
+
+\begin{corollary}\label{cor:inside}
+$p-p'$ is real and $\ge0$. Let $c_*=-(p+p')$ and $R=p-p'$. For every $Z\in\cE$ we have $|c(Z)-c_*|\le R$. If $|c-c_*|=R$, then $c=c(Z)$ for exactly one $Z\in\cE$, and this is $Z=P_\theta^{-2}$ for some $\theta$. Moreover $R=\frac1{2\pi}\int_{\hX}|(P-Q)_\phi|^2$, and $R=0$ if and only if $P=Q$, if and only if all embeddings of $(M,\iota)$ are equivalent.
+\end{corollary}
+\begin{proof}
+Let $b_*=\frac12(p+p')$ and $\delta=\frac12(p-p')$; so $b(\theta)=b_*+e^{2i\theta}\delta$. By \eqref{eq:identity} $\Re(e^{-2i\theta}b_Z)\le\Re(e^{-2i\theta}b(\theta))$ for all $Z\in\cE$ and all $\theta$, with equality only if $\zeta-P_\theta$ is constant; then it is $0$, since it is odd, and $Z=Z_\theta$. For $Z=Z_{\theta'}$ we get $\Re(e^{2i(\theta'-\theta)}\delta)\le\Re\delta$ for all $\theta,\theta'$. So $\delta$ is real and $\ge0$. Hence $\Re(e^{-2i\theta}(b_Z-b_*))\le\delta$ for all $\theta$, that is, $|b_Z-b_*|\le\delta$, and equality implies $b_Z=b(\theta)$ and $Z=Z_\theta$ for some $\theta$. Since $c(Z)=-2b_Z$, this is the claim about the disc, and by \eqref{eq:family} and Proposition~\ref{prop:full} every point of its boundary is attained. The formula for $R$ is \eqref{eq:identity} for $Z=Q^{-2}$ and $\theta=0$. If $R=0$, then $\cE$ has only one element, $P=Q$, and all embeddings are equivalent. Conversely, if all embeddings are equivalent, then $\cE$ has only one element, $P^{-2}=Q^{-2}$, and $P=Q$ by \eqref{eq:Ptheta}.
+\end{proof}
+
+\subsection{Every point of the disc is attained}\label{ss:attained}
+Let $\T=\{|\lambda|=1\}$. For $\lambda\in\T$ the function $\zeta_\lambda$ is injective on $\hX$ outside of a null set, by Proposition~\ref{prop:full} and Lemma~\ref{lem:cover}(b). We show that this is true for $|\lambda|<1$, too. A point where injectivity fails for some $\lambda$ with $|\lambda|<1$ is a pair $(x,y)$ with $|K(x)-K(y)|>|S(x)-S(y)|$. So we have to show that no orbit crosses the set where these two numbers are equal. For one $\lambda\in\T$ the equation $\zeta_\lambda(x)=\zeta_\lambda(y)$ holds only for a null set of pairs of orbits; but there are uncountably many $\lambda$. The following lemma, a consequence of the asymptotic linearity of embeddings, allows us to treat all of them at the same time.
+
+For $x\in\hM$ and $l,\kappa>0$ let $\gamma_x=\{\phi_sx:|s|\le l\}$, and let $Y_x\subset\hX$ be the image of $\{\psi_t\phi_sx:|s|\le l,|t|<\kappa\}$. For a curve $\gamma$ in $\C$ let $N_r(\gamma)$ be the set of the points at a distance $\le r$ from $\gamma$.
+
+\begin{lemma}\label{lem:strip}
+Let $\lambda\in\T$ and $g=\zeta_\lambda$. For almost every $x\in\hM$ the curve $g(\gamma_x)$ has a finite length $\cL$, and
+\[
+\area\bigl(N_r(g(\gamma_x))\setminus g(Y_x)\bigr)\le C(\cL+r)r\ \text{ for all }r>0,\qquad\area\bigl(N_r(g(\gamma_x))\setminus g(Y_x)\bigr)=o(r)\ \text{ as }r\to0,
+\]
+with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+\emph{Small discs.} We claim that for almost every $y\in\hM$ and every $\kappa'>0$
+\begin{equation}\label{eq:smalldisc}
+\area\bigl(B(g(y),r)\setminus g(\{\psi_t\phi_sy:|s|,|t|<\kappa'\})\bigr)=o(r^2)\qquad(r\to0).
+\end{equation}
+Let $y_1\in M$ be the image of $y$. We apply \cite[Proposition~3.1]{I} to the embedding $Z=g^{-2}$ of $(M,\iota)$ at $y_1$, with $s_0=0$ and $N=10$. For small $r'>0$ it gives a number $b_{r'}\ne0$ such that the map $\tilde z(s,t)=(Z(\psi_{r't}\phi_{r's}y_1)-Z(y_1))/b_{r'}$ on $(-20,20)^2$ has the following properties as $r'\to0$. It tends to $s+it$ in measure; on $\tilde U=\{(s,t):r's\in\Sigma,|\tilde z|<10\}$ the derivative $\partial_t\tilde z$ tends to $i$ in $L^2$; and $\tilde z(\tilde U)$ covers $B(0,10)$ up to area $o(1)$. As in the proof of \cite[Lemma~8.2]{II} it follows by Fubini's theorem that for all $s\in(-2,2)$ outside of a set of measure $o(1)$ we have $r's\in\Sigma$ and $|\tilde z(s,t)-(s+it)|=o(1)$ for all $|t|\le2$. Let $\Omega'$ be the set of the points $(s,t)\in(-2,2)^2$ with these $s$. The points of $\tilde U\setminus\Omega'$ that are mapped into $B(0,1)$ form a set of measure $o(1)$, and the area of its image is at most the integral of $|\partial_t\tilde z|^2$ over it, which is $o(1)$. So $\tilde z(\Omega')$ covers $B(0,1)$ up to area $o(1)$. In other words, the points $\psi_{t}\phi_{s}y_1$ on the lines that belong to $\Omega'$ are mapped by $Z$ into a small disc about $Z(y_1)\ne0,\infty$, and they cover $B(Z(y_1),|b_{r'}|)$ up to area $o(|b_{r'}|^2)$. Since $b_{r'}\to0$ and $b_{r'/2}/b_{r'}\to\frac12$, every small number lies between $\frac13|b_{r'}|$ and $|b_{r'}|$ for some small $r'$. Along the lifts of these lines that start near $y$ the function $g$ is the branch of $Z^{-1/2}$ with the value $g(y)$ at $y$, and this branch is conformal near $Z(y_1)$. This gives \eqref{eq:smalldisc}.
+
+\emph{The strip.} For almost every $x$ the curve $\gamma=g(\gamma_x)$ has a finite length $\cL=\int_{-l}^l|g_\phi(\phi_sx)|\,ds>0$, and \eqref{eq:smalldisc} holds at $y=\phi_sx$ for almost every $s$; for $|s|<l$ and small $\kappa'$ the set in \eqref{eq:smalldisc} is contained in $g(Y_x)$. If $4r\ge\diam\gamma$, then $N_r(\gamma)$ is contained in a disc of radius $5r$. Let $4r<\diam\gamma$. For every $z\in N_r(\gamma)$ the part of $\gamma$ in $B(z,2r)$ has at least the length $r$. So by Fubini's theorem
+\[
+r\area(N_r(\gamma)\setminus g(Y_x))\le\int_{\C\setminus g(Y_x)}\length(\gamma\cap B(z,2r))\,dA(z)=\int_{-l}^l|g_\phi(\phi_sx)|\area\bigl(B(g(\phi_sx),2r)\setminus g(Y_x)\bigr)ds.
+\]
+The right side is at most $4\pi r^2\cL$, and by \eqref{eq:smalldisc} and dominated convergence it is $o(r^2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:nocrossing}
+For almost every $(x,y)\in\hM\times\hM$ we have $|S(\phi_sx)-S(y)|\ne|K(\phi_sx)-K(y)|$ for all $s\in\R$, and $|S(\psi_tx)-S(y)|\ne|K(\psi_tx)-K(y)|$ for all $t\in\R$.
+\end{lemma}
+\begin{proof}
+By symmetry it is enough to consider $\phi$ and $|s|\le l$ for a fixed $l$. Off a neighbourhood of $x_1$ the functions $P$ and $Q$ are bounded, because they are injective and map this neighbourhood onto a neighbourhood of $\infty$. So $|K|\le B$ almost everywhere with a constant $B$. Let $\mathcal Y$ be the set of the pairs $(x,y)$ for which $|S(a)-S(y)|=|K(a)-K(y)|$ for some $a\in\gamma_x$. For $(x,y)\in\mathcal Y$ let $a$ be the first point of this kind on $\gamma_x$, and let $\lambda(x,y)\in\T$ be a number with
+\[
+S(a)-S(y)+\lambda(x,y)(K(a)-K(y))=0,\quad\text{that is,}\quad\zeta_{\lambda(x,y)}(a)=\zeta_{\lambda(x,y)}(y);
+\]
+if both differences are $0$, we take $\lambda(x,y)=1$. These are measurable functions.
+
+We fix $\kappa>0$ and a typical $x$, so that the statements of Lemma~\ref{lem:strip} hold for $x$ and almost every $\lambda\in\T$. For $n\in\N$ and $\om\in\T$ let $\lambda_i=\om e^{2\pi ii/n}$, $0\le i<n$, and let $i(x,y)$ be an index with $|\lambda_i-\lambda(x,y)|\le\pi/n$. For $i=i(x,y)$ we have $|\zeta_{\lambda_i}(a)-\zeta_{\lambda_i}(y)|=|\lambda_i-\lambda(x,y)||K(a)-K(y)|\le r_n:=2\pi B/n$. So $\zeta_{\lambda_i}(y)$ lies in $N_{r_n}(\zeta_{\lambda_i}(\gamma_x))$, and if $y\notin Y_x$, then for almost every such $y$ it does not lie in $\zeta_{\lambda_i}(Y_x)$, since $\zeta_{\lambda_i}$ is injective. With \eqref{eq:full} we get
+\[
+\int_{\{y\in\hX\setminus Y_x:(x,y)\in\mathcal Y\}}\bigl|\bigl(\zeta_{\lambda_{i(x,y)}}\bigr)_\phi(y)\bigr|^2\le\sum_{i<n}\area\bigl(N_{r_n}(\zeta_{\lambda_i}(\gamma_x))\setminus\zeta_{\lambda_i}(Y_x)\bigr).
+\]
+We take the mean over $\om\in\T$. The right side becomes $n$ times the mean over $\lambda\in\T$ of the numbers in Lemma~\ref{lem:strip} for $r=r_n$. The lengths of the curves $\zeta_\lambda(\gamma_x)$ are bounded uniformly in $\lambda$; so this tends to $0$ as $n\to\infty$, by Lemma~\ref{lem:strip} and dominated convergence. On the left side $\lambda_{i(x,y)}\to\lambda(x,y)$. By Fatou's lemma
+\[
+S_\phi(y)+\lambda(x,y)K_\phi(y)=0\qquad\text{for almost every }y\notin Y_x\text{ with }(x,y)\in\mathcal Y .
+\]
+The measure of $Y_x$ tends to $0$ as $\kappa\to0$, by \cite[Lemma~2.7(a)]{I}; so this holds for almost every $(x,y)\in\mathcal Y$. For almost every $y$ the numbers $S_\phi(y)$ and $K_\phi(y)$ are not both $0$, since $P_\phi\ne0$ almost everywhere. So for almost every $y$ there is at most one $\lambda(y)\in\T$ with $S_\phi(y)+\lambda(y)K_\phi(y)=0$, and for almost every $x$ with $(x,y)\in\mathcal Y$ the orbit of $x$ contains a point $a$ with $\zeta_{\lambda(y)}(a)=\zeta_{\lambda(y)}(y)$. Here $y$, and with it the embedding $\zeta_{\lambda(y)}^{-2}$ and its value at $y$, are fixed. By (F2) almost no orbit takes this value. So $\mathcal Y$ is a null set.
+\end{proof}
+
+\begin{lemma}[contraction]\label{lem:contraction}
+There is a null set $O\subset\hM$ such that $|K(x)-K(y)|\le|S(x)-S(y)|$ for all $x,y\in\hM\setminus O$.
+\end{lemma}
+\begin{proof}
+For almost every $y$ the following holds by Lemma~\ref{lem:nocrossing}: along almost every orbit the continuous function $|S-S(y)|-|K-K(y)|$ has no zeros. So the set $\{x:|K(x)-K(y)|<|S(x)-S(y)|\}$ is invariant under the flows and under $\iota$. It contains a neighbourhood of $x_1$ up to a null set, because $S\to\infty$ and $K\to0$ at $x_1$. By Lemma~\ref{lem:cover}(a) it has full measure. So the inequality holds for almost every pair. Let $\mathfrak m$ be the image of a finite measure that is equivalent to the measure of $\hM$ under $(S,K):\hM\to\C^2$. Then $|k-k'|\le|s-s'|$ for all pairs of points $(s,k),(s',k')$ in the support of $\mathfrak m$, and almost every point of $\hM$ is mapped into the support.
+\end{proof}
+
+\begin{proposition}\label{prop:lambda}
+For $|\lambda|\le1$ the map $Z_\lambda=\zeta_\lambda^{-2}$ belongs to $\cE$, and $c(Z_\lambda)=c_*-\lambda R$.
+\end{proposition}
+\begin{proof}
+For $|\lambda|=1$ this is Proposition~\ref{prop:full}. Let $|\lambda|<1$, and let $O$ be as in Lemma~\ref{lem:contraction}; we enlarge $O$ such that $P$ is injective on $\hX$ outside of $O$. For $x,y\notin O$
+\[
+|\zeta_\lambda(x)-\zeta_\lambda(y)|\ge(1-|\lambda|)|S(x)-S(y)|\ge\tfrac12(1-|\lambda|)|P(x)-P(y)|.
+\]
+So on $E=\zeta_\lambda(\hX\setminus O)$ there is an injective Lipschitz map $k$ with $P=k\circ\zeta_\lambda$ off $O$, and we extend $k$ to a Lipschitz map of $\C$. It maps null sets to null sets, and the preimage of a null set under $P$ is a null set; hence the preimage of a null set under $\zeta_\lambda$ is a null set. So by Rademacher's theorem $k$ is differentiable at $w=\zeta_\lambda(x)$ for almost every $x$. By continuity $P=k\circ\zeta_\lambda$ on the whole orbits of almost every $x$, and by the chain rule
+\[
+P_\phi(x)=dk_w\bigl((\zeta_\lambda)_\phi(x)\bigr),\qquad iP_\phi(x)=P_\psi(x)=dk_w\bigl(i(\zeta_\lambda)_\phi(x)\bigr).
+\]
+As $P_\phi\ne0$ almost everywhere, $dk_w$ is the multiplication by the complex number $P_\phi(x)/(\zeta_\lambda)_\phi(x)$, for almost every $x$. So the Jacobian $\mathcal J_k$ of $k$ satisfies $\mathcal J_k(\zeta_\lambda)=|P_\phi|^2/|(\zeta_\lambda)_\phi|^2$. By \eqref{eq:full} for $P$ and by the area formula for the injective Lipschitz map $k$ on $E$ we get for Borel functions $h\ge0$
+\[
+\int_{\hX}h(\zeta_\lambda)|(\zeta_\lambda)_\phi|^2=\int_{\hX}\frac{h(\zeta_\lambda)}{\mathcal J_k(\zeta_\lambda)}|P_\phi|^2=\int_{k(E)}\Bigl(\frac h{\mathcal J_k}\Bigr)(k^{-1}(\xi))\,dA(\xi)\le\int_Eh\,dA .
+\]
+As in the proof of Proposition~\ref{prop:full} this gives (E2) for $Z_\lambda$; (E1) is clear, and (E3) follows by (F3). At $x_1$ we have $\zeta_\lambda=1/\tau+\frac12(p+p'+\lambda(p-p'))\tau+\dots$; so $Z_\lambda=q-(p+p'+\lambda(p-p'))q^2+\dots$. Finally $Z_\lambda(x_0)=\infty$ is shown as in the proof of Proposition~\ref{prop:full}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:disc}]
+The existence and uniqueness of $P$ and $Q$ is Proposition~\ref{prop:slits}. Corollary~\ref{cor:inside} contains the other statements of (b), the statement (d), the inclusion of the set $\{c(Z)\}$ in the disc, and the uniqueness in (c). By Proposition~\ref{prop:lambda} $\lambda\mapsto c(Z_\lambda)$ maps the closed unit disc onto the disc $\{|c-c_*|\le R\}$.
+\end{proof}
+
+\subsection{One isolated atom: proof of Theorem~\ref{thm:oneatom}}\label{ss:oneatom}
+\begin{proof}[Proof of Theorem~\ref{thm:oneatom}]
+\emph{\textup{(i)} and \textup{(ii)}.} After a map $z\mapsto az+b$, which does not change the balance, an embedding that sends $x_0$ to $\infty$ belongs to $\cE$. The only end point in $\C$ is $Z(x_1)=0$. So by Lemma~\ref{lem:isolated}(b) $Z\in\cE$ is balanced if and only if $c(Z)=0$. By Theorem~\ref{thm:disc} there is such a $Z$ if and only if $|c_*|\le R$, and this is (ii). As $p-p'\ge0$ and $|p+p'|^2-|p-p'|^2=4\Re(p\overline{p'})$, (ii) and (iii) are equivalent.
+
+\emph{Equality.} If $|c_*|=R$, then $0$ lies on the boundary of the disc, and by Theorem~\ref{thm:disc}(c) and (d) there is exactly one $Z\in\cE$ with $c(Z)=0$.
+
+\emph{Strict inequality.} Let $|c_*|<R$, $\lambda=c_*/R$ and $Z=Z_\lambda$; so $c(Z)=0$. We have $\int_{\hX}|K_\phi|^2=\frac14\int_{\hX}|(P-Q)_\phi|^2=\frac\pi2R$, and \eqref{eq:identity} with $\theta=0$ gives $\pi R(1-\Re\lambda)=\frac\pi2R|1-\lambda|^2+\mathfrak a(Z_\lambda)$, that is,
+\begin{equation}\label{eq:omitted}
+\mathfrak a(Z_\lambda)=\tfrac\pi2R(1-|\lambda|^2)\qquad(|\lambda|\le1).
+\end{equation}
+So $\Sph\setminus Z(M)$ has positive area. As $Z(M)$ contains a neighbourhood of $0$ up to a null set, there is a compact set $H\subset\C\setminus\{0\}$ of positive area with $|H\cap Z(M)|=0$. For $\mu\in L^\infty(H)$ with $\|\mu\|<1$ let $f_\mu$ be the quasiconformal homeomorphism of $\Sph$ with $\dbar f_\mu=\mu\,\partial f_\mu$, $f_\mu(0)=0$, $f_\mu(\infty)=\infty$ and $f_\mu'(0)=1$; it is holomorphic off $H$. As in the proof of \cite[Proposition~9.1]{II} $f_\mu\circ Z$ is an embedding; so it belongs to $\cE$, and $c(f_\mu\circ Z)=\frac12f_\mu''(0)$. The Taylor coefficients of $f_\mu$ at $0$ are holomorphic functions of $\mu$ \cite{AhB}, and for $e\to0$ we have $f_{e\mu}=z+eg+O(e^2)$ with
+\[
+g(z)=-\frac1\pi\int_H\frac{\mu(w)\,z^2}{w^2(w-z)}\,dA(w),
+\]
+since $\dbar g=\mu$, $g(0)=g'(0)=0$ and $g(z)=O(|z|)$ at $\infty$. So the derivatives of $\frac12f_\mu''(0)$ and $\frac16f_\mu'''(0)$ at $\mu=0$ are $-\frac1\pi\int\mu w^{-3}dA$ and $-\frac1\pi\int\mu w^{-4}dA$. Choose $\mu_1,\mu_2\in L^\infty(H)$ with $\int\mu_1w^{-3}=1$, $\int\mu_2w^{-3}=0$ and $\int\mu_2w^{-4}=1$. By the implicit function theorem there is for small complex $t$ a holomorphic function $s(t)$ with $s(0)=s'(0)=0$ such that $f_\mu''(0)=0$ for $\mu=s(t)\mu_1+t\mu_2$. The third coefficients of these maps have the derivative $-\frac1\pi$ at $t=0$; so they are different for different small $t$. The maps $f_\mu\circ Z$ are pairwise different elements of $\cE$ with $c=0$, and different elements of $\cE$ are not equivalent.
+\end{proof}
+
+\begin{remark}\label{rem:force}
+In terms of a measure the theorem reads as follows. Let $\nu$ be a solution off its atoms with $\nu(\C)\ne0$ whose only atom $0$, of mass $m$, is an isolated point of the support, and suppose that its surface is connected. Let $\nu=\nu_Z$ with $Z\in\cE$, after a dilation and a multiplication of $\nu$ by a number $e^{i\theta}$, see (F8). If $Z'\in\cE$, then $f=Z'\circ Z^{-1}$ is defined almost everywhere on $Z(M)$, it is an injective holomorphic function near $0$, $f(z)=z+cz^2+\dots$, and by Lemma~\ref{lem:isolated}(b) the number $C(\nu)(0)$ becomes $C(\nu)(0)-mc$ if $\nu=\nu_Z$ is replaced by $\nu_{Z'}$. So \emph{the possible forces on the atom fill a closed disc}, and the measure can be balanced by a change of the embedding if and only if $C(\nu)(0)/m$ lies in the disc with the centre $c_*-c(Z)$ and the radius $R$.
+\end{remark}
+
+\subsection{Two atoms and total charge zero}\label{ss:twoatoms}
+Let $(M,\iota,\eps)$ have exactly the two ends $x_1$ and $x_0$, let (N) hold, and let both ends be isolated with $\eps$ constant near them. By \eqref{eq:balancepoint} a balanced embedding sends $x_0$ to $\infty$, or $x_1$ to $\infty$, or none of them. The first two cases are the subject of Theorem~\ref{thm:oneatom}. In the third case the measure has two atoms and $\nu(\C)=0$.
+
+\begin{proposition}\label{prop:twoatoms}
+For $Z\in\cE$ let $c_1=c(Z)$, and let $1/Z=\kappa(q_0+c_0q_0^2+O(q_0^3))$ in the natural coordinate $q_0$ of $x_0$. There is a balanced embedding for which $\infty$ is not an end point if and only if $c_0c_1=\kappa$ for some $Z\in\cE$.
+\end{proposition}
+\begin{proof}
+The balance points of $Z\in\cE$ are $a_1(Z)=-1/c_1$ and $a_0(Z)=-c_0/\kappa$. By \eqref{eq:balancepoint} $L\circ Z$ is balanced at both ends if and only if $L^{-1}(\infty)=a_1(Z)=a_0(Z)$. As $a_1(Z)\ne0$ and $a_0(Z)\ne\infty$, the two points are equal if and only if $c_0c_1=\kappa$, and then $L^{-1}(\infty)$ is not an end point.
+\end{proof}
+
+By Theorem~\ref{thm:disc} the numbers $c_1$ fill a disc, and so do the numbers $c_0$; for these one replaces $Z$ by $1/(\kappa Z)$, which exchanges the two ends. But the three numbers belong to the same embedding, and we have no description of the range of $c_0c_1/\kappa$ of this simplicity. In numerical experiments for the complement of a disc this range is not a disc. There is a reason: under a variation of the image the derivative of $c_0c_1/\kappa$ is given by a quadratic differential with two zeros, which in general is not the square of a differential on a double cover that is known in advance. So this case is treated together with the case of three and more ends in Section~\ref{s:systems}.
+
+\section{Compactness, and infinitely many ends}\label{s:compact}
+\begin{proof}[Proof of Theorem~\ref{thm:finite}\textup{(a)}]
+Let $Z_n\in\cE$. By (F4) a subsequence converges almost everywhere to a map $Z$ that satisfies (E1) and (E2).
+
+\emph{At $x_1$.} The functions $g_n=Z_n\circ q_1^{-1}$ are injective and holomorphic on the disc $\{|q_1|<\rho_1\}$ with $g_n(0)=0$, $g_n'(0)=1$, and they do not take the value $\infty=Z_n(x_0)$. So they form a normal family, every limit function is injective and has the same normalization, and by Koebe's theorem the image of $g_n$ contains $\{|z|<\rho_1/4\}$. As $Z_n\to Z$ almost everywhere, $g_n$ converges locally uniformly, and $Z=q_1+O(q_1^2)$ at $x_1$. In particular $Z$ is not constant, so it is an embedding by (F3).
+
+\emph{At another isolated end $x_j$.} On the disc of $x_j$ the injective maps $Z_n\circ q_j^{-1}$ do not take the values in $\{|z|<\rho_1/4\}$. So they form a normal family of maps into $\Sph$, and every limit function agrees almost everywhere with $Z\circ q_j^{-1}$, which is injective by Lemma~\ref{lem:isolated}(a). Hence $Z_n\circ q_j^{-1}\to Z\circ q_j^{-1}$ locally uniformly in the spherical metric. So the end points and the coefficients of the expansions converge, if one uses $1/Z_n$ at an end with $Z(x_j)=\infty$. If $x_0$ is isolated, we get $Z(x_0)=\lim Z_n(x_0)=\infty$, and $Z\in\cE$.
+
+\emph{$x_0$ not isolated.} Suppose that the end point $z=Z(x_0)$ is not $\infty$. It is not $0=Z(x_1)$. Let $V_0$ be a disc about $z$ whose closure contains neither $0$ nor $\infty$. By (F7) there is a family of positive measure of loops $c$ of the end $x_0$ such that $Z(c)$ is a Jordan curve in $V_0$ that separates $z$ from $0$. We fix a typical loop $c$ of this family. For typical points $y$ near $x_1$ and for most typical points $y'$ far out in the end $x_0$ the curve $Z(c)$ separates $Z(y)$ from $Z(y')$; so $n_c(y,y')=\pm1$ by \eqref{eq:winding}. For fixed $n$ we can choose such points with $Z_n(y)$ arbitrarily close to $0$ and $Z_n(y')$ arbitrarily close to $\infty$. By \eqref{eq:winding} for $Z_n$ the index of $(0,\infty)$ with respect to $Z_n(c)$ is $\pm1$, so $\arg Z_n$ has the increment $\pm2\pi$ along $c$, for every $n$. By (F4) a further subsequence converges uniformly on $c$. As $Z(c)$ contains neither $0$ nor $\infty$, $\arg Z$ has the increment $\pm2\pi$ along $c$. But $Z(c)$ lies in $V_0$, a contradiction. So $Z(x_0)=\infty$ and $Z\in\cE$.
+\end{proof}
+
+Convergence almost everywhere of subsequences is convergence in measure on sets of finite measure, and this topology is metrizable. So $\cE$ is a compact metrizable space, and by what has been shown, for every isolated end $x_j$ the end point $Z(x_j)$ and the balance point $a_j(Z)$ are continuous functions on $\cE$ with values in $\Sph$; for $j\ne0$ this is true for the numbers $\alpha_j\ne0$ and $c_j$ in the expansion $Z=Z(x_j)+\alpha_j(q_j+c_jq_j^2+\dots)$, too.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}\textup{(b)} and \textup{(c)}]
+In both cases the condition is necessary; for (c) we take $a=L^{-1}(\infty)$, if $L\circ Z$ is balanced. Let $x_1$ be an isolated end different from $x_0$ (in (c) $x_0$ is any end), and let $\cE$ be the class of $(x_1,x_0)$. Conditions on the ends are not changed if an embedding is replaced by an equivalent one and $a$ by the corresponding point, and in (b) by $\alpha Z+\beta$. So in both cases we may take the embeddings in $\cE$.
+
+(b) By Lemma~\ref{lem:isolated}(b) the set of all $Z\in\cE$ that are balanced at $x_j$ is $\{c_j=0\}$, for $j\ne0$. These sets are closed in the compact space $\cE$, and by assumption finitely many of them have a common element. So there is $Z\in\cE$ that is balanced at all ends except for $x_0$, and $Z(x_0)=\infty$.
+
+(c) The sets $\{(Z,a)\in\cE\times\Sph:a_j(Z)=a\}$, $j\in J$, are closed in a compact space, and finitely many of them have a common element. So there is a pair $(Z,a)$ with $a_j(Z)=a$ for all $j\in J$. As $a_j(Z)\ne Z(x_j)$, $a$ is not an end point. Let $L$ be a M\"obius map with $L(a)=\infty$. By \eqref{eq:balancepoint} $L\circ Z$ is balanced at all ends, and $\infty$ is not one of its end points.
+\end{proof}
+
+If an atom is not isolated, the number $c_j$ is not defined, and the balance is the existence of the limit \eqref{eq:pv}. The set of the embeddings for which this limit exists and is $0$ need not be closed, and the argument fails.
+
+\section{Functions with poles at given points}\label{s:poles}
+
+\subsection{The open part of a surface}\label{ss:open}
+A \emph{flat disc} is a measurable set $U\subset X$ with a map $q$ that maps $U$, up to null sets, bijectively onto a disc $\{|q|<r\}$ in $\C$ and the measure of $X$ to the area, such that for almost every $x\in M$ over $U$, with a sign that depends on $x$,
+\[
+q(\phi_sx)=q(x)\pm s,\qquad q(\psi_tx)=q(x)\pm it,
+\]
+as long as the right sides stay in the disc. As in Lemma~\ref{lem:isolated}(a) an embedding $Z_0$ is, up to null sets, a conformal map of $U$ onto an open set in $\Sph$. Let $\Xo$ be the union of all flat discs and of all isolated ends, together with their centres $x_j$. By means of $Z_0$ we regard $\Xo$ as an open subset of $\Sph$. So it is a Riemann surface with at most countably many components, embeddings are injective and holomorphic on $\Xo$, and by Weyl's lemma holomorphic functions on $X$ with finite Dirichlet integral are holomorphic on $\Xo$; such a function has no singularity at an isolated point.
+
+\begin{definition}\label{def:open}
+$(M,\iota)$ is \emph{almost everywhere open} if $X\setminus\Xo$ is a null set.
+\end{definition}
+
+\begin{lemma}\label{lem:open}
+Let $\nu$ be a solution off its atoms that is given by an item $(M,\iota,\eps,Z)$. Suppose that $(\cC\nu)^2$ agrees almost everywhere on an open set $G\subset\C$ with a meromorphic function that does not vanish identically on any component of $G$, and that $\cC\nu=0$ almost everywhere off $G$. Then $(M,\iota)$ is almost everywhere open, and $\Xo$ contains $G$ without the zeros and poles of $(\cC\nu)^2$, if $\Xo$ is identified with $Z(\Xo)$. This is the case if $\supp\nu$ has area $0$. If moreover $\C\setminus\supp\nu$ is connected, then $\Xo$ is connected.
+\end{lemma}
+\begin{proof}
+Let $U_0\subset G$ be a small disc on which $F^2=(\cC\nu)^2$ has no zeros and poles, $h$ a holomorphic branch of $(F^2)^{1/2}$ on $U_0$ and $W=\int h\,dz$. As $Z_\phi=\eps/F(Z)$, along almost every orbit over $U_0$ the derivative of $W(Z(\phi_sx))$ is $1$ or $-1$ for almost every $s$. So the imaginary part of this function of $s$ is constant, and the real part is monotone: otherwise it would take the values of an interval twice, and this is impossible by (F2), as in the proof of Lemma~\ref{lem:isolated}(c). Hence the sign does not change. So the orbits of $\phi$ over $U_0$ are horizontal lines in the coordinate $W$, and those of $\psi$ are vertical lines; also the measure is $|h|^2dA$. So $U_0$ is a union of flat discs. Since $Z(M)=\{F\ne0\}$ up to a null set, this proves the first statement. If $\supp\nu$ has area $0$, let $G$ be the union of the components of $\C\setminus\supp\nu$ on which $F$ does not vanish identically. If moreover $\C\setminus\supp\nu$ is connected, then $G$ without the zeros of $F$ is connected. Every component of $\Xo$ is an open set, so it has positive area and meets this set. Hence $\Xo$ is connected.
+\end{proof}
+
+\subsection{Principal functions}\label{ss:principal}
+For every $y\in\Xo$ we fix a holomorphic coordinate $q_y$ with $q_y(y)=0$; at an isolated end this is the natural coordinate. For a function $g$ that is meromorphic near $y$ let $\cf g{y,l}$ be the coefficient of $q_y^l$ in its Laurent series. Let $\cA$ be the space of all holomorphic functions $g:X\to\C$ with $\ip gg<\infty$, modulo constants, where
+\[
+\ip gh=\int_Xg_\phi\overline{h_\phi},\qquad\|g\|=\ip gg^{1/2}.
+\]
+By (F5) $\cA$ is a Hilbert space, because $g_\psi=ig_\phi$ is a closed condition. A \emph{polar part} $A$ consists of finitely many points $y\in\Xo$ and finite sums $\sum_{l\ge1}A_{y,l}q_y^{-l}$ at these points. For a polar part $A$ and a function $g$ that is meromorphic at these points let
+\[
+\pair Ag=\sum_{y,\,l\ge1}l\,A_{y,l}\cf g{y,l}.
+\]
+
+\begin{proposition}\label{prop:principal}
+\begin{enumerate}
+\item[(a)] For every polar part $A$ there is, up to a constant, exactly one function $P_A$ that is holomorphic on $X$ except for the polar part $A$ at the points of $A$, and has finite Dirichlet integral off every neighbourhood of these points, such that $\int_X\nabla\Re P_A\cdot\nabla w=0$ for all $w\in\cW$ that vanish near these points.
+\item[(b)] Let $Q_A=-iP_{iA}$, $S_A=\frac12(P_A+Q_A)$ and $K_A=\frac12(P_A-Q_A)$. The function $S_A$ has the polar part $A$ and is linear in $A$, and $K_A\in\cA$ is antilinear in $A$.
+\item[(c)] For $g\in\cA$ and polar parts $A,B$
+\begin{equation}\label{eq:kernel}
+\ip g{K_A}=\pi\pair Ag,\qquad\pair A{S_B}=\pair B{S_A}.
+\end{equation}
+\item[(d)] Let $t$ be an embedding and $r$ a rational function whose poles are values of $t$ at points of $\Xo$, let $A$ be the polar part of $r\circ t$ and $g=r\circ t-S_A$. Then $g\in\cA$ and
+\begin{equation}\label{eq:areagrunsky}
+\|g\|^2+\int_{\Sph\setminus t(M)}|r'|^2\,dA=\|K_A\|^2 .
+\end{equation}
+\item[(e)] The functionals $g\mapsto\cf g{y,l}$, $l\ge1$, and $g\mapsto\cf g{y,0}-\cf g{y',0}$, $y,y'\in\Xo$, are bounded on $\cA$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The proof is that of Proposition~\ref{prop:slits}, with $\cW$ modulo constants in the place of $\cO$ and with the following changes. Let $\xi_A=\sum_y\chi_y\Re\sum_lA_{y,l}q_y^{-l}$ with cut-off functions $\chi_y$ about the points of $A$, and let $\Delta_A$ be the sum of the Laplacians of the summands in the coordinates $q_y$. Its integral over each of the discs is $0$; so $\int w\,\Delta_A$ does not change if a constant is added to $w$, and by Poincar\'e's inequality it is a bounded functional. The space $\cW$ modulo constants is complete by (F5). This gives a real function $u=\xi_A+w_A$ with $w_A\in\cW$ and $\int_X\nabla u\cdot\nabla w=0$ for all $w\in\cW$ that vanish near the points of $A$. \emph{The conjugate function:} let $\zeta_0$ be an embedding that sends one point of $A$ to $\infty$, and let $N$ be the set of the images of the other points of $A$. As in the proof of Lemma~\ref{lem:conjugate} the function $k$ with $k(\zeta_0)=(u_\phi+iu_\psi)/\overline{(\zeta_0)_\phi}$ on $\zeta_0(M)$ and $k=0$ elsewhere is in $L^2_{\mathrm{loc}}(\C\setminus N)$ and has the divergence $0$ there. Near a point of $N$ $u\circ\zeta_0^{-1}$ is the real part of a holomorphic function with a pole; so $ik$ has no periods, $ik=\nabla\Phi$ in $\C\setminus N$ with a single valued function $\Phi$, and $v=\Phi\circ\zeta_0$ is the conjugate function of $u$. We put $P_A=u+iv$. The uniqueness is shown as in Proposition~\ref{prop:slits}.
+
+(b) By the uniqueness $A\mapsto P_A$ is real-linear, up to constants, and $P_{iA}=iQ_A$, $Q_{iA}=iP_A$. So $S_{iA}=iS_A$ and $K_{iA}=-iK_A$.
+
+(c) \emph{Boundary terms.} For small $e>0$ let $X_e$ be $X$ without the discs $\{|q_y|<e\}$ about the points in question. Let $u=\Re P_A$, and let $x$ be a real function on $X$, absolutely continuous along the flows, with finite Dirichlet integral off the points of $A$ and harmonic near them except for the points themselves. As in the proof of Proposition~\ref{prop:identity}
+\begin{equation}\label{eq:boundary}
+\int_{X_e}\nabla x\cdot\nabla u=-\sum_y\int_{|q_y|=e}x\,\partial_ru\,ds .
+\end{equation}
+For $x=\Re g$ with $g\in\cA$ the right side is $\pi\Re\pair Ag+o(1)$. By \eqref{eq:CR} this means that the integrals of $g_\phi\overline{(P_A)_\phi}$ over $X_e$ have for $e\to0$ a limit, which we denote by $\ip g{P_A}$, and that $\Re\ip g{P_A}=\pi\Re\pair Ag$. So $\Re\ip g{Q_A}=\Re\ip{ig}{P_{iA}}=-\pi\Re\pair Ag$, hence $\Re\ip g{K_A}=\pi\Re\pair Ag$ and $\Re\ip g{S_A}=0$. With $ig$ in the place of $g$ we get the first equation in \eqref{eq:kernel} and
+\begin{equation}\label{eq:orthogonalS}
+\ip g{S_A}=0\qquad\text{for }g\in\cA .
+\end{equation}
+For $x=\Re P_A$ and $u=\Re P_B$ the right side of \eqref{eq:boundary} is
+\[
+\pi\sum_{y,l}l\,e^{-2l}\Re(A_{y,l}\overline{B_{y,l}})+\pi\Re\pair B{P_A}-\pi\Re\pair A{P_B}+o(1).
+\]
+The left side is symmetric in $A$ and $B$; so $\Re\pair B{P_A}=\Re\pair A{P_B}$. As $Q_A=-iP_{iA}$, the same follows for $Q_A$, $Q_B$ and then for $S_A$, $S_B$. We replace $A$ by $iA$ and get the second equation in \eqref{eq:kernel}.
+
+(d) By \eqref{eq:boundary} with $x=u=\Re P_A$ we have $\int_{X_e}|(P_A)_\phi|^2=\pi\sum l|A_{y,l}|^2e^{-2l}+o(1)$, because the products of polar and regular terms cancel. As $P_A=S_A+K_A$, \eqref{eq:orthogonalS} gives
+\[
+\int_{X_e}|(S_A)_\phi|^2=\pi\sum_{y,l}l|A_{y,l}|^2e^{-2l}-\|K_A\|^2+o(1).
+\]
+The embedding $t$ is injective, and it maps the discs $\{|q_y|<e\}$ about the points of $A$ onto neighbourhoods of the poles of $r$. So by \eqref{eq:area} the integral of $|(r\circ t)_\phi|^2$ over $X_e$ is the integral of $|r'|^2$ over the sphere without these neighbourhoods, minus the integral over $\Sph\setminus t(M)$. By Green's formula on the sphere the first integral is again $\pi\sum l|A_{y,l}|^2e^{-2l}+o(1)$. In particular $g\in\cA$, and by \eqref{eq:orthogonalS} the integral of $|(r\circ t)_\phi|^2=|(S_A)_\phi+g_\phi|^2$ over $X_e$ is the one of $|(S_A)_\phi|^2$ plus $\|g\|^2+o(1)$. This proves \eqref{eq:areagrunsky}.
+
+(e) By \eqref{eq:kernel} $\cf g{y,l}=\frac1{\pi l}\ip g{K_A}$ with $A=q_y^{-l}$. For the second functional let $g_n\in\cA$, $\|g_n\|\to0$, normalized by $g_n(y')=0$. Then $g_n\to0$ uniformly near $y'$, by (F5) in measure on all sets of finite measure, and so uniformly near $y$. Hence the functional is continuous at $0$.
+\end{proof}
+
+If $\Xo$ is a plane domain with smooth boundary, $P_A$ and $Q_A$ map every boundary curve into a horizontal and a vertical line, respectively, and $K_A-\overline{S_A}$ is constant on every boundary curve. For one pole at $\infty$ these functions go back to Hilbert and Koebe, and the kernels to Bergman and Schiffer \cite{BeS}. We shall use the kernel functions only through \eqref{eq:kernel}: \emph{the numbers $\ip{K_A}{K_B}=\pi\pair B{K_A}$ and $\pair B{S_A}$ are numbers that belong to the surface, and they are given by linear boundary value problems.}
+
+\begin{lemma}\label{lem:dense}
+Let $(M,\iota)$ be almost everywhere open, and let $Y\subset\Xo$ contain a point of every component of $\Xo$. The functions $K_A$, where $A$ is a polar part at points of $Y$, span a dense subspace of $\cA$.
+\end{lemma}
+\begin{proof}
+If $g\in\cA$ is orthogonal to all of them, then $\cf g{y,l}=0$ for all $y\in Y$ and $l\ge1$ by \eqref{eq:kernel}. So $g$ is constant on every component of $\Xo$, $g_\phi=0$ almost everywhere, and $g=0$ in $\cA$.
+\end{proof}
+
+\section{The finite systems}\label{s:systems}
+In this section all ends of $(M,\iota)$ are isolated. We fix one of them, $x_0$, and normalize embeddings by
+\begin{equation}\label{eq:normt}
+t=\frac1{q_0}+O(q_0)\qquad\text{at }x_0 .
+\end{equation}
+Every embedding is equivalent to exactly one embedding with \eqref{eq:normt}. The other ends are $x_1,x_2,\dots$; there may be finitely or countably many.
+
+\subsection{Jets}\label{ss:jets}
+Let $Y=\{y_0,y_1,\dots\}$ be a finite or infinite sequence of different points of $\Xo$ with $y_0=x_0$ that contains a point of every component of $\Xo$. \emph{If $\Xo$ is connected, one can take $Y=\{x_0\}$, and what follows becomes simpler.} For $N\ge1$ let $Y_N=\{y_i\in Y:i\le N\}$, and let $E_N$ be the set of the ends $x_j$ with $1\le j\le N$ that do not belong to $Y_N$. A \emph{jet system} $T$ of the order $N$ consists of a Laurent polynomial at $x_0$ and of polynomials at the other points of $Y_N\cup E_N$,
+\begin{equation}\label{eq:jets}
+T_{x_0}=q_0^{-1}+\sum_{l=1}^{2N+1}b_{x_0,l}q_0^l,\qquad T_y=\sum_{l=0}^{2N+1}b_{y,l}q_y^l\ \ (y\in Y_N\setminus\{x_0\}),\qquad T_y=\sum_{l=0}^2b_{y,l}q_y^l\ \ (y\in E_N),
+\end{equation}
+with complex numbers $b_{y,l}$ such that $b_{y,1}\ne0$ for $y\in Y_N\setminus\{x_0\}$ and such that for these $y$ the number $b_{y,0}$ is different from all other numbers $b_{y',0}$, $y'\in(Y_N\cup E_N)\setminus\{x_0\}$. For a polar part $A$ of order $\le N$ at points of $Y_N$ there is, up to a constant, exactly one rational function $r_A$ with poles only at $\infty$ and at the points $b_{y,0}$, $y\in Y_N\setminus\{x_0\}$, such that $r_A(T_y)$ has the polar part $\sum_lA_{y,l}q_y^{-l}$ at every $y\in Y_N$. We write $\cf{r_A(T)}{y,l}$ for the coefficients of $r_A(T_y)$. For $y\in Y_N$ and $l\le N$ they depend only on the numbers in \eqref{eq:jets}; they are linear in $A$ and polynomials in the numbers $b_{y,l}$, $b_{y,1}^{-1}$ and $(b_{y,0}-b_{y',0})^{-1}$, where $y\in Y_N\setminus\{x_0\}$. If $Y=\{x_0\}$, then $r_A$ is a polynomial and all coefficients are polynomials in the $b_{y,l}$.
+
+\begin{lemma}\label{lem:generating}
+Let $T$ be a jet system of the order $N$. For $y,y'\in Y_N$ and $1\le l,m\le N$ let $\gamma^T_{y,l;y',m}=l\cf{r_A(T)}{y,l}$ with $A=q_{y'}^{-m}$. Then, as formal power series in $u=q_y$, $v=q_{y'}$ up to the terms with $l,m\le N$,
+\begin{equation}\label{eq:generating}
+-\frac{T_y'(u)\,T_{y'}'(v)}{(T_y(u)-T_{y'}(v))^2}=-\frac{\delta_{yy'}}{(u-v)^2}+\sum_{l,m\ge1}\gamma^T_{y,l;y',m}\,u^{l-1}v^{m-1}.
+\end{equation}
+So $\gamma^T_{y,l;y',m}=\gamma^T_{y',m;y,l}$, that is, $\pair B{r_A(T)}=\pair A{r_B(T)}$ for all polar parts $A,B$ of order $\le N$ at points of $Y_N$.
+\end{lemma}
+\begin{proof}
+Fix a small $u\ne0$ and let $w=T_y(u)$. For $|v|$ small in comparison with $|u|$ we expand
+\[
+-\frac{T_{y'}'(v)}{(w-T_{y'}(v))^2}=-\frac d{dv}\,\frac1{w-T_{y'}(v)}
+\]
+in powers of $v$. With $r=r_A$, $A=q_{y'}^{-m}$, the coefficient of $v^{m-1}$ is
+\[
+\frac1{2\pi i}\oint\frac{d(v^{-m})}{w-T_{y'}(v)}=\frac1{2\pi i}\oint\frac{d\,r(T_{y'}(v))}{w-T_{y'}(v)},
+\]
+where the integrals are taken over a small circle about $v=0$; the second equation holds because $r(T_{y'}(v))-v^{-m}$ and $1/(w-T_{y'}(v))$ are holomorphic at $v=0$. With $H=T_{y'}(v)$ this is the residue of $r'(H)\,dH/(w-H)$ at the only pole of $r$. The only other residue of this differential on the sphere is $-r'(w)$, at $H=w$; so the coefficient is $r'(w)$. We multiply by $T_y'(u)$: the left side of \eqref{eq:generating} is $\sum_mv^{m-1}\frac d{du}r_{q_{y'}^{-m}}(T_y(u))$, and
+\[
+r_{q_{y'}^{-m}}(T_y(u))=\delta_{yy'}u^{-m}+\mathrm{const}+\sum_{l\ge1}\cf{r_{q_{y'}^{-m}}(T)}{y,l}u^l .
+\]
+Since $-\sum_{m\ge1}mv^{m-1}u^{-m-1}=-(u-v)^{-2}$, this proves \eqref{eq:generating}. The left side does not change if $(y,u)$ and $(y',v)$ are exchanged. For $y=y'$ the expansion was made for small $|v|/|u|$; but the sum in \eqref{eq:generating} is a power series that converges for some $u,v\ne0$, so it is holomorphic near $(0,0)$, and it is symmetric, too.
+\end{proof}
+
+\subsection{The systems \texorpdfstring{$(G_N)$}{(G\_N)}}\label{ss:systems}
+Let $\cL_N$ be the finite dimensional space of the functionals
+\begin{equation}\label{eq:functionals}
+\Lambda(g)=\sum_{y\in Y_N}\sum_{l=1}^N\Lambda_{y,l}\cf g{y,l}+\sum_{y\in E_N}\sum_{l=1}^2\Lambda_{y,l}\cf g{y,l}+\sum_{y\in(Y_N\cup E_N)\setminus\{x_0\}}\Lambda_{y,0}\bigl(\cf g{y,0}-\cf g{x_0,0}\bigr)
+\end{equation}
+on $\cA$ with complex numbers $\Lambda_{y,l}$. By Proposition~\ref{prop:principal}(e) $\Lambda$ is bounded; let $\|\Lambda\|$ be its norm. The square of $\|\Lambda\|$ is a hermitian form in the numbers $\Lambda_{y,l}$. We apply $\Lambda$ to $r_A(T)-S_A$, too: this means that \eqref{eq:functionals} is computed with the coefficients $\cf{r_A(T)}{y,l}-\cf{S_A}{y,l}$. The polar parts of $r_A(T)$ and $S_A$ are the same, and constants do not matter. The system $(G_N)$ for a jet system $T$ of the order $N$ is
+\begin{equation}\label{eq:GN}
+|\Lambda(r_A(T)-S_A)|\le\|K_A\|\,\|\Lambda\|\qquad\text{for all polar parts }A\text{ of order}\le N\text{ at points of }Y_N\text{ and all }\Lambda\in\cL_N .\tag{$G_N$}
+\end{equation}
+Both sides are homogeneous of the degree $1$ in $A$ and in $\Lambda$. So we can multiply $A$ by $\rho e^{ia}$ and $\Lambda$ by $1/\rho$ with $\rho>0$, and $(G_N)$ says that the hermitian form $\|K_A\|^2+\|\Lambda\|^2-2\Re\Lambda(r_A(T)-S_A)$ in the coefficients of $A$ and $\Lambda$ is positive semidefinite, where the first variables enter with their conjugates. So \emph{$(G_N)$ is a finite system of polynomial inequalities for the numbers $b_{y,l}$}, if one multiplies by powers of the numbers $|b_{y,1}|$ and $|b_{y,0}-b_{y',0}|$. Its coefficients are the numbers $\pair B{K_A}$, $\cf{S_A}{y,l}$ and those of the form $\|\Lambda\|^2$. They are taken from the surface and its ends alone, and they are given by finitely many linear boundary value problems. In every system only finitely many ends occur.
+
+Besides $(G_N)$ we consider for $j\le N$ one of the following equations, where $b_l=b_{x_j,l}$:
+\begin{align}
+b_2&=0\qquad(1\le j\le N),\tag{$B_\infty$}\label{eq:Binf}\\
+b_0b_2&=b_1^2\qquad(1\le j\le N).\tag{$B$}\label{eq:B}
+\end{align}
+
+\begin{lemma}\label{lem:B}
+Let $t$ be an embedding with \eqref{eq:normt}, and $b_l=\cf t{x_j,l}$ for an end $x_j$, $j\ge1$. Suppose that $\eps$ is constant near all ends and that \textup{(N)} holds. Then $t$ is balanced if and only if \eqref{eq:Binf} holds for all $j\ge1$. There is a balanced embedding for which $\infty$ is not an end point and which is equivalent to $t$ if and only if \eqref{eq:B} holds for all $j\ge1$; in this case it is $1/t$ up to an affine map.
+\end{lemma}
+\begin{proof}
+The first statement is Lemma~\ref{lem:isolated}(b). The balance point of $x_0$ is $a_0(t)=0$, because $1/t=q_0+O(q_0^3)$. So by \eqref{eq:balancepoint} an embedding $L\circ t$ for which $\infty$ is not an end point is balanced if and only if $L^{-1}(\infty)=0$ and $a_j(t)=0$ for all $j\ge1$. As $b_1\ne0$, the equation $a_j(t)=b_0-b_1^2/b_2=0$ is \eqref{eq:B}. If \eqref{eq:B} holds for all $j\ge1$, then $b_0\ne0$ for all of them, so $0=L^{-1}(\infty)$ is not an end point of $t$.
+\end{proof}
+
+\subsection{The systems are necessary}\label{ss:necessary}
+\begin{proposition}\label{prop:necessary}
+Let $t$ be an embedding with \eqref{eq:normt}. Its coefficients $b_{y,l}=\cf t{y,l}$ satisfy $(G_N)$ for all $N$. For this neither $Y$ has to meet every component of $\Xo$, nor has $(M,\iota)$ to be almost everywhere open.
+\end{proposition}
+\begin{proof}
+As $t$ is injective and holomorphic near the points of $Y_N\cup E_N$, these numbers form a jet system. For $r=r_A$ let $g=r_A\circ t-S_A$. By Proposition~\ref{prop:principal}(d) $g\in\cA$ and $\|g\|\le\|K_A\|$. The left side of $(G_N)$ is $|\Lambda(g)|\le\|\Lambda\|\,\|g\|$.
+\end{proof}
+
+\subsection{The systems are sufficient: proof of Theorem~\ref{thm:systems}}\label{ss:sufficient}
+Let $(M,\iota)$ be almost everywhere open, and for every $N$ let $T^{(N)}$ be a jet system that satisfies $(G_N)$ and the equations \eqref{eq:Binf}, or for every $N$ the equations \eqref{eq:B}. We construct a balanced embedding. It is the limit of the jet systems; that this limit is injective follows from an identity between the kernel functions of the surface and the limit function.
+
+\emph{Step 1: limits.} Let $A$ be a polar part at points of $Y$, and let $N$ be so large that $A$ is admitted in $(G_N)$. Let $\cA_N$ be the span of the elements of $\cA$ that represent the functionals in $\cL_N$. By $(G_N)$ and by the theorem of Riesz there is exactly one $g^{(N)}_A\in\cA_N$ with
+\begin{equation}\label{eq:gA}
+\Lambda\bigl(g_A^{(N)}\bigr)=\Lambda\bigl(r_A(T^{(N)})-S_A\bigr)\quad\text{for all }\Lambda\in\cL_N,\qquad\|g_A^{(N)}\|\le\|K_A\| .
+\end{equation}
+It is linear in $A$. After passing to a subsequence of the $N$ we have $g_A^{(N)}\to g_A$ weakly in $\cA$ for all polar parts $A$ at points of $Y$. So $g_A$ is linear in $A$, $\|g_A\|\le\|K_A\|$, and by Proposition~\ref{prop:principal}(e)
+\begin{equation}\label{eq:limitjets}
+\cf{r_A(T^{(N)})}{y,l}\to\cf{S_A+g_A}{y,l}\qquad(y\in Y,\ l\ge1).
+\end{equation}
+For $A_0=q_0^{-1}$ at $x_0$ we have $r_{A_0}(w)=w$. Let $f=S_{A_0}+g_{A_0}$, with the constant term $0$ at $x_0$. As the functionals with $\Lambda_{y,0}$ in \eqref{eq:functionals} and the coefficients of the orders $1$ and $2$ at all ends are contained in $\cL_N$ for large $N$, we get
+\begin{equation}\label{eq:limitb}
+b^{(N)}_{y,l}\to\cf f{y,l}\quad\text{for }y\in Y,\ l\ge0,\text{ and for }y=x_j,\ j\ge1,\ l=0,1,2 .
+\end{equation}
+
+\emph{Step 2: the kernel.} For polar parts $A,B$ at points of $Y$ we have by \eqref{eq:kernel} and \eqref{eq:limitjets}
+\[
+\ip{g_A}{K_B}=\pi\pair B{g_A}=\lim_{N\to\infty}\pi\bigl(\pair B{r_A(T^{(N)})}-\pair B{S_A}\bigr),
+\]
+and by Lemma~\ref{lem:generating} and \eqref{eq:kernel} this is symmetric in $A$ and $B$. If $K_A=K_{A'}$, then $K_{A-A'}=0$, so $g_{A-A'}=0$. Hence $K_A\mapsto g_A$ is a well defined antilinear map with $\|g_A\|\le\|K_A\|$, and by Lemma~\ref{lem:dense} it extends to an antilinear map
+\[
+\cT:\cA\to\cA,\qquad\cT K_A=g_A,\qquad\|\cT g\|\le\|g\|,\qquad\ip{\cT g}h=\ip{\cT h}g .
+\]
+For $x\in\Xo$ let $A_x$ be the polar part $q_x^{-1}$ at $x$, and for a function $g$ that is holomorphic at $x$ let $g'(x)=\cf g{x,1}$ be its derivative with respect to $q_x$. For $x$ in the coordinate disc of a point $y\in Y$ we take $q_x=q_y-q_y(x)$. By \eqref{eq:kernel} $\ip g{K_{A_x}}=\pi g'(x)$ for $g\in\cA$. For $x\ne y$ in $\Xo$ let
+\begin{equation}\label{eq:Gamma}
+\Gam(x,y)=\bigl(S_{A_y}+\cT K_{A_y}\bigr)'(x)=\pair{A_x}{S_{A_y}}+\tfrac1\pi\ip{\cT K_{A_y}}{K_{A_x}} .
+\end{equation}
+Both summands are symmetric in $x$ and $y$. For fixed $y$ the function $\Gam(\cdot,y)$ is holomorphic on $\Xo\setminus\{y\}$ with a pole of the second order at $y$; by the symmetry the same is true with $x$ and $y$ exchanged. [If one changes the coordinates, $\Gam$ is multiplied by the derivatives of the changes of coordinates.]
+
+\emph{The expansion near the points of $Y$.} Let $y_i,y_j\in Y$, let $x$ be near $y_i$ and $y$ near $y_j$, $u=q_{y_i}(x)$, $v=q_{y_j}(y)$. We claim that
+\begin{equation}\label{eq:Gammaexpansion}
+\Gam(x,y)=-\frac{\delta_{ij}}{(u-v)^2}+\sum_{l,m\ge1}l\cf{S_A+g_A}{y_i,l}\,u^{l-1}v^{m-1},\qquad A=q_{y_j}^{-m}.
+\end{equation}
+For fixed $x\ne y_j$ we expand $\Gam(x,y)=\Gam(y,x)=(S_{A_x}+\cT K_{A_x})'(y)$ in powers of $v$. The coefficient of $v^{m-1}$ is $\pair A{S_{A_x}+\cT K_{A_x}}$ with $A=q_{y_j}^{-m}$, and by \eqref{eq:kernel} and the symmetry of $\cT$ this is equal to
+\[
+\pair{A_x}{S_A}+\tfrac1\pi\ip{\cT K_{A_x}}{K_A}=\pair{A_x}{S_A}+\tfrac1\pi\ip{\cT K_A}{K_{A_x}}=(S_A+g_A)'(x).
+\]
+Now $(S_A+g_A)'(x)=-\delta_{ij}mu^{-m-1}+\sum_ll\cf{S_A+g_A}{y_i,l}u^{l-1}$, and \eqref{eq:Gammaexpansion} follows as at the end of the proof of Lemma~\ref{lem:generating}.
+
+\emph{Step 3: the identity.} We multiply \eqref{eq:generating} for $T^{(N)}$ by $(T_y(u)-T_{y'}(v))^2$. Every coefficient of the resulting identity of Laurent series in $u$ and $v$ contains only finitely many of the numbers $b^{(N)}_{y,l}$ and $\gamma^{T^{(N)}}$. By \eqref{eq:limitb}, \eqref{eq:limitjets} and \eqref{eq:Gammaexpansion} we get for $N\to\infty$
+\begin{equation}\label{eq:identityGamma}
+\Gam(x,y)\,\bigl(f(x)-f(y)\bigr)^2=-f'(x)f'(y)
+\end{equation}
+for $x$ near $y_i$ and $y$ near $y_j$, for all $i,j$. Both sides are holomorphic in $x$ and in $y$ for $x\ne y$ off the pole $x_0$ of $f$. Every component of $\Xo$ contains a point of $Y$. So by the identity theorem, applied first in $x$ and then in $y$, \eqref{eq:identityGamma} holds for all $x\ne y$ in $\Xo\setminus\{x_0\}$.
+
+\emph{Step 4: $f$ is an embedding.} Let $C$ be a component of $\Xo$ on which $f$ is not constant. \emph{Then $f'\ne0$ on $C\setminus\{x_0\}$.} If $f'(x)=0$, then $\Gam(x,y)=0$ for all $y\in C$ with $f(y)\ne f(x)$, so for all $y\in C\setminus\{x\}$; but $\Gam(x,\cdot)$ has a pole at $x$. Now let $x\ne y$ be points of components of this kind with $f(x)=f(y)$. Then $x,y\ne x_0$, because $x_0$ is the only pole of $f$, and \eqref{eq:identityGamma} gives $f'(x)f'(y)=0$, a contradiction. So $f$ is injective on the union $\Xo_1$ of these components, and $f_\phi=0$ almost everywhere on $X\setminus\Xo_1$. Therefore
+\[
+\int_Xh(f)|f_\phi|^2=\int_{f(\Xo_1)}h\,dA\le\int_{\Sph}h\,dA
+\]
+for all Borel functions $h\ge0$, with spherical length and area. This is (E2). As a sum of $S_{A_0}$ and of an element of $\cA$ the function $f$ is absolutely continuous along the flows, as a map into $\Sph$ also at $x_0$, and $f_\psi=if_\phi$. This is (E1). Since $f$ is not constant, it is an embedding by (F3), and it satisfies \eqref{eq:normt}. [By (E3) $\Xo_1=\Xo$.]
+
+\emph{Step 5: the balance.} By \eqref{eq:limitb} the coefficients $\cf f{x_j,l}$, $l=0,1,2$, satisfy \eqref{eq:Binf} for all $j\ge1$, or \eqref{eq:B} for all $j\ge1$. By Lemma~\ref{lem:B} $f$ is a balanced embedding that sends $x_0$ to $\infty$, or $1/f$ is a balanced embedding for which $\infty$ is not an end point. Together with Proposition~\ref{prop:necessary} and Lemma~\ref{lem:B} this proves Theorem~\ref{thm:systems}.\qed
+
+\subsection{Remarks}\label{ss:remarks}
+\begin{remark}[outer approximations]\label{rem:outer}
+Let there be finitely many ends $x_1,\dots,x_n$ besides $x_0$, and let $\cV\subset\C^n$ be the set of the vectors $c=(c_1,\dots,c_n)$ of the second coefficients of all embeddings $t$ with \eqref{eq:normt}, $t=t(x_j)+\alpha_j(q_j+c_jq_j^2+\dots)$ at $x_j$. For $N\ge n$ let $\cV_N$ be the set of all $c\in\C^n$ for which $(G_N)$ has a solution with $b_{x_j,2}=c_jb_{x_j,1}$, $1\le j\le n$. The proof with these equations in the place of \eqref{eq:Binf} shows that $\cV=\bigcap_N\cV_N$, and $\cV_{N+1}\subset\cV_N$, because a solution of $(G_{N+1})$ contains one of $(G_N)$. So the sets $\cV_N$, which are described by finitely many polynomial inequalities, approximate $\cV$ from outside, and \emph{if there is no balanced embedding, this is seen at some finite $N$}. For $n=1$ $\cV$ is the disc of Theorem~\ref{thm:disc}.
+\end{remark}
+
+\begin{remark}\label{rem:decidable}
+For given coefficients it can be decided in finitely many steps whether $(G_N)$ with the equations \eqref{eq:Binf} or \eqref{eq:B} has a solution (Tarski). We have no bound for the numbers $N$ that have to be considered. By Theorem~\ref{thm:simpler}(b) there is no bound that depends only on the number of the ends.
+\end{remark}
+
+\begin{remark}[classical case]\label{rem:classical}
+Let $\Xo=X$ be a plane domain. For $Y=\{\infty\}$ the inequalities $(G_N)$ are then inequalities for the polynomials of a function $t=z+O(1/z)$, and with the functionals at $\infty$ alone they are the inequalities of Grunsky \cite{Gr} for $\{|z|>1\}$ and for domains of finite connectivity, and in the form with kernel functions those of Bergman and Schiffer \cite{BeS}; see also Nehari \cite{Ne}. That such inequalities are sufficient for a function to be univalent is classical for these domains \cite{Gr}, and the way of proof in Section~\ref{ss:sufficient}, by the analytic continuation of the kernel $f'(x)f'(y)(f(x)-f(y))^{-2}$, is that of \cite[Section~9]{BeS}. Inequalities of this kind on finite Riemann surfaces are in Schiffer and Spencer \cite{SS}, and general domains are studied by Burbea \cite{Bu}. New are here, as far as we know, the use for the balance at the ends and the surfaces that are only almost everywhere open: these are not determined by the open set $\Xo$, because functions on $X$ are also continuous along the orbits that leave $\Xo$.
+\end{remark}
+
+\section{All connected surfaces, and the Borel condition}\label{s:all}
+If the surface is not almost everywhere open, the values of a function near the ends do not determine the function, and the systems $(G_N)$ are only necessary. In this section we give conditions for all connected surfaces. They are less explicit; but they show that the existence of a balanced embedding is a Borel condition.
+
+\subsection{Proof of Theorem~\ref{thm:all}}\label{ss:all}
+Let $x_0$ be an isolated end, $S=S_{A_0}$ and $K=K_{A_0}$ for the polar part $A_0=q_0^{-1}$ at $x_0$. Length and area are spherical in \eqref{eq:tests}.
+
+\emph{\textup{(i)} implies \textup{(ii)}.} Let $t$ be an embedding as in (i) and $k=t-S$. By Proposition~\ref{prop:principal}(d) with $r(w)=w$ we have $k\in\cA$ and $\|k\|\le\|K\|$. So there are finite linear combinations $k_m$ of the functions $f_i$ with $\|k_m\|\le\|K\|$ and $k_m\to k$ in $\cA$. Let $t_m=S+k_m$, with the constant term $0$ at $x_0$. Then $t_m-t\to0$ uniformly near $x_0$, and by (F5) $t_m\to t$ almost everywhere for a subsequence, and uniformly near the other isolated ends. So the coefficients at the ends in $I$ converge. On a neighbourhood of $x_0$ the maps $1/t_m$ converge together with their derivatives, and off this neighbourhood $(t_m)_\phi\to t_\phi$ in $L^2$. Hence the integrals in \eqref{eq:tests} for $t_m$ converge to those for $t$, which are at most $\int\chi_l\,dA$ by (E2). So $t_m$ has the properties in (ii) for given $n$, if $m$ is large.
+
+\emph{\textup{(ii)} implies \textup{(i)}.} For every $n$ let $k_n$ and $t_n=S+k_n$ be as in (ii). As $\|k_n\|\le\|K\|$, a subsequence of $k_n$ converges weakly in $\cA$ to some $k$. By \eqref{eq:tests} and (F4) a further subsequence of $t_n$ converges almost everywhere to a map $t:M\to\Sph$ with (E1) and (E2). We normalize $k_n$ and $k$ such that $S+k_n$ and $S+k$ have the constant term $0$ at $x_0$. The $k_n$ are bounded in $\cA$, and by (F5) and the closed graph theorem they are bounded in measure on every set of finite measure; so $t$ is finite almost everywhere. By Mazur's theorem convex combinations of $k_n,k_{n+1},\dots$ converge to $k$ in $\cA$, and for a subsequence almost everywhere. As $k_n=t_n-S$ converges almost everywhere to $t-S$, we have $t=S+k$. So $t$ is not constant, it is an embedding by (F3), and it satisfies \eqref{eq:normt}. By Proposition~\ref{prop:principal}(e) the coefficients of $t_n$ at the ends in $I$ converge to those of $t$. So $t$ satisfies the equations exactly.\qed
+
+\medskip
+Together with Theorem~\ref{thm:finite} we get a criterion for every connected surface whose ends are all isolated. A balanced embedding that sends $x_0$ to $\infty$ exists if and only if (ii) holds with \eqref{eq:Binf} for all finite sets $I$ of the other ends. A balanced embedding for which $\infty$ is not an end point exists if and only if (ii) holds with \eqref{eq:B} for all finite $I$; for this one uses $a_0(t)=0$, as in the proof of Lemma~\ref{lem:B}. In contrast to $(G_N)$, the number of the terms of $k$ is not bounded in advance for given $I$ and $n$, and the conditions are close to the definition of an embedding.
+
+\subsection{The space of surfaces}\label{ss:space}
+Let $M_0=\C\times\{1,-1\}$, $\iota(z,\delta)=(z,-\delta)$ and $\eps(z,\delta)=\delta$. Let $\cS$ be the set of all triples $\sigma=(\varrho,\phi,\psi)$, where $\varrho:\C\to(0,\infty)$ is measurable and $\phi$, $\psi$ are measurable flows on $M_0$ that preserve the measure $\varrho\,dA$ on both sheets and satisfy $\iota\phi_s=\phi_{-s}\iota$ and $\iota\psi_t=\psi_{-t}\iota$. Objects that agree outside of null sets are identified, and we take the convergence in measure of $\varrho$ on bounded sets and of $(x,s)\mapsto\phi_s(x)$, $(x,t)\mapsto\psi_t(x)$ on sets $\{|z|\le l,|s|\le l\}$. So $\cS$ is a standard Borel space. Every flat surface with a half-turn and a branch is isomorphic to an element of $\cS$ with the branch $\eps$. Let $\cS_{\mathrm{iso}}$ be the set of all $\sigma\in\cS$ for which some version of the flows is a connected planar flat surface with a half-turn, $\eps$ is a branch, (N) holds, all ends are isolated, and $\eps$ is constant near them. By Theorem~\ref{thm:Borel} there is a Borel set $\cB\subset\cS$ that contains an element $\sigma$ of $\cS_{\mathrm{iso}}$ if and only if $\sigma$ has a balanced embedding. We do not show that $\cS_{\mathrm{iso}}$ is a Borel set; the conditions (S) and (P) refer to the points of a fixed version of the flows, while the elements of $\cS$ are classes.
+
+\subsection{Proof of Theorem~\ref{thm:Borel}}\label{ss:borelproof}
+Let $\cS_1$ be the set of all $\sigma\in\cS_{\mathrm{iso}}$ that have a balanced embedding, and $\cS_2=\cS_{\mathrm{iso}}\setminus\cS_1$. \emph{It is enough to find disjoint analytic sets $\cP_1,\cP_2\subset\cS$ with $\cS_1\subset\cP_1$ and $\cS_2\subset\cP_2$.} By Lusin's separation theorem \cite[14.7]{Ke} there is then a Borel set $\cB$ that contains $\cP_1$ and does not meet $\cP_2$. The sets $\cP_i$ may contain $\sigma$ that do not satisfy (S) or (P). A set is analytic if it is defined by the existence of data (measurable functions, maps, sets, numbers, or sequences of them; these form Polish spaces with the convergence in measure) that satisfy Borel conditions, that is, conditions made of countably many limits, integrals and inequalities, or conditions for almost every argument.
+
+\emph{Flows as classes.} Let $\Om$ be a standard space with a finite measure and let $x:\Om\to M_0$, $s:\Om\to\R$ be measurable maps such that the law of $(x,s)$ has a density with respect to $\varrho\,dA\,ds$. Then $\phi_sx$ is defined almost everywhere on $\Om$ by the class of $\phi$, and it depends on $(\sigma,x,s)$ in a Borel way, because $\phi$ can be approximated in measure by continuous maps. The same holds for $\psi$. So the statement that $\phi_sx=\psi_ty$ almost everywhere on $\Om$ is a Borel condition, if the laws of $(x,s)$ and $(y,t)$ have densities.
+
+\emph{Random polygons.} A \emph{random polygon} consists of finitely many sides, each of them on the orbit of $\phi$ or $\psi$ of a point $x_i:\Om\to M_0$ between two times $a_i,b_i:\Om\to\R$, such that the laws of $(x_i,a_i)$ and $(x_i,b_i)$ have densities, and the end of every side is the beginning of the next one, or its image under $\iota$, almost everywhere on $\Om$. At the beginning and at the end of the polygon we also allow the constant time $0$, if the law of $x_i$ has a density. The number of the sides and their directions may depend on $\om$; then $\Om$ is divided into at most countably many measurable parts on which they are constant, and the conditions are required on every part. The polygon is closed if the end of the last side is the beginning of the first one, up to $\iota$. Let $f$ be absolutely continuous along the flows with $f\circ\iota=f$. As the laws have densities, for almost every $\om\in\Om$ the continuous version of $f$ along an orbit has at the times $a_i$, $b_i$ the values of $f$ at these points. [For the constant time $0$ let $\tilde f(y)$ be the value at $s=0$ of the continuous version of $s\mapsto f(\phi_sy)$; since $\tilde f(\phi_ay)=f(\phi_ay)$ for almost every $(y,a)$, we have $\tilde f=f$ almost everywhere.] So \emph{the sum of the integrals of $df$ over the sides is almost everywhere the value of $f$ at the end minus its value at the beginning, and it is $0$ for closed polygons.} For $\sigma\in\cS_{\mathrm{iso}}$ the polygons in the graphs of \cite[Section~3]{II} are of this kind: by (S4) the time at which the orbit of a typical point meets the orbit of a random point is in no given null set; if both orbits belong to one point $x$, we use the base points $\phi_ax$ and $\psi_bx$ with random numbers $a$, $b$, see \cite[Lemma~2.6]{II}.
+
+\emph{The list of the ends.} The data of $\cP_1$ and of $\cP_2$ contain
+\begin{enumerate}
+\item[(D1)] a finite or infinite list of pairwise disjoint isolated ends $x_j=(V_j,q_j)$ as in Definition~\ref{def:isolated}, with radii $\rho_j$ and with $\eps$ constant on $V_{j,+}$; numbers $C_j\ge0$ with $\sum_jC_j<\infty$; sets $A^k=\iota A^k$ of finite measure with $1_{A^k}\to1$ almost everywhere, such that for $j\le k$ the jumps of $1_{A^k}$ along $\phi$ and $\psi$ in $\{|q_j|<1/k\}$ have a variation $\le C_j$, and all other jumps of $1_{A^k}$ together have a variation $\le\delta_k$, where $\delta_k\to0$.
+\end{enumerate}
+For $\sigma\in\cS_{\mathrm{iso}}$ these data exist. In (N) we have $V_{k,j}\subset\{|q_j|<1/i\}$ for $k\ge k(i,j)$. We choose $J_i\ge i$ with $\sum_{j>J_i}C_j\le2^{-i}$, and we take $A^{k_i}$ with $k_i\ge k(i,j)$ for all $j\le J_i$ and with a rest whose variation is $\le2^{-i}$. For $j\le i$ the jumps in $\{|q_j|<1/i\}$ belong to the part $j$, to the rest or to parts with numbers $>J_i$; so their variation is at most $C_j+2^{1-i}$, and we replace $C_j$ by $C_j+2^{1-j}$. All other jumps have a variation that tends to $0$, since $\sum_{j>i}C_j\to0$.
+
+\emph{Let $\sigma\in\cS$ have the data \textup{(D1)} and an embedding $Z$, that is, a map with \textup{(E1)}, \textup{(E2)}, \textup{(E3)}. Then every isolated end $x'$ of $\sigma$ is in the list.} The embedding maps the disc of an isolated end onto a neighbourhood of its end point, and it is injective on $X$ outside of a null set. So if $Z(x')=Z(x_j)$ for some $j$, then $x'$ and $x_j$ have the same cylinder near the end; otherwise small cylinders of $x'$ and $x_j$ are disjoint. Suppose that the second case holds for all $j$. Let $t'>0$ be the flux of $\phi$, or of $\psi$, into the end $x'$. For given $i$ a small cylinder $V'$ of $x'$ does not meet $\{|q_j|<1/k\}$ for $j\le i$ and large $k$. Almost every half-orbit in $V'$ spends a finite time in $A^k$, because $\mu(A^k)<\infty$, and, up to a flux that tends to $0$ as $k\to\infty$, a positive time near its beginning, because $1_{A^k}\to1$. So the jumps of $1_{A^k}$ in $V'$ have a variation $\ge t'-o(1)$. By (D1) it is at most $\sum_{j>i}C_j+\delta_k$. With $k\to\infty$ and then $i\to\infty$ we get $t'=0$, a contradiction. [The injectivity of $Z$ and \eqref{eq:area} are used here for $\sigma$ without (S). They are clear on the two cylinders, where $Z$ is a holomorphic function of $q'$ and of $q_j$, by (E2).]
+
+\emph{The set $\cP_1$} is the set of all $\sigma\in\cS$ with data (D1), a map $Z$ with (E1), (E2), (E3), and a point $a\in\Sph$ with $a_j(Z)=a$ for all ends of the list with $Z(x_j)\ne a$. By (F8) and \eqref{eq:balancepoint} $\cS_1\subset\cP_1$.
+
+\emph{The set $\cP_2$} is the set of all $\sigma\in\cS$ with data (D1), at least two ends in the list, and the following data.
+\begin{enumerate}
+\item[(D2)] A random polygon from $y$ to $y'$, where $\Om=M_0\times M_0\times[0,1]$ carries a finite measure that is equivalent to the product measure and $(y,y')$ are the first two coordinates.
+\item[(D3)] Functions $f_1,f_2,\dots\in\cA$ and $u_1,u_2,\dots\in\cL$, where $\cL=\{g\in L^2(M_0;\C):g\circ\iota=-g\}$, such that the $(f_i)_\phi$ and the $u_i$ together span a dense subspace of $\cL$. The $u_i$ are given by closed random polygons for which the number of the sides, the densities of the laws and the times are bounded, and by bounded functions $\eta$ on $\Om$:
+\[
+\int_{M_0}g\,\overline{u_i}\,d\mu=\int_\Om\eta\Bigl[\text{integral of }g\,(ds+i\,dt)\text{ over the sides}\Bigr]\qquad\text{for }g\in\cL .
+\]
+\item[(D4)] For every end $x_0$ of the list a function $S$, holomorphic on $X$ except for the polar part $1/q_0$ at $x_0$, with the constant term $0$ at $x_0$ and with a finite Dirichlet integral off $x_0$, and a number $C$ with
+\begin{equation}\label{eq:C}
+C^2\ge\frac{2\pi}{\rho_0^2}+2\int_{X\setminus\{|q_0|<\rho_0\}}|S_\phi|^2+2\int_{|q_0|<\rho_0}\Bigl|\frac d{dq_0}\Bigl(S-\frac1{q_0}\Bigr)\Bigr|^2dA(q_0).
+\end{equation}
+\item[(D5)] For every end $x_0$ of the list a finite set $I$ of other ends of the list and a number $n$, such that for every $k$ in the linear span of the $f_i$ over $\Q+i\Q$ with $\|k\|\le C$ the function $t=S+k$, with the constant term $0$ at $x_0$, violates \eqref{eq:tests}, or violates \eqref{eq:Binf} at an end in $I$ by more than $1/n$. Moreover one end $x_0$ of the list, a finite set $I$ and a number $n$ such that the same is true with \eqref{eq:B} in the place of \eqref{eq:Binf}.
+\end{enumerate}
+The right side in (D3) is a bounded functional of $g$, by the assumption on the densities and times; so $u_i$ exists. The conditions in (D5) are Borel, since $k$ runs through a countable set. So $\cP_1$ and $\cP_2$ are analytic.
+
+\emph{Two consequences of the data.} First, \emph{the $f_i$ span a dense subspace of $\cA$.} For $f\in\cA$ the integrals of $df=f_\phi(ds+i\,dt)$ over closed random polygons are $0$; so $f_\phi$ is orthogonal to all $u_i$. If $f$ is orthogonal to all $f_i$, too, then $f_\phi=0$. Secondly, \emph{let $t$ be an embedding with $t=1/q_0+O(q_0)$ at $x_0$. Then $\|t-S\|\le C$.} Indeed, let $t-1/q_0=\sum_{l\ge1}b_lq_0^l$. By the area theorem the area of the complement of the image of the disc $\{|q_0|<\rho_0\}$ is $\pi\rho_0^{-2}-\pi\sum l|b_l|^2\rho_0^{2l}$. By (E2) the rest of $X$ is mapped into this complement without overlapping; so the integral of $|t_\phi|^2$ over $X\setminus\{|q_0|<\rho_0\}$ and the integral of $|\frac d{dq_0}(t-\frac1{q_0})|^2$ over the disc are together at most $\pi/\rho_0^2$. This and \eqref{eq:C} give the claim.
+
+\emph{$\cS_2\subset\cP_2$.} Let $\sigma\in\cS_2$. By (F8) a surface without ends has a balanced embedding, and so has a surface with one end: one sends the end to $\infty$. So $\sigma$ has at least two ends. (D2) exists by \cite[Lemma~3.3]{II}. (D3): the functions $u$ of the form in (D3) and the space $\{f_\phi:f\in\cA\}$ span a dense subspace of $\cL$, because for $g\in\cL$ that is orthogonal to all these $u$ the integral of $g\,(ds+i\,dt)$ over almost every closed polygon is $0$, and as in the proof of \cite[Lemma~7.4]{II} there is a function $f$ on $X$ that is absolutely continuous along the flows with $f_\phi=g$ and $f_\psi=ig$. For (D4) we take $S=S_{A_0}$, $A_0=q_0^{-1}$. If (D5) were false, there would be an end $x_0$ such that for all $I$ and $n$ some $k$ with $\|k\|\le C$ satisfies \eqref{eq:tests} and \eqref{eq:Binf} up to $1/n$ at the ends in $I$, or for some $x_0$ this would be true with \eqref{eq:B}. The proof of ``(ii) implies (i)'' in Section~\ref{ss:all} holds with every bound for $\|k\|$. So for all finite $I$ there would be an embedding as in (i), and by Theorem~\ref{thm:finite} there would be a balanced embedding.
+
+\emph{$\cP_1$ and $\cP_2$ are disjoint.} Suppose that $\sigma$ is in both sets, and let $Z$ and $a$ be as in the definition of $\cP_1$. After a M\"obius map we have $a=\infty$. By what was shown after (D1) the lists of the two sets of data contain the same ends. If one of the ends is mapped to $\infty$ by $Z$, we call it $x_0$; then $t=\alpha Z+\beta$ satisfies \eqref{eq:normt} for suitable $\alpha$ and $\beta$, and \eqref{eq:Binf} holds at all other ends. If $\infty$ is not an end point, let $x_0$ be the end in the second part of (D5). There is a M\"obius map $L$ such that $t=L\circ Z$ satisfies \eqref{eq:normt}. Then $a_j(t)=L(\infty)$ for all ends of the list, and $a_0(t)=0$; so $a_j(t)=0$ for all $j$, that is, \eqref{eq:B} holds. In both cases let $I$, $n$, $S$ and $C$ belong to $x_0$. Then $k=t-S\in\cA$ and $\|k\|\le C$. So there are $k_m$ in the span of the $f_i$ over $\Q+i\Q$ with $\|k_m\|\le C$ and $k_m\to k$ in $\cA$; we normalize them at $x_0$. Along the random polygon in (D2) the integrals of $|(k_m-k)_\phi|$ over the sides tend to $0$ in measure, because the laws of the $x_i$ have densities. So $k_m(y')-k_m(y)$ tends to $k(y')-k(y)$ in measure. For $y$ near $x_0$ we have $k_m(y)\to k(y)$; so a subsequence of $k_m$ converges to $k$ almost everywhere, and uniformly near the ends. As in the proof of ``(i) implies (ii)'' in Section~\ref{ss:all} $S+k_m$ satisfies for large $m$ the conditions \eqref{eq:tests} and \eqref{eq:Binf}, or \eqref{eq:B}, up to $1/n$, at the ends in $I$. This contradicts (D5). So $\cP_1\cap\cP_2=\emptyset$, and Theorem~\ref{thm:Borel} is proved.\qed
+
+\begin{remark}\label{rem:explicit}
+One can also write down a set $\cB$: the functions that occur in Theorems~\ref{thm:finite} and~\ref{thm:all} are Borel functions on the whole space $\cS$, if a sequence that spans the gradients of the Dirichlet functions is obtained from the resolvents of the Dirichlet form and the isolated ends are found by random points. We do not carry this out.
+\end{remark}
+
+\section{Positive measures}\label{s:combs}
+Let $c=(H,\tau,J)$ be a \emph{folded comb} of mass $m$ in the sense of \cite[Definition~1.1]{Co}. So $H$, $\tau$ and $J$ are measurable maps on $\mathbb S=\R/2\pi m\Z$ and on $\mathbb S\times\mathbb S$ with the properties (C1) to (C6) there. The comb consists of the lines $\{v\}\times(H(v),\infty)$, $v\in\mathbb S$; the ends of the lines $v$ and $\tau(v)$ are identified; $J(v,w)$ is the level at which the lines $v$ and $w$ become connected; $A=\{H=-\infty\}$ is the disjoint union of the \emph{atoms} $A_1,A_2,\dots$, and $m_j=|A_j|/2\pi$. For $u>H(v)$ the set $C_u(v)=\{w:J(v,w)<u\}$ is the class of $v$ at the level $u$. We assume that $c$ satisfies the condition (T) of \cite{Co}. Let $\Om=\{(u,v):u>H(v)\}$. An \emph{embedding of the comb} is a map $Z:\Om\to\C$ with the properties (E1) to (E5) of \cite[Definition~1.2]{Co}, which we call (E1$'$) to (E5$'$) here, and it is \emph{balanced} if the principal values vanish at all atoms. By \cite[Theorems~1.4, 1.5]{Co} every comb with (T) has an embedding, and the positive solutions are, up to the choice of an additive constant for $H$, $J$ and $u$, the measures $e_*(dv/2\pi)$ for the balanced embeddings of the combs with (T), where $e(v)=\lim_{u\to H(v)}Z(u,v)$.
+
+An atom $A_j$ is \emph{isolated} if there is a real number $b$ with $J(v,w)\ge b$ for almost all $v\in A_j$, $w\notin A_j$. This means that the atom of the measure is an isolated point of the support.
+
+\subsection{The double of a comb}\label{ss:double}
+Let $M_c=\Om\times\{1,-1\}$ with the measure $du\,dv$ on both sheets and $\iota(u,v,\delta)=(u,v,-\delta)$. The flow $\phi$ moves $(u,v)$ upwards with unit speed on the sheet $1$ and downwards on the sheet $-1$; a point of the sheet $-1$ that arrives at the end of the line $v\notin A$ continues on the line $\tau(v)$ of the sheet $1$. The flow $\psi$ moves $(u,v)$ on the sheet $1$ in the positive direction of $v$ inside of the class $C_u(v)$, where the gaps of the class are passed in the time $0$, and on the sheet $-1$ in the negative direction. So the orbits of $\psi$ are closed, with the periods $|C_u(v)|$. [On every level a class $C$ is identified, up to a null set, with the circle $\R/|C|\Z$, on which $\psi$ acts everywhere; $\phi$ acts on the complete lines $v$, $\tau(v)$ for a $\tau$-invariant set of $v$ of full length, and it is the identity elsewhere.] Let $\eps(u,v,\delta)=\delta$. See Figure~\ref{fig:comb}.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line cap=round]
+\begin{scope}
+ \node at (2.3,3.2) {\footnotesize the comb};
+ \foreach \x/\h in {0/0.9,0.3/0.7,0.6/0.5,0.9/0.5,1.2/0.7,1.5/0.9} \draw (\x,\h)--(\x,2.7);
+ \foreach \x in {2.0,2.3,2.6} \draw (\x,-0.5)--(\x,2.7);
+ \foreach \x in {2.0,2.3,2.6} \draw[densely dotted] (\x,-0.5)--(\x,-0.9);
+ \foreach \x/\h in {3.1/1.1,3.4/0.8,3.7/0.8,4.0/1.1} \draw (\x,\h)--(\x,2.7);
+ \draw[gray] (0.6,0.5) .. controls (0.65,0.3) and (0.85,0.3) .. (0.9,0.5);
+ \draw[gray] (0.3,0.7) .. controls (0.35,0.05) and (1.15,0.05) .. (1.2,0.7);
+ \draw[gray] (0,0.9) .. controls (0.05,-0.25) and (1.45,-0.25) .. (1.5,0.9);
+ \draw[gray] (3.4,0.8) .. controls (3.45,0.6) and (3.65,0.6) .. (3.7,0.8);
+ \draw[gray] (3.1,1.1) .. controls (3.15,0.3) and (3.95,0.3) .. (4.0,1.1);
+ \node[left] at (0,0.2) {\scriptsize $\tau$}; \node[below] at (2.3,-0.9) {\scriptsize the atom $A_1$};
+ \draw[->] (-0.6,0)--(-0.6,2.6); \node[left] at (-0.6,2.4) {\scriptsize $u$};
+ \draw[densely dashed] (-0.2,2.1)--(4.2,2.1); \node[right] at (4.2,2.1) {\scriptsize a class};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+ \node at (2.2,3.2) {\footnotesize two orbits in $M_c$};
+ \draw[thick,->] (0.2,2.7)--(0.2,1.7); \draw[thick] (0.2,1.8)--(0.2,0.8); \node[left] at (0.2,2.5) {\scriptsize $-1$};
+ \draw[thick] (0.2,0.8) .. controls (0.25,-0.1) and (1.35,-0.1) .. (1.4,0.8);
+ \draw[thick,->] (1.4,0.8)--(1.4,1.9); \draw[thick] (1.4,1.8)--(1.4,2.7); \node[right] at (1.4,2.5) {\scriptsize $1$};
+ \node at (0.8,-0.25) {\scriptsize $\phi$};
+ \draw[thick] (3.4,1.4) ellipse (0.9 and 0.35); \draw[thick,->] (3.3,1.05)--(3.45,1.05); \node[right] at (4.3,1.4) {\scriptsize $\psi$};
+ \draw[gray] (2.5,1.4)--(2.5,2.6); \draw[gray] (4.3,1.4)--(4.3,2.6);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a comb with one isolated atom; the ends of the lines $v$ and $\tau(v)$ are identified. Right: an orbit of $\phi$ in the double $M_c$ comes down on the sheet $-1$ and goes up on the sheet $1$; an orbit of $\psi$ is a class that is closed to a circle.}\label{fig:comb}
+\end{figure}
+
+\begin{lemma}\label{lem:double}
+$(M_c,\iota)$ is a connected flat surface with a half-turn, and $\eps$ is a branch for which \textup{(N)} holds. The ends are the atoms $A_j$, with the residues $m_j$, and one end $x_0$ at $u=\infty$, with the residue $-m$. The end $A_j$ is isolated if the atom is isolated; the natural coordinate is $q_j=e^{(u+il(v))/m_j}$, $|q_j|<e^{b/m_j}$, where $l(v)$ is the length of the part of $A_j$ between a fixed point and $v$. If $J\le B$ almost everywhere, then $x_0$ is isolated with $q_0=e^{-(u+iv)/m}$, $|q_0|<e^{-B/m}$.
+\end{lemma}
+\begin{proof}
+\emph{Good lines.} Let $v_0\notin A$ be typical, $v_0'=\tau(v_0)$, $H_0=H(v_0)$. By (T) and \cite[Lemma~9.2]{Co} there is for every $d>0$ and all small $r$ a set $G\subset(v_0-3r,v_0+3r)$, whose complement in this interval has a length $\le dr$, such that for $w\in G$
+\[
+J(v_0,w)\le H_0+dr,\qquad|H(w)-H_0|\le dr,\qquad|\tau(w)-v_0'+(w-v_0)|\le dr .
+\]
+By (C2) $J(v_0',\tau(w))=J(v_0,w)$. So for $u>H_0+dr$ the sets $G$ and $\tau(G)$ belong to $C_u(v_0)$. If $v_0\in A$, then for every $u_1$ almost all of $(v_0-r,v_0+r)$, up to $o(r)$, belongs to $C_{u_1}(v_0)$ \cite[Lemma~3.1]{Co}, and the following proof is the same without a fold.
+
+\emph{\textup{(S)} along $\phi$.} Let $x=(u_0,v_0,1)$, $s_0=u_0-H_0>0$, $l>0$, and $\psi_tx=(u_0,w(t),1)$. Let
+\[
+T=\{|t|<r-10dr:w(t)\in G\},\qquad\Sigma=\{|s|<l-4dr:|s_0+s|>4dr\}.
+\]
+Let $t\in T$, $s\in\Sigma$ and $w=w(t)$. If $s_0+s>0$, then $\phi_s\psi_tx=(u_0+s,w,1)=\psi_{t'}\phi_sx$, where $|t'|$ is the length of the part of the class between $v_0$ and $w$; so $|t'-t|\le4dr$. If $s_0+s<0$, then $\phi_sx=(2H_0-u_0-s,v_0',-1)$ and $\phi_{s'}\psi_tx=(2H(w)-u_0-s',\tau(w),-1)$. For $s'=s+2(H(w)-H_0)$ the levels are equal, and $\phi_{s'}\psi_tx=\psi_{t'}\phi_sx$ with $|s'-s|\le2dr$, $|t'-t|\le6dr$, because $\psi$ moves on the sheet $-1$ in the negative direction and $\tau(w)=v_0'-(w-v_0)+O(dr)$. This is (S1). In the coordinates $(u,v)$ the maps in (S2) are of the form (level up to a sign and a shift, point of the class), and $t\mapsto w(t)$ and $\tau$ preserve length; so (S2) and (S4) are clear. For (S3) let $s\in\Sigma$ and $|t|<r$. If the point $\psi_t\phi_sx$ lies on the line $w(t')$, $t'\in T$, or $\tau(w(t'))$, it is $\phi_{s'}\psi_{t'}x$ with $|s'-s|\le2dr$, $|t'-t|\le6dr$ and $|s'|<l$. Otherwise it lies on a line within $3r$ of $v_0$ (of $v_0'$) that is not in $G$ (in $\tau(G)$), or on the line of a $w(t')$ with $r-10dr\le|t'|\le r+6dr$; all these lines have together a flux $\le Cdr$. Conversely for $t\in T$, $|s|<l$ the point $\phi_s\psi_tx$ is $\psi_{t'}\phi_{s'}x$ with $s'\in\Sigma$ and $|t'|\le|t|+6dr<r$, except if $|s_0+s|\le6dr$ or $|s|\ge l-6dr$; the points of $M_c$ on these levels form a set of measure $\le Cdr$, and this is what (S3) requires for $B^\psi$. (On one level there can be many classes; so the flux of these orbits need not be small.) As $d$ is arbitrary, (S) holds along $\phi$ at $x$. On the sheet $-1$ it follows by $\iota$.
+
+\emph{\textup{(S)} along $\psi$.} Let $x=(u_0,v_0,1)$ and $L(u)=|C_u(v_0)|$. We claim that $L'(u)=0$ for almost every $u$. The function $L$ is the distribution function of $w\mapsto J(v_0,w)$. On $\{J(v_0,w)>H(w)\}$ this function takes only countably many values, because by (C2) every value $a$ is taken there on a union of classes of lower levels, so on a set of positive length. On the rest it is equal to $H(w)$. By \cite[Lemma~9.2(b)]{Co} $H$ has the approximate derivative $0$ almost everywhere off $A$; so $H$ maps a set of full length of $\mathbb S\setminus A$ onto a null set \cite[3.1.8, 3.2.3]{Fe}. So the measure $dL$ is singular. Let $u_0$ be a level with $L'(u_0)=0$ and $D_r=C_{u_0+r}(v_0)\setminus C_{u_0-r}(v_0)$; so $|D_r|=o(r)$. Let $\psi_tx=(u_0,v_t,1)$. If $v_t\notin D_r$, then $H(v_t)<u_0-r$, and for $|s|<r$ we have $\phi_s\psi_tx=(u_0+s,v_t,1)=\psi_{t'}\phi_sx$, where $|t'-t|$ is at most $|D_r|$ times the number of the turns, that is, $|t'-t|\le\delta_r:=(1+l/L(u_0-r))|D_r|=o(r)$ for $|t|<l$. We use the sets $(-r,r)$ for $s$ and $\{|t|<l-2\delta_r:v_t\notin D_r\}$ for $t$. Then all points $\phi_s\psi_tx$ of the first family are points $\psi_{t'}\phi_sx$ with $|t'|<l$; and conversely, except on the lines of $D_r$ and on lines $v_{t'}$ with $||t'|-l|\le3\delta_r$, which have a flux $o(r)$. This gives (S1) to (S4), with $\delta=\frac12L(u_0)$ in (S2), since the orbits of $\psi$ are closed.
+
+\emph{Connected.} A set that is invariant under $\phi$ and $\psi$ consists, up to null sets, of complete lines and of complete classes. As $J<\infty$ almost everywhere, almost all pairs of lines belong to one class of a high level.
+
+\emph{The branch and the ends.} $\eps$ jumps only along $\phi$, at the folds, and the flux of these jumps is $|\mathbb S\setminus A|$. For $v\in A_j$ the classes $C_u(v)$ decrease to $A_j$ as $u\to-\infty$; so $\{(u,v,1):v\in A_j,\ u<0\}$ is a backward end with the loops $\{(u,w,1):w\in C_u(v)\}$, $t_0=|A_j|$ and $a_0=0$, and its residue is $m_j$. For $u\to\infty$ we have $|C_u(v)|\to2\pi m$ for almost every $v$; so $\{(u,v,1):u>\max(H(v),0)\}$ is a forward end with the residue $-m$. For (N) let $A^k=\{|u|<k\}$. The function $1_{A^k}$ jumps only along $\phi$, at the levels $k$ and $-k$. At the level $k$ the flux outside of the class that tends to $\mathbb S$ tends to $0$; the other jumps at this level form the part of $x_0$. The jumps at the level $-k$ lie on the lines in $\{H<-k\}$, and $|\{H<-k\}\setminus A|\to0$; so they form parts with the variations $2|A_j|$ and a rest that tends to $0$. By (F7) an embedding maps the points of these parts into small neighbourhoods of the end points, up to a flux that tends to $0$. The statements on isolated ends are clear.
+\end{proof}
+
+\begin{lemma}\label{lem:combembedding}
+A map $Z:\Om\to\C$ is an embedding of the comb if and only if $Z(u,v,\delta):=Z(u,v)$ is an embedding of $(M_c,\iota)$ with $Z(x_0)=\infty$. The measure of $(M_c,\iota,\eps,Z)$ is $e_*(dv/2\pi)$, and ``balanced'' has the same meaning for the comb and for the surface.
+\end{lemma}
+\begin{proof}
+Let $Z$ be an embedding of the comb. It is absolutely continuous on almost all lines up to their ends, where $e(\tau(v))=e(v)$, and on almost all classes \cite[Lemma~3.2]{Co}. This is (E1); (E2) is (E3$'$), and (E3) is \cite[Lemma~3.2(c)]{Co}. By \cite[Lemma~3.2(a)]{Co} $Z\to\infty$ as $u\to\infty$. Conversely let $Z$ be an embedding of $M_c$ with $Z(x_0)=\infty$. The conditions (E1$'$) to (E3$'$) are clear. For $v\notin A$ (E4$'$) holds because the orbits of $\phi$ pass the folds, and at the atoms it follows from (F7). By (F8), which does not use (P), $\cC\nu(Z)=1/Z_u$ on the sheet $1$, and $\nu$ is the image of the jumps of $\eps$ and of the residues, that is, $\nu=e_*(dv/2\pi)$. As in the proof of \cite[Proposition~3.5]{Co} the potential $U(z)=\int(\log|z-w|-\log^+|w|)\,d\nu(w)$ satisfies $U(Z(u,v))=u+\mathrm{const}$; since $U(z)\le m\log(1+|z|)$, this gives (E5$'$).
+\end{proof}
+
+\emph{What replaces \textup{(P)}.} As the orbits of $\psi$ are closed, $M_c$ is not planar in the sense of \cite[Definition~2.2]{I}. In Sections~\ref{s:ends} to~\ref{s:all} we have used (P) only through (F1), (F6), in the remark after Definition~\ref{def:isolated}, which is replaced by the explicit coordinates in Lemma~\ref{lem:double}, and in the proofs of Lemmas~\ref{lem:isolated}(c) and~\ref{lem:open}, where it is enough that short pieces of the orbits are injective in $X$; this is true for $M_c$. The proofs of (F2), (F7) and (F8) in \cite[Sections~3, 4]{I} do not use (P). In \cite{II} the surfaces are planar, but the proofs of the facts that we quote in (F3), (F4), (F5) and of the chain rule in (F2) use only (S) and connectedness. (F1) holds for $M_c$ by \cite[Theorem~1.5(a)]{Co} and Lemma~\ref{lem:combembedding}. In (F6) we allow polygons whose vertical sides are pieces of closed orbits of $\psi$, and full closed orbits of $\psi$ as closed polygons; the small loops of the ends are of this kind. By \cite[Lemma~3.3]{II}, which uses only (S) and connectedness, almost all points can be joined by polygons. \emph{Let $\Lambda$ be a typical closed polygon, $y,y'$ typical points and $\gamma$ a typical polygon from $y$ to $y'$. For every embedding $Z$ of $M_c$ the index $\ind_{Z(\Lambda)}(Z(y),Z(y'))$ is equal to the number $\gamma\cdot\Lambda$ of the crossings of $\gamma$ and $\Lambda$, counted with the signs of} \cite[Section~3.2]{II}. So this index does not depend on the embedding, and we can define $n_\Lambda(y,y')$ by \eqref{eq:winding}; more was not used. To prove the claim we note that $\gamma$ and $\Lambda$ have only finitely many common points, and that at these points $Z$ is differentiable along both orbits with the derivatives $Z_\phi\ne0$ and $iZ_\phi$, by \cite[Lemma~2.7]{I}. By \cite[Proposition~3.2]{I} the curves $Z(\gamma)$ and $Z(\Lambda)$ meet only at the images of the common points of $\gamma$ and $\Lambda$. So they cross there, with the sign of the crossing, and the index is the number of the signed crossings of $Z(\gamma)$ with the closed curve $Z(\Lambda)$ on the sphere.
+
+So \emph{Theorems~\ref{thm:disc} to~\ref{thm:all} hold for $(M_c,\iota,\eps)$, too.}
+
+\subsection{Proof of Theorem~\ref{thm:combs}}\label{ss:combproofs}
+\begin{lemma}\label{lem:constant}
+Let $c$ be a comb with \textup{(T)} that has at least one atom $A_1$, let $Z$ be an embedding of it, and $x_1=Z(A_1)$. For one $a>0$ the image of the measure of $Z$ under $z\mapsto a(z-x_1)$ has the comb $c$ itself, without an additive constant.
+\end{lemma}
+\begin{proof}
+Let $\nu$ be the measure of $Z$ and $U$ its potential, normalized as in the proof of Lemma~\ref{lem:combembedding}; so $U(Z(u,v))=u+k_0$. The potential of the image measure at $a(z-x_1)$ is $U(z)+k(a)$ with
+\[
+k(a)=\int\bigl(\log^+|w|+\min(\log a,-\log|w-x_1|)\bigr)d\nu(w).
+\]
+For every $a$ the integrand is bounded. The function $k$ is continuous and increasing, $k(a)\to-\infty$ as $a\to0$, and $k(a)\to\infty$ as $a\to\infty$, because $\nu(\{x_1\})>0$. We choose $a$ with $k(a)=-k_0$ and use \cite[Theorem~1.5(b)]{Co}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:combs}\textup{(a)} and \textup{(b)}]
+By \cite[Theorems~1.4, 1.5]{Co} and Lemma~\ref{lem:constant} a comb with (T) and with an atom is the comb of a positive solution if and only if it has a balanced embedding, and by Lemma~\ref{lem:combembedding} this means that $(M_c,\iota,\eps)$ has a balanced embedding that sends $x_0$ to $\infty$. By Lemma~\ref{lem:double} the ends of $M_c$ are the atoms and $x_0$. So (a) is Theorem~\ref{thm:oneatom}, where $x_0$ need not be isolated, and the first statement of (b) is Theorem~\ref{thm:finite}(b). If $J$ is bounded from above, all ends are isolated, and the other statements of (b) are Theorems~\ref{thm:systems} and~\ref{thm:all} with \eqref{eq:Binf}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:combs}\textup{(c)}]
+Let $m=1$. The set of all triples $(H,\tau,J)$ of measurable maps on $\mathbb S$ and $\mathbb S\times\mathbb S$, modulo null sets and with the convergence in measure, is a Polish space. The conditions (C1) to (C6) and (T) and the condition that all atoms are isolated are conditions for almost all arguments, so they define Borel sets \cite[17.25]{Ke}. [In (T) it is enough to take $\eps$ and $r$ rational. The atoms are isolated if and only if for almost every $v\in A$ there is a number $n$ with $|\{w:-\infty<J(v,w)<-n\}|=0$.] Let $\mathcal K$ be the Borel set of all combs with (T) that have at least one atom and whose atoms are all isolated. We choose for every $c\in\mathcal K$ one atom $A_1(c)$ in a Borel way: let $I_1,I_2,\dots$ be the arcs of $\mathbb S$ with rational end points, and let $A_1(c)$ be the atom that fills more than half of $I_i$ for the smallest possible $i$. Let $m_1=|A_1|/2\pi$. For $c\in\mathcal K$ let $\cE(c)$ be the set of all embeddings $Z$ of $c$ with $Z\to0$ and $|Z(u,v)|e^{-u/m_1}\to1$ as $u\to-\infty$ for almost every $v\in A_1$; we extend them by $Z=0$ to $\R\times\mathbb S$. By Lemma~\ref{lem:isolated}(a) $\cE(c)$ consists of the maps $\lambda Z$, $|\lambda|=1$, where $Z$ is in the class $\cE$ of $(M_c,\iota)$ with the ends $A_1$ and $x_0$. So by Theorem~\ref{thm:finite}(a) it is a compact set for the convergence in measure, and for every atom $A_j$ the condition that $Z$ is balanced at $A_j$ is a closed condition. Let $\mathcal R$ be the set of all pairs $(c,Z)$ with $c\in\mathcal K$ and $Z\in\cE(c)$ balanced. \emph{$\mathcal R$ is a Borel set.} The conditions (E1$'$) to (E5$'$), the normalization and the balance can be expressed by conditions for almost all arguments on $H,\tau,J,Z$, the derivative $Z_u$ and the function $e$, and $Z_u$ and $e$ are determined by $(c,Z)$; an injective image of a Borel set under a Borel map is a Borel set \cite[15.1]{Ke}. All sections $\{Z:(c,Z)\in\mathcal R\}$ are compact. So by a theorem of Novikov \cite[28.8]{Ke} the projection of $\mathcal R$ to $\mathcal K$ is a Borel set. It consists of the combs in $\mathcal K$ that have a balanced embedding. A comb with (T) without atoms always belongs to a solution, up to an additive constant, by \cite[Theorem~1.5]{Co}.
+\end{proof}
+
+\subsection{Supports that are not compact}\label{ss:unbounded}
+By \cite[Proposition~1.8]{Co} the measures of a comb have compact supports if and only if $J$ is bounded from above. If this is not the case, $x_0$ is not isolated, and the systems of Section~\ref{s:systems} and the tests in Theorem~\ref{thm:all}, which use the coordinate $q_0$, do not apply directly. Theorem~\ref{thm:combs}(a) and the first part of (b) hold. We add an explicit estimate at $\infty$. It gives finite tests also in this case.
+
+\begin{proposition}\label{prop:infinity}
+Let $c$ be a comb with \textup{(T)}, $A_1$ an atom that is isolated at the level $b$, and $L_1=(m-m_1)\log^+(4e^{-b/m_1})$. Let $h=1/q_1+O(1)$ be an embedding of $M_c$. Then $h(x_0)=0$ if and only if
+\begin{equation}\label{eq:decay}
+|h(u,v)|\le2e^{-(u-L_1)/m}\qquad\text{for almost every }(u,v)\in\Om\text{ with }u>L_1+m .
+\end{equation}
+\end{proposition}
+\begin{proof}
+If \eqref{eq:decay} holds, then $h\to0$ as $u\to\infty$. Let $h(x_0)=0$. By Lemma~\ref{lem:combembedding} $Z=1/h$ is an embedding of the comb, and $Z=q_1+O(q_1^2)$ at $A_1$. Let $\nu$ be its measure and $U$ the potential of $\nu$; so $U(Z(u,v))=u+k_0$. As $z\to0$, we have $U(z)=m_1\log|z|+\int_{w\ne0}(\log|w|-\log^+|w|)\,d\nu(w)+o(1)$, and on the cylinder $u=m_1\log|q_1|=m_1\log|Z|+o(1)$. So $k_0=\int_{w\ne0}\min(0,\log|w|)\,d\nu(w)\le0$. By Koebe's theorem the image of the cylinder $\{|q_1|<e^{b/m_1}\}$ contains the disc $\{|w|<e^{b/m_1}/4\}$, which contains no charge except for the atom $0$. Hence $k_0\ge-L_1$. Since $U(z)\le m\log(1+|z|)$, we get $|Z(u,v)|\ge e^{(u-L_1)/m}-1$, and this is at least $\frac12e^{(u-L_1)/m}$ for $u>L_1+m$.
+\end{proof}
+
+The estimate \eqref{eq:decay} passes to limits almost everywhere. So the proof in Section~\ref{ss:all} shows the following. \emph{Let $S$ and $K$ be the functions of Proposition~\ref{prop:principal} for the polar part $q_1^{-1}$ at $A_1$, and let $I$ be a finite set of atoms. There is an embedding of the comb that is balanced at $A_1$ and at the atoms in $I$ if and only if for every $n$ there is a finite linear combination $k$ of the functions $f_i$ with $\|k\|\le\|K\|$ such that $h=S+k$, with the constant term $0$ at $A_1$, satisfies \eqref{eq:tests}, the equations \eqref{eq:B} for the coefficients of $h$ at the atoms in $I$ up to $1/n$, and}
+\[
+\iint_{L_1+m<u<n}\min\bigl(1,(|h|-2e^{-(u-L_1)/m})^+\bigr)\,du\,dv\le\frac1n .
+\]
+Here $h=1/Z$; the constant term of $h$ at $A_1$ vanishes if and only if $Z$ is balanced there, and \eqref{eq:B} at the other atoms means that $Z=1/h$ is balanced there, as in the proof of Lemma~\ref{lem:B}. The estimate also gives a second proof of $Z(x_0)=\infty$ in Theorem~\ref{thm:finite}(a) for $M_c$.
+
+\begin{remark}\label{rem:rotated}
+For all $\theta$ outside of a countable set the surface of $e^{i\theta}\nu$, $\nu\ge0$, is planar, and Theorems~\ref{thm:disc} to~\ref{thm:Borel} apply to it if it is connected. We do not know whether the embeddings of this surface are the same as the embeddings of the comb.
+\end{remark}
+
+\section{Simpler criteria are not possible in general}\label{s:limits}
+In this section we prove Theorem~\ref{thm:simpler}. The examples live on the unit disc $\D$. We first show that all the data that we need occur for measures.
+
+\subsection{Measures on the disc with prescribed ends}\label{ss:occurrence}
+\begin{lemma}\label{lem:occurrence}
+Let $y_0,\dots,y_n$ be different points of $\D$, $m_0,\dots,m_n\in\C\setminus\{0\}$, and let $g_0,\dots,g_n$ be polynomials with $g_j(0)=1$ and degree $\le d$, where $d\ge1$. There is a solution $\nu$ off its atoms with $\nu(\C)=0$ such that $F=\cC\nu$ vanishes off $\D$, $F^2$ agrees almost everywhere in $\D$ with a meromorphic function, the atoms of $\nu$ in $\D$ are the points $y_j$ with the masses $m_j$, they are isolated points of $\supp\nu$, and
+\begin{equation}\label{eq:prescribed}
+F(\zeta)=\frac{m_j}{\zeta-y_j}\Bigl(g_j(\zeta-y_j)+O\bigl((\zeta-y_j)^{d+1}\bigr)\Bigr)\qquad(\zeta\to y_j,\ 0\le j\le n).
+\end{equation}
+For all $\theta$ outside of a countable set the surface $(M,\iota,\eps)$ of $e^{i\theta}\nu$ has the following properties. It is connected, planar and almost everywhere open; it has exactly the ends $y_0,\dots,y_n$, all of them isolated, $\eps$ is constant near them, and the natural coordinate $q_j$ satisfies $m_j\,dq_j/q_j=F\,d\zeta$. Its embeddings are exactly the injective meromorphic functions $f$ on $\D$, and $\cA$ is the space of the holomorphic functions on $\D$ with finite Dirichlet integral. If $f(y_j)\in\C$, then $f$ is balanced at $y_j$ if and only if
+\begin{equation}\label{eq:prescribedbalance}
+\frac{f''(y_j)}{2f'(y_j)}=g_j'(0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{A disc with a flat structure.} As in \cite[Example~12.4]{I} let $P=(0,1)^2$, with the coordinate $w$, let $E\subset[0,1]$ be a Cantor set of length $0$ and of positive logarithmic capacity with $0,1\in E$, and let $X_0$ be $P$ together with the open complementary intervals of $E$ in the lower side and the other three open sides of $P$, where each of these intervals is folded at its midpoint. $X_0$ is a simply connected Riemann surface, and it is not conformally equivalent to $\C$, because $E$ has positive capacity. So there is a conformal map $\zeta:X_0\to\D$. The image $\Gamma_0$ of the folds consists of analytic arcs that accumulate only at $\partial\D$; after an automorphism of $\D$ no $y_j$ lies on $\Gamma_0$. On $\D\setminus\Gamma_0$ let $F_0=dw/d\zeta$. This is a holomorphic function without zeros, it changes its sign across $\Gamma_0$, $F_0^2$ is meromorphic in $\D$ with simple poles at the midpoints, $\int_\D|F_0|^2dA=1$, and $\int_{\Gamma_0}|F_0||d\zeta|=2$.
+
+\emph{The measure.} There is a rational function $h$ with simple poles at the points $y_j$, a pole at $\infty$ and no other poles such that $F=hF_0$ has the expansions \eqref{eq:prescribed}: the principal parts of $h$ at $y_j$ are determined by $m_j/F_0(y_j)$, and then finitely many Taylor coefficients at the points $y_j$ can be prescribed by a polynomial. We put $F=0$ off $\D$. Let $\nu=\sum_jm_j\delta_{y_j}+\nu_\Gamma$, where $\nu_\Gamma$ is the measure on $\Gamma_0$ given by the jumps of $F$; so $|\nu_\Gamma|=\frac1\pi|F||d\zeta|$ is finite.
+
+\emph{Cut-off functions.} There are Lipschitz functions $0\le\chi_n\le1$ on $X_0$ with compact support, $\chi_n\to1$, whose gradients vanish on every given compact set for large $n$, such that $\int_P|\nabla_w\chi_n|\,dA(w)\to0$. For the proof let $E_1,\dots,E_N$ be the components of $[0,1]$ without the $n$ longest complementary intervals of $E$, and the two upper corners of $P$. The sum of the lengths of the $E_i$ tends to $0$ as $n\to\infty$. For small $\kappa=\kappa_n$ let $\chi_n(w)=\min(1,(\dist(w,\bigcup E_i)/\kappa-1)^+)$. If $\kappa$ is small enough, $\chi_n$ is symmetric about the midpoint on each of the $n$ longest intervals and on the other three sides, and it is $0$ on the shorter intervals; so it is a function on $X_0$, and $\int|\nabla\chi_n|\le C(\sum|E_i|+N\kappa)$. We regard $\chi_n$ also as a function on $\D$. Since $h$ is bounded off neighbourhoods of the $y_j$, we get
+\begin{equation}\label{eq:cutoff}
+\int_\D|\nabla_\zeta\chi_n||F|\,dA=\int_P|h||\nabla_w\chi_n|\,dA(w)\to0 .
+\end{equation}
+For $f\in C_c^\infty(\C)$ Stokes' formula in the interior of $\D$ gives $-\int F\,\chi_n\dbar f\,dA=\pi\int\chi_nf\,d\nu+\int Ff\,\dbar\chi_n\,dA$, and with \eqref{eq:cutoff} $\dbar F=\pi\nu$. As $F$ has compact support, $F=\cC\nu$ and $\nu(\C)=0$. At all points of $\Gamma_0$ except for the midpoints $\nu$ has a smooth density on an analytic arc, and $C(\nu)$ is the mean of the two boundary values $\pm F$ of $\cC\nu$, that is, $0$. So $\nu$ is a solution off its atoms.
+
+\emph{The surface.} By \cite[Theorem~1.2(b)]{I} for all $\theta$ outside of a countable set $e^{i\theta}\nu$ is given by an item with $M=\{F\ne0\}\times\{1,-1\}$ and the embedding $Z(z,\pm1)=z$. By Lemma~\ref{lem:isolated}(c) and Lemma~\ref{lem:open} the ends are isolated, the surface is almost everywhere open, and $\Xo$ contains $\D$ except for the zeros and poles of $F^2$ other than the $y_j$. So the surface is connected. The factor $e^{i\theta}$ multiplies the residues and $F$, and the equation for $q_j$ remains. Since $|Z_\phi|=|Z_\psi|=1/|F(Z)|$ and $\mu$ is $|F|^2dA$ on both sheets, \eqref{eq:cutoff} says that the integrals over $M$ of $|\chi_n(Z)_\phi|$ and of $|\chi_n(Z)_\psi|$ tend to $0$. So for a subsequence, for almost every $x$ and every $l$ we have $\chi_n(Z)>\frac12$ on $\{\phi_sx:|s|\le l\}$ and on $\{\psi_tx:|t|\le l\}$ for large $n$: \emph{almost every orbit stays in a compact subset of $\D$ during bounded times.} So if $f$ is an injective meromorphic function on $\D$, then $f\circ Z$ is absolutely continuous along the flows, and it is an embedding. Conversely every embedding is of this form by \cite[Theorem~1.3(b)]{I}, since isolated singularities of injective functions are removable. In the same way a function on $X$ belongs to $\cW$ if and only if it is a function on $\D$ with finite Dirichlet integral. \eqref{eq:prescribedbalance}: from $m_jdq_j/q_j=F\,d\zeta$ we get $q_j=s(1+g_j'(0)s+O(s^2))$ with $s=\zeta-y_j$, up to a constant factor; so $s=q_j-g_j'(0)q_j^2+\dots$, and the coefficient of $q_j^2$ in $f=f(y_j)+f'(y_j)s+\frac12f''(y_j)s^2+\dots$ is $\frac12f''(y_j)-g_j'(0)f'(y_j)$. Now use Lemma~\ref{lem:isolated}(b).
+\end{proof}
+
+\subsection{Three atoms: the set of the second coefficients is not convex}\label{ss:three}
+Let $\Sigma$ be the class of the functions $f(z)=z+b_1/z+b_2/z^2+\dots$ that are injective and holomorphic in $\{|z|>1\}$.
+
+\begin{lemma}\label{lem:FS}
+\begin{enumerate}
+\item[(a)] If $f\in\Sigma$ and $b_1=0$, then $|6b_3+b_1^2|\le3$.
+\item[(b)] There is an odd function $f\in\Sigma$ with $6b_3+b_1^2=3(1+2e^{-10})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) We have $f^2-2b_1=z^2+2b_2/z+(2b_3+b_1^2)/z^2+\dots$. By the area principle, that is, by \eqref{eq:areagrunsky} for the polynomial $w^2$, $|2b_2|^2+2|2b_3+b_1^2|^2+\dots\le2$. So $|2b_3+b_1^2|\le1$.
+
+(b) For $k(w)=w+a_2w^2+a_3w^3+\dots$, injective in $\D$, the function $f(z)=k(z^{-2})^{-1/2}$ is an odd function in $\Sigma$ with $b_1=-\frac12a_2$ and $b_3=-\frac12a_3+\frac38a_2^2$; so $6b_3+b_1^2=-3(a_3-\frac56a_2^2)$. By the theorem of Fekete and Szeg\H o \cite{FS} the maximum of $|a_3-\mu a_2^2|$ over all these $k$ is $1+2e^{-2\mu/(1-\mu)}$ for $0<\mu<1$, and it is attained. For $\mu=\frac56$ this is $1+2e^{-10}$. If $k(w)$ is replaced by $e^{-ia}k(e^{ia}w)$, then $a_3-\mu a_2^2$ is multiplied by $e^{2ia}$; so we can make the number negative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simpler}\textup{(a)}]
+Every injective holomorphic function $f$ on $\{|z|>h\}$ with $f(\infty)=\infty$ is, up to an affine map, which does not change the numbers $c_j(f)=f''(p_j)/2f'(p_j)$, of the form $hg(z/h)=z+\sum_nb_nh^{n+1}z^{-n}$ with $g=z+\sum b_nz^{-n}\in\Sigma$. We have $|b_n|\le1$ by the area theorem. With $t_j=1/p_j$ we get, uniformly in $g$,
+\[
+p_jc_j(f)=b_1h^2t_j^2+3b_2h^3t_j^3+(6b_3+b_1^2)h^4t_j^4+O(h^5).
+\]
+The matrix with the rows $(t_j^2,t_j^3,t_j^4)$, $j=1,2,3$, is invertible. So there are linear isomorphisms $\ell_h$ of $\C^3$ such that $\ell_h(\cV_h)$ tends for $h\to0$ in the Hausdorff metric to
+\[
+\mathcal R=\{(b_1,b_2,6b_3+b_1^2):g\in\Sigma\}.
+\]
+\emph{$\mathcal R$ is not convex.} Let $g\in\Sigma$ be the odd function in Lemma~\ref{lem:FS}(b) and $\xi=3(1+2e^{-10})>3$. Then $(b_1,0,\xi)\in\mathcal R$. The function $-ig(iz)\in\Sigma$ has the coefficients $-b_1,0,b_3$; so $(-b_1,0,\xi)\in\mathcal R$. The midpoint $(0,0,\xi)$ is not in $\mathcal R$ by Lemma~\ref{lem:FS}(a). The sets $\cV_h$ and $\mathcal R$ are compact, and a limit of compact convex sets in the Hausdorff metric is convex. So $\cV_h$ is not convex for small $h$.
+
+\emph{Occurrence.} The map $\zeta=h/z$ maps $\{|z|>h\}\cup\{\infty\}$ onto $\D$, $\infty$ to $y_0=0$ and $p_j$ to $y_j=h/p_j$. By a change of the coordinate the numbers $f''/2f'$ at a point change by an affine bijection of $\C$. So for every $c^*\in\C^3$ Lemma~\ref{lem:occurrence} with suitable linear polynomials $g_1,g_2,g_3$ and $g_0=1$ gives a surface with the ends $x_0=y_0$ and $x_j=y_j$ for which an embedding $f$ with $f(x_0)=\infty$ is balanced if and only if $c_j(f)=c^*_j$ for $j=1,2,3$. It has a balanced embedding that sends $x_0$ to $\infty$ if and only if $c^*\in\cV_h$. If $c^*$ is in the convex hull of $\cV_h$ but not in $\cV_h$, there is none, although $c^*$ satisfies all inequalities $\Re\sum_j\lambda_jc_j\le\sup_{c\in\cV_h}\Re\sum_j\lambda_jc_j$, $\lambda\in\C^3$.
+\end{proof}
+
+\subsection{One atom: no finite algebraic criterion}\label{ss:elliptic}
+For $0<r<1$ let $\cV(r)$ be the set of the numbers $f''(r)/2f'(r)$ of all functions $f$ that are injective and meromorphic in $\D$ with $f(0)=\infty$, and let
+\[
+\mathbf K(r)=\int_0^{\pi/2}\frac{d\alpha}{(1-r^2\sin^2\alpha)^{1/2}},\qquad\mathbf E(r)=\int_0^{\pi/2}(1-r^2\sin^2\alpha)^{1/2}\,d\alpha .
+\]
+
+\begin{proposition}[Goluzin {\cite[Section~9]{Go1}, \cite{Go2}}]\label{prop:goluzin}
+$\cV(r)$ is the closed disc whose diameter is the real interval
+\begin{equation}\label{eq:elliptic}
+\Bigl[\frac{-1}{r(1-r^2)},\ \frac{3-4\mathbf E(r)/\mathbf K(r)}{r(1-r^2)}\Bigr].
+\end{equation}
+\end{proposition}
+\begin{proof}
+In \cite[Section~9, (89)]{Go1} the disc is given for the functions $f(1/\zeta)$ and with the modulus $2\sqrt r/(1+r)$, that is, after Landen's transformation of the elliptic integrals. We show how it follows from Theorem~\ref{thm:disc}; proofs by areas on the double cover are also in \cite{AH} and \cite{Sh}. By Lemma~\ref{lem:occurrence} with $y_0=0$, $y_1=r$, $g_0=g_1=1$ there is a surface with $\Xo=\D$ whose ends are $x_0=0$ and $x_1=r$ and whose embeddings are the injective meromorphic functions on $\D$. The natural coordinate at $x_1$ is $q=s+O(s^3)$, $s=\zeta-r$. So $\cV(r)$ is the disc of Theorem~\ref{thm:disc}. It is symmetric with respect to $\R$, and the ends of its real diameter are $c(P^{-2})=c_*-R$ and $c(Q^{-2})=c_*+R$. The double cover $\hX$ is the surface of the function $y$ with $y^2=\zeta(\zeta-r)(1-r\zeta)$, an annulus. On $|\zeta|=1$, $\zeta=e^{i\alpha}$, we have $\zeta-r=\zeta\overline{(1-r\zeta)}$; so $d\zeta/y=\pm i\,d\alpha/|1-r\zeta|$, and $1/(\zeta-r)$ is the conjugate of $\zeta/(1-r\zeta)$. For real $\eta$ the differentials
+\[
+\om_1=\Bigl(\frac1{\zeta-r}-\frac\zeta{1-r\zeta}\Bigr)\frac{d\zeta}y,\qquad\om_2=\Bigl(\frac1{\zeta-r}+\frac\zeta{1-r\zeta}+\eta\Bigr)\frac{d\zeta}y
+\]
+are real and imaginary, respectively, along the two curves of $\hX$ over $|\zeta|=1$. The only possible period of $\om_1$ and $\om_2$ is the integral over one of these curves. The form $\om_1$ is a constant multiple of $d\bigl(\zeta/((\zeta-r)(1-r\zeta))\bigr)^{1/2}$, and for $\om_2$ we choose $\eta$ such that the integral is $0$. So the integrals of $\om_1$ and $\om_2$ are, up to constant factors, odd functions with a simple pole at $x_1$; the imaginary part of the first one and the real part of the second one are constant on every boundary curve. Hence they are $P$ and $Q$. This gives $P^{-2}=\mathrm{const}\cdot(\zeta-r)(1-r\zeta)/\zeta$, an affine function of $\zeta+1/\zeta$, and so $c(P^{-2})=-1/(r(1-r^2))$.
+
+For $Q$ we use $\int_0^{2\pi}|1-re^{i\alpha}|^{-1}d\alpha=4\mathbf K(r)$ and $\int_0^{2\pi}|1-re^{i\alpha}|^{-3}d\alpha=4(2\mathbf E(r)-(1-r^2)\mathbf K(r))/(1-r^2)^2$. Since $\Re\frac\zeta{1-r\zeta}=\frac1r\bigl(\frac{1-r\cos\alpha}{|1-r\zeta|^2}-1\bigr)$ and $1-r\cos\alpha=\frac12(|1-r\zeta|^2+1-r^2)$, the condition on $\eta$ is $\eta=-\frac2r\bigl(\frac{\mathbf E(r)}{(1-r^2)\mathbf K(r)}-1\bigr)$. Near $\zeta=r$ we have $\om_2=\mathrm{const}\cdot s^{-3/2}(1+\kappa s+O(s^2))\,ds$ with
+\[
+\kappa=\frac r{1-r^2}+\eta-\frac{1-2r^2}{2r(1-r^2)} .
+\]
+So $Q=\mathrm{const}\cdot s^{-1/2}(1-\kappa s+\dots)$, $Q^{-2}=\mathrm{const}\cdot s(1+2\kappa s+\dots)$, and $c(Q^{-2})=2\kappa$ is the right end of \eqref{eq:elliptic}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simpler}\textup{(b)}]
+Let $N$ be given, let $0<r<1$ and $c\in\C$. We apply Lemma~\ref{lem:occurrence} with $y_0=0$, $y_1=r$, $d=2N+2$, $g_0=1$ and $g_1(s)=1+cs$. This gives a surface with the ends $x_0=0$ and $x_1=r$ and with the natural coordinates $q_0=\zeta+O(\zeta^{2N+4})$ and $q_1=s+cs^2+O(s^3)$, $s=\zeta-r$. By \eqref{eq:prescribedbalance} it has a balanced embedding that sends $x_0$ to $\infty$ if and only if $c\in\cV(r)$.
+
+\emph{The numbers in $(G_N)$.} We take $Y=\{x_0\}$. For $A=q_0^{-n}$, $n\le N$, we have $P_A=\zeta^{-n}+\zeta^n$ and $Q_A=\zeta^{-n}-\zeta^n$, because on $|\zeta|=1$ the first function is real and the second one is imaginary; so $S_A=\zeta^{-n}$ and $K_A=\zeta^n$. The functionals $g\mapsto g(r)-g(0)$, $g'(r)$ and $\frac12g''(r)$ on $\cA$ are represented by $k_r=-\frac1\pi\log(1-r\zeta)$, by its derivative with respect to $r$, and by one half of its second derivative. In $(G_N)$ the coefficients at $x_1$ are taken with respect to $q_1$; as $s=q_1-cq_1^2+\dots$, we have $\cf g{x_1,1}=g'(r)$ and $\cf g{x_1,2}=\frac12g''(r)-cg'(r)$. So all coefficients of the system $(G_N)$, \eqref{eq:Binf} of this surface are polynomials in $c$, $\bar c$ and in a finite list $d_N(r)$ of numbers, and the numbers in $d_N(r)$ are rational functions of $r$, $\pi$ and $L=\log(1-r^2)$.
+
+\emph{Tarski.} Suppose that a finite system of polynomial equations and inequalities in the coefficients of $(G_N)$, or more generally a formula of the first order language of ordered fields, with real constants, is satisfied for a surface with two ends, both isolated, if and only if there is a balanced embedding that sends $x_0$ to $\infty$. This applies in particular to the solvability of $(G_N)$ with \eqref{eq:Binf}. Then for all $r\in(0,1)$ and $c\in\C$ the statement $c\in\cV(r)$ is equivalent to such a formula in $r$, $L(r)$ and $c$. So the right end $\varrho(r)$ of the interval \eqref{eq:elliptic} is defined by a formula in $r$ and $L(r)$. By Tarski's elimination of quantifiers \cite{BCR} there are finitely many polynomials $p_i(x,y,w)$ with real coefficients such that for every $r$ the number $\varrho(r)$ is a zero of one of those polynomials $p_i(r,L(r),\cdot)$ that are not identically $0$. One $i$ occurs for uncountably many $r$. As all functions are analytic, $p_i(r,L(r),\varrho(r))=0$ for all $r\in(0,1)$, and $p_i(r,L(r),\cdot)$ is not the zero polynomial for almost all $r$. Hence $\mathbf E/\mathbf K$ is algebraic over the field $\C(r,\log(1-r^2))$, and so over $\C(\ell,\log(1-\ell))$, $\ell=r^2$.
+
+\emph{This is false.} We regard $\mathbf K$ and $\mathbf K^*(\ell)=\mathbf K(1-\ell)$ as functions of $\ell$. They span the space of the solutions of a linear differential equation of the second order with the singular points $0,1,\infty$. Since $\mathbf K^*=\frac1\pi\mathbf K\log\frac{16}\ell$ plus a holomorphic function near $\ell=0$, the continuation along a loop $\gamma_0$ around $0$ is $\mathbf K\mapsto\mathbf K$, $\mathbf K^*\mapsto\mathbf K^*\mp2i\mathbf K$, and by symmetry the continuation along a loop $\gamma_1$ around $1$ is $\mathbf K^*\mapsto\mathbf K^*$, $\mathbf K\mapsto\mathbf K\mp2i\mathbf K^*$. The loop $\gamma=\gamma_1\gamma_0\gamma_1^{-1}$ has the winding number $0$ around $1$; so $\log(1-\ell)$ returns to its value along $\gamma$. The continuation along $\gamma$ is a unipotent linear map of the space of solutions that is not the identity, and its only eigenvectors are the multiples of $\mathbf K+2i\mathbf K^*$ or those of $\mathbf K-2i\mathbf K^*$. The same is true for its powers $\gamma^n$, $n\ne0$. So $\mathbf K$ is not an eigenvector of any of them, and the continuations $\gamma^n\mathbf K$, $n=1,2,\dots$, are pairwise not proportional. Hence their logarithmic derivatives are pairwise different. As $\mathbf E/\mathbf K=2\ell(1-\ell)\frac{d\mathbf K}{d\ell}/\mathbf K+(1-\ell)$, the function $\mathbf E/\mathbf K$ has infinitely many continuations along loops that carry $\ell$ and $\log(1-\ell)$ to themselves. But all of them are zeros of the same polynomial with coefficients in $\C(\ell,\log(1-\ell))$, a contradiction.
+\end{proof}
+
+So the numbers $p$ and $p'$ in Theorem~\ref{thm:disc}, which come from the double cover, are really new numbers; they are limits, see Remark~\ref{rem:outer}, but not algebraic functions, of the coefficients of the systems $(G_N)$.
+
+\subsection{Two atoms}\label{ss:two}
+For two isolated atoms $x_1,x_2$ and the end $x_0$, which is sent to $\infty$, we have only the following. For $j=1,2$ let $p_j$, $p_j'$ be the numbers of Theorem~\ref{thm:disc} for the ends $x_j$ and $x_0$.
+
+\begin{proposition}\label{prop:two}
+\begin{enumerate}
+\item[(a)] If there is a balanced embedding that sends $x_0$ to $\infty$, then $|p_1+p_1'|\le p_1-p_1'$ and $|p_2+p_2'|\le p_2-p_2'$.
+\item[(b)] Let $|p_1+p_1'|\le p_1-p_1'$, $p_1\ne p_1'$, $\lambda=-(p_1+p_1')/(p_1-p_1')$, and let $Z_\lambda$ be the embedding of Theorem~\ref{thm:disc}\textup{(c)} for $x_1$ and $x_0$. It is balanced at $x_1$. If the second coefficient of $Z_\lambda$ at $x_2$ is $0$, it is balanced. If $|p_1+p_1'|=p_1-p_1'$, this condition is also necessary for the existence of a balanced embedding that sends $x_0$ to $\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The second coefficients do not change under affine maps. So (a) and the first statements of (b) follow from Theorem~\ref{thm:disc}. In the last case the embedding with $c(Z)=0$ at $x_1$ is unique up to affine maps by Theorem~\ref{thm:disc}(c).
+\end{proof}
+
+There is a heuristic reason why one should not expect a formula like the one in Theorem~\ref{thm:oneatom} for two atoms. For an extremal function of a linear functional of $(c_1,c_2)$ the omitted arcs are trajectories of a quadratic differential with poles of the third order at the two atoms and, in general, with three zeros. For one atom there are no zeros, and the double cover that is branched at $x_1$ and $x_0$ is known in advance; for two atoms the zeros depend on the extremal function.
+
+\section{Surfaces with several components}\label{s:components}
+A surface can consist of several pieces that are not connected with one another. This is the case, for example, for a sum $\nu_1+\nu_2$ of two solutions $\nu_1,\nu_2\ne0$ off their atoms with $\cC\nu_1\,\cC\nu_2=0$ almost everywhere; by \cite[Theorem~2.11(d)]{I} such a sum is again a solution off its atoms. By (F1) every component has an embedding, and the results above tell whether it has a balanced one. The question is whether the components have balanced embeddings with disjoint images.
+
+Let $(M,\iota)$ be a planar flat surface with a half-turn and $\eps$ a branch. Up to null sets, the sets that are invariant under $\phi$, $\psi$ and $\iota$ are the unions of at most countably many of them, the \emph{components} $M_i$, $i\in I$, with $\mu(M_i)>0$; every $M_i$ is a connected planar flat surface. [Let $g$ be a function that generates the invariant sets up to null sets. For almost every $x$ we have $g(\phi_s\psi_tx)=g(x)$ for almost all $s,t$, and by (S2) in \cite[Definition~2.1]{I} the points $\phi_s\psi_tx$ form a set of positive measure. So $\{g=g(x)\}$ has positive measure for almost every $x$, and there are at most countably many such sets.] We assume that all ends are isolated, that $\eps$ is constant near them, and that (N) holds in the form (D1) of Section~\ref{ss:borelproof}, with the list of all ends; this form does not mention an embedding. By \eqref{eq:area}, applied to the components, a map $Z:M\to\Sph$ is an embedding of $(M,\iota)$ if and only if the maps $Z|_{M_i}$ are embeddings and the sets $Z(M_i)$ are pairwise disjoint up to null sets. As the balance at an isolated end depends only on the second coefficient at this end, $Z$ is balanced if and only if all $Z|_{M_i}$ are balanced. We say that an embedding of a component, or of a union of components, is \emph{bounded} if its image lies in a disc $\{|z|<r\}$ up to a null set, and that it \emph{leaves a disc free} if there is a disc in $\C$ that meets its image only in a null set. Affine maps preserve these properties and the balance.
+
+\subsection{Reduction to the components}\label{ss:reduction}
+\begin{theorem}\label{thm:components}
+Let $(M,\iota,\eps)$ be as above, with at least two components, all of them almost everywhere open.
+\begin{enumerate}
+\item[(a)] Let at most one component have infinitely many ends. There is a balanced embedding of $(M,\iota)$ if and only if every component has a balanced embedding that leaves a disc free, and all components with at most one exception have bounded balanced embeddings.
+\item[(b)] In general let $M'$ be the union of the components that have no bounded balanced embedding. If $M'$ is empty, $(M,\iota)$ has a balanced embedding. If $M'\ne M$ is not empty, $(M,\iota)$ has a balanced embedding if and only if $M'$ has a balanced embedding that leaves a disc free.
+\end{enumerate}
+\end{theorem}
+
+So, if the numbers of ends are finite, the components do not influence each other. A bounded component can be made small and put into a free disc; the converse is the content of the following two lemmas. Let $Z$ be an embedding of $(M,\iota)$. By Section~\ref{ss:open} $Z(M_i)$ is, up to a null set, an open set $U_i$, the image of the open part of $M_i$. Open sets with an intersection of area $0$ are disjoint. So
+\begin{equation}\label{eq:disjoint}
+U_k\subset E_i:=\operatorname{int}(\Sph\setminus U_i)\qquad\text{for }k\ne i .
+\end{equation}
+
+\begin{lemma}[small corrections]\label{lem:corrections}
+Let $Z$ be a balanced embedding of a connected surface with finitely many ends $x_1,\dots,x_d$, $d\ge0$, all of them isolated and with end points in $\C$, and let the disc $\{|z-w^*|<r\}$ be free for $Z$. Let $R_n$, $n\in\N$, be M\"obius maps that converge to the identity, uniformly on compact subsets of $\C$. For all large $n$ there is an injective holomorphic map $T_n$ of $\{|z-w^*|>r/3\}\cup\{\infty\}$ into $\Sph$ with $T_n(\infty)=\infty$ such that $T_n\circ R_n\circ Z$ is a balanced embedding.
+\end{lemma}
+\begin{proof}
+For $d=0$ let $T_n$ be the identity. Let $d\ge1$. For large $n$ the disc $\{|z-w^*|<r/2\}$ is free for $Z^{(n)}=R_n\circ Z$. Let $Z^{(n)}=t_j^{(n)}+\alpha_j^{(n)} q_j+\beta_j^{(n)} q_j^2+\dots$ at $x_j$. Then $t_j^{(n)}\to t_j=Z(x_j)$, $\alpha_j^{(n)}\to\alpha_j\ne0$ and $\beta_j^{(n)}\to0$, because $Z$ is balanced. The points $t_j$ are different and do not lie in the free disc. So the functions $w\mapsto(t_j-w)^{-3}$, $j=1,\dots,d$, are linearly independent on every disc, and there are points $w_1,\dots,w_d$ with $|w_k-w^*|<r/6$ for which the matrix $((t_j-w_k)^{-3})_{j,k}$ is invertible. For small $\lambda\in\C^d$ the function
+\[
+T(w)=w+\sum_{k=1}^d\frac{\lambda_k}{w-w_k}
+\]
+is injective for $|w-w^*|>r/3$, because $|T(w)-T(w')|\ge|w-w'|(1-36r^{-2}\sum|\lambda_k|)$. The second coefficient of $T\circ Z^{(n)}$ at $x_j$ is $T'(t_j^{(n)})\beta_j^{(n)}+\frac12T''(t_j^{(n)})(\alpha_j^{(n)})^2$. It vanishes for all $j$ if and only if
+\[
+\sum_{k=1}^d\lambda_k\Bigl(\frac{\beta_j^{(n)}}{(t_j^{(n)}-w_k)^2}-\frac{(\alpha_j^{(n)})^2}{(t_j^{(n)}-w_k)^3}\Bigr)=\beta_j^{(n)}\qquad(1\le j\le d).
+\]
+The matrix of this linear system converges to $(-\alpha_j^2(t_j-w_k)^{-3})_{j,k}$, and the right side tends to $0$. So for large $n$ there is a solution $\lambda^{(n)}$, and $\lambda^{(n)}\to0$. Let $T_n$ be the function $T$ with $\lambda=\lambda^{(n)}$. As almost no point is mapped by $Z^{(n)}$ into the open disc $\{|z-w^*|<r/2\}$, almost no orbit enters it. So $T_n\circ Z^{(n)}$ is defined and absolutely continuous on almost every orbit, and since $T_n$ is injective and holomorphic outside of this disc, it is an embedding.
+\end{proof}
+
+\begin{lemma}\label{lem:twounbounded}
+Let $Z$ be a balanced embedding of $(M,\iota)$ as in Theorem~\textup{\ref{thm:components}}, let $i\ne k$, let $M_i$ have only finitely many ends, and let $Z|_{M_k}$ be unbounded. Then $M_i$ has a bounded balanced embedding.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:disjoint} $E_i$ contains points $b_n\in\C$ with $b_n\to\infty$. So no end of $M_i$ is mapped to $\infty$, because otherwise $U_i$ would contain almost all points of a neighbourhood of $\infty$. The maps $R_n(w)=w/(1-w/b_n)$ converge to the identity. As a neighbourhood of $b_n$ is free for $Z|_{M_i}$ and $R_n(b_n)=\infty$, $R_n\circ Z|_{M_i}$ is bounded. Moreover $Z|_{M_i}$ leaves a disc free. Let $T_n$ be the maps of Lemma~\ref{lem:corrections}. They map bounded sets outside of the disc $\{|z-w^*|<r/2\}$ to bounded sets. So $T_n\circ R_n\circ Z|_{M_i}$ is a bounded balanced embedding of $M_i$ for large $n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:components}]
+(b) Let $M'$ be empty, or let $M'$ have a balanced embedding $Z'$ that leaves the disc $\Delta\subset\C$ free; if $M'$ is empty, let $\Delta$ be any disc. For the components $M_i$ that are not contained in $M'$ we choose pairwise disjoint discs $\Delta_i\subset\Delta$ and bounded balanced embeddings, and we map their images into $\Delta_i$ by affine maps. Together with $Z'$ this is a balanced embedding of $(M,\iota)$. Conversely let $Z$ be a balanced embedding of $(M,\iota)$, and let $M'\ne M$ be not empty. Then $Z|_{M'}$ is balanced, and it leaves a disc free, because the open set $U_i$ of a component $M_i\not\subset M'$ is disjoint from its image.
+
+(a) If the conditions hold, then $M'$ is empty, or it is one component that has a balanced embedding that leaves a disc free. By (b) $(M,\iota)$ has a balanced embedding. Conversely let $Z$ be a balanced embedding of $(M,\iota)$. By \eqref{eq:disjoint} every $Z|_{M_i}$ leaves a disc free, since there are at least two components. Suppose that two components $M_i$ and $M_k$ have no bounded balanced embedding. Then $Z|_{M_i}$ and $Z|_{M_k}$ are unbounded. One of the two components has only finitely many ends; so by Lemma~\ref{lem:twounbounded} it has a bounded balanced embedding, a contradiction.
+\end{proof}
+
+The assumption on the number of the ends is used in Lemma~\ref{lem:corrections}. If two components have infinitely many ends, the ends can restrict the shapes of the images, and the components can hinder one another \cite[Theorem~4(g)]{N054}; we do not treat this case. For the double of a comb the question does not arise, since it is connected.
+
+\begin{example}[one end on every component]\label{ex:components}
+Let $M_1,\dots,M_n$, $n\ge2$, be surfaces as in Lemma~\ref{lem:occurrence} with $\Xo=\D$ and with one end, at $y_0=0$, and with the numbers $c_i^*=g_0'(0)$. The embedding $1/\zeta$ of every single $M_i$ is balanced. \emph{The union $M$ of $M_1,\dots,M_n$ has a balanced embedding if and only if $|c_i^*|<2$ for all $i$ with at most one exception.} The embeddings of $M_i$ are the injective meromorphic functions $f$ on $\D$, and $f$ is balanced if and only if $f(0)=\infty$ or $f''(0)/2f'(0)=c_i^*$. As $1/\zeta$ leaves $\{|w|<1\}$ free, we have to show that there is a bounded balanced $f$ if and only if $|c_i^*|<2$. By Bieberbach's theorem $|f''(0)/2f'(0)|\le2$ for all injective holomorphic functions on $\D$, with equality only for affine images of Koebe's functions, which are unbounded. Conversely let $0<r<1$, and let $f$ be the solution of $f/(1-f)^2=r\zeta/(1-\zeta)^2$ with $f(0)=0$. It maps $\D$ injectively into $\D$, and $f=r\zeta+2r(1-r)\zeta^2+\dots$. So the functions $e^{-ia}f(e^{ia}\zeta)$ and $\zeta$ give all numbers of modulus $<2$.
+\end{example}
+
+\subsection{Free discs and finite systems}\label{ss:freedisc}
+The conditions of Theorem~\ref{thm:components}(a) can be tested by systems like those in Section~\ref{s:systems}. We show this for a component whose open part is connected. So let $(M,\iota)$ be connected again, let $\Xo$ be connected and $X\setminus\Xo$ a null set, and let $x_0$ be one of the ends. We take $Y=\{x_0\}$; then the functions $r_A$ are polynomials. For $\delta>0$ let $(G_N^\delta)$ be the following system for a jet system $T$ of the order $N$ and one more number $w_0\in\C$: for all polar parts $A$ of order $\le N$ at $x_0$ and all $\Lambda\in\cL_N$
+\begin{equation}\label{eq:GNdelta}
+B_\delta(A):=\int_{|w-w_0|<\delta}|r_A'(w)|^2dA(w)\le\|K_A\|^2,\qquad|\Lambda(r_A(T)-S_A)|^2\le\bigl(\|K_A\|^2-B_\delta(A)\bigr)\|\Lambda\|^2 .
+\end{equation}
+As in Section~\ref{ss:systems} these are finitely many polynomial inequalities, since $B_\delta(A)=\pi\sum_{k\ge1}k|r_A^{(k)}(w_0)/k!|^2\delta^{2k}$.
+
+\begin{proposition}\label{prop:freedisc}
+\begin{enumerate}
+\item[(a)] There is a balanced embedding that sends $x_0$ to $\infty$ and leaves a disc free if and only if there is $\delta>0$ such that for every $N$ $(G_N^\delta)$ with \eqref{eq:Binf} has a solution.
+\item[(b)] There is a balanced embedding for which $\infty$ is not an end point and which leaves a disc free if and only if there is $\delta>0$ such that for every $N$ $(G_N^\delta)$ with \eqref{eq:B} has a solution.
+\item[(c)] There is a bounded balanced embedding if and only if there is $\delta>0$ such that for every $N$ $(G_N^\delta)$ with \eqref{eq:B} has a solution with $w_0=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $t$ be an embedding with \eqref{eq:normt} for which the disc $\{|w-w_0|<\delta\}$ is free. By \eqref{eq:areagrunsky} $\|r_A\circ t-S_A\|^2\le\|K_A\|^2-B_\delta(A)$; so the coefficients of $t$ and $w_0$ satisfy $(G_N^\delta)$ for all $N$. A balanced embedding that sends $x_0$ to $\infty$ is an affine image of such a $t$ with \eqref{eq:Binf}, and by Lemma~\ref{lem:B} one for which $\infty$ is not an end point is an affine image of $1/t$ for a $t$ with \eqref{eq:B}. The latter leaves a disc free if and only if $t$ does, and it is bounded if and only if a disc with the centre $0$ is free for $t$. So the conditions are necessary.
+
+Conversely let solutions $T^{(N)}$, $w_0^{(N)}$ be given. For $A=q_0^{-2}$ we have $r_A=w^2$ up to a constant, and $4\pi\delta^2|w_0^{(N)}|^2\le B_\delta(A)\le\|K_A\|^2$. So the numbers $w_0^{(N)}$ are bounded, and we may assume that they converge to $w_0$. The systems $(G_N^\delta)$ contain $(G_N)$. So by Section~\ref{ss:sufficient} a subsequence of the jet systems converges to the coefficients of an embedding $f$ with \eqref{eq:normt} and with \eqref{eq:Binf} or \eqref{eq:B}. For every polar part $A$ at $x_0$ the polynomials $r_A$ for $T^{(N)}$ converge to the polynomial $r_A$ for $f$, and the functions $g_A$ in \eqref{eq:limitjets} satisfy $\|g_A\|^2\le\|K_A\|^2-B_\delta(A)$, where $B_\delta(A)$ is computed with $f$ and $w_0$: with the second inequality in \eqref{eq:GNdelta} in the place of $(G_N)$ we have this bound for the functions $g_A^{(N)}$ in \eqref{eq:gA}, and it is preserved by the weak limit. By \eqref{eq:limitjets} $r_A\circ f$ and $S_A+g_A$ have the same coefficients of positive order at $x_0$; so $r_A\circ f-S_A=g_A$ in $\cA$, because $\Xo$ is connected. Now \eqref{eq:areagrunsky} for $f$ gives
+\begin{equation}\label{eq:comparediscs}
+\int_{|w-w_0|<\delta}|r'|^2dA\le\int_H|r'|^2dA,\qquad H=\Sph\setminus f(\Xo),
+\end{equation}
+for all polynomials $r$. The set $H\subset\C$ is compact, and its complement $f(\Xo)$ is connected. Suppose that the disc $\{|w-w_0|<\delta\}$ is not free for $f$. Then it contains a closed disc $\Delta\subset f(\Xo)$. The complement of $H\cup\Delta$ is connected and contains $\infty$. So by Runge's theorem there is for every $\eta>0$ a polynomial $r$ with $|r'|\le\eta$ on $H$ and $|r'-1|\le\eta$ on $\Delta$. By \eqref{eq:comparediscs} $(1-\eta)^2|\Delta|\le\eta^2|H|$, which is false for small $\eta$. So the disc is free for $f$, and by the first part of the proof $f$, or $1/f$, is an embedding as in (a), (b) or (c); for (c) we have $w_0=0$.
+\end{proof}
+
+If a component has finitely many ends and its open part is connected, only the numbers $\delta=1/k$, $k\in\N$, and the finitely many choices of $x_0$ have to be considered. For a component without ends every embedding is balanced, and an embedding that leaves a disc free becomes bounded by a M\"obius map; one can test (a), without the equations \eqref{eq:Binf}, for any point of $\Xo$ in the place of $x_0$. If $\Xo$ is not connected, one has to use base points in all components of $\Xo$ as in Section~\ref{s:systems}; we do not carry this out.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{MPV}
+\bibitem[AH]{AH} N.~Abuzyarova and H.~Hedenmalm, \emph{Branch point area methods in conformal mapping}, J. Anal. Math. \textbf{99} (2006), 177--198.
+\bibitem[AhB]{AhB} L.~Ahlfors and L.~Bers, \emph{Riemann's mapping theorem for variable metrics}, Ann. of Math. (2) \textbf{72} (1960), 385--404.
+\bibitem[BeS]{BeS} S.~Bergman and M.~Schiffer, \emph{Kernel functions and conformal mapping}, Compositio Math. \textbf{8} (1951), 205--249.
+\bibitem[BCR]{BCR} J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real Algebraic Geometry}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{36}, Springer, Berlin, 1998.
+\bibitem[Bu]{Bu} J.~Burbea, \emph{Grunsky inequalities and Fredholm spectrum in general domains}, J. Analyse Math. \textbf{45} (1985), 1--36.
+\bibitem[Co]{Co} Curated by Paata Ivanisvili, \emph{Positive measures with vanishing Cauchy transform and folded combs}, companion preprint, version~1.2, 2026.
+\bibitem[dP]{dP} R.~de Possel, \emph{Zum Parallelschlitztheorem unendlich-vielfach zusammenh\"angender Gebiete}, Nachr. Ges. Wiss. G\"ottingen, Math.-Phys. Kl. 1931, 199--202.
+\bibitem[Fe]{Fe} H.~Federer, \emph{Geometric Measure Theory}, Grundlehren der mathematischen Wissenschaften \textbf{153}, Springer, New York, 1969.
+\bibitem[FS]{FS} M.~Fekete and G.~Szeg\H o, \emph{Eine Bemerkung \"uber ungerade schlichte Funktionen}, J. London Math. Soc. \textbf{8} (1933), 85--89.
+\bibitem[Go1]{Go1} G.~M.~Goluzin, \emph{\"Uber die Verzerrung bei schlichter konformer Abbildung mehrfachzusammenh\"angender Bereiche} (Russian, German summary), Mat. Sb. (N.S.) \textbf{2(44)} (1937), no.~1, 37--64.
+\bibitem[Go2]{Go2} G.~M.~Goluzin, \emph{On the theory of univalent functions} (Russian), Mat. Sb. (N.S.) \textbf{12(54)} (1943), 48--55.
+\bibitem[Gro]{Gro} H.~Gr\"otzsch, \emph{\"Uber die Verschiebung bei schlichter konformer Abbildung schlichter Bereiche}, Ber. Verh. S\"achs. Akad. Wiss. Leipzig, Math.-Phys. Kl. \textbf{83} (1931), 254--279; \emph{II}, \textbf{84} (1932), 269--278. (Not seen; quoted after the reviews JFM~57.0402.01 and JFM~58.0365.01.)
+\bibitem[Gr]{Gr} H.~Grunsky, \emph{Koeffizientenbedingungen f\"ur schlicht abbildende meromorphe Funktionen}, Math. Z. \textbf{45} (1939), 29--61.
+\bibitem[I]{I} Curated by Paata Ivanisvili, \emph{Complex measures with vanishing Cauchy transform and planar flat surfaces}, companion preprint, version~1.0, 2026.
+\bibitem[II]{II} Curated by Paata Ivanisvili, \emph{Embeddings of planar flat surfaces, and when the surface determines the measure}, companion preprint, version~1.0, 2026.
+\bibitem[JN]{JN} B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators~I: general theory}, J. Anal. Math. \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem[Ke]{Ke} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics \textbf{156}, Springer, New York, 1995.
+\bibitem[MPV]{MPV} M.~Melnikov, A.~Poltoratski and A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ. Mat. \textbf{52} (2008), no.~2, 289--314; arXiv:0704.0621.
+\bibitem[N054]{N054} Curated by Paata Ivanisvili, \emph{Measures in $\C$ whose principal-value Cauchy transform vanishes a.e.\ on the measure}, problem sheet N054 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem[Ne]{Ne} Z.~Nehari, \emph{Some inequalities in the theory of functions}, Trans. Amer. Math. Soc. \textbf{75} (1953), 256--286.
+\bibitem[ON]{ON} K.~A.~O'Neil, \emph{Stationary configurations of point vortices}, Trans. Amer. Math. Soc. \textbf{302} (1987), no.~2, 383--425.
+\bibitem[Sh]{Sh} S.~Shimorin, \emph{Branching points area theorems for univalent functions}, St. Petersburg Math. J. \textbf{18} (2007), no.~1, 141--181.
+\bibitem[SS]{SS} M.~Schiffer and D.~C.~Spencer, \emph{Functionals of Finite Riemann Surfaces}, Princeton University Press, Princeton, 1954.
+\end{thebibliography}
+
+\end{document}
