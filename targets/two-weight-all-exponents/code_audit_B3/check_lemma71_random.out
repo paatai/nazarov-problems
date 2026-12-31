@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+pos: trials 6000; peaks with (U): 1844; peaks that need (N): 16725; log2 of the constant needed in (N): max 6.0, 99.9% 0.6, 99% 0.0, median 0.0
+  number of scales h in [4,9): max log2 constant 6.0  (3675 cases)
+  number of scales h in [9,14): max log2 constant 2.7  (4784 cases)
+  number of scales h in [14,22): max log2 constant 2.2  (8266 cases)
+sign: trials 6000; peaks with (U): 1925; peaks that need (N): 16912; log2 of the constant needed in (N): max 12.3, 99.9% 7.6, 99% 1.4, median 0.0
+  number of scales h in [4,9): max log2 constant 11.8  (3428 cases)
+  number of scales h in [9,14): max log2 constant 10.7  (4399 cases)
+  number of scales h in [14,22): max log2 constant 12.3  (9085 cases)

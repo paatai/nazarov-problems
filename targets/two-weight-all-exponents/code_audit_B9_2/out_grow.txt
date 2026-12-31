@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+(two lines of one floating point overflow warning in rejected trial configurations were removed)
+flat, ||T||^2/TL^2, seed 1: number of points: largest quotient:  8: 1.754,  10: 1.798,  12: 1.891,  14: 1.894,  16: 1.898,  18: 1.951,  20: 1.955,  22: 1.972,  24: 1.983
+flat, A_P^2/TL^2, seed 1: number of points: largest quotient:  8: 1.286,  10: 1.300,  12: 1.398,  14: 1.400,  16: 1.403,  18: 1.404,  20: 1.405,  22: 1.409,  24: 1.409
+flat, ||T||^2/TL^2, seed 2: number of points: largest quotient:  8: 1.515,  10: 1.643,  12: 1.652,  14: 1.723,  16: 1.726,  18: 1.757,  20: 1.758,  22: 1.759,  24: 1.760
+flat, A_P^2/TL^2, seed 2: number of points: largest quotient:  8: 1.364,  10: 1.397,  12: 1.467,  14: 1.578,  16: 1.609,  18: 1.617,  20: 1.621,  22: 1.624,  24: 1.630
+plane, ||T||^2/TL^2, seed 1: number of points: largest quotient:  6: 1.560,  8: 1.580,  10: 1.592
+finished

@@ -1,0 +1,1 @@
+largest value of kappa^2 I/(2 C_R^2) (must be <= 1): {1: 0.4884, 2: 0.284, 3: 0.1176}

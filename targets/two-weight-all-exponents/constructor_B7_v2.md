@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Constructor A. Wednesday 30 December 2026. [A] = `constructor_A.md` (Theorem 1; its proof is used, all changes are written out here), [B3] = `constructor_B3_v2.md` (Theorem B9), [Sheet] = the sheet N017 (Theorem `t:locA` (i)). *Second version* with the corrections of the hostile audit. Section B7.2a (common point masses) is due to the auditor (R1 of the audit; checked by the constructor); so the theorems now hold for all pairs of measures.
 
-*Note of the integrator, 30 December 2026.* (1) The parts on one Riesz transform (Theorem B18, Section B7.4) are left out here, because they rest on part B3, whose checks are not finished; the places are marked with [B18]. (2) The proof for common point masses in Section B7.2a is from the hostile auditor; it was read again completely in the hostile audit of text B11, and the statement passed a blind reconstruction. (3) The surgery lemma of Lacey and Wick is Lemma 8.5 in all versions of arXiv:1312.6163; the number is corrected here.
+*Note of the integrator, 30 December 2026.* The complete second version; Theorem B18 and Section B7.4 rest on part B3. The surgery lemma of Lacey and Wick is Lemma 8.5 in all versions of arXiv:1312.6163; the number is corrected here.
 
 ## B7.0. Claims
 
@@ -19,11 +19,13 @@ for all finite families of cubes R_i and numbers a_i; 𝒯^{ℓ*}_{p′}(T) is t
 > (a) For 1 < p < ∞: sup_{a,b}‖T_{a,b}‖_{L^p(σ)→L^p(w)} ≈ 𝒜+sup_{a,b}(𝒯^ℓ_p(T_{a,b})+𝒯^{ℓ*}_{p′}(T_{a,b})).
 > (b) For p = 2: sup_{a,b}‖T_{a,b}‖_{L²(σ)→L²(w)} ≈ sup_{a,b}(𝒯^ℓ_2(T_{a,b})+𝒯^{ℓ*}_2(T_{a,b})). So in every dimension the two local tests on indicators of cubes alone characterize boundedness; no A₂ condition has to be assumed. (The constant in (b) is not explicit: Theorem `t:locA` (i) is proved by compactness.)
 
-[B18: left out.]
+> **Theorem B18 (one Riesz transform, p = 2).** Let k(x,y) = (x₁−y₁)K(x,y) be as in [B3], Theorem B8 (for example one Riesz transform); common point masses are allowed. Then sup_{a,b}‖T_{a,b}‖_{L²(σ)→L²(w)} is comparable with 𝒜_P+𝒯_{loc}, where
+>   𝒜_P² = sup_R∫_R∫(x₁−y₁)²(ℓ(R)+|y−c_R|)^{−2n−2}dσ(y)dw(x)+sup_R∫_R∫(x₁−y₁)²(ℓ(R)+|x−c_R|)^{−2n−2}dw(x)dσ(y),
+> and 𝒯_{loc} is the best constant in ‖1_RT_{a,b}(1_Rq)‖_{L²(w)} ≤ 𝒯_{loc}‖1_Rq‖_{L²(σ)}, ‖1_RT*_{a,b}(1_Rq)‖_{L²(σ)} ≤ 𝒯_{loc}‖1_Rq‖_{L²(w)}, all cubes R, q(x) = α+βx₁, 0 < a < b.
 
-Corollary B17 (b) answers the question of [Sheet] "for n ≥ 2 and arbitrary measures, whether indicators suffice in (a)", with the local tests 𝒯 of the sheet.
+Corollary B17 (b) answers the question of [Sheet] "for n ≥ 2 and arbitrary measures, whether indicators suffice in (a)", with the local tests 𝒯 of the sheet. For one Riesz transform the function (x₁−c)1_R cannot be omitted (`constructor_B4.md`, Proposition B11).
 
-*Not claimed:* that 𝒜 follows from the local quadratic tests for p ≠ 2, n ≥ 2.
+*Not claimed:* that 𝒜 follows from the local quadratic tests for p ≠ 2, n ≥ 2, or 𝒜_P from the local tests in Theorem B18.
 
 *Idea.* If there are no common point masses, the global tests are used in [A] at one place only, and in [B3] this is so for all pairs of measures: for pairs of cubes of comparable size that are close to each other (and for the top cubes). (With common point masses [A] uses them also in Lemma 4.3.) In all other places the output is taken on the tested cube. For the close pairs one cuts off the layers near the boundaries of the cubes of the other grid and divides the common part of the two cubes into small cubes G of a third random grid; ⟨T1_G,1_G⟩ is a local test, separated parts are bounded by 𝒜, and the layers cost a small multiple of ‖T‖ in the mean. This is the method of Nazarov, Treil and Volberg; for p ≠ 2 random signs are used in addition.
 
@@ -105,7 +107,16 @@ So N = ‖T̃‖ ≤ C_{κ,δ}Λ+(C_κδ^{1/p}+C₃ε_κ)N, and ‖T‖ ≤ N+C�
 (a) The upper bound is Theorem B16 for the components of T_{a,b}, which lie in one class 𝒦(C₀′,C₁′,…). Lower bound: local tests are weaker than the global ones, and 𝒜 ≤ C sup_{a,b}‖T_{a,b}‖ by [A], Theorem 2 and Section 9.
 (b) For p = 2 the one-tailed A₂ conditions follow from the local tests: [Sheet], Theorem `t:locA` (i) with s = n (its constants 𝒮, 𝒮′ are at most sup_{a,b} of the local tests, because T_{a,b}1_R = T_a1_R on R for large b). By [A], Section 10, Remark (1), for p = 2 𝒜 is bounded by the one-tailed conditions. Both statements hold for all pairs of measures. ∎
 
-## B7.4. [B18: left out.]
+## B7.4. Proof of Theorem B18
+
+*Reduction to one kernel.* As in [B3], B3.0, ‖T_{a,b}−T_{(a,b)}‖ ≤ C𝒜_P; so the local tests for T_{(a,b)} hold with the constant 𝒯_{loc}+C𝒜_P. The lower bound 𝒜_P ≤ C sup‖T_{a,b}‖ is [B], Theorem B1(ii). So it is enough to prove Theorem B9 of [B3] with 𝒯, 𝒯* replaced by the local tests: ‖T‖ ≤ C(𝒜+𝒯^ℓ+𝒯^{ℓ*}); normalize the right side to ≤ 1.
+*Where [B3] uses the tests.* (α) (K3) in 3.5: h_ℓ lives on J ⊂ Q(J) ⊆ S, so Σ_{ℓ∈S}|y^S_ℓc|² ≤ ‖1_ST(1_Sb^Tc)‖². (β) Section B3.7 (at its beginning read ∫_R|T1_R|²dw ≤ σ(R)): ∫_{R_I}|T1_{R_{I″}}|²dw after (7.9), with R_I ⊂ R_{I″}; ∫_R|T1_S|²dw, R ⊆ S, in n_R; ∫_B…|T1_B|²dw in (V); ∫_S|T1_S|²dw in (U) and in the last line. In all these integrals the output is taken on the tested cube. (γ) Section 2.2: the top cubes and the pairs (I), first case. So only (γ) has to be changed. Proposition 2.1 of [B3] holds with local tests, for all f ∈ L²(σ), and the analogous statement for T*.
+*Change of 2.2.* As in B7.2.1 (now p = 2, u = v = 1): let φ = Π₀f+Σ_{I good}Δ_If, ψ in the same way. The pairs with i < i′−κ or i′ < i−κ are bounded by Proposition 2.1 for φ (which contains Π₀f), the pairs with |i−i′| ≤ κ that are not close as in 2.2 (I), second case. For the close pairs Δ_If = q_C on C ∈ ch(I), q_C ∈ 𝒴, Δ′_Jg = q′_{C′} ∈ 𝒳 on C′ (Π₀f = q_{Q₀}, Π′₀g = q′_{Q₀′}); let q_C be defined for all I, good or not; Σ_C‖1_Cq_C‖_σ² ≤ ‖f‖², Σ_{C′}‖1_{C′}q′_{C′}‖_w² ≤ ‖g‖². Use the decomposition (2.4) for ⟨T(1_Cq_C),1_{C′}q′_{C′}⟩, that is with 1_Aq_C, 1_Bq′_{C′} in place of 1_A, 1_B.
+– ⟨T(1_Gq_C),1_Gq′_{C′}⟩ ≤ ‖1_Gq_C‖_σ‖1_Gq′_{C′}‖_w by the local test; sum over G by the Cauchy-Schwarz inequality.
+– Separated sets: |⟨T(1_Aq_C),1_Bq′_{C′}⟩| ≤ C_δs^{−N}∫_B∫_A|x₁−y₁||q_C||q′_{C′}|dσdw ≤ C_δs^{−N}(∫_{R}∫_{R}(x₁−y₁)²dσdw)^{1/2}‖1_Aq_C‖‖1_Bq′_{C′}‖ ≤ C_{κ,δ}‖1_Cq_C‖‖1_{C′}q′_{C′}‖, R a cube of side C_κs, by (A) of [B3].
+– Errors: ≤ ‖T‖‖1_Aq_C‖_σ‖1_Bq′_{C′}‖_w, and with the sets Z′_i, Z_{i′}, Z″_i of 2.4, E_{ω′}Σ_C∫_{C∩Z′_i}|q_C|²dσ ≤ C_κδ‖f‖², and so on. So their mean is ≤ C_κδ^{1/2}‖T‖‖f‖‖g‖.
+As in [B3], 2.2, ‖T‖ ≤ C_{κ,δ}+(2δ_κ^{1/2}+C_κδ^{1/2})‖T‖; choose κ, then δ. ∎
+(Common point masses do no harm here: k(x,y) = 0 for x₁ = y₁, and sizes occur only through ∫∫(x₁−y₁)².)
 
 ## B7.5. Ledger, points to attack
 
@@ -114,6 +125,7 @@ So N = ‖T̃‖ ≤ C_{κ,δ}Λ+(C_κδ^{1/p}+C₃ε_κ)N, and ‖T‖ ≤ N+C�
 | Theorem B16 (local tests, 1 < p < ∞, all pairs of measures) | proved | the proof of [A], Theorem 1; Section B7.2a: proof of the auditor |
 | Corollary B17 (a) | proved | Theorem B16, [A], Theorem 2 |
 | Corollary B17 (b) (p = 2: local tests alone) | proved | (a), [Sheet], Theorem `t:locA` (i), [A], Section 10, Remark (1) |
+| Theorem B18 (one Riesz transform) | proved | the proof of [B3], Theorem B9; [B], Theorem B1(ii) |
 
 *Points to attack.* (1) 2.1: ē_C depends only on ω although the goodness of I depends on ω′; therefore the bad I are included in Sf. (2) 2.2: the distances; U₁∩W and V₁∩W are different unions of cells, the diagonal cells are those in both. (3) 2.4: which variable is averaged in which error term: the layer around ∂C′ is cut from the σ-side (independent of f's grid 𝒟), the layer around ∂C from the w-side. (4) (K3) of [A] is local, also for T*. (5) The order κ, δ.
 *Sources.* The treatment of the close pairs is the surgery of Nazarov, Treil and Volberg; for two weights without common point masses, p = 2 and local tests it is Lemma 8.5 of Lacey and Wick (arXiv:1312.6163), and Sawyer, Shen and Uriarte-Tuero (arXiv:1505.07816) remark that it extends to general kernels; for p ≠ 2 we add random signs. *Known with local tests:* the Hilbert transform (Lacey, Sawyer, Shen, Uriarte-Tuero; Lacey; Hytönen, arXiv:1312.0843, Theorem 1.1, for all pairs of measures); the vector of Riesz transforms (arXiv:2612.32079, 2612.37913, all pairs of measures, unrefereed, not used); general kernels under energy conditions (Sawyer, Shen, Uriarte-Tuero). *New as far as we can tell:* Theorem B16 and Corollary B17 for n ≥ 2 and kernels other than the vector of Riesz transforms.

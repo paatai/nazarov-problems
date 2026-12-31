@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+60000 random pairs: M_1/(16 l^6 T^2): largest value 0.4992 with test (a), 0.4992 with test (b); both must be <= 1
+sigma = M delta_0+s delta_p, w = M delta_0+t delta_p, 300 random M, s, t, p: ||T||^2/TL^2 between 1.0000 and 1.0000
+sigma on the line x_1 = 0, w arbitrary, 6+6 points, 150 random pairs: ||T||^2/TL^2 between 1.0000 and 1.1098

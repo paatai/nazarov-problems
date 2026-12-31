@@ -2,6 +2,37 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/two-weight-indicator-tests
 
+**Version 1.02 (final), 30 December 2026, 20:09 PT.** Dated note. `main.tex` md5 070b85c1d00126e9b42f2903204fffc2, 40 pages, 34 references. 3 changes against version 1.01; every old text occurs exactly once there. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper. Source: `paper/one-riesz-transform-two-functions`, Theorem 1.1 (final after two paper audits).
+
+*Section 1.7(1) and Remark 12.5(c).*
+Old:
+```latex
+tests on indicators are not enough; we do not know whether tests on indicators times the affine functions of the one variable $x_i$ are enough (Remark~\ref{rem:simple}(c)).
+```
+New:
+```latex
+tests on indicators are not enough, but tests on indicators times the affine functions of the one variable $x_i$ are enough. This is proved in the later paper \cite[Theorem~1.1]{OR}; see also Remark~\ref{rem:simple}(c).
+```
+
+Old:
+```latex
+For $n\ge2$ we do not know whether the tests of $T$ on the functions $(c_0+c_1y_i)\one_R$ and of $T^*$ on the functions $(c_0+c_1x_i)\one_R$, for all cubes $R$ and all $c_0,c_1\in\C$, are sufficient for one Riesz transform.
+```
+New:
+```latex
+The tests of $T$ on the functions $(c_0+c_1y_i)\one_R$ and of $T^*$ on the functions $(c_0+c_1x_i)\one_R$, for all cubes $R$ and all $c_0,c_1\in\C$, are sufficient for one Riesz transform; this is proved in the later paper \cite[Theorem~1.1]{OR}.
+```
+
+Old:
+```latex
+\bibitem[QL]{QL}
+```
+New:
+```latex
+\bibitem[OR]{OR} Curated by Paata Ivanisvili, \emph{One Riesz transform, two arbitrary measures: tests on two functions}, unrefereed preprint, December 2026.
+\bibitem[QL]{QL}
+```
+
 **Version 1.01 (final), 30 December 2026, 19:47 PT.** Dated notes. `main.tex` md5 8cb07cd93d8a9f7d5bb94f07c7de4cac, 40 pages, 33 references. 2 changes against version 1.0; every old text occurs exactly once there. No number of a section, statement or equation has changed. The notes were not read by the auditors of this paper. Source: `targets/two-weight-all-exponents/AUDIT.md`, texts B13, B14 for (1), B7, B8, B11 for (2) (hostile audit and blind reconstruction).
 
 *Section 1.7(1).*

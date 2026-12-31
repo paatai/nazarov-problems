@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+n= 6 K=pos: best |T|^2/max(tests,A^2)=1.936  (|T|^2/max(tests)=1.936, A/|T|=0.56)  645 starts
+n= 6 K=sgn: best |T|^2/max(tests,A^2)=1.842  (|T|^2/max(tests)=1.842, A/|T|=0.67)  546 starts
+n= 9 K=pos: best |T|^2/max(tests,A^2)=1.767  (|T|^2/max(tests)=1.767, A/|T|=0.68)  55 starts
+n= 9 K=sgn: best |T|^2/max(tests,A^2)=1.699  (|T|^2/max(tests)=1.699, A/|T|=0.68)  87 starts
+n= 9 K=osc: best |T|^2/max(tests,A^2)=1.398  (|T|^2/max(tests)=1.398, A/|T|=0.78)  47 starts
+n=13 K=pos: best |T|^2/max(tests,A^2)=1.061  (|T|^2/max(tests)=1.061, A/|T|=0.60)  9 starts
+n=13 K=sgn: best |T|^2/max(tests,A^2)=1.708  (|T|^2/max(tests)=1.708, A/|T|=0.71)  9 starts
+n=13 K=osc: best |T|^2/max(tests,A^2)=1.015  (|T|^2/max(tests)=1.015, A/|T|=0.88)  9 starts

@@ -10,6 +10,8 @@ Curated by Paata Ivanisvili
 
 *Added with the text B10:* for one Riesz transform and p ≠ 2 the tests on 𝟏_R and on the L^p-extremal functions |y_i−c|^(p′−2)(y_i−c)𝟏_R do not suffice either (Theorem 9(v) of the sheet).
 
+*Added with the texts B3 and B9:* point (a) of the last paragraph is settled. For one Riesz transform, p = 2 and all pairs of measures the local tests on 𝟏_R and (y_i−c)𝟏_R characterize boundedness (Theorem 6(iv) of the sheet).
+
 *Added on 30 December 2026 with the texts B4 and B5:* two points of the last paragraph are settled in the negative. (b) For one Riesz transform and p ≠ 2 tests on polynomials of any fixed degree times indicators do not suffice. (c) If a homogeneous kernel has a zero of infinite order with a regular behaviour, tests on polynomials do not suffice, for no p. So for these cases a criterion, if there is one, needs other test functions. Zeros of finite order on one side only (p = 2) stay open. See `AUDIT.md` and Theorem 9 of the sheet.
 
 [A] = constructor_A.md, [B] = constructor_B.md, [B2] = constructor_B2.md. "Sheet" = problems/N017-…/problem.tex. Status 30 December 2026; [A] and [B] are checked by independent readers at the moment, [B2] is new.

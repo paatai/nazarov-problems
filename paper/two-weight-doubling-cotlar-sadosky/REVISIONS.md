@@ -2,6 +2,46 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/two-weight-doubling-cotlar-sadosky
 
+**Version 1.03 (final), 30 December 2026, 20:09 PT.** Dated note. `main.tex` md5 ec927198888181c44a5293817e9cf0bf, 15 pages, 32 references. 4 changes against version 1.02; every old text occurs exactly once there. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper. Source: `paper/one-riesz-transform-two-functions`, Theorem 1.1 (final after two paper audits).
+
+*Sections 1.2, 1.4 and 3.*
+Old:
+```latex
+For $p=2$ and one Riesz transform less than doubling is enough if one also tests on one linear function.
+```
+New:
+```latex
+For $p=2$ and one Riesz transform less than doubling is enough if one also tests on one linear function. (In \cite[Theorem~1.1]{OR}, which was written after this paper, the following statement is proved without the hypothesis \eqref{eq:variance}, by a longer argument.)
+```
+
+Old:
+```latex
+For one Riesz transform and two arbitrary measures we do not know a characterization for $p\ne2$, and for $p=2$ we do not know whether tests on the functions $(c_2+c_3x_i)\one_R$ are sufficient; Section~\ref{sec:obstruction} shows an obstruction for the known method.
+```
+New:
+```latex
+For one Riesz transform and two arbitrary measures we do not know a characterization for $p\ne2$; for $p=2$ tests on the functions $(c_2+c_3x_i)\one_R$ are sufficient \cite[Theorem~1.1]{OR}. Section~\ref{sec:obstruction} shows why the method of \cite{IT} alone is not enough for this.
+```
+
+Old:
+```latex
+It is possible that the positivity of the factor $|x-y|^{-n-1}$ helps; we have no proof.
+```
+New:
+```latex
+The proof in \cite{OR} uses in addition that the factor $|x-y|^{-n-1}$ is positive.
+```
+
+Old:
+```latex
+\bibitem[R]{Rel}
+```
+New:
+```latex
+\bibitem[OR]{OR} Curated by Paata Ivanisvili, \emph{One Riesz transform, two arbitrary measures: tests on two functions}, unrefereed preprint, December 2026.
+\bibitem[R]{Rel}
+```
+
 **Version 1.02 (final), 30 December 2026, 19:47 PT.** Dated note. `main.tex` md5 daf4aefa4129b7bcec022984ec56a3f9, 15 pages, 31 references. 1 change against version 1.01; every old text occurs exactly once there. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper. Source: `targets/two-weight-all-exponents/AUDIT.md`, texts B13, B14 (hostile audit and blind reconstruction).
 
 *Section 1.4, “One doubling measure”.*

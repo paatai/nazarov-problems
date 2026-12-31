@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+K =  4: ||T||^2 =   3.923;  tests on indicators: 2.627, quotient 1.49;  tests on 1_R and x_1 1_R:   3.922, quotient 1.0001
+K =  8: ||T||^2 =   7.961;  tests on indicators: 2.976, quotient 2.68;  tests on 1_R and x_1 1_R:   7.961, quotient 1.0000
+K = 16: ||T||^2 =  15.980;  tests on indicators: 3.000, quotient 5.33;  tests on 1_R and x_1 1_R:  15.980, quotient 1.0000
+K = 32: ||T||^2 =  31.990;  tests on indicators: 3.000, quotient 10.66;  tests on 1_R and x_1 1_R:  31.990, quotient 1.0000
+K = 64: ||T||^2 =  63.995;  tests on indicators: 3.000, quotient 21.33;  tests on 1_R and x_1 1_R:  63.995, quotient 1.0000

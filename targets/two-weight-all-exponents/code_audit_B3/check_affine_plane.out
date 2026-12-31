@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+  uniform        K= 24: rho = 0.50 -> 0.70
+  uniform        K= 48: rho = 0.50 -> 0.70
+  cantor         K= 24: rho = 0.52 -> 0.70
+  cantor         K= 48: rho = 0.53 -> 0.78
+  slab           K= 24: rho = 0.50 -> 0.70
+  slab           K= 48: rho = 0.50 -> 0.67
+  common points  K= 24: rho = 0.53 -> 0.68
+  common points  K= 48: rho = 0.51 -> 0.72
