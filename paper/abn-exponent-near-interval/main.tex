@@ -1,0 +1,1201 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exponent in the Amrein-Berthier-Nazarov inequality if one of the two sets is close to an interval},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\PW}{\mathrm{PW}}
+\newcommand{\lle}{\preccurlyeq}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\arsinh}{arsinh}
+
+\begin{document}
+
+\title[One set close to an interval]{The exponent in the Amrein--Berthier--Nazarov inequality\\ if one of the two sets is close to an interval}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A38; Secondary 30C85, 31A15, 94A12}
+\keywords{uncertainty principle, Amrein--Berthier--Nazarov inequality, unions of intervals, harmonic measure, slit domains, Phragm\'en--Lindel\"of principle}
+
+\begin{abstract}
+For sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant $C$ in the inequality $\norm f_2^2\le C\bigl(\int_{\R\setminus E}\abs f^2+\int_{\R\setminus\Sigma}\abs{\hat f}^2\bigr)$. If $E$ and $\Sigma$ are intervals, then $C(E,\Sigma)$ grows like $e^{\pi\abs E\abs\Sigma}$, up to a power of $\abs E\abs\Sigma$. It is not known whether other pairs of sets can have a larger exponent. Let $E$ and $\Sigma$ be finite unions of intervals. We prove that the exponent is at most $\pi\abs E\abs\Sigma$ if one of the two sets is close to an interval, for example if one of its components carries the part $1-d_*$ of its measure, where $d_*>0$ is an absolute constant. There is no condition on the other set, and no condition on the numbers of components, on the gaps, or on the positions of the short components. The distance from an interval is measured by the maximum of a harmonic function in a slit domain. For two sets that are both close to an interval we also prove a quantitative form of the inequality. The proof combines a lemma on sequences, which bounds the influence of many small components, with a contour shift and the maximum principle for piecewise holomorphic functions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The problem}\label{s:problem}
+Let $\hat f(\xi)=\int_\R f(x)e^{-2\pi ix\xi}\,dx$. For measurable sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant $C$ in the Amrein--Berthier--Nazarov inequality \cite{AB,N93}
+\begin{equation}\label{abn}
+\norm f_2^2\le C\Bigl(\int_{\R\setminus E}\abs f^2+\int_{\R\setminus\Sigma}\abs{\hat f}^2\Bigr)\qquad(f\in L^2(\R)).
+\end{equation}
+Nazarov \cite[Theorem~2.2]{N93} proved $C(E,\Sigma)\le130\,e^{66\abs E\abs\Sigma}$. If $E$ and $\Sigma$ are intervals, then the exponent is $\pi\abs E\abs\Sigma$ (\cite{Fuc}, \cite{Iv}). The question is whether two intervals are the worst case: is it true that for every $\eps>0$ there is $C_\eps$ with
+\begin{equation}\label{pi}
+C(E,\Sigma)\le C_\eps\,e^{(\pi+\eps)\abs E\abs\Sigma}
+\end{equation}
+for all measurable sets $E,\Sigma$ of finite measure? For all pairs this is known with $8\log2=5.545\ldots$ in the place of $\pi$ \cite{Iv}. The bound \eqref{pi} is known if $\Sigma$ is an interval (\cite{AS}, \cite{Iv}, \cite{SI}; for the stability of the extremal property see \cite{Zel}), and if $\Sigma$ is a union of two intervals, of any lengths and at any distance \cite{TwI}; for two intervals of equal length this was known before \cite{TI}. For a given $\eps$ it is also known if $\Sigma$ consists of an interval and of boundedly many intervals that are short enough, depending on $\eps$ and on their number \cite{SI}. In all these cases $E$ is an arbitrary set of finite measure. The problem sheet \cite{PS} lists further cases. (Theorem~\ref{t:main}, Corollary~\ref{c:meas} and a weaker form of Theorem~\ref{t:diff} are also listed there, with sketches of proofs.)
+
+In this paper $E$ and $\Sigma$ are finite unions of intervals, and we study the exponent
+\begin{equation}\label{kappa}
+\kappa(E,\Sigma)=\limsup_{t\to\infty}\frac1t\log C(E,t\Sigma),\qquad t\Sigma=\{t\xi:\xi\in\Sigma\}.
+\end{equation}
+For two intervals $\kappa(E,\Sigma)=\pi\abs E\abs\Sigma$. By \cite[Theorem~1.3]{SI} the inequality $\kappa(E,\Sigma)\le\pi\abs E\abs\Sigma$ for all finite unions $E$ and for all $\Sigma$ with at most $N$ components would imply \eqref{pi} for all measurable sets $E$ and all these $\Sigma$, with $C_\eps$ depending also on $N$. The problem sheet \cite{PS} contains a stronger statement: the smallest number that can stand in the place of $\pi$ in \eqref{pi} for all pairs of measurable sets, with a constant that depends only on $\eps$, is the supremum of $\kappa(E,\Sigma)/(\abs E\abs\Sigma)$ over all pairs of finite unions. So the exponents \eqref{kappa} contain the main difficulty. (We do not use this statement.)
+
+\subsection{Results}\label{s:results}
+A \emph{finite union} is a finite union of disjoint compact intervals of positive length; these are its \emph{components}. For a finite union $E$ let $E^\circ$ be its interior and $D_E=\C\setminus(\R\setminus E^\circ)$. There is exactly one positive harmonic function $u_E$ in $D_E$ that tends to $0$ at $\R\setminus E^\circ$ and satisfies $u_E(z)=\abs{\im z}+O(1)$ as $\abs z\to\infty$. We call it the \emph{Martin function} of $E$. We put
+\begin{equation}\label{defect}
+m(E)=\max_Eu_E,\qquad d(E)=\abs E-2m(E).
+\end{equation}
+For an interval of length $l$ with the centre $c$ we have $u_E(x)=(\frac{l^2}4-(x-c)^2)^{1/2}$ on $E$, so $m(E)=\frac l2$ and $d(E)=0$. In general $u_E\le\frac12\abs E$ on $E$ \cite[Theorem~1.5(a)]{SI}, so $d(E)\ge0$. We call $d(E)$ the \emph{defect} of $E$. It measures how far $E$ is from an interval. If $K$ is a component of $E$, then $u_E\ge u_K$ and
+\begin{equation}\label{long}
+d(E)\le\abs E-\abs K .
+\end{equation}
+
+\begin{theorem}\label{t:main}
+There is an absolute constant $d_*>0$ such that
+\[
+\kappa(E,\Sigma)\le\pi\abs E\abs\Sigma
+\]
+for all finite unions $E,\Sigma$ of intervals with $d(E)\le d_*\abs E$ or $d(\Sigma)\le d_*\abs\Sigma$.
+\end{theorem}
+
+By \eqref{long} the assumption is satisfied if one component of $\Sigma$ has a length $\ge(1-d_*)\abs\Sigma$. The other components of $\Sigma$ may lie anywhere, and $E$ is arbitrary. It is also satisfied for some sets without a long component, for example if $\Sigma$ consists of two intervals of equal length and the gap between them is short enough. The number $\pi$ cannot be lowered, because both sets may be intervals.
+
+\begin{corollary}\label{c:meas}
+Let $\Sigma$ be a finite union with $d(\Sigma)<d_*\abs\Sigma$. For every $\eps>0$ there is $C=C(\Sigma,\eps)$ such that
+\[
+C(E,T\Sigma)\le Ce^{(\pi+\eps)T\abs E\abs\Sigma}
+\]
+for all $T>0$ and every measurable set $E$ of finite measure.
+\end{corollary}
+
+If both sets have a long component, we have a quantitative inequality. Because of the scaling rules $\kappa(aE,\Sigma)=\kappa(E,a\Sigma)=a\,\kappa(E,\Sigma)$, $a>0$, it is enough to consider components of length $1$.
+
+\begin{theorem}\label{t:two}
+There are absolute constants $\eta_*,\varrho_*,c_*>0$ with the following property. Let $K$ be a component of $E$ and let $K'$ be a component of $\Sigma$ with $\abs K=\abs{K'}=1$, $\abs{E\setminus K}\le\eta_*$ and $\abs{\Sigma\setminus K'}\le\eta_*$. Let $g$ be the total measure of the components of $E$ at a distance $\ge\varrho_*$ from $K$ and of the components of $\Sigma$ at a distance $\ge\varrho_*$ from $K'$. Then
+\[
+\kappa(E,\Sigma)\le\pi\abs E\abs\Sigma-c_*\bigl(d(E)+d(\Sigma)+g\bigr).
+\]
+\end{theorem}
+
+If the defects of the two sets are very different, the following result is better. It has explicit constants, up to the constant in Nazarov's inequality.
+
+\begin{theorem}\label{t:diff}
+There is an absolute constant $c>0$ such that
+\[
+\kappa(E,\Sigma)\le\pi\Bigl(1-\frac{d(\Sigma)}2\Bigr)
+\]
+for all finite unions $E,\Sigma$ with $\abs E=\abs\Sigma=1$, $d(\Sigma)>0$ and $d(E)\le c\,d(\Sigma)^3$.
+\end{theorem}
+
+\subsection{Idea of the proof}\label{s:idea}
+We may assume $\abs E=\abs\Sigma=1$. If the two defects are very different, Theorem~\ref{t:diff} is sufficient. For this theorem we show that $E$ lies in an interval $J$ of a length close to $1$, up to a very small part, and that the components of $E$ far from $J$ can be removed at a small cost, whatever $\Sigma$ is. This is done in Section~\ref{s:light} by a lemma on sequences. After that $E$ may be replaced by an interval.
+
+So the main case is the one in which both defects are small. After short gaps have been filled, both sets have a long component, and we are in the situation of Theorem~\ref{t:two}. Let $S$, $T$ be the two sets, $K=K'=[-\frac12,\frac12]$ their long components, and let $F$ be a function with frequencies in $tT$ whose $L^2$ norm outside of $S$ is at most $1$. We have to bound $F$ on $S$. If $T$ is the interval $K'$, then $\frac1{\pi t}\log\abs F\le u_S+o(1)$ by the principle of Phragm\'en and Lindel\"of. The other components of $T$ add parts to $F$ with frequencies outside $tK'$. We have to show that a component of measure $m$ near $K'$ adds at most $m$ to $\frac2{\pi t}\max\log\abs F$, up to an arbitrarily small relative error, and that a component far from $K'$ adds at most $\frac12m$.
+
+\emph{Components near $K'$.} Let all of them lie at distances $\le r$ from $K'$, where $r$ is small. We write $F(z)=t\int\hat F(t\xi)e^{2\pi it\xi z}d\xi$ and shift the contour into the complex plane, where $\hat F(t\xi)$ is bounded in terms of the Martin function $u_T$. For $\abs z=\rho$ with $1\ll\rho\ll r^{-1/2}$ the contour passes near a saddle point, whose distance from the end point of $K'$ is much larger than $r$ and much smaller than $1$. There the influence of the components near $K'$ on $u_T$ is given by one number, a weighted integral of $u_T$ over these components. The inequality $u_T(0)\le\frac12\abs T$ bounds this number by the measure of the components, with the sharp constant. This gives a bound for $F$ on the circle $\abs z=\rho$, and the maximum principle in the slit disc $\abs z<\rho$ gives the bound on $S$.
+
+\emph{Components far from $K'$.} Let $Q'$ be a group of such components near the point $\xi>\frac12$, with small measure $m$. The content of $Q'$ is a number that bounds the exponent of the part $F_{Q'}$ of $F$ with frequencies in $tQ'$. We show that it is at most $\frac12\lambda m$, up to small errors, where $\lambda=\xi(\xi^2-\frac14)^{-1/2}$ is the normal derivative of $u_{K'}$ at $\xi$. Then we subtract $F_{Q'}$ from $F$ in the part of the lower half-plane outside of an ellipse with the foci $\pm\frac12$. The ellipse is chosen such that $\abs{F_{Q'}}$ is on it not larger than the majorant $e^{\pi tu_K}$. It meets the real axis at the points $\pm x$ with $\frac1{2x}\approx\frac1\lambda$. So the subtraction is felt only on one side of the slits $\{\abs{x'}>x\}$, whose harmonic measure at $0$ is $\frac1\pi\arcsin\frac1{2x}\le\frac1{2\lambda}$. The cost of $Q'$ is therefore at most $2\cdot\frac{\lambda m}2\cdot\frac1{2\lambda}=\frac m2$.
+
+There may be arbitrarily many short components. If $c$ is the largest content of a far component, then the components with contents much smaller than $c$ are removed, and a second application of the lemma on sequences shows that the other ones lie in a bounded number of short intervals (Section~\ref{s:many}).
+
+\subsection{What remains open}\label{s:open}
+For general sets \eqref{pi} is open. By Theorem~\ref{t:main} a pair of finite unions with $\kappa(E,\Sigma)>\pi\abs E\abs\Sigma$ satisfies $d(E)>d_*\abs E$ and $d(\Sigma)>d_*\abs\Sigma$, so both sets are far from an interval, and by \cite{TwI} both sets have at least three components. (The proof in \cite{TwI} has a small computer-assisted part. We do not use this result in our proofs.) We know no such pair. Some further questions are in Section~\ref{s:rem}.
+
+\subsection{Notation}\label{s:not}
+We write $e(t)=e^{2\pi it}$. The \emph{gaps} of a finite union are the bounded components of its complement. The \emph{hull} of a bounded set is the smallest interval that contains it. End points play no role for the inequality \eqref{abn}, so we may always assume that unions of intervals are finite unions in the sense defined above. For $h>0$ let $S_h=S+[-h,h]$. We write $\PW_\Sigma=\{f\in L^2(\R):\hat f=0\text{ a.e.\ outside }\Sigma\}$. The letters $C$ and $c$ denote positive constants that may change from line to line. If nothing else is said, they are absolute. $\log$ is the natural logarithm.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Exponents and contents}\label{s:exp}
+In the proofs both sets play the same role. So from now on we denote them by $S$ and $T$. Both are finite unions.
+
+For measurable sets $S,T$ of finite positive measure let
+\begin{equation}\label{delta}
+\delta(S,T)=\min\Bigl\{\int_{\R\setminus S}\abs F^2:\ F\in\PW_T,\ \norm F_2=1\Bigr\}.
+\end{equation}
+By \cite[Lemma~2.1]{SI} we have $1/C(S,T)\le\delta(S,T)\le2/C(S,T)$ and $\delta(S,T)=\delta(T,-S)$, the number $\delta(S,T)$ does not change under translations of $S$ or $T$, it does not increase if one of the sets is replaced by a larger one, and $\delta(aS,a^{-1}T)=\delta(S,T)$ for $a>0$. For finite unions $S,T$ we put
+\begin{equation}\label{A}
+A(S,T)=\frac{\kappa(S,T)}{2\pi}=\limsup_{t\to\infty}\frac1{2\pi t}\log\frac1{\delta(S,tT)} .
+\end{equation}
+
+We also need this quantity locally. Let $Q\subset S$ be compact. Let $A_Q(S,T)$ be the infimum of all $b\ge0$ with the following property: for every $\eps>0$ there is a constant $C$ such that
+\begin{equation}\label{expo}
+\abs{F(x)}^2\le Ce^{2\pi t(b+\eps)}\int_{\R\setminus S}\abs F^2\qquad\text{for all }t\ge1,\ F\in\PW_{tT},\ x\in Q .
+\end{equation}
+Since $\eps$ is arbitrary, \eqref{expo} holds also for $b=A_Q(S,T)$. If $b$ is a continuous function on $Q$ and \eqref{expo} holds with $b(x)$ in the place of $b$, for every $\eps>0$, then we say that \emph{the exponent on $Q$ is at most $b$}. If $Q$ is a component of $S$, or a union of components, then $A_Q(S,T)$ is called the \emph{content} of $Q$ with respect to $T$. In the same way $A_{Q'}(T,S)$ is the content of a component $Q'$ of $T$ with respect to $S$. We use the following facts.
+
+(X1) \emph{Nazarov's inequality.} There is an absolute constant $C_0\ge1$ with $A_Q(S,T)\le C_0\abs S\abs T$. Indeed, by \cite[Theorem~2.2]{N93} there are absolute constants $c_0>0$ and $C_0\ge1$ with $\delta(S,tT)\ge c_0e^{-2\pi C_0t\abs S\abs T}$. So $\norm F_2^2\le c_0^{-1}e^{2\pi C_0t\abs S\abs T}\int_{\R\setminus S}\abs F^2$ for $F\in\PW_{tT}$, and $\abs F^2\le t\abs T\,\norm F_2^2$ on $\R$. In particular, for bounded $t$ the inequality \eqref{expo} is always true with some $C$.
+
+(X2) \emph{Monotonicity.} If $S_1\subset S$, $T_1\subset T$ and $Q\subset S_1$, then $A_Q(S_1,T_1)\le A_Q(S,T)$.
+
+(X3) $A_{Q_1\cup Q_2}(S,T)=\max_iA_{Q_i}(S,T)$, and $A_S(S,T)=A(S,T)$. For the second equality we integrate \eqref{expo} with $Q=S$ over $S$; this gives $A(S,T)\le A_S(S,T)$. Conversely, $\abs F^2\le t\abs T\norm F_2^2\le t\abs T\,\delta(S,tT)^{-1}\int_{\R\setminus S}\abs F^2$.
+
+(X4) \emph{Symmetry and dilations.} $A(S,T)=A(T,-S)=A(T,S)$; for the second equality replace $F$ by $\overline F$. For $a>0$ we have $A(aS,T)=A(S,aT)=a\,A(S,T)$ and $A_{aQ}(aS,T)=A_Q(S,aT)=a\,A_Q(S,T)$. Translations of $S$ (together with $Q$) and of $T$ change nothing.
+
+(X5) \emph{One interval.} If $T$ is contained in an interval of length $B$, then the exponent on $S$ is at most $B\,u_S$. If $S$ is an interval, then the exponent on $S$ is at most $\abs T\,u_S$. Both statements are \cite[Theorem~1.5(b)]{SI}. Hence $A(S,T)\le\abs S\,m(T)$ if $S$ is an interval (use (X4)), and $A(S,T)\le\frac12\abs S\abs T$ if $S$ or $T$ is an interval.
+
+\begin{lemma}[parts of a function]\label{l:parts}
+Let $Q'$ be a union of components of $T$ and $b=A_{Q'}(T,S)$. For every $\eps>0$ there is $C$ with the following property. Let $t\ge1$, $F\in\PW_{tT}$ and $\int_{\R\setminus S}\abs F^2\le1$, and let $F_{Q'}\in\PW_{tQ'}$ be the part of $F$ with frequencies in $tQ'$. Then
+\[
+\norm{F_{Q'}}_2\le Ce^{\pi t(b+\eps)}\qquad\text{and}\qquad\abs{F_{Q'}(z)}\le C\exp\Bigl(\pi t\bigl(b+\eps+2\max_{\xi\in Q'}(-\xi\im z)\bigr)\Bigr)\quad(z\in\C).
+\]
+\end{lemma}
+\begin{proof}
+Let $g(\xi)=\int_SF(x)e(-t\xi x)\,dx$ and $g_0(\xi)=\int_{\R\setminus S}F(x)e(-t\xi x)\,dx$. Then $\hat F(t\xi)=g(\xi)+g_0(\xi)$, and $\int_\R\abs{g_0}^2\le\frac1t$. Since $\hat F=0$ outside $tT$, we have $g=-g_0$ almost everywhere outside $T$. The function $\bar g$ belongs to $\PW_{tS}$. So the definition of $b$ gives $\abs g^2\le Ct^{-1}e^{2\pi t(b+\eps)}$ on $Q'$. Hence
+\[
+\norm{F_{Q'}}_2^2=t\int_{Q'}\abs{g+g_0}^2\le2t\int_{Q'}\abs g^2+2\le Ce^{2\pi t(b+\eps)} .
+\]
+As $F_{Q'}(z)=t\int_{Q'}\hat F(t\xi)e(t\xi z)\,d\xi$ and $\abs{e(t\xi z)}=e^{-2\pi t\xi\im z}$, the second bound follows from the Cauchy--Schwarz inequality; the factor $(t\abs{Q'})^{1/2}$ is absorbed by $\eps$.
+\end{proof}
+
+\begin{lemma}[removal]\label{l:rem}
+Let $T_b$ be a union of components of $T$ with $A_{T_b}(T,S)\le b$. Then $A_Q(S,T)\le b+A_Q(S,T\setminus T_b)$ for every compact $Q\subset S$, and $A(S,T)\le b+A(S,T\setminus T_b)$. Similarly $A(S,T)\le b+A(S\setminus S_b,T)$ if $S_b$ is a union of components of $S$ with $A_{S_b}(S,T)\le b$. \textup{(}If one set is empty, then the exponents are $0$.\textup{)}
+\end{lemma}
+\begin{proof}
+Let $F\in\PW_{tT}$, $\int_{\R\setminus S}\abs F^2\le1$, and $F=F_1+F_b$, where $F_b$ is the part with frequencies in $tT_b$. By Lemma~\ref{l:parts} $\norm{F_b}_2^2\le Ce^{2\pi t(b+\eps)}$. So $\int_{\R\setminus S}\abs{F_1}^2\le2+2\norm{F_b}_2^2\le Ce^{2\pi t(b+\eps)}$, and \eqref{expo} for the pair $(S,T\setminus T_b)$ gives $\abs{F_1}^2\le C\exp2\pi t\bigl(b+A_Q(S,T\setminus T_b)+2\eps\bigr)$ on $Q$. By Lemma~\ref{l:parts} $\abs{F_b}^2\le Ce^{2\pi t(b+\eps)}$ on $\R$. This proves the first claim. The second one is the case $Q=S$, and the third one follows by symmetry.
+\end{proof}
+
+For $\eps>0$ let $T_\eps=T+[-\eps,\eps]$. If we divide a finite union by finitely many points, then isolated points may arise; they are omitted.
+
+\begin{lemma}[decoupling]\label{l:dec}
+Let $S=S_0\cup S_1\cup\dots\cup S_n$, where the $S_i$ are finite unions without common inner points, and let $Q\subset S_0$ be compact. For $1\le i\le n$ let $D_i=\dist(Q,S_i)>0$ and $m_i\ge A_{S_i}(S,T)$. If $\eps>\frac32\sum_{i=1}^nm_i/D_i$, then
+\[
+A_Q(S,T)\le A_Q(S_0,T_\eps)\le C_0\abs{S_0}\abs{T_\eps} .
+\]
+\end{lemma}
+\begin{proof}
+Let $s(y)=\bigl(\frac{\sin\pi\beta y}{\pi\beta y}\bigr)^N$ with $\beta>0$ and an integer $N\ge0$. Then $\abs s\le1$ on $\R$, $s(0)=1$, $\abs{s(y)}\le(\pi\beta\abs y)^{-N}$, and $\hat s$ is supported in $[-\frac{N\beta}2,\frac{N\beta}2]$. For $1\le i\le n$ let $s_i$ be this function with $\pi\beta D_i=e$ and $N=\lceil\pi tm_i\rceil$. So $\abs{s_i(y)}\le e^{-\pi tm_i}$ for $\abs y\ge D_i$, and
+\[
+\frac{N\beta}2\le\frac{e(\pi tm_i+1)}{2\pi D_i}=\frac e2\cdot\frac{m_i}{D_i}\,t+\frac e{2\pi D_i} .
+\]
+Let $\psi=s_1\cdots s_n$. Since $\frac e2<\frac32$, the Fourier transform of $\psi$ is supported in $[-t\eps,t\eps]$ if $t$ is large.
+
+Let $F\in\PW_{tT}$, $\int_{\R\setminus S}\abs F^2\le1$, $x\in Q$ and $G(y)=F(y)\psi(y-x)$. Then $G\in\PW_{tT_\eps}$, $G(x)=F(x)$ and $\abs G\le\abs F$. On $S_i$ we have $\abs{G}\le e^{-\pi tm_i}\abs{F}$. By \eqref{expo} for $S_i$ and every $\eps'>0$
+\[
+\int_{\R\setminus S_0}\abs G^2\le1+\sum_{i=1}^ne^{-2\pi tm_i}\int_{S_i}\abs F^2\le Ce^{2\pi t\eps'} .
+\]
+Now \eqref{expo} for the pair $(S_0,T_\eps)$ bounds $\abs{F(x)}^2=\abs{G(x)}^2$ by $C\exp2\pi t(A_Q(S_0,T_\eps)+2\eps')$, with a constant that does not depend on $x\in Q$. The last inequality of the lemma is (X1).
+\end{proof}
+
+Bounds in $L^2$ imply pointwise bounds. For this we use a kernel that reproduces $F$.
+
+\begin{lemma}\label{l:point}
+There is $C=C(S,T)$ such that
+\[
+\abs{F(x)}^2\le\frac{Ct}h\Bigl(1+\int_{x-h}^{x+h}\abs F^2\Bigr)
+\]
+for all $0<h\le1$, $t\ge1$, $x\in\R$ and all $F\in\PW_{tT}$ with $\int_{\R\setminus S}\abs F^2\le1$. In particular $\abs{F(x)}\le(2Ct/h)^{1/2}$ if $\dist(x,S)\ge h$.
+\end{lemma}
+\begin{proof}
+By (X1) there is $C_1$ with $\norm F_2\le C_1e^{C_1t}$. Let $T\subset[-B_0,B_0]$ and
+\[
+k(y)=\frac{\sin2\pi By}{\pi y}\,s(y),\qquad s(y)=\Bigl(\frac{\sin\pi\beta y}{\pi\beta y}\Bigr)^N,\quad\pi\beta h=e,\quad N=\lceil C_1t\rceil,\quad B=tB_0+\frac{N\beta}2 .
+\]
+Then $\hat k=\one_{[-B,B]}*\hat s$. Since $\int\hat s=s(0)=1$ and $\hat s$ is supported in $[-\frac{N\beta}2,\frac{N\beta}2]$, we have $\hat k=1$ on $[-tB_0,tB_0]$. So $F=F*k$. Moreover $\norm k_2^2\le\int(\frac{\sin2\pi By}{\pi y})^2dy=2B\le Ct/h$, and $\abs{k(y)}\le(\pi\abs y)^{-1}e^{-N}$ for $\abs y\ge h$. We split the integral $\int F(x-y)k(y)\,dy$ at $\abs y=h$ and use the Cauchy--Schwarz inequality:
+\[
+\abs{F(x)}\le\norm k_2\Bigl(\int_{x-h}^{x+h}\abs F^2\Bigr)^{1/2}+\norm F_2\,e^{-N}\Bigl(\int_{\abs y\ge h}\frac{dy}{\pi^2y^2}\Bigr)^{1/2},
+\]
+and the last term is at most $Ch^{-1/2}$.
+\end{proof}
+
+\subsection{Martin functions}\label{s:martin}
+Let $S$ be a finite union with the interior $S^\circ$ and $D_S=\C\setminus(\R\setminus S^\circ)$. All boundary points of $D_S$ are regular for the Dirichlet problem; see \cite[Chapters~3 and~4]{Ran} for this and for the maximum principles that we use. We put $u_S=0$ on $\R\setminus S^\circ$; then $u_S$ is continuous and subharmonic in $\C$. For a bounded Borel function $\varphi$ on $\R\setminus S^\circ$ let $H_S\varphi$ be the bounded harmonic function in $D_S$ with the boundary values $\varphi$, that is, $H_S\varphi(z)=\int\varphi\,d\omega_S(z,\cdot)$ with the harmonic measure $\omega_S$ of $D_S$. For a bounded Borel function $\varphi$ on $\R$ let $P[\varphi]$ be its Poisson integral in both half-planes.
+
+(M1) We have $u_S(z)=\abs{\im z}+P[u_S](z)$ for $z\notin\R$, because the difference is bounded and harmonic in the half-planes and vanishes on $\R$. If $g_S$ is the Green function of $D_S$, then
+\begin{equation}\label{uG}
+u_S(z)=\abs{\im z}+\frac1\pi\int_Sg_S(z,s)\,ds\qquad\text{\cite[(5.1)]{SI}}.
+\end{equation} Moreover $u_S\le\frac12\abs S$ on $\R$ \cite[Theorem~1.5(a)]{SI}. So $d(S)\ge0$. If $S\subset S'$, then $u_S\le u_{S'}$ and
+\begin{equation}\label{split}
+u_{S'}=u_S+H_S[u_{S'}]\qquad\text{in }D_S,
+\end{equation}
+because the difference is bounded and harmonic in $D_S$ and has the boundary values $0$. We have $u_{aS}(az)=a\,u_S(z)$ for $a>0$, so $m(aS)=a\,m(S)$ and $d(aS)=a\,d(S)$.
+
+(M2) \emph{Phragm\'en--Lindel\"of principle.} Let $v$ be subharmonic in $\C$ and $v(z)\le C+B\abs{\im z}$ with $C,B\ge0$, and let $v\le\varphi$ on $\R\setminus S^\circ$ with a bounded continuous function $\varphi$. Then $v\le H_S\varphi+B\,u_S$ in $D_S$. Indeed, $v-H_S\varphi-Bu_S$ is subharmonic and bounded above in $D_S$, since $u_S\ge\abs{\im z}$, and its upper limits at the finite boundary points are at most $0$.
+
+(M3) $u_{S_h}\to u_S$ uniformly in $\C$ as $h\to0$. On $\R$ these functions decrease to $u_S$ at every point (see \cite[Lemma~5.1(b)]{SI} and its proof), they are continuous, and for $h\le1$ they vanish outside of a compact set; so Dini's theorem applies. By (M1) the convergence on $\R$ implies the one in $\C$.
+
+For an interval $J=[-R,R]$ we have $u_J(z)=\re(R^2-z^2)^{1/2}$, so $u_J(x)=(R^2-x^2)^{1/2}$ on $J$.
+
+\subsection{Closing gaps, and the position of the mass}\label{s:mass}
+\begin{lemma}\label{l:close}
+Let $S=A\cup B$ be a finite union, where $A$ lies on the left of $B$. Let $0<\tau\le\dist(A,B)$ and $S'=A\cup(B-\tau)$. Then $u_S(x)\le u_{S'}(x)$ for $x\in A$ and $u_S(y)\le u_{S'}(y-\tau)$ for $y\in B$.
+\end{lemma}
+\begin{proof}
+Let $g_A$ be the Green function of $D_A$. For $x\in A^\circ$ the harmonic measure $\omega_A(x,\cdot)$ has on $\R\setminus A$ the density
+\begin{equation}\label{kernel}
+p_A(x,y)=\frac1{\pi^2}\int_A\frac{g_A(x,s)}{(s-y)^2}\,ds .
+\end{equation}
+Indeed, let $\varphi$ be continuous with compact support in $\R\setminus A$. The function $P[\varphi]+\pi^{-2}\int_Ag_A(\cdot,s)\int\varphi(y)(s-y)^{-2}dy\,ds$ is bounded, it has the boundary values $\varphi$, and it is harmonic in $D_A$: on $A^\circ$ the distributional Laplacian of $P[\varphi]$ is $\frac2\pi\int\varphi(y)(s-y)^{-2}dy\,ds$, and that of $g_A(\cdot,s)$ is $-2\pi$ times the point mass at $s$. So it is $H_A\varphi$.
+
+Let first $\tau<\dist(A,B)$. By \eqref{split} for $A\subset S$ and $B\subset S$ the pair $w=(u_S|_A,u_S|_B)$ satisfies
+\[
+w=(u_A,u_B)+\mathcal Kw,\qquad\mathcal K(w_1,w_2)=\Bigl(\int_Bp_A(\cdot,y)w_2(y)\,dy,\ \int_Ap_B(\cdot,x)w_1(x)\,dx\Bigr).
+\]
+Let $w'$ be the pair of the functions $u_{S'}(x)$, $x\in A$, and $u_{S'}(y-\tau)$, $y\in B$. It satisfies the same equation with the kernels $p_A(x,y-\tau)$ and $p_B(y,x+\tau)$. By \eqref{kernel} they are not smaller than $p_A(x,y)$ and $p_B(y,x)$, because $y-\tau$ is closer to all points of $A$ than $y$, and $x+\tau$ is closer to all points of $B$ than $x$. So $w'\ge(u_A,u_B)+\mathcal Kw'$, and $w'-w\ge\mathcal K(w'-w)\ge\dots\ge\mathcal K^n(w'-w)$ for all $n$. The norm of $\mathcal K$ on bounded functions is less than $1$, because $\sup_{x\in A}\omega_A(x,B)<1$ and $\sup_{y\in B}\omega_B(y,A)<1$. Hence $w'\ge w$.
+
+Let $\tau_0=\dist(A,B)$. For $\tau<\tau_0$ the set $A\cup(B-\tau)$ is contained in the $(\tau_0-\tau)$-neighbourhood of $A\cup(B-\tau_0)$. By (M3) the claim for $\tau_0$ follows as $\tau\to\tau_0$.
+\end{proof}
+
+We may use this lemma several times. So if gaps of $S$ are shortened or closed by shifts, then the value of the Martin function at the shifted point does not become smaller.
+
+\begin{lemma}[position of the mass]\label{l:mass}
+Let $\abs S=1$, $d(S)\le\frac1{10}$, and let $x_0$ be a point with $u_S(x_0)=m(S)$. For $x\in S$ let the \emph{gap distance} of $x$ be the total length of the gaps of $S$ between $x_0$ and $x$. Let $G>0$ and $q\ge200G$. If the points of $S$ on one side of $x_0$ with a gap distance $\ge G$ form a set of measure at least $q$, then
+\[
+d(S)\ge\frac q{10\log(q/G)} .
+\]
+\end{lemma}
+\begin{proof}
+By reflection we may assume that these points lie on the right of $x_0$. Let $q'\ge q$ be their measure. We shorten the gaps between $x_0$ and these points, so that the total length of these gaps is $G$, and we close all other gaps. By Lemma~\ref{l:close} we get a set $S'$ with $\abs{S'}=1$ and a point $x_1\in S'$ with $u_{S'}(x_1)\ge u_S(x_0)=\frac12(1-d(S))\ge0.45$. After a translation $S'\subset J=[-R,R]$ with $2R=1+G$, and $J\setminus S'$ is, up to end points, a union $\Gamma$ of open intervals with $\abs\Gamma=G$ and $x_1<y\le R-q'$ for all $y\in\Gamma$. We write $u=u_J$ and
+\[
+h(z)=\int_\Gamma u\,d\omega_{S'}(z,\cdot),\qquad\text{so that by \eqref{split}}\quad u(x_1)=u_{S'}(x_1)+h(x_1) .
+\]
+As $u\le R$, this gives $\frac12(1+G)\ge\frac12(1-d(S))+h(x_1)$, that is
+\begin{equation}\label{mass1}
+d(S)\ge2h(x_1)-G .
+\end{equation}
+
+\emph{The Green function.} Let $g$ be the Green function of $D_J$. For $x,y\in J^\circ$
+\begin{equation}\label{green}
+g(x,y)=\arsinh\frac{u(x)u(y)}{R\abs{x-y}} .
+\end{equation}
+Indeed, the map $z\mapsto(\frac{R+z}{R-z})^{1/2}$ maps $D_J$ onto the right half-plane; let $a,b$ be the images of $x,y$. Then $g=\log\bigl|\frac{a+b}{a-b}\bigr|$ and $\sinh g=\frac{2ab}{\abs{a^2-b^2}}$, where $a^2-b^2=\frac{2R(x-y)}{(R-x)(R-y)}$ and $ab=\frac{u(x)u(y)}{(R-x)(R-y)}$.
+
+We compare $h$ with $V(z)=\int_\Gamma g(z,y)\,\frac{dy}{u(y)}$. This function is bounded and continuous, harmonic in $D_{S'}$, and zero on $\R\setminus J^\circ$. If $V\le\beta u$ on $\Gamma$, then $V\le\beta h$ in $D_{S'}$ by the maximum principle.
+
+\emph{A lower bound for $V(x_1)$.} We have $G\le\frac1{200}$, $2R^2<0.5051$, and $u(x_1)\ge u_{S'}(x_1)\ge0.45$. Since $\arsinh s\ge0.88\min(s,1)$ for $s\ge0$,
+\[
+\frac{g(x_1,y)}{u(y)}\ge0.88\min\Bigl\{\frac{u(x_1)}{R\abs{x_1-y}},\frac1{u(y)}\Bigr\}\ge0.88\min\Bigl\{\frac{0.45}{2R^2},\frac1R\Bigr\}\ge0.78 ,\qquad\text{so}\quad V(x_1)\ge0.78\,G .
+\]
+
+\emph{An upper bound for $V$ on $\Gamma$.} Let $y,y'\in\Gamma$, $u=u(y)$, $u'=u(y')$, $\varrho=\abs{y-y'}$. The function $u'\mapsto\arsinh(\frac{uu'}{R\varrho})/u'$ is decreasing. If $u'\ge\frac u2$, then it is at most $\frac2u\arsinh\frac{u^2}{2R\varrho}\le\frac2u\log(1+\frac{u^2}{R\varrho})$. If $u'<\frac u2$, then it is at most $\frac u{R\varrho}$, and $\frac34u^2\le u^2-u'^2=\abs{y^2-y'^2}\le2R\varrho$, so it is at most $\frac8{3u}$. In both cases
+\[
+\frac{g(y,y')}{u(y')}\le\frac1u\Bigl(\frac83+2\log\Bigl(1+\frac{u^2}{R\varrho}\Bigr)\Bigr).
+\]
+We integrate over $y'\in\Gamma$. The right side is a decreasing function of $\varrho$, so the integral is largest if $\Gamma$ is an interval with the centre $y$. Since $\int_0^c\log(1+\frac as)\,ds=c\log(1+\frac ac)+a\log(1+\frac ca)\le c\log(1+\frac ac)+c$, we get
+\begin{equation}\label{mass2}
+\frac{V(y)}{u(y)}\le\frac G{u^2}\Bigl(\frac{14}3+2\log\Bigl(1+\frac{2u^2}{RG}\Bigr)\Bigr)\qquad(y\in\Gamma) .
+\end{equation}
+The right side is a decreasing function of $u^2$. Now $u^2=R^2-y^2$ is concave in $y$, so on $\Gamma$ it is at least the minimum of $u(x_1)^2\ge0.2025$ and $u(R-q')^2=q'(2R-q')$. From $u(x_1)\ge0.45$ we get $x_1\ge-0.224$ and $q'\le R-x_1\le0.727$. So $2R-q'\ge0.27$, and $u^2\ge0.27\,q'$ on $\Gamma$. As $R\ge\frac12$, \eqref{mass2} and the maximum principle give
+\[
+h(x_1)\ge\frac{0.27\,q'}G\Bigl(\frac{14}3+2\log\Bigl(1+\frac{1.08\,q'}G\Bigr)\Bigr)^{-1}V(x_1)\ge\frac{0.21\,q'}{\frac{14}3+2\log(1+1.08\,N)},\qquad N=\frac{q'}G\ge200 .
+\]
+Let $L=\log N\ge5.29$. Then $\log(1+1.08N)\le L+0.082$, and with \eqref{mass1}
+\[
+\frac{d(S)}{q'}\ge\frac{0.42}{2L+4.84}-\frac1N\ge\frac1{10L} .
+\]
+For the last inequality we note that $N\bigl(\frac{0.42}{2L+4.84}-\frac1{10L}\bigr)=\frac{e^L(0.22L-0.484)}{L(2L+4.84)}$ increases for $L\ge5.29$, and that it is larger than $1$ at $L=5.29$. Finally $q'/\log(q'/G)\ge q/\log(q/G)$.
+\end{proof}
+
+\section{Light parts, for an arbitrary partner}\label{s:light}
+
+Let almost all of the measure of $S$ lie in an interval $J$. In this section we show that the components of $S$ far from $J$ have small contents, whatever the set $T$ is. The difficulty is that $T$ is arbitrary: the bound for the content of a component of $S$ contains the size of a neighbourhood of $T$, and $T$ may have very many components. Only the components of $T$ with large contents count, by Lemma~\ref{l:rem}, and their number is in turn controlled by the contents of the components of $S$. The following lemma solves such a system of inequalities. The total mass enters only once.
+
+\begin{lemma}[sequences]\label{l:seq}
+Let finitely many elements $i$ with values $v_i\ge0$, weights $\sigma_i>0$ and masses $\mu_i\ge0$ be given, let $P>0$ and $N(w)=\sum_{v_i>w}\sigma_i$. Suppose that
+\begin{equation}\label{seq}
+v_i\le w+\frac{\mu_i}{\sigma_i}\bigl(P+N(w)\bigr)\qquad\text{for all $i$ and all }w\ge0 .
+\end{equation}
+Then $N(w)\le2P$ for all $w\ge10\sum_i\mu_i$.
+\end{lemma}
+\begin{proof}
+Let the elements be numbered such that $v_1\ge v_2\ge\cdots$, and let $W_l=\sigma_1+\dots+\sigma_l$, $W_0=0$. For an integer $i\ge0$ let $l_i$ be the smallest $l$ with $W_l>2^iP$, and $v(i)=v_{l_i}$; if there is no such $l$, then $v(i)=0$. The elements with values larger than $v(i)$ have numbers smaller than $l_i$. So $N(v(i))\le2^iP$ for all $i\ge0$.
+
+Let $i\ge1$ and $v(i)>v(i+1)$; we call these $i$ \emph{used}. Then $l_i$ and $l_{i-1}\le l_i$ exist. Let $\mathcal D_i=\{l:l_{i-1}\le l\le l_i\}$. The sum of the weights over $\mathcal D_i$ is $W_{l_i}-W_{l_{i-1}-1}>2^iP-2^{i-1}P=2^{i-1}P$. Let $l\in\mathcal D_i$ and $w=v(i+1)$. As $v_l\ge v(i)$ and $P\le\frac14\,2^{i+1}P$, \eqref{seq} gives
+\[
+v(i)-v(i+1)\le v_l-w\le\frac{\mu_l}{\sigma_l}\bigl(P+2^{i+1}P\bigr)\le\frac54\,2^{i+1}P\,\frac{\mu_l}{\sigma_l}.
+\]
+We multiply by $\sigma_l$, add over $l\in\mathcal D_i$ and divide by $2^{i-1}P$. This gives $v(i)-v(i+1)\le5\sum_{l\in\mathcal D_i}\mu_l$.
+
+No element lies in more than two of the sets $\mathcal D_i$ with used $i$. Indeed, let $i<i'$ be used and $l\in\mathcal D_i\cap\mathcal D_{i'}$. Then $l_{i'-1}\le l\le l_i$. Since $v(i)>v(i+1)$ and $l_{i+1}$ exists, we have $l_{i+1}>l_i$. If $i'\ge i+2$, then $l_{i'-1}\ge l_{i+1}>l_i$, a contradiction. So $i'=i+1$.
+
+As $v(i)=0$ for large $i$, we can add over all used $i$ and get $v(1)\le10\sum_l\mu_l$. For $w\ge v(1)$ we have $N(w)\le N(v(1))\le2P$.
+\end{proof}
+
+\begin{proposition}[light parts]\label{p:light}
+Let $c_1=10^{-6}C_0^{-3}$. Let $S,T$ be finite unions with $\abs S,\abs T\le1$, let $0<s,\eta\le1$, and let $J$ be an interval with $\abs J\le2$ such that every component of $S$ is contained in $J$ or disjoint from $J$. If
+\[
+\abs{S\setminus J}\le c_1\eta^2s,
+\]
+then every component of $S$ at a distance $\ge s$ from $J$ has a content $\le\eta$ with respect to $T$.
+\end{proposition}
+\begin{proof}
+Let $q=\abs{S\setminus J}$. The components of $S$ outside $J$ have lengths at most $q\le\frac s{16}$. We call the components of $S$ at a distance $\ge s$ from $J$ \emph{outer components}. We write $B(y,\rho)=[y-\rho,y+\rho]$ and put $R=8C_0/s$.
+
+\emph{Selection.} We go through the outer components of $S$ in the order of nonincreasing contents, and we select a component if its midpoint has a distance $\ge s$ from the midpoints of all components selected before. Let $y_k$ be the midpoints and $a_k$ the contents of the selected components, and $m_k=\abs{S\cap B(y_k,\frac s2)}$. These intervals have no common inner points and do not meet $J$; so $\sum_km_k\le q$. In the same way we select components of $T$, with the distance $R$ in the place of $s$. Let $\xi_j$ be their midpoints, $b_j$ their contents with respect to $S$, and $p_j=\abs{T\cap B(\xi_j,\frac R2)}$; so $\sum_jp_j\le\abs T\le1$. For $w\ge0$ let $N_a(w)$ be the number of the $k$ with $a_k>w$, and $N_b(w)$ the number of the $j$ with $b_j>w$. By construction every outer component of $S$ with content $>w$ has its midpoint at a distance $<s$ from some $y_k$ with $a_k>w$ (or it is selected itself), and the same is true for the components of $T$, with $R$ and $b_j$.
+
+\emph{Contents of the components of $S$.} Let $I$ be an outer component of $S$ with the midpoint $y$ and the content $a$, let $m=\abs{S\cap B(y,\frac s2)}$ and $w\ge0$. We claim
+\begin{equation}\label{light1}
+a\le w+\frac{25C_0^2}s\,m\,N_b(w).
+\end{equation}
+Let $T^w$ be $T$ without its components with contents $\le w$. By Lemma~\ref{l:rem} $a\le w+A_I(S,T^w)$. We use Lemma~\ref{l:dec} for the pair $(S,T^w)$ with $S_0=S\cap B(y,\frac s2)$ and the rest $S_1$ of $S$. By (X1) we can take $m_1=C_0$, and $D_1\ge\frac s2-\frac q2\ge\frac{7s}{16}$. As $\frac32\cdot\frac{16}7<4$, we can take $\eps=4C_0/s$, and get $A_I(S,T^w)\le C_0\,m\,\abs{T^w_\eps}$. The components of $T^w$ have lengths at most $1$ and contents $>w$. So $T^w_\eps$ is covered by $N_b(w)$ intervals of length $2(R+\frac12+\eps)\le25C_0/s$. This is \eqref{light1}.
+
+\emph{Contents of the components of $T$.} We claim that for all $j$ and $w\ge0$
+\begin{equation}\label{light2}
+b_j\le w+4C_0s\,p_j\Bigl(\frac2s+N_a(w)\Bigr).
+\end{equation}
+Let $S^w$ be $S$ without its outer components with contents $\le w$, and let $I'$ be the component of $T$ with the midpoint $\xi_j$. By Lemma~\ref{l:rem}, with exchanged roles, $b_j\le w+A_{I'}(T,S^w)$. We use Lemma~\ref{l:dec} for the pair $(T,S^w)$ with $T\cap B(\xi_j,\frac R2)$ and the rest of $T$, which has a distance $\ge\frac{R-1}2\ge\frac{7C_0}{2s}$ from $I'$. As $\frac32\cdot\frac27<\frac12$, we can take $\eps=\frac s2$, and get $A_{I'}(T,S^w)\le C_0\,p_j\,\abs{S^w_{s/2}}$. The components of $S^w$ that are not outer lie in $J+[-s-q,s+q]$; with their $\frac s2$-neighbourhoods they contribute at most $2+2(\frac32s+q)\le8$. The outer components of $S^w$ have contents $>w$; with their $\frac s2$-neighbourhoods they are covered by $N_a(w)$ intervals of length $2(s+\frac q2+\frac s2)\le4s$. So $\abs{S^w_{s/2}}\le8+4sN_a(w)$, and this is \eqref{light2}.
+
+\emph{End of the proof.} Let $\theta=160C_0s/\eta$. We apply Lemma~\ref{l:seq} to the following elements: the selected components of $S$ with the values $a_k$, the weights $\theta$ and the masses $\mu_k=25C_0^2\,\theta m_k/s$, and the selected components of $T$ with the values $b_j$, the weights $1$ and the masses $4C_0s\,p_j/\theta$. So $N(w)=\theta N_a(w)+N_b(w)$. We put $P=2\theta/s$; then \eqref{light1} and \eqref{light2} imply \eqref{seq}. The masses satisfy
+\[
+10\Bigl(\sum_k\frac{25C_0^2\theta m_k}s+\sum_j\frac{4C_0s\,p_j}\theta\Bigr)\le\frac{250C_0^2\theta q}s+\frac{40C_0s}\theta=\frac{40000\,C_0^3q}\eta+\frac\eta4\le\frac\eta2 ,
+\]
+because $q\le c_1\eta^2$. So Lemma~\ref{l:seq} gives $N_b(\frac\eta2)\le2P=640C_0/\eta$. Now let $I$ be any outer component of $S$. By \eqref{light1} with $w=\frac\eta2$ and $m\le q$ its content is at most
+\[
+\frac\eta2+\frac{25C_0^2}s\,q\,\frac{640C_0}\eta=\frac\eta2+\frac{16000\,C_0^3q}{s\eta}\le\eta .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:diff}}]
+Let $d=d(T)>0$; then $d\le1$. We put
+\[
+s=\eta=\frac d{10},\qquad q=\frac{c_1}2\Bigl(\frac d{10}\Bigr)^3,\qquad G=\frac q{200},\qquad c=10^{-6}c_1 ,
+\]
+and suppose $d(S)\le c\,d^3$. Let $u_S(x_0)=m(S)$, and let the gap distance be as in Lemma~\ref{l:mass}. If the points of $S$ on one side of $x_0$ with a gap distance $\ge G$ had a measure $\ge q$, then Lemma~\ref{l:mass} would give $d(S)\ge q/(10\log200)>q/60>c\,d^3$, a contradiction. So the measure of these points is less than $q$ on each side. Let $J$ be the hull of the components of $S$ with a gap distance $<G$. Every component of $S$ is contained in $J$ or disjoint from $J$, $\abs J\le1+2G\le2$, and $\abs{S\setminus J}\le2q=c_1\eta^2s$.
+
+By Proposition~\ref{p:light} the components of $S$ at a distance $\ge s$ from $J$ have contents at most $\eta$. All other components of $S$ lie in an interval $J'$ of length at most $\abs J+2(s+2q)$. Lemma~\ref{l:rem}, (X2) and (X5) give $A(S,T)\le\eta+A(J',T)\le\eta+\abs{J'}\,m(T)$. Since $2m(T)=1-d$ and $2G+4q\le\frac d{100}$,
+\[
+2A(S,T)\le2\eta+(1+2G+2s+4q)(1-d)\le1-d+2\eta+2s+2G+4q\le1-\frac d2 .\qedhere
+\]
+\end{proof}
+
+\section{Clusters far from the long component, and their contents}\label{s:far}
+
+\subsection{A relation for exponents}\label{s:rel}
+For finite unions $S,T$ and $t\ge1$ let
+\begin{equation}\label{class}
+\mathcal F_t(S,T)=\Bigl\{F\in\PW_{tT}:\ \int_{\R\setminus S}\abs F^2\le1\Bigr\}.
+\end{equation}
+Let $\Phi=\Phi_{t,F}$ be functions on a set $Z\subset\C$ that depend on $t\ge1$ and on $F\in\mathcal F_t(S,T)$, and let $\varphi\colon Z\to\R$. We write
+\[
+\Phi\lle\varphi\quad\text{on }Z
+\]
+if for every $\eps>0$ there is a constant $C$ with $\abs{\Phi_{t,F}(z)}\le Ce^{\pi t(\varphi(z)+\eps)}$ for all $t\ge1$, $F\in\mathcal F_t(S,T)$ and $z\in Z$. The constant may depend on $S$, $T$ and on all other data, but not on $t$, $F$ and $z$. Clearly $\Phi_1+\Phi_2\lle\max(\varphi_1,\varphi_2)$ if $\Phi_i\lle\varphi_i$, and $\Phi\lle\varphi$ if $\Phi\lle\varphi+\delta$ for every $\delta>0$. For $F$ itself, $F\lle b$ on $Q\subset S$ means that $A_Q(S,T)\le b$. In this notation Lemma~\ref{l:parts} says: if $Q'$ is a union of components of $T$ and $F_{Q'}$ is the part of $F$ with frequencies in $tQ'$, then
+\begin{equation}\label{part}
+F_{Q'}\lle A_{Q'}(T,S)+2\max_{\xi\in Q'}(-\xi\im z)\qquad\text{on }\C .
+\end{equation}
+
+\begin{lemma}\label{l:hull}
+Let $S_1$ be a finite union, $b\ge0$, and let $\Phi=\Phi_{t,F}$ be entire functions with $\sup_z\abs{\Phi(z)}e^{-\pi tB\abs{\im z}}<\infty$ for all $t$ and $F$. If for every $h>0$ we have $\Phi\lle b$ on $\{x\in\R:\dist(x,S_1)\ge h\}$, then $\Phi\lle b+B\,u_{S_1}$ on $\C$. In particular, if $T\subset[-\frac B2,\frac B2]$, then $F\lle B\,u_S$ on $\C$, and $F\lle0$ on $\R\setminus S^\circ$.
+\end{lemma}
+\begin{proof}
+Let $\eps>0$ and choose $h>0$ with $B(u_{(S_1)_h}-u_{S_1})\le\eps$ on $\C$, by (M3). By assumption $\frac1{\pi t}\log\abs\Phi\le b+\eps+\frac{\log C}{\pi t}$ on $\R\setminus((S_1)_h)^\circ$. So (M2) for the set $(S_1)_h$ and for the subharmonic functions $\max(\frac1{\pi t}\log\abs\Phi,-k)$, $k\to\infty$, gives $\frac1{\pi t}\log\abs\Phi\le b+\eps+\frac{\log C}{\pi t}+B\,u_{S_1}+\eps$ on $\C$. For $\Phi=F$ and $S_1=S$ the assumption holds with $b=0$ by Lemma~\ref{l:point}.
+\end{proof}
+
+\emph{The transform of $F$.} For $F\in\mathcal F_t(S,T)$ let
+\begin{equation}\label{g}
+g(\zeta)=\int_SF(x)e(-t\zeta x)\,dx\qquad(\zeta\in\C).
+\end{equation}
+On $\R$ the function $\bar g$ belongs to $\PW_{tS}$, and $\hat F(t\xi)=g(\xi)+g_0(\xi)$ with $\int_\R\abs{g_0}^2\le\frac1t$. Since $\hat F(t\xi)=0$ for $\xi\notin T$, we get $\int_{\R\setminus T}\abs g^2\le\frac1t\le1$. So $\bar g\in\mathcal F_t(T,S)$, and everything that we prove for functions $F\in\mathcal F_t(S,T)$ holds also for $g$, with exchanged roles of the two sets.
+
+\subsection{The setting}\label{s:setting}
+In this section and in Section~\ref{s:main} let $K=[-\frac12,\frac12]$. For real $x$ with $\abs x>\frac12$ let
+\begin{equation}\label{lambda}
+\lambda(x)=\frac{\abs x}{(x^2-\frac14)^{1/2}}=1+\frac1\pi\int_K\frac{u_K(s)}{(x-s)^2}\,ds .
+\end{equation}
+This is the normal derivative of $u_K$ at the point $x$ of the slit, that is, the limit of $u_K(x+iy)/\abs y$ as $y\to0$: the first expression comes from $u_K(z)=\abs{\im(z^2-\frac14)^{1/2}}$, and the second one from (M1). We consider numbers $r\in(0,\frac1{100}]$, $\vartheta\in(0,\frac r8]$, $\eta\in(0,1)$ and an integer $\nu\ge1$, and pairs $S,T$ of finite unions with the following properties.
+\begin{enumerate}
+\item[(G1)] $K$ is a component of $S$ and of $T$, and $\abs{S\setminus K}\le\eta$, $\abs{T\setminus K}\le\eta$. We have $S=S_n\cup S_f$ and $T=T_n\cup T_f$, where $K\subset S_n,T_n\subset(-\frac12-r,\frac12+r)$ are the \emph{near} parts, and the \emph{far} parts $S_f,T_f$ lie in $\{\abs x\ge\frac12+r\}$.
+\item[(G2)] $S_f$ is the union of at most $\nu$ \emph{clusters}. A cluster $Q$ is a union of components whose hull has a length $\le\frac\vartheta4$; let $x_Q$ be the midpoint of the hull. Different clusters have distances $\ge\vartheta$ from each other, and all clusters have distances $\ge\vartheta$ from $S_n$. The same holds for $T_f$ and $T_n$.
+\item[(G3)] There is a number $c\in[0,\eta]$ such that all components of $S_f$ (with respect to $T$) and of $T_f$ (with respect to $S$) have contents $\le c$, and each of the sets $S_f$ and $T_f$ is covered by at most $\nu$ intervals of length $18c$. If $S_f=T_f=\emptyset$, then $c=0$.
+\end{enumerate}
+So in this section and in the next ones, up to Section~\ref{s:many}, the letter $c$ denotes a bound for contents.
+In this section $C_\nu$ denotes constants that depend only on $r$, $\vartheta$ and $\nu$. By (G3) $\abs{S_f},\abs{T_f}\le C_\nu c$.
+
+\begin{lemma}\label{l:near}
+Let $E=K\cup N$ be a finite union with $N\cap K=\emptyset$ and $\abs N\le\eta\le1$. Then $u_E\le(2\abs N)^{1/2}$ on $N$ and $u_E\le u_K+(2\abs N)^{1/2}$ in $\C$. Every point $x_0$ with $u_E(x_0)=m(E)$ satisfies $\abs{x_0}\le2\abs N^{1/2}$ if $\abs N\le\frac1{16}$.
+\end{lemma}
+\begin{proof}
+Let $x\in N$, say $x>\frac12$. We close all gaps of $E$ and get an interval $J$ and the image $x'\in J$ of $x$. The distance of $x'$ from the right end point of $J$ is at most $\abs N$. So Lemma~\ref{l:close} gives $u_E(x)\le u_J(x')\le(\abs N\abs J)^{1/2}\le(2\abs N)^{1/2}$. The second bound follows from $u_E=u_K+H_K[u_E]$. Finally $m(E)\ge u_K(0)=\frac12$. So $x_0\in K$, and $\frac14\le u_J(x_0')^2=\frac14\abs J^2-\varrho^2$, where $\varrho$ is the distance of the image $x_0'$ from the midpoint of $J$. Hence $\varrho^2\le\frac14(2\abs N+\abs N^2)$, and $\abs{\abs{x_0}-\varrho}\le\abs N$.
+\end{proof}
+
+\subsection{The content of a cluster}\label{s:content}
+If $T=K$, then Lemma~\ref{l:hull} gives $F\lle u_S$, and the maximum of $u_S$ on a short cluster $Q$ is at most about $\frac12\lambda(x_Q)\abs Q$. The next proposition says that the same bound is true for $T$ as above, up to small errors.
+
+\begin{proposition}\label{p:content}
+Let $\vartheta_1(r,\nu)=\min\{\frac14r^{5/2},\frac r{2\nu}\}$. There is $\eta_1(r,\vartheta,\nu)>0$ such that the following holds. Let \textup{(G1)}--\textup{(G3)} hold with $\vartheta\le\vartheta_1$ and $\eta\le\eta_1$, and let $Q$ be a cluster of $S$. Then
+\[
+A_Q(S,T)\le\tfrac12(1+4r)\,\lambda(x_Q)\abs Q+C_\nu c^2 .
+\]
+The same bound holds for $A_{Q'}(T,S)$ and the clusters $Q'$ of $T$.
+\end{proposition}
+\begin{proof}
+By symmetry it suffices to consider a cluster $Q$ of $S$ with $x_Q>0$. Let $\lambda_Q=\lambda(x_Q)$, so $1<\lambda_Q\le r^{-1/2}$. We write $B(\varrho)=[x_Q-\varrho,x_Q+\varrho]$. Then $Q\subset B(\frac\vartheta8)$ and $S\cap B(\frac{7\vartheta}8)=Q$. For $F\in\mathcal F_t(S,T)$ let $F_n$ be the part with frequencies in $tT_n$ and $F_j$ the part with frequencies in $tQ_j'$, where $Q_1',Q_2',\dots$ are the clusters of $T$. So $F=F_n+\sum_jF_j$, and by \eqref{part}
+\begin{equation}\label{con1}
+F_j\lle c+2\max_{\xi\in Q_j'}\abs\xi\,\abs{\im z}\qquad\text{on }\C .
+\end{equation}
+
+\emph{Step 1: growth of $F_n$ near $Q$.} We have $F\lle0$ on $\R\setminus S^\circ$ and $F\lle c$ on $S_f$. So $F_n\lle c$ on $\R\setminus S_n^\circ$ by \eqref{con1}, and Lemma~\ref{l:hull} with $S_1=S_n$ and $B=1+2r$ gives $F_n\lle c+(1+2r)u_{S_n}$ on $\C$. Let $z=x+iy$, $\abs{z-x_Q}\le\frac{7\vartheta}8$. By (M1), Lemma~\ref{l:near} and \eqref{lambda}
+\[
+u_{S_n}(z)\le\abs y\Bigl(1+\frac1\pi\int_{S_n}\frac{u_{S_n}(s)}{(x-s)^2}\,ds\Bigr)\le\abs y\bigl(\lambda(x)+C\vartheta^{-2}\eta^{1/2}\bigr),
+\]
+because $\dist(x,S_n)\ge\frac\vartheta8$. For $x'\ge\frac12+\frac r2$ we have $\abs{\lambda'(x')}=\frac14(x'^2-\frac14)^{-3/2}\le r^{-3/2}$, so $\lambda(x)\le\lambda_Q+r^{-3/2}\vartheta$. Here $r^{-3/2}\vartheta\le\frac r4$. We choose $\eta_1$ so small that $C\vartheta^{-2}\eta_1^{1/2}\le\frac r4$. Then
+\begin{equation}\label{con2}
+F_n\lle c+(1+3r)\lambda_Q\abs{\im z}\qquad\text{for }\abs{z-x_Q}\le\tfrac{7\vartheta}8 .
+\end{equation}
+
+\emph{Step 2: a frequency $a$.} Let $e_0=\frac\vartheta8$. We choose $a$ with
+\[
+\tfrac12(1+3r)\lambda_Q+e_0\le a\le\tfrac12(1+4r)\lambda_Q
+\]
+such that no cluster of $T$ contains a point $\xi$ with $a-e_0\le\abs\xi\le a+e_0$. This is possible because $\vartheta\le\frac r{2\nu}$: the interval for $a$ has a length $\ge\frac r2-\frac\vartheta8$, and every cluster excludes a set of measure at most $\frac\vartheta4+2e_0=\frac\vartheta2$. Since the hull of a cluster has a length $\le\frac\vartheta4=2e_0$, no cluster has points on both sides of the set $\{a-e_0\le\abs\xi\le a+e_0\}$. Let $F^{\mathrm{in}}$ be the sum of $F_n$ and of all $F_j$ with $Q_j'\subset[-a,a]$, and let $F^{\mathrm{out}}$ be the sum of the other functions $F_j$. By \eqref{con1} and \eqref{con2}
+\begin{equation}\label{con3}
+F^{\mathrm{in}}\lle c+2(a-e_0)\abs{\im z}\qquad\text{for }\abs{z-x_Q}\le\tfrac{7\vartheta}8 .
+\end{equation}
+
+\emph{Step 3: a cut-off function.} We may assume $c>0$. Let $N$ be the smallest even integer $\ge3\pi tc+2$, let $\pi\beta\vartheta=8e$ and
+\[
+k(w)=A_0\Bigl(\frac{\sin\pi\beta w}{\pi\beta w}\Bigr)^N,\quad\int_\R k=1,\qquad\chi(z)=\int_{B(\vartheta/2)}k(z-s)\,ds .
+\]
+Then $k\ge0$ on $\R$, $A_0\le C\beta N^{1/2}$, and $0\le\chi\le1$ on $\R$. Let $e_1=40c/\vartheta$. The Fourier transform of $\chi$ is supported in $[-\frac{N\beta}2,\frac{N\beta}2]$, and $\frac{N\beta}2\le\frac{4e}{\pi\vartheta}(3\pi tc+4)\le te_1$ if $t$ is large. Since $\abs{\frac{\sin w}w}\le e^{\abs{\im w}}$ and $\abs{\sin w}\le e^{\abs{\im w}}$, we have for $\abs{\im z}\le\vartheta$
+\begin{equation}\label{chi}
+\abs{\chi(z)}\le CN^{1/2}e^{2\pi te_1\abs{\im z}},\qquad\abs{\chi(z)}\le CN^{1/2}e^{-3\pi tc+2\pi te_1\abs{\im z}}\ \text{ if }\abs{\re z-x_Q}\ge\tfrac{5\vartheta}8 ,
+\end{equation}
+because in the second case $\pi\beta\abs{z-s}\ge e$ for $s\in B(\frac\vartheta2)$. In the same way $1-\chi=\int_{\R\setminus B(\vartheta/2)}k(\cdot-s)\,ds\le CN^{1/2}e^{-3\pi tc}$ on $B(\frac{3\vartheta}8)$.
+
+\emph{Step 4: a function with frequencies in $[-ta,ta]$.} Let $B=B(\frac{3\vartheta}4)$ and let $\Pi$ be the orthogonal projection of $L^2(\R)$ to the functions with frequencies in $[-ta,ta]$. We claim that for every $\eps>0$
+\begin{equation}\label{con4}
+\norm{(1-\Pi)(\chi F^{\mathrm{in}}\one_B)}_2\le Ce^{\pi t\eps} .
+\end{equation}
+Let $\xi>a$ and $W(\xi)=\int_B\chi F^{\mathrm{in}}(x)e(-t\xi x)\,dx$. We shift the path of integration to $\im x=-y_*$, $y_*=\frac\vartheta4$; the two vertical sides are $\re x=x_Q\pm\frac{3\vartheta}4$. The points of this rectangle satisfy $\abs{x-x_Q}\le\frac{7\vartheta}8$. We choose $\eta_1$ so small that $e_1\le\frac{e_0}2$ and $c\le e_0y_*$. By \eqref{con3} and \eqref{chi} the integrand is on the horizontal side at most $C\exp\pi t(\cdots)$ with the exponent
+\[
+\eps+2e_1y_*+c+2(a-e_0)y_*-2\xi y_*\le\eps+c-e_0y_*-2(\xi-a)y_*\le\eps-2(\xi-a)y_* ,
+\]
+and at a point of the vertical sides with $\im x=-y$ the exponent is at most
+\[
+\eps-3c+2e_1y+c+2(a-e_0)y-2\xi y\le\eps-2(\xi-a)y .
+\]
+Hence $\abs{W(\xi)}\le Ce^{\pi t\eps}\min\{1,(\xi-a)^{-1}\}$ for $\xi>a$. For $\xi<-a$ we shift to $\im x=y_*$ and get the same bound with $\abs\xi$. So $t\int_{\abs\xi>a}\abs{W(\xi)}^2d\xi\le Ce^{2\pi t\cdot2\eps}$, and this is \eqref{con4}.
+
+\emph{Step 5: a new pair of sets.} Let $\widetilde F=\Pi(\chi F^{\mathrm{in}}\one_B)+\chi F^{\mathrm{out}}$. For large $t$ its frequencies lie in $t\widetilde T$, where
+\[
+\widetilde T=[-a,a]\cup\widetilde T_f,\qquad\widetilde T_f=\bigcup_{Q_j'\not\subset[-a,a]}(Q_j'+[-e_1,e_1]) .
+\]
+As $F=F^{\mathrm{in}}+F^{\mathrm{out}}$, we have
+\[
+\widetilde F=\chi F\one_B+\chi F^{\mathrm{out}}\one_{\R\setminus B}-(1-\Pi)(\chi F^{\mathrm{in}}\one_B).
+\]
+On $B\setminus Q$ we have $\int\abs{\chi F}^2\le1$. By Lemma~\ref{l:parts} $\norm{F^{\mathrm{out}}}_2\le Ce^{\pi t(c+\eps)}$. We may assume $\eps<c$. So $\int_{\R\setminus B}\abs{\chi F^{\mathrm{out}}}^2\le CNe^{-6\pi tc+2\pi t(c+\eps)}\le C$ by \eqref{chi}. With \eqref{con4} it follows that $\int_{\R\setminus Q}\abs{\widetilde F}^2\le Ce^{2\pi t\eps}$. On $Q$ we have $F-\widetilde F=(1-\chi)F+(1-\Pi)(\chi F^{\mathrm{in}}\one_B)$. Since $F\lle c$ on $Q$, this difference has on $Q$ at most the norm $Ce^{\pi t\eps}$. Now we apply \eqref{expo} to $\widetilde F$ and the pair $(Q,\widetilde T)$ and get $\int_Q\abs F^2\le C\exp2\pi t(A(Q,\widetilde T)+2\eps)$. By Lemma~\ref{l:point} with $h=\frac\vartheta2$ this implies the same bound for $\abs F^2$ at the points of $Q$, with $3\eps$. Hence
+\[
+A_Q(S,T)\le A(Q,\widetilde T).
+\]
+
+\emph{Step 6: the exponent of the new pair.} By (X5) and (M1) $A(Q,[-a,a])\le2a\,m(Q)\le a\abs Q\le\frac12(1+4r)\lambda_Q\abs Q$. If $\widetilde T_f\ne\emptyset$, then Lemma~\ref{l:rem} gives $A(Q,\widetilde T)\le b+A(Q,[-a,a])$, where $b$ is the content of $\widetilde T_f$ with respect to $Q$ in the pair $(\widetilde T,Q)$. By (G3) $\abs{\widetilde T_f}\le\nu(18c+2e_1)\le C_\nu c$. All exponents of $(\widetilde T,Q)$ are at most $C_0(2a+\abs{\widetilde T_f})\abs Q\le C_\nu c$, and $\dist(\widetilde T_f,[-a,a])\ge e_0-e_1\ge\frac\vartheta{16}$. So we can apply Lemma~\ref{l:dec} to the pair $(\widetilde T,Q)$ and the parts $\widetilde T_f$ and $[-a,a]$ with some $\eps=C_\nu c$, and get $b\le C_0\abs{\widetilde T_f}\,\abs{Q_\eps}\le C_\nu c^2$, because $Q$ is covered by $\nu$ intervals of length $18c$.
+\end{proof}
+
+\section{Martin functions near an end point}\label{s:end}
+
+This section contains the facts on harmonic functions that we need for the main estimate. As before $K=[-\frac12,\frac12]$. Constants $C$ are absolute.
+
+\subsection{Three general bounds}\label{s:three}
+The first lemma says that a harmonic function that vanishes on slits is small at a point of $\R$ if there are almost only slits near this point.
+
+\begin{lemma}[local bound]\label{l:local}
+Let $E$ be a finite union, $\xi\in E$ and $l>0$. Let $w$ be continuous for $\abs{z-\xi}\le l$ and harmonic in $\{\abs{z-\xi}<l\}\cap D_E$, let $w=0$ at the points of $\R\setminus E^\circ$ in this disc, and $0\le w\le U$. Then
+\[
+w(\xi)\le\frac{CU}l\,\bigl|E\cap[\xi-\tfrac l2,\xi+\tfrac l2]\bigr| .
+\]
+\end{lemma}
+\begin{proof}
+We may assume $\xi=0$, $l=1$, $U=1$. Let $E_1=E\cap[-\frac12,\frac12]$. Let $\psi_0$ be a smooth function on $[-1,1]$ with $0\le\psi_0\le1$, $\psi_0(0)=0$ and $\psi_0(x)=1$ for $\abs x\ge\frac12$. Let $\psi$ be the continuous function in the closed unit disc that is harmonic in both half-discs, equal to $1$ on the unit circle and equal to $\psi_0$ on $[-1,1]$. Then $0\le\psi\le1$, and the derivatives of $\psi$ in the direction of $\im z$ at the points of $(-\frac12,\frac12)$, taken from above and from below, are bounded by some absolute constant $C_2$. Let
+\[
+V=\psi+C_2P[u_{E_1}],\qquad P[u_{E_1}]=u_{E_1}-\abs{\im z}\ge0 .
+\]
+On $E_1^\circ$ the derivative of $u_{E_1}$ in the direction of $\im z$ is $0$, by symmetry. So the derivative of $V$ from above is at most $C_2-C_2=0$ there. Hence $V$ is superharmonic in the union of the two open half-discs and $E_1^\circ$, and $w$ is harmonic there. On the unit circle and on $\{x\in\R:\frac12\le\abs x\le1\}$ we have $V\ge1\ge w$. At the other points of $\R\setminus E_1^\circ$ in the disc we have $w=0\le V$. The maximum principle gives $w(0)\le V(0)=C_2u_{E_1}(0)\le\frac12C_2\abs{E_1}$.
+\end{proof}
+
+\begin{lemma}[small sets on the slits]\label{l:small}
+Let $E$ be a finite union, let $M\subset\R$ be compact, let $0<\varrho\le\dist(E,M)$, and let $0\le\varphi\le\one_M$ be a Borel function. Then $H_E\varphi(z)\le C\varrho^{-2}\abs M\,u_E(z)$ for all $z$ with $\dist(z,M)\ge\frac\varrho4$.
+\end{lemma}
+\begin{proof}
+By \eqref{kernel} and \eqref{uG} the density of $\omega_E(x,\cdot)$ on $M$ is at most $\frac1{\pi^2\varrho^2}\int_Eg_E(x,s)\,ds=\frac{u_E(x)}{\pi\varrho^2}$ for $x\in E^\circ$. So $h=H_E\varphi\le\varphi+\frac{\abs M}{\pi\varrho^2}u_E$ on $\R$. For $z\notin\R$ we have $h=P[h]$ and $P[u_E]\le u_E$, so $h(z)\le\frac{\abs{\im z}}\pi\cdot\frac{16\abs M}{\varrho^2}+\frac{\abs M}{\pi\varrho^2}u_E(z)$, and $\abs{\im z}\le u_E(z)$.
+\end{proof}
+
+\begin{lemma}[comparison with $u_E$]\label{l:comp}
+Let $E\subset[-1,1]$ be a finite union and $R\ge8$.
+\begin{enumerate}
+\item[(a)] Let $h\ge0$ be the bounded harmonic function in $D_E\cap\{\abs z<R\}$ with the boundary values $0$ on $(-R,R)\setminus E^\circ$ and with given bounded Borel boundary values on the circle $\abs z=R$; we denote these values by $h$, too. Then
+\[
+h\le C\mathcal I\,u_E\quad\text{for }\abs z\le\frac R2,\qquad\text{where}\quad\mathcal I=\frac1R\int_0^{2\pi}h(Re^{i\theta})\abs{\sin\theta}\,d\theta .
+\]
+\item[(b)] Let $\varphi\ge0$ be a bounded Borel function on $\R$ with $\varphi=0$ on $(-R,R)$. Then $H_E\varphi\le C\mathcal I u_E$ for $\abs z\le\frac R2$, where $\mathcal I=\int_\R\varphi(x)x^{-2}dx$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $z$ be in the upper half-disc, $y=\im z$ and $\abs z\le\frac R2$. The Poisson kernel of the half-disc at the point $Re^{i\theta}$ is
+\[
+\frac{R^2-\abs z^2}{2\pi}\Bigl(\frac1{\abs{Re^{i\theta}-z}^2}-\frac1{\abs{Re^{-i\theta}-z}^2}\Bigr)=\frac{R^2-\abs z^2}{2\pi}\cdot\frac{4Ry\sin\theta}{\abs{Re^{i\theta}-z}^2\abs{Re^{-i\theta}-z}^2}\le\frac{32}\pi\cdot\frac yR\sin\theta .
+\]
+Let $a=\max_{[-1,1]}h$, and let $\omega(z)$ be the harmonic measure of $[-1,1]$ in the upper half-plane, that is, $\frac1\pi$ times the angle under which $[-1,1]$ is seen from $z$. Since $h=0$ on the other part of the diameter, we get $h(z)\le\frac{32}\pi\mathcal I y+a\,\omega(z)$. The same holds in the lower half-disc. For $\abs z=2$ the angle is $\arctan(\frac43\abs{\sin\theta})$, so $\omega\le0.3$. By the maximum principle in $D_E\cap\{\abs z<2\}$ we have $a\le\max_{\abs z=2}h\le C\mathcal I+0.3a$, so $a\le C\mathcal I$. For $2\le\abs z\le\frac R2$ we have $\omega(z)\le C\abs y$, and therefore $h\le C\mathcal I\abs y\le C\mathcal I u_E$. In $\{\abs z<2\}$ the claim follows from the maximum principle. The proof of (b) is the same, because $P[\varphi](z)\le\frac{4\abs y}\pi\int\varphi(x)x^{-2}dx$ for $\abs z\le\frac R2$.
+\end{proof}
+
+\subsection{Components near \texorpdfstring{$K$}{K}}\label{s:nearK}
+Let $0<r\le\frac1{100}$ and let $E=K\cup N_-\cup N_+$ be a finite union with $N_+\subset(\frac12,\frac12+r)$ and $N_-\subset(-\frac12-r,-\frac12)$. Let $N=N_-\cup N_+$ and $M=\abs N$. In this subsection we assume that $M\le r$. We put
+\begin{equation}\label{epm}
+e_\pm=\frac2\pi\int_{N_\pm}\frac{u_E(\xi)}{(\xi^2-\frac14)^{1/2}}\,d\xi .
+\end{equation}
+For $s>0$ let $n(s)$ be the maximum of $u_E$ over all components of $N$ that contain a point at a distance $\ge s$ from $K$, and $n(s)=0$ if there are no such components.
+
+The map $b\mapsto\frac12\cos b$ maps the strip $\{0<\re b<\pi\}$ conformally onto $D_K$. The line $\re b=0$ is mapped to the two sides of the slit $[\frac12,\infty)$, and the line $\re b=\pi$ to the two sides of the other slit. We have $u_K(\frac12\cos b)=\frac12\re\sin b$.
+
+\begin{lemma}\label{l:edge}
+\begin{enumerate}
+\item[(a)] $e_-+e_+\le(1+2r)M$.
+\item[(b)] $\int_0^rn(s)s^{-1/2}\,ds\le CM$.
+\item[(c)] Let $\Lambda\ge4$, $\zeta=\frac12\cos b$ with $0<\re b<\pi$ and $\Lambda r^{1/2}\le\abs b\le1$. Then
+\[
+u_E(\zeta)\le u_K(\zeta)+\bigl(e_++C(\Lambda^{-2}+\abs b^2)M\bigr)\re\frac1b .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $v=u_E-u_K=H_K[u_E]$. This is the Poisson integral of the values of $u_E$ on $N_+$ and $N_-$. In the strip, with $b=b_1+ib_2$, the Poisson kernel at the points $ib'$ and $\pi+ib'$ of the boundary is
+\[
+\frac1{2\pi}\cdot\frac{\sin b_1}{\cosh(b_2-b')-\cos b_1}=\frac1{2\pi}\re\cot\frac{b-ib'}2\qquad\text{and}\qquad\frac1{2\pi}\cdot\frac{\sin b_1}{\cosh(b_2-b')+\cos b_1}.
+\]
+On $N_\pm$ we have $\abs\xi=\frac12\cosh b'$ and $db'=\pm(\xi^2-\frac14)^{-1/2}d\xi$, and every point $\xi$ belongs to two values $\pm b'$. So the integral of $u_E$ over $N_\pm$ with respect to $db'$ is $\pi e_\pm$.
+
+(a) At $b=\frac\pi2$, that is $\zeta=0$, both kernels are $\frac1{2\pi\cosh b'}=\frac1{4\pi\abs\xi}\ge\frac1{2\pi(1+2r)}$. So $v(0)\ge\frac{e_-+e_+}{2(1+2r)}$. By (M1) $\frac12+v(0)=u_E(0)\le\frac12\abs E=\frac12(1+M)$.
+
+(b) Let $x\in N$ have the distance $s\ge M$ from $K$. We use Lemma~\ref{l:local} with $w=u_E$ and $l=\frac s2$. By Lemma~\ref{l:near} $u_E\le u_K+(2M)^{1/2}\le Cs^{1/2}$ in the disc. So $u_E(x)\le Cs^{-1/2}\abs{N\cap[x-\frac s4,x+\frac s4]}$. Now let $s\ge4M$. A component of $N$ with a point at a distance $\ge s$ from $K$ has a length $\le M\le\frac s4$; so all its points have distances $\ge\frac34s$. With $N^j(s)=\{x\in N:2^{j-1}s\le\dist(x,K)\le2^{j+1}s\}$ we get $n(s)\le C\sum_{j\ge0}(2^js)^{-1/2}\abs{N^j(s)}$ and
+\[
+\int_{4M}^\infty n(s)s^{-1/2}\,ds\le C\sum_{j\ge0}2^{-j/2}\int_0^\infty\abs{N^j(s)}\frac{ds}s=C\sum_{j\ge0}2^{-j/2}\,M\log4 .
+\]
+For $s<4M$ we use $n(s)\le(2M)^{1/2}$ from Lemma~\ref{l:near}.
+
+(c) For $N_+$ we have $\cosh b'\le1+2r$, so $\abs{b'}\le2r^{1/2}\le\frac12\abs b$. The function $\cot\frac w2-\frac2w$ is holomorphic for $\abs w<2\pi$, real on $\R$ and imaginary on $i\R$. So its real part is at most $C\abs{\re w}$ for $\abs w\le2$. We use this with $w=b\mp ib'$ and take the mean value over $\pm b'$:
+\[
+\frac12\Bigl(\frac2{b-ib'}+\frac2{b+ib'}\Bigr)=\frac2b-\frac{2b'^2}{b(b^2+b'^2)} .
+\]
+Since $\abs{\re b^3}\le3b_1\abs b^2$ and $\abs{b^2+b'^2}\ge\frac34\abs b^2$, the real part of the last quotient has at most the modulus $2b'^2b_1(3\abs b^2+b'^2)\abs b^{-2}\abs{b^2+b'^2}^{-2}\le12\,b'^2b_1\abs b^{-4}$. As $\re\frac1b=b_1\abs b^{-2}$ and $b'^2\le4r\le4\Lambda^{-2}\abs b^2$, the part of $v$ that comes from $N_+$ is at most
+\[
+\frac1{2\pi}\,\pi e_+\Bigl(2\re\frac1b\,(1+24\Lambda^{-2})+Cb_1\Bigr)\le e_+\re\frac1b\,\bigl(1+C\Lambda^{-2}+C\abs b^2\bigr).
+\]
+The part that comes from $N_-$ is at most $Ce_-b_1=Ce_-\abs b^2\re\frac1b$. By (a) $e_-+e_+\le2M$.
+\end{proof}
+
+\subsection{Outer components and the defect}\label{s:outer}
+The measure of the components of $E$ that are not too close to a long component is bounded by the defect. The constant does not depend on the distance.
+
+\begin{lemma}\label{l:outer}
+For every $\varrho\in(0,1]$ there is $\eta_2(\varrho)>0$ with the following property. Let $E$ be a finite union with the component $K$ and $\abs{E\setminus K}\le\eta_2(\varrho)$. Then the total measure of the components of $E$ at a distance $\ge\varrho$ from $K$ is at most $2d(E)$.
+\end{lemma}
+\begin{proof}
+Let $\eta=\abs{E\setminus K}>0$. In this proof $C_\varrho$ denotes constants that depend only on $\varrho$, and $\eta$ is small, depending on $\varrho$. Let $u_E(x_0)=m(E)$. By Lemma~\ref{l:near} $\abs{x_0}\le\frac15$. We show:
+
+\emph{Claim. Let $E'$ be the union of $K$ and of some other components of $E$, let $P$ be the union of the components of $E'$ on the right of $K$ at a distance $\ge\varrho$ from $K$, and $E''=E'\setminus P$. Then $u_{E'}(x_0)\le u_{E''}(x_0)+\frac14\abs P$.}
+
+By reflection the same is true for components on the left. We use the claim for the components on the right and then for those on the left. If $E_b$ is the union of all components of $E$ at a distance $\ge\varrho$ from $K$, and $E_a=E\setminus E_b$, then $m(E)\le u_{E_a}(x_0)+\frac14\abs{E_b}\le\frac12\abs{E_a}+\frac14\abs{E_b}$ by (M1), and $d(E)=\abs E-2m(E)\ge\frac12\abs{E_b}$. So it remains to prove the claim.
+
+For $\tau\ge\max E''$ let $E^\tau=E'\cap(-\infty,\tau]$ and $f(\tau)=u_{E^\tau}(x_0)$. We compare two such sets. Let $q<\tau'<\tau''\le q'$, where $[q,q']$ is a component of $P$, and $\tau''-\tau'\le\frac\eta2$. By \eqref{split}
+\begin{equation}\label{out1}
+f(\tau'')-f(\tau')=\int_{\tau'}^{\tau''}u_{E^{\tau''}}(y)\,p(y)\,dy,
+\end{equation}
+where $p$ is the density of $\omega_{E^{\tau'}}(x_0,\cdot)$.
+
+\emph{The function $u=u_{E^\tau}$ near the tip $\tau\in P$.} At the points $x\in E^\tau$ with $x\ge\frac12+\frac\varrho4$ Lemma~\ref{l:local} with $l=\frac\varrho4$ gives $u(x)\le C_\varrho\eta$. So by (M1) $u(z)\le C_\varrho(\eta+\abs{\im z})$ for $\abs{z-\tau}\le\frac\varrho4$, because the part of $\R$ on the left of $\frac12+\frac\varrho4$ has a distance $\ge\frac\varrho2$ from $\re z$. In particular $u\le C_\varrho\eta$ for $\abs{z-\tau}=\eta$. On the right of $\tau$ there is only slit. The harmonic measure of the circle in the slit disc $\{\abs{z-\tau}<\eta\}\setminus[\tau,\tau+\eta)$ is at most $C(\abs{z-\tau}/\eta)^{1/2}$ at the point $z$; one sees this with the map $z\mapsto(\frac{z-\tau}\eta)^{1/2}$ onto a half-disc. Hence
+\begin{equation}\label{out2}
+u_{E^\tau}(z)\le C_\varrho\,\eta^{1/2}\abs{z-\tau}^{1/2}\qquad\text{for }\abs{z-\tau}\le\eta .
+\end{equation}
+
+\emph{The density $p$.} Let $G=g_{E^{\tau'}}(\cdot,x_0)$. For $\abs{z_1-x_0}=\frac14$ we have $\frac1\pi\int_Kg_{E^{\tau'}}(z_1,s)\,ds\le u_{E^{\tau'}}(z_1)\le2$ by \eqref{uG}. The function $g_{E^{\tau'}}(z_1,\cdot)$ is positive and harmonic in the disc $\abs{\zeta-x_0}<\frac15$. So by Harnack's inequality $G(z_1)\le C$. On the circle $\abs{z-x_0}=\frac14$ we have $u_{E^{\tau'}}\ge u_K\ge\frac1C$, and so $G\le Cu_{E^{\tau'}}$ on this circle. Both functions vanish on the slits. By the maximum principle $G\le Cu_{E^{\tau'}}$ outside of the circle. Since $G=P[G]$ in the half-planes, \eqref{kernel} says that $p(y)=\frac1\pi\lim_{h\downarrow0}\frac1hG(y+ih)$. Let $0<\sigma=y-\tau'\le\frac\eta2$. In the half-disc of radius $\sigma$ with the centre $y$ we have $G\le C_\varrho(\eta\sigma)^{1/2}$ by \eqref{out2}, and $G=0$ on the diameter. So $p(y)\le C_\varrho\,\eta^{1/2}\sigma^{-1/2}$.
+
+We insert this and \eqref{out2} for $\tau=\tau''$ into \eqref{out1}. The result is
+\[
+f(\tau'')-f(\tau')\le C_\varrho\,\eta\int_{\tau'}^{\tau''}\Bigl(\frac{\tau''-y}{y-\tau'}\Bigr)^{1/2}dy=\frac\pi2\,C_\varrho\,\eta\,(\tau''-\tau')\le\frac14(\tau''-\tau')
+\]
+if $\eta$ is small enough. By addition the same holds for all $q<\tau'<\tau''\le q'$. As $\tau'\downarrow q$, $f(\tau')\to f(q)$ by \eqref{split}, because $\omega_{E^q}(x_0,\cdot)$ has a bounded density near $q$. So $f(q')-f(q)\le\frac14(q'-q)$. On the gaps $f$ is constant. The sum over the components of $P$ is the claim.
+\end{proof}
+
+\section{The main estimate}\label{s:main}
+
+\subsection{The maximum principle for functions that are glued from pieces}\label{s:glue}
+We subtract from $F$ some of its parts, but only in certain regions of the plane. The resulting function is holomorphic in each region and jumps at the boundaries. The next lemma says that the maximum principle is still true for exponents, if the majorant is larger than the exponents of the jumps.
+
+Let $\Omega=\{\abs{z-z_0}<R\}\setminus(\R\setminus I)$, where $z_0$ is real and $I$ is a finite union of open intervals whose closures are disjoint and contained in $(z_0-R,z_0+R)$. We regard the two sides of the slits $(z_0-R,z_0+R)\setminus I$ as different boundary points of $\Omega$. So $\overline\Omega$ is compact, and a continuous function on $\overline\Omega$ may have different values on the two sides of a slit. Let $V_1,\dots,V_m$ be relatively closed subsets of $\Omega$, whose boundaries $\partial V_l$ in $\Omega$ consist of finitely many arcs that are analytic up to their end points, and let $\Phi$, $\Phi_1,\dots,\Phi_m$ be entire functions that depend on $t\ge1$ and $F$ as in Section~\ref{s:rel}. We put
+\[
+\Psi=\Phi-\sum_{l=1}^m\Phi_l\,\one_{V_l}.
+\]
+Let $\mathcal G$ be the finite set of the components of $\Omega\setminus\bigcup_l\partial V_l$. In $G\in\mathcal G$ the function $\Psi$ is equal to the entire function $\Psi_G=\Phi-\sum_{l:G\subset V_l}\Phi_l$.
+
+\begin{lemma}[gluing]\label{l:glue}
+Let $H$ be continuous on $\overline\Omega$ and superharmonic in $\Omega$. Suppose that
+\begin{enumerate}
+\item[(i)] for every $l$ we have $\Phi_l\lle\varphi_l$ on $\overline\Omega$ with a continuous function $\varphi_l$, and $\varphi_l\le H$ on the closure of $\partial V_l$;
+\item[(ii)] for every $G\in\mathcal G$ we have $\Psi_G\lle H$ on $\overline G\cap\partial\Omega$, and this set contains an interval on one side of a slit.
+\end{enumerate}
+Then $\Psi_G\lle H$ on $\overline G$ for every $G\in\mathcal G$. In particular $\Phi\lle H$ on $\Omega\setminus\bigcup_lV_l$.
+\end{lemma}
+\begin{proof}
+Let $\eps>0$. For $G\in\mathcal G$ and $\delta>0$ let $G^\delta$ be the set of all points of $\Omega$ that can be joined with a point of $G$ by a path in $\Omega$ of a length $<\delta$. This is a connected open set.
+
+\emph{The jumps.} We claim that for small $\delta$ and for all $G,G'\in\mathcal G$ we have $\abs{\Psi_G-\Psi_{G'}}\le Ce^{\pi t(H+2\eps)}$ on $G^\delta\cap G'^\delta$. Indeed, $\Psi_G-\Psi_{G'}$ is the sum of the functions $\pm\Phi_l$ for those $l$ for which $V_l$ contains exactly one of the sets $G$, $G'$. Let $z\in G^\delta\cap G'^\delta$. There is a path through $z$ of a length $<2\delta$ from $G$ to $G'$, and it meets $\partial V_l$ for all these $l$. By (i) and by the uniform continuity of $\varphi_l-H$ on $\overline\Omega$ we have $\varphi_l(z)\le H(z)+\eps$ if $\delta$ is small. We fix such a $\delta$. By continuity the bound holds also on the closure of $G^\delta\cap G'^\delta$ in $\overline\Omega$, and this closure contains $\overline{G'}\cap\partial G^\delta$.
+
+\emph{Harmonic measure.} For $z\in G^\delta$ let $\alpha_G(z)$ be the harmonic measure of $\Omega\cap\partial G^\delta$ with respect to $G^\delta$ at the point $z$. We claim that $\alpha:=\max_G\sup_G\alpha_G<1$. Otherwise there are points $z_k\in G$ with $\alpha_G(z_k)\to1$, and we may assume that they converge in $\overline\Omega$ to a point $z_*$. If $z_*\in\Omega$, then $z_*\in G^\delta$ and $\alpha_G(z_*)=1$. So $\alpha_G=1$ in $G^\delta$. This is false, because $\alpha_G$ tends to $0$ at the inner points of an interval as in (ii). If $z_*\in\partial\Omega$, then $G^\delta$ contains all points of $\Omega$ in a neighbourhood of $z_*$, and $\alpha_G(z_k)\to0$, because $z_*$ is a regular boundary point. This is a contradiction.
+
+\emph{Conclusion.} We fix $t$ and $F$ and put $e_G=\frac1{\pi t}\log\abs{\Psi_G}-H$. This function is subharmonic in $G^\delta$. Let $a=\max_G\sup_Ge_G$; this is less than $+\infty$. Let $C\ge1$ be larger than the constants in the first step and in (ii), and $J=2\eps+\frac{\log C}{\pi t}$. Every point $z\in\Omega\cap\partial G^\delta$ lies in $\overline{G'}$ for some $G'\in\mathcal G$, and by the first step $\abs{\Psi_G(z)}\le\abs{\Psi_{G'}(z)}+e^{\pi t(H(z)+J)}$. So $e_G\le\max(a,J)+\frac{\log2}{\pi t}$ on $\Omega\cap\partial G^\delta$. In the same way $e_G\le J+\frac{\log2}{\pi t}$ at the points of $\partial\Omega\cap\partial G^\delta$, by (ii). The maximum principle gives $e_G\le\alpha\max(a,J)+(1-\alpha)J+\frac{\log2}{\pi t}$ in $G$ if $a>J$. Hence $a\le J+\frac{\log2}{(1-\alpha)\pi t}$, which is also true if $a\le J$. Since $\alpha$ does not depend on $t$ and $F$, and $\eps$ is arbitrary, this is the claim.
+\end{proof}
+
+\emph{Step functions.} We use the lemma with functions $H$ that are sums of $u_E$, of constants, of a real multiple of $\im z$, and of harmonic functions whose boundary values are step functions or, more generally, continuous up to finitely many jumps. The assumptions (i) and (ii) remain true if $H$ becomes larger. So we may replace these boundary values by continuous functions that are not smaller, and that are equal to them except in small neighbourhoods of the jumps. As these neighbourhoods shrink, the harmonic functions converge uniformly on every compact subset of $\overline\Omega$ that contains no jump. So the conclusion $\Phi\lle H$ holds for the original $H$ on every compact subset of $\overline\Omega$ that contains no jump and does not meet the closures of the sets $V_l$. We shall use this without further comment.
+
+\subsection{Statement}\label{s:state}
+We use the setting (G1)--(G3) of Section~\ref{s:setting}. In addition, let $S_0$ be a subset of $S$ that differs from $S$ only by some gaps inside of $K$:
+\begin{enumerate}
+\item[(G4)] $S_0$ is a finite union with $S=S_0\cup K$, and $S_0$ has a component $K_0\subset K$ with $\abs{K\setminus K_0}\le\eta$. We put $S_{0n}=S_0\cap S_n$.
+\end{enumerate}
+So $S_0=S_{0n}\cup S_f$. The reason for this distinction is the following. In Section~\ref{s:many} the short gaps of a given set will be filled, but we want to keep $m(S_{0n})$ and not only $m(S_n)$ in the final bound. Let
+\[
+M_S=\abs{S_n\setminus K},\qquad M_T=\abs{T_n\setminus K},\qquad L=\sum_Q\lambda(x_Q)\abs Q,
+\]
+where the sum is taken over all clusters of $S$ and of $T$.
+
+\begin{proposition}[main estimate]\label{p:main}
+For every $\eps'\in(0,1)$ there are $C(\eps')$ and $r(\eps')\in(0,\frac1{100}]$ with the following property. Let $0<r\le r(\eps')$, $\nu\ge1$ and $0<\vartheta\le\vartheta_2(\eps',r,\nu):=\min\{\frac14r^{5/2},\frac r{2\nu},\frac{\eps'r}{32}\}$. For every $\eps_1\in(0,1)$ there is $\eta_3=\eta_3(\eps',r,\vartheta,\nu,\eps_1)>0$ such that \textup{(G1)}--\textup{(G4)} with $\eta\le\eta_3$ imply
+\begin{multline*}
+2A(S_0,T)\le2m(S_{0n})\Bigl(1+M_T+\eps'\bigl(M_T+M_S+d(S_{0n})+\abs{S\setminus S_0}\bigr)\Bigr)\\
++\bigl(\tfrac12+\eps'\bigr)\abs{T_f}+C(\eps')\,r^{1/2}L+\eps_1 c .
+\end{multline*}
+\end{proposition}
+
+The right side contains the defect of $S_{0n}$, but not the one of $T$. In Section~\ref{s:many} we shall therefore call the set with the larger defect $S_0$.
+
+The rest of this section is the proof. In it $F$ is in $\mathcal F_t(S_0,T)$. As $\mathcal F_t(S_0,T)\subset\mathcal F_t(S,T)$, all contents with respect to the pair $(S,T)$ can be used for $F$. By Lemma~\ref{l:hull} $F\lle0$ on $\R\setminus S_0^\circ$. Let $Q_1',Q_2',\dots$ be the clusters of $T$ and $F=F_n+\sum_jF_j$ as in Section~\ref{s:content}, and let $g$ be the function \eqref{g} for the set $S$. For the clusters $Q_1,Q_2,\dots$ of $S$ we write
+\[
+g=g_n+\sum_kg_k,\qquad g_n(\zeta)=\int_{S_n}F(x)e(-t\zeta x)\,dx,\quad g_k(\zeta)=\int_{Q_k}F(x)e(-t\zeta x)\,dx .
+\]
+Let $b_S\le c$ be the largest content of a cluster of $S$, and let $b_T\le c$ be the largest content of a cluster of $T$ (and $0$ if there are no clusters). So $F_j\lle b_T$ and $g_k\lle b_S$ on $\R$, and $F\lle b_S$ on $S_f$. By Proposition~\ref{p:content}
+\begin{equation}\label{bST}
+b_S+b_T\le L+C_\nu c^2 .
+\end{equation}
+In this section $C_\nu$ may depend on $\eps',r,\vartheta,\nu$, and $\eta$ is as small as necessary, depending on these numbers and on $\eps_1$.
+
+\subsection{Crude majorants}\label{s:crude}
+\begin{lemma}\label{l:crude}
+There are absolute constants $c_3>0$ and $C_3$ such that for
+\[
+\mu=C_3\bigl(M_S+M_T+r^{1/2}(b_S+b_T)\bigr)+C_\nu c^2
+\]
+and $\abs z\le c_3r^{-1/2}$, $\abs\zeta\le c_3r^{-1/2}$ we have
+\[
+F_n\lle b_T+(1+\mu)u_{S_{0n}}+b_S\one_{\{\dist(z,S_f)<\vartheta/2\}},\qquad g_n\lle b_S+(1+\mu)u_{T_n}+b_T\one_{\{\dist(\zeta,T_f)<\vartheta/2\}} .
+\]
+\end{lemma}
+\begin{proof}
+We prove the first bound. The proof of the second one is the same, with $(T,T,S)$ in the place of $(S_0,S,T)$ and $\bar g\in\mathcal F_t(T,S)$ in the place of $F$.
+
+\emph{The parts of $F_n$.} Let $I$ be a component of $T_n\setminus K$. By Lemma~\ref{l:rem} and (X5) its content satisfies $A_I(T,S)\le b_S+A_I(T,S_n)\le b_S+(1+2r)\max_Iu_T$. By Lemma~\ref{l:local} with $l=\frac\vartheta2$ we have $u_T\le C_\nu c$ on $T_f$. So \eqref{split} and Lemma~\ref{l:small} give $u_T\le u_{T_n}+C_\nu c^2$ on $T_n$. Hence
+\begin{equation}\label{cr1}
+A_I(T,S)\le\beta+2\max_Iu_{T_n},\qquad\beta=b_S+C_\nu c^2 .
+\end{equation}
+By Lemma~\ref{l:near} $u_{T_n}\le(2M_T)^{1/2}$ on $T_n\setminus K$.
+
+\emph{Classes.} Let $\sigma=\max\{M_T,\beta^2\}$. If $\sigma=0$, then $T_n=K$ and $b_S=0$, and the claim is $F_n\lle b_T+u_{S_{0n}}$, which follows from Lemma~\ref{l:hull}. So let $\sigma>0$. Since $\eta$ is small, $\sigma\le r$. Let $s_i=4^{-i}r$, and let $i_1\ge0$ be the integer with $s_{i_1+1}<\sigma\le s_{i_1}$. For $0\le i<i_1$ let class $i$ consist of the components $I$ of $T_n\setminus K$ for which the largest distance of a point of $I$ from $K$ is in $(s_{i+1},s_i]$. Class $i_1$ consists of the other components; for them this distance is at most $s_{i_1}$. Classes may be empty. Let $N_i=\beta+2\max u_{T_n}$, where the maximum is taken over the components in the classes $0,\dots,i$; if there are none, then $N_i=\beta$. Then $N_0\le N_1\le\cdots$, and
+\begin{equation}\label{cr2}
+N_i\le\sigma^{1/2}+2(2\sigma)^{1/2}\le4s_i^{1/2}\qquad(0\le i\le i_1).
+\end{equation}
+Let $F_{(i)}$ be the part of $F$ with frequencies in the components of class $i$. By \eqref{part}
+\begin{equation}\label{cr3}
+F_{(i)}\lle N_i+(1+2s_i)\abs{\im z}\qquad\text{on }\C .
+\end{equation}
+
+\emph{Removal on circles.} Let $c_4=\frac1{800}$ and $\varrho_i=c_4s_i^{-1/2}$, so $\varrho_{i+1}=2\varrho_i$. We assume that $r(\eps')$ is so small that $\varrho_0\ge11$. Let $R$ be large. We use Lemma~\ref{l:glue} in $\Omega=D_{S_{0n}}\cap\{\abs z<R\}$ with $\Phi=F_n$, $\Phi_i=F_{(i)}$ and $V_i=\{z\in\Omega:\abs z\ge\varrho_i\}$, $0\le i\le i_1$. Let $p$ be the step function on $\R$ with
+\[
+p(x)=0\ \text{ for }\abs x\le\tfrac34\varrho_0,\qquad p(x)=2N_i\ \text{ for }\tfrac34\varrho_i<\abs x\le\tfrac34\varrho_{i+1},\quad\text{where }\varrho_{i_1+1}:=\infty .
+\]
+We put $H=b_T+u_{S_{0n}}+H_{S_{0n}}[p]+b_SU+\delta$. Here $\delta>0$ is an arbitrarily small number, and $U=H_{S_{0n}}[\varphi_f]$ with a continuous function $\varphi_f$ on $\R$ such that $\one_{S_f}\le\varphi_f\le1$, the support $S_f'$ of $\varphi_f$ lies in the $\frac\vartheta8$-neighbourhood of $S_f$, and $\abs{S_f'}\le2\abs{S_f}$.
+
+\emph{The jumps.} We have $\int_{K_0}u_{K_0}=\frac\pi8\abs{K_0}^2$. So for $\abs z\ge8$ (M1) gives
+\begin{equation}\label{cr4}
+u_{S_{0n}}(z)-\abs{\im z}\ge\frac{\abs{\im z}}{\pi(\abs z+1)^2}\int_{K_0}u_{K_0}\ge\frac{\abs{\im z}}{12\abs z^2}.
+\end{equation}
+Let $\abs z=\varrho_i$ and $y=\abs{\im z}$. Since $\frac1{12c_4^2}-2\ge\frac1{24c_4^2}$, the right side of \eqref{cr3} is at most $u_{S_{0n}}(z)$ if $\frac{s_iy}{24c_4^2}\ge N_i$, that is, if $y\ge y_i:=24c_4^2N_i/s_i$. By \eqref{cr2} $y_i\le96c_4\varrho_i<\frac18\varrho_i$. If $y<y_i$, then the right side of \eqref{cr3} is at most $N_i+u_{S_{0n}}(z)$. In this case $\varrho_i-\abs{\re z}\le y^2/\varrho_i\le\frac18y_i$, and $p\ge2N_i$ on the interval of length $2y_i$ with the centre $\re z$. The harmonic measure of this interval at $z$ in the half-plane is at least $\frac2\pi\arctan1=\frac12$. So $H_{S_{0n}}[p](z)\ge N_i$. Hence (i) is satisfied.
+
+\emph{The boundary values.} On $\R\setminus S_0^\circ$ we have $F\lle0$ and $F_j\lle b_T$, so $F_n\lle b_T$. On $S_f$ we have $F\lle b_S$, so $F_n\lle b_T+b_S$. If $\varrho_i\le\abs x<\varrho_{i+1}$, then $F_{(0)},\dots,F_{(i)}\lle N_i\le p(x)$. So (ii) is satisfied on the slits. For $\abs z>\varrho_{i_1}$ the function $\Psi$ is the part $F_K$ of $F$ with frequencies in $tK$. On $\R\setminus S_{0n}^\circ$ we have $F_K\lle b_T+N_{i_1}$, because $b_S\le N_{i_1}$. So Lemma~\ref{l:hull} gives $F_K\lle b_T+N_{i_1}+u_{S_{0n}}$ on $\C$. As $p=2N_{i_1}$ near $\infty$, $H_{S_{0n}}[p](z)$ is larger than $N_{i_1}-\delta$ for $\abs z=R$ if $R$ is large. So (ii) is satisfied on the circle $\abs z=R$, too.
+
+\emph{Conclusion.} For $\abs z<\varrho_0$ we get $F_n\lle H$, and $\delta$ is arbitrary. By Lemma~\ref{l:comp}(b) with $\frac34\varrho_0$ in the place of $R$ we have for $\abs z\le\frac14\varrho_0$
+\[
+H_{S_{0n}}[p]\le C\,u_{S_{0n}}\int_\R\frac{p(x)}{x^2}\,dx\le C\,u_{S_{0n}}\sum_{i=0}^{i_1}\frac{N_i}{\varrho_i}\le C\,u_{S_{0n}}\sum_{i=0}^{i_1}s_i^{1/2}N_i .
+\]
+The components in the classes $0,\dots,i$ with $i<i_1$ contain points at a distance $>s_{i+1}$ from $K$. So $N_i\le\beta+2n(s_{i+1})$ with the function $n$ of Section~\ref{s:nearK} for $E=T_n$. Since $n$ is nonincreasing and $\int_{s_{i+2}}^{s_{i+1}}s^{-1/2}ds=\frac12s_i^{1/2}$, Lemma~\ref{l:edge}(b) gives $\sum_{i<i_1}s_i^{1/2}n(s_{i+1})\le2\int_0^rn(s)s^{-1/2}ds\le CM_T$. For $i=i_1$ we have $s_{i_1}\le4\sigma\le4(M_T+\beta^2)$ and $N_{i_1}\le\beta+2(2M_T)^{1/2}$, so $s_{i_1}^{1/2}N_{i_1}\le r^{1/2}\beta+C(M_T+\beta^2)$. As $\beta\le r^{1/2}$ and $\sum_is_i^{1/2}\le2r^{1/2}$, the last sum is at most $C(M_T+r^{1/2}\beta)$. Finally, by Lemma~\ref{l:small} with $M=S_f'$ and $\varrho=\frac{7\vartheta}8$ we have $b_SU\le C_\nu c^2u_{S_{0n}}$ if $\dist(z,S_f)\ge\frac\vartheta2$, and $U\le1$ everywhere. This proves the lemma with $c_3=\frac14c_4$.
+\end{proof}
+
+\subsection{The dual estimate}\label{s:dual}
+Let $0<\eps<1$ and $\Lambda\ge1/(4c_3)$. We put
+\begin{equation}\label{rho}
+\rho=\frac1{4\Lambda r^{1/2}},\qquad\text{so}\quad\rho\le c_3r^{-1/2},\quad\rho^{-2}=16\Lambda^2r .
+\end{equation}
+Let $e_-$ and $e_+$ be the numbers \eqref{epm} for the set $E=T_n$.
+
+\begin{lemma}[dual estimate]\label{l:dual}
+For every $\eps\in(0,1)$ there are $\Lambda_0(\eps)\ge\frac1{4c_3}$ and $C(\eps)$, and for every $\Lambda\ge\Lambda_0(\eps)$ there is $r_1(\eps,\Lambda)>0$ with the following property. Let $r\le r_1(\eps,\Lambda)$, let $\eta$ be small enough, and let $z=x-iy$ with $\abs z=\rho$ and $y\ge\eps\rho$. Then
+\[
+F_n(z)\lle u_K(z)+b_S+\Bigl(2e_++C(\eps)\bigl((\Lambda^{-2}+\Lambda^2r)M_T+\Lambda^2r\,\mu\bigr)\Bigr)y .
+\]
+For $z=x+iy$ the same is true with $e_-$ in the place of $e_+$.
+\end{lemma}
+\begin{proof}
+The second statement follows from the first one if we replace all sets by their mirror images. So let $z=x-iy$.
+
+\emph{Step 1: an integral.} Let $I_r=[-\frac12-r,\frac12+r]$. Up to end points $T\cap I_r=T_n$. Since $\hat F(t\xi)=g(\xi)+g_0(\xi)$ vanishes outside $T$, we have
+\[
+F_n(z)=t\int_{I_r}\hat F(t\xi)e(t\xi z)\,d\xi=t\int_{I_r}g_n(\zeta)e(t\zeta z)\,d\zeta+t\sum_k\int_{I_r}g_k(\xi)e(t\xi z)\,d\xi+t\int_{I_r}g_0(\xi)e(t\xi z)\,d\xi .
+\]
+As $\abs{e(t\xi z)}=e^{2\pi t\xi y}$ and $\norm{g_0}_2^2\le\frac1t$, the last two terms are $\lle b_S+(1+2r)y$. By (M1)
+\begin{equation}\label{du1}
+u_K(z)-y\ge\frac y{\pi(\rho+\frac12)^2}\int_Ku_K=\frac y{8(\rho+\frac12)^2}\ge\frac y{9\rho^2}\ge\Lambda^2r\,y .
+\end{equation}
+So these two terms are $\lle b_S+u_K(z)$. In the first integral we shift the path of integration. By Lemma~\ref{l:crude} the integrand is $\lle\Theta$ for $\abs\zeta\le1$, where
+\begin{equation}\label{du2}
+\Theta(\zeta)=b_S+(1+\mu)u_{T_n}(\zeta)-2\im(\zeta z)+b_T\one_{\{\dist(\zeta,T_f)<\vartheta/2\}} .
+\end{equation}
+
+\emph{Step 2: the exponent for $T=K$.} Let $\zeta=\frac12\cos b$, $0\le\re b\le\pi$. Let $\mathcal R=(\frac14-z^2)^{1/2}$ with $\re\mathcal R>0$; so $\re\mathcal R=u_K(z)$. There is a number $b_0$ with $\mathcal R\cos b_0=iz$ and $\mathcal R\sin b_0=\frac12$, because $(iz)^2+\frac14=\mathcal R^2$. Since $u_K(\zeta)=\frac12\re\sin b$ and $-2\im(\zeta z)=\re(iz\cos b)$, we get the identity
+\begin{equation}\label{du3}
+u_K(\zeta)-2\im(\zeta z)=\re\bigl(\mathcal R\cos(b-b_0)\bigr).
+\end{equation}
+At $b=b_0$ its value is $u_K(z)$. We write $iz=y+ix=\rho e^{-i\alpha}$ with $\abs\alpha<\frac\pi2$, so $\cos\alpha=\frac y\rho\ge\eps$. In the following $O(\cdot)$ is used with constants that depend only on $\eps$. As $\rho\to\infty$,
+\begin{equation}\label{du4}
+\mathcal R=\rho e^{-i\alpha}(1+O(\rho^{-2})),\qquad b_0=\frac{e^{i\alpha}}{2\rho}\,(1+O(\rho^{-2})).
+\end{equation}
+
+\emph{Step 3: the path.} Let $A=16/\eps$ and
+\[
+b(s)=b_0+\frac s{2\rho}\,e^{i\alpha/2}\qquad(-s_l\le s\le A),\qquad\re b(-s_l)=0 .
+\]
+By \eqref{du4} $s_l=\frac{\cos\alpha}{\cos(\alpha/2)}+O(\rho^{-2})\in[\frac\eps2,2]$. The path from $\frac12+r$ to $-\frac12-r$ consists of four parts:
+\begin{enumerate}
+\item[($\Gamma_1$)] the interval of $\R$ between $\frac12+r$ and $\frac12\cos b(-s_l)$, a point of the slit $[\frac12,\infty)$;
+\item[($\Gamma_2$)] the curve $\frac12\cos b(s)$, $-s_l\le s\le A$;
+\item[($\Gamma_3$)] the image of the segment from $b(A)$ to the real point $\beta_1=\re b(A)$;
+\item[($\Gamma_4$)] the interval from $\frac12\cos\beta_1$ to $-\frac12-r$.
+\end{enumerate}
+It lies in $\{\abs\zeta\le1\}$ if $\rho$ is large. The function $g_n(\zeta)e(t\zeta z)$ is entire. So the first integral in Step~1 is, up to the sign, the integral over this path, and we have to bound $\Theta$ on it. We note that $u_{T_n}(\frac12\cos b)\le\abs b+(2M_T)^{1/2}$ for $\abs b\le1$, by Lemma~\ref{l:near}, and that $M_T$, $b_S$, $b_T$ and $\mu$ are as small as we like in comparison with powers of $r$, because $\eta$ is small.
+
+\emph{Step 4: the main part, $\abs s\le\frac\eps4$ in ($\Gamma_2$).} For $\abs s\le A$ we have $\abs{b-b_0}=\frac{\abs s}{2\rho}$, and \eqref{du4} gives
+\begin{equation}\label{du5}
+\re\bigl(\mathcal R\cos(b(s)-b_0)\bigr)=u_K(z)-\frac{s^2}{8\rho}\bigl(1+O(\rho^{-2})\bigr)\le u_K(z)-\frac{s^2}{10\rho}
+\end{equation}
+if $\rho$ is large. Let $\abs s\le\frac\eps4$ and $b=b(s)$. Then $\frac3{8\rho}(1+O(\rho^{-2}))\le\abs b\le\frac1\rho$, so $\abs b\ge\Lambda r^{1/2}$. We also have $\re b\ge\frac\eps{4\rho}$, and $\zeta-\frac12=-\frac{b^2}4+O(\abs b^4)$. Let $b=\abs be^{i\phi}$; so $\cos\phi\ge\frac\eps4$. The distance of $-b^2$ from $[0,\infty)$ is $\abs b^2$ if $\cos2\phi\ge0$, and otherwise $\abs b^2\abs{\sin2\phi}\ge\frac\eps4\abs b^2$. Hence $\dist(\zeta,[\frac12,\infty))\ge\frac\eps{200}\rho^{-2}=\frac{2\eps}{25}\Lambda^2r\ge r$, if $\Lambda_0(\eps)$ is large enough, and the last term in \eqref{du2} is $0$. By Lemma~\ref{l:edge}(c) and \eqref{du3}
+\[
+\Theta(\zeta)\le b_S+u_K(z)-\frac{s^2}{10\rho}+\bigl(e_++C(\Lambda^{-2}+\rho^{-2})M_T\bigr)\re\frac1b+\mu\,u_{T_n}(\zeta).
+\]
+By \eqref{du4} $\re\frac1{b_0}=2y+O(\rho^{-1})$, and $\abs{\frac1b-\frac1{b_0}}=\frac{\abs{b-b_0}}{\abs b\abs{b_0}}\le3\rho\abs s$. By Lemma~\ref{l:edge}(a) $e_+\le2M_T\le2r=\frac1{8\Lambda^2\rho^2}$, so
+\[
+3e_+\rho\abs s-\frac{s^2}{10\rho}\le\frac{45}2\,e_+^2\rho^3\le3\Lambda^{-2}e_+\rho .
+\]
+Finally $u_{T_n}(\zeta)\le\frac2\rho$, $\re\frac1b\le3\rho$ and $\rho\le\frac y\eps$. We insert all this and get
+\[
+\Theta(\zeta)\le u_K(z)+b_S+2e_+y+C(\eps)\bigl((\Lambda^{-2}+\rho^{-2})M_T+\rho^{-2}\mu\bigr)y .
+\]
+This is the bound of the lemma. On the other parts of the path $\Theta\le b_S+u_K(z)$, as we show now.
+
+\emph{Step 5: the rest of ($\Gamma_2$), and ($\Gamma_3$).} For $\frac\eps4\le\abs s\le A$ we have in \eqref{du5} the loss $\frac{s^2}{10\rho}\ge\frac{\eps^2}{160\rho}$. The other terms are $u_{T_n}-u_K\le(2M_T)^{1/2}$, $\mu u_{T_n}\le\mu$ and $b_T$. They are smaller than this loss, because $\eta$ is small. On ($\Gamma_3$) let $b-b_0=\frac{A\cos(\alpha/2)+i\beta}{2\rho}$; here $\beta$ runs from $A\sin\frac\alpha2$ to $-2\rho\im b_0=-\sin\alpha+O(\rho^{-2})$. By \eqref{du4} the loss is
+\[
+\re\bigl(\mathcal R(1-\cos(b-b_0))\bigr)=\frac{q(\beta)}{8\rho}+O(\rho^{-3}),\qquad q(\beta)=\cos\alpha\Bigl(A^2\cos^2\frac\alpha2-\beta^2\Bigr)+2A\beta\cos\frac\alpha2\sin\alpha .
+\]
+The function $q$ is concave, so its minimum is attained at an end point. We have $q(A\sin\frac\alpha2)=A^2$ and $q(-\sin\alpha)\ge\frac12\eps A^2-1-2A\ge\frac{90}\eps$. So the loss is at least $\frac{10}{\eps\rho}$, and it is larger than the other terms.
+
+\emph{Step 6: the part ($\Gamma_4$).} Let $\zeta=\frac12\cos b$ with $\beta_1\le b\le\pi$. By \eqref{du4} $\beta_1\ge\frac A{3\rho}$. So $2y\sin\frac b2\ge\frac{2yb}\pi\ge\frac{2\eps A}{3\pi}>3$, and
+\[
+y-\Bigl(y\cos b+\frac{\sin b}2\Bigr)=\sin\frac b2\Bigl(2y\sin\frac b2-\cos\frac b2\Bigr)\ge\frac43\,y\sin^2\frac b2\ge2\sin\frac b2\ge\frac{2b}\pi .
+\]
+Here $-2\im(\zeta z)=2\zeta y=y\cos b$ and $u_K(\zeta)=\frac12\sin b$. The other terms of $\Theta$ are at most $\mu b+2(2M_T)^{1/2}+b_S+b_T$, and this is less than $b_S+\frac b\pi$, since $b\ge\frac1\rho$. So $\Theta\le b_S+y\le b_S+u_K(z)$. For $-\frac12-r\le\zeta\le-\frac12$ we have $2\zeta y\le-y$, and the claim is clear.
+
+\emph{Step 7: the part ($\Gamma_1$).} By \eqref{du4}
+\[
+\im b(-s_l)=\frac1{2\rho}\Bigl(\sin\alpha-\cos\alpha\tan\frac\alpha2\Bigr)+O(\rho^{-3})=\frac1{2\rho}\tan\frac\alpha2+O(\rho^{-3}) .
+\]
+So $\frac12\cos b(-s_l)=\frac12+\frac1{16\rho^2}\tan^2\frac\alpha2+O(\rho^{-4})$, and on ($\Gamma_1$) we have $\zeta=\frac12+\sigma'$ with $0\le\sigma'\le\max\{r,\frac1{16\rho^2}\tan^2\frac\alpha2+O(\rho^{-4})\}$. Moreover $u_{T_n}(\zeta)\le(2M_T)^{1/2}$ and $-2\im(\zeta z)=y+2\sigma'y$. If $\sigma'\le r$, then $2\sigma'y\le2ry\le\frac12\Lambda^2ry$ for $\Lambda\ge2$. By \eqref{du1} $u_K(z)$ is larger than $y+2\sigma'y$ by at least $\frac12\Lambda^2ry\ge\frac{\eps\Lambda^2r\rho}2$. Otherwise we use $1-\tan^2\frac\alpha2=\frac{\cos\alpha}{\cos^2(\alpha/2)}\ge\eps$ and get with \eqref{du1}
+\[
+u_K(z)-y-2\sigma'y\ge\frac y{8\rho^2}\Bigl(1-\tan^2\frac\alpha2+O(\rho^{-1})\Bigr)\ge\frac{\eps y}{16\rho^2}\ge\frac{\eps^2}{16\rho} .
+\]
+In both cases this is larger than $2(2M_T)^{1/2}+b_T$, because $\eta$ is small.
+\end{proof}
+
+\subsection{Removal of the clusters, and the maximum principle}\label{s:max}
+Let $\eps'\in(0,1)$ be given. The numbers $\eps$, $\Lambda$ and then $r(\eps')$ will be chosen at the end, depending only on $\eps'$. We put
+\begin{equation}\label{Xpm}
+X_\pm=2e_\pm+C(\eps)\bigl((\Lambda^{-2}+\Lambda^2r)M_T+\Lambda^2r\,\mu\bigr)
+\end{equation}
+with the constant of Lemma~\ref{l:dual}. Let $e_2=\frac{\eps'r}{32}$; so $\vartheta\le e_2$.
+
+\emph{Ellipses.} Let $K_0$ have the length $\ell$ and the midpoint $c_0$; so $1-\eta\le\ell\le1$ and $\abs{c_0}\le\eta$. For $\gamma>1$ the set $\{z:u_{K_0}(z)=\gamma\abs{\im z}\}\setminus\R$ consists of the two open halves of the ellipse with the foci $c_0\pm\frac\ell2$ and with the semi-axes
+\begin{equation}\label{ell}
+a(\gamma)=\frac\ell2\cdot\frac\gamma{(\gamma^2-1)^{1/2}}\qquad\text{and}\qquad\frac{a(\gamma)}\gamma .
+\end{equation}
+Indeed, if $z=c_0+\frac\ell2\sin(\sigma+i\tau)$ with $\abs\sigma\le\frac\pi2$, then $u_{K_0}(z)=\frac\ell2\cos\sigma\cosh\tau$ and $\abs{\im z}=\frac\ell2\cos\sigma\sinh\abs\tau$. So the set is given by $\coth\abs\tau=\gamma$. We have $u_{K_0}>\gamma\abs{\im z}$ inside of the ellipse and $u_{K_0}<\gamma\abs{\im z}$ outside.
+
+\emph{The sets $V_j$.} For a cluster $Q_j'$ of $T$ let $b_j\le b_T$ be its content, let $\xi_j=\abs{x_{Q_j'}}$, $X_j=\max_{\xi\in Q_j'}\abs\xi$ and $\lambda_j=\lambda(\xi_j)$. Let $\gamma_j$ be the larger one of the numbers $2(1+e_2)X_j$ and $\gamma_*$, where $a(\gamma_*)=\frac\rho2$. We put $a_j=a(\gamma_j)\le\frac\rho2$. If $Q_j'$ lies on the right of $K$, let
+\[
+V_j=\{z\in\Omega:\im z<0,\ u_{K_0}(z)\le\gamma_j\abs{\im z}\},\qquad\Omega=\{\abs z<\rho\}\setminus(\R\setminus K_1^\circ),\quad K_1=[-\tfrac12+3r,\tfrac12-3r]\subset K_0 .
+\]
+If $Q_j'$ lies on the left, we take $\im z>0$ in this definition. So $F_j$ is removed outside of an ellipse, and only in the half-plane in which it grows. By \eqref{part}
+\begin{equation}\label{jump}
+F_j\lle b_j+2X_j\abs{\im z}
+\end{equation}
+in this half-plane, and $F_j\lle b_j$ in the other one. The boundary of $V_j$ in $\Omega$ is one half of an ellipse. Its end points $p_j^\pm=c_0\pm a_j$ lie on the slits. For different numbers $a_j$ these curves are disjoint, and every component of $\Omega\setminus\bigcup_j\partial V_j$ has an interval on one side of a slit in its boundary. On $K_1^\circ$ nothing is removed.
+
+\emph{The majorant.} Let $Z=\{x\in\R:\frac12-3r\le\abs x\le\frac12+r\}$. We use Lemma~\ref{l:glue} in $\Omega$ with $\Phi=F$, $\Phi_j=F_j$ and
+\[
+H=\Bigl(1+\frac{X_++X_-}2\Bigr)u_{S_{0n}}-\frac{X_+-X_-}2\,\im z+P_1+P_2+P_3 .
+\]
+The first two terms are harmonic in $\Omega$. Their sum is at least $u_{S_{0n}}+X_+\abs{\im z}$ in the lower half-plane and at least $u_{S_{0n}}+X_-\abs{\im z}$ in the upper one, because $u_{S_{0n}}\ge\abs{\im z}$. The other terms are positive harmonic functions with the following boundary values.
+\begin{itemize}
+\item $P_1$ is harmonic in $D_{K_1}$. On the lower side of the slits at a point $x$ with $\abs x\ge\frac12+r$ it has the value $\sum b_j$ over all $j$ for which $Q_j'$ lies on the right of $K$ and $\abs{x-c_0}\ge a_j$. On the upper side the sum is taken over the clusters on the left of $K$. On $Z$ the value is $0$.
+\item $P_2$ is harmonic in $D_{K_1}$ and has the boundary values $4(b_T+2\mu r^{1/2})$ on $Z$, $b_S+b_T$ on $S_f$, and in addition $2b_j$ on the intervals $[p_j^\pm-\frac{8c}{e_2},p_j^\pm+\frac{8c}{e_2}]$ for all $j$ and signs with $\abs{p_j^\pm}>\frac12+\frac r2$.
+\item $P_3$ is harmonic in $D_{S_{0n}}\cap\{\abs z<\rho\}$. It is $0$ on the slits, and on the circle $\abs z=\rho$ it is equal to
+\[
+h+b_S+b_T+2\mu\eps\rho\,\one_{\{\abs{\im z}<\eps\rho\}},\qquad\text{where}\quad h=u_{S_n}-u_{S_{0n}} .
+\]
+\end{itemize}
+
+\begin{lemma}\label{l:check}
+The assumptions \textup{(i)} and \textup{(ii)} of Lemma~\textup{\ref{l:glue}} are satisfied. So $F\lle H$ on compact subsets of $K_1^\circ$.
+\end{lemma}
+\begin{proof}
+(i) Let $z\in\partial V_j$ and $y=\abs{\im z}$. Then $u_{S_{0n}}(z)\ge u_{K_0}(z)=\gamma_jy\ge2(1+e_2)X_jy$. So the right side of \eqref{jump} is at most $u_{S_{0n}}(z)\le H(z)$ if $2e_2X_jy\ge b_j$. If $y<y_j:=\frac{b_j}{2e_2X_j}$, then it is at most $u_{S_{0n}}(z)+b_j$, and we show that $P_2(z)\ge b_j$. We have $X_j\ge\frac12$, so $y_j\le\frac c{e_2}$, and $\gamma_jy_j\le\frac{2c}{e_2}$, since $\gamma_*\le2$. We write $z=c_0+\frac\ell2\sin(\sigma+i\tau)$ as above. By \eqref{ell} $y=\frac{a_j}{\gamma_j}\cos\sigma$, so $\cos\sigma<\frac{\gamma_jy_j}{a_j}\le\frac{5c}{e_2}$. For the point $p=p_j^+$ or $p=p_j^-$ next to $z$ we have $\abs{\re z-p}=a_j(1-\abs{\sin\sigma})\le a_j\cos^2\sigma\le\frac{2c}{e_2}\cdot\frac{5c}{e_2}\le\frac c{e_2}$, because $\eta$ is small. So $z$ is at a distance $\le\frac c{e_2}$ from $\R$, and $\abs{\re z-p}\le\frac c{e_2}$. If $\abs p\le\frac12+\frac r2$, then $[p-\frac r2,p+\frac r2]\subset Z$, because $\abs p\ge\frac\ell2-\eta$. If $\abs p>\frac12+\frac r2$, then $P_2\ge2b_j$ on $[p-\frac{8c}{e_2},p+\frac{8c}{e_2}]$. In both cases the harmonic measure of the interval at $z$ in the half-plane is at least $\frac12$, and $P_2(z)\ge b_j$. The same is true at the end points $p_j^\pm$ of $\partial V_j$.
+
+(ii) Let $\Psi_G$ be one of the functions in the lemma. It is the sum of $F$ and of some of the functions $-F_j$.
+
+\emph{On $Z$.} Let $x\in Z$. If $x\notin S_0^\circ$, then $F\lle0$. Otherwise $x\in S_{0n}$, $\dist(x,S_f)\ge\vartheta$, and $F=F_n+\sum_jF_j\lle b_T+(1+\mu)u_{S_{0n}}(x)$ by Lemma~\ref{l:crude}. By Lemma~\ref{l:near} $u_{S_{0n}}(x)\le u_{S_n}(x)\le(3r)^{1/2}+(2\eta)^{1/2}\le2r^{1/2}$. So $\Psi_G\lle u_{S_{0n}}+b_T+2\mu r^{1/2}\le H$ on $Z$.
+
+\emph{On the slits outside of $Z$.} Let $x\notin S_f$. Then $F\lle0$. On the lower side only functions $F_j$ are removed for which $Q_j'$ lies on the right and $\abs{x-c_0}\ge a_j$. So $\Psi_G\lle P_1$ there, and the same holds on the upper side. On $S_f$ we have $F\lle b_S$, and $\Psi_G\lle\max(b_S,b_T)\le P_2$.
+
+\emph{On the circle $\abs z=\rho$.} All ellipses lie in $\{\abs{z-c_0}\le\frac\rho2\}$. So in the lower half-plane $\Psi_G$ is the sum of $F_n$ and of those $F_j$ that are $\lle b_T$ there. Let $y=\abs{\im z}\ge\eps\rho$. By Lemma~\ref{l:dual} $F_n\lle u_K+b_S+X_+y$, and $u_K\le u_{S_n}=u_{S_{0n}}+h$. So $\Psi_G\lle H$. If $y<\eps\rho$, then Lemma~\ref{l:crude} gives $F_n\lle b_T+b_S+(1+\mu)u_{S_{0n}}$, and $u_{S_{0n}}(z)\le2y\le2\eps\rho$. So $\Psi_G\lle H$ again. The upper half-plane is treated in the same way.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{p:main}}\label{s:proofmain}
+We estimate $H$ at the points $x$ with $\abs x\le0.45$.
+
+\emph{The function $P_3$.} Let $f_0=\abs{S\setminus S_0}=\abs{S_n}-\abs{S_{0n}}$ and let $x_0$ be a point with $u_{S_{0n}}(x_0)=m(S_{0n})$. By (M1) $h(x_0)\le m(S_n)-m(S_{0n})\le\frac12\abs{S_n}-\frac12\bigl(\abs{S_{0n}}-d(S_{0n})\bigr)=\frac12(f_0+d(S_{0n}))$. The function $h$ is nonnegative and harmonic in $D_{S_{0n}}\supset D_{K_0}$, and $\abs{x_0}\le\frac15$, by Lemma~\ref{l:near} for a set that is scaled by $\frac1\ell$. So Harnack's inequality gives $h(\pm i)\le Ch(x_0)$. Since $h=P[h]$ in the half-planes and $h=0$ on $\R\setminus[-1,1]$, we get $\int_\R h\le2\pi h(i)$, and
+\[
+h(z)\le\frac{\abs{\im z}}{\pi(\abs z-1)^2}\int_\R h\le C\,\frac{\abs{\im z}}{\rho^2}\,\bigl(f_0+d(S_{0n})\bigr)\qquad\text{for }\abs z=\rho .
+\]
+Lemma~\ref{l:comp}(a) with $R=\rho$ gives
+\begin{equation}\label{P3}
+P_3\le C\Bigl(\Lambda^2r\,\bigl(f_0+d(S_{0n})\bigr)+\Lambda r^{1/2}(b_S+b_T)+\eps^3\mu\Bigr)u_{S_{0n}}\qquad\text{on }[-\tfrac12,\tfrac12].
+\end{equation}
+
+\emph{The function $P_2$.} For $\abs x\le0.45$ we have $\omega_{K_1}(x,Z)\le Cr^{1/2}$, and on $\{\abs{x'}\ge\frac12+\frac r4\}$ the density of $\omega_{K_1}(x,\cdot)$ is at most $Cr^{-1/2}$; both follow from the explicit density for an interval, which is $\frac1\pi(\frac{\ell'^2-x^2}{x'^2-\ell'^2})^{1/2}\frac1{\abs{x'-x}}$ for $K_1=[-\ell',\ell']$. The set $S_f$ and the at most $2\nu$ intervals in the definition of $P_2$ have measures at most $C_\nu c$. So
+\begin{equation}\label{P2}
+P_2(x)\le Cr^{1/2}(b_T+\mu r^{1/2})+C_\nu c^2 .
+\end{equation}
+
+\emph{The function $P_1$.} Since $D_{K_1}\subset D_K$ and by the symmetry with respect to $\R$, the harmonic function with the boundary value $1$ on one side of $\{\abs{x'}\ge\frac12+r,\abs{x'-c_0}\ge a_j\}$ and $0$ elsewhere is at $x$ at most $\frac12\omega_K(x,\{\abs{x'}\ge a_j'\})$, where $a_j'=\max\{\frac12,a_j-\eta\}$. By the density above $\omega_K(0,\{\abs{x'}\ge a_j'\})=\frac2\pi\arcsin\frac1{2a_j'}\le\frac1{2a_j'}\le\frac{1+C\eta}{2a_j}$, and the derivative with respect to $x$ is bounded. So
+\[
+2P_1(x)\le\sum_jb_j\Bigl(\frac{1+C\eta}{2a_j}+C\abs x\Bigr).
+\]
+By definition $a_j$ is $\frac\rho2$ or $a(\gamma)$ with $\gamma=2(1+e_2)X_j$. In the second case $\frac1{2a_j}=\frac1\ell(1-\gamma^{-2})^{1/2}$. We have $X_j\le\xi_j+\frac\vartheta8$, so $\gamma\le2\xi_j(1+2e_2)$, and
+\[
+1-\gamma^{-2}\le1-\frac1{4\xi_j^2}+4e_2=\lambda_j^{-2}+4e_2\le\lambda_j^{-2}\Bigl(1+\frac{4e_2}r\Bigr)=\lambda_j^{-2}\Bigl(1+\frac{\eps'}8\Bigr),
+\]
+because $\lambda_j\le r^{-1/2}$. In both cases $\frac{1+C\eta}{2a_j}\le(1+\frac{\eps'}8)\frac1{\lambda_j}+\frac2\rho$. By Proposition~\ref{p:content} $b_j\le\frac12(1+4r)\lambda_j\abs{Q_j'}+C_\nu c^2$. This gives, if $r\le\frac{\eps'}{32}$,
+\begin{equation}\label{P1}
+2P_1(x)\le\Bigl(\frac12+\eps'\Bigr)\abs{T_f}+C\Lambda r^{1/2}L+C_\nu c^2+C_\nu c\abs x .
+\end{equation}
+
+\emph{Collecting the terms.} By \eqref{Xpm} and Lemma~\ref{l:edge}(a)
+\[
+\frac{X_++X_-}2\le M_T+2rM_T+C(\eps)\bigl((\Lambda^{-2}+\Lambda^2r)M_T+\Lambda^2r\,\mu\bigr).
+\]
+We insert $\mu=C_3(M_S+M_T+r^{1/2}(b_S+b_T))+C_\nu c^2$ and \eqref{bST}. We choose first $\eps$ so small that the term $C\eps^3\mu$ in \eqref{P3} contributes at most $\frac{\eps'}4(M_S+M_T)$, then $\Lambda\ge\Lambda_0(\eps)$ so large that $C(\eps)\Lambda^{-2}\le\frac{\eps'}8$, and then $r(\eps')\le r_1(\eps,\Lambda)$ so small that all other terms with $M_S$, $M_T$, $f_0$ or $d(S_{0n})$, which contain a factor $C(\eps)\Lambda^2r$ or $r$, contribute together at most $\frac{\eps'}8$ times these quantities. With $\mathcal M=M_T+M_S+f_0+d(S_{0n})$ we get for $\abs x\le0.45$
+\begin{equation}\label{collect}
+2H(x)\le2u_{S_{0n}}(x)\Bigl(1+M_T+\frac{\eps'}2\mathcal M\Bigr)+\frac{\eps'}4\mathcal M+\Bigl(\frac12+\eps'\Bigr)\abs{T_f}+C(\eps')r^{1/2}L+C_\nu c^2+C_\nu c\abs x .
+\end{equation}
+
+\emph{The maximum.} We have $2m(S_{0n})\ge\abs{K_0}\ge1-\eta$. Let $\delta_0=\frac{\eps_1}{2C_\nu}$ with the last constant $C_\nu$ in \eqref{collect}. For $\abs x\le\delta_0$ the last term is at most $\frac12\eps_1 c$, and $C_\nu c^2\le C_\nu\eta c\le\frac12\eps_1 c$. So $2H(x)$ is at most the right side in Proposition~\ref{p:main}. If $\delta_0\le\abs x\le0.45$, then $u_{S_{0n}}(x)\le(\frac14-x^2)^{1/2}+(2\eta)^{1/2}\le\frac12-\delta_0^2+(2\eta)^{1/2}$ by Lemma~\ref{l:near}, and all other terms in \eqref{collect} tend to $0$ with $\eta$, because $f_0\le\eta$, $d(S_{0n})\le\abs{S_{0n}}-\abs{K_0}\le2\eta$ and $L\le2r^{-1/2}\eta$. So $2H(x)<1-\eta\le2m(S_{0n})$, if $\eta$ is small. Finally let $x\in S_0$ and $\abs x>0.45$. If $x\in S_f$, then $F\lle c$. Otherwise Lemma~\ref{l:crude} gives $F\lle c+(1+\mu)u_{S_{0n}}(x)$, and $u_{S_{0n}}(x)\le0.22+(2\eta)^{1/2}$. In both cases the exponent is less than $\frac14<m(S_{0n})$. With Lemma~\ref{l:check} and (X3) this proves Proposition~\ref{p:main}.\qed
+
+\section{Many small components: proof of Theorem~\ref{t:two}}\label{s:many}
+
+Let $S_0$ and $T_0$ be two sets as in Theorem~\ref{t:two}. We fill their short gaps, so that the measure outside of the long components is controlled by the defects. The far components with small contents are removed. A second application of Lemma~\ref{l:seq} shows that the other far components lie in a bounded number of short intervals. Then we can use Proposition~\ref{p:main}.
+
+\subsection{Filling of short gaps}\label{s:fill}
+\begin{lemma}\label{l:fill}
+Let $D\ge200$ and $\theta=\frac{10\log D}D$. Let $S_0$ be a finite union with a component $K_0$ of length $1$ and $\abs{S_0\setminus K_0}\le\frac1{16}$. There is an interval $K\supset K_0$ such that every component of $S_0$ is contained in $K$ or disjoint from $K$, and such that $S=S_0\cup K$ satisfies
+\[
+\abs{S\setminus S_0}\le2\theta\,d(S_0)\qquad\text{and}\qquad\abs{S\setminus K}\le20\log D\cdot d(S_0) .
+\]
+\end{lemma}
+\begin{proof}
+Let $u_{S_0}(x_0)=m(S_0)$. By Lemma~\ref{l:near} $x_0\in K_0$. For $G>0$ let $q(G)$ be the measure of the points of $S_0$ on the right of $x_0$ whose gap distance from $x_0$, as defined in Lemma~\ref{l:mass}, is at least $G$. Let $G_+$ be the supremum of all $G>0$ with $q(G)\ge DG$, and $G_+=0$ if there are none. The function $q$ is nonincreasing and continuous from the left. So $q(G_+)\ge DG_+$ if $G_+>0$. In this case we apply Lemma~\ref{l:mass} to the set $\abs{S_0}^{-1}S_0$; its defect is at most $\frac1{10}$ by \eqref{long}. We get $d(S_0)\ge\frac{DG_+}{10\log D}$, that is, $G_+\le\theta\,d(S_0)$. In the same way we define $G_-\le\theta\,d(S_0)$ on the left.
+
+Let $K$ be the hull of $K_0$, of the components on the right with a gap distance $\le G_+$, and of the components on the left with a gap distance $\le G_-$. Then $\abs{K\setminus S_0}\le G_-+G_+$. For $G>G_+$ we have $q(G)<DG$. So the points on the right with a gap distance $>G_+$ have at most the measure $DG_+$, and $\abs{S_0\setminus K}\le D(G_-+G_+)\le2D\theta\,d(S_0)$.
+\end{proof}
+
+\subsection{Contents of far components}\label{s:cont2}
+In the rest of this section let $S,T$ be finite unions with the common component $K=[-\frac12,\frac12]$ and
+\begin{equation}\label{small}
+\abs{S\setminus K}\le\eta,\qquad\abs{T\setminus K}\le\eta .
+\end{equation}
+Let $\varrho\in(0,\frac1{100}]$. Contents of components of $S$ and of $T$ are meant with respect to the pair $(S,T)$. We call a component of $S$ or of $T$ \emph{far} if its distance from $K$ is at least $\frac\varrho2$. Let $c$ be the largest content of a far component, let $g_1$ be the total measure of all far components of both sets, and let $g_*\ge g_1$ be the total measure of all components of both sets at a distance $\ge\frac\varrho4$ from $K$. If there are no far components, then $c=0$. We assume that $\eta$ is small, depending on $\varrho$ and on the parameters that are given in the lemmas. All exponents of the pair $(S,T)$ are at most $4C_0$ by (X1).
+
+\begin{lemma}\label{l:cg}
+There is a constant $C_*(\varrho)$ with $c\le C_*(\varrho)\,g_*$.
+\end{lemma}
+\begin{proof}
+We go through the far components of $S$ in the order of nonincreasing contents and select a component if its midpoint has a distance $\ge1$ from the midpoints of the components selected before. We do the same with $T$. Let $N(w)$ be the number of the selected components of both sets with contents $>w$.
+
+Let $Q$ be any far component of $S$, with the midpoint $y$ and the content $v$, and let $w\ge0$. Let $T^w$ be $T$ without its far components with contents $\le w$. By Lemma~\ref{l:rem} $v\le w+A_Q(S,T^w)$. Let $m_Q$ be the measure of $S\cap[y-\frac\varrho8,y+\frac\varrho8]$. The rest of $S$ has a distance $\ge\frac\varrho{10}$ from $Q$. So Lemma~\ref{l:dec} with $\eps=61C_0/\varrho$ gives $A_Q(S,T^w)\le C_0m_Q\abs{T^w_\eps}$. The set $K$ and the components of $T^w$ that are not far lie in $[-1,1]$. The far components of $T^w$ have lengths $\le\eta$, contents $>w$, and midpoints at a distance $<1$ from the midpoint of a selected component with content $>w$. So $\abs{T^w_\eps}\le(3+2\eps)(1+N(w))$, and with $C(\varrho)=C_0(3+122C_0/\varrho)$
+\[
+v\le w+C(\varrho)\,m_Q\,(1+N(w))\qquad(w\ge0).
+\]
+The same holds for the far components of $T$.
+
+The intervals $[y-\frac\varrho8,y+\frac\varrho8]$ of the selected components of one set are disjoint, and the components that meet them have distances $\ge\frac\varrho4$ from $K$. So the sum of the $m_Q$ over all selected components is at most $g_*$. We use Lemma~\ref{l:seq} with the weights $1$, the masses $C(\varrho)m_Q$ and $P=1$. It gives $N(w)\le2$ for $w=10C(\varrho)g_*$. For the component with the content $c$ we obtain $c\le10C(\varrho)g_*+3C(\varrho)g_*$. So we can take $C_*(\varrho)=13\,C(\varrho)$.
+\end{proof}
+
+\begin{lemma}[number of heavy components]\label{l:heavy}
+For every $\alpha\in(0,1)$ there is a number $\nu_0=\nu_0(\alpha,\varrho)$ with the following property. If $c>0$, $g_1\le14c$ and $\eta$ is small enough, depending on $\alpha$ and $\varrho$, then there are at most $\nu_0$ intervals of length $18c$ such that every component of $S$ or of $T$ that has a distance $\ge\varrho$ from $K$ and a content $>\alpha c$ is contained in one of them.
+\end{lemma}
+\begin{proof}
+We put
+\[
+h=\Bigl(\frac{\alpha\varrho}{7000\,C_0^2}\Bigr)^2,\qquad R=\frac{25C_0}h .
+\]
+By Lemma~\ref{l:cg} $c\le\frac h8$ if $\eta$ is small. For a far component $Q$ of $S$ we have $c\ge A_Q(S,T)\ge A(Q,K)=\frac12\abs Q$ by (X2), (X3) and the asymptotic formula for two intervals \cite{Fuc}. So all far components have lengths $\le2c$.
+
+\emph{Two selections.} In each of the sets $S$ and $T$ we go through the components in the order of nonincreasing contents. \emph{Type 1:} we consider the components at a distance $\ge2$ from $K$ and select one if its midpoint has a distance $\ge1$ from the midpoints of those selected before. \emph{Type 2:} we consider the components at a distance $\ge\varrho$ from $K$ and select one if its midpoint has a distance $\ge8c$ from the midpoints of those selected before. Let $N_1(w)$ be the number of the selected components of type~1 of both sets with a distance $\ge R$ from $K$ and a content $>w$. Let $N_2(w)$ be the number of the selected components of type~2 of both sets with a content $>w$. The number of selected components of type~1 with a distance $<R$ from $K$ is at most $4(R+1)\le5R$.
+
+\emph{Type 1.} Let $Q$ be a selected component of type~1 with a distance $\ge R$, say in $S$, with the midpoint $y$ and the content $v$. Let $m=\abs{S\cap[y-\frac12,y+\frac12]}$, and let $T^w$ be $T$ without its far components with contents $\le w$. We use Lemma~\ref{l:rem} and then Lemma~\ref{l:dec} for the pair $(S,T^w)$ with three parts of $S$: the part in $[y-\frac12,y+\frac12]$, the other far components, which have a distance $\ge0.4$ from $Q$ and exponents $\le c$, and the components that are not far, together with $K$, which have a distance $\ge0.9R$ from $Q$ and exponents $\le4C_0$. Since
+\[
+\frac32\Bigl(\frac c{0.4}+\frac{4C_0}{0.9R}\Bigr)<\frac h2+\frac h3<h ,
+\]
+we can take $\eps=h$ and get $v\le w+C_0m\abs{T^w_h}$. The components of $T^w$ at a distance $<2$ from $K$ contribute at most $8$ to $\abs{T^w_h}$. The other components of $T^w$ have contents $>w$. The midpoint of each of them has a distance $<8c$ from the midpoint of a selected component of type~2 with a content $>w$. So they contribute at most $N_2(w)\cdot2(9c+h)\le5h\,N_2(w)$. Hence
+\begin{equation}\label{heavy1}
+v\le w+C_0m\,\bigl(8+5h\,N_2(w)\bigr)\qquad(w\ge0) .
+\end{equation}
+
+\emph{Type 2.} Let $Q$ be a selected component of type~2, say in $S$, with the midpoint $y$ and the content $v$, and let $m'=\abs{S\cap[y-4c,y+4c]}$. The other far components have distances $\ge3c$ from $Q$ and exponents $\le c$. The components that are not far have distances $\ge\frac\varrho3$ from $Q$ and exponents $\le4C_0$. Since $\frac32(\frac13+\frac{12C_0}\varrho)<\frac{19C_0}\varrho$, we can take $\eps=19C_0/\varrho$ in Lemma~\ref{l:dec} and get $v\le w+C_0m'\abs{T^w_\eps}$. The components of $T^w$ at a distance $<2$ from $K$ contribute at most $6+2\eps$ to $\abs{T^w_\eps}$. The midpoint of every other component of $T^w$ has a distance $<1$ from the midpoint of a selected component of type~1 with a content $>w$; so these components contribute at most $(5R+N_1(w))(3+2\eps)$. As $6+2\eps\le40C_0/\varrho$, we get
+\begin{equation}\label{heavy2}
+v\le w+\frac{40C_0^2}\varrho\,m'\,\bigl(6R+N_1(w)\bigr)\qquad(w\ge0) .
+\end{equation}
+
+\emph{End of the proof.} We use Lemma~\ref{l:seq} for the selected components of type~1 with a distance $\ge R$, with the weights $h^{-1/2}$ and the masses $5C_0h^{1/2}m$, and for the selected components of type~2, with the weights $1$ and the masses $40C_0^2\varrho^{-1}h^{1/2}m'$. So $N(w)=h^{-1/2}N_1(w)+N_2(w)$. Let $P=6Rh^{-1/2}$. Then \eqref{heavy1} and \eqref{heavy2} imply \eqref{seq}, because $5hP\ge8$. The intervals $[y-\frac12,y+\frac12]$ that belong to one of the sets have no common inner points and meet only far components, and the same is true for the intervals $[y-4c,y+4c]$. So the sum of the numbers $m$ and the sum of the numbers $m'$ are at most $g_1\le14c$. Ten times the sum of all masses is at most
+\[
+140\,c\,h^{1/2}\Bigl(5C_0+\frac{40C_0^2}\varrho\Bigr)\le\frac{6300\,C_0^2h^{1/2}}\varrho\,c\le\alpha c .
+\]
+Lemma~\ref{l:seq} gives $N_2(\alpha c)\le2P=300C_0h^{-3/2}$. Every component as in the lemma has its midpoint at a distance $<8c$ from the midpoint of a selected component of type~2 with a content $>\alpha c$, and its length is at most $2c$. So we can take $\nu_0=300C_0h^{-3/2}$.
+\end{proof}
+
+\subsection{The constants}\label{s:const}
+All constants in the proof of Theorem~\ref{t:two} are absolute. They are chosen in the following order.
+\begin{enumerate}
+\item[1.] $D=20000$ and $\theta=\frac{10\log D}D<0.005$; $\eps'=\frac1{40000}$.
+\item[2.] $C(\eps')$ and $r(\eps')$ from Proposition~\ref{p:main}. Then $r_0\le r(\eps')$ with $C(\eps')r_0^{1/2}\le0.01$.
+\item[3.] $B_1\ge2$ with $C(\eps')B_1^{-1/2}\le0.01$, and an integer $k_0$ with $10\,C(\eps')\le0.01\,k_0$.
+\item[4.] $\varrho=B_1^{-k_0}r_0$, and $C_*=C_*(\varrho)\ge1$ from Lemma~\ref{l:cg}.
+\item[5.] $\alpha=\eps_1=\frac1{2000\,C_*}$, and $\nu_0=\nu_0(\alpha,\varrho)$ from Lemma~\ref{l:heavy}; we may assume that $\nu_0\ge1$ is an integer.
+\item[6.] $\vartheta_0=\min\bigl\{\vartheta_2(\eps',\varrho,\nu_0),\frac\varrho{8(\nu_0+1)}\bigr\}$ and $\vartheta_i=(8\nu_0)^{-i}\vartheta_0$ for $1\le i\le2\nu_0$.
+\item[7.] $\eta$, so small that all results that we use can be applied for the finitely many values of the parameters $r$ and $\vartheta$ that occur, and then $\eta_*=\frac\eta4$.
+\end{enumerate}
+
+\subsection{Proof of Theorem~\ref{t:two}}\label{s:prooftwo}
+Let $S_0,T_0$ be finite unions with components $K_0$, $K_0'$ of length $1$ and $\abs{S_0\setminus K_0},\abs{T_0\setminus K_0'}\le\eta_*$. We show
+\begin{equation}\label{goal}
+2A(S_0,T_0)\le\abs{S_0}\abs{T_0}-0.05\,\bigl(d(S_0)+d(T_0)\bigr)-0.02\,g ,
+\end{equation}
+where $g$ is the total measure of the components of both sets at a distance $\ge\varrho_*:=\varrho$ from the long components. As $\kappa=2\pi A$, this is Theorem~\ref{t:two} with $c_*=0.02\,\pi$.
+
+\emph{Step 1: normalization.} Let $K\supset K_0$ and $K'\supset K_0'$ be the intervals of Lemma~\ref{l:fill}. Then $1\le\abs K\le\abs{S_0}+\abs{K\setminus S_0}\le1+\eta_*+2\theta\,d(S_0)\le1+2\eta_*$ by \eqref{long}, and the same holds for $K'$. We divide $S_0$ by $\abs K$ and $T_0$ by $\abs{K'}$, and we translate the sets such that $K=K'=[-\frac12,\frac12]$. For the new sets let $g$ be the total measure of the images of those components that are counted in \eqref{goal} for the old ones. If \eqref{goal} holds for the new sets with this $g$, then we multiply it by $\abs K\abs{K'}\ge1$ and get \eqref{goal} for the old ones, because $m$ and the measure are homogeneous. From now on $S_0$, $T_0$, $K_0$, $K_0'$ denote the new sets, $K=[-\frac12,\frac12]$, $S=S_0\cup K$ and $T=T_0\cup K$. Then \eqref{small} holds, $\abs{K\setminus K_0},\abs{K\setminus K_0'}\le\eta$, and by Lemma~\ref{l:fill}, whose inequalities are homogeneous,
+\begin{equation}\label{filled}
+\abs{S\setminus S_0}\le2\theta\,d(S_0),\qquad\abs{S\setminus K}\le20\log D\cdot d(S_0),
+\end{equation}
+and the same for $T$. The inequality \eqref{goal} is symmetric in the two sets. So we may assume
+\begin{equation}\label{order}
+d(T_0)\le d(S_0) .
+\end{equation}
+This order is important, because Proposition~\ref{p:main} gains only through the defect of the first set.
+
+Let $c$, $g_1$ and $g_*$ be the numbers of Section~\ref{s:cont2} for $S$, $T$ and $\varrho$. The components that are counted in $g$ are not contained in $K$, because before the dilation $\abs K,\abs{K'}\le1+2\eta_*$. They have distances $\ge\frac\varrho4$ from $K$, so $g\le g_*$. By Lemma~\ref{l:outer} for $S$ and $T$, with $\frac\varrho4$ in the place of $\varrho$,
+\begin{equation}\label{gstar}
+g_*\le2d(S)+2d(T)\le2(1+2\theta)\bigl(d(S_0)+d(T_0)\bigr)\le5\,d(S_0),
+\end{equation}
+because $d(S)=\abs S-2m(S)\le\abs{S_0}+\abs{S\setminus S_0}-2m(S_0)$.
+
+\emph{Step 2: removal of components.} \emph{Case I: $g_1\ge14c$.} We remove all far components from $S_0$ and $T_0$. \emph{Case II: $g_1<14c$.} We remove from $S_0$ and $T_0$ the components that have a distance $\ge\varrho$ from $K$ and a content $\le\alpha c$. In both cases let $S_0^h$, $T_0^h$ be the remaining sets, $S^h=S_0^h\cup K$, $T^h=T_0^h\cup K$, and let $l$ be the total measure of the removed components. The contents with respect to the pair $(S_0,T_0)$ are not larger than those with respect to $(S,T)$, by (X2). So Lemma~\ref{l:rem}, applied first to $S_0$ and then to $T_0$, gives
+\begin{equation}\label{cost}
+2A(S_0,T_0)\le\Delta+2A(S_0^h,T^h),\qquad\Delta=4c\le\tfrac27l\ \text{ in Case I},\qquad\Delta=4\alpha c\ \text{ in Case II}.
+\end{equation}
+
+\emph{Step 3: near and far parts.} \emph{Case I.} We put $r=\varrho$. All components of $S^h$ and $T^h$ other than $K$ have distances $<\frac\varrho2$ from $K$ and lengths $\le\eta$. So (G1)--(G4) hold for $S^h,T^h,S_0^h$ with $S_f=T_f=\emptyset$, $c=0$, $\nu=\nu_0$ and $\vartheta=\vartheta_0$.
+
+\emph{Case II.} By Lemma~\ref{l:heavy} the components of $S^h$ and $T^h$ at a distance $\ge\varrho$ from $K$ lie in at most $\nu_0$ intervals of length $18c$. We take only intervals that contain such a component. For $0\le k\le k_0$ let $t_k=B_1^k\varrho$, so $t_{k_0}=r_0$. Every component of $S^h$ or $T^h$ other than $K$ meets at most two of the sets
+\[
+U_k=\{x\in\R:t_k\le\dist(x,K)<t_{k+1}\},\qquad0\le k<k_0 .
+\]
+So there is a $k$ such that the components that meet $U_k$ have a total measure $\le\frac2{k_0}g_*$. We fix this $k$. The numbers
+\[
+t_k\Bigl(1+\frac i{2(\nu_0+1)}\Bigr),\qquad1\le i\le\nu_0+1 ,
+\]
+have mutual distances $\ge4\vartheta_0$. If $x$ runs through one of the intervals of length $18c<2\vartheta_0$, then $\dist(x,K)$ runs through an interval of at most this length, and this interval can come closer than $\vartheta_0$ to at most one of these numbers. So one of them, which we call $r$, has the property that no component of $S^h$ or $T^h$ has a point $x$ with $\abs{\dist(x,K)-r}<\vartheta_0$; for the components at a distance $<\varrho$ from $K$ this is clear, because $r-\vartheta_0>\varrho+\eta$. We have $t_k<r\le\frac32t_k\le r_0\le r(\eps')$. Let $S_n$ be the union of the components of $S^h$ in $\{\dist(x,K)<r\}$, let $S_f$ be the union of the other ones, and define $T_n$, $T_f$ in the same way. The distances of $S_f$ from $S_n$ and of $T_f$ from $T_n$ are at least $2\vartheta_0$, and $\abs{S_f},\abs{T_f}\le g_1$.
+
+It remains to form the clusters. For $0\le i\le2\nu_0$ we join two of the intervals that contain components of $S_f$ if their distance is less than $\vartheta_i$. This divides these intervals into chains. We do the same for $T_f$. Let $n(i)$ be the total number of chains for both sets. If $n(0)=0$, there are no far parts, and we proceed as in Case I, with the $r$ just found. Otherwise $1\le n(0)\le n(1)\le\dots\le n(2\nu_0)\le2\nu_0$, because each of the two sets has at most $\nu_0$ chains. So there is an $i<2\nu_0$ with $n(i)=n(i+1)$, and then the chains for $\vartheta_i$ and for $\vartheta_{i+1}$ are the same. We put $\vartheta=\vartheta_i$. Different chains have distances $\ge\vartheta_i=\vartheta$. The hull of a chain has at most the length $\nu_0(18c+\vartheta_{i+1})\le2\nu_0\vartheta_{i+1}=\frac\vartheta4$, if $\eta$ and therefore $c$ is small. So the unions of the components in the chains are clusters as in (G2). As $\vartheta_2(\eps',\cdot,\nu_0)$ is nondecreasing, $\vartheta\le\vartheta_2(\eps',\varrho,\nu_0)\le\vartheta_2(\eps',r,\nu_0)$. By (X2) the contents with respect to $(S^h,T^h)$ are at most $c$, and $c\le2C_*\eta$. So (G1)--(G4) hold with $\nu=\nu_0$ and $2C_*\eta$ in the place of $\eta$. For $r$ and $\vartheta$ there are only finitely many possible values.
+
+\emph{Step 4: the main estimate.} Let $S_{0n}^h=S_0^h\cap S_n$ and $T_{0n}^h=T_0^h\cap T_n$; in Case I let $S_n=S^h$, $T_n=T^h$. We put
+\[
+a_0=d(S_{0n}^h),\qquad b=\abs{S_f},\qquad b'=\abs{T_f},\qquad X=a_0+b+b'+l .
+\]
+Since $m(S_0)\ge m(S_{0n}^h)$, we have $d(S_0)\le\abs{S_{0n}^h}+b+l-2m(S_{0n}^h)=a_0+b+l\le X$. So by \eqref{filled}, \eqref{order}, \eqref{gstar} and Lemma~\ref{l:cg}
+\begin{gather*}
+\abs{S^h\setminus S_0^h},\ \abs{T^h\setminus T_0^h}\le2\theta X,\qquad\abs{S_n\setminus K},\ \abs{T_n\setminus K}\le20\log D\cdot X,\\
+g_*\le5X,\qquad c\le5\,C_*X .
+\end{gather*}
+
+\emph{The sum over the clusters.} Let $L$ be as in Proposition~\ref{p:main}. By \eqref{lambda} $\lambda(x)^2=1+\frac1{4p(1+p)}$ for $\abs x=\frac12+p$, so $\lambda(x)\le1+\frac12p^{-1/2}$. Let $Q$ be a cluster and $p$ the distance of $x_Q$ from $K$. If $p\ge\frac12t_{k+1}=\frac12B_1t_k$, then $r^{1/2}\lambda(x_Q)\le r_0^{1/2}+\frac12(\frac{2r}{B_1t_k})^{1/2}\le r_0^{1/2}+B_1^{-1/2}$. If $p<\frac12t_{k+1}$, then all components of $Q$ meet $U_k$, and $r^{1/2}\lambda(x_Q)\le1$, because $p\ge r$. So
+\[
+r^{1/2}L\le\frac2{k_0}\,g_*+(r_0^{1/2}+B_1^{-1/2})(b+b')\le\Bigl(\frac{10}{k_0}+r_0^{1/2}+B_1^{-1/2}\Bigr)X ,
+\]
+and $C(\eps')r^{1/2}L\le0.03X$.
+
+\emph{Conclusion.} We have $2m(S_{0n}^h)=\abs{S_{0n}^h}-a_0$ and $1+\abs{T_n\setminus K}=\abs{T_n}\le\abs{T_{0n}^h}+2\theta X$. All sets $S_n$, $T_n$ have measures between $0.95$ and $1.05$, and the same is true for $S_{0n}^h$ and $T_{0n}^h$. Proposition~\ref{p:main} gives
+\begin{align*}
+2A(S_0^h,T^h)&\le(\abs{S_{0n}^h}-a_0)\bigl(\abs{T_{0n}^h}+2\theta X\bigr)+1.05\,\eps'\bigl(40\log D+2\bigr)X+\bigl(\tfrac12+\eps'\bigr)b'+0.03X+\eps_1 c\\
+&\le\abs{S_{0n}^h}\abs{T_{0n}^h}-0.9\,a_0+\tfrac12b'+\bigl(2.1\,\theta+50\,\eps'\log D+0.03+5\,\eps_1 C_*\bigr)X .
+\end{align*}
+On the other hand
+\[
+\abs{S_0}\abs{T_0}\ge\abs{S_{0n}^h}\abs{T_{0n}^h}+0.9\,(b+b'+l) .
+\]
+With \eqref{cost}, where $\Delta\le\frac27l$ or $\Delta\le20\alpha C_*X\le0.01X$, we obtain
+\[
+2A(S_0,T_0)\le\abs{S_0}\abs{T_0}-0.9X+\tfrac12b'+\tfrac27l+0.1X\le\abs{S_0}\abs{T_0}-0.2X ,
+\]
+because $2.1\theta\le0.011$, $50\eps'\log D\le0.013$ and $5\eps_1 C_*\le0.0025$. Finally $X\ge d(S_0)\ge\frac12(d(S_0)+d(T_0))$ and $X\ge\frac15g_*\ge\frac15g$. So $0.2X\ge0.05(d(S_0)+d(T_0))+0.02g$. This is \eqref{goal}.\qed
+
+\section{One small defect: proof of Theorem~\ref{t:main} and of Corollary~\ref{c:meas}}\label{s:proof}
+
+\subsection{Two small defects}\label{s:twosmall}
+Theorem~\ref{t:two} needs long components. If we only know that the defects of $S$ and $T$ are small, then we have to fill short gaps first, and the gain in Theorem~\ref{t:two} is given in terms of the defects of the larger sets. We fill only gaps that are so short that their measure is much smaller than the powers of the defect that are lost later. In the proof we suppose that the claim is false. Then the defects of the larger sets are very small by Theorem~\ref{t:two}, and Proposition~\ref{p:light} leads back to the original sets.
+
+\begin{proposition}\label{p:small}
+There is an absolute constant $d_0\in(0,\frac1{10}]$ such that $A(S,T)\le\frac12$ for all finite unions $S,T$ with $\abs S=\abs T=1$ and $d(S),d(T)\le d_0$.
+\end{proposition}
+\begin{proof}
+Let $\delta=\max\{d(S),d(T)\}\le d_0$. In the proof $d_0$ is as small as necessary, and constants $C$ are absolute. If $S$ has a gap, then $d(S)>0$: let $q>0$ be the measure of the points of $S$ that are separated by a gap of length $g$ from a point $x_0$ with $u_S(x_0)=m(S)$, and use Lemma~\ref{l:mass} with $G=\min\{g,\frac q{200}\}$. So if $\delta=0$, then $S$ and $T$ are intervals, and $A(S,T)\le\frac12$ by (X5). Let $\delta>0$ and suppose that
+\[
+2A(S,T)>1 .
+\]
+We derive a contradiction. Let $G=\delta^4$.
+
+\emph{Step 1: windows.} Let $u_S(x_0)=m(S)$, and let $J_S$ be the hull of the components of $S$ with a gap distance $<G$ from $x_0$. Let $q=40\,\delta\log\frac1\delta$; so $q\ge200\,G$. If the points of $S$ on one side of $x_0$ with a gap distance $\ge G$ had a measure $\ge q$, then Lemma~\ref{l:mass} would give $d(S)\ge\frac q{10\log(q/G)}$. Here $\frac qG=40\,\delta^{-3}\log\frac1\delta<\delta^{-4}$, so the right side is larger than $\frac q{40\log(1/\delta)}=\delta$. This is false. Hence
+\begin{equation}\label{win}
+\abs{S\setminus J_S}\le80\,\delta\log\frac1\delta,\qquad\abs{J_S\setminus S}\le2G .
+\end{equation}
+Let $S^\sharp=S\cup J_S$. Then $J_S$ is a component of $S^\sharp$. We define $J_T$ and $T^\sharp$ in the same way. If $\delta$ is small, then $\abs{J_S},\abs{J_T}\ge\frac12$, and we can apply Theorem~\ref{t:two} to the sets $\abs{J_S}^{-1}S^\sharp$ and $\abs{J_T}^{-1}T^\sharp$. By (X4) it gives with an absolute constant $c>0$
+\[
+1<2A(S,T)\le2A(S^\sharp,T^\sharp)\le\abs{S^\sharp}\abs{T^\sharp}-c\bigl(d(S^\sharp)+d(T^\sharp)\bigr)\le(1+2G)^2-c\bigl(d(S^\sharp)+d(T^\sharp)\bigr).
+\]
+So there is an absolute constant $C_5\ge10$ with
+\begin{equation}\label{gain}
+d(S^\sharp)\le C_5G\qquad\text{and}\qquad d(T^\sharp)\le C_5G .
+\end{equation}
+
+\emph{Step 2: a better window.} By symmetry we may assume $d(T)=\delta$. Let $u_{S^\sharp}(x_1)=m(S^\sharp)$, and let $J$ be the hull of the components of $S^\sharp$ with a gap distance $<G$ from $x_1$, where now the gaps of $S^\sharp$ are counted. Let $q=20\,C_5G\log\frac1G$; so $q\ge200\,G$, because $C_5\ge10$. If the points of $S^\sharp$ on one side of $x_1$ with a gap distance $\ge G$ had a measure $\ge q$, then Lemma~\ref{l:mass} for the set $\abs{S^\sharp}^{-1}S^\sharp$ would give $d(S^\sharp)\ge\frac q{10\log(q/G)}$. As $\frac qG=20\,C_5\log\frac1G<\frac1G$, the right side is larger than $2C_5G$. This contradicts \eqref{gain}. So
+\[
+\abs{S^\sharp\setminus J}\le\mu:=40\,C_5\,G\log\frac1G,\qquad\abs J\le\abs{S^\sharp}+2G\le1+4G .
+\]
+By Lemma~\ref{l:near}, for $\abs{J_S}^{-1}S^\sharp$, the point $x_1$ lies in $J_S$, so $J_S\subset J$. Every component of $S$ is contained in $J_S$, or it is a component of $S^\sharp$. So every component of $S$ is contained in $J$ or disjoint from $J$, and $\abs{S\setminus J}\le\mu$.
+
+\emph{Step 3: back to $S$.} Let $s=(\mu/c_1)^{1/3}$ with the constant $c_1$ of Proposition~\ref{p:light}. We have $s\le1$ and $\abs J\le2$ if $\delta$ is small. Proposition~\ref{p:light} with $\eta=s$ says that all components of $S$ at a distance $\ge s$ from $J$ have contents $\le s$ with respect to $T$. The other components lie in an interval $J'$ of length at most $\abs J+2(s+\mu)$. Lemma~\ref{l:rem}, (X2) and (X5) give
+\[
+1<2A(S,T)\le2s+2A(J',T)\le2s+\abs{J'}\cdot2m(T)\le2s+(1+4G+2s+2\mu)(1-\delta) .
+\]
+So $\delta\le4s+4G+2\mu\le C\bigl(\delta^4\log\frac1\delta\bigr)^{1/3}$, that is $1\le C\bigl(\delta\log\frac1\delta\bigr)^{1/3}$. This is false for $\delta\le d_0$, if $d_0$ is small enough.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:main}}\label{s:proofone}
+Let $d_0$ be the constant of Proposition~\ref{p:small}, let $c$ be the constant of Theorem~\ref{t:diff}, and
+\[
+d_*=\min\{d_0,\,c\,d_0^3\} .
+\]
+Let $E,\Sigma$ be finite unions as in Theorem~\ref{t:main}. The inequality $\kappa(E,\Sigma)\le\pi\abs E\abs\Sigma$ means $A(E,\Sigma)\le\frac12\abs E\abs\Sigma$. It is symmetric, and by (X4) and $d(aE)=a\,d(E)$ we may assume $\abs E=\abs\Sigma=1$ and $d(E)\le d_*$. If $d(\Sigma)\le d_0$, then the claim is Proposition~\ref{p:small}. If $d(\Sigma)>d_0$, then $d(E)\le c\,d_0^3<c\,d(\Sigma)^3$, and Theorem~\ref{t:diff} gives $\kappa(E,\Sigma)\le\pi(1-\frac12d(\Sigma))<\pi$.\qed
+
+\subsection{Proof of Corollary~\ref{c:meas}}\label{s:proofcor}
+Let $\Sigma$ be a finite union with $N$ components and $d(\Sigma)<d_*\abs\Sigma$, and let $\eps\in(0,1]$. If $\abs E=0$, then $C(E,T\Sigma)\le1$. Since $C(aE,\Sigma)=C(E,a\Sigma)$ for $a>0$, we may therefore assume $\abs\Sigma=1$ and $\abs E=1$. By \cite[Lemma~2.1]{SI} we have to show
+\begin{equation}\label{cor}
+\delta(E,T\Sigma)\ge C^{-1}e^{-(\pi+\eps)T}\qquad\text{for all }T>0
+\end{equation}
+and for all measurable sets $E$ with $\abs E=1$, with a constant $C=C(\Sigma,\eps)$. For $T\le1$ this is Nazarov's inequality. Let $T\ge1$. We follow the proof of \cite[Theorem~1.3(c)]{SI}, with Theorem~\ref{t:main} in the place of the assumption there. Since $\Sigma$ is fixed, the compactness argument is replaced by a finite family of sets. In the following $C$ depends only on $\Sigma$, $\eps$ and on numbers that are chosen depending on $\Sigma$ and $\eps$.
+
+\emph{Finitely many cells.} Let $\eps_1\in(0,1]$. The set $T\Sigma$ is the union of $N$ intervals of length at most $T$. By \cite[Lemma~2.2]{SI} there is a number $Q=Q(N,\eps_1)$ and a set $E_*$, which is empty or a union of at most $Q$ intervals, with $\abs{E_*}\le1+\eps_1$ and
+\[
+\delta(E,T\Sigma)\ge C^{-1}e^{-\eps_1T}\,\delta(E_*,T\Sigma) .
+\]
+If $E_*$ is empty, then $\delta(E_*,T\Sigma)=1$ and we are done.
+
+\emph{Localization.} Let $h\in(0,1]$. By \cite[Lemma~6.1]{SI} there are a number $D=D(Q,h)$ and a nonempty union $E_1$ of components of $E_*$ such that neighbouring components of $E_1$ have distances less than $D\abs{E_*}\le2D$ and
+\[
+\delta(E_*,T\Sigma)\ge C^{-1}e^{-2hT}\,\delta\bigl(E_1,T\Sigma+[0,hT]\bigr)\ge C^{-1}e^{-2hT}\,\delta(E_1,T\Sigma_h),
+\]
+because $T\Sigma+[0,hT]\subset T\Sigma_h$. After a translation $E_1\subset[0,R]$ with $R=2+2QD$.
+
+\emph{Finitely many shapes.} Let $h_1\in(0,1]$. We divide $\R$ into the intervals $[jh_1,(j+1)h_1]$ with integers $j$. Let $E_2$ be the union of those intervals that meet $E_1$. Then $E_1\subset E_2$ and $\abs{E_2}\le\abs{E_1}+2Qh_1$. The set $E_2$ belongs to a finite family $\mathcal E$ of finite unions, which depends only on $R$ and $h_1$. As $h\to0$, $\abs{\Sigma_h}\to\abs\Sigma$ and $m(\Sigma_h)\to m(\Sigma)$ by (M3). So $d(\Sigma_h)\le d_*\abs{\Sigma_h}$ if $h$ is small, and Theorem~\ref{t:main} gives $\kappa(E_2,\Sigma_h)\le\pi\abs{E_2}\abs{\Sigma_h}$ for the finitely many sets $E_2\in\mathcal E$. Hence there is $C$ with
+\[
+\delta(E_1,T\Sigma_h)\ge\delta(E_2,T\Sigma_h)\ge C^{-1}\exp\bigl(-(\pi\abs{E_2}\abs{\Sigma_h}+h)T\bigr)\qquad(T\ge1) .
+\]
+
+\emph{Conclusion.} We have $\abs{\Sigma_h}\le1+2Nh$. The three inequalities give \eqref{cor} with the exponent
+\[
+\eps_1+3h+\pi(1+\eps_1+2Qh_1)(1+2Nh)
+\]
+in the place of $\pi+\eps$. We choose first $\eps_1$ so small that $\eps_1+\pi(1+\eps_1)\le\pi+\frac\eps3$; this determines $Q$. Then we choose $h$, depending on $\Sigma$ and $\eps$; this determines $D$ and $R$. Finally we choose $h_1$, depending on $Q$. So the exponent is at most $\pi+\eps$.\qed
+
+\section{Remarks and open questions}\label{s:rem}
+
+\begin{remark}[the constants]\label{r:const}
+We have not computed $d_*$. In Theorem~\ref{t:diff} the constant is explicit up to the constant $C_0$ of Nazarov's inequality. The constants in Theorem~\ref{t:two} come from Proposition~\ref{p:main}. No compactness argument is used in its proof, so they could be computed in principle, but they are extremely small: the number $\varrho_*$ is a large negative power of a large number, and the number of clusters depends on $\varrho_*$. We have not tried to improve them.
+\end{remark}
+
+\begin{remark}[where the measure is used]\label{r:measure}
+In the main term of the main estimate the measure of $T_n\setminus K$ comes in only through the inequality $e_-+e_+\le(1+2r)M_T$ of Lemma~\ref{l:edge}(a), that is, through $u_{T_n}(0)\le\frac12\abs{T_n}$. The set $S_{0n}$ comes in through $m(S_{0n})$. So one can expect that $2A(S,T)$ is close to $4m(S)m(T)$ if all components of both sets are close to the long ones; this is at most $\abs S\abs T$, with equality only for two intervals. For the far components of $T$ the proof gives the cost $\frac12\abs{T_f}$, up to small errors, in the place of $\abs{T_f}$.
+\end{remark}
+
+\begin{question}\label{q:uniform}
+Is there for every $\eps>0$ a constant $C_\eps$ with $C(E,\Sigma)\le C_\eps e^{(\pi+\eps)\abs E\abs\Sigma}$ for all measurable sets $E$ of finite measure and all finite unions $\Sigma$ with $d(\Sigma)\le\frac12d_*\abs\Sigma$? In Corollary~\ref{c:meas} the constant depends on $\Sigma$. For a fixed number of components one can use the compactness argument of \cite[Section~6]{SI}; the question is about sets $\Sigma$ with arbitrarily many components.
+\end{question}
+
+\begin{question}\label{q:far}
+Is $\kappa(E,\Sigma)\le\pi\abs E\abs\Sigma$ for all finite unions $E$ and $\Sigma$? By Theorem~\ref{t:main} and \cite{TwI} it is enough to consider sets with at least three components whose defects are larger than $d_*$ times their measures. A first test case is a pair of sets, each of which consists of three intervals of comparable lengths at comparable distances, one of them shorter than a quarter of the measure of the set. (If all components of one of the two sets have at least a quarter of its measure, then the answer is yes; see \cite{PS}.)
+\end{question}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+\bibitem{AS} L.~D.~Abreu, M.~Speckbacher, \emph{Optimal concentration in the Paley--Wiener space}, preprint, arXiv:2607.19192 (2026).
+\bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), no.~3, 258--267, doi:10.1016/0022-1236(77)90056-8.
+\bibitem{Fuc} W.~H.~J.~Fuchs, \emph{On the eigenvalues of an integral equation arising in the theory of band-limited signals}, J.\ Math.\ Anal.\ Appl.\ \textbf{9} (1964), no.~3, 317--330, doi:10.1016/0022-247X(64)90017-4.
+\bibitem{Iv} Curated by Paata Ivanisvili, \emph{On the exponent in the Amrein--Berthier--Nazarov uncertainty inequality}, preprint, 2026.
+\bibitem{TI} Curated by Paata Ivanisvili, \emph{Two intervals of equal length against an arbitrary set in the uncertainty principle}, preprint, 2026.
+\bibitem{TwI} Curated by Paata Ivanisvili, \emph{The exponent in the Amrein--Berthier--Nazarov inequality for two intervals against an arbitrary set}, preprint, 2026.
+\bibitem{SI} Curated by Paata Ivanisvili, \emph{Short intervals and optimal shapes in the Amrein--Berthier--Nazarov uncertainty inequality}, preprint, 2026.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{PS} Curated by Paata Ivanisvili, problem sheet N131 of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem{Ran} T.~Ransford, \emph{Potential theory in the complex plane}, London Mathematical Society Student Texts \textbf{28}, Cambridge University Press, Cambridge, 1995.
+\bibitem{Zel} D.~Zelent, \emph{Stability of concentration in the Paley--Wiener space}, preprint, arXiv:2610.01299 (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,128 @@
+# Curated by Paata Ivanisvili
+=== martin.py
+0.49999999928656913 1.118033988749895 1.118033988749895
+two intervals: max 0.5080179824341999 <= 0.9  check (M1) dy vs P/sqrt: 2.7491700219289275 2.7491700219289283
+=== t_seq.py
+largest quotient threshold/sum(mu), random: 1.8571519738082465
+1.5 0.5 2.135000469358554
+1.5 1.0 2.135000469358554
+2 0.5 1.9333333333333333
+2 1.0 1.9333333333333333
+3 0.5 1.4583333333333333
+3 1.0 1.4583333333333333
+4 0.5 1.2962962962962963
+4 1.0 1.2962962962962963
+=== t_edge2.py
+5.4(a) max quotient 0.7125781124661327 (0.002685988164532209, 0.002068729291404552, 5.886261652536251e-09, 2)  5.4(b) 1.3920384758036828  5.4(c): needed C 1.5636405663740907  lower side -0.4721709030737258
+=== t_outer.py
+eta = 0.01 * rho: largest g/(2 d(E)) = 0.5006 (must be <=1 for small eta)
+eta = 0.001 * rho: largest g/(2 d(E)) = 0.5 (must be <=1 for small eta)
+eta = 0.0001 * rho: largest g/(2 d(E)) = 0.4999 (must be <=1 for small eta)
+=== t_mass.py
+sets that satisfy the hypothesis: 3000 of 18995 random sets; smallest d(S)*10 log(q/G)/q = 5.042410567185159 (must be >=1) (np.float64(0.04357714501653759), np.float64(3.1722201191891826e-05), np.float64(0.0030411848525315754))
+2R^2<= 0.5050124999999999  .88*.45/.5051= 0.7840031676895665  arsinh 1= 0.881373587019543  x1>= -0.22362077273813344  R-x1<= 0.7261207727381334
+value at L=5.29: 1.6529469815953224 log200= 5.298317366548036  log(1.08+1/200)= 0.08157998699242285  14/3+2*.082= 4.830666666666667
+min arsinh/(min(s,1)): 0.8813742799840188
+=== t_dual.py
+Lam=20 eps=0.1 r=1e-09 rho=395 cos=0.1: main 1.00183; elsewhere*rho -0.0001; Gamma_1*rho 0.0004
+Lam=20 eps=0.1 r=1e-09 rho=395 cos=1.0: main 0.99951; elsewhere*rho -0.0001; Gamma_1*rho -0.1220
+Lam=20 eps=0.1 r=1e-13 rho=39528 cos=0.1: main 1.00183; elsewhere*rho -0.0001; Gamma_1*rho 0.0004
+Lam=20 eps=0.1 r=1e-13 rho=39528 cos=1.0: main 0.99951; elsewhere*rho -0.0001; Gamma_1*rho -0.1220
+Lam=20 eps=0.3 r=1e-09 rho=395 cos=0.3: main 1.00148; elsewhere*rho -0.0007; Gamma_1*rho -0.0147
+Lam=20 eps=0.3 r=1e-09 rho=395 cos=1.0: main 0.99951; elsewhere*rho -0.0007; Gamma_1*rho -0.1220
+Lam=20 eps=0.3 r=1e-13 rho=39528 cos=0.3: main 1.00147; elsewhere*rho -0.0007; Gamma_1*rho -0.0147
+Lam=20 eps=0.3 r=1e-13 rho=39528 cos=1.0: main 0.99951; elsewhere*rho -0.0007; Gamma_1*rho -0.1220
+Lam=60 eps=0.1 r=1e-09 rho=132 cos=0.1: main 1.00021; elsewhere*rho -0.0001; Gamma_1*rho -0.0014
+Lam=60 eps=0.1 r=1e-09 rho=132 cos=1.0: main 0.99995; elsewhere*rho -0.0001; Gamma_1*rho -0.1241
+Lam=60 eps=0.1 r=1e-13 rho=13176 cos=0.1: main 1.00020; elsewhere*rho -0.0001; Gamma_1*rho -0.0014
+Lam=60 eps=0.1 r=1e-13 rho=13176 cos=1.0: main 0.99995; elsewhere*rho -0.0001; Gamma_1*rho -0.1241
+Lam=60 eps=0.3 r=1e-09 rho=132 cos=0.3: main 1.00017; elsewhere*rho -0.0007; Gamma_1*rho -0.0164
+Lam=60 eps=0.3 r=1e-09 rho=132 cos=1.0: main 0.99994; elsewhere*rho -0.0007; Gamma_1*rho -0.1241
+Lam=60 eps=0.3 r=1e-13 rho=13176 cos=0.3: main 1.00016; elsewhere*rho -0.0007; Gamma_1*rho -0.0164
+Lam=60 eps=0.3 r=1e-13 rho=13176 cos=1.0: main 0.99994; elsewhere*rho -0.0007; Gamma_1*rho -0.1241
+Lam=200 eps=0.1 r=1e-13 rho=3953 cos=0.1: main 1.00002; elsewhere*rho -0.0001; Gamma_1*rho -0.0020
+Lam=200 eps=0.1 r=1e-13 rho=3953 cos=1.0: main 1.00000; elsewhere*rho -0.0001; Gamma_1*rho -0.1247
+Lam=200 eps=0.3 r=1e-09 rho=40 cos=0.3: main 1.00005; elsewhere*rho -0.0007; Gamma_1*rho -0.0170
+Lam=200 eps=0.3 r=1e-09 rho=40 cos=1.0: main 1.00004; elsewhere*rho -0.0007; Gamma_1*rho -0.1247
+Lam=200 eps=0.3 r=1e-13 rho=3953 cos=0.3: main 1.00001; elsewhere*rho -0.0007; Gamma_1*rho -0.0170
+Lam=200 eps=0.3 r=1e-13 rho=3953 cos=1.0: main 1.00000; elsewhere*rho -0.0007; Gamma_1*rho -0.1247
+Lam=600 eps=0.1 r=1e-13 rho=1318 cos=0.1: main 1.00000; elsewhere*rho -0.0001; Gamma_1*rho -0.0022
+Lam=600 eps=0.1 r=1e-13 rho=1318 cos=1.0: main 1.00000; elsewhere*rho -0.0001; Gamma_1*rho -0.1249
+Lam=600 eps=0.3 r=1e-13 rho=1318 cos=0.3: main 1.00000; elsewhere*rho -0.0007; Gamma_1*rho -0.0172
+Lam=600 eps=0.3 r=1e-13 rho=1318 cos=1.0: main 1.00000; elsewhere*rho -0.0007; Gamma_1*rho -0.1249
+largest quotient on the main part 1.0018327622604366 ; largest value elsewhere (times rho) -7.675059367543388e-05
+=== t_content.py
+T=K                          t=10..14  content slope 0.1125   lambda|Q|/2 = 0.1123
+T=K                          t=18..24  content slope 0.1116   lambda|Q|/2 = 0.1123
+T=K+[.62,.72]                t=10..14  content slope 0.1012   lambda|Q|/2 = 0.1123
+T=K+[.62,.72]                t=18..24  content slope 0.1240   lambda|Q|/2 = 0.1123
+T=K+[.75,.85]                t=10..14  content slope 0.1172   lambda|Q|/2 = 0.1123
+T=K+[.75,.85]                t=18..24  content slope 0.1161   lambda|Q|/2 = 0.1123
+T=K+[-.85,-.75]+[1.5,1.6]    t=10..14  content slope 0.1173   lambda|Q|/2 = 0.1123
+T=K+[-.85,-.75]+[1.5,1.6]    t=18..24  content slope 0.1158   lambda|Q|/2 = 0.1123
+=== t_far.py
+far/far same side        t=8..10 slope 2A~0.9947 |S||T|=1.2100 4m(S)m(T)=1.0029 2m(S)|T|=1.1016
+far/far same side        t=12..16 slope 2A~1.0036 |S||T|=1.2100 4m(S)m(T)=1.0029 2m(S)|T|=1.1016
+far/far same side        t=16..22 slope 2A~1.0050 |S||T|=1.2100 4m(S)m(T)=1.0029 2m(S)|T|=1.1016
+far/far opposite         t=8..10 slope 2A~0.9947 |S||T|=1.2100 4m(S)m(T)=1.0029 2m(S)|T|=1.1016
+far/far opposite         t=12..16 slope 2A~1.0036 |S||T|=1.2100 4m(S)m(T)=1.0029 2m(S)|T|=1.1016
+far/far opposite         t=16..22 slope 2A~1.0050 |S||T|=1.2100 4m(S)m(T)=1.0029 2m(S)|T|=1.1016
+far/far two              t=8..10 slope 2A~0.9896 |S||T|=1.4160 4m(S)m(T)=1.0052 2m(S)|T|=1.1834
+far/far two              t=12..16 slope 2A~0.9997 |S||T|=1.4160 4m(S)m(T)=1.0052 2m(S)|T|=1.1834
+far/far two              t=16..22 slope 2A~1.0043 |S||T|=1.4160 4m(S)m(T)=1.0052 2m(S)|T|=1.1834
+far .2/.2                t=8..10 slope 2A~1.0170 |S||T|=1.4400 4m(S)m(T)=1.0106 2m(S)|T|=1.2063
+far .2/.2                t=12..16 slope 2A~1.0153 |S||T|=1.4400 4m(S)m(T)=1.0106 2m(S)|T|=1.2063
+far .2/.2                t=16..22 slope 2A~1.0089 |S||T|=1.4400 4m(S)m(T)=1.0106 2m(S)|T|=1.2063
+near/near                t=8..10 slope 2A~1.0941 |S||T|=1.0983 4m(S)m(T)=1.0341 2m(S)|T|=1.0657
+near/near                t=12..16 slope 2A~0.9924 |S||T|=1.0983 4m(S)m(T)=1.0341 2m(S)|T|=1.0657
+near/near                t=16..22 slope 2A~1.0320 |S||T|=1.0983 4m(S)m(T)=1.0341 2m(S)|T|=1.0657
+near S, near T opposite  t=8..10 slope 2A~1.0941 |S||T|=1.0983 4m(S)m(T)=1.0341 2m(S)|T|=1.0657
+near S, near T opposite  t=12..16 slope 2A~0.9924 |S||T|=1.0983 4m(S)m(T)=1.0341 2m(S)|T|=1.0657
+near S, near T opposite  t=16..22 slope 2A~1.0320 |S||T|=1.0983 4m(S)m(T)=1.0341 2m(S)|T|=1.0657
+near/far                 t=8..10 slope 2A~1.0343 |S||T|=1.2078 4m(S)m(T)=1.0411 2m(S)|T|=1.1436
+near/far                 t=12..16 slope 2A~1.0818 |S||T|=1.2078 4m(S)m(T)=1.0411 2m(S)|T|=1.1436
+near/far                 t=16..22 slope 2A~1.0416 |S||T|=1.2078 4m(S)m(T)=1.0411 2m(S)|T|=1.1436
+=== t_pairs2.py
+20 mix   t=9..11 2A~1.0460 |S||T|=1.2211 4mm=1.0924
+20 mix   t=13..15 2A~1.0953 |S||T|=1.2211 4mm=1.0924
+20 mix   t=18..20 2A~1.1076 |S||T|=1.2211 4mm=1.0924
+18 near  t=9..11 2A~1.0450 |S||T|=1.3175 4mm=1.1488
+18 near  t=13..15 2A~1.2505 |S||T|=1.3175 4mm=1.1488
+18 near  t=18..20 2A~1.0740 |S||T|=1.3175 4mm=1.1488
+12 near  t=9..11 2A~1.0229 |S||T|=1.3339 4mm=1.1768
+12 near  t=13..15 2A~1.2755 |S||T|=1.3339 4mm=1.1768
+12 near  t=18..20 2A~1.2034 |S||T|=1.3339 4mm=1.1768
+35 mix   t=9..11 2A~1.1366 |S||T|=1.2354 4mm=1.0832
+35 mix   t=13..15 2A~1.0917 |S||T|=1.2354 4mm=1.0832
+35 mix   t=18..20 2A~0.9986 |S||T|=1.2354 4mm=1.0832
+=== t_pairs.py
+20 mix   2A~1.1960 |S||T|=1.2211 4m(S)m(T)=1.0924 d(S)=0.0569 d(T)=0.0629 comps 4 2 ratio 0.9795
+18 near  2A~1.2484 |S||T|=1.3175 4m(S)m(T)=1.1488 d(S)=0.0758 d(T)=0.0762 comps 4 2 ratio 0.9475
+12 near  2A~1.2601 |S||T|=1.3339 4m(S)m(T)=1.1768 d(S)=0.0420 d(T)=0.1015 comps 2 2 ratio 0.9447
+35 mix   2A~1.1669 |S||T|=1.2354 4m(S)m(T)=1.0832 d(S)=0.0747 d(T)=0.0667 comps 4 4 ratio 0.9445
+30 near  2A~1.1300 |S||T|=1.2017 4m(S)m(T)=1.0740 d(S)=0.0527 d(T)=0.0673 comps 3 2 ratio 0.9403
+25 far   2A~1.0109 |S||T|=1.0782 4m(S)m(T)=1.0028 d(S)=0.0542 d(T)=0.0200 comps 2 2 ratio 0.9376
+45 near  2A~1.2300 |S||T|=1.3149 4m(S)m(T)=1.1418 d(S)=0.0779 d(T)=0.0783 comps 3 4 ratio 0.9354
+29 mix   2A~1.0851 |S||T|=1.1723 4m(S)m(T)=1.0555 d(S)=0.0194 d(T)=0.0936 comps 2 3 ratio 0.9256
+27 near  2A~1.1932 |S||T|=1.2893 4m(S)m(T)=1.1257 d(S)=0.1014 d(T)=0.0489 comps 4 2 ratio 0.9255
+ 9 near  2A~1.2247 |S||T|=1.3251 4m(S)m(T)=1.1220 d(S)=0.1396 d(T)=0.0477 comps 2 3 ratio 0.9242
+44 mix   2A~1.0325 |S||T|=1.1314 4m(S)m(T)=1.0101 d(S)=0.0449 d(T)=0.0726 comps 3 3 ratio 0.9126
+33 near  2A~1.1763 |S||T|=1.2912 4m(S)m(T)=1.0760 d(S)=0.0740 d(T)=0.1241 comps 4 4 ratio 0.9110
+largest quotient 2A/(|S||T|): 0.9794547925727808
+=== t_partner.py
+10 slope 2A~0.8584 (bound 1) d(S)=0.0863 d(T)=0.0592 4m(S)m(T)=0.8596 comps 4 2
+46 slope 2A~0.8193 (bound 1) d(S)=0.0983 d(T)=0.1245 4m(S)m(T)=0.7894 comps 2 2
+ 2 slope 2A~0.8127 (bound 1) d(S)=0.0519 d(T)=0.2717 4m(S)m(T)=0.6905 comps 3 3
+43 slope 2A~0.7787 (bound 1) d(S)=0.0329 d(T)=0.2310 4m(S)m(T)=0.7437 comps 4 2
+52 slope 2A~0.7733 (bound 1) d(S)=0.0817 d(T)=0.2738 4m(S)m(T)=0.6669 comps 3 3
+ 8 slope 2A~0.7559 (bound 1) d(S)=0.1045 d(T)=0.1614 4m(S)m(T)=0.7510 comps 3 2
+24 slope 2A~0.7501 (bound 1) d(S)=0.0526 d(T)=0.2757 4m(S)m(T)=0.6861 comps 3 3
+16 slope 2A~0.7498 (bound 1) d(S)=0.0714 d(T)=0.1704 4m(S)m(T)=0.7704 comps 3 2
+ 5 slope 2A~0.7495 (bound 1) d(S)=0.0937 d(T)=0.0984 4m(S)m(T)=0.8172 comps 3 2
+19 slope 2A~0.7278 (bound 1) d(S)=0.0535 d(T)=0.2564 4m(S)m(T)=0.7038 comps 3 2
+largest slope: 0.8583570556689505
+=== t_chains.py
+nu0 = 1 cases 3 without i < nu0: 0 without i < 2 nu0: 0
+nu0 = 2 cases 234 without i < nu0: 0 without i < 2 nu0: 0
+nu0 = 3 cases 34992 without i < nu0: 12 without i < 2 nu0: 0
+nu0 = 4 cases 331776 without i < nu0: 48 without i < 2 nu0: 0
