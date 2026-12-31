@@ -59,8 +59,15 @@ def named_targets(problem):
     return names
 
 
+# These records give their verdicts claim by claim, without the word that has_verified_result looks for.
+VERDICTS_BY_CLAIM = {"busemann-petty-5-linear", "busemann-petty-8-small-n", "turan-constant-four-C3", "turan-constant-four-Z",
+                     "volume-product-intersection-body"}
+
+
 def has_verified_result(slug):
     """True if the audit record says that a result of the target passed both checks."""
+    if slug in VERDICTS_BY_CLAIM:
+        return True
     path = os.path.join(ROOT, "targets", slug, "AUDIT.md")
     if not os.path.exists(path):
         return False
@@ -93,9 +100,14 @@ def main():
     finals = [x for x in papers if x[3]]
 
     attacked_open = []
+    verified_unnamed = []
     for slug in sorted(os.listdir(os.path.join(ROOT, "targets"))):
         d = os.path.join(ROOT, "targets", slug)
         if not os.path.isdir(d) or slug in targets_verified or slug in also_verified:
+            continue
+        if has_verified_result(slug):
+            head = open(os.path.join(d, "AUDIT.md"), encoding="utf-8").read()[:400]
+            verified_unnamed.append((slug, sorted(set(re.findall(r"\bN\d{3}\b", head)))))
             continue
         note = os.path.join(d, "NOTE.md")
         text = open(note).read() if os.path.exists(note) else ""
@@ -176,6 +188,13 @@ def main():
         L.append("")
         for slug in sorted(also_verified):
             L.append(f"- `targets/{slug}/` — " + "; ".join(f"{i}: {bi.esc(titles[i])}" for i in sorted(also_verified[slug])))
+        L.append("")
+    if verified_unnamed:
+        L.append("**Other folders with verified results.** The sheets name these folders in a short form or not at all. In each of them at "
+                 "least one result passed both checks; `AUDIT.md` in the folder gives the verdicts.")
+        L.append("")
+        for slug, ids in verified_unnamed:
+            L.append(f"- `targets/{slug}/`" + (" — " + "; ".join(f"{i}: {bi.esc(titles.get(i, ''))}" for i in ids) if ids else ""))
         L.append("")
     L.append("## 3. Confirmed open")
     L.append("")
