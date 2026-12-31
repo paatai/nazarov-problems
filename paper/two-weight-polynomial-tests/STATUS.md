@@ -2,14 +2,16 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)**
 
+**30 December 2026, 16:53 PT: dated note (version 1.01).** Section 1.5: for one Riesz transform and p ≠ 2 tests on indicators and on the functions |y₁−c|^(p′−2)(y₁−c)𝟏_Q are not sufficient. Source: `targets/two-weight-all-exponents/constructor_B10_v3.md`, Theorem B21 (hostile audit and blind reconstruction). No statement and no proof of this paper was changed; the md5 of `main.tex` of version 1.0 is `d1f7b68d2afc7915a9102c33b2cfc127`.
+
 # STATUS of the paper "Two-weight inequalities for homogeneous kernels: when tests on polynomials are not enough"
 
-**Version 1.0**, 30 December 2026, 12:44 PT. Problem N017. Target: `two-weight-all-exponents`.
+**Version 1.01**, 30 December 2026, 16:53 PT; version 1.0: 12:44 PT. Problem N017. Target: `two-weight-all-exponents`.
 
 | | |
 |---|---|
 | Pages | 8, 13 references |
-| `main.tex` | md5 `d1f7b68d2afc7915a9102c33b2cfc127` |
+| `main.tex` | md5 `8ac5d24333b2eb8c6b5f669e1eea1100` |
 | `main.tex` of version 0.9, the object of both audits | md5 `9f81508944641ad7a35aa5f49ea7a895` |
 | `AUDIT_paper_1.md` (A1), program in `code_audit1/` | md5 `69c1c5fcf17f6ee07cf816213c424863`; no fatal or major issue, 1 minor and 2 cosmetic issues, 2 optional items |
 | `AUDIT_paper_2.md` (A2), programs in `code_audit2/` | md5 `57ea44009cf7b499b999b0b15d9179f9`; no fatal or major issue, 2 minor and 3 cosmetic issues, 2 optional items |

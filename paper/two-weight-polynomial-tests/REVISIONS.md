@@ -2,6 +2,18 @@ Curated by Paata Ivanisvili
 
 # REVISIONS: paper/two-weight-polynomial-tests
 
+**Version 1.01 (final), 30 December 2026, 16:53 PT.** Dated note. `main.tex` md5 8ac5d24333b2eb8c6b5f669e1eea1100, 8 pages, 13 references. 1 change against version 1.0; every old text occurs exactly once there. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper. Source: `targets/two-weight-all-exponents/constructor_B10_v3.md`, Theorem B21 (hostile audit and blind reconstruction).
+
+*Section 1.5.*
+Old:
+```latex
+We do not know whether tests on such functions are sufficient.
+```
+New:
+```latex
+We do not know in general whether tests on such functions are sufficient. (Note of 30~December 2026: for one Riesz transform and $p\ne2$ tests on $\one_Q$ and on the functions $|y_1-c|^{p'-2}(y_1-c)\one_Q$ are not sufficient. The proof is not contained in this paper.)
+```
+
 ## Version 1.0 (30 December 2026), after two paper audits
 8 changes against version 0.9 (md5 9f81508944641ad7a35aa5f49ea7a895). Every old text occurs exactly once in version 0.9. A1, A2: the two audits.
 

@@ -1,0 +1,26 @@
+(A) p=1.5 J=1 K=4 eps=2^-9 H=2^7 (M=1): 77 x 176 matrix; l^p norm of |R_1 - T#|: 129.4517
+(A) p=1.2 J=1 K=4 eps=2^-9 H=2^7 (M=1): 77 x 176 matrix; l^p norm of |R_1 - T#|: 111.8185
+(B) J=1 K=4 p=1.5: points 176, max X/(KJ)=2.50, E X/(KJ)=1.71, |T#f|/|f| for f=sum t_k: 1.441, best found 1.600
+    alpha=0.0: dictionary  3284, one function at a time 1.392, quadratic (families) 1.392
+    alpha=0.5: dictionary  2932, one function at a time 1.386, quadratic (families) 1.386
+    alpha=1.0: dictionary  2890, one function at a time 1.389, quadratic (families) 1.401
+    alpha=2.0: dictionary  2890, one function at a time 1.369, quadratic (families) 1.369
+    alpha=3.0: dictionary  2862, one function at a time 1.403, quadratic (families) 1.403
+(B) J=1 K=4 p=1.2: points 176, max X/(KJ)=2.50, E X/(KJ)=1.71, |T#f|/|f| for f=sum t_k: 1.548, best found 2.064
+    alpha=0.0: dictionary  3252, one function at a time 1.844, quadratic (families) 1.844
+    alpha=0.5: dictionary  2944, one function at a time 1.865, quadratic (families) 1.865
+    alpha=1.0: dictionary  2906, one function at a time 1.880, quadratic (families) 1.880
+    alpha=5.0: dictionary  2904, one function at a time 1.844, quadratic (families) 1.844
+    alpha=3.0: dictionary  2854, one function at a time 1.845, quadratic (families) 1.845
+(B) J=2 K=5 p=1.5: points 3232, max X/(KJ)=2.90, E X/(KJ)=1.28, |T#f|/|f| for f=sum t_k: 1.576, best found 1.764
+    alpha=0.0: dictionary  4222, one function at a time 1.308, quadratic (families) 1.308
+    alpha=0.5: dictionary  3380, one function at a time 1.292, quadratic (families) 1.387
+    alpha=1.0: dictionary  3344, one function at a time 1.287, quadratic (families) 1.462
+    alpha=2.0: dictionary  3316, one function at a time 1.339, quadratic (families) 1.423
+    alpha=3.0: dictionary  3318, one function at a time 1.300, quadratic (families) 1.300
+(B) J=2 K=5 p=1.2: points 3232, max X/(KJ)=2.90, E X/(KJ)=1.28, |T#f|/|f| for f=sum t_k: 1.501, best found 2.153
+    alpha=0.0: dictionary  4244, one function at a time 1.707, quadratic (families) 1.707
+    alpha=0.5: dictionary  3336, one function at a time 1.762, quadratic (families) 1.762
+    alpha=1.0: dictionary  3332, one function at a time 1.729, quadratic (families) 1.729
+    alpha=5.0: dictionary  3300, one function at a time 1.716, quadratic (families) 1.716
+    alpha=3.0: dictionary  3314, one function at a time 1.718, quadratic (families) 1.718
