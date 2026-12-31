@@ -225,7 +225,7 @@ Added at 15:55 PT: the paper `reflectionless-middle-range` is final, published a
 | `code_audit_R1213/indep_E.cpp` (auditor; bipolar coordinates, rounding to nearest with an error account) | E ≥ 0.007116; 11,509 cells | E ≥ 0.002154; 11,147 cells | E ≥ 0.002128; 30,406 cells |
 | `code_blind_R1213/cert12.cpp` with `gen12.py` (blind reader; exact expansion into monomials, nine cells, degree 7) | E ≥ 0.0069; 52,053 models | E ≥ 0.0019; 51,875 models | E ≥ 0.0020 (up to 1.471525); 66,441 models |
 
-No failure in any run. **Runs of the integrator:** TO BE FILLED. The values of E are small (0.0087 to 0.0022), but all three programs bound the error rigorously, and an evaluation with 90 to 160 digits by the auditor agrees.
+No failure in any run. **Runs of the integrator:** all three programs were run completely for all three certificates, with 0 failures. The constructor's and the auditor's programs gave the same numbers of cells and the same lower bounds as in the table, the blind reader's program the same numbers of models (52,053, 51,875 and 66,441) and the lower bounds 0.0069, 0.0019 and 0.0020. The values of E are small (0.0087 to 0.0022), but all three programs bound the error rigorously, and an evaluation with 90 to 160 digits by the auditor agrees.
 
 ## Fixes (texts of the hostile audit), and where they were carried out
 

@@ -43,13 +43,13 @@ So for d ≥ 4 the interval from 4/3 + η_d to 1.3712 is new, and the end 1.3712
 
 Lower bounds of κ − A[σ] for the four certificates: 0.002795, 0.003309, 0.001774, 0.001308 (constructor); 0.003355, 0.003445, 0.001897, 0.001404 (blind reader, sharper estimates). The hostile auditor also evaluated S with an own program in quadruple precision (no point with S ≤ 0, values consistent with the certified bounds), and he minimized the form directly over nonnegative charges in infinite dimension and in dimension 4 (minimum larger than κ − A[σ], as it must be); this is evidence, not a part of the proof.
 
-**Runs of the integrator** (one processor each). TO BE FILLED. So every certificate has two complete runs of the constructor's program by different readers (a and b: constructor and integrator; c and d: constructor and auditor) and two of the blind reader's program (blind reader and integrator). All programs assume IEEE arithmetic; the first one also assumes that exp and log of the C library have a relative error below 2⁻⁵⁰.
+**Runs of the integrator** (one processor each). The constructor's program was run completely for certificates a and b, which the auditor had run only in part: 84 of 84 tasks VERIFIED each, no failure, and all 100 lines of both logs agree with the constructor's logs. The blind reader's program was run for all four certificates: no failure in 2,797,044 boxes (with larger first boxes than in his run, so another subdivision; with his first boxes the numbers agree, tested for one part), and all 16 lines with the limits and energies are the same. So every certificate has two complete runs of the constructor's program by different readers (a and b: constructor and integrator; c and d: constructor and auditor) and two of the blind reader's program (blind reader and integrator). All programs assume IEEE arithmetic; the first one also assumes that exp and log of the C library have a relative error below 2⁻⁵⁰.
 
 ## Fixes, and where they were carried out
 
 | Fix | Content | Where |
 |---|---|---|
-| audit 1 | Theorem R′ for k = 2, every d ≥ 3, nonnegative densities and H from (1.2): complete statement and proof | new file `theorem_R_prime_all_d.md`. The additions were checked line by line by the integrator |
+| audit 1 | Theorem R′ for k = 2, every d ≥ 3, nonnegative densities and H from (1.2): complete statement and proof | new file `theorem_R_prime_all_d.md`. The additions were followed line by line by the integrator. He also tested condition (M) numerically at random triples of points in dimensions 3, 4 and 7, with scales down to 10⁻¹⁵: the quotient abs(Φ)/MM stays below 2, and it grows if one of the exponents is changed by 0.1 (`code_integrator_H/`; evidence, not a proof) |
 | audit 2 | the decay condition on H follows from (1.1) for all admissible s′, e | `constructor_H_v2.md`, Section 1 |
 | audit 3 | Section 9, Remark 3, "s ≥ 4/3 is used nowhere", is wrong; it is used to have e ≥ 0 | `constructor_H_v2.md`, Section 9 |
 | audit 4 | how small δ in (6.1) has to be depends on s (cosmetic) | `constructor_H_v2.md`, Section 6 |
@@ -81,6 +81,7 @@ No formula, no certificate and no program was changed.
 | `code_H/log_a.txt` | 9d4486db1a3aed565c6ccd5c569ace3b | complete log of the constructor; also `log_b.txt`, `log_c.txt`, `log_d.txt` |
 | `code_blind_H/verify.cpp` | 2c813450be6d0d662ac6725bf1b73901 | program of the blind reader (with `ball.h`, `jet.h`, `model.h`, `eval.h`) |
 | `code_blind_H/limits.cpp` | ea62a4f28ae386c3f5f0854d8ba325c8 | limits, energy and constants, blind reader |
+| `code_integrator_H/test_condition_M.py` | 74af0c80810f6a8b2902e8b74d53ae6a | numerical test of condition (M) in Theorem R′, with controls; output in the same folder |
 
 In the helper programs only the first line ("Curated by …") was added; the files listed in `MAIN_READY_H.txt` are unchanged. The programs that produced the certificates (`mkcert.py`, `mk2.py`, `mk3.py`, `optH.py`, `dual.py`, `spd.py`, `qf.py`, `qf2.py`) are search programs; no proof depends on them.
 

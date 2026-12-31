@@ -22,7 +22,7 @@ N041, N045, N050 and N051 do not list the ranges of s in part (a) of N052, so th
 
 ## (c) What the integrator checked as a third reader
 
-Text H, both reports, Theorem R and its application were read completely. The bounds of condition (M) for the kernel were recomputed in all cases for every d ≥ 3. The certified programs were run: see `AUDIT.md`. The md5 values of all files of the delivery note agree.
+Text H, both reports, Theorem R and its application were read completely. The bounds of condition (M) for the kernel were recomputed in all cases for every d ≥ 3 and tested numerically (`code_integrator_H/`). The certified programs were run: see `AUDIT.md`. The md5 values of all files of the delivery note agree.
 
 ## (d) Open points
 
