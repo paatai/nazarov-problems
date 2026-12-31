@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Output of unblocked_chords_test.py, 31 December 2026. Seeds 1 to 6, 4000 trials each.
+seed 1, random:   {'rect': 2758, 'U': 2973, 'maxU': 23, 'bad': 0, 'badsel': 0, 'tri': 76, 'trihit': 65, 'badtri': 0, 'minratio': 52.508}
+seed 2, random:   {'rect': 2778, 'U': 3030, 'maxU': 17, 'bad': 0, 'badsel': 0, 'tri': 78, 'trihit': 62, 'badtri': 0, 'minratio': 52.194}
+seed 3, random:   {'rect': 2776, 'U': 3143, 'maxU': 23, 'bad': 0, 'badsel': 0, 'tri': 81, 'trihit': 67, 'badtri': 0, 'minratio': 59.6264347826087}
+seed 4, random:   {'rect': 2806, 'U': 3068, 'maxU': 24, 'bad': 0, 'badsel': 0, 'tri': 91, 'trihit': 69, 'badtri': 0, 'minratio': 55.728}
+seed 5, random:   {'rect': 2768, 'U': 3019, 'maxU': 19, 'bad': 0, 'badsel': 0, 'tri': 89, 'trihit': 71, 'badtri': 0, 'minratio': 60.828}
+seed 6, random:   {'rect': 2796, 'U': 3027, 'maxU': 22, 'bad': 0, 'badsel': 0, 'tri': 80, 'trihit': 60, 'badtri': 0, 'minratio': 67.96133333333333}
+seed 1, critical: {'rect': 2805, 'U': 8097, 'maxU': 29, 'bad': 0, 'badsel': 0, 'tri': 1181, 'trihit': 778, 'badtri': 0, 'minratio': 8.146068965517241}
+seed 2, critical: {'rect': 2793, 'U': 7962, 'maxU': 25, 'bad': 0, 'badsel': 0, 'tri': 1189, 'trihit': 743, 'badtri': 0, 'minratio': 8.316}
+seed 3, critical: {'rect': 2758, 'U': 8215, 'maxU': 28, 'bad': 0, 'badsel': 0, 'tri': 1227, 'trihit': 783, 'badtri': 0, 'minratio': 8.341666666666667}
+seed 4, critical: {'rect': 2742, 'U': 8243, 'maxU': 28, 'bad': 0, 'badsel': 0, 'tri': 1246, 'trihit': 816, 'badtri': 0, 'minratio': 8.372}
+seed 5, critical: {'rect': 2794, 'U': 7985, 'maxU': 27, 'bad': 0, 'badsel': 0, 'tri': 1189, 'trihit': 792, 'badtri': 0, 'minratio': 8.218736842105264}
+seed 6, critical: {'rect': 2779, 'U': 8430, 'maxU': 28, 'bad': 0, 'badsel': 0, 'tri': 1205, 'trihit': 752, 'badtri': 0, 'minratio': 8.274933333333333}
