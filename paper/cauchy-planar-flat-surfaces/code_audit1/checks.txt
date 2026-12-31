@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+Output of: python3 checks.py
+m=3: |C nu-F| <= 2.55e-13, |p.v. at .37| = 1.22e-6, |nu(arm)+side/(2 pi i)| = 0.0
+m=4: |C nu-F| <= 3.09e-13, |p.v. at .37| = 6.63e-8, |nu(arm)+side/(2 pi i)| = 4.93e-32
+m=5: |C nu-F| <= 4.22e-13, |p.v. at .37| = 5.43e-7, |nu(arm)+side/(2 pi i)| = 4.93e-32
+m=7: |C nu-F| <= 2.63e-13, |p.v. at .37| = 5.82e-7, |nu(arm)+side/(2 pi i)| = 0.0
+Ex. 13.6: m/h(0)=(1.0 + 0.0j), total mass (1.0 - 7.1176254e-14j), a_1=(0.5714285714 + 8.217014219e-14j) (4/7=0.5714285714), a_2=(2.5 + 3.202931445e-13j)
+law a_j(LZ)=L(a_j(Z)), also for infinity (centre of mass): largest relative error 2.9e-30
+Ex. 13.5: m1/m2=(-0.5 + 0.866j): a_1=(0.5 - 0.86603j) a_2=(0.5 - 0.86603j) a_3=(0.5 - 0.86603j)
+Ex. 13.5: m1/m2=(-0.5 - 0.866j): a_1=(0.5 + 0.86603j) a_2=(0.5 + 0.86603j) a_3=(0.5 + 0.86603j)
+Ex. 13.5: m1/m2=(2.0 + 1.0j): a_1=(-2.0 - 1.0j) a_2=(1.4 - 0.2j) a_3=(0.3 - 0.1j)
+Sec. 13.5: a_1(Z_1) from the Laurent series minus formula: 1.35e-27
+Sec. 13.5: a_1(Z_1) from the Laurent series minus formula: 2.98e-28
+Sec. 13.5: a_1(Z_1) from the Laurent series minus formula: 4.66e-27
+Ex. 13.1: l=3: |change| = 5.08799, 2^{l+1}/pi = 5.09296
+Ex. 13.1: l=5: |change| = 20.3715, 2^{l+1}/pi = 20.3718
+Ex. 13.1: l=7: |change| = 81.4873, 2^{l+1}/pi = 81.4873

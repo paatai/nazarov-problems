@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of: python3 loops.py
+theta=0.7 forward end: t'=3.398104 (t_0=3.398104), a'=2.862184 (a_0=2.862184)
+theta=2.0 backward end: t'=1.848892 (t_0=1.848892), a'=-4.039902 (a_0=-4.039902)
+theta=3.6 backward end: t'=3.984193 (t_0=3.984193), a'=1.966067 (a_0=1.966067)
+theta=5.1 forward end: t'=1.679311 (t_0=1.679311), a'=-4.113286 (a_0=-4.113286)
