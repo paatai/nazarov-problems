@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS: target `abn-exponent-4` (problem N131)
 
-State: 30 December 2026, 16:43 PT (parts U, P, Q, F added; the parts S, N, L were added at 16:24 PT, the parts E, B, R, O, D at 14:39 PT). **Verified** (hostile audit and blind reconstruction for every part below; record: `AUDIT.md`). N131 stays **partial**: κ* = π is proved for the classes of pairs below, not for all pairs of sets of finite measure. **Continued in `targets/abn-exponent-5`** (30 December 2026, 20:10 PT): pairs whose hulls are at most 1.08 times as long as their measures, unions of far sets, removal lemmas for measurable sets, and an implication on question (B).
+State: 30 December 2026, 16:43 PT (parts U, P, Q, F added; the parts S, N, L were added at 16:24 PT, the parts E, B, R, O, D at 14:39 PT). **Verified** (hostile audit and blind reconstruction for every part below; record: `AUDIT.md`). N131 stays **partial**: κ* = π is proved for the classes of pairs below, not for all pairs of sets of finite measure. **Continued in `targets/abn-exponent-5`** (30 December 2026, 20:10 PT): unions of far sets, removal lemmas for measurable sets, and an implication on question (B); **and in `targets/abn-exponent-6`** (30 December 2026, 23:00 PT): pairs whose hulls are at most 1.2 times as long as their measures, pairs that are nearly intervals, class (h) without the conditions on the gaps (a simpler statement than in part R), and the structure of a counterexample for finite unions.
 
 | Part | Text | Content | Letter on the sheet |
 |---|---|---|---|

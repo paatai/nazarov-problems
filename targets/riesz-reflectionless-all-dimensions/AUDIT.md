@@ -117,7 +117,7 @@ Text H ready: 14:20. Hostile audit: 14:43 to 15:50. Blind reconstruction: finish
 
 ## Status
 
-N052 and N047: `partial`, unchanged. The full range 1 < s < d − 1 is open; see the table at the beginning. There is no paper for this text yet.
+N052 and N047: `partial`, unchanged. The full range 1 < s < d − 1 is open; see the table at the beginning. Paper for this text and for text H2: `paper/reflectionless-every-dimension` (version 1.0, 30 December 2026, final after two independent paper audits).
 
 ## Recorded
 
@@ -221,7 +221,7 @@ In the helper programs only the first line ("Curated by …") was added; the fil
 
 - The numerical remark at the end of the text, that this class of forms ends at about s = 1.415.
 - The two sentences of the integrator in Section 1 of `constructor_H2_v2.md` on the sum of the terms (they repeat Step 1 of the hostile audit).
-- The written version of Theorem R′ in `theorem_R_prime_all_d.md` still has no second reader. The blind reader of H2 used the admissibility of its terms as an allowed fact; the hostile auditor of Parts I and II is the author of the estimates in it.
+- The written version of Theorem R′ in `theorem_R_prime_all_d.md` still has no second reader. (Added later on 30 December: the reduction for every d ≥ 3 is written out again, for both kernels together, in Sections 2 to 4 of `paper/reflectionless-every-dimension`; both paper auditors read it line by line and found it VALID.) The blind reader of H2 used the admissibility of its terms as an allowed fact; the hostile auditor of Parts I and II is the author of the estimates in it.
 
 ## Times (PT, 30 December 2026)
 
@@ -231,7 +231,7 @@ Text H2 ready: 15:58. Hostile audit: 16:02 to 18:13. Blind reconstruction: 16:28
 
 ## Status
 
-N052 and N047: `partial`, unchanged. There is no paper for Parts I and II yet.
+N052 and N047: `partial`, unchanged. Paper for Parts I and II: `paper/reflectionless-every-dimension` (version 1.0, 30 December 2026, final after two independent paper audits); its two audit reports are in the same folder.
 
 ## Recorded (Part II)
 

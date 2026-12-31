@@ -136,3 +136,7 @@ For pairs of finite unions the exponent π is now known, besides the classes in 
 ## Names in the texts
 
 "Line A, C, D, E" are the names of the constructors in the working notes. File names in the texts: see the first paragraph of each text. Folder names such as `../energy/`, `../one_set_D/`, `../one_set_E/`, `code_D/` belong to the working notes and do not exist here.
+
+## Recorded
+
+30 December 2026, 23:05 PT. Published at 23:00 PT in commit 6e33c1498, with the sheet N131 (tex and pdf). Entered: `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`, pointers in `targets/abn-exponent-4/STATUS.md` and `targets/abn-exponent-5/STATUS.md`. N131 stays **partial**, literature status STILL OPEN; no count changed.

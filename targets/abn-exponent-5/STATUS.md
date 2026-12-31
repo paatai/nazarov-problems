@@ -2,11 +2,11 @@ Curated by Paata Ivanisvili
 
 # STATUS: target `abn-exponent-5` (problem N131)
 
-State: 30 December 2026, 20:05 PT. Continuation of `targets/abn-exponent-4`. **Verified** (hostile audit and blind reconstruction) for the statements that are used on the sheet; for the others see the table "Claims and verdicts" in `AUDIT.md`. N131 stays **partial**.
+State: 30 December 2026, 20:05 PT. Continuation of `targets/abn-exponent-4`. **Verified** (hostile audit and blind reconstruction) for the statements that are used on the sheet; for the others see the table "Claims and verdicts" in `AUDIT.md`. N131 stays **partial**. **Continued in `targets/abn-exponent-6`** (30 December 2026, 23:00 PT): hulls up to 1.2, pairs that are nearly intervals, the structure of a counterexample for finite unions, a sharp form of the thickening lemma of part G.
 
 | Part | Text | Content | Checks |
 |---|---|---|---|
-| H | `H_short_hulls/SHORT_HULLS_v2.md` | **both hulls at most 1.08 times as long as the measures: exponent π**, any numbers of components (computer-assisted) | both |
+| H | `H_short_hulls/SHORT_HULLS_v2.md` | **both hulls at most 1.08 times as long as the measures: exponent π**, any numbers of components (computer-assisted); replaced by 1.2 in `../abn-exponent-6/H2_hulls_1_2/` | both |
 | H | `H_short_hulls/LEVELS_ONLY_v2.md` | sets with a short hull and a small Martin function are good against every finite union | both for the pair (.89,1.08); hostile audit for the other pairs |
 | H | `H_short_hulls/FEW_COMPONENTS_v2.md`, `TWO_NUMBERS_v2.md` | levels as functions of the gaps, reduction to few components; a bound with two numbers | both; hostile audit |
 | G | `G_far_unions/FAR_UNION_v2.md` | a good set and a far interval, or two far good sets: the union is good | both |

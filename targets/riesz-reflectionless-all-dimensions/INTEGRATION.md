@@ -28,7 +28,7 @@ Text H, both reports, Theorem R and its application were read completely. The bo
 
 ## (d) Open points
 
-1. No paper yet. The proof is complete in the folder: `constructor_H_v2.md`, `theorem_R_prime_all_d.md`, and Sections 1 to 5 of `reduction_R9_S3.md` in `targets/riesz-reflectionless-middle-range`.
+1. Paper: `paper/reflectionless-every-dimension` (version 1.0, 30 December 2026, final after two independent paper audits). The proof is also complete in the folder: `constructor_H_v2.md`, `theorem_R_prime_all_d.md`, and Sections 1 to 5 of `reduction_R9_S3.md` in `targets/riesz-reflectionless-middle-range`.
 2. Final papers whose text lists the open s for d ≥ 4 are not changed. Dated notes for their STATUS.md are prepared in the package (block NOTES).
 3. Text H2 (every d ≥ 3, up to s = 1.4012) is in the checks. It is not a part of this record.
 
@@ -56,6 +56,6 @@ Text H2 and both reports were read completely. The identity that turns the new k
 
 ## (d) Open points
 
-1. No paper yet for texts H and H2.
-2. The written form of the reduction for every d ≥ 3 (`theorem_R_prime_all_d.md`) needs a second reader.
+1. Done: paper for texts H and H2, `paper/reflectionless-every-dimension` (version 1.0, 30 December 2026, final after two independent paper audits).
+2. The written form of the reduction for every d ≥ 3 (`theorem_R_prime_all_d.md`) needs a second reader. (Done for the version in Sections 2 to 4 of the paper: both paper auditors read it line by line.)
 3. The constructor works on larger s.
