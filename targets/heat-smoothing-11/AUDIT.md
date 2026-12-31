@@ -1,0 +1,68 @@
+Curated by Paata Ivanisvili
+
+# AUDIT — target `heat-smoothing-11` (N213; general reversible chains, few levels, equivalent forms; 31 December 2026, PT)
+
+**Subject.** The heat smoothing conjecture of Mendel and Naor for p > 2: ‖e^{−tΔ}f‖_p ≤ e^{−c_p dt}‖f‖_p for functions f on the cube without Walsh terms of degree less than d. These texts ask what is true for general reversible Markov chains, and which other forms the question for the cube has.
+
+## Verdict: VERIFIED (two hostile audits: VALID or VALID WITH FIXES, no gap; three blind reconstructions: all statements PROVED at level 1). N213 stays PARTIAL.
+**The conjecture for the cube and a fixed p > 2 stays open. The negative theorem is no counterexample for the cube, and no rate on the cube is improved.**
+
+## Claims and checks
+Hostile 1 = `audit_hostile_1.md` (00:02–00:28 PT), hostile 2 = `audit_hostile_2.md` (00:03–00:25 PT). Blind N = `blind_reconstruction_negative.md` (00:13–00:18 PT), blind S1 = `blind_reconstruction_speeds_1.md` (00:09–00:15 PT), blind S2 = `blind_reconstruction_speeds_2.md` (00:03–00:10 PT).
+
+| Claim | Text | Hostile audit | Blind reconstruction | Sheet |
+|---|---|---|---|---|
+| For every p > 2 the linear rate is false on general reversible chains, also for spectra in [d,(1+δ)d] | COUNTEREXAMPLE_GENERAL, Theorem 1; P4, Theorem 2; NOTES_T6, Sections 1, 2 | 1: VALID; 2: VALID WITH FIXES (I1, I2); 1: VALID (Fix 7) | N: PROVED (N1, N2), with a shorter proof | (xix)(a) |
+| c_p(L log eL)^{−(1−2/p)} ≤ c(L) ≤ C_p(log eL)^{−2} for L levels | NO_FIELD, Theorem 1 | 1: VALID | S1: PROVED; lower bound without the logarithm | (xix)(b) |
+| the same failure with curvature ≥ 1 (Gaussian measure on [0,x_1]) | NO_FIELD, Theorem 2; COUNTEREXAMPLE_GENERAL, Theorem 2 | 1: VALID; VALID WITH FIXES (Fix 1) | S1: PROVED | (xix)(c) |
+| the cigar; the tree of degree 3 | NOTES_T6, Sections 3, 4 | 1: VALID; VALID WITH FIXES (Fix 3) | not in the statements | (xix)(c), **two readers** |
+| L levels: the rate c_p d/L on every chain | FINITE_LEVELS, Theorem F | 2: VALID (I6) | N: PROVED (N7), for 1 < p < ∞ | (xx) |
+| cube: the tail functions can be removed | NO_FIELD, Theorem 7 | 1: VALID | S2: PROVED (S8); the L² form was not in the statements | (xxi)(a); L² form **two readers** |
+| arbitrary speeds in Gauss space and on the cube | NO_FIELD, Theorems 3, 4 | 1: VALID | S1: PROVED (S3, S4) | (xxi)(b) |
+| stable semigroups on the torus | NO_FIELD, Theorem 5 | 1: VALID | S2: PROVED (S5) | (xxi)(c) |
+| transfer between p and p′ | NOTES_Z7, Section 1 | 2: VALID (I8) | N: PROVED (N3), constant 2^{1+p−q} | (xxii)(a) |
+| duality with vector fields | P4, Theorem 1 | 2: VALID (I5) | N: PROVED (N4) | (xxii)(b) |
+| the energy at time 0: Gauss space; f > 0 on every chain | NO_FIELD, Theorem 6 and 8.2 | 1: VALID (Fix 5: printed numbers) | S2: PROVED (S6 in a stronger form, S7) | (xxii)(c) |
+| smooth coordinate laws | P4, Theorem 4 | 2: VALID (I7) | N: PROVED (N5); the simple condition −ψ″+xψ′ ≤ Cψ was not in the statements | (xxii)(d); the condition with ψ″ **two readers** |
+| weights that are sums of squares | P4, Theorem 3 | 2: VALID; its corollary VALID WITH FIXES (I3, I4) | N: PROVED (N6) | not on the sheet |
+| monotone fields; two levels, p = 4, constant .32 | FINITE_LEVELS, Lemma 1, Theorem 2 | 2: VALID | not in the statements | not on the sheet |
+
+**Third reading (integrator).** I read all texts and all proofs of the blind readers, derived the negative theorem, the lower bound in (xix)(b), the transfer, the L² form, the cigar and the tree again, and found no gap. `code_integrator/check_X.py`: no violation.
+
+## Fixes and where they are
+Hostile 1: Fix 1, 2, 4, 6 in COUNTEREXAMPLE_GENERAL.md; Fix 3, 7 in NOTES_T6.md; Fix 5, 6 in NO_FIELD_AND_SPEEDS.md. Hostile 2: I1 to I5, I7 in P4_duality_and_trees.md; I6 in FINITE_LEVELS.md; I8 in NOTES_Z7_chains.md. The texts of the fixes are copied from the reports. Marks: [Fix …], [B] = taken over from a blind report, [I] = integrator.
+**Corrected statements on numbers:** the values for Gauss space at the end of NO_FIELD, Section 8 (too small); the table for the binary tree in P4, Remark (a) (upper bounds, not minima); the sentence there that the quotient tends to 0 for a fixed tree is wrong and was replaced: for a fixed tree it stays positive.
+**Taken over from the blind readers:** the short proof of the negative theorem (a cycle, odd functions), now on the sheet; the lower bound c(L) ≥ c_pL^{−(1−2/p)} (written in NO_FIELD, Section 3b; readers: the blind reader and the integrator); the constants in (xx) and (xxii)(a); the first bound in (xxii)(c).
+
+## Not part of this record
+NOTES_T6, Sections 5 to 7, and NOTES_Z7, Sections 2 to 4: not audited, removed from the final versions. One paragraph of NO_FIELD on other working files: removed. A sharper form of Theorem 6 (hostile 1, Section 3.6: C = p−1 in Gauss space): one reader, not used. The hypothesis (V) of P4, Corollary to Theorem 3, is said to be false in working texts that were not audited; the corollary is not used. Numbers marked [numerical] and statements marked [heuristic] or [by hand] have no proof value.
+
+## Credits
+S. Heilman, E. Mossel, K. Oleszkiewicz (all symmetric Markov semigroups with a spectral gap for d = gap, and functions with values in {−1,0,1}); S. Heilman and P. Ivanisvili, arXiv:2612.36345, preprint (p < 2 on the cube; used in the transfer); B. Cortooms, Hexagon preprint 2612.03357 (best rate on the cube for all p ≥ 2; no rate above (2/p+o(1))d); A. Eskenazis and P. Ivanisvili (few levels on the cube, Theorem 10); P.-A. Meyer, M. Mendel, A. Naor (formula (105)); P. Turán; V. Liskevich and M. Perelmuter; for the dependence of the L^p spectrum on p: Clerc and Stein, Davies, Simon and Taylor, Taylor, Cowling, Meda and Setti; for two-point inequalities of this kind: A. Carbonaro and O. Dragičević. The consequence for heat smoothing was not found in print (short searches of both auditors).
+
+## Files
+| File | md5 of the final version | md5 of the audited text |
+|---|---|---|
+| `COUNTEREXAMPLE_GENERAL.md` | 1b90f6243c477b32d7e07999679ca175 | ce627a41008e7d033601f6919e24841c |
+| `NO_FIELD_AND_SPEEDS.md` | f1f7eccce759e4f464f936217d10bf79 | bcede345826e46e463d9980fb46d922f |
+| `NOTES_T6.md` | 2a9b6ec85a8e7f3d2bc323091611e4b9 | cbc8e59918b5ffaf3fe90fdfc98225a3 |
+| `NOTES_Z7_chains.md` | 4adffaa8cfc8bc79f265b8c192b42d60 | d1e5ffda57a3330aaeace2ef41bd0a52 |
+| `P4_duality_and_trees.md` | 17a3ba5fd8e3dbb0836e553091902de4 | 2058ad401a73b85d066fdbfd4e6ebadb |
+| `FINITE_LEVELS.md` | feaa56e85f6904941fbd9299004bd3e0 | 0777ef4933482fea289b128e9407ae19 |
+
+| Report or input | md5 |
+|---|---|
+| `audit_hostile_1.md` | 3dc5b521878d74f2d99170455f764503 |
+| `audit_hostile_2.md` | b0bff8c950c8776e134c47ffdd72cf3e |
+| `blind_reconstruction_negative.md` | a916c7dc3289aeb977015e7a83d1d22b |
+| `blind_reconstruction_speeds_1.md` | b2a5096eb8b81d13ec8c6e4be4b71e1c |
+| `blind_reconstruction_speeds_2.md` | 756fc69603d219a4d130ecfedce55186 |
+| `blind_statements_negative.md` | d5e2d9a05217685b54dc3833c68cb0f0 |
+| `blind_statements_speeds.md` | 2d3df4ca2b8c1d2fecf3d07643173396 |
+
+`code/`: programs of the authors that the texts name. `code_audit_1/`, `code_audit_2/`: programs of the two hostile auditors. `code_integrator/`: check of the integrator. No proof uses a program.
+
+All checks were made by automated readers, not by human referees.
+
+## Recorded
+(to be filled in by the coordinator: time, commit, files)

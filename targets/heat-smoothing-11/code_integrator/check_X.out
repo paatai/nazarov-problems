@@ -1,0 +1,7 @@
+# Curated by Paata Ivanisvili
+(1) eigenvalue equation, largest error: 2.8e-15   quotient of the test function, error: 0.0e+00
+(2) p = 8, b = 4, levels >= 1.7:  ['M=6: 0.468', 'M=10: 0.378', 'M=16: 0.326']   band [1.7, 3.4]: ['M=6: 1.000', 'M=10: 0.690', 'M=16: 0.443'] (all falling with M)
+(3) Lemma A, largest quotient of the two sides: 1.2e-01 (<= 1)   Lemma B, largest |U(T)|/sup: 5.9e-05 (<= 1/2)
+(4) quotient / bound, p = 4: ['L=5: 125', 'L=10: 146', 'L=12: 181'] (>= 1)
+(5) positive functions: smallest log(|P_tF|/|F|)+t p^2/(4(p-1)) I_p: -1.7e-16 (>= 0)
+(6) arbitrary speeds, largest error of the identity: 1.8e-15
