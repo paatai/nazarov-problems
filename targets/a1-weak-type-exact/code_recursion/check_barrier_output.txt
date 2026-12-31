@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Q=2: max of g/(2D(c0)) over a,b>=c0: 0.500
+(18): 372992 points, min of right-left 1.60e-03
+(19): 93948 jumps, min of right-left 2.08e-03
+(17): min of D(c)/(C-c)^2 = 0.0957, 1/(112C^2) = 0.00043
+Q=1.2: max of g/(2D(c0)) over a,b>=c0: 0.500
+(18): 311683 points, min of right-left 4.62e-04
+(19): 78398 jumps, min of right-left 4.62e-04
+(17): min of D(c)/(C-c)^2 = 0.1442, 1/(112C^2) = 0.00146

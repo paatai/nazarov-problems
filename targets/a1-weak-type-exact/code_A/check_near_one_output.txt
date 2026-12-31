@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+d=1 N=2 K_d=1.4427 A=0.0 ; Lemma 5: smallest (left-right)/(s-1)^2 in 3000 samples: 0.0001691
+  eps=0.2 L=1000 factor=1.0 digits=1023 theta=0.00229 m=1.66; samples: 60, (C) with p+>0: 59
+  violations: {'A': 0, 'B': 0, 'C': 0}  smallest normalized margins: {'A': '0.0', 'B': '0.0', 'C': '0.0'}
+d=1 N=2 K_d=1.4427 A=0.0 ; Lemma 5: smallest (left-right)/(s-1)^2 in 3000 samples: 0.0001721
+  eps=0.2 L=1000 factor=1.0 digits=1023 theta=0.00229 m=1.66; samples: 1500, (C) with p+>0: 1449
+  violations: {'A': 0, 'B': 0, 'C': 0}  smallest normalized margins: {'A': '0.0', 'B': '0.0', 'C': '0.0'}
+d=2 N=4 K_d=2.16404 A=0.0 ; Lemma 5: smallest (left-right)/(s-1)^2 in 3000 samples: 0.00017
+  eps=0.2 L=1000 factor=1.0 digits=1023 theta=0.00229 m=2.47; samples: 600, (C) with p+>0: 562
+  violations: {'A': 0, 'B': 0, 'C': 0}  smallest normalized margins: {'A': '0.0', 'B': '0.0', 'C': '0.0'}
+d=3 N=8 K_d=3.36629 A=0.19762 ; Lemma 5: smallest (left-right)/(s-1)^2 in 3000 samples: 0.0001269
+  eps=0.2 L=3000 factor=1.0 digits=2949 theta=0.00229 m=5.35; samples: 150, (C) with p+>0: 141
+  violations: {'A': 0, 'B': 0, 'C': 0}  smallest normalized margins: {'A': '0.0', 'B': '0.0', 'C': '0.0'}
+
+K multiplied by 0.7 (too small): (C) fails
+d=1 N=2 K_d=1.4427 A=0.0 ; Lemma 5: smallest (left-right)/(s-1)^2 in 3000 samples: 0.0001709
+violation C -0.034351 ['1.00205e-298', '0.420063', '8.79704e-300', '0.420063']
+violation C -0.072504 ['2.92783e-225', '0.169227', '0.0', '0.169227']
+violation C -5.2109e-7 ['0.000508554', '0.999994', '0.0', '0.999994']
+  eps=0.2 L=1000 factor=0.7 digits=1023 theta=0.00229 m=1.66; samples: 400, (C) with p+>0: 385
+  violations: {'A': 0, 'B': 0, 'C': 36}  smallest normalized margins: {'A': '0.0', 'B': '0.0', 'C': '-0.07993'}

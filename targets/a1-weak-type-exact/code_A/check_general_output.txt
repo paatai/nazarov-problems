@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Q=1.2  C*=2.99823  max error (I1) 3.6e-06, (I2) 1.7e-02;  min S_b 0.0743;  max |U(z,1)-U_1| 4.8e-04
+   8000 random splittings: violations > 2e-05: 7;  largest (sum - U) = 2.23e-04 at (a,b,s,lam,da,db,s+) = [ 2.2684  2.3413  1.2     0.5    -0.     -0.0607  1.2   ]
+Q=2  C*=6.76769  max error (I1) 8.7e-06, (I2) 4.6e-03;  min S_b 0.0335;  max |U(z,1)-U_1| 2.5e-04
+   8000 random splittings: violations > 4e-05: 0;  largest (sum - U) = 2.85e-05 at (a,b,s,lam,da,db,s+) = [ 4.9015  4.8376  2.      0.5    -0.0416 -0.      2.    ]
+Q=5  C*=24.11316  max error (I1) 3.3e-05, (I2) 9.1e-04;  min S_b 0.0083;  max |U(z,1)-U_1| 1.4e-04
+   8000 random splittings: violations > 1e-04: 0;  largest (sum - U) = 3.61e-06 at (a,b,s,lam,da,db,s+) = [ 7.4006  7.3814  5.      0.1086 -0.0891 -0.      5.    ]
+
+finer grid (600), Q = 1.2: the violations above are discretization errors
+Q=1.2  C*=2.99810  max error (I1) 4.9e-06, (I2) 9.5e-03;  min S_b 0.0855;  max |U(z,1)-U_1| 1.7e-04
+   3000 random splittings: violations > 2e-05: 0;  largest (sum - U) = 6.37e-06 at (a,b,s,lam,da,db,s+) = [ 2.3777  2.4275  1.0676  0.5    -0.     -0.0111  1.0665]

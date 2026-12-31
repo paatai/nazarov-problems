@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+N=40 M=80 numax=1 iterations=29: F(grid)-F* between -2.38e-05 and 8.88e-16;  slope of F(.,0) at u=0: 0.08304 (1/12 = 0.08333)
+N=80 M=160 numax=1 iterations=59: F(grid)-F* between -5.64e-06 and 2.00e-15;  slope of F(.,0) at u=0: 0.08324 (1/12 = 0.08333)
+N=160 M=320 numax=1 iterations=119: F(grid)-F* between -1.36e-06 and 4.33e-15;  slope of F(.,0) at u=0: 0.08330 (1/12 = 0.08333)

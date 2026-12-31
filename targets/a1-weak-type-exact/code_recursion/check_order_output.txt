@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Q=2, lines a = 0.15..1.5 step 0.15: {'nodes': 1207, 'Ja': 6, 'cross': 354, 'earlier': 847, 'same': 0, 'gap': 0, 'dec': 0}
+Q=2, lines a = 1.65..3.0 step 0.15: {'nodes': 1169, 'Ja': 48, 'cross': 302, 'earlier': 819, 'same': 0, 'gap': 0, 'dec': 0}
+Q=2, lines a = 3.15..4.2 step 0.15: {'nodes': 390, 'Ja': 15, 'cross': 118, 'earlier': 130, 'same': 126, 'gap': 1, 'dec': 0}
+  targets not in an earlier piece (a,b,b+): number 127, smallest a 3.15; examples [(3.15, 4.08, 3.7), (3.15, 4.39, 3.9), (3.45, 4.39, 4.04), (3.6, 4.46, 4.12), (3.75, 4.32, 4.11), (3.9, 4.46, 4.26), (4.2, 4.49, 4.41)]
+Q=1.2, lines a = 0.1..1.5 step 0.2: {'nodes': 715, 'Ja': 10, 'cross': 228, 'earlier': 463, 'same': 12, 'gap': 2, 'dec': 0}
+  targets not in an earlier piece (a,b,b+): number 14, smallest a 0.30; examples [(0.3, 1.83, 1.2), (1.5, 2.41, 2.25), (1.5, 2.43, 2.28), (1.5, 2.45, 2.3), (1.5, 2.47, 2.31), (1.5, 2.49, 2.33), (1.5, 2.51, 2.34)]

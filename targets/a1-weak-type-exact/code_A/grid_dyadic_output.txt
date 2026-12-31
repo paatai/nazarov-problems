@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Dyadic intervals (d=1): iteration of (2.4) from below; C(Q) = zero of g(b,b) (value from below up to extrapolation)
+Q 1.001 n 224 levels 70 rmin 1.0e-07: C(Q) ~ 2.002012  C(Q)-2Q ~ 1.2018e-05 
+Q 1.003 n 210 levels 70 rmin 6.0e-07: C(Q) ~ 2.006078  C(Q)-2Q ~ 7.8141e-05 
+Q 1.01 n 198 levels 70 rmin 3.0e-06: C(Q) ~ 2.020589  C(Q)-2Q ~ 5.8917e-04 
+Q 1.03 n 185 levels 70 rmin 2.0e-05: C(Q) ~ 2.063330  C(Q)-2Q ~ 3.3300e-03 
+Q 1.1 n 202 levels 70 rmin 2.0e-04: C(Q) ~ 2.221662  C(Q)-2Q ~ 2.1662e-02 
+Q 1.25 n 199 levels 70 rmin 5.0e-04: C(Q) ~ 2.581078  C(Q)-2Q ~ 8.1078e-02 
+Q 1.5 n 197 levels 70 rmin 7.0e-04: C(Q) ~ 3.214419  C(Q)-2Q ~ 2.1442e-01 
+Q 2 n 211 levels 70 rmin 1.0e-03: C(Q) ~ 4.559922  C(Q)-2Q ~ 5.5992e-01 
+Q 4 n 215 levels 80 rmin 3.0e-03: C(Q) ~ 10.562621  C(Q)-2Q ~ 2.5626e+00 
+Q 4 n 329 levels 110 rmin 2.0e-03: C(Q) ~ 10.592525  C(Q)-2Q ~ 2.5925e+00 

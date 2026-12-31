@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+LOCAL Q 2 N 160 K 90: last grid point with g(b,b)>0: 4.2375
+Q=2, mesh 0.0375, 90 levels: g(b,b) = 0.00:2.0000  0.41:1.6248  0.82:1.3098  1.24:1.0403  1.65:0.8076  2.06:0.6065  2.48:0.4333  2.89:0.2866  3.30:0.1657  3.71:0.0714  4.12:0.0072
+  zero of g(b,b): about 4.252 (2Q = 4); the iteration is from below
+LOCAL Q 1.02 N 102 K 80: last grid point with g(b,b)>0: 2.0200
+Q=1.02, mesh 0.0200, 80 levels: g(b,b) = 0.00:1.0200  0.20:0.8300  0.40:0.6598  0.60:0.5093  0.80:0.3784  1.00:0.2670  1.20:0.1749  1.40:0.1022  1.60:0.0488  1.80:0.0147  2.00:0.0004
+  zero of g(b,b): about 2.027 (2Q = 2.04); the iteration is from below
+  u=0.804 v=0.804  (g/Q-uv)/kappa = 0.02873   E_loc = 0.02866
+  u=0.804 v=0.608  (g/Q-uv)/kappa = 0.04843   E_loc = 0.04846
+  u=0.608 v=0.608  (g/Q-uv)/kappa = 0.07769   E_loc = 0.07809
+  u=0.608 v=0.412  (g/Q-uv)/kappa = 0.09020   E_loc = 0.09113
+  u=0.412 v=0.412  (g/Q-uv)/kappa = 0.09981   E_loc = 0.10141
+  u=0.706 v=0.216  (g/Q-uv)/kappa = 0.06839   E_loc = 0.06959
+  u=0.412 v=0.216  (g/Q-uv)/kappa = 0.08465   E_loc = 0.08690
+  u=0.804 v=0.118  (g/Q-uv)/kappa = 0.03863   E_loc = 0.03983
+  u=0.510 v=0.118  (g/Q-uv)/kappa = 0.06265   E_loc = 0.06513
+LOCAL Q 4 N 140 K 100: last grid point with g(b,b)>0: 9.3714
+Q=4, mesh 0.1143, 100 levels: g(b,b) = 0.00:4.0000  0.91:3.2302  1.83:2.6319  2.74:2.1282  3.66:1.6914  4.57:1.3064  5.49:0.9668  6.40:0.6674  7.31:0.4083  8.23:0.1930  9.14:0.0202
+  zero of g(b,b): about 9.381 (2Q = 8); the iteration is from below

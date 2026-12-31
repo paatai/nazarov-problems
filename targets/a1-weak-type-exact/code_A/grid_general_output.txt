@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+columns: a b, formula (2.2), grid value of h (lower bound), difference; first block Q=1.5, second block Q=2
+0.4 0.4 formula 0.03905  grid 0.03876  diff 2.9e-04
+0.4 1.2 formula 0.11614  grid 0.11527  diff 8.6e-04
+0.4 2.4 formula 0.22746  grid 0.22619  diff 1.3e-03
+1.0 1.0 formula 0.23342  grid 0.23184  diff 1.6e-03
+1.0 2.0 formula 0.45699  grid 0.45396  diff 3.0e-03
+1.0 3.0 formula 0.63516  grid 0.63272  diff 2.4e-03
+1.6 1.6 formula 0.56381  grid 0.56029  diff 3.5e-03
+1.6 2.4 formula 0.81874  grid 0.81439  diff 4.4e-03
+2.0 2.0 formula 0.83922  grid 0.83460  diff 4.6e-03
+2.0 3.0 formula 1.18328  grid 1.17811  diff 5.2e-03
+2.4 3.2 formula 1.43713  grid 1.43188  diff 5.2e-03
+2.8 2.8 formula 1.45901  grid 1.45333  diff 5.7e-03
+3.2 3.2 formula 1.79427  grid 1.78793  diff 6.3e-03
+3.2 3.6 formula 1.96344  grid 1.95660  diff 6.8e-03
+0.45 0.45 formula 0.04862  grid 0.04823  diff 3.9e-04
+0.45 1.8 formula 0.19129  grid 0.18980  diff 1.5e-03
+0.9 2.7 formula 0.52413  grid 0.52120  diff 2.9e-03
+1.35 1.35 formula 0.39547  grid 0.39276  diff 2.7e-03
+1.8 1.8 formula 0.66064  grid 0.65657  diff 4.1e-03
+1.8 3.6 formula 1.16192  grid 1.15848  diff 3.4e-03
+2.7 2.7 formula 1.28272  grid 1.27706  diff 5.7e-03
+2.7 4.05 formula 1.73495  grid 1.72897  diff 6.0e-03
+3.6 3.6 formula 1.97011  grid 1.96308  diff 7.0e-03
+4.5 4.5 formula 2.70945  grid 2.70091  diff 8.5e-03
+4.5 5.4 formula 3.06504  grid 3.05688  diff 8.2e-03
+5.4 5.4 formula 3.49183  grid 3.48149  diff 1.0e-02
+5.4 5.85 formula 3.68676  grid 3.67652  diff 1.0e-02
