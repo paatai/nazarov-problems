@@ -13,7 +13,7 @@ The text before: `main.tex` md5 `e14eb6fa5f0f08f6e488d3eaa4bee674`, `main.pdf` m
 **One statement with a mark.** Theorem 6 (n = 2, real-analytic kernels) for the *exceptional* families, formula (12.2): the blind reconstruction does not contain this case. The proof (Section 12.4) is by the author of part 3; it was checked by the hostile audit and by one reader of the new text, but there is no second independent proof. The paper says so after Theorem 6. For all other families Theorem 6 has two independent proofs.
 
 - **Title:** Sparse operators and one family of singular integrals on a weighted space. **Pages:** 39, 32 references (31 before the note). **Date:** 22 December 2026, note of 29 December 2026.
-- **Problem:** N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), labelled solved since 29 December 2026 (open-ended question; panel of three readers). This paper treats m = 1 and one weight.
+- **Problem:** N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), labelled partial since 31 December 2026 (open-ended question; from 29 to 31 December 2026 the label was "solved"). This paper treats m = 1 and one weight.
 - **Targets:** `targets/sparse-information-loss-2/` and `targets/sparse-information-loss-3/` (see `AUDIT.md` in both folders). Part 4 (m-linear operators, `targets/sparse-information-loss-4/`) does not fit into this paper; it is one remark with a reference (Section 14, item 6).
 - **Paper audits:** `AUDIT_paper_1.md` af59318e02b3b9eb2f78418610dca293 (fatal 0, major 0, minor 4); `AUDIT_paper_2.md` 94ccfb8319e5437d5260f055fce85e09 (fatal 0, major 2, minor 7; the major points: a withdrawn preprint was cited, and Theorem 5 was out of date).
 - **Changes against draft 1:** `REVISIONS.md`.

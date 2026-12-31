@@ -108,3 +108,5 @@ The programs belong to the constructor's text and are evidence only; no proof us
 | Books of Conway, Doob, Garnett; Zygmund 1929 | nobody | standard facts, history |
 
 Paper: `paper/sparse-maximal-function/` (final, version 1.1, two paper audits: ACCEPT WITH FIXES, all fixes applied). Integrated 30 December 2026, 00:15 PT; completed after the blind reconstruction, 30 December 2026, 03:21 PT.
+
+31 December 2026, 05:27 PT: N028 is **partial** again (it was "solved" from 29 to 31 December). No theorem of this folder changes. Two new readers applied the strict rule of 30 December, 75:25 and 85:15 (`catalog/recheck/strict_1231_2.md`, `strict_1231_6.md`): the question on the sheet names classes that are not covered, above all the most usual bilinear case (all components together, different weights, m = 2, n ≥ 2), and also target exponents p ≤ 1, weak-type and endpoint bounds, and matrix weights.

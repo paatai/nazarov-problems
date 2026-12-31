@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)** (version 1.0, 29 December 2026, 20:00 PT).
 
-"Multilinear sparse operators and multilinear Riesz transforms on a weighted space". 29 pages (draft: 28), 23 references (draft: 21), `amsart`. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), labelled solved since 29 December 2026 (open-ended question; panel of three readers). This paper: m ≥ 2, all functions carry the same weight. Target: `targets/sparse-information-loss-5/` (record: `AUDIT.md` there).
+"Multilinear sparse operators and multilinear Riesz transforms on a weighted space". 29 pages (draft: 28), 23 references (draft: 21), `amsart`. Problem N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), labelled partial since 31 December 2026 (open-ended question; from 29 to 31 December 2026 the label was "solved"). This paper: m ≥ 2, all functions carry the same weight. Target: `targets/sparse-information-loss-5/` (record: `AUDIT.md` there).
 
 | | |
 |---|---|

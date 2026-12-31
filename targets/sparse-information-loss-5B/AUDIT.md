@@ -109,3 +109,5 @@ No reader opened the reports of the other two. All three say that they were not 
 ## Continuation (30 December 2026)
 
 The second and third part of constructor B (all components, p_min > 2: the exponent for all m ≥ 5 and in part for m = 3, 4; the best power of the norm) are in `targets/sparse-information-loss-6`; paper: `paper/sparse-information-loss-different-weights-2`. Constructor B found no error in `constructor_B.md`; the computer part of Lemma 14 was verified by him once more with interval arithmetic (`constructor_B_errata.md` there).
+
+31 December 2026, 05:27 PT: N028 is **partial** again (it was "solved" from 29 to 31 December). No theorem of this folder changes. Two new readers applied the strict rule of 30 December, 75:25 and 85:15 (`catalog/recheck/strict_1231_2.md`, `strict_1231_6.md`): the question on the sheet names classes that are not covered, above all the most usual bilinear case (all components together, different weights, m = 2, n ≥ 2), and also target exponents p ≤ 1, weak-type and endpoint bounds, and matrix weights.
