@@ -1,0 +1,20 @@
+# Curated by Paata Ivanisvili
+(1) formula for J', largest relative difference: 5.5e-10   (2) largest relative increase of R(1-e^{-2r})^{-1/A}: 1.9e-16 (<= 0 up to rounding)   (3) smallest R(1-e^{-2r})^{-1/A}/(pd): 1.0 (>= 1)
+(4) exponent found / exponent claimed, smallest value: Theorem 2 of P4b: 19.48   classical bound: 1.2605 (both >= 1)
+(5) exponent/(d t):  p, t, P4b Theorem 2, classical (Hoelder, Bonami), Cortooms' project (small times)
+    4 1e-12 3.1e-03 1.0e-12 1.7e-09
+    4 1e-06 5.8e-03 1.0e-06 6.5e-09
+    4 0.001 1.0e-02 1.0e-03 2.4e-08
+    4 1 4.6e-02 4.3e-01 2.9e-06
+    8 1e-12 3.9e-05 5.0e-13 1.0e-09
+    8 1e-06 1.4e-04 5.0e-07 3.8e-09
+    8 0.001 4.3e-04 5.0e-04 1.4e-08
+    8 1 8.5e-03 2.2e-01 1.7e-06
+    16 1e-12 4.8e-07 2.5e-13 5.4e-10
+    16 1e-06 3.1e-06 2.5e-07 2.0e-09
+    16 0.001 1.8e-05 2.5e-04 7.4e-09
+    16 1 1.6e-03 1.1e-01 8.9e-07
+    64 1e-12 7.4e-11 6.2e-14 1.4e-10
+    64 1e-06 1.7e-09 6.2e-08 5.4e-10
+    64 0.001 3.0e-08 6.2e-05 2.0e-09
+    64 1 5.3e-05 2.7e-02 2.3e-07

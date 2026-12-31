@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `heat-smoothing-7` (problem N213; 29–30 December 2026, PT)
 
+Two parts: the text A (exponents 2 < p ≤ 4, one logarithm; sheet item (ix)), and at the end of this file the text LARGEP (exponents p ≥ log d, the full linear rate; sheet item (xvii)).
+
 **Subject.** The heat smoothing conjecture of Mendel and Naor (Publ. Math. IHÉS 119 (2014), Remark 5.5), exponents p > 2: is ‖e^{−tΔ}f‖_p ≤ e^{−c_p dt}‖f‖_p for all functions f on {−1,1}^n without Fourier terms of degree < d? Known before: the rate (p−1)d/(256p²(1+⌊log₂d⌋)²)
 for all p ≥ 2, also for the form E|f|^{p−2}fΔf and for Hilbert space values (Cortooms, preprint, 17 December 2026). For 1 < p < 2 the conjecture is false (Heilman–Ivanisvili, preprints).
 
@@ -62,3 +64,42 @@ M. Mendel and A. Naor (the question); P.-A. Meyer (first bound for p ≥ 2, thro
 Integration: 01:02–01:16 PT, 30 December 2026. See `INTEGRATION.md`.
 
 **Note of 30 December 2026, 02:06 PT.** The paper `paper/heat-smoothing-one-logarithm` is final (version 1.1, two independent paper audits). Both paper auditors checked all proofs of the paper, also the case of Gauss space (Theorem 1.3(ii)), which was not among the statements for the blind reader. Credit added by the audits: the two-point inequality (Lemma 6.1) and the comparison of the quadratic forms for the bound with E|f|^{p−2}fΔf are due to Cortooms.
+
+---
+
+# Part LARGEP: the full linear rate for exponents p ≥ log d (30 December 2026, afternoon)
+
+## Verdict: VERIFIED (hostile audit VALID, blind reconstruction PROVED at level 1). The problem stays PARTIAL.
+
+**Theorem 8 of the text.** For all p ≥ 2, n ≥ d ≥ 1 and all real f ∈ T_d: E|f|^{p−2}fΔf ≥ (2/(17p))·d^{1−1/p}·E|f|^p, hence ‖e^{−tΔ}f‖_p ≤ exp(−(2/(17p))d^{1−1/p}t)‖f‖_p for t ≥ 0. For p ≥ log d the rate is at least d/(24p), and the order d/p is best possible.
+So the inequality of the conjecture holds with the constant 1/(24p) for all levels d ≤ e^p. **Not claimed:** the full rate for a fixed p > 2 and d → ∞; there d^{1/p} is lost, and for very large d the bounds with powers of log d are better.
+
+| Claim | Hostile audit (15:52–15:58 PT) | Blind reconstruction (15:56–15:59 PT), level 1 |
+|---|---|---|
+| Lemma 1 (e^{−zΔ} is a contraction of L^r in a sector, also for values in ℓ²) | VALID; known (Liskevich, Perelmuter 1995) | not used: he interpolates between L² and L^∞ in a lens with the corners ±1 |
+| Lemma 2 (maximum principle in the sector) | VALID (F2, one sentence) | replaced by the conformal map of the lens |
+| **Lemma 3** / L3 | VALID (F1, one trivial case) | PROVED, in a stronger form: E R(1−e^{−sΔ})R in place of s·E RΔR |
+| **Theorem 8**, all p ≥ 2 / L1 | VALID with the stated constants | PROVED, with 2/(8.4p) in place of 2/(17p) |
+| **Theorem 8**, p ≥ log d / L2 | VALID with the stated constant | PROVED, with 12 in place of 24 |
+| Remark (i): the order d/p is best possible | VALID (F4: for d = 1 known) | not in the statements |
+| Remark (ii): the exponent is 1−(2/π)arcsin(1/p) | VALID (F5: wording) | found by himself, with a constant c_p |
+| values in a Hilbert space | not claimed in the text; TRUE with the same constants (F3) | not in the statements |
+
+**Third reading (integrator).** I derived all steps again, also F3, and found no gap. `code_integrator/check_LARGEP.py`: no violation; the smallest value of p·E|f|^{p−2}fΔf/(d^{1−1/p}E|f|^p) for n ≤ 5 is 2, the claim is 2/17.
+**Fixes.** F1 to F6 are carried out in `LARGEP_constructor_A_v2.md`; none of them concerns the truth of a statement. Added there: the credits, the case of values in a Hilbert space, and the remark that the theorem contains the bound E RΔR ≥ c·min(p,d)·E R² of `targets/heat-smoothing-9` (text SC).
+**Few readers.** Values in a Hilbert space (F3): hostile auditor and integrator. The ranges of d in F5: hostile auditor; I recomputed the values for p = 2, 3, 4.
+**Credits.** Liskevich and Perelmuter (the sector); B. Cortooms (Section 6 of his preprint: the scheme with a zero of order d and the maximum principle in a sector with vertex 1; the best rate before for small t and these p and d, (p−1)d/(256p²(1+⌊log₂d⌋)²)); Meyer, Mendel and Naor (for t ≥ t₀ > 0 a rate of the order d/p is contained in their formula (105), so the new range is small t, and the inequality for E|f|^{p−2}fΔf); Heilman, Mossel and Oleszkiewicz (d = 1; the example of Remark (i) for d = 1; the averaging argument in F3). New as far as we can tell (short searches of the hostile auditor and of the integrator, 30 December 2026): the splitting |f|^{p−1}sgn f = A_+²−A_−² with both factors in L^{2p'}, and the theorem.
+
+| File | md5 | |
+|---|---|---|
+| `LARGEP_constructor_A.md` | ceab187f6d36f7f5b2c3b2cee5faac06 | audited version |
+| `LARGEP_constructor_A_v2.md` | 92bc296e89861ae64975431af76a4447 | with F1 to F6 |
+| `audit_hostile_LARGEP.md` | d31ece21bbb680080313c22375fd75a9 | hostile audit |
+| `blind_reconstruction_LARGEP.md` | ca60a757d1e3b297894485128cd62f63 | blind reconstruction |
+| `blind_statements_LARGEP.md` | 153610562545c8cb5afcca6ddffcbcf5 | input of the blind reader |
+| `code_LARGEP/`, `code_audit_LARGEP/` | – | programs of the author and of the hostile auditor |
+| `code_integrator/check_LARGEP.py`, `.out` | – | check of the integrator |
+
+All checks were made by automated readers, not by human referees.
+
+**Recorded, part LARGEP:** (to be filled in by the coordinator: time, commit, files)
