@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT: target `one-sided-distribution-5` (problem N130; two conditions in distribution, only on a half-line; exceptional sets without clusters)
 
-30 December 2026, times in PT. *Sections 1 to 7 are the record of the first two texts (09:51 AM). The third text is in Section 8, the fourth and the fifth text are in Section 9, the sixth and the seventh text in Section 10.* Label of N130: unchanged, **partial**. All checks were made by automated readers (Grok Bot using Grok Build), not by human referees.
+30 December 2026, times in PT. *Sections 1 to 7 are the record of the first two texts (09:51 AM). The third text is in Section 8, the fourth and the fifth text are in Section 9, the sixth and the seventh text in Section 10, the eighth to the eleventh text in Section 11.* Label of N130: unchanged, **partial**. All checks were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
 ## 1. What is claimed
 f in L^2(R), E, Sigma in R_- are sets outside of which f and f^ have norm at most e^{-M} on R_-. For 0 < eps <= 1/4, delta absolute, C = C(eps):
@@ -204,7 +204,7 @@ The integrator read both texts line by line, with the parts of `constructor_3_v2
 5. In the blind proof of P the square root comes from the harmonic measure omega/T of the clusters, seen from the height T/r, against the growth e^{CT}. The gain at each step is e^{-14N'} from Taylor polynomials of degree N' (a large multiple of k) against the loss e^{10.92N'} of the inequalities for polynomials.
 
 ### 9.6 What is still open
-1. Exceptional sets whose critical scales cannot be covered by N intervals with J elements, (N+1)^2(J+(N+1)^2) a b <= M/log^5 M. Every counterexample to question (c) is of this kind for all large M. Example: critical chains with critical pairs at more than M scales. For them only c log^2 M is known (Theorem B). No example of a function with a product much smaller than M is known. *(Partly out of date: by Section 10 critical distances at all scales are harmless in two regular cases.)*
+1. Exceptional sets whose critical scales cannot be covered by N intervals with J elements, (N+1)^2(J+(N+1)^2) a b <= M/log^5 M. Every counterexample to question (c) is of this kind for all large M. Example: critical chains with critical pairs at more than M scales. For them only c log^2 M is known (Theorem B). No example of a function with a product much smaller than M is known. *(Partly out of date: by Sections 10 and 11 critical distances at all scales are harmless near a lattice or a model set, and in some other regular cases.)*
 2. For all sets: a bound M^s for one s > 0. For sets without critical pairs: products between M/log^5 M and c M. So (a), (b) and (c) are open, and the label stays partial.
 3. An independent proof of Step T with the power J'^{1/3} (Section 9.3). With J'^{2/3} there are two proofs.
 
@@ -235,6 +235,7 @@ Paper: `paper/one-sided-uncertainty-critical-distances` (final, version 1.0, 23 
 ## 10. Sixth and seventh text: critical distances at all scales (`constructor_6.md`, `constructor_7.md`)
 
 ### 10.1 What is claimed
+*(Theorems S, T and Corollary U are contained in Theorem Z of Section 11, Theorem W in Theorem X. The sheet has the stronger statements now.)*
 "f has the level m with (E,Sigma)" as in Section 9.1. C_nu = [-nu-1/2,-nu+1/2] for integers nu >= 1; Q(x) = {y in E : |x-y| < lambda} (*cluster* of x). sigma >= 1 is fixed, c = c(sigma) > 0 is small.
 * **LB** (near a lattice): beyond r_0 >= M^3 each of the two sets satisfies |x| dist(x,Z) <= sigma M, and for every D = 2^i >= r_0 at most c D/M of the cells C_nu, nu in [D/2,4D], are *full*, that is, contain more than c M/D of the set. E, Sigma in (-X,0), log_2 X <= e^{M/200}.
 * **SC** (separated clusters): R >= (M/lambda)^4, 0 < lambda <= 1; beyond R/8 two points of one set satisfy |x-y| <= sigma M/|x| or |x-y| >= lambda, and |Q(x)-Q(x)| <= c lambda^2/|x|. log_2(X/R) <= e^{M/400}.
@@ -289,6 +290,7 @@ The integrator read both texts line by line, computed the constants again, and r
 5. *End of the proof of V* (quoted from the third text). A short form: for x < 0 the function a(D)[(1-a)f] is a(D)[(1-a) a_R(D)f] up to e^{-8M}, because multiplication by a moves frequencies by at most lambda/2; and a_R(D)f is small on [-3R,3R] by Proposition 12. Here a_R is the cut-off of Section 8 with p = R.
 
 ### 10.7 What is still open
+*(Out of date in part: the ninth text settles the case of a lattice completely, up to logarithms, also with many full cells. See Section 11.8.)*
 1. The questions (a), (b), (c) for all exceptional sets. The label stays partial. For general sets only c log^2 M is known.
 2. For question (c): sets with critical distances at a power of M different scales (Corollary R) that are irregular in one of these ways: distances between a large multiple of M/r and a small negative power of M at the distance r, so that there are no short, separated clusters; clusters with too many pieces or too much mass, away from a lattice; near a lattice, too many full cells at some scales. Theorem W needs a product of at most M^{1/4}.
 3. *Some condition like 3. of LB is necessary for the method.* For f_1 = (1+H)^{-1} sum delta_n (Remark 9.1 of the paper) all cells are full, and beyond R the energy density is not small. This is no counterexample to (a)-(c), because |E| is of the order M^2.
@@ -314,6 +316,105 @@ New as far as we can tell (short search of the auditor, 30 December 2026). The m
 
 In the reports the texts are called [C6], [C7]; [C3] is `constructor_3.md`; [BR1], [BR2], [BR3] are `blind_reconstruction_1.md` to `blind_reconstruction_3.md`. The two readers left no programs; the auditor describes his numerical tests in Section 5.4 of his report (illustrations, no proof uses them).
 Paper: these two texts are not in a paper. `paper/one-sided-uncertainty-critical-distances` has a dated note of 30 December 2026 in Section 9.
+
+## 11. Eighth to eleventh text: sets near a lattice or a model set; light blocks (`constructor_8.md` to `constructor_11.md`, `addendum_9.md`)
+
+### 11.1 What is claimed
+"f has the level m with (E,Sigma)" as in Section 9.1. sigma >= 1 is fixed. All statements have a mild condition on X, where E, Sigma are contained in (-X,0): log_2 X <= e^{M/200}, for text 8 e^{M/400} (it can be dropped: 11.5).
+* **Theorem Z** (ninth text; removal near a lattice). Let r_0 >= M^3, |x| dist(x,Z) <= sigma M for x in E or Sigma, |x| >= r_0, and let both sets have measure <= c(sigma) M in [-2D,-D] for all D >= r_0. Then there are R <= C(sigma) r_0 and F = (1-a(D))[(1-a)f], close to f, with the level M/17 for E cap (-2R,0), Sigma cap (-2R,0).
+* **Corollary Z1.** If f is not 0, M >= M(f,sigma), and |x| dist(x,Z) <= sigma M for |x| >= M^3, then (1+|E|)(1+|Sigma|) >= M/log^6 M. So near a lattice question (c) has the answer yes for all p, q with 1/p+1/q < 1, and question (a) with e^{C ab log^6(ab)}. The clusters and the distribution of the mass are arbitrary.
+* **Corollary Z2** (addendum). The same with M^{1+theta} in place of sigma M, 0 <= theta <= theta_0 (absolute), and the bound min(c' M^{1-4 theta}, M/log^6 M).
+* **Theorem Y1, Corollary Y2** (eleventh text). The same near model sets Lambda_1, Lambda_2 (cut-and-project sets of a lattice Gamma in R x R^r, r >= 1, and of the dual lattice, with fixed compact convex windows), for |x| >= r_*(M); r_*(M) depends on sigma, Gamma and the windows. If log r_*(M) <= M^{1/2}: (1+|E|)(1+|Sigma|) >= M/(log^5 M log r_*(M)).
+* **Theorem Q of the tenth text, called Q10 here** (it is not Theorem Q of Section 9), and Corollary Q1: the same if every single cluster is small; then c depends on sigma only.
+* **Theorem X** (eighth text; removal for separated clusters at arbitrary places). Gaps >= lambda, clusters of a diameter <= sigma M/|x| that are unions of at most n intervals, mass <= c(sigma) lambda/n in every dyadic block beyond r_0 >= (M/lambda)^4. Then the far parts can be removed; level M/120.
+* **Theorem Y** (eighth text). With lambda >= M^{-1/20}, n <= M^{1/20}, masses <= M^{1/20}/i of the dyadic intervals beyond exp(M^{1/2}), and a product <= M^{1/4} of the near parts: f = 0.
+
+### 11.2 Verdicts
+| Statement | Hostile audit (15:14-15:39 PT) | Blind reconstruction (15:15-15:35 PT), level 1 | Rests on |
+|---|---|---|---|
+| Theorem Z | VALID WITH FIXES (F1, one line) | PROVED, level 0.26M | sixth text, Sections 2-6; third text |
+| Corollary Z1 | VALID | PROVED | Z, and Theorem 1 of `one-sided-distribution-3` |
+| Corollary Z2 | VALID | **not given to the blind reader** | Z with explicit constants |
+| Theorem Y1 | VALID WITH FIXES (F4, F5) | PROVED, level 0.26M | tenth and ninth text |
+| Lemma 1 of the eleventh text (Remez inequality on a box) | VALID | PROVED, C = 180 | nothing |
+| Corollary Y2 | VALID | PROVED | Y1, and Theorem 1 of `one-sided-distribution-3` |
+| Theorem Q10 | VALID WITH FIXES (F4, F5) | PROVED, level 0.26M | sixth text |
+| Corollary Q1 | VALID | PROVED | Q10, and Theorem 1 of `one-sided-distribution-3` |
+| Theorem X | VALID | PROVED, level 0.41M | seventh text |
+| Theorem Y | VALID WITH FIXES (F2, F3) | PROVED | X, and Theorem 1 of `one-sided-distribution-3` |
+| **Steps of the proofs without a blind reader:** Lemmas 1-3 and Propositions 4-10 of the eighth text; Propositions 1, 2 of the ninth; Lemmas 1, 2 and Proposition 3 of the tenth; Lemma 2 and Proposition 3 of the eleventh | VALID | not given; the blind reader proved the theorems by his own steps | - |
+
+No hint was asked or given. The two readers are those of Sections 8 to 10. The blind proofs: for Z, Y1 and Q10 one proof (thinning of the clusters for f itself; for model sets a band-limited function on R x R^r sampled at the points of Gamma); for X the averaged Gabor energy with a Liouville argument on the good points.
+
+### 11.3 Which statement follows from which (blind report, Section 8; hostile audit, Section 8.4)
+* Z implies Theorems S, T and Corollary U of the sixth text (condition 3. of LB gives |E cap [-2D,-D]| <= 4cM; use F/9). Z implies Z1; Z with sigma = M^theta implies Z2.
+* X implies Theorem Y and Theorem W of the seventh text (the mass of a block is <= C M^{1/10}/log D <= C M^{-2/5} there). Theorem V, with |Q-Q| <= c lambda^2/|x|, is not a formal consequence of X.
+* Y1 has the same proof as Z, but it does not contain Z formally. Q10 is the part of that proof without full cells; it is not a formal consequence of Y1, because its c depends on sigma only.
+* So the sheet has Z1, Z, Z2, the model sets (Y1, Y2) and Y. Theorems T, W and Corollary U of the last version of the sheet are named there as contained in Z and X. They stay valid; Section 10 is their record.
+
+### 11.4 Corrections (made in the files `constructor_8_v2.md` to `constructor_11_v2.md` by `apply_fixes_811.py`)
+| No. | Place | What was changed |
+|---|---|---|
+| F1 | ninth text, proof of Z, Step 3 | distance of points of different cells: 1/4 in place of 1/2 (the slip F1 of Section 10.4) |
+| F2 | eighth text, Theorem Y | the case lambda > 1 |
+| F3 | eighth text, Theorem Y, third condition | only the parts of E, Sigma in (-C r_0,0) count; the proof uses no more |
+| F4 | tenth and eleventh text | the boundary point between the near and the far part is put into a gap between two cells |
+| F5 | tenth and eleventh text, "Meaning" | the windows are fixed while M -> infinity; this excludes every far content (T1 below); a remark on structure theorems was too optimistic |
+| F6 | all four texts | what the condition on X means, and that it can be dropped |
+| F7 (cosmetic) | eighth and eleventh text | class C^{N-1} of the cut-off; letters; N_i >= 6p; constants for 2 sigma |
+
+### 11.5 Improvements, and who has checked them
+| Improvement | Proof | Readers | Where it is used |
+|---|---|---|---|
+| **No condition on X** in Z, Z1, Z2, Q10, Q1, Y1, Y2, X, Y (X with the level M/70) | hostile audit, Sections 1, 8.2, 8.3, and A1 of `audit_hostile_3.md` | its author and the integrator | an addition on the sheet, marked as such |
+| **Lemma E'**: M/log^3 M in place of M/log^6 M in Z1, with a constant that depends on f; M/(log^2 M log r_*(M)) in Y2; question (a) near a lattice with e^{C ab log^3(ab)} | hostile audit, Section 8.1 | its author and the integrator | the bound for Z1 is an addition on the sheet, marked as such |
+| **Theorem T1**: for r >= 1 condition 1. of Y1 alone is enough, with the level M/2. Reason: as a function of the internal variable the local transform has its frequencies in the compact set W_2 and is tiny outside of W_1; so it is tiny inside, too | hostile audit, Section 3.3 | its author and the integrator | an addition on the sheet, marked as such |
+| r_*(M) <= M^C, if \|x_g\| >= b\|z_g\|^{-K} for g in Gamma and Gamma*, \|z_g\| >= 1 | blind report, Lemma 2.1 and the remark after Theorem 4.1 | its author and the integrator | sheet, (2), with the name of the author |
+| Theorem Z with a positive proportion of cells that are not full, in place of the condition on the mass | hostile audit, Section 8.5 | its author and the integrator | not used |
+| Levels 0.26M (Z, Y1, Q10) and 0.41M (X) | blind report | its author; read by the integrator | not used |
+
+### 11.6 In which range is Theorem 1 of `one-sided-distribution-3` used?
+Its blind proof is complete if J^2(1+log J)^3 a b <= c_0 M (Section 10.3). *Z1, Z2:* J <= C log M and a b <= M/log^6 M, inside. *Y2, Q1:* inside, if r_*(M) <= M^C; in general J may be of the order M^{1/2}. *Y:* J of the order M^{1/2}, a b <= M^{1/4}(1+log M), outside: there is one proof, and Proposition 7.1 of `paper/one-sided-uncertainty-critical-distances` gives the last step, too. If the hypotheses of Y hold for |x| >= exp(M^{1/4}), then both checks are complete (as in Section 10.3: M^{1/20}/i <= M^{-1/5} <= c M^{-1/10} there).
+
+### 11.7 Third reading
+The integrator read the four texts, the addendum and both reports line by line, computed the constants again, and derived the end of the proof of Z again with the bounds on [-3R,0] only. No gap beyond F1 to F5. The points that decide the validity:
+1. *Full cells.* f in a full cell is compared with an interpolation from good cells nearby. The interpolation costs e^{small M}, because the good cells are a positive proportion of all cells; the error of the Taylor polynomial is e^{-(T_0-1)p} with (T_0-1)p >= M+3p.
+2. *Why the factor e^{small M} does no harm.* f = e^{3p+3p_1} f_2+g+G. f_2 has no critical pairs, so its far part has almost no energy (e^{-m/5}, m = M/3). g has almost no frequencies below 1/2, and G is tiny on (-infinity,1/2). At the end f itself is cut, with the original sets.
+3. *Theorem X.* The densities of the telescoping live on good windows only. The bad windows are reached at the end, first the far rows (Proposition 7), then the middle rows (Proposition 8), then all rows |s| <= c|t| by the lemma on small spectra.
+4. *Model sets.* For fixed windows Theorem T1 is the real reason. The part of Y1 that would be needed for windows of the size M^{1/2} is not proved.
+
+### 11.8 What is still open
+1. **Question (c):** exceptional sets that are not near a lattice (a pair of dual lattices) or a model set and have critical distances at a power of M scales. For general sets only c log^2 M is known (Theorem B). Theorem Y is a partial result, for products <= M^{1/4} and separated clusters with few pieces and light blocks. Not covered are, for example: clusters of all sizes between M/|x| and 1; clusters with very many pieces, or heavy blocks, away from a lattice; finite unions of cosets or of different lattices (also E and Sigma both near (1/2)Z); model sets with windows of the radius about M^{1/2}, as for combs over a quasicrystal with a Gaussian window.
+2. Questions (a) and (b): near a lattice a power of log M is missing.
+3. A counterexample is not known. Every counterexample to (c) has, for all large M, critical distances at a power of M scales (Corollary R) and stays away from every fixed lattice (Corollary Z1).
+
+### 11.9 Novelty and credit
+New as far as we can tell (short search of the auditor, 30 December 2026). The method belongs to the constructor; T1, E' and 8.2 to 8.5 belong to the hostile auditor. To be credited: N. Lev, A. Olevskii, Invent. Math. 200 (2015), no. 2, 585-606 (measures on R with uniformly discrete support and spectrum; T1 is a one-sided quantitative form of the fact behind it); Y. Yomdin, Israel J. Math. 186 (2011), 45-60 (Remez inequalities for discrete sets; Lemma 1 of the eleventh text is a dual form and is not claimed as new); C. Shubin, R. Vakilian, T. Wolff (Section 10.8). The bibliographic data of the first two were checked at Crossref.
+
+### 11.10 Files of the eighth to the eleventh text
+| File | md5 | Content |
+|---|---|---|
+| `constructor_8.md` | 0d981eacf76c380d59cbb4bceb9663c9 | eighth text: Theorems X, Y; audited version |
+| `constructor_8_v2.md` | dd3f999a019ab41411715140676d25ac | the same with the corrections; to be cited |
+| `constructor_9.md` | 1dde7934a7d022f48330bf1bbcb3d8a0 | ninth text: Theorem Z, Corollary Z1; audited version |
+| `constructor_9_v2.md` | 70940a97350242ff726ca6ec91d56bf6 | the same with the corrections; to be cited |
+| `constructor_10.md` | 703e280f8a353c0d989994b896f7264c | tenth text: Theorem Q10 (there "Theorem Q"), Corollary Q1; audited version |
+| `constructor_10_v2.md` | 21b0c26e911cd0f788b13fd297ced373 | the same with the corrections; to be cited |
+| `constructor_11.md` | 3562d0d04cabade42d543139051c8050 | eleventh text: Theorem Y1, Corollary Y2; audited version |
+| `constructor_11_v2.md` | 88214cc2c6296320c23cd7789867abfd | the same with the corrections; to be cited |
+| `addendum_9.md` | 7cf86023679f86db8ac2587f7221fafb | addendum to the ninth text: Corollary Z2, the condition on X; unchanged |
+| `apply_fixes_811.py` | 7ae6183a9df0461885a387daa89cad65 | makes the corrected versions |
+| `blind_statements_8.md` | 8c0c6dc4df2fa9c3b2c77c2d97f61a32 | what the blind reader got |
+| `blind_statements_9.md` | cc6eb56ba1624e8cc732cdb04f9178dd | what the blind reader got |
+| `blind_statements_10.md` | 2290c8376357adb06743be61d169d5df | what the blind reader got |
+| `blind_statements_11.md` | c8fb6a026c13ebffc001cfc3b56ff8a8 | what the blind reader got |
+| `audit_hostile_811.md` | 11f4cacc59dca0afbf6ab8d5e0c5f6fd | hostile audit of the four texts, with T1 (Section 3.3) and Section 8 (improvements) |
+| `blind_reconstruction_811.md` | 3464663870b69b0988cddc8498f8bfd6 | blind reconstruction of the four texts |
+| `code_integrator_811/check_constants.py` | 8f615492f6e4f4a9a2b9b009095349af | integrator: the numerical inequalities of the four texts and of T1, computed again |
+| `code_integrator_811/check_constants.txt` | bda5df2e58eeea7969a5cf6c022c1020 | its output |
+
+In the reports the texts are called [C8] to [C11]; [A67] is `audit_hostile_67.md`, [BR67] is `blind_reconstruction_67.md`. The auditor describes his numerical models in Section 6 of his report (illustrations, no proof uses them); the two readers left no programs.
+Paper: these texts are not in a paper. `paper/one-sided-uncertainty-critical-distances` was final before them (12:33 PT); its dated note names Corollary Z1 and Theorem Y.
 
 ## Recorded (third, fourth and fifth text)
 

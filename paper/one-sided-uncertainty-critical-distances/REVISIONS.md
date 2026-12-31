@@ -287,3 +287,19 @@ All $n$-critical integers lie in a union of at most $n$ intervals of integers, a
 ```latex
 \emph{Note added on 30~December 2026.} The three questions are still open, but in two regular cases critical distances at all scales do no harm. Let $\sigma,K\ge1$ be fixed, let $f\in L^2(\R)$, and suppose that for a sequence $M\to\infty$ there are exceptional sets $E,\Sigma\subset(-X,0)$ of $f$ with $\log_2X\le e^{M/400}$. (1)~If $E$ and $\Sigma$ form a critical chain with the constant $K$, and if $|x|\dist(x,\Z)\le\sigma M$ for all $x\in E\cup\Sigma$ with $|x|\ge M^3$, then $f=0$. (2)~Suppose that $(1+|E|)(1+|\Sigma|)\le M^{1/4}$, and that on the left of $-\frac12e^{\sqrt M}$ both sets consist of clusters of diameter at most $\sigma M/|x|$ with mutual distances at least $M^{-1/20}$, where each cluster is a union of at most $M^{1/20}$ intervals of total length at most $M^{1/20}/(|x|\log|x|)$. Then $f=0$. So the critical chains described above are excluded near a lattice, and also elsewhere if they are regular in the sense of~(2). In general they are not excluded. These two statements are not proved in this paper. They are Corollary~U and Theorem~W on the sheet of problem N130 in the repository of this project.
 ```
+
+## New text of the dated note, 30 December 2026, 16:13 PT (version number and status unchanged)
+
+`main.tex` md5 9ebc6e5ab2a8eacb1e9fea889a7c9bc4, before ffce5178643146165f9a26e3972b42e4. No theorem, no proof and no number was changed. The note was not read by the auditors of this paper.
+
+**Section 1.5.** The sentence in parentheses is now:
+
+```latex
+(For sets near a lattice see the note at the end of Section~\ref{s:rem}, added on 30~December 2026.)
+```
+
+**Section 9, after "Open questions".** The paragraph is now:
+
+```latex
+\emph{Note added on 30~December 2026.} The three questions are still open. But for exceptional sets near a lattice (Q1) is true up to a power of $\log M$, and the answer to (Q3) is yes, also with critical distances at all scales. Let $\sigma\ge1$ and $f\in L^2(\R)$, $f\ne0$. For all $M\ge M(f,\sigma)$ and all exceptional sets $E,\Sigma\subset(-X,0)$ of $f$ with $\log_2X\le e^{M/400}$ and with $|x|\dist(x,\Z)\le\sigma M$ for all $x\in E\cup\Sigma$, $|x|\ge M^3$, we have $(1+|E|)(1+|\Sigma|)\ge M/\log^6M$. In particular critical chains do not exist near a lattice. A similar bound holds near pairs of model sets (cut-and-project sets). At arbitrary places critical chains are excluded if they consist of separated clusters with few pieces. What remains open of (Q3) are exceptional sets that are not near a lattice or a model set and have critical distances at a power of $M$ dyadic scales. These statements are not proved in this paper. They are on the sheet of problem N130 in the repository of this project (Corollary~Z1, the extension to model sets, and Theorem~Y there).
+```
