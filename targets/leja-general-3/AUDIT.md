@@ -282,7 +282,7 @@ The blind reader disclosed that he knew the paper on the Main Theorem (`paper/le
 | File | md5 | Content |
 |---|---|---|
 | `constructor_B9.md` | efbc189f53142d62140bd25c588657c1 | audited text, unchanged |
-| `constructor_B9_v2.md` | 492e03e4a8c59c5d370a767d3f58ba67 | version 2 with the five remarks |
+| `constructor_B9_v2.md` | 492e03e4a8c59c5d370a767d3f58ba67 | version 2 with the five remarks (since then a dated correction was added, see Section 26; new md5 in Section 25) |
 | `blind_statements_B9.md` | e9d5f9d75dbd9209c3a20bda520f6b41 | what the blind reader received |
 | `audit_hostile_B9.md` | 4df646d364e0cc8f0b8002164ad670bf | hostile audit |
 | `blind_reconstruction_B9.md` | 1283498da98e34f1782f121f25bb4640 | blind reconstruction, a second complete proof |
@@ -306,7 +306,7 @@ The blind reader disclosed that he knew the paper on the Main Theorem (`paper/le
 **Connected sets, exactly.**
 - *False:* polynomial growth for all tau-quasi Leja sequences of all continua, if tau <= e^{-6}. For these tau there is also no bound Lambda_n <= C n^C with C = C(tau) for all closed Jordan domains with analytic boundary. The source proves the polynomial bound on the line for every tau in (0,1]; so this part of its Theorem 2 does not extend to connected plane sets, if tau <= e^{-6}.
 - *True for every tau:* polynomial growth with constants that depend on K, if the outer boundary lies in a finite union of segments or of disjoint C^{1,alpha} curves and arcs (points on the outer boundary), and for the other classes on the sheet; this contains each single domain in Theorem 1 of B9. For all continua Lambda_n <= exp(C(tau) log^2 n (1+loglog n)^7).
-- *Open (as far as the checked results go):* tau = 1, and e^{-6} < tau < 1, for all continua; polynomial growth for every quasicircle, closed quasidisc, Lipschitz graph, and curve with cusps, for every tau; a rate.
+- *Open (as far as the checked results go; note of 30 December 2026: tau = 1 and e^{-6} < tau < 1 are settled now, the answer is no for a suitable first point, see Section 27):* tau = 1, and e^{-6} < tau < 1, for all continua; polynomial growth for every quasicircle, closed quasidisc, Lipschitz graph, and curve with cusps, for every tau; a rate.
 - The theorem gives one sequence. Other tau_0-quasi Leja sequences of the same set may have polynomial growth.
 
 **All uniformly perfect sets.** Lambda_n <= exp(C log^2 n (1+loglog n)^7); for some of them Lambda_n exceeds every power of n for infinitely many n. By the upper bound no version of the construction in B9 can give a loss larger than (log n)^{2+o(1)} in the exponent. The largest possible growth is not known; this is a question of our own.
@@ -318,3 +318,141 @@ The blind reader disclosed that he knew the paper on the Main Theorem (`paper/le
 ## Recorded (fourth and fifth part)
 
 30 December 2026, 14:47 PT. Published in commit aae5ea0f5 (14:38 PT). Entered: `problems.yaml` (N162; its target stays `leja-general-2`, and its date stays the time of the solution), `catalog/openness/E2_approx_fourier.md` (P129-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, dated notes in `../leja-general-2/AUDIT_U.md`, `../leja-general-2/AUDIT.md` and in `STATUS.md` of four papers. N162 stays **solved**, the answer is no; no count changed.
+
+---
+
+# Sixth part (30 December 2026, PT): the text B10 of constructor B, connected sets and the Leja sequences themselves (tau = 1)
+
+Prepared by the integrator, who took no part in the checks.
+
+## 24. Which statement has which check (B10)
+
+| Statement (`constructor_B10.md`) | Hostile audit (14:06 to 14:25 PT) | Blind reconstruction (14:06 to 14:55 PT) | Sheet |
+|---|---|---|---|
+| Theorem 1: for every A >= 1 a continuum K (a closed Jordan domain with analytic boundary and finitely many analytic arcs attached to it), a point x_0 in K and n >= A such that every Leja sequence of K which starts at x_0 satisfies min_{k<n} \|w_n'(x_k)\| <= n^{-A}‖w_n‖_K | VALID | PROVED, **level 1**, with another set ("fat comb") | "Connected sets", part (2) |
+| Theorem 2: one continuum K with connected complement and one point x_0 such that every Leja sequence which starts at x_0 has this property for every A and infinitely many n; Lambda_n >= n^A/diam K | VALID | PROVED, level 1 | the same, part (1) |
+| Lemma 2 (the comb with infinitely many teeth) | VALID | PROVED, level 1, in a stronger form (a^4 in place of a^2; the assumption u >= 0 is not needed) | "Why the domination principle is true" |
+| Identities (1.3), (1.4) with positive weights rho and pi_s | VALID | PROVED, level 1, for all s > 0; another proof of the positivity, with a few numerically computed constants (margins of at least 4 per cent, no interval arithmetic) | the same |
+| Inequality (F2), s >= 60 | VALID, by hand | not needed in that proof | "One step is computer-assisted" |
+| Inequality (F2), 2 <= s <= 60 | **certified** by the auditor: own program, ball arithmetic with 80 bits, 4724 boxes (`code_audit_B10/f2_certified.py`, `out_f2_certified.txt`) | not needed in that proof | the same |
+| Lemmas 1, 3, 4, 5, 8, Propositions 6, 7 | VALID, six cosmetic remarks | own versions | idea of the proof |
+| Remark 2 in Section 6 (other first points are not treated) | confirmed | "not examined" | text after the theorem, open question 1 |
+
+**What the blind reader knew.** His own report on B9 (allowed), and through it the published paper on the Main Theorem. The statements on the comb and on the weights were among the claims; he calls them a strong hint, because they show that the ends of teeth and a discrete balayage are to be used. So the idea of the teeth is not found independently; all proofs are.
+
+**What depends on the computer.** Theorems 1 and 2 through the positivity of the weights pi_s, s >= 2. The hostile auditor writes that his check of (F2) "is a proof, not only evidence". The integrator read the logic of the program and ran it again on another machine (python-flint 0.9.0): the same 4724 boxes and the same bounds. The two older programs of the constructor (`code_B/f2_boxes.py` in double precision, `code_B/f2_certified.py`) give the same result with 2.27 million boxes. B9 (tau <= e^{-6}) does not use any computation.
+
+## 25. Files of the sixth part
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B10.md` | dcf0e7e88a0c5dbb360adf520991e61c | audited text, unchanged |
+| `constructor_B10_v2.md` | 30b09274e5e7d50413a785a1c978a62f | version 2 with the six remarks and item E3 of the constructor's errata |
+| `blind_statements_B10.md` | 8102a0f05b71880c0fb7dd9fc8e6b859 | what the blind reader received (Claims 1 to 4) |
+| `audit_hostile_B10.md` | 1ff190660d7bd4cb65a5b54ad22c77ff | hostile audit |
+| `blind_reconstruction_B10.md` | f90ec4f7720806a75edf58dbd92d1b6c | blind reconstruction, a second complete proof; it uses `blind_reconstruction_B9.md` |
+| `code_audit_B10/` | - | programs and output of the hostile auditor. `f2_certified.py` is part of the proof; everything else is evidence only |
+| `code_B/` (f2_boxes, f2_certified, f2_pointwise, star_test, lattice_identity, comb_leja) | - | programs of the constructor (evidence only) |
+| `constructor_B9_v2.md` | d0ab957dc4ef14613b1eb605a4a38f27 | B9, version 2, now with the dated correction on the range of Lemma 11 (before: 492e03e4a8c59c5d370a767d3f58ba67) |
+
+**Numerical tests** (evidence only). The true Leja process on thin sets with teeth and a height with three wells (3000 and 6000 teeth, three runs): the first 2900, 2905 and 5957 points are unvisited tips, and whenever the maximum is not at an unvisited tip, the nearest one is at least 23 spacings away. Domination principle for all sets of visited tips, n <= 11 teeth, a >= 1: no violation. For short teeth (a = 0.1 and 0.5; blind reader: 0.3, 0.5 and 0.7) it is false.
+
+## 26. Remarks and where they are carried out; dated correction of B9
+
+| Remark | Carried out in version 2 |
+|---|---|
+| 1 ((F2) is certified) | Section 1.1, header |
+| 2 (which arc is removed in Lemma 8) | Lemma 8 |
+| 3 (smaller discs for Harnack's inequality, as in the audit of B9) | Proposition 6, Steps 4 and 5 |
+| 4 (four arcs meet at -r_lambda) | Section 2 |
+| 5 (nonincreasing cut-off function) | Lemma 1 |
+| 6 (a Leja sequence is a tau-Leja sequence; every tip can be the first point) | Section 0 |
+| E3 of the constructor's errata (the same point as remark 3, in Case D of Lemma 4) | Lemma 4, Case D |
+
+**Dated correction of `constructor_B9_v2.md`.** Lemma 11 of B9 (weak Harnack inequality) is proved only for relative scales e >= 1/M, for a tube of relative width M^{-8} and for functions h <= e^{M^2}. A later text of the constructor used it at a much smaller scale; the hostile auditor of that text found this. In B9 the lemma is used only with e = c(p) (Steps 3 and 4 of Section 5), and in B10 in a variant with other numbers, which was checked in the audit of B10. So no theorem and no other proof of B9 and B10 changes. The correction states the range after the lemma.
+
+## 27. What the sixth part says
+
+**Connected sets, exactly** (this replaces the first and the third point of the list in Section 23).
+- *False, for every tau in (0,1]:* polynomial growth for all tau-quasi Leja sequences of all continua. For tau = 1: one continuum and one first point; every Leja sequence with this first point is bad. For tau <= e^{-6} also closed Jordan domains with analytic boundary, without teeth, and a finite sequence (B9, Theorem 1; not contained in B10).
+- *Not proved:* anything for other first points of the same set. For the totally disconnected set of the Main Theorem every first point is bad.
+- *True for every tau:* as in Section 23. The outer boundary of each single set in Theorem 1 of B10 is a finite plane graph with analytic edges and without cusps; so for this set the growth is polynomial (`constructor_B2_curved.md`; paper `leja-graphs-cantor`, Theorem 1), with constants that depend on the set.
+- *Open:* a continuum for which every first point is bad; every quasicircle, closed quasidisc, Lipschitz graph, curve with cusps, for every tau; a rate from below.
+
+**No contradiction** to the upper bound of B8 and to the positive theorems: hostile report on B10, Section 4a.
+
+**Integrator (third reader):** read the text and both reports completely; no error found beyond the points above. The proofs were not derived again line by line. Not in a paper yet.
+
+---
+
+# Seventh part (30 December 2026, PT): the text B12 of constructor B, a lower bound with a rate; Lemmas 1 to 3 of B11
+
+## 28. Which statement has which check (B12, B11)
+
+| Statement | Hostile audit (14:44 to 15:11 PT) | Blind check | Sheet |
+|---|---|---|---|
+| B12, Theorem: an absolute c > 0, one continuum K with connected complement, one point x_0: every Leja sequence (tau = 1) of K which starts at x_0 has min_{k<n} \|w_n'(x_k)\| <= exp(-c (log n)^{5/4} (loglog n)^{-1/2})‖w_n‖_K for infinitely many n | **VALID WITH FIXES** (statement unchanged; two fixes) | PROVED, **level 1**, by another construction (15:04 to 16:07 PT) | "Connected sets", "A rate" |
+| B12, upper bounds in (1.1), (1.2), (2.3) for 1 < \|z\| <= R_out | false as written; true after fix 1 (a definition), all uses checked | - | - |
+| B12, Lemma A, Propositions 5' and 6' | VALID after the fixes | own versions | idea of the proof |
+| B11, Lemma 1 (logarithmic sinks) | VALID | **not proved again**: it was among the statements for the reader (Claim 2 of `blind_statements_B11.md`), who quotes it | "lemma on logarithmic poles" |
+| B11, Lemma 2 (V^+ >= 0) | VALID | - | - |
+| B11, Lemma 3 (number of the unvisited tips) | VALID WITH FIXES (fix 2: a lemma of B9 was used outside of its range; new text of the auditor) | - | - |
+
+The text B11 had a first version of the theorem with a very small exponent. Its Sections 3 and 4 were replaced by B12 before they were audited; they are not in this folder. The proof of the constructor is relative to B9 and B10, including the certified inequality (F2).
+
+**The second proof** (`blind_reconstruction_B12.md`). It uses neither B9 nor B10 nor (F2). The set is a smooth thin domain (tubes along the layers, a spine, small cones at the sites) with N short hairs, whose ends are equally spaced for the measure N omega + nu. In place of the comb with two positive kernels there is an elementary lemma (Lemma F): if V is a non-empty proper subset of the N-th roots of unity and w = prod_{y in V}(z-y), then on the N rays of the disc |w| is largest at a root that is not in V. It is transferred to the hairs with errors that are powers of N. The reader used an own earlier report on the totally disconnected set (`../leja-general-2/blind_reconstruction_U_1.md`), which is of level 2.
+So there are two proofs of the theorem, and one of them has no computer-assisted step. **Both use Lemma 1 of B11.** This lemma has two readers besides the constructor: the hostile auditor, and the integrator, who derived it again step by step. The blind reader names as the weak points of the own text: Lemma 4 there (sharp constants near one spacing), the estimate (12.0) in the corridor, and some elementary facts on the explicit domain which are only sketched. Nobody has audited this second proof; the integrator read it completely and derived Lemma F again.
+
+## 29. Files and remarks (B12, B11)
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B12.md` | a650c05df0740f812066bb98bdbaaf6e | audited text, unchanged |
+| `constructor_B12_v2.md` | 5a7d2e56682976ca9cdd4675f177cb95 | version 2 with both fixes and the cosmetic remarks 1, 2, 5 |
+| `constructor_B11_lemmas.md` | 719e884dac9602de6faac8e9757cf8d0 | Lemmas 1 to 3 of B11 with fix 2 (made from the text with md5 ca866c13d15b92062a5e49ef462d64c6) |
+| `blind_statements_B12.md`, `blind_statements_B11.md` | 18b76d6967f1613b4f727c9267b49e85, 2bdfe09ae5fdb8139177ff00cbd1dbd4 | what the blind reader received |
+| `audit_hostile_B12.md` | fcd09ea867e0ad0a2b325e3881d6af6a | hostile audit of B11 (Lemmas 1 to 3), B12, B13 and of the errata |
+| `blind_reconstruction_B12.md` | 14f75f676140f83bff10cb6f7be4dea9 | blind reconstruction of B12 and B13; programs in `code_blind_B12/` (evidence only) |
+| `errata_B9_B10_B11.md` | 84b7c028ce61fb28afde34e16d647add | the constructor's own errata E1 to E5; E3 is carried out in B9 and B10, E5 in the lemma file; E1, E2, E4 concern the parts of B11 that are left out |
+| `code_audit_B12/`, `code_B/` (sink_lp, scaling_B12) | - | programs and output (evidence only) |
+
+| Fix or remark | Carried out |
+|---|---|
+| fix 1 (the index k(z) without truncation) | `constructor_B12_v2.md`, Section 0, exact text of the auditor |
+| fix 2 (number of the unvisited tips) | `constructor_B11_lemmas.md`, Lemma 3, exact text; `constructor_B12_v2.md`, Lemma A: the new hypotheses are checked; dated correction in `constructor_B9_v2.md`, see Section 26 |
+| cosmetic 1 (size of K_1), 2 (meaning of a derivative), 5 (what the test in the header covers) | `constructor_B12_v2.md`, Section 3, Step 1, and header |
+
+**Numerical tests of the auditor** (evidence only): the inequality (1.1) after fix 1; the price of a layer tends to pi/4 in the units P_0/sqrt(p); the lemma on sinks by linear programming; ring configurations show that the bound for the number of poles is necessary. The theorem itself is far out of reach of any test.
+
+## 30. What the seventh part says
+
+For uniformly perfect sets, and for continua, the largest possible growth of Lambda_n along infinitely many n lies between exp(c (log n)^{5/4} (loglog n)^{-1/2}) and exp(C log^2 n (1+loglog n)^7). The exponent 5/4 seems natural for this construction (heuristic, the auditor agrees); the true exponent between 5/4 and 2 is not known. Restrictions: one suitable first point, infinitely many n, c not computed. The theorem contains Theorem 2 of B10; so that theorem has now also a proof without a computer-assisted step.
+
+**Integrator (third reader):** read B12, the lemmas of B11 and the report completely; no error found beyond the points above. The proofs were not derived again line by line.
+
+---
+
+# Eighth part (30 December 2026, PT): the text B13 of constructor B, continua of bounded turning
+
+## 31. Which statement has which check (B13)
+
+| Statement (`constructor_B13.md`) | Hostile audit (14:44 to 15:11 PT) | Blind check | Sheet |
+|---|---|---|---|
+| Theorem: an absolute c > 0 such that for every A >= 1 there are a continuum K with connected complement and bounded turning with a constant C_b <= A^2/c, and a point x_0, such that every Leja sequence (tau = 1) of K which starts at x_0 has min_{k<n} \|w_n'(x_k)\| <= n^{-A}‖w_n‖_K for infinitely many n | **VALID** | PROVED, **level 1**, by another construction (same report as for B12; it quotes Lemma 1 of B11; the part on bounded turning is short) | "Connected sets", "Bounded turning" |
+| Lemmas 1, 2, 4, 5, Proposition 3 | VALID, cosmetic remarks | - | idea of the proof |
+| Remarks in Section 5 | remark on the size of the turning constant confirmed and made precise | - | - |
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_B13.md` | a39d03cfef77bfe5970ff304d3e6de2e | audited text, unchanged |
+| `constructor_B13_v2.md` | 7de77d1f7e2ddbeacc88b80165fed371 | version 2 with the cosmetic remarks 2, 3, 4 |
+| `blind_statements_B13.md` | b90511709e37e75edf80f2f6cb57a635 | what the blind reader received |
+| `audit_hostile_B12.md`, `blind_reconstruction_B12.md` | see Section 29 | both reports treat B12 and B13 together |
+
+The reference for John domains was cited from memory in the audited text. It is now: M. Ghamsari, R. Näkki, J. Väisälä, Monatsh. Math. 117 (1994), 63-94, Theorem 5.9 (a continuum is of bounded turning if and only if the components of its complement are John disks, quantitatively); checked by the auditor and by the integrator in J. Väisälä, Math. Scand. 80 (1997), 249-288, Remark 3.12. It is not used in the proof.
+
+## 32. What the eighth part says
+
+If the Leja sequences of every continuum with a John complement have polynomial growth, which is open, then the exponent depends on the John constant and is in the worst case at least of the order C_b^{1/2}. For each set of the example the ratio of the loss and log n is bounded, so the example is consistent with polynomial growth for each single set. Nothing is said about quasicircles and quasidiscs.
+
+**Integrator (third reader):** read the text and the report completely; no error found. The proofs were not derived again line by line.

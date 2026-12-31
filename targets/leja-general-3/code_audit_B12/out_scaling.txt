@@ -1,0 +1,6 @@
+formula check 7.438494264988549e-15
+p=  32 M=96: |z|<=1: dev/p^2 in [-0.222,0.026] | (D_max-D_min)/p^2=0.249 | 1<|z|<=3: max dev/p^2, index truncated (text):     0.79; not truncated: [-0.047,-0.001]; at |z|=3, state (0,empty): dev/k^+=34=1.05 p
+p=  64 M=192: |z|<=1: dev/p^2 in [-0.208,0.021] | (D_max-D_min)/p^2=0.233 | 1<|z|<=3: max dev/p^2, index truncated (text):     0.81; not truncated: [-0.024,-0.000]; at |z|=3, state (0,empty): dev/k^+=69=1.08 p
+p= 128 M=384: |z|<=1: dev/p^2 in [-0.208,0.018] | (D_max-D_min)/p^2=0.227 | 1<|z|<=3: max dev/p^2, index truncated (text):     0.82; not truncated: [-0.012,0.000]; at |z|=3, state (0,empty): dev/k^+=140=1.09 p
+p= 256 M=768: |z|<=1: dev/p^2 in [-0.209,0.041] | (D_max-D_min)/p^2=0.250 | 1<|z|<=3: max dev/p^2, index truncated (text):     0.83; not truncated: [-0.006,0.000]; at |z|=3, state (0,empty): dev/k^+=282=1.10 p
+p= 512 M=1536: |z|<=1: dev/p^2 in [-0.211,0.074] | (D_max-D_min)/p^2=0.284 | 1<|z|<=3: max dev/p^2, index truncated (text):     0.83; not truncated: [-0.003,0.000]; at |z|=3, state (0,empty): dev/k^+=565=1.10 p

@@ -1,0 +1,5 @@
+(1.6) with kappa_-=|sigma|/n: largest error 1.5e-11
+a=1: min V outside the discs of unvisited tips, over all visited sets: n=4: -0.341  n=7: -0.390  n=10: -0.410
+a=2: min V outside the discs of unvisited tips, over all visited sets: n=4: -0.341  n=7: -0.390  n=10: -0.410
+a=4: min V outside the discs of unvisited tips, over all visited sets: n=4: -0.341  n=7: -0.390  n=10: -0.410
+a=8: min V outside the discs of unvisited tips, over all visited sets: n=4: -0.341  n=7: -0.390  n=10: -0.410

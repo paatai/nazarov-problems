@@ -136,6 +136,46 @@ Record: `AUDIT.md`, Sections 18 to 23. No label and no count changes. N162 stays
 
 ## Open points
 
-1. Connected sets: tau = 1 and e^{-6} < tau < 1; quasicircles, closed quasidiscs, Lipschitz graphs, curves with cusps, for every tau.
+1. Connected sets: tau = 1 and e^{-6} < tau < 1; quasicircles, closed quasidiscs, Lipschitz graphs, curves with cusps, for every tau. (Note of 30 December 2026: tau = 1 and e^{-6} < tau < 1 are settled for a suitable first point, sixth part below.)
 2. The largest possible growth, for uniformly perfect sets and for continua: between "faster than every power for infinitely many n" and exp(C log^2 n (1+loglog n)^7). No lower bound with a rate is known.
 3. Papers: B9 is suitable for a paper on connected sets, B8 for a short paper on the upper bound (it uses the exact chain of `paper/leja-all-compact-sets`).
+
+---
+
+# Sixth part: the text B10 (connected sets, Leja sequences with tau = 1) (30 December 2026, PT)
+
+Record: `AUDIT.md`, Sections 24 to 27. No label and no count changes. N162 stays solved, the answer is no.
+
+## State of the checks
+
+| On the sheet | Hostile audit | Blind reconstruction |
+|---|---|---|
+| "Connected sets", part (1): one continuum, one first point, all Leja sequences | VALID, six cosmetic remarks, carried out | PROVED, level 1, by another construction |
+| part (2): finite version | VALID | PROVED, level 1 |
+| the computer-assisted inequality (F2), 2 <= s <= 60 | certified with ball arithmetic by the auditor; run again by the integrator | replaced by another argument with numerically computed constants |
+| part (3): closed Jordan domains, tau <= e^{-6} (text B9) | fifth part | fifth part |
+
+## Where the texts go
+
+- Sheet N162: 6 replacements: head (two), "What remains in the literature", the whole subsection "Connected sets", open question 1, audit records.
+- `problems.yaml`, N162: `short_title`, one keyword and two passages in `our_status`. `target`, `papers`, `progress`, `result`, `literature_status` do not change.
+- `catalog/openness/E2_approx_fourier.md`, block P129-Q1: one new last line. `catalog/recheck/LOG.md`, `PROGRESS.md`: one entry each. `STATE.md`: the paragraph N162.
+- `../leja-general-2/AUDIT_U.md` (vote; "What stays open", no. 1) and `../leja-general-2/AUDIT.md` (last line): dated notes. Dated notes in `STATUS.md` of four papers.
+- `constructor_B9_v2.md`: dated correction on the range of Lemma 11 (`AUDIT.md`, Section 26).
+
+## Open points
+
+1. A continuum for which every first point is bad. Quasicircles, closed quasidiscs, Lipschitz graphs, curves with cusps, for every tau. A rate from below.
+2. A paper on connected sets from B9 and B10. The program for (F2) has to be part of it.
+
+---
+
+# Seventh part: the text B12 with Lemmas 1 to 3 of B11 (a lower bound with a rate) (30 December 2026, PT)
+
+Record: `AUDIT.md`, Sections 28 to 30. No label and no count changes. Sheet N162: nine replacements (head, open list, new paragraph "A rate", text after the theorem on the upper bound, open question 2, audit records). `problems.yaml`: two passages in `our_status`, one keyword. One line in `catalog/openness/E2_approx_fourier.md`, one entry each in `catalog/recheck/LOG.md` and `PROGRESS.md`, `STATE.md`, a dated note in `../leja-general-2/AUDIT_U.md`. Blind reconstruction: level 1, a second proof without the computer-assisted inequality.
+
+---
+
+# Eighth part: the text B13 (continua of bounded turning) (30 December 2026, PT)
+
+Record: `AUDIT.md`, Sections 31 and 32. No label and no count changes. Sheet N162: five replacements (open list, new paragraph "Bounded turning", open question 1, audit records, one reference). `problems.yaml`: two passages in `our_status`, two keywords. One line in `catalog/openness/E2_approx_fourier.md`, one entry each in `catalog/recheck/LOG.md` and `PROGRESS.md`, `STATE.md`. Blind reconstruction: level 1.

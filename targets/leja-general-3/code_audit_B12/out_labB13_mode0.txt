@@ -1,0 +1,17 @@
+second  0 t=91998 layer(expected 0) site layer 0 no 4 dist/|c| 0.000 loss at c' 0.00 level y_t 17257.99 unvisited 43 lowest index of unvisited 1.00 ok
+second  1 t=92010 layer(expected 0) site layer 0 no 2 dist/|c| 0.000 loss at c' 0.00 level y_t 17261.53 unvisited 32 lowest index of unvisited 1.00 ok
+second  2 t=92021 layer(expected 0) site layer 0 no 6 dist/|c| 0.001 loss at c' 0.00 level y_t 17262.76 unvisited 22 lowest index of unvisited 1.83 ok
+second  3 t=92025 layer(expected 0) site layer 0 no 0 dist/|c| 0.000 loss at c' 0.00 level y_t 17263.71 unvisited 19 lowest index of unvisited 1.83 ok
+second  4 t=92029 layer(expected 0) site layer 0 no 3 dist/|c| 0.000 loss at c' 0.00 level y_t 17265.83 unvisited 16 lowest index of unvisited 2.19 ok
+second  5 t=92033 layer(expected 0) site layer 0 no 7 dist/|c| 0.002 loss at c' 0.00 level y_t 17266.15 unvisited 13 lowest index of unvisited 2.19 ok
+second  6 t=92036 layer(expected 0) site layer 0 no 5 dist/|c| 0.005 loss at c' 0.00 level y_t 17268.14 unvisited 11 lowest index of unvisited 2.19 ok
+second  7 t=92039 layer(expected 0) site layer 0 no 1 dist/|c| 0.000 loss at c' 0.00 level y_t 17268.97 unvisited 9 lowest index of unvisited 2.19 ok
+second  8 t=92042 layer(expected 1) site layer 1 no 3 dist/|c| 0.001 loss at c' 0.02 level y_t 17270.02 unvisited 7 lowest index of unvisited 2.19 ok
+second  9 t=92045 layer(expected 1) site layer 1 no 5 dist/|c| 0.001 loss at c' 0.01 level y_t 17270.20 unvisited 5 lowest index of unvisited 2.19 ok
+second 10 t=92047 layer(expected 1) site layer 1 no 0 dist/|c| 0.001 loss at c' 0.00 level y_t 17270.71 unvisited 4 lowest index of unvisited 2.19 ok
+second 11 t=92050 layer(expected 1) site layer 1 no 7 dist/|c| 0.001 loss at c' 0.00 level y_t 17270.85 unvisited 2 lowest index of unvisited 2.56 ok
+second 12 t=92052 layer(expected 1) site layer 1 no 2 dist/|c| 0.001 loss at c' 0.01 level y_t 17271.56 unvisited 1 lowest index of unvisited 2.59 ok
+second 13 t=92054 layer(expected 1) site layer 1 no 4 dist/|c| 0.001 loss at c' 0.02 level y_t 17272.45 unvisited 0 lowest index of unvisited 99.00 ok
+second 14 t=92055 layer(expected 1) site layer 1 no 6 dist/|c| 0.001 loss at c' 0.00 level y_t 17273.78 unvisited 0 lowest index of unvisited 99.00 ok
+second 15 t=92056 layer(expected 1) site layer 1 no 1 dist/|c| 0.001 loss at c' 0.00 level y_t 17274.47 unvisited 0 lowest index of unvisited 99.00 ok
+END n=92056 log n=11.43  log(||w_n||/|w_n'(x_k)|) at the zero next to 0 = -10.24, unvisited 0, violations 0, largest loss at c' 0.02

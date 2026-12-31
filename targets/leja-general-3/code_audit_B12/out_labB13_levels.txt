@@ -1,0 +1,2 @@
+out_labB13_mode0.txt | y_t - y(lam,S) when no zero is unvisited: [(13, np.float64(-0.68)), (14, np.float64(-0.55)), (15, np.float64(-0.56))] | index claim holds at second visits: [2, 3, 4, 5, 6, 7, 13, 14, 15]
+out_labB13_mode1.txt | y_t - y(lam,S) when no zero is unvisited: [(13, np.float64(-0.68)), (14, np.float64(-0.55)), (15, np.float64(-0.56))] | index claim holds at second visits: [2, 3, 4, 5, 6, 7, 13, 14, 15]

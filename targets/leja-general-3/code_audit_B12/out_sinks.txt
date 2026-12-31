@@ -1,0 +1,6 @@
+log Theta=9.2: smallest Y(0)/log Theta found: n=1: 0.955  n=2: 0.912  n=4: 0.859  n=8: 0.850  n=16: 0.825  n=40: 0.837
+log Theta=18.4: smallest Y(0)/log Theta found: n=1: 0.962  n=2: 0.949  n=4: 0.933  n=8: 0.922  n=16: 0.927  n=40: 0.925
+log Theta=36.8: smallest Y(0)/log Theta found: n=1: 0.966  n=2: 0.964  n=4: 0.963  n=8: 0.957  n=16: 0.960  n=40: 0.970
+equally spaced sinks on |x|=1 (LP value against 1-log n/log Theta):
+  log Theta=9.2: n=3: 0.881 (0.881)  n=10: 0.750 (0.750)  n=40: 0.599 (0.599)  n=150: 0.456 (0.456)
+  log Theta=18.4: n=3: 0.940 (0.940)  n=10: 0.875 (0.875)  n=40: 0.800 (0.800)  n=150: 0.728 (0.728)

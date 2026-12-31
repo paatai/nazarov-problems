@@ -1,0 +1,8 @@
+Lambda=0.4416174352  min_j j^2 rho(j)=0.21862 max=0.35470 (limit 1/(pi^2 Lambda)=0.22943)  mass=1.00000000
+s=0.3: min_j (s^2+j^2) pi_s(j)/s = 0.0357, mass 1.00000000
+s=1.0: min_j (s^2+j^2) pi_s(j)/s = 0.0507, mass 1.00000000
+s=2.0: min_j (s^2+j^2) pi_s(j)/s = 0.0507, mass 1.00000000
+s=3.7: min_j (s^2+j^2) pi_s(j)/s = 0.0507, mass 1.00000000
+s=10.0: min_j (s^2+j^2) pi_s(j)/s = 0.0507, mass 1.00000000
+s=40.0: min_j (s^2+j^2) pi_s(j)/s = 0.0507, mass 1.00000000
+largest error in (1.5), (1.6) over 24 random periodic examples: 4.7e-11

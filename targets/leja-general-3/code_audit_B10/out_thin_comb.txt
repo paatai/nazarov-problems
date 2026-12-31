@@ -1,0 +1,54 @@
+N=3000 a=2.0 m=45: Re H in [-1.07,8.91]; oscillation of -log|w|-(Re H-log|q-1|): 3.4e-10
+  second visit  0 at t=2900: body, dist to well 1 centre 0.001 (width 0.08), l=Re H -0.49, unvisited tips 100, nearest unvisited tip 24 spacings away
+  second visit  1 at t=2912: body, dist to well 0 centre 0.002 (width 0.08), l=Re H -0.96, unvisited tips 89, nearest unvisited tip 31 spacings away
+  second visit  2 at t=2929: body, dist to well 1 centre 0.001 (width 0.08), l=Re H -0.49, unvisited tips 73, nearest unvisited tip 24 spacings away
+  second visit  3 at t=2951: body, dist to well 0 centre 0.002 (width 0.08), l=Re H -0.96, unvisited tips 52, nearest unvisited tip 40 spacings away
+  second visit  4 at t=2972: body, dist to well 2 centre 0.001 (width 0.08), l=Re H 0.98, unvisited tips 32, nearest unvisited tip 45 spacings away
+  second visit  5 at t=3004: body, dist to well 2 centre 0.001 (width 0.08), l=Re H 0.98, unvisited tips 1, nearest unvisited tip 316 spacings away
+  second visit  6 at t=3006: body, dist to well 0 centre 0.016 (width 0.08), l=Re H -0.34, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  7 at t=3007: body, dist to well 2 centre 0.700 (width 0.08), l=Re H 8.88, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  8 at t=3008: body, dist to well 0 centre 0.900 (width 0.08), l=Re H 8.91, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  9 at t=3009: body, dist to well 1 centre 0.016 (width 0.08), l=Re H 0.18, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 10 at t=3010: body, dist to well 2 centre 0.022 (width 0.08), l=Re H 1.73, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 11 at t=3011: body, dist to well 0 centre 0.745 (width 0.08), l=Re H 8.88, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 12 at t=3012: body, dist to well 2 centre 0.577 (width 0.08), l=Re H 8.83, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 13 at t=3013: body, dist to well 0 centre 0.016 (width 0.08), l=Re H -0.34, unvisited tips 0, nearest unvisited tip -1 spacings away
+  smallest distance of a non-tip maximum from an unvisited tip: 24 spacings (-: none left)
+N=3000 a=6.0 m=45: Re H in [-1.07,8.91]; oscillation of -log|w|-(Re H-log|q-1|): 1.5e-11
+  second visit  0 at t=2905: tooth, dist to well 1 centre 0.001 (width 0.08), l=Re H -0.40, unvisited tips 95, nearest unvisited tip 23 spacings away
+  second visit  1 at t=2912: tooth, dist to well 0 centre 0.000 (width 0.08), l=Re H -0.90, unvisited tips 89, nearest unvisited tip 31 spacings away
+  second visit  2 at t=2967: tooth, dist to well 0 centre 0.000 (width 0.08), l=Re H -0.90, unvisited tips 35, nearest unvisited tip 40 spacings away
+  second visit  3 at t=2968: tooth, dist to well 1 centre 0.001 (width 0.08), l=Re H -0.46, unvisited tips 35, nearest unvisited tip 38 spacings away
+  second visit  4 at t=2979: tooth, dist to well 2 centre 0.001 (width 0.08), l=Re H 1.02, unvisited tips 25, nearest unvisited tip 57 spacings away
+  second visit  5 at t=3004: tooth, dist to well 2 centre 0.001 (width 0.08), l=Re H 1.02, unvisited tips 1, nearest unvisited tip 1141 spacings away
+  second visit  6 at t=3006: tooth, dist to well 0 centre 0.018 (width 0.08), l=Re H -0.17, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  7 at t=3007: body, dist to well 2 centre 0.700 (width 0.08), l=Re H 8.88, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  8 at t=3008: body, dist to well 0 centre 0.900 (width 0.08), l=Re H 8.91, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  9 at t=3009: tooth, dist to well 1 centre 0.017 (width 0.08), l=Re H 0.29, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 10 at t=3010: tooth, dist to well 2 centre 0.023 (width 0.08), l=Re H 1.85, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 11 at t=3011: body, dist to well 0 centre 0.745 (width 0.08), l=Re H 8.88, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 12 at t=3012: body, dist to well 2 centre 0.577 (width 0.08), l=Re H 8.83, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 13 at t=3013: tooth, dist to well 0 centre 0.018 (width 0.08), l=Re H -0.17, unvisited tips 0, nearest unvisited tip -1 spacings away
+  smallest distance of a non-tip maximum from an unvisited tip: 23 spacings (-: none left)
+N=6000 a=6.0 m=60: Re H in [-0.45,8.91]; oscillation of -log|w|-(Re H-log|q-1|): 1.2e-10
+  second visit  0 at t=5957: tooth, dist to well 1 centre 0.001 (width 0.08), l=Re H 0.28, unvisited tips 43, nearest unvisited tip 76 spacings away
+  second visit  1 at t=5966: tooth, dist to well 0 centre 0.000 (width 0.08), l=Re H -0.39, unvisited tips 35, nearest unvisited tip 100 spacings away
+  second visit  2 at t=5997: body, dist to well 2 centre 0.000 (width 0.08), l=Re H 1.33, unvisited tips 5, nearest unvisited tip 243 spacings away
+  second visit  3 at t=6003: tooth, dist to well 0 centre 0.000 (width 0.08), l=Re H -0.41, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  4 at t=6004: tooth, dist to well 1 centre 0.001 (width 0.08), l=Re H 0.26, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  5 at t=6005: tooth, dist to well 2 centre 0.002 (width 0.08), l=Re H 1.33, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  6 at t=6006: tooth, dist to well 0 centre 0.021 (width 0.08), l=Re H 0.33, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  7 at t=6007: body, dist to well 2 centre 0.700 (width 0.08), l=Re H 8.88, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  8 at t=6008: body, dist to well 0 centre 0.900 (width 0.08), l=Re H 8.91, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit  9 at t=6009: tooth, dist to well 2 centre 0.024 (width 0.08), l=Re H 2.01, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 10 at t=6010: body, dist to well 0 centre 0.733 (width 0.08), l=Re H 8.88, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 11 at t=6011: tooth, dist to well 1 centre 0.020 (width 0.08), l=Re H 0.94, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 12 at t=6012: body, dist to well 2 centre 0.575 (width 0.08), l=Re H 8.83, unvisited tips 0, nearest unvisited tip -1 spacings away
+  second visit 13 at t=6013: tooth, dist to well 0 centre 0.025 (width 0.08), l=Re H 0.59, unvisited tips 0, nearest unvisited tip -1 spacings away
+  smallest distance of a non-tip maximum from an unvisited tip: 76 spacings (-: none left)
+N=3000 a=6.0 m=45: Re H in [-1.07,8.91]; oscillation of -log|w|-(Re H-log|q-1|): 1.5e-11
+  arbitrary visited sets: 260 tested, maximum not at an unvisited tip in 0, of these within 30 spacings of an unvisited tip: 0; smallest distance -1
+N=3000 a=6.0 m=45: Re H in [-1.07,8.91]; oscillation of -log|w|-(Re H-log|q-1|): 6.0e-10
+  arbitrary visited sets: 260 tested, maximum not at an unvisited tip in 0, of these within 30 spacings of an unvisited tip: 0; smallest distance -1
+N=3000 a=2.0 m=45: Re H in [-1.07,8.91]; oscillation of -log|w|-(Re H-log|q-1|): 1.6e-11
+  arbitrary visited sets: 200 tested, maximum not at an unvisited tip in 0, of these within 30 spacings of an unvisited tip: 0; smallest distance -1

@@ -1,0 +1,6 @@
+s in [2,4]: CERTIFIED r'' e^{sx}/s^2 > 0.3; boxes evaluated 720, smallest accepted bound 0.368030 near (s,x)=(2.000,0.4750), 0 s
+s in [4,8]: CERTIFIED r'' e^{sx}/s^2 > 0.3; boxes evaluated 720, smallest accepted bound 0.760292 near (s,x)=(7.843,0.2750), 0 s
+s in [8,16]: CERTIFIED r'' e^{sx}/s^2 > 0.3; boxes evaluated 720, smallest accepted bound 0.522446 near (s,x)=(15.685,0.4000), 0 s
+s in [16,30]: CERTIFIED r'' e^{sx}/s^2 > 0.3; boxes evaluated 644, smallest accepted bound 0.302580 near (s,x)=(28.414,0.4500), 0 s
+s in [30,45]: CERTIFIED r'' e^{sx}/s^2 > 0.3; boxes evaluated 800, smallest accepted bound 0.300088 near (s,x)=(33.785,0.3250), 0 s
+s in [45,60]: CERTIFIED r'' e^{sx}/s^2 > 0.3; boxes evaluated 1120, smallest accepted bound 0.300023 near (s,x)=(49.684,0.4000), 0 s

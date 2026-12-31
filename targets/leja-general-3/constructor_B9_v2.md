@@ -129,6 +129,8 @@ T is the hitting time of K^− by W. Recall that c′ ∈ ∂K are the points of
  I(r′) ≤ C_a(d_1/ρ′)∫_{B(z_1,r′+ρ′)}h^+dA ≤ M^{−4}(C_ar²(h(z_+)+h(z_−))+I(r′+ρ′)).
 After M²−1 steps, I(r) ≤ C_ar²(h(z_+)+h(z_−))+M^{−4(M²−1)}·16πr²e^{M²}. ∎
 
+> **Dated correction, 30 December 2026 (range of Lemma 11).** The lemma is stated and proved only for M^{−1} ≤ e ≤ e_1, for the tube 𝒯 of the relative width M^{−8} and for functions h ≤ e^{M²} [the proof needs C_aM²d_1/r ≤ M^{−4}, and this holds for e ≥ M^{−1}]. In this text it is used only with e = c(p), in Steps 3 and 4 of Section 5. So all uses are inside the range, and no statement and no other proof of this text changes. The lemma must not be quoted for smaller scales e, for instance for e = N^{−c}; this was done in a later text of the constructor, and the hostile auditor of that text found it. If the number of the unvisited zeros in such a small disc is needed, it can be estimated with the maximum principle in the domain {Ng_0 < (1+c_a)m} and Jensen's formula in place of Lemma 11. (`constructor_B10_v2.md`, Lemma 4, uses a variant of the lemma with other numbers; this was checked in the audit of that text.)
+
 ## 5. The process [PROVED]
 
 **The rule.** Let τ ∈ (0,e^{−5}] and M ≥ M_0(p,𝒪,τ). We choose points x_0, x_1, … of K one after the other, as follows. Suppose that x_0, …, x_{t−1} are chosen; let σ be the set of the l for which the zero x_{(l)} := {𝓏 = 2πil} of w has not yet been chosen ("unvisited").
@@ -222,3 +224,5 @@ Lemma 14 with η = η_{j+1}, A = j+1 gives G_{j+1}, n_{j+1} and the points x_t^{
 
 1. Step 4 (second case) and Step 5: slightly smaller discs for Harnack's inequality (remark 1 of the audit; only constants change). 2. Lemma 7(a) and Step 2: four rays at the crossings (2). 3. Lemma 14: the removed arc contains no node (3). 4. Proof of Theorem 2: η_1 (4). 5. Remark 4 on the rate corrected (5). 6. Remark 1: which τ is needed; remark 2 is neutral now; the factor τ_0 in the bound for Λ_n is not needed. 7. Status lines. Left out: the list for the auditor.
 Remarks 2 and 3 of Section 8 were not checked by the auditor.
+
+**Added on 30 December 2026.** (1) The dated correction after Lemma 11, on the range of this lemma. (2) For the Leja sequences themselves (τ = 1) see `constructor_B10_v2.md`: there a continuum and a first point are constructed such that every Leja sequence with this first point has the property of Theorem 2. This contains Theorem 2 of the present text, because a Leja sequence is a τ-Leja sequence for every τ. Theorem 1 of the present text is not contained in it: there the sets are closed Jordan domains with analytic boundary, without teeth. The proofs of the present text use no computation.

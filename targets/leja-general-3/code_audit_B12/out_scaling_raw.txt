@@ -1,0 +1,10 @@
+extrema of dev/(p^2+k^+);  P_0 = 24
+p=  32 M=   96 | |z|<=1: [-1.839,0.033] | 1<|z|<=3: truncated index (text) max    2.88 ; not truncated [-1.687,-0.001]
+p=  32 M=  384 | |z|<=1: [-5.423,0.033] | 1<|z|<=3: truncated index (text) max    9.08 ; not truncated [-5.294,-0.001]
+p=  32 M= 1536 | |z|<=1: [-11.692,0.032] | 1<|z|<=3: truncated index (text) max   19.91 ; not truncated [-11.614,-0.001]
+p=  64 M=  192 | |z|<=1: [-1.178,0.023] | 1<|z|<=3: truncated index (text) max    3.09 ; not truncated [-1.004,-0.000]
+p=  64 M=  768 | |z|<=1: [-3.652,0.024] | 1<|z|<=3: truncated index (text) max   10.82 ; not truncated [-3.496,-0.000]
+p=  64 M= 3072 | |z|<=1: [-9.570,0.023] | 1<|z|<=3: truncated index (text) max   29.30 ; not truncated [-9.461,-0.000]
+p= 128 M=  384 | |z|<=1: [-0.739,0.019] | 1<|z|<=3: truncated index (text) max    3.20 ; not truncated [-0.554,0.000]
+p= 128 M= 1536 | |z|<=1: [-2.223,0.019] | 1<|z|<=3: truncated index (text) max   11.91 ; not truncated [-2.050,0.000]
+p= 128 M= 6144 | |z|<=1: [-6.642,0.019] | 1<|z|<=3: truncated index (text) max   37.83 ; not truncated [-6.502,0.000]
