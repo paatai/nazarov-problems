@@ -70,3 +70,5 @@ Text: `COMMON_PEAK_v2.md` = H_common_peak.md (audited, md5 6863a81589d946c1cbae6
 ## Recorded, version 7d
 
 31 December 2026, 05:01 PT, commit a3f505ef2. Entered: sheet N131 (tex and pdf), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`. N131 stays **partial**, literature status STILL OPEN; no count changed; `problems.yaml` is unchanged.
+
+**Paper (31 December 2026, 05:05 PT, commit 4b6642c2f).** Part Q is contained, with a shorter proof and better constants, in `paper/sampling-continuous-part`, version 1.0, final after two paper audits: exact formulas, ||P_Sigma P_E||^2 <= tanh(pi|E||Sigma|/2), C(E,Sigma) <= 1+e^{pi|E||Sigma|} if one set is an interval. The bound with tanh for two intervals is known (abstract of a report of Bell Laboratories, 1985).
