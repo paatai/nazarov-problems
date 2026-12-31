@@ -4,12 +4,15 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Version 1.0, 30 December 2026, 07:07 PT. "On the exact Bellman function of the weighted weak-type (1,1) estimate for martingale transforms". 60 pages, 21 references, `amsart`. Problem N027, source (b): Nazarov–Reznikov–Vasyunin–Volberg, Anal. PDE 11 (2018), arXiv:1612.03958, §3.2. Target: `targets/a1-weak-type-exact`.
+**30 December 2026, 20:52 PT: dated note (version 1.01).** Section 12, “Open questions”, item (1): for dyadic intervals the function Q ↦ C(Q) is not definable in an o-minimal expansion of the real field on any interval (1, 1+ε). Source: `paper/a1-weak-type-definability`, Theorem 1.1 (final, version 1.0, two independent paper audits). One reference is new, [NF]. No theorem, no proof and no number of a statement or formula of this paper was changed. The note was not read by the auditors of this paper. The md5 of `main.tex` of version 1.0 is `61f8bcff6158e92f387ccba4d79762e7`.
+
+Version 1.01, 30 December 2026, 20:52 PT; version 1.0: 07:07 PT. "On the exact Bellman function of the weighted weak-type (1,1) estimate for martingale transforms". 60 pages, 22 references, `amsart`. Problem N027, source (b): Nazarov–Reznikov–Vasyunin–Volberg, Anal. PDE 11 (2018), arXiv:1612.03958, §3.2. Target: `targets/a1-weak-type-exact`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | `61f8bcff6158e92f387ccba4d79762e7` |
-| `main.pdf` | `1877ab7b2394cfec22de70e8aadd0f1f` (contains a time stamp, changes with every build) |
+| `main.tex` | `5e2fa0bc2d7207db0efab59d665291f2` |
+| `main.tex` of version 1.0 | `61f8bcff6158e92f387ccba4d79762e7` |
+| `main.pdf` | `325c3f153c803211a37f71f5f861f21c` (contains a time stamp, changes with every build) |
 | `AUDIT_paper_1.md` | `526852157328ad3f61be765af4be754e` |
 | `AUDIT_paper_2.md` | `ed63872af65d227fdfd00c24326d5db4` |
 

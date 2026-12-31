@@ -114,3 +114,7 @@ Remarks of the readers, all carried out on the sheet: the term that oscillates i
 | `data/data.py` | ccc040de288f05c191d137c6c32120c6 |  |
 
 The reports use the names of the exchange folder: `n027_def_U_audit_code` is `audit_code_U` here, `n027_def_L_audit_hostile_code` is `audit_code_L`, `n027_def_L_blind_code` is `blind_code_L`, `n027_def_U_code` is `blind_code_U`. The frozen copies `n027_def_audit_version`, `n027_def_final_version` are not in the repository.
+
+## Recorded
+
+30 December 2026, 20:52 PT. Published at 20:48 PT in commit ee4f65703. Entered: `problems.yaml` (N027; its target stays `a1-weak-type-exact`), `catalog/openness/A2_weights.md` (P109-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and a dated note in the final paper `a1-weak-type-exact` (version 1.01). N027 stays **partial**, literature status STILL OPEN; no count changed.

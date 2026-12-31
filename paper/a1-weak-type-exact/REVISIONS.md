@@ -2,6 +2,33 @@ Curated by Paata Ivanisvili
 
 # REVISIONS — paper/a1-weak-type-exact
 
+## Version 1.01, 30 December 2026, 20:52 PT: dated note
+
+Base: version 1.0, `main.tex` md5 61f8bcff6158e92f387ccba4d79762e7. New: md5 5e2fa0bc2d7207db0efab59d665291f2, 60 pages, 22 references. Two changes; each old text occurs exactly once. No number of a section, statement or equation has changed. The note was not read by the auditors of this paper. Source: `paper/a1-weak-type-definability`, Theorem 1.1 (final, two independent paper audits).
+
+### 1. Section 12, “Open questions”, item (1)
+
+Old:
+```latex
+In particular we do not know whether the function $Q\mapsto C(Q)$ is definable in an o-minimal expansion of the real field.
+```
+New:
+```latex
+In particular we do not know whether the function $Q\mapsto C(Q)$ is definable in an o-minimal expansion of the real field. (Note of 30~December 2026: it is not definable on any interval $(1,1+\epsilon)$, $\epsilon>0$; this is proved in the later paper \cite[Theorem~1.1]{NF}. For $C^{(d)}$ with $d\ge2$, and for $C$ on intervals $(Q_1,Q_2)$ with $Q_1>1$, the question is open.)
+```
+
+### 2. References, new entry [NF]
+
+Old:
+```latex
+\bibitem[NRVV15]{NRVV15}
+```
+New:
+```latex
+\bibitem[NF]{NF} Curated by Paata Ivanisvili, \emph{The best constant in the weighted weak-type inequality has no formula}, unrefereed preprint, version~1.0, December 2026.
+\bibitem[NRVV15]{NRVV15}
+```
+
 ## Version 1.0, 30 December 2026, 07:07 PT: merge of the two paper audits
 
 Base: version 3 of the draft, `main.tex` md5 c64aac485a3e6ef1573ce55bab8fcb91. New: md5 61f8bcff6158e92f387ccba4d79762e7. 13 changes; each old text occurred exactly once.
