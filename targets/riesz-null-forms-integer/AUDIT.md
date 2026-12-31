@@ -250,4 +250,4 @@ The audit found no fatal issue and none that touches a statement or a proof. Its
 | `code_integrator_C/ranges_C.py` | which pairs follow from Theorem 2 and the duality (md5 c516cb47a694d2b1b2680d595606379b) |
 
 ## Record of Part 4
-Entered on 30 December 2026, after Part 3, with the sheets N037, N041, N045, N046, N050, N056, N058, `problems.yaml` (the same problems), `catalog/openness/B_riesz.md`, and the dated notes in six papers, which name the ranges of Parts 3 and 4. Commit and time: `catalog/recheck/LOG.md`, entry “N041, N045, N050 stay partial: all dimensions d ≤ 62 for non-integer s, d ≤ 64 for integers”. No label and no count changed.
+Entered on 30 December 2026, after Part 3, with the sheets N037, N041, N045, N046, N050, N056, N058, `problems.yaml` (the same problems), `catalog/openness/B_riesz.md`, and the dated notes in six papers, which name the ranges of Parts 3 and 4. Published at 22:38 PT in commit ba94a20cd; the records were entered at 22:40 PT (`problems.yaml`, `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`). No label and no count changed.
