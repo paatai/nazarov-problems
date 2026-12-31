@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+MAIN READY R12, constructor R, 30 December 2026, 13:11 PT. Frozen from now on; corrections only in ERRATA_R12.md.
+
+Result (computer-assisted): d = 3, for every s with 1 < s < 1.45+eps_0 (some eps_0 > 0) the only reflectionless mu >= 0 with mu(B(x,r)) <= r^s is 0. Corollary: the maximum principle for these s.
+1 < s <= 4/3: [CI]. 1.333 <= s <= 1.4: MAIN_READY_R11. 1.40 <= s <= 1.43 and 1.4295 <= s <= 1.4505: two new certificates of integrated type (H > 0, one scalar pointwise condition G > 0, one integral E > 0). s slightly above 1.45: openness.
+
+md5:
+a5186590682af75760848758852e958d  constructor_R_NR3.md
+6371729b852248ba470afa9cbee3771f  blind_statements_R12.md
+469b984735bae8f92e7efd799912b7c2  code_R_certificate/certE_1400_1430.txt
+7981d8a79c502d6a9dcfe75d6aafa892  code_R_certificate/certE_1430_1450.txt
+5617f2a731372678cbcbd69c30381869  code_R_certificate/verify_E.cpp
+f92344fab2581644120324667c7377a3  constructor_R_NR1.md
+475e1e41d96b94d1915e69f069546a30  constructor_R_NR2.md
+0a4e9915a1f6fb19e89f32ef393eade8  reduction_R9_S3.md
+
+What has to be checked
+1. constructor_R_NR3.md, Section 2 (Theorem 5: H > 0, G > 0, E > 0 implies positivity; completing two squares, by hand), Section 3 (conditions of Theorem R on both intervals), Section 5.
+2. The computation: statement (D2) of blind_statements_R12.md, with an own program (pointwise positivity of two scalar functions and one two-dimensional integral; a few digits are enough: E is between 0.0022 and 0.0087, the integral of |lam| is about 0.1).
+Our program: g++ -O2 -march=native -frounding-math -ffp-contract=off -std=c++17 -o verify_E verify_E.cpp
+  ./verify_E certE_1400_1430.txt 7 3 0.25 8 160 0 2 4e-8 ; ./verify_E certE_1400_1430.txt 7 3 0.25 8 160 1 2 4e-8 ; ./verify_E certE_1430_1450.txt 7 3 0.25 8 160 0 1 4e-8
+Running time: about one minute each on one processor. Last line of each run: "VERIFIED: E(s) >= ...".

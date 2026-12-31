@@ -1,0 +1,28 @@
+Curated by Paata Ivanisvili
+MAIN READY (constructor H, 30 December 2026, 14:20 PT)
+
+THEOREM H. Let d >= 3 and 4/3 <= s <= 1.3712. Then every nice reflectionless measure for the s-Riesz transform in R^d is zero.
+(N052(a), hence N047, for these s in EVERY dimension d >= 3. With the known range s < 4/3: 1 < s <= 1.3712 for all d >= 3.)
+
+Proof: constructor_H_all_d.md (complete). It uses
+ - Theorem R' (reduction_R9_S3.md, Section 7; constructor S3, checked by R), only for nonnegative densities (confirmed by S3, log 12:27);
+ - Lemmas 1, 2 (by hand, Gamma functions): the convex part of the form is positive in every dimension;
+ - a test charge with charges in additional orthogonal dimensions: ONE scalar inequality S(y_1,|y_perp|) > 0 in two variables, the same for all d, and one number kap-A[sigma] > 0;
+ - interval arithmetic for these two inequalities: four certificates for s in [1.3332,1.3432], [1.3432,1.3532], [1.3532,1.3632], [1.3632,1.3712]; each statement is verified for all s of the interval, including the ends x, 0 and infinity.
+All inequalities are certified: 4 x 84 tasks, all VERIFIED, no failure (logs log_a.txt ... log_d.txt). About 8 minutes on 7 processors for each certificate.
+How to run: cd code_H_all_d; g++ -O2 -march=native -frounding-math -ffp-contract=off -o verify_A verify_A.cpp; ./runall.sh cert_a.txt out_a.txt 4 7
+Status: complete, not audited by others. Points where an auditor should look first: Lemma 1 (j = 0, analytic continuation), Lemma 4 (energy of the critical tail at x), Section 5 (error constants at 0, in ends.h mode O), Lemma 6 (passage from s' = 4-s to s' < 4-s).
+
+md5:
+e60be8c2382ed6544cd4f7d493f52754  constructor_H_all_d.md
+35ae6c9326fb219e7ea9e68739e35fbf  code_H_all_d/verify_A.cpp
+0f75d18f209cba0d934f6086d6125ded  code_H_all_d/ends.h
+330ff0e06e37d12c902b5aed5ff525a5  code_H_all_d/iv.h
+40e775813e4b1b7db5cae0f48c368bdb  code_H_all_d/cert_a.txt
+4e039ed5ac09bab4a81a6248fc5f73f0  code_H_all_d/cert_b.txt
+3cb6f2f487533533d1660c2fa85c0aa2  code_H_all_d/cert_c.txt
+cbc160143031e94a4f41300f25692727  code_H_all_d/cert_d.txt
+9d4486db1a3aed565c6ccd5c569ace3b  code_H_all_d/log_a.txt
+f0ec5c053efe77a5ee8f2ef6048e26f8  code_H_all_d/log_b.txt
+b532329071b28328350a47ac4af6a09a  code_H_all_d/log_c.txt
+589296672d690078eafac0445dcd82d3  code_H_all_d/log_d.txt

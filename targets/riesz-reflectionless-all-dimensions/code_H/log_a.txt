@@ -1,0 +1,185 @@
+E subinterval 0 s0 1.334451 eta 1.26e-03: A in [0.04254282 0.04254282], dA/ds 0.0321, c2 381.17, remainder 3.1e-08, kap-A >= 0.003090
+E subinterval 1 s0 1.336951 eta 1.26e-03: A in [0.04262871 0.04262871], dA/ds 0.0367, c2 377.53, remainder 3.9e-08, kap-A >= 0.003004
+E subinterval 2 s0 1.339451 eta 1.26e-03: A in [0.04272633 0.04272633], dA/ds 0.0415, c2 373.97, remainder 4.9e-08, kap-A >= 0.002906
+E subinterval 3 s0 1.341951 eta 1.26e-03: A in [0.04283607 0.04283607], dA/ds 0.0464, c2 370.49, remainder 6.1e-08, kap-A >= 0.002795
+E VERIFIED, smallest value of kap-A[sigma] >= 0.002795
+exit 0
+X subinterval 0 s0 1.334451: K1 >= 0.004662, |dB/dxi| <= 0.1028, |dB/da| <= 241.470, |Q| <= 2103.473, X^q S >= 0.004175 for max(|xi|,r) <= 2^-24
+X subinterval 1 s0 1.336951: K1 >= 0.004497, |dB/dxi| <= 0.1003, |dB/da| <= 237.889, |Q| <= 2106.673, X^q S >= 0.003982 for max(|xi|,r) <= 2^-24
+X subinterval 2 s0 1.339451: K1 >= 0.004327, |dB/dxi| <= 0.0977, |dB/da| <= 234.362, |Q| <= 2109.882, X^q S >= 0.003782 for max(|xi|,r) <= 2^-24
+X subinterval 3 s0 1.341951: K1 >= 0.004152, |dB/dxi| <= 0.0967, |dB/da| <= 230.887, |Q| <= 2113.102, X^q S >= 0.003568 for max(|xi|,r) <= 2^-24
+X VERIFIED, X^q S >= 0.003568
+exit 0
+I subinterval 0 s0 1.334451: K_inf >= 0.006726, error <= 5.09e-06, W^q S >= 0.006721 for max(|y1|,r) >= 2^27
+I subinterval 1 s0 1.336951: K_inf >= 0.006731, error <= 4.84e-06, W^q S >= 0.006726 for max(|y1|,r) >= 2^27
+I subinterval 2 s0 1.339451: K_inf >= 0.006737, error <= 4.61e-06, W^q S >= 0.006732 for max(|y1|,r) >= 2^27
+I subinterval 3 s0 1.341951: K_inf >= 0.006743, error <= 4.39e-06, W^q S >= 0.006738 for max(|y1|,r) >= 2^27
+I VERIFIED, W^q S >= 0.006721
+exit 0
+O subinterval 0 s0 1.334451: C3 0.24 C5 24.25 M 39.09, error <= 7.65e-05; |y|^(s/2) S >= 0.000123: ok (44 cells)
+O subinterval 1 s0 1.336951: C3 0.24 C5 24.45 M 39.14, error <= 7.49e-05; |y|^(s/2) S >= 0.000076: ok (88 cells)
+O subinterval 2 s0 1.339451: C3 0.24 C5 24.65 M 39.20, error <= 7.33e-05; |y|^(s/2) S >= 0.000046: ok (132 cells)
+O subinterval 3 s0 1.341951: C3 0.24 C5 24.85 M 39.27, error <= 7.18e-05; |y|^(s/2) S >= 0.000007: ok (176 cells)
+O VERIFIED for max(|y1|,r) <= 2^-30
+exit 0
+B centre 0 scales 2^-30..2^-20 subintervals 0..0 of 4: VERIFIED, 524 cells, 2880 evaluations, max depth 9, smallest lower bound 8.007e-08
+exit 0
+B centre 0 scales 2^-19..2^-13 subintervals 0..0 of 4: VERIFIED, 1068 cells, 6240 evaluations, max depth 18, smallest lower bound 2.857e-05
+exit 0
+B centre 0 scales 2^-12..2^-9 subintervals 0..0 of 4: VERIFIED, 9335 cells, 55914 evaluations, max depth 18, smallest lower bound 3.165e-07
+exit 0
+B centre 0 scales 2^-8..2^-6 subintervals 0..0 of 4: VERIFIED, 9587 cells, 57450 evaluations, max depth 18, smallest lower bound 5.195e-07
+exit 0
+B centre 0 scales 2^-5..2^-5 subintervals 0..0 of 4: VERIFIED, 1923 cells, 11514 evaluations, max depth 17, smallest lower bound 3.066e-06
+exit 0
+B centre 0 scales 2^-4..2^-4 subintervals 0..0 of 4: VERIFIED, 1438 cells, 8604 evaluations, max depth 16, smallest lower bound 5.557e-07
+exit 0
+B centre 0 scales 2^-3..2^-3 subintervals 0..0 of 4: VERIFIED, 915 cells, 5466 evaluations, max depth 16, smallest lower bound 5.950e-06
+exit 0
+B centre 0 scales 2^-2..2^-2 subintervals 0..0 of 4: VERIFIED, 628 cells, 3744 evaluations, max depth 15, smallest lower bound 8.631e-06
+exit 0
+B centre 0 scales 2^-1..2^-1 subintervals 0..0 of 4: VERIFIED, 325 cells, 1926 evaluations, max depth 14, smallest lower bound 9.205e-08
+exit 0
+B centre 0 scales 2^0..2^0 subintervals 0..0 of 4: VERIFIED, 460 cells, 2727 evaluations, max depth 16, smallest lower bound 6.855e-06
+exit 0
+B centre 0 scales 2^1..2^1 subintervals 0..0 of 4: VERIFIED, 368 cells, 2184 evaluations, max depth 15, smallest lower bound 4.137e-06
+exit 0
+B centre 0 scales 2^2..2^3 subintervals 0..0 of 4: VERIFIED, 500 cells, 2952 evaluations, max depth 13, smallest lower bound 3.940e-05
+exit 0
+B centre 0 scales 2^4..2^6 subintervals 0..0 of 4: VERIFIED, 679 cells, 4002 evaluations, max depth 11, smallest lower bound 2.113e-06
+exit 0
+B centre 0 scales 2^7..2^10 subintervals 0..0 of 4: VERIFIED, 765 cells, 4494 evaluations, max depth 11, smallest lower bound 1.040e-08
+exit 0
+B centre 0 scales 2^11..2^26 subintervals 0..0 of 4: VERIFIED, 2376 cells, 13872 evaluations, max depth 7, smallest lower bound 2.190e-04
+exit 0
+B centre 1 scales 2^-24..2^-13 subintervals 0..0 of 4: VERIFIED, 325 cells, 1662 evaluations, max depth 8, smallest lower bound 2.120e-05
+exit 0
+B centre 1 scales 2^-12..2^-8 subintervals 0..0 of 4: VERIFIED, 648 cells, 3768 evaluations, max depth 13, smallest lower bound 5.753e-06
+exit 0
+B centre 1 scales 2^-7..2^-5 subintervals 0..0 of 4: VERIFIED, 1212 cells, 7200 evaluations, max depth 14, smallest lower bound 4.447e-08
+exit 0
+B centre 1 scales 2^-4..2^-3 subintervals 0..0 of 4: VERIFIED, 970 cells, 5772 evaluations, max depth 14, smallest lower bound 2.853e-06
+exit 0
+B centre 1 scales 2^-2..2^-2 subintervals 0..0 of 4: VERIFIED, 441 cells, 2622 evaluations, max depth 14, smallest lower bound 6.260e-07
+exit 0
+B centre 0 scales 2^-30..2^-20 subintervals 1..1 of 4: VERIFIED, 536 cells, 2952 evaluations, max depth 10, smallest lower bound 4.070e-06
+exit 0
+B centre 0 scales 2^-19..2^-13 subintervals 1..1 of 4: VERIFIED, 954 cells, 5556 evaluations, max depth 16, smallest lower bound 1.417e-06
+exit 0
+B centre 0 scales 2^-12..2^-9 subintervals 1..1 of 4: VERIFIED, 8735 cells, 52314 evaluations, max depth 18, smallest lower bound 2.483e-07
+exit 0
+B centre 0 scales 2^-8..2^-6 subintervals 1..1 of 4: VERIFIED, 9213 cells, 55206 evaluations, max depth 18, smallest lower bound 3.501e-08
+exit 0
+B centre 0 scales 2^-5..2^-5 subintervals 1..1 of 4: VERIFIED, 1908 cells, 11424 evaluations, max depth 17, smallest lower bound 2.731e-07
+exit 0
+B centre 0 scales 2^-4..2^-4 subintervals 1..1 of 4: VERIFIED, 1453 cells, 8694 evaluations, max depth 16, smallest lower bound 2.582e-06
+exit 0
+B centre 0 scales 2^-3..2^-3 subintervals 1..1 of 4: VERIFIED, 908 cells, 5424 evaluations, max depth 16, smallest lower bound 1.457e-07
+exit 0
+B centre 0 scales 2^-2..2^-2 subintervals 1..1 of 4: VERIFIED, 624 cells, 3720 evaluations, max depth 15, smallest lower bound 1.367e-06
+exit 0
+B centre 0 scales 2^-1..2^-1 subintervals 1..1 of 4: VERIFIED, 329 cells, 1950 evaluations, max depth 14, smallest lower bound 1.848e-05
+exit 0
+B centre 0 scales 2^0..2^0 subintervals 1..1 of 4: VERIFIED, 467 cells, 2769 evaluations, max depth 16, smallest lower bound 1.793e-06
+exit 0
+B centre 0 scales 2^1..2^1 subintervals 1..1 of 4: VERIFIED, 378 cells, 2244 evaluations, max depth 15, smallest lower bound 3.174e-05
+exit 0
+B centre 0 scales 2^2..2^3 subintervals 1..1 of 4: VERIFIED, 519 cells, 3066 evaluations, max depth 13, smallest lower bound 6.402e-07
+exit 0
+B centre 0 scales 2^4..2^6 subintervals 1..1 of 4: VERIFIED, 701 cells, 4134 evaluations, max depth 11, smallest lower bound 3.733e-07
+exit 0
+B centre 0 scales 2^7..2^10 subintervals 1..1 of 4: VERIFIED, 774 cells, 4548 evaluations, max depth 12, smallest lower bound 1.582e-05
+exit 0
+B centre 0 scales 2^11..2^26 subintervals 1..1 of 4: VERIFIED, 2376 cells, 13872 evaluations, max depth 7, smallest lower bound 2.041e-04
+exit 0
+B centre 1 scales 2^-24..2^-13 subintervals 1..1 of 4: VERIFIED, 337 cells, 1734 evaluations, max depth 8, smallest lower bound 1.543e-05
+exit 0
+B centre 1 scales 2^-12..2^-8 subintervals 1..1 of 4: VERIFIED, 654 cells, 3804 evaluations, max depth 13, smallest lower bound 6.971e-07
+exit 0
+B centre 1 scales 2^-7..2^-5 subintervals 1..1 of 4: VERIFIED, 1206 cells, 7164 evaluations, max depth 14, smallest lower bound 1.595e-06
+exit 0
+B centre 1 scales 2^-4..2^-3 subintervals 1..1 of 4: VERIFIED, 931 cells, 5538 evaluations, max depth 14, smallest lower bound 4.009e-06
+exit 0
+B centre 1 scales 2^-2..2^-2 subintervals 1..1 of 4: VERIFIED, 440 cells, 2616 evaluations, max depth 13, smallest lower bound 6.580e-07
+exit 0
+B centre 0 scales 2^-30..2^-20 subintervals 2..2 of 4: VERIFIED, 542 cells, 2988 evaluations, max depth 10, smallest lower bound 1.783e-07
+exit 0
+B centre 0 scales 2^-19..2^-13 subintervals 2..2 of 4: VERIFIED, 908 cells, 5280 evaluations, max depth 15, smallest lower bound 3.433e-05
+exit 0
+B centre 0 scales 2^-12..2^-9 subintervals 2..2 of 4: VERIFIED, 8283 cells, 49602 evaluations, max depth 18, smallest lower bound 1.744e-08
+exit 0
+B centre 0 scales 2^-8..2^-6 subintervals 2..2 of 4: VERIFIED, 8912 cells, 53400 evaluations, max depth 18, smallest lower bound 6.115e-07
+exit 0
+B centre 0 scales 2^-5..2^-5 subintervals 2..2 of 4: VERIFIED, 1908 cells, 11424 evaluations, max depth 17, smallest lower bound 6.544e-06
+exit 0
+B centre 0 scales 2^-4..2^-4 subintervals 2..2 of 4: VERIFIED, 1461 cells, 8742 evaluations, max depth 16, smallest lower bound 6.496e-06
+exit 0
+B centre 0 scales 2^-3..2^-3 subintervals 2..2 of 4: VERIFIED, 905 cells, 5406 evaluations, max depth 16, smallest lower bound 1.501e-05
+exit 0
+B centre 0 scales 2^-2..2^-2 subintervals 2..2 of 4: VERIFIED, 614 cells, 3660 evaluations, max depth 15, smallest lower bound 6.268e-07
+exit 0
+B centre 0 scales 2^-1..2^-1 subintervals 2..2 of 4: VERIFIED, 338 cells, 2004 evaluations, max depth 14, smallest lower bound 2.740e-06
+exit 0
+B centre 0 scales 2^0..2^0 subintervals 2..2 of 4: VERIFIED, 477 cells, 2829 evaluations, max depth 16, smallest lower bound 1.135e-05
+exit 0
+B centre 0 scales 2^1..2^1 subintervals 2..2 of 4: VERIFIED, 390 cells, 2316 evaluations, max depth 15, smallest lower bound 7.019e-07
+exit 0
+B centre 0 scales 2^2..2^3 subintervals 2..2 of 4: VERIFIED, 545 cells, 3222 evaluations, max depth 13, smallest lower bound 8.396e-05
+exit 0
+B centre 0 scales 2^4..2^6 subintervals 2..2 of 4: VERIFIED, 740 cells, 4368 evaluations, max depth 11, smallest lower bound 7.629e-06
+exit 0
+B centre 0 scales 2^7..2^10 subintervals 2..2 of 4: VERIFIED, 787 cells, 4626 evaluations, max depth 12, smallest lower bound 3.683e-05
+exit 0
+B centre 0 scales 2^11..2^26 subintervals 2..2 of 4: VERIFIED, 2376 cells, 13872 evaluations, max depth 7, smallest lower bound 1.803e-04
+exit 0
+B centre 1 scales 2^-24..2^-13 subintervals 2..2 of 4: VERIFIED, 346 cells, 1788 evaluations, max depth 7, smallest lower bound 3.241e-06
+exit 0
+B centre 1 scales 2^-12..2^-8 subintervals 2..2 of 4: VERIFIED, 665 cells, 3870 evaluations, max depth 13, smallest lower bound 9.131e-06
+exit 0
+B centre 1 scales 2^-7..2^-5 subintervals 2..2 of 4: VERIFIED, 1213 cells, 7206 evaluations, max depth 14, smallest lower bound 2.011e-06
+exit 0
+B centre 1 scales 2^-4..2^-3 subintervals 2..2 of 4: VERIFIED, 899 cells, 5346 evaluations, max depth 14, smallest lower bound 7.281e-06
+exit 0
+B centre 1 scales 2^-2..2^-2 subintervals 2..2 of 4: VERIFIED, 436 cells, 2592 evaluations, max depth 13, smallest lower bound 8.461e-06
+exit 0
+B centre 0 scales 2^-30..2^-20 subintervals 3..3 of 4: VERIFIED, 550 cells, 3036 evaluations, max depth 11, smallest lower bound 8.525e-07
+exit 0
+B centre 0 scales 2^-19..2^-13 subintervals 3..3 of 4: VERIFIED, 883 cells, 5130 evaluations, max depth 15, smallest lower bound 2.289e-06
+exit 0
+B centre 0 scales 2^-12..2^-9 subintervals 3..3 of 4: VERIFIED, 7948 cells, 47592 evaluations, max depth 18, smallest lower bound 9.964e-07
+exit 0
+B centre 0 scales 2^-8..2^-6 subintervals 3..3 of 4: VERIFIED, 8687 cells, 52050 evaluations, max depth 17, smallest lower bound 1.716e-07
+exit 0
+B centre 0 scales 2^-5..2^-5 subintervals 3..3 of 4: VERIFIED, 1896 cells, 11352 evaluations, max depth 17, smallest lower bound 1.123e-06
+exit 0
+B centre 0 scales 2^-4..2^-4 subintervals 3..3 of 4: VERIFIED, 1405 cells, 8406 evaluations, max depth 16, smallest lower bound 7.886e-06
+exit 0
+B centre 0 scales 2^-3..2^-3 subintervals 3..3 of 4: VERIFIED, 899 cells, 5370 evaluations, max depth 16, smallest lower bound 3.015e-06
+exit 0
+B centre 0 scales 2^-2..2^-2 subintervals 3..3 of 4: VERIFIED, 601 cells, 3582 evaluations, max depth 15, smallest lower bound 3.275e-06
+exit 0
+B centre 0 scales 2^-1..2^-1 subintervals 3..3 of 4: VERIFIED, 345 cells, 2046 evaluations, max depth 14, smallest lower bound 4.944e-07
+exit 0
+B centre 0 scales 2^0..2^0 subintervals 3..3 of 4: VERIFIED, 484 cells, 2871 evaluations, max depth 16, smallest lower bound 3.457e-06
+exit 0
+B centre 0 scales 2^1..2^1 subintervals 3..3 of 4: VERIFIED, 437 cells, 2598 evaluations, max depth 15, smallest lower bound 6.043e-06
+exit 0
+B centre 0 scales 2^2..2^3 subintervals 3..3 of 4: VERIFIED, 585 cells, 3462 evaluations, max depth 13, smallest lower bound 1.880e-05
+exit 0
+B centre 0 scales 2^4..2^6 subintervals 3..3 of 4: VERIFIED, 801 cells, 4734 evaluations, max depth 12, smallest lower bound 3.473e-06
+exit 0
+B centre 0 scales 2^7..2^10 subintervals 3..3 of 4: VERIFIED, 790 cells, 4644 evaluations, max depth 12, smallest lower bound 1.794e-08
+exit 0
+B centre 0 scales 2^11..2^26 subintervals 3..3 of 4: VERIFIED, 2376 cells, 13872 evaluations, max depth 7, smallest lower bound 1.537e-04
+exit 0
+B centre 1 scales 2^-24..2^-13 subintervals 3..3 of 4: VERIFIED, 350 cells, 1812 evaluations, max depth 7, smallest lower bound 1.018e-04
+exit 0
+B centre 1 scales 2^-12..2^-8 subintervals 3..3 of 4: VERIFIED, 670 cells, 3900 evaluations, max depth 13, smallest lower bound 2.508e-05
+exit 0
+B centre 1 scales 2^-7..2^-5 subintervals 3..3 of 4: VERIFIED, 1186 cells, 7044 evaluations, max depth 13, smallest lower bound 5.637e-07
+exit 0
+B centre 1 scales 2^-4..2^-3 subintervals 3..3 of 4: VERIFIED, 896 cells, 5328 evaluations, max depth 14, smallest lower bound 2.835e-06
+exit 0
+B centre 1 scales 2^-2..2^-2 subintervals 3..3 of 4: VERIFIED, 432 cells, 2568 evaluations, max depth 13, smallest lower bound 9.700e-06
+exit 0
+tasks 84, exit 0: 84, VERIFIED lines: 84, failures: 0

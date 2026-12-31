@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+cert_d.txt s=1.371200: 2837 rings, eigenvalues of the normalized matrix A in [1.52e-11, 277.30]; min over m>=0 of Q_x[m]/u(x)^2 = 0.011985 (kap=0.03714); active 793; mass centre of u(x): near x 0.13, |y|<1/4 0.01
+cert_a.txt s=1.333333: 2837 rings, eigenvalues of the normalized matrix A in [1.97e-11, 269.69]; min over m>=0 of Q_x[m]/u(x)^2 = 0.022078 (kap=0.04627); active 1045; mass centre of u(x): near x 0.15, |y|<1/4 0.01

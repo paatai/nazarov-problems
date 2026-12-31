@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # INTEGRATION — `riesz-reflectionless-middle-range`, 30 December 2026
 
-Stage 1 (text R10) below is unchanged. Stage 2 (text R11, all 1 < s ≤ 7/5) follows at the end and replaces the lists of the settled and of the open s.
+Stage 1 (text R10) below is unchanged. Stage 2 (text R11, all 1 < s ≤ 7/5) follows at the end and replaces the lists of the settled and of the open s. Stage 3 (texts R12 and R13, all 1 < s ≤ 1.471) follows after it and replaces them again.
 
 # Stage 1 (text R10)
 
@@ -64,3 +64,29 @@ The text and both reports were read completely. All three rigorous programs were
 1. Two paper audits.
 2. Texts R12 (up to s = 1.45; delivered at 13:11 PT) and R13 (up to s = 1.471; 13:35 PT) have no hostile audit and no blind reconstruction yet. They use the same kernel and the same reduction, with other numbers, and another kind of certificate (one integral over a half-plane is positive, in place of a matrix that is positive at every point). If they pass, they can be new sections of the paper. Sections 2 to 5 of the paper would stay as they are: the numbers of both texts satisfy (4.1), (4.4) and (4.5), and Proposition 5.7 has the form that R12 needs. R13 adds further terms to the identity; they would be treated in the new section. (Compared by the integrator; the proofs in R12 and R13 were not checked.)
 3. By-product of the hostile audit: ε₀ = 0.001 is possible (one program); see `AUDIT.md`, Part II. It is mentioned in the paper, Section 6.4, and not on the sheets.
+
+---
+
+# Stage 3 (texts R12 and R13), 30 December 2026
+
+## (a) Problems and labels
+
+| Problem | Label | What changes on the sheet |
+|---|---|---|
+| N052 | partial, unchanged | Theorem VI is now stated for 4/3 < s < 1.471 + ε₀, d = 3; outline of the new step; list of the open s, audit record |
+| N047 | partial, unchanged | the fifth Theorem is now stated for 1 < s < 1.471 + ε₀, d = 3; list of the open s |
+| N055 | solved, unchanged | two sentences |
+
+**Settled for d = 3 now:** 1 < s < 1.471 + ε₀, and ε₀ = 0.0005 is possible; 2 − η(3) < s < 2. **Open for d = 3:** 1.471 + ε₀ ≤ s ≤ 2 − η(3). For d ≥ 4 see `targets/riesz-reflectionless-all-dimensions`.
+
+## (b) Deviations from the audited texts
+
+The six fixes of the hostile audit are carried out in `constructor_R_NR3_v2.md` and `constructor_R_NR4_v2.md`; the audited versions are kept. The sheets say that ε₀ = 0.0005 is possible; this is the blind reader's version of the theorem, and the auditor's by-product contains it. The larger range s < 1.477 (the auditor's analysis, two programs) is mentioned in `AUDIT.md` only.
+
+## (c) What the integrator checked as a third reader
+
+Both texts and both reports were read completely, and all three programs were run again, see `AUDIT.md`, Part III. The numbers of both texts satisfy the conditions (4.1), (4.4), (4.5) of the paper `reflectionless-middle-range`, and Proposition 5.7 of that paper has the form that R12 needs.
+
+## (d) Open point
+
+The part 7/5 < s ≤ 1.471 is not in a paper yet.

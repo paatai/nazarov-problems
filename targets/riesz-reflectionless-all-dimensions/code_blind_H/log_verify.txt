@@ -1,0 +1,61 @@
+Curated by Paata Ivanisvili
+cert_a.txt reg 0 u[-46.0625,-0.6875] s-int 0/4 [1.3333333,1.3358000]: boxes 73296 skipped 0 fail 0  min centre value 0.00358783  min certified 4.97e-07  depth 5  1.8s
+cert_a.txt reg 0 u[-46.0625,-0.6875] s-int 1/4 [1.3358000,1.3382667]: boxes 72569 skipped 0 fail 0  min centre value 0.00361806  min certified 2.02e-07  depth 5  1.8s
+cert_a.txt reg 0 u[-46.0625,-0.6875] s-int 2/4 [1.3382666,1.3407333]: boxes 72573 skipped 0 fail 0  min centre value 0.00362634  min certified 2.75e-07  depth 5  1.8s
+cert_a.txt reg 0 u[-46.0625,-0.6875] s-int 3/4 [1.3407333,1.3432000]: boxes 72452 skipped 0 fail 0  min centre value 0.00360017  min certified 2.17e-07  depth 5  1.8s
+ALL OK
+cert_a.txt reg 1 u[-27.6875,-0.6875] s-int 0/4 [1.3333333,1.3358000]: boxes 73097 skipped 0 fail 0  min centre value 0.0016135  min certified 5.7e-07  depth 5  1.8s
+cert_a.txt reg 1 u[-27.6875,-0.6875] s-int 1/4 [1.3358000,1.3382667]: boxes 69388 skipped 0 fail 0  min centre value 0.0016039  min certified 1.83e-07  depth 5  1.7s
+cert_a.txt reg 1 u[-27.6875,-0.6875] s-int 2/4 [1.3382666,1.3407333]: boxes 66459 skipped 0 fail 0  min centre value 0.00159372  min certified 1.24e-06  depth 5  1.6s
+cert_a.txt reg 1 u[-27.6875,-0.6875] s-int 3/4 [1.3407333,1.3432000]: boxes 64160 skipped 0 fail 0  min centre value 0.00158391  min certified 4.33e-07  depth 5  1.6s
+ALL OK
+cert_a.txt reg 2 u[-0.75,23.0625] s-int 0/4 [1.3333333,1.3358000]: boxes 36001 skipped 402 fail 0  min centre value 0.000806043  min certified 2.09e-07  depth 7  1.0s
+cert_a.txt reg 2 u[-0.75,23.0625] s-int 1/4 [1.3358000,1.3382667]: boxes 37022 skipped 398 fail 0  min centre value 0.000803308  min certified 1.31e-06  depth 7  1.0s
+cert_a.txt reg 2 u[-0.75,23.0625] s-int 2/4 [1.3382666,1.3407333]: boxes 38400 skipped 407 fail 0  min centre value 0.000800268  min certified 7.57e-07  depth 7  1.0s
+cert_a.txt reg 2 u[-0.75,23.0625] s-int 3/4 [1.3407333,1.3432000]: boxes 40284 skipped 417 fail 0  min centre value 0.000797392  min certified 2.51e-07  depth 7  1.1s
+ALL OK
+cert_b.txt reg 0 u[-46.0625,-0.6875] s-int 0/4 [1.3432000,1.3457000]: boxes 88418 skipped 0 fail 0  min centre value 0.00254322  min certified 6.91e-07  depth 6  2.2s
+cert_b.txt reg 0 u[-46.0625,-0.6875] s-int 1/4 [1.3457000,1.3482000]: boxes 83025 skipped 0 fail 0  min centre value 0.00253925  min certified 3.31e-07  depth 6  2.0s
+cert_b.txt reg 0 u[-46.0625,-0.6875] s-int 2/4 [1.3482000,1.3507000]: boxes 82584 skipped 0 fail 0  min centre value 0.00253897  min certified 3.21e-07  depth 5  2.0s
+cert_b.txt reg 0 u[-46.0625,-0.6875] s-int 3/4 [1.3507000,1.3532000]: boxes 82181 skipped 0 fail 0  min centre value 0.00254418  min certified 4.13e-07  depth 5  2.0s
+ALL OK
+cert_b.txt reg 1 u[-27.6875,-0.6875] s-int 0/4 [1.3432000,1.3457000]: boxes 79238 skipped 0 fail 0  min centre value 0.00108993  min certified 1.15e-07  depth 6  1.9s
+cert_b.txt reg 1 u[-27.6875,-0.6875] s-int 1/4 [1.3457000,1.3482000]: boxes 74802 skipped 0 fail 0  min centre value 0.0012189  min certified 1.71e-07  depth 5  1.8s
+cert_b.txt reg 1 u[-27.6875,-0.6875] s-int 2/4 [1.3482000,1.3507000]: boxes 71533 skipped 0 fail 0  min centre value 0.00134825  min certified 1.14e-07  depth 5  1.8s
+cert_b.txt reg 1 u[-27.6875,-0.6875] s-int 3/4 [1.3507000,1.3532000]: boxes 68510 skipped 0 fail 0  min centre value 0.0014726  min certified 2.37e-07  depth 5  1.7s
+ALL OK
+cert_b.txt reg 2 u[-0.75,23.0625] s-int 0/4 [1.3432000,1.3457000]: boxes 39403 skipped 440 fail 0  min centre value 0.00055013  min certified 3.41e-07  depth 7  1.1s
+cert_b.txt reg 2 u[-0.75,23.0625] s-int 1/4 [1.3457000,1.3482000]: boxes 40589 skipped 452 fail 0  min centre value 0.000616777  min certified 1.49e-07  depth 7  1.1s
+cert_b.txt reg 2 u[-0.75,23.0625] s-int 2/4 [1.3482000,1.3507000]: boxes 42614 skipped 463 fail 0  min centre value 0.000683803  min certified 2.16e-07  depth 7  1.1s
+cert_b.txt reg 2 u[-0.75,23.0625] s-int 3/4 [1.3507000,1.3532000]: boxes 45675 skipped 477 fail 0  min centre value 0.000739655  min certified 2.26e-07  depth 7  1.2s
+ALL OK
+cert_c.txt reg 0 u[-46.0625,-0.6875] s-int 0/4 [1.3532000,1.3557000]: boxes 96308 skipped 0 fail 0  min centre value 0.00189954  min certified 1.46e-07  depth 6  2.3s
+cert_c.txt reg 0 u[-46.0625,-0.6875] s-int 1/4 [1.3557000,1.3582000]: boxes 90526 skipped 0 fail 0  min centre value 0.00190409  min certified 2.75e-07  depth 6  2.2s
+cert_c.txt reg 0 u[-46.0625,-0.6875] s-int 2/4 [1.3582000,1.3607000]: boxes 86444 skipped 0 fail 0  min centre value 0.00191026  min certified 1.21e-07  depth 6  2.1s
+cert_c.txt reg 0 u[-46.0625,-0.6875] s-int 3/4 [1.3607000,1.3632000]: boxes 86235 skipped 0 fail 0  min centre value 0.00187651  min certified 1.28e-07  depth 5  2.1s
+ALL OK
+cert_c.txt reg 1 u[-27.6875,-0.6875] s-int 0/4 [1.3532000,1.3557000]: boxes 85181 skipped 0 fail 0  min centre value 0.000810976  min certified 1.29e-07  depth 6  2.1s
+cert_c.txt reg 1 u[-27.6875,-0.6875] s-int 1/4 [1.3557000,1.3582000]: boxes 78891 skipped 0 fail 0  min centre value 0.000939429  min certified 1.63e-07  depth 5  1.9s
+cert_c.txt reg 1 u[-27.6875,-0.6875] s-int 2/4 [1.3582000,1.3607000]: boxes 74116 skipped 0 fail 0  min centre value 0.00106786  min certified 1.74e-07  depth 5  1.8s
+cert_c.txt reg 1 u[-27.6875,-0.6875] s-int 3/4 [1.3607000,1.3632000]: boxes 69929 skipped 0 fail 0  min centre value 0.00119626  min certified 3.36e-07  depth 5  1.7s
+ALL OK
+cert_c.txt reg 2 u[-0.75,23.0625] s-int 0/4 [1.3532000,1.3557000]: boxes 38809 skipped 441 fail 0  min centre value 0.000413621  min certified 4.88e-07  depth 7  1.1s
+cert_c.txt reg 2 u[-0.75,23.0625] s-int 1/4 [1.3557000,1.3582000]: boxes 40135 skipped 443 fail 0  min centre value 0.000480386  min certified 1.26e-07  depth 7  1.1s
+cert_c.txt reg 2 u[-0.75,23.0625] s-int 2/4 [1.3582000,1.3607000]: boxes 42397 skipped 450 fail 0  min centre value 0.000547487  min certified 2.82e-07  depth 7  1.2s
+cert_c.txt reg 2 u[-0.75,23.0625] s-int 3/4 [1.3607000,1.3632000]: boxes 46584 skipped 474 fail 0  min centre value 0.000608551  min certified 1.94e-07  depth 7  1.3s
+ALL OK
+cert_d.txt reg 0 u[-46.0625,-0.6875] s-int 0/4 [1.3632000,1.3652000]: boxes 106208 skipped 0 fail 0  min centre value 0.0009334  min certified 2.56e-07  depth 7  2.5s
+cert_d.txt reg 0 u[-46.0625,-0.6875] s-int 1/4 [1.3652000,1.3672000]: boxes 98216 skipped 0 fail 0  min centre value 0.00103003  min certified 1.76e-07  depth 6  2.4s
+cert_d.txt reg 0 u[-46.0625,-0.6875] s-int 2/4 [1.3672000,1.3692000]: boxes 93257 skipped 0 fail 0  min centre value 0.00113486  min certified 2.72e-07  depth 6  2.2s
+cert_d.txt reg 0 u[-46.0625,-0.6875] s-int 3/4 [1.3692000,1.3712000]: boxes 94882 skipped 0 fail 0  min centre value 0.000991143  min certified 2.36e-07  depth 5  2.3s
+ALL OK
+cert_d.txt reg 1 u[-27.6875,-0.6875] s-int 0/4 [1.3632000,1.3652000]: boxes 105686 skipped 0 fail 0  min centre value 0.000347125  min certified 1.03e-07  depth 6  2.6s
+cert_d.txt reg 1 u[-27.6875,-0.6875] s-int 1/4 [1.3652000,1.3672000]: boxes 92659 skipped 0 fail 0  min centre value 0.000424042  min certified 1.08e-07  depth 6  2.3s
+cert_d.txt reg 1 u[-27.6875,-0.6875] s-int 2/4 [1.3672000,1.3692000]: boxes 85421 skipped 0 fail 0  min centre value 0.000500636  min certified 1.53e-07  depth 6  2.1s
+cert_d.txt reg 1 u[-27.6875,-0.6875] s-int 3/4 [1.3692000,1.3712000]: boxes 80319 skipped 0 fail 0  min centre value 0.000510756  min certified 1.51e-07  depth 6  2.0s
+ALL OK
+cert_d.txt reg 2 u[-0.75,23.0625] s-int 0/4 [1.3632000,1.3652000]: boxes 43204 skipped 427 fail 0  min centre value 0.000179466  min certified 4.34e-07  depth 7  1.2s
+cert_d.txt reg 2 u[-0.75,23.0625] s-int 1/4 [1.3652000,1.3672000]: boxes 45826 skipped 445 fail 0  min centre value 0.000219541  min certified 2.76e-07  depth 7  1.2s
+cert_d.txt reg 2 u[-0.75,23.0625] s-int 2/4 [1.3672000,1.3692000]: boxes 50374 skipped 449 fail 0  min centre value 0.000259583  min certified 1.57e-07  depth 7  1.3s
+cert_d.txt reg 2 u[-0.75,23.0625] s-int 3/4 [1.3692000,1.3712000]: boxes 60134 skipped 516 fail 0  min centre value 0.000272665  min certified 1.11e-07  depth 7  1.6s
+ALL OK

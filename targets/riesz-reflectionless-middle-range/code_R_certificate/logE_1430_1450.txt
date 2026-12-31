@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili. verify_E, options 7 3 0.25 8 160 L nl 4e-8
+chart rho <= 1/2  evaluations 3716 cells 3191 failures 0  E = [-0.00327477,-0.00327477] +- 1.03e-05
+chart |p| <= 1/2  evaluations 3970 cells 3381 failures 0  E = [-0.02621099,-0.02621099] +- 2.50e-05
+chart xi >= 2     evaluations 8830 cells 7025 failures 0  E = [0.01166858,0.01166858] +- 2.10e-04
+chart rest        evaluations 3424 cells 2618 failures 0  sup |lam| at the midpoint 0.431, volume 8.69e-06
+s in [1.429499999,1.450500002]: E(s) = [0.00274329,0.00274330] + [-5.661e-04,-5.661e-04] Z + [-2.366e-05,1.624e-05] Z^2 +- 2.27e-04 , |Z| <= 1
+VERIFIED: E(s) >= 0.00192743 for all s of the layer; H > 0, G > 0 on all cells; evaluations 19940, cells 16215, failures 0

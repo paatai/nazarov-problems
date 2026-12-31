@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+cert_a.txt s=1.333200: points 8990, not positive 0; min of normalized S: near x 2.8865e-03 (log2 -1.5, th 2.49); near 0 2.9766e-03 (-9.0, 3.01); middle 2.9115e-03 (-1.0, 2.88); far 3.1766e-03 (8.5, 2.88)
+cert_a.txt s=1.335700: points 8990, not positive 0; min of normalized S: near x 2.9473e-03 (log2 -6.5, th 1.70); near 0 3.0494e-03 (-49.0, 0.00); middle 2.8895e-03 (-1.0, 2.88); far 3.1317e-03 (8.5, 2.88)
+cert_a.txt s=1.338200: points 8990, not positive 0; min of normalized S: near x 2.9609e-03 (log2 -6.5, th 1.57); near 0 3.0316e-03 (-49.0, 0.00); middle 2.8683e-03 (-1.0, 2.88); far 3.0885e-03 (8.5, 2.88)
+cert_a.txt s=1.340700: points 8990, not positive 0; min of normalized S: near x 2.9502e-03 (log2 -6.5, th 1.44); near 0 3.0141e-03 (-49.0, 0.00); middle 2.8479e-03 (-1.0, 2.88); far 3.0471e-03 (8.5, 2.88)
+cert_a.txt s=1.343200: points 8990, not positive 0; min of normalized S: near x 2.8947e-03 (log2 -6.5, th 1.31); near 0 2.9970e-03 (-49.0, 0.00); middle 2.8282e-03 (-1.0, 2.88); far 2.9974e-03 (5.0, 2.49)
+cert_b.txt s=1.343200: points 8990, not positive 0; min of normalized S: near x 1.9272e-03 (log2 -1.0, th 2.75); near 0 1.9682e-03 (-9.0, 3.01); middle 1.8430e-03 (-1.0, 2.88); far 2.1491e-03 (8.5, 2.88)
+cert_b.txt s=1.345700: points 8990, not positive 0; min of normalized S: near x 2.0030e-03 (log2 -9.5, th 3.14); near 0 2.0591e-03 (-49.0, 0.00); middle 1.9320e-03 (-2.0, 0.39); far 2.1235e-03 (8.5, 2.88)
+cert_b.txt s=1.348200: points 8990, not positive 0; min of normalized S: near x 2.0005e-03 (log2 -10.0, th 3.14); near 0 2.0382e-03 (-49.0, 0.00); middle 2.0143e-03 (-2.0, 0.39); far 2.0993e-03 (8.5, 2.88)
+cert_b.txt s=1.350700: points 8990, not positive 0; min of normalized S: near x 2.0029e-03 (log2 -10.0, th 3.14); near 0 2.0177e-03 (-49.0, 0.00); middle 2.0695e-03 (0.0, 2.88); far 2.0764e-03 (8.5, 2.88)
+cert_b.txt s=1.353200: points 8990, not positive 0; min of normalized S: near x 1.9257e-03 (log2 -7.0, th 0.52); near 0 1.9975e-03 (-49.0, 0.00); middle 1.8176e-03 (1.5, 0.13); far 1.9967e-03 (5.0, 0.39)

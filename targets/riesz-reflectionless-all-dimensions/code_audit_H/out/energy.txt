@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+cert_a.txt s=1.333200 A[sigma]=0.04250417 kap-A=0.00376353  limits: X^q S(x)=0.004824  W^q S(inf)=0.006725  min over a period of |y|^(s/2)S at 2^-60: 0.003068
+cert_a.txt s=1.335700 A[sigma]=0.04258432 kap-A=0.00368338  limits: X^q S(x)=0.004664  W^q S(inf)=0.006731  min over a period of |y|^(s/2)S at 2^-60: 0.003049
+cert_a.txt s=1.338200 A[sigma]=0.04267603 kap-A=0.00359167  limits: X^q S(x)=0.004498  W^q S(inf)=0.006736  min over a period of |y|^(s/2)S at 2^-60: 0.003032
+cert_a.txt s=1.340700 A[sigma]=0.04277966 kap-A=0.00348804  limits: X^q S(x)=0.004329  W^q S(inf)=0.006742  min over a period of |y|^(s/2)S at 2^-60: 0.003014
+cert_a.txt s=1.343200 A[sigma]=0.04289562 kap-A=0.00337208  limits: X^q S(x)=0.004154  W^q S(inf)=0.006748  min over a period of |y|^(s/2)S at 2^-60: 0.002997
+cert_b.txt s=1.343200 A[sigma]=0.03858608 kap-A=0.00384552  limits: X^q S(x)=0.003396  W^q S(inf)=0.006518  min over a period of |y|^(s/2)S at 2^-60: 0.002080
+cert_b.txt s=1.345700 A[sigma]=0.03866400 kap-A=0.00376760  limits: X^q S(x)=0.003211  W^q S(inf)=0.006527  min over a period of |y|^(s/2)S at 2^-60: 0.002059
+cert_b.txt s=1.348200 A[sigma]=0.03875315 kap-A=0.00367845  limits: X^q S(x)=0.003020  W^q S(inf)=0.006536  min over a period of |y|^(s/2)S at 2^-60: 0.002038
+cert_b.txt s=1.350700 A[sigma]=0.03885394 kap-A=0.00357766  limits: X^q S(x)=0.002825  W^q S(inf)=0.006546  min over a period of |y|^(s/2)S at 2^-60: 0.002018
+cert_b.txt s=1.353200 A[sigma]=0.03896679 kap-A=0.00346481  limits: X^q S(x)=0.002623  W^q S(inf)=0.006555  min over a period of |y|^(s/2)S at 2^-60: 0.001997
+cert_c.txt s=1.353200 A[sigma]=0.03868136 kap-A=0.00230464  limits: X^q S(x)=0.002643  W^q S(inf)=0.007470  min over a period of |y|^(s/2)S at 2^-60: 0.001583
+cert_c.txt s=1.355700 A[sigma]=0.03876060 kap-A=0.00222540  limits: X^q S(x)=0.002481  W^q S(inf)=0.007481  min over a period of |y|^(s/2)S at 2^-60: 0.001561
+cert_c.txt s=1.358200 A[sigma]=0.03885141 kap-A=0.00213459  limits: X^q S(x)=0.002313  W^q S(inf)=0.007492  min over a period of |y|^(s/2)S at 2^-60: 0.001540
+cert_c.txt s=1.360700 A[sigma]=0.03895423 kap-A=0.00203177  limits: X^q S(x)=0.002141  W^q S(inf)=0.007503  min over a period of |y|^(s/2)S at 2^-60: 0.001519
+cert_c.txt s=1.363200 A[sigma]=0.03906953 kap-A=0.00191647  limits: X^q S(x)=0.001963  W^q S(inf)=0.007515  min over a period of |y|^(s/2)S at 2^-60: 0.001498
+cert_d.txt s=1.363200 A[sigma]=0.03538355 kap-A=0.00175705  limits: X^q S(x)=0.001855  W^q S(inf)=0.006281  min over a period of |y|^(s/2)S at 2^-60: 0.000734
+cert_d.txt s=1.365200 A[sigma]=0.03545763 kap-A=0.00168297  limits: X^q S(x)=0.001770  W^q S(inf)=0.006287  min over a period of |y|^(s/2)S at 2^-60: 0.000725
+cert_d.txt s=1.367200 A[sigma]=0.03553928 kap-A=0.00160132  limits: X^q S(x)=0.001682  W^q S(inf)=0.006292  min over a period of |y|^(s/2)S at 2^-60: 0.000716
+cert_d.txt s=1.369200 A[sigma]=0.03562877 kap-A=0.00151183  limits: X^q S(x)=0.001591  W^q S(inf)=0.006298  min over a period of |y|^(s/2)S at 2^-60: 0.000707
+cert_d.txt s=1.371200 A[sigma]=0.03572634 kap-A=0.00141426  limits: X^q S(x)=0.001498  W^q S(inf)=0.006303  min over a period of |y|^(s/2)S at 2^-60: 0.000698

@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili. Summary of the run with degrees 7 and 3 (the list of the boxes is left out)
+CELL Dx    models 6141 (with t1^2/G: 0) evaluations 2786 failed 0 smallest half sizes 0.0139 0.0123 ; integrals at z_c: -0.003107(+-3.5e-05) -0.003071(+-3.4e-05) -0.003037(+-3.4e-05) -0.003008(+-3.4e-05)
+CELL D0    models 5268 (with t1^2/G: 0) evaluations 2340 failed 0 smallest half sizes 0.0139 0.0123 ; integrals at z_c: -0.022252(+-2.3e-05) -0.022374(+-2.3e-05) -0.022494(+-2.3e-05) -0.022610(+-2.3e-05)
+CELL Dinf  models 7403 (with t1^2/G: 0) evaluations 3300 failed 0 smallest half sizes 0.0139 0.0123 ; integrals at z_c: 0.064521(+-3.4e-05) 0.064584(+-3.4e-05) 0.064646(+-3.4e-05) 0.064705(+-3.5e-05)
+CELL Q-a   models 1879 (with t1^2/G: 0) evaluations 946 failed 0 smallest half sizes 0.0145 0.00307 ; integrals at z_c: -0.005089(+-1.2e-05) -0.005149(+-1.2e-05) -0.005210(+-1.2e-05) -0.005270(+-1.2e-05)
+CELL Q-b   models 1118 (with t1^2/G: 0) evaluations 548 failed 0 smallest half sizes 0.0145 0.0246 ; integrals at z_c: -0.007566(+-9.9e-06) -0.007591(+-9.7e-06) -0.007615(+-9.8e-06) -0.007639(+-1.0e-05)
+CELL Q+    models 10408 (with t1^2/G: 0) evaluations 5210 failed 0 smallest half sizes 0.0105 0.00614 ; integrals at z_c: -0.000700(+-3.6e-05) -0.000740(+-3.5e-05) -0.000781(+-3.5e-05) -0.000823(+-3.5e-05)
+CELL T     models 2694 (with t1^2/G: 0) evaluations 1339 failed 0 smallest half sizes 0.0209 0.0105 ; integrals at z_c: -0.007833(+-7.7e-06) -0.007869(+-7.8e-06) -0.007904(+-7.9e-06) -0.007938(+-8.1e-06)
+CELL Ml    models 6768 (with t1^2/G: 0) evaluations 3394 failed 0 smallest half sizes 0.00782 0.0123 ; integrals at z_c: -0.004986(+-2.9e-05) -0.005085(+-2.9e-05) -0.005184(+-3.0e-05) -0.005283(+-3.0e-05)
+CELL Mr    models 10278 (with t1^2/G: 0) evaluations 5158 failed 0 smallest half sizes 0.00782 0.00614 ; integrals at z_c: -0.004483(+-4.1e-05) -0.004584(+-4.1e-05) -0.004686(+-4.0e-05) -0.004790(+-4.0e-05)
+CELL Dx    strip models 32 (with t1^2/G: 0) evaluations 8 failed 0 smallest half sizes 0 0.197 ; integrals at z_c: 0.000000(+-7.7e-13) 0.000000(+-6.8e-13) 0.000000(+-6.0e-13) 0.000000(+-5.3e-13)
+CELL D0    strip models 32 (with t1^2/G: 0) evaluations 8 failed 0 smallest half sizes 0 0.197 ; integrals at z_c: 0.000000(+-9.7e-30) 0.000000(+-9.4e-30) 0.000000(+-9.1e-30) 0.000000(+-8.9e-30)
+CELL Dinf  strip models 32 (with t1^2/G: 0) evaluations 8 failed 0 smallest half sizes 0 0.197 ; integrals at z_c: -0.000000(+-2.3e-16) -0.000000(+-2.3e-16) -0.000000(+-2.3e-16) -0.000000(+-2.4e-16)
+RESULT s in [1.4000000,1.4075000]: E(s_c)=0.0085001 slope -1.90e-04, error 2.25e-04 ; E(s) >= 0.0080846 , E(s) <= 0.0089155 for all s in this interval
+RESULT s in [1.4075000,1.4150000]: E(s_c)=0.0081167 slope -1.92e-04, error 2.23e-04 ; E(s) >= 0.0077018 , E(s) <= 0.0085316 for all s in this interval
+RESULT s in [1.4150000,1.4225000]: E(s_c)=0.0077302 slope -1.93e-04, error 2.23e-04 ; E(s) >= 0.0073137 , E(s) <= 0.0081467 for all s in this interval
+RESULT s in [1.4225000,1.4300000]: E(s_c)=0.0073407 slope -1.95e-04, error 2.24e-04 ; E(s) >= 0.0069213 , E(s) <= 0.0077600 for all s in this interval
+SUMMARY t_E_1400_1430.txt: models 52053, evaluations 25045, failed 0 ; H>0 and G>0 everywhere ; min lower bound 0.0069213 ; tol 1.1e-07 degrees 7,3 ; time 25.9 s

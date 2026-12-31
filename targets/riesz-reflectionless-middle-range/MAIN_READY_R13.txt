@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+MAIN READY R13, constructor R, 30 December 2026, 13:35 PT. Frozen from now on; corrections only in ERRATA_R13.md.
+
+Result (computer-assisted): d = 3, for every s with 1 < s < 1.471+eps_0 (some eps_0 > 0) the only reflectionless mu >= 0 with mu(B(x,r)) <= r^s is 0. Corollary: the maximum principle for these s.
+1 < s <= 4/3: [CI]. [1.333,1.4]: MAIN_READY_R11. [1.40,1.4505]: MAIN_READY_R12. [1.45,1.471]: one new certificate with one mode in w = t^2/r^2 (idea of S3).
+
+md5:
+f7ca763dc054324124ef9b7be68fc8b2  constructor_R_NR4.md
+80b4759b47b70b90e97dde0c962a0260  blind_statements_R13.md
+d0aac04c4eb96bb4e096b5dcb58d30ef  code_R_certificate/certK_1450_1471.txt
+d7555dc227940a4225f03ab3b9523c2a  code_R_certificate/verify_E2.cpp
+a5186590682af75760848758852e958d  constructor_R_NR3.md
+6371729b852248ba470afa9cbee3771f  blind_statements_R12.md
+
+What has to be checked
+1. constructor_R_NR4.md, Section 2 (Theorem 7: projections to the modes 1, J_1, the multiplier, two pairs of squares; by hand) and Section 3 (conditions of Theorem R, exponents).
+2. The computation: statement (F2) of blind_statements_R13.md, with an own program (extension of the one for R12).
+Our program: g++ -O2 -march=native -frounding-math -ffp-contract=off -std=c++17 -o verify_E2 verify_E2.cpp
+  ./verify_E2 certK_1450_1471.txt 7 3 0.25 8 160 0 2 1e-7 ; ./verify_E2 certK_1450_1471.txt 7 3 0.25 8 160 1 2 1e-7
+Running time: about 100 seconds each on one processor. Last line of each run: "VERIFIED: E(s) >= ...".

@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `riesz-reflectionless-middle-range` (problems N052(a), N047; d = 3; Part I: text R10, Part II: text R11; 30 December 2026, PT)
+# AUDIT — target `riesz-reflectionless-middle-range` (problems N052(a), N047; d = 3; Part I: text R10, Part II: text R11, Part III: texts R12 and R13; 30 December 2026, PT)
 
-Part I is unchanged except for the title and this line. **Its lists of the settled and of the open s are replaced by those in Part II.**
+Part I is unchanged except for the title and this line. **Its lists of the settled and of the open s are replaced by those in Part II, and these by Part III.** Parts I and II are unchanged apart from the title and this line.
 
 **Subject.** Question 1.2(a) of Jaye and Nazarov (J. Eur. Math. Soc. 2019): let s be not an integer, and let μ ≥ 0 be a measure on ℝ^d with μ(B(x,r)) ≤ r^s for all balls that is reflectionless for the s-Riesz transform. Is μ = 0? Known in this project for d = 3 before this target: yes for 1 < s < 4/3 + η₃ and for 2 − η(3) < s < 2; both numbers are positive and not explicit.
 
@@ -187,3 +187,92 @@ N052 and N047: `partial`, unchanged. For d = 3 the open range is now 7/5 + ε₀
 14:34 PT, 30 December 2026. Part II was published in commit 9d5132c28 (14:32 PT), with the draft paper `reflectionless-middle-range`. Entered: `problems.yaml` (N052, N047), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and dated notes in `STATUS.md` of `reflectionless-below-codimension-one`, `reflectionless-near-integers`, `riesz-max-principle` and `riesz-max-principle-integers`. N052 and N047 stay **partial**; no count changed.
 
 Added at 15:55 PT: the paper `reflectionless-middle-range` is final, published at 15:50 PT in commit 11726b6c9 (version 1.1, 14 pages; two independent paper audits, ACCEPT WITH FIXES, all fixes applied; no theorem, lemma or constant changed). Four notes in brackets are added above. Entered: `problems.yaml` (N052, one clause on what the computer checks), `catalog/openness/B_riesz.md` (P092-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, and one word in `STATUS.md` of five papers. N052 and N047 stay **partial**; no count changed.
+
+---
+
+# Part III: texts R12 and R13, 7/5 < s ≤ 1.471 in ℝ³ (30 December 2026, PT)
+
+## Verdict (30 December 2026): VERIFIED (hostile audit and blind reconstruction passed); computer-assisted. N047 and N052 stay PARTIAL.
+
+> **Theorem 6 (R12, R13).** There is ε₀ > 0 such that for every s with 1 < s < 1.471 + ε₀ the only reflectionless measure μ ≥ 0 on ℝ³ with μ(B(x,r)) ≤ r^s for all x and r is μ = 0. One can take ε₀ = 0.0005.
+> **Corollary.** For these s the maximum principle of Eiderman and Nazarov holds in ℝ³.
+
+**Which part comes from where.** 1 < s ≤ 4/3: Theorem 1 of `paper/reflectionless-cubic-identity`. 1.333 ≤ s ≤ 7/5: Part II. 1.40 ≤ s ≤ 1.4505: text R12, two certificates. 1.45 ≤ s ≤ 1.471: text R13, one certificate. Neighbouring intervals overlap. The blind reader verified the last certificate for s ≤ 1.471525; this gives ε₀ = 0.0005 without a compactness argument. *By-product of the hostile audit (his analysis, two programs; not used in the statement):* the same functions work for all s < 1.477.
+
+**What is settled for d = 3 now:** 1 < s < 1.471 + ε₀ and 2 − η(3) < s < 2. **What is open for d = 3:** 1.471 + ε₀ ≤ s ≤ 2 − η(3). Nothing new for d ≥ 4; for these d see `targets/riesz-reflectionless-all-dimensions`.
+
+**What is new against Part II.** The kernel, Theorem R and the extension to a half-space of ℝ⁴ are the same. In Part II the quadratic form is positive at every point. Here it may be negative at some points. The number c = U(x) is the same at all points; so it is enough that the form is at least λ(p)c², and that the integral of λ with the weight t^{s′−3} is positive. In R13 one uses in addition the first even mode on the half-spheres around the axis, and a multiplier that vanishes for t = 0.
+
+**The computer-assisted part.** For explicit functions of two real variables and s (254 terms in R12, 404 terms in R13; exponents and coefficients affine in s) it is verified for *all* s of the intervals that H > 0 and G > 0 at every point, and that one integral E(s) over a half-plane is positive. Everything else is proved by hand.
+
+## Claims and verdicts
+
+| Part | Statement | Hostile audit | Blind reconstruction |
+|---|---|---|---|
+| Theorem 5 (`constructor_R_NR3.md`, Section 2) | H > 0, G > 0, E > 0 imply the positivity that Theorem R needs | VALID | PROVED (D1) |
+| Theorem 7 (`constructor_R_NR4.md`, Section 2) | the same with one mode and a multiplier | VALID (Fixes 1, 2 cosmetic) | PROVED (F1) |
+| exponents | all conditions of Theorem R and all growth conditions on the closed intervals | VALID, exact fractions | PROVED, exact fractions |
+| computation, s in [1.40, 1.4505] | H > 0, G > 0, E(s) > 0, limits at x, 0, ∞ included | VALID: programs read line by line, runs repeated, own rigorous program | PROVED (D2), own rigorous program |
+| computation, s in [1.45, 1.471] | the same | VALID (Fix 3: three printed numbers) | PROVED (F2), own rigorous program, up to s = 1.471525 |
+| Theorem 6 | the intervals fit together | VALID | PROVED (D3), (F3), with ε₀ = 0.0005 |
+| Corollary | maximum principle | VALID, as in Part I | not given to the reader |
+
+## Three verifications of the integrals, for all s of the intervals
+
+| Program | s in [1.40, 1.43] | s in [1.4295, 1.4505] | s in [1.45, 1.471] |
+|---|---|---|---|
+| `code_R_certificate/verify_E.cpp`, `verify_E2.cpp` (constructor; Taylor models with interval coefficients, exact partition of the half-plane) | E ≥ 0.006997; 29,899 cells | E ≥ 0.001927; 16,215 cells | E ≥ 0.001225; 31,180 cells |
+| `code_audit_R1213/indep_E.cpp` (auditor; bipolar coordinates, rounding to nearest with an error account) | E ≥ 0.007116; 11,509 cells | E ≥ 0.002154; 11,147 cells | E ≥ 0.002128; 30,406 cells |
+| `code_blind_R1213/cert12.cpp` with `gen12.py` (blind reader; exact expansion into monomials, nine cells, degree 7) | E ≥ 0.0069; 52,053 models | E ≥ 0.0019; 51,875 models | E ≥ 0.0020 (up to 1.471525); 66,441 models |
+
+No failure in any run. **Runs of the integrator:** TO BE FILLED. The values of E are small (0.0087 to 0.0022), but all three programs bound the error rigorously, and an evaluation with 90 to 160 digits by the auditor agrees.
+
+## Fixes (texts of the hostile audit), and where they were carried out
+
+| Fix | Content | Where |
+|---|---|---|
+| 1 | half-sphere in place of quarter-sphere (wording) | `constructor_R_NR4_v2.md`, Section 2 |
+| 2 | reason why no boundary term appears in the inequality for the tangential derivative | `constructor_R_NR4_v2.md`, after (2.1) |
+| 3 | numerical values of E in R13: 0.0039, 0.0031, 0.0023 | `constructor_R_NR4_v2.md`, Section 3; the same remark was made by the blind reader |
+| 4 | reason why the polynomials may be integrated term by term | `constructor_R_NR3_v2.md` and `constructor_R_NR4_v2.md`, Section 4 |
+| 5 | by-product: all s < 1.477 | `constructor_R_NR4_v2.md`, Section 4 |
+| 6 | an md5 value in a delivery note | noted in `constructor_R_NR3_v2.md` |
+
+## Files of Part III
+
+| File | md5 | Content |
+|---|---|---|
+| `constructor_R_NR3_v2.md` | 8e42c1107ccae01daae15144ae091d74 | text R12 with the fixes |
+| `constructor_R_NR3.md` | a5186590682af75760848758852e958d | text R12, audited version, unchanged |
+| `constructor_R_NR4_v2.md` | fd87c735e4a39a6d096b00d29e6a3f88 | text R13 with the fixes |
+| `constructor_R_NR4.md` | f7ca763dc054324124ef9b7be68fc8b2 | text R13, audited version, unchanged |
+| `ERRATA_R12.md` | 6b4554bd631368d4eea129d3960f7405 | remark of the constructor |
+| `MAIN_READY_R12.txt` | 229930811ef1da2b53aba6466923d64c | delivery note |
+| `MAIN_READY_R13.txt` | a722b075295f0342f81976e1ab3832d0 | delivery note |
+| `blind_statements_R12.md` | 42fd636b64b05f032db391a07463f343 | statements (D1) to (D3) as given to the blind reader |
+| `blind_statements_R13.md` | 41ef5886ec07e5a184097d238977cd8f | statements (F1) to (F3) as given to the blind reader |
+| `audit_hostile_R1213.md` | db434159595d7263016ab9715b2aeefd | hostile audit; programs `code_audit_R1213/` |
+| `blind_reconstruction_R1213.md` | be3c8e043fd0576f9702b8e76ee6c764 | blind reconstruction; programs `code_blind_R1213/` |
+| `code_R_certificate/certE_1400_1430.txt` | 469b984735bae8f92e7efd799912b7c2 | **certificate** for s in [1.40, 1.43] |
+| `code_R_certificate/certE_1430_1450.txt` | 7981d8a79c502d6a9dcfe75d6aafa892 | **certificate** for s in [1.4295, 1.4505] |
+| `code_R_certificate/certK_1450_1471.txt` | d0aac04c4eb96bb4e096b5dcb58d30ef | **certificate** for s in [1.45, 1.471] |
+| `code_R_certificate/verify_E.cpp` | 5617f2a731372678cbcbd69c30381869 | program of the constructor for R12; logs `logE_*.txt` |
+| `code_R_certificate/verify_E2.cpp` | d7555dc227940a4225f03ab3b9523c2a | program of the constructor for R13; logs `logK_0.txt`, `logK_1.txt` |
+| `code_audit_R1213/indep_E.cpp` | b488344941fea394c4dd38ab5fbf7de8 | program of the auditor |
+| `code_blind_R1213/cert12.cpp` | 8280f9802bea9dab2e6eed189a99412a | program of the blind reader (with `ival.h`, `gen12.py`, `growth12.py`) |
+
+The complete lists of the boxes of the blind reader (0.7 MB) and the programs that found the certificates are not copied.
+
+## Times (PT, 30 December 2026)
+
+Text R12 ready: 13:11, text R13: 13:35. Hostile audit: 14:42 to 15:33. Blind reconstruction: 14:43 to 16:11. Integration: from 16:15.
+
+**Independence.** The hostile auditor and the blind reader are those of Parts I and II; both wrote new programs for this part. The idea of the integrated criterion and of the mode is due to constructor S3, the texts and certificates to constructor R. The integrator is a third reader. All checks were made by automated readers.
+
+## Known and new
+
+The tools are standard: completing squares, Bessel's inequality for the eigenfunctions of the extension operator on a half-sphere, null Lagrangians. New, as far as we can tell, is their combination: an integrated instead of a pointwise certificate for the kernel of Part I, with one mode and a multiplier that vanishes on the boundary.
+
+## Status
+
+N052 and N047: `partial`, unchanged. The paper `reflectionless-middle-range` (final) contains the range s ≤ 7/5 and slightly beyond; Part III is not in a paper yet.

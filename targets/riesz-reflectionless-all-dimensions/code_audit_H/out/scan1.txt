@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+cert_d.txt s=1.3712: 23143 points, 0 not positive; grid minimum 5.57760e-04; after local minimization 5.29702e-04 at centre 0, log2 1.219, th 0.000
+cert_d.txt s=1.3632: 23143 points, 0 not positive; grid minimum 5.32812e-04; after local minimization 5.21097e-04 at centre 0, log2 -5.632, th 2.829
+cert_c.txt s=1.3632: 23143 points, 0 not positive; grid minimum 1.34257e-03; after local minimization 1.25702e-03 at centre 1, log2 -8.959, th 0.000
+cert_c.txt s=1.3532: 23143 points, 0 not positive; grid minimum 1.33294e-03; after local minimization 1.29809e-03 at centre 1, log2 -1.604, th 3.142
+cert_b.txt s=1.3532: 23143 points, 0 not positive; grid minimum 1.81762e-03; after local minimization 1.80448e-03 at centre 0, log2 1.499, th 0.156
+cert_b.txt s=1.3432: 23143 points, 0 not positive; grid minimum 1.68448e-03; after local minimization 1.66393e-03 at centre 0, log2 -1.913, th 0.442
+cert_a.txt s=1.3432: 23143 points, 0 not positive; grid minimum 2.82821e-03; after local minimization 2.81364e-03 at centre 0, log2 -0.968, th 2.895
+cert_a.txt s=1.33333333333333333333333333: 23143 points, 0 not positive; grid minimum 2.83212e-03; after local minimization 2.82874e-03 at centre 1, log2 -6.350, th 1.743

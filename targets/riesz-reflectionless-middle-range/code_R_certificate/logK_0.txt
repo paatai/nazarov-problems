@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili. ./verify_E2 certK_1450_1471.txt 7 3 0.25 8 160 0 2 1e-7
+chart rho <= 1/2  evaluations 3372 cells 2933 failures 0  E = [-0.00409256,-0.00409256] +- 2.12e-05
+chart |p| <= 1/2  evaluations 5604 cells 4604 failures 0  E = [-0.02869867,-0.02869867] +- 1.09e-04
+chart xi >= 2     evaluations 7358 cells 5922 failures 0  E = [0.01117422,0.01117423] +- 6.44e-04
+chart rest        evaluations 3516 cells 2687 failures 0  sup |lam| at the midpoint 0.293, volume 9.16e-06
+s in [1.449999999,1.460500001]: E(s) = [0.00355128,0.00355128] + [-3.964e-04,-3.964e-04] Z + [-4.957e-04,4.899e-04] Z^2 +- 6.81e-04 , |Z| <= 1
+VERIFIED: E(s) >= 0.00197810 for all s of the layer; H > 0, G > 0 on all cells; evaluations 19850, cells 16146, failures 0
