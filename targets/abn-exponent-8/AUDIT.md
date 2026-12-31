@@ -66,3 +66,7 @@ Text: `COMMON_PEAK_v2.md` = H_common_peak.md (audited, md5 6863a81589d946c1cbae6
 ## Recorded
 
 31 December 2026, 03:48 PT, commit bced0092e. Entered: sheet N131 (tex and pdf), `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`, pointer in `targets/abn-exponent-7/STATUS.md`. N131 stays **partial**, literature status STILL OPEN; no count changed.
+
+## Recorded, version 7d
+
+31 December 2026, 05:01 PT, commit a3f505ef2. Entered: sheet N131 (tex and pdf), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`. N131 stays **partial**, literature status STILL OPEN; no count changed; `problems.yaml` is unchanged.
