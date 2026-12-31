@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+N=1602 nodes, s=2^-8, corner constant 2.85000000, eps=0.0e+00, asymmetry of the file 0.0e+00, t*=0.007873538, PLAIN (Step 1)
+scaling identity: largest error 3.4e-18 uv
+(A) smallest (drop - required)/(A(u) dv/v): -6.485e-11 at u=0.006958 v=5.867332e-08; growth function: smallest drop -1.39e-17
+(V4) smallest (E*-F)/(uv): 0.02563
+levels 0..738 of 0..738, hull sweeps 21817; node cases 1189946416, identities at v-=0 not evaluated: 0; curved rectangles 0, not covered by the simple criterion 0, subdivided 0
+smallest slack/(p(1-u)): v-=0: -5.648e-19 (u=2.349854e-03 v+=0.000166 fam=2 g/p 0.00e+00 -5.63e-19 m/p -3.31e-20)
+                         v->0: -5.850e-13 (u=4.150391e-02 v+=0.041992 v-=0.041504 fam=0 g/p 0.00e+00 0.00e+00 m/p 2.24e-12); below 1e-9: 30995
+VIOLATED (A) Phi concave                               15065 times, worst 5.147e-13: u=0.006958 v=5.867332e-08
+VIOLATED (B) concavity of level functions              5475 times, worst 2.085e-12: k=711 fam=1 row 0.006958 node 1.201630e-04
+VIOLATED (D) no contact at the adjacent node           42 times, worst 1.000e+00: u=7.890625e-01 v+=0.796875 cm-j=-1 fam=0
+total number of violations (tolerance 1e-12 p): 20582; 72 s
+
+real	1m12.102s
+user	7m53.776s
+sys	0m21.577s

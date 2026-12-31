@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+./outgen 256 12 g256.bin ; ./certlow g256.bin 1.25 128 32 0.0005 0.000244140625 ; start 06:31
+t=2^-1 steps 2153: G_0 >= 0.064121626, 6G_0-log2(b) >= 0.0628017 (remainder terms so far 9.8e-07)
+t=2^-2 steps 3285: G_0 >= 0.161422362, 6G_0-log2(b) >= 0.6466061 (remainder terms so far 2.4e-06)
+t=2^-3 steps 4417: G_0 >= 0.222133792, 6G_0-log2(b) >= 1.0108747 (remainder terms so far 3.4e-06)
+t=2^-4 steps 6542: G_0 >= 0.249516181, 6G_0-log2(b) >= 1.1751690 (remainder terms so far 3.6e-06)
+t=2^-5 steps 10660: G_0 >= 0.259942291, 6G_0-log2(b) >= 1.2377257 (remainder terms so far 3.7e-06)
+t=2^-6 steps 18767: G_0 >= 0.263527887, 6G_0-log2(b) >= 1.2592392 (remainder terms so far 3.7e-06)
+t=2^-7 steps 34852: G_0 >= 0.264681769, 6G_0-log2(b) >= 1.2661625 (remainder terms so far 3.7e-06)
+t=2^-8 steps 66891: G_0 >= 0.265036474, 6G_0-log2(b) >= 1.2682908 (remainder terms so far 3.7e-06)
+t=2^-9 steps 130830: G_0 >= 0.265141971, 6G_0-log2(b) >= 1.2689237 (remainder terms so far 3.7e-06)
+t=2^-10 steps 258581: G_0 >= 0.265172576, 6G_0-log2(b) >= 1.2691074 (remainder terms so far 3.7e-06)
+t=2^-11 steps 513957: G_0 >= 0.265181265, 6G_0-log2(b) >= 1.2691595 (remainder terms so far 3.7e-06)
+t=2^-12 steps 1024582: G_0 >= 0.265183648, 6G_0-log2(b) >= 1.2691738 (remainder terms so far 3.7e-06)
+end 06:35

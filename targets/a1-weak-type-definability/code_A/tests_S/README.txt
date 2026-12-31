@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Numerical tests of the explicit families of Section 5 of the paper (constructor S, 30 December 2026, 16:15-16:21 PT). They are not part of the proof; they test the printed formulas for misprints. Multiprecision arithmetic (package gmpy2, 9 Lam bits), random points on all scales from 2^(-2.6 Lam) to 1 and negative coordinates.
+crude.py  Lam C0 C1 N seed : Lemma 5.6 (concavity on random segments, diagonal, jump inequality for the family (5.4)). Lam = 120, 200, 500, 1500 with C0 = 3, C1 = 30: 136,000 tests of each kind, 108,563 jumps, 0 violations.
+fsig.py   seed             : Lemma 5.10 (biconcavity of F[Sigma,p] for random concave Sigma, p = 0 and p > 0): 72,000 segments, 0 violations; Lemma 5.11 (expansion): |error|/(1-u) = 0.9536/Lam for Lam = 40, 80, 160, as stated.
+corner.py Lam C9 C1 N seed : Section 5.8: formula for x_c (18.8111 against 18.8127 for Lam = 150), fact (f3), i <= 0, Lemma 5.15 (concavity, diagonal, jump inequality) for Lam = 150, 400: 55,000 tests, 49,939 jumps, 0 violations.

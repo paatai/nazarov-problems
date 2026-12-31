@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+code_E/testreal_upper.cpp: the jump inequality for the function Phi of the paper (Section 6) at random real points (u, v+, v-), with the level functions of Step 1 of Proposition prop:list; the pair conditions are not used.
+Compile: g++ -O2 -march=native -fopenmp -o testreal testreal_upper.cpp -lquadmath; run: NS=1500 BL=100000 ./testreal h64.bin 5e-6 32 25 1 K K+2 (levels 2^(-K/32), 2^(-(K+1)/32); 1500 jumps for each pair (i,J)). Values of size -2*10^-18 p are rounding errors at points of equality (z+ and z- in one cell with contact).
+K=60: jumps 772500, violations 0, smallest difference/p -5.137e-20
+K=130: jumps 1639500, violations 0, smallest difference/p -1.170e-19
+K=200: jumps 2629500, violations 0, smallest difference/p -4.003e-19
+K=270: jumps 3483000, violations 0, smallest difference/p -9.117e-19
+K=340: jumps 4300500, violations 0, smallest difference/p -1.383e-18
+K=410: jumps 4998000, violations 0, smallest difference/p -1.960e-18
+K=480: jumps 5817000, violations 0, smallest difference/p -2.202e-18
+K=550: jumps 6672000, violations 0, smallest difference/p -2.044e-18
+K=620: jumps 7632000, violations 0, smallest difference/p -2.339e-18
+K=660: jumps 8194500, violations 0, smallest difference/p -3.368e-18
+K=680: jumps 8593500, violations 0, smallest difference/p -3.093e-18
+K=700: jumps 8437500, violations 0, smallest difference/p -3.272e-18
+K=725: jumps 8931000, violations 0, smallest difference/p -3.527e-18
+sum: 72,100,500 jumps, 0 violations

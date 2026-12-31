@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+Wed Dec 30 05:52:56 PM PST 2026
+row u=1 raised by at most 2.052e-06 v
+N=1602, eps=5.0e-06, t*=0.007873538208, function F (V=0)
+exact growth: largest error 5.6e-33 uv
+(A) smallest (drop-required)/(A(u) dv/v): 2.031e-12 at u=1.000000 v=7.934570e-03; at identity nodes: largest violation 0.0e+00; growth function: smallest drop above s -1.23e-32
+(V4) smallest (E*-F)/(uv): 0.02561
+levels 246..369 of 0..738; sweeps 8413; largest slope defect (with rounding bound) 1.1e-17 p; largest eta 4.11e-12; corner edge: largest slope change x v/p -1.000e+300 (must be <0)
+contact certificate: smallest slope margin x h/(p(1-u)): 1.49e-16 (k=358 fam=0 u=2.95410e-02 v=4.84467e-04 ct 1193 j 896), inserted nodes 1.0e+300; band: 2.79e-03
+pairs with p_b closer than 1e-5 to a level node: 0 (smallest distance 1.00e+00; the certificate margin is then smaller by distance/1e-5)
+cases evaluated 193509712; pure contact 153041; exact identities at v-=0 0; pairs without correction term, left to the function F: 0; curved rectangles 0 (with J0: 0)
+with W at the last node without contact: 0 cases, smallest slack/p 1.000e+300 (); left to the function F: 0; smallest p of all exceptions 1.0000e+300
+smallest slack/p, v-=0: 2.422e-11 (u=3.076172e-02 v+=0.015869 fam=0)
+                  v->0: 2.086e-10 (u=6.201172e-02 v+=0.062500 v-=0.061523 fam=0 g/p 3.45e-06 2.10e-10 m/p -2.19e-19); below 1e-12: 0
+                  curved: 1.000e+300 ()
+ADD robust pair condition: failures 0, smallest value/p 2.422e-11 ((C) u=3.076172e-02 v+=0.015869 v-=0.000000 fam=0 g/p 2.42e-07 2.42e-07 m/p 9.69e-07)
+ADD W at inserted nodes: with contact 1.00e+300, without contact 1.00e+300 (compare with the smallest slope margin above)
+total number of violations (required slack 2e-17 p): 0; 400 s
+
+real	6m40.358s
+user	11m48.788s
+sys	0m4.967s

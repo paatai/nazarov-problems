@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+row u=1 raised by at most 2.052e-06 v
+N=1611, eps=5.0e-06, t*=0.007873538208, exact growth (Step 2)
+exact growth: largest error 6.9e-33 uv
+(A) smallest (drop-required)/(A(u) dv/v): 4.062e-12 at u=1.000000 v=7.934570e-03; at identity nodes: largest violation 1.3e-28; growth function: smallest drop above s -1.23e-32
+(V4) smallest (E*-F)/(uv): 0.02561
+levels 0..738 of 0..738; sweeps 29740; largest slope defect (with rounding bound) 7.3e-17 p; largest eta 2.37e-11; corner edge: largest slope change x v/p -3.760e-05 (must be <0)
+contact certificate: smallest slope margin x h/(p(1-u)): 1.49e-16 (k=589 fam=0 u=6.34766e-03 v=1.51396e-05 ct 880 j 576), inserted nodes -9.2e-18; band: 2.16e-03
+pairs with p_b closer than 1e-5 to a level node: 34 (smallest distance 1.62e-06; the certificate margin is then smaller by distance/1e-5)
+cases evaluated 1220346125; pure contact 1117786; exact identities at v-=0 418707; pairs without correction term, left to Step 1: 83; curved rectangles 517212554 (with J0: 720036)
+smallest slack/p, v-=0: 3.562e-13 (u=1.538086e-02 v+=0.001038 fam=0)
+                  v->0: 3.400e-15 (u=9.960938e-01 v+=0.015625 v-=0.015381 fam=0 g/p 1.83e-07 3.40e-15 m/p 1.33e-22); below 1e-12: 650
+                  curved: 1.231e-06 (J0: u=2.002716e-05 v+ above 0.010864 v- above 0.010620)
+total number of violations (required slack 2e-17 p): 0; 1946 s
+
+real	32m26.197s
+user	189m6.463s
+sys	0m36.187s

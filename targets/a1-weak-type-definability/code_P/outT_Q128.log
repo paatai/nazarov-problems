@@ -1,0 +1,37 @@
+Curated by Paata Ivanisvili
+# solver run (30 Dec 2026, 12:03-12:32 PT, one core): CC=2.6 EE=.1 CX=3 CL=5 AA=2 STR=1 LPM=3 GRID=1,2,2,2,2,2 STOP=1e-10 PASS=14 ./outT 128 11 gT128.bin 1e-5 1 2e-9 1.02
+pass 0: worst defect 1.760e-03
+pass 1: worst defect 1.423e-04
+pass 2: worst defect 1.474e-06
+pass 3: worst defect 1.505e-07
+pass 4: worst defect 2.139e-08
+pass 5: worst defect 2.228e-09
+pass 6: worst defect 2.119e-10
+pass 7: worst defect 2.875e-11
+
+# check of the file gT128.bin from scratch (80 s): LOAD=gT128.bin ... ./outT 128 11 copy.bin 0 1 1e-8 1.02
+nodes n 768 N1 2048; doubling part solved, F(1/2,1/2) 0.1303723827
+start levels chosen: smallest kink/(D^2/4) 29.08
+exact source below V/2: F(1/2,1/2) 0.1303723827
+loaded: cx 576 CC 2.599974 mL 4.883e-05 eps was 1.0e-05
+levels used: 2049 of 3329
+far zone: largest relative correction 0.00e+00 at 0 0
+smallest (drop - required)/(A(u) dv/v): in v 1.44e-05, in u 1.46e-05
+checks of F done: 0 violations; K1: smallest (Psi_c-F)/uv on the ring 0.2364
+VIOLATION jump rounding level 273 i 1 l 201: -4.438e-22
+VIOLATION jump rounding level 274 i 2 l 201: -4.414e-22
+VIOLATION jump rounding level 274 i 14 l 195: -3.876e-22
+VIOLATION jump rounding level 275 i 3 l 201: -4.390e-22
+VIOLATION window edge rounding level 1034 i 195 l 468: 1.412e-13
+VIOLATION window edge rounding level 1138 i 221 l 493: 8.314e-14
+VIOLATION window edge rounding level 1150 i 224 l 496: 1.344e-14
+VIOLATION window edge rounding level 1152 i 224 l 496: 5.527e-14
+conditions (2.1) checked: 303829153; smallest slack [(sqrt g1+sqrt g2)^2-4m]/(A(u) v-) for v- > 0 outside the adjacent node: 2.421e-10 at k 127 r 1 l 128
+curved direction: 329112 rectangles (v+,v-) next to the diagonal looked at; by Phi 329069, by the corner criterion 43
+all levels checked: 30347 violations; moved edges 0, sweeps 188, K2: smallest (Psi_cp-F_p)/uv on the ring 0.2282; nodes with Lambda 171966336; S3: raise/(u x_o^2) <= 4.01e-01
+   jump rounding: 22536 (max 3.46e-16)
+   window edge rounding: 7811 (max 3.11e-12)
+u=2^-1: F(u,v)/v-(M+4)gamma at v=2^-15: 0.011106437
+u=2^-2: F(u,v)/v-(M+4)gamma at v=2^-15: 0.071130515
+u=2^-3: F(u,v)/v-(M+4)gamma at v=2^-15: 0.098855806
+u=2^-4: F(u,v)/v-(M+4)gamma at v=2^-15: 0.092594810

@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+corner nodes: data differ from th(xy) by at most 1.40e-14 xy
+row u=1: raise 1.03e-06 v below 2^-6, 9.86e-07 v above (e=6.78e-06)
+growth with gamma exact for all lower points v <= 0.0635 u (s<=u<1), at u=1 for v<0.0107
+  V changes in the cell [0.56771,0.57292] to 0.021810 (V/u=0.038)
+  V changes in the cell [0.17318,0.17448] to 0.005615 (V/u=0.032)
+  V changes in the cell [0.04460,0.04492] to 0.002075 (V/u=0.047)
+  V changes in the cell [0.01644,0.01660] to 0.001038 (V/u=0.063)
+  V changes in the cell [0.00822,0.00830] to 0.001007 (V/u=0.123)
+  V changes in the cell [0.00798,0.00806] to 0.000936 (V/u=0.117)
+V changes: 6; F~=F below u=0.007853
+n=1730 N=2409 min V=9.359e-04 s=3.906e-03 M=96 lp=48
+(F2) exact scaling, relative                 violations 0 worst 0.000e+00 
+(V4) F <= E*, relative                       violations 0 worst 0.000e+00 
+(V1) concavity of F~ (slope/u)               violations 21 worst 3.115e-12 u=0.016520 v=0.000000 add/u=0.00e+00
+      size >1e-5: 0, >1e-6: 0, >1e-7: 0, >1e-8: 0, >1e-9: 0, rest 21
+levels k=0..1107 (p from 1.142e-07), corner families for p<=4.917e-07
+level functions: weighted concavity (rel.)   violations 0 worst 0.000e+00 
+(L1) concavity at the corner nodes           violations 0 worst 0.000e+00 
+(L2) contact zone / windows                  violations 0 worst 0.000e+00 
+(V2) JUMPS, ordinary levels (rel. to p)      violations 0 worst 0.000e+00 
+(V2) JUMPS, p<=2p1, u>=s or v+>s             violations 0 worst 0.000e+00 
+(V2) JUMPS, p<=2p1, corner                   violations 0 worst 0.000e+00 
+smallest margin of the non-contact jumps with v_- > 0: -1.868e-19 p (u=9.947917e-01 v+=4.272461e-04 v-=2.377828e-04); margins < 1e-9 p: 1801211
+(S6) curved direction, rectangles            violations 0 worst 0.000e+00 
+rectangles tested further: 471, of these not covered by (2): 366
+time in levels 3420, in jumps 560 (thread seconds)
+jumps checked 4076046798, max sweeps 436, 507 s
+LP data written: lp96f.bin (R=96, M=14, Mp=16)

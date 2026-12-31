@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+n=1154 doubling part: 4 sweeps, 0.2 s
+it 0 rel. defect 1.15e-10 -> 1.15e-10 in 0 (adjacent u=0.00775 v+=0.00781 v-=0.00775 m=0.0e+00) hull 131.0s count 52, max gain 1.6342e-10, levels 802, hull sweeps 20.2, dbl 2, t=148
+   corner: raised by 3.42e-15 uv; edge margin 6.356e-03 uv
+it 1 rel. defect 1.60e-11 -> 1.60e-11 in 0 (adjacent u=0.16016 v+=0.16211 v-=0.16016 m=1.5e-15) hull 153.1s count 30, max gain 2.0893e-10, levels 802, hull sweeps 1.0, dbl 1, t=171
+   corner: raised by 3.42e-15 uv; edge margin 6.356e-03 uv

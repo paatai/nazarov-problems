@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+t=2^-1 steps 4174: G_0 >= 0.064122695, 6G_0-log2(b) >= 0.0628081 (remainder terms so far 2.7e-07)
+t=2^-2 steps 6299: G_0 >= 0.161424402, 6G_0-log2(b) >= 0.6466183 (remainder terms so far 6.7e-07)
+t=2^-3 steps 8424: G_0 >= 0.222136256, 6G_0-log2(b) >= 1.0108894 (remainder terms so far 9.6e-07)
+t=2^-4 steps 12542: G_0 >= 0.249518644, 6G_0-log2(b) >= 1.1751838 (remainder terms so far 1.0e-06)
+t=2^-5 steps 20649: G_0 >= 0.259944738, 6G_0-log2(b) >= 1.2377403 (remainder terms so far 1.0e-06)
+t=2^-6 steps 36734: G_0 >= 0.263530326, 6G_0-log2(b) >= 1.2592539 (remainder terms so far 1.0e-06)
+t=2^-7 steps 68773: G_0 >= 0.264684204, 6G_0-log2(b) >= 1.2661771 (remainder terms so far 1.0e-06)
+t=2^-8 steps 132712: G_0 >= 0.265038905, 6G_0-log2(b) >= 1.2683053 (remainder terms so far 1.0e-06)
+t=2^-9 steps 260463: G_0 >= 0.265144394, 6G_0-log2(b) >= 1.2689383 (remainder terms so far 1.0e-06)
+t=2^-10 steps 515839: G_0 >= 0.265174983, 6G_0-log2(b) >= 1.2691218 (remainder terms so far 1.0e-06)
+t=2^-11 steps 1026464: G_0 >= 0.265183640, 6G_0-log2(b) >= 1.2691737 (remainder terms so far 1.0e-06)
+t=2^-12 steps 2047590: G_0 >= 0.265185958, 6G_0-log2(b) >= 1.2691877 (remainder terms so far 1.0e-06)

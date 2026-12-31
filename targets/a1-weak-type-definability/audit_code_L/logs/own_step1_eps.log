@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+row u=1 raised by at most 2.05e-06 v (beta=3.348477e-04)
+N=1602 nodes, s=2^-8, corner constant 2.84999715, eps=1.0e-06, asymmetry of the file 0.0e+00, t*=0.007873538, PLAIN (Step 1)
+scaling identity: largest error 3.0e-18 uv
+(A) smallest (drop - required)/(A(u) dv/v): -2.082e-16 at u=1.000000 v=2.235174e-07; growth function: smallest drop -1.39e-17
+(V4) smallest (E*-F)/(uv): 0.02562
+levels 0..738 of 0..738, hull sweeps 21119; node cases 1189946120, identities at v-=0 not evaluated: 0; curved rectangles 0, not covered by the simple criterion 0, subdivided 0
+smallest slack/(p(1-u)): v-=0: -5.780e-19 (u=3.173828e-03 v+=0.000060 fam=2 g/p 0.00e+00 -5.76e-19 m/p -3.39e-20)
+                         v->0: -1.837e-18 (u=4.943848e-03 v+=0.000046 v-=0.000045 fam=1 g/p 0.00e+00 -1.83e-18 m/p -9.14e-19); below 1e-9: 17360
+total number of violations (tolerance 1e-12 p): 0; 71 s
+
+real	1m10.578s
+user	7m51.157s
+sys	0m20.823s

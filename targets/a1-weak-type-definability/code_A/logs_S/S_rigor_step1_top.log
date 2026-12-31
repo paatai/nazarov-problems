@@ -1,0 +1,20 @@
+# Curated by Paata Ivanisvili
+row u=1 raised by at most 2.052e-06 v
+N=1602, eps=5.0e-06, t*=0.007873538208, PLAIN (Step 1)
+exact growth: largest error 5.6e-33 uv
+(A) smallest (drop-required)/(A(u) dv/v): 2.031e-12 at u=1.000000 v=7.934570e-03; at identity nodes: largest violation 0.0e+00; growth function: smallest drop above s -1.23e-32
+(V4) smallest (E*-F)/(uv): 0.02561
+levels 0..12 of 0..7369; sweeps 1643; largest slope defect (with rounding bound) 1.5e-17 p; largest eta 4.33e-12; corner edge: largest slope change x v/p -1.000e+300 (must be <0)
+contact certificate: smallest slope margin x h/(p(1-u)): 1.49e-16 (k=20 fam=0 u=5.15625e-01 v=6.20117e-02 ct 1597 j 1344), inserted nodes 1.0e+300; band: 2.19e-04
+pairs with p_b closer than 1e-5 to a level node: 0 (smallest distance 1.00e+00; the certificate margin is then smaller by distance/1e-5)
+(X1) last cell, true g_b: 3 cases, smallest slack/p 8.454e-06 (v+=9.843750e-01 v-=0.000000e+00 fam=0 g_a/p 8.454e-06 g_b/p 4.291e-05 m/p 3.076e-05), below 2e-17: 0
+(X2) asymmetric or unclosed places of the contact sets: 0
+cases evaluated 9505; pure contact 6; exact identities at v-=0 0; pairs without correction term, left to Step 1: 0; curved rectangles 0 (with J0: 0)
+smallest slack/p, v-=0: 6.463e-07 (u=9.843750e-01 v+=0.992188 fam=0)
+                  v->0: 4.797e-08 (u=9.921875e-01 v+=1.000000 v-=0.914062 fam=0 g/p 1.42e-06 4.80e-08 m/p 4.92e-08); below 1e-12: 0
+                  curved: 1.000e+300 ()
+total number of violations (required slack 2e-17 p): 0; 51 s
+
+real	0m50.605s
+user	0m49.244s
+sys	0m1.336s

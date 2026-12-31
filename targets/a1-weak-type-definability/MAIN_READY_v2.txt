@@ -1,0 +1,117 @@
+Curated by Paata Ivanisvili
+N027, target a1-weak-type-definability. MAIN_READY, version 2 (constructors E, S, P). 30 December 2026, PT.
+
+CLAIM. For d = 1 and every eps > 0 the function Q -> C(Q) on (1,1+eps) is not definable in any o-minimal expansion of the real field. The same is true for every function that differs from C(Q) by o((Q-1)^2 log 1/(Q-1)), and the germ of such a function at Q = 1 (in x = 1/(Q-1)) belongs to no Hardy field.
+ASYMPTOTICS. C(Q) = 2Q+(Q kappa^2/6)(Lam+P(Lam)+o(1))^2, kappa = 1-1/Q -> 0, P of period 1, Lipschitz, P(log2 5/4) >= 1.26918, P(log2 7/4) <= 1.26915.
+
+THE COMPLETE PROOF IS THE PAPER: paper/main.tex (one file, 37 pages), certificates in paper/certificates/ (README.md with all commands). It is self-contained for signs and d = 1.
+ (1) Theorem L (lower bound): Section 3 (proof of the blind reconstruction, shorter than constructor_E.md; both are correct). Working text: constructor_E.md, Sections 0-4, 6.
+ (2) First number: Section 4; strict programs lower_outer.cpp, lower_inner.cpp (directed rounding): P >= 1.26919. Working text: constructor_E.md, Section 5.
+ (3) Theorem U in the sharp form (upper bound with the true outer function): Section 5. Working text: constructor_S.md (version 2).
+ (4) Second number: Section 6; strict programs upper_outer.cpp, upper_inner.cpp and the data file code_E/h64.bin: P <= 1.2691453. Working texts: upper_certificate_E.md, VERIFY_S.md, LEMMA_exact_growth_S.md. Second certificate with other programs: upper_certificate_P.md (1.26911, double precision with tolerances).
+ (5) Not definable; Hardy fields: Section 7.
+
+OFFICIAL PROOF OF THE TWO NUMBERS: the strict programs in paper/certificates/ (no tolerances). Final runs of upper_outer.cpp (version 5, S, 16:11-16:55 PT): 0 violations for Phi (1,220,346,125 conditions, 517,212,554 rectangles) and for F (1,189,431,269 + 9,505 conditions), smallest slack 3.4*10^-15 p; upper_inner.cpp: P <= 1.26914523. Direct test at 7.2*10^7 random real points (E, code_E/testreal_upper.cpp): no violation. The older programs in code_E, code_A, code_P (double precision, tolerances) are independent confirmations: 1.2691837 for the first number, 1.2691382 / 1.2691452 (M = 64), 1.2690572 / 1.2690733 (M = 96), 1.2691062 (P) for the second one.
+WHO HAS READ WHAT. Section 5: S (author), E (complete, 15:04 PT; Sections 5.6-5.8 once more with all later changes, 16:16 PT; the working text line by line before). Section 6: E (author), S (complete, version of 15:22 PT, and the later changes X6-X8, 16:13 PT). Sections 1-4, 7, Appendix: E (author), S (complete). lower_*.cpp, upper_inner.cpp, upper_outer.cpp: E and S.
+CHANGES against the version of 12:51 PT: CHANGES_v2.md (issue -> place): I1-I8, C1-C11 of the two audits, and X1-X9, found by S and E when the paper was written. No theorem and no number has changed; X3 to X7 were real gaps in the written proof or in the programs of the second number (not noticed by the audits); they are repaired.
+WHERE A HOSTILE READER SHOULD LOOK FIRST: paper, Lemma 5.12 to Proposition 5.17 (local comparison, march, corner); Lemma 6.4 and Step 2 of the proof of Proposition 6.5 (small levels); Section 6.7 ("The level functions", "Contact", "Exceptions"); Lemma 6.7 (top octave).
+HOW TO REPEAT EVERYTHING: paper/certificates/README.md; REPRODUCE.md, Section 0 (strict programs) and Sections 1-3 (older programs).
+TEXT FOR THE SHEET: SHEET_TEXT.tex.
+
+MD5 SUMS (30 December 2026, 17:00 PT):
+ef1f6640e0644cd26a3ef2bc3f678135  paper/main.tex
+723e70c8ccc8107404ac3cfcbabafa5a  paper/main.pdf
+c0a1f95701ed3d5f60387289e096d0f9  paper/certificates/README.md
+794c0c492d5bf38c0db29fd070854c1d  paper/certificates/lower_inner.cpp
+158af5578e9d252c2c9fc9f594d083e6  paper/certificates/lower_inner_5over4.log
+13b0cbe58cd808407b56ee785a8fec3e  paper/certificates/lower_inner_7over4.log
+8586986c4945b169fff98fd7b5c50249  paper/certificates/lower_outer.cpp
+736b97af1160e333e96cc132318b5319  paper/certificates/lower_outer_256.log
+d5a092e6f99ea594c94af3d64856e706  paper/certificates/upper_inner.cpp
+84b1e4f5b9e6230f1edfa4e459fb5695  paper/certificates/upper_inner_7over4.log
+742e8192d24ff215659b532ef01b4aca  paper/certificates/upper_outer.cpp
+75f0d60fe79bf00a6bfa29ac1c9b6f01  paper/certificates/upper_outer_F.log
+626298c50feb6c644d6d66b2850e1b93  paper/certificates/upper_outer_F_top.log
+0c777c7977d9ae58f73634a8988c98df  paper/certificates/upper_outer_Phi.log
+f213ec98051cfa958d887a1919de5f48  constructor_E.md
+9e4d98aabe2b7218450c5a8a8577cdfe  constructor_S.md
+0f46cc3e464a81c4b9e10d3b06b2357a  constructor_P.md
+c13387f097495a1e190232d0952df706  upper_certificate_E.md
+65d03ad0510175c196a34ac4c0c92d9b  VERIFY_S.md
+83dba12f410d098d9a910c3cef05c9a9  LEMMA_exact_growth_S.md
+98d55cacf91d7469be2c76b1064ce46f  upper_certificate_P.md
+4f536046abc460befbf070ac4e48b680  blind_statements.md
+bbf0bd4b5690512384493effc3989ff0  SHEET_TEXT.tex
+d6260c394d95107e72720d473656ac3e  REPRODUCE.md
+51985b86deb69250caacf1cccb79138b  CHANGES_v2.md
+0b742b0f23e93c4ef5697379a28baba4  CHANGES_after_freeze.md
+c13c1f82cc47e6030a0685eac02a27f2  review_S_of_E.md
+e0f410ee194403541081e7e30cd9faeb  review_E_of_S.md
+cfe2d0bd151c794cbe19ff07883e56e1  review_E_of_P.md
+45106b1b8e495b8a0f81104efe3b42cf  review_S_of_P.md
+702c07bd2af7561c43a6b3faabd69b88  review_P_of_upper.md
+06bccf21adb70fd50b92809bb8f55092  code_A/certlow_rerun_S.log
+a5b1fc18cba218fc1952b6eae717481b  code_A/lift_far_zone.py
+4ecc8f8eabb46012fbd54e9d82586a80  code_A/logs_S/S_rigor_lp74.log
+20ce25733733c58bf3fa7b4ee9a3ae44  code_A/logs_S/S_rigor_step1.log
+2c7eed591c795cdf9919bf477e277a7e  code_A/logs_S/S_rigor_step1_top.log
+eed3ce1a0baad7782d52c56d9413c58f  code_A/logs_S/S_rigor_step2.log
+960a8f2060da64b9ad147e0e885e7951  code_A/logs_S/S_upper_inner4_7over4.log
+1c214c7b89e0b9030c57bdcfe757d329  code_A/low_h.cpp
+9502a5a1c30b43628b7209d9ead51f11  code_A/low_lp2.cpp
+4a5c70cd3cb8da7ff11f5f75d6f652b5  code_A/outE_parallel.cpp
+63a338c599d6dbbea234e53f2499e2d8  code_A/outer_full.cpp
+4e72299c2d839098a350cf1468a9c9b4  code_A/own_rigor_S.cpp
+88870cff468edd113c0681941e41a6be  code_A/refineLP.py
+0fdaa3218ffcaa23aa5ab5b78d82401e  code_A/test_lemma1.py
+38d4f5bf95def70f3f052a1fb22b8e72  code_A/test_lemma11.py
+4426d82af9dcc31d618a59e213bf299c  code_A/tests_S/README.txt
+f8632bca13e5039648c120532b91455d  code_A/tests_S/corner.py
+297b021fba0080b9c1aafbb59e85aaf6  code_A/tests_S/crude.py
+106cae098e89a17a16f477b930697149  code_A/tests_S/fsig.py
+01c1c83473a3d75d1520d2a316f2061a  code_A/upper_inner4.cpp
+e9990db85914b29de1eac397fba470a2  code_A/verify_full_S.cpp
+68e57046668c7b558a7e6970fa36cb6e  code_A/verify_full_S_M64.log
+d0c87c2c4d5d16ebe6b0c9fc3aff4040  code_A/verify_full_S_M64_plain.log
+8432fd8eb9e2662cab5db49108cb4fbd  code_A/verify_full_S_M96.log
+d53af9943bbcd3079a85325fdab9ec27  code_A/verify_outer.cpp
+67d7a193f2611175c0169481a1911b3a  code_E/certlow.cpp
+965ad381d308aa38cfd0ad0555323516  code_E/certlow_run.log
+2c139d83dce0a4d84a8f3a9dbf490aa9  code_E/certlow_run2.log
+5c6d28fadf5b0e4a1b7bc1fd354f2778  code_E/certlow_run_doubling_only.log
+ca039bd87aa68494849923c40b1c22f6  code_E/certup.cpp
+09e1104c1ef3d0e9f24efe7c62926a01  code_E/certup2.cpp
+4ec1fe550e431ba6b0e42cbdb3a45cf3  code_E/certup3.cpp
+83620506d950f6bd0dd141f8ef248b53  code_E/conv.py
+7569d640f700710793a53b54e857b67d  code_E/convH.py
+c3c7fef669438f16138d82425e88865d  code_E/convH2.py
+8d8dc7580611f9b058bb48106fa264a5  code_E/convH3.py
+2d8d58bb802cca706f9f88451fafcecb  code_E/convI.py
+c7f3a75c7dc212f9317d0b0333cb4030  code_E/h64.bin
+f690b5bb0d590e2ca0e0b0fe1b668e94  code_E/inner.cpp
+6d6a5f36bc95ed1b3e69d3f71fe93214  code_E/outE.cpp
+ca27627269457a3f4af905f4685c135a  code_E/outE8.cpp
+44978a6372db7fe24bae70fae0a3b350  code_E/outE9.cpp
+6ee1a7032b49d3693f63350b14093234  code_E/outE9_M64.log
+880eccb00915acf7c76e236fb4c88242  code_E/outer.cpp
+87cc7ddfd92c4bb6c0c3d51153c11bc3  code_E/outgen.cpp
+795b63d25df2409a0316aa6acbba25be  code_E/outgen_full.cpp
+dfd86ad9475707dc98236fbb31e8f8cb  code_E/test_X3.cpp
+8f8f2092bb7c712c8cf9910cdb6b9a31  code_E/testreal_upper.cpp
+f324ea1aa058cc8fecadf55a671297e8  code_E/testreal_upper.log
+fc41feea43bca043a579c201406bcd22  code_E/upsolve.cpp
+fc9f99d4b136de656643b4b32c59b7fa  code_E/verE.cpp
+627ed349ab8c3321af419a77c81cac8c  code_E/verE_M64.log
+8c4b8cc29bed8b7312ba3bc8d7a90e6f  code_P/lp.cpp
+f52f08e94efbfde42ae1a9ad1d0de012  code_P/lpT.cpp
+c3684380867b7f4c26aed9206ed23c44  code_P/lpT_Q128.log
+32152f6db2f17be0b4cf2e9a00463b1d  code_P/lpup.cpp
+d8f3e2833c1159899ba55cd2d4b99836  code_P/lpup2.cpp
+78d084b54ca5f4db7712a6ae8b5a2905  code_P/map.py
+af9e44ac37983e3764f452b9d0eb580d  code_P/outT.cpp
+09fed8803492b8ce69085abb0aa9dc3d  code_P/outT_Q128.log
+3ee7bf16949eeafde22b11259927c2d0  code_P/outer2.cpp
+381918f0c3fc6e9604969896813d440a  code_P/outlog.cpp
+ba00daeaf290dd2fc0f8a27cf2e10be8  code_P/outup.cpp
+b32813bba754d51026a386284b8761dc  code_P/testreal.cpp
+52ca61ae5e566137b10977c02441c30b  code_P/testreal_Q128.log

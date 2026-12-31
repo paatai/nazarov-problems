@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+Wed Dec 30 04:07:42 PM PST 2026
+row u=1 raised by at most 2.052e-06 v
+N=1611, eps=5.0e-06, t*=0.007873538208, function Phi
+exact growth: largest error 6.9e-33 uv
+(A) smallest (drop-required)/(A(u) dv/v): 4.062e-12 at u=1.000000 v=7.934570e-03; at identity nodes: largest violation 1.3e-28; growth function: smallest drop above s -1.23e-32
+(V4) smallest (E*-F)/(uv): 0.02561
+exception u=0.00381470 v+=0.00811768 v-=0.00793457 p=3.0966e-05 cm-j=-2
+exception u=0.00396729 v+=0.00811768 v-=0.00793457 p=3.2205e-05 cm-j=-2
+exception u=0.00762939 v+=0.00811768 v-=0.00793457 p=6.1933e-05 cm-j=-2
+levels 369..492 of 0..738; sweeps 3857; largest slope defect (with rounding bound) 4.3e-17 p; largest eta 2.04e-11; corner edge: largest slope change x v/p -1.000e+300 (must be <0)
+contact certificate: smallest slope margin x h/(p(1-u)): 1.49e-16 (k=392 fam=0 u=8.85010e-04 v=7.75146e-03 ct 1450 j 1152), inserted nodes -5.6e-18; band: 2.79e-03
+pairs with p_b closer than 1e-5 to a level node: 0 (smallest distance 1.00e+00; the certificate margin is then smaller by distance/1e-5)
+cases evaluated 250213466; pure contact 217884; exact identities at v-=0 80686; pairs without correction term, left to the function F: 0; curved rectangles 114995183 (with J0: 157521)
+with W at the last node without contact: 217884 cases, smallest slack/p 2.201e-10 (u=1.550293e-02 v+=0.015625 v-=0.015381 fam=0 j-l=2 g/p 8.50e-09 2.20e-10 m/p -0.00e+00); left to the function F: 3; smallest p of all exceptions 3.0966e-05
+smallest slack/p, v-=0: 5.980e-13 (u=3.076172e-02 v+=0.002472 fam=0)
+                  v->0: 2.121e-10 (u=7.751465e-03 v+=0.003906 v-=0.003845 fam=0 g/p 9.58e-06 2.22e-10 m/p 4.37e-19); below 1e-12: 0
+                  curved: 3.252e-05 (J0: u=1.464844e-03 v+ above 0.020264 v- above 0.019531)
+ADD robust pair condition: failures 0, smallest value/p 5.980e-13 ((C) u=3.076172e-02 v+=0.002472 v-=0.000000 fam=0 g/p 5.98e-09 5.98e-09 m/p 2.39e-08)
+ADD W at inserted nodes: with contact -4.68e-18, without contact -5.59e-18 (compare with the smallest slope margin above)
+total number of violations (required slack 2e-17 p): 0; 663 s
+
+real	11m3.495s
+user	19m40.399s
+sys	0m10.365s

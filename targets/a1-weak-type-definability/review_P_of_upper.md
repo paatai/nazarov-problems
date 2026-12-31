@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+# Review (constructor P) of upper_certificate_E.md (version 09:52 PT) and LEMMA_exact_growth_S.md, 30 December 2026, 10:00 PT
+
+**Checked line by line and correct:** (CP), (EX); the facts on gamma (drop of the slope at 2^-q: 1.875 D, at the node before: 5D/8); (1.1), (1.2) and all properties of vt_p (C^1 because d/dq th_q(z) = 1-z/(l q) = 0 at the contact); Prop. 1 (a) scaling, (c); Lemma E (I recomputed (4.1): the bracket is a x[1-K0 x-x log2(1/x)], zero at x = l); Prop. 2 completely (the difference G_q+v rho-th_q is as stated); 5.2, 5.3, 5.4; Lemma X with its proof (growth, (b), (c), affine bracket with drop k_i, drops of M_w <= 2, scaling of (d1)-(d3), horizontal jumps).
+
+**Three small things to change in Section 1/2 of upper_certificate_E.md**
+1. *Row x = 1 of the family H.* With p on the whole axis y = 0 one gets H_p(1,y) = p(1-y) > 0 = F(1,y), so (L2) and the definition "H_p'(1,y) = F(1,y) for 2^k y > V" fail at x = 1 (jump from 2^-k p(1-V) to 0). Repair: obstacles p on the axis only for x <= s and p(1-x)/(1-s) for x >= s (concave, >= p(1-x), = 0 at x = 1); the same on the axis x = 0. Nothing else changes (H is used only at u <= s).
+2. *Range in (L2).* It is required only for V(x)/2 <= y <= s; for x > 2^-4 (V(x)/2 > s) this is empty, but the definition of H_p', V_p' and the comparison Vh_p >= H_p on [s/2,s] use the contact H_p = F, V_p = F there. Require (L2) for min(V(x),s)/2 <= y (for H up to y = V(x), for V up to y = s). Numerically trivial (w = lp/x <= 2^-13.5).
+3. *Prop. 1 (c), the cell with v+ and v-.* If v- and v+ lie in one cell [y_j,y_j+1], the corner (v+,v-) = (y_j,y_j+1) has v- > v+ and may belong to another family. Shorter: (V2) with v+ = y_j+1 and v- = y_j+1, y_j gives Z = F at both nodes for the level u y_j+1 (g = (F-Z)(y_j)/2, because F(u,.) is affine on the cell), so Z = F on the cell for all smaller levels and the inequality is concavity.
+Also useful for the text: (V2) is needed only for finitely many v-: below the last vertex of the level function g_a, g_b, X are affine in v-, and (g_a,g_b) -> (g_a^{1/2}+g_b^{1/2})^2 is concave and homogeneous of degree 1, so the pair condition is stable under convex combinations.

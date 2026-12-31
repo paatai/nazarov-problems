@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+P at the two decisive phases (lp2.cpp with S_out from full.cpp mode 1); tail below tmin not included in the printed value
+steps 1041 R=16 amp=0 theta=0.321928 : P = 6K_0(0+) ~ 1.269028 (rest of the integral about 1.7e-05)
+steps 1041 R=16 amp=0 theta=0.807355 : P = 6K_0(0+) ~ 1.268716 (rest of the integral about 1.7e-05)
+tmin=0.002: steps 1019 R=16 amp=0 theta=0.321928 : P = 6K_0(0+) ~ 1.268795 (rest of the integral about 2.3e-04)
+tmin=0.002: steps 1019 R=16 amp=0 theta=0.807355 : P = 6K_0(0+) ~ 1.268483 (rest of the integral about 2.3e-04)
+tmin=0.004: steps 1008 R=16 amp=0 theta=0.321928 : P = 6K_0(0+) ~ 1.268173 (rest of the integral about 8.2e-04)
+tmin=0.004: steps 1008 R=16 amp=0 theta=0.807355 : P = 6K_0(0+) ~ 1.267861 (rest of the integral about 8.2e-04)
+tmin=0.002: steps 1019 R=32 amp=0 theta=0.321928 : P = 6K_0(0+) ~ 1.268911 (rest of the integral about 2.3e-04)
+tmin=0.002: steps 1019 R=32 amp=0 theta=0.807355 : P = 6K_0(0+) ~ 1.268601 (rest of the integral about 2.3e-04)
+tmin=0.004: steps 1008 R=32 amp=0 theta=0.321928 : P = 6K_0(0+) ~ 1.268289 (rest of the integral about 8.2e-04)
+tmin=0.004: steps 1008 R=32 amp=0 theta=0.807355 : P = 6K_0(0+) ~ 1.267979 (rest of the integral about 8.2e-04)
+tmin=0.004: steps 1008 R=64 amp=0 theta=0.321928 : P = 6K_0(0+) ~ 1.268326 (rest of the integral about 8.2e-04)
+tmin=0.004: steps 1008 R=64 amp=0 theta=0.807355 : P = 6K_0(0+) ~ 1.268015 (rest of the integral about 8.2e-04)

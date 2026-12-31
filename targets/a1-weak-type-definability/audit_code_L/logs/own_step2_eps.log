@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+row u=1 raised by at most 2.05e-06 v (beta=3.348477e-04)
+N=1611 nodes, s=2^-8, corner constant 2.84999715, eps=1.0e-06, asymmetry of the file 0.0e+00, t*=0.007873538, exact growth (Step 2)
+scaling identity: largest error 5.5e-18 uv
+(A) smallest (drop - required)/(A(u) dv/v): -1.211e-13 at u=0.000000 v=7.873538e-03; growth function: smallest drop -1.39e-17
+(V4) smallest (E*-F)/(uv): 0.02562
+levels 0..738 of 0..738, hull sweeps 24170; node cases 1220684214, identities at v-=0 not evaluated: 368126; curved rectangles 517641735, not covered by the simple criterion 7122, subdivided 0
+smallest slack/(p(1-u)): v-=0: -1.723e-18 (u=7.812500e-03 v+=0.000066 fam=0 g/p 2.38e-07 -1.71e-18 m/p 2.38e-07)
+                         v->0: -4.562e-09 (u=9.277344e-03 v+=0.001205 v-=0.001190 fam=0 g/p -5.92e-19 5.92e-19 m/p 1.81e-08); below 1e-9: 642678
+VIOLATED (C) jump at nodes, fam 0                      42 times, worst 4.562e-09: u=9.277344e-03 v+=0.001205 v-=0.001190 g/p -5.92e-19 5.92e-19 m/p 1.81e-08 j-l=1
+VIOLATED (D) no contact at the adjacent node           42 times, worst 1.000e+00: u=1.388550e-03 v+=0.010010 cm-j=-1 fam=0
+total number of violations (tolerance 1e-12 p): 84; 130 s
+
+real	2m9.810s
+user	14m28.148s
+sys	0m34.626s

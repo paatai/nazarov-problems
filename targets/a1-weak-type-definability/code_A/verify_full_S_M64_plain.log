@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+corner nodes: data differ from th(xy) by at most 1.38e-14 xy
+row u=1: raise 2.05e-06 v below 2^-6, 1.88e-06 v above (e=1.53e-05)
+growth with gamma exact for all lower points v <= 0.0640 u (s<=u<1), at u=1 for v<0.0096
+  V changes in the cell [0.57812,0.58594] to 0.038574 (V/u=0.067)
+  V changes in the cell [0.31250,0.31641] to 0.019775 (V/u=0.063)
+  V changes in the cell [0.15625,0.15820] to 0.009766 (V/u=0.062)
+  V changes in the cell [0.07715,0.07812] to 0.004883 (V/u=0.063)
+  V changes in the cell [0.03857,0.03906] to 0.002441 (V/u=0.063)
+  V changes in the cell [0.01929,0.01953] to 0.001022 (V/u=0.053)
+  V changes in the cell [0.00806,0.00818] to 0.000916 (V/u=0.114)
+PLAIN mode: no correction terms, F itself is verified (Step 1)
+V changes: 0; F~=F below u=0.007874
+n=1154 N=1602 min V=1.000e+00 s=3.906e-03 M=64 lp=32
+(F2) exact scaling, relative                 violations 0 worst 0.000e+00 
+(V4) F <= E*, relative                       violations 0 worst 0.000e+00 
+(V1) concavity of F~ (slope/u)               violations 0 worst 0.000e+00 
+levels k=0..739 (p from 1.117e-07), corner families for p<=4.992e-07
+level functions: weighted concavity (rel.)   violations 0 worst 0.000e+00 
+(L1) concavity at the corner nodes           violations 0 worst 0.000e+00 
+(L2) contact zone / windows                  violations 0 worst 0.000e+00 
+(V2) JUMPS, ordinary levels (rel. to p)      violations 0 worst 0.000e+00 
+(V2) JUMPS, p<=2p1, u>=s or v+>s             violations 0 worst 0.000e+00 
+(V2) JUMPS, p<=2p1, corner                   violations 0 worst 0.000e+00 
+smallest margin of the non-contact jumps with v_- > 0: -1.313e-14 p (u=6.406250e-01 v+=6.484375e-01 v-=6.406250e-01); margins < 1e-9 p: 34380
+(S6) curved direction, rectangles            violations 0 worst 0.000e+00 
+rectangles tested further: 0, of these not covered by (2): 0
+time in levels 190, in jumps 69 (thread seconds)
+jumps checked 1194870485, max sweeps 207, 34 s

@@ -1,0 +1,197 @@
+Curated by Paata Ivanisvili
+# Output of repeat.sh on the machine of the integrator, 30 December 2026 (times are UTC; one or two threads)
+
+######## P
+== certificate P
+22:20:26
+nodes n 768 N1 2048; doubling part solved, F(1/2,1/2) 0.1303723827
+start levels chosen: smallest kink/(D^2/4) 29.08
+exact source below V/2: F(1/2,1/2) 0.1303723827
+loaded: cx 576 CC 2.599974 mL 4.883e-05 eps was 1.0e-05
+levels used: 2049 of 3329
+far zone: largest relative correction 0.00e+00 at 0 0
+smallest (drop - required)/(A(u) dv/v): in v 1.44e-05, in u 1.46e-05
+checks of F done: 0 violations; K1: smallest (Psi_c-F)/uv on the ring 0.2364
+VIOLATION jump rounding level 273 i 1 l 201: -4.438e-22
+VIOLATION jump rounding level 274 i 2 l 201: -4.414e-22
+VIOLATION jump rounding level 274 i 14 l 195: -3.876e-22
+VIOLATION jump rounding level 275 i 3 l 201: -4.390e-22
+VIOLATION window edge rounding level 1034 i 195 l 468: 1.412e-13
+VIOLATION window edge rounding level 1138 i 221 l 493: 8.314e-14
+VIOLATION window edge rounding level 1150 i 224 l 496: 1.344e-14
+VIOLATION window edge rounding level 1152 i 224 l 496: 5.527e-14
+conditions (2.1) checked: 303829153; smallest slack [(sqrt g1+sqrt g2)^2-4m]/(A(u) v-) for v- > 0 outside the adjacent node: 2.421e-10 at k 127 r 1 l 128
+curved direction: 329112 rectangles (v+,v-) next to the diagonal looked at; by Phi 329069, by the corner criterion 43
+all levels checked: 30347 violations; moved edges 0, sweeps 188, K2: smallest (Psi_cp-F_p)/uv on the ring 0.2282; nodes with Lambda 171966336; S3: raise/(u x_o^2) <= 4.01e-01
+   jump rounding: 22536 (max 3.46e-16)
+   window edge rounding: 7811 (max 3.11e-12)
+u=2^-1: F(u,v)/v-(M+4)gamma at v=2^-15: 0.011106437
+u=2^-2: F(u,v)/v-(M+4)gamma at v=2^-15: 0.071130515
+u=2^-3: F(u,v)/v-(M+4)gamma at v=2^-15: 0.098855806
+u=2^-4: F(u,v)/v-(M+4)gamma at v=2^-15: 0.092594810
+rows 832, s-points 64, t-cells 26624, largest interpolation margin 1.00e-13
+t=0.5 G0=0.104408273 k0=0.418190  n0 eta=0.06296 mlo=4737 redo=2157
+t=0.25 G0=0.229633451 k0=0.566448  n0 eta=0.01574 mlo=4353 redo=2232
+t=0.125 G0=0.299539583 k0=0.529008  n0 eta=0.003935 mlo=3969 redo=2427
+t=0.0625 G0=0.329495557 k0=0.411894  n0 eta=0.0009837 mlo=3585 redo=2825
+t=0.03125 G0=0.340599466 k0=0.287717  n0 eta=0.0002459 mlo=3201 redo=3288
+t=0.015625 G0=0.344358825 k0=0.187250  n0 eta=6.148e-05 mlo=2817 redo=3704
+t=0.0078125 G0=0.345556692 k0=0.116069  n0 eta=1.537e-05 mlo=2433 redo=4066
+t=0.00390625 G0=0.345922489 k0=0.070542  n0 eta=3.843e-06 mlo=2049 redo=4533
+t=0.00195312 G0=0.346032440 k0=0.041095  n0 eta=9.606e-07 mlo=1665 redo=5352
+t=0.000976562 G0=0.346064197 k0=0.023467  n0 eta=2.402e-07 mlo=1281 redo=5967
+t=0.000488281 G0=0.346073207 k0=0.013201  n0 eta=6.004e-08 mlo=897 redo=6427
+t=0.000244141 G0=0.346075730 k0=0.007356  n0 eta=1.501e-08 mlo=513 redo=6677
+b=1.750000 theta=0.807355  G0(tau)=0.3460757299 tail 1.12e-06  =>  P(theta) <= 1.26910617
+concavity on 3979716 random segments: smallest (F(mid)-mean)/(uv) = -1.023e-14
+exact growth F(u,v/2) = F(u,v)/2+u(1-u)v/2 at 4000000 random real points u >= 2^-8, v <= 0.116u: largest error/(uv) = 8.053e-15
+107652760 jumps at real points: smallest slack/(u v+) = -5.229e-15 ; for v- < 0.95 v+ smallest slack/(u v-) = 9.710e-13
+22:24:03
+
+######## S2
+== exact growth
+22:24:03
+corner nodes: data differ from th(xy) by at most 1.38e-14 xy
+row u=1: raise 2.05e-06 v below 2^-6, 1.88e-06 v above (e=1.53e-05)
+growth with gamma exact for all lower points v <= 0.0640 u (s<=u<1), at u=1 for v<0.0096
+  V changes in the cell [0.99219,1.00000] to 0.062500 (V/u=0.063)
+  V changes in the cell [0.57812,0.58594] to 0.038574 (V/u=0.067)
+  V changes in the cell [0.31250,0.31641] to 0.019775 (V/u=0.063)
+  V changes in the cell [0.15625,0.15820] to 0.009766 (V/u=0.062)
+  V changes in the cell [0.07715,0.07812] to 0.004883 (V/u=0.063)
+  V changes in the cell [0.03857,0.03906] to 0.002441 (V/u=0.063)
+  V changes in the cell [0.01929,0.01953] to 0.001022 (V/u=0.053)
+  V changes in the cell [0.00806,0.00818] to 0.000916 (V/u=0.114)
+V changes: 8; F~=F below u=0.007874
+n=1154 N=1611 min V=9.155e-04 s=3.906e-03 M=64 lp=32
+(F2) exact scaling, relative                 violations 0 worst 0.000e+00 
+(V4) F <= E*, relative                       violations 0 worst 0.000e+00 
+(V1) concavity of F~ (slope/u)               violations 0 worst 0.000e+00 
+levels k=0..739 (p from 1.117e-07), corner families for p<=4.992e-07
+level functions: weighted concavity (rel.)   violations 0 worst 0.000e+00 
+(L1) concavity at the corner nodes           violations 0 worst 0.000e+00 
+(L2) contact zone / windows                  violations 0 worst 0.000e+00 
+(V2) JUMPS, ordinary levels (rel. to p)      violations 0 worst 0.000e+00 
+(V2) JUMPS, p<=2p1, u>=s or v+>s             violations 0 worst 0.000e+00 
+(V2) JUMPS, p<=2p1, corner                   violations 0 worst 0.000e+00 
+smallest margin of the non-contact jumps with v_- > 0: -2.163e-09 p (u=1.190186e-03 v+=1.000977e-02 v-=9.887695e-03); margins < 1e-9 p: 670345
+(S6) curved direction, rectangles            violations 0 worst 0.000e+00 
+jumps without correction term (-> run PLAIN=1) violations 30 worst 2.163e-09 u=1.190186e-03 v+=0.010010 v-=0.009888
+      size >1e-5: 0, >1e-6: 0, >1e-7: 0, >1e-8: 0, >1e-9: 8, rest 22
+rectangles tested further: 1000, of these not covered by (2): 836
+time in levels 263, in jumps 91 (thread seconds)
+jumps checked 1226086219, max sweeps 221, 178 s
+LP data written: lp64.bin (R=64, M=14, Mp=16)
+== certup
+22:27:02
+t=2^-1 steps 2048 redo 2048: G_0 <= 0.104413831 k_0=0.418232 6G_0-log2(b) <= -0.1808719
+t=2^-2 steps 4096 redo 4096: G_0 <= 0.229636918 k_0=0.566455 6G_0-log2(b) <= 0.5704666
+t=2^-3 steps 6144 redo 6144: G_0 <= 0.299542379 k_0=0.529012 6G_0-log2(b) <= 0.9898994
+t=2^-4 steps 8192 redo 8192: G_0 <= 0.329498232 k_0=0.411896 6G_0-log2(b) <= 1.1696345
+t=2^-5 steps 10240 redo 10240: G_0 <= 0.340602104 k_0=0.287717 6G_0-log2(b) <= 1.2362577
+t=2^-6 steps 12288 redo 12288: G_0 <= 0.344361453 k_0=0.187250 6G_0-log2(b) <= 1.2588138
+t=2^-7 steps 14336 redo 14336: G_0 <= 0.345559446 k_0=0.116770 6G_0-log2(b) <= 1.2660018
+t=2^-8 steps 16384 redo 14336: G_0 <= 0.345927933 k_0=0.070009 6G_0-log2(b) <= 1.2682127
+t=2^-9 steps 18432 redo 14336: G_0 <= 0.346037134 k_0=0.040866 6G_0-log2(b) <= 1.2688679
+t=2^-10 steps 20480 redo 14336: G_0 <= 0.346068744 k_0=0.023396 6G_0-log2(b) <= 1.2690575
+t=2^-11 steps 22528 redo 14338: G_0 <= 0.346077739 k_0=0.013210 6G_0-log2(b) <= 1.2691115
+b=1.75 hull correction of W 2.4e-08; tail 4.45e-06; P(log2 b) <= 1.2691382
+22:27:26
+
+######## S1
+== plain
+22:27:26
+corner nodes: data differ from th(xy) by at most 1.38e-14 xy
+row u=1: raise 2.05e-06 v below 2^-6, 1.88e-06 v above (e=1.53e-05)
+growth with gamma exact for all lower points v <= 0.0640 u (s<=u<1), at u=1 for v<0.0096
+  V changes in the cell [0.57812,0.58594] to 0.038574 (V/u=0.067)
+  V changes in the cell [0.31250,0.31641] to 0.019775 (V/u=0.063)
+  V changes in the cell [0.15625,0.15820] to 0.009766 (V/u=0.062)
+  V changes in the cell [0.07715,0.07812] to 0.004883 (V/u=0.063)
+  V changes in the cell [0.03857,0.03906] to 0.002441 (V/u=0.063)
+  V changes in the cell [0.01929,0.01953] to 0.001022 (V/u=0.053)
+  V changes in the cell [0.00806,0.00818] to 0.000916 (V/u=0.114)
+PLAIN mode: no correction terms, F itself is verified (Step 1)
+V changes: 0; F~=F below u=0.007874
+n=1154 N=1602 min V=1.000e+00 s=3.906e-03 M=64 lp=32
+(F2) exact scaling, relative                 violations 0 worst 0.000e+00 
+(V4) F <= E*, relative                       violations 0 worst 0.000e+00 
+(V1) concavity of F~ (slope/u)               violations 0 worst 0.000e+00 
+levels k=0..739 (p from 1.117e-07), corner families for p<=4.992e-07
+level functions: weighted concavity (rel.)   violations 0 worst 0.000e+00 
+(L1) concavity at the corner nodes           violations 0 worst 0.000e+00 
+(L2) contact zone / windows                  violations 0 worst 0.000e+00 
+(V2) JUMPS, ordinary levels (rel. to p)      violations 0 worst 0.000e+00 
+(V2) JUMPS, p<=2p1, u>=s or v+>s             violations 0 worst 0.000e+00 
+(V2) JUMPS, p<=2p1, corner                   violations 0 worst 0.000e+00 
+smallest margin of the non-contact jumps with v_- > 0: -1.313e-14 p (u=6.406250e-01 v+=6.484375e-01 v-=6.406250e-01); margins < 1e-9 p: 34380
+(S6) curved direction, rectangles            violations 0 worst 0.000e+00 
+rectangles tested further: 0, of these not covered by (2): 0
+time in levels 160, in jumps 71 (thread seconds)
+jumps checked 1194870485, max sweeps 207, 116 s
+22:29:21
+
+######## E1
+== verE
+22:29:21
+n=1602; far zone: file minus exact scaling, largest 2.53e-14 uv at (0.00439,0.000004)
+edge margin 6.356e-03 uv
+(V1) smallest drop of slope / u: -9.851e-12 at u=3.0268e-08 v=0.00762939 (index 2 1150)
+     gamma: smallest drop/x -3.374e-12
+(V4) smallest (E*-F)/(uv): 0.0256 at u=0.00391 v=0.0000002
+(V3) corner raised (H) 1.2e-13 p; contact H 3.3e-15 uv, V 1.5e-14 uv; column x=s raised 1.1e-13 p, smallest drop there/y 1.781e-01
+(V2) levels 0..737 of 0..737: 1187236174 non-contact cases; violations (< -1e-12 p): 0
+     smallest slack g/p: -3.666e-15 (u=0.000039 v+=0.005981 v-=0.005737 fam 1)
+     smallest (sqrt ga+sqrt gb)^2-X/2 over p: -6.865e-17 (u=0.002899 v+=0.000066 v-=0.000000 fam 1 X/p=1.4e-16 ga/p=-1.1e-15 gb/p=-1.0e-15)
+     by octave of p:
+       0: 2.49e-09  u=0.8203 v+=0.82031 v-=0.80469 fam 0 X=1.7e-08 ga=7.1e-08 gb=2.5e-09
+       1: 1.54e-09  u=0.4922 v+=0.51562 v-=0 fam 0 X=3.1e-05 ga=3.9e-06 gb=3.8e-06
+       2: 1.54e-09  u=0.4922 v+=0.48828 v-=0 fam 0 X=3.1e-05 ga=3.9e-06 gb=3.8e-06
+       3: 7.69e-10  u=0.2461 v+=0.26562 v-=0 fam 0 X=1.5e-05 ga=1.9e-06 gb=1.9e-06
+       4: -2.41e-20  u=0.9922 v+=0.035156 v-=0.029053 fam 0 X=4.3e-06 ga=2.1e-04 gb=-2.4e-20
+       5: -4.27e-19  u=0.9922 v+=0.015869 v-=0.015259 fam 0 X=3.0e-07 ga=5.5e-05 gb=-4.3e-19
+       6: -1.33e-19  u=0.9922 v+=0.0079346 v-=0.0059814 fam 0 X=9.5e-06 ga=5.6e-05 gb=-1.3e-19
+       7: -3.74e-19  u=0.9922 v+=0.0039673 v-=0.0038452 fam 0 X=1.5e-07 ga=5.5e-05 gb=-3.7e-19
+       8: -3.20e-19  u=0.9922 v+=0.0019836 v-=0.0015564 fam 0 X=7.7e-06 ga=5.6e-05 gb=-3.2e-19
+       9: -2.94e-19  u=0.9922 v+=0.00099182 v-=0.00091553 fam 0 X=1.2e-06 ga=5.5e-05 gb=-2.9e-19
+       10: -5.10e-19  u=0.9922 v+=0.0005188 v-=0.00041962 fam 0 X=8.6e-06 ga=2.0e-04 gb=-5.1e-19
+       11: -3.32e-19  u=0.9922 v+=0.0002594 v-=0.00021744 fam 0 X=6.7e-06 ga=2.0e-04 gb=-3.3e-19
+       12: -6.38e-19  u=0.9922 v+=0.0001297 v-=0.00010872 fam 0 X=6.7e-06 ga=2.0e-04 gb=-6.4e-19
+       13: -3.83e-19  u=0.9922 v+=6.485e-05 v-=5.4359e-05 fam 0 X=6.7e-06 ga=2.0e-04 gb=-3.8e-19
+       14: -6.38e-19  u=0.9922 v+=3.2425e-05 v-=2.718e-05 fam 0 X=6.7e-06 ga=2.0e-04 gb=-6.4e-19
+       15: -4.85e-19  u=0.9922 v+=1.6212e-05 v-=1.1444e-05 fam 0 X=1.5e-05 ga=1.8e-04 gb=-4.8e-19
+       16: -6.89e-19  u=0.9922 v+=8.1062e-06 v-=7.5698e-06 fam 0 X=4.8e-07 ga=2.9e-05 gb=-6.9e-19
+       17: -6.63e-19  u=0.9922 v+=4.0531e-06 v-=3.2783e-06 fam 0 X=8.6e-06 ga=2.0e-04 gb=-6.6e-19
+       18: -6.38e-19  u=0.9922 v+=2.0266e-06 v-=1.6987e-06 fam 0 X=6.7e-06 ga=2.0e-04 gb=-6.4e-19
+       19: -9.98e-19  u=0.9922 v+=1.0878e-06 v-=9.0897e-07 fam 0 X=2.9e-06 ga=1.4e-04 gb=-1.0e-18
+       20: -9.17e-16  u=0.0001545 v+=0.0059814 v-=0.0057373 fam 0 X=0.0e+00 ga=-9.2e-16 gb=2.8e-05
+       21: -1.83e-15  u=7.725e-05 v+=0.0059814 v-=0.0057373 fam 1 X=0.0e+00 ga=-1.8e-15 gb=2.8e-05
+       22: -3.67e-15  u=3.862e-05 v+=0.0059814 v-=0.0057373 fam 1 X=0.0e+00 ga=-3.7e-15 gb=2.8e-05
+       23: -5.69e-19  u=0.9922 v+=1.1921e-07 v-=8.0094e-08 fam 2 X=1.9e-06 ga=7.7e-06 gb=-5.7e-19
+     time 127 s
+22:31:28
+
+######## L
+== outgen
+22:31:28
+n=3074 doubling 16.9 s
+it 0 change 3.10e-05 at (0.4209,0.4414) max gain 6.481e-04 t=29.0
+it 1 change 2.73e-05 at (0.5957,0.5918) max gain 6.481e-04 t=40.6
+it 2 change 2.66e-05 at (0.5957,0.5898) max gain 6.481e-04 t=52.4
+it 6 change 1.20e-11 at (0.6406,0.5996) max gain 6.481e-04 t=80.0
+5ff7070e3fc8b9084040aa8a0f5a69b3e4a6a250701d277bc581a046ea6826b8  g256.bin
+== certlow fine
+22:32:48
+t=2^-1 steps 4174: G_0 >= 0.064122695, 6G_0-log2(b) >= 0.0628081 (remainder terms so far 2.7e-07)
+t=2^-2 steps 6299: G_0 >= 0.161424402, 6G_0-log2(b) >= 0.6466183 (remainder terms so far 6.7e-07)
+t=2^-3 steps 8424: G_0 >= 0.222136256, 6G_0-log2(b) >= 1.0108894 (remainder terms so far 9.6e-07)
+t=2^-4 steps 12542: G_0 >= 0.249518644, 6G_0-log2(b) >= 1.1751838 (remainder terms so far 1.0e-06)
+t=2^-5 steps 20649: G_0 >= 0.259944738, 6G_0-log2(b) >= 1.2377403 (remainder terms so far 1.0e-06)
+t=2^-6 steps 36734: G_0 >= 0.263530326, 6G_0-log2(b) >= 1.2592539 (remainder terms so far 1.0e-06)
+t=2^-7 steps 68773: G_0 >= 0.264684204, 6G_0-log2(b) >= 1.2661771 (remainder terms so far 1.0e-06)
+t=2^-8 steps 132712: G_0 >= 0.265038905, 6G_0-log2(b) >= 1.2683053 (remainder terms so far 1.0e-06)
+t=2^-9 steps 260463: G_0 >= 0.265144394, 6G_0-log2(b) >= 1.2689383 (remainder terms so far 1.0e-06)
+t=2^-10 steps 515839: G_0 >= 0.265174983, 6G_0-log2(b) >= 1.2691218 (remainder terms so far 1.0e-06)
+t=2^-11 steps 1026464: G_0 >= 0.265183640, 6G_0-log2(b) >= 1.2691737 (remainder terms so far 1.0e-06)
+t=2^-12 steps 2047590: G_0 >= 0.265185958, 6G_0-log2(b) >= 1.2691877 (remainder terms so far 1.0e-06)
+22:37:27

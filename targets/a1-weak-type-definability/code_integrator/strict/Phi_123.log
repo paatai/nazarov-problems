@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+Wed Dec 30 03:52:46 PM PST 2026
+row u=1 raised by at most 2.052e-06 v
+N=1611, eps=5.0e-06, t*=0.007873538208, function Phi
+exact growth: largest error 6.9e-33 uv
+(A) smallest (drop-required)/(A(u) dv/v): 4.062e-12 at u=1.000000 v=7.934570e-03; at identity nodes: largest violation 1.3e-28; growth function: smallest drop above s -1.23e-32
+(V4) smallest (E*-F)/(uv): 0.02561
+exception u=0.13281250 v+=0.15722656 v-=0.15429688 p=2.0882e-02 cm-j=-2
+exception u=0.13867188 v+=0.15722656 v-=0.15429688 p=2.1803e-02 cm-j=-2
+levels 123..246 of 0..738; sweeps 2753; largest slope defect (with rounding bound) 2.2e-17 p; largest eta 1.08e-11; corner edge: largest slope change x v/p -1.000e+300 (must be <0)
+contact certificate: smallest slope margin x h/(p(1-u)): 1.49e-16 (k=198 fam=0 u=4.72656e-01 v=9.68933e-04 ct 1240 j 960), inserted nodes -2.3e-18; band: 2.79e-03
+pairs with p_b closer than 1e-5 to a level node: 0 (smallest distance 1.00e+00; the certificate margin is then smaller by distance/1e-5)
+cases evaluated 133281746; pure contact 96000; exact identities at v-=0 18553; pairs without correction term, left to the function F: 0; curved rectangles 28963469 (with J0: 38205)
+with W at the last node without contact: 96000 cases, smallest slack/p 3.400e-15 (u=9.960938e-01 v+=0.015625 v-=0.015381 fam=0 j-l=2 g/p 7.77e-08 3.40e-15 m/p -0.00e+00); left to the function F: 2; smallest p of all exceptions 2.0882e-02
+smallest slack/p, v-=0: 4.726e-12 (u=2.460938e-01 v+=0.020020 fam=0)
+                  v->0: 3.400e-15 (u=9.960938e-01 v+=0.015625 v-=0.015381 fam=0 g/p 1.83e-07 3.40e-15 m/p 1.33e-22); below 1e-12: 638
+                  curved: 6.619e-05 (J0: u=7.629395e-03 v+ above 0.996094 v- above 0.984375)
+ADD robust pair condition: failures 0, smallest value/p 3.390e-15 ((C) u=9.960938e-01 v+=0.015625 v-=0.015381 fam=0 g/p 1.83e-07 3.40e-15 m/p 1.33e-22)
+ADD W at inserted nodes: with contact -2.33e-18, without contact -1.63e-18 (compare with the smallest slope margin above)
+total number of violations (required slack 2e-17 p): 0; 359 s
+
+real	5m58.566s
+user	10m37.385s
+sys	0m10.853s

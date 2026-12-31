@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+./own_inner o256.bin 1.25 128 64 0.0005 0.000244140625 4
+t=2^-1 steps 1044 (repeated evaluations 1266): G_0 >= 0.0641227952; 6 G_0-log2 b >= 0.06280867  0 s
+t=2^-2 steps 1876 (repeated evaluations 2455): G_0 >= 0.1614247150; 6 G_0-log2 b >= 0.64662019  1 s
+t=2^-3 steps 2708 (repeated evaluations 3654): G_0 >= 0.2221366653; 6 G_0-log2 b >= 1.01089189  2 s
+t=2^-4 steps 3540 (repeated evaluations 4698): G_0 >= 0.2495190333; 6 G_0-log2 b >= 1.17518610  2 s
+t=2^-5 steps 4372 (repeated evaluations 5734): G_0 >= 0.2599451160; 6 G_0-log2 b >= 1.23774260  4 s
+t=2^-6 steps 5204 (repeated evaluations 6772): G_0 >= 0.2635307031; 6 G_0-log2 b >= 1.25925612  4 s
+t=2^-7 steps 6036 (repeated evaluations 7811): G_0 >= 0.2646845837; 6 G_0-log2 b >= 1.26617940  6 s
+t=2^-8 steps 6868 (repeated evaluations 8850): G_0 >= 0.2650392925; 6 G_0-log2 b >= 1.26830766  7 s
+t=2^-9 steps 7700 (repeated evaluations 9889): G_0 >= 0.2651447974; 6 G_0-log2 b >= 1.26894068  8 s
+t=2^-10 steps 8532 (repeated evaluations 10928): G_0 >= 0.2651754183; 6 G_0-log2 b >= 1.26912441  9 s
+t=2^-11 steps 9364 (repeated evaluations 11967): G_0 >= 0.2651841399; 6 G_0-log2 b >= 1.26917674  10 s
+t=2^-12 steps 10196 (repeated evaluations 13005): G_0 >= 0.2651865876; 6 G_0-log2 b >= 1.26919143  11 s

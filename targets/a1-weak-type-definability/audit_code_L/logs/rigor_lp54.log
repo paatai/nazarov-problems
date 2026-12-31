@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+cells 713, t*=0.007873538, smallest E*-Phi/v at t*: 6.8696e-04, exact growth below 2^-15: yes
+t=0.5 steps 1445 evaluations 7226: G_0 <= 0.0641462936, 6G_0-log2 b <= 0.06294966; convexity in rho: paid 7.1e-15, largest defect 6.7e-15  3 s
+t=0.25 steps 2889 evaluations 14446: G_0 <= 0.1614579121, 6G_0-log2 b <= 0.64681937; convexity in rho: paid 1.2e-14, largest defect 6.7e-15  6 s
+t=0.125 steps 4333 evaluations 21666: G_0 <= 0.2221724832, 6G_0-log2 b <= 1.01110680; convexity in rho: paid 1.9e-14, largest defect 6.7e-15  19 s
+t=0.0625 steps 5777 evaluations 28886: G_0 <= 0.2495555728, 6G_0-log2 b <= 1.17540534; convexity in rho: paid 2.6e-14, largest defect 6.7e-15  52 s
+t=0.03125 steps 7221 evaluations 35904: G_0 <= 0.2599818418, 6G_0-log2 b <= 1.23796295; convexity in rho: paid 3.5e-14, largest defect 6.7e-15  63 s
+t=0.015625 steps 8665 evaluations 42290: G_0 <= 0.2635674782, 6G_0-log2 b <= 1.25947677; convexity in rho: paid 4.6e-14, largest defect 6.7e-15  66 s
+t=0.0078125 steps 10110 evaluations 48134: G_0 <= 0.2647214443, 6G_0-log2 b <= 1.26640057; convexity in rho: paid 5.6e-14, largest defect 6.7e-15  69 s
+t=0.00390625 steps 11554 evaluations 53911: G_0 <= 0.2650788605, 6G_0-log2 b <= 1.26854506; convexity in rho: paid 6.4e-14, largest defect 6.7e-15  72 s
+t=0.00195312 steps 12998 evaluations 59687: G_0 <= 0.2651852865, 6G_0-log2 b <= 1.26918362; convexity in rho: paid 7.2e-14, largest defect 6.7e-15  75 s
+t=0.000976562 steps 14442 evaluations 65463: G_0 <= 0.2652162019, 6G_0-log2 b <= 1.26936911; convexity in rho: paid 7.9e-14, largest defect 6.7e-15  78 s
+t=0.000488281 steps 15886 evaluations 71239: G_0 <= 0.2652250213, 6G_0-log2 b <= 1.26942203; convexity in rho: paid 8.6e-14, largest defect 6.7e-15  81 s
+b=1.25: tail 4.469e-06 (with the term A theta); P(log2 b) <= 1.26944885
+
+real	1m21.104s
+user	9m58.975s
+sys	0m0.140s

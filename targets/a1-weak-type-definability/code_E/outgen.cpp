@@ -1,0 +1,15 @@
+// Curated by Paata Ivanisvili
+// Lower bounds for the FULL first-order outer function h_full (see LOG_common.md, S, 05:40): lattice strategies, every value is the result of admissible operations:
+//  (1) concavity in u and in v, symmetry; (2) doubling jump h(u,v)>=h(u,2v)/2+uv(1-u); (3) general jump v=(v+ + v-)/2, p=u v+, light child at (u,v-) on level p moves once
+//  horizontally to u'=0 (dead: value p(1-v-)) or to u'>=u: h(u,v) >= h(u,v+)/2+[(1-u/u')p(1-v-)+(u/u')h(u',v-)]/2; (4) the same with a vertical chord first is contained in (1)-(3) up to small terms.
+// Grid of outer.cpp (0, 2^-n(1/2+i/2M), 1), output in the same format. ./outgen M No out.bin [octaves for (3), default 3]
+#include <bits/stdc++.h>
+using namespace std; typedef double D; int M,No,n; vector<D> x,h; int main(int ac,char**av){ M=atoi(av[1]);No=atoi(av[2]); int og=ac>4?atoi(av[4]):3; x={0}; for(int q=No-1;q>=0;q--)for(int i=0;i<M;i++)x.push_back(ldexp(0.5+0.5*i/M,-q)); x.push_back(1); n=x.size(); h.assign((size_t)n*n,0.); auto H=[&](int i,int j)->D&{return h[(size_t)i*n+j];}; vector<int> st(n); double t0=clock();
+ auto symm=[&](){ const int B=64; for(int I=1;I<n;I+=B)for(int J=1;J<=I;J+=B)for(int i=I;i<min(n,I+B);i++)for(int j=J;j<min(i,J+B);j++){D v=max(H(i,j),H(j,i));H(i,j)=H(j,i)=v;} };
+ auto dbl=[&](){ for(int it=0;it<4000;it++){ D ch=0; for(int i=1;i<n-1;i++){ D*r=&h[(size_t)i*n]; D u=x[i]; for(int j=n-2;j>=1;j--){ int k=j+M; if(k<=n-1){ D v=.5*r[k]+u*x[j]*(1-u); if(v>r[j]){ch=max(ch,v-r[j]);r[j]=v;} } }
+     int m=0; for(int j=0;j<n;j++){ while(m>=2){int a=st[m-2],b=st[m-1]; if((r[b]-r[a])*(x[j]-x[a])<=(r[j]-r[a])*(x[b]-x[a]))m--; else break;} st[m++]=j; } for(int q=0;q+1<m;q++){int a=st[q],b=st[q+1]; if(b==a+1)continue; D s=(r[b]-r[a])/(x[b]-x[a]); for(int j=a+1;j<b;j++){D v=r[a]+s*(x[j]-x[a]); if(v>r[j]){ch=max(ch,v-r[j]);r[j]=v;}}} } symm(); if(ch<1e-13)break; } };
+ dbl(); vector<D> h0=h; printf("n=%d doubling %.1f s\n",n,(clock()-t0)/CLOCKS_PER_SEC); fflush(stdout); const int jmin=n-1-og*M,imin=n-1-(og+1)*M;
+ for(int out=0;out<200;out++){ D ch=0; int wi=0,wj=0; vector<D> h2=h; for(int jp=jmin+1;jp<n;jp++)for(int j=max(jmin,1);j<jp;j++){ D vm=2*x[j]-x[jp]; if(vm<=0)continue; int r=int(upper_bound(x.begin(),x.end(),vm+1e-13)-x.begin())-1; if(fabs(x[r]-vm)>1e-12)continue; const D*R=&h[(size_t)r*n]; const D vp=x[jp]; int k=1; // tangent index
+     for(int i=max(1,imin);i<n-1;i++){ const D u=x[i],p=u*vp,L0=p*(1-vm); k=max(k,i); while(k+1<n-1&&(R[k+1]-L0)*x[k]>=(R[k]-L0)*x[k+1])k++; const D T=k>i?L0+(R[k]-L0)*u/x[k]:R[i]; const D v=.5*(H(i,jp)+T); D&t=h2[(size_t)i*n+j]; if(v>t){ if(v-t>ch){ch=v-t;wi=i;wj=j;} t=v; } } }
+   h=h2; symm(); dbl(); D mx=0; for(size_t q=0;q<h.size();q++)mx=max(mx,h[q]-h0[q]); if(out<3||out%10==0||ch<1e-10)printf("it %d change %.2e at (%.4f,%.4f) max gain %.3e t=%.1f\n",out,ch,x[wi],x[wj],mx,(clock()-t0)/CLOCKS_PER_SEC); fflush(stdout); if(ch<1e-10)break; }
+ FILE*f=fopen(av[3],"wb"); fwrite(&n,4,1,f); fwrite(&M,4,1,f); fwrite(x.data(),8,n,f); fwrite(h.data(),8,(size_t)n*n,f); fclose(f); }

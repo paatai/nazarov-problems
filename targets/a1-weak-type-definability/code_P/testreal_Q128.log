@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+# independent test at real points: ./testreal gT128.bin 250 90 7  (own level functions on random grids, no code in common with outT.cpp)
+concavity on 3979716 random segments: smallest (F(mid)-mean)/(uv) = -1.384e-14
+exact growth F(u,v/2) = F(u,v)/2+u(1-u)v/2 at 4000000 random real points u >= 2^-8, v <= 0.116u: largest error/(uv) = 9.668e-15
+107652760 jumps at real points: smallest slack/(u v+) = -5.229e-15 ; for v- < 0.95 v+ smallest slack/(u v-) = 9.710e-13
+# control: the function without general jumps (Q = 32, only v- = 0): the same test finds violations
+concavity on 3979360 random segments: smallest (F(mid)-mean)/(uv) = -1.258e-14
+exact growth F(u,v/2) = F(u,v)/2+u(1-u)v/2 at 4000000 random real points u >= 2^-8, v <= 0.116u: largest error/(uv) = 8.802e-15
+3161884 jumps at real points: smallest slack/(u v+) = -4.138e-03 ; for v- < 0.95 v+ smallest slack/(u v-) = -5.366e-03

@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+row u=1 raised by at most 2.05e-06 v (beta=3.348479e-04)
+N=1611 nodes, s=2^-8, corner constant 2.85000000, eps=0.0e+00, asymmetry of the file 0.0e+00, t*=0.007873538, exact growth (Step 2)
+scaling identity: largest error 5.2e-18 uv
+(A) smallest (drop - required)/(A(u) dv/v): -6.485e-11 at u=0.006958 v=5.867332e-08; growth function: smallest drop -1.39e-17
+(V4) smallest (E*-F)/(uv): 0.02563
+levels 0..738 of 0..738, hull sweeps 23943; node cases 1220684504, identities at v-=0 not evaluated: 368126; curved rectangles 517641737, not covered by the simple criterion 7122, subdivided 0
+smallest slack/(p(1-u)): v-=0: -1.845e-18 (u=7.812500e-03 v+=0.000030 fam=1 g/p 2.38e-07 -1.83e-18 m/p 2.38e-07)
+                         v->0: -4.598e-09 (u=9.277344e-03 v+=0.001205 v-=0.001190 fam=0 g/p 0.00e+00 0.00e+00 m/p 1.82e-08); below 1e-9: 647759
+VIOLATED (A) Phi concave                               15260 times, worst 5.147e-13: u=0.006958 v=5.867332e-08
+VIOLATED (B) concavity of level functions              5521 times, worst 2.085e-12: k=711 fam=1 row 0.006958 node 1.201630e-04
+VIOLATED (C) jump at nodes, fam 0                      42 times, worst 4.598e-09: u=9.277344e-03 v+=0.001205 v-=0.001190 g/p 0.00e+00 0.00e+00 m/p 1.82e-08 j-l=1
+VIOLATED (D) no contact at the adjacent node           80 times, worst 1.000e+00: u=2.532959e-03 v+=0.010254 cm-j=-1 fam=0
+total number of violations (tolerance 1e-12 p): 20903; 127 s
+
+real	2m6.581s
+user	14m19.151s
+sys	0m33.805s
