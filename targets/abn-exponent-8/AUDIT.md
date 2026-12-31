@@ -39,9 +39,28 @@ Text: `ONE_INTERVAL_v2.md` = Sections 1 and 2 of exact_flow_C.md (audited, md5 3
 
 A remark in the working text, that the comb function u_T can take the place of u, is **wrong** for N >= 4 components (counterexample in the audit, Section 2) and was removed [FIX 2]. The Sections 3 to 6 of the working text (conjectures for sets with gaps) are not published here.
 
+## Part P (P_common_peak): a common peak of the components [version 7d]
+Text: `COMMON_PEAK_v2.md` = H_common_peak.md (audited, md5 6863a81589d946c1cbae64ca097dc021) with the fixes of the hostile audit, marked [FIX ...].
+
+| Statement | Hostile audit (reports/peak_audit_hostile.md) | Blind reconstruction (reports/peak_blind_reconstruction.md) |
+|---|---|---|
+| Theorem 1: T = two intervals of equal length, S any finite union: eps(S,T) >= lambda_0(S,T)(2 pi alpha h)^2/(16|S||T|) eps_{n'}, n' = (|S|+Mh)|T| | VALID | PROVED, level 1 |
+| Theorem 2: if F^(w) = sigma_j e(-cw)p(w) on the pieces T_j of T, p >= 0 (common peak at c), then eps >= (1-eps) Delta(eta)^2/(N^{N+2}|S||T|) eps_{n'} | VALID | PROVED, level 1; also the consequence for fixed shapes with touching pieces |
+| Theorem 3: the hypothesis holds if S is symmetric and T is optimal for S; so the bound holds for every T' with |T'| = |T|; form with K = min(M,N) if both sets are symmetric and optimal for each other | VALID WITH FIXES | PROVED, level 1 ((a) and (c)) |
+| Lemma E: for bounded S and every tau > 0 there is an optimal T with |T| = tau (a finite union up to a null set) | the proof is by the auditor; checked step by step by the second reader of the sheet | not in the list of statements |
+
+**Comparison with older results.** Theorem 1 is weaker than the exact inequality of `paper/abn-two-intervals` (two intervals of equal length at any distance against every measurable set: eps(S,T) >= eps_{|S||T|}); it is not on the sheet. The formula on the sheet is the form (c) of Theorem 3 with N = K.
+
+**Second reader (04:35 and 04:41 PT):** the item on the sheet and the whole text of part P; 8 + 12 points, all carried out (among them: the largest eigenvalue is simple if T is optimal for S, so the condition holds for every maximizing function; what is missing for question (A) are three things, not two).
+
+**Sheet, theorem on the gaps (version 7d).** The three new sentences after this theorem are an elementary consequence of its part (ii) (part D of `abn-exponent-4`, valid, blind level 1): log cot(pi/(4(1+x))) <= (pi/2) log(1+x), because sin(pi z/2) >= z on [0,1]; so kappa(E,Sigma) <= pi|E|(h_1+h_2(h_1+h_2)/(2g)). Checked by the second reader. A direct proof of this bound has been in Section 3.4 of the sheet since 30 December (the balance).
+
+**What it does not give.** No new class of pairs for question (A): the number of components of an optimal set is not bounded, and that pairs in which each set is optimal for the other one are symmetric is only a conjecture with numerical evidence (Section 5 of the text).
+
 ## Not proved
 - kappa(E,Sigma) <= pi|E||Sigma| for all pairs of finite unions (question (A)); so kappa* = pi is not proved.
 - The step from the determinant to its largest factor.
+- That for given |S||T| there is a pair with the smallest eps(S,T); that pairs in which each set is optimal for the other one are symmetric; any bound for the number of their components and for their gaps.
 - The inequality 1-lambda_0(S,T) >= e^{-pi|S||T|} for two sets with gaps in general. (If one of them is a union of two intervals of equal length, it follows from the exact inequality of the paper `abn-two-intervals` and Theorem 2 for two intervals.)
 
 ## Recorded
