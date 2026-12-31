@@ -30,6 +30,57 @@ def tex_escape(s):
     return s.replace("z\u0304", r"$\bar z$").replace("<", "$<$").replace(">", "$>$").replace("|", "$|$")
 
 
+def pfb_segments(path):
+    """The three parts of a Type 1 font file (clear text, encrypted part, trailer), or None."""
+    b, out, i = open(path, "rb").read(), [], 0
+    while i < len(b) and b[i] == 0x80 and b[i + 1] in (1, 2):
+        n = int.from_bytes(b[i + 2:i + 6], "little")
+        if out and out[-1][0] == b[i + 1]:
+            out[-1] = (b[i + 1], out[-1][1] + b[i + 6:i + 6 + n])
+        else:
+            out.append((b[i + 1], b[i + 6:i + 6 + n]))
+        i += 6 + n
+    return [d for _, d in out] if [k for k, _ in out] == [1, 2, 1] else None
+
+
+def share_fonts(src, dst):
+    """Replace every embedded subset of a Type 1 font of the TeX distribution by one common copy of the complete font, and set the metadata."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import NameObject, NumberObject, StreamObject
+    writer = PdfWriter(clone_from=PdfReader(src))
+    shared = {}
+    for obj in list(writer._objects):
+        if not isinstance(obj, dict) or obj.get("/Type") != "/FontDescriptor" or "/FontFile" not in obj:
+            continue
+        base = str(obj["/FontName"])[1:].split("+")[-1]
+        if base not in shared:
+            path = subprocess.run(["kpsewhich", base.lower() + ".pfb"], capture_output=True, text=True).stdout.strip()
+            seg = pfb_segments(path) if path else None
+            if seg and ("/FontName /" + base).encode() in seg[0]:
+                st = StreamObject()
+                st._data = b"".join(seg)
+                st = st.flate_encode()
+                for k, d in zip(("/Length1", "/Length2", "/Length3"), seg):
+                    st[NameObject(k)] = NumberObject(len(d))
+                shared[base] = writer._add_object(st)
+            else:
+                shared[base] = None
+        if shared[base] is not None:
+            obj[NameObject("/FontFile")] = shared[base]
+            obj[NameObject("/FontName")] = NameObject("/" + base)
+            obj.pop("/CharSet", None)
+    for obj in writer._objects:
+        if isinstance(obj, dict) and obj.get("/Type") == "/Font" and "/BaseFont" in obj:
+            base = str(obj["/BaseFont"])[1:].split("+")[-1]
+            if shared.get(base) is not None:
+                obj[NameObject("/BaseFont")] = NameObject("/" + base)
+    writer.compress_identical_objects()
+    writer.add_metadata({"/Title": "Open problems from the papers of F. L. Nazarov: collected papers",
+                         "/Author": "Curated by Paata Ivanisvili", "/Creator": "", "/Producer": ""})
+    with open(dst, "wb") as fh:
+        writer.write(fh)
+
+
 def main():
     out_pdf = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "paper.pdf")
     data = yaml.safe_load(open(os.path.join(ROOT, "problems.yaml")))
@@ -84,15 +135,9 @@ Problems & Title & Page\\ \hline\endhead
             cover_pages = pages(os.path.join(tmp, "cover.pdf"))
         joined, packed = os.path.join(tmp, "joined.pdf"), os.path.join(tmp, "packed.pdf")
         subprocess.run(["pdfunite", os.path.join(tmp, "cover.pdf")] + [e[4] for e in entries] + [joined], check=True)
-        # pdfunite drops the document information; Ghostscript recompresses (about 40% smaller) and pypdf sets the metadata.
-        subprocess.run(["gs", "-q", "-dBATCH", "-dNOPAUSE", "-dSAFER", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.6",
-                        "-dPDFSETTINGS=/printer", f"-sOutputFile={packed}", joined], check=True)
-        from pypdf import PdfReader, PdfWriter
-        writer = PdfWriter(clone_from=PdfReader(packed))
-        writer.add_metadata({"/Title": "Open problems from the papers of F. L. Nazarov: collected papers",
-                             "/Author": "Curated by Paata Ivanisvili", "/Creator": "", "/Producer": ""})
-        with open(out_pdf, "wb") as fh:
-            writer.write(fh)
+        # Every paper brings its own subsets of the TeX fonts; one common copy of each font makes the volume about three times smaller.
+        share_fonts(joined, packed)
+        subprocess.run(["qpdf", "--object-streams=generate", "--recompress-flate", "--compression-level=9", packed, out_pdf], check=True)
     print(f"{out_pdf}: cover ({cover_pages} pp.) + {len(entries)} papers, {pages(out_pdf)} pages, {os.path.getsize(out_pdf)} bytes")
 
 
