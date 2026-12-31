@@ -202,7 +202,7 @@ Published at 21:10 PT in commit 6cc54e208, with the sheets N037, N041, N045, N04
 | **Theorem 1**: (m,d₁(m)) and (d₁(m)−m,d₁(m)) are positive | VALID | PROVED; the second pair by his own Lemma 4 |
 | **Theorem 2(i)**: (n,d) for integers with m = min(n,d−n) ≤ 15 or d ≤ d₁(m); all integers 1 < n < d ≤ 64 | VALID; every passage goes downwards in d | PROVED, given Theorem 3 of `constructor_A.md` and Part 3 |
 | **Theorem 2(ii)**: all real 1 < s < d ≤ 62 | VALID; every passage goes downwards in d | PROVED, given Theorem 3 of `constructor_A.md` and Part 3 |
-| **Theorem 2(iii)**: s ≤ m−1, d−s ≤ d₁(m)−m; or s ≤ d₁(m)−m−1, d−s ≤ m | VALID; every passage goes downwards in d | not among the blind statements |
+| **Theorem 2(iii)**: s ≤ m−1, d−s ≤ d₁(m)−m; or s ≤ d₁(m)−m−1, d−s ≤ m | VALID; every passage goes downwards in d | not among the blind statements; second derivation from his statement T2(i): `note_strips_second_proof.md` (integrator) |
 | Lemmas 3 to 6 (bounds, dual kernels, multipliers in dimension d, criterion) | VALID, derived again; the multiplier formula confirmed by direct integration of the kernels (32,64) and (27,65), 17 digits | own versions, PROVED |
 | **Corollary 3** (N041, N045, N050, N037) | VALID, given Theorem 2 of `constructor_A.md` | N050 for d ≤ 64 and N045 for d ≤ 62: PROVED, given the same theorem |
 
@@ -222,7 +222,7 @@ Let κ = min(s,d−s) and, for s ∉ ℤ, M = ⌈κ⌉.
 | integers n (N050, N037) | d ≤ 64; κ ≤ 15; d ≤ d₁(κ) for 16 ≤ κ ≤ 28 | all other pairs; the first are d = 65, n = 29, …, 36 |
 | s ∉ ℤ (N041, N045) | d ≤ 62; κ ≤ 15; d ≤ d₁(M)−2, that is, 298, 178, 122, 102, 88, 80, 75, 71, 68, 66, 64, 63, 63 for M = 16, …, 28 | all other pairs; the first dimension is d = 63 |
 
-*Proof of the second line (integrator).* Let κ = d−s. Theorem 2(iii) with m = M needs s ≤ d₁−M−1; since ⌈s⌉ = d−M+1, this is d ≤ d₁(M)−2. Let κ = s < d−s, d ≥ 63, d ≤ d₁(M)−2. By the first case (d−s,d) is positive. If 2(d−s)−d = d−2s ≥ 1, Theorem 8(a) of `constructor_A4.md`, which holds for every kernel with (A1), (A2), gives (s,d). And d−2s < 1 is impossible: it gives d < 2M+1, so M ≥ 32 and d₁(M)−2 = 62 < d. This use of the duality is the one in Part 3 for s ≤ 15; the case s < d−s of this line has been read by nobody else. (Theorem 2(iii) alone gives d ≤ d₁(M+1)−2 there.) A program confirms that the rules give exactly these pairs (`code_integrator_C/ranges_C.py`, d ≤ 320).
+*Proof of the second line (integrator).* Let κ = d−s. Theorem 2(iii) with m = M needs s ≤ d₁−M−1; since ⌈s⌉ = d−M+1, this is d ≤ d₁(M)−2. Let κ = s < d−s, d ≥ 63, d ≤ d₁(M)−2. By the first case (d−s,d) is positive. If 2(d−s)−d = d−2s ≥ 1, Theorem 8(a) of `constructor_A4.md`, which holds for every kernel with (A1), (A2), gives (s,d). And d−2s < 1 is impossible: it gives d < 2M+1, so M ≥ 32 and d₁(M)−2 = 62 < d. This use of the duality is the one in Part 3 for s ≤ 15; the case s < d−s of this line has been read by nobody else. A second derivation of this case, without the duality, and one of Theorem 2(iii) are in `note_strips_second_proof.md` (integrator, 30 December 2026; read by nobody else). (Theorem 2(iii) alone gives d ≤ d₁(M+1)−2 there.) A program confirms that the rules give exactly these pairs (`code_integrator_C/ranges_C.py`, d ≤ 320).
 *Limits (numerical, not used):* in this class of kernels the method ends near s = d/2 at d = 64; for every order m ≥ 16 the best margin is negative in high dimension.
 **All labels stay as they are** (N041, N045, N050 partial).
 
@@ -247,6 +247,7 @@ The audit found no fatal issue and none that touches a statement or a proof. Its
 | `blind_statements_fixed_d.md` | statements for the blind reader (md5 b785accafd18da1cc181c510c8445d39) |
 | `blind_reconstruction_fixed_d.md`, `code_blind_fixed_d/` | blind reconstruction (md5 f84909b34112d8201f0441073c1695b3), programs and outputs; the path in `forms.py` was made relative |
 | `code_fixed_d/` | 17 files of coefficients `f{m}_{d₁}.json`, verifier `verify_fd.py` (md5 8c432d4ba6ffc25b05676dc8cc77be78), `run_all.sh`, all outputs, tests (`code_P1/fixed_d/` in the text); needs python-flint |
+| `note_strips_second_proof.md`, `code_integrator_C/strips_check.py`, `strips_check_output.txt` | second derivations for non-integer s (md5 of the note d4dd62c97c7b68e3a9ab8cd5170a6198); exact checks for it |
 | `code_integrator_C/ranges_C.py` | which pairs follow from Theorem 2 and the duality (md5 c516cb47a694d2b1b2680d595606379b) |
 
 ## Record of Part 4

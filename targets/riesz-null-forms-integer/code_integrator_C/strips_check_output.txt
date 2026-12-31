@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+(16,300): 732 monomials; sum over the vertices = 30 p_16; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(17,180): 771 monomials; sum over the vertices = 32 p_17; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(18,124): 810 monomials; sum over the vertices = 34 p_18; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(19,104): 852 monomials; sum over the vertices = 36 p_19; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(20,90): 891 monomials; sum over the vertices = 38 p_20; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(21,82): 936 monomials; sum over the vertices = 40 p_21; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(22,77): 981 monomials; sum over the vertices = 42 p_22; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(23,73): 1026 monomials; sum over the vertices = 44 p_23; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(24,70): 1071 monomials; sum over the vertices = 46 p_24; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(25,68): 1119 monomials; sum over the vertices = 48 p_25; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(26,66): 1167 monomials; sum over the vertices = 50 p_26; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(27,65): 1211 monomials; sum over the vertices = 52 p_27; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(28,65): 1587 monomials; sum over the vertices = 54 p_28; (M1): 55 conditions, (M2): 55 conditions, all hold exactly
+(29,64): 1315 monomials; sum over the vertices = 56 p_29; (M1): 36 conditions, (M2): 36 conditions, all hold exactly
+(30,64): 1699 monomials; sum over the vertices = 58 p_30; (M1): 55 conditions, (M2): 55 conditions, all hold exactly
+(31,64): 1751 monomials; sum over the vertices = 60 p_31; (M1): 55 conditions, (M2): 55 conditions, all hold exactly
+(32,64): 2191 monomials; sum over the vertices = 62 p_32; (M1): 78 conditions, (M2): 78 conditions, all hold exactly
+regions: 51039 cases (d<=320), no difference
