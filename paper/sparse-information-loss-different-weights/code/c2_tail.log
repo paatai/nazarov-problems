@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+output of: python3 c2_tail.py
+n>240: second derivative sums [6.2202 +/- 3.22e-5] < 10; W_y, W_q sums [0.00051835 +/- 2.68e-9] < 1e-3; W sum [4.3196e-7 +/- 5.64e-13] < 1e-6
