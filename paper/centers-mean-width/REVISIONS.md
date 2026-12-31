@@ -105,3 +105,11 @@ md5: `main.tex` 0b02b39e02923c4d57594c425f0795bf (before: 993c16e728221694e1e6c9
 No theorem, proof or number of a statement changed. The new sentence was not read by the paper auditors. Source: `targets/centres-revolution-positivity/AUDIT.md`, Part A.
 
 md5: `main.tex` a82eefe7efd94de308c0e1b259ccd4bf (before: 0b02b39e02923c4d57594c425f0795bf), `main.pdf` 6c59da11a6b20ee25f751aaa4f33de8a (before: ac5cbb91c3b2b6edc7ed6bd139dab556), 19 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings.
+
+## 31 December 2026, 14:35 PT: outdated status sentence corrected; the paper stays FINAL
+
+1. Section on open problems, item 4, end of the note of 22 December. Old: "known for $d=2$ \cite[Theorem~1]{FC} and open for $d\ge3$.)" New: "known for $d=2$ \cite[Theorem~1]{FC} and open for $d\ge3$. Note added on 31 December 2026: for the Steiner point and the incentre they are now known for every $d\ge3$. Tables of what is known by now, for all pairs of the five centres and for the width, the diameter, the mean width and the circumradius, are on the sheet \cite{N121}.)"
+
+No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Source: `paper/centres-two-distances`, Theorem 1, and `paper/centres-higher-dimensions`, Theorem 5; Tables 1 and 2 on the sheet N121.
+
+md5: `main.tex` fe39a72b692a279abccec549297723b6 (before: a82eefe7efd94de308c0e1b259ccd4bf), `main.pdf` c5f67335410703ad0af4a221895a7003 (before: 6c59da11a6b20ee25f751aaa4f33de8a), 19 pages. Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings. The texts of the old and the new PDF were compared word by word.
