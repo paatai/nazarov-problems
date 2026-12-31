@@ -252,3 +252,5 @@ The audit found no fatal issue and none that touches a statement or a proof. Its
 
 ## Record of Part 4
 Entered on 30 December 2026, after Part 3, with the sheets N037, N041, N045, N046, N050, N056, N058, `problems.yaml` (the same problems), `catalog/openness/B_riesz.md`, and the dated notes in six papers, which name the ranges of Parts 3 and 4. Published at 22:38 PT in commit ba94a20cd; the records were entered at 22:40 PT (`problems.yaml`, `catalog/openness/B_riesz.md`, `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`). No label and no count changed.
+
+The second derivations for non-integer s (`note_strips_second_proof.md` and its check) and the new remark under Table 1 of the sheets N041 and N045 were published at 23:18 PT on 30 December 2026 in commit bc113fbc9; recorded at 00:07 PT on 31 December (`catalog/recheck/LOG.md`, `STATE.md`).
