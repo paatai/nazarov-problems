@@ -86,6 +86,8 @@ Contents: (a) fields for `problems.yaml`; (b) line for `catalog/openness/E1_unce
 
 `DONE.txt` is a signal only and need not be copied. Not touched: `problems.yaml`, `README.md`, `REPORT.md`, `OPEN_STATUS.md`, `PROGRESS.md`, `STATE.md`, `catalog/*`.
 
+*Added 31 December 2026, 13:36 PT:* in `code_audit_A/proof_steps.py` only blanks around the sign for the matrix product were added after the table was made; its md5 is now d7cbee165038f96a34d42ae9dc038525.
+
 ## (e) What was not done
 1. No paper audit. Two are needed, by readers other than the integrator. Section 8 of the paper (Propositions 8.1, 8.2, Lemma 8.3, the example with three spectra) and the comparison in Section 1.3 were read by the integrator only; Proposition 8.2 was tested by computer for q = 3, 4, 5.
 2. No explicit bounds.

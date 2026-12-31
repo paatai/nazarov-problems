@@ -122,6 +122,8 @@ Short searches by the constructor and by both hostile auditors (30 December 2026
 
 `uses_V_blind_reconstruction.md` and `uses_Vprime_blind_reconstruction.md` are two older reports of blind readers of this project (variance and first lower bound, both of 30 December 2026, about 01 PT). They are here because the constructor's text cites their lemmas ("[V]", "[V′]"); the hostile auditor of Parts A to C read again what is used from [V], Section 3. Their results are also in the papers `nodal-four-arms` and `nodal-four-arms-projective`, which passed two paper audits each.
 
+*Checksums (added 31 December 2026, 13:36 PT).* In four programs only blanks around the sign for the matrix product were added after the table was made. Their md5 now: `code/sign_changes.py` a9d09b95aa1d9dd22eb2964ff6c6fe77, `code_audit_ABC/signchanges.py` 662ce151d900572db0b9d9417bde0045, `code_audit_DEFG/canon.py` b0da2c718b030f8f04fed01869e4c2b3, `code_blind_DEFG/ftest.py` ce05f5a064d7912ec91dd927666fe1bf.
+
 ## 8. Times (Pacific time, 30 December 2026)
 
 Constructor: Parts A to C frozen at 03:50, Parts D to G in the morning, errata before 09:00. Hostile audits: ABC 09:01 to 09:43; DEFG 09:02 to 09:41. Blind readers: DEFG 09:02 to 09:52; ABC 09:02 to 10:55, corrected for odd n at 11:03. Integration: 10:09 to 11:21 (paper I 10:29, paper II 11:06).

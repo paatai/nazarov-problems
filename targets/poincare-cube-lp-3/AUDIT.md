@@ -94,6 +94,8 @@ The integrator read the constructor's text and all reports line by line, and der
 | `log.md` | e57f13aba45dd26d266feaf20bcfc564 |
 | `second_reading_supplements.md` (final version, 14:29 PT; outputs of its programs in `code_second_reading/outputs.txt`) | 8010a8e9b1ec0f191ce9e11af2b0c14c |
 
+*Checksums (added 31 December 2026, 13:36 PT).* In three programs only blanks around the sign for the matrix product were added after the table was made. Their md5 now: `code_audit_A/checks.py` 0e03db9cfc0527d976ca7af80a990693, `code_audit_A/two_sided_bound.py` e171e4eb284d7a0a9f4776e3e8595c95, `code/mixed_test.py` 48af0621d24f925b277cd151579c98ac.
+
 ## Recorded
 
 30 December 2026, 14:47 PT. This folder was published in commit 88e51ab61 (14:37 PT). Entered: `problems.yaml` (N207, N205), `catalog/openness/G_prob_comb.md` (P120-Q2), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`, a dated note in `paper/cube-poincare-duality/STATUS.md`. N207 stays **partial**, the label of N205 does not change; no count changed.

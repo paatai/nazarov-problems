@@ -89,7 +89,7 @@ The linear analogue is the converse of the L log L theorem for f ≥ 0 (Stein 19
 | `code/check_theorem_E.py` | 16ffa2311edfbb98b53aeeb73a990980 |
 | `code/lp_ratio.py` | 8a20b4db956c520f949ca4e0d46d956b |
 
-The programs belong to the constructor's text and are evidence only; no proof uses a computation. During the integration all five ran without an error (`lp_ratio.py`, which the hostile auditor did not run, needs SciPy; with its default values the best quotient is 1.898). The blind reader's numerical tests (Section 1 of his report) have no program file.
+The programs belong to the constructor's text and are evidence only; no proof uses a computation. During the integration all five ran without an error (`lp_ratio.py`, which the hostile auditor did not run, needs SciPy; with its default values the best quotient is 1.898). The blind reader's numerical tests (Section 1 of his report) have no program file. *(Added 31 December 2026, 13:36 PT:* in `lp_ratio.py` only blanks around the sign for the matrix product were added after the table was made; its md5 is now e5c8ae633bde17e779d80a9ec613cbfa.)
 
 ## Quoted theorems: which sources were opened
 
