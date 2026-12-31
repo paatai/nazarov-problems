@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+N213, target heat-smoothing-7, constructor A. Ready for audit: 2026-12-29 22:12 PT.
+Claims in one paragraph: for 2 <= p <= 4, on every discrete cube and for every real tail function f of level d (no Fourier coefficients a_S with |S| < d), ||e^{-t Delta}f||_p <= exp(-c d t/log(e/t))||f||_p for 0 < t <= 1 and <= exp(-c d t)||f||_p for t >= 1, and ||Delta f||_p >= c (d/log(ed))||f||_p, with an absolute constant c > 0; for 2 < p <= 4 also E|f|^{p-2}f Delta f >= c_p (d/log(ed)) E|f|^p, i.e. decay at the rate c_p d/log(ed) for all t >= 0; the tool is a quantity on lines T = T_1+L(t-t_1), derived from E(e^{-T Delta}((e^{-t Delta}f)^2))^q, 1 < q <= 2, that grows at most by the factor (1-e^{-2T_1})^{-1/L} (Theorem C). The same for Hilbert space values and in Gauss space. PARTIAL result: one of the two logarithms of the best known rate d/(log d)^2 is removed for 2 < p <= 4; the conjectured rate c_p d is not proved.
+md5 constructor_A.md        bd85a3eaa0077a230614b4e4d46b521c
+md5 blind_statements_A.md   fb683ae2093522afe539dcb5dbc025d8
