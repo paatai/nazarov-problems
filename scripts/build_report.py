@@ -25,6 +25,16 @@ def pages(pdf):
         return None
 
 
+def papers_in_volume():
+    """Number of papers in paper.pdf, as its preface states it (None if it cannot be read)."""
+    try:
+        out = subprocess.run(["pdftotext", "-l", "2", os.path.join(ROOT, "paper.pdf"), "-"], capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    m = re.search(r"collects the (\d+) papers", " ".join(out.split()))
+    return int(m.group(1)) if m else None
+
+
 def is_final(slug):
     st = os.path.join(ROOT, "paper", slug, "STATUS.md")
     return os.path.exists(st) and "FINAL" in open(st).read()
@@ -123,7 +133,11 @@ def main():
     L.append(f"- **Open, with no verified result of this project:** {len(by_disk['open'])} "
              f"({len(open_by_lit['STILL OPEN'])} still open in the literature, {len(open_by_lit['PARTIALLY SOLVED'])} partially "
              f"solved by others, {len(open_by_lit['UNCLEAR'])} of unclear status).")
-    L.append(f"- **Papers:** {len(finals)} papers passed two separate paper audits (combined in [paper.pdf](paper.pdf)).")
+    in_volume = papers_in_volume()
+    volume = "combined in [paper.pdf](paper.pdf)"
+    if in_volume is not None and in_volume != len(finals):
+        volume = f"{in_volume} of them are combined in [paper.pdf](paper.pdf)"
+    L.append(f"- **Papers:** {len(finals)} papers passed two separate paper audits ({volume}).")
     L.append("")
     L.append("A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind "
              "reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). "
