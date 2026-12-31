@@ -21,4 +21,3 @@ def table(x,zmin,amax,da=.005,dz=.01):
 if __name__=='__main__':
     print('Lemma C : xi<=0.02, phi<=82 deg, |a|<=0.43: smallest slack (slack,a0,a1,z0,h1) =',table(tan(.02)*1.0000001,cos(radians(82)),.43))
     print('Statement 3: xi<=0.02, phi<=62 deg, |a|<=0.1:',table(tan(.02)*1.0000001,cos(radians(62)),.1))
-    for xi,ph,am in ((.05,62,.1),(.05,62,.3),(.05,62,.43),(.05,70,.3),(.03,75,.43)): print('xi<=%.3f phi<=%d |a|<=%.2f:'%(xi,ph,am),table(tan(xi)*1.0000001,cos(radians(ph)),am))

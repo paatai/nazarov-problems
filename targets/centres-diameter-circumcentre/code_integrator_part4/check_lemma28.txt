@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+
+sets 4000 largest |Phi(p_j)| 0.9999940724091773 sets with an image on the sphere 0 identity error 7.91033905045424e-16 (1+a)^(1/2)|p_i-p_j| of images minus originals, max 0
+in the unit ball: True  |g|/diam 0.7975275261665986  c4/2 = 0.3448205

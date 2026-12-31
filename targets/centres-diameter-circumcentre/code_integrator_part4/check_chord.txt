@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+
+cases 60 , certified 60 , program minus own value: smallest 2.4e-05, median 2.4e-04, largest 2.7e-02

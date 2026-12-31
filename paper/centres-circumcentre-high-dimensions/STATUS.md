@@ -6,6 +6,8 @@ Curated by Paata Ivanisvili
 
 **30 December 2026, 12:02 PT: dated notes.** Section 1.2 and Section 7: Theorem 1 is true for d = 7, too (sheet N121, Theorem F(b)). Section 7: Δ_d ≤ 1.05 h*_d for every d ≥ 4, and the results for d = 4 (sheet N121, Theorem K). No theorem and no proof was changed; version number and status stay. `main.tex` md5 be919c5199a2d3fe10b20bc554e5e42f (before: 68df73994c1b061f99e6b1229b46f719), `main.pdf` 16 pages.
 
+**30 December 2026, 17:43 PT: dated note, extended.** Section 7, last question: for d = 4 the bound |g−o| < (c_4/2)·diam K is proved also if o is in the convex hull of at most three contact points (sheet N121, Theorem K(e); computer-assisted, not in this paper). No theorem and no proof was changed; version number and status stay. `main.tex` md5 c15830a667f5facf8ca19e69ee9b8ba6 (before: be919c5199a2d3fe10b20bc554e5e42f), `main.pdf` 16 pages.
+
 Version 1.0, 30 December 2026, 09:50 PT. Problem N121 (stays PARTIAL), dimensions d ≥ 3 (Theorem 5: d ≥ 2).
 
 | | |

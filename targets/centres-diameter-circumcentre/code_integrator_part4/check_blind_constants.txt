@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+c_4 from Lemma P: 0.689642
+(F1) smallest reserve 3.51e-05
+(F2) smallest reserve 1.31e-03
+(F3) smallest reserve 5.93e-03
+(C3) smallest reserve 2.68e-03 in 1500 random cases
+explicit numbers of 5.4 and 6: all right

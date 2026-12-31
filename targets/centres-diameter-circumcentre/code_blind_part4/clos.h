@@ -4,7 +4,7 @@
 // (C1,C2,C3) is x=(sum C_i q_i , Delta)/sum C_i. Index j: C in [L[i][j+1],L[i][j]], L decreasing. Everything outside of the lattice and all boxes with
 // an index 0 lie in the slab {x3<=z}, which gets capacity 0; positive parts there are treated by the layer argument in ok().
 //
-// Flow bound without offset (Section 3.6). In the line interval j of the coordinate i use a parameter t in [0,1], increasing in theta_i, with |dC_i/dt| proportional to exp(beta_i C_i).
+// Flow bound without offset (Section 3.3). In the line interval j of the coordinate i use a parameter t in [0,1], increasing in theta_i, with |dC_i/dt| proportional to exp(beta_i C_i).
 // For a down-set S let a_Q = measure of S cap Q in the parameters t; a_Q in [0,1] is nonincreasing in every index. If the density of f^+ in Q is nondecreasing in t1,t2,t3, then
 // int_{S cap Q} f^+ <= a_Q u(Q); if the density of f^- is nonincreasing, then int_{S cap Q} f^- >= a_Q l(Q) (correlation inequality for monotone functions). The density is
 // const f sigma^{-5} prod |dC/dt|, and d/dt_i has the sign of D_i = mu_i+f(6-sigma beta_i), mu_i = lam-<nu,q_i>. If the monotonicity fails for t_i (or the box meets
@@ -82,8 +82,6 @@ struct Clos{ D q[3][2]; vector<D> L[3]; int n[3]; I Del; vector<D> mi,Xi[3],mo,X
         else if(!inlayer){ D u; if(lo>=0) u=lin(nu,out[k],lam,true); else { D h2=min(hi,1.-lam>0?up(nrm-lam):hi); u=(I(h2)*I(out[k].m.b)).b; if(fin) u=min(u,crossP(a,b,c,N0,N1,N2,l,bb[k].hi[2])); D sz=max(bb[k].hi[0]-bb[k].lo[0],max(bb[k].hi[1]-bb[k].lo[1],bb[k].hi[2]-bb[k].lo[2])); if(u>0) u=min(u,recP(L[0][a],L[0][a+1],L[1][b],L[1][b+1],L[2][c],L[2][c+1],sz>.35?3:(sz>.15?2:1),N0,N1,N2,l,nrm)); } if(u>0) sq0[k]=(LL)ceil(u*SC*(1+1e-14))+1; } }
       D cv=max(fi,capx); if(zlo[k]<=zP){ lay[k]=1; cv=(I(cv)*(I(1.)-I(rho))).a; } if(fin&&zlo[k]>slab&&cv>0) cap0[k]=(LL)floor(cv*SC*(1-1e-14)); } return true; }
   D beta[3]; D mS=0,mSo=0,mC=0,mCo=0;
-  // full offset: with b_Q=1 if the box Q is contained in S (0 otherwise): int_{S cap Q} f^+ <= b_{Q-(1,1,1)} u(Q), int_{S cap Q} f^- >= b_Q l(Q)
-  bool okB(const D nu[3],D lam){ if(!prep(nu,lam)) return false; size_t N=in.size(); sup.assign(N,0); cap=cap0; for(int a=1;a<n[0];a++)for(int b=1;b<n[1];b++)for(int c=1;c<n[2];c++) sup[id(a-1,b-1,c-1)]+=sq0[id(a,b,c)]; return flowOK(); }
   bool okM(const D nu[3],D lam){ if(!prep(nu,lam)) return false; I N0(nu[0]),N1(nu[1]),N2(nu[2]),l(lam); I mu[3]; for(int i=0;i<3;i++) mu[i]=l-(N0*I(q[i][0])+N1*I(q[i][1])); size_t N=in.size(); vector<LL> S(N,0),Cc(N,0); mS=mSo=mC=mCo=0;
     for(int a=1;a<n[0];a++)for(int b=1;b<n[1];b++)for(int c=1;c<n[2];c++){ size_t k=id(a,b,c); LL s=sq0[k],cp=cap0[k]; if(!s&&!cp) continue; bool fin=finb[k]; D fl=0,fh=0,sl=sgl[k],sh=sgh[k]; if(fin){ fl=dn(lmn[k]-lam); fh=up(lmx[k]-lam); }
       int os[3]={1,1,1},oc[3]={1,1,1}; if(fin) for(int i=0;i<3;i++){ if(s&&ins[k]&&mu[i].a>=0&&(fh<=0||(mu[i]+I(fh)*(I(6.)-I(sh)*I(beta[i]))).a>=0)) os[i]=0; if(cp&&mu[i].a>=0&&(fl>=0||(mu[i]+I(fl)*maxI(I(0.),I(6.)-I(sl)*I(beta[i]))).a>=0)) oc[i]=0; }

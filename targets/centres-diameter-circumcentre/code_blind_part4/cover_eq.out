@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+cover sym 0 .0018 .0034 .0048 .006
+OK sym s in [0.0000,0.0018] rho 0.993784 max 0.999984 nodes 149 flows 175 (91.9s) 92.5s
+OK sym s in [0.0018,0.0034] rho 0.988291 max 0.999984 nodes 150 flows 177 (93.3s) 93.8s
+OK sym s in [0.0034,0.0048] rho 0.983509 max 0.999984 nodes 150 flows 177 (94.6s) 95.1s
+OK sym s in [0.0048,0.0060] rho 0.979429 max 0.999984 nodes 153 flows 177 (94.8s) 95.4s
+sym OK
+cover sym1 .006 .0093 .0131 .0175 .0226
+OK sym1 s in [0.0060,0.0093] rho 0.975999 max 0.999984 nodes 156 flows 182 (96.7s) 97.3s
+OK sym1 s in [0.0093,0.0131] rho 0.966283 max 0.999984 nodes 162 flows 220 (114.7s) 115.7s
+OK sym1 s in [0.0131,0.0175] rho 0.955099 max 0.999984 nodes 171 flows 224 (122.1s) 122.9s
+OK sym1 s in [0.0175,0.0226] rho 0.942223 max 0.999984 nodes 194 flows 293 (149.3s) 150.5s
+cover dia 1.015 1.0352 1.0413
+OK dia a1 in [1.0150,1.0352], a3 in [1.0150,1.0413] max 0.999998 nodes 362 flows 576 (249.5s) chords 401 (40.7s) 290.2s
+cover dia .985 1.015 1.0312
+OK dia a1 in [0.9850,1.0150], a3 in [0.9850,1.0312] max 0.999998 nodes 415 flows 2207 (412.4s) chords 486 (65.2s) 477.6s
+cover dia .945 .985 1.0165
+OK dia a1 in [0.9450,0.9850], a3 in [0.9450,1.0165] max 0.999998 nodes 415 flows 2173 (425.6s) chords 498 (115.0s) 540.6s
+single cells: cover x1 y1 x3 y3
+OK 0.945000 0.985000 1.016500 1.043800 max 0.99994 nodes 186 flows 255 (105.7s) chords 186 (17.2s) 122.9s  t=123s
+result 1
+OK 0.945000 0.985000 1.043800 1.071100 max 0.99994 nodes 192 flows 254 (106.4s) chords 192 (19.5s) 125.9s  t=126s
+result 1
+OK 0.945000 0.985000 1.071100 1.098400 max 0.99995 nodes 199 flows 277 (114.5s) chords 199 (15.8s) 130.4s  t=130s
+result 1
+OK 0.985000 1.002100 1.031200 1.054800 max 0.99997 nodes 189 flows 258 (101.0s) chords 189 (6.1s) 107.1s  t=107s
+result 1
+OK 0.985000 1.002100 1.054800 1.078400 max 0.99999 nodes 191 flows 256 (99.9s) chords 191 (6.3s) 106.2s  t=106s
+result 1

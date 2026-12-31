@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+f1.cpp
+constant 0.100 on [0.07,0.50]: proved, 107 intervals, shortest 1.3e-03
+constant 0.085 on [0.50,1.00]: proved, 53 intervals, shortest 2.0e-02
+thin.cpp
+(F2) proved for a of sign +1: 48 intervals
+(F2) proved for a of sign -1: 48 intervals
+(F3) proved: 38 intervals
+(C3) proved: 1600 cells, 28296 planar problems
+lemc.py
+Lemma C : xi<=0.02, phi<=82 deg, |a|<=0.43: smallest slack (slack,a0,a1,z0,h1) = (0.006633232276415768, 0.07, 0.075, 0.13917310096006547, 0.798)
+Statement 3: xi<=0.02, phi<=62 deg, |a|<=0.1: (0.039688613083342095, 0.07, 0.075, 0.46947156278589086, 0.798)
