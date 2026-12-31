@@ -80,3 +80,7 @@ The two proofs of Theorem U have in common the lemma on sequences, by which the 
 ## Recorded
 
 31 December 2026, 01:40 PT, commit 531985507. Entered: sheet N131 (tex and pdf), `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`, pointers in the STATUS files of `targets/abn-exponent-4`, `-5`, `-6`. N131 stays **partial**, literature status STILL OPEN; no count changed.
+
+## Recorded, version 7b
+
+31 December 2026, 02:51 PT, commit 0289da8c7. Entered: sheet N131 (tex and pdf), `problems.yaml` (N131), `catalog/openness/E1_uncertainty.md` (P005-Q1), `PROGRESS.md`, `STATE.md`, `catalog/recheck/LOG.md`. N131 stays **partial**, literature status STILL OPEN; no count changed.

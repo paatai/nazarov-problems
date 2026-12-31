@@ -2858,3 +2858,8 @@ Some sheets and records said that a side statement has one check only, although 
   *Checks:* every part passed a hostile audit (four reports for the theorem on finite unions); blind reconstructions at level 1 of the steps for sets with structure at many scales (one lemma on windows was given), at level 2 of the step from scales up to T^c to scales up to exp(T^c), T = |E||Σ|, with two quoted statements; the blind reading of the first step (scales up to a power of T) is not finished. Parts C and F: hostile audits valid (part C with fixes), blind reconstructions at level 1.
   *Integrator:* the theorem on folding is on the sheet as a finer bound, because its bound without the second set is the one of the gap theorem of version 4 (remark R2 in `AUDIT.md`); numerical examples rounded up as both readers asked.
   *Not proved:* κ* = π; question (A) for all finite unions.
+- 2026-12-31, 02:51 PT: **N131 stays partial: version 7b of the sheet, small defects (`abn-exponent-7`, part S).** Commit 0289da8c7. No label and no count changed.
+  *On the sheet:* items (ii) and (iii) of the theorem on special pairs (new form: one set close to an interval is enough), item (i) on minimal pairs in Section 3.8, ideas of the proofs, tables.
+  *Checks:* two different proofs, both with a hostile audit; one of them was found by the blind reader (level 2) of a weaker form, with an additional hypothesis that turned out not to be needed.
+  *Only in the target folder:* contents of short clusters between long ones (part K, hostile audit only).
+  *Not proved:* κ* = π; question (A) for all finite unions.
