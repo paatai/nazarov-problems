@@ -23,7 +23,7 @@ The text that both readers had is in the subfolder `audited/` of each part. The 
 | E: `E_two_intervals/many_intervals.md` | 57ec6d13522443bf7c173bf44345cae7 | 2bcc6a2b403a90e984733d693d5c160c | `audit_hostile_E2.md`, 10:52–11:23 | `blind_reconstruction_E2.md`, 11:10–13:35 |
 | B: `B_many_intervals/constructor_B.md` | 96a7c3026afe1f2a9f57a7cb5ef862da | 5d077264da761417ccfa41f5891171d3 | `audit_hostile_B.md`, 10:54–11:15 | `blind_reconstruction_B.md`, 11:12–13:59 |
 | R: `R_reflection/limit_theorem.md` | 2024e8a98ceebb9332f4b02bdda1e26e | 3bf98b90a501bf137005335fe375f6f7 | `audit_hostile_R.md`, 10:52–11:50 | `blind_reconstruction_R.md`, 10:52–12:34 |
-| R: `R_reflection/weighted_reflection.md` | 0d27366179c889d2b504cb741b2d4ad6 | 077373f265cbe6099ce49650fe192cd3 | `audit_hostile_O2.md`, 11:23–11:50 | `blind_reconstruction_O2.md`, finished 12:34 |
+| R: `R_reflection/weighted_reflection.md` | 0d27366179c889d2b504cb741b2d4ad6 | 3acc595ec1b8efdd1509fb5b4134f179 (until 31 December: 077373f265cbe6099ce49650fe192cd3) | `audit_hostile_O2.md`, 11:23–11:50 | `blind_reconstruction_O2.md`, finished 12:34 |
 | O: `O_one_set/one_set.md` | 91d220d210439676c6b9f249668d505b | 24af3f396fd596fe23da60dda5af5f9b | `audit_hostile_O1.md`, 11:26–11:55 | `blind_reconstruction_O1.md`, 11:36–11:53 |
 | D: `D_bound/BOUND_FINAL_D.md` | ccfd41e94a2de12bdfe7d1784dcee6d8 | e0af3c1f5ef2b57ae7d45f2eec5ade6a | `audit_hostile_D.md`, 12:35–13:15 | `blind_reconstruction_D.md`, 12:51–13:21 |
 | S: `S_supremum/CLOSING_GAPS_FINAL_A.md` | e1208ae17b4350ad155d65e8ca46648e | cd811fadc4b699be349dfe5ec7626955 | `audit_hostile_A5.md`, 14:06–14:42 | `blind_reconstruction_A5.md`, 14:06–14:45 |
@@ -103,6 +103,8 @@ Level 1: the blind reader had only the statements. Level 2: he had also a list o
 | PR (I1–I6) | **I1: reflections to the left and to the right need one and the same small enlargement s(t) of the set; the proof said only "apply the theorem to −S".** I3: uniformity in the Corollary. I4: a sentence of Example (1) was false for x_1 > 0. The range in a remark, two digits |
 | BLOCKS (B1–B4, B6) | **B2: the hypothesis of (2.1) is needed for a larger class of functions.** B1: the reflections are used for all points outside S. B3: two conditions in the guide at the end of Section 2, which is not a theorem |
 | FAR (F1–F4, W1) | **F1: the definition of a good set. F2, F3: which numbers are meant after small enlargements of the sets. F4: the system in Corollary 5 needs an a-priori bound. W1: these bounds must not be multiplied by θ in the argument with the supremum.** Six wrong digits; the sign condition of the blind reader |
+
+**A correction after the audit (part R, `R_reflection/weighted_reflection.md`, the line after (1.2); entered 31 December 2026, 14:51 PT).** The auxiliary number R_1 must be so large that the weight ℓ_{3s_0} vanishes for |x| ≥ R_1−R−1, where R is the number in (1.4) of `limit_theorem.md`: the kernel in the proof of (1.4) sees a window of half-length R/2. The audited text says R_1−1, and the hostile auditor had accepted this. A reader in the constructor's group noticed it on 30 December, and the constructor changed the line at 17:45 PT. R is chosen before R_1, and R_1 may be any larger number; so no statement and no other step changes.
 
 ## What the integrator did
 
