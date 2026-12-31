@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+120 random cases on the circle (not converged: 0), 2 sum R_i/v up to 0.983: min of w/H_i on J_i = 1.204 (claim >= 1), max |{w>0}|/(2 sum R_i) = 0.926 (claim <= 1)

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+b = 10, h = 1, h_L = 2: X_S(0) = 2.942, X_S(0)/(b/log b) = 0.677; factor of T5 = 11; factor of T9 = 19.9
+b = 100, h = 1, h_L = 2: X_S(0) = 16.83, X_S(0)/(b/log b) = 0.775; factor of T5 = 101; factor of T9 = 512.5
+b = 1000, h = 1, h_L = 2: X_S(0) = 120.7, X_S(0)/(b/log b) = 0.834; factor of T5 = 1001; factor of T9 = 1.585e+04
+b = 10000, h = 1, h_L = 2: X_S(0) = 943.8, X_S(0)/(b/log b) = 0.869; factor of T5 = 10001; factor of T9 = 5.001e+05

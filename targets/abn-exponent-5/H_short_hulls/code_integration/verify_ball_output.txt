@@ -1,0 +1,79 @@
+Curated by Paata Ivanisvili
+Outputs of code_blind_E3/verify_ball.py and final_ball.py, run by the integrator on another machine, 30 December 2026, 19:45-19:56 PT.
+
+    (C0) 121 of 121 largest quotient 0.9999829 time 0
+(C0) : levels 121 failures 0 largest quotient (upper bound) 0.99998291
+    (C1)(i) 1651 of 1651 largest quotient 0.9999477 time 3
+(C1)(i) : levels 1651 failures 0 largest quotient (upper bound) 0.99994770
+    (C1)(ii) 3000 of 112916 largest quotient 0.9999948 time 11
+    (C1)(ii) 6000 of 112916 largest quotient 0.9999979 time 18
+    (C1)(ii) 9000 of 112916 largest quotient 0.9999979 time 24
+    (C1)(ii) 12000 of 112916 largest quotient 0.9999979 time 30
+    (C1)(ii) 15000 of 112916 largest quotient 0.9999979 time 37
+    (C1)(ii) 18000 of 112916 largest quotient 0.9999979 time 43
+    (C1)(ii) 21000 of 112916 largest quotient 0.9999979 time 48
+    (C1)(ii) 24000 of 112916 largest quotient 0.9999979 time 54
+    (C1)(ii) 27000 of 112916 largest quotient 0.9999979 time 60
+    (C1)(ii) 30000 of 112916 largest quotient 0.9999979 time 65
+    (C1)(ii) 33000 of 112916 largest quotient 0.9999979 time 70
+    (C1)(ii) 36000 of 112916 largest quotient 0.9999979 time 75
+    (C1)(ii) 39000 of 112916 largest quotient 0.9999979 time 81
+    (C1)(ii) 42000 of 112916 largest quotient 0.9999979 time 86
+    (C1)(ii) 45000 of 112916 largest quotient 0.9999979 time 90
+    (C1)(ii) 48000 of 112916 largest quotient 0.9999979 time 95
+    (C1)(ii) 51000 of 112916 largest quotient 0.9999979 time 100
+    (C1)(ii) 54000 of 112916 largest quotient 0.9999979 time 105
+    (C1)(ii) 57000 of 112916 largest quotient 0.9999979 time 110
+    (C1)(ii) 60000 of 112916 largest quotient 0.9999979 time 115
+    (C1)(ii) 63000 of 112916 largest quotient 0.9999979 time 119
+    (C1)(ii) 66000 of 112916 largest quotient 0.9999979 time 124
+    (C1)(ii) 69000 of 112916 largest quotient 0.9999979 time 128
+    (C1)(ii) 72000 of 112916 largest quotient 0.9999979 time 133
+    (C1)(ii) 75000 of 112916 largest quotient 0.9999979 time 137
+    (C1)(ii) 78000 of 112916 largest quotient 0.9999979 time 142
+    (C1)(ii) 81000 of 112916 largest quotient 0.9999979 time 146
+    (C1)(ii) 84000 of 112916 largest quotient 0.9999979 time 151
+    (C1)(ii) 87000 of 112916 largest quotient 0.9999979 time 155
+    (C1)(ii) 90000 of 112916 largest quotient 0.9999979 time 159
+    (C1)(ii) 93000 of 112916 largest quotient 0.9999979 time 164
+    (C1)(ii) 96000 of 112916 largest quotient 0.9999979 time 168
+    (C1)(ii) 99000 of 112916 largest quotient 0.9999979 time 173
+    (C1)(ii) 102000 of 112916 largest quotient 0.9999979 time 177
+    (C1)(ii) 105000 of 112916 largest quotient 0.9999979 time 181
+    (C1)(ii) 108000 of 112916 largest quotient 0.9999979 time 185
+    (C1)(ii) 111000 of 112916 largest quotient 0.9999979 time 190
+    (C1)(ii) 112916 of 112916 largest quotient 0.9999979 time 193
+(C1)(ii) : levels 112916 failures 0 largest quotient (upper bound) 0.99999789
+    (C1)(iii) 3000 of 34209 largest quotient 0.7765142 time 217
+    (C1)(iii) 6000 of 34209 largest quotient 0.9932052 time 237
+    (C1)(iii) 9000 of 34209 largest quotient 0.9998863 time 253
+    (C1)(iii) 12000 of 34209 largest quotient 0.9998863 time 266
+    (C1)(iii) 15000 of 34209 largest quotient 0.9998863 time 277
+    (C1)(iii) 18000 of 34209 largest quotient 0.9998863 time 286
+    (C1)(iii) 21000 of 34209 largest quotient 0.9998863 time 294
+    (C1)(iii) 24000 of 34209 largest quotient 0.9998863 time 301
+    (C1)(iii) 27000 of 34209 largest quotient 0.9998863 time 307
+    (C1)(iii) 30000 of 34209 largest quotient 0.9998863 time 311
+    (C1)(iii) 33000 of 34209 largest quotient 0.9998863 time 315
+    (C1)(iii) 34209 of 34209 largest quotient 0.9998863 time 317
+(C1)(iii) : levels 34209 failures 0 largest quotient (upper bound) 0.99988627
+TOTAL failures 0 time 317 s
+
+real	5m17.194s
+user	5m15.966s
+sys	0m1.778s
+
+round 1 lower [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] upper ['*', '*', '*', '*', '*', '*', '*', '*', 0.0833, 0.0241, 0.0109, 0.0056]
+round 2 lower [0.006, 0.0005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] upper ['*', '*', '*', '*', '*', '*', '*', 0.1651, 0.0273, 0.0109, 0.0052, 0.0027]
+round 3 lower [0.0118, 0.0061, 0.0009, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] upper ['*', '*', '*', '*', '*', '*', '*', 0.0346, 0.0114, 0.005, 0.0024, 0.0012]
+round 4 lower [0.0176, 0.0119, 0.0064, 0.0011, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] upper ['*', '*', '*', '*', '*', '*', 0.056, 0.0129, 0.005, 0.0022, 0.0011, 0.0005]
+round 5 lower [0.0237, 0.0177, 0.0119, 0.0064, 0.0011, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] upper ['*', '*', '*', '*', '*', 0.4228, 0.0172, 0.0055, 0.0022, 0.001, 0.0004, 0.0002]
+round 6 lower [0.0297, 0.0232, 0.0171, 0.0113, 0.0058, 0.0006, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] upper ['*', '*', '*', '*', '*', 0.0255, 0.006, 0.0021, 0.0008, 0.0003, 0.0001, 0.0001]
+round 7 lower [0.0362, 0.0293, 0.0228, 0.0167, 0.0109, 0.0054, 0.0001, 0.0, 0.0, 0.0, 0.0, 0.0] upper ['*', '*', '*', '*', 0.0523, 0.0062, 0.0018, 0.0006, 0.0002, 0.0001, 0.0, 0.0]
+round 8 lower [0.0435, 0.0359, 0.029, 0.0225, 0.0164, 0.0106, 0.0051, 0.0, 0.0, 0.0, 0.0, 0.0] upper ['*', '*', '*', '*', 0.0073, 0.0016, 0.0004, 0.0001, 0.0, 0.0, 0.0, 0.0]
+(1) CONTRADICTION in round 8 at m = [0.04, 0.05, 0.06]  verified levels 118 time 27
+(2) symmetric cells 84 e >= 1e-07 smallest margin 0.00176 at e = 0.02096, m = 0.02780 ; two-sided cells 16 from e = 0.02138, smallest margin 0.00458 at e = 0.02878, m = 0.04403, g = 0.00344 ; largest two-sided level 0.998821 ; e_1 = 0.029353 with Psi(e_1) >= 0.110102  verified levels 959 time 367
+
+real	6m7.568s
+user	5m52.966s
+sys	0m0.108s

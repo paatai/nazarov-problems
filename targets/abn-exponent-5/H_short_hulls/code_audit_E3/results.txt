@@ -1,0 +1,69 @@
+Curated by Paata Ivanisvili
+min kS typ0 0.09846165711454237 max kS typ1 0.8772121975375416 min kC 0.1953789001725066 max s 1.0072870131627656 1.574473855028674
+one interval (exact 1): 1.0000465894528037
+relative excess of the rigorous upper bound over lev3.h: max 2.51e-05 min 4.32e-07 ; 45 us per call
+== tables/T_61_140.txt
+lambda=0.4357142850 K=262 mu_0=0.0002 Phi_0=0.0093401 zeta=0.004 rc=1.03  (Q0): ok
+(Q1),(Q2): VERIFIED in interval arithmetic ; levels 262, cells 43765, interval evaluations 297453, time 13 s
+== tables/T_68_135.txt
+lambda=0.5037037030 K=262 mu_0=0.0002 Phi_0=0.008466 zeta=0.004 rc=1.03  (Q0): ok
+(Q1),(Q2): VERIFIED in interval arithmetic ; levels 262, cells 43697, interval evaluations 375286, time 19 s
+== tables/T_72_130.txt
+lambda=0.5538461530 K=262 mu_0=0.0002 Phi_0=0.0079382 zeta=0.004 rc=1.03  (Q0): ok
+(Q1),(Q2): VERIFIED in interval arithmetic ; levels 262, cells 43647, interval evaluations 432728, time 19 s
+== tables/T_76_125.txt
+lambda=0.6079999990 K=262 mu_0=0.0002 Phi_0=0.0074511 zeta=0.004 rc=1.03  (Q0): ok
+(Q1),(Q2): VERIFIED in interval arithmetic ; levels 262, cells 43602, interval evaluations 493990, time 20 s
+== tables/T_81_120.txt
+lambda=0.6749999990 K=262 mu_0=0.0002 Phi_0=0.0069402 zeta=0.004 rc=1.03  (Q0): ok
+(Q1),(Q2): VERIFIED in interval arithmetic ; levels 262, cells 43509, interval evaluations 568114, time 24 s
+== tables/t8182a.txt
+lambda=0.8181818172 K=265 mu_0=0.0002 Phi_0=0.0060887 zeta=0.004 rc=1.03  (Q0): ok
+(Q1),(Q2): VERIFIED in interval arithmetic ; levels 265, cells 43895, interval evaluations 760965, time 30 s
+== tables/T_84_115.txt
+lambda=0.7304347820 K=262 mu_0=0.0002 Phi_0=0.0065775 zeta=0.004 rc=1.03  (Q0): ok
+(Q1),(Q2): VERIFIED in interval arithmetic ; levels 262, cells 43471, interval evaluations 632717, time 24 s
+== tables/T_87_110.txt
+lambda=0.7909090900 K=262 mu_0=0.0002 Phi_0=0.0062309 zeta=0.004 rc=1.03  (Q0): ok
+(Q1),(Q2): VERIFIED in interval arithmetic ; levels 262, cells 43403, interval evaluations 702406, time 28 s
+== tables/T_91_105.txt
+lambda=0.8666666660 K=390 mu_0=0.0002 Phi_0=0.0058544 zeta=0.003 rc=1.02  (Q0): ok
+(Q1),(Q2): VERIFIED in interval arithmetic ; levels 390, cells 101539, interval evaluations 1814736, time 72 s
+(M,H)=(.92,1.03), own table tables/T_91_105.txt lambda0=0.866667, grid .02:
+  round 1: contradiction at m=0.020: lower 0.02869 > upper 0.00000 ; steps used 28, evaluations 934
+   -> PROVED (interval arithmetic)
+(M,H)=(.91,1.05), own table tables/T_91_105.txt lambda0=0.866667, grid .02:
+  round 1: contradiction at m=0.040: lower 0.00961 > upper 0.00705 ; steps used 30, evaluations 2633
+   -> PROVED (interval arithmetic)
+(M,H)=(.87,1.10), own table tables/T_87_110.txt lambda0=0.790909, grid .02:
+  round 1: contradiction at m=0.100: lower 0.00271 > upper 0.00231 ; steps used 36, evaluations 9202
+   -> PROVED (interval arithmetic)
+(M,H)=(.84,1.15), own table tables/T_84_115.txt lambda0=0.730435, grid .02:
+  round 2: contradiction at m=0.100: lower 0.01737 > upper 0.00904 ; steps used 53, evaluations 29659
+   -> PROVED (interval arithmetic)
+(M,H)=(.81,1.20), own table tables/T_81_120.txt lambda0=0.675000, grid .02:
+  round 5: contradiction at m=0.100: lower 0.03374 > upper 0.02303 ; steps used 101, evaluations 100962
+   -> PROVED (interval arithmetic)
+(M,H)=(.76,1.25), own table tables/T_76_125.txt lambda0=0.608000, grid .02:
+  round 3: contradiction at m=0.140: lower 0.03081 > upper 0.01748 ; steps used 63, evaluations 121722
+   -> PROVED (interval arithmetic)
+(M,H)=(.72,1.30), own table tables/T_72_130.txt lambda0=0.553846, grid .02:
+  round 4: contradiction at m=0.160: lower 0.03104 > upper 0.02040 ; steps used 73, evaluations 147628
+   -> PROVED (interval arithmetic)
+(M,H)=(.68,1.35), own table tables/T_68_135.txt lambda0=0.503704, grid .02:
+  round 8: contradiction at m=0.180: lower 0.02379 > upper 0.01813 ; steps used 121, evaluations 176146
+   -> PROVED (interval arithmetic)
+(M,H)=(.61,1.40), own table tables/T_61_140.txt lambda0=0.435714, grid .02:
+  round 6: contradiction at m=0.160: lower 0.11252 > upper 0.03853 ; steps used 93, evaluations 204824
+   -> PROVED (interval arithmetic)
+(M,H)=(.89,1.08), own table tables/t8182a.txt lambda0=0.818182, grid .02:
+  round 2: contradiction at m=0.060: lower 0.00893 > upper 0.00560 ; steps used 49, evaluations 213734
+   -> PROVED (interval arithmetic)
+(M,H)=(.90,1.06), own table tables/t8182a.txt lambda0=0.818182, grid .02:
+  round 2: contradiction at m=0.040: lower 0.02039 > upper 0.00142 ; steps used 43, evaluations 218045
+   -> PROVED (interval arithmetic)
+h=1.08 dh=0.11 m#=0.1360 cells 281 (ratio 1.030): VERIFIED in interval arithmetic ; smallest quotient 1.0020 at e=0.02964 ; interval evaluations 6013
+
+real	5m21.398s
+user	5m20.629s
+sys	0m1.331s

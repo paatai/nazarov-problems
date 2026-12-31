@@ -27,7 +27,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Amrein--Berthier--Nazarov inequality, annihilating pairs).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~2, \S2.2 (``Strong annihilation of sets of finite measure''), remark right after the proof of Theorem~2.2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. The printed inequality (exponent $\pi/2$) is false, by the classical asymptotics for two intervals, whose exponent is $\pi$. The question is now whether $\pi$ is right for all pairs of sets of finite measure. For all pairs we have $\pi\le\kappa^*\le8\log2=5.545\ldots$ \emph{Proved (30~December 2026): the exponent is $\pi$ for every measurable set $E$ of finite measure} if $\Sigma$ is a union of at most two intervals, of any lengths and at any distance. This was the first open case; the proof is computer-assisted. The same is true if every component of $\Sigma$ has at least a quarter of the total length; for finitely many intervals of equal length with equal gaps; for $N$ intervals whose gaps are not too short in comparison with their lengths, with an explicit condition; for sets with any number of components that nearly fill an interval; and for some sets with clusters or with one long component. \emph{Open:} pairs in which both sets have at least three components, in general, and then uniform constants for sets that are spread over many distant intervals. The complete lists are in Sections~\ref{ss:proved} and~\ref{ss:open}; for uniform constants see Section~\ref{ss:uniform}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. The printed inequality (exponent $\pi/2$) is false, by the classical asymptotics for two intervals, whose exponent is $\pi$. The question is now whether $\pi$ is right for all pairs of sets of finite measure. For all pairs we have $\pi\le\kappa^*\le8\log2=5.545\ldots$ \emph{Proved (30~December 2026): the exponent is $\pi$ for every measurable set $E$ of finite measure} if $\Sigma$ is a union of at most two intervals, of any lengths and at any distance. This was the first open case; the proof is computer-assisted. The same is true if every component of $\Sigma$ has at least a quarter of the total length; for finitely many intervals of equal length with equal gaps; for $N$ intervals whose gaps are not too short in comparison with their lengths, with an explicit condition; for sets with any number of components that nearly fill an interval; and for some sets with clusters, with one long component, or with a part far away. If $E$ and $\Sigma$ are finite unions of intervals whose hulls are at most $1.08$ times as long as their measures, then the exponent is also $\pi$, for any numbers of intervals. \emph{Open:} pairs in which both sets have at least three components, in general, and then uniform constants for sets that are spread over many distant intervals. The complete lists are in Sections~\ref{ss:proved} and~\ref{ss:open}; for uniform constants see Section~\ref{ss:uniform}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -120,6 +120,15 @@ The number $\kappa(b,h)$ is the smallest one for which this is true for all $N$.
 \end{theorem*}
 For one long component and many short ones the bound (ii) is better than (i). If $\Sigma$ is an interval and $E$ is an infinite periodic union of intervals, then the exponent $\kappa(b,h)$ is known: Reznikov \cite[Theorem~2.3]{Rez} reduces this case to the smallest eigenvalue of a Toeplitz matrix, and its asymptotics are due to Slepian \cite{Sle78}. New in (i) is that no set does better than an interval.
 
+% ===== BEGIN MODULE N131-SHORT-FAR-STATEMENTS (30 December 2026). This block can be replaced as a whole. =====
+\begin{theorem*}[short hulls, and parts far away]
+\textup{(i)} Let $E$ and $\Sigma$ be finite unions with $|\mathrm{hull}\,E|\le1.08\,|E|$ and $|\mathrm{hull}\,\Sigma|\le1.08\,|\Sigma|$. Then $\kappa(E,\Sigma)\le\pi|E||\Sigma|$. If only $|\mathrm{hull}\,\Sigma|\le1.08\,|\Sigma|$ is known, but $\max u_\Sigma\le0.445\,|\Sigma|$ for the function $u_\Sigma$ of remark~\textup{(d)} in Section~\textup{\ref{ss:remarks}}, then this is true for every finite union $E$.
+
+\textup{(ii)} We call a finite union $G$ \emph{good} if $\lim_{h\to0+}\sup_E\kappa(E,G+[-h,h])/|E|\le\pi|G|$, where $E$ runs through all finite unions. Let $S$ be good and $\ell=|\mathrm{hull}\,S|$. Then $S\cup G$ is good in the following two cases: $G$ is an interval with $|G|\le\min\{\ell,4|S|\}$ and a distance of at least $2\ell$ from $\mathrm{hull}\,S$; or $G$ is good, $|\mathrm{hull}\,G|\le\ell$, $10^{-5}\ell\le|G|\le8|S|$, and the hulls have a distance of at least $10\ell$.
+\end{theorem*}
+In (i) the numbers of components are arbitrary; the proof is computer-assisted. In comparison with (e) the number $1.08$ is explicit, but there is a condition on both sets, or a condition on $u_\Sigma$. In (ii) there is no upper bound for the distance. Intervals and the sets in (a), (b), (c) and (e) are good, and for a good set $G$ the statement in the theorem on fixed shapes holds, for every measurable $E$. The proofs are sketched in Section~\ref{ss:shortfar}.
+% ===== END MODULE N131-SHORT-FAR-STATEMENTS =====
+
 \begin{theorem*}[reductions]
 \textup{(i)} Suppose that $\kappa(E,\Sigma)\le\pi|E||\Sigma|$ for all pairs of finite unions. Then for every $K$ and $\varepsilon$ there is $C(K,\varepsilon)$ such that $C(E,\Sigma)\le C(K,\varepsilon)e^{(\pi+\varepsilon)|E||\Sigma|}$ for all measurable $E$ of finite measure and all measurable $\Sigma$ that are contained in at most $K$ intervals of length at most $K|\Sigma|$.
 
@@ -137,6 +146,9 @@ The hypotheses in both parts of this theorem are not proved. Admissible pairs ar
 The question whether $\kappa^*=\pi$, that is, whether two intervals are the worst case for the exponent among all pairs of sets of finite measure, is open. Only $\pi\le\kappa^*\le8\log2$ is known for all pairs. Two things are missing.
 \begin{enumerate}
 \item[(A)] \emph{Fixed shapes.} Is $\kappa(E,\Sigma)\le\pi|E||\Sigma|$ for all pairs of finite unions of intervals? By the theorems above this is open only if each of the two sets has at least three components, is not of one of the kinds (a) to (e), (g), (h), and has gaps so short that the bound (ii) in the theorem on the gaps is larger than $\pi|E||\Sigma|$. If a set has three components, this means in particular that one of them is shorter than a quarter of the set and that some gap is too short for (d). By the reduction to one set it is sufficient to study such sets one at a time.
+% BEGIN POINTER TO MODULE N131-SHORT-FAR
+The question is also settled if both hulls are short, and for some sets with a part far away (theorem on short hulls in Section~\ref{ss:proved}, and Section~\ref{ss:shortfar}).
+% END POINTER TO MODULE N131-SHORT-FAR
 % BEGIN POINTER TO MODULE N131-FINITE-TOOLS
 Tools for this question that work for any number of components are in Section~\ref{ss:tools}.
 % END POINTER TO MODULE N131-FINITE-TOOLS
@@ -344,7 +356,7 @@ For (v) one uses random dilations and periodizations as in the proof for two arb
 \smallskip\noindent\emph{What is still missing for $\kappa^*=\pi$.}
 \begin{enumerate}
 \item[(1)] The answer yes to question~(A).
-\item[(2)] The exclusion of pairs that are spread out in both variables. If (1) is given and $\kappa^*>\pi$, then by (v) there are $\varepsilon>0$ and pairs $E_n,\Sigma_n$ with $|E_n||\Sigma_n|\to\infty$ and $C(E_n,\Sigma_n)\ge e^{(\pi+\varepsilon)|E_n||\Sigma_n|}$ such that for every $K$ and all large $n$ \emph{each} of the two sets has a part of relative measure more than $\theta(\frac\varepsilon2,K)$ outside of any $K$ intervals of length at most $K$ times its measure. The statements (i) to (iii), (vi) and (vii) treat pairs with a simple structure at one scale. Not understood are mixtures of pieces of very different lengths and distances at many scales. No pair of this kind with an exponent larger than $\pi$ is known.
+\item[(2)] The exclusion of pairs that are spread out in both variables. If (1) is given and $\kappa^*>\pi$, then by (v) there are $\varepsilon>0$ and pairs $E_n,\Sigma_n$ with $|E_n||\Sigma_n|\to\infty$ and $C(E_n,\Sigma_n)\ge e^{(\pi+\varepsilon)|E_n||\Sigma_n|}$ such that for every $K$ and all large $n$ \emph{each} of the two sets has a part of relative measure more than $\theta(\frac\varepsilon2,K)$ outside of any $K$ intervals of length at most $K$ times its measure. The statements (i) to (iii), (vi) and (vii) treat pairs with a simple structure at one scale. Not understood are mixtures of pieces of very different lengths and distances at many scales. No pair of this kind with an exponent larger than $\pi$ is known. By the implication at the end of this section it would be sufficient to prove (MS) and to treat pairs with an extremely large range of scales.
 \end{enumerate}
 For (2) it is sufficient to prove the following for every $\varepsilon$, with some $K=K(\varepsilon)$: every pair with $C(E,\Sigma)\ge e^{(\pi+\varepsilon)|E||\Sigma|}$ and $|E||\Sigma|\ge C(\varepsilon)$ can be replaced by a pair as in (v), with $\frac\varepsilon4$ in place of $\varepsilon$, at the cost of at most a factor $e^{\varepsilon|E||\Sigma|/4}$ in the constant and a factor $1+\frac\varepsilon{16}$ in $|E||\Sigma|$. There is also a way that needs neither (1) nor (2): a sharp form of Tur\'an's lemma for small sets. \emph{If for every $\varepsilon>0$ there are $\alpha>0$ and $C$ with}
 \[
@@ -352,7 +364,21 @@ For (2) it is sufficient to prove the following for every $\varepsilon$, with so
 \]
 \emph{for all $n$, all trigonometric polynomials $p$ with $n$ terms and period~$1$, and all measurable $G\subset[0,1]$ with $|G|\le\alpha$, then $\kappa^*=\pi$.} This follows from the proof for two arbitrary sets in Section~\ref{ss:earlierproofs}, with $|E|=\alpha$. With $9\log2=6.23\ldots$ in place of $\pi+\varepsilon$ the inequality is known (Nazarov \cite{N00}; for the constant see the paper \texttt{abn-constant}).
 
-\smallskip\noindent\emph{Sources and checks.} The complete proofs are in part~U (\texttt{U\_uniformity}) of \texttt{targets/abn-exponent-4}, in the text \texttt{uniformity\_v2}; record: \texttt{AUDIT.md} there. The words are used as in Section~\ref{ss:checks}.
+\smallskip\noindent\emph{An implication for sets with structure at many scales.} For a finite union $X$ let $X_h=X+[0,h]$. The \emph{$h$-clusters} of $X$ are the parts of $X$ in the components of $X+[-\frac h2,\frac h2]$. For $R\ge2$ let $\mathcal P_R$ be the set of all pairs of finite unions $E,\Sigma$ such that all components of $E$ have a length of at least $e^{-R}|E|$, $E$ lies in an interval of length $e^R|E|$, and the same is true for $\Sigma$. We consider the following statement, which is \emph{not proved}.
+
+\begin{quote}
+(MS) There is an absolute constant $C$ with the following property. Let $\varepsilon,w\in(0,1]$, $R\ge2$, $(E,\Sigma)\in\mathcal P_R$, $T=|E||\Sigma|$, $p=(\frac R{\varepsilon w})^C$, $T\ge p^{40}$ and $D_0=\frac{\varepsilon wT}{CR^4}$. Let $f$ be a function with $\|f\|_2=1$ and $\hat f=0$ outside $\Sigma$ for which $\delta=\int_{\R\setminus E}|f|^2$ is as small as possible. Then for every $h=2^j$, $j\in\Z$, all $h$-clusters $K$ of $E$ except for at most $\frac\varepsilon R\frac{|E_h|}h$ of them satisfy
+\[
+\log\Bigl(\frac1\delta\int_K|f|^2\Bigr)\le p\,|K|\sum_{\sigma=2^i,\ h\le\sigma\le|E_h|}\Bigl(\frac\sigma h\Bigr)^{1/2}|\Sigma_{p/\sigma}|+\frac{D_0}2 ,
+\]
+and the same is true for the pair $(\Sigma,-E)$.
+\end{quote}
+\begin{theorem*}[an implication]
+Suppose that \textup{(MS)} is true and that the answer to question~\textup{(A)} is yes; \emph{both are not proved}. Then there are an absolute constant $c>0$ and for every $\varepsilon\in(0,1]$ a constant $C(\varepsilon)$ such that $C(E,\Sigma)\le C(\varepsilon)e^{(\pi+\varepsilon)|E||\Sigma|}$ for all pairs $(E,\Sigma)\in\mathcal P_R$ with $R\le(|E||\Sigma|)^c$.
+\end{theorem*}
+The numbers of components do not occur. (MS) says that a cluster pays only for its own measure, and that long clusters in its neighbourhood increase this price at most by the square root of the ratio of the lengths. \emph{Idea of the proof.} Remove all clusters with a small content. Suppose that afterwards $|E_h|$ still grows fast at some scale~$h$. By (MS) $|\Sigma_g|$ then grows fast at a dual scale, and so on; because of the exponent $\frac12$ the unknown scales cancel, and one gets a growth without end, a contradiction. So both sets are nearly full at a coarse scale and can be replaced by finite unions with few components; a few repetitions make their number bounded. A somewhat weaker form of (MS) is sufficient; with a larger exponent than $\frac12$ this argument does not work. The removal lemmas that are proved (part~T of the folder) are weaker than (MS). Pairs with a range of scales larger than $e^{(|E||\Sigma|)^c}$ are not covered.
+
+\smallskip\noindent\emph{Sources and checks.} The complete proofs are in part~U (\texttt{U\_uniformity}) of \texttt{targets/abn-exponent-4}, in the text \texttt{uniformity\_v2}, and for the implication in part~V (\texttt{V\_uniformity\_2}) of \texttt{targets/abn-exponent-5}; records: \texttt{AUDIT.md} there. The words are used as in Section~\ref{ss:checks}.
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright}p{46mm}@{\ }>{\raggedright}p{36mm}@{\ }>{\raggedright}p{28mm}@{\ }>{\raggedright\arraybackslash}p{51mm}@{}}
 \hline
@@ -363,11 +389,42 @@ localization & Theorem~U7 & valid & proved, level~1, in the sharper form above\\
 (v), if (A) is given & Theorem~U4 & valid & proved, level~1, by a different proof\\
 (vi), (vii), if (A) is given & examples to U13, U8 & valid & proved, level~1\\
 the two sufficient conditions & Section~6 & valid & not in the list of statements\\
+implication from (MS) and (A) & part~V, Theorem~U18 & valid after fixes & proved, level~1\\
 \hline
 \end{tabular}
 \end{center}
 Theorem~U7 has a factor $1+\varepsilon$ in front of the logarithm on the right side; the sharper form and its proof above are due to the blind reconstruction. Except for sets in (iii) that are porous on all scales, the results are new as far as we know; there was no systematic search for this section. They are not in a paper.
 % ===== END MODULE N131-UNIFORMITY =====
+
+% ===== BEGIN MODULE N131-SHORT-FAR (30 December 2026). This block can be replaced as a whole. =====
+\subsection{Short hulls, and parts far away: ideas of the proofs, and checks}\label{ss:shortfar}
+The notation is that of Section~\ref{ss:short}; let $|E|=|\Sigma|=1$, so that $A(E,\Sigma)\le\frac12$ has to be shown.
+
+\smallskip\noindent\emph{Both hulls short.} The \emph{level} of a component $K$ of a finite union $T$ is $2\max_Ku_T$; it is at most $|T|$. If the lengths of the components are fixed, then the value of $u_T$ at a point that moves with its component is a function of the vector of all gaps, namely the Laplace transform of a positive measure. So all levels are decreasing and convex functions of this vector. Hence finitely many inequalities of the form ``level at least~$\lambda$'' that hold for one set hold also for a set with few components, which arises from it by closing gaps.
+Suppose that $A(E,\Sigma)>\frac12$. For the hull $J$ of some consecutive components of $\Sigma$ let $\omega(J)$ be the largest level outside $J$. The bound with the hull, used for the parts of $f$ outside and inside $J$, gives $2|J|\max u_E+|\mathrm{hull}\,E|\,\omega(J)>1$ for every $J$. By induction on the number of components outside $J$ one concludes that outer parts of small total measure $\mu$ cannot carry long gaps: their total length is bounded by an explicit function of $\mu$, up to a small constant. Together with the inequality for the largest level this is impossible if $2\max u_E\le0.89$. So both sets have levels above $0.89$. In the second step one fills gaps of $E$ around its largest component, of total length $e$ say, until the condition in (h) on one long component is satisfied. If the pieces of $E$ outside of the filled part had more than about $e$ of the mass at a visible distance, then they would pay for the filling, and (h) would give $A(E,\Sigma)\le\frac12$. So only a mass of about $e$ lies beyond almost all of the other gaps, and by the first step such a small mass cannot carry long gaps, unless $\Sigma$ is very close to an interval: $1-2\max u_\Sigma$ is at most of the order $e^{2/3}$. But a gap of length $e$ near the middle of $E$ lowers $2\max u_E$ by at least a multiple of $1/\log\frac1e$. Since this can be used for both sets, we get a contradiction. The inequalities between levels of sets with at most three components that are needed have been verified rigorously by two independent programs, in interval arithmetic and in ball arithmetic.
+
+\smallskip\noindent\emph{Parts far away: a multiplier and a thickening lemma.} Let $S\cup G$ be as in (ii), $G\subset[m-r,m+r]$, and let $\beta$ be a bound for $G$ in the sense of Section~\ref{ss:tools}, valid for all $T$ with $|T|=1$. For $b>r$ let
+\[
+J=\int_r^b\sqrt{\frac{b^2-s^2}{s^2-r^2}}\,ds,\qquad\gamma=\frac\beta J,\qquad\psi(x)=\gamma\int_{|x-m|}^b\sqrt{\frac{b^2-s^2}{s^2-r^2}}\,ds\quad(r\le|x-m|\le b),
+\]
+and $\psi(x)=0$ if $|x-m|>b$. Let $\hat f=0$ outside $tT$ and $\int_{\R\setminus(S\cup G)}|f|^2\le1$. For $x\in S$ and $\varepsilon>\frac\gamma2$ there is an entire function $\chi$ with frequencies in $[-t\varepsilon,t\varepsilon]$ and $\chi(x)=1$ that is at most $e^{\pi t(\psi(x)-\beta)+o(t)}$ on $G$ and at most $e^{\pi t\psi(x)+o(t)}$ on $\R\setminus(S\cup G)$. So $f\chi$ is a function for the pair $S$, $T+[-\varepsilon,\varepsilon]$, and $G$ is removed at the price $\psi(x)$. If $b$ is a large multiple of the distance, then $\psi(x)$ is still smaller than $\beta$ by a fixed factor, while $\gamma$ is very small, at most of the order $\beta/b$. The thickening of $T$ seems to be expensive if $T$ has many components, but it is not, if one first removes the part of $T$ where $u_T<v$; this costs $v\,|\mathrm{hull}(S\cup G)|$. \emph{Lemma. If $|T|=1$, $P=\{x\in T:u_T(x)\ge v\}$ and $0<4\varepsilon<v$, then $|P+[-\varepsilon,\varepsilon]|\le v/(v-4\varepsilon)$, whatever the number of components of $T$ is.} With $v$ of the order $\gamma^{1/2}$ all losses together are smaller than what is gained.
+
+\smallskip\noindent\emph{Sources and checks.} The complete proofs are in the parts H (\texttt{H\_short\_hulls}) and G (\texttt{G\_far\_unions}) of \texttt{targets/abn-exponent-5}; record: \texttt{AUDIT.md} there. The words are used as in Section~\ref{ss:checks}.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{39mm}@{\ }>{\raggedright}p{36mm}@{\quad}>{\raggedright}p{42mm}@{\quad}>{\raggedright\arraybackslash}p{39mm}@{}}
+\hline
+Statement & Complete proof & Hostile audit & Blind reconstruction\\
+\hline
+(i), both hulls & H, \texttt{SHORT\_HULLS\_v2} & valid after fixes: one false inequality was replaced; all computations repeated in interval arithmetic & proved, level~2, with an own certificate in ball arithmetic\\
+(i), condition on $u_\Sigma$ & H, \texttt{LEVELS\_ONLY\_v2} & valid after fixes, as above & proved, level~2, as above\\
+levels as functions of the gaps & H, \texttt{FEW\_COMPONENTS\_v2} & valid & proved, level~1\\
+(ii) & G, \texttt{FAR\_UNION\_v2}, Theorems~A$'$, B & valid & proved, level~1, from the bounds of part~D\\
+multiplier; thickening & G, \texttt{MULTIPLIER\_v2}, \texttt{THICKENING\_v2} & valid & proved, level~1, thickening with a better constant\\
+\hline
+\end{tabular}
+\end{center}
+By the reduction to finitely many intervals (i) holds also for all measurable $E$ and $\Sigma$ with both hulls at most $1.08$ times as long as the measures: for every $\varepsilon>0$ there is $C(\varepsilon)$ with $C(E,\Sigma)\le C(\varepsilon)e^{(\pi+\varepsilon)|E||\Sigma|}$. This is a remark of the integrator with a short proof in \texttt{AUDIT.md}; it has one reader only. The results are new as far as we can tell (short searches of 30~December 2026). They are not in a paper.
+% ===== END MODULE N131-SHORT-FAR =====
 
 \subsection{Earlier results}\label{ss:earlier}
 \begin{itemize}
@@ -466,7 +523,7 @@ For an interval $\Sigma$ this is the principle of Phragm\'en and Lindel\"of; for
 The proofs in this section were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-{\raggedright Audit records: \texttt{targets/abn-exponent-4/AUDIT.md} (the results of 30~December in Sections~\ref{ss:proved} to~\ref{ss:short}); for Section~\ref{ss:earlier}: \texttt{targets/abn-constant/AUDIT.md} (first two items), \texttt{targets/sidon-spectra-uniform/AUDIT.md} (two arbitrary sets), \texttt{targets/abn-exponent-2/AUDIT.md} (two intervals of equal length), \texttt{targets/distributional-uncertainty-3/AUDIT.md} (reduction to finitely many intervals), \texttt{targets/abn-exponent-3/AUDIT.md} (last three items and remark~(d)).\par}
+{\raggedright Audit records: \texttt{targets/abn-exponent-4/AUDIT.md} (the results of 30~December in Sections~\ref{ss:proved} to~\ref{ss:uniform}, except for the following ones); \texttt{targets/abn-exponent-5/AUDIT.md} (Section~\ref{ss:shortfar}, and the implication at the end of Section~\ref{ss:uniform}); for Section~\ref{ss:earlier}: \texttt{targets/abn-constant/AUDIT.md} (first two items), \texttt{targets/sidon-spectra-uniform/AUDIT.md} (two arbitrary sets), \texttt{targets/abn-exponent-2/AUDIT.md} (two intervals of equal length), \texttt{targets/distributional-uncertainty-3/AUDIT.md} (reduction to finitely many intervals), \texttt{targets/abn-exponent-3/AUDIT.md} (last three items and remark~(d)).\par}
 
 {\raggedright\noindent Papers, all curated by Paata Ivanisvili; ``final'' means that a paper has passed two independent paper audits. \emph{On the exponent in the Amrein--Berthier--Nazarov uncertainty inequality} (\texttt{paper/abn-constant/main.pdf}, version~2.0, 11~pp., final): the first three items. \emph{Two intervals of equal length against an arbitrary set in the uncertainty principle} (\texttt{paper/abn-two-intervals/main.pdf}, version~1.2, 10~pp., final). \emph{Short intervals and optimal shapes in the Amrein--Berthier--Nazarov uncertainty inequality} (\texttt{paper/abn-short-intervals/main.pdf}, version~1.1, 13~pp., final): the last three items and remark~(d). The results of 30~December in Sections~\ref{ss:proved} to~\ref{ss:short} are not yet in a paper.\par}
 

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+(i) Lemma 3 (M): min of w/H_i on J_i = 1.155 (claim >= 1); max |{w>0}|/(2 sum R_i) = 0.794 (claim <= 1); w at the ends of the window: 0.0e+00
+(ii) Lemma T10: 4000 random sets, up to 60 intervals: max of growth/((4/3) eta log2(4/s)) = 0.083 (claim <= 1)
+(iii) Q = 10: X_S(0) for n = 1, 2, ...: [1.741, 3.107, 5.546, 9.901]
+(iii) Q = 100: X_S(0) for n = 1, 2, ...: [9.445, 93.84, 932.5, 9267.0]
+(iii) Q = 1000: X_S(0) for n = 1, 2, ...: [65.78, 4602.0, 322000.0]

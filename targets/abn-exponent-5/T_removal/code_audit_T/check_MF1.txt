@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+c = 1.5, pi g = 1.0, e2/e1 = 2.83: Lambda w# on [-e1,e1]: 1.5000 ... 1.5000 (claim 1.5); minimum outside: -0.9526 at |x|/e2 = 1.000 (claim >= -1.0)
+c = 4.0, pi g = 1.0, e2/e1 = 16.00: Lambda w# on [-e1,e1]: 4.0000 ... 4.0000 (claim 4.0); minimum outside: -0.9985 at |x|/e2 = 1.000 (claim >= -1.0)
+c = 3.0, pi g = 0.7, e2/e1 = 19.50: Lambda w# on [-e1,e1]: 3.0000 ... 3.0000 (claim 3.0); minimum outside: -0.6993 at |x|/e2 = 1.000 (claim >= -0.7)

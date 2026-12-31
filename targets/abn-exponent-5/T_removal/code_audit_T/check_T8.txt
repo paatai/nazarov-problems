@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+one long interval (T6, T8): 323727 configurations, largest X_S(0)/(factor of T8) = 1.000, then X_S(0)/(factor of T6) = 1.000 at (X, q, m, b0, b, hL) = (1.0, 1, 0, 0.0, 0.0, inf)
+two to four long intervals (T8): 174277 configurations, largest X_S(0)/(factor of T8) = 0.998 at (X, q, m, b0, b, hL) = (1.0, 2, 0, 0.0, 0.0, 2.0)
+long intervals of length >= 10 (h = 1):
+one long interval (T6, T8): 201727 configurations, largest X_S(0)/(factor of T8) = 0.545, then X_S(0)/(factor of T6) = 0.545 at (X, q, m, b0, b, hL) = (1.81, 1, 0, 10.0, 0.0, inf)
+two to four long intervals (T8): 108885 configurations, largest X_S(0)/(factor of T8) = 0.538 at (X, q, m, b0, b, hL) = (1.89, 2, 0, 11.3, 0.0, 1930.9)
+long intervals of length >= 1000 (h = 1):
+one long interval (T6, T8): 154147 configurations, largest X_S(0)/(factor of T8) = 0.500, then X_S(0)/(factor of T6) = 0.500 at (X, q, m, b0, b, hL) = (15.84, 1, 0, 1000.0, 0.0, inf)
+two to four long intervals (T8): 167262 configurations, largest X_S(0)/(factor of T8) = 0.497 at (X, q, m, b0, b, hL) = (18.71, 2, 0, 1397.1, 0.0, 230855.0)
