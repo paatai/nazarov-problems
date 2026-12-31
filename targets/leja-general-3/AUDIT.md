@@ -102,7 +102,7 @@ Found during the checks:
 | Proposition X: for some tau_0 < 1 a tau_0-Leja sequence of the circle with 2q consecutive nodes in an arc of measure <= 1/(2q), for every q (`audit_hostile_B6.md`, 7.1 to 7.5) | hostile auditor | the integrator read the proof line by line and tested the construction for q = 1, 2, 3 with an own program (`code_integrator/check_prop_X.py`). No error found |
 | Proposition Y: for tau = 1 the constant in (NC) is not controlled by the doubling constant and the constant of uniform perfectness (same report, 7.7), and the quantitative form 7.8 | hostile auditor | none |
 | Blockwise form of Theorem 1 of B6 (R1), and polynomial constants in place of Lemma 6 (R2) | hostile auditor | R1: integrator. R2: none (read, not checked) |
-| Section 7 of `constructor_B5_v2.md`: Theorems 2 and 3 of B5 in terms of I_tau; for separated points of the plane log I_tau <= C(1+ell)(D/Delta) log(eD/Delta), and log I_1 >= c D/Delta occurs | integrator | none. The statements for weights and chains are checked, the translation is not. Test: `code_integrator/i_tau_size.py` (log I_1 about D/Delta for up to 2392 points) |
+| Section 7 of `constructor_B5_v2.md`: Theorems 2 and 3 of B5 in terms of I_tau; for separated points of the plane log I_tau <= C(1+ell)(D/Delta) log(eD/Delta), and log I_1 >= c D/Delta occurs | integrator | none at that time: the statements for weights and chains were checked, the translation was not. Later both auditors of `paper/leja-all-compact-sets` derived the translation again (Corollary 6 there; final since 30 December, 13:19 PT). Test: `code_integrator/i_tau_size.py` (log I_1 about D/Delta for up to 2392 points) |
 
 ## 9. Files of the second part
 
@@ -138,6 +138,8 @@ A first version of the text B6 (md5 d698b2ec52551a4292dade40ff495d97, with a sec
 
 B5: Sections 6.2 to 6.4 (attempts for quasicircles; nested rings in a reduced model), 7, 8, 11, and the programs that belong to them (well4.c, well6.c, anneal_k.c). B6: Section 8, items 2 and 3 (disconnected sets in a reduced model; how crowds could be controlled), Section 10, and two_comp.c, two_crowd.c. These parts are sketches and heuristics. Do not quote them. Exact Leja sequences of two circles do not show the effect of the reduced model in B6 (hostile report on B6, Section 4).
 The version of B5, Theorem 1, for C^4 arcs (circle with a gap) was checked less carefully and has no blind reconstruction.
+
+*Log of the constructor (added 31 December 2026, 13:46 PT).* `log_B.md` (md5 0ab4bebac47b54972da8fad56d74d1d1) is his working log in the state of 30 December 2026, 04:19 PT, items 1 to 129. Its ideas, heuristics and sketches were not audited, and no proof uses them. The items 157 to 171, which `constructor_B5.md` names in 6.2, belong to a later state that is not stored; the text says itself that they are not to be used as proved.
 
 ## 12. What the second part says about the problem
 
@@ -197,7 +199,7 @@ The blind reader disclosed that he had written the blind reconstruction of an ea
 `paper/leja-all-compact-sets` (15 pages; version 0.9, a draft, when this was written; version 1.0 is final since 30 December 2026, 13:19 PT, two independent paper audits). Its proof joins the two proofs: the exact identities of the constructor and the count of the cells of the blind reader. The integrator changed three things: (1) the radius is delta^2/100 in place of delta/22; then all self-energies lie between lambda and 4 lambda, lambda = log(10/delta), and this gives the factor log(2 + log N) without further work; (2) the visiting probabilities are computed by reciprocity, so that the Green function of the finite set and the lemma on adding a node are not needed;
 (3) the extremal pair is chosen first, so that no induction or closing argument is needed. **This version of the proof has one reader so far** (the integrator, with a numerical test of all identities and of the inequalities (3.6), (3.7) and Lemma 4.2). The table in `STATUS.md` of the paper says for each statement what was checked before.
 
-New in the paper, one reader so far: a lower bound for |w_n(z)| at all points z of the plane; the bound for Lambda_n without any regularity of K; the distribution of the points in windows of indices with the new error (it replaces C l^4 in result (c) of the sheet); the exact formula for the sum of p_t^2 lambda_t, which gives a short proof of Theorem 3 of B5; one fixed continuous weight: exp(C sqrt(n) log n).
+New in the paper, one reader so far: a lower bound for |w_n(z)| at all points z of the plane; the bound for Lambda_n without any regularity of K; the distribution of the points in windows of indices with the new error (it replaces C l^4 in result (c) of the sheet); the exact formula for the sum of p_t^2 lambda_t, which gives a short proof of Theorem 3 of B5; one fixed continuous weight: exp(C sqrt(n) log n). *(Added on 31 December 2026: "one reader so far", here and in (3) above, describes version 0.9. Both paper auditors have derived all of this again: valid.)*
 From the second part the paper contains Theorems 2 and 3 of B5 and their form for the quotient I_tau. Theorem 1 of B5 and the text B6 are not in it.
 
 ## 17. What the third part says
