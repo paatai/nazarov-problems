@@ -26,10 +26,9 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, L.~Ryzhik, Y.~Yao, \emph{Chemotaxis and reactions in biology}, J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), no.~7, 2641--2696; arXiv:2004.06441, DOI 10.4171/JEMS/1247 \cite{KNRY}. Location: Remark~6.3, \S6 (after the proof of Theorem~6.2), pp.~32--33 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: the $\gamma$-free bound $\|\rho(\cdot,t)\|_\infty\le C\|\rho_0\|_1$, $t\ge1$, which the source expects, is false. The optimal
-exponent in part~(a) of the restatement is $\beta=\frac12$; for $t\in[1,2]$ the exact order of the loss is $\gamma^{1/2}\log\gamma$, and for radial data it is $\gamma^{1/4}$ (later passes, recorded under N178). In part~(b), the $+\log\gamma$ in the half-time bound is
-not needed. Open: whether the $\log\gamma$ in the delay $t_1$ of the convergence estimate, which the source calls ``likely not optimal'', can be removed by another argument.
-Paper final (two independent paper audits for each version). See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- both parts are settled. \emph{Part~(a), disproved:} the $\gamma$-free bound $\|\rho(\cdot,t)\|_\infty\le C\|\rho_0\|_1$, $t\ge1$, which the source expects, is false. The optimal
+exponent in part~(a) of the restatement is $\beta=\frac12$; for $t\in[1,2]$ the exact order of the loss is $\gamma^{1/2}\log\gamma$, and for radial data it is $\gamma^{1/4}$ (later passes, recorded under N178). \emph{Part~(b), yes (31~December 2026):} the $\log\gamma$ in the delay $t_1$ of the convergence estimate, which the source calls ``likely not optimal'', can be removed. For all large~$\gamma$ and all data, Theorem~6.2 of the source holds with $t_1=C(1+\log\sigma^{-1})$; the complete proof is in the appendix of this sheet. In the half-time bound the $+\log\gamma$ is not needed, either.
+The paper on part~(a) and on the half-time is final (two independent paper audits for each version). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -89,23 +88,149 @@ $|x|\le2^{-1/2}-\delta$ and $t\ge\delta^2$, for every $\gamma$.
 
 \textbf{Part (b), the half-time (seventh pass of N178).} The $+\log\gamma$ in the half-time bound is not needed: for radial data with $\rho_1(\cdot,0)$ supported in $\{L/2\le|x|\le L\}$, $\operatorname{supp}\eta\subset B_2$ and (1.6), $\tau_C\le C(L^2/\gamma+1)$. The proof replaces the convergence step by a trapping lemma: from the unit circle the flow (5.1) keeps a fixed fraction of the mass in $B_{1/2}$ at every time $\ge\frac12$, with no convergence to equilibrium. This conclusion is known in substance from Theorem~7.3 of \cite{KNRY} and the remark after it.
 
-\textbf{Open:} part~(b) for the delay $t_1$ of the convergence estimate itself. Part~(a) shows only that the
-$\gamma$-free bound proposed in Remark~6.3 as the route to removing $\log\gamma$ from $t_1$ does not hold; whether $\log\gamma$
-can be removed by another argument is not settled.
+\textbf{Part (b), the delay $t_1$ (31 December 2026): the $\log\gamma$ can be removed.} \emph{There are absolute constants $\gamma_0,C,c>0$ with the following property. Let $\gamma\ge\gamma_0$, $\sigma\in(0,1)$ and $t_1=C(1+\log\sigma^{-1})$. Let $f$ be the solution of \textup{(5.3)} with bounded real initial data $f_0$, let $\bar f$ be the mean of $f_0$ with respect to the finite measure $e^H\,dx$, and let $Z(t)=\int(f(x,t)-\bar f)^2e^{H}dx$. Then}
+\[
+Z(t)\le\max\bigl\{\sigma e^{-H(0)}\|f_0e^H\|_{L^1}^2,\ (c\gamma(t-t_1))^{-(\gamma-8)/8}\|f_0\|_{L^\infty}^2\bigr\}\qquad\text{for all }t>t_1 .
+\]
+This is Theorem~6.2 of \cite{KNRY}, where $t_1=C(1+\log\sigma^{-1}+\log\gamma)$. The data may be signed, and they need not be radial. (For smaller~$\gamma$ for which Theorem~6.2 holds, $\log\gamma$ is bounded, and nothing has to be shown.) Theorems~6.4 and~6.7 of \cite{KNRY}, the same estimate for~$\rho$ and the convergence in $L^1$ on the plateau, hold with the same shorter delay: $t_1$ enters their proofs only through Theorem~6.2.
+
+\emph{Why the false bound of part~(a) is not needed.} It fails for mass that comes from far away and arrives at the plateau within a short time. The proof uses the smoothing only after the arrival, for paths that start in the disc $|x|\le(4/5)^{1/2}$. From there the kernel is close to equilibrium after a time of order~$1$, without any loss in~$\gamma$: the potential $H$ is concave in the unit disc, so for the process that is reflected at the unit circle Wang's Harnack inequality bounds the kernel, and the spectral gap is at least $\pi^2/4$ (Payne and Weinberger); and up to the time~$\gamma$ the true process leaves the unit disc only with a probability that is exponentially small in~$\gamma$. This absorbs the factor~$\gamma$ of Theorem~3.1. What has not arrived about the time $t-t_1$ is estimated by comparison with the explicit hitting law of a process of Bessel type, and it goes into the second term of the maximum. The proof is in the appendix.
+
+\emph{Credits.} The estimate, the two terms of the maximum and the smoothing bound (Theorem~3.1) are those of the source, and for $\sigma\le1/\gamma$ its Theorem~6.2 is used as it stands. The Harnack inequality is due to Wang \cite{Wan97}, its proof by coupling to Arnaudon, Thalmaier and Wang \cite{ATW06}, the spectral gap to Payne and Weinberger \cite{PW60} (for log-concave weights see \cite{BQ00,FNT12}). That the $\log\gamma$ can be removed is new as far as we can tell; none of the 18 works that cite the source treats this question (31~December 2026, judged by their titles).
+
+\textbf{Not decided, and not asked in the source:} for $T>2$ the exact order of $\|P_T\|_{L^1\to L^\infty}$ in part~(a), which lies between $c\gamma^{1/2}T^{-1}\log\gamma$ (for $T\le\gamma^{1/2}$) and $C\gamma^{1/2}\log\gamma$.
 \end{quote}
-Mechanism: outside $B_1$ the drift is $-(\gamma/4)x/|x|^2$, so $|X|^2$ decreases at the deterministic rate $\gamma/2-4$ up to
+Mechanism of part~(a): outside $B_1$ the drift is $-(\gamma/4)x/|x|^2$, so $|X|^2$ decreases at the deterministic rate $\gamma/2-4$ up to
 Brownian fluctuations; mass started at distance $\ell$ therefore reaches the rim $|x|=2^{-1/2}$ of the plateau almost
 synchronously, within a time window of relative length $O(\gamma^{-1/2})$, is captured there, and is transiently concentrated
 before it spreads over the plateau. For radial data numerical simulations (evidence only, not proof) suggest that the largest value is about $0.077\,\gamma^{1/4}$.
 
-\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+\noindent The proofs on this sheet were generated using Grok Bot using Grok Build.
 All checks of this project mentioned on this sheet were made by automated readers (Grok Bot using Grok Build), not by human referees.
 
-\noindent Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md} (first to eighth passes).\\
-Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~8, 72~pp.; paper final, passed two independent paper audits for each version; versions~6 to~8 contain the sixth to eighth passes of N178).
+\noindent Audit records: \texttt{targets/chemotaxis-bound/AUDIT.md} (part~(a) and the half-time, first to eighth passes) and \texttt{targets/chemotaxis-delay/AUDIT.md} (part~(b), the delay).\\
+Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~8, 72~pp.; paper final, passed two independent paper audits for each version; versions~6 to~8 contain the sixth to eighth passes of N178). The theorem on the delay is not in this paper; it answers Problem~12.5 there.
+
+\section*{Appendix. Part (b): proof that the delay needs no \texorpdfstring{$\log\gamma$}{log gamma}}
+\setcounter{equation}{0}\renewcommand{\theequation}{A\arabic{equation}}
+{\small
+\noindent\textbf{0. Notation, and the easy case.} Let $\gamma>8$, $r=|x|$, and let $H$ be as in Section~1. So $H'(r)=0$, $\frac\gamma4(\frac1r-2r)$ and $-\frac\gamma{4r}$ in the three zones; $H$ is of class $C^{1,1}$ and non-increasing in~$r$, $|\nabla H|\le\frac\gamma4$, and $H(1)=0$. Let $\mu=e^H\,dx$, $m=\mu(\R^2)$, $\bar g=m^{-1}\int g\,d\mu$, and let $\|\cdot\|$ be the norm of $L^2(\mu)$. Let $F=\|f_0\|_\infty$ and $M=\|f_0\|_{L^1(\mu)}=\|f_0e^H\|_{L^1}$. So $Z(t)=\|f(\cdot,t)-\bar f_0\|^2$, and we put $Z^\sigma=\sigma e^{-H(0)}M^2$. \emph{Absolute} constants do not depend on $\gamma$, $\sigma$, $f_0$ and~$t$; $C_0,C_2,C_3,C_4$ are absolute. We have to show: \emph{there are absolute constants $\gamma_0,C,c>0$ such that for all $\gamma\ge\gamma_0$, $\sigma\in(0,1)$ and all real $f_0\in L^\infty(\R^2)$, with $t_1=C(1+\log\sigma^{-1})$,}
+\begin{equation}\label{A1}
+Z(t)\le\max\bigl\{Z^\sigma,\ (c\gamma(t-t_1))^{-(\gamma-8)/8}F^2\bigr\}\qquad\text{for all }t>t_1 .
+\end{equation}
+\emph{The case $\sigma\le1/\gamma$.} Let $C_*,c_*$ be the constants of Theorem~6.2 of \cite{KNRY}. If $\sigma\le1/\gamma$, then $\log\gamma\le\log\sigma^{-1}$, so $C_*(1+\log\sigma^{-1}+\log\gamma)\le2C_*(1+\log\sigma^{-1})$. For fixed~$t$ the right side of \eqref{A1} becomes larger if $t_1$ is made larger, and if $c$ is made smaller. So in this case \eqref{A1} follows from Theorem~6.2 of \cite{KNRY} for every $C\ge2C_*$ and every $c\le c_*$. \emph{From now on $\sigma>1/\gamma$.}
+
+\smallskip\noindent\textbf{1. Standard facts.} Let $L=\Delta+\nabla H\cdot\nabla$, and let $X$ be the diffusion $dX=\sqrt2\,dB+\nabla H(X)\,du$. As $\nabla H$ is bounded and Lipschitz, $X$ is a conservative strong Markov process with a positive continuous transition density. The semigroup $P_tg(x)=\E_xg(X_t)$ is symmetric in $L^2(\mu)$ and a contraction in every $L^p(\mu)$, and $f(\cdot,t)=P_tf_0$. Let $q_t(x,y)=q_t(y,x)$ be its kernel with respect to~$\mu$; then $p_t(x,y)=q_t(x,y)e^{H(y)}$ is the density with respect to~$dy$. We have
+\begin{equation}\label{A2}
+\tfrac\pi2\,e^{H(0)}=\mu(|x|<\tfrac1{\sqrt2})\le m,\qquad \mu(|x|>R)=\tfrac{8\pi}{\gamma-8}\,R^{-(\gamma-8)/4}\quad(R\ge1).
+\end{equation}
+By Theorem~3.1 of \cite{KNRY}, applied to bounded densities that converge to a point mass, $p_t(x,y)\le C_0\gamma$ for $t\ge1$. Hence for all $x$, $z$ and $t\ge1$
+\begin{equation}\label{A3}
+q_t(z,x)=q_t(x,z)=p_t(x,z)e^{-H(z)}\le C_0\gamma e^{-H(z)} .
+\end{equation}
+Let $r_0=(4/5)^{1/2}=0.894\dots$ Then $H(0)=\frac\gamma8(1-\log2)=0.03835\dots\gamma$ and $H(r_0)=\frac\gamma4(\frac12\log\frac45+\frac15)=0.02210\dots\gamma$, so
+\begin{equation}\label{A4}
+2H(r_0)-H(0)\ge\gamma/200,\qquad H(r_0)\ge\gamma/200 .
+\end{equation}
+
+\noindent\textbf{2. The reflected process in the unit disc.} Let $D=\{|x|<1\}$. On $(0,1)$ the function $H'$ is $\le0$ and non-increasing; so $x\mapsto H(x)$ is concave on~$D$. Let $X^N$ be the diffusion with the same drift in the closed disc with normal reflection, $P^N_t$ its semigroup, symmetric in $L^2(D,\mu)$, and $q^N_t$ its kernel with respect to~$\mu|_D$.
+
+\smallskip\noindent\textbf{Lemma 1.} \emph{Let $x,y\in D$. \textup{(a)}~$\|q^N_t(y,\cdot)\|^2_{L^2(D,\mu)}\le e^{2/t}/\mu(D)$ for $t>0$. \textup{(b)}~$q^N_t(x,y)\le e^4/\mu(D)$ for $t\ge1$. \textup{(c)}~$\|q^N_t(y,\cdot)-1/\mu(D)\|^2_{L^2(D,\mu)}\le C_2e^{-H(0)}e^{-4t}$ for $t\ge1$.}
+
+\noindent\emph{Proof.} (a)~We use the Harnack inequality of Wang \cite{Wan97}: for bounded measurable~$g$
+\begin{equation}\label{A5}
+(P^N_tg(y))^2\le P^N_tg^2(x)\,\exp\bigl(|x-y|^2/(2t)\bigr).
+\end{equation}
+It has a short proof by coupling, as in \cite{ATW06}. Let $X$ start at~$x$, $dX=\sqrt2\,dB+\nabla H(X)\,du-n(X)\,d\ell$, where $n$ is the outer normal and $\ell$ the local time at~$\partial D$. Let $Y$ start at~$y$ and solve $dY=\sqrt2\,dB+\nabla H(Y)\,du+\frac{|x-y|}t\frac{X-Y}{|X-Y|}\,du-n(Y)\,d\ell'$ up to the first time~$\theta$ with $X=Y$, and let $Y=X$ after~$\theta$. The noises cancel in $X-Y$. We have $\langle X-Y,\nabla H(X)-\nabla H(Y)\rangle\le0$ because $H$ is concave, and $\langle X-Y,n(X)\rangle\ge0$, $\langle X-Y,n(Y)\rangle\le0$ at the boundary because $D$ is convex. So $d|X-Y|\le-\frac{|x-y|}t\,du$ for $u<\theta$; hence $\theta\le t$ and $X_t=Y_t$. Let $h=\frac{|x-y|}{\sqrt2\,t}\frac{X-Y}{|X-Y|}\mathbf 1_{\{u<\theta\}}$, so that $\int_0^t|h|^2du\le\frac{|x-y|^2}{2t}$, and $\varrho=\exp(-\int_0^th\cdot dB-\frac12\int_0^t|h|^2du)$. By Girsanov's theorem $Y$ is under $\varrho\P$ the reflected diffusion that starts at~$y$. So $P^N_tg(y)=\E[\varrho g(Y_t)]=\E[\varrho g(X_t)]\le(\E\varrho^2)^{1/2}(P^N_tg^2(x))^{1/2}$, and $\E\varrho^2=\E\bigl[\exp(-2\int h\cdot dB-2\int|h|^2du)\exp(\int|h|^2du)\bigr]\le\exp(\frac{|x-y|^2}{2t})$. This proves \eqref{A5}. Now $|x-y|\le2$. We integrate \eqref{A5} over $x\in D$ with respect to~$\mu$ and get $\mu(D)(P^N_tg(y))^2\le e^{2/t}\int_Dg^2\,d\mu$; this is~(a).
+(b)~By~(a), $q^N_t(x,y)=\int_Dq^N_{t/2}(x,\cdot)\,q^N_{t/2}(y,\cdot)\,d\mu\le e^{4/t}/\mu(D)$.
+(c)~The weight $e^H$ is log-concave on the convex set~$D$ of diameter~$2$. So the spectral gap of $-L$ with Neumann conditions is at least $\pi^2/4$ (Payne and Weinberger \cite{PW60}; for log-concave weights see \cite{BQ00,FNT12}). By~(a) with $t=\frac12$ the left side of~(c) is at most $e^{-(\pi^2/2)(t-1/2)}e^4/\mu(D)$, and $\mu(D)\ge\frac\pi2e^{H(0)}$. \hfill$\square$
+
+\smallskip\noindent\textbf{3. Comparison for starting points $|z|\le r_0$.} Let $S=\inf\{u:|X_u|\ge1\}$. Started at $z\in D$, the processes $X$ and $X^N$ are the same up to the time~$S$.
+
+\smallskip\noindent\textbf{Lemma 2.} \emph{For $|z|\le r_0$, $\tau\ge0$ and $\gamma\ge10$ we have $\P_z(S\le\tau)\le2\gamma(1+\tau)e^{-H(r_0)}$.}
+
+\noindent\emph{Proof.} On the closed disc let $w$ be radial, $w(0)=0$, $w'(r)=e^{-H(r)}\frac1r\int_0^r\varrho e^{H(\varrho)}d\varrho$. Then $Lw=1$, and $w$ is increasing. By It\^o's formula $w(1)\,\P_z(S\le\tau)\le\E_zw(X_{\tau\wedge S})\le w(z)+\tau\le w(r_0)+\tau$. For $r\le r_0$ we have $w'(r)\le e^{H(0)-H(r_0)}\frac r2$, so $w(r_0)\le\frac15e^{H(0)-H(r_0)}$. For $r\ge\frac1{\sqrt2}$ the inner integral is at least $\frac14e^{H(0)}$, and $H(r)\le\frac\gamma4(1-r)$, because $H(1)=0$ and $-H'=\frac\gamma4(2r-\frac1r)\le\frac\gamma4$ on $[\frac1{\sqrt2},1]$. So $w(1)\ge\frac14e^{H(0)}\int_{1/\sqrt2}^1e^{-\gamma(1-r)/4}dr\ge\frac1{2\gamma}e^{H(0)}$ for $\gamma\ge10$. Hence $\P_z(S\le\tau)\le2\gamma(\frac15e^{-H(r_0)}+\tau e^{-H(0)})$, and $H(0)\ge H(r_0)$. \hfill$\square$
+
+\smallskip\noindent\textbf{Lemma 3.} \emph{There is an absolute $\gamma_1$ such that for $\gamma\ge\gamma_1$, $|z|\le r_0$ and $\tau\ge1$}
+\begin{equation}\label{A6}
+\bigl\|q_\tau(z,\cdot)-\tfrac1m\bigr\|^2\le C_3e^{-H(0)}\bigl(e^{-4\tau}+e^{-\gamma/300}\bigr).
+\end{equation}
+\emph{Proof.} Let first $1\le\tau\le\gamma$. All densities are with respect to~$\mu$. Let $q^D_\tau(z,\cdot)$ be the density of $X_\tau$ on $\{S>\tau\}$, $r_\tau=q_\tau(z,\cdot)-q^D_\tau(z,\cdot)\ge0$ that of $X_\tau$ on $\{S\le\tau\}$, and $r^N_\tau=q^N_\tau(z,\cdot)-q^D_\tau(z,\cdot)\ge0$ that of $X^N_\tau$ on $\{S\le\tau\}$. The integrals of $r_\tau$ and $r^N_\tau$ are $\P_z(S\le\tau)$. By \eqref{A3}, as $H(z)\ge H(r_0)$, we have $r_\tau\le q_\tau(z,\cdot)\le C_0\gamma e^{-H(r_0)}$; so by Lemma~2 and \eqref{A4}
+\[
+\|r_\tau\|^2\le C_0\gamma e^{-H(r_0)}\cdot2\gamma(1+\tau)e^{-H(r_0)}\le2C_0\gamma^2(1+\gamma)e^{-\gamma/200}e^{-H(0)} .
+\]
+By Lemma~1(b) $\|r^N_\tau\|^2_{L^2(D,\mu)}\le\frac{e^4}{\mu(D)}\cdot2\gamma(1+\tau)e^{-H(r_0)}\le C_4\gamma(1+\gamma)e^{-\gamma/200}e^{-H(0)}$. Now
+\[
+q_\tau(z,\cdot)-\tfrac1m=\bigl[q^N_\tau(z,\cdot)-\tfrac1{\mu(D)}\bigr]\mathbf 1_D+\bigl[r_\tau-r^N_\tau\mathbf 1_D\bigr]+\bigl[(\tfrac1{\mu(D)}-\tfrac1m)\mathbf 1_D-\tfrac1m\mathbf 1_{\R^2\setminus D}\bigr].
+\]
+With $\kappa=\mu(\R^2\setminus D)=\frac{8\pi}{\gamma-8}$ the square of the norm of the last bracket is $\frac{\kappa^2}{m^2\mu(D)}+\frac\kappa{m^2}=\frac\kappa{m\mu(D)}\le\frac4{\pi^2}\kappa e^{-2H(0)}$. We add the three parts, with Lemma~1(c) for the first one; for large~$\gamma$ this gives \eqref{A6} for $1\le\tau\le\gamma$, with $\frac12C_3$ in place of~$C_3$. For $\tau>\gamma$ we have $q_\tau(z,\cdot)-\frac1m=P_{\tau-\gamma}(q_\gamma(z,\cdot)-\frac1m)$. So the left side is at most its value at $\tau=\gamma$, which is at most $\frac12C_3e^{-H(0)}(e^{-4\gamma}+e^{-\gamma/300})\le C_3e^{-H(0)}e^{-\gamma/300}$. \hfill$\square$
+
+\smallskip\noindent\textbf{4. The time to reach the disc $|x|\le r_0$.} Let $T=\inf\{u\ge0:|X_u|\le r_0\}$ and $\nu=\frac{3\gamma}{40}$.
+
+\smallskip\noindent\textbf{Lemma 4.} \emph{For $|y|>r_0$ and $u>0$ we have $\P_y(T>u)\le\min\bigl\{1,\bigl(\frac{e|y|^2}{4\nu u}\bigr)^\nu\bigr\}$.}
+
+\noindent\emph{Proof.} For $r_0\le r<1$ we have $-rH'=\frac\gamma4(2r^2-1)\ge\frac{3\gamma}{20}$, and for $r\ge1$ $-rH'=\frac\gamma4$; so $rH'(r)\le-2\nu$ for $r\ge r_0$. Let $G(a)=\Gamma(\nu)^{-1}\int_0^ag^{\nu-1}e^{-g}dg$ and $\Psi(y,u)=G(a)$ with $a=\frac{|y|^2}{4u}$. As $G''(a)=G'(a)(\frac{\nu-1}a-1)$, on $\{|y|>r_0\}$
+\[
+L\Psi=\tfrac auG''(a)+\tfrac1uG'(a)\bigl(1+\tfrac12rH'\bigr)\le\tfrac1uG'(a)(\nu-1-a+1-\nu)=-\tfrac auG'(a)=\partial_u\Psi .
+\]
+So for fixed $u_0$ the bounded process $\Psi(X_{u\wedge T},u_0-u\wedge T)$, $0\le u<u_0$, is a supermartingale. As $u\to u_0$, it tends to~$1$ on $\{T>u_0\}$, because $|X_u|\ge r_0$ there. Hence $\P_y(T>u_0)\le\Psi(y,u_0)\le\frac{a^\nu}{\Gamma(\nu+1)}\le(\frac{ea}\nu)^\nu$ with $a=\frac{|y|^2}{4u_0}$. \hfill$\square$
+
+\smallskip\noindent\textbf{5. End of the proof for $\sigma>1/\gamma$.} Let $c=\frac1{100}$, let $C_1\ge2$ be an absolute constant that is chosen below, $t_1=C_1(1+\log\sigma^{-1})$, $s=t-t_1>0$ and $\mathcal S=(\frac{\gamma s}{100})^{-(\gamma-8)/8}F^2$. Let $R=\max\{1,(\gamma s)^{1/2}\}$, $f_{\rm far}=f_0\mathbf 1_{\{|x|>R\}}$ and $f_{\rm near}=f_0\mathbf 1_{\{|x|\le R\}}$. We show
+\begin{equation}\label{A7}
+Z(t)^{1/2}\le\tfrac14(Z^\sigma)^{1/2}+\tfrac14\mathcal S^{1/2} ;
+\end{equation}
+this gives \eqref{A1}, with $C=\max\{C_1,2C_*\}$ and $c=\min\{\frac1{100},c_*\}$ in all cases. Here $\gamma_0$ is the maximum of the threshold of Theorem~6.2 of \cite{KNRY} (the source takes $\gamma$ large and gives no number), of $\gamma_1$ in Lemma~3, and of the thresholds for the words ``for large~$\gamma$'' below.
+
+\emph{Far part.} By \eqref{A2} and $R^2\ge\gamma s$ we have $\|P_tf_{\rm far}-\bar f_{\rm far}\|^2\le\|f_{\rm far}\|^2\le F^2\mu(|x|>R)\le\frac{8\pi}{\gamma-8}(\gamma s)^{-(\gamma-8)/8}F^2$.
+
+\emph{Near part, paths with $T\le s+1$.} By the symmetry of~$q_t$ and the strong Markov property at~$T$, for almost every~$x$
+\[
+P_tf_{\rm near}(x)=\int f_{\rm near}(y)\,\E_y\bigl[\mathbf 1_{\{T\le s+1\}}q_{t-T}(X_T,x)+\mathbf 1_{\{T>s+1\}}q_{t_1-1}(X_{s+1},x)\bigr]d\mu(y).
+\]
+(If $|y|\le r_0$, then $T=0$ and $X_T=y$; otherwise $|X_T|=r_0$.) Let
+\[
+\mathcal A(x)=\int f_{\rm near}(y)\,\E_y\bigl[\mathbf 1_{\{T\le s+1\}}\bigl(q_{t-T}(X_T,x)-\tfrac1m\bigr)\bigr]\,d\mu(y).
+\]
+Here $t-T\ge t_1-1\ge1$ and $|X_T|\le r_0$. By Minkowski's inequality and \eqref{A6}
+\[
+\|\mathcal A\|^2\le M^2C_3e^{-H(0)}\bigl(e^{4-4t_1}+e^{-\gamma/300}\bigr).
+\]
+As $e^{-4t_1}=e^{-4C_1}\sigma^{4C_1}\le e^{-4C_1}\sigma$, we can choose $C_1$ such that $C_3e^{4-4t_1}\le\frac\sigma{32}$; and $C_3e^{-\gamma/300}\le\frac1{32\gamma}<\frac\sigma{32}$ for large~$\gamma$. (This is the only place where $\sigma>1/\gamma$ is used.) So $\|\mathcal A\|\le\frac14(Z^\sigma)^{1/2}$.
+
+\emph{Near part, paths with $T>s+1$.} Let $Q_ug(y)=\E_y[g(X_u);T>u]$ be the semigroup of the process that is killed in $\{|x|\le r_0\}$; it is symmetric in $L^2(\mu)$. Let $b=Q_{s+1}f_{\rm near}$. The second part of $P_tf_{\rm near}(x)$ is $\int f_{\rm near}\,Q_{s+1}[q_{t_1-1}(\cdot,x)]\,d\mu=\int b\,q_{t_1-1}(\cdot,x)\,d\mu=P_{t_1-1}b(x)$, and $\int b\,d\mu=\int f_{\rm near}(y)\P_y(T>s+1)\,d\mu(y)$. Therefore
+\[
+P_tf_{\rm near}-\bar f_{\rm near}=\mathcal A+P_{t_1-1}b-\bar b,\qquad\|P_{t_1-1}b-\bar b\|\le\|b\| .
+\]
+Moreover $b=0$ on $\{|y|\le r_0\}$ and $|b(y)|\le F\,\P_y(T>s+1)$ for all other~$y$. So $\|b\|^2\le F^2(I_1+I_2+I_3)$, where $I_1,I_2,I_3$ are the integrals of $\P_y(T>s+1)^2d\mu(y)$ over $|y|>R$, $1<|y|\le R$ and $r_0<|y|\le1$.
+As for the far part, $I_1\le\frac{8\pi}{\gamma-8}(\gamma s)^{-(\gamma-8)/8}$.
+The integral $I_2$ occurs only if $\gamma s>1$, and then $R^2=\gamma s$. By Lemma~4 with $u=s$, as $\frac e{4\nu s}=\frac{10e}{3\gamma s}$, $2\nu=\frac{3\gamma}{20}$ and $4\nu-\frac\gamma4=\frac\gamma{20}$,
+\[
+I_2\le2\pi\Bigl(\frac{10e}{3\gamma s}\Bigr)^{3\gamma/20}\int_1^R\varrho^{\gamma/20+1}d\varrho\le2\pi\Bigl(\frac{10e}3\Bigr)^{3\gamma/20}(\gamma s)^{-3\gamma/20+\gamma/40+1}=2\pi\Bigl(\frac{10e}3\Bigr)^{3\gamma/20}(\gamma s)^{-(\gamma-8)/8}.
+\]
+For $I_3$ the density of $\mu$ is at most $e^{H(r_0)}$. By Lemma~4 with $u=s+1$, $|y|\le1$, and since $\gamma(s+1)\ge1$ and $\frac{3\gamma}{20}\ge\frac{\gamma-8}8$,
+\[
+I_3\le\pi e^{H(r_0)}\Bigl(\frac{10e}3\Bigr)^{3\gamma/20}(\gamma(s+1))^{-3\gamma/20}\le\pi e^{H(r_0)}\Bigl(\frac{10e}3\Bigr)^{3\gamma/20}(\gamma s)^{-(\gamma-8)/8}.
+\]
+Now $(\frac{10e}3)^{3/20}=e^{0.3306\dots}$ and $H(r_0)\le0.0222\gamma$. So for $\gamma\ge16$
+\[
+I_1+I_2+I_3\le4\pi e^{0.353\gamma}(\gamma s)^{-(\gamma-8)/8},\qquad
+\mathcal S=100^{(\gamma-8)/8}(\gamma s)^{-(\gamma-8)/8}F^2\ge\tfrac1{100}e^{0.575\gamma}(\gamma s)^{-(\gamma-8)/8}F^2 .
+\]
+Hence $\|b\|^2\le400\pi e^{-0.222\gamma}\mathcal S\le\frac1{64}\mathcal S$ for large~$\gamma$, and the square of the norm of the far part is at most $\frac1{64}\mathcal S$, too. So
+\[
+Z(t)^{1/2}=\|P_tf_0-\bar f_0\|\le\|\mathcal A\|+\|b\|+\|f_{\rm far}\|\le\tfrac14(Z^\sigma)^{1/2}+\tfrac18\mathcal S^{1/2}+\tfrac18\mathcal S^{1/2},
+\]
+which is \eqref{A7}. \hfill$\blacksquare$
+
+\smallskip\noindent\emph{Remark.} The only condition on $\sigma$ in this section is $C_3e^{-\gamma/300}\le\sigma/32$. So this proof covers all $\sigma\ge32\,C_3e^{-\gamma/300}$, and Theorem~6.2 of \cite{KNRY} is needed only for exponentially small~$\sigma$.\par}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{KNRY} A.~Kiselev, F.~Nazarov, L.~Ryzhik, Y.~Yao, \emph{Chemotaxis and reactions in biology}, J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), 2641--2696; arXiv:2004.06441.
+\bibitem{ATW06} M.~Arnaudon, A.~Thalmaier, F.-Y.~Wang, \emph{Harnack inequality and heat kernel estimates on manifolds with curvature unbounded below}, Bull.\ Sci.\ Math.\ \textbf{130} (2006), 223--233;\newline DOI 10.1016/j.bulsci.2005.10.001.
+\bibitem{BQ00} D.~Bakry, Z.~Qian, \emph{Some new results on eigenvectors via dimension, diameter, and Ricci curvature}, Adv.\ Math.\ \textbf{155} (2000), 98--153; DOI 10.1006/aima.2000.1932.
+\bibitem{FNT12} V.~Ferone, C.~Nitsch, C.~Trombetti, \emph{A remark on optimal weighted Poincar\'e inequalities for convex domains}, Rend.\ Lincei Mat.\ Appl.\ \textbf{23} (2012), 467--475; DOI 10.4171/RLM/640.
+\bibitem{PW60} L.~E.~Payne, H.~F.~Weinberger, \emph{An optimal Poincar\'e inequality for convex domains}, Arch.\ Rational Mech.\ Anal.\ \textbf{5} (1960), 286--292; DOI 10.1007/BF00252910.
+\bibitem{Wan97} F.-Y.~Wang, \emph{Logarithmic Sobolev inequalities on noncompact Riemannian manifolds}, Probab.\ Theory Related Fields \textbf{109} (1997), 417--424; DOI 10.1007/s004400050137.
 \end{thebibliography}
 \end{document}
