@@ -1,0 +1,62 @@
+Curated by Paata Ivanisvili
+s=1.1
+   EFEFEFEFEFEFEFEFEFEF    quotient 1.962, energy/sum 0.1515, min D/max D 3.6e-03
+   EEEEEFFFFFEEEEEFFFFF    quotient 3.424, energy/sum 0.0829, min D/max D 2.8e-03
+   FFFFFEEEEEFFFFFEEEEE    quotient 1.016, energy/sum 0.2793, min D/max D 2.8e-03
+   EEEEEEEEEEFFFFFFFFFF    quotient 4.620, energy/sum 0.0613, min D/max D 2.0e-03
+   FFFFFFFFFFEEEEEEEEEE    quotient 1.005, energy/sum 0.2818, min D/max D 2.0e-03
+   FFFFFFFFFFFEEEEEEEEEEE  quotient 1.005, energy/sum 0.2818, min D/max D 1.0e-03
+   EEFEEFEEFEEFEEFEEFEEF   quotient 2.899, energy/sum 0.1084, min D/max D 2.9e-02
+   EFFEFFEFFEFFEFFEFFEFF   quotient 1.701, energy/sum 0.1684, min D/max D 2.4e-04
+   EEEFFFFFFFFEEEEEEEEFFF  quotient 2.646, energy/sum 0.1071, min D/max D 1.8e-03
+   EEEFFFFFFEEEEEEFFFFF    quotient 2.649, energy/sum 0.1070, min D/max D 1.6e-03
+   200 random words of length 16: largest quotient 5.488; (1/(1-4^-min(b,1-b))=7.73 is the value for one maximum with geometric sides)
+s=1.3
+   EFEFEFEFEFEFEFEFEFEF    quotient 2.117, energy/sum 0.2151, min D/max D 5.1e-02
+   EEEEEFFFFFEEEEEFFFFF    quotient 2.183, energy/sum 0.1724, min D/max D 2.2e-02
+   FFFFFEEEEEFFFFFEEEEE    quotient 1.131, energy/sum 0.3326, min D/max D 2.2e-02
+   EEEEEEEEEEFFFFFFFFFF    quotient 2.241, energy/sum 0.1621, min D/max D 7.8e-03
+   FFFFFFFFFFEEEEEEEEEE    quotient 1.033, energy/sum 0.3517, min D/max D 7.8e-03
+   FFFFFFFFFFFEEEEEEEEEEE  quotient 1.030, energy/sum 0.3528, min D/max D 4.8e-03
+   EEFEEFEEFEEFEEFEEFEEF   quotient 3.703, energy/sum 0.1722, min D/max D 4.1e-01
+   EFFEFFEFFEFFEFFEFFEFF   quotient 1.603, energy/sum 0.2399, min D/max D 3.9e-03
+   EEEFFFFFFFFEEEEEEEEFFF  quotient 1.923, energy/sum 0.1902, min D/max D 2.1e-02
+   EEEFFFFFFEEEEEEFFFFF    quotient 1.955, energy/sum 0.1898, min D/max D 1.7e-02
+   200 random words of length 16: largest quotient 4.119; (1/(1-4^-min(b,1-b))=2.94 is the value for one maximum with geometric sides)
+s=1.5
+   EFEFEFEFEFEFEFEFEFEF    quotient 2.879, energy/sum 0.2828, min D/max D 7.1e-01
+   EEEEEFFFFFEEEEEFFFFF    quotient 2.168, energy/sum 0.2901, min D/max D 1.8e-01
+   FFFFFEEEEEFFFFFEEEEE    quotient 2.527, energy/sum 0.2489, min D/max D 1.8e-01
+   EEEEEEEEEEFFFFFFFFFF    quotient 1.613, energy/sum 0.2863, min D/max D 3.1e-02
+   FFFFFFFFFFEEEEEEEEEE    quotient 2.151, energy/sum 0.2147, min D/max D 3.1e-02
+   FFFFFFFFFFFEEEEEEEEEEE  quotient 2.152, energy/sum 0.2147, min D/max D 2.2e-02
+   EEFEEFEEFEEFEEFEEFEEF   quotient 2.040, energy/sum 0.2385, min D/max D 6.2e-02
+   EFFEFFEFFEFFEFFEFFEFF   quotient 1.752, energy/sum 0.3191, min D/max D 6.2e-02
+   EEEFFFFFFFFEEEEEEEEFFF  quotient 2.157, energy/sum 0.2894, min D/max D 6.2e-02
+   EEEFFFFFFEEEEEEFFFFF    quotient 2.144, energy/sum 0.2939, min D/max D 1.2e-01
+   200 random words of length 16: largest quotient 2.782; (1/(1-4^-min(b,1-b))=2.00 is the value for one maximum with geometric sides)
+s=1.7
+   EFEFEFEFEFEFEFEFEFEF    quotient 1.674, energy/sum 0.3402, min D/max D 5.1e-02
+   EEEEEFFFFFEEEEEFFFFF    quotient 1.449, energy/sum 0.4045, min D/max D 2.2e-02
+   FFFFFEEEEEFFFFFEEEEE    quotient 1.666, energy/sum 0.0488, min D/max D 2.2e-02
+   EEEEEEEEEEFFFFFFFFFF    quotient 1.486, energy/sum 0.3889, min D/max D 7.8e-03
+   FFFFFFFFFFEEEEEEEEEE    quotient 1.613, energy/sum 0.0033, min D/max D 7.8e-03
+   FFFFFFFFFFFEEEEEEEEEEE  quotient 1.612, energy/sum 0.0019, min D/max D 4.8e-03
+   EEFEEFEEFEEFEEFEEFEEF   quotient 1.441, energy/sum 0.3102, min D/max D 3.9e-03
+   EFFEFFEFFEFFEFFEFFEFF   quotient 2.086, energy/sum 0.3814, min D/max D 4.1e-01
+   EEEFFFFFFFFEEEEEEEEFFF  quotient 1.364, energy/sum 0.4036, min D/max D 2.1e-02
+   EEEFFFFFFEEEEEEFFFFF    quotient 1.436, energy/sum 0.4044, min D/max D 4.4e-02
+   200 random words of length 16: largest quotient 2.199; (1/(1-4^-min(b,1-b))=2.94 is the value for one maximum with geometric sides)
+s=1.9
+   EFEFEFEFEFEFEFEFEFEF    quotient 1.316, energy/sum 0.4017, min D/max D 3.6e-03
+   EEEEEFFFFFEEEEEFFFFF    quotient 1.475, energy/sum 0.4688, min D/max D 2.8e-03
+   FFFFFEEEEEFFFFFEEEEE    quotient 1.406, energy/sum 0.0062, min D/max D 2.8e-03
+   EEEEEEEEEEFFFFFFFFFF    quotient 1.911, energy/sum 0.3682, min D/max D 2.0e-03
+   FFFFFFFFFFEEEEEEEEEE    quotient 1.403, energy/sum 0.0000, min D/max D 2.0e-03
+   FFFFFFFFFFFEEEEEEEEEEE  quotient 1.403, energy/sum 0.0000, min D/max D 1.0e-03
+   EEFEEFEEFEEFEEFEEFEEF   quotient 1.236, energy/sum 0.3894, min D/max D 2.4e-04
+   EFFEFFEFFEFFEFFEFFEFF   quotient 1.459, energy/sum 0.4487, min D/max D 2.9e-02
+   EEEFFFFFFFFEEEEEEEEFFF  quotient 1.282, energy/sum 0.5091, min D/max D 1.8e-03
+   EEEFFFFFFEEEEEEFFFFF    quotient 1.473, energy/sum 0.4691, min D/max D 5.5e-03
+   200 random words of length 16: largest quotient 2.255; (1/(1-4^-min(b,1-b))=7.73 is the value for one maximum with geometric sides)
+real	0m24.978s

@@ -1,0 +1,22 @@
+# Curated by Paata Ivanisvili
+A. intervals of s with max S_0 > pi, and l with the maximum
+20 10.64 11.36 max/pi at d/2+1: 1.00105 l = 0
+21 9.09 13.91 max/pi at d/2+1: 1.04406 l = 0
+24 7.91 18.09 max/pi at d/2+1: 1.1736 l = 0
+30 7.06 24.94 max/pi at d/2+1: 1.43405 l = 0
+B. Lemma 4.5(ii): max over l,eta of Theta_l/pi for s_- = s-2+2e
+19 10.5 [(np.float64(1.0), 18.4, True), (np.float64(1.0), 57.5, True), (np.float64(0.99999), 109.0, True), (np.float64(0.99998), 141.0, True)]
+19 8.0 [(np.float64(1.0), 18.5, True), (np.float64(1.0), 57.6, True), (np.float64(0.99999), 110.0, True), (np.float64(0.99998), 141.0, True)]
+14 7.5 [(np.float64(1.0), 18.8, True), (np.float64(1.0), 57.9, True), (np.float64(0.99999), 110.0, True), (np.float64(0.99998), 141.0, True)]
+12 6.5 [(np.float64(1.0), 19.0, True), (np.float64(1.0), 58.1, True), (np.float64(0.99999), 110.0, True), (np.float64(0.99998), 141.0, True)]
+30 4.5 [(np.float64(1.0), 18.9, True), (np.float64(1.0), 58.1, True), (np.float64(0.99999), 110.0, True), (np.float64(0.99998), 141.0, True)]
+60 4.9 [(np.float64(1.0), 18.7, True), (np.float64(1.0), 57.9, True), (np.float64(0.99999), 110.0, True), (np.float64(0.99998), 141.0, True)]
+40 37.5 [(np.float64(1.0), 19.0, True), (np.float64(1.0), 58.1, True), (np.float64(0.99999), 110.0, True), (np.float64(0.99998), 141.0, True)]
+C. Lemma 4.10: min of the quotient of the multipliers, gamma -> 0
+19 10.5 [(0.7196, 20.98), (0.479, 21.56), (0.3971, 21.75)] limit (tau-b+2 b sigma)/2 with b=tau: 22.5625
+19 8.0 [(1.061, 19.34), (0.8355, 20.1), (0.7553, 20.35)] limit (tau-b+2 b sigma)/2 with b=tau: 21.0
+14 7.5 [(1.436, 11.41), (1.372, 11.88), (1.346, 12.03)] limit (tau-b+2 b sigma)/2 with b=tau: 12.1875
+12 6.5 [(1.199, 8.331), (1.221, 8.736), (1.222, 8.871)] limit (tau-b+2 b sigma)/2 with b=tau: 8.9375
+30 4.5 [(0.6901, 19.86), (0.7196, 21.61), (0.7317, 22.19)] limit (tau-b+2 b sigma)/2 with b=tau: 23.1875
+60 4.9 [(0.85, 41.33), (0.9, 43.96), (0.9198, 44.8)] limit (tau-b+2 b sigma)/2 with b=tau: 54.697500000000005
+40 37.5 [(5.679, 28.34), (5.602, 28.47), (5.576, 28.51)] limit (tau-b+2 b sigma)/2 with b=tau: 31.9375

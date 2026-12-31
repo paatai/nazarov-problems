@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+(A) normalized gaps -3..3 for different windows
+   window [ -100,  100]: [1.5493 1.3158 0.5889 1.     3.5454 3.2835 0.9045]
+   window [ -100,  300]: [1.5512 1.3166 0.5891 1.     3.5422 3.2755 0.9016]
+   window [ -300,  100]: [1.5474 1.3149 0.5887 1.     3.5485 3.2914 0.9074]
+   window [ -400,  400]: [1.5493 1.3158 0.5889 1.     3.5453 3.2832 0.9044]
+   window [ -400, 1200]: [1.5498 1.316  0.5889 1.     3.5446 3.2813 0.9037]
+   window [-1200,  400]: [1.5489 1.3156 0.5889 1.     3.5461 3.2852 0.9051]
+   window [-1200, 1200]: [1.5493 1.3158 0.5889 1.     3.5453 3.2832 0.9044]
+(B),(C) half-line from label -j: ratio of the gaps of the two-sided measure to those of the half-line measure
+   j=   5: smallest step of log(ratio) +1.66e-04 ; ratio at labels -j, -3, 0, 3, 199:  [0.7842 0.9623 1.     1.0741 1.7899]
+   j=  20: smallest step of log(ratio) +1.52e-04 ; ratio at labels -j, -3, 0, 3, 199:  [0.5025 0.9914 1.     1.0209 1.439 ]
+   j=  80: smallest step of log(ratio) +1.13e-04 ; ratio at labels -j, -3, 0, 3, 199:  [0.514  0.9979 1.     1.0053 1.1967]
+   j= 320: smallest step of log(ratio) +4.83e-05 ; ratio at labels -j, -3, 0, 3, 199:  [0.3317 0.9996 1.     1.0011 1.0565]
+   j= 600: smallest step of log(ratio) +2.06e-05 ; ratio at labels -j, -3, 0, 3, 199:  [0.4207 0.9999 1.     1.0004 1.0215]

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Lemma 2, Lemma 3: 20000 nodes per gap; Lemma 5: python3 green.py 6000
+Lemma 2: 1.0681855400207496e-09
+Lemma 3: 17897 tests, smallest difference -2.87e-08, violations 0
+Lemma 5: 10209 tests, largest g_F(t)-arccosh f(u,s) = 2.49e-08

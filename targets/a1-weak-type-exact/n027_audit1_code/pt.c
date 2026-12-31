@@ -1,0 +1,5 @@
+/* Curated by Paata Ivanisvili */
+/* the splitting at which check_general.py (coarse grid) reports a violation 2.2e-4, recomputed with ustar.h */
+#include "ustar.h"
+int main(int c,char**v){ load(v[1]); double a=2.2684,b=2.3413,s=Q,l=0.5; for(int k=0;k<4;k++){ double db=-0.0607*pow(0.3,k); double u=Ustar(a,b,s,0),u1=Ustar(a,b+db,s,0),u2=Ustar(a,b-db*l/(1-l),s,0); printf("db=%.5f margin %.3e\n",db,u-l*u1-(1-l)*u2);} 
+ /* also identities (I1),(I2) and S_b>=0 at random points, by differences */ double e1=0,e2=0,mn=1e9; srand(5); for(int i=0;i<4000;i++){ double bb=CST*1.2*rand()/RAND_MAX+0.05,aa=fmin(bb,CST*0.999)*rand()/RAND_MAX; double un=uA(aa),uM=UMb(bb); double S=Sf(aa,bb,un,uM),h=hf(aa,bb,un,uM),d=1e-4*bb; double Sp=Sf(aa,bb+d,un,UMb(bb+d)),Sm=Sf(aa,fmax(bb-d,aa),un,UMb(fmax(bb-d,aa))),hp=hf(aa,bb+d,un,UMb(bb+d)),hm=hf(aa,fmax(bb-d,aa),un,UMb(fmax(bb-d,aa))),dd=d+bb-fmax(bb-d,aa); double Sb=(Sp-Sm)/dd,hb=(hp-hm)/dd; if(Sb<mn)mn=Sb; if(un>=uM)e1=fmax(e1,fabs(h+(bb-aa)*S-(bb-Q*(1-un)))); else if(bb<CST*0.98&&aa<bb-2*d) e2=fmax(e2,fabs((bb-aa)*Sb-(S-hb))); } printf("Q=%g: (I1) error %.1e, (I2) error (differences) %.1e, min S_b %.4f\n",Q,e1,e2,mn); }

@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+n=3 mean 10.40 +- 0.41, claimed 10
+n=4 mean 18.20 +- 0.48, claimed 18
+n=6 mean 41.20 +- 1.31, claimed 40
+(the numbers of saddles were even in all samples; run of saddle_count.py, seed 5)

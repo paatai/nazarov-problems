@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Lemma 1: min F -6.4e-16, max F 1.000000, min F^(0) 0.750 (>=0.75), annihilation error 7.0e-15, |a_0-1| 4.4e-16, zeros 8.3e-17
+   B={0}: max sum_{j!=0}|a_j|^2 = 0.253 (<=4/9);  other B: max log(sum|a_j|^2)/b = 0.12 (<=20)
+(1.1): max of sum_{Y/2<=j<=Y}1/j = 1.000 (<=3)
+Lemma 5: divided differences and vanishing: violations 0 ; max |f|(Z)/(6^n(2Z)^m) = 1.27e-04 (<=1)
+sum e^{-3m_i}/e^{-m_0}: max 0.452 (<=0.65)

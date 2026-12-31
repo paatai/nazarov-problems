@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+word: energy/(max D)^2 for the Riesz kernel; for conj(z)/z^2; min D/max D
+ no dip
+   LLLLLLLLL      3.259   3.259   1.0e+00
+   LLLLLLLLLLL    3.281   3.281   1.0e+00
+ dips, k_1=1/2, more and more cycles
+   SPL            2.115   0.800   5.0e-01
+   SPLSPL         4.259   1.019   5.0e-01
+   SPLSPLSPL      6.422   1.312   5.0e-01
+   SSPLPL         2.548   0.989   2.5e-01
+   LSSPLPLL       4.404   2.029   2.5e-01
+   LSSSPLPLPLL    4.539   2.165   1.2e-01
+ dips, k_1=0, more cycles
+   SP             1.125   0.125   5.0e-01
+   SPSP           2.260   0.101   5.0e-01
+   SPSPSP         3.394   0.096   5.0e-01
+   SPSPSPSP       4.529   0.097   5.0e-01
+   SPSPSPSPSP     5.663   0.101   5.0e-01
+ dips, k_1=0, deeper
+   SP             1.125   0.125   5.0e-01
+   SSPP           1.417   0.018   2.5e-01
+   SSSPPP         1.493   0.015   1.2e-01
+   SSSSPPPP       1.512   0.018   6.2e-02
+   SSSSSPPPPP     1.516   0.019   3.1e-02
+ dips, k_1=0, two cycles
+   SSPPSSPP       2.835   0.023   2.5e-01
+   SPLSPL         4.259   1.019   5.0e-01
+   LSSPPLSSPPL    6.123   1.508   2.5e-01
+real	0m14.158s

@@ -87,7 +87,7 @@ The six long-jump intervals found numerically there are $I_1$, $I_{3/2}$, $I_2$,
 - `paper/cww-structure/code/second/`: programs and logs of the blind reader (copied from `n034_blind_code`, run again on 29 December: same output; `four_point_log.txt` is new)
 - `problems/N034-what-is-b-on-1-3/problem.tex`, `problem.pdf` (changed)
 - `targets/cww-structure/AUDIT.md`, `INTEGRATION.md` (new)
-- To be copied by the coordinator into `targets/cww-structure/`: `constructor_A.md`, `blind_statements_A.md`, `code_A/`, `n034_audit_hostile_A.md` with `n034_audit_hostile_A_code/`, `n034_blind_reconstruction.md`.
+- To be copied by the coordinator into `targets/cww-structure/`: `constructor_A.md`, `blind_statements_A.md`, `code_A/`, `n034_audit_hostile_A.md` with `n034_audit_hostile_A_code/`, `n034_blind_reconstruction.md`. (Done; the programs of the hostile auditor were added only on 31 December 2026, with relative paths.)
 - Not for the repository: `SHEET_READY.txt`, `header_partial.tex`, `header_solved.tex`.
 
 ## (g) Not done, open points

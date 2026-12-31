@@ -1,0 +1,227 @@
+Curated by Paata Ivanisvili
+Outputs of the programs of hostile audit 2 of N027 (b), 29 December 2026.
+=== value_iteration_3d (vi_d1_Q11)
+d 1 Q 1.1 amin 0.008 ratio 1.15 sratio 1.12 B 3.5 n 46 K 109 jumps 1
+        b  1.00000  0.75000  0.50000  0.37500  0.25000  0.18750
+   q_d(b)  0.12500  0.08594  0.04688  0.03385  0.02083  0.01530
+a=0.00800  0.12857  0.09526  0.06284  0.04707  0.03131  0.02348
+a=0.01217  0.13302  0.09050  0.04937  0.03660  0.02383  0.01778
+a=0.01850  0.13347  0.09025  0.04702  0.03420  0.02138  0.01585
+a=0.02814  0.12713  0.08737  0.04761  0.03429  0.02097  0.01544
+a=0.04280  0.13153  0.08986  0.04819  0.03462  0.02105  0.01543
+a=0.06510  0.13353  0.08960  0.04792  0.03458  0.02125  0.01540
+a=0.09900  0.12571  0.08670  0.04769  0.03445  0.02120  0.01502
+g(b,b) zero between 2 and 2.25
+=== value_iteration_3d (vi_d1_Q8)
+d 1 Q 8 amin 0.008 ratio 1.15 sratio 1.12 B 3.5 n 46 K 109 jumps 1
+        b  1.00000  0.75000  0.50000  0.37500  0.25000  0.18750
+   q_d(b)  0.12500  0.08594  0.04688  0.03385  0.02083  0.01530
+a=0.00800  0.12857  0.09519  0.06283  0.04707  0.03131  0.02348
+a=0.01217  0.13302  0.09050  0.04935  0.03659  0.02382  0.01778
+a=0.01850  0.13347  0.09024  0.04701  0.03418  0.02135  0.01584
+a=0.02814  0.12713  0.08734  0.04756  0.03425  0.02095  0.01542
+a=0.04280  0.13153  0.08984  0.04815  0.03459  0.02103  0.01542
+a=0.06510  0.12656  0.08711  0.04767  0.03445  0.02123  0.01539
+a=0.09900  0.12571  0.08666  0.04762  0.03435  0.02108  0.01494
+g(b,b) zero between 3 and 3.5
+=== value_iteration_3d (vi_loc_Q2)
+d 1 Q 2 amin 0.008 ratio 1.15 sratio 1.12 B 3.5 n 46 K 109 jumps 0
+        b  1.00000  0.75000  0.50000  0.37500  0.25000  0.18750
+   q_d(b)  0.12500  0.08594  0.04688  0.03385  0.02083  0.01530
+a=0.00800 31.88776 23.91582 15.94388 11.95791  7.97194  5.97895
+a=0.01217 20.96672 15.72504 10.48336  7.86252  5.24168  3.93126
+a=0.01850 13.78596 10.33947  6.89298  5.16973  3.44649  2.58487
+a=0.02814  9.06449  6.79837  4.53225  3.39918  2.26612  1.69959
+a=0.04280  5.96005  4.47004  2.98002  2.23502  1.49001  1.11751
+a=0.06510  3.91883  2.93912  1.95941  1.46956  0.97971  0.73478
+a=0.09900  2.57669  1.93252  1.28835  0.96626  0.64417  0.48313
+g(b,b) zero between 3 and 3.5
+=== value_iteration_3d (vx_d1_Q2)
+d 1 Q 2 amin 0.01 ratio 1.12246 sratio 1.3 B 3 n 47 K 162 jumps 1
+        b  1.00000  0.75000  0.50000  0.37500  0.25000  0.18750
+   q_d(b)  0.12500  0.08594  0.04688  0.03385  0.02083  0.01530
+a=0.01000  0.12500  0.09375  0.06250  0.04687  0.03125  0.02344
+a=0.01414  0.12500  0.08732  0.04963  0.03691  0.02419  0.01807
+a=0.02000  0.12500  0.08604  0.04709  0.03435  0.02161  0.01603
+a=0.02828  0.12500  0.08608  0.04716  0.03407  0.02098  0.01544
+a=0.04000  0.12500  0.08604  0.04708  0.03404  0.02101  0.01535
+a=0.05657  0.12500  0.08615  0.04729  0.03416  0.02102  0.01532
+a=0.08000  0.12500  0.08615  0.04730  0.03414  0.02098  0.01507
+a=0.11314  0.12500  0.08624  0.04748  0.03422  0.02096  0.01469
+g(b,b): 0.41395 at 2.5, 0.272521 at 2.75, -0.000000 at 3; zero (lower bound of the constant) >= 2.75, extrapolated 3.2317
+=== value_iteration_3d (vx_d1_Q105)
+d 1 Q 1.05 amin 0.01 ratio 1.12246 sratio 1.3 B 3 n 47 K 155 jumps 1
+        b  1.00000  0.75000  0.50000  0.37500  0.25000  0.18750
+   q_d(b)  0.12500  0.08594  0.04688  0.03385  0.02083  0.01530
+a=0.01000  0.12500  0.09375  0.06250  0.04687  0.03125  0.02344
+a=0.01414  0.12500  0.08732  0.04963  0.03691  0.02419  0.01807
+a=0.02000  0.12500  0.08604  0.04709  0.03435  0.02161  0.01603
+a=0.02828  0.12500  0.08608  0.04716  0.03407  0.02098  0.01544
+a=0.04000  0.12500  0.08604  0.04708  0.03404  0.02101  0.01535
+a=0.05657  0.12500  0.08615  0.04729  0.03416  0.02102  0.01532
+a=0.08000  0.12500  0.08615  0.04730  0.03414  0.02098  0.01507
+a=0.11314  0.12500  0.08624  0.04748  0.03423  0.02098  0.01470
+g(b,b): 0.01215 at 1.875, 0.000080 at 2, -0.000000 at 2.25; zero (lower bound of the constant) >= 2, extrapolated 2.0008
+=== value_iteration_3d (vx_d2_Q3)
+d 2 Q 3 amin 0.01 ratio 1.12246 sratio 1.3 B 3 n 60 K 216 jumps 1
+        b  1.50000  1.31250  1.12500  0.98438  0.84375  0.73828  0.63281  0.55371
+   q_d(b)  0.18750  0.14648  0.10547  0.08789  0.07031  0.05988  0.04944  0.04252
+a=0.01000  0.18750  0.16406  0.14062  0.12305  0.10547  0.09229  0.07910  0.06921
+a=0.01414  0.18750  0.14962  0.11173  0.09670  0.08167  0.07112  0.06063  0.05299
+a=0.02000  0.18750  0.14661  0.10572  0.08943  0.07313  0.06305  0.05311  0.04614
+a=0.02828  0.18750  0.14672  0.10595  0.08839  0.07083  0.06060  0.05038  0.04358
+a=0.04000  0.18750  0.14675  0.10599  0.08840  0.07081  0.06038  0.04995  0.04294
+a=0.05657  0.18750  0.14680  0.10610  0.08849  0.07088  0.06044  0.05000  0.04293
+a=0.08000  0.18718  0.14674  0.10630  0.08866  0.07103  0.06053  0.05002  0.04293
+a=0.11314  0.18301  0.14484  0.10666  0.08894  0.07122  0.06065  0.05009  0.04297
+g(b,b): 1.30000 at 2.5, 1.054346 at 2.75, -0.000000 at 3; zero (lower bound of the constant) >= 2.75, extrapolated 3.8230
+=== value_iteration_3d (vdir_d1_Q2)
+d 1 Q 2 amin 0.01 ratio 1.12246 sratio 1.3 B 3 n 47 K 162 jumps 1
+        b  1.00000  0.75000  0.50000  0.37500  0.25000  0.18750
+   q_d(b)  0.12500  0.08594  0.04688  0.03385  0.02083  0.01530
+a=0.01000  0.12500  0.09375  0.06250  0.04687  0.03125  0.02344
+a=0.01414  0.12500  0.08732  0.04963  0.03691  0.02419  0.01807
+a=0.02000  0.12500  0.08604  0.04709  0.03435  0.02161  0.01603
+a=0.02828  0.12500  0.08608  0.04716  0.03407  0.02098  0.01544
+a=0.04000  0.12500  0.08604  0.04708  0.03404  0.02101  0.01535
+a=0.05657  0.12500  0.08615  0.04729  0.03416  0.02102  0.01532
+a=0.08000  0.12500  0.08615  0.04730  0.03414  0.02098  0.01507
+a=0.11314  0.12500  0.08624  0.04748  0.03422  0.02096  0.01469
+g(b,b): 0.41395 at 2.5, 0.272521 at 2.75, -0.000000 at 3; zero (lower bound of the constant) >= 2.75, extrapolated 3.2317
+=== value_iteration_3d (vdir_d2_Q13)
+d 2 Q 1.3 amin 0.01 ratio 1.12246 sratio 1.3 B 3 n 60 K 216 jumps 1
+        b  1.50000  1.31250  1.12500  0.98438  0.84375  0.73828  0.63281  0.55371
+   q_d(b)  0.18750  0.14648  0.10547  0.08789  0.07031  0.05988  0.04944  0.04252
+a=0.01000  0.18750  0.16406  0.14062  0.12305  0.10547  0.09229  0.07910  0.06921
+a=0.01414  0.18750  0.14962  0.11173  0.09670  0.08167  0.07112  0.06063  0.05299
+a=0.02000  0.18750  0.14661  0.10572  0.08943  0.07313  0.06306  0.05312  0.04615
+a=0.02828  0.18750  0.14673  0.10596  0.08839  0.07083  0.06061  0.05040  0.04359
+a=0.04000  0.18750  0.14675  0.10599  0.08841  0.07082  0.06038  0.04995  0.04295
+a=0.05657  0.18750  0.14681  0.10611  0.08850  0.07088  0.06044  0.05000  0.04294
+a=0.08000  0.18750  0.14695  0.10640  0.08872  0.07103  0.06053  0.05003  0.04293
+a=0.11314  0.18750  0.14708  0.10667  0.08896  0.07126  0.06069  0.05012  0.04300
+g(b,b): 0.05915 at 2.25, 0.018234 at 2.5, -0.000000 at 2.75; zero (lower bound of the constant) >= 2.5, extrapolated 2.6114
+=== near_one_scaled (near_L160)
+L 160 (kappa=2^-L) Jpos 2 Jneg 5 Jp 1 n 400 levels 329
+computed kappa*E_0(u,0)/delta^2 and F*(u,0), and 12*F/u (the theorem: limit F*, sup of 12F/u -> 1)
+ u=0.03125  0.00232  0.00260   0.8908
+ u=0.06250  0.00464  0.00521   0.8904
+ u=0.12500  0.00925  0.01040   0.8882
+ u=0.25000  0.01821  0.02051   0.8739
+ u=0.50000  0.03218  0.03646   0.7723
+ u=0.75000  0.03201  0.03613   0.5121
+ u=1.00000  0.00000  0.00000   0.0000
+sup_u 12F(u,0)/u = 0.8909, i.e. (C(Q)-2Q)/((Q-1)^2 L^2) about 0.1485 (theorem: limit 1/6 = 0.1667)
+table F(u,nu) computed / F*:
+  u=0.25 nu=-0.400: 0.09000 / 0.09551  u=0.25 nu=0.031: 0.01260 / 0.01471  u=0.25 nu=0.124: -0.00638 / -0.00489  u=0.25 nu=0.284: -0.06014 / -0.05956  u=0.25 nu=0.568: -0.24230 / -0.24230
+  u=0.50 nu=-0.400: 0.12738 / 0.13646  u=0.50 nu=0.031: 0.02478 / 0.02873  u=0.50 nu=0.124: 0.00254 / 0.00553  u=0.50 nu=0.284: -0.03951 / -0.03836  u=0.50 nu=0.568: -0.16154 / -0.16154
+  u=0.75 nu=-0.400: 0.10316 / 0.11113  u=0.75 nu=0.031: 0.02649 / 0.03033  u=0.75 nu=0.124: 0.00987 / 0.01294  u=0.75 nu=0.284: -0.01889 / -0.01715  u=0.75 nu=0.568: -0.08077 / -0.08077
+=== near_one_scaled (near_L320)
+L 320 (kappa=2^-L) Jpos 2 Jneg 4 Jp 1 n 710 levels 649
+computed kappa*E_0(u,0)/delta^2 and F*(u,0), and 12*F/u (the theorem: limit F*, sup of 12F/u -> 1)
+ u=0.03125  0.00240  0.00260   0.9228
+ u=0.06250  0.00480  0.00521   0.9225
+ u=0.12500  0.00960  0.01040   0.9214
+ u=0.25000  0.01886  0.02051   0.9055
+ u=0.50000  0.03344  0.03646   0.8027
+ u=0.75000  0.03336  0.03613   0.5337
+ u=1.00000  0.00000  0.00000   0.0000
+sup_u 12F(u,0)/u = 0.9304, i.e. (C(Q)-2Q)/((Q-1)^2 L^2) about 0.1551 (theorem: limit 1/6 = 0.1667)
+table F(u,nu) computed / F*:
+  u=0.25 nu=-0.400: 0.09203 / 0.09551  u=0.25 nu=0.028: 0.01374 / 0.01528  u=0.25 nu=0.111: -0.00309 / -0.00192  u=0.25 nu=0.315: -0.07438 / -0.07396  u=0.25 nu=0.631: -0.29831 / -0.29831
+  u=0.50 nu=-0.400: 0.13073 / 0.13646  u=0.50 nu=0.028: 0.02665 / 0.02949  u=0.50 nu=0.111: 0.00624 / 0.00859  u=0.50 nu=0.315: -0.04931 / -0.04849  u=0.50 nu=0.631: -0.19887 / -0.19887
+  u=0.75 nu=-0.400: 0.10619 / 0.11113  u=0.75 nu=0.028: 0.02827 / 0.03091  u=0.75 nu=0.111: 0.01300 / 0.01523  u=0.75 nu=0.315: -0.02425 / -0.02302  u=0.75 nu=0.631: -0.09944 / -0.09944
+=== check_supersolution_near_one (sup_d1_a)
+d 1 kappa=2^-4000 precision 8448 bits, Kfactor 1.0 theta*Kd*ell = 2.727272727272727 m = 2.0066042177275696
+A concavity    tests   19483  violations 0  min of value/scale -inf at ('2^-3988', '-1.6186e+00', '2^-5198', '0.0000e+00', '3.6732e-01')
+B diag         tests   20000  violations 0  min of value/scale 0.0000e+00 at ('-2^-4422', '0.0000e+00')
+B u=1          tests   20000  violations 0  min of value/scale 1.0006e-01 at ('1.0000e+00', '0.0000e+00')
+C (Gamma=0)    tests    7837  violations 0  min of value/scale -2^-8444 at ('4.1826e-01', '1.3026e+00', '2^-1417', '1.3026e+00')
+C (Gamma>0)    tests    5866  violations 0  min of value/scale -2^-8448 at ('2^-1026', '1.0000e+00', '2^-3997', '1.0000e+00')
+=== check_supersolution_near_one (sup_d1_b)
+d 1 kappa=2^-9000 precision 18452 bits, Kfactor 1.0 theta*Kd*ell = 6.136363636363637 m = 3.628464650160227
+A concavity    tests    4886  violations 0  min of value/scale -inf at ('5.1953e-01', '-1.0580e+00', '-0.0000e+00', '-2^-11628', '2^-11315')
+B diag         tests    5000  violations 0  min of value/scale 0.0000e+00 at ('-2^-8988', '0.0000e+00')
+B u=1          tests    5000  violations 0  min of value/scale 1.0006e-01 at ('1.0000e+00', '2^-8583')
+C (Gamma=0)    tests    1991  violations 0  min of value/scale -2^-18451 at ('2.1578e-02', '2^-5371', '2.1578e-02', '2^-5371')
+C (Gamma>0)    tests    1447  violations 0  min of value/scale -2^-18452 at ('2^-4952', '1.0000e+00', '2^-8996', '1.0000e+00')
+=== check_supersolution_near_one (sup_d1_K07)
+VIOLATION C (Gamma>0) -7.5768827160185361684e-1923 ('4.7740e-02', '2^-2378', '4.7740e-02', '2^-3998')
+VIOLATION C (Gamma>0) -3.8626132797858220829e-1457 ('6.2606e-251', '9.2719e-01', '2^-3997', '9.2719e-01')
+VIOLATION C (Gamma>0) -7.24593138727871662e-1227 ('5.4342e-21', '1.7735e-01', '2^-3999', '1.7735e-01')
+d 1 kappa=2^-4000 precision 8448 bits, Kfactor 0.7 theta*Kd*ell = 2.727272727272727 m = 2.0066042177275696
+A concavity    tests    4873  violations 0  min of value/scale -inf at ('4.4647e-01', '7.4688e-02', '0.0000e+00', '2^-5172', '2^-3943')
+B diag         tests    5000  violations 0  min of value/scale 0.0000e+00 at ('-6.1428e-135', '0.0000e+00')
+B u=1          tests    5000  violations 0  min of value/scale 1.0006e-01 at ('1.0000e+00', '2^-2744')
+C (Gamma=0)    tests    1969  violations 0  min of value/scale -2^-8447 at ('2.6731e-178', '4.9438e-01', '2.6731e-178', '4.9438e-01')
+C (Gamma>0)    tests    1449  violations 242  min of value/scale -2^-4003 at ('2^-1573', '2^-1729', '2^-3997', '2^-1729')
+=== check_supersolution_near_one (sup2_d1)
+d 1 kappa=2^-12000 precision 24456 bits, Kfactor 1.0 theta*Kd*ell = 8.181818181818182 m = 4.203828795063789
+A concavity    tests    2931  violations 0  min of value/scale -inf at ('1.0000e+00', '9.6752e-01', '-0.0000e+00', '-2^-15395', '2^-20198')
+B diag         tests    3000  violations 0  min of value/scale 0.0000e+00 at ('-1.2159e+00', '0.0000e+00')
+B u=1          tests    3000  violations 0  min of value/scale 1.0006e-01 at ('1.0000e+00', '2^-25259')
+C (Gamma=0)    tests    1121  violations 0  min of value/scale -2^-24456 at ('2^-11986', '2^-3515', '2^-11986', '2^-3515')
+C (Gamma>0)    tests     912  violations 0  min of value/scale -2^-24456 at ('2^-2897', '1.0000e+00', '2^-12001', '1.0000e+00')
+=== check_supersolution_near_one (sup2_d2)
+d 2 kappa=2^-6000 precision 12452 bits, Kfactor 1.0 theta*Kd*ell = 6.136363636363637 m = 3.628464650160227
+A concavity    tests    5860  violations 0  min of value/scale -inf at ('-2^-1897', '-7.4999e-01', '0.0000e+00', '2^-7793', '2^-7444')
+B diag         tests    6000  violations 0  min of value/scale 0.0000e+00 at ('-1.6548e+00', '0.0000e+00')
+B u=1          tests    6000  violations 0  min of value/scale 1.0006e-01 at ('1.0000e+00', '2^-2168')
+C (Gamma=0)    tests    2350  violations 0  min of value/scale -2^-12451 at ('2^-3716', '2^-1845', '2^-3716', '2^-1845')
+C (Gamma>0)    tests    1755  violations 0  min of value/scale 0.0000e+00 at ('2^-2957', '1.0000e+00', '2^-5997', '1.0000e+00')
+=== check_supersolution_near_one (sup2_d3)
+d 3 kappa=2^-6000 precision 12452 bits, Kfactor 1.0 theta*Kd*ell = 9.545454545454545 m = 4.012130154718306
+A concavity    tests    5844  violations 0  min of value/scale -inf at ('7.5245e-01', '5.3201e-01', '-0.0000e+00', '-2^-7795', '0.0000e+00')
+B diag         tests    6000  violations 0  min of value/scale 0.0000e+00 at ('-2^-5870', '0.0000e+00')
+B u=1          tests    6000  violations 0  min of value/scale 1.0006e-01 at ('1.0000e+00', '9.1682e-01')
+C (Gamma=0)    tests    2294  violations 0  min of value/scale -2^-12445 at ('1.0793e+00', '5.9684e-01', '1.0793e+00', '2^-5996')
+C (Gamma>0)    tests    1797  violations 0  min of value/scale 0.0000e+00 at ('1.0000e+00', '2^-2535', '1.0000e+00', '2^-5997')
+=== check_supersolution_near_one (sup2_d3_K07)
+VIOLATION C (Gamma>0) -3.1190663255752171686e-2776 ('2^-3216', '8.2344e-01', '2^-7792', '8.2344e-01')
+VIOLATION C (Gamma>0) -5.8511752467363422175e-2959 ('2^-2697', '2^-1128', '2^-2697', '2^-1419')
+VIOLATION C (Gamma>0) -1.1970108921752940693e-3374 ('2^-4700', '4.9243e-153', '2^-5482', '4.9243e-153')
+d 3 kappa=2^-6000 precision 12452 bits, Kfactor 0.7 theta*Kd*ell = 9.545454545454545 m = 4.012130154718306
+A concavity    tests    2944  violations 0  min of value/scale -inf at ('2^-5987', '-6.0587e-01', '2^-7765', '0.0000e+00', '2^-2573')
+B diag         tests    3000  violations 0  min of value/scale 0.0000e+00 at ('-2^-1544', '0.0000e+00')
+B u=1          tests    3000  violations 0  min of value/scale 1.0006e-01 at ('1.0000e+00', '2^-9908')
+C (Gamma=0)    tests    1218  violations 0  min of value/scale -2^-12452 at ('2^-1266', '7.0571e-01', '2^-1266', '7.0571e-01')
+C (Gamma>0)    tests     865  violations 154  min of value/scale -2^-6000 at ('2^-2154', '2^-2978', '2^-2154', '2^-5997')
+=== check_lemma5
+d 1 A 0.0 min J(s)/(s-1)^2 = 4.258e-06 tests 972147 min (LHS-RHS)/(1+x) = 3.025e-07
+     with 0.9*K_d instead of K_d: min of the difference at xi=1, relative: -3.851e-02 (negative = (8.5) fails)
+d 2 A 0.0 min J(s)/(s-1)^2 = 4.258e-06 tests 949263 min (LHS-RHS)/(1+x) = 1.096e-07
+     with 0.9*K_d instead of K_d: min of the difference at xi=1, relative: -3.851e-02 (negative = (8.5) fails)
+d 3 A 0.5 min J(s)/(s-1)^2 = 3.194e-06 tests 922745 min (LHS-RHS)/(1+x) = 5.882e-07
+     with 0.9*K_d instead of K_d: min of the difference at xi=1, relative: -2.888e-02 (negative = (8.5) fails)
+d 3 A 0.0 min J(s)/(s-1)^2 = -4.117e-02 tests 925448 min (LHS-RHS)/(1+x) = -1.371e-03
+     with 0.9*K_d instead of K_d: min of the difference at xi=1, relative: -2.888e-02 (negative = (8.5) fails)
+=== check_theorem8_lp
+d 1 q 2.0000 theta_d = 0.75733 LP, K=16,32,64,128: ['0.74390', '0.75370', '0.75637', '0.75706']
+d 2 q 1.3333 theta_d = 1.01974 LP, K=16,32,64,128: ['1.00586', '1.01588', '1.01875', '1.01949']
+d 3 q 1.1429 theta_d = 1.24271 LP, K=16,32,64,128: ['1.22902', '1.23905', '1.24174', '1.24244']
+d 4 q 1.0667 theta_d = 1.42498 LP, K=16,32,64,128: ['1.40850', '1.42120', '1.42390', '1.42473']
+d 6 q 1.0159 theta_d = 1.68333 LP, K=16,32,64,128: ['1.66406', '1.67960', '1.68235', '1.68305']
+=== check_theorem9_auxiliary
+d 1 ok: convexity, Y[phi]>=y0, (Y1), (Y2), recursion = q_d(b_n); min(Y1 margin) 0.00e+00
+d 2 ok: convexity, Y[phi]>=y0, (Y1), (Y2), recursion = q_d(b_n); min(Y1 margin) 0.00e+00
+d 3 ok: convexity, Y[phi]>=y0, (Y1), (Y2), recursion = q_d(b_n); min(Y1 margin) 0.00e+00
+d 4 ok: convexity, Y[phi]>=y0, (Y1), (Y2), recursion = q_d(b_n); min(Y1 margin) 0.00e+00
+d 5 ok: convexity, Y[phi]>=y0, (Y1), (Y2), recursion = q_d(b_n); min(Y1 margin) 0.00e+00
+delta 0.3 min (a^2w)''/delta^2 = -1.656 (claimed >= -8), max|(a^2w)'|/a = 2.000 (claimed <= 4)
+delta 0.1 min (a^2w)''/delta^2 = -2.125 (claimed >= -8), max|(a^2w)'|/a = 2.000 (claimed <= 4)
+delta 0.01 min (a^2w)''/delta^2 = -2.456 (claimed >= -8), max|(a^2w)'|/a = 2.000 (claimed <= 4)
+=== check_theorem7_majorant
+Q 1.01 min concavity defect -3.33e-16, min of (ii) 2.84e-11, min of (iii) 0.00e+00, |T(.,Q)-(8.7a)| 2.7e-16 (grid in t: errors of order 1e-6 are expected)
+Q 1.2 min concavity defect -4.44e-16, min of (ii) 2.12e-08, min of (iii) 0.00e+00, |T(.,Q)-(8.7a)| 4.4e-16 (grid in t: errors of order 1e-6 are expected)
+Q 2.0 min concavity defect -6.94e-16, min of (ii) 2.36e-07, min of (iii) 0.00e+00, |T(.,Q)-(8.7a)| 4.4e-16 (grid in t: errors of order 1e-6 are expected)
+Q 7.0 min concavity defect -2.22e-15, min of (ii) 1.27e-07, min of (iii) 0.00e+00, |T(.,Q)-(8.7a)| 2.7e-15 (grid in t: errors of order 1e-6 are expected)
+Q 100.0 min concavity defect -4.26e-14, min of (ii) 3.85e-08, min of (iii) 0.00e+00, |T(.,Q)-(8.7a)| 4.3e-14 (grid in t: errors of order 1e-6 are expected)
+=== check_theorem8_supersolution
+d 2 theta' 1.15 theta 1.3 mu 0.1342 violations/tests {'conc': '0/40000', 'mono': '0/40000', 'zero': '0/40000', 'obst': '0/40000', 'jump': '0/40000'} worst jump defect/|x| None
+d 3 theta' 1.3 theta 1.5 mu 0.0386 violations/tests {'conc': '0/40000', 'mono': '0/40000', 'zero': '0/40000', 'obst': '0/40000', 'jump': '0/40000'} worst jump defect/|x| None
+d 2 theta' 1.08 theta 1.14 mu 0.0452 violations/tests {'conc': '0/20000', 'mono': '0/20000', 'zero': '0/20000', 'obst': '0/20000', 'jump': '0/20000'} worst jump defect/|x| None
+d 2 theta' 1.15 theta 1.3 mu 0.1342 violations/tests {'conc': '0/20000', 'mono': '0/20000', 'zero': '0/20000', 'obst': '0/20000', 'jump': '92/20000'} worst jump defect/|x| -0.2191213625885201
+=== check_facts_section5 (last run)
+Q 2 pieces 5 r at the end 5.8448 {'S_b': 0.0647, 'h_bb(max)': 1.89e-12, 'W4': 3.82e-05, 'conc a': -7.9e-05, 'exp': 0.0178} check (2.1): 1.7e-16
+Q 1.2 pieces 3 r at the end 2.8636 {'S_b': 0.156, 'h_bb(max)': 5.58e-11, 'W4': 0.013, 'conc a': -7.03e-06, 'exp': 0.0158} check (2.1): 5.6e-16
+Q 5 pieces 8 r at the end 15.3645 {'S_b': 0.0118, 'h_bb(max)': -0.000388, 'W4': 0.015, 'conc a': -0.000291, 'exp': 0.0196} check (2.1): 5.6e-16

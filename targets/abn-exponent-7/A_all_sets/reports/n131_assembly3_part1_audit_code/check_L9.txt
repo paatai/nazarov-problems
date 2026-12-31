@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+24049 random unions, 12 choices of (kappa', lambda) each: largest |W_h minus Omega|/(4 kappa' |Omega|) = 0.006 (claim <= 1)

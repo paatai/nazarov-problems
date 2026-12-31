@@ -55,7 +55,7 @@ F. L. Nazarov, Local estimates for exponential polynomials and their application
 | targets/turan-measurable-sharp/blind_reconstruction_O1.md | new | 77c597c551fbab5997b6864b11e73256 |
 | targets/turan-measurable-sharp/blind_statements_O1.md | new | 6148b39e4ec49098a5618763425e6d55 |
 
-The reports in `targets/` are unchanged copies of the files in EX. The own programs of the two checkers (`n129_C_audit_code/`, `n129_C_blind_code/`, `n129_O1_blind_code/`) and `code_C/` are not copied.
+The reports in `targets/` are unchanged copies of the files in EX. The own programs of the two checkers (`n129_C_audit_code/`, `n129_C_blind_code/`, `n129_O1_blind_code/`) and `code_C/` are not copied. *Added later, 31 December 2026:* the programs of the two checkers are here now, under the names used in the reports (`n129_O1_blind_code/` in `targets/turan-measurable-sharp/`); no proof depends on them.
 
 One line of `targets/turan-measurable-sharp/AUDIT.md` (commit 3052cc82f) has to be changed by the coordinator. Replace "Its Section 10 is new, has one proof and waits for a second reader." by: "Version 1.3, 30 December 2026: only the abstract changed. Section 10 is verified: blind reconstruction with a different proof, all four claims PROVED (`blind_reconstruction_O1.md`)."
 

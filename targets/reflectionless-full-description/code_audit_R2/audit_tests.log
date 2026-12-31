@@ -1,0 +1,7 @@
+# Curated by Paata Ivanisvili
+# second run; the first run (1500 trials) is quoted in the report
+{'n7': 454, 'bad7': 0, 'min7': np.float64(1.0), 'n9': 454, 'bad9': 0, 'bad6': 0, 'n2': 880, 'max2': np.float64(0.005694664634444108), 'skip': 446}
+two-sided 0.3 1.0 spread of log(gap ratio) for m=5,15,30,60: ['6.7e-01', '2.7e-01', '1.2e-01', '5.6e-02']
+two-sided 0.3 3.0 spread of log(gap ratio) for m=5,15,30,60: ['4.9e-02', '8.8e-03', '7.7e-03', '3.4e-03']
+two-sided 0.7 1.0 spread of log(gap ratio) for m=5,15,30,60: ['2.8e-01', '9.0e-02', '3.8e-02', '1.8e-02']
+two-sided 0.7 3.0 spread of log(gap ratio) for m=5,15,30,60: ['9.4e-02', '8.9e-03', '4.8e-03', '2.8e-03']

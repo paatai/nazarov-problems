@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Lemma 3.4: min of log-ratio steps (should be >=0): 0.03719318519094905  residual 2.2609802918793775e-11
+Lemma 3.5: max of log-ratio steps (should be <=0): -0.011101218193850224  min log ratio (>=0): 0.0007493604916159973 cases 40 residual 1.842329711010393e-08
+Lemma 4.2(a): max a y^(1+b)/n /C1 = 0.00654524349080853  (c): max N/(a y^(1+b)) = 2.11225540950882  balance: max N/n = 2.5332893820011377

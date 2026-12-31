@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+J3 1-jet,1-jet exponents ['4.9946', '4.9986']
+J3 red.2-jet,1-jet exponents ['7.995', '7.9987']
+A3 max ratio first ineq. 0.277, second 0.988 (must be <= 1)
+ratios (must be <= 1): {'F1': 0.997, 'F2': 0.517, 'F3': 0.082, 'b1': 0.999, 'b2': 1.0, 'III': 0.481}

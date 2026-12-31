@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+(i) max a(p), p <= 3/2: 0.6979 at 0.950 (claim .84); max a+b, p >= 3/2: 1.9298 at p = 1.741 (claim 1.985); rho(3/2) = 0.3398
+(ii) Lemma 18: 21103 random sets, smallest d log(32q/G)/q = 4.231 (claim >= .29)
+(iii) Lemma 6: 30000 sequences with minimal M_k, violated 0, largest c_2P/(8 sum M) = 0.290 (claim <= 1)

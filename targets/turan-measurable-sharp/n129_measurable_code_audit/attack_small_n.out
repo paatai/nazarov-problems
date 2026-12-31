@@ -1,0 +1,218 @@
+Curated by Paata Ivanisvili
+attack_small_n: all runs (arguments: N delta seed=1 starts=6 steps=900 M=1500 Smin; final values on a grid of 60000 points)
+N=2 delta=0.02 Smin=0 small spread  F/2^(2N-1)=0.97626  F/(delta^N T_N)=0.99614  A-value e^(logF/N)=2.7947 | lam: 0 7.616e-05 -0.0003437 | zeros: 0.01742+0i 0.003251+0i
+N=2 delta=0.02 Smin=0 progression   F/2^(2N-1)=0.61835  F/(delta^N T_N)=0.63094  A-value e^(logF/N)=2.2241 | lam: 0 3.81e-05 5.403e-05 | zeros: 0.2201+0i 0.2059+0i
+N=2 delta=0.02 Smin=0 two clusters  F/2^(2N-1)=0.97473  F/(delta^N T_N)=0.99457  A-value e^(logF/N)=2.7925 | lam: 0 0.0003519 0.0004649 | zeros: 0.01742+0i 0.003246+0i
+N=2 delta=0.02 Smin=0 two scales    F/2^(2N-1)=0.97674  F/(delta^N T_N)=0.99662  A-value e^(logF/N)=2.7953 | lam: 0 0.002104 0.001672 | zeros: 0.003255+0i 0.01742+0i
+N=2 delta=0.02 Smin=0 uniform       F/2^(2N-1)=0.97838  F/(delta^N T_N)=0.99830  A-value e^(logF/N)=2.7977 | lam: 0 0.0003764 -1.571e-06 | zeros: 0.0174+0i 0.003258+0i
+N=2 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.98005
+N=2 delta=0.02 Smin=12 small spread  F/2^(2N-1)=0.35023  F/(delta^N T_N)=0.35736  A-value e^(logF/N)=1.6739 | lam: 0 6.56 13.12 | zeros: 0.01233+0.00068i 0.963+0.00078i
+N=2 delta=0.02 Smin=12 progression   F/2^(2N-1)=0.37565  F/(delta^N T_N)=0.38329  A-value e^(logF/N)=1.7335 | lam: 0 6.498 13 | zeros: 0.01647-5.3e-05i 0.9905+0i
+N=2 delta=0.02 Smin=12 two clusters  F/2^(2N-1)=0.17884  F/(delta^N T_N)=0.18248  A-value e^(logF/N)=1.1961 | lam: 0 0.8884 12 | zeros: 0.02008-2.1e-05i 0.005915-0.0001i
+N=2 delta=0.02 Smin=12 two scales    F/2^(2N-1)=0.17869  F/(delta^N T_N)=0.18233  A-value e^(logF/N)=1.1956 | lam: 0 12 0.8886 | zeros: 0.005913-1.2e-05i 0.02009-6e-05i
+N=2 delta=0.02 Smin=12 uniform       F/2^(2N-1)=0.17897  F/(delta^N T_N)=0.18261  A-value e^(logF/N)=1.1966 | lam: 0 12 11.11 | zeros: 0.01942+3e-06i 0.005251+2.1e-05i
+N=2 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.98005
+N=2 delta=0.02 Smin=40 small spread  F/2^(2N-1)=0.04799  F/(delta^N T_N)=0.04897  A-value e^(logF/N)=0.6196 | lam: 0 40 0.1042 | zeros: 0.003265-8.8e-05i 0.01742-0.00037i
+N=2 delta=0.02 Smin=40 progression   F/2^(2N-1)=0.14487  F/(delta^N T_N)=0.14782  A-value e^(logF/N)=1.0765 | lam: 0 20.14 40.28 | zeros: 0.02035+0i 0.9596+5.1e-06i
+N=2 delta=0.02 Smin=40 two clusters  F/2^(2N-1)=0.04802  F/(delta^N T_N)=0.04900  A-value e^(logF/N)=0.6198 | lam: 0 0.1081 40 | zeros: 0.01807-5.2e-05i 0.003924-0.00025i
+N=2 delta=0.02 Smin=40 two scales    F/2^(2N-1)=0.04792  F/(delta^N T_N)=0.04889  A-value e^(logF/N)=0.6191 | lam: 0 40 0.1179 | zeros: 0.005268-0.00011i 0.01942-0.00038i
+N=2 delta=0.02 Smin=40 uniform       F/2^(2N-1)=0.04807  F/(delta^N T_N)=0.04905  A-value e^(logF/N)=0.6201 | lam: 0 39.9 40 | zeros: 0.0174+0.00011i 0.003259+0.0002i
+N=2 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.98005
+N=2 delta=0.05 Smin=0 small spread  F/2^(2N-1)=0.94911  F/(delta^N T_N)=0.99874  A-value e^(logF/N)=2.7555 | lam: 0 -3.634e-05 -2.403e-05 | zeros: 0.04302+0i 0.007658+0i
+N=2 delta=0.05 Smin=0 progression   F/2^(2N-1)=0.94911  F/(delta^N T_N)=0.99873  A-value e^(logF/N)=2.7555 | lam: 0 0.0007284 0.0009126 | zeros: 0.007654+0i 0.043+0i
+N=2 delta=0.05 Smin=0 two clusters  F/2^(2N-1)=0.94794  F/(delta^N T_N)=0.99751  A-value e^(logF/N)=2.7538 | lam: 0 -0.0003503 -7.532e-05 | zeros: 0.008317+0i 0.04368+0i
+N=2 delta=0.05 Smin=0 two scales    F/2^(2N-1)=0.93532  F/(delta^N T_N)=0.98422  A-value e^(logF/N)=2.7354 | lam: 0 -0.001511 -0.001487 | zeros: 0.0478+0i 0.01254+0i
+N=2 delta=0.05 Smin=0 uniform       F/2^(2N-1)=0.94855  F/(delta^N T_N)=0.99815  A-value e^(logF/N)=2.7547 | lam: 0 -0.001302 0.0006379 | zeros: 0.9923+0i 0.957+0i
+N=2 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.95031
+N=2 delta=0.05 Smin=12 small spread  F/2^(2N-1)=0.27262  F/(delta^N T_N)=0.28688  A-value e^(logF/N)=1.4768 | lam: 0 14.25 7.127 | zeros: 0.0563-0.0033i 0.9561-0.003i
+N=2 delta=0.05 Smin=12 progression   F/2^(2N-1)=0.33076  F/(delta^N T_N)=0.34805  A-value e^(logF/N)=1.6267 | lam: 0 6.859 13.72 | zeros: 0.06737+0i 0.9659-2.3e-05i
+N=2 delta=0.05 Smin=12 two clusters  F/2^(2N-1)=0.17778  F/(delta^N T_N)=0.18707  A-value e^(logF/N)=1.1926 | lam: 0 0.8486 12 | zeros: 0.01033-7e-05i 0.04567-0.00024i
+N=2 delta=0.05 Smin=12 two scales    F/2^(2N-1)=0.11096  F/(delta^N T_N)=0.11676  A-value e^(logF/N)=0.9422 | lam: 0 12 6.001 | zeros: 0.4917+0i 0.4563+0i
+N=2 delta=0.05 Smin=12 uniform       F/2^(2N-1)=0.17805  F/(delta^N T_N)=0.18736  A-value e^(logF/N)=1.1935 | lam: 0 12 11.14 | zeros: 0.043+0.00015i 0.007663+0.00016i
+N=2 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.95031
+N=2 delta=0.05 Smin=40 small spread  F/2^(2N-1)=0.14726  F/(delta^N T_N)=0.15496  A-value e^(logF/N)=1.0854 | lam: 0 40.11 20.05 | zeros: 0.01276+0i 0.02126-0.00036i
+N=2 delta=0.05 Smin=40 progression   F/2^(2N-1)=0.14899  F/(delta^N T_N)=0.15678  A-value e^(logF/N)=1.0917 | lam: 0 20.01 40.02 | zeros: 0.3614+0i 0.3699+0i
+N=2 delta=0.05 Smin=40 two clusters  F/2^(2N-1)=0.04632  F/(delta^N T_N)=0.04874  A-value e^(logF/N)=0.6087 | lam: 0 0.2504 40 | zeros: 0.04706-0.002i 0.01181-0.00081i
+N=2 delta=0.05 Smin=40 two scales    F/2^(2N-1)=0.03106  F/(delta^N T_N)=0.03268  A-value e^(logF/N)=0.4984 | lam: 0 40 0.8041 | zeros: 0.3869-0.00064i 0.3518-0.00076i
+N=2 delta=0.05 Smin=40 uniform       F/2^(2N-1)=0.14455  F/(delta^N T_N)=0.15211  A-value e^(logF/N)=1.0754 | lam: 0 20.26 40.53 | zeros: 0.05592+0.00066i 0.06453+0i
+N=2 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.95031
+N=2 delta=0.2 Smin=0 small spread  F/2^(2N-1)=0.80426  F/(delta^N T_N)=0.99909  A-value e^(logF/N)=2.5366 | lam: 0 -3.634e-05 -2.403e-05 | zeros: 0.171+0i 0.02962+0i
+N=2 delta=0.2 Smin=0 progression   F/2^(2N-1)=0.80402  F/(delta^N T_N)=0.99878  A-value e^(logF/N)=2.5362 | lam: 0 2.988e-05 -0.0001291 | zeros: 0.02961+0i 0.171+0i
+N=2 delta=0.2 Smin=0 two clusters  F/2^(2N-1)=0.80450  F/(delta^N T_N)=0.99938  A-value e^(logF/N)=2.5369 | lam: 0 -0.001269 -3.073e-05 | zeros: 0.1709+0i 0.02953+0i
+N=2 delta=0.2 Smin=0 two scales    F/2^(2N-1)=0.80368  F/(delta^N T_N)=0.99836  A-value e^(logF/N)=2.5356 | lam: 0 0.0002827 0.001734 | zeros: 0.171+0i 0.02963+0i
+N=2 delta=0.2 Smin=0 uniform       F/2^(2N-1)=0.80424  F/(delta^N T_N)=0.99906  A-value e^(logF/N)=2.5365 | lam: 0 0.0009271 0.0006145 | zeros: 0.171+0i 0.02959+0i
+N=2 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.80500
+N=2 delta=0.2 Smin=12 small spread  F/2^(2N-1)=0.16307  F/(delta^N T_N)=0.20257  A-value e^(logF/N)=1.1422 | lam: 0 9.855 19.71 | zeros: 0.1192+3.6e-05i 0.827+6.9e-05i
+N=2 delta=0.2 Smin=12 progression   F/2^(2N-1)=0.31146  F/(delta^N T_N)=0.38691  A-value e^(logF/N)=1.5785 | lam: 0 7.148 14.3 | zeros: 0.1029-7.2e-05i 0.9114-0.00011i
+N=2 delta=0.2 Smin=12 two clusters  F/2^(2N-1)=0.16199  F/(delta^N T_N)=0.20123  A-value e^(logF/N)=1.1384 | lam: 0 12 11.42 | zeros: 0.03027+0.0025i 0.1704+0.0029i
+N=2 delta=0.2 Smin=12 two scales    F/2^(2N-1)=0.16198  F/(delta^N T_N)=0.20121  A-value e^(logF/N)=1.1383 | lam: 0 12 0.5773 | zeros: 0.1704-0.0035i 0.03017-0.0042i
+N=2 delta=0.2 Smin=12 uniform       F/2^(2N-1)=0.16196  F/(delta^N T_N)=0.20119  A-value e^(logF/N)=1.1383 | lam: 0 12 11.45 | zeros: 0.1705+0.0033i 0.03032+0.0021i
+N=2 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.80500
+N=2 delta=0.2 Smin=40 small spread  F/2^(2N-1)=0.15624  F/(delta^N T_N)=0.19409  A-value e^(logF/N)=1.1180 | lam: 0 40.03 20.01 | zeros: 0.0146+0i 0.04972-0.0016i
+N=2 delta=0.2 Smin=40 progression   F/2^(2N-1)=0.15830  F/(delta^N T_N)=0.19664  A-value e^(logF/N)=1.1253 | lam: 0 20 40 | zeros: 0.01359+0i 0.04876+0i
+N=2 delta=0.2 Smin=40 two clusters  F/2^(2N-1)=0.06365  F/(delta^N T_N)=0.07907  A-value e^(logF/N)=0.7136 | lam: 0 49.82 49.81 | zeros: 0.1002-0.013i 0.1902+0.023i
+N=2 delta=0.2 Smin=40 two scales    F/2^(2N-1)=0.06205  F/(delta^N T_N)=0.07708  A-value e^(logF/N)=0.7046 | lam: 0 43.94 -0.1564 | zeros: 0.196-0.03i 0.1013+0.034i
+N=2 delta=0.2 Smin=40 uniform       F/2^(2N-1)=0.14275  F/(delta^N T_N)=0.17733  A-value e^(logF/N)=1.0686 | lam: 0 20.96 41.92 | zeros: 0.05843+0i 0.09352+0i
+N=2 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.80500
+N=3 delta=0.02 Smin=0 small spread  F/2^(2N-1)=0.96077  F/(delta^N T_N)=0.99026  A-value e^(logF/N)=3.1327 | lam: 0 0.001961 0.000772 0.0008053 | zeros: 0.002305+0i 0.01099+0i 0.01966+0i
+N=3 delta=0.02 Smin=0 progression   F/2^(2N-1)=0.14558  F/(delta^N T_N)=0.15005  A-value e^(logF/N)=1.6701 | lam: 0 0.0007081 0.002057 0.002466 | zeros: 0.4505+0i 0.4426+0i 0.4595+0i
+N=3 delta=0.02 Smin=0 two clusters  F/2^(2N-1)=0.96152  F/(delta^N T_N)=0.99103  A-value e^(logF/N)=3.1335 | lam: 0 0.006548 0.002962 0.00409 | zeros: 0.011+0i 0.002317+0i 0.01967+0i
+N=3 delta=0.02 Smin=0 two scales    F/2^(2N-1)=0.29794  F/(delta^N T_N)=0.30708  A-value e^(logF/N)=2.1204 | lam: 0 0.00256 -0.004441 -0.001936 | zeros: 0.00292+0i 0.03182+0i 0.01463+0i
+N=3 delta=0.02 Smin=0 uniform       F/2^(2N-1)=0.95315  F/(delta^N T_N)=0.98240  A-value e^(logF/N)=3.1244 | lam: 0 0.006524 0.004107 0.003728 | zeros: 0.004983+0i 0.02233+0i 0.01367+0i
+N=3 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.97022
+N=3 delta=0.02 Smin=12 small spread  F/2^(2N-1)=0.25215  F/(delta^N T_N)=0.25989  A-value e^(logF/N)=2.0057 | lam: 0 11.02 11.02 12 | zeros: 0.01902+0.00018i 0.01034+1.4e-05i 0.001656+0i
+N=3 delta=0.02 Smin=12 progression   F/2^(2N-1)=0.06468  F/(delta^N T_N)=0.06666  A-value e^(logF/N)=1.2744 | lam: 0 2.322 10.32 12.12 | zeros: 0.03165-0.00071i 0.9305+0.007i 0.01442+0i
+N=3 delta=0.02 Smin=12 two clusters  F/2^(2N-1)=0.25356  F/(delta^N T_N)=0.26135  A-value e^(logF/N)=2.0095 | lam: 0 11.02 11.02 12 | zeros: 0.01967+1.2e-05i 0.011+0i 0.002341+0i
+N=3 delta=0.02 Smin=12 two scales    F/2^(2N-1)=0.00911  F/(delta^N T_N)=0.00939  A-value e^(logF/N)=0.6630 | lam: 0 12 1.059 1.058 | zeros: 0.00291+0i 0.1373-1.4e-05i 0.01608-2.3e-06i
+N=3 delta=0.02 Smin=12 uniform       F/2^(2N-1)=0.24852  F/(delta^N T_N)=0.25615  A-value e^(logF/N)=1.9961 | lam: 0 0.9877 0.9877 12 | zeros: 0.011-1e-05i 0.02833+0i 0.01967-1.3e-05i
+N=3 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.97022
+N=3 delta=0.02 Smin=40 small spread  F/2^(2N-1)=0.07334  F/(delta^N T_N)=0.07559  A-value e^(logF/N)=1.3289 | lam: 0 40.01 0.3199 0.3213 | zeros: 0.001681-3e-05i 0.01033-9.7e-05i 0.019-2.7e-05i
+N=3 delta=0.02 Smin=40 progression   F/2^(2N-1)=0.00340  F/(delta^N T_N)=0.00351  A-value e^(logF/N)=0.4775 | lam: 0 106 105.8 105.6 | zeros: 0.01056+0i 0.08923+0i 0.004697+4.4e-05i
+N=3 delta=0.02 Smin=40 two clusters  F/2^(2N-1)=0.07300  F/(delta^N T_N)=0.07524  A-value e^(logF/N)=1.3269 | lam: 0 0.3293 0.3289 40 | zeros: 0.01167-0.00012i 0.003004-2.5e-05i 0.02034-4.5e-05i
+N=3 delta=0.02 Smin=40 two scales    F/2^(2N-1)=0.00335  F/(delta^N T_N)=0.00345  A-value e^(logF/N)=0.4750 | lam: 0 50.96 0.3871 37.42 | zeros: 0.01032-3.9e-06i 0.2178-0.0081i 0.019-3.1e-05i
+N=3 delta=0.02 Smin=40 uniform       F/2^(2N-1)=0.07290  F/(delta^N T_N)=0.07513  A-value e^(logF/N)=1.3262 | lam: 0 0.3267 0.3279 40 | zeros: 0.002994-1.5e-05i 0.02033-1.4e-05i 0.01167-0.00014i
+N=3 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.97022
+N=3 delta=0.05 Smin=0 small spread  F/2^(2N-1)=0.92010  F/(delta^N T_N)=0.99320  A-value e^(logF/N)=3.0879 | lam: 0 0.0002434 0.0009128 0.001404 | zeros: 0.02527+0i 0.047+0i 0.003737+0i
+N=3 delta=0.05 Smin=0 progression   F/2^(2N-1)=0.37778  F/(delta^N T_N)=0.40779  A-value e^(logF/N)=2.2951 | lam: 0 0.005448 0.008095 0.006301 | zeros: 0.2537+0i 0.2753+0i 0.297+0i
+N=3 delta=0.05 Smin=0 two clusters  F/2^(2N-1)=0.92293  F/(delta^N T_N)=0.99625  A-value e^(logF/N)=3.0911 | lam: 0 -7.695e-05 -0.0007745 0.0006333 | zeros: 0.04766+0i 0.004353+0i 0.026+0i
+N=3 delta=0.05 Smin=0 two scales    F/2^(2N-1)=0.90958  F/(delta^N T_N)=0.98184  A-value e^(logF/N)=3.0761 | lam: 0 0.00455 0.004588 0.009502 | zeros: 0.005736+0i 0.04896+0i 0.02736+0i
+N=3 delta=0.05 Smin=0 uniform       F/2^(2N-1)=0.91833  F/(delta^N T_N)=0.99129  A-value e^(logF/N)=3.0859 | lam: 0 0.003448 0.002549 0.003593 | zeros: 0.004316+0i 0.04766+0i 0.02595+0i
+N=3 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.92640
+N=3 delta=0.05 Smin=12 small spread  F/2^(2N-1)=0.24493  F/(delta^N T_N)=0.26439  A-value e^(logF/N)=1.9864 | lam: 0 12 0.9949 0.9938 | zeros: 0.004335-0.00037i 0.02598-7.7e-05i 0.04765-4.3e-05i
+N=3 delta=0.05 Smin=12 progression   F/2^(2N-1)=0.12598  F/(delta^N T_N)=0.13599  A-value e^(logF/N)=1.5915 | lam: 0 6.01 6.011 12 | zeros: 0.3507+0i 0.3291+0i 0.3723+0i
+N=3 delta=0.05 Smin=12 two clusters  F/2^(2N-1)=0.24537  F/(delta^N T_N)=0.26487  A-value e^(logF/N)=1.9876 | lam: 0 0.9935 0.9935 12 | zeros: 0.02534-0.00015i 0.003666-9.2e-05i 0.04695-1.7e-05i
+N=3 delta=0.05 Smin=12 two scales    F/2^(2N-1)=0.24307  F/(delta^N T_N)=0.26238  A-value e^(logF/N)=1.9814 | lam: 0 12.01 1.001 0.9986 | zeros: 0.007664+0i 0.05094+0i 0.02932+0i
+N=3 delta=0.05 Smin=12 uniform       F/2^(2N-1)=0.24515  F/(delta^N T_N)=0.26462  A-value e^(logF/N)=1.9870 | lam: 0 0.9909 0.9921 12 | zeros: 0.004327-1.9e-05i 0.04765+0i 0.02598-0.00018i
+N=3 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.92640
+N=3 delta=0.05 Smin=40 small spread  F/2^(2N-1)=0.06514  F/(delta^N T_N)=0.07031  A-value e^(logF/N)=1.2774 | lam: 0 40.01 0.3385 0.3336 | zeros: 0.004216-0.00022i 0.02395-0.0012i 0.04682-0.00011i
+N=3 delta=0.05 Smin=40 progression   F/2^(2N-1)=0.00254  F/(delta^N T_N)=0.00275  A-value e^(logF/N)=0.4334 | lam: 0 14.72 25.71 40.36 | zeros: 0.05655-1.7e-05i 0.6475+0i 0.06685+0.0003i
+N=3 delta=0.05 Smin=40 two clusters  F/2^(2N-1)=0.06946  F/(delta^N T_N)=0.07498  A-value e^(logF/N)=1.3050 | lam: 0 0.3446 0.3449 40 | zeros: 0.02529-0.00095i 0.003652+0i 0.04703-0.0003i
+N=3 delta=0.05 Smin=40 two scales    F/2^(2N-1)=0.04594  F/(delta^N T_N)=0.04958  A-value e^(logF/N)=1.1370 | lam: 0 0.342 0.341 40 | zeros: 0.04618+0i 0.01199-0.0012i 0.01166-0.00074i
+N=3 delta=0.05 Smin=40 uniform       F/2^(2N-1)=0.07013  F/(delta^N T_N)=0.07570  A-value e^(logF/N)=1.3092 | lam: 0 0.3368 0.3407 40 | zeros: 0.0044+0i 0.0476-5.4e-05i 0.02599-0.0015i
+N=3 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.92640
+N=3 delta=0.2 Smin=0 small spread  F/2^(2N-1)=0.71866  F/(delta^N T_N)=0.99503  A-value e^(logF/N)=2.8438 | lam: 0 0.00275 0.002084 0.002225 | zeros: 0.8999+0i 0.9864+0i 0.8131+0i
+N=3 delta=0.2 Smin=0 progression   F/2^(2N-1)=0.72073  F/(delta^N T_N)=0.99790  A-value e^(logF/N)=2.8465 | lam: 0 -0.002478 -0.003554 -0.002693 | zeros: 0.8997+0i 0.8131+0i 0.9863+0i
+N=3 delta=0.2 Smin=0 two clusters  F/2^(2N-1)=0.71572  F/(delta^N T_N)=0.99095  A-value e^(logF/N)=2.8399 | lam: 0 0.001866 0.001696 0.001491 | zeros: 0.1869+0i 0.01367+0i 0.09993+0i
+N=3 delta=0.2 Smin=0 two scales    F/2^(2N-1)=0.65807  F/(delta^N T_N)=0.91114  A-value e^(logF/N)=2.7615 | lam: 0 0.003844 0.005686 0.002417 | zeros: 0.01556+0i 0.1864+0i 0.09373+0i
+N=3 delta=0.2 Smin=0 uniform       F/2^(2N-1)=0.71891  F/(delta^N T_N)=0.99538  A-value e^(logF/N)=2.8441 | lam: 0 0.004911 0.001901 0.001569 | zeros: 0.01375+0i 0.187+0i 0.1002+0i
+N=3 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.72225
+N=3 delta=0.2 Smin=12 small spread  F/2^(2N-1)=0.20202  F/(delta^N T_N)=0.27971  A-value e^(logF/N)=1.8629 | lam: 0 10.81 12 10.81 | zeros: 0.1003+0.0022i 0.1867+0.00082i 0.01372+6.1e-05i
+N=3 delta=0.2 Smin=12 progression   F/2^(2N-1)=0.20173  F/(delta^N T_N)=0.27931  A-value e^(logF/N)=1.8620 | lam: 0 1.175 1.195 12 | zeros: 0.8992-0.0028i 0.8126-0.00037i 0.9854+0i
+N=3 delta=0.2 Smin=12 two clusters  F/2^(2N-1)=0.20242  F/(delta^N T_N)=0.28027  A-value e^(logF/N)=1.8641 | lam: 0 1.199 1.201 12 | zeros: 0.1868-0.00097i 0.01397+0i 0.1004-0.0039i
+N=3 delta=0.2 Smin=12 two scales    F/2^(2N-1)=0.20263  F/(delta^N T_N)=0.28055  A-value e^(logF/N)=1.8647 | lam: 0 12 1.162 1.161 | zeros: 0.01393-0.00033i 0.1868-0.00083i 0.1003-0.0034i
+N=3 delta=0.2 Smin=12 uniform       F/2^(2N-1)=0.20260  F/(delta^N T_N)=0.28051  A-value e^(logF/N)=1.8646 | lam: 0 1.207 1.205 12 | zeros: 0.01391-0.00021i 0.1868-0.00086i 0.1004-0.0039i
+N=3 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.72225
+N=3 delta=0.2 Smin=40 small spread  F/2^(2N-1)=0.04532  F/(delta^N T_N)=0.06275  A-value e^(logF/N)=1.1319 | lam: 0 40.01 0.1274 0.1151 | zeros: 0.02645-0.00041i 0.1003-0.058i 0.1805+0i
+N=3 delta=0.2 Smin=40 progression   F/2^(2N-1)=0.01870  F/(delta^N T_N)=0.02590  A-value e^(logF/N)=0.8427 | lam: 0 14.37 28.71 71.62 | zeros: 0.09343+0.00042i 0.4816+0.00053i 0.08155-0.00024i
+N=3 delta=0.2 Smin=40 two clusters  F/2^(2N-1)=0.03754  F/(delta^N T_N)=0.05198  A-value e^(logF/N)=1.0631 | lam: 0 -0.1316 -0.1327 65.68 | zeros: 0.1412-0.0071i 0.04858+0.0087i 0.1769-0.00053i
+N=3 delta=0.2 Smin=40 two scales    F/2^(2N-1)=0.00580  F/(delta^N T_N)=0.00803  A-value e^(logF/N)=0.5704 | lam: 0 97.9 0.4285 98.33 | zeros: 0.00454+0i 0.1398+0i 0.1248+0i
+N=3 delta=0.2 Smin=40 uniform       F/2^(2N-1)=0.04712  F/(delta^N T_N)=0.06524  A-value e^(logF/N)=1.1467 | lam: 0 0.2811 0.2733 40 | zeros: 0.01964+0i 0.1791-0.0018i 0.1098-0.034i
+N=3 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.72225
+N=4 delta=0.02 Smin=0 small spread  F/2^(2N-1)=0.88981  F/(delta^N T_N)=0.92640  A-value e^(logF/N)=3.2668 | lam: 0 0.01031 0.008136 0.008844 0.009032 | zeros: 0.00686+0i 0.01954+0i 0.01391+0i 0.001105+0i
+N=4 delta=0.02 Smin=0 progression   F/2^(2N-1)=0.86080  F/(delta^N T_N)=0.89621  A-value e^(logF/N)=3.2399 | lam: 0 0.004013 0.003354 0.00152 0.00414 | zeros: 0.001981+0i 0.02025+0i 0.01472+0i 0.00675+0i
+N=4 delta=0.02 Smin=0 two clusters  F/2^(2N-1)=0.90654  F/(delta^N T_N)=0.94382  A-value e^(logF/N)=3.2821 | lam: 0 0.01019 0.01933 0.02313 0.02826 | zeros: 0.02092+0i 0.01537+0i 0.007699+0i 0.002484+0i
+N=4 delta=0.02 Smin=0 two scales    F/2^(2N-1)=0.73996  F/(delta^N T_N)=0.77040  A-value e^(logF/N)=3.1196 | lam: 0 0.003396 0.004194 1.572e-05 0.002414 | zeros: 0.01202+0i 0.01753+0i 0.0242+0i 0.005933+0i
+N=4 delta=0.02 Smin=0 uniform       F/2^(2N-1)=0.90177  F/(delta^N T_N)=0.93886  A-value e^(logF/N)=3.2778 | lam: 0 0.008725 0.008027 0.01155 0.008094 | zeros: 0.01394+0i 0.001106+0i 0.01951+0i 0.006674+0i
+N=4 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.96050
+N=4 delta=0.02 Smin=12 small spread  F/2^(2N-1)=0.32977  F/(delta^N T_N)=0.34334  A-value e^(logF/N)=2.5489 | lam: 0 2.505 12 2.484 2.546 | zeros: 0.01959+0i 0.01409+0i 0.006545+0i 0.001107+0i
+N=4 delta=0.02 Smin=12 progression   F/2^(2N-1)=0.29703  F/(delta^N T_N)=0.30924  A-value e^(logF/N)=2.4831 | lam: 0 2.196 2.182 12.01 2.206 | zeros: 0.002649+0i 0.02085+0i 0.01541+0i 0.007134+0i
+N=4 delta=0.02 Smin=12 two clusters  F/2^(2N-1)=0.32091  F/(delta^N T_N)=0.33411  A-value e^(logF/N)=2.5316 | lam: 0 2.199 2.199 2.18 12 | zeros: 0.02088+0i 0.01563+0i 0.007999-1.3e-06i 0.002445+0i
+N=4 delta=0.02 Smin=12 two scales    F/2^(2N-1)=0.24974  F/(delta^N T_N)=0.26001  A-value e^(logF/N)=2.3778 | lam: 0 2.04 2.067 12.01 2.06 | zeros: 0.006108+0i 0.01562+0i 0.02151+0i 0.003928+0i
+N=4 delta=0.02 Smin=12 uniform       F/2^(2N-1)=0.33173  F/(delta^N T_N)=0.34537  A-value e^(logF/N)=2.5527 | lam: 0 12 9.867 9.908 9.855 | zeros: 0.01682+0i 0.02225+0i 0.00913+0i 0.003735+5.4e-05i
+N=4 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.96050
+N=4 delta=0.02 Smin=40 small spread  F/2^(2N-1)=0.04089  F/(delta^N T_N)=0.04258  A-value e^(logF/N)=1.5126 | lam: 0 40 0.7695 0.7505 0.7633 | zeros: 0.8238-1.5e-05i 0.8345-0.00011i 0.8178+0i 0.8342+0i
+N=4 delta=0.02 Smin=40 progression   F/2^(2N-1)=0.08651  F/(delta^N T_N)=0.09006  A-value e^(logF/N)=1.8242 | lam: 0 0.5657 0.5148 40.01 0.5324 | zeros: 0.001316+0i 0.01956-9e-05i 0.01398+0i 0.005949+0i
+N=4 delta=0.02 Smin=40 two clusters  F/2^(2N-1)=0.08031  F/(delta^N T_N)=0.08362  A-value e^(logF/N)=1.7906 | lam: 0 0.526 0.5303 0.533 40.01 | zeros: 0.02119+0i 0.01734-4.8e-05i 0.008724-8.8e-07i 0.003155+0i
+N=4 delta=0.02 Smin=40 two scales    F/2^(2N-1)=0.07234  F/(delta^N T_N)=0.07531  A-value e^(logF/N)=1.7444 | lam: 0 40.02 0.5254 0.5172 0.5195 | zeros: 0.00603+0i 0.01558+0i 0.02152+0i 0.004099+0i
+N=4 delta=0.02 Smin=40 uniform       F/2^(2N-1)=0.09358  F/(delta^N T_N)=0.09743  A-value e^(logF/N)=1.8604 | lam: 0 0.5376 0.5344 0.5319 40 | zeros: 0.001023-0.00029i 0.0196+0i 0.01414-3.2e-05i 0.006385+0i
+N=4 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.96050
+N=4 delta=0.05 Smin=0 small spread  F/2^(2N-1)=0.69052  F/(delta^N T_N)=0.76462  A-value e^(logF/N)=3.0662 | lam: 0 0.0006413 0.0002661 0.0002722 -0.0004963 | zeros: 0.01001+0i 0.004484+0i 0.04828+0i 0.03353+0i
+N=4 delta=0.05 Smin=0 progression   F/2^(2N-1)=0.81200  F/(delta^N T_N)=0.89914  A-value e^(logF/N)=3.1929 | lam: 0 0.005667 0.003016 0.003861 0.004659 | zeros: 0.05224+0i 0.03852+0i 0.01947+0i 0.006409+0i
+N=4 delta=0.05 Smin=0 two clusters  F/2^(2N-1)=0.88901  F/(delta^N T_N)=0.98440  A-value e^(logF/N)=3.2661 | lam: 0 -0.001089 0.002472 -0.000624 -0.005507 | zeros: 0.04846+0i 0.03508+0i 0.01592+0i 0.002326+0i
+N=4 delta=0.05 Smin=0 two scales    F/2^(2N-1)=0.83098  F/(delta^N T_N)=0.92015  A-value e^(logF/N)=3.2114 | lam: 0 0.01988 0.02486 0.03065 0.01969 | zeros: 0.003043+0i 0.01607+0i 0.04942+0i 0.03547+0i
+N=4 delta=0.05 Smin=0 uniform       F/2^(2N-1)=0.88047  F/(delta^N T_N)=0.97495  A-value e^(logF/N)=3.2582 | lam: 0 0.01158 0.01201 0.02228 0.01084 | zeros: 0.03681+0i 0.0042+0i 0.05044+0i 0.0177+0i
+N=4 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.90309
+N=4 delta=0.05 Smin=12 small spread  F/2^(2N-1)=0.23862  F/(delta^N T_N)=0.26423  A-value e^(logF/N)=2.3509 | lam: 0 2.78 12 2.784 2.851 | zeros: 0.04636+0i 0.04207+0i 0.0178+0i 0.003098+0i
+N=4 delta=0.05 Smin=12 progression   F/2^(2N-1)=0.29950  F/(delta^N T_N)=0.33164  A-value e^(logF/N)=2.4883 | lam: 0 2.925 2.833 2.829 12.01 | zeros: 0.05626+0i 0.04328+0i 0.02362+0i 0.01034+0i
+N=4 delta=0.05 Smin=12 two clusters  F/2^(2N-1)=0.31931  F/(delta^N T_N)=0.35357  A-value e^(logF/N)=2.5285 | lam: 0 2.29 2.346 2.266 12.01 | zeros: 0.04837+0i 0.03502+0i 0.01582-4.5e-06i 0.00224+0i
+N=4 delta=0.05 Smin=12 two scales    F/2^(2N-1)=0.31676  F/(delta^N T_N)=0.35075  A-value e^(logF/N)=2.5234 | lam: 0 2.409 2.4 12 2.409 | zeros: 0.9515+0i 0.9978+0i 0.9649+0i 0.9842-6.1e-05i
+N=4 delta=0.05 Smin=12 uniform       F/2^(2N-1)=0.31148  F/(delta^N T_N)=0.34491  A-value e^(logF/N)=2.5128 | lam: 0 12.01 9.377 9.349 9.38 | zeros: 0.03504+1.3e-05i 0.002238+0i 0.04833+0i 0.01608+0i
+N=4 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.90309
+N=4 delta=0.05 Smin=40 small spread  F/2^(2N-1)=0.06529  F/(delta^N T_N)=0.07230  A-value e^(logF/N)=1.7003 | lam: 0 40 0.5646 0.5839 0.5549 | zeros: 0.9665-7.7e-05i 0.9933-0.00017i 0.9517+0i 0.9929-0.00064i
+N=4 delta=0.05 Smin=40 progression   F/2^(2N-1)=0.08583  F/(delta^N T_N)=0.09504  A-value e^(logF/N)=1.8206 | lam: 0 0.5968 0.6432 40 0.6013 | zeros: 0.002501+0i 0.04837+0i 0.0344+0i 0.01502+0i
+N=4 delta=0.05 Smin=40 two clusters  F/2^(2N-1)=0.08804  F/(delta^N T_N)=0.09749  A-value e^(logF/N)=1.8322 | lam: 0 0.7146 0.7333 40 0.7561 | zeros: 0.03517+0i 0.01573+0i 0.04844+0i 0.00213+0i
+N=4 delta=0.05 Smin=40 two scales    F/2^(2N-1)=0.08537  F/(delta^N T_N)=0.09453  A-value e^(logF/N)=1.8181 | lam: 0 0.5602 0.5368 40.02 0.5629 | zeros: 0.003753+0i 0.017+0i 0.04961+0i 0.03629-0.00017i
+N=4 delta=0.05 Smin=40 uniform       F/2^(2N-1)=0.08722  F/(delta^N T_N)=0.09658  A-value e^(logF/N)=1.8279 | lam: 0 40 38.49 38.41 38.75 | zeros: 0.03499+1.3e-05i 0.002315+0.0002i 0.04842+0i 0.01552+0i
+N=4 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.90309
+N=4 delta=0.2 Smin=0 small spread  F/2^(2N-1)=0.62736  F/(delta^N T_N)=0.96813  A-value e^(logF/N)=2.9935 | lam: 0 0.002472 0.004558 0.004656 0.002672 | zeros: 0.9916+0i 0.8067+0i 0.9366+0i 0.8608+0i
+N=4 delta=0.2 Smin=0 progression   F/2^(2N-1)=0.57756  F/(delta^N T_N)=0.89128  A-value e^(logF/N)=2.9323 | lam: 0 0.001578 0.002923 0.003051 0.002398 | zeros: 0.1923+0i 0.1369+0i 0.05424+0i 0.01029+0i
+N=4 delta=0.2 Smin=0 two clusters  F/2^(2N-1)=0.56910  F/(delta^N T_N)=0.87822  A-value e^(logF/N)=2.9215 | lam: 0 0.001112 0.01746 0.01141 0.01232 | zeros: 0.945+0i 0.9888+0i 0.8635+0i 0.8069+0i
+N=4 delta=0.2 Smin=0 two scales    F/2^(2N-1)=0.48678  F/(delta^N T_N)=0.75119  A-value e^(logF/N)=2.8095 | lam: 0 0.01741 0.01162 0.01107 0.01614 | zeros: 0.08442+0i 0.1164+0i 0.1923+0i 0.01016+0i
+N=4 delta=0.2 Smin=0 uniform       F/2^(2N-1)=0.63957  F/(delta^N T_N)=0.98698  A-value e^(logF/N)=3.0080 | lam: 0 -0.002373 -0.002224 -0.003989 -0.0004289 | zeros: 0.06187+0i 0.1926+0i 0.1384+0i 0.008054+0i
+N=4 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.64801
+N=4 delta=0.2 Smin=12 small spread  F/2^(2N-1)=0.20901  F/(delta^N T_N)=0.32253  A-value e^(logF/N)=2.2743 | lam: 0 4.562 4.565 4.543 12 | zeros: 0.9841+0i 0.8058+0i 0.9522+0i 0.8642+0i
+N=4 delta=0.2 Smin=12 progression   F/2^(2N-1)=0.24084  F/(delta^N T_N)=0.37167  A-value e^(logF/N)=2.3563 | lam: 0 6.549 6.561 12 6.552 | zeros: 0.01147+0i 0.1949+0i 0.1457+2e-05i 0.06687+0i
+N=4 delta=0.2 Smin=12 two clusters  F/2^(2N-1)=0.19893  F/(delta^N T_N)=0.30699  A-value e^(logF/N)=2.2464 | lam: 0 3.555 3.511 3.485 12 | zeros: 0.9521-0.00087i 0.9865-5.2e-05i 0.8611-0.001i 0.8091+0i
+N=4 delta=0.2 Smin=12 two scales    F/2^(2N-1)=0.23145  F/(delta^N T_N)=0.35716  A-value e^(logF/N)=2.3330 | lam: 0 12 3.987 3.924 3.97 | zeros: 0.0589-0.00097i 0.1369-0.00091i 0.1924+0i 0.009845+0i
+N=4 delta=0.2 Smin=12 uniform       F/2^(2N-1)=0.25636  F/(delta^N T_N)=0.39561  A-value e^(logF/N)=2.3934 | lam: 0 4.713 4.724 12 4.744 | zeros: 0.06277-0.00031i 0.1926+0i 0.1379-0.00016i 0.008032+0i
+N=4 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.64801
+N=4 delta=0.2 Smin=40 small spread  F/2^(2N-1)=0.04498  F/(delta^N T_N)=0.06942  A-value e^(logF/N)=1.5491 | lam: 0 40 0.8905 0.8905 0.898 | zeros: 0.8683-0.011i 0.9665-0.0025i 0.8073+0i 0.9727-0.0013i
+N=4 delta=0.2 Smin=40 progression   F/2^(2N-1)=0.05035  F/(delta^N T_N)=0.07769  A-value e^(logF/N)=1.5933 | lam: 0 1.349 1.242 1.211 40.02 | zeros: 0.1867+0i 0.1512-0.01i 0.06799-0.0062i 0.0095-0.0013i
+N=4 delta=0.2 Smin=40 two clusters  F/2^(2N-1)=0.05119  F/(delta^N T_N)=0.07900  A-value e^(logF/N)=1.5999 | lam: 0 0.738 0.7168 0.7751 40 | zeros: 0.8688-0.00087i 0.9863-5.2e-05i 0.9487-0.016i 0.8085+0i
+N=4 delta=0.2 Smin=40 two scales    F/2^(2N-1)=0.01063  F/(delta^N T_N)=0.01640  A-value e^(logF/N)=1.0800 | lam: 0 12.09 11.77 40 11.64 | zeros: 0.1593-0.0041i 0.1337-0.0026i 0.1456-0.016i 0.01439+0.00035i
+N=4 delta=0.2 Smin=40 uniform       F/2^(2N-1)=0.06078  F/(delta^N T_N)=0.09379  A-value e^(logF/N)=1.6701 | lam: 0 40 38.98 38.99 39.02 | zeros: 0.1367+2.5e-05i 0.00885+0i 0.1918+0.00033i 0.06407+0.0047i
+N=4 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.64801
+N=5 delta=0.02 Smin=0 small spread  F/2^(2N-1)=0.72705  F/(delta^N T_N)=0.76462  A-value e^(logF/N)=3.2671 | lam: 0 0.01023 0.007458 0.003974 0.006517 0.008993 | zeros: 0.01984+0i 0.01587+0i 0.007356+0i 0.00701+0i 0.0008982+0i
+N=5 delta=0.02 Smin=0 progression   F/2^(2N-1)=0.70709  F/(delta^N T_N)=0.74363  A-value e^(logF/N)=3.2490 | lam: 0 0.01718 0.01918 0.01435 0.01585 0.01565 | zeros: 0.02065+0i 0.002816+0i 0.01301+0i 0.02066+0i 0.006671+0i
+N=5 delta=0.02 Smin=0 two clusters  F/2^(2N-1)=0.79040  F/(delta^N T_N)=0.83124  A-value e^(logF/N)=3.3222 | lam: 0 0.1696 0.07968 0.08917 0.09625 0.09981 | zeros: 0.01063+0i 0.0008405+0i 0.004552+0i 0.01951+0i 0.01718+0i
+N=5 delta=0.02 Smin=0 two scales    F/2^(2N-1)=0.68397  F/(delta^N T_N)=0.71931  A-value e^(logF/N)=3.2275 | lam: 0 0.02789 0.04053 0.03878 0.02677 0.02458 | zeros: 0.0232+0i 0.006246+0i 0.01615+0i 0.02476+0i 0.009753+0i
+N=5 delta=0.02 Smin=0 uniform       F/2^(2N-1)=0.74808  F/(delta^N T_N)=0.78673  A-value e^(logF/N)=3.2858 | lam: 0 0.02108 0.01388 0.02276 0.01694 0.02004 | zeros: 0.009837+0i 0.003429+0i 0.01978+0i 0.001218+0i 0.01619+0i
+N=5 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.95087
+N=5 delta=0.02 Smin=12 small spread  F/2^(2N-1)=0.33246  F/(delta^N T_N)=0.34963  A-value e^(logF/N)=2.7938 | lam: 0 4.82 4.806 4.79 4.802 12 | zeros: 0.0245+0i 0.02053+0i 0.01205+0i 0.01164+0i 0.005565-1.3e-05i
+N=5 delta=0.02 Smin=12 progression   F/2^(2N-1)=0.33811  F/(delta^N T_N)=0.35558  A-value e^(logF/N)=2.8033 | lam: 0 6.263 6.243 6.258 12.01 6.251 | zeros: 0.01858+0i 0.0008536+0i 0.01098+0i 0.01872+0i 0.004681+0i
+N=5 delta=0.02 Smin=12 two clusters  F/2^(2N-1)=0.37638  F/(delta^N T_N)=0.39583  A-value e^(logF/N)=2.8640 | lam: 0 3.64 3.757 3.647 3.616 12.01 | zeros: 0.01597+0i 0.009777+0i 0.0251+0i 0.006221+0i 0.02157+0i
+N=5 delta=0.02 Smin=12 two scales    F/2^(2N-1)=0.38015  F/(delta^N T_N)=0.39980  A-value e^(logF/N)=2.8698 | lam: 0 12.01 4.21 4.2 4.241 4.233 | zeros: 0.01871+0i 0.002799+0i 0.01255+0i 0.0217+0i 0.006605+0i
+N=5 delta=0.02 Smin=12 uniform       F/2^(2N-1)=0.40517  F/(delta^N T_N)=0.42610  A-value e^(logF/N)=2.9066 | lam: 0 5.018 5.014 12.01 5.009 5.012 | zeros: 0.02042+0i 0.01448+0i 0.02998+0i 0.01082+0i 0.02628+0i
+N=5 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.95087
+N=5 delta=0.02 Smin=40 small spread  F/2^(2N-1)=0.06916  F/(delta^N T_N)=0.07273  A-value e^(logF/N)=2.0409 | lam: 0 6.931 4.008 4.082 40 4.122 | zeros: 0.9921+0i 0.9822+0i 0.9896+0i 0.9971+0i 0.9782+0i
+N=5 delta=0.02 Smin=40 progression   F/2^(2N-1)=0.05863  F/(delta^N T_N)=0.06166  A-value e^(logF/N)=1.9746 | lam: 0 7.05 6.814 7.2 6.991 40.02 | zeros: 0.02129+0i 0.00352+0i 0.01338+0i 0.0213+0i 0.007559+0i
+N=5 delta=0.02 Smin=40 two clusters  F/2^(2N-1)=0.10815  F/(delta^N T_N)=0.11374  A-value e^(logF/N)=2.2318 | lam: 0 39.3 39.29 39.27 39.28 40.02 | zeros: 0.01257+0.00016i 0.00287+0i 0.006371+0i 0.02179+0i 0.01821+0i
+N=5 delta=0.02 Smin=40 two scales    F/2^(2N-1)=0.06766  F/(delta^N T_N)=0.07115  A-value e^(logF/N)=2.0320 | lam: 0 2.896 2.793 4.641 2.894 40 | zeros: 0.004728+0i 0.02267+0i 0.02077-1.4e-05i 0.01359+0i 0.006212+0i
+N=5 delta=0.02 Smin=40 uniform       F/2^(2N-1)=0.04559  F/(delta^N T_N)=0.04795  A-value e^(logF/N)=1.8777 | lam: 0 11.42 10.74 10.9 10.98 40.01 | zeros: 0.9848+0i 0.9965+0i 0.9775+0i 0.9829+0i 0.9926+0i
+N=5 delta=0.02 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.95087
+N=5 delta=0.05 Smin=0 small spread  F/2^(2N-1)=0.68681  F/(delta^N T_N)=0.78013  A-value e^(logF/N)=3.2301 | lam: 0 0.001172 -0.0001063 0.0007835 8.052e-05 0.0005645 | zeros: 0.02845+0i 0.01275+0i 0.003627+0i 0.04532+0i 0.05031+0i
+N=5 delta=0.05 Smin=0 progression   F/2^(2N-1)=0.79721  F/(delta^N T_N)=0.90554  A-value e^(logF/N)=3.3279 | lam: 0 0.05385 0.03487 0.0541 0.03669 0.05447 | zeros: 0.01102+0i 0.02451+0i 0.001456+0i 0.03962+0i 0.04909+0i
+N=5 delta=0.05 Smin=0 two clusters  F/2^(2N-1)=0.81630  F/(delta^N T_N)=0.92722  A-value e^(logF/N)=3.3437 | lam: 0 0.001853 0.03813 0.04292 0.03333 0.03652 | zeros: 0.02697+0i 0.01236+0i 0.05038+0i 0.002921+0i 0.04096+0i
+N=5 delta=0.05 Smin=0 two scales    F/2^(2N-1)=0.81367  F/(delta^N T_N)=0.92424  A-value e^(logF/N)=3.3415 | lam: 0 0.007208 0.009499 0.00655 0.007416 0.01076 | zeros: 0.05123+0i 0.003556+0i 0.01284+0i 0.02796+0i 0.04163+0i
+N=5 delta=0.05 Smin=0 uniform       F/2^(2N-1)=0.72690  F/(delta^N T_N)=0.82567  A-value e^(logF/N)=3.2670 | lam: 0 0.02754 0.02372 0.03185 0.03403 0.02489 | zeros: 0.001599+0i 0.04913+0i 0.01207+0i 0.03936+0i 0.02294+0i
+N=5 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.88037
+N=5 delta=0.05 Smin=12 small spread  F/2^(2N-1)=0.31750  F/(delta^N T_N)=0.36065  A-value e^(logF/N)=2.7682 | lam: 0 4.84 4.81 4.79 4.842 12 | zeros: 0.04902+0i 0.03922+0i 0.01833+0i 0.0165+0i 0.001668+0i
+N=5 delta=0.05 Smin=12 progression   F/2^(2N-1)=0.32727  F/(delta^N T_N)=0.37174  A-value e^(logF/N)=2.7851 | lam: 0 6.245 6.228 6.251 12.01 6.226 | zeros: 0.02448+0i 0.00662+0i 0.04973+0i 0.04015+0i 0.004054+0i
+N=5 delta=0.05 Smin=12 two clusters  F/2^(2N-1)=0.35570  F/(delta^N T_N)=0.40404  A-value e^(logF/N)=2.8319 | lam: 0 3.944 4.067 4.013 4.067 12 | zeros: 0.02348+0i 0.01232+0i 0.04913+0i 0.001589+0i 0.03946-2.3e-05i
+N=5 delta=0.05 Smin=12 two scales    F/2^(2N-1)=0.37779  F/(delta^N T_N)=0.42912  A-value e^(logF/N)=2.8662 | lam: 0 12.01 4.219 4.382 4.5 4.182 | zeros: 0.01057+0i 0.03947+0i 0.04909+0i 0.02534+0i 0.001601+0i
+N=5 delta=0.05 Smin=12 uniform       F/2^(2N-1)=0.35972  F/(delta^N T_N)=0.40860  A-value e^(logF/N)=2.8382 | lam: 0 5.4 5.462 5.464 5.45 12 | zeros: 0.006836+0i 0.05423+0i 0.01631+0i 0.04575+0i 0.03163+0i
+N=5 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.88037
+N=5 delta=0.05 Smin=40 small spread  F/2^(2N-1)=0.08047  F/(delta^N T_N)=0.09141  A-value e^(logF/N)=2.1037 | lam: 0 40.01 0.8922 0.9049 0.8948 0.9087 | zeros: 0.9938+0i 0.9587-0.00013i 0.9745+0i 0.9945+0i 0.9498+0i
+N=5 delta=0.05 Smin=40 progression   F/2^(2N-1)=0.06042  F/(delta^N T_N)=0.06863  A-value e^(logF/N)=1.9865 | lam: 0 6.375 6.273 6.34 5.763 40.02 | zeros: 0.0131+0i 0.03449-0.0012i 0.05057+0i 0.03508+0i 0.002936+0i
+N=5 delta=0.05 Smin=40 two clusters  F/2^(2N-1)=0.10922  F/(delta^N T_N)=0.12406  A-value e^(logF/N)=2.2362 | lam: 0 0.807 0.8159 0.8057 0.8082 40 | zeros: 0.02574+0i 0.01076-2.5e-05i 0.0491-6.1e-05i 0.001589+0i 0.03981-0.00052i
+N=5 delta=0.05 Smin=40 two scales    F/2^(2N-1)=0.08923  F/(delta^N T_N)=0.10136  A-value e^(logF/N)=2.1476 | lam: 0 0.9487 0.9547 0.929 0.9824 40.01 | zeros: 0.08638+0i 0.03887-5.2e-05i 0.04829+0i 0.06341-0.00058i 0.0768+0i
+N=5 delta=0.05 Smin=40 uniform       F/2^(2N-1)=0.04698  F/(delta^N T_N)=0.05336  A-value e^(logF/N)=1.8890 | lam: 0 40.01 2.573 2.31 2.904 2.339 | zeros: 0.1453+0i 0.1249+0i 0.1595-0.0011i 0.1696+0i 0.1259+0i
+N=5 delta=0.05 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.88037
+N=5 delta=0.2 Smin=0 small spread  F/2^(2N-1)=0.49413  F/(delta^N T_N)=0.84989  A-value e^(logF/N)=3.0243 | lam: 0 0.00162 0.002042 0.001423 0.0009022 0.001503 | zeros: 0.007736+0i 0.1955+0i 0.03905+0i 0.1647+0i 0.1018+0i
+N=5 delta=0.2 Smin=0 progression   F/2^(2N-1)=0.49612  F/(delta^N T_N)=0.85332  A-value e^(logF/N)=3.0267 | lam: 0 0.01718 0.01918 0.01435 0.01585 0.01565 | zeros: 0.1598+0i 0.03795+0i 0.007864-0.00034i 0.1958+0i 0.1004+0i
+N=5 delta=0.2 Smin=0 two clusters  F/2^(2N-1)=0.39826  F/(delta^N T_N)=0.68500  A-value e^(logF/N)=2.8966 | lam: 0 0.04239 0.03488 0.02701 0.02947 0.0274 | zeros: 0.08592+0i 0.02343+0i 0.0176+0i 0.1553+0i 0.1958+0i
+N=5 delta=0.2 Smin=0 two scales    F/2^(2N-1)=0.47960  F/(delta^N T_N)=0.82490  A-value e^(logF/N)=3.0063 | lam: 0 0.003929 0.01035 0.01049 0.01153 0.006662 | zeros: 0.1957+0i 0.005909+0i 0.04703+0i 0.1038+0i 0.1536+0i
+N=5 delta=0.2 Smin=0 uniform       F/2^(2N-1)=0.48301  F/(delta^N T_N)=0.83076  A-value e^(logF/N)=3.0105 | lam: 0 0.003709 0.00795 0.003495 0.004281 0.004858 | zeros: 0.1572+0i 0.09631+0i 0.008889+0i 0.1956+0i 0.03082+0i
+N=5 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.58141
+N=5 delta=0.2 Smin=12 small spread  F/2^(2N-1)=0.22695  F/(delta^N T_N)=0.39035  A-value e^(logF/N)=2.5885 | lam: 0 5.396 5.373 5.34 5.393 12 | zeros: 0.1959+0i 0.1545+0i 0.06802+0i 0.07264+0i 0.006456-0.00018i
+N=5 delta=0.2 Smin=12 progression   F/2^(2N-1)=0.27826  F/(delta^N T_N)=0.47861  A-value e^(logF/N)=2.6962 | lam: 0 6.307 6.278 6.296 12.01 6.337 | zeros: 0.1046+0i 0.04164+0i 0.1556-0.00026i 0.1953+0i 0.005358+0i
+N=5 delta=0.2 Smin=12 two clusters  F/2^(2N-1)=0.19685  F/(delta^N T_N)=0.33858  A-value e^(logF/N)=2.5158 | lam: 0 8.83 8.906 8.943 12 8.37 | zeros: 0.1388+0i 0.002482+0i 0.04556+0i 0.1205+0i 0.1951+0i
+N=5 delta=0.2 Smin=12 two scales    F/2^(2N-1)=0.26950  F/(delta^N T_N)=0.46354  A-value e^(logF/N)=2.6790 | lam: 0 4.813 4.675 4.698 4.665 12.01 | zeros: 0.1951+0i 0.005679-0.00021i 0.04228-0.00097i 0.1067-0.0006i 0.1549+0i
+N=5 delta=0.2 Smin=12 uniform       F/2^(2N-1)=0.29219  F/(delta^N T_N)=0.50256  A-value e^(logF/N)=2.7226 | lam: 0 5.475 5.617 12 5.514 5.471 | zeros: 0.09963+0i 0.005756+0i 0.1953+0i 0.03943+0i 0.1587+0i
+N=5 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.58141
+N=5 delta=0.2 Smin=40 small spread  F/2^(2N-1)=0.05582  F/(delta^N T_N)=0.09601  A-value e^(logF/N)=1.9553 | lam: 0 1.877 40.01 1.87 1.609 1.904 | zeros: 0.09849-0.0047i 0.01208+0i 0.03397+0i 0.1597-0.00033i 0.1964+0i
+N=5 delta=0.2 Smin=40 progression   F/2^(2N-1)=0.01632  F/(delta^N T_N)=0.02807  A-value e^(logF/N)=1.5290 | lam: 0 13.23 12.68 12.46 12.55 40 | zeros: 0.02948+0i 0.03401+0i 0.1561-0.00011i 0.05186-0.0022i 0.192+0i
+N=5 delta=0.2 Smin=40 two clusters  F/2^(2N-1)=0.05211  F/(delta^N T_N)=0.08962  A-value e^(logF/N)=1.9286 | lam: 0 39.81 40.05 39.43 39.38 39.41 | zeros: 0.1328+0.011i 0.005945+0.0012i 0.04555+0i 0.1333+0.0094i 0.1936+0i
+N=5 delta=0.2 Smin=40 two scales    F/2^(2N-1)=0.06803  F/(delta^N T_N)=0.11701  A-value e^(logF/N)=2.0342 | lam: 0 1.299 1.256 1.247 1.234 40.01 | zeros: 0.1951+0i 0.005808-0.00015i 0.04364+0i 0.09922-0.002i 0.1563+0i
+N=5 delta=0.2 Smin=40 uniform       F/2^(2N-1)=0.05428  F/(delta^N T_N)=0.09335  A-value e^(logF/N)=1.9444 | lam: 0 40 2.266 2.187 2.552 2.265 | zeros: 0.09237-0.0046i 0.02575-0.005i 0.1557+0i 0.1945+0i 0.012+0i
+N=5 delta=0.2 polynomial value: delta^N T_N(2/delta-1)/2^(2N-1) = 0.58141

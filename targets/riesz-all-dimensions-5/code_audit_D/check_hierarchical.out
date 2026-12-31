@@ -1,0 +1,48 @@
+Curated by Paata Ivanisvili
+word: quotient sum a_k^2/(energy+Lambda^2); energy/sum a_k^2; min D/max D; number of scales with D>max D/2
+  LS           0.480   1.5814   7.1e-01   3
+  LSLS         0.492   1.7461   7.1e-01   5
+  LSLSLS       0.511   1.7568   7.1e-01   7
+  LSLSLSLS     0.528   1.7416   7.1e-01   9
+  LSLSLSLSLS   0.540   1.7257   7.1e-01   11
+  LLSS         0.431   1.9185   5.0e-01   3
+  LLSSLLSS     0.483   1.8578   5.0e-01   6
+  LLLSSS       0.431   1.9549   3.5e-01   3
+  LLLLSSSS     0.446   1.8943   2.5e-01   3
+  LLLLLSSSSS   0.463   1.8194   1.8e-01   3
+  SL           0.637   1.1708   7.1e-01   3
+  SLSL         0.612   1.3845   7.1e-01   5
+  SLSLSL       0.608   1.4640   7.1e-01   7
+  SLSLSLSL     0.607   1.5044   7.1e-01   9
+  SLSLSLSLSL   0.607   1.5290   7.1e-01   11
+  SSSLLL       0.727   1.1000   3.5e-01   4
+  SSSSLLLL     0.769   1.0381   2.5e-01   4
+  SSSSSLLLLL   0.793   1.0044   1.8e-01   4
+  SSLL         0.670   1.1849   5.0e-01   4
+  SSLLSSLL     0.641   1.3783   5.0e-01   7
+  DS           0.608   1.1449   7.1e-01   3
+  DSDS         0.654   1.2429   7.1e-01   5
+  DSDSDS       0.687   1.2562   7.1e-01   7
+  DSDSDSDS     0.709   1.2571   7.1e-01   9
+  DSDSDSDSDS   0.724   1.2562   7.1e-01   11
+  DDDSSS       0.579   1.3625   3.5e-01   3
+  DDDDSSSS     0.593   1.3381   2.5e-01   3
+  DDDDDSSSSS   0.608   1.3053   1.8e-01   3
+  PSSS         0.441   1.7679   3.5e-01   2
+  PSSSPSSS     0.508   1.7119   3.5e-01   4
+  PPSSSSSS     0.436   1.8220   1.2e-01   2
+  SSSSSSPP     0.638   1.2452   1.2e-01   3
+  PSSPSSPSS    0.523   1.5879   1.8e-01   3
+  LLLL         1.064   0.4240   2.5e-01   2
+  LLLLLLL      1.636   0.1093   8.8e-02   2
+  LLLLLLLLLL   1.917   0.0214   3.1e-02   2
+  SSSS         0.408   1.9352   2.5e-01   2
+  SSSSSSS      0.408   1.9501   8.8e-02   2
+  SSSSSSSSSS   0.409   1.9472   3.1e-02   2
+  SSLLLLSS     0.494   1.6972   2.5e-01   3
+  LLSSSSLL     0.471   1.7989   2.5e-01   3
+  SSSLLSSSLL   0.500   1.7107   2.5e-01   3
+  LSLLSSLLSS   0.506   1.7932   5.0e-01   7
+150 random words of length 9: largest quotient ['1.094 PPPSLLDDP', '1.098 SLLSSLPDP', '1.141 LSPSPLPPP']  smallest energy/sum: ['0.0022 LSPSPLPPP', '0.0994 SLPSLDSPP', '0.1059 SLLSSLPDP']
+largest quotient of all 1.9169359296551414
+real	0m8.963s

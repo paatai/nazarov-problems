@@ -1,0 +1,73 @@
+Curated by Paata Ivanisvili
+Outputs of the programs in this folder (Tue Dec 29 11:01:22 PM PST 2026)
+
+== python3 test_highest_pass.py 1 150
+(6.2): random configurations with a pass of positive height: 142  max of <n,lim R_+> = -0.0031 (must be < 0)
+
+== python3 test_formula_A.py kind seed   (kind = random, twin, order3; seed = 1..4)
+   D = int_b e^{tC}dF by the trapezoid rule on one big circle (multiple precision); formula = int_0^eps e^{-rx}dR^F(x) with the integers (5.1); expected relative difference about e^{-r eps}
+random (seed 1): M0 2.4663 orders [2] ends [[2, 1]] n [[1, -1]] eps 0.249 (6.2): -0.3716
+    F=z        r=   40  D/e^{tw0} = 0.07687901+0.02446473i  formula = 0.07687821+0.02446442i  rel.diff 1.1e-05  (e^{-r eps} = 4.5e-05)
+    F=z        r=  100  D/e^{tw0} = 0.04822179+0.01524112i  formula = 0.04822179+0.01524112i  rel.diff 2.1e-12  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=   40  D/e^{tw0} = 0.01590532-0.03272516i  formula = 0.01590481-0.03272502i  rel.diff 1.4e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r=  100  D/e^{tw0} = 0.00941150-0.02077432i  formula = 0.00941150-0.02077432i  rel.diff 2.8e-12  (e^{-r eps} = 1.4e-11)
+random (seed 2): M0 7.2178 orders [2] ends [[2, 5]] n [[-1, 1]] eps 0.698 (6.2): -0.1627
+    F=z        r=   14  D/e^{tw0} = 0.00530921-0.03527775i  formula = 0.00530920-0.03527738i  rel.diff 1.0e-05  (e^{-r eps} = 4.5e-05)
+    F=z        r=   36  D/e^{tw0} = 0.00339983-0.02212048i  formula = 0.00339983-0.02212048i  rel.diff 2.0e-12  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=   14  D/e^{tw0} = -0.05262175+0.09135594i  formula = -0.05262129+0.09135482i  rel.diff 1.1e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r=   36  D/e^{tw0} = -0.03312180+0.05702483i  formula = -0.03312180+0.05702483i  rel.diff 2.3e-12  (e^{-r eps} = 1.4e-11)
+random (seed 3): M0 1.3795 orders [2] ends [[3, 1]] n [[1, -1]] eps 0.155 (6.2): -1.3009
+    F=z        r=   65  D/e^{tw0} = 0.18653837-0.00636818i  formula = 0.18653660-0.00636838i  rel.diff 9.5e-06  (e^{-r eps} = 4.5e-05)
+    F=z        r=  162  D/e^{tw0} = 0.11726318-0.00447712i  formula = 0.11726318-0.00447712i  rel.diff 1.9e-12  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=   65  D/e^{tw0} = 1.14852328-0.71278660i  formula = 1.14850712-0.71278220i  rel.diff 1.2e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r=  162  D/e^{tw0} = 0.71257179-0.45089090i  formula = 0.71257179-0.45089090i  rel.diff 2.4e-12  (e^{-r eps} = 1.4e-11)
+random (seed 4): M0 3.2710 orders [2] ends [[2, 1]] n [[-1, 1]] eps 0.268 (6.2): -0.2058
+    F=z        r=   37  D/e^{tw0} = -0.07734414+0.00603929i  formula = -0.07734341+0.00603933i  rel.diff 9.5e-06  (e^{-r eps} = 4.5e-05)
+    F=z        r=   93  D/e^{tw0} = -0.04862159+0.00398187i  formula = -0.04862159+0.00398187i  rel.diff 1.9e-12  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=   37  D/e^{tw0} = -0.38208731+0.17035044i  formula = -0.38208280+0.17034945i  rel.diff 1.1e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r=   93  D/e^{tw0} = -0.23853776+0.10810221i  formula = -0.23853776+0.10810221i  rel.diff 2.2e-12  (e^{-r eps} = 1.4e-11)
+twin (seed 1): M0 0.4886 orders [2, 2] ends [[2, 1], [3, 0]] n [[1, -1], [1, -1]] eps 0.088 (6.2): -2.1110
+    F=z        r=  114  D/e^{tw0} = -0.03636476-0.20224725i  formula = -0.03636427-0.20224559i  rel.diff 8.4e-06  (e^{-r eps} = 4.5e-05)
+    F=z        r=  284  D/e^{tw0} = -0.02255276-0.12767539i  formula = -0.02255276-0.12767539i  rel.diff 1.7e-12  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=  114  D/e^{tw0} = 0.15659335+0.41658726i  formula = 0.15659102+0.41658404i  rel.diff 8.9e-06  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r=  284  D/e^{tw0} = 0.09667272+0.26311488i  formula = 0.09667272+0.26311488i  rel.diff 1.8e-12  (e^{-r eps} = 1.4e-11)
+twin (seed 2): M0 1.0638 orders [2, 2] ends [[4, 5], [2, 1]] n [[1, -1], [1, -1]] eps 0.15 (6.2): -1.4731
+    F=z        r=   67  D/e^{tw0} = -0.07203856+0.11783187i  formula = -0.07203812+0.11783078i  rel.diff 8.5e-06  (e^{-r eps} = 4.5e-05)
+    F=z        r=  167  D/e^{tw0} = -0.04575747+0.07409615i  formula = -0.04575747+0.07409615i  rel.diff 1.7e-12  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=   67  D/e^{tw0} = 0.14047905+0.24535006i  formula = 0.14047768+0.24534804i  rel.diff 8.6e-06  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r=  167  D/e^{tw0} = 0.08827234+0.15488835i  formula = 0.08827234+0.15488835i  rel.diff 1.7e-12  (e^{-r eps} = 1.4e-11)
+twin (seed 3): M0 0.3834 orders [2, 2] ends [[0, 1], [4, 3]] n [[1, -1], [1, -1]] eps 0.0769 (6.2): -2.0463
+    F=z        r=  130  D/e^{tw0} = 0.34558020-0.07223616i  formula = 0.34557614-0.07223544i  rel.diff 1.2e-05  (e^{-r eps} = 4.5e-05)
+    F=z        r=  325  D/e^{tw0} = 0.21612786-0.04532958i  formula = 0.21612786-0.04532958i  rel.diff 2.3e-12  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=  130  D/e^{tw0} = 1.25671385-1.30766537i  formula = 1.25668810-1.30764249i  rel.diff 1.9e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r=  325  D/e^{tw0} = 0.77189036-0.80683625i  formula = 0.77189036-0.80683625i  rel.diff 3.7e-12  (e^{-r eps} = 1.4e-11)
+twin (seed 4): M0 1.3411 orders [2, 2] ends [[2, 1], [4, 5]] n [[-1, 1], [-1, 1]] eps 0.162 (6.2): -1.7588
+    F=z        r=   62  D/e^{tw0} = -0.18100787+0.06047220i  formula = -0.18100617+0.06047153i  rel.diff 9.5e-06  (e^{-r eps} = 4.5e-05)
+    F=z        r=  154  D/e^{tw0} = -0.11386727+0.03787000i  formula = -0.11386727+0.03787000i  rel.diff 1.9e-12  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=   62  D/e^{tw0} = -0.35544410+0.24461445i  formula = -0.35544016+0.24461141i  rel.diff 1.2e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r=  154  D/e^{tw0} = -0.22251674+0.15265971i  formula = -0.22251674+0.15265971i  rel.diff 2.3e-12  (e^{-r eps} = 1.4e-11)
+order3 (seed 1): M0 0.7278 orders [3] ends [[1, 8, 5]] n [[-1, 1, 0]] eps 0.0328 (6.2): -0.8454
+    F=z        r=  305  D/e^{tw0} = -0.15235339-0.11998308i  formula = -0.15235263-0.11998282i  rel.diff 4.1e-06  (e^{-r eps} = 4.5e-05)
+    F=z        r=  763  D/e^{tw0} = -0.10939846-0.08992659i  formula = -0.10939846-0.08992659i  rel.diff 7.2e-13  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=  305  D/e^{tw0} = 0.02338027-0.00222365i  formula = 0.02337992-0.00222355i  rel.diff 1.6e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r=  763  D/e^{tw0} = 0.01263161-0.00111757i  formula = 0.01263161-0.00111757i  rel.diff 3.6e-12  (e^{-r eps} = 1.4e-11)
+order3 (seed 2): M0 0.4834 orders [3] ends [[6, 5, 8]] n [[1, 0, -1]] eps 0.0191 (6.2): -1.2455
+    F=z        r=  522  D/e^{tw0} = -0.11517239+0.21528881i  formula = -0.11517197+0.21528801i  rel.diff 3.7e-06  (e^{-r eps} = 4.5e-05)
+    F=z        r= 1306  D/e^{tw0} = -0.08365850+0.15818572i  formula = -0.08365850+0.15818572i  rel.diff 6.5e-13  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=  522  D/e^{tw0} = -0.02852677+0.02361599i  formula = -0.02852656+0.02361547i  rel.diff 1.5e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r= 1306  D/e^{tw0} = -0.01595180+0.01241678i  formula = -0.01595180+0.01241678i  rel.diff 3.5e-12  (e^{-r eps} = 1.4e-11)
+order3 (seed 3): M0 0.4153 orders [3] ends [[2, 8, 4]] n [[0, -1, 1]] eps 0.0148 (6.2): -1.2779
+    F=z        r=  675  D/e^{tw0} = -0.02925587-0.18117550i  formula = -0.02925582-0.18117484i  rel.diff 3.6e-06  (e^{-r eps} = 4.5e-05)
+    F=z        r= 1687  D/e^{tw0} = -0.02279823-0.13209662i  formula = -0.02279823-0.13209662i  rel.diff 6.3e-13  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=  675  D/e^{tw0} = 0.00819660+0.01885970i  formula = 0.00819647+0.01885941i  rel.diff 1.5e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r= 1687  D/e^{tw0} = 0.00444308+0.01022091i  formula = 0.00444308+0.01022091i  rel.diff 3.5e-12  (e^{-r eps} = 1.4e-11)
+order3 (seed 4): M0 0.5435 orders [3] ends [[8, 5, 4]] n [[1, 0, -1]] eps 0.0107 (6.2): -1.0727
+    F=z        r=  938  D/e^{tw0} = -0.01832493+0.18720841i  formula = -0.01832496+0.18720768i  rel.diff 3.9e-06  (e^{-r eps} = 4.5e-05)
+    F=z        r= 2345  D/e^{tw0} = -0.01495775+0.13693485i  formula = -0.01495775+0.13693485i  rel.diff 6.7e-13  (e^{-r eps} = 1.4e-11)
+    F=z^3+z^2  r=  938  D/e^{tw0} = -0.00702503+0.02116156i  formula = -0.00702482+0.02116124i  rel.diff 1.7e-05  (e^{-r eps} = 4.5e-05)
+    F=z^3+z^2  r= 2345  D/e^{tw0} = -0.00358255+0.01151698i  formula = -0.00358255+0.01151698i  rel.diff 4.0e-12  (e^{-r eps} = 1.4e-11)
+
+== python3 check_permutations.py
+Melnikov formula, error 1.1e-15;  p=-c^2(1+8cos cos cos), error 3.0e-15;  min p/c^2 over triples with an angle >=3pi/4: 3.134 (claim >=3)
+line: jump of the closed form along the line 3.1e-16
+line: jump of the closed form along the line 8.5e-16

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+half-line, trap, n=  50: positions 2..6 = [ 2.1851  4.2059  7.3645 10.0837 11.4312]
+half-line, trap, n= 200: positions 2..6 = [ 2.1827  4.1931  7.3189  9.9914 11.3098]
+half-line, trap, n= 800: positions 2..6 = [ 2.1822  4.1903  7.309   9.9718 11.2842]
+half-line, trap, n=1600: positions 2..6 = [ 2.1821  4.1898  7.3071  9.968  11.2793]
+masses [1, 5.0] n 122 gaps in the middle / mean: [0.9999 0.9999 1.     1.0002]
+masses [1, 5.0] n 482 gaps in the middle / mean: [1. 1. 1. 1.]
+masses [1, 2.0, 6.0] n 123 gaps in the middle / mean: [0.5496 1.3148 1.135  0.5497 1.3152 1.1358]
+masses [1, 2.0, 6.0] n 483 gaps in the middle / mean: [0.5497 1.3151 1.1352 0.5497 1.3151 1.1352]
+(3.1): largest difference to finite differences 3.1857378957056426e-09

@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+d=12 s=3.1 random   : 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.251, clearly negative forms: 0
+d=12 s=3.1 collinear: 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.253, clearly negative forms: 0
+d=12 s=3.5 random   : 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.230, clearly negative forms: 0
+d=12 s=3.5 collinear: 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.239, clearly negative forms: 0
+d=12 s=4.0 random   : 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.210, clearly negative forms: 0
+d=12 s=4.0 collinear: 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.206, clearly negative forms: 0
+d=16 s=3.1 random   : 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.246, clearly negative forms: 0
+d=16 s=3.1 collinear: 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.248, clearly negative forms: 0
+d=16 s=3.5 random   : 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.230, clearly negative forms: 0
+d=16 s=3.5 collinear: 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.233, clearly negative forms: 0
+d=16 s=4.0 random   : 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.211, clearly negative forms: 0
+d=16 s=4.0 collinear: 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.210, clearly negative forms: 0
+d=30 s=3.1 random   : 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.253, clearly negative forms: 0
+d=30 s=3.1 collinear: 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.252, clearly negative forms: 0
+d=30 s=3.5 random   : 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.235, clearly negative forms: 0
+d=30 s=3.5 collinear: 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.235, clearly negative forms: 0
+d=30 s=4.0 random   : 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.214, clearly negative forms: 0
+d=30 s=4.0 collinear: 40 of 40 runs with error < 10 per cent, largest h/int V.W = 0.214, clearly negative forms: 0
+real	0m42.899s

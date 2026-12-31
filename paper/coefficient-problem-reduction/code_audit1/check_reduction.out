@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+2.1: True True True True True
+5.1(a) max ratio 1.000000000000 in 60 digits (<=1; floating point gave 484.8), 5.1(b) max excess -3.24e-11 (<=0)
+5.2 one step: max of (min Phi(w+-v)-Phi(w)+2E)/E = -3.5224 (<=0)
+5.3: True 9.313225746154785 True True True 152.36828400263468 7.0710678118654755
+Prop. 9 constants: True min of ln(m p_n) = 1.35e+04 (>=1)

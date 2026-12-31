@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+N=1: largest quotient sup|p|/T_N(...) over 700 random sets: 1.000000 at L=2.607 beta=0.255 t=0.000 [(np.float64(2.352), np.float64(2.607))]
+N=2: largest quotient sup|p|/T_N(...) over 700 random sets: 1.000633 at L=3.202 beta=2.052 t=0.000 [(np.float64(1.15), np.float64(3.202))]
+N=3: largest quotient sup|p|/T_N(...) over 700 random sets: 1.000916 at L=0.562 beta=0.175 t=0.000 [(np.float64(0.388), np.float64(0.562))]
+N=4: largest quotient sup|p|/T_N(...) over 700 random sets: 1.002104 at L=2.502 beta=0.332 t=0.000 [(np.float64(2.17), np.float64(2.502))]

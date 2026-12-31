@@ -1,0 +1,3 @@
+Curated by Paata Ivanisvili
+N=60 terms=61 spread/N=0.983 smallest gap=0.00112241  max_{k<=N-2}|f^(k)|/k! and |f^(N-1)|/(N-1)! at 0 and 2pi: [('1.24e-461', '7.21e-81'), ('2.85e-460', '7.21e-81')]
+N=200 terms=201 spread/N=0.995 smallest gap=0.00112241  max_{k<=N-2}|f^(k)|/k! and |f^(N-1)|/(N-1)! at 0 and 2pi: [('5.23e-705', '2.54e-373'), ('2.11e-703', '2.54e-373')]

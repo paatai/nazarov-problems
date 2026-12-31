@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+(i) t = 1.0: X(0) = 1.880, 2.254 for n = 7, 11; alpha(t) = 0.935, alpha/t = 0.93; Theta = 11.00, (log(3(1+beta))-log X)/Theta = 0.72
+(i) t = 0.5: X(0) = 2.347, 3.207 for n = 7, 11; alpha(t) = 0.887, alpha/t = 1.77; Theta = 6.00, (log(3(1+beta))-log X)/Theta = 1.26
+(i) t = 0.25: X(0) = 2.780, 4.394 for n = 7, 11; alpha(t) = 0.835, alpha/t = 3.34; Theta = 3.25, (log(3(1+beta))-log X)/Theta = 2.23
+(i) t = 0.1: X(0) = 3.214, 6.101 for n = 7, 11; alpha(t) = 0.769, alpha/t = 7.69; Theta = 1.74, (log(3(1+beta))-log X)/Theta = 3.98
+(i) t = 0.05: X(0) = 4.142, 8.893 for n = 8, 12; alpha(t) = 0.724, alpha/t = 14.49; Theta = 1.35, (log(3(1+beta))-log X)/Theta = 5.36
+(i) t = 0.025: X(0) = 4.387, 10.475 for n = 8, 12; alpha(t) = 0.686, alpha/t = 27.44; Theta = 1.15, (log(3(1+beta))-log X)/Theta = 6.12
+(ii) 80 sets: smallest (log(3(1+beta))-log X)/Theta = 1.308, Theta, beta, n = (5.046220522112776, np.float64(1026.010919828812), 10), X = 4.198
+(ii) 160 sets: smallest (log(3(1+beta))-log X)/Theta = 0.799, Theta, beta, n = (7.179007300723853, np.float64(1237.6540132149044), 10), X = 11.966
+(ii) 640 sets: smallest (log(3(1+beta))-log X)/Theta = 0.729, Theta, beta, n = (9.99763790182112, np.float64(1047.1717927952548), 10), X = 2.159
+(ii) 720 sets: smallest (log(3(1+beta))-log X)/Theta = 0.558, Theta, beta, n = (9.0, np.float64(540.2367762770076), 9), X = 10.741
+(ii) 3840 sets: smallest (log(3(1+beta))-log X)/Theta = 0.536, Theta, beta, n = (9.0, np.float64(512.1335461508784), 9), X = 12.315
+(ii) 26640 sets: smallest (log(3(1+beta))-log X)/Theta = 0.535, Theta, beta, n = (11.0, np.float64(2090.98796327845), 11), X = 17.468
+(ii) 33200 sets: smallest (log(3(1+beta))-log X)/Theta = 0.534, Theta, beta, n = (11.0, np.float64(2202.8160172968414), 11), X = 18.669
+(ii) 57840 sets: smallest (log(3(1+beta))-log X)/Theta = 0.533, Theta, beta, n = (9.542637646520955, np.float64(1026.5187634001097), 10), X = 19.090
+(ii) 87760 sets: smallest (log(3(1+beta))-log X)/Theta = 0.527, Theta, beta, n = (8.968144265526007, np.float64(527.9678532205774), 9), X = 14.048
+(ii) 92240 sets: smallest (log(3(1+beta))-log X)/Theta = 0.527, Theta, beta, n = (9.518192807412788, np.float64(1040.3444772410255), 10), X = 20.744
+(ii) 120240 sets: smallest (log(3(1+beta))-log X)/Theta = 0.522, Theta, beta, n = (9.0, np.float64(514.622077181118), 9), X = 14.121
+(ii) 123200 sets: smallest (log(3(1+beta))-log X)/Theta = 0.504, Theta, beta, n = (10.0, np.float64(1025.184537308372), 10), X = 20.012
+(ii) 144320 sets: smallest (log(3(1+beta))-log X)/Theta = 0.493, Theta, beta, n = (10.971741140889131, np.float64(2095.087069820863), 11), X = 28.027
