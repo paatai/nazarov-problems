@@ -145,3 +145,5 @@ Known: Nazarov (1993) and Jaming (2007), exponential bounds with constants that 
 30 December 2026, 16:29 PT. The parts S, N, L were published at 16:24 PT in commit 73ea273ff. Entered: the same files as above, without the STATUS files of the papers. N131 stays **partial**, literature status STILL OPEN; no count changed.
 
 30 December 2026, 18:23 PT. The parts U, P, Q, F were published at 17:57 PT in commit 22eb44c19. Entered: the same files as for the parts S, N, L. N131 stays **partial**, literature status STILL OPEN; no count changed.
+
+**Paper (31 December 2026, 05:06 PT, commit 62eeed4ce).** Case (a), two intervals against an arbitrary set (part E), is in `paper/abn-exponent-two-intervals`, version 1.0, final after two paper audits. The printed proof is the one of `E_two_intervals/blind_reconstruction_E1.md`, parts C1 to C6, with a new program for the certificate.
