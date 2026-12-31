@@ -47,3 +47,16 @@ New:
 ```latex
 (1) The Mateu--Prat--Verdera conjecture if $d\ge58$ and $14<s<d-14$, except for some of these pairs. (\emph{Note added on 30~December 2026.} The conjecture is now proved also for $d\le62$ and for $\min\{s,d-s\}\le15$, in part with the help of a computer, in exact and ball arithmetic; the present list of pairs is on problem sheet N041 of the same collection.)
 ```
+
+## 31 December 2026, 14:35 PT: a dated note on integer orders (no change of version)
+
+From `main.tex` md5 `f5bfb7e410c50cee935c4d075b7f3d0f` to `dfa0d036f8f1f97f929d31f276912067`. The old text occurs exactly once in the old file; the new text is the old one with the note added at its end.
+
+Old:
+```latex
+For the other integers $1<s<d$ we do not know whether the boundedness of all homogeneous odd operators implies it.
+```
+New:
+```latex
+For the other integers $1<s<d$ we do not know whether the boundedness of all homogeneous odd operators implies it. (\emph{Note added on 31~December 2026.} The boundedness of the $s$-Riesz transform alone is now known to imply this condition also for all integers $1<s<d$ with $d\le64$ or $\min\{s,d-s\}\le15$, in part with the help of a computer, in exact and ball arithmetic; the present list of pairs is on problem sheet N050 of the same collection.)
+```
