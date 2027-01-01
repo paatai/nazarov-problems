@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-*Note of 30 December 2026, 14:22 PT. This is the record of the merge of version 1 (29 December 2026, 19:14 PT); the text below is unchanged. The changes that it proposes for the records were made on the same day. Its last section, on `paper/turan-small-sets`, is a suggestion that has not been carried out. Its sentences on the best rate describe version 1; versions 2 and 2.1 have better rates, see `REVISIONS.md` and `STATUS.md`.*
+*Note of 30 December 2026, 14:22 PT. This is the record of the merge of version 1 (29 December 2026, 19:14 PT); the text below is unchanged. The changes that it proposes for the records were made on the same day. Its last section, on `paper/turan-small-sets`, is a suggestion that has not been carried out. Its sentences on the best rate describe version 1; versions 2 and 2.1 have better rates, see `REVISIONS.md` and `STATUS.md`. (Addition of 31 December 2026: the suggestion on `paper/turan-small-sets` was carried out on 30 December 2026, 15:22 PT, in version 2.1, revision 6, of that paper.)*
 
 # Merge of the two paper audits: `paper/small-exceptional-sets` (N234)
 
