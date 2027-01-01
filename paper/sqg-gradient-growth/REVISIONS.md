@@ -162,3 +162,13 @@ Before: `main.tex` md5 21b2a50e3eb51f19a6d9735418e26d26 (merged 10:13 PT). After
 Reason: the blind reconstruction of `targets/sqg-gradient-growth-4` is complete (VALID, own proof by another method). The paper did not say which of its results have two independent proofs.
 
 **New: Remark 1.2** (after Remark 1.1). It says that Theorem 2, and with it the lower bounds in Theorem 1, has a second proof that was found independently and is not included, in what this proof differs from the printed one, that it uses none of the lemmas of Sections 3 to 7, that Theorem 3 also has a second independent proof, and that the upper bounds in Theorem 1 are known. The remark was written after both paper audits; the auditors have not seen it. Nothing in the paper depends on it. No other word of the paper changed, and no number of a statement or a formula.
+
+## Note on a later result (31 December 2026, 21:39 PT; no theorem, no proof and no number changed)
+
+Before: `main.tex` md5 fd7b1b40107199de638f3915a84ef0f6, `main.pdf` 130d3a1b4134fb88cf18b694788eb5ca. After: `main.tex` 6403fb03c1bfeac030a501c09ff29f97, `main.pdf` 2caf0e3ca408164044727fa4c1c7937e, 23 pages.
+
+Reason: since 30 December 2026 every exponent below 1 is proved (Theorem A on the sheet N165, `paper/sqg-gradient-growth-2`), and this paper did not say so.
+
+**New, at the end of Section 1.5**, after "We have not tried this.": "(\emph{Note added on 31 December 2026.} For every $\alpha<1$ the lower bound $G(M)\ge c_\alpha M^\alpha$ for large $M$ is now proved on both domains, by another construction; see Theorem~A on the problem sheet N165 of this project. For data that are bounded in $C^1(\T^2)$ we know nothing better than Theorem~\ref{thm:visc}.)"
+
+Nothing was removed. The new sentences were not read by the paper auditors.

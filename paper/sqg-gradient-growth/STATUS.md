@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 - Merged 10:13 PT, final 13:41 PT, 22 December 2026. Title: Lower bounds for gradient growth in the critical surface quasi-geostrophic equation (unchanged). 23 pages.
-- `main.tex` md5 `fd7b1b40107199de638f3915a84ef0f6`, `main.pdf` md5 `130d3a1b4134fb88cf18b694788eb5ca` (the PDF changes with every build).
+- `main.tex` md5 `6403fb03c1bfeac030a501c09ff29f97`, `main.pdf` md5 `2caf0e3ca408164044727fa4c1c7937e` (the PDF changes with every build). Before the note of 31 December 2026 (end of this file): `fd7b1b40107199de638f3915a84ef0f6` and `130d3a1b4134fb88cf18b694788eb5ca`.
 - Problem N165, which stays partial. Target: `targets/sqg-gradient-growth-4` (hostile audit VALID, blind reconstruction VALID; record in `AUDIT.md` there).
 - Replaces version 2 (`main_v2.tex` md5 077bc4faf5dbc00844b0e69fe63b63f2, `main_v2.pdf` md5 45e154a8dbbdcb0b66e6dd28ef914bf9, 11 pages, record in `STATUS_v2.md`). **`main_v2.pdf` has to stay in this folder:** Remark 1.1 quotes three results whose proofs are only there.
 
@@ -46,3 +46,6 @@ References that are new against version 2, data compared with Crossref on 22 Dec
 
 ## Build
 pdfTeX, three runs in /tmp of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no warnings, no undefined references, no overfull or underfull boxes. No proof uses a computation; the scripts in `code_v3/`, `code_audit_v3_1/` and `code_audit_v3_2/` are checks. No git command that writes was run.
+
+## Note on a later result (31 December 2026, 21:39 PT; the paper stays FINAL)
+The lower bound G(M) ≥ c_α M^α is proved for every α < 1 since 30 December 2026: Theorem A on the sheet N165, `targets/sqg-gradient-growth-7/AUDIT.md` (hostile audit and blind reconstruction), `paper/sqg-gradient-growth-2` (final, two paper audits). Until now this paper did not say so; it said only that a larger power than 2/3 had not been tried. One dated note was added at the end of Section 1.5. No theorem, no proof and no number changed, and the version number stays. **The new sentences were not read by the paper auditors.** Exact text: `REVISIONS.md`, last section. The old and the new PDF were compared word by word; there is no other difference; 23 pages as before. Build: three runs of pdflatex; no warning, no undefined reference, no overfull box.
