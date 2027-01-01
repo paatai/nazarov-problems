@@ -41,7 +41,7 @@ The two reports were written in the exchange folder under the names `n051_audit_
 | (DS), bounded supports | VALID WITH FIX S1 | PROVED up to the same criterion of David and Semmes, for r < diam |
 | Circularity | none | none |
 
-No statement was false. Both readers are automated readers. The hostile auditor later wrote the sheet, the paper and this file; the paper has had no independent audit yet.
+No statement was false. Both readers are automated readers. The hostile auditor later wrote the sheet, the paper and this file; the paper has had no independent audit yet. *(Added on 31 December 2026: it has had two paper audits since then. `paper/reflectionless-scheme` is final, version 1, 29 December 2026, 22:04 PT.)*
 
 ## Fixes and where they were carried out
 
@@ -64,7 +64,7 @@ Added by the integrator (21:23 PT): Jaye and Nazarov themselves carried out the 
 
 ## Which proof is in the paper
 
-A mix. The compactness lemmas and the proof of (F1) follow the constructor (one lemma for measures with small oscillation, which contains (F1)). The Carleson estimate and the counting follow the blind reader: below a cell without large oscillation the mass of the non-flat cells decays geometrically. This needs fewer constants than the pointwise counting. Only Theorem 3 of `paper/flat-reflectionless-measures` is quoted from the project; that a measure of 𝓡 on an n-plane is flat is read off from it, and the lemma on touching balls is proved. New small steps that no second reader has seen: the induction over dyadic radii in Corollary 5.2, the exact constants of the cells, and the proof of (3.2) without truncations.
+A mix. The compactness lemmas and the proof of (F1) follow the constructor (one lemma for measures with small oscillation, which contains (F1)). The Carleson estimate and the counting follow the blind reader: below a cell without large oscillation the mass of the non-flat cells decays geometrically. This needs fewer constants than the pointwise counting. Only Theorem 3 of `paper/flat-reflectionless-measures` is quoted from the project; that a measure of 𝓡 on an n-plane is flat is read off from it, and the lemma on touching balls is proved. New small steps that no second reader has seen: the induction over dyadic radii in Corollary 5.2, the exact constants of the cells, and the proof of (3.2) without truncations. *(Added on 31 December 2026: both paper auditors have checked these steps: valid.)*
 
 ## Known and new
 

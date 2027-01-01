@@ -42,7 +42,7 @@ Written by the integrator, 30 December 2026, 00:11 PT. He took part in none of t
 
 1. Theorems 1.1 and 1.2 have the proof of the blind reader: Lagrange interpolation and compression of E (Lemma 4.1) in place of the variational argument with Danskin's theorem. It is shorter and needs no extremal functions.
 2. Lemma 2.3 (case of equality) comes from the blind reconstruction. Only the integrator has checked it.
-3. The proof of Lemma 3.2 by the area method is new text of the integrator. The statement was tested by him (largest quotient 0.99993) and by the hostile auditor.
+3. The proof of Lemma 3.2 by the area method is new text of the integrator. The statement was tested by him (largest quotient 0.99993) and by the hostile auditor. *(Added on 31 December 2026, on 2 and 3: both auditors of `paper/turan-measurable-gaps` derived Lemmas 2.3 and 3.2 again: valid. The paper is final, version 1.1, 30 December 2026, 01:00 PT.)*
 
 Tests of the integrator: `code_integration/check_paper.py` (Lemma 3.2: 20,000 cases; Lemma 4.1: 16,966 cases, no violation; Theorems 1.1, 1.2: linear programming).
 

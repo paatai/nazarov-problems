@@ -22,7 +22,7 @@ A *convex arc of turning at most θ* is, up to a rigid motion, the graph of a co
 | Statement | Proofs | Checks |
 |---|---|---|
 | turning ≤ arctan(1/6) | two independent ones: `constructor_A2.md`; `blind_reconstruction_A2.md` (level 1) | hostile audit of the first proof, line by line; three independent programs |
-| turning ≤ π/4 | one: `blind_reconstruction_A2.md`, Sections 0–5 | read line by line by the recorder, who is also the hostile auditor; own numerical test `code_audit_A2/stronger_form_check.py`. **There is no second independent proof.** A further independent reading would be useful; the proof is complete on the sheet (one page) |
+| turning ≤ π/4 | one: `blind_reconstruction_A2.md`, Sections 0–5 | read line by line by the recorder, who is also the hostile auditor; own numerical test `code_audit_A2/stronger_form_check.py`. **There is no second independent proof.** A further independent reading would be useful; the proof is complete on the sheet (one page) *(Added on 31 December 2026: there have been two further readings, line by line, by the two auditors of `paper/leja-plane`, where it is Theorem 2: complete and correct)* |
 
 ## Files
 | File | md5 | Content |

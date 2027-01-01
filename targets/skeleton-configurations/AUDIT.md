@@ -75,6 +75,6 @@ N068 stays "solved" (answer yes, for finite sets of basins). The weaker version 
 
 ## Outdated sentences elsewhere
 - `targets/skeleton-topology-2/AUDIT.md`: row "Theorem U" and "What stays open" (updated on 22 December).
-- `paper/skeleton-topology`: version 2 called this question open. The draft of version 3 (01:16 PT) already contains the theorem, with a full form of the third proof; that form still needs the paper audits. See `PAPER_SNIPPET.md`. The paper was not changed here.
+- `paper/skeleton-topology`: version 2 called this question open. The draft of version 3 (01:16 PT) already contains the theorem, with a full form of the third proof; that form still needs the paper audits. See `PAPER_SNIPPET.md`. The paper was not changed here. *(Added on 31 December 2026: both paper audits of version 3 found this proof complete and correct (Theorem 1.13). The paper is final since 22 December 2026, 02:45 PT.)*
 
 Recorded on the sheet N068 on 22 December 2026, 01:16 PT.

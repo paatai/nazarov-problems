@@ -19,7 +19,7 @@ Numerics: no isthmus ever observed; 0 'theta' blobs among 3018 degree-3 maxima w
   Poincaré linearisation); (C_smooth) ⇒ (B) INCOMPLETE as written (F9(a): VALID under a genericity hypothesis (C_smooth,gen); F9(b) would need a
   transversality lemma); the corner gap stays open. C4d: local analysis VALID WITH FIXES (F13); the claimed '⟺' INCOMPLETE (only one direction).
   Ledger fixes F10, F14 applied to `NOTE.md` 19:56 PT.
-- Auditor addition: Proposition H (convex — more generally Neumann-convex — bulbs are impossible) [proved by the auditor; NOT audited/blind-checked].
+- Auditor addition: Proposition H (convex — more generally Neumann-convex — bulbs are impossible) [proved by the auditor; NOT audited/blind-checked]. *(Added on 31 December 2026: checked since then, in the paper audits of 6 December 2026 (`paper/skeleton-topology/STATUS_v2.md`, Proposition 7.6 there): one auditor derived it before he read the proof, the other read the proof line by line; valid. It is contained in Theorem 1.5(b) of the present version 3: V has no critical point in D.)*
 - Novelty: C1 basin partition KNOWN (NSV07 Thm 1.2), the proofs of local finiteness/connectivity NEW AFAWCT; C1′, C1″ NEW (planar duality known);
   C3 method known, patch version NEW; C4a, C4b, C4d, C5a, C5b, C6 NEW AFAWCT (vertices of degree ≥ N were suggested in NSV07 §12.3).
   **Question 12.5 still open as far as we can tell.**

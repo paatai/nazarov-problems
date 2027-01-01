@@ -70,6 +70,8 @@ On the sheet N141 item (xix) states (E1), and (E2) with this description of the 
 - `audit_hostile_E.md`, Section 5 (a patch of the proof of (E0) that gives the exponent Cε): not used.
 - Blind reconstruction of Sections 1 to 5: Theorem 2 for all δ ∈ (0,1), and shorter proofs of Corollaries 2.3 and 3.1; used in the paper, read by the integrator.
 
+*(Added on 31 December 2026: both auditors of `paper/coefficient-problem-reduction` derived every proof in the paper again. So the first and the third item have two more readers. Remark 6.1(a) is true; one step of its argument was missing and is in version 1.1, which is final since 30 December 2026, 01:28 PT.)*
+
 ## Known and new
 
 *Known:* that a finitely large space satisfies (D), and that a counterexample to FD-Q3 gives one to N141 (item (i) of the sheet N141); sets closed under convergent convex series (Lifshits, Jameson, Robinson, Ursescu); Fort's theorem; the KKM theorem; for characters the multiplier argument of de Leeuw, Katznelson and Kahane; C(T) for all Bessel systems (Nazarov); C(G) on compact groups for matrix coefficients (Heiman). *New as far as we can tell:* Theorem A with its corollaries; Baire's theorem for the signs (Theorem 1); the one-sided criterion and its corollaries for general X; Proposition 4 as a game; Theorem E. The searches were short and are not a proof of novelty.

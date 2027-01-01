@@ -76,7 +76,7 @@ C = constructor, B = blind reconstruction, I = integrator.
 | Odd kernels (Section 8) | C, Section 7 (tree of nodes, both examples) | changes (I): the peaks have the profile max(\|v\|,δ)^{−n−1} (C: n+½; B has n+1), and small balls around the peaks are nodes as well; so (6.8) of C is replaced by one application of Hölder's inequality for each ball, as in B; exterior points and characteristic are treated once for both examples; Lemma 8.1 counts the nodes between two levels with the weight 2^{−(L−i)n/2}, which gives the better power of the logarithm of B |
 | Corollary 4 | C, B, audit issues 3, 6 | written out in Section 8.5 |
 
-**Stronger than the audited claims** and read by two people only (blind reader, who found them, and the integrator): the first power of the logarithm in Theorem 1(b); no logarithm in Theorem 2(a) for p > 2; the power 1/(mp+s) of the logarithm in the first inequality of Theorem 2(c). They are marked in STATUS.md of the paper and on the sheet (the third one is not on the sheet).
+**Stronger than the audited claims** and read by two people only (blind reader, who found them, and the integrator): the first power of the logarithm in Theorem 1(b); no logarithm in Theorem 2(a) for p > 2; the power 1/(mp+s) of the logarithm in the first inequality of Theorem 2(c). They are marked in STATUS.md of the paper and on the sheet (the third one is not on the sheet). *(Added on 31 December 2026: both auditors of `paper/sparse-information-loss-multilinear` derived all three again: valid. The paper is final since 29 December 2026, 20:00 PT.)*
 
 **Not claimed anywhere:** different weights; the exact exponent for all components if p < 2 and mp < 2+p′; that the logarithms are necessary.
 
@@ -118,7 +118,7 @@ Recorded 29 December 2026, 18:28 PT, by the integrator.
 
 Text: `constructor_A2.md`. Paper: `paper/multilinear-llogl/main.tex` (8 pages; final: version 1.0, 29 December 2026, 22:57 PT, two independent paper audits). Let n = 1, m ≥ 2, f ≥ 0, and let R^{(1)} be the first component of the m-linear Riesz transform.
 
-1. **m-linear L log L theorem.** ∫_I f log(e+f/⟨f⟩_I) ≤ C(m)(∫_I|R^{(1)}(f,…,f)|^{1/m}+∫_I f) for f supported in I.
+1. **m-linear L log L theorem.** ∫_I f log(e+f/⟨f⟩_I) ≤ C(m)(∫_I|R^{(1)}(f,…,f)|^{1/m}+∫_I f) for f supported in I. *(Added on 31 December 2026: the final paper has this without the condition on the support, for all bounded f ≥ 0 with bounded support and ∫_I f > 0.)*
 2. **Exact exponents for p < 2, n = 1.** The best exponent of [w] is max(1/(mp+p′), 1/(2mp+p−2)), the best power of N_2 is 1+max(1/(m−1+p′), 1/(2m)). Both upper bounds have no logarithm. With the first part all p > 1 are decided on the line.
 3. **n ≥ 2:** the same for sparse families whose cubes have gaps ("porous"); the extremal examples are of this kind. Families without gaps are open if mp < 2+p′.
 
@@ -148,7 +148,7 @@ Text: `constructor_A2.md`. Paper: `paper/multilinear-llogl/main.tex` (8 pages; f
 | Theorem 4(c) | first part, Theorem 2(c); the porosity is written out by the integrator | |
 | Remark 5.2 | hostile auditor, Section 6 of his report | proof shortened with Theorem 3(b) |
 
-**Consequence for the checks.** The hostile audit covers the constructor's proofs. The printed proofs of Theorems 1 and 3 are those of the blind reader. They have been read line by line by the integrator only. The statements are confirmed by two different proofs. A numerical control of Proposition 3.1 for m = 2 (random search, also with large masses far away) found no small values: `code_integrator/a2_proposition31.py`, evidence only.
+**Consequence for the checks.** The hostile audit covers the constructor's proofs. The printed proofs of Theorems 1 and 3 are those of the blind reader. They have been read line by line by the integrator only. *(Added on 31 December 2026: both auditors of `paper/multilinear-llogl` derived them again, line by line: valid.)* The statements are confirmed by two different proofs. A numerical control of Proposition 3.1 for m = 2 (random search, also with large masses far away) found no small values: `code_integrator/a2_proposition31.py`, evidence only.
 
 ## Part A2: remarks of the hostile audit and where they are carried out
 

@@ -39,7 +39,7 @@ Paper: `paper/semi-one-sided-sharp/main.tex` (new).
 - **Theorem C (Section 6): the reduction of the blind reconstruction** (periodization with a random shift of the frequencies instead of a random dilation, exact identities instead of weighted estimates, Lebesgue points at the end). It is shorter and gives C > 32C_A² instead of C > 128C_A²; Theorem C is stated with 32C_A².
 - **Corollary D: the duality argument of the blind reconstruction**, written for a slightly more general weight (see below). Corollary E: the general form of I1.
 
-The proof in the main text has been read by its author and by the integrator, but not by the hostile auditor. The paper auditors should check it first.
+The proof in the main text has been read by its author and by the integrator, but not by the hostile auditor. The paper auditors should check it first. *(Added on 31 December 2026: both auditors of `paper/semi-one-sided-sharp` derived it again, line by line: valid. The paper is final since 29 December 2026, 18:55 PT.)*
 
 ## Issues of the hostile audit and where they are settled
 

@@ -93,7 +93,7 @@ The integrator derived every step of the four printed proofs again while he wrot
 
 ## Statements in the papers that go beyond the two checks
 
-They were written by the integrator, or were checked by one reader only. The paper auditors should read them first.
+They were written by the integrator, or were checked by one reader only. The paper auditors should read them first. *(Added on 31 December 2026: both auditors of each paper have checked the statement on this list that belongs to it: all five are correct. On item 2 auditor 2 remarks that d = 22 can be added.)*
 
 1. RG, Proposition 14.9: only the term l = 0 is kept for the lower bound (a shorter form of the audited step).
 2. RG, Remark 14.23: every g < min{s − 1, s + 18 − d}; so for 20 ≤ d ≤ 28 a part of the open range is covered, and all of it for d = 20 and d = 21. This follows from Lemma 14.4(c). The blind reader has it; the hostile audit does not mention it.
@@ -103,4 +103,4 @@ They were written by the integrator, or were checked by one reader only. The pap
 
 ## Status after this target
 
-The four problems stay partial; the status is decided by the coordinator and by independent readers. N047: open for 4/3 + η_d ≤ s < d − 1. N055: Question 10.4 (all large R) is not touched; the version for a sequence of radii is open for s = 2 (d ≥ 4) and for 8 ≤ s < d − 7 (d ≥ 20). *(Added on 30 December 2026: the answer is yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not, see `targets/riesz-growth-remaining-orders/AUDIT.md`.)* N060: the full description is open, in particular for measures with a discontinuous field. N054: the solutions with atoms for which C_*ν is not integrable are open. The new parts of the four papers have not yet had a paper audit.
+The four problems stay partial; the status is decided by the coordinator and by independent readers. N047: open for 4/3 + η_d ≤ s < d − 1. N055: Question 10.4 (all large R) is not touched; the version for a sequence of radii is open for s = 2 (d ≥ 4) and for 8 ≤ s < d − 7 (d ≥ 20). *(Added on 30 December 2026: the answer is yes for all d ≥ 3 and all s ∈ (1, d − 1), integer or not, see `targets/riesz-growth-remaining-orders/AUDIT.md`.)* N060: the full description is open, in particular for measures with a discontinuous field. N054: the solutions with atoms for which C_*ν is not integrable are open. The new parts of the four papers have not yet had a paper audit. *(Added on 31 December 2026: each of them has had two paper audits, and the four papers are final since 29 December 2026: `paper/riesz-max-principle`, version 2, 17:38 PT; `paper/reflectionless-growth`, version 3, 17:41 PT; `paper/reflectionless-products`, version 18, 17:44 PT; `paper/pv-cauchy-structure`, version 2, 17:45 PT.)*

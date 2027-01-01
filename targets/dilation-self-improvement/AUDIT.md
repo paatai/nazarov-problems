@@ -50,13 +50,15 @@ It is a combination, chosen because it is the shortest:
 - Reduction to dimension one: constructor, Step 3 (Fradelizi-Guédon, one constraint and one functional). It avoids the approximation by open sets and the passage to a limit of needles in the blind reconstruction.
 - Dimension one: gaps with a monotone density as in Fradelizi 2009, Step 2, and Section 5 of the audit; the final inequality (replace Y by Z) from the blind reconstruction, Lemma 2(v). It avoids the constructor's Lemmas 3 and 4 and the superadditivity of the function chi.
 
-Nobody has read this combination as a whole except the integrator. All its parts are in texts that were checked.
+Nobody has read this combination as a whole except the integrator. All its parts are in texts that were checked. *(Added on 31 December 2026: both auditors of version 1.1 of `paper/dilation-from-dimension-free` have derived it again, in the paper (Lemma 7.1, Theorem 7.2) and on the sheet: valid. The paper is final since 29 December 2026, 23:10 PT.)*
 
 ## 5. What is covered by one check only
 
 - The example without (M) (Proposition 7.3 of the paper): by the auditor, who asked for a second reader. The integrator checked (P), (E), the inequality and the failure of (1.3), and found no error.
 - Remark 7.4 of the paper ((1.1) can be replaced by |A|/|K| >= 1 - delta t - C t^2, t = 1 - |A^flat|/|K|): stated in Section 8 of the audit, details by the integrator.
 - **No third independent reader.** The integrator is the same reader as the blind reconstructor. The rules for integrators ask for somebody who did not take part in the checks. If a third reading is wanted: one page of the sheet (Theorem 4) or Section 7 of the paper.
+
+*(Added on 31 December 2026: the two paper audits of version 1.1 cover Section 7 of the paper. Auditor 2 derived the theorem and Proposition 7.3 again and found an example without (M) of his own before he read the one in the paper. Both auditors confirm Remark 7.4, with C = 1 − δ.)*
 
 A numerical point from the blind reconstruction: its first test of the one-dimensional inequality showed apparent violations. The cause was the test (whole grid cells, which makes the core too large). With the exact core there was no violation in 141 931 cases. Details are in that file, Section 6.
 

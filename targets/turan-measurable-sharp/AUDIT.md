@@ -35,7 +35,7 @@ H = `audit_hostile_P.md`, 19:55–20:20 PT, fatal 0. R = `blind_reconstruction_P
 
 I has checked every line of the table. Two results that R found in addition, Theorems U and Q, are in Section 4.
 
-**Which proof was taken.** The proof of R, because it is shorter and gives the exact number for every N: concavity of the sine for one factor, the cut of I at the maximum point t₀, Chebyshev's theorem. It uses no quoted theorem on the circle. H and the constructor use Pólya's inequality for short steps and the theorem of Tikhonov and Yuditskii for long ones; this is now only Remark 4.1 of the paper. The integrator simplified the lemma on one factor and the case \|I\| > 2π/h (list of all deviations: `STATUS.md` of the paper). Nobody else has read these parts yet.
+**Which proof was taken.** The proof of R, because it is shorter and gives the exact number for every N: concavity of the sine for one factor, the cut of I at the maximum point t₀, Chebyshev's theorem. It uses no quoted theorem on the circle. H and the constructor use Pólya's inequality for short steps and the theorem of Tikhonov and Yuditskii for long ones; this is now only Remark 4.1 of the paper. The integrator simplified the lemma on one factor and the case \|I\| > 2π/h (list of all deviations: `STATUS.md` of the paper). Nobody else has read these parts yet. *(Added on 31 December 2026: both auditors of version 1.1 of `paper/turan-measurable-progressions` have derived them again: valid, see `AUDIT_paper_1.md` and `AUDIT_paper_2.md` there.)*
 
 **Not taken into the paper** (R, all read by I, correct): Section 5.1 (second proof with the two quoted theorems), 5.2 (a direct estimate on the circle), 5.3(ii) (the linear order is also admissible for \|h_k\| ≤ π/\|I\|).
 

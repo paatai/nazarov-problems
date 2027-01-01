@@ -72,7 +72,7 @@ Credits found by the blind reader and checked in the source (arXiv:1409.8556): t
 
 *Theorem Y:* `paper/reflectionless-below-codimension-one` (final, version 1.1, 11 pages): Theorem 1 = Theorem Y, Theorem 2 = Corollary Y′, Theorem 3 = Proposition 6. The proof is the constructor's; no mathematical change. A table of the numbers is in its STATUS.md.
 
-**Claim that waits for a second reader (not printed, marked `% AUDIT` in the first paper).** Sections 4 to 6 of the blind reconstruction do not use the condition on (n,d). So they prove Proposition 8.1 for all integers 2 ≤ n ≤ d−2. This is Theorem T of `n047_integers_text.md` for integer s without its hypothesis (H). The blind reader did not know that text.
+**Claim that waits for a second reader (not printed, marked `% AUDIT` in the first paper).** Sections 4 to 6 of the blind reconstruction do not use the condition on (n,d). So they prove Proposition 8.1 for all integers 2 ≤ n ≤ d−2. This is Theorem T of `n047_integers_text.md` for integer s without its hypothesis (H). The blind reader did not know that text. *(Added on 31 December 2026: the statement is proved and checked now, by another proof. It is the case of integer s in Theorem 3 of `paper/riesz-max-principle-integers`, which covers all real 1 < s ≤ d−2; final, version 1.1, 30 December 2026, 07:05 PT. That proof has passed a hostile audit, `targets/riesz-max-principle-integers/audit_hostile_T.md`, and both paper audits.)*
 
 ## Sheets against the statements for the blind reader of Theorem Y (compared word by word, 30 December 2026)
 

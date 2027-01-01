@@ -44,7 +44,7 @@ The blind report names seven places where its own text is short. In the paper ea
 1. *(S1), 𝒢 ≤ C_0‖𝓜‖_1.* The paper now works with 𝓜 = sup_{y>0} f_yg_y, the maximal function of the Poisson extensions, in Proposition 3 and in Section 8.3, and proves (S1) by Green's formula in the regions W_λ (blind report, 7.5). The first text used sup_Q⟨f⟩_Q⟨g⟩_Q, principal intervals and a random translation of the dyadic grid. The new proof is shorter, and it gives Theorem 0.1 with the larger maximal function (Remark 4 of the paper).
 2. *Lemma 4, estimate of M_j for j > n_0.* Cauchy–Schwarz for ∂_y∫f_yg_y (blind report, 9.3(b)) in place of Taylor's formula with a cut-off.
 
-**These two proofs were not seen by the hostile auditor**, who checked the older ones (his rows (S1) and Lemma 4). They rest on the blind report and on the reading by the author of the paper. The paper auditors should read them first: (S1), Step 2; Lemma 4, the paragraph "For j > n_0"; and the places where the new 𝓜 is used, (S5), Steps 1, 3, 4, and the last paragraph of Section 8.3.
+**These two proofs were not seen by the hostile auditor**, who checked the older ones (his rows (S1) and Lemma 4). They rest on the blind report and on the reading by the author of the paper. The paper auditors should read them first: (S1), Step 2; Lemma 4, the paragraph "For j > n_0"; and the places where the new 𝓜 is used, (S5), Steps 1, 3, 4, and the last paragraph of Section 8.3. *(Added on 31 December 2026: both paper auditors have checked all these places: valid. The paper is final, version 1.1, 30 December 2026, 04:12 PT.)*
 
 All other proofs in the paper are those of the audited text `constructor_M.md`, apart from wording, layout and the fixes in the next section.
 
