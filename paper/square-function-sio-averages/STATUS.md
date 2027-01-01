@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 
+**31 December 2026, 21:15 PT: the label of N058; nothing in the paper changed.** N058 was labelled “solved in the sense of the source” from 29 to 31 December 2026; since 31 December, 05:33 PT, it is partial again (`targets/riesz-implications-2/AUDIT.md`, last note): for non-integer s > 15 with d−s > 15, d ≥ 63, the proof goes through a quantity that is comparable to the Wolff energy. The paper itself says this in its introduction.
+
 **30 December 2026, 21:37 PT: a dated note on the range; the paper stays FINAL.** Dated note in Section "What stays open": the orders between 14 and 15 are settled in every dimension (computer-assisted), and so are all d ≤ 62 (integers: d ≤ 64); the sheet N041 has the present list of pairs. No theorem, proof or number of a statement changed. The new sentences were not read by the paper auditors. Added text: see `main.tex`, "Note added on 30 December 2026". `main.tex` md5 `fd5349fb94190d54d296e6fe1f8c2f96` (before: `588301cfb84c65203d5ecd6f1ca54108`), `main.pdf` md5 `650c7d0bb9c6274756c967df8cb06c53` (changes with every build), 23 pages. Source: `targets/riesz-null-forms-integer/AUDIT.md`, Part 3 and Part 4.
 
 # STATUS: paper/square-function-sio-averages
