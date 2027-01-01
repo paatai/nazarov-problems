@@ -1,0 +1,7 @@
+|S| = 2.9155, |T| = 2.9155, |S||T| = 8.50014, exp(-pi|S||T|) = 2.527e-12
+30 nodes per interval: slope 1.026735, outer 1.026865, eps 1.448392e-07
+50 nodes per interval: slope 1.026735, outer 1.026865, eps 1.448393e-07
+S and T exchanged:          slope 0.722257, outer 0.721876
+two intervals, same |S||T|: slope 0.98, outer 0.98
+difference quotients, step 0.001: slope 1.02673, outer 1.02686
+difference quotients, step 0.0003: slope 1.02674, outer 1.02687

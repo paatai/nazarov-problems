@@ -1,0 +1,6 @@
+N = 3: c = 1.1168 (g = 0.0584); table in LAYERS_audited.md: 1.331
+N = 4: c = 1.1860 (g = 0.0620); table in LAYERS_audited.md: 1.434
+N = 5: c = 1.2642 (g = 0.0660); table in LAYERS_audited.md: 1.457
+N = 6: c = 1.3396 (g = 0.0506); table in LAYERS_audited.md: 1.491
+N = 7: c = 1.4016 (g = 0.0406); table in LAYERS_audited.md: 1.500
+N = 8: c = 1.4543 (g = 0.0336); table in LAYERS_audited.md: 1.475

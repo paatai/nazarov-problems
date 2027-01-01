@@ -41,6 +41,8 @@ Text: `ONE_INTERVAL_v2.md` = Sections 1 and 2 of exact_flow_C.md (audited, md5 3
 
 A remark in the working text, that the comb function u_T can take the place of u, is **wrong** for N >= 4 components (counterexample in the audit, Section 2) and was removed [FIX 2]. The Sections 3 to 6 of the working text (conjectures for sets with gaps) are not published here.
 
+*Note (31 December 2026, 20:49 PT).* Section 6 of the report names two of these conjectures, (LY) and (BF). As exact inequalities both are numerically false for some pairs of sets with gaps: part L, note on Section 0 of `GAPS_audited.md`.
+
 ## Part P (P_common_peak): a common peak of the components [version 7d]
 Text: `COMMON_PEAK_v2.md` = H_common_peak.md (audited, md5 6863a81589d946c1cbae64ca097dc021) with the fixes of the hostile audit, marked [FIX ...].
 
@@ -92,6 +94,28 @@ The two texts were written and checked on 31 December, 04:32 to 04:58 PT, and ha
 - *Numerically, in the limit problem (06:40 PT).* T = two intervals of lengths .985 and .015 with the gap g = .002, S periodic, with bars in one part of the period and an interval with very fine gaps in the other part. For the level sets that contain 10 to 50 percent of S the integral is |T|(1+cg)|{a > s}| with c between .54 and .63 (the author's program, run again for this note on two meshes). Here also the mean over s with the weights from the proof of Theorem 1, which would be enough for the inequality, is larger than |T|, by about .1g.
 
 These pairs are no counterexamples to 2A(S,T) <= |S||T|: in the first one the comb needs about 60 bars, so |S||T|/2 is at least about 15, while A(S,T) is about 1/2. They show that the inequality for general pairs does not follow from (FLUX). Nothing changes for the theorems of the text: in Theorem 1 the condition is a hypothesis, Theorem 2 and the conditional Theorem 3 prove it for the functions that they use, and Theorem 4 does not use it.
+
+**Note on Section 0 of `GAPS_audited.md` (added on 31 December 2026, 20:49 PT; numerical): the slope bound that "survives" there is false for general pairs.** Let S_s = {|phi| < s} be the flow along Boole's map phi of S, |S_s| = 2s, and E(s) = log(1/eps(S_s,T)). Section 0 says that the bound E' <= 2 pi|T|, called (BF), survives; the largest quotient in its tests is .997. For general pairs the bound had been refuted before: remark (b) in the section "Remarks on two general sets" of the sheet, and "R_1 <= 1" in `../abn-exponent-2/AUDIT.md`. The pair is
+
+S = (-1.4583,-.2362) u (-.2358,.7634) u (.7641,1.4583), T = (-1.4578,.0005) u (.0006,1.4578), |S||T| = 8.5.
+
+| Quotient; the bound says <= 1 | this pair | S and T exchanged | two intervals, same \|S\|\|T\| |
+|---|---|---|---|
+| E'/(2 pi\|T\|): all ends of S move along the flow | 1.0267 | .7223 | .98 |
+| (\|F(a)\|^2+\|F(b)\|^2)/(2 pi\|T\|eps): only the two outer ends a, b of S move; F = the top function, norm 1 | 1.0269 | .7219 | .98 |
+
+The second line was computed for this note. So the same bound for the two outer ends is false, too, and with it the condition (LY) of the working text for part Q, from which it would follow (Section 6 of the report on part Q). `L_short_components/code/slope_pair.py` computes both numbers from F and as difference quotients. The program with 40 digits, `../../paper/abn-two-intervals/code_audit1/sheet_b_40_digits.py`, gives the same first number, and with one more line the same second one.
+
+*What this does not touch.* No theorem of this folder uses these bounds. The pair is no counterexample to the inequality in question (A): eps = 1.45e-7, while e^(-pi|S||T|) = 2.5e-12. The condition R_1+R_2 <= 2 of remark (b) on the sheet stays open; here the sum is 1.749. It is also open whether the two bounds hold up to a factor that tends to 1 for |S||T| -> oo and bounded numbers of components; this would be enough for question (A).
+
+**Note on Sections 2 and 3 of `LAYERS_audited.md` (same date; not audited).** The line "Not audited" above calls Sections 2 to 4 numbers. Section 2 also has an inequality: 2A(S,T) <= (8 hcap T)^(1/2) theta (1+zeta(T))|S|, quoted from a text that is not in this repository. It is by hand, for the limit problem, relative to the theorem of part D, and for one of its steps no second reader is recorded. The constants in Section 3 rest on it and on Theorem L. They are weaker than what follows from the sheet. Fill all gaps of Sigma that are shorter than a suitable g. If at most two components are left, use the theorem on two intervals, (a) on the sheet, otherwise (ii) of the theorem on the gaps. This gives kappa(E,Sigma) <= c pi|E||Sigma| for all finite unions E, with the following c (`L_short_components/code/few_components.py`, rounded up):
+
+| Components of Sigma | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| c, from the theorems on the sheet | 1.12 | 1.19 | 1.27 | 1.34 | 1.41 | 1.46 |
+| Section 3 of the text (lower bounds for the constants of its method) | 1.331 | 1.434 | 1.457 | 1.491 | 1.500 | 1.475 |
+
+So these constants give nothing beyond the sheet, either.
 
 ## Not proved
 - kappa(E,Sigma) <= pi|E||Sigma| for all pairs of finite unions (question (A)); so kappa* = pi is not proved.
