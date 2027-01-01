@@ -247,3 +247,21 @@ relative error about 10⁻⁴⁰. Command: `python3 check_identity.py cert_S_133
 1. Section 1.6, at the end, added: "(\emph{Note added on 31 December 2026.} The answer to the question is yes, and the maximum principle holds, also for $\frac43<s\le1.4012$ in every dimension $d\ge4$, by another method, and for $d=3$ and $\frac75<s\le1.471$; both proofs are computer-assisted. See the problem sheets N047 and N052 of this project, also for what is still open.)"
 
 No theorem, proof or number changed. The new text was not read by the paper auditors. 14 pages. `main.tex` md5 `ea99ca754b882c4eccb15785a2664762` (before: `c59423f84711670ea51cb2f2ca32b41c`), `main.pdf` md5 `7c27db54bb2484f8c8f4a77e4f09ee65` (before: `80ef4386f4d8270e83039dd7ccaeeb46`).
+
+## One number in a numerical remark (31 December 2026, 16:10 PT)
+
+1. Section 1.6. Reason: F8 changed "about 1.5" to "about 1.55" because of the table in Section 4(b) of `targets/riesz-reflectionless-middle-range/constructor_H_check_R10.md`. The table is from 30 December, 09:47 PT; two hours later the constructors found that its values near s = 1.5 are too large, and in their later computations the positivity ends near s = 1.5. Details: note at the end of `targets/riesz-reflectionless-middle-range/AUDIT.md`.
+
+Old:
+
+```latex
+are not positive any more if $s$ is larger than about $1.55$.
+```
+
+New:
+
+```latex
+are not positive any more if $s$ is larger than about $1.5$.
+```
+
+This is again the text of draft 1, which report 1 had accepted. No theorem, no proof and no formula changed. The paper auditors have not read this change. 14 pages. `main.tex` md5 `c0b6bb7079ab7b1c465871e518587331` (before: `ea99ca754b882c4eccb15785a2664762`), `main.pdf` md5 `a3fc1e86679ab7e145c40fa0ddc496c2` (before: `7c27db54bb2484f8c8f4a77e4f09ee65`).
