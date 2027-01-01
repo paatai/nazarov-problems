@@ -68,6 +68,7 @@ The two proofs of Theorem U have in common the lemma on sequences, by which the 
 
 ## Part K (K_short_clusters): contents of short clusters between long ones [hostile audit only, not on the sheet]
 `SHORT_CLUSTERS_v2.md`: a bound for the short clusters of a set in which the numbers of long and short clusters do not enter, and the length of the long clusters only together with the density of the short ones. Hostile audit: VALID WITH FIXES (S1, S2, S5; carried out). No blind reconstruction.
+*Added on 2026-12-31, 19:26 PT: the list FINITE_CASE.md.* The second part of the hostile report (rows C1 to C21, items R1 to R6) is not about `SHORT_CLUSTERS_v2.md`. It is about FINITE_CASE.md, a working list of the cases in which question (A) is settled for finite unions, with the theorem for each case. The list is not published. The published texts name it only in remarks and lists, and no proof uses it. It says itself that question (A) is not settled for all finite unions. The items R1 to R6 concern version 3 of the list. According to its author, version 4 (31 December, 04:00 PT) has the corrections; no check of version 4 is recorded.
 
 ## Not proved
 - kappa_fin = pi, that is, kappa(E,Sigma) <= pi|E||Sigma| for all pairs of finite unions (question (A) on the sheet). So kappa* = pi is not proved.
