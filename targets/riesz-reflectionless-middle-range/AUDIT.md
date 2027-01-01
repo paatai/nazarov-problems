@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `riesz-reflectionless-middle-range` (problems N052(a), N047; d = 3; Part I: text R10, Part II: text R11, Part III: texts R12 and R13; 30 December 2026, PT)
 
-Part I is unchanged except for the title and this line. **Its lists of the settled and of the open s are replaced by those in Part II, and these by Part III.** Parts I and II are unchanged apart from the title and this line.
+Part I is unchanged except for the title and this line. **Its lists of the settled and of the open s are replaced by those in Part II, and these by Part III.** Parts I and II are unchanged apart from the title and this line; on 31 December 2026 the final state of the hostile audit of R10 and a remark on a numerical table were entered in Part I.
 
 **Subject.** Question 1.2(a) of Jaye and Nazarov (J. Eur. Math. Soc. 2019): let s be not an integer, and let μ ≥ 0 be a measure on ℝ^d with μ(B(x,r)) ≤ r^s for all balls that is reflectionless for the s-Riesz transform. Is μ = 0? Known in this project for d = 3 before this target: yes for 1 < s < 4/3 + η₃ and for 2 − η(3) < s < 2; both numbers are positive and not explicit.
 
@@ -60,7 +60,7 @@ The first program was run by the constructor, by a second member of the group an
 | `audit_hostile_R10.md` | 7fcd8b21f3d82b00261c6e7e76be5940 | hostile audit, final version of 11:43 PT (until 31 December 2026 the state of 11:20 PT was here, md5 7be544d937d28680e6a01ffb470a2759, in which the hardened run was announced but not finished); programs `code_audit_R10/` |
 | `blind_reconstruction_R10.md` | 98374d30822625e126a9b0bf22fea676 | blind reconstruction of (B1) to (B4); programs `code_blind_R10/` |
 | `blind_reconstruction_theoremR.md` | e81f579030e4a1e1fab8795ebed48489 | blind reconstruction of Theorem R |
-| `constructor_H_check_R10.md` | e083dcd3aef46481f365555edb607c50 | derivation of the main formulas and run of the program by another member of the group; `code_H_check_R10/` |
+| `constructor_H_check_R10.md` | e083dcd3aef46481f365555edb607c50 | derivation of the main formulas and run of the program by another member of the group; `code_H_check_R10/`. The numerical table in its Section 4(b) has too large values near s = 1.5, see the note at the end of this file; it is not used in a proof |
 | `code_R_certificate/cert_s1400.txt` | d51d7a58dc2b6d21bb629ecef30ae0d0 | **the certificate**: 309 terms, exponents with three decimals, coefficients with nine decimals |
 | `code_R_certificate/verify_M.cpp` | bb9112cbdb96d1f4875c37c3ea700385 | program of the constructor; logs `log_s1400_0.txt` to `log_s1400_3.txt` |
 | `code_audit_R10/indep_verify.cpp` | 40db8c551e39d81290733c5dec827fba | program of the auditor |
@@ -280,3 +280,12 @@ N052 and N047: `partial`, unchanged. The paper `reflectionless-middle-range` (fi
 ## Recorded (Part III)
 
 30 December 2026, 18:23 PT. Published at 16:29 PT in commit e88dbf5b8; the runs of the integrator were added in commit 3280fa74d (18:12 PT). Entered at 16:33 PT: `problems.yaml` (N052, N047), `catalog/openness/B_riesz.md` (P092-Q2, P118-Q1), `catalog/recheck/LOG.md`, `PROGRESS.md`, `STATE.md`. N052 and N047 stay **partial**; no count changed.
+
+## Note on a numerical table in `constructor_H_check_R10.md` (31 December 2026, 16:12 PT)
+
+Section 4(b) of this file (30 December, 09:47 PT) has a table for kernels with one weight and one function H and charges on ℝ³. Its margins are +0.12 to +0.19 at s = 1.5 and +0.008 at s = 1.55, and it concludes that one potential reaches about s = 1.55 at most. **These values are too large near s = 1.5; the positivity ends near s = 1.5.** The functions in that computation come only up to the distance e^(−4.5) to the point x, and the error decreases only like the inverse of the logarithmic range near x. Another constructor found this at 11:42 PT on the same day. When the behaviour at x was treated exactly, the margins for one weight were:
+
+- about 0 at s = 1.5: −0.0008, where s = 7/5 has +0.0060, for one choice of the exponents, and a tenth of the margin at s = 7/5 for another choice (charges on ℝ³, 12:29 and 12:57 PT);
+- +0.0024 at s = 1.49 and about −0.001 at s = 1.5 with another program, for the class of certificates of R13 (one mode, 13:07 PT).
+
+All these numbers are from computations in floating point, and the later ones are only in the working log of the constructors, which is not in this repository. No theorem and no proof uses them; what is proved ends slightly above s = 1.471 (Part III). The paper `reflectionless-middle-range` had "about 1.55" in a remark in Section 1.6, because the second paper audit relied on this table; now it has "about 1.5" again, as in its first draft.
