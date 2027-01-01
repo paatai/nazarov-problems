@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+output of: python3 unsymmetric_pairs.py 300 2   (31 December 2026)
+n = 2.7398: S has 5 intervals, T has 4; symmetry defects 0.1618 and 0.0000; eps = 0.1198593 (two intervals: 0.00236)
+  T is a superlevel set: values at its ends agree up to 2e-06, 0 of 6001 grid points on the wrong side
+  best partner T: smallest eps found / eps of the pair - 1 = 1e-10; 282 of 300 starts end at the pair; smallest eps with a symmetric T: 0.119859
+  S is a superlevel set: values at its ends agree up to 3e-06, 0 of 6001 grid points on the wrong side
+  best partner S: smallest eps found / eps of the pair - 1 = 6e-11; 240 of 300 starts end at the pair; smallest eps with a symmetric S: 0.126032
+n = 2.3718: S has 11 intervals, T has 4; symmetry defects 0.2392 and 0.0000; eps = 0.1772393 (two intervals: 0.00676)
+  T is a superlevel set: values at its ends agree up to 3e-06, 0 of 6001 grid points on the wrong side
+  best partner T: smallest eps found / eps of the pair - 1 = 5e-10; 262 of 300 starts end at the pair; smallest eps with a symmetric T: 0.177239
+  S is a superlevel set: values at its ends agree up to 6e-06, 0 of 6001 grid points on the wrong side
+  best partner S: smallest eps found / eps of the pair - 1 = 5e-09; 263 of 300 starts end at the pair; smallest eps with a symmetric S: 0.179220
+n = 3.0000: S has 6 intervals, T has 9; symmetry defects 0.0000 and 0.7007; eps = 0.1129338 (two intervals: 0.00111)
+  T is a superlevel set: values at its ends agree up to 7e-06, 0 of 6001 grid points on the wrong side
+  best partner T: smallest eps found / eps of the pair - 1 = 1e-08; 280 of 300 starts end at the pair; smallest eps with a symmetric T: 0.164190
+  S is a superlevel set: values at its ends agree up to 4e-06, 0 of 6001 grid points on the wrong side
+  best partner S: smallest eps found / eps of the pair - 1 = 3e-09; 289 of 300 starts end at the pair; smallest eps with a symmetric S: 0.112934
