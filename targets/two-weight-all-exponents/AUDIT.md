@@ -134,6 +134,8 @@ In B Theorem 1 of `two-weight-general-kernels/constructor_S.md` (matrix measures
 | B3: F4 (LaTeX text for the sheet) | to be fixed | – | Theorem 6(iv) |
 | B9: F1, F2, F3 of the second audit (mean with respect to the right measure; text for the sheet; credit) | to be fixed | text `constructor_B9_v3.md` | Theorem 6(iv) |
 | B9, second version: a wrong letter in a parenthesis in B9.0 (hostile audit of B11, Section 10) | cosmetic | text `constructor_B9_v3.md` | – |
+| B8: K3, K4 (two explanations) [row added 31 December 2026] | cosmetic | text `constructor_B8_v2.md`, B8.4 and Lemma 1(ii) | – |
+| B6: J6; B9: M1, M2 of the first audit and C2, C4 of the second (the same two places); B10: I4 (explanations, sharper constants) [row added 31 December 2026] | cosmetic | **not entered in the texts**; they stand in the reports only | – |
 
 The audited texts stay frozen; the corrections of B4, B5 and CS2 with old and new text are in `errata_B4_B5_CS2.md`. In `constructor_A.md`, Section 10, the sentence "by the examples on the sheet no condition of the form 'A_p and tests' or 'tests' can be necessary and sufficient for all of them" is proved only for p = 2 (I6(f)).
 
