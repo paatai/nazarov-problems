@@ -8,8 +8,8 @@ Curated by Paata Ivanisvili
 
 | File | md5 |
 |---|---|
-| `main.tex` | b3b0449118ae28c66922324b9f4b77d7 (version 0.9: 353c3a8be2f068a6774946d8cd5373af) |
-| `main.pdf` (contains a time stamp, changes with every build) | c56ef2226ae74c282be3bda011e1e542 |
+| `main.tex` | b3b0449118ae28c66922324b9f4b77d7 (version 0.9: 353c3a8be2f068a6774946d8cd5373af); since 31 December 2026, with the note named at the end of this file: eaebadc54de32923ab164b0e33c658d9 |
+| `main.pdf` (contains a time stamp, changes with every build) | c56ef2226ae74c282be3bda011e1e542; since 31 December 2026: a8007984b483c5554dcf546abbe5c400 |
 | `AUDIT_paper_1.md` (programs in `code_audit1/`) | 111d5e7d410dfa8c1c933c54b99ee4f2 |
 | `AUDIT_paper_2.md` | d6bc30b72e3841b87c322934629201e8 |
 
@@ -74,3 +74,10 @@ Besicovitch's projection theorem; Radó's theorem; continua of finite length con
 - Two independent paper audits of version 0.9, 29 December 2026 (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`): ACCEPT WITH FIXES. Not opened by the auditors, compared from memory only: the books, Huovinen's papers, Mattila–Melnikov–Verdera, David–Journé, David 1984, Melnikov.
 - Numerical tests (audit 1, `code_audit1/`): the formula for p_K in Lemma 10.5 on 20,000 random triples; the partial fractions (10.2); three lines at 60°; the main term of Lemma 6.3 and the signs of the integers of Lemma 6.2 on 12 random atomic measures.
 - All checks were made by automated readers, not by human referees.
+
+## Note on the lower density (31 December 2026, 21:10 PT)
+
+- Section 11, item 3, asked whether a positive lower density almost everywhere is sufficient in place of the lower bound in (1.1). This condition seems to be sufficient, by a known lemma of Nazarov, Tolsa and Volberg (2014) and Theorem 1.1. A dated note in the same item now says so, with the argument; one reference added (number 24; the book of Rudin is now 25). Details: `targets/ad-regular-zbar-4/AUDIT.md`, Section 9.
+- Old text of the item: "Without the lower bound in (1.1) the theorem is false [15]. Which weaker condition is sufficient? A natural candidate is that the lower density of μ is positive almost everywhere, as in Huovinen's theorem on principal values." It stays; the note, in parentheses, follows it.
+- No theorem, no proof and no number of a theorem or an equation changed, and the version number and the date on the first page stay. **The note was not read by the paper auditors**, and the argument in it has no hostile audit and no blind reconstruction; no theorem of the paper uses it.
+- 32 pages, now 25 references. Build: four runs as above; no errors, no undefined references, no overfull boxes. The paper stays **FINAL**.
