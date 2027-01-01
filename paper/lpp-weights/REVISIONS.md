@@ -297,3 +297,13 @@ All commands of `code/RUNS.txt` were rerun on copies of the scripts in /tmp (cor
 | `main.pdf` | `d6f6046ef005c941335ff42a36d96f8c` (29 pp.) | `8fff42deae9971d8d78b3a49327c06d4` (29 pp.) |
 | `STATUS.md` | part "Version 2" as audited | part "Version 2" updated (revision 1); the version-1 part is unchanged |
 | `code/` (11 files) | — | unchanged |
+
+## Notes on later results (31 December 2026, 21:33 PT; no theorem, no proof and no number changed)
+
+The questions that Section 11 and Remark 8.1(2) call open have been answered since (`targets/lpp-weights-2/AUDIT.md`; proofs in the appendix of the sheet N211). Three notes were added to `main.tex`; nothing was removed.
+
+1. Section 1, after Theorem 1.1, after "and the lower tail only needs to be integrable." New: "(\emph{Note added on 31 December 2026.} The exact condition is now known for all non-degenerate laws; see the note at the beginning of Section~\ref{sec:open}.)"
+2. Remark 8.1(2), at the end, after "We do not claim this here." New: "(\emph{Note added on 31 December 2026.} It is true: Proposition~\ref{prop:B} holds without the assumption $\E|\omega_0|<\infty$; see item~(G) on the problem sheet N211 of this project.)"
+3. Section 11, new second paragraph, after "The following questions remain.": "\emph{Note added on 31 December 2026.} All three questions have been answered since; the proofs are on the problem sheet N211 of this project (items~(F)--(H) and the appendix there). For every non-degenerate law, each of (T1) and (T2) holds if and only if the law has at least one atom and $\E e^{t\omega_0^+}<\infty$ for some $t>0$; nothing has to be assumed about the lower tail. If a non-degenerate law has at least one atom and $\int_0^\infty\Prob(\omega_0>s)^{1/d}\,ds<\infty$, for example if $\E(\omega_0^+)^q<\infty$ for some $q>d$, then for every $\beta>0$ there is $\delta>0$ such that $\Prob(|\Pimax{x}|\le2^{\delta\|x\|})\to0$ as $\|x\|\to\infty$ in $C_\beta$. The text below describes the state before these results."
+
+The new sentences were not read by the paper auditors. The old and the new PDF were compared: nothing is lost, and the only new text are the three notes; 29 pages as before. md5: `main.tex` aa50c127b1e17821b38e631a5c3a3714 (before: 47a9f6ad0230b05821a6a03a5197a163), `main.pdf` 511445753e2ebde09c2097a3d6396583 (before: 3e798777964a8d97c333324ddcfcb609).

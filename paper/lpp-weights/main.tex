@@ -90,7 +90,7 @@ Our main result answers the question for purely atomic laws with integrable weig
 Let $d\ge2$ and let the weights be i.i.d.\ with a purely atomic, non-degenerate law such that $\E|\omega_0|<\infty$. Then each of \textup{(T1)} and \textup{(T2)} holds if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$.
 \end{theorem}
 
-Thus, for integrable weights and with the exponential rate kept, the ``mild moment assumptions'' of the quoted remark amount exactly to an exponential moment of the positive part, and the lower tail only needs to be integrable. Theorem~\ref{thm:main} follows from the second and the third of the three results below, Proposition~\ref{prop:B} and Theorem~\ref{thm:C}. The first one assumes two-sided exponential moments.
+Thus, for integrable weights and with the exponential rate kept, the ``mild moment assumptions'' of the quoted remark amount exactly to an exponential moment of the positive part, and the lower tail only needs to be integrable. (\emph{Note added on 31 December 2026.} The exact condition is now known for all non-degenerate laws; see the note at the beginning of Section~\ref{sec:open}.) Theorem~\ref{thm:main} follows from the second and the third of the three results below, Proposition~\ref{prop:B} and Theorem~\ref{thm:C}. The first one assumes two-sided exponential moments.
 
 \begin{mainthm}\label{thm:A}
 Let $d\ge2$ and let the weights be i.i.d.\ with a purely atomic, non-degenerate law such that $\E e^{t_0|\omega_0|}<\infty$ for some $t_0>0$. Then \textup{(T1)} and \textup{(T2)} hold.
@@ -645,7 +645,7 @@ Let $c=(n-1)e_1$ and let $L=(0,e_1,\dots,(n-1)e_1)$ be the straight path of leng
 \begin{remark}\label{rem:Bremarks}
 (1) If $\E|\omega_0|<\infty$ and $I<\infty$, the proof gives $\Prob(|\Pimax{x}|=1)\ge\frac12\Prob(\omega_0>2C_1(\|x\|+1))^{d-1}$ for the balanced points $x$ above, without any assumption on the exponential moments. Hence, if for such a law the conclusion of (T2) holds with $\delta=\delta(\beta)$ for some $\beta\in(0,1-1/d)$, then $\Prob(\omega_0>s)=O(e^{-\delta s/(2C_1(d-1))})$ as $s\to\infty$.
 
-(2) The assumption $\E|\omega_0|<\infty$ is used only to bound the competitors $A$ by Markov's inequality. It seems that Proposition~\ref{prop:B} remains true without it: a bootstrap argument, which feeds the bound \eqref{eq:defeat} back into a chain-counting estimate for the positive parts of the weights, appears to work. We do not claim this here.
+(2) The assumption $\E|\omega_0|<\infty$ is used only to bound the competitors $A$ by Markov's inequality. It seems that Proposition~\ref{prop:B} remains true without it: a bootstrap argument, which feeds the bound \eqref{eq:defeat} back into a chain-counting estimate for the positive parts of the weights, appears to work. We do not claim this here. (\emph{Note added on 31 December 2026.} It is true: Proposition~\ref{prop:B} holds without the assumption $\E|\omega_0|<\infty$; see item~(G) on the problem sheet N211 of this project.)
 
 (3) Proposition~\ref{prop:B} does not need atoms. For continuous laws $|\Pimax{x}|=1$ almost surely, so atoms are necessary for exponentially many maximal paths in any case.
 \end{remark}
@@ -984,6 +984,8 @@ For both heavy laws the minimal density of turns of maximal paths stays near $0.
 \section{Open questions}\label{sec:open}
 
 The question of the first version of this paper, whether (T1) and (T2) hold under $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$, is answered by Theorem~\ref{thm:C}. The following questions remain.
+
+\emph{Note added on 31 December 2026.} All three questions have been answered since; the proofs are on the problem sheet N211 of this project (items~(F)--(H) and the appendix there). For every non-degenerate law, each of (T1) and (T2) holds if and only if the law has at least one atom and $\E e^{t\omega_0^+}<\infty$ for some $t>0$; nothing has to be assumed about the lower tail. If a non-degenerate law has at least one atom and $\int_0^\infty\Prob(\omega_0>s)^{1/d}\,ds<\infty$, for example if $\E(\omega_0^+)^q<\infty$ for some $q>d$, then for every $\beta>0$ there is $\delta>0$ such that $\Prob(|\Pimax{x}|\le2^{\delta\|x\|})\to0$ as $\|x\|\to\infty$ in $C_\beta$. The text below describes the state before these results.
 
 \begin{question}[a non-integrable lower tail]\label{q:nonint}
 Let the law of $\omega_0$ be purely atomic and non-degenerate, with $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and $\E\omega_0^-=\infty$. Do \textup{(T1)} and \textup{(T2)} hold?
