@@ -8,8 +8,8 @@ Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applie
 
 | File | md5 |
 |---|---|
-| `main.tex` | `c026885cb9e6bb07efe64ca0de813d61` (audited draft, version 0.2: `f0b8bfeeb7510e6a809d64aba66c24d4`) |
-| `main.pdf` | `445c9fde0be1ca8fb82aff476ce7dcca` (contains a time stamp, changes with every build) |
+| `main.tex` | `6320848067ec2818a5cd0ad667dc7949` (before the note of 31 December 2026: `c026885cb9e6bb07efe64ca0de813d61`; audited draft, version 0.2: `f0b8bfeeb7510e6a809d64aba66c24d4`) |
+| `main.pdf` | `fe7a023c4c695237db6b1ec9de4006d7` (contains a time stamp, changes with every build; before the note: `445c9fde0be1ca8fb82aff476ce7dcca`) |
 | `AUDIT_paper_1.md` | `1730fe99b93ad7826dde55e53abbc34b`: ACCEPT WITH FIXES (0 fatal, 0 major, 2 minor, 2 cosmetic); programs with outputs in `code_audit1/` |
 | `AUDIT_paper_2.md` | `2912543dc25b72273c46633681805551`: ACCEPT WITH FIXES (0 fatal, 0 major, 6 minor, 3 cosmetic); programs in `code_audit2/`, outputs from runs of the merger |
 | `code_audit1/merged_fixes.diff` | audited draft against the final text |
@@ -17,6 +17,8 @@ Status: FINAL (two independent paper audits: ACCEPT WITH FIXES, all fixes applie
 Both auditors read all proofs line by line and recomputed the constants, exponents and index ranges, without knowledge of the other report. No statement, constant or exponent was wrong. The fixes concern credits, one sentence about novelty that was too strong, one quotation, and wording. All 98 numbers of sections, theorems, lemmas, remarks and equations are unchanged. The numbers of the references have changed (three new ones). Merged by paper auditor 1, who has written no part of the paper.
 
 Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory: no errors, no undefined references, no overfull boxes.
+
+**31 December 2026, 21:33 PT: one note on a later result; the paper stays FINAL.** Section 12.4, question (2) (compact commutators of infinite rank) is answered in part since 31 December, 05:50 PT: `targets/almost-intertwiners-compact/AUDIT.md`, Part E of the sheet N013. Added at the end of the question: "(\emph{Note added on 31 December 2026.} For a partial answer see Part~E on the problem sheet N013 of this project. A criterion in terms of the spectral measures is still not known.)" To keep 23 pages, the last page was made one line longer. No theorem, no proof and no number changed, and the version number and the date stay. **The new sentences were not read by the paper auditors.** The old and the new PDF were compared word by word; there is no other difference. Build: four runs of pdflatex; no undefined reference, no overfull box.
 
 ## What is checked
 
