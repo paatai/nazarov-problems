@@ -42,6 +42,8 @@ Reports (md5): `E_two_intervals/audit_hostile_E1.md` f4a0198e059b92a2f1c6abb9fa4
 
 Level 1: the blind reader had only the statements. Level 2: he had also a list of the main steps, without proofs (`blind_level2_*.md`).
 
+*Two additions on the blind reconstructions (31 December 2026, 16:21 PT; the facts are from the reports).* (1) *Theorem 15 of text B.* The blind reader's proof uses numbers in double precision, without interval arithmetic, as his proof of Theorem 16 does: values for three to six intervals with short gaps (the largest one is 0.940, and less than 1 is needed) and the position of a tangent. The table said this only for Theorem 16. The numbers in the first proofs of both theorems are confirmed in ball arithmetic. (2) *Parts L, N and S.* Three readers had, as permitted, more than statements: the text of part D (`BOUND_FINAL_D.md`), which has its own hostile audit and blind reconstruction. The reader of part L read it. He used Lemma 8 in it, whose proof he checked and repeated, and the idea of the levels, which he takes from there and from his own report on part E. The reader of part N opened its Sections 3 to 6 before he wrote the proof of Theorem 1δ, after his other proofs were saved; he writes that this proof uses his own scheme, from his report on part D. The reader of part S saw the definitions and results and the first lines of five lemmas, not the proofs. None of the three had opened the text that he reconstructed. The sheet N131 has one sentence on each of the two points (for (2) on the parts L and N only).
+
 | Claim | Letter on the sheet | Hostile audit | Blind reconstruction |
 |---|---|---|---|
 | E, Main Theorem: two intervals against every set (computer-assisted) | (a) | VALID | PROVED, level 2; shorter proof, one inequality in place of three cases, own certificate |
@@ -53,7 +55,7 @@ Level 1: the blind reader had only the statements. Level 2: he had also a list o
 | E, Corollary 14: sets that nearly fill two intervals | (e) | VALID, given the Main Theorem | PROVED, level 2 |
 | E, Theorem 17, Corollary 18: clusters | (g) | VALID | PROVED, level 1 |
 | B, Theorem 14 (Claim 16): exponent κ(b,h), best possible for all numbers of intervals | gaps (i) | VALID WITH FIXES (one step) | PROVED, level 1 |
-| B, Theorem 15 (Claim 17): equal lengths, equal gaps | (c) | VALID | PROVED, level 1 |
+| B, Theorem 15 (Claim 17): equal lengths, equal gaps | (c) | VALID | PROVED, level 1 (numbers in double precision) |
 | B, Theorem 16 (Claim 18): every component at least a quarter | (b) | VALID; all numbers confirmed in ball arithmetic | PROVED, level 1 (numbers in double precision) |
 | B, Theorems 10 to 13 | contained in (a), (d), (e) | VALID | not in the statements |
 | R, reflection theorem and Corollary; Theorem Rw, Theorem W, Corollaries W1, W2 | (h) | VALID WITH FIXES (one hypothesis in Lemma 2) | PROVED, level 2 |
